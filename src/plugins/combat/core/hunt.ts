@@ -3,6 +3,7 @@ import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { inMultiwayArea } from './areas';
 import { startCombat } from './combat-loop';
 import { inCombat, isDying, underAttackBy } from './combat-state';
@@ -19,12 +20,6 @@ const peacefulItemIds = (npc: Npc): Set<number> =>
     );
 
 /**
- * The players an aggressive NPC would go for: within its hunt range on its own level, not dying, no stronger
- * than twice its own level, not yet tolerated (tolerance.ts), not wearing an item it is peaceful to, and not fighting
- * anyone else, since combat is single-way. The game rolls the same
- * checks every tick for every NPC with a hunt mode.
- */
-/**
  * Content's own say over whom an aggressive NPC sets upon: false leaves the player alone (the Mage Arena's battle
  * mages hunt only those who have beaten Kolodion).
  */
@@ -37,7 +32,18 @@ export const setHuntRule = (name: string, rule: HuntRule): void => {
     huntRules.set(name, rule);
 };
 
-export const huntTargets = (npc: Npc, radius: number): Player[] => {
+/**
+ * The players an aggressive NPC would go for: within its hunt range on its own level and in its sight, not dying, no stronger
+ * than twice its own level, not yet tolerated (tolerance.ts), not wearing an item it is peaceful to, and not fighting
+ * anyone else, since combat is single-way. The game rolls the same checks every tick for every NPC with a hunt mode.
+ *
+ * The range counts from the NPC's south-west tile, whatever its size, and so does the sight, from the player's tile to that one
+ * (Lost City 377: HuntIterator, and check_vis=lineofsight in all its hunts but Count Draynor's). How far each kind looks is
+ * plans/server/review/aggression-radius.md: recorded in OSRS, else Lost City 377's, else as many tiles as it is wide.
+ *
+ * `anyLevel` is for one that cannot fight, and has no config to say it: an egg that hatches, a spider that calls a vampire.
+ */
+export const huntTargets = (npc: Npc, radius: number, options: { anyLevel?: boolean } = {}): Player[] => {
     const box = radius * 2 + 1;
     const peaceful = peacefulItemIds(npc);
     const combat = npcDetailsOf(npc)?.combat;
@@ -51,7 +57,10 @@ export const huntTargets = (npc: Npc, radius: number): Player[] => {
         if (Math.max(dx, dy) > radius) {
             return false;
         }
-        if (!combat?.huntsAnyLevel && player.skills.getCombatLevel() > npc.combatLevel * 2) {
+        if (!hasLineOfSight(player.position, npc.position, 1, 1, npc.instance)) {
+            return false;
+        }
+        if (!options.anyLevel && !combat?.huntsAnyLevel && player.skills.getCombatLevel() > npc.combatLevel * 2) {
             return false;
         }
         if ([...huntRules.values()].some(rule => !rule(npc, player))) {
@@ -86,13 +95,19 @@ export const startHunting = (npc: Npc, radius: number): void => {
             if (npc.interaction.active || isDying(npc) || inCombat(npc)) {
                 continue;
             }
-            const targets = huntTargets(npc, radius);
+            const found = huntTargets(npc, radius);
+            if (found.length === 0) {
+                continue;
+            }
+            // One who stands further from its home than it goes is let be: Lost City 377 drops them in the tick it finds them
+            const strategy = npcStrategy(npc);
+            const targets = found.filter(player => strategy.holds?.(npc, player) ?? true);
             if (targets.length === 0) {
                 continue;
             }
             const target = targets[Math.floor(random() * targets.length)];
             npc.haltRandomMovement();
-            startCombat(npc, target, npcStrategy(npc));
+            startCombat(npc, target, strategy);
         }
     };
     hunt();

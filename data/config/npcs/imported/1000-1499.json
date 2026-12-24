@@ -10720,7 +10720,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -11179,7 +11179,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -11638,7 +11638,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -12097,7 +12097,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -12556,7 +12556,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -20611,7 +20611,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2
         },
         "drop_table": [
             {
@@ -21494,7 +21495,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 861,
                 "defend": 868,
@@ -21963,7 +21965,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -22044,7 +22046,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -22125,7 +22127,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -22206,7 +22208,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -22287,7 +22289,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 8
         },
         "drop_table": [
             {
@@ -23386,7 +23388,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 567,
                 "defend": 569,
@@ -23705,7 +23707,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 560,
                 "defend": 562,
@@ -24121,7 +24123,9 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___hunts_any_level": "Lost City 377 (kalphite_worker), and OSRS's in the Queen's chamber came for a player with 99 hitpoints in Bandos armour (capture 1510)",
+            "hunts_any_level": true,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 571,
                 "defend": 573,
@@ -24448,7 +24452,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 560,
                 "defend": 562,
@@ -25480,7 +25484,8 @@
             "type": "melee",
             "attack_type": "slash",
             "aggressive": true,
-            "aggression_radius": 1
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3
         },
         "drop_table": [
             {
@@ -26752,7 +26757,8 @@
             "type": "melee",
             "attack_type": "slash",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 300,
                 "defend": 302,
@@ -26964,7 +26970,7 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 8,
             "sounds": {
                 "attack": 909,
                 "defend": 912,
@@ -28109,7 +28115,7 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 604,
                 "defend": 603,
@@ -28135,7 +28141,377 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 5353], [7236, 5353], [25238, 6036], [8741, 8076], [4626, 5353]]
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-50): 50 hitpoints, the OSRS wiki's, which fit his level 72 with its other levels; tip.it (12 October 2006) has 56, which would make him 74. A film of one killed would settle it",
+        "killable": true,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 65,
+            "strength": 70,
+            "defence": 65,
+            "ranged": 1,
+            "magic": 50
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 1264,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 879,
+                "defend": 884,
+                "death": 882
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:vampire_dust",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "10/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "10/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/51.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/68.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/91",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/117",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/148.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/327.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/546.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/546.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/4096",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/131072",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/174762.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Feral Vampyre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 72 (one table for all his levels); the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ecumenical key"
     },
     "rs:spider:1221": {
         "cache": {
@@ -31162,7 +31538,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 4,
             "sounds": {
                 "attack": 2566,
                 "defend": 516,
@@ -37187,7 +37563,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 1615,
                 "defend": 1622,
@@ -37531,7 +37908,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 1615,
                 "defend": 1622,
@@ -37875,7 +38253,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 1615,
                 "defend": 1622,
@@ -38263,7 +38642,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 1615,
                 "defend": 1622,
@@ -41181,7 +41561,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 478,
                 "defend": 481,
@@ -41241,7 +41622,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 478,
                 "defend": 481,

@@ -28,6 +28,15 @@ const SHARED_TABLES: Record<string, string> = {
     '~megararetable': 'rs:mega_rare_drop_table',
 };
 
+/** The gem table's talisman, which the reader knows only as it is above ground: chaos below it (`coordz(coord) > 6400`). */
+const byGround = (drop: DropTable): DropTable[] =>
+    drop.itemKey === 'rs:nature_talisman'
+        ? [
+              { ...drop, ground: 'above' },
+              { ...drop, itemKey: 'rs:chaos_talisman', ground: 'below' },
+          ]
+        : [drop];
+
 // The mega-rare table's script sets a variable down its chain and returns it after, which the reader does not
 // follow, so its three drops are written here as shared_droptables.rs2 has them, by 2004scape's object names
 const MEGA_RARE_SOURCE = '2004scape "drop tables/scripts/shared_droptables.rs2" [proc,megararetable], transcribed by hand';
@@ -153,7 +162,7 @@ export const importNpcDrops = (paths: DropImportPaths, options: { write: boolean
         const read = readDrops(parseBody(block.body), { npcType: '', procs });
         tables[table] = {
             source: [`2004scape "drop tables/scripts/shared_droptables.rs2" [proc,${block.name}]`, 'members', ...read.notes].join('; '),
-            drops: toDrops(read.drops, undefined),
+            drops: toDrops(read.drops, undefined).flatMap(byGround),
         };
     }
     report.sharedTables = Object.keys(tables);

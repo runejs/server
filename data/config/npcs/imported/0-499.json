@@ -7087,7 +7087,7 @@
             "attack_type": "stab",
             "max_range": 8,
             "aggressive": true,
-            "aggression_radius": 2,
+            "aggression_radius": 1,
             "sounds": {
                 "attack": 909,
                 "defend": 912,

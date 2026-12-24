@@ -53,5 +53,15 @@
         "in": "src/plugins/world/mage-arena/gods.plugin.ts",
         "from": [[2541, 4719, 0]],
         "at": [[2509, 4689, 0]]
+    },
+    "The Lady Lumbridge, for who has bought her: her deck, and her hold": {
+        "in": "src/plugins/quests/dragon-slayer/lady-lumbridge.ts",
+        "from": [[3047, 3203, 0]],
+        "at": [[3047, 3207, 1], [3047, 9640, 3]]
+    },
+    "The Abyss, by the Mage of Zamorak once he has warned the player": {
+        "in": "src/plugins/skills/runecrafting/abyss-teleport.plugin.ts",
+        "from": [[3106, 3558, 0]],
+        "at": [[3042, 4810, 0], [3027, 4812, 0], [3017, 4822, 0], [3017, 4834, 0], [3020, 4843, 0], [3029, 4852, 0], [3039, 4856, 0], [3050, 4852, 0], [3061, 4840, 0], [3063, 4831, 0], [3060, 4822, 0], [3050, 4812, 0]]
     }
 }

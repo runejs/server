@@ -221,6 +221,12 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The Exam Centre's by the Dig Site, open to anybody (OSRS cap1703 t877, cap3231 t4544)
+        closed: 17316,
+        open: 17317,
+        hinge: 'RIGHT',
+    },
+    {
         closed: 12444,
         open: 12445,
         hinge: 'RIGHT',
@@ -329,6 +335,14 @@ export const doors: DoorConfig[] = [
     {
         closed: 4490,
         open: 4492,
+        hinge: 'RIGHT',
+        sounds: BIG_DOOR,
+    },
+    {
+        // The Slayer Tower's, to the gargoyles on the top floor: its open leaf stands as recorded (OSRS cap1142 t16)
+        // UNVERIFIED (MF-92): its sound, taken to be that of the tower's other doors. A recording of it opening would settle it.
+        closed: 5126,
+        open: 5128,
         hinge: 'RIGHT',
         sounds: BIG_DOOR,
     },
@@ -460,6 +474,8 @@ export default {
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
+                'rs:object/5126',
+                'rs:object/5128',
                 'rs:object/11470',
                 'rs:object/11471',
                 'rs:object/7259',
@@ -468,6 +484,8 @@ export default {
                 'rs:object/1515',
                 'rs:object/1513',
                 'rs:object/1514',
+                'rs:object/17316',
+                'rs:object/17317',
                 'rs:object/12444',
                 'rs:object/12445',
                 'rs:object/2997',

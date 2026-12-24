@@ -1,4 +1,5 @@
 import { findNpc } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -12,7 +13,7 @@ import { SentToPlayer } from './util/sent';
 
 /**
  * The Barrows minigame through the client: digging into a mound, a brother rising from his sarcophagus for the player
- * alone and laid to rest, the prayer the crypts drain, the stairs out, the hidden tunnel's crypt and its ladder, a run
+ * alone and laid to rest, the prayer the crypts drain and his face with it, the stairs out, the hidden tunnel's crypt and its ladder, a run
  * kept over a logout; in the tunnels, the doors the run opens, the chest-room door's puzzle (a wrong answer moves the
  * doors, the right one opens the way), the chest bringing out the tunnel's brother, and its loot.
  *
@@ -181,6 +182,23 @@ describe('the Barrows crypts', () => {
             }
             playAnimation(animation);
         };
+        // The faces sent, each with the brothers killed by then and whether its fade was started afresh
+        const faces: { child: number; item: number; killed: number; fade: number[] }[] = [];
+        const out = owner().outgoingPackets;
+        const setItem = out.setItemOnWidget.bind(out);
+        out.setItemOnWidget = (widget, child, item, zoom) => {
+            if (widget === OVERLAY) {
+                faces.push({ child, item, killed: runOf(owner()).killed.length, fade: [] });
+            }
+            setItem(widget, child, item, zoom);
+        };
+        const animate = out.playWidgetAnimation.bind(out);
+        out.playWidgetAnimation = (widget, child, animation) => {
+            if (widget === OVERLAY) {
+                faces[faces.length - 1].fade.push(animation);
+            }
+            animate(widget, child, animation);
+        };
         await player.openTab(INVENTORY_TAB);
         await time.advance(2);
 
@@ -228,6 +246,7 @@ describe('the Barrows crypts', () => {
             before: prayerBefore,
             after: owner().skills.prayer.level,
         };
+        seen.faceInTheCrypt = [...faces];
 
         // Up the stairs to his mound, walked up to: the climb a tick after the last step (cap3275 30814, 30815)
         await player.click(VERAC_STAIRS, 'Climb-up');
@@ -255,6 +274,9 @@ describe('the Barrows crypts', () => {
         await clickText(player, data.messages.tunnelYes);
         await time.advance(3);
         seen.tunnel = { at: tileOf(scene), overlay: (await player.look(0)).interfaces.walkable };
+        const facesBefore = faces.length;
+        await time.advance(data.prayerDrain.intervalTicks + 1);
+        seen.facesInTheTunnel = faces.slice(facesBefore);
 
         // The ladder leads back to Karil's crypt
         await player.click(SE_LADDER, 'Climb-up');
@@ -289,6 +311,13 @@ describe('the Barrows crypts', () => {
     it('drains prayer by 8 and one more for each brother laid to rest', () => {
         const { before, after } = seen.prayer as { before: number; after: number };
         expect(before - after).toBe(9);
+    });
+
+    it("haunts the player with the dead brother's face at each drain, red in the crypt and green in the tunnel", () => {
+        const { child, inCrypt, inTunnel } = data.faces.brothers.verac;
+        const face = { child, killed: 1, fade: [-1, data.faces.animation] };
+        expect(seen.faceInTheCrypt).toEqual([{ ...face, item: gameId(inCrypt) }]);
+        expect(seen.facesInTheTunnel).toEqual([{ ...face, item: gameId(inTunnel) }]);
     });
 
     it('climbs out to the mound a tick after the last step, the overlay gone', () => {

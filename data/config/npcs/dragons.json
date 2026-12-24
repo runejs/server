@@ -46,7 +46,7 @@
             "combat": {
                 "max_range": 12,
                 "aggressive": true,
-                "aggression_radius": 4,
+                "aggression_radius": 3,
                 "sounds": {
                     "attack": 408,
                     "defend": 410,
@@ -80,7 +80,7 @@
             "combat": {
                 "max_range": 6,
                 "aggressive": true,
-                "aggression_radius": 4,
+                "aggression_radius": 3,
                 "sounds": {
                     "attack": 408,
                     "defend": 410,
@@ -115,7 +115,7 @@
             "combat": {
                 "max_range": 12,
                 "aggressive": true,
-                "aggression_radius": 4,
+                "aggression_radius": 3,
                 "sounds": {
                     "attack": 408,
                     "defend": 410,
@@ -142,7 +142,7 @@
             },
             "combat": {
                 "aggressive": true,
-                "aggression_radius": 4,
+                "aggression_radius": 3,
                 "max_range": 6
             },
             "drop_table": [
@@ -213,7 +213,8 @@
             },
             "combat": {
                 "aggressive": true,
-                "aggression_radius": 8,
+                "___unverified": "UNVERIFIED (CB-48): how far it looks. Lost City 377's 3; no recording in an ordinary world has it. One of a player coming up to a metal dragon would settle it",
+                "aggression_radius": 3,
                 "projectile_origin": "centre_toward_target",
                 "dragonfire": {
                     "chance": 0.25,

@@ -14,7 +14,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 
 /**
- * Nine more sellers of skillcapes, of 18 October 2006 (Jagex's manual, 8 November 2006): six in talk, three in their shop, where the
+ * Eleven sellers of skillcapes, of 18 October 2006 (Jagex's manual, 8 November 2006): six in talk, five in their shop, where the
  * cape stands last in the row. Each is visited by a player at 99, who gets cape and hood for 99,000 coins, and at 98, who is not
  * offered them. The words are those on films of 2007 (research/DESERT-GOATS-AND-CAPES-2006.md).
  */
@@ -86,6 +86,8 @@ const IN_SHOP: { npc: string; skill: SkillName; cape: string }[] = [
     { npc: 'rs:robe_store_owner', skill: 'magic', cape: 'magic' },
     { npc: 'rs:aubury', skill: 'runecrafting', cape: 'runecrafting' },
     { npc: 'rs:armour_salesman', skill: 'ranged', cape: 'ranged' },
+    { npc: 'rs:hickton', skill: 'fletching', cape: 'fletching' },
+    { npc: 'rs:martin_thwait', skill: 'thieving', cape: 'thieving' },
 ];
 
 describe('the sellers of skillcapes', () => {
@@ -103,7 +105,9 @@ describe('the sellers of skillcapes', () => {
             scene.world.deregisterNpc(visited);
         }
         for (const { skill } of [...IN_TALK, ...IN_SHOP]) {
-            self().skills.setExp(skill, skills[skill] ?? (skill === 'fishing' ? XP_98 : skill === 'hitpoints' ? XP_98 : 0));
+            // Martin Thwait's shop wants Agility
+            const anyway = ['fishing', 'hitpoints', 'agility'].includes(skill) ? XP_98 : 0;
+            self().skills.setExp(skill, skills[skill] ?? anyway);
             self().skills.setLevel(skill, self().skills.getLevelForExp(self().skills.get(skill).exp));
         }
         self().inventory.clear();
@@ -218,5 +222,19 @@ describe('the sellers of skillcapes', () => {
         await use(await meet(npc, { [skill]: XP_98 }, 1), 'Trade');
         await time.advance(3);
         expect(openShop(self())!.originalStock.some(({ itemKey }) => itemKey.includes('_cape'))).toBe(false);
+    });
+
+    it('Hickton says nothing of the cape, and his row for a master has no studded chaps, as filmed in October 2006', async () => {
+        const chaps = () => openShop(self())!.originalStock.some(({ itemKey }) => itemKey === 'rs:studded_chaps');
+        await use(await meet('rs:hickton', { fletching: XP_99 }, 1), 'Talk-to');
+        const said = await talkThrough(player, time, ['Yes please.'], 200);
+        expect(said).toContain("Welcome to Hickton's Archery Store. Do you want to see my wares?");
+        expect(said.toLowerCase()).not.toContain('skillcape');
+        expect(openShop(self())).toMatchObject({ key: 'rs:shop/archeryshop2:cape', name: "Hickton's Archery Emporium." });
+        expect(chaps()).toBe(false);
+
+        await use(await meet('rs:hickton', { fletching: XP_98 }, 1), 'Talk-to');
+        await talkThrough(player, time, ['Yes please.'], 200);
+        expect(chaps()).toBe(true);
     });
 });

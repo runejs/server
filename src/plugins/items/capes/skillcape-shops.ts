@@ -8,8 +8,8 @@ import { isMaster, skillsMastered } from './skillcape-sale';
  * The shops that sell their skill's cape, by the skill. Nothing is said of it in the talk: whoever has mastered the skill finds the
  * cape at the end of the row (data/config/shops/skillcapes.json).
  *
- * UNVERIFIED (MR-35): that Aubury and the Ranging Guild's armour salesman sell theirs so is the OSRS wiki's. A film of either shop
- * open to a master, from 2006-07, would settle it.
+ * UNVERIFIED (MR-35, MF-42): that Aubury, the Ranging Guild's armour salesman and Martin Thwait sell theirs so is the OSRS wiki's.
+ * A film of any of the three shops open to a master, from 2006-07, would settle it for that one.
  */
 const CAPE_SHOPS: Record<string, { skill: SkillName; withCape: string; withTrimmed: string }> = {
     'rs:shop/magicguildshop2': {
@@ -26,6 +26,16 @@ const CAPE_SHOPS: Record<string, { skill: SkillName; withCape: string; withTrimm
         skill: 'ranged',
         withCape: 'rs:shop/ranging_guild_armourshop:cape',
         withTrimmed: 'rs:shop/ranging_guild_armourshop:cape_t',
+    },
+    'rs:shop/archeryshop2': {
+        skill: 'fletching',
+        withCape: 'rs:shop/archeryshop2:cape',
+        withTrimmed: 'rs:shop/archeryshop2:cape_t',
+    },
+    'rs:shop/roguesden_shop': {
+        skill: 'thieving',
+        withCape: 'rs:shop/roguesden_shop:cape',
+        withTrimmed: 'rs:shop/roguesden_shop:cape_t',
     },
 };
 

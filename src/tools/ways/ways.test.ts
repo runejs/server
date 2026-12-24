@@ -1,4 +1,8 @@
+import { readFileSync } from 'fs';
+import { type Waiting, givenTwice } from '../dead-clicks/waiting';
+import { WAITING_WAYS, deadWithoutReason, waysWaiting } from './dead';
 import { sidesOf } from './journey';
+import type { WayOf } from './journey';
 import { type Known, extended, newOnes, questsBuilt, trimmed, written } from './known';
 import { type Landing, landingsGone } from './landings';
 import { isDoor, isPassage, isWay } from './options';
@@ -104,5 +108,26 @@ describe('what is worth getting to', () => {
         expect(isResource('chop down', 'Yew')).toBe(true);
         expect(isResource('chop down', 'Tree')).toBe(false);
         expect(isResource('search', 'Crate')).toBe(false);
+    });
+});
+
+describe('a way that does nothing where a player stands', () => {
+    const way = (objectId: number, option: string, name: string): WayOf =>
+        ({ placed: { object: { objectId }, at: { x: 3434, y: 3537, level: 0 } }, option, name }) as WayOf;
+    const stairs = way(4493, 'climb-up', 'Staircase');
+    const gate = way(2438, 'open', 'Gate');
+    const waiting: Waiting = { 'The Grand Tree, which is not built': ['2438 open'] };
+
+    it('is told, once for its kind and with where it stands, unless it has a reason', () => {
+        expect(deadWithoutReason([stairs, gate, stairs], waiting)).toEqual(['4493 climb-up (Staircase) at 3434, 3537, 0, and 1 more']);
+    });
+
+    it('loses its reason when it works', () => {
+        expect(waysWaiting(waiting, [stairs, gate])).toEqual(waiting);
+        expect(waysWaiting(waiting, [stairs])).toEqual({});
+    });
+
+    it('has one reason and no more', () => {
+        expect(givenTwice(JSON.parse(readFileSync(WAITING_WAYS, 'utf8')))).toEqual([]);
     });
 });

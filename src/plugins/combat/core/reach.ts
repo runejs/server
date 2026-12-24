@@ -1,5 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 
 /**
@@ -20,6 +21,14 @@ export const gapsBetween = (attacker: Actor, target: Actor, as = footprintOf(att
         dy: Math.max(t.y - (a.y + as - 1), 0, a.y - (t.y + ts - 1)),
     };
 };
+
+/**
+ * Whether nothing stands between two tiles side by side. What fills the target's own tile does not: a door's support stands in the
+ * doorway it blocks, and is struck from beside it (rsmod's reach looks at the attacker's tile alone). A wall stands there from the
+ * target's side too.
+ */
+const nothingBetween = (attacker: Actor, from: Position, to: Position): boolean =>
+    attacker.pathfinding.canMoveTo(from, to) || (!canStandAt(attacker.instance, to) && attacker.pathfinding.canMoveTo(to, from));
 
 /**
  * Whether the attacker can hit the target with a weapon of the given range. Melee, range one, needs a tile
@@ -55,7 +64,7 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
             const attackerX = t.x > x ? x + attackerSize - 1 : x;
             const targetX = t.x > x ? t.x : t.x + size - 1;
             for (let row = from; row <= to; row++) {
-                if (attacker.pathfinding.canMoveTo(new Position(attackerX, row, level), new Position(targetX, row, level))) {
+                if (nothingBetween(attacker, new Position(attackerX, row, level), new Position(targetX, row, level))) {
                     return true;
                 }
             }
@@ -65,7 +74,7 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
         const attackerY = t.y > y ? y + attackerSize - 1 : y;
         const targetY = t.y > y ? t.y : t.y + size - 1;
         for (let column = from; column <= to; column++) {
-            if (attacker.pathfinding.canMoveTo(new Position(column, attackerY, level), new Position(column, targetY, level))) {
+            if (nothingBetween(attacker, new Position(column, attackerY, level), new Position(column, targetY, level))) {
                 return true;
             }
         }
@@ -105,7 +114,7 @@ export const meleeApproachTiles = (attacker: Actor, target: Actor): Position[] =
     }
     const distance = (tile: Position): number => Math.abs(tile.x - attacker.position.x) + Math.abs(tile.y - attacker.position.y);
     return tiles
-        .filter(([tile, beside]) => attacker.pathfinding.canMoveTo(tile, beside))
+        .filter(([tile, beside]) => nothingBetween(attacker, tile, beside))
         .map(([tile]) => tile)
         .sort((a, b) => distance(a) - distance(b));
 };

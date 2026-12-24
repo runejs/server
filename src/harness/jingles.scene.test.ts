@@ -91,7 +91,7 @@ describe('jingles', () => {
 describe('the death jingle', () => {
     // The castle's east passage, as the combat scene's death
     const START = { x: 3232, y: 3218 };
-    const SCORPION_TILE = { x: 3229, y: 3218 };
+    const SCORPION_TILE = { x: 3230, y: 3218 };
     let scene: Scene;
     let time: Lockstep;
     let sent: number[] = [];

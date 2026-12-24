@@ -14,6 +14,7 @@ jest.mock('@engine/config/config-handler', () => ({
     modMultiway: new Set(),
 }));
 jest.mock('@engine/world', () => ({ activeWorld: { findNearbyPlayers: () => nearby } }));
+jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: () => true }));
 
 const OUTFIT = ['rs:gas_mask', 'rs:mourner_top', 'rs:mourner_trousers:6067', 'rs:mourner_gloves', 'rs:mourner_boots', 'rs:mourner_cloak'];
 

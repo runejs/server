@@ -29,7 +29,7 @@ describe('an iron dragon breathing from afar', () => {
     let scene: Scene;
     let seen: Observation[];
     let index: number;
-    const DRAGON = { x: AT.x + 5, y: AT.y };
+    const DRAGON = { x: AT.x + 3, y: AT.y };
 
     beforeAll(async () => {
         ({ scene, seen, npcIndex: index } = await fight('rs:iron_dragon', DRAGON, 40));

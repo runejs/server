@@ -7,6 +7,7 @@ import { combatStateOf } from './combat-state';
 import { huntTargets, startHunting } from './hunt';
 
 const nearby: Player[] = [];
+const mockSight = jest.fn((..._args: unknown[]) => true);
 
 jest.mock('@engine/config/config-handler', () => ({
     findItem: jest.fn(),
@@ -14,6 +15,7 @@ jest.mock('@engine/config/config-handler', () => ({
     modMultiway: new Set(),
 }));
 jest.mock('@engine/world', () => ({ activeWorld: { findNearbyPlayers: () => nearby } }));
+jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: (...args: unknown[]) => mockSight(...args) }));
 jest.mock('@engine/util/rng', () => ({ random: () => 0, randomBetween: (min: number) => min }));
 
 const scorpion = () => {
@@ -57,6 +59,16 @@ describe('a scorpion hunting', () => {
         expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(0);
     });
 
+    it('should not find a player it cannot see, looked at from the player to its south-west tile', () => {
+        const behindWall = player(3202, 3200).actor as unknown as Player;
+        nearby.push(behindWall);
+        mockSight.mockReturnValueOnce(false);
+
+        expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(0);
+        expect(mockSight).toHaveBeenLastCalledWith(behindWall.position, npc.actor.position, 1, 1, { instanceId: 'global' });
+        expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(1);
+    });
+
     it('should not find a player watching a cutscene', () => {
         const watching = player(3201, 3200).actor as unknown as Player;
         watching.lock.hold('cutscene');
@@ -86,6 +98,18 @@ describe('a scorpion hunting', () => {
             expect(npc.actor.interact).toHaveBeenCalledTimes(1);
             await npc.advance(2);
             expect(npc.actor.interact).toHaveBeenCalledTimes(1);
+        });
+
+        it('should not stir for a player it sees further from its home than it goes', async () => {
+            // It wanders no tile from home, so it goes two; the player is five off, and in its sight
+            Object.assign(npc.actor, { movementRadius: 0 });
+            nearby.push(player(3205, 3200).actor as unknown as Player);
+            startHunting(npc.actor as unknown as Npc, 8);
+            await npc.advance(3);
+
+            expect(huntTargets(npc.actor as unknown as Npc, 8)).toHaveLength(1);
+            expect(npc.actor.interact).not.toHaveBeenCalled();
+            expect(npc.actor.haltRandomMovement).not.toHaveBeenCalled();
         });
 
         it('should not look while it was in a fight in the last eight ticks', async () => {

@@ -6,6 +6,7 @@ import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import { DOOR_RESET_TICKS } from './door.plugin';
 import { swingDoubleDoor } from './double-door.plugin';
+import { onDoorAxis, walkThroughDoubleDoor } from './walk-through-door';
 
 /**
  * The Slayer Tower's great doors, as OSRS records them opened (cap1044 t113-114): both leaves swing in with bigdoor_open,
@@ -84,6 +85,16 @@ const openBelowArch = (details: ObjectInteractionAction): void => {
     moveStatues(below);
 };
 
+/**
+ * The pair on the first floor, between the two staircases: it lets the player through and shuts behind them, heard as the great
+ * doors are (OSRS cap1142 t41, cap552 t13549, cap75 t25737, cap4101 with both leaves; research/WAYS-2006.md).
+ */
+const UPSTAIRS = { left: 10527, right: 10529, leftOpen: 10528, rightOpen: 10530 };
+const UPSTAIRS_SOUND = 'rs:sound/bigdoor_open';
+const goThrough = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
+    await walkThroughDoubleDoor(player, object, UPSTAIRS, onDoorAxis(player, object), UPSTAIRS_SOUND);
+};
+
 const hook = (ids: (number | string)[], options: string | string[], handler: (action: ObjectInteractionAction) => void) => ({
     type: 'object_interaction',
     objectIds: ids.map(id => `rs:object/${id}`),
@@ -97,5 +108,6 @@ export default {
     hooks: [
         hook([LEFT_LEAF.shut, RIGHT_LEAF.shut, LEFT_LEAF.open, RIGHT_LEAF.open], ['open', 'close'], moveStatues),
         hook(Object.keys(ARCHES), 'open', openBelowArch),
+        hook([UPSTAIRS.left, UPSTAIRS.right], 'open', goThrough),
     ],
 };

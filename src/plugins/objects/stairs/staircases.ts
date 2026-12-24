@@ -26,7 +26,7 @@ export interface Staircase {
 export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 4620, 4622, 4625, 4626, 1743, 1744, 1738, 1739,
     1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
-    5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155,
+    5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155, 4493, 4494, 4495, 4496, 10525, 10526,
 ];
 
 /**
@@ -293,6 +293,9 @@ export const STAIRCASES: Staircase[] = [
     // Burthorpe Castle's, up, and the games room's under it (Lost City 377, stairs.rs2; OSRS lands there too, cap3252 t4164 to
     // t5016). The two between the castle and the games room land here or there (burthorpe.plugin.ts)
     { id: 4626, at: [2897, 3566, 0], to: [2897, 3569, 1], where: 'Burthorpe Castle' },
+    // As recorded both ways (OSRS cap1788 t6633 and t6659)
+    { id: 10525, at: [3446, 2911, 0], to: [3449, 2911, 1], where: "Nardah, the mayor's house" },
+    { id: 10526, at: [3447, 2911, 1], to: [3445, 2911, 0], where: "Nardah, the mayor's house" },
     { id: 4625, at: [2897, 3567, 1], to: [2897, 3565, 0], where: 'Burthorpe Castle' },
     { id: 4620, at: [2207, 4935, 1], to: [2207, 4938, 0], where: 'Burthorpe games room' },
     { id: 4622, at: [2207, 4935, 0], to: [2207, 4934, 1], where: 'Burthorpe games room' },
@@ -316,6 +319,12 @@ export const STAIRCASES: Staircase[] = [
     { id: 1737, at: [2530, 3317, 0], to: [2529, 3317, 1], where: 'West Ardougne house' },
     { id: 1737, at: [2526, 3291, 0], to: [2527, 3293, 1], where: 'West Ardougne church' },
     { id: 1737, at: [2516, 3424, 0], to: [2517, 3426, 1], where: 'Baxtorian Falls, the guide' },
+    // The Slayer Tower's, as OSRS records them climbed (4493: cap4056 t2611; 4494: cap100; 4495: cap1142 t776; 4496: cap91
+    // t15918, and more of each: research/WAYS-2006.md). Lost City 377 has no landing for them
+    { id: 4493, at: [3434, 3537, 0], to: [3433, 3537, 1], where: 'Slayer Tower - ground floor' },
+    { id: 4494, at: [3434, 3537, 1], to: [3438, 3537, 0], where: 'Slayer Tower - first floor, down' },
+    { id: 4495, at: [3413, 3540, 1], to: [3417, 3540, 2], where: 'Slayer Tower - first floor, up' },
+    { id: 4496, at: [3415, 3540, 2], to: [3412, 3540, 1], where: 'Slayer Tower - top floor' },
 ];
 
 type ByTurn = readonly (readonly [dx: number, dy: number])[];

@@ -1,18 +1,17 @@
 import { readFileSync } from 'fs';
 import { gameId } from '@engine/config/item-keys';
+import type { SkillName } from '@engine/world/actor/skills';
+import { SKILL_CAPES } from '@plugins/items/capes/skillcape-keys';
 import * as cooking from '../../../data/config/cooking.json';
 import * as crafting from '../../../data/config/crafting.json';
 import * as fletching from '../../../data/config/fletching.json';
 import data from '../../../data/config/level-unlocks.json';
+import masters from '../../../data/config/skill-masters.json';
 import type { Unlock } from './level-up-dialogue.plugin';
-import { runeMultiplier } from './runecrafting/runecrafting-constants';
 import { metals, products } from './smithing/forging-constants';
 
 const unlocks = Object.entries(data as unknown as Record<string, Record<string, Unlock>>).filter(([skill]) => /^[a-z]+$/.test(skill));
 const boxes = unlocks.flatMap(([skill, levels]) => Object.entries(levels).map(([level, box]) => ({ skill, level: Number(level), box })));
-/** The skill's farewell at 99 opens nothing. */
-const opens = ({ skill, level }: { skill: string; level: number }): boolean => !(skill === 'slayer' && level === 99);
-
 /** The level our own rules make a thing at, by skill and item. */
 const madeAt = ((): Map<string, number> => {
     const levels = new Map<string, number>();
@@ -42,7 +41,7 @@ const madeAt = ((): Map<string, number> => {
 describe('what a level opens', () => {
     it('is there for the nineteen skills that open something', () => {
         expect(unlocks.map(([skill]) => skill)).toHaveLength(19);
-        expect(boxes.length).toBeGreaterThan(400);
+        expect(boxes.length).toBeGreaterThan(380);
     });
 
     it('comes with the second jingle, at every level that has it and no other', () => {
@@ -55,7 +54,7 @@ describe('what a level opens', () => {
             if (!unlockJingle || skill === 'farming' || skill === 'construction') {
                 continue;
             }
-            const levels = boxes.filter(each => each.skill === skill && opens(each) && !each.box.book).map(({ level }) => level);
+            const levels = boxes.filter(each => each.skill === skill && !each.box.book).map(({ level }) => level);
             expect([skill, levels]).toEqual([skill, unlockLevels]);
         }
     });
@@ -81,21 +80,38 @@ describe('what a level opens', () => {
         expect(compared.filter(({ level, made }) => level !== made)).toEqual([]);
     });
 
-    it('counts the runes a crafter gets from that level on, as the wiki had them on 31 October 2006', () => {
-        const more = boxes
-            .filter(({ skill }) => skill === 'runecrafting')
-            .flatMap(({ level, box }) =>
-                [...box.text.matchAll(/receive (\d+) <col=000080>(\w+) Runes/g)].map(([, count, rune]) => ({
-                    level,
-                    count: Number(count),
-                    rune,
-                })),
-            );
-        expect(more.length).toBeGreaterThan(25);
-        for (const { level, count, rune } of more) {
-            const id = gameId(`rs:${rune.toLowerCase()}_rune`);
-            expect([rune, level, runeMultiplier(id, level - 1), runeMultiplier(id, level)]).toEqual([rune, level, count - 1, count]);
+    it('says nothing of more runes of a kind, as films of 91 and 99 Runecrafting say nothing (2006)', () => {
+        const runes = boxes.filter(({ skill }) => skill === 'runecrafting');
+        expect(runes.map(({ level }) => level)).toEqual([2, 5, 9, 14, 20, 27, 35, 44, 54, 65]);
+        expect(runes.filter(({ box }) => box.text.includes('receive'))).toEqual([]);
+    });
+});
+
+describe('what a new master of a skill is told', () => {
+    const skills = Object.entries(masters.skills as Record<string, Unlock & { film?: string }>);
+
+    it('is there for each of the 22 skills with a cape, by its own name', () => {
+        expect(skills.map(([skill]) => skill).sort()).toEqual(
+            Object.keys(SKILL_CAPES)
+                .filter(skill => skill !== 'questpoint')
+                .sort(),
+        );
+        const names: Record<string, string> = { ranged: 'Ranging', hitpoints: 'Hitpoint' };
+        for (const [skill, { text }] of skills) {
+            const name = names[skill] ?? `${skill[0].toUpperCase()}${skill.slice(1)}`;
+            expect(text).toMatch(/^Congratulations! You are now a master /);
+            expect(text.endsWith(` true masters of the ${name} skill!`)).toBe(true);
         }
+    });
+
+    it("is pictured with the skill's cape, but for Magic, whose film of November 2006 has the ancient staff", () => {
+        for (const [skill, { item }] of skills) {
+            expect(item).toBe(skill === 'magic' ? 'rs:ancient_staff' : SKILL_CAPES[skill as SkillName].untrimmed);
+        }
+    });
+
+    it('is read off a film for twelve of them', () => {
+        expect(skills.filter(([, { film }]) => film)).toHaveLength(12);
     });
 });
 

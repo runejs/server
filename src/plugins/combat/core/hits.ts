@@ -4,6 +4,7 @@ import type { PlayerDefeatAction } from '@engine/action/pipe/player-defeat.actio
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import type { Graphic } from '@engine/world/actor/update-flags';
 import { DamageType } from '@engine/world/actor/update-flags';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
@@ -37,6 +38,8 @@ export interface PendingHit extends CombatHit {
     splat?: boolean;
     // Whether the accuracy roll succeeded: a success may still roll no damage, which is a zero, not a miss
     accurate?: boolean;
+    // What content has the target show in place of the blow's own impact (Ahrim's aura)
+    shows?: Graphic;
     // The poison severity the blow carries, when the weapon, ammunition or creature is venomous
     poison?: number;
 }

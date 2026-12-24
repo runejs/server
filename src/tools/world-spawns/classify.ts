@@ -513,9 +513,10 @@ export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
 /**
  * NPCs that never take a step, whatever the source says, by id: the Dagannoth Kings' Spinolyps and the water they hide in. 244
  * of them in 14 recordings of the lair, 982 updates, and not one step, where Rex took 217. And the rocks and boulders that are rock
- * crabs, giant ones and rock lobsters asleep: 543 of 543 came into view on the same tile (rock-crabs.plugin.ts).
+ * crabs, giant ones and rock lobsters asleep: 543 of 543 came into view on the same tile (rock-crabs.plugin.ts); and Waterbirth's
+ * eggs (dagannoth-eggs.plugin.ts).
  */
-export const STANDS_STILL: ReadonlySet<number> = new Set([1266, 1268, 2453, 2886, 2890, 2891, 2892, 2893, 2894, 2895, 2896]);
+export const STANDS_STILL: ReadonlySet<number> = new Set([1266, 1268, 2449, 2453, 2886, 2890, 2891, 2892, 2893, 2894, 2895, 2896]);
 
 /**
  * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that
