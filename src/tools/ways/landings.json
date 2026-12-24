@@ -53,5 +53,15 @@
         "in": "src/plugins/world/mage-arena/gods.plugin.ts",
         "from": [[2541, 4719, 0]],
         "at": [[2509, 4689, 0]]
+    },
+    "The pits under Yanille's Agility Dungeon, off the monkey bars": {
+        "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
+        "from": [[2598, 9489, 0]],
+        "at": [[2598, 9556, 0]]
+    },
+    "And off its ledge": {
+        "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
+        "from": [[2580, 9512, 0]],
+        "at": [[2578, 9580, 0]]
     }
 }

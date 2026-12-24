@@ -223,7 +223,9 @@ describe('the ways in that were shut', () => {
     });
 
     it("climb the Rogues' Castle's four floors and down again", async () => {
-        await user.put([3283, 3934]);
+        await user.put([3284, 3935]);
+        await user.use(14749, [3283, 3935], 'Open');
+        await time.advance(5);
         await take(14735, [3280, 3936], 'Climb-up', [3282, 3936, 1]);
         await take(14736, [3280, 3936], 'Climb-up', [3282, 3936, 2]);
         await take(14736, [3280, 3936], 'Climb-up', [3282, 3936, 3]);
@@ -243,7 +245,7 @@ describe('the ways in that were shut', () => {
     });
 
     it("go down the stairs deep in Yanille's dungeon and come back", async () => {
-        await user.put([2618, 9500]);
+        await user.put([2620, 9494]);
         await take(1728, [2620, 9497], 'Climb-down', [2620, 9566]);
         await time.advance(3);
         await take(1729, [2620, 9562], 'Climb-up', [2621, 9496]);
@@ -257,7 +259,7 @@ describe('the ways in that were shut', () => {
     });
 
     it("are not through the gate of Rellekka's mine: that is for Fremenniks", async () => {
-        await user.put([2681, 3693]);
+        await user.put([2680, 3694]);
         user.seen.messages.length = 0;
         await user.use(4311, [2681, 3697], 'Open');
         await time.advance(10);

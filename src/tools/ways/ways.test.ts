@@ -1,6 +1,6 @@
 import { readFileSync } from 'fs';
 import { type Waiting, givenTwice } from '../dead-clicks/waiting';
-import { WAITING_WAYS, deadWithoutReason, waysWaiting } from './dead';
+import { SHUT_DOORS, type ShutDoors, WAITING_WAYS, deadWithoutReason, doorsIn, shutWithoutReason, waysWaiting } from './dead';
 import { sidesOf } from './journey';
 import type { WayOf } from './journey';
 import { type Known, extended, newOnes, questsBuilt, trimmed, written } from './known';
@@ -129,5 +129,17 @@ describe('a way that does nothing where a player stands', () => {
 
     it('has one reason and no more', () => {
         expect(givenTwice(JSON.parse(readFileSync(WAITING_WAYS, 'utf8')))).toEqual([]);
+    });
+
+    it('may be a door that stays shut, for a reason the list has', () => {
+        const known: ShutDoors = { opens: { 'a key': [2623] }, 'stays shut': { 'a cage': [2154] } };
+        const [locked, cage, stranger] = [way(2623, 'open', 'Gate'), way(2154, 'open', 'Gate'), way(141, 'open', 'Door')];
+        expect(shutWithoutReason([locked, cage, stranger], known)).toEqual([stranger]);
+    });
+
+    it('opens to a key or to nobody, not both', () => {
+        const known: ShutDoors = JSON.parse(readFileSync(SHUT_DOORS, 'utf8'));
+        const opens = doorsIn(known.opens);
+        expect([...doorsIn(known['stays shut'])].filter(id => opens.has(id))).toEqual([]);
     });
 });
