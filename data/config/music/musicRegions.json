@@ -268,7 +268,7 @@
             "songId": 314,
             "songName": "Castlewars",
             "musicTabButtonId": 285,
-            "regionIds": [9520, 9620]
+            "regionIds": [9520]
         },
         {
             "songId": 481,
@@ -1468,7 +1468,7 @@
             "songId": 646,
             "songName": "Night of The Vampyre",
             "musicTabButtonId": 454,
-            "regionIds": [0]
+            "regionIds": [14132]
         },
         {
             "songId": 127,
@@ -1612,7 +1612,7 @@
             "songId": 318,
             "songName": "Ready For Battle",
             "musicTabButtonId": 287,
-            "regionIds": [0]
+            "regionIds": [9620]
         },
         {
             "songId": 329,

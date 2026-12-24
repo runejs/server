@@ -21,6 +21,9 @@ describe('songs placed by their unlock areas', () => {
         // Lost City 377's musicregion (May 2006)
         { place: 'the way to the Underground Pass', at: { x: 2400, y: 3290, level: 0 }, song: 'Underground Pass' },
         { place: 'the sea off the Piscatoris coast', at: { x: 2400, y: 3680, level: 0 }, song: 'Making Waves' },
+        // Jagex's Music Guide (article 2534, June 2007): "Beneath Castle Wars", and "east side of Morytania Swamp"
+        { place: 'beneath Castle Wars', at: { x: 2400, y: 9504, level: 0 }, song: 'Ready For Battle' },
+        { place: 'the swamp north-west of Barrows', at: { x: 3550, y: 3360, level: 0 }, song: 'Night of The Vampyre' },
     ];
 
     /** A song everyone has from the start: the 435's music tab has it always green, and nothing announces it. */
