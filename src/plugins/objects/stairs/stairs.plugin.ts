@@ -31,6 +31,11 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/4622',
     'rs:object/4625',
     'rs:object/4626',
+    // The Slayer Tower's, two ticks as recorded (cap4056 t2609, cap91 t15916, cap1858 t26539)
+    'rs:object/4493',
+    'rs:object/4494',
+    'rs:object/4495',
+    'rs:object/4496',
 ];
 
 /** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */
