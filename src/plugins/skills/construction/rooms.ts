@@ -79,16 +79,5 @@ export const hasDoorway = ({ doors }: RoomKind, turn: number, side: number): boo
 
 export const spotOf = (room: RoomKind, hotspot: number): Spot | undefined => room.spots.find(({ hotspots }) => hotspots.includes(hotspot));
 
-/** The spot a built object stands on, and the piece it is. */
-export const builtAs = (room: RoomKind, objectId: number): { spot: Spot; piece: Piece } | undefined => {
-    for (const spot of room.spots) {
-        const piece = spot.pieces.find(piece => looksOf(piece).includes(objectId));
-        if (piece) {
-            return { spot, piece };
-        }
-    }
-    return undefined;
-};
-
 /** The objects of every piece that may be on the spots with these keys, in whichever room, in the order of the menu. */
 export const piecesOf = (room: string, spot: string): Piece[] => rooms.get(room)?.spots.find(({ key }) => key === spot)?.pieces ?? [];
