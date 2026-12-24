@@ -5,7 +5,7 @@
     "___runecrafting": "Two of Lost City's boxes are put right by the RuneScape wiki's page of 31 October 2006 (Runecrafting, rev 34710): 55 says 4 Air Runes there, where the game gave 6, and 95 adds 2 Law Runes, where law and death runes could not be made two at a time.",
     "___ancient": "UNVERIFIED (MF-79): that Magic 52 and 94 come only to a player on the Ancient Magicks (`book`). In the film of 52 the player has that moment finished Desert Treasure, and in that of 94 they fight with an Ancient staff; OSRS's recordings have six other level-ups to 94, with the first jingle and no box. A film of either without the Ancient Magicks would settle it.",
     "___unverified": "UNVERIFIED (MF-77): Magic 15, whose words Lost City calls a guess; and that Runecrafting's boxes for more runes, and for law and death runes, are shown: Lost City has their words but leaves them out of its list, and OSRS's recordings play the second jingle at them. A film from before November 2006 would settle them.",
-    "___slayer": "Slayer: \"You can now kill ...!\" with the monster's picture. The OSRS wiki's Transcript:Slayer still has the line for 15 to 37, 42 to 52 and 57 (Jagex reworded the others); Lost City 377 has it for all but 22, 33, 42, 57, 58 and 90. UNVERIFIED (SL-9): 58 and 90, whose pictures the 435 cache has beside the others, and the capitals of 7, 10 and 60, which Lost City writes small. UNVERIFIED (SL-10): the words at 99 are OSRS's. A 2006 video of a level would settle one.",
+    "___slayer": "Slayer: \"You can now kill ...!\" with the monster's picture. The OSRS wiki's Transcript:Slayer still has the line for 15 to 37, 42 to 52 and 57 (Jagex reworded the others); Lost City 377 has it for all but 22, 33, 42, 57, 58 and 90. UNVERIFIED (SL-9): 58 and 90, whose pictures the 435 cache has beside the others, and the capitals of 7, 10 and 60, which Lost City writes small. A 2006 video of a level would settle one.",
     "attack": {
         "5": { "item": "rs:steel_longsword", "text": "You can now wield <col=000080>Steel Weaponry!</col>" },
         "10": { "item": "rs:black_longsword", "text": "You can now wield <col=000080>Black Weaponry!</col>" },
@@ -681,10 +681,7 @@
         "75": { "item": "rs:gargoyle", "y": 32, "text": "You can now kill <col=000080>Gargoyles</col>!" },
         "80": { "item": "rs:nechryael", "y": 32, "text": "You can now kill <col=000080>Nechryael</col>!" },
         "85": { "item": "rs:abyssal_demon", "y": 32, "text": "You can now kill <col=000080>Abyssal Demons</col>!" },
-        "90": { "item": "rs:dark_beast", "y": 32, "text": "You can now kill <col=000080>Dark Beasts</col>!" },
-        "99": {
-            "text": "Congratulations! You are now a master of Slayer! Why not visit the Slayer Master in Shilo Village to get something special that is only available to true masters of the Slayer skill!"
-        }
+        "90": { "item": "rs:dark_beast", "y": 32, "text": "You can now kill <col=000080>Dark Beasts</col>!" }
     },
     "farming": {
         "3": { "item": "rs:barley", "text": "You can now grow <col=000080>Barley</col>." },
