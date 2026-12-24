@@ -81,6 +81,8 @@ export default {
             type: 'npc_interaction',
             npcs: DWARF,
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talkTo({
                 toItsOwn: sharesHisMeal,

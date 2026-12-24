@@ -65,6 +65,8 @@ export default {
             type: 'npc_interaction',
             npcs: GENIE,
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: talkTo({
                 toItsOwn: givesTheLamp,
