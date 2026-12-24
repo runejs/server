@@ -21,6 +21,16 @@
     ],
     "areas": [
         {
+            "name": "Mos Le'Harmless, the eastern shore north of the Trouble Brewing ground (UNVERIFIED, MT-33)",
+            "song": "rs:life_s_a_beach",
+            "box": {
+                "x": 3840,
+                "y": 2980,
+                "w": 64,
+                "h": 28
+            }
+        },
+        {
             "name": "Tears of Guthix cavern",
             "song": "rs:the_power_of_tears",
             "box": {
