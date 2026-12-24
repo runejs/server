@@ -117,6 +117,10 @@ describe("food as Jagex's manual has it", () => {
         ['rs:wine', 11],
         ['rs:half_full_wine_jug', 7],
         ['rs:nettle_tea', 3],
+        // The guide's drinks for members (2375) and for all (2388), 14 July 2006
+        ['rs:bandit_s_brew', 3],
+        ['rs:cup_of_tea', 3],
+        ['rs:beer', 1],
     ] as const)('%s heals %d', (key, healing) => {
         expect(drinks[key].heal).toEqual([['hitpoints', healing, 0]]);
     });
