@@ -2213,7 +2213,6 @@
         },
         "minotaurs": {
             "name": "minotaurs",
-            "nowhere": true,
             "npcs": [
                 "rs:minotaur",
                 "rs:minotaur:4405",

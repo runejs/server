@@ -106,7 +106,7 @@ describe('slayer', () => {
         const marked = Object.entries(data.tasks).filter(([, task]) => 'nowhere' in task && task.nowhere);
         // A monster put in the world takes the mark off its task
         expect(marked.map(([id]) => id)).toEqual(absent.map(([id]) => id));
-        expect(marked).toHaveLength(7);
+        expect(marked).toHaveLength(6);
         expect(
             Object.values(broughtOut)
                 .flat()

@@ -1,6 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
+import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '@plugins/combat/core/areas';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { doorOpenOffset } from '@plugins/objects/doors/walk-through-door';
 import { WAR, betweenDoors } from '@plugins/world/stronghold/doors';
 import { QUESTIONS, type Question } from '@plugins/world/stronghold/questions';
@@ -218,5 +220,45 @@ describe('the Stronghold of Security, Vault of War', () => {
         await time.advance(5);
         expect(at()).toBe(to);
         expect(await lines()).toContain(line);
+    });
+
+    describe('among its monsters', () => {
+        /** The nearest creature of a kind, in the player's reach. */
+        const nearest = (key: string): Npc =>
+            scene.world.npcList
+                .filter((npc): npc is Npc => npc?.key === key && npc.exists && !isDying(npc))
+                .sort((one, other) => self().position.distanceBetween(one.position) - self().position.distanceBetween(other.position))[0];
+        const beside = async (key: string): Promise<Npc> => {
+            const npc = nearest(key);
+            await goTo(npc.position.x, npc.position.y);
+            return npc;
+        };
+
+        const turnsOnPlayer = async (npc: Npc, within: number): Promise<void> => {
+            for (let tick = 0; tick < within && combatStateOf(npc).target !== self(); tick++) {
+                await time.advance(1);
+            }
+            expect(combatStateOf(npc).target).toBe(self());
+        };
+
+        beforeAll(() => {
+            self().skills.setExp('hitpoints', self().skills.getExpForLevel(40));
+            self().skills.setLevel('hitpoints', 40);
+        });
+
+        it('has a minotaur that fights back, and does not begin', async () => {
+            await goTo(1880, 5218);
+            const minotaur = await beside('rs:minotaur');
+            await time.advance(10);
+            expect(combatStateOf(minotaur).target).not.toBe(self());
+            await player.click(`npc:${minotaur.worldIndex}`, 'Attack');
+            await turnsOnPlayer(minotaur, 20);
+        });
+
+        it('has wolves that go for an adventurer of low level', async () => {
+            await goTo(1889, 5215);
+            const wolf = await beside('rs:wolf:4414');
+            await turnsOnPlayer(wolf, 40);
+        });
     });
 });

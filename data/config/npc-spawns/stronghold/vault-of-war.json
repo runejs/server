@@ -1,0 +1,874 @@
+[
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1862,
+        "spawn_y": 5190,
+        "movement_radius": 5,
+        "___source": "The RuneScape wiki's map, which has them by these very ids; the OSRS wiki's has the same tiles but one, and two recordings (OSRS) as many of each in every room they saw.",
+        "___unverified": "UNVERIFIED (SOS-20): that they stood so in 2006, and that they walk 5 tiles from there, as far as most were recorded. Films of the rooms would settle it."
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1863,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1867,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1870,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1871,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1871,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1872,
+        "spawn_y": 5227,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1873,
+        "spawn_y": 5212,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1873,
+        "spawn_y": 5238,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1874,
+        "spawn_y": 5216,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1875,
+        "spawn_y": 5214,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1875,
+        "spawn_y": 5218,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1878,
+        "spawn_y": 5216,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1879,
+        "spawn_y": 5218,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1880,
+        "spawn_y": 5217,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur",
+        "spawn_x": 1880,
+        "spawn_y": 5220,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1890,
+        "spawn_y": 5195,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1890,
+        "spawn_y": 5243,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1893,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1893,
+        "spawn_y": 5198,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1893,
+        "spawn_y": 5238,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1893,
+        "spawn_y": 5241,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1894,
+        "spawn_y": 5243,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1897,
+        "spawn_y": 5196,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1897,
+        "spawn_y": 5244,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1899,
+        "spawn_y": 5198,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1899,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1900,
+        "spawn_y": 5208,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1900,
+        "spawn_y": 5210,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1901,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1901,
+        "spawn_y": 5197,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1901,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1901,
+        "spawn_y": 5206,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1902,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1902,
+        "spawn_y": 5199,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1902,
+        "spawn_y": 5204,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1902,
+        "spawn_y": 5207,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1902,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:minotaur:4406",
+        "spawn_x": 1904,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4407",
+        "spawn_x": 1860,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4407",
+        "spawn_x": 1860,
+        "spawn_y": 5222,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4407",
+        "spawn_x": 1860,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4407",
+        "spawn_x": 1862,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4408",
+        "spawn_x": 1859,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4408",
+        "spawn_x": 1860,
+        "spawn_y": 5215,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4408",
+        "spawn_x": 1862,
+        "spawn_y": 5220,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4408",
+        "spawn_x": 1863,
+        "spawn_y": 5215,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4408",
+        "spawn_x": 1863,
+        "spawn_y": 5217,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4408",
+        "spawn_x": 1864,
+        "spawn_y": 5218,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4409",
+        "spawn_x": 1859,
+        "spawn_y": 5219,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4409",
+        "spawn_x": 1861,
+        "spawn_y": 5224,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4409",
+        "spawn_x": 1862,
+        "spawn_y": 5228,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4409",
+        "spawn_x": 1864,
+        "spawn_y": 5204,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4410",
+        "spawn_x": 1884,
+        "spawn_y": 5207,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4410",
+        "spawn_x": 1885,
+        "spawn_y": 5203,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4410",
+        "spawn_x": 1891,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4410",
+        "spawn_x": 1894,
+        "spawn_y": 5229,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4410",
+        "spawn_x": 1910,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4410",
+        "spawn_x": 1913,
+        "spawn_y": 5239,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1876,
+        "spawn_y": 5198,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1884,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1887,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1893,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1895,
+        "spawn_y": 5228,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1896,
+        "spawn_y": 5232,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1911,
+        "spawn_y": 5240,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1912,
+        "spawn_y": 5244,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4411",
+        "spawn_x": 1913,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4412",
+        "spawn_x": 1877,
+        "spawn_y": 5199,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4412",
+        "spawn_x": 1892,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4412",
+        "spawn_x": 1894,
+        "spawn_y": 5233,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4412",
+        "spawn_x": 1905,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:goblin:4412",
+        "spawn_x": 1912,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4413",
+        "spawn_x": 1870,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4413",
+        "spawn_x": 1871,
+        "spawn_y": 5229,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4413",
+        "spawn_x": 1871,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4413",
+        "spawn_x": 1872,
+        "spawn_y": 5233,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4413",
+        "spawn_x": 1873,
+        "spawn_y": 5239,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1886,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1887,
+        "spawn_y": 5221,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1889,
+        "spawn_y": 5187,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1889,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1889,
+        "spawn_y": 5214,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1889,
+        "spawn_y": 5217,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1890,
+        "spawn_y": 5224,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1892,
+        "spawn_y": 5217,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1892,
+        "spawn_y": 5220,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1894,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:wolf:4414",
+        "spawn_x": 1897,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1859,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1859,
+        "spawn_y": 5203,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1861,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1861,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1861,
+        "spawn_y": 5229,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1861,
+        "spawn_y": 5231,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1862,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1862,
+        "spawn_y": 5204,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1863,
+        "spawn_y": 5227,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1864,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1865,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1866,
+        "spawn_y": 5204,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1868,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1869,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1870,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1871,
+        "spawn_y": 5232,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1872,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1872,
+        "spawn_y": 5218,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1872,
+        "spawn_y": 5239,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1873,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1874,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1874,
+        "spawn_y": 5210,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1876,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1876,
+        "spawn_y": 5216,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1877,
+        "spawn_y": 5220,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1879,
+        "spawn_y": 5198,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1879,
+        "spawn_y": 5230,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1879,
+        "spawn_y": 5234,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1880,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1880,
+        "spawn_y": 5239,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1880,
+        "spawn_y": 5243,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1881,
+        "spawn_y": 5232,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1881,
+        "spawn_y": 5241,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1882,
+        "spawn_y": 5199,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1882,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1882,
+        "spawn_y": 5243,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1883,
+        "spawn_y": 5206,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1883,
+        "spawn_y": 5234,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1884,
+        "spawn_y": 5230,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1884,
+        "spawn_y": 5232,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1885,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1886,
+        "spawn_y": 5231,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1887,
+        "spawn_y": 5203,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1889,
+        "spawn_y": 5206,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1890,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1895,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1898,
+        "spawn_y": 5241,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1900,
+        "spawn_y": 5240,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1900,
+        "spawn_y": 5244,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1904,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1908,
+        "spawn_y": 5203,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1909,
+        "spawn_y": 5243,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1910,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1911,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1912,
+        "spawn_y": 5238,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4415",
+        "spawn_x": 1913,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    }
+]
