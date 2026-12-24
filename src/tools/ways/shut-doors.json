@@ -12,7 +12,8 @@
         "Prince Ali's cell in Draynor Village: Lady Keli's key, copied (Prince Ali Rescue)": [2881],
         "The Black Knights' Fortress: whoever is dressed as one of its guards": [2337],
         "The hut in Edgeville with the dungeon under it: the brass key": [1804],
-        "Draynor Manor's closet: its key (Ernest the Chicken)": [131]
+        "Draynor Manor's closet: its key (Ernest the Chicken)": [131],
+        "Wydin's back room in Port Sarim: whoever works for him, in a white apron (Pirate's Treasure)": [2069]
     },
     "stays shut": {
         "The cage of Wizard Frumscone's practice zombies, under the Wizards' Guild": [2154, 2155],
@@ -20,6 +21,9 @@
         "Locked for everybody, in Lost City 377 too": [73, 74, 1589, 1590, 1591],
         "The cells of Port Sarim and Falador": [9563],
         "Merlin's workshop, until the Holy Grail, which is not built": [24],
-        "Rellekka's mine, until The Fremennik Trials, which is not built": [4311, 4312]
+        "Rellekka's mine, until The Fremennik Trials, which is not built": [4311, 4312],
+        "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
+        "Keep Le Faye's front door, from outside: whoever is in can let themselves out": [71, 72],
+        "The maze of the Rogues' Den, which waits for the end of the freeze": [7256]
     }
 }

@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { type Waiting, givenTwice } from '../dead-clicks/waiting';
 import { SHUT_DOORS, type ShutDoors, WAITING_WAYS, deadWithoutReason, doorsIn, shutWithoutReason, waysWaiting } from './dead';
-import { sidesOf } from './journey';
+import { sidesOf, tookThrough } from './journey';
 import type { WayOf } from './journey';
 import { type Known, extended, newOnes, questsBuilt, trimmed, written } from './known';
 import { type Landing, landingsGone } from './landings';
@@ -72,6 +72,17 @@ describe('the ways', () => {
     it('are vines cut down, but no trees', () => {
         expect(isWay('chop-down', 'Vines')).toBe(true);
         expect(isWay('chop-down', 'Jungle Tree')).toBe(false);
+    });
+
+    it('lead through a door only when it lies between: stepping up to it is not enough', () => {
+        // The large door of the Black Knights' Fortress, which closes the west edge of its tile
+        const door = { object: { objectId: 73, x: 3008, y: 3516, level: 0, type: 0, orientation: 0 }, at: { x: 3008, y: 3516, level: 0 } };
+        const at = (x: number, y: number, level = 0) => ({ x, y, level });
+        expect(tookThrough(door, at(3007, 3515), at(3007, 3516), "You can't open this door.")).toBe(false);
+        expect(tookThrough(door, at(3008, 3515), at(3008, 3516))).toBe(false);
+        expect(tookThrough(door, at(3007, 3516), at(3008, 3516), 'You go through the door.')).toBe(true);
+        expect(tookThrough(door, at(3007, 3516), at(2874, 9750))).toBe(true);
+        expect(tookThrough(door, at(3007, 3516), at(3007, 3516, 1))).toBe(true);
     });
 
     it('are tried from each side of an object, but from no corner', () => {
