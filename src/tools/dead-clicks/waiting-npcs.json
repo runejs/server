@@ -29,12 +29,6 @@
     ],
     "Farming, which is not built": ["rs:tool_leprechaun exchange"],
     "Castle Wars, which is not built": ["rs:lanthus trade-with"],
-    "Pest Control, which is not built": [
-        "rs:void_knight:3786 exchange",
-        "rs:void_knight:3787 exchange",
-        "rs:void_knight:3788 exchange",
-        "rs:void_knight:3789 exchange"
-    ],
     "The Mage Training Arena, which is not built": ["rs:rewards_guardian trade-with"],
     "Gnome Ball, which is not built": [
         "rs:gnome_baller:621 tackle",

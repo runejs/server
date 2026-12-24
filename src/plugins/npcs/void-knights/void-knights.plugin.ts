@@ -2,6 +2,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import { ASK_TO_MEND, mendWornItem } from '@plugins/items/mend-worn-items';
+import { openRewards } from '@plugins/minigames/pest-control/rewards.plugin';
 import { OUTPOST_SQUIRE_TALK, VOID_KNIGHT_TALK } from './talk';
 
 /**
@@ -24,6 +25,7 @@ const plugin: ContentPlugin = {
     pluginId: 'rs:void_knights',
     hooks: [
         { type: 'npc_interaction', npcs: KNIGHTS, options: 'talk-to', walkTo: true, handler: talk(VOID_KNIGHT_TALK) },
+        { type: 'npc_interaction', npcs: KNIGHTS, options: 'exchange', walkTo: true, handler: ({ player }) => openRewards(player) },
         { type: 'npc_interaction', npcs: SQUIRES, options: 'talk-to', walkTo: true, handler: talk(OUTPOST_SQUIRE_TALK) },
         { type: 'npc_interaction', npcs: SMITH, options: 'talk-to', walkTo: true, handler: talk(ASK_TO_MEND) },
         { type: 'item_on_npc', npcs: SMITH, walkTo: true, handler: mendWornItem },

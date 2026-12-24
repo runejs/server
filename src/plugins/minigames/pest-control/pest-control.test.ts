@@ -2,6 +2,7 @@ import { WorldInstance } from '@engine/world/instances';
 import { CREATURES, PORTALS, kindOf } from './data';
 import { Defences } from './defences';
 import { whoSails } from './lander';
+import { experienceFor } from './rewards.plugin';
 
 describe('Pest Control', () => {
     it('lets out seven kinds, each of five strengths, whose shares make a hundred', () => {
@@ -54,5 +55,17 @@ describe('Pest Control', () => {
             const [nearest] = defences.standing({ x: 2676, y: 2584 });
             expect(Math.max(Math.abs(nearest.x - 2676), Math.abs(nearest.y - 2584))).toBeLessThanOrEqual(1);
         });
+    });
+});
+
+describe("the Void Knights' training", () => {
+    it.each([
+        // On film: 5t7xTV5EbCk, 2 July 2006, and gE-CB-8XOw8, 1 December 2006
+        ['strength', 68, 1, 770],
+        ['prayer', 42, 1, 147],
+        // A tenth more for a hundred points at once
+        ['attack', 60, 100, 66_000],
+    ] as const)('is worth, in %s at level %i for %i points, %i experience', (skill, level, points, experience) => {
+        expect(experienceFor(skill, level, points)).toBe(experience);
     });
 });
