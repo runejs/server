@@ -49,8 +49,6 @@
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
     },
-    "freeze: Pest Control": {
-    },
     "freeze: Tai Bwo Wannai Cleanup": {
         "44_48 Hardwood Grove": ["object 9034","object 9036","rs:snake"]
     },
