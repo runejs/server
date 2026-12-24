@@ -37,7 +37,10 @@ export interface Room {
     key: string;
     /** Where the player lands, in one of several places as it may be, and the tiles they may stand on. */
     lands: Position | Position[];
-    bounds: Area;
+    /** Where they land and nowhere else when unset. */
+    bounds?: Area;
+    /** It stands in the world, for all to see, and is not the player's own. */
+    inTheWorld?: boolean;
     /** All who are taken there are in it together, with one cast. A room is the player's own otherwise. */
     shared?: boolean;
     /** Who is there, the host first: his ticks are the room's. */
@@ -202,6 +205,9 @@ class Place {
 const halls = new Map<string, Place>();
 
 const placeFor = (room: Room, player: Player): Place => {
+    if (room.inTheWorld) {
+        return new Place(activeWorld.globalInstance);
+    }
     if (!room.shared) {
         return new Place(new WorldInstance(`room:${player.username}:${v4()}`));
     }
@@ -238,9 +244,10 @@ class OpenStay implements Stay {
         if (room.looks) {
             player.transformInto(room.looks);
         }
-        player.teleport((Array.isArray(room.lands) ? oneOf(room.lands) : room.lands).copy());
+        const { x, y, level } = Array.isArray(room.lands) ? oneOf(room.lands) : room.lands;
+        player.teleport(new Position(x, y, level));
         player.refreshChunks();
-        this.hold = player.lock.hold('room', { bounds: room.bounds });
+        this.hold = player.lock.hold('room', { bounds: room.bounds ?? { x, y, w: 1, h: 1, level } });
         // Their save keeps them here, and what they have put down
         this.notAtLogout = player.onLogout(() => {
             const away = awayOf(player);
@@ -360,7 +367,10 @@ class OpenStay implements Stay {
 
     /** The player's things on the ground there, whoever else has been. They are taken up. */
     private takesUp(): Item[] {
-        const { props = [], takenBack = [] } = this.room;
+        const { props = [], takenBack = [], inTheWorld } = this.room;
+        if (inTheWorld) {
+            return [];
+        }
         const stays = [...props, ...takenBack].map(prop => gameId(prop));
         const { instance } = this.place;
         const left = [...instance.chunkModifications.values()]

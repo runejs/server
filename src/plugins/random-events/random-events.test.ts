@@ -10,11 +10,13 @@ import { guardianFor } from './core/guardians';
 import { giftFor } from './core/rewards';
 import { LANDINGS } from './core/thrown';
 import { AXE_TOOLS, PICKAXE_TOOLS } from './core/tools';
+import { POTIONS } from './dr-jekyll.plugin';
 import { clawReaches, lineUp } from './evil-twin.plugin';
 import { contentsOf, muddle } from './gravedigger.plugin';
 import { levers } from './lost-and-found.plugin';
 import { CORNERS, amountOf, letsThrough } from './maze.plugin';
 import { CONTENTS } from './mystery-box.plugin';
+import { threeKeys } from './pillory.plugin';
 import { presentFor } from './prison-pete.plugin';
 import { question } from './quiz-master.plugin';
 import { SNACKS } from './sandwich-lady.plugin';
@@ -295,5 +297,36 @@ describe('the evil twin', () => {
         expect(clawReaches(new Position(1868, 5124, 0))).toBe(true);
         expect(clawReaches(new Position(1866, 5124, 0))).toBe(false);
         expect(clawReaches(new Position(1870, 5133, 0))).toBe(false);
+    });
+});
+
+describe('the pillory', () => {
+    it('has three keys of different shapes, one of which fits', () => {
+        const places = new Set<number>();
+        for (let each = 0; each < 200; each++) {
+            const { keys, fits } = threeKeys();
+            expect(new Set(keys).size).toBe(3);
+            expect(keys[fits]).toBeDefined();
+            places.add(fits);
+        }
+        expect(places.size).toBe(3);
+    });
+
+    it('gives by the odds of its own table', () => {
+        const { gifts: pillory, outOf: rolls } = data.pillory;
+        const given = Array.from({ length: rolls }, (_, roll) => giftFor(roll, pillory));
+        expect(given.filter(({ itemId }) => String(itemId) === 'rs:coins')).toHaveLength(56);
+        expect(() => giftFor(rolls, pillory)).toThrow();
+    });
+});
+
+describe("Dr Jekyll's potions", () => {
+    it('are for thirteen herbs, all of them known, and never for a torstol', () => {
+        const registry = readFileSync('data/config/item-registry.json', 'utf8');
+        expect(POTIONS.size).toBe(13);
+        expect(POTIONS.has('rs:torstol')).toBe(false);
+        for (const key of [...POTIONS.keys(), ...POTIONS.values()]) {
+            expect(registry).toContain(`"${key}":`);
+        }
     });
 });

@@ -86,5 +86,19 @@
             { "item": "rs:law_rune", "least": 7, "most": 10, "weight": 555 },
             { "item": "rs:ugthanki_kebab:1883", "least": 2, "most": 2, "weight": 65 }
         ]
+    },
+    "pillory": {
+        "outOf": 120,
+        "gifts": [
+            { "item": "rs:uncut_sapphire", "weight": 32 },
+            { "item": "rs:coins", "amounts": [20, 40, 160, 320, 640], "weight": 50 },
+            { "item": "rs:uncut_emerald", "weight": 16 },
+            { "item": "rs:uncut_ruby", "weight": 8 },
+            { "item": "rs:coins", "amounts": [80], "weight": 6 },
+            { "item": "rs:cosmic_talisman", "weight": 4 },
+            { "item": "rs:uncut_diamond", "weight": 2 },
+            { "item": "rs:half_of_a_key", "weight": 1 },
+            { "item": "rs:half_of_a_key:987", "weight": 1 }
+        ]
     }
 }

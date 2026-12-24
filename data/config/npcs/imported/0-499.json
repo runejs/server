@@ -21325,6 +21325,7 @@
         }
     },
     "rs:strange_plant:408": {
+        "___unverified": "UNVERIFIED (MR-72): that it always leaves its fruit. A count of dead plants of 2005-07 would settle it.",
         "cache": {
             "name": "Strange plant",
             "models": [3371],
@@ -21364,8 +21365,17 @@
                 "attack": 2321,
                 "death": 512
             },
-            "experience_share": 0.0625
-        }
+            "experience_share": 0.0625,
+            "poison_severity": 10
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:strange_fruit",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Strange plant\"; the RuneScape wiki (3 August 2007) has \"strange fruit or nothing\", and no odds"
     },
     "rs:genie": {
         "cache": {
