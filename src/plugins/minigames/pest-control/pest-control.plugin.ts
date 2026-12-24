@@ -137,7 +137,7 @@ const plugin: ContentPlugin = {
         { type: 'combat_hit', sources: 'player', targets: 'npc', handler: struck },
         { type: 'npc_dying', npcs: [...CREATURE_NPCS, ...PORTALS.map(({ npc }) => npc), ...KNIGHTS], handler: dying },
         { type: 'player_death_rules', handler: deathRules },
-        { type: 'npc_interaction', npcs: SQUIRE, options: 'talk-to', walkTo: true, handler: talkToSquire },
+        { type: 'npc_interaction', npcs: SQUIRE, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToSquire },
     ],
 };
 

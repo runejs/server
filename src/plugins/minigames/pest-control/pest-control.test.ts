@@ -1,4 +1,5 @@
-import { WorldInstance } from '@engine/world/instances';
+import type { WorldInstance } from '@engine/world/instances';
+import type { LandscapeObject } from '@runejs/filestore';
 import { CREATURES, PORTALS, kindOf } from './data';
 import { Defences } from './defences';
 import { whoSails } from './lander';
@@ -30,9 +31,18 @@ describe('Pest Control', () => {
 
     describe("its fort's defences", () => {
         const GATE = { x: 2670, y: 2592 };
+        // Off the 435 cache's map: the eastern gate, and the barricade before it
+        const piece = (objectId: number, x: number, y: number, orientation: number) => ({ objectId, x, y, orientation, type: 0, level: 0 });
+        const OBJECTS = [piece(14233, 2670, 2592, 2), piece(14235, 2670, 2593, 2), piece(14227, 2676, 2585, 2)] as LandscapeObject[];
+        // What it has the instance show, which is the client's to draw
+        const instance = {
+            hideGameObject: jest.fn(),
+            spawnGameObject: jest.fn(),
+            despawnGameObject: jest.fn(),
+        } as unknown as WorldInstance;
         let defences: Defences;
         beforeEach(() => {
-            defences = new Defences(new WorldInstance('test'));
+            defences = new Defences(instance, OBJECTS);
         });
 
         it('has a gate that opens and shuts, both leaves at once', () => {
