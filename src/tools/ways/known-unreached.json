@@ -325,8 +325,7 @@
         "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
     },
     "quest: Troll Stronghold": {
-        "43_158 under Trollheim": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"],
-        "44_157 Troll Stronghold": ["rs:berry:1129","rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111","rs:mountain_troll:1112","rs:mountain_troll:1138","rs:troll_general","rs:troll_general:1116","rs:troll_general:1117","rs:twig:1128"]
+        "43_158 under Trollheim": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"]
     },
     "quest: Underground Pass": {
         "31_73 Iban's temple": ["rs:iban_disciple","rs:wizard"],

@@ -1,4 +1,3 @@
-import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { findQuest } from '@engine/config/config-handler';
 import { dialogue } from '@engine/world/actor/dialogue';
@@ -8,6 +7,7 @@ import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through
 import { Mood } from '@plugins/quests/mesanim';
 import { CLIMBING, Glide, Sound, glide, hurt, keepsFooting, onObstacle, pDelay, walkOver } from '@plugins/skills/agility/obstacles';
 import { Seq, directionOf } from '@plugins/skills/agility/shortcut-moves';
+import { NEEDS_A_REASON, wantsStage } from './trolls-quest';
 
 /**
  * The way over Trollheim, from Burthorpe to the mountain's top and back, as Lost City 377 has it (quest_death.rs2 and
@@ -18,10 +18,6 @@ import { Seq, directionOf } from '@plugins/skills/agility/shortcut-moves';
  * that quest begun, and the arena's far doors its champion beaten. Registering it asks both again; what one halfway through may pass
  * is for the quest to add. The trolls' stronghold is troll-stronghold.plugin.ts's.
  */
-const TROLL_STRONGHOLD = 'rs:troll_stronghold';
-const wantsStage = (player: Player, stage: number | 'complete'): boolean =>
-    !!findQuest(TROLL_STRONGHOLD) && !questStageReached(questProgressOf(player, TROLL_STRONGHOLD), stage);
-
 /**
  * UNVERIFIED (CW-50): climbing boots are not asked for, since only Tenzing gives and sells them and Death Plateau is not built;
  * registering it asks for them. The level is asked of those going up alone, as OSRS's routes have it (the Shortest Path data) of the
@@ -77,7 +73,7 @@ const isWayIn = ({ x, y }: { x: number; y: number }): boolean => y === 3612 || x
 const boulder = ({ player, object }: ObjectInteractionAction): unknown => {
     if (goingUp(player, object)) {
         if (isWayIn(object) && wantsStage(player, 1)) {
-            player.sendMessage("That looks dangerous. I'll need a good reason before I venture that way.");
+            player.sendMessage(NEEDS_A_REASON);
             return;
         }
         if (lacksLevel(player)) {

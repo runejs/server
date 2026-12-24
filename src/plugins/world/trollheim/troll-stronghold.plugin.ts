@@ -6,11 +6,10 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
+import { NEEDS_A_REASON, wantsStage } from './trolls-quest';
 
 /**
- * The trolls' stronghold, in at the front and up and down its stairs, as far as its own locks. Lost City 377's front door asks for
- * nothing (quest_troll.rs2): the quest stops players on the way up, at the rocks and in the arena, and does so again once the server
- * has it (trollheim.plugin.ts). Its keys are what the prison, the two cells in it and the storeroom want, each with its line for
+ * The trolls' stronghold, in at the front and up and down its stairs, as far as its own locks. Its keys are what the prison, the two cells in it and the storeroom want, each with its line for
  * one who has none; and the secret door at the back opens to whoever has once come out by it.
  *
  * Every way through it is as Lost City has it, and as OSRS records it (capture 739, from tick 2051): the front door, three of the
@@ -58,6 +57,27 @@ const SNORE = 'rs:sound/troll_snore';
 const SNORES_EVERY = [8, 16] as const;
 const HEARD_WITHIN = 4;
 
+/**
+ * "To gain access to the Troll Stronghold you must start the Troll Stronghold quest" (Jagex's Knowledge Base, article 2659, as of
+ * 2 November 2006). The server has no such quest yet, so both ways in stand open until it is registered. The way out asks for nothing.
+ *
+ * UNVERIFIED (CW-89): that it is the doors that ask, and what they say. Lost City 377's ask for nothing, since the rocks and the arena
+ * on the way up do (trollheim.plugin.ts); the line is that of his rocks. A film of 2006 of one turned away here would settle it.
+ */
+const mayGoIn = (player: Player): boolean => {
+    if (wantsStage(player, 1)) {
+        player.sendMessage(NEEDS_A_REASON);
+        return false;
+    }
+    return true;
+};
+
+const frontDoor = ({ player }: ObjectInteractionAction): void => {
+    if (mayGoIn(player)) {
+        player.teleport(INSIDE.copy());
+    }
+};
+
 const climb =
     (landings: number[][], levels: number): objectInteractionActionHandler =>
     ({ player, object: { x, y, level, orientation } }) => {
@@ -68,6 +88,9 @@ const climb =
 const secretDoor = ({ player }: ObjectInteractionAction): void => {
     if (!player.savedMetadata[KNOWS_THE_BACK]) {
         player.sendMessage("You don't know how to open the secret door.");
+        return;
+    }
+    if (!mayGoIn(player)) {
         return;
     }
     player.teleport(BEHIND_IT.copy());
@@ -129,7 +152,7 @@ const hook = (ids: number[], options: string, handler: objectInteractionActionHa
 const plugin: ContentPlugin = {
     pluginId: 'rs:troll_stronghold',
     hooks: [
-        hook([FRONT_DOOR], 'enter', ({ player }) => player.teleport(INSIDE.copy())),
+        hook([FRONT_DOOR], 'enter', frontDoor),
         ...['leave', 'use'].map(option => hook(EXITS, option, ({ player }) => player.teleport(BEFORE_IT.copy()))),
         hook([SECRET_DOOR], 'open', secretDoor),
         hook([SECRET_EXIT], 'open', secretExit),
