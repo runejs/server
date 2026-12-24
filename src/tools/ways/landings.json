@@ -1,0 +1,57 @@
+{
+    "Where a new player stands after Tutorial Island": { "in": "src/plugins/tutorial-island/leaving.ts", "at": [[3222, 3222, 0]] },
+    "The teleport spells": {
+        "in": "src/plugins/buttons/magic-teleports.plugin.ts",
+        "at": [[3213, 3424, 0], [3221, 3218, 0], [2965, 3378, 0], [2757, 3478, 0], [2661, 3302, 0], [2933, 4713, 2], [2890, 3679, 0]]
+    },
+    "The Ancient teleports": { "in": "src/plugins/buttons/ancient-teleports.plugin.ts", "at": [[3494, 3473, 0]] },
+    "The amulet of glory, the ring of dueling and the games necklace": {
+        "in": "src/plugins/items/teleports/teleport-jewellery.plugin.ts",
+        "at": [[3087, 3496, 0], [2918, 3176, 0], [3105, 3251, 0], [3293, 3163, 0], [3315, 3235, 0], [2441, 3090, 0], [2207, 4940, 0]]
+    },
+    "Canoes, from any station": {
+        "in": "src/plugins/skills/woodcutting/canoes/canoes.constants.ts",
+        "from": [[3241, 3235, 0], [3200, 3341, 0], [3110, 3409, 0], [3130, 3508, 0]],
+        "at": [[3240, 3242, 0], [3199, 3344, 0], [3109, 3415, 0], [3128, 3503, 0], [3141, 3796, 0]]
+    },
+    "Charter ships, from any port, to those that ask for no quest": {
+        "in": "data/config/charter-ships.json",
+        "from": [[2792, 3417, 1], [2998, 3032, 1], [2957, 3158, 1], [2763, 3238, 1], [2674, 3141, 1], [3038, 3189, 1]],
+        "at": [[2792, 3417, 1], [2998, 3032, 1], [2957, 3158, 1], [2763, 3238, 1], [2674, 3141, 1], [3038, 3189, 1]]
+    },
+    "Brimhaven Dungeon, once Saniboch is paid": {
+        "in": "src/plugins/objects/dungeon-entrances/brimhaven-dungeon/entrance.plugin.ts",
+        "from": [[2745, 3152, 0]],
+        "at": [[2713, 9564, 0]]
+    },
+    "The Kalphite Hive, down a rope": {
+        "in": "src/plugins/world/kalphite-lair/tunnels.plugin.ts",
+        "from": [[3226, 3108, 0]],
+        "at": [[3483, 9510, 2]]
+    },
+    "The Kalphite Queen's chamber, down a second rope": {
+        "in": "src/plugins/world/kalphite-lair/tunnels.plugin.ts",
+        "from": [[3508, 9497, 2]],
+        "at": [[3508, 9493, 0]]
+    },
+    "The Mole Hole, dug into in Falador Park": {
+        "in": "src/plugins/world/mole-hole/mole-hills.plugin.ts",
+        "from": [[2984, 3387, 0], [2989, 3378, 0], [2999, 3375, 0]],
+        "at": [[1752, 5237, 0]]
+    },
+    "The Barrows' crypts, dug into from the mounds": {
+        "in": "data/config/barrows.json",
+        "from": [[3563, 3291, 0], [3573, 3295, 0], [3578, 3282, 0], [3564, 3276, 0], [3552, 3280, 0], [3558, 3295, 0]],
+        "at": [[3557, 9703, 3], [3556, 9718, 3], [3534, 9704, 3], [3546, 9684, 3], [3568, 9683, 3], [3578, 9706, 3]]
+    },
+    "The Barrows' tunnels, through the sarcophagus nobody sleeps in": {
+        "in": "data/config/barrows.json",
+        "from": [[3557, 9703, 3]],
+        "at": [[3532, 9712, 0], [3566, 9712, 0], [3532, 9678, 0], [3566, 9678, 0]]
+    },
+    "Under the Mage Arena, once Kolodion is beaten": {
+        "in": "src/plugins/world/mage-arena/gods.plugin.ts",
+        "from": [[2541, 4719, 0]],
+        "at": [[2509, 4689, 0]]
+    }
+}

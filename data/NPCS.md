@@ -20,6 +20,10 @@ Where an NPC stands is a separate file: `data/config/npc-spawns/<area>/<file>.js
 `movement_radius` is the NPC's wander range and, unless the combat block says otherwise, how far it will chase
 a target beyond that (two tiles more).
 
+Players must be able to get there. `npm run ways:check` walks the map from where they land, takes every door, ladder and ship
+that answers, and fails on an NPC that does something, or a rock or altar that gives something, where nobody can come. Open the
+way in with it, or give the reason with `--add "quest: <its name>"` (`src/tools/ways/known-unreached.json`).
+
 ```json
 {
     "presets": {
