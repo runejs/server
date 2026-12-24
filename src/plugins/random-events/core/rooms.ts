@@ -1,3 +1,4 @@
+import type { SkillWork } from '@engine/action/pipe/skill-turn.action';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -9,6 +10,7 @@ import { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
 import type { Area } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
+import { STANDARD_LOOK, leaveByTeleport } from '@plugins/buttons/magic-teleports.plugin';
 import { depart } from '@plugins/combat/core/departure';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { v4 } from 'uuid';
@@ -46,6 +48,10 @@ export interface Room {
     looks?: string;
     /** Things that lie about there and stay behind. Whatever else the player leaves on the ground goes with them. */
     props?: string[];
+    /** Those they may not even carry out. */
+    takenBack?: string[];
+    /** What lies there for the taking, and is there again so many ticks later. */
+    lies?: { item: string; at: Position[]; respawns: number };
     /** All that happens there. The player goes back when it is done, and has what it gives once they are. */
     plays: (stay: Stay) => Promise<Gift>;
     /** How they come back, as heard: in a puff of smoke unless the room has its own way. */
@@ -54,7 +60,14 @@ export interface Room {
 
 /** A room to which somebody takes the player, saying this. */
 export interface RoomWithTaker extends Room {
-    taker: { npc: string; says: (player: Player) => string };
+    taker: {
+        npc: string;
+        says: (player: Player) => string;
+        /** What he sounds like, besides the smoke. */
+        sound?: string;
+        /** What the player cries as they are swept off, in the way of a teleport spell and by nobody's hand. */
+        cry?: string;
+    };
 }
 
 /** What a player gets for it, given as they stand where they were taken from again. */
@@ -73,6 +86,8 @@ export interface Stay {
     readonly cast: readonly Npc[];
     /** What is owed to the player who was sent here, kept through a logout. */
     readonly owed: Item[];
+    /** The work they were taken from, if any, kept as well. */
+    readonly work: SkillWork | undefined;
     /** The room's ticks. They end with the stay, by a rejection. */
     ticks: (count: number) => Promise<void>;
     /** Waits for something the player does. It ends with the stay as well. */
@@ -91,6 +106,7 @@ interface Away {
     owed?: Item[];
     /** What they had put down there when they logged out: at their feet once they are back. */
     putDown?: Item[];
+    work?: SkillWork;
 }
 const SAVED = 'randomEventRoom';
 const awayOf = (player: Player): Away | undefined => player.savedMetadata[SAVED];
@@ -157,6 +173,9 @@ class Place {
     private async fills(room: Room): Promise<void> {
         for (const { npc, at, face, roams } of room.cast ?? []) {
             await this.adds(npc, at, face, roams);
+        }
+        for (const at of room.lies?.at ?? []) {
+            this.instance.spawnWorldItem(gameId(room.lies!.item), at.copy(), { respawns: room.lies!.respawns });
         }
     }
 }
@@ -226,6 +245,10 @@ class OpenStay implements Stay {
         return awayOf(this.player)?.owed ?? [];
     }
 
+    public get work(): SkillWork | undefined {
+        return awayOf(this.player)?.work;
+    }
+
     public ticks(count: number): Promise<void> {
         // The player's own queue would shut what they have open
         return this.until(this.cast.length > 0 ? visitorTicks(this.host, count) : activeWorld.ticks(count));
@@ -252,6 +275,8 @@ class OpenStay implements Stay {
         if (!this.open) {
             return;
         }
+        // What one who logged out there still had of it: all begins again
+        this.takesBack();
         await this.ticks(1);
         // After the login's own, for one who logs in here
         this.shutTabs();
@@ -281,6 +306,7 @@ class OpenStay implements Stay {
         const away = awayOf(player);
         const from = away?.from;
         const comesAlong = [...(away?.putDown ?? []), ...this.takesUp()];
+        this.takesBack();
         this.close();
         delete player.savedMetadata[SAVED];
         if (this.room.looks) {
@@ -300,14 +326,23 @@ class OpenStay implements Stay {
 
     /** The player's things on the ground there, whoever else has been. They are taken up. */
     private takesUp(): Item[] {
-        const { props = [] } = this.room;
-        const stays = props.map(prop => gameId(prop));
+        const { props = [], takenBack = [] } = this.room;
+        const stays = [...props, ...takenBack].map(prop => gameId(prop));
         const { instance } = this.place;
         const left = [...instance.chunkModifications.values()]
             .flatMap(({ mods }) => [...mods.values()].flatMap(({ worldItems }) => worldItems))
             .filter(({ itemId, droppedBy }) => droppedBy === this.player && !stays.includes(itemId));
         left.forEach(item => instance.despawnWorldItem(item));
         return left.map(({ itemId, amount, data }) => ({ itemId, amount, ...(data ? { data } : {}) }));
+    }
+
+    private takesBack(): void {
+        const { inventory } = this.player;
+        for (const key of this.room.takenBack ?? []) {
+            for (const slot of inventory.findAll(gameId(key))) {
+                inventory.set(slot, null);
+            }
+        }
     }
 
     private close(): void {
@@ -353,9 +388,9 @@ export const awaited = <T>() => {
 
 const enter = (player: Player, room: Room): void => whileThere(new OpenStay(player, room).run());
 
-/** Puts the player in a room now; `backTo` is where they go when they are done with it, and `owed` what they are to have then. */
-export const sendTo = (player: Player, room: Room, backTo: Position, owed?: Item[]): void => {
-    const away: Away = { room: room.key, from: [backTo.x, backTo.y, backTo.level], owed };
+/** Puts the player in a room now; `backTo` is where they go when they are done with it, and the rest what the save keeps with it. */
+export const sendTo = (player: Player, room: Room, backTo: Position, keeps: Pick<Away, 'owed' | 'work'> = {}): void => {
+    const away: Away = { room: room.key, from: [backTo.x, backTo.y, backTo.level], ...keeps };
     player.savedMetadata[SAVED] = away;
     eventStays(player, room.key);
     enter(player, room);
@@ -365,14 +400,14 @@ export const sendTo = (player: Player, room: Room, backTo: Position, owed?: Item
 const CASTS = 714;
 
 /** He says his word, and has the player away as soon as nothing keeps them: a trade or a bank is let finish first. */
-const takes = async (player: Player, room: RoomWithTaker, beside: Position): Promise<void> => {
+const takes = async (player: Player, room: RoomWithTaker, beside: Position, work: SkillWork | undefined): Promise<void> => {
     const visit = await appears(player, beside, room.taker.npc, true);
     visit.over = true;
     visit.done = true;
     const { npc } = visit;
     npc.face(player, false, false);
     npc.say(room.taker.says(player));
-    player.playSound(SMOKE_SOUND.comes);
+    player.playSound(room.taker.sound ?? SMOKE_SOUND.comes);
     await visitorTicks(npc, 2);
     while (mayBeVisited(player) && !isFree(player)) {
         await visitorTicks(npc, 1);
@@ -380,6 +415,18 @@ const takes = async (player: Player, room: RoomWithTaker, beside: Position): Pro
     if (!mayBeVisited(player)) {
         eventOver(player);
         vanish(visit);
+        return;
+    }
+    const backTo = player.position.copy();
+    const { cry } = room.taker;
+    if (cry) {
+        player.forceChat(cry);
+        const isGone = await leaveByTeleport(player, STANDARD_LOOK).finally(() => vanish(visit));
+        if (isGone && mayBeVisited(player)) {
+            sendTo(player, room, backTo, { work });
+        } else {
+            eventOver(player);
+        }
         return;
     }
     npc.playAnimation(CASTS);
@@ -391,7 +438,7 @@ const takes = async (player: Player, room: RoomWithTaker, beside: Position): Pro
             return;
         }
         puffOfSmoke(player.instance, player.position);
-        sendTo(player, room, player.position);
+        sendTo(player, room, player.position, { work });
     } finally {
         arrived();
     }
@@ -409,12 +456,12 @@ export const roomEvent = (room: RoomWithTaker): RandomEvent => {
     return {
         key: room.key,
         general: true,
-        begin: player => {
+        begin: (player, turn) => {
             const beside = tileBeside(player);
             if (!beside) {
                 return false;
             }
-            whileThere(takes(player, room, beside));
+            whileThere(takes(player, room, beside, turn?.work));
             return true;
         },
     };

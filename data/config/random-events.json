@@ -73,5 +73,18 @@
             { "item": "rs:strength_potion_2", "amount": 1 },
             { "item": "rs:defence_potion_2", "amount": 1 }
         ]
+    },
+    "prisonPete": {
+        "outOf": 5611,
+        "gifts": [
+            { "item": "rs:grimy_toadflax:noted", "least": 6, "most": 6, "weight": 1225 },
+            { "item": "rs:coins", "least": 500, "most": 500, "weight": 1194 },
+            { "item": "rs:grimy_snapdragon:noted", "least": 4, "most": 4, "weight": 792 },
+            { "item": "rs:uncut_diamond:noted", "least": 3, "most": 3, "weight": 631 },
+            { "item": "rs:uncut_ruby:noted", "least": 4, "most": 4, "weight": 580 },
+            { "item": "rs:chaos_rune", "least": 19, "most": 25, "weight": 569 },
+            { "item": "rs:law_rune", "least": 7, "most": 10, "weight": 555 },
+            { "item": "rs:ugthanki_kebab:1883", "least": 2, "most": 2, "weight": 65 }
+        ]
     }
 }

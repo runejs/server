@@ -13,6 +13,7 @@ import { AXE_TOOLS, PICKAXE_TOOLS } from './core/tools';
 import { levers } from './lost-and-found.plugin';
 import { CORNERS, amountOf, letsThrough } from './maze.plugin';
 import { CONTENTS } from './mystery-box.plugin';
+import { presentFor } from './prison-pete.plugin';
 import { question } from './quiz-master.plugin';
 import { SNACKS } from './sandwich-lady.plugin';
 import { cube } from './strange-box.plugin';
@@ -240,5 +241,20 @@ describe('a landing by teleport', () => {
         detourNextLanding(player, () => false);
         landByTeleport(player, landing);
         expect(teleport).toHaveBeenCalledWith(landing);
+    });
+});
+
+describe("Prison Pete's presents", () => {
+    const { gifts: presents, outOf: rolls } = data.prisonPete;
+
+    it('are all known, and come by their odds', () => {
+        const registry = readFileSync('data/config/item-registry.json', 'utf8');
+        for (const { item } of presents) {
+            expect(registry).toContain(`"${item}":`);
+        }
+        expect(presents.reduce((sum, { weight }) => sum + weight, 0)).toBe(rolls);
+        const coins = Array.from({ length: rolls }, (_, roll) => presentFor(roll)).filter(({ itemId }) => String(itemId) === 'rs:coins');
+        expect(coins).toHaveLength(1194);
+        expect(coins.every(({ amount }) => amount === 500)).toBe(true);
     });
 });

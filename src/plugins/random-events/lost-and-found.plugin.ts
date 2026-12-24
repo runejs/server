@@ -107,7 +107,7 @@ addRandomEvent({
                 eventOver(player);
                 return false;
             }
-            sendTo(player, office, landing, runes);
+            sendTo(player, office, landing, { owed: runes });
             return true;
         });
         return true;
