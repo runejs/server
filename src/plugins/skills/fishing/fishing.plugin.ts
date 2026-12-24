@@ -201,20 +201,25 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
     }
 };
 
+/** What comes of a try in the place of a fish, with the tool in use. */
+export type Try = (player: Player, tool: string) => void;
+
 /**
  * Fishing one way at one spot: the cast (its messages, animation and sound on their ticks), then a roll every
  * `period` ticks until the player does something else, the spot moves on, or the tool, the bait or the room runs out.
  */
-const fish = (player: Player, spot: Npc, method: Method): Promise<void> | void => {
+const fish = (player: Player, spot: Npc, method: Method, atTry?: Try): Promise<void> | void => {
     if (!ready(player, method)) {
         return;
     }
     const where = spot.position.copy();
-    return fishAt(player, method, () => spot.exists && spot.position.equals(where), spot);
+    const kind = spot.key;
+    // One that has become something else is fished no more: a whirlpool, that would take the tool
+    return fishAt(player, method, () => spot.exists && spot.key === kind && spot.position.equals(where), spot, atTry);
 };
 
 /** Fishing where `stillThere` says the spot stands, as long as it does. */
-const fishAt = async (player: Player, method: Method, stillThere: () => boolean, spot?: Npc): Promise<void> => {
+const fishAt = async (player: Player, method: Method, stillThere: () => boolean, spot?: Npc, atTry?: Try): Promise<void> => {
     let now = 0;
     const until = async (tick: number): Promise<boolean> => {
         const waited = await wait(player, tick - now);
@@ -242,9 +247,9 @@ const fishAt = async (player: Player, method: Method, stillThere: () => boolean,
     if (!(await cast(0))) {
         return;
     }
-    if (spot) {
+    if (spot && !atTry) {
         // Whoever takes it, the fishing goes on (on film, by Lost City 377's note in freshfish.rs2)
-        skillTurnTaken(player, { work: 'fishing', npc: spot });
+        skillTurnTaken(player, { work: 'fishing', npc: spot, tool: method.tool });
     }
     let next = method.firstRoll;
     while (await until(next)) {
@@ -252,12 +257,13 @@ const fishAt = async (player: Player, method: Method, stillThere: () => boolean,
             break;
         }
         player.playAnimation(method.animation);
-        if (method.vessel) {
+        if (atTry) {
+            atTry(player, method.tool);
+        } else if (method.vessel) {
             // The vessel is spent on the try: the player loads it again by hand
             rollWithVessel(player, method, method.vessel);
             break;
-        }
-        if (method.haul) {
+        } else if (method.haul) {
             rollBigNet(player, method);
         } else {
             rollForFish(player, method);
@@ -271,6 +277,19 @@ const fishAt = async (player: Player, method: Method, stillThere: () => boolean,
         }
     }
     player.stopAnimation();
+};
+
+/** The kinds of water whose spots may turn into something else and back, with what they are fished as meanwhile. */
+export const kindOfSpot = (key: string): string | undefined => spotsByNpc.get(key)?.kind;
+
+/** Fishes a spot that was `as` and is something else now, by its option or with a tool: the same ways, and `atTry` for each try. */
+export const fishAs = (player: Player, npc: Npc, as: string, by: { option?: string; tool?: number }, atTry: Try): Promise<void> | void => {
+    const spot = spotsByNpc.get(as);
+    const way = spot?.options[by.option?.toLowerCase() ?? ''];
+    if (spot && by.tool !== undefined) {
+        return useTool(player, by.tool, spot, method => fish(player, npc, method, atTry));
+    }
+    return way ? fish(player, npc, methods[way], atTry) : undefined;
 };
 
 const onSpotOption = ({ player, npc, option }: NpcInteractionAction) => {

@@ -82,8 +82,42 @@ export const landingFor = (player: Player): Position | null => {
 /** How long a head lies there: Lost City's drops do as long, and others see it halfway through (Jagex's article says that they do). */
 const LIES_TICKS = 200;
 /** Lost City's coord_projectile(…, 35, 0, 14, 16, -2, 64, 10): it leaves after 14 cycles, and takes ten a tile. */
-const FLIGHT = { from: 35, to: 0, delay: 14, slope: 16, length: -2, offset: 64, step: 10 };
+const HEADS_FLIGHT: Flight = { from: 35, to: 0, delay: 14, slope: 16, length: -2, offset: 64, step: 10 };
 const LOST_SOUND = 'rs:sound/lost_pickaxe';
+
+/** How a thing flies from the player to a tile, by a projectile's numbers. */
+export interface Flight {
+    from: number;
+    to: number;
+    delay: number;
+    slope: number;
+    length: number;
+    offset: number;
+    step: number;
+}
+
+/** Shows a thing flying from the player to a tile, to all who are near. Gives the client cycles until it lands. */
+export const fliesTo = (player: Player, lands: Position, graphic: number, flight: Flight): number => {
+    const from = player.position;
+    const distance = Math.max(Math.abs(lands.x - from.x), Math.abs(lands.y - from.y));
+    const cycles = flight.delay + flight.length + distance * flight.step;
+    for (const viewer of activeWorld.findNearbyPlayers(from, 32, player.instance.instanceId)) {
+        viewer.outgoingPackets.sendProjectile(
+            from,
+            lands.x - from.x,
+            lands.y - from.y,
+            graphic,
+            flight.from,
+            flight.to,
+            cycles,
+            0,
+            flight.delay,
+            flight.slope,
+            flight.offset,
+        );
+    }
+    return cycles;
+};
 
 export interface HeadFlight {
     tool: Tool;
@@ -107,24 +141,7 @@ export const headFliesOff = async (
     player.playAnimation(animation);
     player.playSound(LOST_SOUND);
     player.sendMessage(says);
-    const from = player.position.copy();
-    const distance = Math.max(Math.abs(lands.x - from.x), Math.abs(lands.y - from.y));
-    const cycles = FLIGHT.delay + FLIGHT.length + distance * FLIGHT.step;
-    for (const viewer of activeWorld.findNearbyPlayers(from, 32, instance.instanceId)) {
-        viewer.outgoingPackets.sendProjectile(
-            from,
-            lands.x - from.x,
-            lands.y - from.y,
-            graphic,
-            FLIGHT.from,
-            FLIGHT.to,
-            cycles,
-            0,
-            FLIGHT.delay,
-            FLIGHT.slope,
-            FLIGHT.offset,
-        );
-    }
+    const cycles = fliesTo(player, lands, graphic, HEADS_FLIGHT);
     // One who logs out while it is in the air has it whole again: it would lie there for anybody
     const stays = player.onLogout(() => changeTool(player, handle, tool.whole));
     try {

@@ -22290,8 +22290,98 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:420": {
         "cache": {
@@ -22343,8 +22433,98 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:421": {
         "cache": {
@@ -22396,8 +22576,98 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:422": {
         "cache": {
@@ -22449,8 +22719,98 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:423": {
         "cache": {
@@ -22502,8 +22862,98 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:424": {
         "cache": {
@@ -22555,8 +23005,98 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:shade": {
         "cache": {
@@ -22603,7 +23143,22 @@
                 "death": 438
             },
             "experience_share": 0.0625
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:426": {
         "cache": {
@@ -22650,7 +23205,22 @@
                 "death": 438
             },
             "experience_share": 0.0625
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:427": {
         "cache": {
@@ -22697,7 +23267,22 @@
                 "death": 438
             },
             "experience_share": 0.0625
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:428": {
         "cache": {
@@ -22744,7 +23329,22 @@
                 "death": 438
             },
             "experience_share": 0.0625
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:429": {
         "cache": {
@@ -22791,7 +23391,22 @@
                 "death": 438
             },
             "experience_share": 0.0625
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:430": {
         "cache": {

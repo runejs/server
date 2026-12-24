@@ -30,6 +30,8 @@ export interface SkillTurn {
     object?: LandscapeObject;
     /** The NPC worked at: the fishing spot, the pocket's owner. */
     npc?: Npc;
+    /** The key of the tool in use, where the work may be done with more than one: a rod, a net, a harpoon. */
+    tool?: string;
 }
 
 export interface SkillTurnAction extends SkillTurn {
