@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
+import { isDying, underAttackBy } from '@plugins/combat/core/combat-state';
 import { doorOpenOffset } from '@plugins/objects/doors/walk-through-door';
 import { PESTILENCE, betweenDoors } from '@plugins/world/stronghold/doors';
 import { filestore } from '@server/game/game-server';
@@ -86,13 +86,14 @@ describe('the Stronghold of Security, Pit of Pestilence', () => {
         await usePortal();
         expect(await lines()).toContain('You are not of sufficient experience to take the shortcut through this level.');
         await goTo(2144, 5281);
+        const coins = self().inventory.amount(gameId('rs:coins'));
+        const [hitpoints, strength] = [self().skills.getLevel('hitpoints'), self().skills.getLevel('strength')];
         self().skills.setLevel('hitpoints', 3);
-        const [strength, coins] = [self().skills.getLevel('strength', true), self().inventory.amount(gameId('rs:coins'))];
         self().skills.setLevel('strength', 0);
         await player.click('object:16118@2144,5280', 'Open');
         expect(await talkThrough(player, time)).toContain('You have also unlocked the Idea emote!');
         expect(await lines()).toContain('You feel refreshed and renewed.');
-        expect(self().skills.getLevel('hitpoints')).toBe(self().skills.getLevel('hitpoints', true));
+        expect(self().skills.getLevel('hitpoints')).toBe(hitpoints);
         expect(self().skills.getLevel('strength')).toBe(strength);
         expect(self().inventory.amount(gameId('rs:coins')) - coins).toBe(5000);
         expect(self().savedMetadata.unlockedEmotes).toContain('IDEA');
@@ -132,8 +133,9 @@ describe('the Stronghold of Security, Pit of Pestilence', () => {
                 self().skills.setLevel('hitpoints', 70);
             }
         }
-        expect(combatStateOf(catablepon).target).toBe(self());
         expect(told).toHaveBeenCalledWith('You feel weakened.');
+        // Which of the room's is chance: the first to set upon a player keeps the others off
+        expect(new Set(underAttackBy(self()).map(attacker => (attacker as Npc).key))).toEqual(new Set(['rs:catablepon:4398']));
         expect(self().skills.getLevel('strength')).toBeLessThan(40);
     });
 });

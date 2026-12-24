@@ -2,7 +2,6 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { skillDetails } from '@engine/world/actor/skills';
 import { unlockEmote } from '@plugins/buttons/player-emotes.plugin';
 
 /** What each floor of the Stronghold of Security keeps in its treasure room: coins and an emote, once. */
@@ -65,10 +64,11 @@ const mayBeRewarded = (_player: Player): boolean => true;
  * UNVERIFIED (SOS-14): that Prayer is among them. A film of somebody with prayer spent would settle it.
  */
 const restoreLevels = (player: Player): void =>
-    skillDetails.forEach((_, skill) => {
-        const full = player.skills.getLevel(skill, true);
-        if (player.skills.getLevel(skill) < full) {
+    player.skills.values.forEach(({ level, exp }, skill) => {
+        const full = player.skills.getLevelForExp(exp);
+        if (level < full) {
             player.skills.setLevel(skill, full);
+            player.outgoingPackets.updateSkill(skill, full, exp);
         }
     });
 
