@@ -1,10 +1,10 @@
 import { PASS } from '@engine/action/hook/action-hook';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
-import type { NpcInteractionActionHook, npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { PlayerInitAction } from '@engine/action/pipe/player-init.action';
 import { widgets } from '@engine/config/config-handler';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
 import { random } from '@engine/util/rng';
 import { wrapText } from '@engine/util/strings';
 import { dialogue } from '@engine/world/actor/dialogue';
@@ -97,7 +97,7 @@ const askFor =
     };
 
 /** A chest or drawers standing open is another object; the chests give up what is in them as they are opened. */
-const searchHook = (scroll: Scroll): ObjectInteractionActionHook => {
+const searchHook = (scroll: Scroll): PluginHook => {
     const { object, x, y, level } = scroll.search!;
     const chest = opens.chests.find(({ closed }) => closed === object);
     const drawers = opens.drawers.find(({ closed }) => closed === object);
@@ -114,7 +114,7 @@ const searchHook = (scroll: Scroll): ObjectInteractionActionHook => {
     };
 };
 
-const talkHook = (scroll: Scroll): NpcInteractionActionHook => ({
+const talkHook = (scroll: Scroll): PluginHook => ({
     type: 'npc_interaction',
     npcs: scroll.talk!.npc,
     options: 'talk-to',
