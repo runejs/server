@@ -110,6 +110,12 @@ describe('a composed map', () => {
         expect([flags(2), flags(3), flags(4)]).toEqual([SOUTH_SHUT, 0, 0]);
     });
 
+    it('stands nowhere the world has something', () => {
+        const pieces = [[[{ from: PARLOUR, turn: 0 }]]];
+        const overLumbridge = new ComposedMap({ x: 3216, y: 3216 }, pieces);
+        expect(() => new WorldInstance('over').composeMap(overLumbridge)).toThrow(/3216,3216/);
+    });
+
     it('keeps two such maps apart, though they stand on the same tiles', async () => {
         const mine = self().instance;
         const other = new WorldInstance('two');
