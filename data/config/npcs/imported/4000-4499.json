@@ -12032,6 +12032,7 @@
             "colours": [[27955, 61099], [29113, 819], [20715, 8394], [22488, 960]]
         },
         "killable": true,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 65,
             "attack": 80,
@@ -12464,6 +12465,7 @@
             "colours": [[27955, 61099], [29113, 819], [20715, 8394], [22488, 960]]
         },
         "killable": true,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 70,
             "attack": 75,
@@ -12890,7 +12892,55 @@
                 "walk": 259
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 70,
+            "attack": 60,
+            "strength": 50,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 35,
+            "slash": 35,
+            "crush": -5,
+            "magic": 0,
+            "ranged": 35
+        },
+        "animations": {
+            "attack": 260,
+            "defend": 261,
+            "death": 263
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 776,
+                "defend": 779,
+                "death": 777
+            }
+        },
+        "___unverified": "UNVERIFIED (SOS-22): what it strikes with, which the OSRS wiki, whose figures these are, leaves open. A recording of its blows would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006, and the OSRS wiki: bones",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:skeleton:4385": {
         "cache": {
@@ -12903,7 +12953,55 @@
                 "walk": 259
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 70,
+        "skills": {
+            "hitpoints": 70,
+            "attack": 50,
+            "strength": 50,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 35,
+            "slash": 35,
+            "crush": -5,
+            "magic": 0,
+            "ranged": 35
+        },
+        "animations": {
+            "attack": 260,
+            "defend": 261,
+            "death": 263
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 776,
+                "defend": 779,
+                "death": 777
+            }
+        },
+        "___unverified": "UNVERIFIED (SOS-22): what it strikes with, which the OSRS wiki, whose figures these are, leaves open. A recording of its blows would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006, and the OSRS wiki: bones",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:skeleton:4386": {
         "cache": {
@@ -12916,7 +13014,55 @@
                 "walk": 259
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 77,
+            "attack": 74,
+            "strength": 74,
+            "defence": 74,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 15,
+            "strength": 14
+        },
+        "defensive_stats": {
+            "stab": 79,
+            "slash": 31,
+            "crush": 20,
+            "magic": 5,
+            "ranged": 70
+        },
+        "animations": {
+            "attack": 260,
+            "defend": 261,
+            "death": 263
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "undead": true,
+            "sounds": {
+                "attack": 776,
+                "defend": 779,
+                "death": 777
+            }
+        },
+        "___unverified": "UNVERIFIED (SOS-22): what it strikes with, which the OSRS wiki, whose figures these are, leaves open. A recording of its blows would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006, and the OSRS wiki: bones",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:ghost:4387": {
         "cache": {

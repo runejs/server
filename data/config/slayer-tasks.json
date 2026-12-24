@@ -1479,7 +1479,6 @@
         },
         "ankou": {
             "name": "ankou",
-            "nowhere": true,
             "npcs": [
                 "rs:ankou",
                 "rs:ankou:4382",

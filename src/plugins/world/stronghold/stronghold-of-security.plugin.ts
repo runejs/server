@@ -1,27 +1,31 @@
 import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { searchCradle } from './cradle-of-life';
 import { searchExplorer } from './dead-explorer';
-import { FAMINE, PESTILENCE, WAR, openDoor } from './doors';
+import { DEATH, FAMINE, PESTILENCE, WAR, openDoor } from './doors';
 import { BOX_OF_HEALTH, GIFT_OF_PEACE, GRAIN_OF_PLENTY, claim } from './rewards';
 import {
+    DEATH_PORTAL,
     FAMINE_PORTAL,
     PESTILENCE_PORTAL,
     WAR_PORTAL,
+    climbBoneChain,
     climbChain,
+    climbDownToDeath,
     climbDownToFamine,
     climbDownToPestilence,
     climbGooCoveredVine,
     climbRope,
     climbToFamine,
+    climbToPestilence,
     climbToSurface,
     climbToWar,
     squeezeIn,
     usePortal,
 } from './ways';
 
-/** The Stronghold of Security, under the Barbarian Village since 4 July 2006: the way in, the Vault of War, the
- * Catacomb of Famine and the Pit of Pestilence. */
+/** The Stronghold of Security, under the Barbarian Village since 4 July 2006: the way in, and its four floors. */
 const use = (ids: number | number[], option: string, handler: objectInteractionActionHandler, scriptArriveDelay = true) => ({
     type: 'object_interaction' as const,
     objectIds: [ids].flat().map((id): ObjectRef => `rs:object/${id}`),
@@ -54,6 +58,12 @@ const plugin: ContentPlugin = {
         use(16112, 'climb-up', climbGooCoveredVine),
         use(16116, 'use', usePortal(PESTILENCE_PORTAL)),
         use(16118, 'open', claim(BOX_OF_HEALTH), false),
+        use(16115, 'climb-down', climbDownToDeath),
+        use(DEATH.doors, 'open', openDoor(DEATH)),
+        use(16049, 'climb-up', climbToPestilence),
+        use(16048, 'climb-up', climbBoneChain),
+        use(16050, 'use', usePortal(DEATH_PORTAL)),
+        use(16047, 'search', searchCradle, false),
     ],
 };
 

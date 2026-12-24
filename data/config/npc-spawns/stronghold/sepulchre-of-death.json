@@ -1,0 +1,538 @@
+[
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2355,
+        "spawn_y": 5241,
+        "movement_radius": 5,
+        "___source": "The RuneScape wiki's map, which has them by these very ids, and by later ones for the looks its ghosts and skeletons got in 2007; two recordings (OSRS) have as many of each in the rooms they saw, but for a skeleton or two. A ghost whose tile something stands on in our map is on the nearest beside it.",
+        "___unverified": "UNVERIFIED (SOS-20): that they stood so in 2006, and that they walk 5 tiles from there, as far as most were recorded. Films of the rooms would settle it."
+    },
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2357,
+        "spawn_y": 5240,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2358,
+        "spawn_y": 5243,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2358,
+        "spawn_y": 5245,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2359,
+        "spawn_y": 5239,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2359,
+        "spawn_y": 5241,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2361,
+        "spawn_y": 5240,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2361,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou",
+        "spawn_x": 2363,
+        "spawn_y": 5240,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2324,
+        "spawn_y": 5198,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2325,
+        "spawn_y": 5197,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2326,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2326,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2326,
+        "spawn_y": 5206,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2327,
+        "spawn_y": 5199,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2327,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2328,
+        "spawn_y": 5197,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2329,
+        "spawn_y": 5203,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2330,
+        "spawn_y": 5195,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4382",
+        "spawn_x": 2331,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2315,
+        "spawn_y": 5229,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2317,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2318,
+        "spawn_y": 5230,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2320,
+        "spawn_y": 5224,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2321,
+        "spawn_y": 5232,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2322,
+        "spawn_y": 5222,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2322,
+        "spawn_y": 5227,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2322,
+        "spawn_y": 5229,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2323,
+        "spawn_y": 5224,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2324,
+        "spawn_y": 5230,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2324,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ankou:4383",
+        "spawn_x": 2327,
+        "spawn_y": 5227,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4384",
+        "spawn_x": 2326,
+        "spawn_y": 5199,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4384",
+        "spawn_x": 2326,
+        "spawn_y": 5208,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4384",
+        "spawn_x": 2332,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4384",
+        "spawn_x": 2350,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4384",
+        "spawn_x": 2352,
+        "spawn_y": 5195,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4384",
+        "spawn_x": 2353,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4384",
+        "spawn_x": 2355,
+        "spawn_y": 5198,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2322,
+        "spawn_y": 5199,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2324,
+        "spawn_y": 5206,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2328,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2329,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2333,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2346,
+        "spawn_y": 5196,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2348,
+        "spawn_y": 5197,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2349,
+        "spawn_y": 5197,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2353,
+        "spawn_y": 5203,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2354,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2354,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2355,
+        "spawn_y": 5195,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4385",
+        "spawn_x": 2356,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4386",
+        "spawn_x": 2309,
+        "spawn_y": 5187,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4386",
+        "spawn_x": 2310,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4386",
+        "spawn_x": 2311,
+        "spawn_y": 5187,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4386",
+        "spawn_x": 2311,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4386",
+        "spawn_x": 2311,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:skeleton:4386",
+        "spawn_x": 2312,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2315,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2318,
+        "spawn_y": 5224,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2320,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2320,
+        "spawn_y": 5229,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2321,
+        "spawn_y": 5225,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2322,
+        "spawn_y": 5230,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2324,
+        "spawn_y": 5224,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2325,
+        "spawn_y": 5231,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2326,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2348,
+        "spawn_y": 5194,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2352,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2352,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2353,
+        "spawn_y": 5197,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2354,
+        "spawn_y": 5194,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2354,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2354,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2356,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2356,
+        "spawn_y": 5204,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4387",
+        "spawn_x": 2357,
+        "spawn_y": 5194,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2305,
+        "spawn_y": 5233,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2305,
+        "spawn_y": 5241,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2306,
+        "spawn_y": 5229,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2306,
+        "spawn_y": 5243,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2309,
+        "spawn_y": 5246,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2311,
+        "spawn_y": 5237,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2314,
+        "spawn_y": 5237,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2314,
+        "spawn_y": 5244,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2315,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2316,
+        "spawn_y": 5227,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2322,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:ghost:4388",
+        "spawn_x": 2325,
+        "spawn_y": 5228,
+        "movement_radius": 5
+    }
+]

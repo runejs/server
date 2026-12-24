@@ -55,6 +55,12 @@ export const PESTILENCE: Floor = {
     gaps: floors.pestilence.gaps,
 };
 
+export const DEATH: Floor = {
+    doors: [16043, 16044],
+    speaker: { npc: 'rs:portal_of_death', name: 'Portal of Death' },
+    gaps: floors.death.gaps,
+};
+
 /** The first door of all, by its row, on the way in: it asks nothing, and tells what is ahead. */
 const FIRST_DOOR_Y = 5238;
 const GREETING = [

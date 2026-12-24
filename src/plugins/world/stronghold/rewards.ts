@@ -49,6 +49,12 @@ const CREAK_SOUND = 'rs:sound/sos_creaks';
 
 const rewards = (player: Player): string[] => player.savedMetadata.strongholdRewards ?? [];
 
+export const noteReward = (player: Player, floor: string): void => {
+    if (!hasReward(player, floor)) {
+        player.savedMetadata.strongholdRewards = [...rewards(player), floor];
+    }
+};
+
 export const hasReward = (player: Player, floor: string): boolean => rewards(player).includes(floor);
 
 /**
@@ -57,7 +63,7 @@ export const hasReward = (player: Player, floor: string): boolean => rewards(pla
  * UNVERIFIED (SOS-16): in 2006 "players need to have password recovery questions set" (the RuneScape wiki, 3 November 2006), which our
  * accounts do not have. The operator's word would settle whether anything stands in for them; the condition belongs here.
  */
-const mayBeRewarded = (_player: Player): boolean => true;
+export const mayBeRewarded = (_player: Player): boolean => true;
 
 /**
  * Hitpoints and stats, by tip.it's guide of July 2006.
@@ -93,7 +99,7 @@ export const claim =
             player.sendMessage("You don't have enough inventory space.");
             return;
         }
-        player.savedMetadata.strongholdRewards = [...rewards(player), floor];
+        noteReward(player, floor);
         unlockEmote(player, emote.key);
         if (restores) {
             restoreLevels(player);
