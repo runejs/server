@@ -1,5 +1,5 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
-import type { ItemOnItemActionHook } from '@engine/action/pipe/item-on-item.action';
+import type { itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
 import { widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue } from '@engine/world/actor/dialogue';
@@ -38,16 +38,14 @@ const JOINS: { pieces: [string, string]; makes: string; says: string }[] = [
     },
 ];
 
-const joinHook = ({ pieces: [item1, item2], makes, says }: (typeof JOINS)[number]): ItemOnItemActionHook => ({
-    type: 'item_on_item',
-    items: [{ item1, item2 }],
-    handler: async ({ player, usedSlot, usedWithSlot }) => {
+const join =
+    (makes: string, says: string): itemOnItemActionHandler =>
+    async ({ player, usedSlot, usedWithSlot }) => {
         player.removeItem(usedSlot);
         player.removeItem(usedWithSlot);
         player.giveItem(makes);
         await dialogue([player], [item => [makes, says]]);
-    },
-});
+    };
 
 const invoke: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
     if (player.delayManager.isDelayed() || tooDeepInTheWilderness(player) || teleportBlocked(player)) {
@@ -83,7 +81,11 @@ const divine: itemInteractionActionHandler = ({ player, itemSlot }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:skull_sceptre',
     hooks: [
-        ...JOINS.map(joinHook),
+        ...JOINS.map(({ pieces: [item1, item2], makes, says }) => ({
+            type: 'item_on_item' as const,
+            items: [{ item1, item2 }],
+            handler: join(makes, says),
+        })),
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: SCEPTRE, options: 'invoke', handler: invoke },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: SCEPTRE, options: 'divine', handler: divine },
     ],
