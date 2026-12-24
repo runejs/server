@@ -17,7 +17,7 @@ import { isPlayer } from '@engine/world/actor/util';
 import { schedule } from '@engine/world/task';
 import { setSpentAmmunitionRule } from '@plugins/combat/core/ammunition';
 import { setSpellRule } from '@plugins/combat/core/effects';
-import { type FightGround, setFightGround } from '@plugins/combat/core/pvp';
+import { type FightGround, setFightGround } from '@plugins/combat/core/pvp-terms';
 import { setSpecialRule } from '@plugins/combat/core/specials';
 import { wieldedWeapon } from '@plugins/combat/core/weapons';
 import { setPrayerRule } from '@plugins/combat/prayer/prayers';
