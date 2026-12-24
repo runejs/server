@@ -3,7 +3,7 @@ import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
+import { QueueType, turnClock } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
@@ -58,8 +58,14 @@ export const tileBeside = (player: Player): Position | null => {
     return free[Math.floor(random() * free.length)] ?? null;
 };
 
-/** A visitor's own ticks: they end with it, by a rejection. */
-export const visitorTicks = (npc: Npc, ticks: number): Promise<void> => npc.tickQueue.requestTicks({ ticks, type: QueueType.SOFT });
+/**
+ * A visitor's own ticks: they end with it, by a rejection. They count from the tick it is seen to come in, whichever way it came: one
+ * brought between ticks, by the player's clock, has its first turn in that very tick, which is none of the wait.
+ */
+export const visitorTicks = (npc: Npc, ticks: number): Promise<void> => {
+    const comesInThisTick = !turnClock.inProgress && npc.tickQueue.currentTick === 0;
+    return npc.tickQueue.requestTicks({ ticks: comesInThisTick ? ticks + 1 : ticks, type: QueueType.SOFT });
+};
 
 const smokeAt = (npc: Npc): void => puffOfSmoke(npc.instance, npc.position);
 

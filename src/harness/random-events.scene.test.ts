@@ -6,7 +6,7 @@ import { Position } from '@engine/world/position';
 import { attackRefused } from '@plugins/combat/core/attack-rules';
 import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { isTrading, offer, requestTrade } from '@plugins/player/trade/trade';
-import { bringEvent, makeEventDue } from '@plugins/random-events/core/events';
+import { bringEvent, eventOver, makeEventDue } from '@plugins/random-events/core/events';
 import { LANDINGS } from '@plugins/random-events/core/thrown';
 import { serverConfig } from '@server/game/game-server';
 import type { Observation } from './clock';
@@ -27,6 +27,7 @@ const SMOKE = 86;
 const SMOKE_GOES = 1931;
 const STONE = 33;
 const RANGE = 2728;
+const VISITORS = ['rs:genie', 'rs:mysterious_old_man', 'rs:drunken_dwarf', 'rs:swarm'];
 
 describe('a random event', () => {
     let scene: Scene;
@@ -61,6 +62,9 @@ describe('a random event', () => {
     }, 300_000);
 
     beforeEach(async () => {
+        // Whoever an earlier test left behind is not this one's
+        scene.world.npcList.filter(npc => npc?.exists && VISITORS.includes(npc.key)).forEach(npc => npc.despawn());
+        eventOver(me());
         await time.advance(10);
         me().interfaceState.closeAllSlots();
         me().teleport(FIELD.copy());
@@ -166,7 +170,8 @@ describe('a random event', () => {
     it('is an old man with a present, who keeps up with a player who goes far', async () => {
         bringEvent(me(), 'old man');
         await time.advance(3);
-        me().teleport(new Position(FIELD.x + 30, FIELD.y, 0));
+        // Varrock's square
+        me().teleport(new Position(3213, 3424, 0));
         const { observations } = await time.advance(20);
         expect(lines(observations).map(([, text]) => text)).toContain('ehem... Hello Harness!');
         expect(apart(visitor('rs:mysterious_old_man')!)).toBeLessThanOrEqual(2);
@@ -287,7 +292,7 @@ describe('a random event', () => {
         };
         await cook();
         expect(held('rs:raw_shrimp')).toBe(1);
-        const came = ['rs:genie', 'rs:mysterious_old_man', 'rs:drunken_dwarf', 'rs:swarm'].filter(key => visitor(key));
+        const came = VISITORS.filter(key => visitor(key));
         expect(came).toHaveLength(1);
         // Used again, it is cooked: the chance was one
         await cook();
@@ -319,18 +324,11 @@ describe('a random event', () => {
         try {
             const keypad = widgets.bank.pinKeypadWidget.widgetId;
             me().interfaceState.openWidget(keypad, { slot: 'screen' });
-            const visitors = () =>
-                scene.world.npcList.filter(
-                    npc =>
-                        npc?.exists &&
-                        npc.scripted &&
-                        ['rs:genie', 'rs:mysterious_old_man', 'rs:drunken_dwarf', 'rs:swarm'].includes(npc.key),
-                );
-            while (scene.world.currentTick - cameAt < 510) {
-                // Whatever the draw of these five minutes was
-                makeEventDue(me());
-                await time.advance(10);
-            }
+            const visitors = () => scene.world.npcList.filter(npc => npc?.exists && VISITORS.includes(npc.key));
+            await time.advance(cameAt + 510 - scene.world.currentTick);
+            // Whatever the draw of these five minutes was
+            makeEventDue(me());
+            await time.advance(5);
             expect(visitors()).toEqual([]);
             me().interfaceState.closeAllSlots();
             await time.advance(2);
