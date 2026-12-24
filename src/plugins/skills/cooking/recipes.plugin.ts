@@ -111,7 +111,12 @@ const plugin: ContentPlugin = {
         })),
         { type: 'item_on_item', items: pairs(mix.map(({ item }) => [item, cake.tin])), handler: mixCake },
         { type: 'item_on_item', items: pairs([kebab.use]), handler: fillPitta },
-        { type: 'item_interaction', itemIds: Object.keys(emptiedInto), options: ['empty-dish', 'empty-bowl', 'empty'], handler: empty },
+        {
+            type: 'item_interaction',
+            itemIds: Object.keys(emptiedInto),
+            options: ['empty-dish', 'empty-bowl', 'empty-tin', 'empty-tray', 'empty'],
+            handler: empty,
+        },
     ],
 };
 

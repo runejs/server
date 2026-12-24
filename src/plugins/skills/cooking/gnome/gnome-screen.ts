@@ -19,6 +19,39 @@ export interface GnomeDish {
     ingredients: { item: string; amount: number; picture: number; black: string }[];
 }
 
+/** A tin of spice "goes a long way" (Aluft Gianne): it is held, and never used up. */
+export const SPICE = 'rs:gnome_spice';
+/** The black copy of each ingredient, in the cache for these screens. */
+const BLACK: Record<string, string> = {
+    'rs:vodka': 'rs:unnamed_9557',
+    'rs:gin': 'rs:unnamed_9491',
+    'rs:whisky': 'rs:unnamed_9491',
+    'rs:brandy': 'rs:unnamed_9556',
+    'rs:lemon': 'rs:unnamed_9492',
+    'rs:orange': 'rs:unnamed_9493',
+    'rs:lime': 'rs:unnamed_9555',
+    'rs:equa_leaves': 'rs:unnamed_9494',
+    'rs:bucket_of_milk': 'rs:unnamed_9495',
+    'rs:dwellberries': 'rs:unnamed_9496',
+    'rs:pineapple': 'rs:unnamed_9497',
+    'rs:lemon_chunks': 'rs:unnamed_9498',
+    'rs:orange_chunks': 'rs:unnamed_9498',
+    'rs:lime_chunks': 'rs:unnamed_9498',
+    'rs:pineapple_chunks': 'rs:unnamed_9498',
+    'rs:toads_legs': 'rs:unnamed_9499',
+    [SPICE]: 'rs:unnamed_9500',
+    'rs:king_worm': 'rs:unnamed_9501',
+    'rs:cheese': 'rs:unnamed_9502',
+    'rs:tomato': 'rs:unnamed_9503',
+    'rs:onion': 'rs:unnamed_9504',
+    'rs:cabbage': 'rs:unnamed_9505',
+    'rs:potato': 'rs:unnamed_9506',
+    'rs:chocolate_bar': 'rs:unnamed_9507',
+};
+/** A dish's ingredients: each with how many it takes, and the child of the screen its picture is on. */
+export const uses = (...of: [item: string, amount: number, picture: number][]): GnomeDish['ingredients'] =>
+    of.map(([item, amount, picture]) => ({ item, amount, picture, black: BLACK[item] }));
+
 /** How large the pictures are drawn, in percent of an item in the pack. */
 // UNVERIFIED (MT-43): both, fitted by eye to a film of 28 May 2007 (YouTube cC26OwAULXM at 4:05 and 7:44)
 const DISH_SIZE = 200;
@@ -42,12 +75,12 @@ export const openGnomeScreen = (player: Player, screen: number, dishes: GnomeDis
     player.interfaceState.openWidget(screen, { slot: 'screen' });
 };
 
-/** Takes a dish's ingredients out of the pack; false, and nothing taken, when there is too little. */
+/** Takes a dish's ingredients, but the spice, out of the pack; false, and nothing taken, when there is too little. */
 export const takeIngredients = (player: Player, dish: GnomeDish): boolean => {
     if (!dish.ingredients.every(ingredient => holdsEnough(player, ingredient))) {
         return false;
     }
-    for (const { item, amount } of dish.ingredients) {
+    for (const { item, amount } of dish.ingredients.filter(ingredient => ingredient.item !== SPICE)) {
         for (let taken = 0; taken < amount; taken++) {
             player.removeFirstItem(gameId(item));
         }

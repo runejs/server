@@ -3,9 +3,8 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { cocktailStep, setCocktailStep } from './gnome-training';
+import { COOKING_LEARNED, type Items, cocktailStep, cookingStep, giveAll, setCocktailStep } from './gnome-training';
 
 /**
  * Blurberry of the Grand Tree's bar (848), who since 7 August 2006 trains cocktail makers for Gianne jnr.'s food deliveries: a
@@ -20,8 +19,6 @@ import { cocktailStep, setCocktailStep } from './gnome-training';
 const GUIDE = 'rs:cocktail_guide';
 const SHAKER = 'rs:cocktail_shaker';
 const GLASS = 'rs:cocktail_glass';
-
-type Items = [item: string, amount: number][];
 
 interface Lesson {
     /** As he names it when he has it, and when he asks for it again. */
@@ -149,14 +146,6 @@ const LESSONS: Lesson[] = [
 const READS_THE_GUIDE = 1;
 const FIRST_LESSON = 2;
 
-const giveAll = (player: Player, items: Items): void => {
-    for (const [item, amount] of items) {
-        for (let given = 0; given < amount; given++) {
-            giveOrDrop(player, { itemId: gameId(item), amount: 1 });
-        }
-    }
-};
-
 const takesOn = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Hello.`],
     blurberry => [Mood.happy, `Well hello there traveller. If you're looking for a cocktail the barman will happily make you one.`],
@@ -215,7 +204,17 @@ const lostShaker = (player: Player): DialogueTree => [
     ],
 ];
 
-const sendsOn = (player: Player): DialogueTree => [
+/** Once both have trained the player. */
+const READY: DialogueTree = [
+    blurberry => [
+        Mood.happy,
+        `Aluft Gianne Snr. tells me that you have finished training with him, so I think you're ready to do some work for Aluft Gianne Jnr. He is in charge of the new Gnome Food Delivery service. I've heard there are good tips to be made if you make and deliver gnome foods - though you may have to travel all over Runescape to fulfill some of the other orders...`,
+    ],
+    player => [Mood.happy, `Sounds interesting....`],
+    blurberry => [Mood.neutral, `Go and have a chat with my young Lufty Jnr. and he'll fill you in with details.`],
+];
+
+const sendsToTheChef = (player: Player): DialogueTree => [
     blurberry => [Mood.quiz, `Well your training is over ${player.username}. Are you interested in some work?`],
     player => [Mood.neutral, `I may be...`],
     blurberry => [
@@ -228,6 +227,8 @@ const sendsOn = (player: Player): DialogueTree => [
     ],
     player => [Mood.happy, `Thanks for your help!`],
 ];
+
+const sendsOn = (player: Player): DialogueTree => (cookingStep(player) >= COOKING_LEARNED ? READY : sendsToTheChef(player));
 
 const lesson = (player: Player, step: number): DialogueTree => {
     const { called, drink, premade, greets, notYet, handsOver, praises, gives } = LESSONS[step - FIRST_LESSON];

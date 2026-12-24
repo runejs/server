@@ -716,6 +716,199 @@
                 "cooked": "It thickens into a sticky goo.",
                 "notOnRange": "You need to warm that over a fire."
             }
+        },
+        "rs:raw_batta": {
+            "cooked": "rs:half_baked_batta",
+            "burnt": "rs:burnt_batta",
+            "level": 1,
+            "experience": 30,
+            "fire": [118, 492],
+            "messages": {
+                "cooked": "You half-cook the batta.",
+                "burnt": "You accidentally burn the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_crunchies": {
+            "cooked": "rs:half_baked_crunchy",
+            "burnt": "rs:burnt_crunchies",
+            "level": 1,
+            "experience": 30,
+            "fire": [118, 492],
+            "messages": {
+                "cooked": "You half-cook the crunchies.",
+                "burnt": "You accidentally burn the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_gnomebowl": {
+            "cooked": "rs:half_baked_bowl",
+            "burnt": "rs:burnt_gnomebowl",
+            "level": 1,
+            "experience": 30,
+            "fire": [118, 492],
+            "messages": {
+                "cooked": "You half-cook the gnome bowl.",
+                "burnt": "You accidentally burn the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta": {
+            "___unverified": "UNVERIFIED (MT-46): that the second baking never burns, as no source has it burn (the burnt ones are of the raw mould alone); a recording of many would settle it.",
+            "cooked": "rs:unfinished_batta:9479",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 25,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta:9480": {
+            "cooked": "rs:unfinished_batta:9481",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 27,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta:9482": {
+            "cooked": "rs:toad_batta",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 26,
+            "experience": 82,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta:9483": {
+            "cooked": "rs:unfinished_batta:9484",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 29,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta:9485": {
+            "cooked": "rs:unfinished_batta:9486",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 28,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_bowl": {
+            "cooked": "rs:tangled_toad_s_legs",
+            "also": "rs:gnomebowl_mould",
+            "needsRoom": true,
+            "level": 40,
+            "experience": 105,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_bowl:9559": {
+            "cooked": "rs:unfinished_bowl:9560",
+            "also": "rs:gnomebowl_mould",
+            "needsRoom": true,
+            "level": 30,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_bowl:9561": {
+            "cooked": "rs:unfinished_bowl:9562",
+            "also": "rs:gnomebowl_mould",
+            "needsRoom": true,
+            "level": 35,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_bowl:9563": {
+            "cooked": "rs:unfinished_bowl:9564",
+            "also": "rs:gnomebowl_mould",
+            "needsRoom": true,
+            "level": 42,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_crunchy": {
+            "cooked": "rs:unfinished_crunchy:9578",
+            "also": "rs:crunchy_tray",
+            "needsRoom": true,
+            "level": 16,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_crunchy:9579": {
+            "cooked": "rs:unfinished_crunchy:9580",
+            "also": "rs:crunchy_tray",
+            "needsRoom": true,
+            "level": 12,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_crunchy:9581": {
+            "cooked": "rs:unfinished_crunchy:9582",
+            "also": "rs:crunchy_tray",
+            "needsRoom": true,
+            "level": 10,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_crunchy:9583": {
+            "cooked": "rs:unfinished_crunchy:9584",
+            "also": "rs:crunchy_tray",
+            "needsRoom": true,
+            "level": 14,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
         }
     }
 }

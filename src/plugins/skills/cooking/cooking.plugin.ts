@@ -86,6 +86,11 @@ const cookAll = async (
         if (!stillThere(player, where.objectId, where.position)) {
             return;
         }
+        if (food.needsRoom && player.inventory.isFull()) {
+            // On film, over a gnome tray (11 August 2008, YouTube YOT-7UWy57M)
+            player.sendMessage("You don't have enough inventory space.");
+            return;
+        }
         if (!take(player, [raw])) {
             player.sendMessage(`You don't have any more ${cookedName.toLowerCase()} to cook.`);
             return;
