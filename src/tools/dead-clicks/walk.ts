@@ -119,12 +119,30 @@ export class Reach {
         return this.reached.has(keyOf(x, y, level));
     }
 
+    /** Goes on from these tiles too, and says whether that reached anything new. */
+    public goOnFrom(tiles: Tile[]): boolean {
+        return this.flood(tiles);
+    }
+
     /** Whether a player can stand on or beside it. */
     public reaches(placed: PlacedObject): boolean {
         return this.besides(placed).some(tile => this.has(tile));
     }
 
-    private besides({ object, at }: PlacedObject): Tile[] {
+    /** Whether a player gets within so many tiles of it. */
+    public comesWithin({ x, y, level }: Tile, by: number): boolean {
+        for (let dx = -by; dx <= by; dx++) {
+            for (let dy = -by; dy <= by; dy++) {
+                if (this.has({ x: x + dx, y: y + dy, level })) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** The tiles around it, its own among them. */
+    public besides({ object, at }: PlacedObject): Tile[] {
         const { sizeX = 1, sizeY = 1 } = findObject(object.objectId)?.rendering ?? {};
         const turned = object.orientation % 2 === 1;
         const [width, length] = turned ? [sizeY || 1, sizeX || 1] : [sizeX || 1, sizeY || 1];
