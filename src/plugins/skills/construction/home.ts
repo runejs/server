@@ -33,8 +33,11 @@ export const standsFor = (
         const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key]);
         return piece ? piece.objects[spot.hotspots.indexOf(objectId)] : building ? objectId : null;
     }
+    const next = roomAt(house, beyond(room, orientation));
+    const outside = !next || kindOf(next).open;
     if (objectId === WINDOW_SPACE) {
-        return style.window;
+        // Plain wall with another room behind it (on film: WeXMyY1Xn1s, 14 August 2006, 3:52 to 5:18)
+        return outside ? style.window : style.wall;
     }
     const leaf = style.doors[objectId];
     if (leaf === undefined || building) {
@@ -43,8 +46,7 @@ export const standsFor = (
     if (kind.open) {
         return null;
     }
-    const next = roomAt(house, beyond(room, orientation));
-    if (!next || kindOf(next).open) {
+    if (outside) {
         return leaf;
     }
     return hasDoorway(kindOf(next), next.turn, opposite(orientation)) ? null : style.wall;

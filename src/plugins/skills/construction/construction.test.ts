@@ -83,6 +83,17 @@ describe('what stands in a house', () => {
         expect(standsFor(doorway(EAST), house(room, back), room, false)).toBe(13098);
     });
 
+    it('has windows to the open and the garden, and plain wall towards another room', () => {
+        const room = parlour(0, 1);
+        const window = (orientation: number) => ({ objectId: 13830, orientation });
+        const both = house(room, parlour(1, 1));
+        for (const building of [true, false]) {
+            expect([WEST, NORTH, EAST, SOUTH].map(side => standsFor(window(side), both, room, building))).toEqual([
+                13099, 13099, 13098, 13099,
+            ]);
+        }
+    });
+
     it('lets a room be turned only so that a doorway meets the one it is built from', () => {
         const kind = rooms.get('parlour')!;
         for (const side of [WEST, NORTH, EAST, SOUTH]) {
