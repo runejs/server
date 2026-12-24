@@ -106,7 +106,7 @@ describe('the Stronghold of Security, Pit of Pestilence', () => {
             'the vine by the box',
             [2150, 5279],
             'object:16112@2150,5278',
-            'You climb the ladder which seems to twist and wind in all directions.',
+            'You climb up the ladder which seems to twist and wind in all directions.',
         ],
     ] as const)('is left for the Catacomb of Famine by %s', async (_, [x, y], ref, line) => {
         await goTo(x, y);

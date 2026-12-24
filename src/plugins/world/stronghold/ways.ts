@@ -84,9 +84,7 @@ export const climbRope = climb(startOfFamine, TWISTS_AND_WINDS);
  */
 const TO_THE_LEVEL_ABOVE = 'You climb up the ladder to the level above.';
 export const climbToWar = climb(startOfWar, TO_THE_LEVEL_ABOVE);
-
-/** The same of the vine at Pestilence's start, but for its line, which 2009scape has too. */
-export const climbToFamine = climb(startOfFamine, 'You climb up the ladder to the level above.');
+export const climbToFamine = climb(startOfFamine, TO_THE_LEVEL_ABOVE);
 
 /**
  * The vine by the Box of Health: "will return you to my brother's Catacomb of Famine" (Jagex's guide to the floor).
