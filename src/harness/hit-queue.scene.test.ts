@@ -1,6 +1,7 @@
 import { widgets } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
@@ -32,13 +33,14 @@ describe('a ranged attack on a player with the bank open', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 263 });
         scene.placePlayer({ at: AT, skills: { defence: 1, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
-        const troll = await scene.spawnNpc('rs:thrower_troll', { x: AT.x + 7, y: AT.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
         const me = scene.world.findPlayer(scene.username)!;
         openBank(me);
         await time.advance(1);
         screens.set(time.tick, await screenOf(player));
-        turnOn(troll as Npc, me);
+        // Only now: he throws as soon as he sees them, and from here he does
+        const troll = await scene.world.spawnNpc('rs:thrower_troll', new Position(AT.x + 7, AT.y, 0), 'WEST', 0, null, { respawn: false });
+        turnOn(troll, me);
         for (let i = 0; i < 6; i++) {
             const step = await time.advance(1);
             seen.push(...step.observations);
