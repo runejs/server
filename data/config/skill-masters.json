@@ -1,0 +1,106 @@
+{
+    "___source": "The message at level 99, after the level-up box and after the box of what the level opens, with the skill's cape beside it. It came with the skillcapes of 18 October 2006. `film` is the film each was read from; what does not fit in four lines goes on in a second box, as there. Jagex's manual (article 2871, 8 November 2006) has the same master for every skill.",
+    "___unverified": "UNVERIFIED (MF-91): the words of the skills whose film is later than October 2006, as Fletching's changed by a little in the weeks after the release; and of the ten skills without a `film`, which are the OSRS wiki's transcripts of today. Where film and OSRS have the same skill they differ by a word or two. A film of a 99 from October 2006 would settle each.",
+    "skills": {
+        "runecrafting": {
+            "item": "rs:runecrafting_cape",
+            "text": "Congratulations! You are now a master of Runecrafting. Why not visit Aubury, who runs the rune shop in Varrock, where you can buy something special that is only available to true masters of the Runecrafting skill!",
+            "film": "22 October 2006 (CDCOET37FLA, 0:32) and 27 October 2006 (Z1WZC3jBdpA, 1:41)"
+        },
+        "fletching": {
+            "item": "rs:fletching_cape",
+            "text": "Congratulations! You are now a master of Fletching. Why not visit Hickton, who runs the bow and arrow shop in the Catherby, where you can buy something special that is only available to true masters of the Fletching skill!",
+            "film": "16 November 2006 (uorVuNs3Sj0, 0:20). On 20 October it still sent players to Dargaud in the Ranging Guild (M7qZrzI_lSg), but by the 24th Hickton sold the cape (f1wFxagH05w)"
+        },
+        "magic": {
+            "item": "rs:ancient_staff",
+            "text": "Congratulations! You are now a master of Magic. Why not visit the robe store in the Wizards' Guild, where you can buy something special that is only available to true masters of the Magic skill!",
+            "film": "12 November 2006 (a1YSPFd_Hu4, 0:22), with the ancient staff for its picture; the cape is there on 4 July 2007 (8X6eK8xAJ3o)"
+        },
+        "cooking": {
+            "item": "rs:cooking_cape",
+            "text": "Congratulations! You are now a master of Cooking. Why not visit the head chef at the Cooking Guild? He has something special that is only available to true masters of the Cooking skill!",
+            "film": "27 November 2006 (JiY_MHABtKc, 0:25)"
+        },
+        "firemaking": {
+            "item": "rs:firemaking_cape",
+            "text": "Congratulations! You are now a master of Firemaking. Why not visit Ignatius, south of Seers' Village? He has something special that is only available to true masters of the Firemaking skill!",
+            "film": "29 December 2006 (CuLwAzbHrrk, 0:53)"
+        },
+        "smithing": {
+            "item": "rs:smithing_cape",
+            "text": "Congratulations! You are now a master smith. Why not visit Thurgo, who lives near Mudskipper Point? He has something special that is only available to true masters of the Smithing skill!",
+            "film": "11 January 2007 (_z-_WIzU0Ww, 1:21)"
+        },
+        "thieving": {
+            "item": "rs:thieving_cape",
+            "text": "Congratulations! You are now a master thief. Why not visit Martin Thwait who runs shop at the Rogues' Den, where you can buy something special that is only available to true masters of the Thieving skill!",
+            "film": "17 January 2007 (PPf_ETztQ_Q, 2:47)"
+        },
+        "fishing": {
+            "item": "rs:fishing_cape",
+            "text": "Congratulations! You are now a master of Fishing. Why not visit the Master Fisherman at the Fishing Guild? There you can buy something special that is only available to true masters of the Fishing skill!",
+            "film": "4 February 2007 (X1KjOMAmJ_g, 3:05)"
+        },
+        "ranged": {
+            "item": "rs:ranged_cape",
+            "text": "Congratulations! You are now a master of Ranging. Why not visit Aaron at the Ranging Guild? He has something special only available to true masters of the Ranging skill!",
+            "film": "10 February 2007 (wbrHM0DYFf8, 4:20)"
+        },
+        "agility": {
+            "item": "rs:agility_cape",
+            "text": "Congratulations! You are now a master of Agility. Why not visit Cap'n Izzy No-beard at the Brimhaven Agility Arena? He has something special that is only available to true masters of the Agility skill!",
+            "film": "11 June 2007 (yhYNW-cNZ68, 1:45)"
+        },
+        "mining": {
+            "item": "rs:mining_cape",
+            "text": "Congratulations! You are now a master miner. Why not visit the dwarf who guards the entrance to the Mining Guild? He has something special that is only available to true masters of the Mining skill!",
+            "film": "19 September 2007 (s3eZg0s1eIE, 2:58)"
+        },
+        "hitpoints": {
+            "item": "rs:hitpoints_cape",
+            "text": "Congratulations! You are now a master of Hitpoints. Why not visit Nurse Tafani at the Duel Arena hospital? She has something special that is only available to true masters of the Hitpoint skill!",
+            "film": "17 December 2007 (MuGEDk6uqBA, 0:39)"
+        },
+        "attack": {
+            "item": "rs:attack_cape",
+            "text": "Congratulations! You are now a master of Attack. Why not visit Ajjat at the Warriors' Guild? He has something special that is only available to true masters of the Attack skill!"
+        },
+        "strength": {
+            "item": "rs:strength_cape",
+            "text": "Congratulations! You are now a master of Strength. Why not visit the shot put room at the Warriors' Guild? The custodian has something special that is only available to true masters of the Strength skill!"
+        },
+        "defence": {
+            "item": "rs:defence_cape",
+            "text": "Congratulations! You are now a master of Defence. Why not visit Harlan in Lumbridge? He has something special that is only available to true masters of the Defence skill!"
+        },
+        "prayer": {
+            "item": "rs:prayer_cape",
+            "text": "Congratulations! You are now a master of Prayer. Why not visit Brother Jered, upstairs at the Monastery? He has something special that is only available to true masters of the Prayer skill!"
+        },
+        "crafting": {
+            "item": "rs:crafting_cape",
+            "text": "Congratulations! You are now a master of Crafting. Why not visit the Master Craftsman at the Crafting Guild? He has something special that is only available to true masters of the Crafting skill!"
+        },
+        "herblore": {
+            "item": "rs:herblore_cape",
+            "text": "Congratulations! You are now a master of Herblore. Why not visit Kaqemeex, near Taverley? He has something special that is only available to true masters of the Herblore skill!"
+        },
+        "woodcutting": {
+            "item": "rs:woodcutting_cape",
+            "text": "Congratulations! You are now a master of Woodcutting. Why not visit Wilfred, near Lumbridge, who has something special that is only available to true masters of the Woodcutting skill!"
+        },
+        "slayer": {
+            "item": "rs:slayer_cape",
+            "text": "Congratulations! You are now a master of Slayer! Why not visit the Slayer Master in Shilo Village to get something special that is only available to true masters of the Slayer skill!"
+        },
+        "farming": {
+            "item": "rs:farming_cape",
+            "text": "Congratulations! You are now a master of Farming. Why not visit Martin the Master Gardener in Draynor Village? He has something special that is only available to true masters of the Farming skill!"
+        },
+        "construction": {
+            "item": "rs:construction_cape",
+            "text": "Congratulations! You are now a master of Construction. Why not visit an Estate Agent? They have something special that is only available to true masters of the Construction skill!"
+        }
+    }
+}

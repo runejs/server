@@ -2,10 +2,10 @@
     "___source": "What a level opens, told in a box after the level-up's own: Lost City 377's levelup_unlocks (May 2006), words, pictures and how each is drawn (`scale`, 250 for one picture and 200 for two unless given, and `y`, its place). Its line breaks were for 377's one box of four lines, and are left out. Each level is the one our own rules have. Its lists end in May 2006: what came later is in no entry.",
     "___recorded": "OSRS's recordings have some 60 of these boxes (cap70, cap73, cap1704, cap1718). Their pictures are followed where they differ from Lost City's: the staff of the spells, where it has a battlestaff that looks the same, half an apple pie (Cooking 30) and the oily rod (Fishing 53). Their words are later: reworded in November 2006, and with what came after. UNVERIFIED (MF-82): Magic 61 and 74 and Mining 35 are only there. What they open was in the game by October 2006, but whether the boxes were is not known. A film from before November 2006 would settle them.",
     "___film": "Word for word on film from before our cache: Attack 40 (I_h5Z42jCbU, 19 October 2006, at 3:14), Magic 80 (UFgMqvI4to8, 8 December 2005, at 1:29) and Cooking 80 (2FVPCE2GO40, 13 October 2006, at 1:25). Ranged 50 is the film's, which has no 'can' before 'wear' (OnW0ZwXLze4, 10 June 2006, at 7:02). Two that Lost City lacks are only on film: Magic 52 (8N-PCqbfNE8, 18 October 2006, at 8:31) and 94 (HfXOV7EqTRM, 8 December 2006, at 1:10). Films from late November 2006 on have other words for some ('green dragonhide chaps')",
-    "___runecrafting": "Two of Lost City's boxes are put right by the RuneScape wiki's page of 31 October 2006 (Runecrafting, rev 34710): 55 says 4 Air Runes there, where the game gave 6, and 95 adds 2 Law Runes, where law and death runes could not be made two at a time.",
+    "___runecrafting": "Lost City's list has no box for more runes of a kind (\"You can now receive 2 ...\", words it keeps but does not use), and the films bear it out: a player who clicks on from 91 is told nothing of two nature runes (vHoYLHDeXn4, 5 November 2006, at 0:59; YqU9j0F6UmU, 29 December 2006, at 1:51), nor one at 99 of ten air runes, between the level-up and the master's box (CDCOET37FLA and Z1WZC3jBdpA, 22 and 27 October 2006), while chaos runes at 35 have their box (vGH1Nyp4IBU, 29 January 2007, at 0:57).",
     "___ancient": "UNVERIFIED (MF-79): that Magic 52 and 94 come only to a player on the Ancient Magicks (`book`). In the film of 52 the player has that moment finished Desert Treasure, and in that of 94 they fight with an Ancient staff; OSRS's recordings have six other level-ups to 94, with the first jingle and no box. A film of either without the Ancient Magicks would settle it.",
-    "___unverified": "UNVERIFIED (MF-77): Magic 15, whose words Lost City calls a guess; and that Runecrafting's boxes for more runes, and for law and death runes, are shown: Lost City has their words but leaves them out of its list, and OSRS's recordings play the second jingle at them. A film from before November 2006 would settle them.",
-    "___slayer": "Slayer: \"You can now kill ...!\" with the monster's picture. The OSRS wiki's Transcript:Slayer still has the line for 15 to 37, 42 to 52 and 57 (Jagex reworded the others); Lost City 377 has it for all but 22, 33, 42, 57, 58 and 90. UNVERIFIED (SL-9): 58 and 90, whose pictures the 435 cache has beside the others, and the capitals of 7, 10 and 60, which Lost City writes small. UNVERIFIED (SL-10): the words at 99 are OSRS's. A 2006 video of a level would settle one.",
+    "___unverified": "UNVERIFIED (MF-77): Magic 15, whose words Lost City calls a guess; and that Runecrafting's boxes for law and death runes are shown: Lost City has their words but leaves them out of its list, and OSRS's recordings play the second jingle at them. A film of 54 or 65 would settle those.",
+    "___slayer": "Slayer: \"You can now kill ...!\" with the monster's picture. The OSRS wiki's Transcript:Slayer still has the line for 15 to 37, 42 to 52 and 57 (Jagex reworded the others); Lost City 377 has it for all but 22, 33, 42, 57, 58 and 90. UNVERIFIED (SL-9): 58 and 90, whose pictures the 435 cache has beside the others, and the capitals of 7, 10 and 60, which Lost City writes small. A 2006 video of a level would settle one.",
     "attack": {
         "5": { "item": "rs:steel_longsword", "text": "You can now wield <col=000080>Steel Weaponry!</col>" },
         "10": { "item": "rs:black_longsword", "text": "You can now wield <col=000080>Black Weaponry!</col>" },
@@ -681,10 +681,7 @@
         "75": { "item": "rs:gargoyle", "y": 32, "text": "You can now kill <col=000080>Gargoyles</col>!" },
         "80": { "item": "rs:nechryael", "y": 32, "text": "You can now kill <col=000080>Nechryael</col>!" },
         "85": { "item": "rs:abyssal_demon", "y": 32, "text": "You can now kill <col=000080>Abyssal Demons</col>!" },
-        "90": { "item": "rs:dark_beast", "y": 32, "text": "You can now kill <col=000080>Dark Beasts</col>!" },
-        "99": {
-            "text": "Congratulations! You are now a master of Slayer! Why not visit the Slayer Master in Shilo Village to get something special that is only available to true masters of the Slayer skill!"
-        }
+        "90": { "item": "rs:dark_beast", "y": 32, "text": "You can now kill <col=000080>Dark Beasts</col>!" }
     },
     "farming": {
         "3": { "item": "rs:barley", "text": "You can now grow <col=000080>Barley</col>." },
@@ -697,43 +694,12 @@
         "2": { "item": "rs:mind_rune", "text": "You can now craft <col=000080>Mind Runes.</col>" },
         "5": { "item": "rs:water_rune", "text": "You can now craft <col=000080>Water Runes.</col>" },
         "9": { "item": "rs:earth_rune", "text": "You can now craft <col=000080>Earth Runes.</col>" },
-        "11": { "item": "rs:air_rune", "text": "You can now receive 2 <col=000080>Air Runes</col>." },
         "14": { "item": "rs:fire_rune", "text": "You can now craft <col=000080>Fire Runes.</col>" },
-        "19": { "item": "rs:water_rune", "text": "You can now receive 2 <col=000080>Water Runes</col>." },
         "20": { "item": "rs:body_rune", "text": "You can now craft <col=000080>Body Runes.</col>" },
-        "22": { "item": "rs:air_rune", "text": "You can now receive 3 <col=000080>Air Runes</col>." },
-        "26": { "item": "rs:earth_rune", "text": "You can now receive 2 <col=000080>Earth Runes</col>." },
         "27": { "item": "rs:cosmic_rune", "text": "You can now craft <col=000080>Cosmic Runes.</col>" },
-        "28": { "item": "rs:mind_rune", "text": "You can now receive 3 <col=000080>Mind Runes</col>." },
-        "33": { "item": "rs:air_rune", "text": "You can now receive 4 <col=000080>Air Runes</col>." },
         "35": { "item": "rs:chaos_rune", "text": "You can now craft <col=000080>Chaos Runes.</col>" },
-        "38": { "item": "rs:water_rune", "text": "You can now receive 3 <col=000080>Water Runes</col>." },
-        "42": { "item": "rs:mind_rune", "text": "You can now receive 4 <col=000080>Mind Runes</col>." },
         "44": { "item": "rs:nature_rune", "text": "You can now craft <col=000080>Nature Runes.</col>" },
-        "46": { "item": "rs:body_rune", "text": "You can now receive 2 <col=000080>Body Runes</col>." },
-        "52": { "item": "rs:earth_rune", "text": "You can now receive 3 <col=000080>Earth Runes</col>." },
         "54": { "item": "rs:law_rune", "text": "You can now craft <col=000080>Law Runes</col>." },
-        "55": { "item": "rs:air_rune", "text": "You can now receive 6 <col=000080>Air Runes</col>." },
-        "56": { "item": "rs:mind_rune", "text": "You can now receive 5 <col=000080>Mind Runes</col>." },
-        "57": { "item": "rs:water_rune", "text": "You can now receive 4 <col=000080>Water Runes</col>." },
-        "59": { "item": "rs:cosmic_rune", "text": "You can now receive 2 <col=000080>Cosmic Runes</col>." },
-        "65": { "item": "rs:death_rune", "text": "You can now craft <col=000080>Death Runes</col>." },
-        "66": { "item": "rs:air_rune", "text": "You can now receive 7 <col=000080>Air Runes</col>." },
-        "70": {
-            "item": "rs:mind_rune",
-            "second": "rs:fire_rune",
-            "text": "You can now receive 6 <col=000080>Mind Runes</col> and you can now receive 3 <col=000080>Fire Runes</col>."
-        },
-        "74": { "item": "rs:chaos_rune", "text": "You can now receive 2 <col=000080>Chaos Runes</col>." },
-        "76": { "item": "rs:water_rune", "text": "You can now receive 5 <col=000080>Water Runes</col>." },
-        "77": { "item": "rs:air_rune", "text": "You can now receive 8 <col=000080>Air Runes</col>." },
-        "78": { "item": "rs:earth_rune", "text": "You can now receive 4 <col=000080>Earth Runes</col>." },
-        "84": { "item": "rs:mind_rune", "text": "You can now receive 7 <col=000080>Mind Runes</col>." },
-        "88": { "item": "rs:air_rune", "text": "You can now receive 9 <col=000080>Air Runes</col>." },
-        "91": { "item": "rs:nature_rune", "text": "You can now receive 2 <col=000080>Nature Runes</col>." },
-        "92": { "item": "rs:body_rune", "text": "You can now receive 3 <col=000080>Body Runes</col>." },
-        "95": { "item": "rs:water_rune", "text": "You can now receive 6 <col=000080>Water Runes</col>." },
-        "98": { "item": "rs:mind_rune", "text": "You can now receive 8 <col=000080>Mind Runes</col>." },
-        "99": { "item": "rs:air_rune", "text": "You can now receive 10 <col=000080>Air Runes</col>." }
+        "65": { "item": "rs:death_rune", "text": "You can now craft <col=000080>Death Runes</col>." }
     }
 }

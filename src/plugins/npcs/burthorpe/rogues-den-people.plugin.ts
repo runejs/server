@@ -1,19 +1,20 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findShop } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { canAffordSkillcape, hasRoomForSkillcape, isMaster, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
+import { isMaster } from '@plugins/items/capes/skillcape-sale';
+import { shopFor } from '@plugins/items/capes/skillcape-shops';
 import { openPinSettings } from '@plugins/objects/bank/bank-pin-screens';
 import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * The people of the Rogues' Den's lobby: Martin Thwait, who trades only with the able, and Emerald Benedict, who banks. Their
- * words are the OSRS wiki's transcripts, without what came after 2006 (the cape's perk, the Grand Exchange, bank space); no
- * face is given for any, so all are neutral. Emerald's Bank option is the bank plugin's.
+ * words are the OSRS wiki's transcripts, without what came after 2006 (the talk of the cape and its perk, the Grand Exchange, bank
+ * space); no face is given for any, so all are neutral. A master thief finds Martin's cape in his shop. Emerald's Bank option is
+ * the bank plugin's.
  *
  * Brian O'Richard speaks here only to stop those who try his maze's doorway unasked; his own talk belongs to the maze, which
  * is not built.
@@ -41,27 +42,11 @@ const openShop = async (player: Player, npc: Npc): Promise<void> => {
         );
         return;
     }
-    findShop(SHOP)?.open(player);
-};
-
-// UNVERIFIED (MF-42): his words about the cape are 2009scape's; OSRS's are about its later perk. A video of late 2006 or 2007
-// would settle them.
-const sellCape = async (player: Player, npc: Npc): Promise<void> => {
-    const participants = [player, { npc, key: 'martin' }];
-    if (!hasRoomForSkillcape(player)) {
-        await dialogue(participants, [player => [Mood.neutral, `Sorry, I don't seem to have enough inventory space.`]]);
-        return;
-    }
-    if (!canAffordSkillcape(player)) {
-        await dialogue(participants, [player => [Mood.neutral, `Sorry, I don't seem to have enough coins with me at this time.`]]);
-        return;
-    }
-    sellSkillcape(player, 'thieving', 'rs:thieving_hood');
-    await dialogue(participants, [martin => [Mood.neutral, `There you go! Enjoy.`]]);
+    shopFor(player, SHOP)?.open(player);
 };
 
 const talkToMartin: npcInteractionActionHandler = async ({ player, npc }) => {
-    let next: 'shop' | 'cape' | null = null;
+    let wantsShop = false;
     await dialogue(
         [player, { npc, key: 'martin' }],
         [
@@ -71,34 +56,14 @@ const talkToMartin: npcInteractionActionHandler = async ({ player, npc }) => {
             ],
             options => [
                 `Yeah I know what you mean, found anything recently?`,
-                [player => [Mood.neutral, `Yeah I know what you mean, found anything recently?`], execute(() => (next = 'shop'))],
+                [player => [Mood.neutral, `Yeah I know what you mean, found anything recently?`], execute(() => (wantsShop = true))],
                 `Okay... I'll be going now.`,
                 [player => [Mood.neutral, `Okay... I'll be going now.`]],
-                ...(isMaster(player, 'thieving')
-                    ? [
-                          `Can you tell me about your skillcape?`,
-                          [
-                              player => [Mood.neutral, `Can you tell me about your skillcape?`],
-                              martin => [
-                                  Mood.neutral,
-                                  `Sure, this is a Skillcape of Thieving. It shows my stature as a master thief! It has all sorts of uses, if you have a level of 99 Thieving I'll sell you one.`,
-                              ],
-                              options => [
-                                  `Yes, please.`,
-                                  [player => [Mood.neutral, `Yes, please.`], execute(() => (next = 'cape'))],
-                                  `No, thanks.`,
-                                  [],
-                              ],
-                          ],
-                      ]
-                    : []),
             ],
         ],
     );
-    if (next === 'shop') {
+    if (wantsShop) {
         await openShop(player, npc);
-    } else if (next === 'cape') {
-        await sellCape(player, npc);
     }
 };
 

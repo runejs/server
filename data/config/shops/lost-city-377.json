@@ -2298,7 +2298,7 @@
         ]
     },
     "rs:shop/archeryshop2": {
-        "name": "Hicktons Archery Emporium.",
+        "name": "Hickton's Archery Emporium.",
         "general_store": false,
         "shop_sell_rate": 1.0,
         "shop_buy_rate": 0.5,

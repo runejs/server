@@ -16,6 +16,15 @@ describe('a shop that extends another', () => {
         expect(configs.robes.stock).toHaveLength(1);
     });
 
+    it("may leave out some of the other's rows, but only rows it has", () => {
+        const cape = { itemKey: 'rs:test_cape', amount: 1 };
+        const other = { extends: 'robes', without: ['rs:test_robe'], stock: [cape] } as unknown as ShopConfiguration;
+        const wrong = { extends: 'robes', without: ['rs:test_hat'], stock: [cape] } as unknown as ShopConfiguration;
+
+        expect(completed('other', { robes, other })).toEqual({ ...robes, stock: [cape] });
+        expect(() => completed('wrong', { robes, wrong })).toThrow('The shop wrong leaves out rs:test_hat, which robes does not have.');
+    });
+
     it('is refused when the other is not there', () => {
         const configs = { lost: { extends: 'nowhere', stock: [] } as unknown as ShopConfiguration };
 
