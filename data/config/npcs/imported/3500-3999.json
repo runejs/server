@@ -6184,7 +6184,38 @@
                 "walk": 3887
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 13,
+            "attack": 17,
+            "strength": 17,
+            "defence": 33,
+            "ranged": 1,
+            "magic": 17
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3891,
+            "defend": 3890,
+            "death": 3888
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:splatter:3728": {
         "cache": {
@@ -6198,7 +6229,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 57680], [4546, 57676], [4541, 57672], [4537, 57540]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 23,
+            "attack": 22,
+            "strength": 22,
+            "defence": 53,
+            "ranged": 1,
+            "magic": 22
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3891,
+            "defend": 3890,
+            "death": 3888
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:splatter:3729": {
         "cache": {
@@ -6212,7 +6274,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 12587], [4546, 12583], [4541, 12707], [4537, 12702]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 33,
+            "attack": 27,
+            "strength": 27,
+            "defence": 73,
+            "ranged": 1,
+            "magic": 27
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3891,
+            "defend": 3890,
+            "death": 3888
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:splatter:3730": {
         "cache": {
@@ -6226,7 +6319,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 2981], [4546, 1955], [4541, 1953], [4537, 926]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 43,
+            "attack": 32,
+            "strength": 32,
+            "defence": 93,
+            "ranged": 1,
+            "magic": 32
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3891,
+            "defend": 3890,
+            "death": 3888
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:splatter:3731": {
         "cache": {
@@ -6240,7 +6364,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 38800], [4546, 39822], [4541, 40844], [4537, 41866]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 53,
+            "attack": 37,
+            "strength": 37,
+            "defence": 113,
+            "ranged": 1,
+            "magic": 37
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3891,
+            "defend": 3890,
+            "death": 3888
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter": {
         "cache": {
@@ -6253,7 +6408,38 @@
                 "walk": 3898
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 23,
+            "attack": 47,
+            "strength": 37,
+            "defence": 23,
+            "ranged": 1,
+            "magic": 27
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3733": {
         "cache": {
@@ -6266,7 +6452,38 @@
                 "walk": 3898
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 23,
+            "attack": 47,
+            "strength": 37,
+            "defence": 23,
+            "ranged": 1,
+            "magic": 27
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3734": {
         "cache": {
@@ -6280,7 +6497,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[790, 26254], [947, 13204], [3505, 25478], [12, 3974]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 38,
+            "attack": 67,
+            "strength": 52,
+            "defence": 38,
+            "ranged": 1,
+            "magic": 37
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3735": {
         "cache": {
@@ -6294,7 +6542,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[790, 26254], [947, 13204], [3505, 25478], [12, 3974]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 38,
+            "attack": 67,
+            "strength": 52,
+            "defence": 38,
+            "ranged": 1,
+            "magic": 37
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3736": {
         "cache": {
@@ -6308,7 +6587,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[790, 0], [947, 148], [3505, 947], [12, 66]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 53,
+            "attack": 87,
+            "strength": 67,
+            "defence": 53,
+            "ranged": 1,
+            "magic": 47
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3737": {
         "cache": {
@@ -6322,7 +6632,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[790, 0], [947, 148], [3505, 947], [12, 66]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 53,
+            "attack": 87,
+            "strength": 67,
+            "defence": 53,
+            "ranged": 1,
+            "magic": 47
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3738": {
         "cache": {
@@ -6336,7 +6677,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[790, 4750], [947, 6969], [3505, 9164], [12, 0]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 68,
+            "attack": 100,
+            "strength": 75,
+            "defence": 68,
+            "ranged": 1,
+            "magic": 50
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3739": {
         "cache": {
@@ -6350,7 +6722,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[790, 4750], [947, 6969], [3505, 9164], [12, 0]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 68,
+            "attack": 100,
+            "strength": 75,
+            "defence": 68,
+            "ranged": 1,
+            "magic": 50
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3740": {
         "cache": {
@@ -6364,7 +6767,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[790, 49201], [947, 14433], [3505, 30], [12, 0]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 83,
+            "attack": 110,
+            "strength": 83,
+            "defence": 83,
+            "ranged": 1,
+            "magic": 60
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:shifter:3741": {
         "cache": {
@@ -6378,7 +6812,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[790, 49201], [947, 14433], [3505, 30], [12, 0]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 83,
+            "attack": 110,
+            "strength": 83,
+            "defence": 83,
+            "ranged": 1,
+            "magic": 60
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3901,
+            "defend": 3902,
+            "death": 3903
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:ravager": {
         "cache": {
@@ -6391,7 +6856,38 @@
                 "walk": 3914
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 23,
+            "attack": 27,
+            "strength": 57,
+            "defence": 13,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3915,
+            "defend": 3916,
+            "death": 3917
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:ravager:3743": {
         "cache": {
@@ -6405,7 +6901,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[21667, 10403], [13716, 10644], [10330, 7390], [103, 947], [5557, 4527], [5547, 5553]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 38,
+            "attack": 37,
+            "strength": 82,
+            "defence": 23,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3915,
+            "defend": 3916,
+            "death": 3917
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:ravager:3744": {
         "cache": {
@@ -6419,7 +6946,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[21667, 8381], [13716, 5563], [10330, 39], [103, 30], [5557, 7376], [5547, 8392]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 53,
+            "attack": 47,
+            "strength": 107,
+            "defence": 33,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3915,
+            "defend": 3916,
+            "death": 3917
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:ravager:3745": {
         "cache": {
@@ -6433,7 +6991,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[21667, 49205], [13716, 50339], [10330, 7378], [103, 947], [5557, 49197], [5547, 49189]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 68,
+            "attack": 57,
+            "strength": 132,
+            "defence": 43,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3915,
+            "defend": 3916,
+            "death": 3917
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:ravager:3746": {
         "cache": {
@@ -6447,7 +7036,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[21667, 158], [13716, 6969], [10330, 7467], [103, 9447], [5557, 7498], [5547, 7366]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 83,
+            "attack": 67,
+            "strength": 157,
+            "defence": 53,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3915,
+            "defend": 3916,
+            "death": 3917
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:spinner": {
         "cache": {
@@ -6460,7 +7080,38 @@
                 "walk": 3907
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 33,
+            "attack": 17,
+            "strength": 17,
+            "defence": 43,
+            "ranged": 1,
+            "magic": 37
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3908,
+            "defend": 3909,
+            "death": 3910
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:spinner:3748": {
         "cache": {
@@ -6474,7 +7125,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[960, 962], [63597, 63680], [43239, 21568], [43119, 8912], [62693, 21960]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 53,
+            "attack": 22,
+            "strength": 22,
+            "defence": 68,
+            "ranged": 1,
+            "magic": 52
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3908,
+            "defend": 3909,
+            "death": 3910
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:spinner:3749": {
         "cache": {
@@ -6488,7 +7170,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[960, 43239], [63836, 11200], [63597, 52787], [43239, 21568], [43119, 15467], [62693, 21960]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 73,
+            "attack": 27,
+            "strength": 27,
+            "defence": 93,
+            "ranged": 1,
+            "magic": 67
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3908,
+            "defend": 3909,
+            "death": 3910
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:spinner:3750": {
         "cache": {
@@ -6502,7 +7215,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[960, 0], [63836, 64443], [63597, 40912], [43239, 10570], [43119, 15467], [62693, 11200]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 101,
+            "attack": 32,
+            "strength": 32,
+            "defence": 118,
+            "ranged": 1,
+            "magic": 82
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3908,
+            "defend": 3909,
+            "death": 3910
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:spinner:3751": {
         "cache": {
@@ -6516,7 +7260,38 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[960, 0], [63836, 57280], [63597, 10473], [43239, 13537], [43119, 15467], [62693, 38222]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 93,
+            "attack": 37,
+            "strength": 37,
+            "defence": 143,
+            "ranged": 1,
+            "magic": 37
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3908,
+            "defend": 3909,
+            "death": 3910
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush"
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher": {
         "cache": {
@@ -6559,7 +7334,7 @@
         "combat": {
             "type": "magic",
             "attack_type": "magic",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "magic",
@@ -6567,7 +7342,7 @@
                     "animation": 3882,
                     "sound": 847,
                     "sound_radius": 10,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "launch": 646,
                         "travel": 647,
@@ -6587,10 +7362,9 @@
                     "weight": 1,
                     "max_hit": 6
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3753": {
         "cache": {
@@ -6633,7 +7407,7 @@
         "combat": {
             "type": "magic",
             "attack_type": "magic",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "magic",
@@ -6641,7 +7415,7 @@
                     "animation": 3882,
                     "sound": 847,
                     "sound_radius": 10,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "launch": 646,
                         "travel": 647,
@@ -6661,10 +7435,9 @@
                     "weight": 1,
                     "max_hit": 6
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3754": {
         "cache": {
@@ -6707,7 +7480,7 @@
         "combat": {
             "type": "magic",
             "attack_type": "magic",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "magic",
@@ -6715,7 +7488,7 @@
                     "animation": 3882,
                     "sound": 847,
                     "sound_radius": 10,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "launch": 646,
                         "travel": 647,
@@ -6735,10 +7508,9 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3755": {
         "cache": {
@@ -6781,7 +7553,7 @@
         "combat": {
             "type": "magic",
             "attack_type": "magic",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "magic",
@@ -6789,7 +7561,7 @@
                     "animation": 3882,
                     "sound": 847,
                     "sound_radius": 10,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "launch": 646,
                         "travel": 647,
@@ -6809,10 +7581,9 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3756": {
         "cache": {
@@ -6826,7 +7597,66 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43072, 4001], [43059, 5016]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 0,
+            "strength": 0,
+            "defence": 57,
+            "ranged": 0,
+            "magic": 85
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
+                    "attack_range": 12,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3757": {
         "cache": {
@@ -6840,7 +7670,66 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43072, 4001], [43059, 5016]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 45,
+            "attack": 0,
+            "strength": 0,
+            "defence": 57,
+            "ranged": 0,
+            "magic": 85
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
+                    "attack_range": 12,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 9
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3758": {
         "cache": {
@@ -6854,7 +7743,66 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43072, 13877], [43059, 13863]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 57,
+            "attack": 0,
+            "strength": 0,
+            "defence": 73,
+            "ranged": 0,
+            "magic": 97
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
+                    "attack_range": 12,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 11
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3759": {
         "cache": {
@@ -6868,7 +7816,66 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[43072, 13877], [43059, 13863]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 57,
+            "attack": 0,
+            "strength": 0,
+            "defence": 73,
+            "ranged": 0,
+            "magic": 97
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
+                    "attack_range": 12,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 11
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3760": {
         "cache": {
@@ -6881,7 +7888,66 @@
                 "walk": 3879
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 0,
+            "strength": 0,
+            "defence": 89,
+            "ranged": 0,
+            "magic": 107
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
+                    "attack_range": 12,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 12
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher:3761": {
         "cache": {
@@ -6894,7 +7960,66 @@
                 "walk": 3879
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 0,
+            "strength": 0,
+            "defence": 89,
+            "ranged": 0,
+            "magic": 107
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3880,
+            "death": 3881
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
+                    "attack_range": 12,
+                    "projectile": {
+                        "launch": 646,
+                        "travel": 647,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8,
+                            "launch_height": 0
+                        }
+                    },
+                    "impact": 648,
+                    "impact_height": 0,
+                    "weight": 1,
+                    "max_hit": 12
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler": {
         "cache": {
@@ -6936,13 +8061,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 3920,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "travel": 656,
                         "profile": {
@@ -6960,10 +8085,9 @@
                     "weight": 1,
                     "max_hit": 6
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3763": {
         "cache": {
@@ -7005,13 +8129,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 3920,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "travel": 656,
                         "profile": {
@@ -7029,10 +8153,9 @@
                     "weight": 1,
                     "max_hit": 6
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3764": {
         "cache": {
@@ -7075,13 +8198,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 3920,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "travel": 656,
                         "profile": {
@@ -7099,10 +8222,9 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3765": {
         "cache": {
@@ -7145,13 +8267,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 3920,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "travel": 656,
                         "profile": {
@@ -7169,10 +8291,9 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3766": {
         "cache": {
@@ -7215,13 +8336,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 3920,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "travel": 656,
                         "profile": {
@@ -7239,10 +8360,9 @@
                     "weight": 1,
                     "max_hit": 9
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3767": {
         "cache": {
@@ -7285,13 +8405,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 8,
+            "attack_range": 12,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 3920,
-                    "attack_range": 8,
+                    "attack_range": 12,
                     "projectile": {
                         "travel": 656,
                         "profile": {
@@ -7309,10 +8429,9 @@
                     "weight": 1,
                     "max_hit": 9
                 }
-            ],
-            "aggressive": true,
-            "aggression_radius": 1
-        }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3768": {
         "cache": {
@@ -7326,7 +8445,62 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[49189, 18], [47275, 902], [117, 90]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 78,
+            "attack": 0,
+            "strength": 0,
+            "defence": 53,
+            "ranged": 98,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 12,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 11
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3769": {
         "cache": {
@@ -7340,7 +8514,62 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[49189, 18], [47275, 902], [117, 90]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 78,
+            "attack": 0,
+            "strength": 0,
+            "defence": 53,
+            "ranged": 98,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 12,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 11
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3770": {
         "cache": {
@@ -7354,7 +8583,62 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[49189, 10458], [47275, 10345], [5557, 5452], [5547, 5431], [117, 24]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 97,
+            "attack": 0,
+            "strength": 0,
+            "defence": 65,
+            "ranged": 117,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 12,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:defiler:3771": {
         "cache": {
@@ -7368,7 +8652,62 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[49189, 10458], [47275, 10345], [5557, 5452], [5547, 5431], [117, 24]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 97,
+            "attack": 0,
+            "strength": 0,
+            "defence": 65,
+            "ranged": 117,
+            "magic": 0
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 3921,
+            "death": 3922
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_type": "ranged",
+            "attack_range": 12,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 3920,
+                    "attack_range": 12,
+                    "projectile": {
+                        "travel": 656,
+                        "profile": {
+                            "start_height": 64,
+                            "end_height": 31,
+                            "delay": 32,
+                            "slope": 16,
+                            "length": 0,
+                            "offset": 24,
+                            "step": 8
+                        }
+                    },
+                    "impact": 657,
+                    "impact_height": 92,
+                    "weight": 1,
+                    "max_hit": 13
+                }
+            ]
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:brawler": {
         "cache": {
@@ -7381,7 +8720,42 @@
                 "walk": 3892
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 53,
+            "attack": 27,
+            "strength": 57,
+            "defence": 43,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3897,
+            "defend": 3895,
+            "death": 3894
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 5,
+            "hunts_any_level": true,
+            "ignores_tolerance": true
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:brawler:3773": {
         "cache": {
@@ -7395,7 +8769,42 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[18320, 924], [16278, 1955], [15011, 3757], [13867, 3635], [12725, 4539], [10553, 5437]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 83,
+            "attack": 37,
+            "strength": 82,
+            "defence": 67,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3897,
+            "defend": 3895,
+            "death": 3894
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 5,
+            "hunts_any_level": true,
+            "ignores_tolerance": true
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:brawler:3774": {
         "cache": {
@@ -7409,7 +8818,42 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[18320, 43932], [16278, 42915], [15011, 40621], [13867, 40499], [12725, 38331], [10553, 38205]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 113,
+            "attack": 47,
+            "strength": 107,
+            "defence": 93,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3897,
+            "defend": 3895,
+            "death": 3894
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 5,
+            "hunts_any_level": true,
+            "ignores_tolerance": true
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:brawler:3775": {
         "cache": {
@@ -7423,7 +8867,42 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10553, 43924], [4550, 55188], [8514, 55188], [4558, 43924], [4562, 55188], [6602, 43924]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 143,
+            "attack": 67,
+            "strength": 132,
+            "defence": 118,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3897,
+            "defend": 3895,
+            "death": 3894
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 5,
+            "hunts_any_level": true,
+            "ignores_tolerance": true
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:brawler:3776": {
         "cache": {
@@ -7437,7 +8916,42 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[4550, 2997], [4558, 4019], [4562, 5041], [6602, 5939], [8514, 7853], [10553, 10795]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 173,
+            "attack": 87,
+            "strength": 157,
+            "defence": 143,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3897,
+            "defend": 3895,
+            "death": 3894
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 5,
+            "hunts_any_level": true,
+            "ignores_tolerance": true
+        },
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:portal": {
         "cache": {
@@ -7452,7 +8966,36 @@
             "options": ["hidden", "Attack", null, null, null],
             "ambient": 40,
             "turn_speed": 0
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 1,
+            "strength": 1,
+            "defence": 120,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 100,
+            "slash": 100,
+            "crush": 100,
+            "magic": 100,
+            "ranged": 0
+        },
+        "animations": {
+            "death": 3938
+        },
+        "combat": {
+            "type": "melee",
+            "retaliates": false
+        },
+        "___unverified": "UNVERIFIED (PC-8): its defences, and what each portal is weak to, are the OSRS wiki's of today. A page of 2006 would settle them."
     },
     "rs:portal:3778": {
         "cache": {
@@ -7468,7 +9011,36 @@
             "colours": [[54387, 43243], [54503, 43352], [54744, 43216], [55219, 43206], [55203, 43193]],
             "ambient": 40,
             "turn_speed": 0
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 1,
+            "strength": 1,
+            "defence": 120,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 100,
+            "slash": 100,
+            "crush": 100,
+            "magic": 0,
+            "ranged": 100
+        },
+        "animations": {
+            "death": 3935
+        },
+        "combat": {
+            "type": "melee",
+            "retaliates": false
+        },
+        "___unverified": "UNVERIFIED (PC-8): its defences, and what each portal is weak to, are the OSRS wiki's of today. A page of 2006 would settle them."
     },
     "rs:portal:3779": {
         "cache": {
@@ -7484,7 +9056,36 @@
             "colours": [[54387, 10355], [54503, 10471], [54744, 10941], [55219, 11200], [55203, 11187]],
             "ambient": 40,
             "turn_speed": 0
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 1,
+            "strength": 1,
+            "defence": 120,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 100,
+            "magic": 100,
+            "ranged": 100
+        },
+        "animations": {
+            "death": 3930
+        },
+        "combat": {
+            "type": "melee",
+            "retaliates": false
+        },
+        "___unverified": "UNVERIFIED (PC-8): its defences, and what each portal is weak to, are the OSRS wiki's of today. A page of 2006 would settle them."
     },
     "rs:portal:3780": {
         "cache": {
@@ -7500,7 +9101,36 @@
             "colours": [[54387, 63411], [54503, 63287], [54744, 63163], [55219, 63046], [55203, 63046]],
             "ambient": 40,
             "turn_speed": 0
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 1,
+            "strength": 1,
+            "defence": 120,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 100,
+            "slash": 100,
+            "crush": 0,
+            "magic": 100,
+            "ranged": 100
+        },
+        "animations": {
+            "death": 3930
+        },
+        "combat": {
+            "type": "melee",
+            "retaliates": false
+        },
+        "___unverified": "UNVERIFIED (PC-8): its defences, and what each portal is weak to, are the OSRS wiki's of today. A page of 2006 would settle them."
     },
     "rs:squire:3781": {
         "cache": {
@@ -7531,6 +9161,32 @@
             "options": [null, "hidden", null, null, null],
             "colours": [[43072, 4550]],
             "turn_speed": 0
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {},
+        "combat": {
+            "type": "melee",
+            "retaliates": false
         }
     },
     "rs:void_knight:3783": {
@@ -7545,6 +9201,32 @@
             "options": [null, "hidden", null, null, null],
             "colours": [[7073, 8724], [43072, 127], [4550, 5673]],
             "turn_speed": 0
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {},
+        "combat": {
+            "type": "melee",
+            "retaliates": false
         }
     },
     "rs:void_knight:3784": {
@@ -7559,6 +9241,32 @@
             "options": [null, "hidden", null, null, null],
             "colours": [[7073, 8724], [4626, 43528], [4550, 6938]],
             "turn_speed": 0
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {},
+        "combat": {
+            "type": "melee",
+            "retaliates": false
         }
     },
     "rs:void_knight:3785": {
@@ -7573,6 +9281,32 @@
             "options": [null, "hidden", null, null, null],
             "colours": [[7073, 8724], [4626, 43528]],
             "turn_speed": 0
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 200,
+            "attack": 1,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {},
+        "combat": {
+            "type": "melee",
+            "retaliates": false
         }
     },
     "rs:void_knight:3786": {
