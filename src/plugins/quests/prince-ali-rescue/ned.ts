@@ -12,8 +12,8 @@ import { BALL_OF_WOOL, PLAIN_WIG, ROPE, Stage, stageBetween } from './stages';
 
 /**
  * Ned, the old sailor in Draynor Village: 2004scape's ned.rs2, his rope for anyone and, while the prince is being
- * rescued, a wig of wool. His Dragon Slayer lines and his treasure-trail clue are left out: that quest is not built,
- * and clues are members' content.
+ * rescued, a wig of wool. His Dragon Slayer lines are that quest's, and his answer to a clue scroll the treasure
+ * trails'.
  */
 
 type Label =

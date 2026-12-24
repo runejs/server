@@ -3740,9 +3740,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4262": {
         "cache": {
@@ -3893,9 +3897,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4263": {
         "cache": {
@@ -4047,9 +4055,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4264": {
         "cache": {
@@ -4202,9 +4214,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4265": {
         "cache": {
@@ -4357,9 +4373,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4266": {
         "cache": {
@@ -4512,9 +4532,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4267": {
         "cache": {
@@ -4667,9 +4691,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4268": {
         "cache": {
@@ -4822,9 +4850,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4269": {
         "cache": {
@@ -4977,9 +5009,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4270": {
         "cache": {
@@ -5132,9 +5168,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4271": {
         "cache": {
@@ -5287,9 +5327,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4272": {
         "cache": {
@@ -5442,9 +5486,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4273": {
         "cache": {
@@ -5597,9 +5645,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4274": {
         "cache": {
@@ -5752,9 +5804,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4275": {
         "cache": {
@@ -5907,9 +5963,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4276": {
         "cache": {
@@ -6062,9 +6122,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:buinn": {
         "cache": {
@@ -7204,7 +7268,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
     },
     "rs:guard:4308": {
         "cache": {
@@ -7404,7 +7468,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
     },
     "rs:guard:4309": {
         "cache": {
@@ -7604,7 +7668,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
     },
     "rs:guard:4310": {
         "cache": {
@@ -7804,7 +7868,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
     },
     "rs:guard:4311": {
         "cache": {
@@ -8004,7 +8068,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
     },
     "rs:nardok": {
         "cache": {
@@ -8846,7 +8910,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
     },
     "rs:zanik:4337": {
         "cache": {
@@ -9590,7 +9654,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4354": {
         "cache": {
@@ -10016,7 +10080,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4355": {
         "cache": {
@@ -10440,7 +10504,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4356": {
         "cache": {
@@ -10866,7 +10930,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4357": {
         "cache": {
@@ -11290,7 +11354,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cavey_davey": {
         "cache": {
@@ -12013,7 +12077,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 75; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 75; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:ankou:4382": {
         "cache": {
@@ -12445,7 +12509,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 82; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 82; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:ankou:4383": {
         "cache": {
@@ -12877,7 +12941,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 86; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 86; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:skeleton:4384": {
         "cache": {
@@ -12970,7 +13034,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 77; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 77; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019"
     },
     "rs:ghost:4388": {
         "cache": {
@@ -13024,7 +13088,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 76; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019"
     },
     "rs:flesh_crawler": {
         "cache": {
@@ -13394,7 +13458,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Giant spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 50; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "drop_source": "OSRS wiki \"Giant spider\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 50; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
     },
     "rs:spider:4401": {
         "cache": {
@@ -13460,7 +13524,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its \"Book page 1\" left out: a quest page; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment"
+        "drop_source": "OSRS wiki \"Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its \"Book page 1\" left out: a quest page; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment"
     },
     "rs:scorpion:4403": {
         "cache": {
@@ -13514,7 +13578,7 @@
             }
         },
         "drop_table": [],
-        "drop_source": "OSRS wiki \"Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its \"Book page 1\" left out: a quest page; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment"
+        "drop_source": "OSRS wiki \"Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 37; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its \"Book page 1\" left out: a quest page; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment"
     },
     "rs:minotaur": {
         "cache": {
@@ -13728,9 +13792,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4408": {
@@ -13880,9 +13948,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin_with_helmet (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_helmet] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin_with_helmet (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_helmet] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:4409": {
         "cache": {
@@ -14069,7 +14141,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:wolf:4414": {
         "cache": {
@@ -14126,7 +14198,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:rat:4415": {
         "cache": {
@@ -18484,9 +18556,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4480": {
@@ -18663,9 +18739,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4481": {
@@ -18842,9 +18922,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4482": {
@@ -19021,9 +19105,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4483": {
@@ -19200,9 +19288,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4484": {
@@ -19379,9 +19471,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4485": {
@@ -19558,9 +19654,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4486": {
@@ -19737,9 +19837,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4487": {
@@ -19916,9 +20020,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4488": {
@@ -20095,9 +20203,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4489": {
@@ -20274,9 +20386,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4490": {
@@ -20453,9 +20569,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4491": {
@@ -20632,9 +20752,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:goblin:4492": {
@@ -20811,9 +20935,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     },
     "rs:general_bentnoze:4493": {
@@ -21094,9 +21222,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)",
         "___unverified": "UNVERIFIED (MF-59): by its level: OSRS and Lost City do not list this one's own stats. A page of 2006 would settle it."
     }
 }

@@ -50,8 +50,10 @@ export interface NpcCombatAnimationRefs {
 }
 
 export interface DropTable {
-    /** The item dropped; a drop names this or a shared {@link table}. */
+    /** The item dropped; a drop names this, a shared {@link table} or a {@link maker}. */
     itemKey?: string;
+    /** What content makes the item when this drop lands, by the name it goes by (setDropMaker): one that depends on the killer. */
+    maker?: string;
     /**
      * A shared table (data/config/drop-tables.json, as the herb or gem table) rolled when this drop lands, giving
      * whatever it gives in place of an item.

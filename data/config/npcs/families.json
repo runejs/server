@@ -141,9 +141,13 @@
                     "frequency": "1/128",
                     "amount": 1,
                     "group": "main"
+                },
+                {
+                    "maker": "rs:clue_scroll_easy",
+                    "frequency": "1/128"
                 }
             ],
-            "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+            "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
         },
         "rs:cow_family": {
             "killable": true,
@@ -392,9 +396,13 @@
                     "frequency": "1/128",
                     "amount": 1,
                     "group": "main"
+                },
+                {
+                    "maker": "rs:clue_scroll_easy",
+                    "frequency": "1/128"
                 }
             ],
-            "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+            "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128)",
             "animations": {
                 "death": 836
             }

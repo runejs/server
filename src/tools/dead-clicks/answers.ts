@@ -94,13 +94,16 @@ type Kind = 'object_interaction' | 'npc_interaction' | 'item_interaction';
 const tellsOptionsApart = (hook: ActionHook & { options?: string | string[] }): boolean =>
     hook.options !== undefined || /\boption\b/.test(String(hook.handler));
 
-/** Asks with the hooks that could be meant by this option: all of them for a target's first, those that tell them apart for the rest. */
+/**
+ * Asks with the hooks that could be meant by this option: all of them for a target's first, those that tell them apart for the rest.
+ * One that is asked first is left out: it answers now and then (a clue in the pack), and it is the others that answer otherwise.
+ */
 const forOption = (type: Kind, first: boolean, ask: () => Answer): Answer => {
     const all = actionHookMap[type];
-    if (first || !all) {
+    if (!all) {
         return ask();
     }
-    actionHookMap[type] = all.filter(tellsOptionsApart);
+    actionHookMap[type] = all.filter(hook => !hook.first && (first || tellsOptionsApart(hook)));
     try {
         return ask();
     } finally {

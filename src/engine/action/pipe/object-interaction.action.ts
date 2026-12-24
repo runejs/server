@@ -1,6 +1,6 @@
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { getActionHooks, runHooks } from '@engine/action/hook/action-hook';
+import { PASS, askFirst, getActionHooks, runHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
 import { type ObjectRef, objectNumbers } from '@engine/action/hook/hook-refs';
 import { reportUnhandled } from '@engine/action/unhandled';
@@ -116,12 +116,14 @@ const objectInteractionActionPipe = (
     }
 
     // Find all object action plugins that reference this location object
-    let matchingHooks = getActionHooks<ObjectInteractionActionHook>('object_interaction').filter(
+    const allHooks = getActionHooks<ObjectInteractionActionHook>('object_interaction').filter(
         plugin =>
             questHookFilter(player, plugin) &&
             advancedNumberHookFilter(objectNumbers(plugin.objectIds), landscapeObject.objectId, plugin.options, option) &&
             (plugin.at === undefined || isAt(plugin, position)),
     );
+    const firstHooks = allHooks.filter(plugin => plugin.first);
+    let matchingHooks = allHooks.filter(plugin => !plugin.first);
     const pinnedHere = matchingHooks.filter(plugin => plugin.at !== undefined);
 
     if (pinnedHere.length !== 0) {
@@ -133,7 +135,7 @@ const objectInteractionActionPipe = (
         matchingHooks = questActions;
     }
 
-    if (matchingHooks.length === 0) {
+    const unanswered = (): void => {
         player.sendMessage('Nothing interesting happens.');
         reportUnhandled(player, {
             kind: 'object',
@@ -142,29 +144,40 @@ const objectInteractionActionPipe = (
             option,
             at: { x: position.x, y: position.y, level: position.level },
         });
+    };
+
+    if (matchingHooks.length === 0 && firstHooks.length === 0) {
+        unanswered();
         return null;
     }
 
     const walkToPlugins = matchingHooks.filter(plugin => plugin.walkTo);
 
-    if (walkToPlugins.length > 0) {
+    if (walkToPlugins.length > 0 || firstHooks.length > 0) {
         player.interact({
             target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
             arriveDelay: walkToPlugins.every(plugin => plugin.arriveDelay !== false),
             arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
             approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
-            run: () =>
-                settled(
-                    runHooks(walkToPlugins, {
-                        player,
-                        object: landscapeObject,
-                        objectConfig,
-                        position,
-                        option,
-                        cacheOriginal,
-                        arriveDelay: arriveDelayFor(player),
-                    }),
-                ),
+            run: () => {
+                const action = {
+                    player,
+                    object: landscapeObject,
+                    objectConfig,
+                    position,
+                    option,
+                    cacheOriginal,
+                    arriveDelay: arriveDelayFor(player),
+                };
+                const answer = askFirst(firstHooks, action);
+                if (answer !== PASS) {
+                    return settled([answer]);
+                }
+                if (matchingHooks.length === 0) {
+                    return unanswered();
+                }
+                return settled(runHooks(walkToPlugins.length ? walkToPlugins : matchingHooks, action));
+            },
         });
 
         return null;

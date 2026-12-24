@@ -7,8 +7,8 @@ import { BLURITE_SWORD, PORTRAIT, QUEST_ID, Stage, carries, setStage, stageOf } 
 
 /**
  * The squire in the courtyard of Falador's castle: 2004scape's squire.rs2 and quest_squire.rs2. He lost Sir Vyvin's
- * sword, starts the quest, tells of the portrait in Vyvin's cupboard, and takes the new sword. 2004scape's treasure
- * trail branch is left out: the server has no clue scrolls.
+ * sword, starts the quest, tells of the portrait in Vyvin's cupboard, and takes the new sword. What he says to a clue
+ * scroll is the treasure trails'.
  */
 
 type Label = 'start' | 'angry' | 'findSoon' | 'vagueArea' | 'kingdomSwords' | 'newSword' | 'thingIs';

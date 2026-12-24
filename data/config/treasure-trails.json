@@ -1,0 +1,945 @@
+{
+    "___": "Treasure Trails (src/plugins/minigames/treasure-trails). The sources of each thing, and what is still open, are in plans/server/review/treasure-trails.md. A scroll says where its next one is by a `text` or a `map` (the widget that is the map), and it is found by a `search` of one object (chests and drawers: opened or not), a `dig` within a tile, for its `casket`, or a `talk`. One with a `quest` is given out only to those who have done it: the way there needs it.",
+    "easy": {
+        "___": "Level 1, 68 scrolls: 39 of 5 May 2004 and 27 of 26 October 2004, and 7236 and 7238 of 20 February 2006. Texts and places: Lost City 377, and by item id the OSRS wiki's page of each scroll, which the RuneScape wiki's guides of 31 October 2006 to April 2008 agree with but for 3498 (upstairs, not down), 3504 (a cart, not a shop) and 3505 (the first floor, not the ground floor); there our map has the drawers where the older ones say. 2713's place is OSRS's, two east of the tree as the map says, where Lost City's has no tree by it. People's lines and boxes: Lost City, each from a film it names.",
+        "___unverified": "UNVERIFIED (MF-98): what Captain Tobias, Louisa and Jeed say and that the last two only hand it over are OSRS's transcripts alone. A film of 2004 to 2007 would settle it. (MF-99): that 7238 is kept from those who have not done Priest in Peril is Jagex's in 2024 (Mod Ash).",
+        "mostSteps": 4,
+        "rewards": {
+            "___": "Lost City 377's numbers: 2 to 4 rewards, as OSRS still has, and the first 27 of `ordinary`, one as likely as the next. Its rare list is that of 2004; what came by October 2006 is added from the RuneScape wiki's guide of 31 October 2006 and Jagex's manual of 5 November 2006.",
+            "___unverified": "UNVERIFIED (MF-94): how rare. Lost City reckons 1 in 97 for its 22 rare pieces, back from Jagex's 1 in 21 of the end of 2006, each piece as rare as it was in 2004; for the 30 of October 2006 that makes 1 in 71. That firelighters and pages take a place each among the ordinary ones, and 3 to 5 firelighters, is OSRS's of today. Many opened caskets on film from 2006 would settle it.",
+            "least": 2,
+            "most": 4,
+            "rareOneIn": 71,
+            "ordinary": [
+                [
+                    {
+                        "item": "rs:coins",
+                        "least": 50,
+                        "most": 200
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:trout:noted",
+                        "least": 6,
+                        "most": 10
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:salmon:noted",
+                        "least": 6,
+                        "most": 10
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:air_rune",
+                        "least": 30,
+                        "most": 50
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:fire_rune",
+                        "least": 30,
+                        "most": 50
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:water_rune",
+                        "least": 30,
+                        "most": 50
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:earth_rune",
+                        "least": 30,
+                        "most": 50
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:mind_rune",
+                        "least": 30,
+                        "most": 50
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:body_rune",
+                        "least": 30,
+                        "most": 50
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:law_rune",
+                        "least": 5,
+                        "most": 10
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:chaos_rune",
+                        "least": 5,
+                        "most": 10
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:nature_rune",
+                        "least": 5,
+                        "most": 10
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_platebody"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_longsword"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_full_helm"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_platelegs"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_battleaxe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_axe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_dagger"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:steel_pickaxe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:staff_of_air"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:studded_chaps"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:studded_body"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:willow_shortbow"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:coif"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:amulet_of_magic"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:willow_longbow"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:red_firelighter",
+                        "least": 3,
+                        "most": 5
+                    },
+                    {
+                        "item": "rs:green_firelighter",
+                        "least": 3,
+                        "most": 5
+                    },
+                    {
+                        "item": "rs:blue_firelighter",
+                        "least": 3,
+                        "most": 5
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:saradomin_page_1"
+                    },
+                    {
+                        "item": "rs:saradomin_page_2"
+                    },
+                    {
+                        "item": "rs:saradomin_page_3"
+                    },
+                    {
+                        "item": "rs:saradomin_page_4"
+                    },
+                    {
+                        "item": "rs:zamorak_page_1"
+                    },
+                    {
+                        "item": "rs:zamorak_page_2"
+                    },
+                    {
+                        "item": "rs:zamorak_page_3"
+                    },
+                    {
+                        "item": "rs:zamorak_page_4"
+                    },
+                    {
+                        "item": "rs:guthix_page_1"
+                    },
+                    {
+                        "item": "rs:guthix_page_2"
+                    },
+                    {
+                        "item": "rs:guthix_page_3"
+                    },
+                    {
+                        "item": "rs:guthix_page_4"
+                    }
+                ]
+            ],
+            "rare": [
+                "rs:black_full_helm_t",
+                "rs:black_platebody_t",
+                "rs:black_platelegs_t",
+                "rs:black_plateskirt_t",
+                "rs:black_kiteshield_t",
+                "rs:black_full_helm_g",
+                "rs:black_platebody_g",
+                "rs:black_platelegs_g",
+                "rs:black_plateskirt_g",
+                "rs:black_kiteshield_g",
+                "rs:black_shield_h1",
+                "rs:black_shield_h2",
+                "rs:black_shield_h3",
+                "rs:black_shield_h4",
+                "rs:black_shield_h5",
+                "rs:studded_body_g",
+                "rs:studded_chaps_g",
+                "rs:studded_body_t",
+                "rs:studded_chaps_t",
+                "rs:wizard_hat_g",
+                "rs:wizard_robe_g",
+                "rs:blue_skirt_g",
+                "rs:wizard_hat_t",
+                "rs:wizard_robe_t",
+                "rs:blue_skirt_t",
+                "rs:highwayman_mask",
+                "rs:blue_beret",
+                "rs:black_beret",
+                "rs:white_beret",
+                "rs:wizard_boots"
+            ]
+        },
+        "scrolls": [
+            {
+                "scroll": 2677,
+                "text": ["Search the chest in the", "Duke of Lumbridge's bedroom."],
+                "search": {
+                    "object": 375,
+                    "x": 3209,
+                    "y": 3218,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2678,
+                "text": ["Search the crate in the left-", "hand tower of Lumbridge Castle."],
+                "search": {
+                    "object": 357,
+                    "x": 3228,
+                    "y": 3212,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2679,
+                "text": ["Search the boxes in the goblin", "house near Lumbridge."],
+                "search": {
+                    "object": 359,
+                    "x": 3245,
+                    "y": 3245,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2680,
+                "text": ["Search the chests upstairs in", "Al Kharid Palace."],
+                "search": {
+                    "object": 375,
+                    "x": 3301,
+                    "y": 3169,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2681,
+                "text": ["Speak to Hans to", "solve the clue."],
+                "talk": {
+                    "npc": "rs:hans",
+                    "mood": "happy",
+                    "line": "Well done, you've solved the clue!",
+                    "box": "Hans has given you another clue!"
+                }
+            },
+            {
+                "scroll": 2682,
+                "text": ["Search the crates in the", "most north-western house in Al Kharid."],
+                "search": {
+                    "object": 358,
+                    "x": 3289,
+                    "y": 3202,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2683,
+                "text": ["Talk to Zeke in Al Kharid."],
+                "talk": {
+                    "npc": "rs:zeke",
+                    "mood": "happy",
+                    "line": "Well done!",
+                    "box": "Zeke has given you your next clue!"
+                }
+            },
+            {
+                "scroll": 2684,
+                "text": ["Speak to Ellis in Al Kharid."],
+                "talk": {
+                    "npc": "rs:ellis",
+                    "mood": "happy",
+                    "line": "Here you go!",
+                    "box": "The tanner has given you another clue!"
+                }
+            },
+            {
+                "scroll": 2685,
+                "text": ["Search the boxes in", "the house near the", "south entrance to Varrock."],
+                "search": {
+                    "object": 361,
+                    "x": 3203,
+                    "y": 3384,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2686,
+                "text": ["Speak to the bartender of the", "Blue Moon Inn in Varrock."],
+                "talk": {
+                    "npc": "rs:blue_moon_inn_bartender",
+                    "mood": "happy",
+                    "line": "Nicely solved!",
+                    "box": "The bartender hands you another scroll!"
+                }
+            },
+            {
+                "scroll": 2687,
+                "text": ["Search the drawers, upstairs", "in the bank to", "the East of Varrock."],
+                "search": {
+                    "object": 348,
+                    "x": 3250,
+                    "y": 3420,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2688,
+                "text": ["Search the crates", "in Horvik's armoury."],
+                "search": {
+                    "object": 357,
+                    "x": 3228,
+                    "y": 3433,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2689,
+                "text": ["Search the drawers in", "one of Gertrude's bedrooms."],
+                "search": {
+                    "object": 348,
+                    "x": 3156,
+                    "y": 3406,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2690,
+                "text": ["Search the crates in the Barbarian Village helmet shop."],
+                "search": {
+                    "object": 11600,
+                    "x": 3073,
+                    "y": 3430,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2691,
+                "text": ["Search the drawers upstairs", "in Falador's shield shop."],
+                "search": {
+                    "object": 348,
+                    "x": 2971,
+                    "y": 3386,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2692,
+                "text": ["Search the boxes of", "Falador's general store."],
+                "search": {
+                    "object": 11745,
+                    "x": 2955,
+                    "y": 3390,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2693,
+                "text": ["Talk to the Squire in the", "White Knights' castle in Falador."],
+                "talk": {
+                    "npc": "rs:squire",
+                    "mood": "neutral",
+                    "line": "OK, here you go.",
+                    "box": "You've found another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2694,
+                "text": ["Search the drawers in", "Falador's chain mail shop."],
+                "search": {
+                    "object": 348,
+                    "x": 2969,
+                    "y": 3311,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2695,
+                "text": ["Search the crates in the", "Port Sarim Fishing shop."],
+                "search": {
+                    "object": 9534,
+                    "x": 3012,
+                    "y": 3222,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2696,
+                "text": ["Talk to the bartender of the", "Rusty Anchor in Port Sarim."],
+                "talk": {
+                    "npc": "rs:rusty_anchor_bartender",
+                    "mood": "happy",
+                    "line": "Congratulations! Here you go.",
+                    "box": "The bartender has given you another scroll!"
+                }
+            },
+            {
+                "scroll": 2697,
+                "text": ["Speak to Ned in", "Draynor Village."],
+                "talk": {
+                    "npc": "rs:ned",
+                    "mood": "happy",
+                    "line": "Well done!",
+                    "box": "Ned has given you another clue!"
+                }
+            },
+            {
+                "scroll": 2698,
+                "text": ["Speak to Doric, who", "lives north of Falador."],
+                "talk": {
+                    "npc": "rs:doric",
+                    "mood": "neutral",
+                    "line": "So, you've come to the right place?",
+                    "box": "Doric has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2699,
+                "text": ["Speak to Gaius in Taverley."],
+                "talk": {
+                    "npc": "rs:gaius",
+                    "mood": "neutral",
+                    "line": "Here you go.",
+                    "box": "Gaius has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2700,
+                "text": ["Search the drawers in", "Catherby's Archery shop."],
+                "search": {
+                    "object": 350,
+                    "x": 2825,
+                    "y": 3442,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2701,
+                "text": ["Speak to Arhein in Catherby."],
+                "talk": {
+                    "npc": "rs:arhein",
+                    "mood": "happy",
+                    "line": "Well done, matey!",
+                    "box": "Arhein has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2702,
+                "text": ["Speak to Sir Kay", "in Camelot Castle."],
+                "talk": {
+                    "npc": "rs:sir_kay",
+                    "mood": "happy",
+                    "line": "A valiant effort!",
+                    "box": "Sir Kay has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2703,
+                "text": ["Search the chest in the left-", "hand tower of Camelot Castle."],
+                "search": {
+                    "object": 375,
+                    "x": 2748,
+                    "y": 3495,
+                    "level": 2
+                }
+            },
+            {
+                "scroll": 2704,
+                "text": ["Search the crates in the", "guard house of the northern", "gate of East Ardougne."],
+                "search": {
+                    "object": 356,
+                    "x": 2645,
+                    "y": 3338,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2705,
+                "text": ["Search the boxes just", "outside the Armour shop", "in East Ardougne."],
+                "search": {
+                    "object": 361,
+                    "x": 2654,
+                    "y": 3299,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2706,
+                "text": ["Search the crates in East", "Ardougne's general store."],
+                "search": {
+                    "object": 357,
+                    "x": 2615,
+                    "y": 3291,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2707,
+                "text": ["Search the crates in the shed", "just north of East Ardougne."],
+                "search": {
+                    "object": 355,
+                    "x": 2617,
+                    "y": 3347,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2708,
+                "text": ["Search the drawers", "above Varrock's shops."],
+                "search": {
+                    "object": 350,
+                    "x": 3206,
+                    "y": 3419,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2709,
+                "text": ["Search the crates near", "a cart in Varrock."],
+                "search": {
+                    "object": 358,
+                    "x": 3226,
+                    "y": 3452,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2710,
+                "text": ["Search the drawers found upstairs", "in East Ardougne's houses."],
+                "search": {
+                    "object": 348,
+                    "x": 2574,
+                    "y": 3326,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2711,
+                "text": ["A crate found in the", "tower of a church is", "your next location."],
+                "search": {
+                    "object": 357,
+                    "x": 2612,
+                    "y": 3304,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2712,
+                "text": ["Look in the ground floor", "crates of houses in Falador."],
+                "search": {
+                    "object": 11745,
+                    "x": 3029,
+                    "y": 3355,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2713,
+                "map": 346,
+                "casket": 2714,
+                "dig": {
+                    "x": 3166,
+                    "y": 3361,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2716,
+                "map": 347,
+                "casket": 2717,
+                "dig": {
+                    "x": 3290,
+                    "y": 3374,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2719,
+                "map": 351,
+                "casket": 2720,
+                "dig": {
+                    "x": 3043,
+                    "y": 3398,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3490,
+                "text": ["Search the drawers of houses in Burthorpe."],
+                "search": {
+                    "object": 348,
+                    "x": 2929,
+                    "y": 3570,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3491,
+                "text": ["Search the crates in a house in Yanille that has a piano."],
+                "search": {
+                    "object": 357,
+                    "x": 2598,
+                    "y": 3105,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3492,
+                "text": ["Search the drawers in the ground floor of a shop in Yanille."],
+                "search": {
+                    "object": 350,
+                    "x": 2570,
+                    "y": 3085,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3493,
+                "text": ["Search the chests in the Dwarven Mine."],
+                "search": {
+                    "object": 375,
+                    "x": 3000,
+                    "y": 9798,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3494,
+                "text": ["Search through some drawers in the upstairs of a house in Rimmington."],
+                "search": {
+                    "object": 352,
+                    "x": 2970,
+                    "y": 3214,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 3495,
+                "text": ["Search chests found in the upstairs of shops in Port Sarim."],
+                "search": {
+                    "object": 375,
+                    "x": 3016,
+                    "y": 3205,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 3496,
+                "text": ["One of the sailors in Port Sarim is your next destination."],
+                "talk": {
+                    "npc": "rs:captain_tobias",
+                    "mood": "happy",
+                    "line": "Well done, matey! Here you go!",
+                    "box": "You've found another clue!"
+                }
+            },
+            {
+                "scroll": 3497,
+                "text": ["Search through chests found in the upstairs of houses in eastern Falador."],
+                "search": {
+                    "object": 375,
+                    "x": 3041,
+                    "y": 3364,
+                    "level": 1
+                },
+                "___unverified": "UNVERIFIED (MF-100): the text is OSRS's alone. A guide of 2006 or a film would settle it."
+            },
+            {
+                "scroll": 3498,
+                "text": ["Search the drawers upstairs of houses in the eastern part of Falador."],
+                "search": {
+                    "object": 350,
+                    "x": 3035,
+                    "y": 3347,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 3499,
+                "text": ["Search the boxes in a shop in Taverley."],
+                "search": {
+                    "object": 360,
+                    "x": 2886,
+                    "y": 3449,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3500,
+                "text": ["Search through some drawers found in Taverley's houses."],
+                "search": {
+                    "object": 350,
+                    "x": 2894,
+                    "y": 3418,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3501,
+                "text": ["Search the boxes in one of the tents in Al Kharid."],
+                "search": {
+                    "object": 361,
+                    "x": 3308,
+                    "y": 3206,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3502,
+                "text": ["Search the crates in Draynor Manor."],
+                "search": {
+                    "object": 11485,
+                    "x": 3106,
+                    "y": 3369,
+                    "level": 2
+                }
+            },
+            {
+                "scroll": 3503,
+                "text": ["Search the tents in the Imperial Guard camp in Burthorpe for some boxes."],
+                "search": {
+                    "object": 3686,
+                    "x": 2885,
+                    "y": 3540,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3504,
+                "text": ["Search the crate near a cart in Port Khazard."],
+                "search": {
+                    "object": 366,
+                    "x": 2660,
+                    "y": 3149,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3505,
+                "text": ["Search the drawers on the first floor of a building overlooking Ardougne's market."],
+                "search": {
+                    "object": 352,
+                    "x": 2657,
+                    "y": 3322,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 3506,
+                "text": ["Search for a crate in a building in Hemenster."],
+                "search": {
+                    "object": 357,
+                    "x": 2636,
+                    "y": 3453,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3507,
+                "text": ["Search the drawers in the upstairs of a house in Catherby."],
+                "search": {
+                    "object": 350,
+                    "x": 2809,
+                    "y": 3451,
+                    "level": 1
+                },
+                "___unverified": "UNVERIFIED (MF-100): the text is OSRS's alone. A guide of 2006 or a film would settle it."
+            },
+            {
+                "scroll": 3508,
+                "text": ["Search upstairs in the houses of Seers' Village for some drawers."],
+                "search": {
+                    "object": 348,
+                    "x": 2716,
+                    "y": 3471,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 3509,
+                "text": ["Search for a crate on the ground floor of a house in Seers' Village."],
+                "search": {
+                    "object": 357,
+                    "x": 2699,
+                    "y": 3470,
+                    "level": 0
+                },
+                "___unverified": "UNVERIFIED (MF-100): the text is OSRS's alone. A guide of 2006 or a film would settle it."
+            },
+            {
+                "scroll": 3510,
+                "text": ["Dig near some giant mushrooms, behind the Grand Tree."],
+                "casket": 3511,
+                "dig": {
+                    "x": 2458,
+                    "y": 3504,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3512,
+                "text": ["Search the drawers in a house in Draynor Village."],
+                "search": {
+                    "object": 350,
+                    "x": 3097,
+                    "y": 3277,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3513,
+                "text": ["Speak to the staff of Sinclair mansion."],
+                "talk": {
+                    "npc": "rs:louisa",
+                    "box": "You've found another clue!"
+                }
+            },
+            {
+                "scroll": 3514,
+                "text": ["Someone watching the fights in the Duel Arena is your next destination."],
+                "talk": {
+                    "npc": "rs:jeed",
+                    "box": "You've found another clue!"
+                }
+            },
+            {
+                "scroll": 3515,
+                "text": ["Search for a crate in Varrock Castle."],
+                "search": {
+                    "object": 356,
+                    "x": 3224,
+                    "y": 3492,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3516,
+                "map": 354,
+                "casket": 3517,
+                "dig": {
+                    "x": 2612,
+                    "y": 3482,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3518,
+                "map": 356,
+                "casket": 3519,
+                "dig": {
+                    "x": 3110,
+                    "y": 3152,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7236,
+                "map": 337,
+                "casket": 7237,
+                "dig": {
+                    "x": 2970,
+                    "y": 3415,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7238,
+                "text": ["Search the crates in Canifis."],
+                "search": {
+                    "object": 356,
+                    "x": 3509,
+                    "y": 3497,
+                    "level": 1
+                },
+                "quest": "rs:priest_in_peril"
+            }
+        ]
+    }
+}

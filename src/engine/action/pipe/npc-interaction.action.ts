@@ -1,6 +1,6 @@
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { PASS, getActionHooks } from '@engine/action/hook/action-hook';
+import { PASS, askFirst, getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
 import { reportUnhandled } from '@engine/action/unhandled';
 import { findNpc } from '@engine/config/config-handler';
@@ -96,14 +96,16 @@ const npcInteractionActionPipe = (
     );
     const variationOf = (morphedNpc ?? findNpc(npc.key))?.variationOf;
     const answerAs = variationOf && !hooks.some(plugin => plugin.npcs && stringHookFilter(plugin.npcs, key)) ? variationOf : key;
-    let matchingHooks = hooks.filter(plugin => !plugin.npcs || stringHookFilter(plugin.npcs, answerAs));
+    const allHooks = hooks.filter(plugin => !plugin.npcs || stringHookFilter(plugin.npcs, answerAs));
+    const firstHooks = allHooks.filter(plugin => plugin.first);
+    let matchingHooks = allHooks.filter(plugin => !plugin.first);
     const questActions = matchingHooks.filter(plugin => plugin.questRequirement !== undefined);
 
     if (questActions.length !== 0) {
         matchingHooks = questActions;
     }
 
-    if (matchingHooks.length === 0) {
+    const unanswered = (): void => {
         // Not every NPC has something to say: the player gets the game's answer for an option with no script, the server
         // log the details. Lost City 377's engine (Player.ts, its default op) and 2004scape send "Nothing interesting
         // happens." for any of them, Talk-to included; an NPC that refused to talk in 2006 was scripted to say so.
@@ -115,12 +117,16 @@ const npcInteractionActionPipe = (
             option,
             at: { x: position.x, y: position.y, level: position.level },
         });
+    };
+
+    if (matchingHooks.length === 0 && firstHooks.length === 0) {
+        unanswered();
         return null;
     }
 
     const walkToPlugins = matchingHooks.filter(plugin => plugin.walkTo);
 
-    if (walkToPlugins.length > 0) {
+    if (walkToPlugins.length > 0 || firstHooks.length > 0) {
         player.interact({
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
@@ -128,8 +134,16 @@ const npcInteractionActionPipe = (
             approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () => {
                 const action = { player, npc, position: npc.position, option };
-                const inTurn = walkToPlugins.filter(plugin => plugin.mayPass);
-                const alongside = walkToPlugins.filter(plugin => !plugin.mayPass);
+                const answer = askFirst(firstHooks, action);
+                if (answer !== PASS) {
+                    return settled([answer]);
+                }
+                if (matchingHooks.length === 0) {
+                    return unanswered();
+                }
+                const theRest = walkToPlugins.length ? walkToPlugins : matchingHooks;
+                const inTurn = theRest.filter(plugin => plugin.mayPass);
+                const alongside = theRest.filter(plugin => !plugin.mayPass);
                 const answers = alongside.map(plugin => plugin.handler?.(action));
                 return settled(inTurn.length ? [...answers, answerInTurn(inTurn, action)] : answers);
             },

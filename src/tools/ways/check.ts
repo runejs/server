@@ -17,7 +17,8 @@ import { outOfReach, standingIn } from './standing';
 
 /**
  * `npm run ways:check [-- --trim | --add "<reason>" | --doors]`, after `npm run build`: whether players can get to every monster that fights,
- * every shopkeeper and everybody else who answers, and every rock, altar and stall that gives something, or it is among what
+ * every shopkeeper and everybody else who answers, every rock, altar and stall that gives something and every place a clue scroll
+ * sends them to, or it is among what
  * known-unreached.json has, with the reason. Prints what is new and exits 1. For the merge gate, not the unit tests: half a
  * minute and some 3 GB.
  *

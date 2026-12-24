@@ -1,0 +1,90 @@
+import type { Player } from '@engine/world/actor/player/player';
+import data from '../../../../data/config/treasure-trails.json';
+
+/** What data/config/treasure-trails.json has: the scrolls, by level, and what lies at the end of a trail. */
+
+export interface Tile {
+    x: number;
+    y: number;
+    level: number;
+}
+
+export interface Scroll {
+    /** The scroll's item. */
+    scroll: number;
+    /** What it says, line by line (a long one is wrapped), or the widget that is its map. */
+    text?: string[];
+    map?: number;
+    /** Where the next one is: in one object, under the ground (as this casket), or with somebody. */
+    search?: Tile & { object: number };
+    dig?: Tile;
+    casket?: number;
+    talk?: { npc: string; mood?: string; line?: string; box: string };
+    /** The quest without which nobody gets there. */
+    quest?: string;
+}
+
+export interface Reward {
+    item: string;
+    least?: number;
+    most?: number;
+}
+
+export interface Rewards {
+    least: number;
+    most: number;
+    rareOneIn: number;
+    /** One place as likely as the next; where a place has several things, so are they. */
+    ordinary: Reward[][];
+    rare: string[];
+}
+
+export interface TrailLevel {
+    mostSteps: number;
+    rewards: Rewards;
+    scrolls: Scroll[];
+}
+
+export type LevelName = 'easy';
+export const levels: Record<LevelName, TrailLevel> = { easy: data.easy };
+export const levelNames = Object.keys(levels) as LevelName[];
+
+export interface Found {
+    level: LevelName;
+    scroll: Scroll;
+}
+
+const byItem = new Map<number, Found>(
+    levelNames.flatMap(level =>
+        levels[level].scrolls.flatMap(scroll =>
+            [scroll.scroll, ...(scroll.casket === undefined ? [] : [scroll.casket])].map((item): [number, Found] => [
+                item,
+                { level, scroll },
+            ]),
+        ),
+    ),
+);
+
+/** The scroll an item is, or the one a casket was dug up for. */
+export const scrollOf = (itemId: number): Found | undefined => byItem.get(itemId);
+
+export const isTrailItem = (itemId: number): boolean => byItem.has(itemId);
+
+/** Whether the player has a scroll or a trail's casket, carried or banked: there is only ever one. */
+export const onTrail = (player: Player): boolean =>
+    [player.inventory, player.bank].some(({ items }) => items.some(item => item && isTrailItem(item.itemId)));
+
+/** The scroll of the player's trail, if they carry it (its casket does not count). */
+export const carriedScroll = (player: Player): Found | undefined => {
+    const item = player.inventory.items.find(each => each && byItem.get(each.itemId)?.scroll.scroll === each.itemId);
+    return item ? byItem.get(item.itemId) : undefined;
+};
+
+/** Whether the player can get to where a scroll sends them, as far as quests go. Nobody has done one the server lacks. */
+export const canFollow = (player: Player, { quest }: Scroll): boolean => quest === undefined || player.hasQuestRequirement(quest);
+
+/** A scroll of a level for this player: any of them, one as likely as the next, and the last one too. */
+export const drawScroll = (player: Player, level: LevelName, roll: () => number): Scroll => {
+    const open = levels[level].scrolls.filter(scroll => canFollow(player, scroll));
+    return open[Math.floor(roll() * open.length)];
+};

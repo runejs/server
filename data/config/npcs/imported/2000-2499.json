@@ -4904,7 +4904,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
     },
     "rs:black_guard:2131": {
         "cache": {
@@ -5197,7 +5197,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
     },
     "rs:black_guard:2132": {
         "cache": {
@@ -5488,7 +5488,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
     },
     "rs:black_guard:2133": {
         "cache": {
@@ -5779,7 +5779,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
     },
     "rs:black_guard_berserker": {
         "cache": {
@@ -6065,7 +6065,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
     },
     "rs:black_guard_berserker:2135": {
         "cache": {
@@ -6351,7 +6351,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
     },
     "rs:black_guard_berserker:2136": {
         "cache": {
@@ -6637,7 +6637,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
     },
     "rs:gnome_emissary": {
         "cache": {
@@ -9088,7 +9088,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:paladin (same name and level): 2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:paladin (same name and level): 2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
     },
     "rs:unnamed_2257": {
         "cache": {
@@ -9371,7 +9371,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal leech\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 41; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
+        "drop_source": "OSRS wiki \"Abyssal leech\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 41; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_guardian": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
@@ -9550,7 +9550,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
+        "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_walker": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
@@ -9717,7 +9717,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal walker\" drops (fetched 2026-12-22); its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled abyssal head; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
+        "drop_source": "OSRS wiki \"Abyssal walker\" drops (fetched 2026-12-22); its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Ensouled abyssal head; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:brian_o_richard": {
         "cache": {
@@ -10003,9 +10003,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2275": {
         "cache": {
@@ -10159,9 +10163,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2276": {
         "cache": {
@@ -10315,9 +10323,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2277": {
         "cache": {
@@ -10471,9 +10483,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2278": {
         "cache": {
@@ -10627,9 +10643,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2279": {
         "cache": {
@@ -10783,9 +10803,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2280": {
         "cache": {
@@ -10939,9 +10963,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2281": {
         "cache": {
@@ -11095,9 +11123,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:sir_spishyus": {
         "cache": {
@@ -11717,7 +11749,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing"
     },
     "rs:chicken:2314": {
         "cache": {
@@ -11800,7 +11832,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing"
     },
     "rs:chicken:2315": {
         "cache": {
@@ -11883,7 +11915,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing"
     },
     "rs:pig:2316": {
         "cache": {
@@ -13204,7 +13236,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled elf head"
+        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Ensouled elf head"
     },
     "rs:elf_warrior:2360": {
         "cache": {
@@ -13507,7 +13539,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled elf head"
+        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Ensouled elf head"
     },
     "rs:elf_warrior:2361": {
         "cache": {
@@ -13835,7 +13867,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled elf head",
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Ensouled elf head",
         "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
     },
     "rs:elf_warrior:2362": {
@@ -14162,7 +14194,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled elf head",
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Ensouled elf head",
         "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
     },
     "rs:goreu": {
@@ -14691,7 +14723,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
+        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
         "respawn_time": 25,
         "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
@@ -16264,7 +16296,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 137; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
+        "drop_source": "OSRS wiki \"Giant Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 137; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:boulder:2453": {
         "cache": {
@@ -16507,9 +16539,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Brimstone key"
     },
     "rs:dagannoth:2455": {
         "cache": {
@@ -16994,7 +17030,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth (Waterbirth Island)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth (Waterbirth Island)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:2456": {
         "cache": {
@@ -17364,7 +17400,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), clue scrolls (there are no treasure trails), the ribs for Rag and Bone Man",
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), clue scrolls (only level 1 of the treasure trails is in the game), the ribs for Rag and Bone Man",
         "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-31): the Fremennik shirt, oyster pearls, opal bolt tips and the coins but for 23 and 38 are OSRS's alone; a list of 2005 to 2007 with them would settle it"
     },
     "rs:wallasalki": {
@@ -17822,7 +17858,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Wallasalki\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wallasalki bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
+        "drop_source": "OSRS wiki \"Wallasalki\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Wallasalki bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:freaky_forester": {
         "cache": {
@@ -18922,7 +18958,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:tribesman (same name and level): 2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:tribesman (same name and level): 2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138) left out: only level 1 of the treasure trails is in the game"
     },
     "rs:broodoo_victim": {
         "cache": {
