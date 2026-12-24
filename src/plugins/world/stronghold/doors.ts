@@ -49,6 +49,12 @@ export const FAMINE: Floor = {
     gaps: floors.famine.gaps,
 };
 
+export const PESTILENCE: Floor = {
+    doors: [16089, 16090],
+    speaker: { npc: 'rs:oozing_barrier', name: 'Oozing Barrier' },
+    gaps: floors.pestilence.gaps,
+};
+
 /** The first door of all, by its row, on the way in: it asks nothing, and tells what is ahead. */
 const FIRST_DOOR_Y = 5238;
 const GREETING = [

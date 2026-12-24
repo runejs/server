@@ -2,6 +2,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { skillDetails } from '@engine/world/actor/skills';
 import { unlockEmote } from '@plugins/buttons/player-emotes.plugin';
 
 /** What each floor of the Stronghold of Security keeps in its treasure room: coins and an emote, once. */
@@ -13,6 +14,8 @@ export interface Reward {
     jingle: string;
     /** The emote, by our name and by the one it is told by. */
     emote: { key: string; name: string };
+    /** Whether it gives back what is lost of hitpoints and of every other level. */
+    restores?: boolean;
 }
 
 /** Coins and emotes by tip.it's guide of July 2006; the words, the sound and the jingles recorded (OSRS). */
@@ -32,6 +35,15 @@ export const GRAIN_OF_PLENTY: Reward = {
     emote: { key: 'FACEPALM', name: 'Slap Head' },
 };
 
+export const BOX_OF_HEALTH: Reward = {
+    floor: 'pestilence',
+    opens: 'The box hinges creak and appear to be forming audible words....',
+    coins: 5000,
+    jingle: 'rs:jingle_177',
+    emote: { key: 'IDEA', name: 'Idea' },
+    restores: true,
+};
+
 const COINS = 'rs:coins';
 const CREAK_SOUND = 'rs:sound/sos_creaks';
 
@@ -48,10 +60,23 @@ export const hasReward = (player: Player, floor: string): boolean => rewards(pla
 const mayBeRewarded = (_player: Player): boolean => true;
 
 /**
+ * Hitpoints and stats, by tip.it's guide of July 2006.
+ *
+ * UNVERIFIED (SOS-14): that Prayer is among them. A film of somebody with prayer spent would settle it.
+ */
+const restoreLevels = (player: Player): void =>
+    skillDetails.forEach((_, skill) => {
+        const full = player.skills.getLevel(skill, true);
+        if (player.skills.getLevel(skill) < full) {
+            player.skills.setLevel(skill, full);
+        }
+    });
+
+/**
  * UNVERIFIED (SOS-12): the refusal for want of room is 2009scape's. A film of it would settle it.
  */
 export const claim =
-    ({ floor, opens, coins, jingle, emote }: Reward): objectInteractionActionHandler =>
+    ({ floor, opens, coins, jingle, emote, restores }: Reward): objectInteractionActionHandler =>
     async ({ player }) => {
         if (hasReward(player, floor)) {
             await dialogue([player], [text => 'You have already claimed your reward from this level.']);
@@ -70,6 +95,10 @@ export const claim =
         }
         player.savedMetadata.strongholdRewards = [...rewards(player), floor];
         unlockEmote(player, emote.key);
+        if (restores) {
+            restoreLevels(player);
+            player.sendMessage('You feel refreshed and renewed.');
+        }
         player.music.jingle(jingle);
         await dialogue(
             [player],

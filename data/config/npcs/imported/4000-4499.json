@@ -13856,7 +13856,184 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[21534, 23843], [21530, 21790], [21642, 22032], [21766, 22156], [18343, 20413]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 20,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 45,
+            "strength": 40,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 60
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 40,
+            "slash": 30,
+            "crush": 20,
+            "magic": 20,
+            "ranged": 40
+        },
+        "animations": {
+            "attack": 4271,
+            "defend": 4273,
+            "death": 4270
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 4271,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 4272,
+                    "spell": "rs:weaken",
+                    "attack_range": 10,
+                    "weight": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 5,
+            "sounds": {
+                "attack": 328,
+                "defend": 330,
+                "death": 329
+            }
+        },
+        "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its medium clue scroll left out: there are no treasure trails. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "frequency": "1/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "7/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "6/101",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/101",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "4/101",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "3/101",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "4/101",
+                "amount": 5,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "3/101",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seed_drop_table",
+                "frequency": "1/101",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "5/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:eye_of_newt",
+                "frequency": "7/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal:noted",
+                "frequency": "2/101",
+                "amount": 3,
+                "amountMax": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/101",
+                "amount": 44,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/101",
+                "amount": 5,
+                "amountMax": 104,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:trout",
+                "frequency": "2/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:unlit_torch",
+                "frequency": "9/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:top_of_sceptre",
+                "frequency": "3/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/101",
+                "group": "main"
+            }
+        ]
     },
     "rs:catablepon:4398": {
         "cache": {
@@ -13870,7 +14047,184 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[21534, 23843], [21530, 21790], [21642, 22032], [21766, 22156], [18343, 20413]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 20,
+        "skills": {
+            "hitpoints": 70,
+            "attack": 55,
+            "strength": 50,
+            "defence": 50,
+            "ranged": 1,
+            "magic": 45
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 40,
+            "crush": 30,
+            "magic": 30,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 4271,
+            "defend": 4273,
+            "death": 4270
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 4271,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 4272,
+                    "spell": "rs:weaken",
+                    "attack_range": 10,
+                    "weight": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 5,
+            "sounds": {
+                "attack": 328,
+                "defend": 330,
+                "death": 329
+            }
+        },
+        "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its medium clue scroll left out: there are no treasure trails. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "frequency": "1/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "7/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "6/101",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/101",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "4/101",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "3/101",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "4/101",
+                "amount": 5,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "3/101",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seed_drop_table",
+                "frequency": "1/101",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "5/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:eye_of_newt",
+                "frequency": "7/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal:noted",
+                "frequency": "2/101",
+                "amount": 3,
+                "amountMax": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/101",
+                "amount": 44,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/101",
+                "amount": 5,
+                "amountMax": 104,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:trout",
+                "frequency": "2/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:unlit_torch",
+                "frequency": "9/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:top_of_sceptre",
+                "frequency": "3/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/101",
+                "group": "main"
+            }
+        ]
     },
     "rs:catablepon:4399": {
         "cache": {
@@ -13884,7 +14238,184 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[21534, 23843], [21530, 21790], [21642, 22032], [21766, 22156], [18343, 20413]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 20,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 65,
+            "strength": 60,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 60
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 40,
+            "crush": 30,
+            "magic": 30,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 4271,
+            "defend": 4273,
+            "death": 4270
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 4271,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 4272,
+                    "spell": "rs:weaken",
+                    "attack_range": 10,
+                    "weight": 1
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 5,
+            "sounds": {
+                "attack": 328,
+                "defend": 330,
+                "death": 329
+            }
+        },
+        "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its medium clue scroll left out: there are no treasure trails. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "frequency": "1/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "7/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "6/101",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/101",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "4/101",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "3/101",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "4/101",
+                "amount": 5,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "3/101",
+                "group": "main"
+            },
+            {
+                "table": "rs:allotment_seed_drop_table",
+                "frequency": "1/101",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pure_essence:noted",
+                "frequency": "5/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:eye_of_newt",
+                "frequency": "7/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal:noted",
+                "frequency": "2/101",
+                "amount": 3,
+                "amountMax": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "6/101",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "12/101",
+                "amount": 44,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/101",
+                "amount": 5,
+                "amountMax": 104,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:trout",
+                "frequency": "2/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:unlit_torch",
+                "frequency": "9/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:top_of_sceptre",
+                "frequency": "3/101",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/101",
+                "group": "main"
+            }
+        ]
     },
     "rs:giant_spider:4400": {
         "cache": {
@@ -13950,7 +14481,46 @@
                 "walk": 279
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 27,
+        "skills": {
+            "hitpoints": 22,
+            "attack": 21,
+            "strength": 21,
+            "defence": 21,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 35,
+            "strength": 58
+        },
+        "defensive_stats": {
+            "stab": 53,
+            "slash": 53,
+            "crush": 53,
+            "magic": 53,
+            "ranged": 53
+        },
+        "animations": {
+            "attack": 280,
+            "defend": 281,
+            "death": 282
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 537,
+                "defend": 539,
+                "death": 538
+            }
+        },
+        "___unverified": "UNVERIFIED (SOS-21): that it does not attack first is tip.it's of 12 October 2006; OSRS's does. A film of a low level walking the floor would settle it.",
+        "drop_source": "tip.it's page of 12 October 2006: nothing",
+        "drop_table": []
     },
     "rs:scorpion:4402": {
         "cache": {

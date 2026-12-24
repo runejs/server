@@ -1625,7 +1625,6 @@
         },
         "catablepon": {
             "name": "catablepon",
-            "nowhere": true,
             "npcs": [
                 "rs:catablepon",
                 "rs:catablepon:4398",

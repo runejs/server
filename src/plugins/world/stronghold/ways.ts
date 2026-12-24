@@ -7,6 +7,7 @@ import { hasReward } from './rewards';
 const surface = () => new Position(3081, 3421);
 const startOfWar = () => new Position(1859, 5243);
 const startOfFamine = () => new Position(2042, 5245);
+const startOfPestilence = () => new Position(2123, 5252);
 
 /** human_reachforladder, which is seen on the way down as well (OSRS, recorded). */
 const REACH = 828;
@@ -59,6 +60,7 @@ const climbDown =
     };
 
 export const climbDownToFamine = climbDown(startOfFamine);
+export const climbDownToPestilence = climbDown(startOfPestilence);
 
 /** Both of War's ladders: Jagex's guide has the one in the last room lead "back into the light of the world above". */
 export const climbToSurface = climb(surface, 'You climb up the ladder to the surface.');
@@ -79,6 +81,17 @@ export const climbRope = climb(startOfFamine, TWISTS_AND_WINDS);
  */
 export const climbToWar = climb(startOfWar);
 
+/** The same of the vine at Pestilence's start, but for its line, which 2009scape has too. */
+export const climbToFamine = climb(startOfFamine, 'You climb up the ladder to the level above.');
+
+/**
+ * The vine by the Box of Health: "will return you to my brother's Catacomb of Famine" (Jagex's guide to the floor).
+ *
+ * UNVERIFIED (SOS-10): against his guide to the whole, by which every vine leads to its own floor's start, as 2009scape has this one.
+ * A film of it climbed would settle it.
+ */
+export const climbGooCoveredVine = climb(startOfFamine, TWISTS_AND_WINDS);
+
 /** A floor's portal, to its treasure room. */
 export interface Portal {
     floor: string;
@@ -96,6 +109,7 @@ export interface Portal {
  */
 export const WAR_PORTAL: Portal = { floor: 'war', level: 26, to: [1914, 5222] };
 export const FAMINE_PORTAL: Portal = { floor: 'famine', level: 51, to: [2021, 5223] };
+export const PESTILENCE_PORTAL: Portal = { floor: 'pestilence', level: 76, to: [2146, 5287] };
 
 export const usePortal =
     ({ floor, level, to: [x, y] }: Portal): objectInteractionActionHandler =>
