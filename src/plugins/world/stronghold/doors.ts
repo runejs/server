@@ -43,6 +43,12 @@ export const WAR: Floor = {
     gaps: floors.war.gaps,
 };
 
+export const FAMINE: Floor = {
+    doors: [16065, 16066],
+    speaker: { npc: 'rs:ricketty_door', name: 'Rickety Door' },
+    gaps: floors.famine.gaps,
+};
+
 /** The first door of all, by its row, on the way in: it asks nothing, and tells what is ahead. */
 const FIRST_DOOR_Y = 5238;
 const GREETING = [

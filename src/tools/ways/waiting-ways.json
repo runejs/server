@@ -126,7 +126,7 @@
     "The Party Room, which waits for the end of the freeze": ["2416 pull"],
     "The Ranging Guild's tower, which waits for its minigame": ["2511 climb-up"],
     "The Slug Menace, which is not built": ["18168 open", "18230 climb-up", "18463 enter", "18463 push"],
-    "The Stronghold of Security below its first floor, which is not built yet": ["16149 climb-down"],
+    "The Stronghold of Security below its second floor, which is not built yet": ["16081 climb-down"],
     "The Tourist Trap, which is not built": ["2673 open", "2674 open", "2700 walk-through"],
     "The TzHaar Fight Cave and Fight Pits, which wait for the end of the freeze": ["9356 enter", "9369 pass"],
     "The Warriors' Guild, which waits for the end of the freeze": ["15653 open"],

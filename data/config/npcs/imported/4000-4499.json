@@ -13037,7 +13037,123 @@
                 "walk": 1189
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 60,
+            "strength": 2,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 3,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 15,
+            "slash": 15,
+            "crush": 15,
+            "magic": 15,
+            "ranged": 15
+        },
+        "animations": {
+            "attack": 1184,
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 571,
+                "defend": 573,
+                "death": 572
+            }
+        },
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it. That they go for anybody, of any level, is on the same pages.",
+        "drop_table": [
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "10/100",
+                "amount": 3,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/100",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dust_rune",
+                "frequency": "10/100",
+                "amount": 3,
+                "amountMax": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/100",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "5/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore:noted",
+                "frequency": "12/100",
+                "amount": 3,
+                "amountMax": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/100",
+                "amount": 5,
+                "amountMax": 84,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "4/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bottom_of_sceptre",
+                "frequency": "3/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "35/100",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/100",
+                "group": "main"
+            }
+        ]
     },
     "rs:flesh_crawler:4390": {
         "cache": {
@@ -13050,7 +13166,123 @@
                 "walk": 1189
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 80,
+            "strength": 2,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 3,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 15,
+            "slash": 15,
+            "crush": 15,
+            "magic": 15,
+            "ranged": 15
+        },
+        "animations": {
+            "attack": 1184,
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 571,
+                "defend": 573,
+                "death": 572
+            }
+        },
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it. That they go for anybody, of any level, is on the same pages.",
+        "drop_table": [
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "10/100",
+                "amount": 3,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/100",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dust_rune",
+                "frequency": "10/100",
+                "amount": 3,
+                "amountMax": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/100",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "5/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore:noted",
+                "frequency": "12/100",
+                "amount": 3,
+                "amountMax": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/100",
+                "amount": 5,
+                "amountMax": 84,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "4/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bottom_of_sceptre",
+                "frequency": "3/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "35/100",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/100",
+                "group": "main"
+            }
+        ]
     },
     "rs:flesh_crawler:4391": {
         "cache": {
@@ -13063,7 +13295,123 @@
                 "walk": 1189
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 15,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 100,
+            "strength": 2,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 3,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 15,
+            "slash": 15,
+            "crush": 15,
+            "magic": 15,
+            "ranged": 15
+        },
+        "animations": {
+            "attack": 1184,
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "hunts_any_level": true,
+            "sounds": {
+                "attack": 571,
+                "defend": 573,
+                "death": 572
+            }
+        },
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it. That they go for anybody, of any level, is on the same pages.",
+        "drop_table": [
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "10/100",
+                "amount": 3,
+                "amountMax": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "4/100",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dust_rune",
+                "frequency": "10/100",
+                "amount": 3,
+                "amountMax": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "4/100",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "5/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore:noted",
+                "frequency": "12/100",
+                "amount": 3,
+                "amountMax": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:silver_bar",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/100",
+                "amount": 5,
+                "amountMax": 84,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "4/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bottom_of_sceptre",
+                "frequency": "3/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "35/100",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/100",
+                "group": "main"
+            }
+        ]
     },
     "rs:zombie:4392": {
         "cache": {
@@ -13107,15 +13455,65 @@
         "combat": {
             "type": "melee",
             "attack_type": "slash",
-            "aggressive": true,
-            "aggression_radius": 1,
+            "aggressive": false,
             "undead": true,
             "sounds": {
                 "attack": 918,
                 "defend": 923,
                 "death": 922
             }
-        }
+        },
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "20/100",
+                "amount": 5,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "10/100",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "4/100",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/100",
+                "amount": 5,
+                "amountMax": 84,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "10/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "4/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/100",
+                "group": "main"
+            }
+        ],
+        "___unverified": "UNVERIFIED (SOS-21): that it does not attack first is tip.it's of 12 October 2006; OSRS's does. A film of a low level walking the floor would settle it."
     },
     "rs:zombie:4393": {
         "cache": {
@@ -13167,7 +13565,57 @@
                 "defend": 923,
                 "death": 922
             }
-        }
+        },
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "20/100",
+                "amount": 5,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "10/100",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "4/100",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/100",
+                "amount": 5,
+                "amountMax": 84,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "10/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "4/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/100",
+                "group": "main"
+            }
+        ]
     },
     "rs:zombie:4394": {
         "cache": {
@@ -13219,7 +13667,57 @@
                 "defend": 923,
                 "death": 922
             }
-        }
+        },
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "20/100",
+                "amount": 5,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "10/100",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "4/100",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/100",
+                "amount": 5,
+                "amountMax": 84,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "10/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "4/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/100",
+                "group": "main"
+            }
+        ]
     },
     "rs:giant_rat:4395": {
         "cache": {
@@ -13232,7 +13730,53 @@
                 "walk": 4931
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 22,
+            "strength": 23,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 710,
+                "defend": 713,
+                "death": 711
+            }
+        },
+        "drop_source": "tip.it's page of 12 October 2006: bones",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:rat:4396": {
         "cache": {

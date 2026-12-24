@@ -1870,7 +1870,6 @@
         },
         "flesh_crawlers": {
             "name": "flesh crawlers",
-            "nowhere": true,
             "npcs": [
                 "rs:flesh_crawler",
                 "rs:flesh_crawler:4390",

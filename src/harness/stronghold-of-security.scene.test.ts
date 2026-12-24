@@ -5,13 +5,13 @@ import { inMultiwayArea } from '@plugins/combat/core/areas';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { doorOpenOffset } from '@plugins/objects/doors/walk-through-door';
 import { WAR, betweenDoors } from '@plugins/world/stronghold/doors';
-import { QUESTIONS, type Question } from '@plugins/world/stronghold/questions';
 import { filestore } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
+import { answer, asked } from './util/door-questions';
 
 /**
  * The Stronghold of Security's way in and its first floor, walked as a player does: Litara, the hole, the door that greets and the one
@@ -35,23 +35,6 @@ describe('the Stronghold of Security, Vault of War', () => {
     };
     const lines = async () => (await player.look()).chat.map(({ text }) => text);
     const amount = (key: string) => self().inventory.amount(gameId(key));
-    /** The question a door puts, once it is on the screen. */
-    const asked = async (): Promise<Question> => {
-        await chat.until('To pass you must answer me this:');
-        const shown = (await chat.text()).join(' ');
-        return QUESTIONS.filter(({ ask }) => shown.includes(ask)).sort((one, other) => other.ask.length - one.ask.length)[0];
-    };
-    /** Answers it rightly or wrongly, up to the door's reply. */
-    const answer = async (question: Question, rightly: boolean): Promise<void> => {
-        const choice = question.choices.find(({ passes }) => (passes === true) === rightly)!;
-        await time.advance(1);
-        await chat.click('Click here to continue');
-        await chat.until(choice.say);
-        await time.advance(1);
-        await chat.click(choice.say);
-        await chat.until(choice.reply);
-        await time.advance(1);
-    };
     /** Each tick from here on: where the player stands and what they were told to play. */
     const watch = async (ticks: number): Promise<string[]> => {
         const seen: string[] = [];
@@ -135,10 +118,10 @@ describe('the Stronghold of Security, Vault of War', () => {
     it('asks at the second, asks another after a wrong answer, and lets a right one through', async () => {
         await goTo(1858, 5236);
         await player.click('object:16123@1858,5235', 'Open');
-        await answer(await asked(), false);
+        await answer(chat, time, await asked(chat), false);
         expect(at()).toBe('1858,5236');
         await chat.click('Click here to continue');
-        await answer(await asked(), true);
+        await answer(chat, time, await asked(chat), true);
         await chat.click('Click here to continue');
         await time.advance(3);
         expect(at()).toBe('1858,5235');

@@ -15,13 +15,21 @@ export interface Reward {
     emote: { key: string; name: string };
 }
 
-/** The Gift of Peace: coins and emote by tip.it's guide of July 2006, the words, the sound and the jingle recorded (OSRS). */
+/** Coins and emotes by tip.it's guide of July 2006; the words, the sound and the jingles recorded (OSRS). */
 export const GIFT_OF_PEACE: Reward = {
     floor: 'war',
     opens: 'The box hinges creak and appear to be forming audible words....',
     coins: 2000,
     jingle: 'rs:jingle_157',
     emote: { key: 'FLAP', name: 'Flap' },
+};
+
+export const GRAIN_OF_PLENTY: Reward = {
+    floor: 'famine',
+    opens: 'The grain shifts in the sack, sighing audible words....',
+    coins: 3000,
+    jingle: 'rs:jingle_179',
+    emote: { key: 'FACEPALM', name: 'Slap Head' },
 };
 
 const COINS = 'rs:coins';
