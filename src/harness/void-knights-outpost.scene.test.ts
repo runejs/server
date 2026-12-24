@@ -1,3 +1,5 @@
+import { itemFamilies } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -62,6 +64,23 @@ describe("the Void Knights' Outpost", () => {
         const said = await talkTo('rs:void_knight:3787', ['What is this place?', 'What invaders?', 'How can I help?']);
         expect(said).toContain('From here we send launches out to the nearby islands to beat back the invaders.');
         expect(said).toContain("If you go and wait in the lander there that'd really help.");
+    });
+
+    it('has a smith who mends worn Barrows armour for coins', async () => {
+        const [helm, coins] = [gameId('rs:dharoks_helm'), gameId('rs:coins')];
+        self().inventory.clear();
+        self().giveItem(itemFamilies.wear({ itemId: helm, amount: 1 }, 500));
+        self().giveItem({ itemId: coins, amount: 30_100 });
+        const smith = scene.world.npcList.find(each => each?.key === 'rs:squire:3797')!;
+        await goTo(smith.position.x, smith.position.y);
+        await player.openTab(3);
+        await time.advance(1);
+        await player.click('item:0', 'Use');
+        await player.click(`npc:${smith.worldIndex}`, 'Use');
+        const said = await talkThrough(player, time, ['Repair that item: 30000 coins.']);
+        expect(said).toContain('There you go, happy doing business with you!');
+        expect(self().inventory.amount(coins)).toBe(100);
+        expect(self().inventory.items[0]).toEqual({ itemId: helm, amount: 1 });
     });
 
     it('is left for Port Sarim', async () => {

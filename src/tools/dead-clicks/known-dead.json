@@ -1747,7 +1747,7 @@
         "Sorin: talk-to": ["rs:sorin:3542"],
         "Sphinx: talk-to": ["rs:sphinx"],
         "Spirit of Scorpius: talk-to": ["rs:spirit_of_scorpius"],
-        "Squire: talk-to": ["rs:squire:3796","rs:squire:3797","rs:squire:3798","rs:squire:3799","rs:squire:3802"],
+        "Squire: talk-to": ["rs:squire:3796","rs:squire:3798","rs:squire:3799","rs:squire:3802"],
         "Stanford: talk-to": ["rs:stanford"],
         "Strange Old Man: talk-to": ["rs:strange_old_man"],
         "Street urchin: talk-to": ["rs:street_urchin"],
