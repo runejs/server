@@ -24,10 +24,10 @@ describe("the Void Knights' Outpost", () => {
     };
     /** Over the gangplank of that id, by the name the client has for it. */
     const cross = async (id: number) => {
-        const { objects } = await player.look();
-        const plank = objects.find(({ ref }) => ref.startsWith(`object:${id}@`));
+        const { entities } = await player.look(4);
+        const plank = entities.find(entity => entity.type === 'object' && entity.id === id);
         if (!plank) {
-            throw new Error(`No gangplank ${id} in sight; in sight: ${objects.map(({ ref }) => ref).join(' ')}`);
+            throw new Error(`No gangplank ${id} in sight of ${at()}.`);
         }
         await player.click(plank.ref, 'Cross');
         await time.advance(5);
