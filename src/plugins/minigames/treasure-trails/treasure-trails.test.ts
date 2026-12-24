@@ -74,9 +74,13 @@ describe('the scrolls', () => {
                 return [];
             }
             const { object, x, y, level } = search;
+            // What the map file has over a bridge stands a level down, as the engine has it (chunk-manager.ts)
+            const bridge = (store.regionStore.getMapFile(x >> 6, y >> 6)!.tileSettings[1][x & 63][y & 63] & 2) === 2;
             const there = store.regionStore
                 .getLandscapeFile(x >> 6, y >> 6)!
-                .landscapeObjects.some(each => each.objectId === object && each.x === x && each.y === y && each.level === level);
+                .landscapeObjects.some(
+                    each => each.objectId === object && each.x === x && each.y === y && each.level - (bridge ? 1 : 0) === level,
+                );
             const opens = [...furniture.opens.chests, ...furniture.opens.drawers].some(({ closed }) => closed === object);
             const options = (store.configStore.objectStore.getObject(object)!.options ?? []).map(option => option?.toLowerCase());
             return there && (opens || options.includes('search')) && (opens || !search.lock) ? [] : [scroll];

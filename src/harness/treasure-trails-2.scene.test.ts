@@ -33,6 +33,8 @@ describe('treasure trails, level 2', () => {
         self().teleport(new Position(at.x, at.y, at.level ?? 0));
         await time.advance(4);
     };
+    const spawn = (key: string, { x, y }: { x: number; y: number }) =>
+        scene.world.spawnNpc(key, new Position(x, y, 0), 'SOUTH', 0, null, { respawn: false });
     const use = async (id: number, at: { x: number; y: number }, option: string): Promise<void> => {
         const thing = (await player.look(8)).entities.find(e => e.type === 'object' && e.id === id && e.at.x === at.x && e.at.y === at.y);
         if (!thing) {
@@ -41,7 +43,8 @@ describe('treasure trails, level 2', () => {
         await clickInView(player, time, thing.ref, option);
     };
     const talkTo = async (key: string, near: { x: number; y: number }): Promise<void> => {
-        const npc = await scene.spawnNpc(key, near, 'SOUTH');
+        const npc = await spawn(key, near);
+        await time.advance(2);
         const seen = (await player.look(8)).entities.find(e => e.type === 'npc' && e.index === npc.worldIndex)!;
         await clickInView(player, time, seen.ref, 'Talk-to');
     };
@@ -73,7 +76,7 @@ describe('treasure trails, level 2', () => {
         await use(375, search!, 'Open');
         expect(await talkThrough(player, time)).toContain('Property of Clock Tower Monastery.');
 
-        const monk = await scene.spawnNpc('rs:monk:281', { x: x - 1, y: y - 2 }, 'SOUTH');
+        const monk = await spawn('rs:monk:281', { x: x - 1, y: y - 2 });
         const where = monk.position.clone();
         dealDamage(monk, { damage: 50, source: self() });
         await time.advance(8);
