@@ -18,6 +18,7 @@ import {
     beyond,
     exitPortals,
     fitsThePlot,
+    keepsAnything,
     kindOf,
     roomAt,
     turnsThatMeet,
@@ -49,6 +50,9 @@ const Refusal = {
     supports: "You can't remove a room supporting another room.",
     nothingBelow: "You can't build a room here, you need a room to build on.",
     gardenAbove: 'A garden can only be on ground floor.',
+    // UNVERIFIED (MF-133): ours, for "You can only have one costume room" and that what is in it must come out first (the manual, article 2870)
+    only: ({ name }: RoomKind) => `You can only have one ${name.toLowerCase()}.`,
+    keeps: 'You need to take everything out of its furniture first.',
     // UNVERIFIED (MF-117): ours, for the rooms that are still to come
     notYet: 'That room cannot be built yet.',
 };
@@ -83,6 +87,10 @@ export const removeRoom = async (player: Player, home: Home, room: OwnedRoom, st
     }
     if (roomAt(house, { ...room, level: room.level + 1 })) {
         await tell(player, Refusal.supports);
+        return;
+    }
+    if (keepsAnything(room)) {
+        await tell(player, Refusal.keeps);
         return;
     }
     const pieces = piecesIn(room);
@@ -190,6 +198,10 @@ const chooseRoom: buttonActionHandler = async ({ player, buttonId }) => {
     }
     if (kind.open && place.level > 0) {
         await tell(player, Refusal.gardenAbove);
+        return;
+    }
+    if (kind.only && home.house.rooms.some(room => room.kind === kind.key)) {
+        await tell(player, Refusal.only(kind));
         return;
     }
     // What the player has learnt, not what they have drunk: a room stays (2009scape)

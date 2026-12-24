@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2567, 2568 and 2571 (28 August to 2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2567, 2568 and 2571 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -367,6 +367,41 @@
                 "repair": {
                     "set": "repair_benches",
                     "hotspots": [15448]
+                }
+            }
+        },
+        "costume_room": {
+            "name": "Costume room",
+            "level": 42,
+            "cost": 50000,
+            "button": 171,
+            "from": [1904, 5064],
+            "doors": [3],
+            "only": true,
+            "spots": {
+                "cape_rack": {
+                    "set": "cape_racks",
+                    "hotspots": [18810]
+                },
+                "magic_wardrobe": {
+                    "set": "magic_wardrobes",
+                    "hotspots": [18811]
+                },
+                "toy_box": {
+                    "set": "toy_boxes",
+                    "hotspots": [18812]
+                },
+                "treasure_chest": {
+                    "set": "treasure_chests",
+                    "hotspots": [18813]
+                },
+                "fancy_dress_box": {
+                    "set": "fancy_dress_boxes",
+                    "hotspots": [18814]
+                },
+                "armour_case": {
+                    "set": "armour_cases",
+                    "hotspots": [18815]
                 }
             }
         }
@@ -2868,6 +2903,313 @@
                         "rs:limestone_brick": 1
                     },
                     "objects": [13715]
+                }
+            ]
+        },
+        "fancy_dress_boxes": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_costume_box",
+                    "icon": "rs:oak_costume_box",
+                    "level": 44,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [18772],
+                    "flatpack": "rs:oak_fdb"
+                },
+                {
+                    "key": "teak_costume_box",
+                    "icon": "rs:teak_costume_box",
+                    "level": 62,
+                    "xp": 180,
+                    "materials": {
+                        "rs:teak_plank": 2
+                    },
+                    "objects": [18774],
+                    "flatpack": "rs:teak_fdb"
+                },
+                {
+                    "key": "mahogany_costume_box",
+                    "icon": "rs:mahogany_cos_box",
+                    "level": 80,
+                    "xp": 280,
+                    "materials": {
+                        "rs:mahogany_plank": 2
+                    },
+                    "objects": [18776],
+                    "flatpack": "rs:mahogany_fdb"
+                }
+            ]
+        },
+        "armour_cases": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_armour_case",
+                    "icon": "rs:oak_armour_case",
+                    "level": 46,
+                    "xp": 180,
+                    "materials": {
+                        "rs:oak_plank": 3
+                    },
+                    "objects": [18778],
+                    "flatpack": "rs:oak_armour_case:9859"
+                },
+                {
+                    "key": "teak_armour_case",
+                    "icon": "rs:teak_armour_case",
+                    "level": 64,
+                    "xp": 270,
+                    "materials": {
+                        "rs:teak_plank": 3
+                    },
+                    "objects": [18780],
+                    "flatpack": "rs:teak_armour_case:9860"
+                },
+                {
+                    "key": "mahogany_armour_case",
+                    "icon": "rs:m_gany_arm_r_case",
+                    "level": 82,
+                    "xp": 420,
+                    "materials": {
+                        "rs:mahogany_plank": 3
+                    },
+                    "objects": [18782],
+                    "flatpack": "rs:m_armour_case"
+                }
+            ]
+        },
+        "treasure_chests": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_treasure_chest",
+                    "icon": "rs:oak_treasure_chest",
+                    "level": 48,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [18804],
+                    "flatpack": "rs:oak_treasure_chest:9862"
+                },
+                {
+                    "key": "teak_treasure_chest",
+                    "icon": "rs:teak_treas_chest",
+                    "level": 66,
+                    "xp": 180,
+                    "materials": {
+                        "rs:teak_plank": 2
+                    },
+                    "objects": [18806],
+                    "flatpack": "rs:teak_tr_sure_chest"
+                },
+                {
+                    "key": "mahogany_treasure_chest",
+                    "icon": "rs:m_gany_tres_chest",
+                    "level": 84,
+                    "xp": 280,
+                    "materials": {
+                        "rs:mahogany_plank": 2
+                    },
+                    "objects": [18808],
+                    "flatpack": "rs:m_treasure_chest"
+                }
+            ]
+        },
+        "toy_boxes": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_toy_box",
+                    "icon": "rs:oak_toy_box",
+                    "level": 50,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [18798],
+                    "flatpack": "rs:oak_toy_box:9849"
+                },
+                {
+                    "key": "teak_toy_box",
+                    "icon": "rs:teak_toy_box",
+                    "level": 68,
+                    "xp": 180,
+                    "materials": {
+                        "rs:teak_plank": 2
+                    },
+                    "objects": [18800],
+                    "flatpack": "rs:teak_toy_box:9850"
+                },
+                {
+                    "key": "mahogany_toy_box",
+                    "icon": "rs:mahogany_toy_box",
+                    "level": 86,
+                    "xp": 280,
+                    "materials": {
+                        "rs:mahogany_plank": 2
+                    },
+                    "objects": [18802],
+                    "flatpack": "rs:mahogany_toy_box:9851"
+                }
+            ]
+        },
+        "magic_wardrobes": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_wardrobe",
+                    "icon": "rs:oak_wardrobe:9829",
+                    "level": 42,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 4
+                    },
+                    "objects": [18784],
+                    "flatpack": "rs:oak_mage_wardrobe"
+                },
+                {
+                    "key": "carved_oak_wardrobe",
+                    "icon": "rs:carved_oak_drobe",
+                    "level": 51,
+                    "xp": 360,
+                    "materials": {
+                        "rs:oak_plank": 6
+                    },
+                    "objects": [18786],
+                    "flatpack": "rs:carved_oak_mw"
+                },
+                {
+                    "key": "teak_wardrobe",
+                    "icon": "rs:teak_wardrobe:9831",
+                    "level": 60,
+                    "xp": 360,
+                    "materials": {
+                        "rs:teak_plank": 4
+                    },
+                    "objects": [18788],
+                    "flatpack": "rs:teak_mw"
+                },
+                {
+                    "key": "carved_teak_wardrobe",
+                    "icon": "rs:carved_teak_drobe",
+                    "level": 69,
+                    "xp": 500,
+                    "materials": {
+                        "rs:teak_plank": 6
+                    },
+                    "objects": [18790],
+                    "flatpack": "rs:carved_teak_mw"
+                },
+                {
+                    "key": "mahogany_wardrobe",
+                    "icon": "rs:mahogany_drobe:9833",
+                    "level": 78,
+                    "xp": 540,
+                    "materials": {
+                        "rs:mahogany_plank": 4
+                    },
+                    "objects": [18792],
+                    "flatpack": "rs:mahogany_mw"
+                },
+                {
+                    "key": "gilded_wardrobe",
+                    "icon": "rs:gilded_wardrobe:9834",
+                    "level": 87,
+                    "xp": 860,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [18794],
+                    "flatpack": "rs:gilded_mw"
+                },
+                {
+                    "key": "marble_wardrobe",
+                    "icon": "rs:marble_wardrobe",
+                    "level": 96,
+                    "xp": 500,
+                    "materials": {
+                        "rs:marble_block": 1
+                    },
+                    "objects": [18796],
+                    "flatpack": "rs:marble_mw"
+                }
+            ]
+        },
+        "cape_racks": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "oak_cape_rack",
+                    "icon": "rs:oak_cape_rack",
+                    "level": 54,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 4
+                    },
+                    "objects": [18766],
+                    "flatpack": "rs:oak_cape_rack:9843"
+                },
+                {
+                    "key": "teak_cape_rack",
+                    "icon": "rs:teak_cape_rack",
+                    "level": 63,
+                    "xp": 360,
+                    "materials": {
+                        "rs:teak_plank": 4
+                    },
+                    "objects": [18767],
+                    "flatpack": "rs:teak_cape_rack:9844"
+                },
+                {
+                    "key": "mahogany_cape_rack",
+                    "icon": "rs:m_gany_cape_rack",
+                    "level": 72,
+                    "xp": 560,
+                    "materials": {
+                        "rs:mahogany_plank": 4
+                    },
+                    "objects": [18768],
+                    "flatpack": "rs:m_gany_cape_rack:9845"
+                },
+                {
+                    "key": "gilded_cape_rack",
+                    "icon": "rs:gilded_cape_rack",
+                    "level": 81,
+                    "xp": 860,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [18769],
+                    "flatpack": "rs:gilded_cape_rack:9846"
+                },
+                {
+                    "key": "marble_cape_rack",
+                    "icon": "rs:marble_cape_rack",
+                    "level": 90,
+                    "xp": 500,
+                    "materials": {
+                        "rs:marble_block": 1
+                    },
+                    "objects": [18770],
+                    "flatpack": "rs:marble_cape_rack:9847"
+                },
+                {
+                    "key": "magical_cape_rack",
+                    "icon": "rs:magical_cape_rack",
+                    "level": 99,
+                    "xp": 1000,
+                    "materials": {
+                        "rs:magic_stone:8788": 1
+                    },
+                    "objects": [18771],
+                    "flatpack": "rs:magic_cape_rack"
                 }
             ]
         }

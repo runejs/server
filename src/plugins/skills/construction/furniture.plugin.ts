@@ -10,7 +10,7 @@ import { furnitureMenuHook, openFurnitureMenu } from './furniture-menu';
 import { type Home, homeOf, ownHomeOf } from './home';
 import { canTakeBack, hasMaterials, hindrance, takeBack, takeMaterials, toolMissing } from './materials';
 import { hammerNail } from './nails';
-import { type OwnedRoom, STAIRS, exitPortals, hallAtOtherEnd, kindOf } from './owned-house';
+import { type OwnedRoom, STAIRS, exitPortals, hallAtOtherEnd, keepsAnything, kindOf } from './owned-house';
 import { type Piece, type Spot, type Way, looksOf, rooms, spotOf } from './rooms';
 
 /**
@@ -214,6 +214,11 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
         player.sendMessage(LAST_PORTAL);
         return;
     }
+    if (keepsAnything(room, spot.key)) {
+        // UNVERIFIED (MF-133): the words are ours, for "you cannot remove any ... unless you have taken all ... out" (the manual, article 2870)
+        player.sendMessage('You need to take everything out of it first.');
+        return;
+    }
     if (!canTakeBack(player, [piece])) {
         player.sendMessage(NO_ROOM_FOR_IT);
         return;
@@ -221,7 +226,14 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
     let sure = false;
     await dialogue([player], [options => titled('Really remove it?', ['Yes', [execute(() => (sure = true))], 'No', []])]);
     const stillThere = home.house.rooms.includes(room) && room.pieces[spot.key] === piece.key;
-    if (!sure || !stillThere || ownHomeOf(player) !== home || !home.building || !canTakeBack(player, [piece])) {
+    if (
+        !sure ||
+        !stillThere ||
+        ownHomeOf(player) !== home ||
+        !home.building ||
+        !canTakeBack(player, [piece]) ||
+        keepsAnything(room, spot.key)
+    ) {
         return;
     }
     player.playAnimation(REMOVE);

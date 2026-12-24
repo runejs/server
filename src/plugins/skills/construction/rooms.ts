@@ -61,6 +61,8 @@ export interface RoomKind {
     doors: number[];
     /** Under the sky: a garden has no walls. */
     open: boolean;
+    /** A house has only one of it. */
+    only?: boolean;
     spots: Spot[];
     /** Hotspots there is nothing to build on yet, which are not shown. */
     waiting: number[];

@@ -15,6 +15,8 @@ export interface OwnedRoom {
     turn: number;
     /** What is built on each of its spots, by their keys. */
     pieces: Record<string, string>;
+    /** What is kept in them: by the spot, each line of its list, and the items of it. */
+    kept?: Record<string, Record<string, string[]>>;
 }
 
 export interface OwnedHouse {
@@ -75,6 +77,10 @@ const STEPS = [
     { x: 0, y: -1 },
 ];
 export const beyond = ({ x, y, level }: Place, side: number): Place => ({ x: x + STEPS[side].x, y: y + STEPS[side].y, level });
+
+/** Whether anything is kept in a room's furniture, or on one spot of it. */
+export const keepsAnything = ({ kept = {} }: OwnedRoom, spot?: string): boolean =>
+    Object.entries(kept).some(([key, lines]) => (spot === undefined || key === spot) && Object.keys(lines).length > 0);
 
 export const roomAt = (house: OwnedHouse, { x, y, level }: Place): OwnedRoom | undefined =>
     house.rooms.find(room => room.x === x && room.y === y && room.level === level);

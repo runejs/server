@@ -91,7 +91,7 @@ const workAt = async (player: Player, home: Home, bench: LandscapeObject, finish
     return true;
 };
 
-/** The workbench's screen (397): a button for each kind, down to the clocks. Those below, the costume room's, come with it. */
+/** The workbench's screen (397): a button for each kind, in the order of its labels. */
 const BENCH_SCREEN = 397;
 const FIRST_KIND = 111;
 const KINDS: { button: number; offer: Pick<Spot, 'way' | 'pieces'> }[] = (
@@ -106,6 +106,12 @@ const KINDS: { button: number; offer: Pick<Spot, 'way' | 'pieces'> }[] = (
         ['bedroom', 'dresser'],
         ['bedroom', 'wardrobe'],
         ['bedroom', 'clock'],
+        ['costume_room', 'cape_rack'],
+        ['costume_room', 'magic_wardrobe'],
+        ['costume_room', 'armour_case'],
+        ['costume_room', 'treasure_chest'],
+        ['costume_room', 'fancy_dress_box'],
+        ['costume_room', 'toy_box'],
     ] as const
 ).map(([room, spot], kind) => ({ button: FIRST_KIND + kind, offer: rooms.get(room)!.spots.find(({ key }) => key === spot)! }));
 /** "Up to level 20 Construction", 40, 60, 80, and everything. */
