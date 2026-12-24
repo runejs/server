@@ -45,6 +45,8 @@ export class OutboundPacketHandler {
     private socket: Socket;
     private updatingQueue: Buffer[];
     private packetQueue: Buffer[];
+    /** The composed map the client was sent last. */
+    private composedMapSent: ComposedMap | null = null;
 
     public constructor(player: Player) {
         this.updatingQueue = [];
@@ -807,16 +809,30 @@ export class OutboundPacketHandler {
     }
 
     /**
-     * Sends the part of a composed map around where the player stands, piece by piece: the client copies them from its own cache and
-     * turns them. After them come the keys of the map squares they are from, each once, in the order the client meets them.
+     * Sends the part of a composed map around where the player stands. The client passes over a map around the piece it has one around already
+     * (MovedStatics.method789), so another map there is sent a piece aside first: the game puts a house on other ground each time (OSRS, cap1102).
      */
     public sendComposedMap(map: ComposedMap): void {
-        this.player.lastMapRegionUpdatePosition = this.player.position;
+        const { lastMapRegionUpdatePosition: last, position } = this.player;
+        const inPlace = last.chunkX === position.chunkX && last.chunkY === position.chunkY;
+        if (inPlace && this.composedMapSent !== map) {
+            this.sendComposedMapAround(map, 1);
+        }
+        this.composedMapSent = map;
+        this.sendComposedMapAround(map, 0);
+        this.player.lastMapRegionUpdatePosition = position;
+    }
+
+    /**
+     * Sends a composed map piece by piece, around the piece so many west of the player's: the client copies them from its own cache and turns them. After
+     * them come the keys of the map squares they are from, each once, in the order the client meets them.
+     */
+    private sendComposedMapAround(map: ComposedMap, west: number): void {
         const { chunkLocalX, chunkLocalY, chunkX, chunkY, level } = this.player.position;
         const packet = new Packet(23, PacketType.DYNAMIC_LARGE);
         packet.put(chunkLocalY, 'short');
-        packet.put(chunkLocalX, 'short', 'le');
-        packet.put(chunkX + PIECES_BEFORE, 'short');
+        packet.put(chunkLocalX + west * PIECE, 'short', 'le');
+        packet.put(chunkX - west + PIECES_BEFORE, 'short');
         packet.put(level);
         packet.put(chunkY + PIECES_BEFORE, 'short');
 
@@ -825,7 +841,7 @@ export class OutboundPacketHandler {
         for (let at = 0; at < LEVELS; at++) {
             for (let x = 0; x < PIECES_SENT; x++) {
                 for (let y = 0; y < PIECES_SENT; y++) {
-                    const piece = map.pieceAt({ x: (chunkX + x) * PIECE, y: (chunkY + y) * PIECE, level: at });
+                    const piece = map.pieceAt({ x: (chunkX - west + x) * PIECE, y: (chunkY + y) * PIECE, level: at });
                     packet.putBits(1, piece ? 1 : 0);
                     if (!piece) {
                         continue;
