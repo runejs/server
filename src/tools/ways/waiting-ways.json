@@ -45,7 +45,7 @@
         "6547 open",
         "6560 climb-down"
     ],
-    "Dragon Slayer, which is not built": ["2586 open", "2593 cross", "2595 open", "2605 climb-down"],
+    "Dragon Slayer, which is not built": ["2586 open", "2593 cross", "2595 open", "2605 climb-down", "2606 open"],
     "Druidic Ritual, which is not built": ["2143 open", "2144 open"],
     "Dwarf Cannon, which is not built": ["3 open", "11 climb-up", "15604 open", "15605 open"],
     "Elemental Workshop I, which is not built": ["3390 open", "3391 open", "3415 climb-down"],
@@ -108,6 +108,8 @@
     "The Eyes of Glouphrie, which is not built": ["17269 walk-across", "17282 operate"],
     "The Feud, which is not built": ["6238 open", "6240 open", "6242 climb-up", "6244 climb-up", "6261 climb-up"],
     "The Fight Arena, which is not built": ["81 open"],
+    "The Fight Cave, which waits for the end of the freeze": ["9356 enter"],
+    "The Fight Pit, which waits for the end of the freeze": ["9369 pass"],
     "The Fishing Trawler, which waits for the end of the freeze": ["2178 cross"],
     "The Fremennik Trials, which is not built": [
         "4147 enter",
