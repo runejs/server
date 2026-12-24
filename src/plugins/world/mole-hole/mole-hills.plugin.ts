@@ -7,6 +7,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
+import { brightnessOf } from '@plugins/items/light-sources';
 
 /**
  * Into the Giant Mole's hole and out again. A spade dug on one of the six mole hills of Falador Park (12202, on the 435's
@@ -14,8 +15,11 @@ import { schedule } from '@engine/world/task';
  * (rsprox 1638), where a dig from the tile beside the hill did nothing. The way out is the rope at the south end, up the
  * well south of the White Knights' Castle (the wiki's Mole Hole).
  *
- * The hills had no option to look inside until 25 June 2015 (the same page), and none in the 435 cache. The light source the
- * tunnels asked for (the RuneScape wiki, June 2007) is not asked for, as the server has none yet.
+ * The hills had no option to look inside until 25 June 2015 (the same page), and none in the 435 cache.
+ *
+ * "To get into the Lair, you will require a spade, light source and tinderbox" (Jagex's Knowledge Base, article 2749). The tinderbox is
+ * advice: nobody is asked for it. UNVERIFIED (CW-85): the line to one without a light, 2009scape's; a recording, or a film before
+ * 2008, of one refused would settle it.
  */
 const HILLS = [
     [2984, 3387],
@@ -46,6 +50,10 @@ const digWithSpade: itemInteractionActionHandler = ({ player }) => {
         return PASS;
     }
     if (player.delayManager.isDelayed()) {
+        return;
+    }
+    if (brightnessOf(player) === 0) {
+        player.sendMessage("It's going to be dark down there, I should bring a light source.");
         return;
     }
     player.playAnimation(DIG);

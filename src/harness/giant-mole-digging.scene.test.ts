@@ -15,6 +15,8 @@ import type { Lockstep } from './time';
  * (3315) a tick after that, and fights whoever finds her there.
  */
 const [DOWN, UP, STRIKE] = [3314, 3315, 3312];
+const [CANDLE, LIT_CANDLE, LIT_LANTERN] = [36, 33, 4550];
+const MUD = 226;
 const BLOWS = 40;
 
 const mole = (): Npc => activeWorld.npcList.find(npc => npc?.exists && npc.key === 'rs:giant_mole') as Npc;
@@ -110,4 +112,39 @@ describe('the Giant Mole struck in her hole', () => {
         );
         expect(cramped).toEqual([]);
     });
+});
+
+describe('the mud she throws', () => {
+    it('runs down the screen of one beside her, and puts out a candle but not a lantern', async () => {
+        const scene = await Scene.create({ seed: 660, leaveOutNpcSpawns: [] });
+        try {
+            scene.placePlayer({
+                at: { x: 1757, y: 5189 },
+                skills: { hitpoints: 99 },
+                inventory: [LIT_CANDLE, LIT_LANTERN],
+                settings: { autoRetaliateEnabled: false },
+            });
+            const { player, time } = await scene.begin();
+            const me = scene.world.findPlayer(scene.username)!;
+            me.skills.setLevel('hitpoints', 5000);
+            const her = mole();
+            const said: string[] = [];
+            const shown = new Set<number | null>();
+            for (let blow = 0; blow < 400 && !shown.has(MUD); blow++) {
+                me.teleport(new Position(her.position.x - 1, her.position.y));
+                setHitpoints(her, 90);
+                queueHit(her, { source: me, damage: 1, kind: 'hit', combatType: 'melee', delay: 0 });
+                const seen = (await time.advance(1)).observations;
+                said.push(...seen.filter(({ type }) => type === 'message.ReceiveChatboxMessage').map(({ message }) => String(message)));
+                shown.add((await player.look(0)).interfaces.walkable);
+            }
+            expect(shown.has(MUD)).toBe(true);
+            expect(said).toContain('Your candle seems to have been extinguished by the mud.');
+            expect(me.inventory.items.slice(0, 2).map(item => item?.itemId)).toEqual([CANDLE, LIT_LANTERN]);
+            await time.advance(6);
+            expect((await player.look(0)).interfaces.walkable).not.toBe(MUD);
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
 });

@@ -4,57 +4,94 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type Area, areaContains } from '@engine/world/map/area';
+import { isOnlyLight, lightChanged } from '@plugins/world/darkness/darkness';
+import { setDropRule } from './item-rules';
+import { LIGHT_SOURCES, litLight } from './light-sources';
 
 /**
- * Candles and torches lit with a tinderbox and put out again: Lost City 377's light_source.rs2, whose candles light without a word.
- * The lanterns, and the dark they are for, are not built.
- *
- * UNVERIFIED (LI-1): that nothing is said when one is put out. No source has a line or a sound. A recording, or a video of
- * 2005-07, would settle it.
+ * Candles, torches, lamps and lanterns (light-sources.ts) lit with a tinderbox and put out again, for no experience (Jagex's
+ * Knowledge Base, article 2192, 2 November 2006). The lines and the lantern's sound are recorded in OSRS (captures 75, 101, 1108, 1698,
+ * 1843, 3015, 3308 and 4053); a torch is lit without a sound.
  */
 const TINDERBOX = 'rs:tinderbox';
-const TORCH = { unlit: 'rs:unlit_torch', lit: 'rs:lit_torch' };
-const LIGHTS = [{ unlit: 'rs:candle', lit: 'rs:lit_candle' }, { unlit: 'rs:black_candle', lit: 'rs:lit_black_candle' }, TORCH];
-/** The Fishing Platform, whose crossing wets the tinderbox. */
+const TORCH = 'rs:unlit_torch';
+const LANTERN_LIT = 'rs:sound/skill_light_candle';
+/** The Fishing Platform, whose crossing wets the tinderbox (Lost City 377's light_source.rs2). */
 const PLATFORM: Area = { x: 2760, y: 3271, w: 45, h: 57 };
 
 const light: itemOnItemActionHandler = ({ player, usedItem, usedWithItem, usedSlot, usedWithSlot }) => {
-    const kind = LIGHTS.find(({ unlit }) => [usedItem.itemId, usedWithItem.itemId].includes(gameId(unlit)));
-    if (!kind) {
+    const source = LIGHT_SOURCES.find(({ unlit }) => [usedItem.itemId, usedWithItem.itemId].includes(gameId(unlit)));
+    if (!source) {
         return;
     }
-    if (kind === TORCH && areaContains(PLATFORM, player.position)) {
+    if (source.unlit === TORCH && areaContains(PLATFORM, player.position)) {
         player.sendMessage("Your tinderbox is damp from the sea crossing. It won't light here.");
         return;
     }
-    const slot = usedItem.itemId === gameId(kind.unlit) ? usedSlot : usedWithSlot;
-    player.inventory.set(slot, { itemId: gameId(kind.lit), amount: 1 });
-    if (kind === TORCH) {
-        player.sendMessage('You light the lit torch.');
+    if (player.skills.getLevel('firemaking') < source.level) {
+        // UNVERIFIED (CW-80): the line, 2009scape's. A recording, or a film before 2007, of one refused would settle it
+        player.sendMessage(`You need a Firemaking level of at least ${source.level} to light this.`);
+        return;
     }
+    const slot = usedItem.itemId === gameId(source.unlit) ? usedSlot : usedWithSlot;
+    player.inventory.set(slot, { itemId: gameId(source.lit), amount: 1 });
+    if (source.lights) {
+        player.sendMessage(source.lights);
+    }
+    if (source.called === 'lantern') {
+        player.playSound(LANTERN_LIT);
+    }
+    lightChanged(player);
 };
 
-const putOut: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
-    const kind = LIGHTS.find(({ lit }) => gameId(lit) === itemId);
-    if (kind && player.inventory.items[itemSlot]?.itemId === itemId) {
-        player.inventory.set(itemSlot, { itemId: gameId(kind.unlit), amount: 1 });
+/**
+ * Nobody puts out, or drops, the one light they have in the dark: "at any time, unless it is the only light source in a dark area" (the
+ * OSRS wiki's Light sources).
+ *
+ * UNVERIFIED (CW-81): the two lines, and that a drop is refused as well, which are 2009scape's; and the candle's line and the lamp's as
+ * they are put out, after the torch's and the lantern's, which are recorded. A recording of each would settle it.
+ */
+const WITHOUT = 'would leave you without a light source.';
+
+const extinguish: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
+    const source = litLight(itemId);
+    if (!source || player.inventory.items[itemSlot]?.itemId !== itemId) {
+        return;
     }
+    if (source.brightness > 0 && isOnlyLight(player)) {
+        player.sendMessage(`Extinguishing the ${source.called} ${WITHOUT}`);
+        return;
+    }
+    player.inventory.set(itemSlot, { itemId: gameId(source.unlit), amount: 1 });
+    player.sendMessage(`You extinguish the ${source.called}.`);
+    lightChanged(player);
 };
+
+setDropRule('only-light', (player, item) => {
+    const source = litLight(item.itemId);
+    if (!source?.brightness || !isOnlyLight(player)) {
+        return false;
+    }
+    player.sendMessage(`Dropping the ${source.called} ${WITHOUT}`);
+    return true;
+});
+
+const unlit = [...new Set(LIGHT_SOURCES.map(source => source.unlit))];
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:lights',
     hooks: [
         {
             type: 'item_on_item',
-            items: LIGHTS.map(({ unlit }) => ({ item1: gameId(TINDERBOX), item2: gameId(unlit) })),
+            items: unlit.map(key => ({ item1: gameId(TINDERBOX), item2: gameId(key) })),
             handler: light,
         },
         {
             type: 'item_interaction',
             widgets: widgets.inventory,
-            itemIds: LIGHTS.map(({ lit }) => lit),
+            itemIds: LIGHT_SOURCES.map(({ lit }) => lit),
             options: 'extinguish',
-            handler: putOut,
+            handler: extinguish,
         },
     ],
 };

@@ -11,7 +11,6 @@
     ],
     "Farming's containers, with Farming": ["rs:basket fill", "rs:compost empty", "rs:empty_sack fill"],
     "Castle Wars, which is not built": ["rs:barricade set-up"],
-    "Light sources, which are not built": ["rs:lit_bug_lantern extinguish"],
     "Chompy birds and the quests of the ogres, which are not built": [
         "rs:balloon_toad release",
         "rs:balloon_toad release-all",
