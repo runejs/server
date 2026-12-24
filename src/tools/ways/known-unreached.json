@@ -50,7 +50,6 @@
         "51_61 Rogues' Castle": ["rs:rogue"]
     },
     "freeze: Pest Control": {
-        "41_41 Void Knights' Outpost": ["object 14367","rs:banker","rs:squire:3796","rs:squire:3798","rs:squire:3799","rs:warrior:1318"]
     },
     "freeze: Tai Bwo Wannai Cleanup": {
         "44_48 Hardwood Grove": ["object 9034","object 9036","rs:snake"]

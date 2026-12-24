@@ -32,6 +32,9 @@ export const Route = {
     BRIMHAVEN_TO_ARDOUGNE: 8,
     CAIRN_ISLE_TO_PORT_KHAZARD: 10,
     CAIRN_ISLE_TO_PORT_SARIM: 13,
+    // By Jagex's names for the ship's ways there, sarim_voidknight and voidknight_sarim
+    PORT_SARIM_TO_VOID_KNIGHTS: 14,
+    VOID_KNIGHTS_TO_PORT_SARIM: 15,
 } as const;
 
 export interface Voyage {
@@ -136,6 +139,8 @@ export interface Gangplank {
     boarding: boolean;
     message?: string;
     quiet?: boolean;
+    /** Turned the other way round in the map than the ships' of 2004 are: the Void Knights'. */
+    turned?: boolean;
 }
 
 /** ~gangplank_dir_mod: west and north planks lead one way, east and south the other. */
@@ -149,7 +154,7 @@ const directionOf = (orientation: number): number => (orientation === 0 || orien
 const cross =
     (plank: Gangplank): objectInteractionActionHandler =>
     async ({ player, object }) => {
-        const way = directionOf(object.orientation) * (plank.boarding ? 1 : -1);
+        const way = directionOf(object.orientation) * (plank.boarding ? 1 : -1) * (plank.turned ? -1 : 1);
         const alongX = object.orientation === 0 || object.orientation === 2;
         // Boarding steps +x for a west plank and -y for a north one
         const [dx, dy] = alongX ? [way, 0] : [0, -way];
