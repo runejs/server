@@ -195,7 +195,7 @@ describe('the Stronghold of Security, Vault of War', () => {
             [1880, 5232],
             'object:16146@1881,5232',
             START,
-            'You climb the ladder which seems to twist and wind in all directions.',
+            'You climb up the ladder which seems to twist and wind in all directions.',
         ],
     ] as const)('is left by %s', async (_, [x, y], ref, to, line) => {
         await goTo(x, y);

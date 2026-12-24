@@ -113,6 +113,7 @@ describe('the Stronghold of Security, Catacomb of Famine', () => {
         await player.click('object:16080@2042,5246', 'Climb-up');
         await time.advance(5);
         expect(at()).toBe('1859,5243');
+        expect(await lines()).toContain('You climb up the ladder to the level above.');
     });
 
     it('has flesh crawlers that go for anybody', async () => {

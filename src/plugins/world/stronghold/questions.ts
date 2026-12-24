@@ -7,7 +7,7 @@ import * as data from '../../../../data/config/stronghold/questions.json';
 export interface Choice {
     say: string;
     reply: string;
-    /** Whether it lets the player through: the right one, and those that are only "Quite good". */
+    /** Whether it lets the player through: the right one, those that are only "Quite good", and one wrong one. */
     passes?: boolean;
     /** Where the reply is from, if not from a film. */
     from?: string;
@@ -36,7 +36,7 @@ export const doorSays = (player: Player, { npc, name }: Speaker, lines: string[]
 
 /**
  * Asks until an answer lets the player through: a wrong one is followed by another question at once (IMb-MoHY-lE, 5 November
- * 2006, 8:27). False when the player leaves off.
+ * 2006, 8:32). False when the player leaves off.
  */
 export const answersTheDoor = async (player: Player, { npc, name }: Speaker): Promise<boolean> => {
     for (;;) {

@@ -21,14 +21,12 @@ export const squeezeIn: objectInteractionActionHandler = async ({ player }) => {
 };
 
 const climb =
-    (to: () => Position, line?: string): objectInteractionActionHandler =>
+    (to: () => Position, line: string): objectInteractionActionHandler =>
     async ({ player }) => {
         player.playAnimation(REACH);
         await player.delayManager.scriptDelay(0);
         player.teleport(to());
-        if (line) {
-            player.sendMessage(line);
-        }
+        player.sendMessage(line);
     };
 
 /** The way down from a treasure room, asked about first (IMb-MoHY-lE, 5 November 2006, 3:29). */
@@ -60,24 +58,30 @@ const climbDown =
 
 export const climbDownToFamine = climbDown(startOfFamine);
 
-/** Both of War's ladders: Jagex's guide has the one in the last room lead "back into the light of the world above". */
+/**
+ * Both of War's ladders: Jagex's guide has the one in the last room lead "back into the light of the world above". The line: TpG5-e4ZdCU,
+ * 20 October 2006.
+ */
 export const climbToSurface = climb(surface, 'You climb up the ladder to the surface.');
 
 /**
  * War's chain and Famine's ropes: "ladders, ropes and chains leading upwards will return you to the start of the current level"
  * (Jagex's guide, 21 October 2006).
  *
- * UNVERIFIED (SOS-9): the line is 2009scape's. A film of one climbed would settle it.
+ * UNVERIFIED (SOS-9): that the line is this one's. It is said to one at the start of War, who came by some way other than the way out by
+ * the Cradle of Life (TpG5-e4ZdCU, 20 October 2006). A film of the chain climbed would settle it.
  */
-const TWISTS_AND_WINDS = 'You climb the ladder which seems to twist and wind in all directions.';
+const TWISTS_AND_WINDS = 'You climb up the ladder which seems to twist and wind in all directions.';
 export const climbChain = climb(startOfWar, TWISTS_AND_WINDS);
 export const climbRope = climb(startOfFamine, TWISTS_AND_WINDS);
 
 /**
- * UNVERIFIED (SOS-10): that the ladder at Famine's start leads to War's start, and without a word, is 2009scape's. A film of it climbed
- * would settle it.
+ * The ladders at the lower floors' starts. The line: TpG5-e4ZdCU, 20 October 2006, up from floor to floor.
+ *
+ * UNVERIFIED (SOS-10): that each leads to the start of the floor above is 2009scape's. A film of one climbed would settle it.
  */
-export const climbToWar = climb(startOfWar);
+const TO_THE_LEVEL_ABOVE = 'You climb up the ladder to the level above.';
+export const climbToWar = climb(startOfWar, TO_THE_LEVEL_ABOVE);
 
 /** A floor's portal, to its treasure room. */
 export interface Portal {
@@ -88,8 +92,8 @@ export interface Portal {
 }
 
 /**
- * For those with "a high enough combat level", or who "have completed this floor already" (Jagex's guide, 21 October 2006). Where it leads
- * and the line of entering are recorded (OSRS).
+ * For those with "a high enough combat level", or who "have completed this floor already" (Jagex's guide, 21 October 2006). The line
+ * is on film (lR35WRKmLxc, 8 July 2006); where it leads is recorded (OSRS).
  *
  * UNVERIFIED (SOS-11): the levels, OSRS's, and the refusal, 2009scape's. A page of 2006 with the numbers, and a film of somebody refused,
  * would settle them.

@@ -1,6 +1,6 @@
 {
-    "___source": "What the doors of the Stronghold of Security ask, read off two films: IMb-MoHY-lE of 5 November 2006 and MAfWZ7x-cO0 of 23 April 2007. 'passes' lets the player through. 'You recovery questions' is Jagex's own.",
-    "___unverified": "UNVERIFIED (SOS-7): what has a 'from' is on neither film: '2009' is 2009scape's, with Jagex's name put back and its typing errors mended, 'osrs' is today's, and 'ours' is the right answer's reply turned round, as the films' own replies to other questions are. A film of the reply would settle each.",
+    "___source": "What the doors of the Stronghold of Security ask, read off films: lR35WRKmLxc of 8 July 2006, e-ACKt36TYk of 27 October 2006, IMb-MoHY-lE of 5 November 2006 and MAfWZ7x-cO0 of 23 April 2007. 'passes' lets the player through. 'You recovery questions' is Jagex's own.",
+    "___unverified": "UNVERIFIED (SOS-7): what has a 'from' is on none of them: '2009' is 2009scape's, with Jagex's name put back and its typing errors mended, 'osrs' is today's, and 'ours' is the right answer's reply turned round, as the films' own replies to other questions are. A film of the reply would settle each.",
     "questions": [
         {
             "ask": "What do I do if a moderator asks me for my account details?",
@@ -29,8 +29,7 @@
                 {
                     "say": "No, it might steal my password.",
                     "passes": true,
-                    "reply": "Correct! The only safe add-on for RuneScape is the Window client available from our RuneScape Website.",
-                    "from": "2009"
+                    "reply": "Correct! The only safe add-on for RuneScape is the Windows client available from our RuneScape website."
                 },
                 {
                     "say": "I'll give it a try and see if I like it.",
@@ -138,10 +137,9 @@
                     "from": "2009"
                 },
                 {
-                    "say": "Game Inbox on the RuneScape Website.",
+                    "say": "Game Inbox on the RuneScape website.",
                     "passes": true,
-                    "reply": "Correct! We only contact our players via the game Inbox which you can access from our RuneScape website.",
-                    "from": "2009"
+                    "reply": "Correct! We only contact our players via the game Inbox which you can access from our RuneScape website."
                 }
             ]
         },
@@ -181,8 +179,7 @@
                 {
                     "say": "Don't tell them anything and inform Jagex through the game website.",
                     "passes": true,
-                    "reply": "Correct! By informing us we can have the site taken down so other people will not have their accounts hijacked by this scam.",
-                    "from": "2009"
+                    "reply": "Correct! By informing us we can have the site taken down so other people will not have their accounts hijacked by this scam. Remember that moderators are hand picked by Jagex."
                 }
             ]
         },
@@ -191,6 +188,8 @@
             "choices": [
                 {
                     "say": "Yes.",
+                    "passes": true,
+                    "___source": "Wrong, but let through: e-ACKt36TYk, 27 October 2006, 6:02 to 6:12.",
                     "reply": "Wrong! Jagex does NOT block your PIN so don't type it! Never use personal details for recoveries or bank PINs!"
                 },
                 {
@@ -225,8 +224,7 @@
                 {
                     "say": "No",
                     "passes": true,
-                    "reply": "Correct! This is the safest, both in terms of security and keeping your items! Leaving your character logged in can also allow someone to steal your items or entire account!",
-                    "from": "2009"
+                    "reply": "Correct! This is the safest, both in terms of security and keeping your items! Leaving your character logged in can also allow someone to steal your items or entire account!"
                 },
                 {
                     "say": "If I'm going to be quick.",
@@ -332,8 +330,7 @@
                 {
                     "say": "Don't tell them anything and click the 'Report Abuse' button.",
                     "passes": true,
-                    "reply": "Correct! Press the 'Report Abuse' button and fill in the offending player's name and the correct category.",
-                    "from": "2009"
+                    "reply": "Correct! Press the 'Report Abuse' button and fill in the offending player's name and the correct category."
                 }
             ]
         },
@@ -374,8 +371,7 @@
                 {
                     "say": "Don't tell them anything and click the 'Report Abuse' button.",
                     "passes": true,
-                    "reply": "Correct! Press the 'Report Abuse' button and fill in the offending player's name and the correct category.",
-                    "from": "2009"
+                    "reply": "Correct! Press the 'Report Abuse' button and fill in the offending player's name and the correct category."
                 }
             ]
         },
