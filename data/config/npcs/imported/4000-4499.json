@@ -11559,6 +11559,7 @@
                 }
             ],
             "max_range": 52,
+            "retaliates": false,
             "ignores_single_way": true,
             "experience_share": 0.0625
         }

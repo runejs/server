@@ -3,6 +3,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { bringEvent, eventOver, eventWith } from '@plugins/random-events/core/events';
 import { LANDINGS } from '@plugins/random-events/core/thrown';
 import type { Observation } from './clock';
@@ -233,7 +234,10 @@ describe('a random event that wants a word', () => {
 
     it('is a security guard who strikes one who ignores him, for no more than 2', async () => {
         bringEvent(me(), 'security guard');
-        const seen = (await time.advance(170)).observations;
+        const seen = (await time.advance(3)).observations;
+        // He puts up with a blow, too, as long as he only talks
+        dealDamage(visitors()[0], { damage: 1, source: me() });
+        seen.push(...(await time.advance(145)).observations);
         expect(lines(seen)).toEqual([
             'Stop right there Harness!',
             "Harness, I'm talking to you!",
@@ -243,6 +247,8 @@ describe('a random event that wants a word', () => {
         ]);
         const hits = seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage));
         expect(hits.length).toBeGreaterThan(5);
+        const said = seen.filter(o => o.type === 'npc.chat').at(-1)!.tick;
+        expect(seen.find(o => o.type === 'self.hit')!.tick - said).toBeGreaterThanOrEqual(4);
         expect(Math.max(...hits)).toBeLessThanOrEqual(2);
         me().teleport(new Position(FIELD.x, FIELD.y - 90, 0));
         await until(() => visitors().length === 0, 20);
@@ -259,6 +265,8 @@ describe('a random event that wants a word', () => {
         me().teleport(new Position(FIELD.x - 4, FIELD.y, 0));
         const seen = (await time.advance(40)).observations;
         expect(chicken.position.equals(at)).toBe(true);
+        // A word with every attack
+        expect(lines(seen).length).toBeGreaterThanOrEqual(9);
         expect(seen.some(o => o.type === 'message.CreateProjectile' && o.gfxId === 94)).toBe(true);
         expect(Math.max(...seen.filter(o => o.type === 'self.hit').map(o => Number(o.damage)))).toBeLessThanOrEqual(5);
         me().teleport(new Position(FIELD.x + 40, FIELD.y, 0));

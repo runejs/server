@@ -1,4 +1,5 @@
 import type { ButtonAction } from '@engine/action/pipe/button.action';
+import { setDarkness } from '@engine/interface/fade';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
@@ -17,9 +18,11 @@ import { type Act, type Visit, bringCaller, hasItsAnswer, talkTo, visitorTicks, 
  *
  * The tray and its seven snacks are the cache's window. Its "Key" came on 28 November 2006, and is not in ours.
  *
- * UNVERIFIED (MR-59): her words after "Sandwiches, ...!", which are the OSRS wiki's from before 2014; that they come 12 ticks apart,
- * which makes the wiki's 51 seconds; and that the blow costs nothing but the journey. A film of her (AbhLjr7Rink, 17 January 2007)
- * would settle them.
+ * That her lines come 12 ticks apart, the last three of them, and that the view goes dark before the player wakes elsewhere are on film
+ * (AbhLjr7Rink, 17 January 2007). She reaches the player through a wall there.
+ *
+ * UNVERIFIED (MR-59): her other words after "Sandwiches, ...!", which are the OSRS wiki's from before 2014; and that the blow costs
+ * nothing but the journey.
  */
 const LADY = 'rs:sandwich_lady';
 const TRAY = 297;
@@ -38,6 +41,8 @@ export const SNACKS = new Map([
 
 const Seq = { SWINGS: 3045, KNOCKED_OUT: 2304 };
 const LIES_TICKS = 3;
+/** All goes dark so soon after her last word. */
+const DARK_AFTER = 2;
 
 /** Her baguette, and the player out cold. */
 const knocksOut: Act = visit => {
@@ -50,6 +55,7 @@ const knocksOut: Act = visit => {
         begins: () => {
             npc.playAnimation(Seq.SWINGS);
             player.playAnimation(Seq.KNOCKED_OUT);
+            whileThere(visitorTicks(npc, DARK_AFTER).then(() => setDarkness(player, 4)));
         },
         ticks: LIES_TICKS,
         smoke: false,
@@ -57,7 +63,10 @@ const knocksOut: Act = visit => {
             player.stopAnimation();
             player.sendMessage('You wake up some time later in a strange place ...');
         },
-    }).finally(() => eventOver(player));
+    }).finally(() => {
+        setDarkness(player, 0);
+        eventOver(player);
+    });
 };
 
 /** The snack she has told each player to take. */

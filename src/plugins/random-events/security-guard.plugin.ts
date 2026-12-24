@@ -16,12 +16,17 @@ import { type Act, type Visit, bringCaller, setsUpon, talkTo, visitorTicks, whil
  * One who ignores him for a minute he strikes, for no more than 2; he can be fought, with 250 hitpoints, and leaves nothing: "don't
  * bother, he's hard to kill" (tip.it, 31 October 2006).
  *
- * UNVERIFIED (MR-57): his words but the first, and his numbers, which are the OSRS wiki's; how he strikes, which is with his fists.
- * A film of him, 1xp_UXvo1BE (18 November 2006) say, would settle it.
+ * That his lines come 20 ticks apart, the last two of them, that he only talks to one who hits him until then and strikes some four ticks
+ * after the last, and that he leaves nothing but bones: films of 26 October and 18 November 2006 (wCq7DCsgDE8, 1xp_UXvo1BE).
+ *
+ * UNVERIFIED (MR-57): his second and third line, his talk and his numbers, which are the OSRS wiki's; how he strikes, which is with his
+ * fists.
  */
 const GUARD = 'rs:security_guard';
 const BOOK = 'rs:security_book';
-const EVERY_TICKS = 25;
+const EVERY_TICKS = 20;
+/** From his last word to his first blow. */
+const STRIKES_AFTER = 4;
 const LEASH = 52;
 
 const parts: Act = ({ npc, player }) => {
@@ -65,7 +70,14 @@ addRandomEvent({
             ],
             ignored: visit => {
                 visit.npc.say(`Right, that does it ${visit.player.displayName}!`);
-                setsUpon({ leash: LEASH, everyTicks: 10, leaves: parts })(visit);
+                whileThere(
+                    visitorTicks(visit.npc, STRIKES_AFTER).then(() => {
+                        // Not one who has talked to him after all
+                        if (!visit.done) {
+                            setsUpon({ leash: LEASH, everyTicks: 10, leaves: parts })(visit);
+                        }
+                    }),
+                );
             },
             loses: async visit => {
                 parts(visit);
