@@ -25,7 +25,7 @@ import {
     widestAt,
 } from './owned-house';
 import { type Piece, type RoomKind, cornerOnFloor, rooms, spotOf } from './rooms';
-import { styles } from './styles';
+import { inStyle, styles } from './styles';
 import { whileLoading } from './visits';
 
 /**
@@ -137,7 +137,7 @@ const FLOOR = 22;
 const outlineOf = (home: Home, kind: RoomKind, place: Place, turn: number): LandscapeObject[] => {
     const style = styles[home.house.style];
     const drawing = new WorldInstance('outline');
-    const piece = { from: { ...cornerOnFloor(kind, place.level), level: style.level }, turn };
+    const piece = { from: inStyle(style, cornerOnFloor(kind, place.level)), turn };
     // Only its own floor
     const map = new ComposedMap(
         home.cornerOf(place),

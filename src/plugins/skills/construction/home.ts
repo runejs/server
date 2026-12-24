@@ -5,7 +5,7 @@ import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type OwnedHouse, type OwnedRoom, type Place, beyond, houseOf, kindOf, roomAt } from './owned-house';
 import { type Spot, cornerOnFloor, hasDoorway, opposite, spotOf } from './rooms';
-import { WINDOW_SPACE, styles } from './styles';
+import { WINDOW_SPACE, inStyle, styles } from './styles';
 
 /**
  * A house somebody is in: an instance whose map is put together from its rooms. The rooms come from the game's map with everything in them that can be
@@ -17,7 +17,8 @@ const PLOT = { x: 6400, y: 6400 };
 /** The rooms' places on the plot each way, the first garden's in the middle: seven rooms, the most, fit whichever way they go. */
 const PLOT_ROOMS = 13;
 const MIDDLE = 6;
-const GRASS = { x: 1864, y: 5056 };
+/** What lies around the rooms: grass, or sand or snow by the style. */
+const GROUND = { x: 1864, y: 5056 };
 
 /** What stands in a room where the map has this object: the same, another, or null for nothing. */
 export const standsFor = (
@@ -78,15 +79,15 @@ export class Home {
     /** Puts the house together as it is now, for everybody in it. What lies on the floor stays. */
     public compose(): void {
         const { house } = this;
-        const { level } = styles[house.style];
+        const style = styles[house.style];
         const pieces: (MapPiece | null)[][][] = Array.from({ length: LEVELS }, (_, floor) =>
             Array.from({ length: PLOT_ROOMS }, () =>
-                Array.from({ length: PLOT_ROOMS }, () => (floor === 0 ? { from: { ...GRASS, level }, turn: 0 } : null)),
+                Array.from({ length: PLOT_ROOMS }, () => (floor === 0 ? { from: inStyle(style, GROUND), turn: 0 } : null)),
             ),
         );
         for (const room of house.rooms) {
             pieces[room.level][MIDDLE + room.x][MIDDLE + room.y] = {
-                from: { ...cornerOnFloor(kindOf(room), room.level), level },
+                from: inStyle(style, cornerOnFloor(kindOf(room), room.level)),
                 turn: room.turn,
             };
         }

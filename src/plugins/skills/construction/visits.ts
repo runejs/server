@@ -5,6 +5,7 @@ import { Position } from '@engine/world/position';
 import { Home, homeOf } from './home';
 import { type OwnedHouse, houseOf, kindOf } from './owned-house';
 import { spotOf } from './rooms';
+import { styles } from './styles';
 
 /**
  * Into a house and out of it, and the loading picture as it is put together: "There's no place like home...". The steps are recorded (OSRS, cap75 ticks
@@ -14,25 +15,25 @@ import { spotOf } from './rooms';
 const LOADING = 399;
 /** poh_teleport, on the way in and on the way out. */
 export const TELEPORT_SOUND = 'rs:sound/poh_teleport';
-/** poh_rimmington, the jingle of a house of basic wood wherever it stands: recorded so at Brimhaven. */
-const JINGLE = 'rs:jingle_20';
-
 /**
  * The towns with a portal, by its object in the 435's map, and where a player comes out who did not go in by it: before the
  * middle of its front, as recorded at Brimhaven (cap75).
  */
 interface Town {
     name: string;
+    /** The Construction level it takes, and what the estate agent asks to move a house there (Jagex's manual, article 2557, 28 August 2006). */
+    needs: number;
+    cost: number;
     portal: number;
     outside: Position;
 }
 export const towns: Record<string, Town> = {
-    rimmington: { name: 'Rimmington', portal: 15478, outside: new Position(2953, 3224) },
-    taverley: { name: 'Taverley', portal: 15477, outside: new Position(2893, 3465) },
-    pollnivneach: { name: 'Pollnivneach', portal: 15479, outside: new Position(3340, 3003) },
-    rellekka: { name: 'Rellekka', portal: 15480, outside: new Position(2670, 3631) },
-    brimhaven: { name: 'Brimhaven', portal: 15481, outside: new Position(2757, 3178) },
-    yanille: { name: 'Yanille', portal: 15482, outside: new Position(2544, 3096) },
+    rimmington: { name: 'Rimmington', needs: 1, cost: 5000, portal: 15478, outside: new Position(2953, 3224) },
+    taverley: { name: 'Taverley', needs: 10, cost: 5000, portal: 15477, outside: new Position(2893, 3465) },
+    pollnivneach: { name: 'Pollnivneach', needs: 20, cost: 7500, portal: 15479, outside: new Position(3340, 3003) },
+    rellekka: { name: 'Rellekka', needs: 30, cost: 10_000, portal: 15480, outside: new Position(2670, 3631) },
+    brimhaven: { name: 'Brimhaven', needs: 40, cost: 15_000, portal: 15481, outside: new Position(2757, 3178) },
+    yanille: { name: 'Yanille', needs: 50, cost: 25_000, portal: 15482, outside: new Position(2544, 3096) },
 };
 
 /** Shows the loading picture while `change` puts the player in a house, or puts the house they are in together anew. */
@@ -40,7 +41,7 @@ export const whileLoading = async (player: Player, change: () => void): Promise<
     const { outgoingPackets, interfaceState, delayManager } = player;
     interfaceState.openWidget(LOADING, { slot: 'screen' });
     outgoingPackets.setMinimapState(MinimapState.BLACK);
-    player.music.jingle(JINGLE);
+    player.music.jingle(styles[houseOf(player)!.style].jingle);
     try {
         await delayManager.scriptDelay(0);
         change();

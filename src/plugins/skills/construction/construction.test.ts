@@ -3,7 +3,7 @@ import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import { standsFor } from './home';
 import { type OwnedHouse, type OwnedRoom, beyond, exitPortals, fitsThePlot, hallAtOtherEnd, turnsThatMeet, widestAt } from './owned-house';
 import { hasDoorway, looksOf, rooms } from './rooms';
-import { styles } from './styles';
+import { type Style, inStyle, styles } from './styles';
 
 jest.mock('@engine/world/instances', () => ({ WorldInstance: jest.fn() }));
 jest.mock('@engine/world/map/composed-map', () => ({ ComposedMap: jest.fn(), LEVELS: 4, PIECE: 8 }));
@@ -12,27 +12,45 @@ describe("the rooms' data", () => {
     const store = new Filestore('cache', { xteas: {} });
     const objectOf = (id: number) => store.configStore.objectStore.getObject(id)!;
     let placed: { objectId: number; x: number; y: number; level: number; orientation: number }[];
-    const FIRST_ROOMS = { x: 29, y: 79 };
+    const SQUARES = [
+        { x: 29, y: 79 },
+        { x: 30, y: 79 },
+    ];
 
     beforeAll(async () => {
         const withKeys = new Filestore('cache', { xteas: await loadXteaRegionFiles('data/config/xteas') });
-        placed = withKeys.regionStore.getLandscapeFile(FIRST_ROOMS.x, FIRST_ROOMS.y)!.landscapeObjects;
+        placed = SQUARES.flatMap(({ x, y }) => withKeys.regionStore.getLandscapeFile(x, y)!.landscapeObjects);
     });
-    const inRoom = ({ x, y }: { x: number; y: number }) =>
-        placed.filter(object => (object.x & ~7) === x && (object.y & ~7) === y && object.level === styles.basic_wood.level);
+    const inRoom = (style: Style) => (corner: { x: number; y: number }) => {
+        const { x, y, level } = inStyle(style, corner);
+        return placed.filter(object => (object.x & ~7) === x && (object.y & ~7) === y && object.level === level);
+    };
+    const everyRoom = Object.values(styles).flatMap(style => [...rooms.values()].map(room => ({ ...room, style, look: style.name })));
 
-    it.each([...rooms.values()])(
-        '$name: every hotspot of its map is a spot or a doorway, and the other way about',
-        ({ from, top, spots, doors, waiting }) => {
+    it.each(everyRoom)(
+        '$look, $name: every hotspot of its map is a spot or a doorway, and the other way about',
+        ({ from, top, spots, doors, waiting, style }) => {
             const built = [from, ...(top ? [top] : [])]
-                .flatMap(inRoom)
+                .flatMap(inRoom(style))
                 .filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
-            const [ways, places] = [true, false].map(way => built.filter(({ objectId }) => objectId in styles.basic_wood.doors === way));
+            const [ways, places] = [true, false].map(way => built.filter(({ objectId }) => objectId in style.doors === way));
             const sorted = (all: number[]) => [...new Set(all)].sort((a, b) => a - b);
             expect(sorted(places.map(({ objectId }) => objectId))).toEqual(
                 sorted([...spots.flatMap(({ hotspots }) => hotspots), ...waiting]),
             );
             expect(sorted(ways.map(({ orientation }) => orientation))).toEqual(doors);
+        },
+    );
+
+    it.each(Object.values(styles))(
+        '$name: its walls are those of its rooms in the map, and its doors open',
+        ({ wall, window, doors, ...style }) => {
+            const parlour = inRoom({ wall, window, doors, ...style })(rooms.get('parlour')!.from).map(({ objectId }) => objectId);
+            expect(parlour).toContain(wall);
+            for (const leaf of Object.values(doors)) {
+                expect(objectOf(leaf).options?.[0]).toBe('Open');
+            }
+            expect(objectOf(window).options).toBeUndefined();
         },
     );
 

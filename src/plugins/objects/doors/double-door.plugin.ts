@@ -81,9 +81,29 @@ const doubleDoors = [
         open: [12447, 12449],
     },
     {
-        // A player's house of basic wood's (door.plugin.ts)
+        // A player's house of basic wood's (door.plugin.ts), and of the other five styles
         closed: [13101, 13100],
         open: [13103, 13102],
+    },
+    {
+        closed: [13096, 13094],
+        open: [13097, 13095],
+    },
+    {
+        closed: [13007, 13006],
+        open: [13009, 13008],
+    },
+    {
+        closed: [13107, 13109],
+        open: [13108, 13110],
+    },
+    {
+        closed: [13015, 13016],
+        open: [13017, 13018],
+    },
+    {
+        closed: [13118, 13119],
+        open: [13120, 13121],
     },
 ];
 
@@ -244,6 +264,26 @@ export default {
                 'rs:object/13101',
                 'rs:object/13102',
                 'rs:object/13103',
+                'rs:object/13094',
+                'rs:object/13095',
+                'rs:object/13096',
+                'rs:object/13097',
+                'rs:object/13006',
+                'rs:object/13007',
+                'rs:object/13008',
+                'rs:object/13009',
+                'rs:object/13107',
+                'rs:object/13108',
+                'rs:object/13109',
+                'rs:object/13110',
+                'rs:object/13015',
+                'rs:object/13016',
+                'rs:object/13017',
+                'rs:object/13018',
+                'rs:object/13118',
+                'rs:object/13119',
+                'rs:object/13120',
+                'rs:object/13121',
             ],
             options: ['open', 'close'],
             walkTo: true,

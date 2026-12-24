@@ -358,6 +358,57 @@ export const doors: DoorConfig[] = [
         open: 13102,
         hinge: 'RIGHT',
     },
+    // And those of the other five styles, a left leaf and a right one of each by Jagex's names, taken to open and sound the same (MF-122)
+    {
+        closed: 13096,
+        open: 13097,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13094,
+        open: 13095,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 13007,
+        open: 13009,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13006,
+        open: 13008,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 13107,
+        open: 13108,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13109,
+        open: 13110,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 13015,
+        open: 13017,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13016,
+        open: 13018,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 13118,
+        open: 13120,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13119,
+        open: 13121,
+        hinge: 'RIGHT',
+    },
 ];
 
 /** Whether the map itself has the object on the tile. */
