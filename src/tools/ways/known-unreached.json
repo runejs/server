@@ -41,13 +41,7 @@
     "fault JM-14: nobody sails to Waterbirth Island": {
         "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
         "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
-        "38_158 Waterbirth Island and its dungeon": ["rs:dagannoth:2455"],
-        "39_58 Waterbirth Island and its dungeon": ["rs:hobgoblin"],
-        "39_158 Waterbirth Island and its dungeon": ["rs:dagannoth:2456","rs:wallasalki"],
         "45_69 Waterbirth Island and its dungeon": ["rs:dagannoth_prime","rs:dagannoth_rex","rs:dagannoth_supreme","rs:spinolyp","rs:spinolyp:2894","rs:spinolyp:2896"]
-    },
-    "fault WC-1: the door 15056 of Father Urhney's hut is dead": {
-        "49_49 Father Urhney's hut": ["rs:father_urhney"]
     },
     "fault WC-4: Taverley Dungeon's gate 2623 and jail doors 2631 are dead": {
         "45_151 Taverley Dungeon's jail": ["rs:dwarf","rs:rat"],
