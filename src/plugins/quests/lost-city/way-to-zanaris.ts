@@ -6,35 +6,34 @@ import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through
 import { DRAMEN_STAFF, QUEST_ID, Stage, stageOf } from './stages';
 
 /**
- * The shed in Lumbridge Swamp and the ring in Zanaris that leads back to it, as OSRS records both ways (capture 3173, ticks 6702 to
- * 6716): the player fades out and in again (human_fairy_vanish and human_fairy_appear, which is what ycZSArj7FPE shows at 8:23), where
- * Lost City 377 has the spells' teleport. The staff has to be worn.
+ * The shed in Lumbridge Swamp and the ring in Zanaris that leads back to it. The player fades out and in again (human_fairy_vanish and
+ * human_fairy_appear), and is there two ticks after the message, still half to be seen as they go: N1KQVyVwFyA (12 March 2013, 10:09),
+ * _Vly6Ed2PlE (18 March 2013, 10:47) and ycZSArj7FPE (26 June 2013, 8:23) alike. OSRS records it slower and with lights now (capture
+ * 3173, ticks 6703 to 6707); Lost City 377 has the spells' teleport. The staff has to be worn.
  */
 const DOOR_LEAF = 1532;
 const THE_RING = new Position(2452, 4473, 0);
 const OUTSIDE_THE_SHED = new Position(3201, 3169, 0);
 
-const VANISH = { id: 3265, delay: 30 };
+const VANISH = 3265;
 const APPEAR = 3266;
-const FAIRY_LIGHTS = { id: 569, delay: 0, height: 0 };
+/**
+ * UNVERIFIED (CQ-86): that the crossing is heard. The sound is the recording's; the films have only their players' voices. One with the
+ * game's own sound would settle it.
+ */
 const FAIRY_TELEPORT = 'rs:sound/ft_fairy_teleport';
-/** From the message, or the step onto the ring, to the fading; from there to the other side; and until the player stands plainly. */
-const Ticks = { TO_FADE: 1, AWAY: 3, TO_STAND: 1 } as const;
-/** The scroll comes some 1.5 seconds after the player does (ycZSArj7FPE, 8:24). */
-const SCROLL_TICKS = 1;
+/** From the message, or the step onto the ring, to the fading; from there to the other side; and from there to the scroll. */
+const Ticks = { TO_FADE: 1, AWAY: 1, TO_SCROLL: 3 } as const;
 
 const crossTo = async (player: Player, landing: Position): Promise<boolean> => {
     await player.delayManager.applyDelay(Ticks.TO_FADE);
     player.playAnimation(VANISH);
-    player.playGraphics(FAIRY_LIGHTS);
     player.playSound(FAIRY_TELEPORT);
     await player.delayManager.applyDelay(Ticks.AWAY);
     if (!landByTeleport(player, landing.copy())) {
         return false;
     }
     player.playAnimation(APPEAR);
-    await player.delayManager.applyDelay(Ticks.TO_STAND);
-    player.playAnimation(null);
     return true;
 };
 
@@ -47,7 +46,7 @@ export const openShedDoor: objectInteractionActionHandler = async ({ player, obj
     player.sendMessage('The world starts to shimmer...');
     const arrived = await crossTo(player, THE_RING);
     if (arrived && stageOf(player) === Stage.staffMade) {
-        await player.delayManager.applyDelay(SCROLL_TICKS);
+        await player.delayManager.applyDelay(Ticks.TO_SCROLL);
         player.setQuestProgress(QUEST_ID, 'complete');
     }
 };
@@ -55,8 +54,8 @@ export const openShedDoor: objectInteractionActionHandler = async ({ player, obj
 /**
  * Home by the ring, which takes the player to outside the shed.
  *
- * UNVERIFIED (CQ-84): that it asks for no staff. The recorded player wears one, and Lost City 377 has no ring here. A film of somebody
- * leaving without it would settle it.
+ * UNVERIFIED (CQ-84): that it asks for no staff, and that the way home looks as the way there does. The recorded player wears a staff,
+ * no film shows the ring used, and Lost City 377 has none. A film of somebody leaving by it would settle both.
  */
 export const useZanarisRing: objectInteractionActionHandler = async ({ player }) => {
     await crossTo(player, OUTSIDE_THE_SHED);
