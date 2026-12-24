@@ -193,7 +193,17 @@ const talkToGuard: npcInteractionActionHandler = async ({ player, npc }) => {
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:draynor_bank_guard',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:bank_guard', options: 'talk-to', walkTo: true, handler: talkToGuard }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:bank_guard',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToGuard,
+        },
+    ],
 };
 
 export default plugin;
