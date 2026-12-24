@@ -187,8 +187,7 @@ const plugin: ContentPlugin = {
     hooks: [
         { type: 'combat_modifier', stages: 'maxHit', combatTypes: 'melee', handler: dharok },
         { type: 'combat_modifier', stages: 'accuracy', combatTypes: 'melee', handler: verac },
-        // The stage a blow comes to once it has beaten the defence, before a prayer takes its damage
-        { type: 'combat_modifier', stages: 'damage', combatTypes: ['ranged', 'magic'], handler: brothersWeaken },
+        { type: 'combat_modifier', stages: 'beatsDefence', combatTypes: ['ranged', 'magic'], handler: brothersWeaken },
         { type: 'combat_hit', handler: barrowsHitEffects },
     ],
 };

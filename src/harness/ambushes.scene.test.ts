@@ -1,7 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { combatStateOf } from '@plugins/combat/core/combat-state';
-import { dealDamage } from '@plugins/combat/core/hits';
+import { combatStateOf, rememberAttack } from '@plugins/combat/core/combat-state';
 import { WHOLE_AFTER } from '@plugins/world/fremennik/dagannoth-eggs.plugin';
 import type { Observation } from './clock';
 import { Scene } from './scene';
@@ -78,7 +77,7 @@ describe.each([
             const crab = await scene.world.spawnNpc('rs:rock_crab', off(3), 'EAST', 0, null, { respawn: false });
             for (let tick = 0; tick < 12; tick++) {
                 self().teleport(off(2));
-                dealDamage(self(), { damage: 0, source: crab });
+                rememberAttack(self(), crab);
                 await time.advance(1);
             }
             expect(npc.key).toBe('rs:egg');

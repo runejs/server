@@ -48,16 +48,17 @@ const onHit: combatHitActionHandler = ({ hit, source, target }) => {
 };
 
 /**
- * The attack prayers scale the attacker's accuracy, and a protection prayer against an NPC's attack takes the
- * accuracy to nothing, which is how the game makes every such swing a miss, but for the few NPCs that hit through it.
+ * The attack prayers scale the attacker's accuracy, and a protection prayer against an NPC's attack stops it, but for the few
+ * NPCs that hit through it.
  */
-const accuracy: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
+const accuracy: combatModifierActionHandler = action => {
+    const { attacker, defender, combatType, multipliers } = action;
     if (isPlayer(attacker)) {
         multipliers.push(prayerMultiplier(attacker, combatType === 'melee' ? 'attack' : combatType));
     }
     const pierces = isNpc(attacker) && npcDetailsOf(attacker)?.combat?.ignoresProtectionPrayers;
     if (isNpc(attacker) && !pierces && isPlayer(defender) && protectsFrom(defender, combatType)) {
-        multipliers.push(0);
+        action.stopped = true;
     }
 };
 
