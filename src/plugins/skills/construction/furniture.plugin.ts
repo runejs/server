@@ -8,7 +8,7 @@ import { type Home, homeOf, ownHomeOf } from './home';
 import { hasMaterials, hindrance, materialLines, pieceName, takeMaterials } from './materials';
 import { hammerNail } from './nails';
 import { type OwnedRoom, exitPortals, kindOf } from './owned-house';
-import { type Piece, type Spot, type Way, builtAs, rooms, spotOf } from './rooms';
+import { type Piece, type Spot, type Way, builtAs, looksOf, rooms, spotOf } from './rooms';
 
 /**
  * Building furniture on the hotspots of a house in building mode, and taking it out again. The menu comes up a tick after the player is there; on a
@@ -227,7 +227,7 @@ export default {
         },
         {
             type: 'object_interaction',
-            objectIds: [...new Set(spots.flatMap(({ pieces }) => pieces.flatMap(({ objects }) => objects)))],
+            objectIds: [...new Set(spots.flatMap(({ pieces }) => pieces.flatMap(looksOf)))],
             options: 'remove',
             walkTo: true,
             handler: remove,

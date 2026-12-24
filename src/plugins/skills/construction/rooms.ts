@@ -16,7 +16,12 @@ export interface Piece {
     nails?: number;
     /** What stands there once it is built, in place of the hotspots of the spot, in their order. */
     objects: number[];
+    /** What hangs there instead, for curtains, on a wall that another room is behind. */
+    inside?: number;
 }
+
+/** All it may be seen as. */
+export const looksOf = ({ objects, inside }: Piece): number[] => (inside === undefined ? objects : [...objects, inside]);
 
 /** How it is built, which the player's movements show: at table height, on the floor, high against a wall, or planted. */
 export type Way = 'middle' | 'floor' | 'wall' | 'plant';
@@ -74,7 +79,7 @@ export const spotOf = (room: RoomKind, hotspot: number): Spot | undefined => roo
 /** The spot a built object stands on, and the piece it is. */
 export const builtAs = (room: RoomKind, objectId: number): { spot: Spot; piece: Piece } | undefined => {
     for (const spot of room.spots) {
-        const piece = spot.pieces.find(({ objects }) => objects.includes(objectId));
+        const piece = spot.pieces.find(piece => looksOf(piece).includes(objectId));
         if (piece) {
             return { spot, piece };
         }

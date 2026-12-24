@@ -28,13 +28,14 @@ export const standsFor = (
 ): number | null => {
     const style = styles[house.style];
     const kind = kindOf(room);
+    const next = roomAt(house, beyond(room, orientation));
+    const outside = !next || kindOf(next).open;
     const spot = spotOf(kind, objectId);
     if (spot) {
         const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key]);
-        return piece ? piece.objects[spot.hotspots.indexOf(objectId)] : building ? objectId : null;
+        const built = !outside && piece?.inside !== undefined ? piece.inside : piece?.objects[spot.hotspots.indexOf(objectId)];
+        return built ?? (building ? objectId : null);
     }
-    const next = roomAt(house, beyond(room, orientation));
-    const outside = !next || kindOf(next).open;
     if (objectId === WINDOW_SPACE) {
         // Plain wall with another room behind it (on film: WeXMyY1Xn1s, 14 August 2006, 3:52 to 5:18)
         return outside ? style.window : style.wall;

@@ -2,7 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import { standsFor } from './home';
 import { type OwnedHouse, type OwnedRoom, beyond, exitPortals, fitsThePlot, turnsThatMeet, widestAt } from './owned-house';
-import { hasDoorway, rooms } from './rooms';
+import { builtAs, hasDoorway, looksOf, rooms } from './rooms';
 import { styles } from './styles';
 
 jest.mock('@engine/world/instances', () => ({ WorldInstance: jest.fn() }));
@@ -38,8 +38,10 @@ describe("the rooms' data", () => {
 
     it.each(pieces)('$name, $spot.key: $piece.key can be built, and taken out again', ({ spot, piece }) => {
         expect(piece.objects).toHaveLength(spot.hotspots.length);
-        piece.objects.forEach((id, index) => {
+        for (const id of looksOf(piece)) {
             expect(objectOf(id).options?.[4]).toBe('Remove');
+        }
+        piece.objects.forEach((id, index) => {
             const size = (object: ReturnType<typeof objectOf>) => [object.rendering?.sizeX ?? 1, object.rendering?.sizeY ?? 1];
             expect(size(objectOf(id))).toEqual(size(objectOf(spot.hotspots[index])));
         });
@@ -92,6 +94,14 @@ describe('what stands in a house', () => {
                 13099, 13099, 13098, 13099,
             ]);
         }
+    });
+
+    it('has hangings in place of curtains on a wall towards another room', () => {
+        const room = parlour(0, 1, 0, { curtains: 'opulent_curtains' });
+        const curtain = (orientation: number) => ({ objectId: 15419, orientation });
+        const both = house(room, parlour(1, 1));
+        expect([WEST, EAST, SOUTH].map(side => standsFor(curtain(side), both, room, false))).toEqual([13605, 13608, 13605]);
+        expect(builtAs(rooms.get('parlour')!, 13608)?.piece.key).toBe('opulent_curtains');
     });
 
     it('lets a room be turned only so that a doorway meets the one it is built from', () => {

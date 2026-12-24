@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 (2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 (2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -243,7 +243,8 @@
                         "rs:bolt_of_cloth": 3
                     },
                     "nails": 3,
-                    "objects": [13603]
+                    "objects": [13603],
+                    "inside": 13606
                 },
                 {
                     "key": "curtains",
@@ -254,7 +255,8 @@
                         "rs:oak_plank": 3,
                         "rs:bolt_of_cloth": 3
                     },
-                    "objects": [13604]
+                    "objects": [13604],
+                    "inside": 13607
                 },
                 {
                     "key": "opulent_curtains",
@@ -265,7 +267,8 @@
                         "rs:teak_plank": 3,
                         "rs:bolt_of_cloth": 3
                     },
-                    "objects": [13605]
+                    "objects": [13605],
+                    "inside": 13608
                 }
             ]
         },
