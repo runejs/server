@@ -28,15 +28,19 @@ const climb =
         player.sendMessage(line);
     };
 
-/** Both of War's ladders: Jagex's guide has the one in the last room lead "back into the light of the world above". */
+/**
+ * Both of War's ladders: Jagex's guide has the one in the last room lead "back into the light of the world above". The line: TpG5-e4ZdCU,
+ * 20 October 2006.
+ */
 export const climbToSurface = climb(surface, 'You climb up the ladder to the surface.');
 
 /**
  * "Climb the spiked chains to return to the start of the level" (Jagex's guide).
  *
- * UNVERIFIED (SOS-9): the line is 2009scape's. A film of one climbed would settle it.
+ * UNVERIFIED (SOS-9): that the line is this one's. It is said to one at the start of War, who came by some way other than the way out by
+ * the Cradle of Life (TpG5-e4ZdCU, 20 October 2006). A film of the chain climbed would settle it.
  */
-export const climbChain = climb(startOfWar, 'You climb the ladder which seems to twist and wind in all directions.');
+export const climbChain = climb(startOfWar, 'You climb up the ladder which seems to twist and wind in all directions.');
 
 /** A floor's portal, to its treasure room. */
 export interface Portal {
@@ -47,8 +51,8 @@ export interface Portal {
 }
 
 /**
- * For those with "a high enough combat level", or who "have completed this floor already" (Jagex's guide, 21 October 2006). Where it leads
- * and the line of entering are recorded (OSRS).
+ * For those with "a high enough combat level", or who "have completed this floor already" (Jagex's guide, 21 October 2006). The line
+ * is on film (lR35WRKmLxc, 8 July 2006); where it leads is recorded (OSRS).
  *
  * UNVERIFIED (SOS-11): the level, OSRS's, and the refusal, 2009scape's. A page of 2006 with the numbers, and a film of somebody refused,
  * would settle them.
