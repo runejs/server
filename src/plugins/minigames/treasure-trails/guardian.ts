@@ -1,0 +1,90 @@
+import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
+import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { isPlayer } from '@engine/world/actor/util';
+import { setAttackRule } from '@plugins/combat/core/attack-rules';
+import { isDying } from '@plugins/combat/core/combat-state';
+import { freeTileAround } from '@plugins/combat/core/squares';
+import { turnOn } from '@plugins/combat/core/turn-on';
+
+/**
+ * The wizard who guards what level 3's coordinates lead to: a follower of Zamorak in the Wilderness, of Saradomin elsewhere (Jagex's manual,
+ * article 1989, 5 November 2006). The first dig brings him in a puff of smoke, and once he is dead the next finds the casket (Lost City 377's
+ * spade.rs2 and zamorak_wizard.rs2).
+ */
+export type Guardian = 'zamorak' | 'saradomin';
+const GUARDIANS: Record<Guardian, { npc: string; says: string }> = {
+    zamorak: { npc: 'rs:zamorak_wizard', says: 'Die, human!' },
+    // UNVERIFIED (MF-106): what he says is OSRS's; Lost City does not have him. A film of 2004 to 2007 would settle it
+    saradomin: { npc: 'rs:saradomin_wizard', says: 'For Saradomin!' },
+};
+/** smokepuff_large, and the height Lost City plays it at. */
+const SMOKE = 188;
+const SMOKE_HEIGHT = 124;
+/** He is gone once his player is further off than this (Lost City: "not 100% sure on this"), or 500 ticks after he came. */
+// UNVERIFIED (MF-107): both are Lost City's alone. A film of somebody running from one would settle the first
+const LEASH = 17;
+const STAYS_TICKS = 500;
+
+const BEATEN = 'treasureTrailGuardianBeaten';
+/** Each player's guardian while he is about, and whose each guardian is. */
+const guardians = new WeakMap<Player, Npc>();
+const wards = new WeakMap<Npc, Player>();
+
+const isAbout = (npc: Npc | undefined): npc is Npc => npc !== undefined && npc.exists && !isDying(npc);
+const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
+const apart = (one: Player, other: Npc): number =>
+    Math.max(Math.abs(one.position.x - other.position.x), Math.abs(one.position.y - other.position.y));
+
+/** He goes when his player has, or has run off, or he has waited long enough. */
+const watch = async (guardian: Npc, player: Player): Promise<void> => {
+    for (let ticks = 0; isAbout(guardian); ticks++) {
+        await activeWorld.ticks(1);
+        const alone = !isOnline(player) || player.position.level !== guardian.position.level || apart(player, guardian) > LEASH;
+        if ((alone || ticks >= STAYS_TICKS) && isAbout(guardian)) {
+            guardian.despawn();
+        }
+    }
+};
+
+const comes = async (player: Player, kind: Guardian): Promise<void> => {
+    const { npc, says } = GUARDIANS[kind];
+    const where = freeTileAround(player, player.position, 1, 1) ?? player.position.copy();
+    const guardian = await activeWorld.spawnNpc(npc, where, 'SOUTH', 0, player.personalInstance, { respawn: false });
+    guardians.set(player, guardian);
+    wards.set(guardian, player);
+    player.instance.playGraphic(where, SMOKE, SMOKE_HEIGHT);
+    guardian.say(says);
+    turnOn(guardian, player, { leash: LEASH });
+    void watch(guardian, player);
+};
+
+/** Whether a dig for this scroll is stopped by its guardian: one who is beaten stops nobody, one who has not come yet does so now. */
+export const guarded = (player: Player, scroll: number, kind: Guardian): boolean => {
+    if (player.savedMetadata[BEATEN] === scroll) {
+        return false;
+    }
+    if (!isAbout(guardians.get(player))) {
+        void comes(player, kind);
+    }
+    return true;
+};
+
+export const forgetGuardian = (player: Player): void => void delete player.savedMetadata[BEATEN];
+
+/** Marks the guardian beaten for the scroll its player has: `scrollOf` gives that. */
+export const guardianHook = (scrollOf: (player: Player) => number | undefined): NpcDeathActionHook => ({
+    type: 'npc_death',
+    npcs: Object.values(GUARDIANS).map(({ npc }) => npc),
+    handler: ({ npc, killer }) => {
+        if (killer && isPlayer(killer) && wards.get(npc as Npc) === killer) {
+            killer.savedMetadata[BEATEN] = scrollOf(killer);
+        }
+    },
+});
+
+setAttackRule('trail-guardians', (player, target) => {
+    const ward = isPlayer(target) ? undefined : wards.get(target as Npc);
+    return ward && ward !== player ? `It's not after you...` : undefined;
+});

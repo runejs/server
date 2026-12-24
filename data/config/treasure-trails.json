@@ -2454,5 +2454,1512 @@
                 }
             }
         ]
+    },
+    "hard": {
+        "___": "Level 3, 87 scrolls: 31 of 5 May 2004, 38 of 26 October 2004 and 18 of 20 February 2006. Texts, places and answers as for the levels below. A follower of Zamorak guards the coordinates in the Wilderness, one of Saradomin the others (Jagex's manual, 5 November 2006). 7255 is \"There is no 'worthier' lord\" in the RuneScape wiki's guides of October 2006 to September 2007, and Lord Iorwerth's; OSRS has another text there since 2022.",
+        "___unverified": "UNVERIFIED (MF-101): the words of those Lost City does not have (3564 to 3577, 7268 to 7273) are OSRS's transcripts, and Lord Iorwerth has none: he only hands it over. A film would settle each. (MF-108): 3524's map shows one crate by the Observatory, where ours has two side by side: either will do.",
+        "mostSteps": 6,
+        "rewards": {
+            "___": "As level 1's: 4 to 6 rewards, and Lost City's 20 ordinary ones. The rare ones have the plateskirts, the gilded rune and the blue dragonhide that came by October 2006.",
+            "___unverified": "UNVERIFIED (MF-94): how rare. Lost City reckons 1 in 57 for its 33; for these 47, each as rare, 1 in 40. Pages and firelighters, 9 to 15, by OSRS.",
+            "least": 4,
+            "most": 6,
+            "rareOneIn": 40,
+            "ordinary": [
+                [
+                    {
+                        "item": "rs:coins",
+                        "least": 1000,
+                        "most": 5000
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:lobster:noted",
+                        "least": 12,
+                        "most": 15
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:shark:noted",
+                        "least": 12,
+                        "most": 15
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:nature_rune",
+                        "least": 30,
+                        "most": 50
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:law_rune",
+                        "least": 30,
+                        "most": 50
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:blood_rune",
+                        "least": 20,
+                        "most": 30
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_full_helm"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_platebody"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_platelegs"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_plateskirt"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_kiteshield"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_longsword"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_dagger"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_battleaxe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_axe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:rune_pickaxe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_d_hide_body"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:black_d_hide_chaps"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:magic_shortbow"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:magic_longbow"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:red_firelighter",
+                        "least": 9,
+                        "most": 15
+                    },
+                    {
+                        "item": "rs:green_firelighter",
+                        "least": 9,
+                        "most": 15
+                    },
+                    {
+                        "item": "rs:blue_firelighter",
+                        "least": 9,
+                        "most": 15
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:saradomin_page_1"
+                    },
+                    {
+                        "item": "rs:saradomin_page_2"
+                    },
+                    {
+                        "item": "rs:saradomin_page_3"
+                    },
+                    {
+                        "item": "rs:saradomin_page_4"
+                    },
+                    {
+                        "item": "rs:zamorak_page_1"
+                    },
+                    {
+                        "item": "rs:zamorak_page_2"
+                    },
+                    {
+                        "item": "rs:zamorak_page_3"
+                    },
+                    {
+                        "item": "rs:zamorak_page_4"
+                    },
+                    {
+                        "item": "rs:guthix_page_1"
+                    },
+                    {
+                        "item": "rs:guthix_page_2"
+                    },
+                    {
+                        "item": "rs:guthix_page_3"
+                    },
+                    {
+                        "item": "rs:guthix_page_4"
+                    }
+                ]
+            ],
+            "rare": [
+                "rs:rune_full_helm_t",
+                "rs:rune_platebody_t",
+                "rs:rune_platelegs_t",
+                "rs:rune_plateskirt_t",
+                "rs:rune_kiteshield_t",
+                "rs:rune_full_helm_g",
+                "rs:rune_platebody_g",
+                "rs:rune_platelegs_g",
+                "rs:rune_plateskirt_g",
+                "rs:rune_kiteshield_g",
+                "rs:zamorak_full_helm",
+                "rs:zamorak_platebody",
+                "rs:zamorak_platelegs",
+                "rs:zamorak_plateskirt",
+                "rs:zamorak_kiteshield",
+                "rs:saradomin_full_helm",
+                "rs:saradomin_platebody",
+                "rs:saradomin_platelegs",
+                "rs:saradomin_plateskirt",
+                "rs:saradomin_kiteshield",
+                "rs:guthix_full_helm",
+                "rs:guthix_platebody",
+                "rs:guthix_platelegs",
+                "rs:guthix_plateskirt",
+                "rs:guthix_kiteshield",
+                "rs:gilded_full_helm",
+                "rs:gilded_platebody",
+                "rs:gilded_platelegs",
+                "rs:gilded_plateskirt",
+                "rs:gilded_kiteshield",
+                "rs:rune_shield_h1",
+                "rs:rune_shield_h2",
+                "rs:rune_shield_h3",
+                "rs:rune_shield_h4",
+                "rs:rune_shield_h5",
+                "rs:d_hide_body_g:7374",
+                "rs:d_hide_body_t:7376",
+                "rs:d_hide_chaps_g:7382",
+                "rs:d_hide_chaps_t:7384",
+                "rs:enchanted_hat",
+                "rs:enchanted_top",
+                "rs:enchanted_robe",
+                "rs:tan_cavalier",
+                "rs:dark_cavalier",
+                "rs:black_cavalier",
+                "rs:pirate_s_hat",
+                "rs:robin_hood_hat"
+            ]
+        },
+        "scrolls": [
+            {
+                "scroll": 2722,
+                "map": 350,
+                "search": {
+                    "object": 2620,
+                    "x": 3309,
+                    "y": 3503,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2723,
+                "text": ["22 degrees 35 minutes North", "19 degrees 18 minutes East"],
+                "sextant": true,
+                "casket": 2724,
+                "dig": {
+                    "x": 3058,
+                    "y": 3884,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2725,
+                "text": ["25 degrees 03 minutes North", "17 degrees 05 minutes East"],
+                "sextant": true,
+                "casket": 2726,
+                "dig": {
+                    "x": 2987,
+                    "y": 3963,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2727,
+                "text": ["24 degrees 56 minutes North", "22 degrees 28 minutes East"],
+                "sextant": true,
+                "casket": 2728,
+                "dig": {
+                    "x": 3159,
+                    "y": 3959,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2729,
+                "text": ["25 degrees 03 minutes North", "23 degrees 24 minutes East"],
+                "sextant": true,
+                "casket": 2730,
+                "dig": {
+                    "x": 3189,
+                    "y": 3963,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2731,
+                "text": ["22 degrees 45 minutes North", "26 degrees 33 minutes East"],
+                "sextant": true,
+                "casket": 2732,
+                "dig": {
+                    "x": 3290,
+                    "y": 3889,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2733,
+                "text": ["20 degrees 05 minutes North", "21 degrees 52 minutes East"],
+                "sextant": true,
+                "casket": 2734,
+                "dig": {
+                    "x": 3140,
+                    "y": 3804,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2735,
+                "text": ["20 degrees 33 minutes North", "15 degrees 48 minutes East"],
+                "sextant": true,
+                "casket": 2736,
+                "dig": {
+                    "x": 2946,
+                    "y": 3819,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2737,
+                "text": ["21 degrees 24 minutes North", "17 degrees 54 minutes East"],
+                "sextant": true,
+                "casket": 2738,
+                "dig": {
+                    "x": 3013,
+                    "y": 3846,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2739,
+                "text": ["24 degrees 58 minutes North", "18 degrees 43 minutes East"],
+                "sextant": true,
+                "casket": 2740,
+                "dig": {
+                    "x": 3039,
+                    "y": 3960,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2741,
+                "text": ["19 degrees 43 minutes North", "25 degrees 07 minutes East"],
+                "sextant": true,
+                "casket": 2742,
+                "dig": {
+                    "x": 3244,
+                    "y": 3792,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2743,
+                "text": ["16 degrees 07 minutes North", "22 degrees 45 minutes East"],
+                "sextant": true,
+                "casket": 2744,
+                "dig": {
+                    "x": 3168,
+                    "y": 3677,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2745,
+                "text": ["16 degrees 43 minutes North", "19 degrees 13 minutes East"],
+                "sextant": true,
+                "casket": 2746,
+                "dig": {
+                    "x": 3055,
+                    "y": 3696,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2747,
+                "text": ["19 degrees 00 minutes North", "27 degrees 13 minutes East"],
+                "sextant": true,
+                "casket": 2748,
+                "dig": {
+                    "x": 3311,
+                    "y": 3769,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 2773,
+                "text": ["You will need to under-cook", "to solve this one."],
+                "search": {
+                    "object": 357,
+                    "x": 3219,
+                    "y": 9617,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2774,
+                "text": ["Come to the evil ledge,", "Yew know yew want to.", "Try not to get stung."],
+                "casket": 2775,
+                "dig": {
+                    "x": 3089,
+                    "y": 3468,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2776,
+                "text": [
+                    "I am a token of the strongest love.",
+                    "My middle is empty, I have no",
+                    "beginning or end. My eye is red yet",
+                    "I can fit like a glove. Go to the",
+                    "place where money they lend, And",
+                    "dig by the gate to be my friend."
+                ],
+                "casket": 2777,
+                "dig": {
+                    "x": 3191,
+                    "y": 9825,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2778,
+                "text": [
+                    "If a man carried my burden,",
+                    "he would break his back.",
+                    "I am not rich,",
+                    "but leave silver in my track.",
+                    "Speak to the keeper of my trail."
+                ],
+                "talk": {
+                    "npc": "rs:gerrant",
+                    "mood": "neutral",
+                    "line": "You've done it!",
+                    "box": "Gerrant has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2780,
+                "text": [
+                    "Aggie I see.",
+                    "Lonely and southern I feel.",
+                    "I am neither inside nor outside",
+                    "the house, yet no house would",
+                    "be complete without me.",
+                    "Your treasure waits beneath me!"
+                ],
+                "casket": 2781,
+                "dig": {
+                    "x": 3085,
+                    "y": 3255,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2782,
+                "text": [
+                    "",
+                    "My home is grey, and made of stone;",
+                    "A castle with a search for a meal.",
+                    "Hidden in some drawers I am,",
+                    "across from a wooden wheel."
+                ],
+                "search": {
+                    "object": 5618,
+                    "x": 3213,
+                    "y": 3216,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 2783,
+                "text": [
+                    "The beasts to my east",
+                    "snap claws and tails,",
+                    "The rest to my west",
+                    "can slide and eat fish.",
+                    "The force to my north",
+                    "will jump and they'll wail,",
+                    "Come dig by my fire",
+                    "and make a wish."
+                ],
+                "casket": 2784,
+                "dig": {
+                    "x": 2598,
+                    "y": 3267,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2785,
+                "text": [
+                    "Four blades I have",
+                    "yet I draw no blood.",
+                    "But I mash and turn",
+                    "my victims to powder.",
+                    "Search in my head,",
+                    "search in my rafters,",
+                    "where my blades are louder."
+                ],
+                "search": {
+                    "object": 12963,
+                    "x": 3166,
+                    "y": 3309,
+                    "level": 2
+                }
+            },
+            {
+                "scroll": 2786,
+                "text": [
+                    "I lie lonely and forgotten",
+                    "in mid wilderness,",
+                    "where the dead rise from their beds.",
+                    "Feel free to quarrel and wind me up,",
+                    "and dig while you shoot their heads."
+                ],
+                "casket": 2787,
+                "dig": {
+                    "x": 3174,
+                    "y": 3663,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2788,
+                "text": [
+                    "46 is my number.",
+                    "My body is burnt orange colour",
+                    "and crawls with those with eight.",
+                    "3 mouths I have, yet I cannot eat.",
+                    "My blinking blue eye",
+                    "hides my grave."
+                ],
+                "casket": 2789,
+                "dig": {
+                    "x": 3170,
+                    "y": 3885,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2790,
+                "text": [
+                    "My giant guardians below",
+                    "the market streets would",
+                    "be fans of rock and roll,",
+                    "if only they could grab hold of it.",
+                    "Dig near my green bubbles!"
+                ],
+                "casket": 2791,
+                "dig": {
+                    "x": 3161,
+                    "y": 9904,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2792,
+                "text": ["Snah? I feel all confused,", "like one of those cakes..."],
+                "talk": {
+                    "npc": "rs:hans",
+                    "mood": "happy",
+                    "line": "Well done, here you go.",
+                    "box": "Hans has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2793,
+                "text": ["<col=ff7000>'A bag belt only?'</col>", "He asked his balding brothers."],
+                "talk": {
+                    "npc": "rs:abbot_langley",
+                    "mood": "happy",
+                    "line": "Congratulations, traveller!",
+                    "box": "Abbot Langley has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2794,
+                "text": ["The keeper of Melzars...", "Spare? Skeleton? Anar?"],
+                "talk": {
+                    "npc": "rs:oziach",
+                    "box": "Oziach has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 2795,
+                        "picture": "castle",
+                        "opening": {
+                            "mood": "neutral",
+                            "line": "The solving of this puzzle could be the key to your treasure."
+                        },
+                        "given": "Oziach has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "neutral",
+                            "line": "That isn't right, keep trying."
+                        },
+                        "right": {
+                            "mood": "neutral",
+                            "line": "Well done, traveller."
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 2796,
+                "text": ["Surprising? I bet he is..."],
+                "talk": {
+                    "npc": "rs:sir_prysin",
+                    "mood": "happy",
+                    "line": "You've come to the right place, well done!",
+                    "box": "Sir Prysin has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2797,
+                "text": ["My name is like a tree,", "yet it is spelt with a 'g'.", "Come see the fur", "which is right near me."],
+                "talk": {
+                    "npc": "rs:varrock_wilough",
+                    "box": "Wilough has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 2798,
+                        "picture": "castle",
+                        "opening": {
+                            "mood": "happy",
+                            "line": "My brother reckons I can't solve this puzzle. I can't have him laughing at me! Do me a favour and solve it for me."
+                        },
+                        "given": "Wilough has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "neutral",
+                            "line": "Sorry but you haven't solved the puzzle yet."
+                        },
+                        "right": {
+                            "mood": "neutral",
+                            "line": "Thanks {mister/miss}!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 2799,
+                "text": ["Generally speaking,", "his nose was very bent."],
+                "talk": {
+                    "npc": "rs:general_bentnoze",
+                    "box": "Bentnoze has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 2800,
+                        "picture": "castle",
+                        "opening": {
+                            "mood": "goblin",
+                            "line": "Human do puzzle for me!"
+                        },
+                        "given": "Bentnoze has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "goblin",
+                            "line": "That not right!"
+                        },
+                        "right": {
+                            "mood": "goblin",
+                            "line": "Thank you human!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 3520,
+                "map": 353,
+                "casket": 3521,
+                "dig": {
+                    "x": 2616,
+                    "y": 3077,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3522,
+                "map": 357,
+                "casket": 3523,
+                "dig": {
+                    "x": 2488,
+                    "y": 3308,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3524,
+                "map": 358,
+                "search": {
+                    "object": 357,
+                    "x": 2459,
+                    "y": 3179,
+                    "level": 0,
+                    "beside": [
+                        {
+                            "object": 356,
+                            "x": 2460,
+                            "y": 3179
+                        }
+                    ]
+                }
+            },
+            {
+                "scroll": 3525,
+                "map": 359,
+                "search": {
+                    "object": 354,
+                    "x": 3026,
+                    "y": 3628,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3526,
+                "text": ["16 degrees 03 minutes North", "14 degrees 07 minutes East"],
+                "sextant": true,
+                "casket": 3527,
+                "dig": {
+                    "x": 2892,
+                    "y": 3675,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3528,
+                "text": ["16 degrees 31 minutes North", "12 degrees 54 minutes East"],
+                "sextant": true,
+                "casket": 3529,
+                "dig": {
+                    "x": 2853,
+                    "y": 3690,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3530,
+                "text": ["05 degrees 50 minutes South", "10 degrees 05 minutes East"],
+                "sextant": true,
+                "casket": 3531,
+                "dig": {
+                    "x": 2763,
+                    "y": 2974,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3532,
+                "text": ["08 degrees 26 minutes South", "10 degrees 28 minutes East"],
+                "sextant": true,
+                "casket": 3533,
+                "dig": {
+                    "x": 2775,
+                    "y": 2891,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3534,
+                "text": ["07 degrees 43 minutes South", "12 degrees 26 minutes East"],
+                "sextant": true,
+                "casket": 3535,
+                "dig": {
+                    "x": 2838,
+                    "y": 2914,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3536,
+                "text": ["08 degrees 05 minutes South", "15 degrees 56 minutes East"],
+                "sextant": true,
+                "casket": 3537,
+                "dig": {
+                    "x": 2950,
+                    "y": 2902,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3538,
+                "text": ["04 degrees 16 minutes South", "16 degrees 16 minutes East"],
+                "sextant": true,
+                "casket": 3539,
+                "dig": {
+                    "x": 2961,
+                    "y": 3024,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3540,
+                "text": ["06 degrees 11 minutes South", "15 degrees 07 minutes East"],
+                "sextant": true,
+                "casket": 3541,
+                "dig": {
+                    "x": 2924,
+                    "y": 2963,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3542,
+                "text": ["05 degrees 37 minutes North", "31 degrees 15 minutes East"],
+                "sextant": true,
+                "casket": 3543,
+                "dig": {
+                    "x": 3440,
+                    "y": 3341,
+                    "level": 0
+                },
+                "guardian": "saradomin",
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 3544,
+                "text": ["08 degrees 03 minutes North", "31 degrees 16 minutes East"],
+                "sextant": true,
+                "casket": 3545,
+                "dig": {
+                    "x": 3441,
+                    "y": 3419,
+                    "level": 0
+                },
+                "guardian": "saradomin",
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 3546,
+                "text": ["04 degrees 03 minutes South", "03 degrees 11 minutes East"],
+                "sextant": true,
+                "casket": 3547,
+                "dig": {
+                    "x": 2542,
+                    "y": 3031,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3548,
+                "text": ["04 degrees 05 minutes South", "04 degrees 24 minutes East"],
+                "sextant": true,
+                "casket": 3549,
+                "dig": {
+                    "x": 2581,
+                    "y": 3030,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3550,
+                "text": ["05 degrees 35 minutes South", "26 degrees 30 minutes East"],
+                "sextant": true,
+                "casket": 3551,
+                "dig": {
+                    "x": 3288,
+                    "y": 2982,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3552,
+                "text": ["03 degrees 45 minutes South", "22 degrees 45 minutes East"],
+                "sextant": true,
+                "casket": 3553,
+                "dig": {
+                    "x": 3168,
+                    "y": 3041,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3554,
+                "text": ["02 degrees 39 minutes North", "29 degrees 58 minutes East"],
+                "sextant": true,
+                "casket": 3555,
+                "dig": {
+                    "x": 3399,
+                    "y": 3246,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 3556,
+                "text": ["18 degrees 50 minutes North", "20 degrees 26 minutes East"],
+                "sextant": true,
+                "casket": 3557,
+                "dig": {
+                    "x": 3094,
+                    "y": 3764,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 3558,
+                "text": ["24 degrees 24 minutes North", "26 degrees 24 minutes East"],
+                "sextant": true,
+                "casket": 3559,
+                "dig": {
+                    "x": 3285,
+                    "y": 3942,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 3560,
+                "text": ["00 degrees 00 minutes North", "07 degrees 13 minutes West"],
+                "sextant": true,
+                "casket": 3561,
+                "dig": {
+                    "x": 2209,
+                    "y": 3161,
+                    "level": 0
+                },
+                "guardian": "saradomin",
+                "waitsFor": "rs:regicide"
+            },
+            {
+                "scroll": 3562,
+                "text": ["01 degrees 24 minutes North", "08 degrees 05 minutes West"],
+                "sextant": true,
+                "casket": 3563,
+                "dig": {
+                    "x": 2181,
+                    "y": 3206,
+                    "level": 0
+                },
+                "guardian": "saradomin",
+                "waitsFor": "rs:regicide"
+            },
+            {
+                "scroll": 3564,
+                "text": ["A general who sets a 'shining' example."],
+                "talk": {
+                    "npc": "rs:general_hining",
+                    "box": "General Hining has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 3565,
+                        "picture": "tree",
+                        "opening": {
+                            "mood": "neutral",
+                            "line": "Before I will help you, you must complete this for me."
+                        },
+                        "given": "General Hining has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "Do not waste my time."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "You have done well."
+                        }
+                    }
+                },
+                "waitsFor": "rs:regicide"
+            },
+            {
+                "scroll": 3566,
+                "text": ["Often sought out by scholars of histories past, find me where words of wisdom speak volumes."],
+                "talk": {
+                    "npc": "rs:examiner",
+                    "box": "The examiner has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 3567,
+                        "picture": "tree",
+                        "opening": {
+                            "mood": "happy",
+                            "line": "Hi! Please complete this."
+                        },
+                        "given": "The examiner has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "sad",
+                            "line": "I'm afraid you have not finished the puzzle."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Correct! Well done!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 3568,
+                "text": ["Identify the back of this over-acting brother.", "(He's a long way from home.)"],
+                "talk": {
+                    "npc": "rs:hamid",
+                    "box": "Hamid has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 3569,
+                        "picture": "troll",
+                        "opening": {
+                            "mood": "happy",
+                            "line": "Hello! Please complete this for me!"
+                        },
+                        "given": "Hamid has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "sad",
+                            "line": "I'm afraid that the puzzle is wrong."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Excellent! Good work!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 3570,
+                "text": ["This aviator is at the peak of his profession."],
+                "talk": {
+                    "npc": "rs:captain_bleemadge",
+                    "box": "The pilot has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 3571,
+                        "picture": "troll",
+                        "opening": {
+                            "mood": "neutral",
+                            "line": "You must complete this!"
+                        },
+                        "given": "The pilot has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "neutral",
+                            "line": "Please finish the puzzle for me!"
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Well done!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 3572,
+                "text": ["Read 'How to breed scorpions.' By O.W.Thathurt."],
+                "search": {
+                    "object": 380,
+                    "x": 2702,
+                    "y": 3409,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 3573,
+                "text": ["A great view - watch the rapidly drying hides get splashed. Check the box you are sitting on."],
+                "search": {
+                    "object": 359,
+                    "x": 2523,
+                    "y": 3493,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 3574,
+                "text": ["Must be full of railings."],
+                "search": {
+                    "object": 6176,
+                    "x": 2576,
+                    "y": 3464,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3575,
+                "text": ["Citric cellar."],
+                "talk": {
+                    "npc": "rs:heckel_funch",
+                    "box": "Heckel Funch has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 3576,
+                        "picture": "troll",
+                        "opening": {
+                            "mood": "happy",
+                            "line": "Please do puzzle for me human!"
+                        },
+                        "given": "Heckel Funch has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "neutral",
+                            "line": "No, that's wrong I'm afraid."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Well done, human!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 3577,
+                "text": ["'Small shoe.' Often found with rod on mushroom."],
+                "talk": {
+                    "npc": "rs:gnome_trainer",
+                    "box": "The gnome trainer has given you another clue scroll!",
+                    "puzzle": {
+                        "box": 3578,
+                        "picture": "tree",
+                        "opening": {
+                            "mood": "neutral",
+                            "line": "You're not done yet! Do this for me!"
+                        },
+                        "given": "The gnome trainer has given you a puzzle box!",
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "My baby sister can do puzzles better than that!"
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Excellent work!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 3579,
+                "text": ["When no weapons are at hand, then is the time to reflect. In Saradomin's name, redemption draws closer..."],
+                "search": {
+                    "object": 350,
+                    "x": 2818,
+                    "y": 3351,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3580,
+                "text": [
+                    "Mine was the strangest birth under the sun. I left the crimson sack, yet life had not begun. Entered the world, and yet was seen by none."
+                ],
+                "casket": 3581,
+                "dig": {
+                    "x": 2832,
+                    "y": 9586,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7239,
+                "map": 338,
+                "casket": 7240,
+                "dig": {
+                    "x": 3021,
+                    "y": 3912,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7241,
+                "map": 339,
+                "casket": 7242,
+                "dig": {
+                    "x": 2722,
+                    "y": 3338,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7243,
+                "text": ["And so on, and so on, and so on. Walking from the land of many unimportant things leads to a choice of paths."],
+                "casket": 7244,
+                "dig": {
+                    "x": 2591,
+                    "y": 3879,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7245,
+                "text": ["Covered in shadows, the centre of the circle is where you will find the answer."],
+                "casket": 7246,
+                "dig": {
+                    "x": 3488,
+                    "y": 3289,
+                    "level": 0
+                },
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 7247,
+                "text": ["This village has a problem with cartloads of the undead. Try checking the bookcase to find an answer."],
+                "search": {
+                    "object": 394,
+                    "x": 2833,
+                    "y": 2991,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7248,
+                "text": ["The cheapest water for miles around, but they react badly to religious icons."],
+                "search": {
+                    "object": 354,
+                    "x": 3178,
+                    "y": 2987,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7249,
+                "text": ["Probably filled with books on magic."],
+                "search": {
+                    "object": 380,
+                    "x": 3096,
+                    "y": 9571,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7250,
+                "text": [
+                    "You have all of the elements available to solve this clue. Fortunately you do not have to go as far as to stand in a draft."
+                ],
+                "search": {
+                    "object": 18506,
+                    "x": 2723,
+                    "y": 9891,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7251,
+                "text": ["It seems to have reached the end of the line, and it's still empty."],
+                "search": {
+                    "object": 6045,
+                    "x": 3041,
+                    "y": 9820,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7252,
+                "text": ["When you get tired of fighting, go deep, deep down until you need an antidote."],
+                "search": {
+                    "object": 357,
+                    "x": 2576,
+                    "y": 9583,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7253,
+                "text": ["His head might be hollow, but the crates nearby are filled with surprises."],
+                "search": {
+                    "object": 354,
+                    "x": 3478,
+                    "y": 3091,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7254,
+                "text": ["If you look closely enough, it seems that the archers have lost more than their needles."],
+                "search": {
+                    "object": 300,
+                    "x": 2671,
+                    "y": 3415,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7255,
+                "text": ["There is no \"worthier\" lord."],
+                "talk": {
+                    "npc": "rs:lord_iorwerth",
+                    "box": "You've found another clue!"
+                },
+                "waitsFor": "rs:regicide"
+            },
+            {
+                "scroll": 7256,
+                "text": ["04 degrees 41 minutes North", "03 degrees 09 minutes West"],
+                "sextant": true,
+                "casket": 7257,
+                "dig": {
+                    "x": 2339,
+                    "y": 3311,
+                    "level": 0
+                },
+                "guardian": "saradomin",
+                "waitsFor": "rs:regicide"
+            },
+            {
+                "scroll": 7258,
+                "text": ["06 degrees 00 minutes South", "21 degrees 48 minutes East"],
+                "sextant": true,
+                "casket": 7259,
+                "dig": {
+                    "x": 3138,
+                    "y": 2969,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 7260,
+                "text": ["18 degrees 22 minutes North", "16 degrees 33 minutes East"],
+                "sextant": true,
+                "casket": 7261,
+                "dig": {
+                    "x": 2970,
+                    "y": 3749,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 7262,
+                "text": ["13 degrees 46 minutes North", "21 degrees 01 minutes East"],
+                "sextant": true,
+                "casket": 7263,
+                "dig": {
+                    "x": 3113,
+                    "y": 3602,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 7264,
+                "text": ["16 degrees 35 minutes North", "27 degrees 01 minutes East"],
+                "sextant": true,
+                "casket": 7265,
+                "dig": {
+                    "x": 3305,
+                    "y": 3692,
+                    "level": 0
+                },
+                "guardian": "zamorak"
+            },
+            {
+                "scroll": 7266,
+                "text": ["17 degrees 50 minutes North", "08 degrees 30 minutes East"],
+                "sextant": true,
+                "casket": 7267,
+                "dig": {
+                    "x": 2712,
+                    "y": 3732,
+                    "level": 0
+                },
+                "guardian": "saradomin"
+            },
+            {
+                "scroll": 7268,
+                "text": ["This anagram reveals", "who to speak to next:", "", "C ON GAME HOC"],
+                "talk": {
+                    "npc": "rs:coach",
+                    "box": "The coach has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7269,
+                        "text": ["How many gnomes on the gnome ball field have red patches on their uniforms?"],
+                        "answer": 6,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "happy",
+                                "line": "Ah! Here you go!"
+                            },
+                            {
+                                "who": "player",
+                                "mood": "confused",
+                                "line": "What?"
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "I need you to answer this for me."
+                            }
+                        ],
+                        "box": "The coach has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Spot on!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "How can that be? Go check again!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 7270,
+                "text": ["This anagram reveals", "who to speak to next:", "", "BY LOOK"],
+                "talk": {
+                    "npc": "rs:bolkoy",
+                    "box": "Bolkoy has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7271,
+                        "text": ["How many flowers are there in the clearing below this platform?"],
+                        "answer": 13,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "happy",
+                                "line": "Hello! I take it you're here about the trail?"
+                            },
+                            {
+                                "who": "player",
+                                "mood": "neutral",
+                                "line": "Yes, do you have a challenge for me?"
+                            },
+                            {
+                                "who": "them",
+                                "mood": "happy",
+                                "line": "Yes, right here!"
+                            }
+                        ],
+                        "box": "Bolkoy has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Lucky for you, that's the right answer!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "What's the matter with you? Can't you count? Try harder!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 7272,
+                "text": ["This anagram reveals", "who to speak to next:", "", "O BIRDZ A ZANY EN PC"],
+                "talk": {
+                    "npc": "rs:cap_n_izzy_no_beard",
+                    "box": "The parrot has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7273,
+                        "text": ["How many banana trees are there in the plantation?"],
+                        "answer": 33,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Can I help you with something?"
+                            },
+                            {
+                                "who": "player",
+                                "mood": "neutral",
+                                "line": "Well, I'm here about a treasure trail..."
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Ah, you'll be wanting to talk to him then."
+                            },
+                            {
+                                "who": "player",
+                                "mood": "quiz",
+                                "line": "Him?"
+                            },
+                            {
+                                "who": "parrot",
+                                "mood": "neutral",
+                                "line": "Avast!"
+                            },
+                            {
+                                "who": "parrot",
+                                "mood": "neutral",
+                                "line": "Answer this and I'll give you treasure!"
+                            }
+                        ],
+                        "box": "The parrot has given you a challenge scroll!",
+                        "by": "parrot",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Squawk! Pieces of eight!"
+                        },
+                        "wrong": {
+                            "mood": "neutral",
+                            "line": "Try again! Try again!"
+                        }
+                    }
+                }
+            }
+        ]
     }
 }

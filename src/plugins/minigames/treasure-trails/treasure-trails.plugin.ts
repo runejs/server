@@ -14,7 +14,8 @@ import { setPickupRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import { filter } from 'rxjs/operators';
 import { opens } from '../../../../data/config/furniture.json';
-import { askChallenge } from './challenges';
+import { askChallenge, askPuzzle } from './challenges';
+import { forgetGuardian, guarded, guardianHook } from './guardian';
 import { lockHooks } from './locks';
 import { type Challenge, type Scroll, carriedScroll, drawScroll, isTrailItem, levelNames, levels, onTrail, scrollOf } from './scrolls';
 import { hasTools } from './tools.plugin';
@@ -24,7 +25,7 @@ import { REWARD_SCREEN, digUp, solve, takeRewards } from './trail';
  * Treasure Trails: a scroll some creatures drop says or shows where to search, dig or ask, and there lies the next one, until the last
  * casket opens on the rewards. Lost City 377's game_trail, with what films, Jagex's manual and the RuneScape wiki's guide of late
  * 2006 have; the scrolls and rewards, with where each is from, are in data/config/treasure-trails.json, and the whole list
- * in plans/server/review/treasure-trails.md. Levels 1 and 2 so far.
+ * in plans/server/review/treasure-trails.md.
  */
 
 /** The parchment, and the eight lines on it. */
@@ -69,7 +70,7 @@ const openCasket: itemInteractionActionHandler = ({ player, itemId }) =>
 
 const dig: itemInteractionActionHandler = ({ player }) => {
     const trail = carriedScroll(player);
-    const { dig: spot, casket, scroll, sextant } = trail?.scroll ?? {};
+    const { dig: spot, casket, scroll, sextant, guardian } = trail?.scroll ?? {};
     const { x, y, level } = player.position;
     if (!spot || level !== spot.level || Math.max(Math.abs(x - spot.x), Math.abs(y - spot.y)) > DIG_REACH) {
         return PASS;
@@ -81,6 +82,10 @@ const dig: itemInteractionActionHandler = ({ player }) => {
     player.walkingQueue.clear();
     player.playAnimation(DIG);
     player.playSound(DIG_SOUND);
+    if (guardian && guarded(player, scroll!, guardian)) {
+        return;
+    }
+    forgetGuardian(player);
     return digUp(player, scroll!, casket!);
 };
 
@@ -97,7 +102,10 @@ const askFor =
         if (!carries(player, scroll)) {
             return PASS;
         }
-        const { mood, line, box, challenge } = scroll.talk!;
+        const { mood, line, box, challenge, puzzle } = scroll.talk!;
+        if (puzzle) {
+            return askPuzzle(player, npc, scroll);
+        }
         if (challenge) {
             return askChallenge(player, npc, scroll);
         }
@@ -114,16 +122,16 @@ const askFor =
 
 /** A chest or drawers standing open is another object; the chests give up what is in them as they are opened. */
 const searchHook = (scroll: Scroll): ObjectInteractionActionHook => {
-    const { object, x, y, level } = scroll.search!;
+    const { object, x, y, level, beside = [] } = scroll.search!;
     const chest = opens.chests.find(({ closed }) => closed === object);
     const drawers = opens.drawers.find(({ closed }) => closed === object);
     return {
         type: 'object_interaction',
         objectIds: [chest ? object : undefined, chest?.open, drawers?.open, chest || drawers ? undefined : object].flatMap(id =>
-            id === undefined ? [] : [`rs:object/${id}` as const],
+            id === undefined ? [] : [`rs:object/${id}` as const, ...beside.map(other => `rs:object/${other.object}` as const)],
         ),
         options: chest ? ['open', 'search'] : 'search',
-        at: { x, y, level },
+        at: [{ x, y, level }, ...beside.map(other => ({ x: other.x, y: other.y, level }))],
         walkTo: true,
         first: true,
         handler: searchFor(scroll),
@@ -186,6 +194,7 @@ const plugin: ContentPlugin = {
         },
         ...all.filter(({ search }) => search && !search.lock && !search.opens).map(searchHook),
         ...lockHooks(all),
+        guardianHook(player => carriedScroll(player)?.scroll.scroll),
         ...all.filter(({ talk }) => talk).map(talkHook),
         { type: 'player_init', handler: loggedIn },
     ],

@@ -24,9 +24,24 @@ export interface Challenge {
     /** What is said as it is handed over, by either of the two, and the box. */
     opening: (Line & { who: string })[];
     box: string;
+    /** Who asks and answers, where it is not the one spoken to. */
+    by?: string;
     ask: Line;
     right?: Line;
     wrong?: Line;
+}
+
+/** The pictures of the puzzle boxes. */
+export type Picture = 'castle' | 'tree' | 'troll';
+
+/** A puzzle to be solved for somebody before the next scroll comes. */
+export interface Puzzle {
+    box: number;
+    picture: Picture;
+    opening: Line;
+    given: string;
+    wrong: Line;
+    right: Line;
 }
 
 /** Shut, to everybody: the key is on whoever the note on it hints at, while the scroll is carried. */
@@ -48,12 +63,16 @@ export interface Scroll {
         lock?: Lock;
         /** Locked for another scroll's sake, and opened by this one without a key. */
         opens?: boolean;
+        /** More of them close by, where nothing says which it is: any will do. */
+        beside?: { object: number; x: number; y: number }[];
     };
     dig?: Tile;
     casket?: number;
-    talk?: { npc: string; mood?: string; line?: string; box: string; challenge?: Challenge };
+    talk?: { npc: string; mood?: string; line?: string; box: string; challenge?: Challenge; puzzle?: Puzzle };
     /** Coordinates: the spade finds nothing without sextant, watch and chart. */
     sextant?: boolean;
+    /** Who comes when it is dug for, and must be beaten first. */
+    guardian?: 'zamorak' | 'saradomin';
     /** The quest without which nobody gets there. */
     quest?: string;
     /** A quest that opens the way there and is not in the game yet: nobody is sent there before it is. */
@@ -81,8 +100,13 @@ export interface TrailLevel {
     scrolls: Scroll[];
 }
 
-export type LevelName = 'easy' | 'medium';
-export const levels: Record<LevelName, TrailLevel> = { easy: data.easy, medium: data.medium };
+export type LevelName = 'easy' | 'medium' | 'hard';
+export const levels: Record<LevelName, TrailLevel> = {
+    easy: data.easy,
+    medium: data.medium,
+    // The JSON's words are plain strings to the compiler; treasure-trails.test.ts holds them to these
+    hard: data.hard as unknown as TrailLevel,
+};
 export const levelNames = Object.keys(levels) as LevelName[];
 
 export interface Found {
@@ -98,6 +122,13 @@ const byItem = new Map<number, Found>(
                 { level, scroll },
             ]),
         ),
+    ),
+);
+
+/** The puzzle boxes, by item, with the picture in each. */
+export const puzzles = new Map<number, Picture>(
+    levelNames.flatMap(level =>
+        levels[level].scrolls.flatMap(({ talk }): [number, Picture][] => (talk?.puzzle ? [[talk.puzzle.box, talk.puzzle.picture]] : [])),
     ),
 );
 
