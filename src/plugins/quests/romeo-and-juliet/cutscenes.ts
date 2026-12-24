@@ -26,7 +26,7 @@ const AT_THE_DOOR = { moveTo: { x: 3156, y: 3421, height: 425 }, lookAt: { x: 31
 
 /**
  * Juliet drinks the potion on her balcony; her cousin Phillipa rehearses her grief until Draul Leptoc comes running. The
- * words are 2009scape's, how it plays is on five films of 2007, all alike (research/CUTSCENES-ON-FILM.md 1; wOOq9nJ4ih4,
+ * words are 2009scape's, how it plays is on six films of 2007, all alike (research/CUTSCENES-ON-FILM.md 1; wOOq9nJ4ih4,
  * 12 July, 0:09 to 0:52, and QSFUImmUpKs, 7 June, 4:23 to 4:42): Phillipa and Juliet along the wall, the player before them; the door
  * shut until Draul opens it, as the camera glides round to it; his second line once he is out; Juliet lying where she fell to the end,
  * which 836, human_death, sees to: its last frame lasts; and the player left standing on the balcony.

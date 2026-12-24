@@ -38,6 +38,9 @@ const BOLT_LANDS = 42;
 const BOLT_FROM = 40;
 const BOLT_TO = 36;
 const STUNNED_HEIGHT = 60;
+/** The machine's rumble and the stun's sound: a recording's (OSRS, revision 240), as the TSPS project wrote them down. */
+const RUMBLE = 1790;
+const STUN_ALL = 187;
 /** Jagex's chicken_into_human. */
 const CHICKEN_INTO_HUMAN = 1564;
 
@@ -104,7 +107,9 @@ export const startTheMachine = async (player: Player, oddenstein: Npc): Promise<
             oddenstein.playAnimation(WORKING_THE_MACHINE);
         }
         player.sendMessage('The machine hums and shakes.');
+        player.playSound(RUMBLE);
         await ticks(player, FIRES);
+        player.playSound(STUN_ALL);
         const chicken = roomChicken(player);
         if (chicken) {
             fire(player, chicken);
