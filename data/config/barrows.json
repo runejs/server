@@ -404,6 +404,19 @@
         "intervalTicks": 30,
         "notes": "8 + brothers killed [2006 and OSRS], every 30 ticks: the drains recorded back to back in cap3275 and cap3276 are exactly 30 apart. The RS wiki of August 2007 says 'every 10 seconds'. Silent: OSRS added its 'Your prayers have been drained!' on 24 September 2025."
     },
+    "faces": {
+        "animation": 2085,
+        "zoom": 100,
+        "brothers": {
+            "ahrim": { "child": 1, "inCrypt": "rs:unnamed_4761", "inTunnel": "rs:unnamed_4762" },
+            "dharok": { "child": 2, "inCrypt": "rs:unnamed_4763", "inTunnel": "rs:unnamed_4764" },
+            "guthan": { "child": 3, "inCrypt": "rs:unnamed_4765", "inTunnel": "rs:unnamed_4766" },
+            "karil": { "child": 4, "inCrypt": "rs:unnamed_4767", "inTunnel": "rs:unnamed_4768" },
+            "torag": { "child": 5, "inCrypt": "rs:unnamed_4769", "inTunnel": "rs:unnamed_4770" },
+            "verac": { "child": 6, "inCrypt": "rs:unnamed_4771", "inTunnel": "rs:unnamed_4772" }
+        },
+        "notes": "With each drain the face of one brother killed, any of them, fades in and out over the screen, each at his own place on the overlay: red in the crypts, green in the tunnels, none before the first is killed [2006: Jagex's manual, article 1977; films 7lHtqHj1pLI of 7 March 2006 at 4:50 and 5:09, ILU2EqIPirE of 17 September 2006 at 6:57 and 7:16. OSRS: 133 of 133 faces in five recordings, client script 894 with the slots in this order, a green face at level 0]. The items are Jagex's barrows_interface_<brother> and their _green ones, the animation his barrows_chathead_fade (2.4 seconds, unseen at its end), the zoom the interface's own."
+    },
     "doorSpawns": {
         "outOf": 128,
         "brother": 12,
