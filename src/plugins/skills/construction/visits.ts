@@ -36,12 +36,12 @@ export const towns: Record<string, Town> = {
     yanille: { name: 'Yanille', needs: 50, cost: 25_000, portal: 15482, outside: new Position(2544, 3096) },
 };
 
-/** Shows the loading picture while `change` puts the player in a house, or puts the house they are in together anew. */
-export const whileLoading = async (player: Player, change: () => void): Promise<void> => {
+/** Shows the loading picture while `change` puts the player in a house, or puts the house they are in together anew: their own, unless said. */
+export const whileLoading = async (player: Player, change: () => void, house = houseOf(player)!): Promise<void> => {
     const { outgoingPackets, interfaceState, delayManager } = player;
     interfaceState.openWidget(LOADING, { slot: 'screen' });
     outgoingPackets.setMinimapState(MinimapState.BLACK);
-    player.music.jingle(styles[houseOf(player)!.style].jingle);
+    player.music.jingle(styles[house.style].jingle);
     try {
         await delayManager.scriptDelay(0);
         change();
@@ -73,7 +73,36 @@ export const arriveHome = (player: Player, building: boolean, returnTo?: Positio
         instance: home.instance,
         returnTo: returnTo ?? townOf(houseOf(player)!).outside,
     });
-    arena.onClose(() => leaveBehind(player));
+    arena.onClose(() => {
+        leaveBehind(player);
+        expelGuests(home);
+    });
+};
+
+export const guestsOf = ({ instance, owner }: Home): Player[] => [...instance.players.values()].filter(player => player !== owner);
+
+/**
+ * Has everybody but the owner out of a house, each before the portal they came in by.
+ *
+ * UNVERIFIED (MF-137): that they go when the owner does, and when building mode comes on: 2009scape's. Today they may stay behind the owner (the OSRS
+ * wiki). A film of 2006-07 of an owner leaving their guests would settle it.
+ */
+export const expelGuests = (home: Home): void => guestsOf(home).forEach(leaveHouse);
+
+/** Puts a player in somebody else's house, if it may still be visited once the loading picture is up. */
+export const visit = (player: Player, home: Home, mayVisit: () => boolean): Promise<void> => {
+    const outside = player.position.copy();
+    player.playSound(TELEPORT_SOUND);
+    return whileLoading(
+        player,
+        () => {
+            if (mayVisit()) {
+                const arena = openArena(player, { around: arrivalIn(home), instance: home.instance, returnTo: outside });
+                arena.onClose(() => leaveBehind(player));
+            }
+        },
+        home.house,
+    );
 };
 
 /**
@@ -106,6 +135,9 @@ export const leaveHouse = (player: Player): void => {
 /** Building mode on or off, for an owner at home: the house is put together anew, and they stand by the portal. */
 export const setBuildingMode = (player: Player, home: Home, building: boolean): Promise<void> => {
     player.sendMessage(`Building mode is now ${building ? 'on' : 'off'}.`);
+    if (building) {
+        expelGuests(home);
+    }
     return whileLoading(player, () => {
         home.building = building;
         home.compose();

@@ -205,6 +205,8 @@ export class Player extends Actor {
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
     public readonly numericInputEvent: Subject<number>;
+    /** The names typed into "Enter name:". */
+    public readonly nameInputEvent = new Subject<string>();
     public readonly personalInstance = new WorldInstance(v4());
     public readonly interfaceState = new InterfaceState(this);
     /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */

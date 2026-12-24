@@ -19,10 +19,11 @@ export class AtHome {
         private readonly scene: Scene,
         private readonly player: PlayerChannel,
         private readonly time: Lockstep,
+        private readonly username = scene.username,
     ) {}
 
     public get self(): Player {
-        return this.scene.world.findPlayer(this.scene.username)!;
+        return this.scene.world.findPlayer(this.username)!;
     }
 
     /** Gives the player a house of the first garden and these rooms, and puts them in it, by its portal. */

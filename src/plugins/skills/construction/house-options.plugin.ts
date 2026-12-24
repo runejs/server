@@ -6,11 +6,11 @@ import type { Player } from '@engine/world/actor/player/player';
 import { setDropRule } from '@plugins/items/item-rules';
 import { type Home, homeOf, ownHomeOf } from './home';
 import { houseOf } from './owned-house';
-import { leaveHouse, setBuildingMode } from './visits';
+import { expelGuests, guestsOf, leaveHouse, setBuildingMode } from './visits';
 
 /**
  * House Options, the 435's interface 398, behind the button of the options tab: building mode, out of the house, and how many rooms it has. Its own
- * scripts read the two varps. "Expel Guests" is for guests, whom nobody has yet.
+ * scripts read the two varps.
  */
 const HOUSE_OPTIONS = 398;
 const OPEN_BUTTON = 5;
@@ -71,6 +71,18 @@ const leave: buttonActionHandler = ({ player }) => {
     leaveHouse(player);
 };
 
+const expel: buttonActionHandler = ({ player }) => {
+    const home = ownHomeOf(player);
+    // UNVERIFIED (MF-137): the words are ours: no source has any. A film of 2006-07 of guests expelled would settle them.
+    if (!home) {
+        player.sendMessage("You can't do this outside of your house.");
+    } else if (!guestsOf(home).length) {
+        player.sendMessage('You have no guests.');
+    } else {
+        expelGuests(home);
+    }
+};
+
 // "You cannot drop items in Building mode" (article 2578).
 // UNVERIFIED (MF-112): what is said is ours: no source has it. A film of 2006-07 of one dropped would settle it.
 setDropRule('house-in-building-mode', player => {
@@ -87,6 +99,6 @@ export default {
         { type: 'button', widgetId: widgets.settingsTab, buttonIds: OPEN_BUTTON, handler: open },
         { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: [Button.on, Button.off], handler: toggle },
         { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: Button.leave, handler: leave },
-        { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: Button.expel, handler: () => undefined },
+        { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: Button.expel, handler: expel },
     ],
 } satisfies ContentPlugin;
