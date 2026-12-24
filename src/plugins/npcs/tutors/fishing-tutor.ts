@@ -72,7 +72,7 @@ const advanced = async (talk: Talk): Promise<void> => {
         ),
         tutor('Now.. quests...'),
         tutor(
-            !talk.hasStarted('rs:sea_slug')
+            !talk.hasStarted('rs:sea_slug_quest')
                 ? 'Head over to south of the Legends Guild and East of Ardougne and find Caroline. This will have you investigating some strange happenings on the fishing platform.'
                 : !talk.hasStarted('rs:tai_bwo_wannai_trio')
                   ? 'Head over to Tai Bwo Wannai Village on the Isle of Karamja and speak to Timfraku to solve a strange mystery.'

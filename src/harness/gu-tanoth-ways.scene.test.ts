@@ -111,7 +111,7 @@ describe("Gu'Tanoth's ways", () => {
     );
 
     it('has its guards turn away those who have not done Watchtower once it is on the server, but lets them out', async () => {
-        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watchtower' ? ({ id: key } as never) : null));
+        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watch_tower' ? ({ id: key } as never) : null));
         try {
             for (const [step, line] of [
                 [MAIN_CITY[0], 'Stop, creature!'],

@@ -169,7 +169,7 @@ const lockedBy = (player: Player, quest: string): boolean =>
     findQuest(quest) !== null && !questStageReached(questProgressOf(player, quest), 'complete');
 
 const THE_GOLEM = 'rs:the_golem';
-const THE_TOURIST_TRAP = 'rs:tourist_trap';
+const THE_TOURIST_TRAP = 'rs:the_tourist_trap';
 const THE_FEUD = 'rs:the_feud';
 
 /**

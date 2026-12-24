@@ -20,7 +20,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * a bar of gold of those doing that quest. Registering it has them turn away those who have not finished it; what one halfway
  * through may pass is for the quest to add.
  */
-const WATCHTOWER = 'rs:watchtower';
+const WATCHTOWER = 'rs:watch_tower';
 const turnedAway = (player: Player): boolean =>
     !!findQuest(WATCHTOWER) && !questStageReached(questProgressOf(player, WATCHTOWER), 'complete');
 const guardSays = (player: Player, guard: string, text: string) =>

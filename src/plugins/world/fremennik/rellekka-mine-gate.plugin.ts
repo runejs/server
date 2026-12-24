@@ -8,7 +8,7 @@ import { stepThrough } from '@plugins/objects/doors/walk-through-door';
  * The gate of the mine north of Rellekka: for those who have done The Fremennik Trials, which is not built, so for nobody yet.
  */
 const GATE = ['rs:object/4311', 'rs:object/4312'];
-const QUEST = 'rs:fremennik_trials';
+const QUEST = 'rs:the_fremennik_trials';
 /** The gate's own sound, as recorded. */
 const GATE_SOUND = 67;
 

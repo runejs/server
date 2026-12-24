@@ -266,7 +266,7 @@ describe('the ways in that were shut', () => {
         expect(user.seen.messages).toContain('Only Fremenniks may pass this gate.');
         expect(user.self().position.y).toBeLessThanOrEqual(3697);
 
-        const quest = user.self().getQuest('rs:fremennik_trials');
+        const quest = user.self().getQuest('rs:the_fremennik_trials');
         quest.progress = 'complete';
         quest.complete = true;
         await take(4311, [2681, 3697], 'Open', [2681, 3698]);

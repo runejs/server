@@ -35,7 +35,7 @@ const RIFTS: Record<string, string> = {
     'rs:object/7140': 'mind',
     'rs:object/7141': 'blood',
 };
-const RIFT_QUESTS: Record<string, string> = { cosmic: 'rs:lost_city', law: 'rs:troll_stronghold', death: 'rs:mournings_end_part_ii' };
+const RIFT_QUESTS: Record<string, string> = { cosmic: 'rs:lost_city', law: 'rs:troll_stronghold', death: 'rs:mournings_ends_part_2' };
 const SHUT = ['blood', 'soul'];
 
 const exitThrough: objectInteractionActionHandler = ({ player, object }) => {

@@ -153,7 +153,7 @@ interface QuestLock {
 const TeleportQuest: Record<number, QuestLock> = {
     [Teleports.Ardougne]: { quest: 'rs:plague_city', refusal: 'You must have completed Plague City to use this spell.' },
     [Teleports.Watchtower]: {
-        quest: 'rs:watchtower',
+        quest: 'rs:watch_tower',
         refusal: 'You must have completed Watch Tower to use this spell.',
     },
     [Teleports.Trollheim]: { quest: 'rs:eadgars_ruse', refusal: "You must have completed Eadgar's Ruse to use this spell." },
