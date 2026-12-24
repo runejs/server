@@ -9,6 +9,8 @@ export type Opened = { name: string; at: Tile };
 const HOP = 15;
 /** A walk that brings the player no nearer for this many ticks has ended. */
 const STANDS_STILL = 3;
+/** What stands in a way and opens. */
+const DOORS = /door|gate/i;
 /** More doors than one way leads through. */
 const MOST_DOORS = 12;
 
@@ -22,8 +24,8 @@ const hopTowards = (from: Tile, to: Tile): Tile => {
 /**
  * Walks to a tile as a player does, by the client's own routes, and opens each closed door or gate that stands in the way with a
  * click; answers those, in order. Throws when the way ends short of the tile: a scene that goes from place to place with this
- * instead of a teleport finds a door that never opens. It heads straight for the tile, so a way round something large takes
- * landmarks, each a walk of its own; `near` is how close to one will do, as its own tile may be a tree or water.
+ * instead of a teleport finds a door that never opens. Far off it heads straight for the tile, so a way round something large
+ * takes landmarks, each a walk of its own; `near` is how close to one will do, as its own tile may be a tree or water.
  */
 export const walkOnFoot = async (player: PlayerChannel, time: Lockstep, to: Tile, near = 0): Promise<Opened[]> => {
     const opened: Opened[] = [];
@@ -44,13 +46,21 @@ export const walkOnFoot = async (player: PlayerChannel, time: Lockstep, to: Tile
             .map(seen => `${seen.id}@${seen.at.x},${seen.at.y}`)
             .join();
 
+    const nearestDoor = async (at: Tile) =>
+        (await player.look(HOP)).entities
+            .filter(seen => seen.type === 'object' && DOORS.test(seen.name ?? '') && seen.options.includes('Open'))
+            .sort((one, other) => between(one.at, at) - between(other.at, at))[0];
+
     let from = await where();
     while (opened.length <= MOST_DOORS) {
         if (between(from, to) <= near) {
             return opened;
         }
-        const hop = hopTowards(from, to);
-        const { blockedBy } = await player.walkTo(hop.x, hop.y);
+        // Straight to it by the client's own route, winding as it may be, once the client has loaded that far
+        const { blockedBy } = await player.walkTo(to.x, to.y).catch(() => {
+            const hop = hopTowards(from, to);
+            return player.walkTo(hop.x, hop.y);
+        });
         const at = await stop();
         const nearer = between(at, to) < between(from, to);
         from = at;
@@ -58,16 +68,19 @@ export const walkOnFoot = async (player: PlayerChannel, time: Lockstep, to: Tile
             continue;
         }
         const wanted = `No way on foot to ${to.x},${to.y}: it ends at ${at.x},${at.y}`;
-        if (!blockedBy) {
+        // The client names whatever opens nearest the tile, a wardrobe among them: then the nearest door to the player instead
+        const shut = blockedBy && DOORS.test(blockedBy.name) ? blockedBy : await nearestDoor(at);
+        if (!shut) {
             throw new Error(`${wanted}, and no door stands there.`);
         }
-        const { ref, name, at: door } = blockedBy;
+        const { ref, name, at: door } = shut;
         const before = await objects();
         await clickInView(player, time, ref, 'Open').catch(() => {
             throw new Error(`${wanted}, and nobody gets to open the ${name} at ${door.x},${door.y}.`);
         });
         from = await stop();
-        if ((await objects()) === before) {
+        // One that swings stands open; one the player is taken through has shut behind them
+        if (between(from, at) === 0 && (await objects()) === before) {
             throw new Error(`${wanted}, and the ${name} at ${door.x},${door.y} does not open.`);
         }
         opened.push({ name, at: { x: door.x, y: door.y } });
