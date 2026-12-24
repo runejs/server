@@ -5,18 +5,19 @@ import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
 import * as data from '../../../data/config/random-events.json';
 import { guardianFor } from './core/guardians';
+import { giftFor } from './core/rewards';
 import { LANDINGS } from './core/thrown';
 import { AXE_TOOLS, PICKAXE_TOOLS } from './core/tools';
 import { CONTENTS } from './mystery-box.plugin';
-import { giftFor } from './old-man.plugin';
 import { question } from './quiz-master.plugin';
+import { SNACKS } from './sandwich-lady.plugin';
 
-jest.mock('@engine/config/config-handler', () => ({
-    ...jest.requireActual('@engine/config/config-handler'),
+jest.mock('@engine/config/item-keys', () => ({
+    ...jest.requireActual('@engine/config/item-keys'),
     gameId: (key: string) => key,
 }));
 
-const { gifts, outOf } = data.oldMansGifts;
+const { gifts, outOf } = data.gifts;
 
 describe("the old man's gifts", () => {
     it('add up to the whole of the roll', () => {
@@ -142,6 +143,16 @@ describe('the mystery box', () => {
         const registry = JSON.stringify(JSON.parse(readFileSync('data/config/item-registry.json', 'utf8')));
         expect(CONTENTS).toHaveLength(12);
         for (const { item } of CONTENTS) {
+            expect(registry).toContain(`"${item}":`);
+        }
+    });
+});
+
+describe("the sandwich lady's tray", () => {
+    it('has seven snacks, all of them known', () => {
+        const registry = JSON.stringify(JSON.parse(readFileSync('data/config/item-registry.json', 'utf8')));
+        expect(SNACKS.size).toBe(7);
+        for (const { item } of SNACKS.values()) {
             expect(registry).toContain(`"${item}":`);
         }
     });

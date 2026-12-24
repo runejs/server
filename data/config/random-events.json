@@ -1,5 +1,5 @@
 {
-    "source": "Lost City 377 (May 2006), scripts/macro events, where nothing else is named. The landings: macro_event_fail_teleports_members (MR-42). The old man's gifts: the OSRS wiki's odds of 150, whose things are those tip.it (31 October 2006) and Zybez (14 August 2006) list (MR-41).",
+    "source": "Lost City 377 (May 2006), scripts/macro events, where nothing else is named. The landings: macro_event_fail_teleports_members (MR-42). The gifts of the old man, the highwayman, Cap'n Hand and the certers: the OSRS wiki's odds of 150, the same for all four, whose things are those tip.it (31 October 2006) and Zybez (14 August 2006) list (MR-41).",
     "chance": {
         "everyTicks": 500,
         "oneIn": 24,
@@ -30,7 +30,7 @@
         { "at": [3218, 9618, 0], "place": "Lumbridge Castle's cellar" },
         { "at": [3263, 3424, 0], "place": "Varrock's eastern bank" }
     ],
-    "oldMansGifts": {
+    "gifts": {
         "outOf": 150,
         "gifts": [
             { "item": "rs:coins", "amounts": [80, 160, 320, 480, 640], "weight": 50 },

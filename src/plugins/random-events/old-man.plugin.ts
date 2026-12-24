@@ -1,12 +1,9 @@
-import { gameId } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { randomBetween } from '@engine/util/rng';
-import type { Item } from '@engine/world/items/item';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import * as data from '../../../data/config/random-events.json';
 import { addRandomEvent } from './core/events';
 import { Gesture, calls, gesture, losesAFriend, takesItsLeave, tells, tellsOfAnother } from './core/manners';
+import { aGift } from './core/rewards';
 import { SMOKE_SOUND } from './core/smoke';
 import { type Visit, bringCaller, talkTo, throwsAway, whileThere } from './core/visitors';
 
@@ -19,30 +16,9 @@ import { type Visit, bringCaller, talkTo, throwsAway, whileThere } from './core/
  */
 const OLD_MAN = 'rs:mysterious_old_man';
 
-/**
- * What he gives, by the OSRS wiki's odds of 150.
- *
- * UNVERIFIED (MR-41): the odds, and that no casket is among them. tip.it (31 October 2006) has "caskets (rarely)"; no source says
- * how rarely, and Lost City gives nothing but caskets in the place of the coins, gems, talismans and halves of a key that tip.it and
- * Zybez list. A film of 2005 to 2007 with a casket given, or a count of his gifts, would settle it.
- */
-const { gifts, outOf } = data.oldMansGifts;
-
-export const giftFor = (roll: number): Item => {
-    let left = roll;
-    for (const gift of gifts) {
-        left -= gift.weight;
-        if (left < 0) {
-            const amount = gift.amounts ? gift.amounts[randomBetween(0, gift.amounts.length - 1)] : 1;
-            return { itemId: gameId(gift.item), amount };
-        }
-    }
-    throw new Error(`The old man's gifts add up to less than ${roll + 1}.`);
-};
-
 const givesAGift = (visit: Visit): Promise<void> => {
     const { npc, player } = visit;
-    giveOrDrop(player, giftFor(randomBetween(0, outOf - 1)));
+    giveOrDrop(player, aGift());
     whileThere(takesItsLeave(visit));
     return tells(
         player,

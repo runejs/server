@@ -1,11 +1,10 @@
 import { gameId } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { turnOn } from '@plugins/combat/core/turn-on';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { addRandomEvent, eventOver } from './core/events';
+import { addRandomEvent } from './core/events';
 import { calls, tells } from './core/manners';
-import { type Visit, bringCaller, cannotBeFought, talkTo, untilItLosesThem, visitorTicks, whileThere } from './core/visitors';
+import { type Visit, bringCaller, cannotBeFought, setsUpon, talkTo, visitorTicks, whileThere } from './core/visitors';
 
 /**
  * The drunken dwarf: he shares his kebab and his beer with one who talks to him, and throws stones at one who does not. He cannot be
@@ -25,25 +24,7 @@ const Gesture = { angry: 103, wave: 105 };
 const LEASH = 52;
 const EVERY_TICKS = 10;
 
-const isAlone = async ({ npc }: Visit): Promise<void> => {
-    npc.say('Aww, me is all alone.');
-    await visitorTicks(npc, 3);
-    npc.despawn();
-};
-
-const throwsStones = (visit: Visit): void => {
-    const { npc, player } = visit;
-    visit.over = true;
-    eventOver(player);
-    npc.interaction.cancel();
-    turnOn(npc, player, { leash: LEASH });
-    whileThere(
-        untilItLosesThem(visit, EVERY_TICKS).then(async () => {
-            visit.done = true;
-            await isAlone(visit);
-        }),
-    );
-};
+const isAlone = calls(() => 'Aww, me is all alone.');
 
 const sharesHisMeal = ({ npc, player }: Visit): Promise<void> => {
     giveOrDrop(player, { itemId: gameId('rs:kebab'), amount: 1 });
@@ -69,8 +50,12 @@ addRandomEvent({
                 calls(who => `Dunt ignore your mate, ${who.displayName}!`),
                 calls(who => `I hates yoo ${who.displayName}!`, Gesture.angry),
             ],
-            ignored: throwsStones,
-            loses: isAlone,
+            ignored: setsUpon({ leash: LEASH, everyTicks: EVERY_TICKS, leaves: isAlone }),
+            loses: async visit => {
+                isAlone(visit);
+                await visitorTicks(visit.npc, 3);
+                visit.npc.despawn();
+            },
         }),
 });
 

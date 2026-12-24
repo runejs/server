@@ -7,10 +7,11 @@ import { QueueType, turnClock } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
+import { turnOn } from '@plugins/combat/core/turn-on';
 import { logger } from '@runejs/common';
 import { eventOver, mayBeVisited } from './events';
 import { SMOKE_SOUND, puffOfSmoke } from './smoke';
-import { throwFar } from './thrown';
+import { type Throw, throwFar } from './thrown';
 
 /**
  * The NPCs of the random events: each comes for one player, beside whom it appears. Everyone sees it, but it has to do with nobody
@@ -31,6 +32,8 @@ export interface Visit {
     over: boolean;
     /** Nothing more is to be had from it: it has given what it came with, or is on its way out. */
     done: boolean;
+    /** The player is busy with what it asked them: its patience is not tried meanwhile. */
+    asking: boolean;
 }
 
 const visits = new WeakMap<Npc, Visit>();
@@ -121,7 +124,7 @@ export interface Caller {
 /** Puts a visitor beside the player it comes for. */
 export const appears = async (player: Player, beside: Position, npcKey: string, smoke: boolean): Promise<Visit> => {
     const npc = await activeWorld.spawnNpc(npcKey, beside, 'SOUTH', 0, player.instance, { respawn: false });
-    const visit: Visit = { npc, player, over: false, done: false };
+    const visit: Visit = { npc, player, over: false, done: false, asking: false };
     visits.set(npc, visit);
     if (smoke) {
         smokeAt(npc);
@@ -134,11 +137,18 @@ const inTheMiddleOfSomething = (player: Player): boolean => !player.hasLeft && p
 
 const waitsForAnAnswer = async (visit: Visit, caller: Caller): Promise<void> => {
     const { npc, player } = visit;
+    // Taken out of the world before it had its answer, as one that has been killed is
+    npc.onLeave(() => {
+        if (!visit.over) {
+            visit.over = true;
+            eventOver(player);
+        }
+    });
     caller.greets(visit);
     npc.follow(player);
     for (const act of [...caller.reminders, caller.ignored]) {
         await visitorTicks(npc, caller.everyTicks);
-        while (!visit.over && inTheMiddleOfSomething(player)) {
+        while (!visit.over && (visit.asking || inTheMiddleOfSomething(player))) {
             await visitorTicks(npc, 1);
         }
         if (visit.over) {
@@ -176,7 +186,7 @@ export const bringCaller = (player: Player, caller: Caller): boolean => {
 };
 
 /** The chase has ended (the player outran it, died, or left), and the player is nowhere near. */
-const chaseIsOver = ({ npc, player }: Visit): boolean =>
+export const isLostBy = ({ npc, player }: Visit): boolean =>
     player.hasLeft ||
     player.instance !== npc.instance ||
     (combatStateOf(npc).target === null && (npc.position.level !== player.position.level || apart(npc, player) > LOSES_BEYOND));
@@ -185,11 +195,33 @@ const chaseIsOver = ({ npc, player }: Visit): boolean =>
 export const untilItLosesThem = async (visit: Visit, everyTicks: number): Promise<void> => {
     for (let stayed = 0; stayed < LIFE_TICKS; stayed += everyTicks) {
         await visitorTicks(visit.npc, everyTicks);
-        if (chaseIsOver(visit)) {
+        if (isLostBy(visit)) {
             return;
         }
     }
 };
+
+/**
+ * An ignored visitor sets upon its player until they are away from it, or talk to it after all. `leaves` is what it does once it has
+ * lost them; it is gone when that is done.
+ */
+export const setsUpon =
+    ({ leash, everyTicks, leaves }: { leash: number; everyTicks: number; leaves: Act }): Act =>
+    visit => {
+        const { npc, player } = visit;
+        visit.over = true;
+        eventOver(player);
+        npc.interaction.cancel();
+        turnOn(npc, player, { leash });
+        whileThere(
+            untilItLosesThem(visit, everyTicks).then(async () => {
+                visit.done = true;
+                leaves(visit);
+                await visitorTicks(npc, 3);
+                npc.despawn();
+            }),
+        );
+    };
 
 /** Brings an NPC that sets upon its player at once. */
 export const bringAttacker = (player: Player, npc: string, attacks: (visit: Visit) => Promise<void>): boolean => {
@@ -206,15 +238,17 @@ const CASTS = 714;
 
 /** An ignored visitor's end: its words, and a spell that has the player far away and it gone. */
 export const throwsAway =
-    (words: string): Act =>
+    (words: string | undefined, how?: Throw): Act =>
     visit => {
         const { npc, player } = visit;
         visit.over = true;
         visit.done = true;
-        npc.say(words);
+        if (words) {
+            npc.say(words);
+        }
         npc.playAnimation(CASTS);
         whileThere(visitorTicks(npc, 1).then(() => npc.despawn()));
-        void throwFar(player).finally(() => eventOver(player));
+        void throwFar(player, how).finally(() => eventOver(player));
     };
 
 /**
@@ -237,11 +271,24 @@ export interface Answers {
     again: (visit: Visit) => Promise<void> | void;
     /** To anyone else; without a visit when it is nobody's. */
     toOthers: (player: Player, npc: Npc, whose: Player | undefined) => Promise<void> | void;
+    /** It asks them something, and is done with them only when `hasItsAnswer` says so: `toItsOwn` may be had again until then. */
+    asks?: boolean;
 }
+
+/** It has what it wanted of its player, who may have another event. */
+export const hasItsAnswer = (visit: Visit): void => {
+    const { npc, player } = visit;
+    visit.over = true;
+    visit.done = true;
+    visit.asking = false;
+    combatStateOf(npc).target = null;
+    npc.interaction.cancel();
+    eventOver(player);
+};
 
 /** "Talk-to", for the player it came for and for everyone else. */
 export const talkTo =
-    ({ toItsOwn, again, toOthers }: Answers): npcInteractionActionHandler =>
+    ({ toItsOwn, again, toOthers, asks }: Answers): npcInteractionActionHandler =>
     ({ player, npc }) => {
         const visit = visitOf(npc);
         if (visit?.player !== player) {
@@ -250,10 +297,8 @@ export const talkTo =
         if (visit.done) {
             return again(visit);
         }
-        visit.over = true;
-        visit.done = true;
-        combatStateOf(npc).target = null;
-        npc.interaction.cancel();
-        eventOver(player);
+        if (!asks) {
+            hasItsAnswer(visit);
+        }
         return toItsOwn(visit);
     };

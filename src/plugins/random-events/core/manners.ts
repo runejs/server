@@ -29,7 +29,7 @@ export const tells = async (player: Player, npc: Npc, mood: (typeof Mood)[keyof 
 };
 
 /** `master` or `mistress`, `he` or `she`. */
-const isWoman = (player: Player): boolean => player.appearance.gender !== 0;
+export const isWoman = (player: Player): boolean => player.appearance.gender !== 0;
 export const masterOrMistress = (player: Player): string => (isWoman(player) ? 'mistress' : 'master');
 export const heOrShe = (player: Player): string => (isWoman(player) ? 'she' : 'he');
 
@@ -49,6 +49,12 @@ export const takesItsLeave = async (visit: Visit): Promise<void> => {
     await visitorTicks(visit.npc, 2);
     gesture(visit.npc, Gesture.wave);
     await visitorTicks(visit.npc, 3);
+    vanish(visit);
+};
+
+/** Its gift given, it is gone in a puff of smoke, without a word. */
+export const vanishesSoon = async (visit: Visit): Promise<void> => {
+    await visitorTicks(visit.npc, 4);
     vanish(visit);
 };
 

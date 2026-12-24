@@ -21,11 +21,22 @@ export const LANDINGS = data.landings.map(({ at: [x, y, level], place }) => ({ a
 
 const roll = streamOf('random-events:landings');
 
+/** How a player is sent there: how it looks, how many ticks it takes, and what they are told as they land. */
+export interface Throw {
+    begins?: (player: Player) => void;
+    ticks: number;
+    /** They go in a puff of smoke. */
+    smoke: boolean;
+    lands?: (player: Player) => void;
+}
+
+const BY_MAGIC: Throw = { ticks: 1, smoke: true };
+
 /**
  * Throws the player away. It waits until they are free, as Lost City's queue does: a trade, a bank or a conversation is let finish
  * first, and nothing is thrown away with it. One who dies, leaves, or goes where no event comes in the meantime is let be.
  */
-export const throwFar = async (player: Player): Promise<void> => {
+export const throwFar = async (player: Player, { begins, ticks, smoke, lands }: Throw = BY_MAGIC): Promise<void> => {
     while (mayBeVisited(player) && !isFree(player)) {
         await activeWorld.ticks(1);
     }
@@ -34,11 +45,15 @@ export const throwFar = async (player: Player): Promise<void> => {
     }
     const arrived = depart(player);
     try {
-        await player.delayManager.scriptDelay(1);
+        begins?.(player);
+        await player.delayManager.scriptDelay(ticks);
         if (mayBeVisited(player)) {
-            puffOfSmoke(player.instance, player.position);
-            player.playSound(SMOKE_SOUND.goes);
+            if (smoke) {
+                puffOfSmoke(player.instance, player.position);
+                player.playSound(SMOKE_SOUND.goes);
+            }
             landByTeleport(player, LANDINGS[Math.floor(roll() * LANDINGS.length)].at.copy());
+            lands?.(player);
         }
     } catch {
         // They left the world while it was cast
