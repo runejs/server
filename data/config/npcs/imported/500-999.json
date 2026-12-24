@@ -11815,6 +11815,9 @@
             "attack": 0,
             "strength": 0
         },
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 928
         },

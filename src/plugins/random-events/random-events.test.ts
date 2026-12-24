@@ -27,7 +27,7 @@ describe("the old man's gifts", () => {
         expect(count('rs:half_of_a_key:987')).toBe(1);
         // Zybez has 20 to 650 coins, tip.it no numbers
         for (const { amount } of given.filter(each => String(each.itemId) === 'rs:coins')) {
-            expect([80, 160, 240, 320, 640]).toContain(amount);
+            expect([80, 160, 240, 320, 480, 640]).toContain(amount);
         }
     });
 

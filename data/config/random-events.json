@@ -33,7 +33,7 @@
     "oldMansGifts": {
         "outOf": 150,
         "gifts": [
-            { "item": "rs:coins", "amounts": [80, 160, 320, 640], "weight": 50 },
+            { "item": "rs:coins", "amounts": [80, 160, 320, 480, 640], "weight": 50 },
             { "item": "rs:uncut_sapphire", "weight": 32 },
             { "item": "rs:kebab", "weight": 16 },
             { "item": "rs:uncut_emerald", "weight": 16 },
