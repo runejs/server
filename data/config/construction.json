@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2567, 2568 and 2571 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568 and 2571 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, and 'lit' what it is while it burns.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -402,6 +402,44 @@
                 "armour_case": {
                     "set": "armour_cases",
                     "hotspots": [18815]
+                }
+            }
+        },
+        "chapel": {
+            "name": "Chapel",
+            "level": 45,
+            "cost": 50000,
+            "button": 172,
+            "from": [1872, 5096],
+            "doors": [0, 3],
+            "spots": {
+                "icon": {
+                    "set": "icons",
+                    "hotspots": [15269]
+                },
+                "altar": {
+                    "set": "altars",
+                    "hotspots": [15270]
+                },
+                "lamps": {
+                    "set": "lamps",
+                    "hotspots": [15271]
+                },
+                "rug": {
+                    "set": "aisle_rugs",
+                    "hotspots": [15273, 15274]
+                },
+                "statues": {
+                    "set": "statues",
+                    "hotspots": [15275]
+                },
+                "musical": {
+                    "set": "musicals",
+                    "hotspots": [15276]
+                },
+                "windows": {
+                    "set": "chapel_windows",
+                    "hotspots": [13730, 13728, 13732, 13729, 13733, 13731]
                 }
             }
         }
@@ -3210,6 +3248,459 @@
                     },
                     "objects": [18771],
                     "flatpack": "rs:magic_cape_rack"
+                }
+            ]
+        },
+        "altars": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_altar",
+                    "icon": "rs:oak_altar",
+                    "level": 45,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 4
+                    },
+                    "objects": [13179],
+                    "looks": {
+                        "zamorak": [13180],
+                        "guthix": [13181]
+                    }
+                },
+                {
+                    "key": "teak_altar",
+                    "icon": "rs:teak_altar",
+                    "level": 50,
+                    "xp": 360,
+                    "materials": {
+                        "rs:teak_plank": 4
+                    },
+                    "objects": [13182],
+                    "looks": {
+                        "zamorak": [13183],
+                        "guthix": [13184]
+                    }
+                },
+                {
+                    "key": "cloth_covered_altar",
+                    "icon": "rs:cloth_covered_altar",
+                    "level": 56,
+                    "xp": 390,
+                    "materials": {
+                        "rs:teak_plank": 4,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13185],
+                    "looks": {
+                        "zamorak": [13186],
+                        "guthix": [13187]
+                    }
+                },
+                {
+                    "key": "mahogany_altar",
+                    "icon": "rs:mahogany_altar",
+                    "level": 60,
+                    "xp": 590,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13188],
+                    "looks": {
+                        "zamorak": [13189],
+                        "guthix": [13190]
+                    }
+                },
+                {
+                    "key": "limestone_altar",
+                    "icon": "rs:limestone_altar",
+                    "level": 64,
+                    "xp": 910,
+                    "materials": {
+                        "rs:mahogany_plank": 6,
+                        "rs:bolt_of_cloth": 2,
+                        "rs:limestone_brick": 2
+                    },
+                    "objects": [13191],
+                    "looks": {
+                        "zamorak": [13192],
+                        "guthix": [13193]
+                    }
+                },
+                {
+                    "key": "marble_altar",
+                    "icon": "rs:marble_altar",
+                    "level": 70,
+                    "xp": 1030,
+                    "materials": {
+                        "rs:marble_block": 2,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13194],
+                    "looks": {
+                        "zamorak": [13195],
+                        "guthix": [13196]
+                    }
+                },
+                {
+                    "key": "gilded_altar",
+                    "icon": "rs:gilded_altar",
+                    "level": 75,
+                    "xp": 2230,
+                    "materials": {
+                        "rs:marble_block": 2,
+                        "rs:bolt_of_cloth": 2,
+                        "rs:gold_leaf:8784": 4
+                    },
+                    "objects": [13197],
+                    "looks": {
+                        "zamorak": [13198],
+                        "guthix": [13199]
+                    }
+                }
+            ]
+        },
+        "lamps": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "steel_torches",
+                    "icon": "rs:steel_torches",
+                    "level": 45,
+                    "xp": 80,
+                    "materials": {
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13202],
+                    "lit": 13203
+                },
+                {
+                    "key": "wooden_torches",
+                    "icon": "rs:wooden_torches",
+                    "level": 49,
+                    "xp": 58,
+                    "materials": {
+                        "rs:plank": 2
+                    },
+                    "nails": 2,
+                    "objects": [13200],
+                    "lit": 13201
+                },
+                {
+                    "key": "steel_candlesticks",
+                    "icon": "rs:steel_candlesticks",
+                    "level": 53,
+                    "xp": 124,
+                    "materials": {
+                        "rs:steel_bar": 6,
+                        "rs:candle": 6
+                    },
+                    "objects": [13204],
+                    "lit": 13205
+                },
+                {
+                    "key": "gold_candlesticks",
+                    "icon": "rs:gold_candlesticks",
+                    "level": 57,
+                    "xp": 46,
+                    "materials": {
+                        "rs:gold_bar": 6,
+                        "rs:candle": 6
+                    },
+                    "objects": [13206],
+                    "lit": 13207
+                },
+                {
+                    "key": "incense_burners",
+                    "icon": "rs:incense_burners",
+                    "level": 61,
+                    "xp": 280,
+                    "materials": {
+                        "rs:oak_plank": 4,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13208],
+                    "lit": 13209
+                },
+                {
+                    "key": "mahogany_burners",
+                    "icon": "rs:mahogany_burners",
+                    "level": 65,
+                    "xp": 600,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13210],
+                    "lit": 13211
+                },
+                {
+                    "key": "marble_burners",
+                    "icon": "rs:marble_burners",
+                    "level": 69,
+                    "xp": 1600,
+                    "materials": {
+                        "rs:marble_block": 2,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13212],
+                    "lit": 13213
+                }
+            ]
+        },
+        "icons": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "saradomin_symbol",
+                    "icon": "rs:saradomin_symbol",
+                    "level": 48,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13172]
+                },
+                {
+                    "key": "zamorak_symbol",
+                    "icon": "rs:zamorak_symbol",
+                    "level": 48,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13173],
+                    "god": "zamorak"
+                },
+                {
+                    "key": "guthix_symbol",
+                    "icon": "rs:guthix_symbol",
+                    "level": 48,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13174],
+                    "god": "guthix"
+                },
+                {
+                    "key": "saradomin_icon",
+                    "icon": "rs:saradomin_icon",
+                    "level": 59,
+                    "xp": 960,
+                    "materials": {
+                        "rs:teak_plank": 4,
+                        "rs:gold_leaf:8784": 2
+                    },
+                    "objects": [13175]
+                },
+                {
+                    "key": "guthix_icon",
+                    "icon": "rs:guthix_icon",
+                    "level": 59,
+                    "xp": 960,
+                    "materials": {
+                        "rs:teak_plank": 4,
+                        "rs:gold_leaf:8784": 2
+                    },
+                    "objects": [13177],
+                    "god": "guthix"
+                },
+                {
+                    "key": "zamorak_icon",
+                    "icon": "rs:zamorak_icon",
+                    "level": 59,
+                    "xp": 960,
+                    "materials": {
+                        "rs:teak_plank": 4,
+                        "rs:gold_leaf:8784": 2
+                    },
+                    "objects": [13176],
+                    "god": "zamorak"
+                },
+                {
+                    "key": "icon_of_bob",
+                    "icon": "rs:icon_of_bob",
+                    "level": 71,
+                    "xp": 1160,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:gold_leaf:8784": 2
+                    },
+                    "objects": [13178],
+                    "god": "bob"
+                }
+            ]
+        },
+        "musicals": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "windchimes",
+                    "icon": "rs:windchimes",
+                    "level": 49,
+                    "xp": 323,
+                    "materials": {
+                        "rs:oak_plank": 4,
+                        "rs:steel_bar": 4
+                    },
+                    "nails": 4,
+                    "objects": [13214]
+                },
+                {
+                    "key": "bells",
+                    "icon": "rs:bells",
+                    "level": 58,
+                    "xp": 480,
+                    "materials": {
+                        "rs:teak_plank": 4,
+                        "rs:steel_bar": 6
+                    },
+                    "objects": [13215]
+                },
+                {
+                    "key": "organ",
+                    "icon": "rs:organ",
+                    "level": 69,
+                    "xp": 680,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:steel_bar": 6
+                    },
+                    "objects": [13216]
+                }
+            ]
+        },
+        "statues": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "small_statues",
+                    "icon": "rs:small_statues",
+                    "level": 49,
+                    "xp": 40,
+                    "materials": {
+                        "rs:limestone_brick": 2
+                    },
+                    "objects": [13271],
+                    "looks": {
+                        "guthix": [13274],
+                        "zamorak": [13277],
+                        "bob": [13280]
+                    }
+                },
+                {
+                    "key": "medium_statues",
+                    "icon": "rs:medium_statues",
+                    "level": 69,
+                    "xp": 500,
+                    "materials": {
+                        "rs:marble_block": 1
+                    },
+                    "objects": [13272],
+                    "looks": {
+                        "guthix": [13275],
+                        "zamorak": [13278],
+                        "bob": [13281]
+                    }
+                },
+                {
+                    "key": "large_statues",
+                    "icon": "rs:large_statues",
+                    "level": 89,
+                    "xp": 1500,
+                    "materials": {
+                        "rs:marble_block": 3
+                    },
+                    "objects": [13273],
+                    "looks": {
+                        "guthix": [13276],
+                        "zamorak": [13279],
+                        "bob": [13282]
+                    }
+                }
+            ]
+        },
+        "chapel_windows": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "shuttered_window",
+                    "icon": "rs:shuttered_window",
+                    "level": 49,
+                    "xp": 228,
+                    "materials": {
+                        "rs:plank": 8
+                    },
+                    "nails": 8,
+                    "objects": [13253, 13226, 13235, 13244, 13217, 13262]
+                },
+                {
+                    "key": "decorative_window",
+                    "icon": "rs:decorative_window",
+                    "level": 69,
+                    "xp": 4,
+                    "materials": {
+                        "rs:molten_glass": 8
+                    },
+                    "objects": [13258, 13231, 13240, 13249, 13222, 13267],
+                    "looks": {
+                        "guthix": [13256, 13229, 13238, 13247, 13220, 13265],
+                        "zamorak": [13260, 13233, 13242, 13251, 13224, 13269],
+                        "bob": [13254, 13227, 13236, 13245, 13218, 13263]
+                    }
+                },
+                {
+                    "key": "stained_glass",
+                    "icon": "rs:stained_glass",
+                    "level": 89,
+                    "xp": 5,
+                    "materials": {
+                        "rs:molten_glass": 16
+                    },
+                    "objects": [13259, 13232, 13241, 13250, 13223, 13268],
+                    "looks": {
+                        "guthix": [13257, 13230, 13239, 13248, 13221, 13266],
+                        "zamorak": [13261, 13234, 13243, 13252, 13225, 13270],
+                        "bob": [13255, 13228, 13237, 13246, 13219, 13264]
+                    }
+                }
+            ]
+        },
+        "aisle_rugs": {
+            "way": "floor",
+            "pieces": [
+                {
+                    "key": "brown_rug",
+                    "icon": "rs:brown_rug",
+                    "level": 2,
+                    "xp": 30,
+                    "materials": {
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13589, 13588]
+                },
+                {
+                    "key": "rug",
+                    "icon": "rs:rug",
+                    "level": 13,
+                    "xp": 60,
+                    "materials": {
+                        "rs:bolt_of_cloth": 4
+                    },
+                    "objects": [13592, 13591]
+                },
+                {
+                    "key": "opulent_rug",
+                    "icon": "rs:opulent_rug",
+                    "level": 65,
+                    "xp": 360,
+                    "materials": {
+                        "rs:bolt_of_cloth": 4,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13595, 13594]
                 }
             ]
         }

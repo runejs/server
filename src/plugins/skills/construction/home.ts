@@ -20,6 +20,12 @@ const MIDDLE = 6;
 /** What lies around the rooms: grass, or sand or snow by the style. */
 const GROUND = { x: 1864, y: 5056 };
 
+/** Whose a chapel is, by its icon; Saradomin's without one, as Bob's altar is too. */
+const godOf = (room: OwnedRoom): string =>
+    kindOf(room)
+        .spots.flatMap(({ key, pieces }) => pieces.filter(piece => piece.key === room.pieces[key]))
+        .find(({ god }) => god)?.god ?? 'saradomin';
+
 /** What stands in a room where the map has this object: the same, another, or null for nothing. */
 export const standsFor = (
     { objectId, orientation }: Pick<LandscapeObject, 'objectId' | 'orientation'>,
@@ -31,18 +37,23 @@ export const standsFor = (
     const kind = kindOf(room);
     const next = roomAt(house, beyond(room, orientation));
     const outside = !next || kindOf(next).open;
+    const aWindow = objectId === WINDOW_SPACE || objectId === style.chapelWindow;
+    if (aWindow && !outside) {
+        // Plain wall with another room behind it (on film: WeXMyY1Xn1s, 14 August 2006, 3:52 to 5:18)
+        return style.wall;
+    }
     const spot = spotOf(kind, objectId);
     if (spot) {
         const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key]);
-        const built = !outside && piece?.inside !== undefined ? piece.inside : piece?.objects[spot.hotspots.indexOf(objectId)];
-        return built ?? (building ? objectId : null);
+        const objects = piece?.looks?.[godOf(room)] ?? piece?.objects;
+        const built = !outside && piece?.inside !== undefined ? piece.inside : objects?.[spot.hotspots.indexOf(objectId)];
+        return built ?? (building ? objectId : aWindow ? style.window : null);
     }
     if (kind.waiting.includes(objectId)) {
         return null;
     }
-    if (objectId === WINDOW_SPACE) {
-        // Plain wall with another room behind it (on film: WeXMyY1Xn1s, 14 August 2006, 3:52 to 5:18)
-        return outside ? style.window : style.wall;
+    if (aWindow) {
+        return style.window;
     }
     const leaf = style.doors[objectId];
     if (leaf === undefined || building) {
@@ -96,11 +107,26 @@ export class Home {
         map.allObjects.forEach(object => this.stand(object));
     }
 
-    /** Has what is built on a spot now stand there, or its hotspots, for everybody in the house. */
-    public showSpot(room: OwnedRoom, { hotspots }: Spot): void {
+    /** Has what is built on a spot now stand there, or its hotspots, for everybody in the house: with a chapel's icon, all that takes after it. */
+    public showSpot(room: OwnedRoom, { hotspots, pieces }: Spot): void {
+        const all = pieces.some(({ god }) => god);
         this.hotspotsIn(room)
-            .filter(({ objectId }) => hotspots.includes(objectId))
+            .filter(({ objectId }) => all || hotspots.includes(objectId))
             .forEach(object => this.stand(object));
+    }
+
+    /** Has something else stand for what stands in the house, until what is built there is shown again: a chest open, a burner lit. */
+    public swap(object: LandscapeObject, objectId: number): LandscapeObject {
+        const now = { ...object, objectId };
+        this.instance.despawnGameObject(object);
+        this.instance.spawnGameObject(now);
+        return now;
+    }
+
+    /** What stands on a hotspot of the map now, if something stands for it. */
+    public standingOn({ x, y, level, type, orientation }: LandscapeObject): LandscapeObject | undefined {
+        const { mods } = this.instance.getTileModifications(new Position(x, y, level));
+        return mods.spawnedObjects.find(object => object.type === type && object.orientation === orientation);
     }
 
     /** Puts in place of one of the map's objects what should stand for it now. */

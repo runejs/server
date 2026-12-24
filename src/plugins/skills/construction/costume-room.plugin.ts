@@ -5,7 +5,6 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { withBankPin } from '@plugins/objects/bank/bank-pin-screens';
-import type { LandscapeObject } from '@runejs/filestore';
 import { type Home, homeOf, ownHomeOf } from './home';
 import { type Line, type Listing, STORES, isKept, move, storeOf } from './keeping';
 import type { OwnedRoom } from './owned-house';
@@ -121,26 +120,23 @@ const Doors = {
 };
 const doorsOf = (closed: number) => (wardrobes.includes(closed) ? Doors.wardrobe : Doors.chest);
 
-const swap = (player: Player, object: LandscapeObject, objectId: number): void => {
-    player.instance.despawnGameObject(object);
-    player.instance.spawnGameObject({ ...object, objectId });
-};
-
 // UNVERIFIED (MF-133): that these sound and move as the game's other chests and wardrobes. A recording of each opened would settle it.
 const open: objectInteractionActionHandler = ({ player, object }) => {
-    if (homeOf(player)) {
+    const home = homeOf(player);
+    if (home) {
         const doors = doorsOf(object.objectId);
         player.playAnimation(doors.open);
         player.playSound(doors.opens);
-        swap(player, object, object.objectId + 1);
+        home.swap(object, object.objectId + 1);
     }
 };
 const close: objectInteractionActionHandler = ({ player, object }) => {
-    if (homeOf(player)) {
+    const home = homeOf(player);
+    if (home) {
         const doors = doorsOf(object.objectId - 1);
         player.playAnimation(doors.close);
         player.playSound(doors.closes);
-        swap(player, object, object.objectId - 1);
+        home.swap(object, object.objectId - 1);
     }
 };
 

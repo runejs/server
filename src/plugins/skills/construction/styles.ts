@@ -12,6 +12,8 @@ export interface Style {
     level: number;
     wall: number;
     window: number;
+    /** The place for a chapel's window, which the map has in place of its own (poh_chapelwindow_hotspot_rimmington). */
+    chapelWindow: number;
     /** The leaves of its double doors, by the half of the doorway each hangs in. */
     doors: Record<number, number>;
     /** What is played as the house is put together. */
@@ -33,6 +35,7 @@ export const styles: Record<string, Style> = {
         level: 0,
         wall: 13098,
         window: 13099,
+        chapelWindow: 13730,
         doors: { 15313: 13100, 15314: 13101 },
         jingle: 'rs:jingle_20',
     },
@@ -45,6 +48,7 @@ export const styles: Record<string, Style> = {
         level: 1,
         wall: 1902,
         window: 13091,
+        chapelWindow: 13728,
         doors: { 15307: 13094, 15308: 13096 },
         jingle: 'rs:jingle_23',
     },
@@ -57,6 +61,7 @@ export const styles: Record<string, Style> = {
         level: 2,
         wall: 1415,
         window: 13005,
+        chapelWindow: 13732,
         doors: { 15309: 13006, 15310: 13007 },
         jingle: 'rs:jingle_18',
     },
@@ -69,6 +74,7 @@ export const styles: Record<string, Style> = {
         level: 3,
         wall: 13111,
         window: 13112,
+        chapelWindow: 13729,
         doors: { 15311: 13109, 15312: 13107 },
         jingle: 'rs:jingle_19',
     },
@@ -81,6 +87,7 @@ export const styles: Record<string, Style> = {
         level: 0,
         wall: 13011,
         window: 10816,
+        chapelWindow: 13733,
         doors: { 15305: 13016, 15306: 13015 },
         jingle: 'rs:jingle_16',
     },
@@ -93,6 +100,7 @@ export const styles: Record<string, Style> = {
         level: 1,
         wall: 13116,
         window: 13117,
+        chapelWindow: 13731,
         doors: { 15315: 13119, 15316: 13118 },
         jingle: 'rs:jingle_22',
     },

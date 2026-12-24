@@ -35,9 +35,12 @@ describe("the rooms' data", () => {
                 .filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
             const [ways, places] = [true, false].map(way => built.filter(({ objectId }) => objectId in style.doors === way));
             const sorted = (all: number[]) => [...new Set(all)].sort((a, b) => a - b);
-            expect(sorted(places.map(({ objectId }) => objectId))).toEqual(
-                sorted([...spots.flatMap(({ hotspots }) => hotspots), ...waiting]),
+            // A chapel's windows have a hotspot for each style
+            const elsewhere = Object.values(styles).flatMap(({ chapelWindow }) =>
+                chapelWindow === style.chapelWindow ? [] : chapelWindow,
             );
+            const known = [...spots.flatMap(({ hotspots }) => hotspots), ...waiting].filter(id => !elsewhere.includes(id));
+            expect(sorted(places.map(({ objectId }) => objectId))).toEqual(sorted(known));
             expect(sorted(ways.map(({ orientation }) => orientation))).toEqual(doors);
         },
     );
@@ -126,6 +129,40 @@ describe('what stands in a house', () => {
         const curtain = (orientation: number) => ({ objectId: 15419, orientation });
         const both = house(room, parlour(1, 1));
         expect([WEST, EAST, SOUTH].map(side => standsFor(curtain(side), both, room, false))).toEqual([13605, 13608, 13605]);
+    });
+
+    it("has a chapel's altar, statues and windows its icon's, and Saradomin's without one", () => {
+        const pieces = { altar: 'gilded_altar', statues: 'large_statues', windows: 'stained_glass' };
+        const chapel = (icon?: string): OwnedRoom => ({
+            kind: 'chapel',
+            x: 0,
+            y: 1,
+            level: 0,
+            turn: 0,
+            pieces: icon ? { ...pieces, icon } : pieces,
+        });
+        const seen = (icon?: string): (number | null)[] => {
+            const room = chapel(icon);
+            return [15270, 15275, 13730].map(objectId => standsFor({ objectId, orientation: NORTH }, house(room), room, false));
+        };
+        expect(seen()).toEqual([13197, 13273, 13259]);
+        expect(seen('saradomin_icon')).toEqual(seen());
+        expect(seen('guthix_symbol')).toEqual([13199, 13276, 13257]);
+        expect(seen('zamorak_icon')).toEqual([13198, 13279, 13261]);
+        // Bob has no altar of his own
+        expect(seen('icon_of_bob')).toEqual([13197, 13282, 13255]);
+    });
+
+    it('has plain windows in a chapel until others are built, by the style, and wall where another room is', () => {
+        const bare: OwnedRoom = { kind: 'chapel', x: 0, y: 1, level: 0, turn: 0, pieces: {} };
+        const window = (objectId: number, orientation: number) => ({ objectId, orientation });
+        const both = house(bare, parlour(1, 1));
+        expect([true, false].map(building => standsFor(window(13730, NORTH), both, bare, building))).toEqual([13730, 13099]);
+        expect([true, false].map(building => standsFor(window(13730, EAST), both, bare, building))).toEqual([13098, 13098]);
+        const stone = { ...both, style: 'basic_stone' };
+        const glazed = { ...bare, pieces: { windows: 'shuttered_window' } };
+        expect(standsFor(window(13728, NORTH), stone, bare, false)).toBe(13091);
+        expect(standsFor(window(13728, NORTH), stone, glazed, false)).toBe(13226);
     });
 
     it('shows no hotspot nothing can be built on yet', () => {

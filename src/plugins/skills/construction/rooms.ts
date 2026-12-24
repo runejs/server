@@ -19,6 +19,12 @@ export interface Piece {
     objects: number[];
     /** What hangs there instead, for curtains, on a wall that another room is behind. */
     inside?: number;
+    /** Whom an icon makes the chapel it hangs in. */
+    god?: string;
+    /** What stands there instead, in a chapel of that god's. */
+    looks?: Record<string, number[]>;
+    /** What it is while it burns: the lamps of a chapel are lit one by one. */
+    lit?: number;
     /** Levels in other skills it takes, and experience it gives there. */
     needs?: Partial<Record<SkillName, number>>;
     also?: Partial<Record<SkillName, number>>;
@@ -31,7 +37,11 @@ export interface Piece {
 }
 
 /** All it may be seen as. */
-export const looksOf = ({ objects, inside }: Piece): number[] => (inside === undefined ? objects : [...objects, inside]);
+export const looksOf = ({ objects, inside, looks = {}, lit }: Piece): number[] => [
+    ...objects,
+    ...Object.values(looks).flat(),
+    ...[inside, lit].filter(id => id !== undefined),
+];
 
 /** How it is built, which the player's movements show: at table height, on the floor, high against a wall, or planted. */
 export type Way = 'middle' | 'floor' | 'wall' | 'plant';
