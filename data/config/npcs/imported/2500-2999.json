@@ -11210,61 +11210,30 @@
             "death": 2654
         },
         "combat": {
+            "___source": "How and when he attacks is minigames/tzhaar/jad.plugin.ts",
+            "___attack_range": "The OSRS wiki's Fight Cave page: raised to 15 in October 2005",
             "projectile_origin": "centre",
             "type": "magic",
             "attack_type": "magic",
-            "attack_range": 10,
+            "attack_range": 15,
             "attacks": [
                 {
                     "type": "magic",
                     "attack_type": "magic",
-                    "animation": 2656,
-                    "sound": 159,
-                    "attack_range": 10,
-                    "projectile": {
-                        "launch": 447,
-                        "travel": 448,
-                        "profile": {
-                            "start_height": 128,
-                            "end_height": 31,
-                            "delay": 92,
-                            "slope": 16,
-                            "length": 16,
-                            "offset": 32,
-                            "step": 8,
-                            "launch_height": 512
-                        }
-                    },
-                    "impact": 157,
-                    "impact_height": 0,
+                    "attack_range": 15,
                     "weight": 1,
                     "max_hit": 95
                 },
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
-                    "animation": 2652,
-                    "attack_range": 10,
-                    "projectile": {
-                        "profile": {
-                            "start_height": 0,
-                            "end_height": 0,
-                            "delay": 150,
-                            "slope": 0,
-                            "length": 0,
-                            "offset": 0,
-                            "step": 0
-                        }
-                    },
-                    "impact": 451,
-                    "impact_height": 92,
+                    "attack_range": 15,
                     "weight": 1,
                     "max_hit": 97
                 },
                 {
                     "type": "melee",
                     "attack_type": "stab",
-                    "animation": 2655,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 97
