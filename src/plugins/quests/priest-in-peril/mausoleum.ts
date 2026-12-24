@@ -35,7 +35,12 @@ const TrapdoorSound = { OPEN: 91, CLOSE: 90 } as const;
 /** human_pickupfloor. */
 const CLIMB_DOWN = 827;
 
-/** A gate that lets nobody further in before a stage. */
+/**
+ * A gate that lets nobody further in before a stage.
+ *
+ * UNVERIFIED (CQ-87): that the first opens to a player without the golden key, as in Lost City 377. The RuneScape wiki of 28 August 2006
+ * has that key unlock it, though used on it it does nothing (Nhgp_fe9Ld4, 9:03). A film of somebody there without it would settle it.
+ */
 export const openGate =
     (from: number): objectInteractionActionHandler =>
     async ({ player, object }) => {
