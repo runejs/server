@@ -26,9 +26,9 @@ import { appears, tileBeside, vanish, visitorTicks, whileThere } from './visitor
  * UNVERIFIED (MR-50): how a player is taken: that whoever takes them comes in a puff of smoke, says so, and casts, as the genie does
  * to one he throws away. OSRS asks first, since 2014. A film of any of them would settle it.
  *
- * UNVERIFIED (MR-51): that everybody has a room to themselves, where OSRS's are shared; that one who logs out begins again when they
- * are back; and that one who dies there, of poison say, loses nothing and is back where they were taken from. A film of two players in
- * a room, or of a login in one, would settle the first two.
+ * UNVERIFIED (MR-51): that everybody has a room to themselves but where films of 2006 show several players in one (see `shared`), where
+ * all of OSRS's are shared; that one who logs out begins again when they are back; and that one who dies there, of poison say, loses
+ * nothing and is back where they were taken from. A film of a login in a room would settle the second.
  */
 export interface Room {
     /** The event's name, and what a save knows the room by. */
@@ -36,6 +36,8 @@ export interface Room {
     /** Where the player lands, in one of several places as it may be, and the tiles they may stand on. */
     lands: Position | Position[];
     bounds: Area;
+    /** All who are taken there are in it together, with one cast. A room is the player's own otherwise. */
+    shared?: boolean;
     /** Who is there, the host first: his ticks are the room's. */
     cast?: { npc: string; at: Position; face: Direction; roams?: number }[];
     /** The tabs that shut there, those of {@link SHUT} unless it says otherwise. */
@@ -87,6 +89,8 @@ interface Away {
     /** The tile they go to when they are done: the one they were taken from, or the one they were on their way to. */
     from: [x: number, y: number, level: number];
     owed?: Item[];
+    /** What they had put down there when they logged out: at their feet once they are back. */
+    putDown?: Item[];
 }
 const SAVED = 'randomEventRoom';
 const awayOf = (player: Player): Away | undefined => player.savedMetadata[SAVED];
@@ -112,8 +116,69 @@ const COMES_ALONG_TICKS = 300;
 
 const OVER = 'The stay is over';
 
+/** A room as it stands, with its people, for as long as a player is in it. */
+class Place {
+    public readonly cast: Npc[] = [];
+    private guests = 0;
+    private filled: Promise<void> | undefined;
+
+    public constructor(public readonly instance: WorldInstance) {}
+
+    public get isEmpty(): boolean {
+        return this.guests === 0;
+    }
+
+    public enter(): void {
+        this.guests++;
+    }
+
+    public leave(): void {
+        this.guests--;
+        if (this.isEmpty) {
+            this.cast.filter(npc => npc.exists).forEach(npc => npc.despawn());
+        }
+    }
+
+    /** Its people come for the first player there, and all who come later wait for the same. */
+    public fill(room: Room): Promise<void> {
+        this.filled ??= this.fills(room);
+        return this.filled;
+    }
+
+    public async adds(key: string, at: Position, face: Direction, roams = 0): Promise<Npc> {
+        const npc = await activeWorld.spawnNpc(key, at.copy(), face, roams, this.instance, { respawn: false });
+        this.cast.push(npc);
+        if (this.isEmpty) {
+            npc.despawn();
+        }
+        return npc;
+    }
+
+    private async fills(room: Room): Promise<void> {
+        for (const { npc, at, face, roams } of room.cast ?? []) {
+            await this.adds(npc, at, face, roams);
+        }
+    }
+}
+
+/** The shared rooms, as they stand. */
+const halls = new Map<string, Place>();
+
+const placeFor = (room: Room, player: Player): Place => {
+    if (!room.shared) {
+        return new Place(new WorldInstance(`room:${player.username}:${v4()}`));
+    }
+    const standing = halls.get(room.key);
+    if (standing && !standing.isEmpty) {
+        return standing;
+    }
+    const opened = new Place(new WorldInstance(`room:${room.key}:${v4()}`));
+    halls.set(room.key, opened);
+    return opened;
+};
+
 class OpenStay implements Stay {
-    public cast: Npc[] = [];
+    private readonly place: Place;
     private readonly hold: Hold;
     private readonly tabs = new Map<SidebarTab, number | null>();
     private readonly notAtLogout: () => void;
@@ -129,16 +194,28 @@ class OpenStay implements Stay {
             this.end = reject;
         });
         this.ended.catch(() => undefined);
-        player.instance = new WorldInstance(`room:${player.username}:${v4()}`);
+        this.place = placeFor(room, player);
+        this.place.enter();
+        player.instance = this.place.instance;
         if (room.looks) {
             player.transformInto(room.looks);
         }
         player.teleport((Array.isArray(room.lands) ? oneOf(room.lands) : room.lands).copy());
         player.refreshChunks();
         this.hold = player.lock.hold('room', { bounds: room.bounds });
-        // Their save keeps them here; whoever is here goes with them
-        this.notAtLogout = player.onLogout(() => this.close());
+        // Their save keeps them here, and what they have put down
+        this.notAtLogout = player.onLogout(() => {
+            const away = awayOf(player);
+            if (away) {
+                away.putDown = [...(away.putDown ?? []), ...this.takesUp()];
+            }
+            this.close();
+        });
         stays.set(player, this);
+    }
+
+    public get cast(): readonly Npc[] {
+        return this.place.cast;
     }
 
     public get host(): Npc {
@@ -158,12 +235,8 @@ class OpenStay implements Stay {
         return Promise.race([asked, this.ended]);
     }
 
-    public async adds(key: string, at: Position, face: Direction, roams = 0): Promise<void> {
-        const npc = await activeWorld.spawnNpc(key, at.copy(), face, roams, this.player.instance, { respawn: false });
-        this.cast.push(npc);
-        if (!this.open) {
-            npc.despawn();
-        }
+    public adds(npc: string, at: Position, face: Direction, roams?: number): Promise<Npc> {
+        return this.place.adds(npc, at, face, roams);
     }
 
     public goesTo({ x, y, level }: Position): void {
@@ -175,9 +248,7 @@ class OpenStay implements Stay {
 
     public async run(): Promise<void> {
         const { player, room } = this;
-        for (const { npc, at, face, roams } of room.cast ?? []) {
-            await this.adds(npc, at, face, roams);
-        }
+        await this.place.fill(room);
         if (!this.open) {
             return;
         }
@@ -207,8 +278,9 @@ class OpenStay implements Stay {
     /** The player is in the world again, and the event over; where they stand is for whoever moves them. */
     public letGo(): void {
         const { player } = this;
-        const from = awayOf(player)?.from;
-        const comesAlong = this.leftLying();
+        const away = awayOf(player);
+        const from = away?.from;
+        const comesAlong = [...(away?.putDown ?? []), ...this.takesUp()];
         this.close();
         delete player.savedMetadata[SAVED];
         if (this.room.looks) {
@@ -226,14 +298,16 @@ class OpenStay implements Stay {
         eventOver(player);
     }
 
-    /** The player's things on the ground there: nobody else has been. */
-    private leftLying(): Item[] {
+    /** The player's things on the ground there, whoever else has been. They are taken up. */
+    private takesUp(): Item[] {
         const { props = [] } = this.room;
         const stays = props.map(prop => gameId(prop));
-        return [...this.player.instance.chunkModifications.values()]
+        const { instance } = this.place;
+        const left = [...instance.chunkModifications.values()]
             .flatMap(({ mods }) => [...mods.values()].flatMap(({ worldItems }) => worldItems))
-            .filter(({ itemId }) => !stays.includes(itemId))
-            .map(({ itemId, amount, data }) => ({ itemId, amount, ...(data ? { data } : {}) }));
+            .filter(({ itemId, droppedBy }) => droppedBy === this.player && !stays.includes(itemId));
+        left.forEach(item => instance.despawnWorldItem(item));
+        return left.map(({ itemId, amount, data }) => ({ itemId, amount, ...(data ? { data } : {}) }));
     }
 
     private close(): void {
@@ -245,7 +319,7 @@ class OpenStay implements Stay {
         this.notAtLogout();
         this.hold.release();
         this.end(OVER);
-        this.cast.filter(npc => npc.exists).forEach(npc => npc.despawn());
+        this.place.leave();
     }
 
     private shutTabs(): void {

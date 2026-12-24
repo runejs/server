@@ -191,15 +191,10 @@ describe('the forester and the frogs', () => {
         expect(me().savedMetadata.npcTransformation).toBe(FROG);
         const royal = about('rs:frog:2470')[0];
         await clickNpc(royal, 'Talk-to');
-        await talk.through(["No, I'm not."]);
+        await talk.until('Have you come to apologize for ignoring me?', 20);
         expect(inTheWorld()).toBe(false);
-        await clickNpc(royal, 'Talk-to');
-        await talk.until('Are you sorry for ignoring me?', 20);
-        await talk.click('Click here to continue');
-        await talk.click("Yes, I'm sorry.");
-        await talk.until("Yes, I'm sorry.", 4);
-        await talk.click('Click here to continue');
-        await until(inTheWorld, 10);
+        await talk.through([]);
+        await until(inTheWorld, 4);
         expect(me().position.equals(FIELD)).toBe(true);
         expect(me().savedMetadata.npcTransformation).toBeUndefined();
         expect(held('rs:coins')).toBe(300);

@@ -25,9 +25,10 @@ import { type Visit, appears, bringCaller, visitorTicks, whileThere } from './co
  * what the other frogs say. The crier's words are the RuneScape wiki's of 17 July 2007, the royal frog's the OSRS wiki's of 2020, when
  * "only a kiss" would do.
  *
- * UNVERIFIED (MR-65): the royal frog's words for 2006, what is said in Frogland (that they must say sorry is Salmoneus's, 7 November
- * 2006), where a player lands there and how they are taken. Films of 14 June 2006 (qWXGTYFe12s), 21 May and 21 June 2007 (H7_1yJdMErk,
- * GCuTMUJAZzE) would settle them.
+ * Frogland is on a film of 14 June 2006 (qWXGTYFe12s): everybody is in it together, what is said there, the tabs a frog has, and that
+ * they are back in the same second, with nothing said and nothing given.
+ *
+ * UNVERIFIED (MR-65): the royal frog's words before the kiss for 2006, where a player lands in Frogland, and how they are taken.
  */
 const KEY = 'frogs';
 const CRIER = 'rs:frog:2472';
@@ -162,6 +163,7 @@ const FROGLAND = 'frogland';
 
 const frogland = addRoom({
     key: FROGLAND,
+    shared: true,
     lands: new Position(2464, 4774, 0),
     bounds: { x: 2453, y: 4768, w: 24, h: 23, level: 0 },
     cast: [
@@ -322,17 +324,12 @@ const talksToFrog =
     };
 
 const saysSorry: npcInteractionActionHandler = async ({ player, npc }) => {
-    let isSorry = false;
-    await dialogue(
+    const isSorry = await dialogue(
         [player, { npc, key: 'royal' }],
         [
-            royal => [Mood.sad, 'Are you sorry for ignoring me?'],
-            options => [
-                "Yes, I'm sorry.",
-                [player => [Mood.sad, "Yes, I'm sorry."], execute(() => (isSorry = true))],
-                "No, I'm not.",
-                [player => [Mood.neutral, "No, I'm not."]],
-            ],
+            royal => [Mood.angry, 'Hmph. Have you come to apologize for ignoring me?'],
+            player => [Mood.sad, "I'm very sorry. Please change me back!"],
+            royal => [Mood.neutral, 'All right. But in future be more polite.'],
         ],
     );
     if (isSorry) {
