@@ -122,7 +122,8 @@ const levels = (bronze: number, iron: number, steel: number, mithril: number, ad
  * 2024 captures have Lost City's words, those later ones are not used.
  *
  * UNVERIFIED (SM-3): what limbs and the lantern frame are called when made, and the level refusals of those, bolts and
- * the grapple tip, are Lost City's pattern with the item's own name; a recording of one made or refused would settle it.
+ * the grapple tip, are Lost City's pattern with the item's own name; a recording of one made or refused would settle it. So is the
+ * bullseye lantern's, and its place on the screen: the oil lantern frame's box, whose label the 435 has for that alone.
  */
 export const products: Record<string, Product> = {
     dagger: {
@@ -381,12 +382,13 @@ export const products: Record<string, Product> = {
         levelFailure: title => `${title} Limbs`,
     },
     oilLanternFrame: {
-        keys: { iron: 'rs:oil_lantern_frame' },
-        levels: { iron: 26 },
+        // Of steel it is a bullseye lantern's, at 49 (Jagex's Knowledge Base, article 1708; the RuneScape wiki, 27 August 2007)
+        keys: { iron: 'rs:oil_lantern_frame', steel: 'rs:bullseye_lanterns' },
+        levels: { iron: 26, steel: 49 },
         bars: 1,
         amount: 1,
-        made: 'an oil lantern frame',
-        levelFailure: () => 'an Oil Lantern Frame',
+        made: { iron: 'an oil lantern frame', steel: 'a bullseye lantern' },
+        levelFailure: title => (title === metalDetails.steel.title ? 'a Bullseye Lantern' : 'an Oil Lantern Frame'),
     },
     grappleTip: {
         keys: { mithril: 'rs:mith_grapple_tip' },
