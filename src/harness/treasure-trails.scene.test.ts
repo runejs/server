@@ -167,17 +167,7 @@ describe('treasure trails, level 1', () => {
         await time.advance(2);
         const seen = (await player.look(8)).entities.find(e => e.type === 'npc' && e.index === hans.worldIndex)!;
         await clickInView(player, time, seen.ref, 'Talk-to');
-        const said: string[] = [];
-        for (let tick = 0; tick < 20 && (await screen()) !== REWARDS; tick++) {
-            await time.advance(1);
-            const { widgets } = await player.interfaces();
-            const lines = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].filter(({ visible, text }) => visible && text);
-            said.push(...lines.map(({ text }) => text!));
-            const next = lines.find(({ text }) => text === 'Click here to continue');
-            if (next) {
-                await player.click(next.ref);
-            }
-        }
+        const said = await talkThrough(player, time);
         expect(said).toContain(`Well done, you've solved the clue!`);
         expect(await screen()).toBe(REWARDS);
         expect(await chat()).toContain(`Well done you've completed the Treasure Trail!`);

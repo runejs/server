@@ -8,6 +8,7 @@ import objectPipe from './object-interaction.action';
 jest.mock('@engine/config/config-handler', () => ({ findNpc: () => null, findObject: () => null }));
 jest.mock('@engine/plugins/loader', () => ({ actionHookMap: {}, questMap: {} }));
 jest.mock('@engine/action/unhandled', () => ({ reportUnhandled: jest.fn() }));
+jest.mock('@engine/world', () => ({ activeWorld: {} }));
 
 /** A hook marked `first` is asked before a quest's and a pinned one, and leaves them the click by passing. */
 describe('hooks asked first', () => {
@@ -35,7 +36,7 @@ describe('hooks asked first', () => {
         },
         ...more,
     });
-    const QUEST = { questRequirement: { questId: 'rs:a_quest', stage: 0 } };
+    const QUEST = { questRequirement: { questId: 'rs:cooks_assistant', stage: 0 } };
     const clicks: Record<string, (hooks: object[]) => void> = {
         npc: hooks => {
             actionHookMap.npc_interaction = hooks as never;
