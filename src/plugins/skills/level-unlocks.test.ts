@@ -8,7 +8,6 @@ import * as fletching from '../../../data/config/fletching.json';
 import data from '../../../data/config/level-unlocks.json';
 import masters from '../../../data/config/skill-masters.json';
 import type { Unlock } from './level-up-dialogue.plugin';
-import { runeMultiplier } from './runecrafting/runecrafting-constants';
 import { metals, products } from './smithing/forging-constants';
 
 const unlocks = Object.entries(data as unknown as Record<string, Record<string, Unlock>>).filter(([skill]) => /^[a-z]+$/.test(skill));
@@ -42,7 +41,7 @@ const madeAt = ((): Map<string, number> => {
 describe('what a level opens', () => {
     it('is there for the nineteen skills that open something', () => {
         expect(unlocks.map(([skill]) => skill)).toHaveLength(19);
-        expect(boxes.length).toBeGreaterThan(400);
+        expect(boxes.length).toBeGreaterThan(380);
     });
 
     it('comes with the second jingle, at every level that has it and no other', () => {
@@ -81,21 +80,10 @@ describe('what a level opens', () => {
         expect(compared.filter(({ level, made }) => level !== made)).toEqual([]);
     });
 
-    it('counts the runes a crafter gets from that level on, as the wiki had them on 31 October 2006', () => {
-        const more = boxes
-            .filter(({ skill }) => skill === 'runecrafting')
-            .flatMap(({ level, box }) =>
-                [...box.text.matchAll(/receive (\d+) <col=000080>(\w+) Runes/g)].map(([, count, rune]) => ({
-                    level,
-                    count: Number(count),
-                    rune,
-                })),
-            );
-        expect(more.length).toBeGreaterThan(25);
-        for (const { level, count, rune } of more) {
-            const id = gameId(`rs:${rune.toLowerCase()}_rune`);
-            expect([rune, level, runeMultiplier(id, level - 1), runeMultiplier(id, level)]).toEqual([rune, level, count - 1, count]);
-        }
+    it('says nothing of more runes of a kind, as films of 91 and 99 Runecrafting say nothing (2006)', () => {
+        const runes = boxes.filter(({ skill }) => skill === 'runecrafting');
+        expect(runes.map(({ level }) => level)).toEqual([2, 5, 9, 14, 20, 27, 35, 44, 54, 65]);
+        expect(runes.filter(({ box }) => box.text.includes('receive'))).toEqual([]);
     });
 });
 
