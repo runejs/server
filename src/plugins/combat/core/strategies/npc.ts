@@ -12,7 +12,7 @@ import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } f
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, drainStat, isDrained } from '../effects';
 import { queueHit, showBlock } from '../hits';
-import { chooseAttack, drainsAllowed, farthestReach, npcAttacksOf, usableAttacks } from '../npc-attacks';
+import { chooseAttack, drainsAllowed, farthestReach, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import {
     type ProjectileProfile,
@@ -197,7 +197,9 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     playFightSound([target], spell.sounds?.cast);
 
     // An attack's own max hit over its spell's (the Bandos spiritual mage's Earth Wave hits up to 17, not 15)
-    const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay);
+    const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay, {
+        spell: spell.key,
+    });
     playFightSound([target], hit.accurate ? spell.sounds?.hit : spell.sounds?.fail, landingCycles);
     if (!hit.accurate) {
         hit.splat = false;
@@ -318,6 +320,9 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 if (underAttackBy(attacker).some(other => other !== target && other.type === 'player')) {
                     return 'wait';
                 }
+            }
+            if (keepsTruce(npc, target)) {
+                return 'wait';
             }
             return 'attack';
         },
