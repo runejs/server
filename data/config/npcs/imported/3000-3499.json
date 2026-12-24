@@ -2066,9 +2066,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3069": {
         "cache": {
@@ -2600,9 +2604,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3070": {
         "cache": {
@@ -3134,9 +3142,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3071": {
         "cache": {
@@ -3668,9 +3680,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:ice_giant:3072": {
         "cache": {
@@ -15573,7 +15589,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3277": {
         "cache": {
@@ -15807,7 +15823,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3278": {
         "cache": {
@@ -16039,7 +16055,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3279": {
         "cache": {
@@ -16271,7 +16287,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:engineering_assistant": {
         "cache": {
@@ -17963,7 +17979,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
+        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:baby_mole": {
         "cache": {

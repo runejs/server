@@ -9676,9 +9676,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4354": {
         "cache": {
@@ -10102,9 +10106,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4355": {
         "cache": {
@@ -10526,9 +10534,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4356": {
         "cache": {
@@ -10952,9 +10964,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4357": {
         "cache": {
@@ -11376,9 +11392,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cavey_davey": {
         "cache": {
@@ -12099,9 +12119,13 @@
                 "frequency": "1/273066.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/512"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 75; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 75; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 512 is OSRS's of today); left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:ankou:4382": {
         "cache": {
@@ -12531,9 +12555,13 @@
                 "frequency": "1/273066.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/512"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 82; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 82; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 512 is OSRS's of today); left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:ankou:4383": {
         "cache": {
@@ -12963,9 +12991,13 @@
                 "frequency": "1/273066.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/512"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 86; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 86; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 512 is OSRS's of today); left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:skeleton:4384": {
         "cache": {

@@ -13278,9 +13278,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Ensouled elf head"
+        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head"
     },
     "rs:elf_warrior:2360": {
         "cache": {
@@ -13581,9 +13585,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Ensouled elf head"
+        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head"
     },
     "rs:elf_warrior:2361": {
         "cache": {
@@ -13909,9 +13917,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Ensouled elf head",
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head",
         "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
     },
     "rs:elf_warrior:2362": {
@@ -14236,9 +14248,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Ensouled elf head",
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head",
         "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
     },
     "rs:goreu": {
@@ -14765,9 +14781,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
+        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
         "respawn_time": 25,
         "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
@@ -17456,7 +17476,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), clue scrolls (only levels 1 and 2 of the treasure trails are in the game), the ribs for Rag and Bone Man; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)",
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), the ribs for Rag and Bone Man; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)",
         "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-31): the Fremennik shirt, oyster pearls, opal bolt tips and the coins but for 23 and 38 are OSRS's alone; a list of 2005 to 2007 with them would settle it"
     },
     "rs:wallasalki": {

@@ -4370,7 +4370,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfman:1031": {
         "cache": {
@@ -4667,7 +4667,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfman:1032": {
         "cache": {
@@ -4964,7 +4964,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfwoman": {
         "cache": {
@@ -5261,7 +5261,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfwoman:1034": {
         "cache": {
@@ -5558,7 +5558,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfwoman:1035": {
         "cache": {
@@ -5855,7 +5855,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:banker:1036": {
         "cache": {
@@ -25327,7 +25327,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "Lost City 377 \"drop_tables/scripts/kalphite_queen.rs2\", from a log of 201 kills of 2006 (RuneHQ and RuneScape Community, archived April and May 2006), all its items in tip.it's bestiary of 12 October 2006; the rare drop table for its gem table, as the log has javelins and coins only that table gives; the dragon chainbody and the head 1/128 and the dragon 2h sword 1/256 of the OSRS wiki (2014); no treasure trails. tip.it's dragon bones (5) and sharks (4) left out: no source says how often"
+        "drop_source": "Lost City 377 \"drop_tables/scripts/kalphite_queen.rs2\", from a log of 201 kills of 2006 (RuneHQ and RuneScape Community, archived April and May 2006), all its items in tip.it's bestiary of 12 October 2006; the rare drop table for its gem table, as the log has javelins and coins only that table gives; the dragon chainbody and the head 1/128 and the dragon 2h sword 1/256 of the OSRS wiki (2014); a clue scroll left out: Lost City's alone. tip.it's dragon bones (5) and sharks (4) left out: no source says how often"
     },
     "rs:kalphite_queen:1159": {
         "cache": {
@@ -25558,7 +25558,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "Lost City 377 \"drop_tables/scripts/kalphite_queen.rs2\", from a log of 201 kills of 2006 (RuneHQ and RuneScape Community, archived April and May 2006), all its items in tip.it's bestiary of 12 October 2006; the rare drop table for its gem table, as the log has javelins and coins only that table gives; the dragon chainbody and the head 1/128 and the dragon 2h sword 1/256 of the OSRS wiki (2014); no treasure trails. tip.it's dragon bones (5) and sharks (4) left out: no source says how often",
+        "drop_source": "Lost City 377 \"drop_tables/scripts/kalphite_queen.rs2\", from a log of 201 kills of 2006 (RuneHQ and RuneScape Community, archived April and May 2006), all its items in tip.it's bestiary of 12 October 2006; the rare drop table for its gem table, as the log has javelins and coins only that table gives; the dragon chainbody and the head 1/128 and the dragon 2h sword 1/256 of the OSRS wiki (2014); a clue scroll left out: Lost City's alone. tip.it's dragon bones (5) and sharks (4) left out: no source says how often",
         "___unverified": "UNVERIFIED (CB-18): the shares are Lost City's, rounded from that log. A longer log of 2005-07 would settle them"
     },
     "rs:kalphite_larva": {
@@ -26334,9 +26334,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Iorwerth Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head",
+        "drop_source": "OSRS wiki \"Iorwerth Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head",
         "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
     },
     "rs:elf_warrior:1184": {
@@ -26708,9 +26712,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Iorwerth Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head"
+        "drop_source": "OSRS wiki \"Iorwerth Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head"
     },
     "rs:elven_city_guard": {
         "cache": {
@@ -27542,9 +27550,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Tyras guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 110; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Tyras guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 110; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:elf_warrior:1201": {
         "cache": {
@@ -27813,9 +27825,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Tyras guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 110; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Tyras guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 110; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:tyras_guard:1204": {
         "cache": {
@@ -28050,9 +28066,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Tyras guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 110; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Tyras guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 110; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:tyras_guard:1205": {
         "cache": {

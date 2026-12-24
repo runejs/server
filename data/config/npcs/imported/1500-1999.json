@@ -4593,9 +4593,13 @@
                 "frequency": "1/36492.04",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Bronze dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 131; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Bronze dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 131; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key"
     },
     "rs:iron_dragon": {
         "extends": "rs:iron_dragon_base",
@@ -4917,9 +4921,13 @@
                 "frequency": "1/20984.64",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Iron dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 189; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Iron dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 189; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:steel_dragon": {
         "extends": "rs:steel_dragon_base",
@@ -5235,9 +5243,13 @@
                 "frequency": "1/10817.03",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/64"
             }
         ],
-        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 64 is OSRS's of today); left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
     },
     "rs:wild_dog": {
         "cache": {
@@ -7122,9 +7134,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Aberrant spectre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Reward casket (elite), Brimstone key"
+        "drop_source": "OSRS wiki \"Aberrant spectre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Reward casket (elite), Brimstone key"
     },
     "rs:aberrant_specter:1605": {
         "cache": {
@@ -7471,9 +7487,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Aberrant spectre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Reward casket (elite), Brimstone key"
+        "drop_source": "OSRS wiki \"Aberrant spectre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Reward casket (elite), Brimstone key"
     },
     "rs:aberrant_specter:1606": {
         "cache": {
@@ -7820,9 +7840,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Aberrant spectre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Reward casket (elite), Brimstone key"
+        "drop_source": "OSRS wiki \"Aberrant spectre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Reward casket (elite), Brimstone key"
     },
     "rs:aberrant_specter:1607": {
         "cache": {
@@ -8169,9 +8193,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Aberrant spectre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Reward casket (elite), Brimstone key"
+        "drop_source": "OSRS wiki \"Aberrant spectre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 96; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Reward casket (elite), Brimstone key"
     },
     "rs:kurask": {
         "cache": {
@@ -9180,9 +9208,13 @@
                 "frequency": "1/3000",
                 "amount": 1,
                 "group": "main3"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Kurask\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 3 times; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Leaf-bladed sword, Leaf-bladed battleaxe, Potato cactus seed, Snape grass seed, Crystal shard, Brimstone key"
+        "drop_source": "OSRS wiki \"Kurask\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 3 times; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Leaf-bladed sword, Leaf-bladed battleaxe, Potato cactus seed, Snape grass seed, Crystal shard, Brimstone key"
     },
     "rs:kurask:1609": {
         "cache": {
@@ -10191,9 +10223,13 @@
                 "frequency": "1/3000",
                 "amount": 1,
                 "group": "main3"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Kurask\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 3 times; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Leaf-bladed sword, Leaf-bladed battleaxe, Potato cactus seed, Snape grass seed, Crystal shard, Brimstone key"
+        "drop_source": "OSRS wiki \"Kurask\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 3 times; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Leaf-bladed sword, Leaf-bladed battleaxe, Potato cactus seed, Snape grass seed, Crystal shard, Brimstone key"
     },
     "rs:gargoyle": {
         "cache": {
@@ -10457,9 +10493,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Gargoyle\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 111; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key, Brittle key"
+        "drop_source": "OSRS wiki \"Gargoyle\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 111; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key, Brittle key"
     },
     "rs:gargoyle:1611": {
         "cache": {
@@ -10720,9 +10760,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Gargoyle\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 111; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key, Brittle key"
+        "drop_source": "OSRS wiki \"Gargoyle\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 111; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key, Brittle key"
     },
     "rs:banshee": {
         "cache": {
@@ -11801,9 +11845,13 @@
                 "frequency": "1/31430.19",
                 "amount": 1,
                 "group": "main2"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Nechryael\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 115; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 2 times; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Brimstone key; plain ashes, which its Malicious ashes replaced on 16 June 2021"
+        "drop_source": "OSRS wiki \"Nechryael\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 115; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 2 times; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Brimstone key; plain ashes, which its Malicious ashes replaced on 16 June 2021"
     },
     "rs:death_spawn": {
         "cache": {
@@ -12303,9 +12351,13 @@
                 "frequency": "1/6000",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal demon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 124; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Abyssal dagger, Ensouled abyssal head, Brimstone key; plain ashes, which its Abyssal ashes replaced on 16 June 2021"
+        "drop_source": "OSRS wiki \"Abyssal demon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 124; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Abyssal dagger, Ensouled abyssal head, Brimstone key; plain ashes, which its Abyssal ashes replaced on 16 June 2021"
     },
     "rs:basilisk": {
         "cache": {
@@ -13159,7 +13211,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "Items: tip.it's bestiary, 9 September 2006 (all of them), and RuneScape wiki \"Bloodveld\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (black boots). Rates: OSRS wiki \"Bloodveld\", December 2026, which Lost City 377 has too but for the gem table (there 1 in 128). Only inferred: that the rates of 2006 were OSRS's. Bones, not the vile ashes of 16 June 2021. Left out: looting bag, ensouled head, ecumenical and brimstone keys (OSRS), clue scrolls (only levels 1 and 2 of the treasure trails are in the game)",
+        "drop_source": "Items: tip.it's bestiary, 9 September 2006 (all of them), and RuneScape wiki \"Bloodveld\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (black boots). Rates: OSRS wiki \"Bloodveld\", December 2026, which Lost City 377 has too but for the gem table (there 1 in 128). Only inferred: that the rates of 2006 were OSRS's. Bones, not the vile ashes of 16 June 2021. Left out: looting bag, ensouled head, ecumenical and brimstone keys (OSRS), clue scrolls (OSRS's alone)",
         "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:bloodveld:1619": {
@@ -13358,7 +13410,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "Items: tip.it's bestiary, 9 September 2006 (all of them), and RuneScape wiki \"Bloodveld\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (black boots). Rates: OSRS wiki \"Bloodveld\", December 2026, which Lost City 377 has too but for the gem table (there 1 in 128). Only inferred: that the rates of 2006 were OSRS's. Bones, not the vile ashes of 16 June 2021. Left out: looting bag, ensouled head, ecumenical and brimstone keys (OSRS), clue scrolls (only levels 1 and 2 of the treasure trails are in the game)",
+        "drop_source": "Items: tip.it's bestiary, 9 September 2006 (all of them), and RuneScape wiki \"Bloodveld\", 1 December 2006; Jagex's manual 2159, 14 July 2006 (black boots). Rates: OSRS wiki \"Bloodveld\", December 2026, which Lost City 377 has too but for the gem table (there 1 in 128). Only inferred: that the rates of 2006 were OSRS's. Bones, not the vile ashes of 16 June 2021. Left out: looting bag, ensouled head, ecumenical and brimstone keys (OSRS), clue scrolls (OSRS's alone)",
         "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
     },
     "rs:cockatrice": {
@@ -15329,9 +15381,13 @@
                 "frequency": "1/140902.4",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Turoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 89; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 1.7 times; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Leaf-bladed sword, Necklace of Fangs, Potato cactus seed, Snape grass seed, Turoth leg, Brimstone key"
+        "drop_source": "OSRS wiki \"Turoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 89; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 1.7 times; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Leaf-bladed sword, Necklace of Fangs, Potato cactus seed, Snape grass seed, Turoth leg, Brimstone key"
     },
     "rs:turoth:1628": {
         "cache": {
@@ -15681,9 +15737,13 @@
                 "frequency": "1/140902.4",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Turoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 87; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 1.7 times; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Leaf-bladed sword, Necklace of Fangs, Potato cactus seed, Snape grass seed, Turoth leg, Brimstone key"
+        "drop_source": "OSRS wiki \"Turoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 87; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 1.7 times; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Leaf-bladed sword, Necklace of Fangs, Potato cactus seed, Snape grass seed, Turoth leg, Brimstone key"
     },
     "rs:turoth:1629": {
         "cache": {
@@ -16031,9 +16091,13 @@
                 "frequency": "1/140902.4",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Turoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 1.7 times; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Leaf-bladed sword, Necklace of Fangs, Potato cactus seed, Snape grass seed, Turoth leg, Brimstone key"
+        "drop_source": "OSRS wiki \"Turoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 1.7 times; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Leaf-bladed sword, Necklace of Fangs, Potato cactus seed, Snape grass seed, Turoth leg, Brimstone key"
     },
     "rs:turoth:1630": {
         "cache": {
@@ -16383,9 +16447,13 @@
                 "frequency": "1/140902.4",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Turoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 1.7 times; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Leaf-bladed sword, Necklace of Fangs, Potato cactus seed, Snape grass seed, Turoth leg, Brimstone key"
+        "drop_source": "OSRS wiki \"Turoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 1.7 times; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Leaf-bladed sword, Necklace of Fangs, Potato cactus seed, Snape grass seed, Turoth leg, Brimstone key"
     },
     "rs:turoth:1631": {
         "cache": {
@@ -17567,9 +17635,13 @@
                 "frequency": "1/128",
                 "amount": 10,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key"
     },
     "rs:jelly:1638": {
         "cache": {
@@ -17722,9 +17794,13 @@
                 "frequency": "1/128",
                 "amount": 10,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key"
     },
     "rs:jelly:1639": {
         "cache": {
@@ -17877,9 +17953,13 @@
                 "frequency": "1/128",
                 "amount": 10,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key"
     },
     "rs:jelly:1640": {
         "cache": {
@@ -18032,9 +18112,13 @@
                 "frequency": "1/128",
                 "amount": 10,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key"
     },
     "rs:jelly:1641": {
         "cache": {
@@ -18187,9 +18271,13 @@
                 "frequency": "1/128",
                 "amount": 10,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key"
     },
     "rs:jelly:1642": {
         "cache": {
@@ -18342,9 +18430,13 @@
                 "frequency": "1/128",
                 "amount": 10,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Jelly#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 78; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Brimstone key"
     },
     "rs:infernal_mage": {
         "cache": {
