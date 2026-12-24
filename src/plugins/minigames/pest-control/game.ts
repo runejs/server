@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
+import { setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Emote, dialogue } from '@engine/world/actor/dialogue';
@@ -58,6 +59,8 @@ export const SQUIRE = 'rs:squire:3781';
 /** The screen of the game, and what of it is written: minutes, the knight's hitpoints, one's own damage, and the four portals'. */
 const STATUS = 408;
 const Child = { TIME: 0, KNIGHT: 1, DAMAGE: 11, PORTALS: [13, 14, 15, 16] };
+/** Above 0, the screen puts a cross over the portal's picture. */
+const CLOSED_VARBITS = [2226, 2227, 2228, 2229];
 
 const WON_JINGLE = 'rs:jingle_145';
 const LOST_JINGLE = 'rs:jingle_144';
@@ -140,6 +143,7 @@ export class PestControlGame {
         player.refreshChunks();
         this.players.set(player, { damage: 0, shown: '', offLogout: player.onLogout(() => this.leave(player)) });
         games.set(player, this);
+        CLOSED_VARBITS.forEach(varbit => setVarbit(player, varbit, 0));
         player.interfaceState.openScreenOverlayWidget(STATUS);
     }
 
@@ -239,6 +243,8 @@ export class PestControlGame {
         const portal = this.portals.find(each => each.npc === npc);
         if (portal && !portal.destroyed) {
             portal.destroyed = true;
+            const closed = CLOSED_VARBITS[this.portals.indexOf(portal)];
+            this.players.forEach((_, player) => setVarbit(player, closed, 1));
             setHitpoints(this.knight, Math.min(maxHitpointsOf(this.knight), hitpointsOf(this.knight) + KNIGHT_HEALED));
             if (this.portalsLeft().length === 0) {
                 this.end('portals');
@@ -298,7 +304,7 @@ export class PestControlGame {
         running.delete(this);
         for (const [player, { damage }] of [...this.players]) {
             this.leave(player);
-            if (isDying(player)) {
+            if (isDying(player) || ending === 'deserted') {
                 continue;
             }
             setHitpoints(player, maxHitpointsOf(player));
@@ -325,7 +331,7 @@ export class PestControlGame {
      * those of his sentences that hold, or nothing. Films of 2006 of them would settle it.
      */
     private outcomeFor(player: Player, ending: Ending, damage: number): string[] {
-        if (ending === 'lost' || ending === 'deserted') {
+        if (ending === 'lost') {
             return [KNIGHT_KILLED];
         }
         const said = ending === 'portals' ? [DESTROYED] : [];

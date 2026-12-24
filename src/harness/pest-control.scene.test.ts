@@ -1,4 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
+import { getVarbitMorphIndex } from '@engine/util/varbits';
+import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { combatStateOf, hitpointsOf, isDying, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
@@ -7,6 +9,7 @@ import { pointsOf } from '@plugins/minigames/pest-control/points';
 import { serverConfig } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 
@@ -17,6 +20,8 @@ import { Conversation } from './util/conversation';
 describe('Pest Control', () => {
     const OUTSIDE = '2657,2639';
     const DEPARTURE = 500;
+    /** What puts a cross over each portal on the game's screen. */
+    const CROSSES = [2226, 2227, 2228, 2229];
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -57,6 +62,19 @@ describe('Pest Control', () => {
         await scene.destroy();
     });
 
+    it('has a squire before the lander who calls for players and explains it', async () => {
+        const squire = scene.world.npcList.find((npc): npc is Npc => npc?.key === 'rs:squire:3802')!;
+        const called = jest.spyOn(squire, 'say');
+        await time.advance(76);
+        expect(called.mock.calls).toEqual([['Come on, we need more recruits!']]);
+        await player.click(`npc:${squire.worldIndex}`, 'Talk-to');
+        expect(await talkThrough(player, time, ["What's going on here?"])).toContain(
+            'Simple. We send a lander out every few minutes, however we need at least 1 volunteers',
+        );
+        self().teleport(new Position(2657, 2639));
+        await time.advance(2);
+    });
+
     it('takes who boards the lander, and tells them how long it waits', async () => {
         await board();
         expect(at()).toBe('2661,2639');
@@ -73,6 +91,20 @@ describe('Pest Control', () => {
         expect(self().position.x).toBeLessThanOrEqual(2659);
         await readOn('You must defend the Void Knight while the portals are unsummoned.');
         expect(await overlay()).toEqual(expect.arrayContaining(['20 Min', '200']));
+    });
+
+    it('has towers that are climbed by their ladders, up and down', async () => {
+        const climb = async () => {
+            const ladder = (await player.look(4)).entities.find(entity => entity.type === 'object' && entity.id === 14296)!;
+            await player.click(ladder.ref, 'Climb');
+            await time.advance(4);
+        };
+        self().teleport(new Position(2668, 2601));
+        await time.advance(2);
+        await climb();
+        expect(at()).toBe('2670,2601');
+        await climb();
+        expect(at()).toBe('2668,2601');
     });
 
     it('has portals that let out no more than five creatures for the one player', async () => {
@@ -98,6 +130,7 @@ describe('Pest Control', () => {
         dealDamage(first, { damage: hitpointsOf(first), source: self() });
         await time.advance(3);
         expect(hitpointsOf(game().voidKnight)).toBeGreaterThan(140);
+        expect(CROSSES.map(varbit => getVarbitMorphIndex(varbit, self().metadata.configs))).toEqual([1, 0, 0, 0]);
         for (const portal of rest) {
             dealDamage(portal, { damage: hitpointsOf(portal), source: self() });
         }

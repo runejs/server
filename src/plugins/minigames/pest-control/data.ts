@@ -19,7 +19,7 @@ export interface PortalData {
 
 export type CreatureKind = 'brawler' | 'defiler' | 'ravager' | 'shifter' | 'spinner' | 'splatter' | 'torcher';
 
-export const { lander, island, landing, squire, knight, gates } = data;
+export const { lander, island, landing, squire, knight, gates, towers } = data;
 export const PORTALS: readonly PortalData[] = data.portals;
 /** Each kind's five strengths, one look or two for each. */
 export const CREATURES = data.creatures as Record<CreatureKind, { weight: number; npcs: (string | string[])[] }>;

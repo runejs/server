@@ -10,9 +10,9 @@ import { pointsOf } from './points';
 /** "The lander will leave after 5 minutes if 5 or more people are in the lander, or automatically when the lander is full (25 people)" (Jagex's guide). */
 const DEPARTS_EVERY = 500;
 const FEWEST_PLAYERS = 5;
-const MOST_PLAYERS = 25;
+export const MOST_PLAYERS = 25;
 const TICKS_A_MINUTE = 100;
-const COMBAT_LEVEL = 40;
+export const COMBAT_LEVEL = 40;
 
 const WAITING = 407;
 const Child = { DEPARTURE: 0, READY: 1, NEED: 2, POINTS: 3 };
@@ -24,6 +24,8 @@ let waits = false;
 
 /** 2006's five, unless the server says otherwise: a small one would never sail. */
 export const fewestPlayers = (): number => Math.max(1, serverConfig.pestControlMinimumPlayers ?? FEWEST_PLAYERS);
+
+export const enoughAboard = (): boolean => aboard.size >= fewestPlayers();
 
 const show = (player: Player): void => {
     const record = aboard.get(player)!;
@@ -71,7 +73,7 @@ const wait = async (): Promise<void> => {
         await activeWorld.ticks(1);
         [...aboard.keys()].filter(player => !inBox(player.position, lander.bounds)).forEach(goesAshore);
         departsIn--;
-        if (aboard.size >= MOST_PLAYERS || (departsIn <= 0 && aboard.size >= fewestPlayers())) {
+        if (aboard.size >= MOST_PLAYERS || (departsIn <= 0 && enoughAboard())) {
             departsIn = DEPARTS_EVERY;
             await sail();
         } else if (departsIn <= 0) {
