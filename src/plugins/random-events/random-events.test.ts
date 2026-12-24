@@ -7,7 +7,9 @@ import * as data from '../../../data/config/random-events.json';
 import { guardianFor } from './core/guardians';
 import { LANDINGS } from './core/thrown';
 import { AXE_TOOLS, PICKAXE_TOOLS } from './core/tools';
+import { CONTENTS } from './mystery-box.plugin';
 import { giftFor } from './old-man.plugin';
+import { question } from './quiz-master.plugin';
 
 jest.mock('@engine/config/config-handler', () => ({
     ...jest.requireActual('@engine/config/config-handler'),
@@ -115,6 +117,32 @@ describe('a tool', () => {
             for (const key of [whole, broken, head]) {
                 expect(registry).toContain(`"${key}":`);
             }
+        }
+    });
+});
+
+describe("the quiz's questions", () => {
+    it('show two of a kind and one of another, and know which', () => {
+        const kindOf = (thing: string): number => Math.floor((Number(thing.split('_')[1]) - 6189) / 2);
+        const places = new Set<number>();
+        for (let asked = 0; asked < 300; asked++) {
+            const { shown, odd } = question();
+            expect(new Set(shown).size).toBe(3);
+            const [one, other] = shown.filter((_, place) => place !== odd).map(kindOf);
+            expect(one).toBe(other);
+            expect(kindOf(shown[odd])).not.toBe(one);
+            places.add(odd);
+        }
+        expect([...places].sort()).toEqual([0, 1, 2]);
+    });
+});
+
+describe('the mystery box', () => {
+    it('has twelve things, all of them known', () => {
+        const registry = JSON.stringify(JSON.parse(readFileSync('data/config/item-registry.json', 'utf8')));
+        expect(CONTENTS).toHaveLength(12);
+        for (const { item } of CONTENTS) {
+            expect(registry).toContain(`"${item}":`);
         }
     });
 });

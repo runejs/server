@@ -60,6 +60,14 @@ const since = new WeakMap<Player, number>();
 
 const SAVED = 'randomEvent';
 
+/** The event a player has with them, if any. */
+export const eventWith = (player: Player): string | undefined => withPlayer.get(player);
+
+/** An event has a player whom it did not come to just now: they logged in where it keeps them. */
+export const eventStays = (player: Player, key: string): void => {
+    withPlayer.set(player, key);
+};
+
 /** The event is done with the player: another may come. */
 export const eventOver = (player: Player): void => {
     withPlayer.delete(player);
@@ -75,14 +83,17 @@ export const mayBeVisited = (player: Player): boolean =>
     !isDying(player) &&
     !inTutorial(player) &&
     player.instance === activeWorld.globalInstance &&
-    !player.lock.has('encounter');
+    !player.lock.confined;
 
 /**
  * Whether a player is free to be taken up by something: no script holds them, and nothing is open in front of them, a trade or the
  * bank's PIN pad among it. Lost City's timers and queues wait for the same.
  */
 export const isFree = (player: Player): boolean =>
-    !player.lock.locked && !player.delayManager.isDelayed() && !player.interfaceState.hasAnyOpen();
+    !player.lock.has('cutscene') &&
+    !player.lock.has('encounter') &&
+    !player.delayManager.isDelayed() &&
+    !player.interfaceState.hasAnyOpen();
 
 /** Brings an event to a player, if it can come. */
 export const bringEvent = (player: Player, key: string, turn?: SkillTurn): boolean => {

@@ -118,7 +118,8 @@ export interface Caller {
     loses: (visit: Visit) => Promise<void>;
 }
 
-const appears = async (player: Player, beside: Position, npcKey: string, smoke: boolean): Promise<Visit> => {
+/** Puts a visitor beside the player it comes for. */
+export const appears = async (player: Player, beside: Position, npcKey: string, smoke: boolean): Promise<Visit> => {
     const npc = await activeWorld.spawnNpc(npcKey, beside, 'SOUTH', 0, player.instance, { respawn: false });
     const visit: Visit = { npc, player, over: false, done: false };
     visits.set(npc, visit);

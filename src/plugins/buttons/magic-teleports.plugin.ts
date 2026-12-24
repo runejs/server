@@ -468,7 +468,7 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     if (landing && heldHere(player, landing)) {
         return;
     }
-    if (!landing && player.lock.has('encounter')) {
+    if (!landing && player.lock.confined) {
         player.sendMessage(player.lock.leaveRefusal);
         return;
     }

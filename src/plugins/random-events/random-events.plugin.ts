@@ -1,6 +1,7 @@
 import type { commandActionHandler } from '@engine/action/pipe/player-command.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { bringEvent, expectEvents, makeEventDue, randomEventKeys, turnBringsEvent } from './core/events';
+import { diesInRoom, stayOn } from './core/rooms';
 
 /**
  * `::randomevent <name>` brings that event to the operator who asks; without a name, a chance is due, and their next turn at a skill
@@ -26,7 +27,23 @@ const bring: commandActionHandler = ({ player, args, isConsole }) => {
 export default {
     pluginId: 'rs:random_events',
     hooks: [
-        { type: 'player_init', handler: ({ player }) => expectEvents(player) },
+        {
+            type: 'player_init',
+            handler: ({ player }) => {
+                expectEvents(player);
+                stayOn(player);
+            },
+        },
+        {
+            type: 'player_death_rules',
+            handler: ({ player, rules }) => {
+                const back = diesInRoom(player);
+                if (back) {
+                    rules.dropItems = false;
+                    rules.respawnAt = back;
+                }
+            },
+        },
         { type: 'skill_turn', handler: ({ player, ...turn }) => turnBringsEvent(player, turn) },
         {
             type: 'player_command',
