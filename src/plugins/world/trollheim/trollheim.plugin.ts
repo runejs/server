@@ -16,7 +16,7 @@ import { Seq, directionOf } from '@plugins/skills/agility/shortcut-moves';
  *
  * UNVERIFIED (CW-48): all of it is open only because Troll Stronghold is not built. In 2006 the rocks beyond Death Plateau wanted
  * that quest begun, and the arena's far doors its champion beaten. Registering it asks both again; what one halfway through may pass
- * is for the quest to add. The trolls' stronghold itself (3771, 3762) is the quest's.
+ * is for the quest to add. The trolls' stronghold is troll-stronghold.plugin.ts's.
  */
 const TROLL_STRONGHOLD = 'rs:troll_stronghold';
 const wantsStage = (player: Player, stage: number | 'complete'): boolean =>
