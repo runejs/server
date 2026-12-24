@@ -28,7 +28,7 @@ describe('the scrolls', () => {
         store = new Filestore('cache', { xteas: await loadXteaRegionFiles('data/config/xteas') });
     });
     const span = (from: number, to: number): number[] => Array.from({ length: to - from + 1 }, (_, i) => from + i);
-    const nameOf = (id: number): string => store.configStore.itemStore.getItem(id)!.name;
+    const nameOf = (id: number): string | null => store.configStore.itemStore.getItem(id)!.name;
 
     it("are the cache's, each once, with the casket of each that is dug for", () => {
         // Jagex's names have trail_clue_easy_… for these (Lost City 377's pack), and for no others
