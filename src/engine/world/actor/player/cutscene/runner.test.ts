@@ -146,6 +146,17 @@ describe('playing cutscenes', () => {
             expect(isPerforming(own as never)).toBe(false);
         });
 
+        it('lets an actor stroll about the stage, and keeps the others where they stand', async () => {
+            const { player } = watcher();
+            mockSpawnNpc.mockReset().mockImplementation(async () => npc());
+            const cutscene = twoGuards([{ at: 1, sound: { id: 1 } }]);
+            cutscene.actors!.copy.strolls = 5;
+            const played = playCutscene(player, cutscene);
+            await tick(5);
+            await expect(played).resolves.toBe('finished');
+            expect(mockSpawnNpc.mock.calls.map(([, , , strolls]) => strolls)).toEqual([0, 5]);
+        });
+
         it('takes one out of the world as a death does when a step says so: it comes back in its time, a copy does not', async () => {
             const { player } = watcher();
             const [own, copy] = [npc(), npc()];

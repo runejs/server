@@ -28,17 +28,20 @@ const WORKING_THE_MACHINE = 832;
 /** Where the room's chicken is spawned. */
 const CHICKENS_PLACE = new Position(3110, 3366, 2);
 
-/** Jagex's stun_casting, stun_travel and stunned, told by their white and yellow stars; the cycles read off the video. */
+/**
+ * Jagex's stun_casting, stun_travel and stunned, told by their white and yellow stars. The bolt's heights and cycles and the two sounds are a
+ * recording's (OSRS, revision 240), as the TSPS project wrote them down (ErnestTheChicken.Quest.js at d9d9433); the video has its cycles so too.
+ */
 const STUN_CASTING = 173;
 const STUN_TRAVEL = 174;
 const STUNNED = 80;
-const BOLT_LEAVES = 16;
-const BOLT_LANDS = 42;
-/** 2009scape's heights for its bolt here. */
-const BOLT_FROM = 40;
-const BOLT_TO = 36;
-const STUNNED_HEIGHT = 60;
-/** The machine's rumble and the stun's sound: a recording's (OSRS, revision 240), as the TSPS project wrote them down. */
+const BOLT_LEAVES = 15;
+const BOLT_LANDS = 45;
+const BOLT_FROM = 3;
+const BOLT_TO = 0;
+const BOLT_SLOPE = 0;
+const STUNNED_HEIGHT = 45;
+/** The machine's rumble (Jagex's swan_rumble) and the stun's. */
 const RUMBLE = 1790;
 const STUN_ALL = 187;
 /** Jagex's chicken_into_human. */
@@ -67,6 +70,7 @@ const fire = (player: Player, chicken: Npc): void => {
         BOLT_LANDS,
         projectileLockOn(chicken),
         BOLT_LEAVES,
+        BOLT_SLOPE,
     );
     chicken.playGraphics({ id: STUNNED, height: STUNNED_HEIGHT, delay: BOLT_LANDS });
 };

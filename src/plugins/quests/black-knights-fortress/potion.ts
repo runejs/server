@@ -127,6 +127,7 @@ const CAPTAIN_PANICS = 2105;
 const THROW_TICKS = 5;
 const CAULDRON = { x: 3031, y: 3507, level: 0 };
 const HOLE = { x: 3031, y: 3507, level: 1 };
+const STROLLS = 5;
 const VANTAGE = { x: 3017, y: 3497 };
 const RUINED_POTION = 'rs:jingle_5';
 /** The song "silence" (147 in the 435's archive 6, by its name's hash): the area's music stops under the jingle. */
@@ -172,8 +173,9 @@ export const cabbageScene = (): Cutscene =>
         stage: { around: CAULDRON, radiusChunks: 1 },
         player: { at: VANTAGE },
         actors: {
-            witch: { npc: WITCH, at: { x: 3030, y: 3509 } },
-            captain: { npc: CAPTAIN, at: { x: 3028, y: 3509 } },
+            // Both stroll about the room meanwhile: up to five tiles in TSPS's notes of a recording, and on film (vNPISjaWfvQ, 2:21 to 2:31)
+            witch: { npc: WITCH, at: { x: 3030, y: 3509 }, strolls: STROLLS },
+            captain: { npc: CAPTAIN, at: { x: 3028, y: 3509 }, strolls: STROLLS },
             cat: { npc: BLACK_CAT, at: { x: 3027, y: 3507 } },
         },
         steps: [

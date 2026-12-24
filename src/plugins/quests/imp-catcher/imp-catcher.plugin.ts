@@ -99,7 +99,7 @@ const BEADS_SPELL = 'rs:sound/mizgog_beads';
 const STARS = 714;
 
 /** The film's ticks, counted from the click on "You give four coloured beads to Wizard Mizgog.". */
-const LEANS_OVER = 3;
+const LEANS_OVER = 4;
 const BEADS_APPEAR = 8;
 /** The stars' own animation waits some four ticks, so they are seen from two and a half before the scroll. */
 const STARS_RISE = 11;
@@ -121,17 +121,15 @@ const beadsScene = (at: { x: number; y: number; level: number }): Cutscene =>
         player: { at },
         fade: false,
         steps: [
-            // UNVERIFIED (CQ-17): where the camera stands is fitted to the stills (about 785 up); a video has no coordinates.
-            // Under 800, from where the client draws the floors above too, and the tower's roof covers the room
+            // The camera, and what is heard with what, are a recording's (OSRS, revision 240), as the TSPS project wrote them down
+            // (docs/f2p-varrock-parity.md, ImpCatcher.Quest.js at d9d9433). Under 800, from where the client draws the floors above too, and the tower's roof covers the room
             {
                 at: 0,
-                camera: { moveTo: { x: 3103, y: 3161, height: 780 }, lookAt: { x: 3103, y: 3163, height: 0 } },
+                camera: { moveTo: { x: 3103, y: 3161, height: 775 }, lookAt: { x: 3103, y: 3162, height: 350 } },
             },
-            // UNVERIFIED (CQ-5): the cache has this jingle and these sounds by Jagex's names, but the video was read without
-            // its sound: the jingle through the scene, each sound with what it is named for
             { at: 0, jingle: BEADS_JINGLE },
             { at: LEANS_OVER, sound: { id: soundId(PLACE_BEADS) } },
-            { at: BEADS_APPEAR, sound: { id: soundId(BEADS_SPELL) } },
+            { at: STARS_RISE, sound: { id: soundId(BEADS_SPELL) } },
             { at: STARS_RISE, spotAnim: { id: STARS, at: { x: TABLE_POSITION.x, y: TABLE_POSITION.y, level: 2 }, height: STARS_HEIGHT } },
         ],
         length: LENGTH,

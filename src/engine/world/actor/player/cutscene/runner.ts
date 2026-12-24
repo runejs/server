@@ -274,9 +274,8 @@ class CutsceneRun {
             this.actors.set(name, own);
             return;
         }
-        const npc = await activeWorld.spawnNpc(declared.npc, this.position(declared.at), declared.face ?? 'SOUTH', 0, this.stageInstance, {
-            respawn: false,
-        });
+        const { npc: key, face = 'SOUTH', strolls = 0 } = declared;
+        const npc = await activeWorld.spawnNpc(key, this.position(declared.at), face, strolls, this.stageInstance, { respawn: false });
         this.actors.set(name, npc);
     }
 

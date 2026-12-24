@@ -315,6 +315,8 @@ export const ActorDeclaration = z.strictObject({
     face: Direction.optional(),
     /** The tick the actor steps onto the stage; on the stage from the start when absent. */
     enters: Tick.optional(),
+    /** How many tiles from there it strolls about by itself, as an NPC of the world does; it stands still when absent. For one no step walks. */
+    strolls: z.int().min(1).max(16).optional(),
 });
 
 export const Stage = z.union([
