@@ -77,4 +77,6 @@ export const stageOf = (player: Player): number => {
 
 export const setStage = (player: Player, stage: number): void => player.setQuestProgress(QUEST_ID, stage);
 
-export const nothingInteresting = (player: Player): void => player.sendMessage('Nothing interesting happens.');
+export const nothingInteresting = (player: Player): void => {
+    void player.sendMessage('Nothing interesting happens.');
+};
