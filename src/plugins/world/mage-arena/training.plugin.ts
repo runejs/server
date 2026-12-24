@@ -8,7 +8,9 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
+import { isUnsuspecting } from '@plugins/combat/core/combat-state';
 import { setHuntRule } from '@plugins/combat/core/hunt';
+import { setTruceRule } from '@plugins/combat/core/npc-attacks';
 import { onSpellCast, setCastRule } from '@plugins/combat/core/spells';
 import { ArenaStage, CASTS_TO_LEARN, GOD_SPELLS, arenaStageOf, godSpellLearned, inMageArena, isGodSpell, mageArenaOf } from './state';
 
@@ -81,11 +83,23 @@ const lastAttack = new WeakMap<Npc, number>();
 const FRESH_FIGHT_TICKS = 8;
 
 /**
- * A battle mage hails a follower of its own god in that god's cape and staff one turn in ten instead of casting,
- * and calls on its god as it starts a fight. 2004scape hails only a player the mage did not set upon itself; who
- * started the fight is not tracked here, so any such follower is hailed.
+ * "The Battle Mages of your chosen god will not attack you if you do not attack them", in his cape and with his staff (Jagex's
+ * manual, article 1982, 2 November 2006). A mage comes up to such a follower and stands by, hailing its god one tick in ten, until
+ * they strike it (Lost City 377's battle_mage.rs2; it asks who struck the mage last).
  */
-const battleMageTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
+setTruceRule('battle-mages', (npc, target) => {
+    const mage = MAGES[npc.key];
+    if (!mage || !isPlayer(target) || !wears(target, mage.staff) || !wears(target, mage.cape) || !isUnsuspecting(npc, target)) {
+        return false;
+    }
+    if (Math.floor(random() * 10) === 0) {
+        npc.say(`Hail ${mage.god}!`);
+    }
+    return true;
+});
+
+/** A battle mage calls on its god as it starts a fight. */
+const battleMageTurn: npcAttackActionHandler = ({ npc, target }) => {
     const mage = MAGES[npc.key];
     if (!mage || !isPlayer(target)) {
         return;
@@ -93,10 +107,6 @@ const battleMageTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     const now = npc.tickQueue.currentTick;
     const fresh = now - (lastAttack.get(npc) ?? Number.NEGATIVE_INFINITY) > FRESH_FIGHT_TICKS;
     lastAttack.set(npc, now);
-    if (wears(target, mage.staff) && wears(target, mage.cape) && Math.floor(random() * 10) === 0) {
-        replace(() => npc.say(`Hail ${mage.god}!`));
-        return;
-    }
     if (fresh) {
         npc.say(`Feel the wrath of ${mage.god}.`);
     }

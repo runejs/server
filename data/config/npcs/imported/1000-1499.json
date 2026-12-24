@@ -24123,6 +24123,8 @@
                 }
             ],
             "aggressive": true,
+            "___hunts_any_level": "Lost City 377 (kalphite_worker), and OSRS's in the Queen's chamber came for a player with 99 hitpoints in Bandos armour (capture 1510)",
+            "hunts_any_level": true,
             "aggression_radius": 5,
             "sounds": {
                 "attack": 571,
