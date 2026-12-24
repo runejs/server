@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2561, 2563, 2568 and 2571 (28 August to 2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations and the servants' bell.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2561, 2563, 2564, 2567, 2568 and 2571 (28 August to 2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, and the portraits, landscapes and maps of Sir Renitee.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -256,6 +256,74 @@
                 "fencing": {
                     "set": "fences",
                     "hotspots": [15369]
+                }
+            }
+        },
+        "skill_hall": {
+            "name": "Skill hall",
+            "level": 25,
+            "cost": 15000,
+            "button": 166,
+            "from": [1864, 5104],
+            "top": [1880, 5104],
+            "doors": [0, 1, 2, 3],
+            "waiting": [15382, 15383],
+            "spots": {
+                "stairs": {
+                    "set": "staircases",
+                    "hotspots": [15380, 15381],
+                    "instead": "rug"
+                },
+                "rug": {
+                    "set": "rugs",
+                    "hotspots": [15377, 15378, 15379],
+                    "instead": "stairs"
+                },
+                "armour_1": {
+                    "set": "armour",
+                    "hotspots": [15384]
+                },
+                "armour_2": {
+                    "set": "armour",
+                    "hotspots": [15385]
+                },
+                "rune_case": {
+                    "set": "rune_cases",
+                    "hotspots": [15386]
+                }
+            }
+        },
+        "quest_hall": {
+            "name": "Quest hall",
+            "level": 35,
+            "cost": 25000,
+            "button": 169,
+            "from": [1896, 5104],
+            "top": [1912, 5104],
+            "doors": [0, 1, 2, 3],
+            "waiting": [15392, 15393, 15396],
+            "spots": {
+                "stairs": {
+                    "set": "staircases",
+                    "hotspots": [15390, 15391],
+                    "instead": "rug"
+                },
+                "rug": {
+                    "set": "rugs",
+                    "hotspots": [15387, 15388, 15389],
+                    "instead": "stairs"
+                },
+                "guild_trophy": {
+                    "set": "guild_trophies",
+                    "hotspots": [15394]
+                },
+                "sword": {
+                    "set": "swords",
+                    "hotspots": [15395]
+                },
+                "bookcase": {
+                    "set": "bookcases",
+                    "hotspots": [15397]
                 }
             }
         }
@@ -2265,6 +2333,236 @@
                         "rs:marble_block": 8
                     },
                     "objects": [13455]
+                }
+            ]
+        },
+        "staircases": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_staircase",
+                    "icon": "rs:oak_staircase",
+                    "level": 27,
+                    "xp": 680,
+                    "materials": {
+                        "rs:oak_plank": 10,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13497, 13498]
+                },
+                {
+                    "key": "teak_staircase",
+                    "icon": "rs:teak_staircase",
+                    "level": 48,
+                    "xp": 980,
+                    "materials": {
+                        "rs:teak_plank": 10,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13499, 13500]
+                },
+                {
+                    "key": "spiral_staircase",
+                    "icon": "rs:spiral_staircase",
+                    "level": 67,
+                    "xp": 1040,
+                    "materials": {
+                        "rs:teak_plank": 10,
+                        "rs:limestone_brick": 7
+                    },
+                    "objects": [13503, 13504]
+                },
+                {
+                    "key": "marble_staircase",
+                    "icon": "rs:marble_staircase:8257",
+                    "level": 82,
+                    "xp": 3200,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:marble_block": 5
+                    },
+                    "objects": [13501, 13502]
+                },
+                {
+                    "key": "marble_spiral",
+                    "icon": "rs:marble_spiral",
+                    "level": 97,
+                    "xp": 4400,
+                    "materials": {
+                        "rs:teak_plank": 10,
+                        "rs:marble_block": 7
+                    },
+                    "objects": [13505, 13506]
+                }
+            ]
+        },
+        "armour": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "mithril_armour",
+                    "icon": "rs:mithril_armour",
+                    "level": 28,
+                    "xp": 135,
+                    "materials": {
+                        "rs:oak_plank": 2,
+                        "rs:mithril_full_helm": 1,
+                        "rs:mithril_platebody": 1,
+                        "rs:mithril_plateskirt": 1
+                    },
+                    "objects": [13491],
+                    "needs": {
+                        "smithing": 68
+                    },
+                    "also": {
+                        "smithing": 25
+                    },
+                    "returned": ["rs:mithril_full_helm", "rs:mithril_platebody", "rs:mithril_plateskirt"]
+                },
+                {
+                    "key": "adamant_armour",
+                    "icon": "rs:adamantite_armour",
+                    "level": 28,
+                    "xp": 150,
+                    "materials": {
+                        "rs:oak_plank": 2,
+                        "rs:adamant_full_helm": 1,
+                        "rs:adamant_platebody": 1,
+                        "rs:adamant_plateskirt": 1
+                    },
+                    "objects": [13492],
+                    "needs": {
+                        "smithing": 88
+                    },
+                    "also": {
+                        "smithing": 25
+                    },
+                    "returned": ["rs:adamant_full_helm", "rs:adamant_platebody", "rs:adamant_plateskirt"]
+                },
+                {
+                    "key": "rune_armour",
+                    "icon": "rs:runite_armour",
+                    "level": 28,
+                    "xp": 165,
+                    "materials": {
+                        "rs:oak_plank": 2,
+                        "rs:rune_full_helm": 1,
+                        "rs:rune_platebody": 1,
+                        "rs:rune_plateskirt": 1
+                    },
+                    "objects": [13493],
+                    "needs": {
+                        "smithing": 99
+                    },
+                    "also": {
+                        "smithing": 25
+                    },
+                    "returned": ["rs:rune_full_helm", "rs:rune_platebody", "rs:rune_plateskirt"]
+                }
+            ]
+        },
+        "rune_cases": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "rune_case_1",
+                    "icon": "rs:rune_case_1",
+                    "level": 41,
+                    "xp": 190,
+                    "materials": {
+                        "rs:teak_plank": 2,
+                        "rs:molten_glass": 2,
+                        "rs:earth_rune": 1,
+                        "rs:air_rune": 1,
+                        "rs:fire_rune": 1,
+                        "rs:water_rune": 1
+                    },
+                    "objects": [13507],
+                    "needs": {
+                        "runecrafting": 14
+                    },
+                    "also": {
+                        "runecrafting": 25
+                    }
+                },
+                {
+                    "key": "rune_case_2",
+                    "icon": "rs:rune_case_2",
+                    "level": 41,
+                    "xp": 212,
+                    "materials": {
+                        "rs:teak_plank": 2,
+                        "rs:molten_glass": 2,
+                        "rs:body_rune": 1,
+                        "rs:cosmic_rune": 1,
+                        "rs:chaos_rune": 1,
+                        "rs:nature_rune": 1
+                    },
+                    "objects": [13508],
+                    "needs": {
+                        "runecrafting": 44
+                    },
+                    "also": {
+                        "runecrafting": 25
+                    }
+                }
+            ]
+        },
+        "guild_trophies": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "anti_dragon_shield",
+                    "icon": "rs:anti_dragon_shield:8282",
+                    "level": 47,
+                    "xp": 280,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:anti_dragon_shield": 1
+                    },
+                    "objects": [13522],
+                    "returned": ["rs:anti_dragon_shield"]
+                },
+                {
+                    "key": "amulet_of_glory",
+                    "icon": "rs:amulet_of_glory:8283",
+                    "level": 47,
+                    "xp": 290,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:amulet_of_glory": 1
+                    },
+                    "objects": [13523],
+                    "returned": ["rs:amulet_of_glory"]
+                },
+                {
+                    "key": "cape_of_legends",
+                    "icon": "rs:cape_of_legends:8284",
+                    "level": 47,
+                    "xp": 300,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:cape_of_legends": 1
+                    },
+                    "objects": [13524],
+                    "returned": ["rs:cape_of_legends"]
+                }
+            ]
+        },
+        "swords": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "silverlight",
+                    "icon": "rs:silverlight:8279",
+                    "level": 42,
+                    "xp": 187,
+                    "materials": {
+                        "rs:teak_plank": 2,
+                        "rs:silverlight": 1
+                    },
+                    "objects": [13519],
+                    "returned": ["rs:silverlight"]
                 }
             ]
         }
