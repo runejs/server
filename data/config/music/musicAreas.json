@@ -21,6 +21,16 @@
     ],
     "areas": [
         {
+            "name": "The beekeeper's field (OSRS recording 1875)",
+            "song": "rs:horizon",
+            "box": {
+                "x": 1920,
+                "y": 5034,
+                "w": 20,
+                "h": 22
+            }
+        },
+        {
             "name": "The random events' pinball table (OSRS recording 1098)",
             "song": "rs:pinball_wizard",
             "box": {

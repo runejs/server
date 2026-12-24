@@ -6,6 +6,7 @@ import { Position } from '@engine/world/position';
 import { detourNextLanding, landByTeleport } from '@plugins/items/teleports/crossing';
 import { logger } from '@runejs/common';
 import * as data from '../../../data/config/random-events.json';
+import { isBuilt, scattered } from './beekeeper.plugin';
 import { guardianFor } from './core/guardians';
 import { giftFor } from './core/rewards';
 import { LANDINGS } from './core/thrown';
@@ -328,5 +329,23 @@ describe("Dr Jekyll's potions", () => {
         for (const key of [...POTIONS.keys(), ...POTIONS.values()]) {
             expect(registry).toContain(`"${key}":`);
         }
+    });
+});
+
+describe("the beekeeper's hive", () => {
+    it('lies in four pieces beside the board, no two in one place', () => {
+        for (let each = 0; each < 100; each++) {
+            const hive = scattered();
+            expect(hive.places).toHaveLength(4);
+            expect(hive.places.every(({ column }) => column !== 1)).toBe(true);
+            expect(new Set(hive.places.map(({ column, row }) => `${column},${row}`)).size).toBe(4);
+            expect(isBuilt(hive)).toBe(false);
+        }
+    });
+
+    it('is built with the lid on top and every part below the last', () => {
+        const places = [0, 1, 2, 3].map(row => ({ column: 1, row }));
+        expect(isBuilt({ places, picked: undefined })).toBe(true);
+        expect(isBuilt({ places: [places[1], places[0], places[2], places[3]], picked: undefined })).toBe(false);
     });
 });
