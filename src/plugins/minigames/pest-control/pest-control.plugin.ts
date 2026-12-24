@@ -14,6 +14,8 @@ import { CREATURE_NPCS, PORTALS } from './data';
 import { GATE_IDS, REPAIRABLE_IDS } from './defences';
 import { REPAIR_POINTS, SQUIRE, gameOf, gameWith, isPest } from './game';
 import { board, climbOut } from './lander';
+import { RECRUITER, explain, recruit } from './recruiter';
+import { climbTower } from './towers';
 
 /**
  * Pest Control, since 18 April 2006: the lander at the Void Knights' Outpost, and a copy of the island for each boat (game.ts). Jagex's guide
@@ -120,6 +122,7 @@ const plugin: ContentPlugin = {
     hooks: [
         { type: 'object_interaction', objectIds: 'rs:object/14315', options: 'cross', walkTo: true, handler: board },
         { type: 'object_interaction', objectIds: 'rs:object/14314', options: 'climb', walkTo: true, handler: climbOut },
+        { type: 'object_interaction', objectIds: 'rs:object/14296', options: 'climb', walkTo: true, handler: climbTower },
         {
             type: 'object_interaction',
             objectIds: GATE_IDS.map((id): `rs:object/${number}` => `rs:object/${id}`),
@@ -137,7 +140,9 @@ const plugin: ContentPlugin = {
         { type: 'combat_hit', sources: 'player', targets: 'npc', handler: struck },
         { type: 'npc_dying', npcs: [...CREATURE_NPCS, ...PORTALS.map(({ npc }) => npc), ...KNIGHTS], handler: dying },
         { type: 'player_death_rules', handler: deathRules },
-        { type: 'npc_interaction', npcs: SQUIRE, options: 'talk-to', walkTo: true, handler: talkToSquire },
+        { type: 'npc_init', npcs: RECRUITER, handler: recruit },
+        { type: 'npc_interaction', npcs: RECRUITER, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: explain },
+        { type: 'npc_interaction', npcs: SQUIRE, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToSquire },
     ],
 };
 

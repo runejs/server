@@ -55,14 +55,17 @@ const pieceOf = (object: LandscapeObject): Piece | undefined => {
     return undefined;
 };
 
+const onTheIsland = (): LandscapeObject[] => filestore.regionStore.getLandscapeFile(island.x >> 6, island.y >> 6)!.landscapeObjects;
+
 /** One game's defences, in its own copy of the island. */
 export class Defences {
     private readonly pieces: Piece[];
 
-    public constructor(private readonly instance: WorldInstance) {
-        this.pieces = filestore.regionStore
-            .getLandscapeFile(island.x >> 6, island.y >> 6)!
-            .landscapeObjects.flatMap(object => pieceOf(object) ?? []);
+    public constructor(
+        private readonly instance: WorldInstance,
+        objects: LandscapeObject[] = onTheIsland(),
+    ) {
+        this.pieces = objects.flatMap(object => pieceOf(object) ?? []);
     }
 
     /** What still stands and can be torn down, nearest first. */
