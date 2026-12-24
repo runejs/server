@@ -306,7 +306,8 @@ describe('an iron dragon', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 151 });
         scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
-        await scene.spawnNpc('rs:iron_dragon', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
+        // As far off as it looks
+        await scene.spawnNpc('rs:iron_dragon', { x: AT.x + 3, y: AT.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();
         seen = (await time.until({ observation: 'npc.animation', where: { animation: FAR_BREATH }, maxTicks: 60 })).observations;
     }, 240_000);
