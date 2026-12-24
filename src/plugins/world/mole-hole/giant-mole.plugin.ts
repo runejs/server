@@ -24,9 +24,10 @@ import { lightChanged } from '@plugins/world/darkness/darkness';
  * graphics and sounds are hers by Jagex's names. A 2006-07 video of a fight would settle them.
  *
  * As she goes down she may throw mud: over the screen of whoever is near, and it puts out their bare flames ("be aware that the mole can
- * put out your light": Jagex's Knowledge Base, article 2749). The mud on the screen (226) runs down in 135 client cycles.
+ * put out your light": Jagex's Knowledge Base, article 2749). On film (_mZcjlupZI4, 12 September 2006, 1:55 and 2:56) the mud on the
+ * screen (226) is gone after two ticks, and each candle goes out with a line of its own.
  *
- * UNVERIFIED (CW-86): how often, how near, the line and the clods' flight are 2009scape's; the same film would settle them.
+ * UNVERIFIED (CW-86): how often, how near and the clods' flight are 2009scape's; the same film would settle them.
  */
 const MOLE = 'rs:giant_mole';
 const DIG_CHANCE = 0.24;
@@ -58,7 +59,7 @@ const HEARD_WITHIN = 10;
 const MUD_CHANCE = 0.5;
 const MUD_WITHIN = 3;
 const MUD_ON_SCREEN = 226;
-const MUD_TICKS = 5;
+const MUD_TICKS = 2;
 const CLOD = 570;
 const CLOD_FLIGHT = { startHeight: 0, endHeight: 5, delay: 45, duration: 70, slope: 5, offset: 11 };
 /** How far a clod flies, each way, and the most of them. */

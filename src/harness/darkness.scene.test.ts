@@ -90,7 +90,19 @@ describe('the dark', () => {
         await chat.until('You tie the rope to the top of the hole and throw it');
         expect(self().inventory.has(gameId('rs:rope'))).toBe(false);
         await chat.through([]);
+        const above = at();
         await click(HOLE, 'Climb-down', 6);
+        expect((await chat.through(['I am scared of the dark.'])).join(' ')).toContain(
+            "The cave is very dark and you don't have a light source. Are you sure you want to go down?",
+        );
+        expect(at()).toEqual(above);
+        carry('rs:lit_candle');
+        await click(HOLE, 'Climb-down', 6);
+        expect(at()).toEqual([3167, 9573]);
+        carry();
+        await goTo(3169, 3175);
+        await click(HOLE, 'Climb-down', 6);
+        await chat.through(["I'm not scared of the dark!"]);
         expect(at()).toEqual([3167, 9573]);
         expect(await overlay()).toBe(DARK.full);
     });

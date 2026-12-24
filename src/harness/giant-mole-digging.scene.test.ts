@@ -141,8 +141,11 @@ describe('the mud she throws', () => {
             expect(shown.has(MUD)).toBe(true);
             expect(said).toContain('Your candle seems to have been extinguished by the mud.');
             expect(me.inventory.items.slice(0, 2).map(item => item?.itemId)).toEqual([CANDLE, LIT_LANTERN]);
-            await time.advance(6);
-            expect((await player.look(0)).interfaces.walkable).not.toBe(MUD);
+            let ticks = 0;
+            for (; ticks < 10 && (await player.look(0)).interfaces.walkable === MUD; ticks++) {
+                await time.advance(1);
+            }
+            expect(ticks).toBe(2);
         } finally {
             await scene.destroy();
         }

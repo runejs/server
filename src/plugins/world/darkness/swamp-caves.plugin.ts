@@ -5,13 +5,17 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { lightsOn } from '@plugins/items/light-sources';
 
 /**
  * The hole in Lumbridge Swamp and the caves below it. The first time it wants a rope, tied for good, and from then on one climbs down
  * and up again: every line, tile and tick of it is recorded (OSRS, capture 75, from tick 11643), but for the line to one without a rope.
  *
- * OSRS asks one without a tinderbox whether they want to go, on a screen the 435 does not have. What waits without a light is
- * darkness.ts's.
+ * One without a light is asked first whether they mean it, and one with a single lit candle is not (film, -kjkCmMh52k, 13 May 2007, 0:57).
+ * What waits below without one is darkness.ts's.
+ *
+ * UNVERIFIED (CW-97): that it was so in 2006 already: nothing dated before that film has the question. An older film of one going down
+ * without a light would settle it.
  */
 const HOLE = 'rs:object/5947';
 const CLIMBING_ROPE = 'rs:object/5946';
@@ -35,8 +39,27 @@ const tieRope = async (player: Player): Promise<void> => {
     await dialogue([player], [text => 'You tie the rope to the top of the hole and throw it down.']);
 };
 
+/** Whether they go: at once with a light, and without one only if they say so. */
+const daresTheDark = async (player: Player): Promise<boolean> => {
+    if (lightsOn(player).length > 0) {
+        return true;
+    }
+    let dares = false;
+    await dialogue(
+        [player],
+        [
+            text => "The cave is very dark and you don't have a light source. Are you sure you want to go down?",
+            options => ["I'm not scared of the dark!", [execute(() => (dares = true))], 'I am scared of the dark.', []],
+        ],
+    );
+    return dares;
+};
+
 const climbDown: objectInteractionActionHandler = async ({ player }) => {
     if (player.savedMetadata[ROPE_TIED]) {
+        if (!(await daresTheDark(player))) {
+            return;
+        }
         await player.delayManager.applyDelay(1);
         player.teleport(BELOW.copy());
         return;
