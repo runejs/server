@@ -199,9 +199,13 @@
                         "frequency": "2/128",
                         "amount": 30,
                         "group": "main"
+                    },
+                    {
+                        "maker": "rs:clue_scroll_medium",
+                        "frequency": "1/128"
                     }
                 ],
-                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
             },
             {
                 "suffix": 1,
@@ -397,9 +401,13 @@
                         "frequency": "2/128",
                         "amount": 30,
                         "group": "main"
+                    },
+                    {
+                        "maker": "rs:clue_scroll_medium",
+                        "frequency": "1/128"
                     }
                 ],
-                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
             },
             {
                 "suffix": 2,
@@ -555,9 +563,13 @@
                         "frequency": "2/128",
                         "amount": 30,
                         "group": "main"
+                    },
+                    {
+                        "maker": "rs:clue_scroll_medium",
+                        "frequency": "1/128"
                     }
                 ],
-                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
             },
             {
                 "suffix": 3,

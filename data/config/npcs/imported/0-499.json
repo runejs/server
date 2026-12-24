@@ -159,7 +159,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:5": {
         "cache": {
@@ -321,7 +321,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:6": {
         "cache": {
@@ -483,7 +483,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:farmer": {
         "cache": {
@@ -807,7 +807,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:tramp": {
         "cache": {
@@ -1636,7 +1636,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:al_kharid_warrior": {
         "cache": {
@@ -1802,7 +1802,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,al_kharid_warrior] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,al_kharid_warrior] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:paladin": {
         "cache": {
@@ -1948,9 +1948,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128)"
     },
     "rs:forester": {
         "cache": {
@@ -2168,7 +2172,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:25": {
         "cache": {
@@ -2330,7 +2334,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:archer": {
         "cache": {
@@ -3136,7 +3140,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:king_black_dragon": {
         "___unverified": "UNVERIFIED (NS-60): the respawn, 150 ticks, has no source; OSRS's 16 dates from 2017. A 2005-07 video of two kills would settle it.",
@@ -3484,7 +3488,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"King Black Dragon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 276; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Dragon pickaxe, Dragon arrowtips, Dragon dart tip, Dragon javelin tips, Key (elite), Brimstone key, Prince Black Dragon, Draconic visage"
+        "drop_source": "OSRS wiki \"King Black Dragon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 276; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Dragon pickaxe, Dragon arrowtips, Dragon dart tip, Dragon javelin tips, Key (elite), Brimstone key, Prince Black Dragon, Draconic visage"
     },
     "rs:baby_dragon": {
         "extends": "rs:baby_dragon_base",
@@ -3665,7 +3669,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:black_dragon": {
         "extends": "rs:black_dragon_base",
@@ -3813,7 +3817,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:blue_dragon": {
         "extends": "rs:blue_dragon_base",
@@ -3961,7 +3965,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:dryad": {
         "cache": {
@@ -5803,7 +5807,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:black_demon": {
         "cache": {
@@ -7315,7 +7319,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key is the treasure trails' own"
     },
     "rs:ghost": {
         "cache": {
@@ -8327,9 +8331,13 @@
                 "frequency": "5/129",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/129"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/jogre.rs2\" [ai_queue3,jogre]; members; its medium clue scroll (1/129) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/jogre.rs2\" [ai_queue3,jogre]; members; its medium clue scroll (1/129)"
     },
     "rs:ogre": {
         "cache": {
@@ -10268,9 +10276,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "3/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:otherworldly_being": {
         "cache": {
@@ -10479,7 +10491,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Magic axe\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment, Ancient shard, Dark totem base, Dark totem middle, Dark totem top"
+        "drop_source": "OSRS wiki \"Magic axe\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment, Ancient shard, Dark totem base, Dark totem middle, Dark totem top"
     },
     "rs:snake": {
         "cache": {
@@ -11452,9 +11464,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "3/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:gull": {
         "cache": {
@@ -11988,9 +12004,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:gnome_guard:164": {
         "cache": {
@@ -12045,9 +12065,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:gnome_shop_keeper": {
         "cache": {
@@ -14249,9 +14273,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/138",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/138"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138)"
     },
     "rs:dark_warrior": {
         "cache": {
@@ -15558,9 +15586,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game; a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:donny_the_lad": {
         "cache": {
@@ -15723,9 +15755,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game; a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:speedy_keith": {
         "cache": {
@@ -15888,9 +15924,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game; a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:salarin_the_twisted": {
         "cache": {
@@ -17816,7 +17856,7 @@
                 "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief_blanket] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief_blanket] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:head_thief": {
         "cache": {

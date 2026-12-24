@@ -597,7 +597,8 @@
                     "object": 348,
                     "x": 2574,
                     "y": 3326,
-                    "level": 1
+                    "level": 1,
+                    "opens": true
                 }
             },
             {
@@ -939,6 +940,1518 @@
                     "level": 1
                 },
                 "quest": "rs:priest_in_peril"
+            }
+        ]
+    },
+    "medium": {
+        "___": "Level 2, 80 scrolls: 31 of 5 May 2004, 28 of 26 October 2004 and 21 of 20 February 2006. 2829, a map to the east of the Ranging Guild, is in the cache and was never given out (Lost City; it is not among the maps of today's game either). Texts and places as for level 1; the coordinates agree with their places by the sextant's own reckoning, all of them. Kill for a key: the RuneScape wiki's guide of 31 October 2006, and for 2831 the monks it has, where Lost City still has Black Heather. 7278 is ERR CURE IT, the Recruiter, in that guide; OSRS has HICK JET, Jethick. Answers: that guide too, but for the palace's bookcases, 24 on our own map and in the guide of September 2007, where the older one has 18.",
+        "___unverified": "UNVERIFIED (MF-101): the words of those whom Lost City does not have (3611 to 3618, 7274 to 7285) are OSRS's transcripts; the Recruiter and Caroline have none anywhere, and only hand over and ask; Hajedy's is Lost City's. A film would settle each. (MF-104): the zoo's 40 animals and the longhall's 4 people are the guide's count of October 2006; ours stand as OSRS has them, and Jagex never said.",
+        "mostSteps": 5,
+        "rewards": {
+            "___": "As level 1's: 3 to 5 rewards, and Lost City's 26 ordinary ones. The rare ones have the skirts, the green dragonhide and the boaters that came by October 2006.",
+            "___unverified": "UNVERIFIED (MF-94): how rare. Lost City reckons 1 in 77 for its 18; for these 29, each as rare, 1 in 48. Pages and firelighters, 4 to 10, by OSRS.",
+            "least": 3,
+            "most": 5,
+            "rareOneIn": 48,
+            "ordinary": [
+                [
+                    {
+                        "item": "rs:coins",
+                        "least": 200,
+                        "most": 1000
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:lobster:noted",
+                        "least": 8,
+                        "most": 12
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:swordfish:noted",
+                        "least": 8,
+                        "most": 12
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:death_rune",
+                        "least": 10,
+                        "most": 20
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:law_rune",
+                        "least": 10,
+                        "most": 20
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:nature_rune",
+                        "least": 10,
+                        "most": 20
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:chaos_rune",
+                        "least": 10,
+                        "most": 20
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:fire_rune",
+                        "least": 50,
+                        "most": 100
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:earth_rune",
+                        "least": 50,
+                        "most": 100
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:water_rune",
+                        "least": 50,
+                        "most": 100
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:mind_rune",
+                        "least": 50,
+                        "most": 100
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:air_rune",
+                        "least": 50,
+                        "most": 100
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:adamant_full_helm"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:adamant_platebody"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:adamant_platelegs"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:adamant_longsword"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:adamant_battleaxe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:adamant_axe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:adamant_dagger"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:adamant_pickaxe"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:green_d_hide_body"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:green_d_hide_chaps"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:yew_shortbow"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:fire_battlestaff"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:yew_longbow"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:amulet_of_power"
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:red_firelighter",
+                        "least": 4,
+                        "most": 10
+                    },
+                    {
+                        "item": "rs:green_firelighter",
+                        "least": 4,
+                        "most": 10
+                    },
+                    {
+                        "item": "rs:blue_firelighter",
+                        "least": 4,
+                        "most": 10
+                    }
+                ],
+                [
+                    {
+                        "item": "rs:saradomin_page_1"
+                    },
+                    {
+                        "item": "rs:saradomin_page_2"
+                    },
+                    {
+                        "item": "rs:saradomin_page_3"
+                    },
+                    {
+                        "item": "rs:saradomin_page_4"
+                    },
+                    {
+                        "item": "rs:zamorak_page_1"
+                    },
+                    {
+                        "item": "rs:zamorak_page_2"
+                    },
+                    {
+                        "item": "rs:zamorak_page_3"
+                    },
+                    {
+                        "item": "rs:zamorak_page_4"
+                    },
+                    {
+                        "item": "rs:guthix_page_1"
+                    },
+                    {
+                        "item": "rs:guthix_page_2"
+                    },
+                    {
+                        "item": "rs:guthix_page_3"
+                    },
+                    {
+                        "item": "rs:guthix_page_4"
+                    }
+                ]
+            ],
+            "rare": [
+                "rs:adam_full_helm_t",
+                "rs:adam_platebody_t",
+                "rs:adam_platelegs_t",
+                "rs:adam_plateskirt_t",
+                "rs:adam_kiteshield_t",
+                "rs:adam_full_helm_g",
+                "rs:adam_platebody_g",
+                "rs:adam_platelegs_g",
+                "rs:adam_plateskirt_g",
+                "rs:adam_kiteshield_g",
+                "rs:adamant_shield_h1",
+                "rs:adamant_shield_h2",
+                "rs:adamant_shield_h3",
+                "rs:adamant_shield_h4",
+                "rs:adamant_shield_h5",
+                "rs:d_hide_body_g",
+                "rs:d_hide_body_t",
+                "rs:d_hide_chaps_g",
+                "rs:d_hide_chaps_t",
+                "rs:red_boater",
+                "rs:orange_boater",
+                "rs:green_boater",
+                "rs:blue_boater",
+                "rs:black_boater",
+                "rs:red_headband",
+                "rs:black_headband",
+                "rs:brown_headband",
+                "rs:ranger_boots",
+                "rs:wizard_boots"
+            ]
+        },
+        "scrolls": [
+            {
+                "scroll": 2801,
+                "text": ["02 degrees 48 minutes North", "22 degrees 30 minutes East"],
+                "sextant": true,
+                "casket": 2802,
+                "dig": {
+                    "x": 3160,
+                    "y": 3251,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2803,
+                "text": ["01 degrees 35 minutes South", "07 degrees 28 minutes East"],
+                "sextant": true,
+                "casket": 2804,
+                "dig": {
+                    "x": 2679,
+                    "y": 3110,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2805,
+                "text": ["01 degrees 26 minutes North", "08 degrees 01 minutes East"],
+                "sextant": true,
+                "casket": 2806,
+                "dig": {
+                    "x": 2697,
+                    "y": 3207,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2807,
+                "text": ["06 degrees 31 minutes North", "01 degrees 46 minutes West"],
+                "sextant": true,
+                "casket": 2808,
+                "dig": {
+                    "x": 2383,
+                    "y": 3370,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2809,
+                "text": ["00 degrees 05 minutes South", "01 degrees 13 minutes East"],
+                "sextant": true,
+                "casket": 2810,
+                "dig": {
+                    "x": 2479,
+                    "y": 3158,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2811,
+                "text": ["09 degrees 33 minutes North", "02 degrees 15 minutes East"],
+                "sextant": true,
+                "casket": 2812,
+                "dig": {
+                    "x": 2512,
+                    "y": 3467,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2813,
+                "text": ["02 degrees 50 minutes North", "06 degrees 20 minutes East"],
+                "sextant": true,
+                "casket": 2814,
+                "dig": {
+                    "x": 2643,
+                    "y": 3252,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2815,
+                "text": ["04 degrees 13 minutes North", "12 degrees 45 minutes East"],
+                "sextant": true,
+                "casket": 2816,
+                "dig": {
+                    "x": 2848,
+                    "y": 3296,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2817,
+                "text": ["04 degrees 00 minutes South", "12 degrees 46 minutes East"],
+                "sextant": true,
+                "casket": 2818,
+                "dig": {
+                    "x": 2849,
+                    "y": 3033,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2819,
+                "text": ["00 degrees 31 minutes South", "17 degrees 43 minutes East"],
+                "sextant": true,
+                "casket": 2820,
+                "dig": {
+                    "x": 3007,
+                    "y": 3144,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2821,
+                "text": ["07 degrees 33 minutes North", "15 degrees 00 minutes East"],
+                "sextant": true,
+                "casket": 2822,
+                "dig": {
+                    "x": 2920,
+                    "y": 3403,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2823,
+                "text": ["00 degrees 30 minutes North", "24 degrees 16 minutes East"],
+                "sextant": true,
+                "casket": 2824,
+                "dig": {
+                    "x": 3217,
+                    "y": 3177,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2825,
+                "text": ["05 degrees 43 minutes North", "23 degrees 05 minutes East"],
+                "sextant": true,
+                "casket": 2826,
+                "dig": {
+                    "x": 3179,
+                    "y": 3344,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2827,
+                "map": 348,
+                "casket": 2828,
+                "dig": {
+                    "x": 3092,
+                    "y": 3226,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 2831,
+                "text": ["You'll need to look for", "a town with a central", "fountain. Look for a locked", "chest in the town's chapel."],
+                "search": {
+                    "object": 375,
+                    "x": 3256,
+                    "y": 3487,
+                    "level": 0,
+                    "lock": {
+                        "key": 2832,
+                        "from": ["rs:monk:281"],
+                        "note": "The chest is locked! An inscription on the chest says: Property of Clock Tower Monastery."
+                    }
+                }
+            },
+            {
+                "scroll": 2833,
+                "text": ["In a town where the guards", "are armed with maces, search", "the upstairs rooms of the", "Public House."],
+                "search": {
+                    "object": 348,
+                    "x": 2574,
+                    "y": 3326,
+                    "level": 1,
+                    "lock": {
+                        "key": 2834,
+                        "from": ["rs:guard_dog"],
+                        "note": "The drawers are locked!  A note left on the drawers reads: Beware of the dog!"
+                    }
+                }
+            },
+            {
+                "scroll": 2835,
+                "text": [
+                    "In a town where thieves",
+                    "steal from stalls, search for",
+                    "some drawers in the upstairs",
+                    "of a house near the bank."
+                ],
+                "search": {
+                    "object": 348,
+                    "x": 2611,
+                    "y": 3324,
+                    "level": 1,
+                    "lock": {
+                        "key": 2836,
+                        "from": ["rs:guard:2", "rs:guard:887"],
+                        "note": "The drawers are locked! A note is scratched on the top of the drawers: It's a guard's life."
+                    }
+                }
+            },
+            {
+                "scroll": 2837,
+                "text": [
+                    "In a town where everyone has",
+                    "perfect vision, seek some",
+                    "locked drawers in a house that",
+                    "sits opposite a workshop."
+                ],
+                "search": {
+                    "object": 350,
+                    "x": 2709,
+                    "y": 3478,
+                    "level": 0,
+                    "lock": {
+                        "key": 2838,
+                        "from": [
+                            "rs:chicken",
+                            "rs:chicken:1017",
+                            "rs:chicken:1401",
+                            "rs:chicken:1402",
+                            "rs:chicken:951",
+                            "rs:chicken:2313",
+                            "rs:chicken:2314",
+                            "rs:chicken:2315"
+                        ],
+                        "note": "The drawers are locked! A note left on the drawers reads: Don't forget to feed the chickens."
+                    }
+                }
+            },
+            {
+                "scroll": 2839,
+                "text": ["In a town where wizards are", "known to gather, search", "upstairs in a large", "house to the north."],
+                "search": {
+                    "object": 375,
+                    "x": 2593,
+                    "y": 3108,
+                    "level": 1,
+                    "lock": {
+                        "key": 2840,
+                        "from": ["rs:man", "rs:man:0", "rs:man:1", "rs:man:16", "rs:man:24"],
+                        "note": "The chest is locked!  An inscription on the chest reads: Stand by your man."
+                    }
+                }
+            },
+            {
+                "scroll": 2841,
+                "text": ["Speak to Hazelmere."],
+                "talk": {
+                    "npc": "rs:hazelmere",
+                    "box": "Hazelmere has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 2842,
+                        "text": ["What is 19 to the power of 3?"],
+                        "answer": 6859,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Blah, blah, blah...blah!"
+                            },
+                            {
+                                "who": "player",
+                                "mood": "confused",
+                                "line": "What?"
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Blah, blah."
+                            }
+                        ],
+                        "box": "Hazelmere has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Blah, blah?"
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Blah, blah, blah!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "Blah!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 2843,
+                "text": ["This anagram reveals", "who to speak to next:", "", "OK CO"],
+                "talk": {
+                    "npc": "rs:lumbridge_castle_cook",
+                    "box": "The cook has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 2844,
+                        "text": ["How many cannons does", "Lumbridge Castle have?"],
+                        "answer": 9,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "confused",
+                                "line": "I've always wondered how many cannons the castle has. Could you find out for me?"
+                            }
+                        ],
+                        "box": "The cook has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please tell me how many cannons there are."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Cheers!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "Hmm, I don't think that's right."
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 2845,
+                "text": ["This anagram reveals", "who to speak to next:", "", "EEK ZERO OP"],
+                "talk": {
+                    "npc": "rs:zoo_keeper",
+                    "box": "The zoo keeper has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 2846,
+                        "text": ["How many animals in total", "are there in the zoo?"],
+                        "answer": 40,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Before I help you, can you do something for me?"
+                            },
+                            {
+                                "who": "player",
+                                "mood": "neutral",
+                                "line": "Sure."
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "I need to know how many animals we have now."
+                            }
+                        ],
+                        "box": "The zoo keeper has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please tell me how many animals there are."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Thanks!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "Sorry, but that doesn't sound right!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 2847,
+                "text": ["This anagram reveals", "who to speak to next:", "", "EL OW"],
+                "talk": {
+                    "npc": "rs:lowe",
+                    "mood": "happy",
+                    "line": "Here you go!",
+                    "box": "Lowe has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2848,
+                "text": ["Speak to Hajedy."],
+                "talk": {
+                    "npc": "rs:hajedy",
+                    "mood": "neutral",
+                    "line": "Well done.",
+                    "box": "Hajedy has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2849,
+                "text": ["This anagram reveals", "who to speak to next:", "", "R AK MI"],
+                "talk": {
+                    "npc": "rs:alkharid_karim",
+                    "box": "The salesman has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 2850,
+                        "text": [
+                            "I have 16 kebabs, I eat one",
+                            "myself and then share the rest",
+                            "equally between 3 friends.",
+                            "How many do they have each?"
+                        ],
+                        "answer": 5,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "confused",
+                                "line": "I've got a little problem for you to solve."
+                            }
+                        ],
+                        "box": "The salesman has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the riddle."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Correct!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "No that's not right, think again."
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 2851,
+                "text": ["This anagram reveals", "who to speak to next:", "", "ARE COL"],
+                "talk": {
+                    "npc": "rs:oracle",
+                    "box": "The Oracle has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 2852,
+                        "text": ["If x is 15 and y is 3", "What is 3x + y?"],
+                        "answer": 48,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "I've got a little challenge for you."
+                            },
+                            {
+                                "who": "player",
+                                "mood": "neutral",
+                                "line": "OK..."
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Can you answer this for me please."
+                            }
+                        ],
+                        "box": "The Oracle has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "That's right, well done!"
+                        },
+                        "wrong": {
+                            "mood": "neutral",
+                            "line": "That's wrong I'm afraid."
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 2853,
+                "text": ["Speak to a referee."],
+                "talk": {
+                    "npc": "rs:gnome_ball_referee",
+                    "box": "The ref has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 2854,
+                        "text": ["What is 57 x 89 + 23?"],
+                        "answer": 5096,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Right, you haven't finished quite yet."
+                            },
+                            {
+                                "who": "player",
+                                "mood": "confused",
+                                "line": "Ugh."
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Answer this for me."
+                            }
+                        ],
+                        "box": "The ref has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Well done!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "Wrong answer!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 2855,
+                "text": ["Speak to Donovan, the", "Family Handyman."],
+                "talk": {
+                    "npc": "rs:donovan_the_family_handyman",
+                    "mood": "neutral",
+                    "line": "Here you go.",
+                    "box": "Donovan has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2856,
+                "text": ["This anagram reveals", "who to speak to next:", "", "PEATY PERT"],
+                "talk": {
+                    "npc": "rs:party_pete",
+                    "mood": "happy",
+                    "line": "You've come to the right place!",
+                    "box": "Party Pete has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2857,
+                "text": ["This anagram reveals", "who to speak to next:", "", "GOBLIN KERN"],
+                "talk": {
+                    "npc": "rs:king_bolren",
+                    "mood": "happy",
+                    "line": "Congratulations, human!",
+                    "box": "The king has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 2858,
+                "text": ["This anagram reveals", "who to speak to next:", "", "HALT US"],
+                "talk": {
+                    "npc": "rs:luthas",
+                    "mood": "neutral",
+                    "line": "Congratulations.",
+                    "box": "Luthas has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 3582,
+                "text": ["11 degrees 03 minutes North", "31 degrees 20 minutes East"],
+                "sextant": true,
+                "casket": 3583,
+                "dig": {
+                    "x": 3443,
+                    "y": 3515,
+                    "level": 0
+                },
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 3584,
+                "text": ["07 degrees 05 minutes North", "30 degrees 56 minutes East"],
+                "sextant": true,
+                "casket": 3585,
+                "dig": {
+                    "x": 3430,
+                    "y": 3388,
+                    "level": 0
+                },
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 3586,
+                "text": ["11 degrees 41 minutes North", "14 degrees 58 minutes East"],
+                "sextant": true,
+                "casket": 3587,
+                "dig": {
+                    "x": 2919,
+                    "y": 3535,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3588,
+                "text": ["00 degrees 13 minutes South", "13 degrees 58 minutes East"],
+                "sextant": true,
+                "casket": 3589,
+                "dig": {
+                    "x": 2887,
+                    "y": 3154,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3590,
+                "text": ["00 degrees 18 minutes South", "09 degrees 28 minutes East"],
+                "sextant": true,
+                "casket": 3591,
+                "dig": {
+                    "x": 2743,
+                    "y": 3151,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3592,
+                "text": ["08 degrees 33 minutes North", "01 degrees 39 minutes West"],
+                "sextant": true,
+                "casket": 3593,
+                "dig": {
+                    "x": 2387,
+                    "y": 3435,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3594,
+                "text": ["11 degrees 05 minutes North", "00 degrees 45 minutes West"],
+                "sextant": true,
+                "casket": 3595,
+                "dig": {
+                    "x": 2416,
+                    "y": 3516,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3596,
+                "map": 352,
+                "casket": 3597,
+                "dig": {
+                    "x": 2907,
+                    "y": 3295,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3598,
+                "map": 355,
+                "search": {
+                    "object": 357,
+                    "x": 2658,
+                    "y": 3488,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3599,
+                "map": 360,
+                "casket": 3600,
+                "dig": {
+                    "x": 2650,
+                    "y": 3231,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3601,
+                "map": 361,
+                "search": {
+                    "object": 354,
+                    "x": 2565,
+                    "y": 3248,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3602,
+                "map": 362,
+                "casket": 3603,
+                "dig": {
+                    "x": 2924,
+                    "y": 3209,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3604,
+                "text": ["In a village made of bamboo, look for some crates under one of the houses."],
+                "search": {
+                    "object": 356,
+                    "x": 2800,
+                    "y": 3074,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3605,
+                "text": ["Search the upstairs drawers of a house in a village where pirates are known to have a good time."],
+                "search": {
+                    "object": 348,
+                    "x": 2809,
+                    "y": 3165,
+                    "level": 1,
+                    "lock": {
+                        "key": 3606,
+                        "from": ["rs:pirate:183"],
+                        "note": "The drawers are locked!  A note left on the drawers reads: Shiver me timbers!"
+                    }
+                }
+            },
+            {
+                "scroll": 3607,
+                "text": ["Go to the village being attacked by trolls, search the drawers in one of the houses."],
+                "search": {
+                    "object": 350,
+                    "x": 2921,
+                    "y": 3577,
+                    "level": 0,
+                    "lock": {
+                        "key": 3608,
+                        "from": ["rs:penda"],
+                        "note": "The drawers are locked!  A note on the top of the drawers reads: Wait till I get my hands on Penda, he's nicked the key again!"
+                    }
+                }
+            },
+            {
+                "scroll": 3609,
+                "text": ["A town with a different sort of night-life is your destination. Search for some crates in one of the houses."],
+                "search": {
+                    "object": 356,
+                    "x": 3498,
+                    "y": 3507,
+                    "level": 1
+                },
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 3610,
+                "text": ["Find a crate close to the monks that like to paaarty!"],
+                "search": {
+                    "object": 354,
+                    "x": 2614,
+                    "y": 3204,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 3611,
+                "text": ["This anagram reveals", "who to speak to next:", "", "ME IF"],
+                "talk": {
+                    "npc": "rs:femi",
+                    "mood": "happy",
+                    "line": "Well done!",
+                    "box": "Femi has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 3612,
+                "text": ["This anagram reveals", "who to speak to next:", "", "BAIL TRIMS"],
+                "talk": {
+                    "npc": "rs:brimstail",
+                    "mood": "happy",
+                    "line": "Well done!",
+                    "box": "You've found another clue!"
+                }
+            },
+            {
+                "scroll": 3613,
+                "text": ["This anagram reveals", "who to speak to next:", "", "A BAS"],
+                "talk": {
+                    "npc": "rs:saba",
+                    "mood": "angry",
+                    "line": "Here! Now leave me alone!",
+                    "box": "Saba has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 3614,
+                "text": ["Speak to Ulizius."],
+                "talk": {
+                    "npc": "rs:ulizius",
+                    "mood": "happy",
+                    "line": "Very well done! Here you go!",
+                    "box": "Ulizius has given you another clue scroll!"
+                },
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 3615,
+                "text": ["Speak to Roavar."],
+                "talk": {
+                    "npc": "rs:roavar",
+                    "mood": "happy",
+                    "line": "Here you go!",
+                    "box": "Roavar has given you another clue scroll!"
+                },
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 3616,
+                "text": ["This anagram reveals", "who to speak to next:", "", "AHA JAR"],
+                "talk": {
+                    "npc": "rs:jaraah",
+                    "mood": "neutral",
+                    "line": "Here! Now I have work to do!",
+                    "box": "Jaraah has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 3617,
+                "text": ["Speak to Kangai Mau."],
+                "talk": {
+                    "npc": "rs:kangai_mau",
+                    "mood": "happy",
+                    "line": "Congrats. Here!",
+                    "box": "Kangai Mau has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 3618,
+                "text": ["This anagram reveals", "who to speak to next:", "", "ICY FE"],
+                "talk": {
+                    "npc": "rs:fycie",
+                    "mood": "happy",
+                    "line": "Human done good!",
+                    "box": "Fycie has given you another clue scroll!"
+                }
+            },
+            {
+                "scroll": 7274,
+                "text": ["This anagram reveals", "who to speak to next:", "", "DT RUN B"],
+                "talk": {
+                    "npc": "rs:brundt_the_chieftain",
+                    "box": "Brundt has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7275,
+                        "text": ["How many people are waiting for the next bard to perform?"],
+                        "answer": 4,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Sorry, but your trail is not over quite yet."
+                            },
+                            {
+                                "who": "player",
+                                "mood": "sad",
+                                "line": "Great..."
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Find the answer to this question for me."
+                            }
+                        ],
+                        "box": "Brundt has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Perfect!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "Wrong answer!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 7276,
+                "text": ["This anagram reveals", "who to speak to next:", "", "GOT A BOY"],
+                "talk": {
+                    "npc": "rs:gabooty",
+                    "box": "Gabooty has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7277,
+                        "text": ["How many buildings are in the village?"],
+                        "answer": 11,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Hey there. If you can solve a question for me then you can move on."
+                            },
+                            {
+                                "who": "player",
+                                "mood": "quiz",
+                                "line": "What is the question?"
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Here, I wrote it down for you."
+                            }
+                        ],
+                        "box": "Gabooty has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Sounds right!"
+                        },
+                        "wrong": {
+                            "mood": "angry",
+                            "line": "Wrong answer!"
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 7278,
+                "text": ["This anagram reveals", "who to speak to next:", "", "ERR CURE IT"],
+                "talk": {
+                    "npc": "rs:recruiter",
+                    "box": "The recruiter has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7279,
+                        "text": ["How many houses have a cross on the door?"],
+                        "answer": 20,
+                        "opening": [],
+                        "box": "The recruiter has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 7280,
+                "text": ["This anagram reveals", "who to speak to next:", "", "ARC O LINE"],
+                "talk": {
+                    "npc": "rs:caroline",
+                    "box": "Caroline has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7281,
+                        "text": ["How many fishermen are there on the fishing platform?"],
+                        "answer": 11,
+                        "opening": [],
+                        "box": "Caroline has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 7282,
+                "text": ["This anagram reveals", "who to speak to next:", "", "NOD MED"],
+                "talk": {
+                    "npc": "rs:edmond",
+                    "box": "Edmond has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7283,
+                        "text": ["How many pigeon cages are there around the back of Jerico's house?"],
+                        "answer": 3,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Can I help you?"
+                            },
+                            {
+                                "who": "player",
+                                "mood": "neutral",
+                                "line": "Possibly, do you have a challenge for me?"
+                            },
+                            {
+                                "who": "them",
+                                "mood": "neutral",
+                                "line": "Yes, I do as a matter of fact."
+                            }
+                        ],
+                        "box": "Edmond has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Sounds good!"
+                        },
+                        "wrong": {
+                            "mood": "neutral",
+                            "line": "Is that your final answer? Because it sounds unlikely to me."
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 7284,
+                "text": ["This anagram reveals", "who to speak to next:", "", "LARK IN DOG"],
+                "talk": {
+                    "npc": "rs:king_roald",
+                    "box": "King Roald has given you another clue scroll!",
+                    "challenge": {
+                        "scroll": 7285,
+                        "text": ["How many bookcases are there in the palace library?"],
+                        "answer": 24,
+                        "opening": [
+                            {
+                                "who": "them",
+                                "mood": "quiz",
+                                "line": "Is there a reason for you being here?"
+                            },
+                            {
+                                "who": "player",
+                                "mood": "neutral",
+                                "line": "Well, I'm on a treasure trail..."
+                            },
+                            {
+                                "who": "them",
+                                "mood": "happy",
+                                "line": "Oh! Good, then you can answer this question for me!"
+                            }
+                        ],
+                        "box": "King Roald has given you a challenge scroll!",
+                        "ask": {
+                            "mood": "neutral",
+                            "line": "Please enter the answer to the question."
+                        },
+                        "right": {
+                            "mood": "happy",
+                            "line": "Correct!"
+                        },
+                        "wrong": {
+                            "mood": "neutral",
+                            "line": "Err, that sounds a little wrong to me."
+                        }
+                    }
+                }
+            },
+            {
+                "scroll": 7286,
+                "map": 340,
+                "casket": 7287,
+                "dig": {
+                    "x": 2536,
+                    "y": 3865,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7288,
+                "map": 341,
+                "casket": 7289,
+                "dig": {
+                    "x": 3434,
+                    "y": 3266,
+                    "level": 0
+                },
+                "waitsFor": "rs:priest_in_peril"
+            },
+            {
+                "scroll": 7290,
+                "map": 342,
+                "casket": 7291,
+                "dig": {
+                    "x": 2454,
+                    "y": 3230,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7292,
+                "map": 343,
+                "casket": 7293,
+                "dig": {
+                    "x": 2578,
+                    "y": 3597,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7294,
+                "map": 344,
+                "casket": 7295,
+                "dig": {
+                    "x": 2667,
+                    "y": 3562,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7296,
+                "text": ["The dead, red dragon watches over this chest. He must really dig the view."],
+                "search": {
+                    "object": 375,
+                    "x": 3353,
+                    "y": 3332,
+                    "level": 0,
+                    "lock": {
+                        "key": 7297,
+                        "from": [
+                            "rs:barbarian",
+                            "rs:barbarian:3246",
+                            "rs:barbarian:3247",
+                            "rs:barbarian:3248",
+                            "rs:barbarian:3249",
+                            "rs:barbarian:3250",
+                            "rs:barbarian:3251",
+                            "rs:barbarian:3252",
+                            "rs:barbarian:3253",
+                            "rs:barbarian:3255",
+                            "rs:barbarian:3256",
+                            "rs:barbarian:3257",
+                            "rs:barbarian:3258",
+                            "rs:barbarian:3259",
+                            "rs:barbarian:3260",
+                            "rs:barbarian:3261",
+                            "rs:barbarian:3262",
+                            "rs:barbarian:3263"
+                        ],
+                        "note": "The chest is locked!  Crude graffiti on the chest reads: 'Barbarians rule ok!'"
+                    }
+                }
+            },
+            {
+                "scroll": 7298,
+                "text": ["Go to this building to be illuminated, and check the drawers while you are there."],
+                "search": {
+                    "object": 350,
+                    "x": 2512,
+                    "y": 3641,
+                    "level": 1,
+                    "lock": {
+                        "key": 7299,
+                        "from": ["rs:market_guard"],
+                        "note": "The drawers are locked!  A note on the top says 'I'm guarding the key at the market.'"
+                    }
+                },
+                "waitsFor": "rs:horror_from_the_deep"
+            },
+            {
+                "scroll": 7300,
+                "text": ["Try not to step on any aquatic nasties while searching this crate."],
+                "search": {
+                    "object": 18502,
+                    "x": 2764,
+                    "y": 3273,
+                    "level": 1
+                }
+            },
+            {
+                "scroll": 7301,
+                "text": ["Probably filled with wizards socks."],
+                "search": {
+                    "object": 350,
+                    "x": 3116,
+                    "y": 9562,
+                    "level": 0,
+                    "lock": {
+                        "key": 7302,
+                        "from": ["rs:wizard", "rs:wizard:1263"],
+                        "note": "The drawers are locked!  One of the wizards might have the key..."
+                    }
+                }
+            },
+            {
+                "scroll": 7303,
+                "text": ["This crate is mine, all mine, even if it is in the middle of the desert."],
+                "search": {
+                    "object": 0,
+                    "x": 3289,
+                    "y": 3022,
+                    "level": 0
+                },
+                "waitsFor": "rs:the_tourist_trap"
+            },
+            {
+                "scroll": 7304,
+                "text": ["This crate holds a better reward than a broken arrow."],
+                "search": {
+                    "object": 356,
+                    "x": 2671,
+                    "y": 3437,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7305,
+                "text": ["22 degrees 30 minutes North", "03 degrees 01 minutes East"],
+                "sextant": true,
+                "casket": 7306,
+                "dig": {
+                    "x": 2537,
+                    "y": 3881,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7307,
+                "text": ["05 degrees 20 minutes South", "04 degrees 28 minutes East"],
+                "sextant": true,
+                "casket": 7308,
+                "dig": {
+                    "x": 2583,
+                    "y": 2990,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7309,
+                "text": ["01 degrees 18 minutes South", "14 degrees 15 minutes East"],
+                "sextant": true,
+                "casket": 7310,
+                "dig": {
+                    "x": 2896,
+                    "y": 3119,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7311,
+                "text": ["09 degrees 48 minutes North", "17 degrees 39 minutes East"],
+                "sextant": true,
+                "casket": 7312,
+                "dig": {
+                    "x": 3005,
+                    "y": 3475,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7313,
+                "text": ["00 degrees 20 minutes South", "23 degrees 15 minutes East"],
+                "sextant": true,
+                "casket": 7314,
+                "dig": {
+                    "x": 3184,
+                    "y": 3150,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7315,
+                "text": ["14 degrees 54 minutes North", "09 degrees 13 minutes East"],
+                "sextant": true,
+                "casket": 7316,
+                "dig": {
+                    "x": 2735,
+                    "y": 3638,
+                    "level": 0
+                }
+            },
+            {
+                "scroll": 7317,
+                "text": ["03 degrees 35 minutes South", "13 degrees 35 minutes East"],
+                "sextant": true,
+                "casket": 7318,
+                "dig": {
+                    "x": 2875,
+                    "y": 3046,
+                    "level": 0
+                }
             }
         ]
     }

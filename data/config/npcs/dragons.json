@@ -420,7 +420,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:elvarg": {
         "extends": "rs:dragon_base",

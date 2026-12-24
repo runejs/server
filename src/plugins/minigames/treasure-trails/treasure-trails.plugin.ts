@@ -14,14 +14,17 @@ import { setPickupRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import { filter } from 'rxjs/operators';
 import { opens } from '../../../../data/config/furniture.json';
-import { type Scroll, carriedScroll, drawScroll, isTrailItem, levelNames, levels, onTrail, scrollOf } from './scrolls';
+import { askChallenge } from './challenges';
+import { lockHooks } from './locks';
+import { type Challenge, type Scroll, carriedScroll, drawScroll, isTrailItem, levelNames, levels, onTrail, scrollOf } from './scrolls';
+import { hasTools } from './tools.plugin';
 import { REWARD_SCREEN, digUp, solve, takeRewards } from './trail';
 
 /**
  * Treasure Trails: a scroll some creatures drop says or shows where to search, dig or ask, and there lies the next one, until the last
  * casket opens on the rewards. Lost City 377's game_trail, with what films, Jagex's manual and the RuneScape wiki's guide of late
  * 2006 have; the scrolls and rewards, with where each is from, are in data/config/treasure-trails.json, and the whole list
- * in plans/server/review/treasure-trails.md. Level 1 so far.
+ * in plans/server/review/treasure-trails.md. Levels 1 and 2 so far.
  */
 
 /** The parchment, and the eight lines on it. */
@@ -43,8 +46,14 @@ export const onParchment = (lines: string[]): string[] => {
     return Array.from({ length: LINES }, (_, line) => lines[line - above] ?? '');
 };
 
+const all = levelNames.flatMap(level => levels[level].scrolls);
+/** The questions some people have, by the scroll each is on. */
+const challenges = new Map<number, Challenge>(
+    all.flatMap(({ talk }) => (talk?.challenge ? [[talk.challenge.scroll, talk.challenge]] : [])),
+);
+
 const read: itemInteractionActionHandler = ({ player, itemId }) => {
-    const { map, text = [] } = scrollOf(itemId)!.scroll;
+    const { map, text = [] } = scrollOf(itemId)?.scroll ?? challenges.get(itemId)!;
     if (map === undefined) {
         onParchment(text.flatMap(line => wrapText(line, LINE_WIDTH, QUILL))).forEach((line, index) =>
             player.modifyWidget(PARCHMENT, { childId: FIRST_LINE + index, text: line }),
@@ -60,9 +69,13 @@ const openCasket: itemInteractionActionHandler = ({ player, itemId }) =>
 
 const dig: itemInteractionActionHandler = ({ player }) => {
     const trail = carriedScroll(player);
-    const { dig: spot, casket, scroll } = trail?.scroll ?? {};
+    const { dig: spot, casket, scroll, sextant } = trail?.scroll ?? {};
     const { x, y, level } = player.position;
     if (!spot || level !== spot.level || Math.max(Math.abs(x - spot.x), Math.abs(y - spot.y)) > DIG_REACH) {
+        return PASS;
+    }
+    // Without the three of them the spade finds nothing (Lost City 377's spade.rs2)
+    if (sextant && !hasTools(player)) {
         return PASS;
     }
     player.walkingQueue.clear();
@@ -84,7 +97,10 @@ const askFor =
         if (!carries(player, scroll)) {
             return PASS;
         }
-        const { mood, line, box } = scroll.talk!;
+        const { mood, line, box, challenge } = scroll.talk!;
+        if (challenge) {
+            return askChallenge(player, npc, scroll);
+        }
         return (async () => {
             if (
                 line !== undefined &&
@@ -141,14 +157,12 @@ for (const level of levelNames) {
     );
 }
 
-const all = levelNames.flatMap(level => levels[level].scrolls);
-
 const plugin: ContentPlugin = {
     pluginId: 'rs:treasure_trails',
     hooks: [
         {
             type: 'item_interaction',
-            itemIds: all.map(({ scroll }) => scroll),
+            itemIds: [...all.map(({ scroll }) => scroll), ...challenges.keys()],
             widgets: widgets.inventory,
             options: 'read',
             handler: read,
@@ -170,7 +184,8 @@ const plugin: ContentPlugin = {
             mayPass: true,
             handler: dig,
         },
-        ...all.filter(({ search }) => search).map(searchHook),
+        ...all.filter(({ search }) => search && !search.lock && !search.opens).map(searchHook),
+        ...lockHooks(all),
         ...all.filter(({ talk }) => talk).map(talkHook),
         { type: 'player_init', handler: loggedIn },
     ],

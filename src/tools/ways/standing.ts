@@ -1,6 +1,6 @@
 import { findNpc } from '@engine/config/config-handler';
 import type { World } from '@engine/world/world';
-import { levelNames, levels } from '@plugins/minigames/treasure-trails/scrolls';
+import { levelNames, levels, waysAreBuilt } from '@plugins/minigames/treasure-trails/scrolls';
 import { npcOptions, objectOptions } from '../dead-clicks/dead';
 import type { Tile } from '../dead-clicks/places';
 import type { PlacedObject, Reach } from '../dead-clicks/walk';
@@ -27,10 +27,11 @@ export const isResource = (option: string, name: string): boolean => RESOURCE.te
 /** How near a player must get: a banker is spoken to across his counter, and an NPC walks about a little. */
 const NEAR = 2;
 
-/** Where the clue scrolls send players to search and dig. Whom they send them to speak to answers, and is among the NPCs. */
+/** Where the clue scrolls send players to search and dig, but for those that wait for a quest the server has not. Whom they send them to speak to answers, and is among the NPCs. */
 const trailSpots = (placed: PlacedObject[]): Standing[] =>
     levelNames
         .flatMap(level => levels[level].scrolls)
+        .filter(waysAreBuilt)
         .flatMap(({ scroll, search, dig }): Standing[] => {
             const name = `clue scroll ${scroll}`;
             if (dig) {

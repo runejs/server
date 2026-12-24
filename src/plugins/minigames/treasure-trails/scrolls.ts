@@ -1,3 +1,4 @@
+import { questMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
 import data from '../../../../data/config/treasure-trails.json';
 
@@ -9,6 +10,32 @@ export interface Tile {
     level: number;
 }
 
+/** Something somebody says, and how. */
+export interface Line {
+    mood: string;
+    line: string;
+}
+
+/** A question that must be answered before the next scroll comes, on a scroll of its own. */
+export interface Challenge {
+    scroll: number;
+    text: string[];
+    answer: number;
+    /** What is said as it is handed over, by either of the two, and the box. */
+    opening: (Line & { who: string })[];
+    box: string;
+    ask: Line;
+    right?: Line;
+    wrong?: Line;
+}
+
+/** Shut, to everybody: the key is on whoever the note on it hints at, while the scroll is carried. */
+export interface Lock {
+    key: number;
+    from: string[];
+    note: string;
+}
+
 export interface Scroll {
     /** The scroll's item. */
     scroll: number;
@@ -16,12 +43,21 @@ export interface Scroll {
     text?: string[];
     map?: number;
     /** Where the next one is: in one object, under the ground (as this casket), or with somebody. */
-    search?: Tile & { object: number };
+    search?: Tile & {
+        object: number;
+        lock?: Lock;
+        /** Locked for another scroll's sake, and opened by this one without a key. */
+        opens?: boolean;
+    };
     dig?: Tile;
     casket?: number;
-    talk?: { npc: string; mood?: string; line?: string; box: string };
+    talk?: { npc: string; mood?: string; line?: string; box: string; challenge?: Challenge };
+    /** Coordinates: the spade finds nothing without sextant, watch and chart. */
+    sextant?: boolean;
     /** The quest without which nobody gets there. */
     quest?: string;
+    /** A quest that opens the way there and is not in the game yet: nobody is sent there before it is. */
+    waitsFor?: string;
 }
 
 export interface Reward {
@@ -45,8 +81,8 @@ export interface TrailLevel {
     scrolls: Scroll[];
 }
 
-export type LevelName = 'easy';
-export const levels: Record<LevelName, TrailLevel> = { easy: data.easy };
+export type LevelName = 'easy' | 'medium';
+export const levels: Record<LevelName, TrailLevel> = { easy: data.easy, medium: data.medium };
 export const levelNames = Object.keys(levels) as LevelName[];
 
 export interface Found {
@@ -80,8 +116,12 @@ export const carriedScroll = (player: Player): Found | undefined => {
     return item ? byItem.get(item.itemId) : undefined;
 };
 
-/** Whether the player can get to where a scroll sends them, as far as quests go. Nobody has done one the server lacks. */
-export const canFollow = (player: Player, { quest }: Scroll): boolean => quest === undefined || player.hasQuestRequirement(quest);
+/** Whether the quests that open the way to where a scroll sends are in the game. */
+export const waysAreBuilt = ({ quest, waitsFor }: Scroll): boolean => [quest, waitsFor].every(id => id === undefined || id in questMap);
+
+/** Whether a scroll may come to this player: nobody is sent where the server has no way, nor past a quest they must have done. */
+export const canFollow = (player: Player, scroll: Scroll): boolean =>
+    waysAreBuilt(scroll) && (scroll.quest === undefined || player.hasQuestRequirement(scroll.quest));
 
 /** A scroll of a level for this player: any of them, one as likely as the next, and the last one too. */
 export const drawScroll = (player: Player, level: LevelName, roll: () => number): Scroll => {

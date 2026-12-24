@@ -454,9 +454,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3522": {
         "cache": {
@@ -520,9 +524,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3523": {
         "cache": {
@@ -586,9 +594,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3524": {
         "cache": {
@@ -652,9 +664,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3525": {
         "cache": {
@@ -718,9 +734,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3526": {
         "cache": {
@@ -868,9 +888,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:vampyre_juvenile:3532": {
         "cache": {
@@ -930,9 +954,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:vampyre_juvenile:3533": {
         "cache": {
@@ -992,9 +1020,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:held_vampyre_juvenile": {
         "cache": {
@@ -2134,7 +2166,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "as its twin rs:guard_dog (same name and level): 2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:guard_dog (same name and level): 2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key is the treasure trails' own"
     },
     "rs:hobgoblin:3583": {
         "cache": {
@@ -2297,7 +2329,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "as its twin rs:hellhound (same name and level): 2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:hellhound (same name and level): 2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:ogre:3587": {
         "cache": {
@@ -3172,7 +3204,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
     },
     "rs:dagannoth:3591": {
         "cache": {
@@ -12258,9 +12290,13 @@
                 "itemKey": "rs:heavy_box",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Sea Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 149; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone, Water sapphire"
+        "drop_source": "OSRS wiki \"Giant Sea Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 149; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone, Water sapphire"
     },
     "rs:hangman_game": {
         "cache": {

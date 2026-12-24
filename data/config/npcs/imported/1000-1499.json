@@ -4370,7 +4370,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfman:1031": {
         "cache": {
@@ -4667,7 +4667,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfman:1032": {
         "cache": {
@@ -4964,7 +4964,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfwoman": {
         "cache": {
@@ -5261,7 +5261,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfwoman:1034": {
         "cache": {
@@ -5558,7 +5558,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:wolfwoman:1035": {
         "cache": {
@@ -5855,7 +5855,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Werewolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 88; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; its Werewolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:banker:1036": {
         "cache": {
@@ -7596,8 +7596,139 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_warhammer",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_warhammer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_platebody",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_full_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "3/128",
+                "amount": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "2/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "2/128",
+                "amount": 23,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "2/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "2/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "37/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 18,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 32,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"area_burthorpe/scripts/death_guard.rs2\" [ai_queue3,_death_guard]; tip.it has the same things in the same numbers, 12 October 2006"
     },
     "rs:guard:1077": {
         "cache": {
@@ -7661,8 +7792,139 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:steel_warhammer",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_warhammer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_platebody",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_full_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "3/128",
+                "amount": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "2/128",
+                "amount": 22,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "2/128",
+                "amount": 23,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "2/128",
+                "amount": 25,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "2/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "37/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "9/128",
+                "amount": 18,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 32,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 45,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_talisman",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"area_burthorpe/scripts/death_guard.rs2\" [ai_queue3,_death_guard]; tip.it has the same things in the same numbers, 12 October 2006"
     },
     "rs:harold": {
         "cache": {
@@ -26074,7 +26336,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Iorwerth Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head",
+        "drop_source": "OSRS wiki \"Iorwerth Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head",
         "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
     },
     "rs:elf_warrior:1184": {
@@ -26448,7 +26710,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Iorwerth Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head"
+        "drop_source": "OSRS wiki \"Iorwerth Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled elf head"
     },
     "rs:elven_city_guard": {
         "cache": {
@@ -28553,9 +28815,13 @@
                 "frequency": "1/174762.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Feral Vampyre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 72 (one table for all his levels); the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Feral Vampyre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 72 (one table for all his levels); the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ecumenical key"
     },
     "rs:spider:1221": {
         "cache": {
@@ -28965,9 +29231,13 @@
                 "frequency": "1/174762.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Feral Vampyre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 61; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Feral Vampyre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 61; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ecumenical key"
     },
     "rs:vampyric_hound": {
         "cache": {
@@ -35562,9 +35832,13 @@
                 "itemKey": "rs:key:2832",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Market Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "OSRS wiki \"Market Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:warrior:1318": {
         "cache": {
@@ -35882,9 +36156,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Warrior (Rellekka)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "OSRS wiki \"Warrior (Rellekka)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:fox": {
         "cache": {
@@ -36874,9 +37152,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 74; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 74; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:1339": {
         "cache": {
@@ -37240,9 +37522,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 74; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 74; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:1340": {
         "cache": {
@@ -37606,9 +37892,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 74; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 74; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:1341": {
         "cache": {
@@ -37950,9 +38240,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:1342": {
         "cache": {
@@ -38295,9 +38589,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:1343": {
         "cache": {
@@ -38640,9 +38938,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:1344": {
         "cache": {

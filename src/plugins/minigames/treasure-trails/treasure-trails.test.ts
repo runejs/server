@@ -5,8 +5,10 @@ import * as furniture from '../../../../data/config/furniture.json';
 import * as items from '../../../../data/config/item-registry.json';
 import * as npcs from '../../../../data/config/npc-registry.json';
 import { type Scroll, drawScroll, levels } from './scrolls';
+import { coordinatesOf, pickedUp, turned } from './sextant.plugin';
 import { drawRewards, endsAfter } from './trail';
 
+jest.mock('@engine/plugins/loader', () => ({ actionHookMap: {}, questMap: { 'rs:priest_in_peril': {} } }));
 jest.mock('@engine/config/config-handler', () => ({
     widgets: {},
     gameId: (key: string) => (jest.requireActual('../../../../data/config/item-registry.json').ids as Record<string, number>)[key],
@@ -18,9 +20,9 @@ const rolling =
     () =>
         rolls.length > 1 ? rolls.shift()! : rolls[0];
 
-const { easy } = levels;
+const { easy, medium } = levels;
 
-describe('the scrolls of level 1', () => {
+describe('the scrolls', () => {
     let store: Filestore;
     beforeAll(async () => {
         store = new Filestore('cache', { xteas: await loadXteaRegionFiles('data/config/xteas') });
@@ -38,16 +40,36 @@ describe('the scrolls of level 1', () => {
         expect(dug.filter(({ casket }) => nameOf(casket!) !== 'Casket')).toEqual([]);
     });
 
+    it("are the cache's of level 2 too, but for the one map nobody was ever given", () => {
+        const ids = [...span(2801, 2858), ...span(3582, 3618), ...span(7274, 7317)].filter(
+            id => nameOf(id) === 'Clue scroll' && id !== 2829,
+        );
+        expect(medium.scrolls.map(({ scroll }) => scroll)).toEqual(ids);
+        expect(ids).toHaveLength(80);
+        expect(medium.scrolls.filter(({ dig, casket }) => dig && nameOf(casket!) !== 'Casket')).toEqual([]);
+        expect(medium.scrolls.filter(({ search }) => search?.lock && nameOf(search.lock.key) !== 'Key')).toEqual([]);
+        expect(medium.scrolls.filter(({ talk }) => talk?.challenge && nameOf(talk.challenge.scroll) !== 'Challenge scroll')).toEqual([]);
+    });
+
+    it('have coordinates that are those of their spots, by the sextant', () => {
+        const written = medium.scrolls.filter(({ sextant }) => sextant);
+        expect(written).toHaveLength(27);
+        const shown = ({ dig }: Scroll) => coordinatesOf(dig!).map(part => part.replace(',', '').replace(/\b(\d)\b/g, '0$1'));
+        expect(written.filter(scroll => shown(scroll).join() !== scroll.text!.join()).map(({ scroll }) => scroll)).toEqual([]);
+    });
+
+    const all = [...easy.scrolls, ...medium.scrolls];
+
     it('say or show where to go, and send there in one way', () => {
         const ways = ({ search, dig, talk }: Scroll): number => [search, dig, talk].filter(Boolean).length;
-        expect(easy.scrolls.filter(({ text, map }) => (text === undefined) === (map === undefined))).toEqual([]);
-        expect(easy.scrolls.filter(scroll => ways(scroll) !== 1)).toEqual([]);
+        expect(all.filter(({ text, map }) => (text === undefined) === (map === undefined))).toEqual([]);
+        expect(all.filter(scroll => ways(scroll) !== 1)).toEqual([]);
         const known = npcs.ids as Record<string, number>;
-        expect(easy.scrolls.filter(({ talk }) => talk && known[talk.npc] === undefined)).toEqual([]);
+        expect(all.filter(({ talk }) => talk && known[talk.npc] === undefined)).toEqual([]);
     });
 
     it('send to something our map has there, that is searched or opened', () => {
-        const wrong = easy.scrolls.flatMap(({ scroll, search }) => {
+        const wrong = all.flatMap(({ scroll, search }) => {
             if (!search) {
                 return [];
             }
@@ -56,10 +78,11 @@ describe('the scrolls of level 1', () => {
                 .getLandscapeFile(x >> 6, y >> 6)!
                 .landscapeObjects.some(each => each.objectId === object && each.x === x && each.y === y && each.level === level);
             const opens = [...furniture.opens.chests, ...furniture.opens.drawers].some(({ closed }) => closed === object);
-            const searched = [furniture.search.crate, furniture.search.boxes].some(({ objects }) => objects.includes(object));
-            return there && opens !== searched ? [] : [scroll];
+            const options = (store.configStore.objectStore.getObject(object)!.options ?? []).map(option => option?.toLowerCase());
+            return there && (opens || options.includes('search')) && (opens || !search.lock) ? [] : [scroll];
         });
-        expect(wrong).toEqual([]);
+        // 7303's, in the desert's mining camp, has no option before The Tourist Trap, which it waits for
+        expect(wrong).toEqual([7303]);
     });
 
     it('keep the one in Canifis from who cannot get there', () => {
@@ -126,5 +149,33 @@ describe('who drops them', () => {
         ];
         expect(some.filter(name => !droppers.has(`rs:${name}`))).toEqual([]);
         expect(['guard', 'chicken', 'green_dragon', 'cow'].filter(name => droppers.has(`rs:${name}`))).toEqual([]);
+    });
+});
+
+describe('the sextant', () => {
+    const [UP, DOWN, NEEDLE_UP, NEEDLE_DOWN] = [4, 5, 6, 7];
+
+    it('can always be set right, wherever it is as it is picked up', () => {
+        for (let frame = 0; frame < 15; frame++) {
+            for (let sun = 0; sun < 60; sun++) {
+                for (const last of [0, 0.9999]) {
+                    let view = pickedUp(false, rolling(frame / 15 + 0.001, sun / 60 + 0.001, last));
+                    while (view.horizon !== 0) {
+                        view = turned(view, view.horizon < 0 ? UP : DOWN);
+                    }
+                    for (let presses = 0; view.sun !== 0; presses++) {
+                        expect(presses).toBeLessThan(60);
+                        const next = turned(view, view.sun < 0 ? NEEDLE_UP : NEEDLE_DOWN);
+                        expect(next).not.toBe(view);
+                        view = next;
+                    }
+                }
+            }
+        }
+    });
+
+    it('gives degrees and minutes from the Observatory', () => {
+        expect(coordinatesOf({ x: 3160, y: 3251 })).toEqual(['2 degrees, 48 minutes North', '22 degrees, 30 minutes East']);
+        expect(coordinatesOf({ x: 2383, y: 3158 })).toEqual(['0 degrees, 5 minutes South', '1 degrees, 46 minutes West']);
     });
 });

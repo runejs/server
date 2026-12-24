@@ -7266,9 +7266,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:4308": {
         "cache": {
@@ -7466,9 +7470,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:4309": {
         "cache": {
@@ -7666,9 +7674,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:4310": {
         "cache": {
@@ -7866,9 +7878,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:4311": {
         "cache": {
@@ -8066,9 +8082,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:nardok": {
         "cache": {
@@ -8908,9 +8928,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: only level 1 of the treasure trails is in the game; its medium clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:zanik:4337": {
         "cache": {
@@ -9654,7 +9678,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4354": {
         "cache": {
@@ -10080,7 +10104,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4355": {
         "cache": {
@@ -10504,7 +10528,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4356": {
         "cache": {
@@ -10930,7 +10954,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cave_horror:4357": {
         "cache": {
@@ -11354,7 +11378,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Cave horror\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 80; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Cave horror bone, Ensouled horror head, Long bone, Curved bone"
     },
     "rs:cavey_davey": {
         "cache": {
@@ -12077,7 +12101,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 75; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 75; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:ankou:4382": {
         "cache": {
@@ -12509,7 +12533,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 82; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 82; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:ankou:4383": {
         "cache": {
@@ -12941,7 +12965,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 86; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only level 1 of the treasure trails is in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
+        "drop_source": "OSRS wiki \"Ankou#Regular\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 86; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: only levels 1 and 2 of the treasure trails are in the game; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Dark fishing bait, Reward casket (elite), Brimstone key, Ankou bone"
     },
     "rs:skeleton:4384": {
         "cache": {

@@ -2034,9 +2034,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:fortress_guard:4604": {
         "cache": {
@@ -2095,9 +2099,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:fortress_guard:4605": {
         "cache": {
@@ -2156,9 +2164,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:fortress_guard:4606": {
         "cache": {
@@ -2218,9 +2230,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:black_cat": {
         "cache": {
@@ -4060,7 +4076,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:red_dragon:4670": {
         "extends": "rs:red_dragon_base",
@@ -4208,7 +4224,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:red_dragon:4671": {
         "extends": "rs:red_dragon_base",
@@ -4356,7 +4372,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:red_dragon:4672": {
         "extends": "rs:red_dragon_base",
@@ -4504,7 +4520,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:black_dragon:4673": {
         "extends": "rs:black_dragon_base",
@@ -4652,7 +4668,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:black_dragon:4674": {
         "extends": "rs:black_dragon_base",
@@ -4800,7 +4816,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:black_dragon:4675": {
         "extends": "rs:black_dragon_base",
@@ -4948,7 +4964,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:black_dragon:4676": {
         "extends": "rs:black_dragon_base",
@@ -5096,7 +5112,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:green_dragon:4677": {
         "extends": "rs:green_dragon_base",
@@ -5244,7 +5260,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:green_dragon:4678": {
         "extends": "rs:green_dragon_base",
@@ -5392,7 +5408,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:green_dragon:4679": {
         "extends": "rs:green_dragon_base",
@@ -5540,7 +5556,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:green_dragon:4680": {
         "extends": "rs:green_dragon_base",
@@ -5688,7 +5704,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:blue_dragon:4681": {
         "extends": "rs:blue_dragon_base",
@@ -5836,7 +5852,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:blue_dragon:4682": {
         "extends": "rs:blue_dragon_base",
@@ -5984,7 +6000,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:blue_dragon:4683": {
         "extends": "rs:blue_dragon_base",
@@ -6132,7 +6148,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:blue_dragon:4684": {
         "extends": "rs:blue_dragon_base",
@@ -6280,7 +6296,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:ice_giant:4685": {
         "cache": {
@@ -8142,7 +8158,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:greater_demon:4699": {
         "cache": {
@@ -8312,7 +8328,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:greater_demon:4700": {
         "cache": {
@@ -8482,7 +8498,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:greater_demon:4701": {
         "cache": {
@@ -8651,7 +8667,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only level 1 of the treasure trails is in the game"
+        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: only levels 1 and 2 of the treasure trails are in the game"
     },
     "rs:black_demon:4702": {
         "cache": {
