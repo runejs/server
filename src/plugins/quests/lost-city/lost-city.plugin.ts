@@ -34,12 +34,12 @@ export default {
             points: 3,
             journalHandler: LOST_CITY_JOURNAL,
             onComplete: {
-                // As on ycZSArj7FPE (26 June 2013, 8:26); Lost City 377 has coins for the staff
+                // As on ycZSArj7FPE (26 June 2013, 8:26), the staff's size measured on it; Lost City 377 has coins
                 questCompleteWidget: {
                     title: 'You have completed the Lost City Of Zanaris Quest!',
                     rewardText: ['Access to Zanaris'],
                     itemId: gameId(DRAMEN_STAFF),
-                    modelZoom: 250,
+                    modelZoom: 260,
                 },
             },
         }),
