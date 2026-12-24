@@ -1,7 +1,5 @@
 import { PASS } from '@engine/action/hook/action-hook';
-import type { ItemOnObjectActionHook } from '@engine/action/pipe/item-on-object.action';
-import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
-import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
+import type { PluginHook } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { standsFor } from '@engine/world/script-length';
@@ -50,8 +48,8 @@ const openWith = async (player: Player, object: LandscapeObject, { scroll, searc
 };
 
 /** What the scrolls that send to locked things need: hooks for those things, for their keys, and for who drops them. */
-export const lockHooks = (scrolls: Scroll[]): (ObjectInteractionActionHook | ItemOnObjectActionHook | NpcDeathActionHook)[] =>
-    scrolls.flatMap(scroll => {
+export const lockHooks = (scrolls: Scroll[]): PluginHook[] =>
+    scrolls.flatMap((scroll): PluginHook[] => {
         const { search } = scroll;
         if (!search?.lock && !search?.opens) {
             return [];
@@ -61,7 +59,7 @@ export const lockHooks = (scrolls: Scroll[]): (ObjectInteractionActionHook | Ite
         const at = { x, y, level };
         const objectIds = `rs:object/${object}` as const;
         const isLocked = `The ${kind === 'chest' ? 'chest is' : 'drawers are'} locked.`;
-        const opensIt: ObjectInteractionActionHook = {
+        const opensIt: PluginHook = {
             type: 'object_interaction',
             objectIds,
             options: 'open',

@@ -1,4 +1,4 @@
-import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
+import type { PluginHook } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -74,7 +74,7 @@ export const guarded = (player: Player, scroll: number, kind: Guardian): boolean
 export const forgetGuardian = (player: Player): void => void delete player.savedMetadata[BEATEN];
 
 /** Marks the guardian beaten for the scroll its player has: `scrollOf` gives that. */
-export const guardianHook = (scrollOf: (player: Player) => number | undefined): NpcDeathActionHook => ({
+export const guardianHook = (scrollOf: (player: Player) => number | undefined): PluginHook => ({
     type: 'npc_death',
     npcs: Object.values(GUARDIANS).map(({ npc }) => npc),
     handler: ({ npc, killer }) => {
