@@ -1,6 +1,7 @@
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 import { leadsTo } from './util/leads-to';
 import { shortcutUser } from './util/use-shortcut';
 
@@ -16,7 +17,7 @@ interface Shown {
  * The ways in that `npm run ways:check` found shut, each walked in from outside, on to somebody who lives there, and out
  * again: the Fremennik Slayer Dungeon, the wyverns' cavern, the Goblin Cave, Golrie's cellar, the dungeon under the Wilderness
  * Agility course, the Dark Warriors' Fortress, the rocks round the Agility Pyramid, and the houses whose ladder, stairs or door
- * did nothing. Nobody is put inside.
+ * did nothing, the Dark Wizards' Tower, the Rogues' Castle and Witchaven's old ruin. Nobody is put inside.
  */
 describe('the ways in that were shut', () => {
     let scene: Scene;
@@ -29,6 +30,7 @@ describe('the ways in that were shut', () => {
         scene = await Scene.create({ seed: 118 });
         const skills = { agility: 99, hitpoints: 99, defence: 99, attack: 99, strength: 99 };
         scene.placePlayer({ at: { x: 2790, y: 3615 }, skills });
+        await scene.spawnNpc('rs:wizard_frumscone', { x: 2588, y: 9489 });
         ({ player, time } = await scene.begin());
         user = shortcutUser(scene, player, time);
         const advance = time.advance.bind(time);
@@ -209,6 +211,65 @@ describe('the ways in that were shut', () => {
         await player.walkTo(3354, 3346);
         await time.advance(10);
         expect(user.where()).toBe('3354,3346,0');
+    });
+
+    it("climb the Dark Wizards' Tower to the top and down again", async () => {
+        await user.put([2909, 3338]);
+        const up = await take(11888, [2907, 3334], 'Climb-up', [2908, 3336, 1]);
+        expect(until(up, [2908, 3336, 1])).toBeLessThanOrEqual(2);
+        await take(11889, [2907, 3334], 'Climb-up', [2908, 3336, 2]);
+        await take(11890, [2908, 3335], 'Climb-down', [2909, 3335, 1]);
+        await take(11889, [2907, 3334], 'Climb-down', [2909, 3335]);
+    });
+
+    it("climb the Rogues' Castle's four floors and down again", async () => {
+        await user.put([3283, 3934]);
+        await take(14735, [3280, 3936], 'Climb-up', [3282, 3936, 1]);
+        await take(14736, [3280, 3936], 'Climb-up', [3282, 3936, 2]);
+        await take(14736, [3280, 3936], 'Climb-up', [3282, 3936, 3]);
+        await take(14737, [3281, 3936], 'Climb-down', [3281, 3935, 2]);
+        await take(14736, [3280, 3936], 'Climb-down', [3281, 3935, 1]);
+        await take(14736, [3280, 3936], 'Climb-down', [3281, 3935]);
+    });
+
+    it('climb into the old ruin at Witchaven, on to the hobgoblins, and out', async () => {
+        await user.put([2700, 3286]);
+        const down = await take(18266, [2696, 3283], 'Climb-down', [2696, 9684]);
+        expect(until(down, [2696, 9684])).toBe(2);
+        leadsOnTo(2694, 9687);
+        await player.walkTo(2697, 9688);
+        await time.advance(5);
+        await take(18427, [2696, 9682], 'Climb-up', [2697, 3283]);
+    });
+
+    it("go down the stairs deep in Yanille's dungeon and come back", async () => {
+        await user.put([2618, 9500]);
+        await take(1728, [2620, 9497], 'Climb-down', [2620, 9566]);
+        await time.advance(3);
+        await take(1729, [2620, 9562], 'Climb-up', [2621, 9496]);
+    });
+
+    it("are not through the cage of Wizard Frumscone's zombies, who tells a player so", async () => {
+        await user.put([2592, 9487]);
+        await user.use(2155, [2592, 9490], 'Open');
+        await new Conversation(player, time).until('should be attacked from the other side of the fence.');
+        expect(user.self().position.y).toBeLessThan(9490);
+    });
+
+    it("are not through the gate of Rellekka's mine: that is for Fremenniks", async () => {
+        await user.put([2681, 3693]);
+        user.seen.messages.length = 0;
+        await user.use(4311, [2681, 3697], 'Open');
+        await time.advance(10);
+        expect(user.seen.messages).toContain('Only Fremenniks may pass this gate.');
+        expect(user.self().position.y).toBeLessThanOrEqual(3697);
+
+        const quest = user.self().getQuest('rs:fremennik_trials');
+        quest.progress = 'complete';
+        quest.complete = true;
+        await take(4311, [2681, 3697], 'Open', [2681, 3698]);
+        await time.advance(3);
+        await take(4311, [2681, 3697], 'Open', [2681, 3697]);
     });
 
     it('scramble over the rocks to the foot of the Agility Pyramid, up its first steps, and all the way back', async () => {

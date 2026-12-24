@@ -39,6 +39,13 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     // The mayor of Nardah's, two ticks as recorded (cap1788)
     'rs:object/10525',
     'rs:object/10526',
+    // The Dark Wizards' Tower's and the Rogues' Castle's, two ticks as recorded (cap469, cap463)
+    'rs:object/11888',
+    'rs:object/11889',
+    'rs:object/11890',
+    'rs:object/14735',
+    'rs:object/14736',
+    'rs:object/14737',
 ];
 
 /** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */

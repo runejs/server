@@ -27,6 +27,7 @@ export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 4620, 4622, 4625, 4626, 1743, 1744, 1738, 1739,
     1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
     5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155, 4493, 4494, 4495, 4496, 10525, 10526,
+    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729,
 ];
 
 /**
@@ -325,6 +326,20 @@ export const STAIRCASES: Staircase[] = [
     { id: 4494, at: [3434, 3537, 1], to: [3438, 3537, 0], where: 'Slayer Tower - first floor, down' },
     { id: 4495, at: [3413, 3540, 1], to: [3417, 3540, 2], where: 'Slayer Tower - first floor, up' },
     { id: 4496, at: [3415, 3540, 2], to: [3412, 3540, 1], where: 'Slayer Tower - top floor' },
+    // The Dark Wizards' Tower and the Rogues' Castle: up in the one, and up to and down from the first floor of the other, as OSRS
+    // records them (cap469; cap462, cap463 and cap464; research/WAYS-2006.md).
+    // UNVERIFIED (MR-38): the rest by the rule that spirals of this kind land by their turn alone, as three others recorded in
+    // full do. A recording of one climbed down would settle it.
+    { id: 11888, at: [2907, 3334, 0], to: [2908, 3336, 1], where: "Dark Wizards' Tower - ground floor" },
+    { id: 11889, at: [2907, 3334, 1], to: [2908, 3336, 2], down: [2909, 3335, 0], where: "Dark Wizards' Tower - first floor" },
+    { id: 11890, at: [2908, 3335, 2], to: [2909, 3335, 1], where: "Dark Wizards' Tower - top floor" },
+    { id: 14735, at: [3280, 3936, 0], to: [3282, 3936, 1], where: "Rogues' Castle - ground floor" },
+    { id: 14736, at: [3280, 3936, 1], to: [3282, 3936, 2], down: [3281, 3935, 0], where: "Rogues' Castle - first floor" },
+    { id: 14736, at: [3280, 3936, 2], to: [3282, 3936, 3], down: [3281, 3935, 1], where: "Rogues' Castle - second floor" },
+    { id: 14737, at: [3281, 3936, 3], to: [3281, 3935, 2], where: "Rogues' Castle - top floor" },
+    // Within Yanille's Agility Dungeon, to its deeper part and back (Lost City 377, stairs.rs2)
+    { id: 1728, at: [2620, 9497, 0], to: [2620, 9566, 0], where: 'Yanille dungeon - part a' },
+    { id: 1729, at: [2620, 9562, 0], to: [2621, 9496, 0], where: 'Yanille dungeon - part b' },
 ];
 
 type ByTurn = readonly (readonly [dx: number, dy: number])[];
