@@ -21,8 +21,8 @@ import { type Gift, type Stay, roomEvent, stayIn, things } from './core/rooms';
  * The rewards are RuneHQ's: "it takes 7 mimes to gain the full set of clothes and emotes": the four emotes, the mask, the top with the
  * boots, the gloves with the legs, in no order; then 500 coins. OSRS gives one piece of clothing at a time.
  *
- * UNVERIFIED (MR-53): that four right ones were enough in 2006, that a wrong one costs nothing but the round (RuneHQ has "you can be
- * teleported elsewhere or lose hitpoints"), and the lines, which are OSRS's. Films of July 2006 to May 2007 would settle them.
+ * That four right ones are enough, that a wrong one costs only its round, that a round lasts as long, and the line in the chatbox are on
+ * a film of 25 July 2006 (sfgh3eU579A), from the first light to the reward.
  */
 const KEY = 'mime';
 const MIME = 'rs:mime';
@@ -143,7 +143,7 @@ addRandomEvent(
         ],
         plays: async stay => {
             const { player } = stay;
-            const wanted = "You need to copy the mime's performance, then you'll be returned to where you were.";
+            const wanted = "You need to copy the mime's performance, then you'll return to where you were.";
             player.sendMessage(wanted);
             await stay.until(dialogue([player, { npc: OLD_MAN, key: 'man' }], [man => [Mood.neutral, wanted]]));
             player.pathfinding.walkTo(ON_STAGE, {});
