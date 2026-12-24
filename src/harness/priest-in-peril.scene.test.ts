@@ -576,19 +576,20 @@ describe('Priest in Peril', () => {
 
     it('opens the shortcut over the Salve too, which asks for the quest', async () => {
         await walk({ x: 3404, y: 3488 }, { x: 3405, y: 3478 }, { x: 3422, y: 3475 });
-        const state = quest();
-        state.complete = false;
+        // As one who has not done it, for the refusal, and again on the way out
+        const undone = (is: boolean) => Object.assign(quest(), { complete: !is, progress: is ? 57 : 'complete' });
+        undone(true);
         await use(SALVE_RAILING, 'Squeeze-through');
         await hear('You need to have completed Priest in Peril in order to do this.');
-        state.complete = true;
+        undone(false);
         await use(SALVE_RAILING, 'Squeeze-through');
         await until(() => server().position.x >= 3424);
         // And out again, which asks for nothing
-        state.complete = false;
+        undone(true);
         await time.advance(3);
         await use(SALVE_RAILING, 'Squeeze-through');
         await until(() => server().position.x < 3424);
-        state.complete = true;
+        undone(false);
         expect(await screen()).toMatchObject({ id: null });
     }, 300_000);
 });
