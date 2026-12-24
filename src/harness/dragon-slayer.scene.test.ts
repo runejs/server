@@ -7,6 +7,8 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+import { walkOnFoot } from './util/walk-on-foot';
 
 /**
  * Dragon Slayer played through the client: the Guildmaster sends the player to Oziach, who keeps his rune plate for
@@ -43,6 +45,26 @@ describe('Dragon Slayer', () => {
     const CRANDOR_LANDING = { x: 2851, y: 3235, level: 0 };
     const OUTSIDE_ELVARGS_GATE = { x: 2846, y: 9636, level: 0 };
     const ELVARGS_GATE_AT = { x: 2847, y: 9636 };
+    /** North along the shore from the wreck, round behind the mountain, and up it from the north. */
+    const ROUND_CRANDORS_MOUNTAIN = [
+        { x: 2849, y: 3251 },
+        { x: 2846, y: 3265 },
+        { x: 2847, y: 3280 },
+        { x: 2846, y: 3291 },
+        { x: 2834, y: 3292 },
+        { x: 2831, y: 3279 },
+    ];
+    const BY_THE_ROCK_OPENING = { x: 2833, y: 3257 };
+    const SECRET_WALL_AT = { x: 2836, y: 9600 };
+    const BY_THE_VOLCANOS_ROPE = { x: 2856, y: 9567 };
+    /** Down from the volcano's rim, and east over Karamja to the pier the boat to Port Sarim lies at. */
+    const TO_THE_BOAT = [
+        { x: 2871, y: 3167 },
+        { x: 2887, y: 3156 },
+        { x: 2907, y: 3154 },
+        { x: 2927, y: 3152 },
+        { x: 2953, y: 3147 },
+    ];
     const RUNE_SCIMITAR = 1333;
     const RED_KEY = 1543;
     const BREATH = 84;
@@ -71,6 +93,21 @@ describe('Dragon Slayer', () => {
         observations
             .filter(observation => observation.type === 'message.ReceiveChatboxMessage')
             .map(observation => String(observation.message));
+    const until = async (come: () => boolean) => {
+        for (let tick = 0; tick < 25 && !come(); tick++) {
+            await time.advance(1);
+        }
+        expect({ come: come(), at: at() }).toEqual({ come: true, at: at() });
+    };
+    const objectSeen = async (name: string, option: string) => {
+        const found = (await player.look(12)).entities.find(
+            seen => seen.type === 'object' && seen.name === name && seen.options.includes(option),
+        );
+        if (!found) {
+            throw new Error(`No ${name} to ${option}, seen from ${at()}.`);
+        }
+        return found;
+    };
     const messagesUntil = async (last: string, ticks = 30): Promise<string[]> => {
         const said: string[] = [];
         for (let tick = 0; tick < ticks && !said.includes(last); tick++) {
@@ -443,7 +480,14 @@ describe('Dragon Slayer', () => {
         await itemOption('rs:anti_dragon_shield', 'Wear');
         await time.advance(2);
         expect(server().isItemEquipped(id('rs:anti_dragon_shield'))).toBe(true);
-        await goTo(OUTSIDE_ELVARGS_GATE);
+        // From the wreck over the island, down the hole in its rock, and to her gate
+        for (const landmark of ROUND_CRANDORS_MOUNTAIN) {
+            await walkOnFoot(player, time, landmark, 1);
+        }
+        await walkOnFoot(player, time, BY_THE_ROCK_OPENING, 1);
+        await clickInView(player, time, (await objectSeen('Rock opening', 'Climb-down')).ref, 'Climb-down');
+        await until(() => server().position.y > 6400);
+        await walkOnFoot(player, time, OUTSIDE_ELVARGS_GATE);
         await clickObject('Gate', ELVARGS_GATE_AT, 'Open');
         await time.advance(4);
         expect(at()).toEqual([ELVARGS_GATE_AT.x, ELVARGS_GATE_AT.y, 0]);
@@ -485,6 +529,26 @@ describe('Dragon Slayer', () => {
         const read = await journal();
         expect(read.text).toContain('Oziach agreed to sell me Rune Plate, the armour of heroes!');
         expect(read.text).toContain('QUEST COMPLETE!');
+    }, 300_000);
+
+    it('goes home from Crandor on foot: through the secret wall into the volcano, up its rope, and down to the boat', async () => {
+        server().interfaceState.closeAllSlots();
+        await time.advance(1);
+        await walkOnFoot(player, time, { x: SECRET_WALL_AT.x, y: SECRET_WALL_AT.y });
+        await clickInView(player, time, (await objectSeen('Wall', 'Open')).ref, 'Open');
+        expect(await messagesUntil('You remember where the secret door is for future reference.', 10)).toContain(
+            'You found a secret door!',
+        );
+        await until(() => server().position.y < SECRET_WALL_AT.y);
+        await time.advance(3);
+        await walkOnFoot(player, time, BY_THE_VOLCANOS_ROPE, 2);
+        await clickInView(player, time, (await objectSeen('Climbing rope', 'Climb')).ref, 'Climb');
+        await until(() => server().position.y < 6400);
+        await time.advance(2);
+        for (const landmark of TO_THE_BOAT) {
+            await walkOnFoot(player, time, landmark, 2);
+        }
+        await npcInReach('Customs officer', 'Talk-to');
     }, 300_000);
 
     it('has Oziach open his shop, and a rune platebody and a god platebody worn at last', async () => {
