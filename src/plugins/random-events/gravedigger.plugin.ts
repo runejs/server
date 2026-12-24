@@ -26,8 +26,10 @@ import { type Gift, type Stay, awaited, roomEvent, stayIn, things } from './core
  * the shirt with the boots and the trousers with the gloves, and that "everyone seems to be getting them in the same order", are
  * Salmoneus's (7 November 2006); the 500 coins for one who has it all the RuneScape wiki's (29 July 2007).
  *
- * UNVERIFIED (MR-69): his words for 2006, of which RuneHQ has only that "you seem to have some experience with burials"; which of the two
- * emotes comes first; and that a coffin put into the right grave says nothing. A film of any part of it would settle some.
+ * What he says as they come and when all is right, the page, and the lines at grave and stone are on films of 27 July and 20 October 2006
+ * (r49lAWIWDHY, iE7c1l4I3e8).
+ *
+ * UNVERIFIED (MR-69): his words of the task and to one who is not done yet, which are OSRS's; and which of the two emotes comes first.
  */
 const KEY = 'gravedigger';
 const LEO = 'rs:leo';
@@ -63,12 +65,14 @@ const STONE_WINDOW = 175;
 const STONE_SIGN = 3;
 const PAGE = 220;
 const PAGE_LINES = 12;
-const FIRST_LINE = 5;
+const FIRST_LINE = 4;
 const WHAT_TO_DO = [
+    'You need to:',
     'Pick up the coffins.',
     'Check the body inside.',
     'Find out where they need to be buried.',
     'Put all five coffins in the correct graves.',
+    'Then talk to Leo to get a reward.',
     'You can store items in the mausoleum if you need more',
     'inventory space.',
 ];
@@ -114,6 +118,8 @@ const showsPage = (player: Player): void => {
 const talks = (player: Player, tree: DialogueTree): Promise<boolean> => dialogue([player, { npc: LEO, key: 'leo' }], tree);
 const TASK = "I need you to pick up the coffin from each grave, see who's inside it, and bury it in the grave with the correct gravestone.";
 
+const PEERS: DialogueTree = [text => 'Leo peers at the graves.', leo => [Mood.neutral, "Oh, let's have a look."]];
+
 const isDone = awaited<void>();
 
 const emote = (name: string, shown: string) => ({
@@ -151,12 +157,17 @@ addRandomEvent(
             const { player } = stay;
             graveyards.set(stay, muddle());
             void talks(player, [
-                leo => [Mood.scared, `You have to help me, ${player.displayName}! I've put the wrong coffins into these graves.`],
+                leo => [Mood.scared, `You have to help me dig these graves ${player.displayName}, I don't know who else to turn to!`],
+                leo => [Mood.sad, "I've put the wrong coffins into these graves."],
                 leo => [Mood.sad, TASK],
             ]).then(isHeard => isHeard && showsPage(player));
             await isDone.next(stay);
             await stay.until(
-                talks(player, [leo => [Mood.happy, "Wonderful! That's taken care of them. I'll take you back, and give you your reward."]]),
+                talks(player, [
+                    ...PEERS,
+                    leo => [Mood.happy, "Wonderful! That's taken care of all of them."],
+                    leo => [Mood.happy, "Here, I'll take you back to where I found you, and give you your reward."],
+                ]),
             );
             return REWARDS.find(({ has }) => !has(player))?.gives ?? things(FOR_ONE_WHO_HAS_ALL);
         },
@@ -173,8 +184,8 @@ const talksToLeo: npcInteractionActionHandler = async ({ player }) => {
         [player],
         [
             options => [
-                "I think I've finished!",
-                [player => [Mood.happy, "I think I've finished!"], execute(() => (asked = 'finished'))],
+                'There, finished!',
+                [player => [Mood.happy, 'There, finished!'], execute(() => (asked = 'finished'))],
                 "Remind me what I'm supposed to do.",
                 [player => [Mood.quiz, "Remind me what I'm supposed to do."], execute(() => (asked = 'reminder'))],
             ],
@@ -188,6 +199,7 @@ const talksToLeo: npcInteractionActionHandler = async ({ player }) => {
         isDone.does(player, KEY, undefined);
     } else if (asked === 'finished') {
         await talks(player, [
+            ...PEERS,
             leo => [
                 Mood.sad,
                 "That's a good attempt, but it's just not right. Try looking in the coffins to learn who is in them, and read the gravestones to see who is supposed to be buried there.",

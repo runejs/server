@@ -22,9 +22,10 @@ import { type Stay, awaited, roomEvent, stayIn, things } from './core/rooms';
  * The table, the trolls, the ticks from tag to tag, each post's sound and the words at the end are recorded in OSRS (1098); the trolls'
  * swings are the cache's (pinball_troll_lft and _rht), and the gems and their odds the OSRS wiki's, noted as the RuneScape wiki has them.
  *
- * UNVERIFIED (MR-70): what the old man says as he comes, which is his word before the maze; what Tilt and Flippa say; how much they hurt;
- * and how the score stands in its window. That the camera sways while one plays (both wikis) is not built: nobody says how. A film of
- * May 2006 to June 2007 would settle most of it.
+ * What the old man says there, the score and what is said of a wrong post are on a film of 26 December 2006 (DT9S5P2wWbc).
+ *
+ * UNVERIFIED (MR-70): what the old man says as he comes, which is his word before the maze; what Tilt and Flippa say to one who asks what
+ * to do; and how much they hurt. That the camera sways while one plays (both wikis) is not built: nobody says how.
  */
 const KEY = 'pinball';
 const OLD_MAN = 'rs:mysterious_old_man';
@@ -76,7 +77,7 @@ const gameOf = (player: Player): Game | undefined => {
     return stay && games.get(stay);
 };
 
-const showsScore = (player: Player, { score }: Game): void => player.outgoingPackets.updateWidgetString(WINDOW, SCORE, `Score: ${score}`);
+const showsScore = (player: Player, { score }: Game): void => player.outgoingPackets.updateWidgetString(WINDOW, SCORE, `Score : ${score}`);
 
 const setPost = (player: Player, place: number, flashes: boolean): void => {
     const { object, sound } = POSTS[place];
@@ -115,12 +116,21 @@ addRandomEvent(
                 interfaceState.openScreenOverlayWidget(WINDOW);
                 showsScore(player, game);
                 lightsAnother(player, game);
-                void talks(player, TILT, [
-                    troll => [
-                        Mood.neutral,
-                        'You poke 10 flashing pillars, right? You NOT poke other pillars, right? Okay, you go play now.',
+                void dialogue(
+                    [player, { npc: OLD_MAN, key: 'man' }],
+                    [
+                        man => [
+                            Mood.happy,
+                            'The rules of the game are quite simple. You have to score 10 points by tagging the flashing pillars.',
+                        ],
+                        man => [
+                            Mood.neutral,
+                            "Don't tag the ones that do not have rings around the base, as that will reset your points, and don't try and get past those trolls until you are done!",
+                        ],
+                        player => [Mood.shock, 'Wait!'],
+                        man => [Mood.happy, 'See you later!'],
                     ],
-                ]);
+                );
                 await leaves.next(stay);
             } finally {
                 interfaceState.closeScreenOverlayWidget(WINDOW);
@@ -153,6 +163,9 @@ const tags: objectInteractionActionHandler = async ({ player, object }) => {
     const last = game.flashing;
     setPost(player, last, false);
     game.score = tagged === last ? game.score + 1 : 0;
+    if (tagged !== last) {
+        player.sendMessage('Wrong! Your score has been reset.');
+    }
     showsScore(player, game);
     if (game.score === TAGS_WANTED) {
         game.flashing = undefined;

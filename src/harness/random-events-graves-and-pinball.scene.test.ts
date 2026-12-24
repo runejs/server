@@ -88,7 +88,9 @@ describe('the graveyard and the pinball table', () => {
         me().giveItem({ itemId: gameId('rs:coins'), amount: 900 });
         expect(bringEvent(me(), 'gravedigger', { work: 'burying' })).toBe(true);
         await until(() => !inTheWorld(), 14);
-        await talk.until("I've put the wrong coffins into these graves.", 8);
+        await talk.until("I don't know who else to turn to!", 8);
+        await talk.click('Click here to continue');
+        await talk.until("I've put the wrong coffins into these graves.", 4);
         await talk.click('Click here to continue');
         await talk.until('bury it in the grave with the correct gravestone.', 4);
         await talk.click('Click here to continue');
@@ -176,21 +178,19 @@ describe('the graveyard and the pinball table', () => {
         const finished = async (): Promise<void> => {
             const leo = (await player.look(20)).entities.find(({ name }) => name === 'Leo')!;
             await clickInView(player, time, leo.ref, 'Talk-to');
-            await talk.until("I think I've finished!", 20);
-            await talk.click("I think I've finished!");
-            await talk.until("I think I've finished!", 3);
+            await talk.until('There, finished!', 20);
+            await talk.click('There, finished!');
+            await talk.until('There, finished!', 3);
             await talk.click('Click here to continue');
         };
         await finished();
-        await talk.until("it's just not right.", 5);
-        await talk.through([]);
+        expect((await talk.through([])).join(' ')).toContain("it's just not right.");
         await takes(0);
         await takes(1);
         await puts(byOwner.get(stones[0])!, 0);
         await puts(byOwner.get(stones[1])!, 1);
         await finished();
-        await talk.until("Wonderful! That's taken care of them.", 5);
-        await talk.click('Click here to continue');
+        expect((await talk.through([])).join(' ')).toContain("Wonderful! That's taken care of all of them.");
         await until(inTheWorld, 10);
         wentHome();
         expect(['rs:zombie_shirt', 'rs:zombie_boots', 'rs:coins'].map(held)).toEqual([1, 1, 900]);
@@ -221,14 +221,14 @@ describe('the graveyard and the pinball table', () => {
                 }
             }
         };
-        await talk.until('You poke 10 flashing pillars, right?', 8);
-        await talk.click('Click here to continue');
+        await talk.until('You have to score 10 points by tagging the flashing pillars.', 8);
+        await talk.through([]);
         follow();
         expect(flashing).not.toBe(0);
         const score = async (): Promise<string> =>
             Object.values((await player.interfaces()).widgets)
                 .flat()
-                .find(widget => widget?.text?.startsWith('Score:'))?.text ?? '';
+                .find(widget => widget?.text?.startsWith('Score :'))?.text ?? '';
         const tag = async (post: number): Promise<void> => {
             const [x, y] = POSTS[post];
             await clickInView(player, time, `object:${post}@${x},${y}`, 'Tag');
@@ -238,16 +238,16 @@ describe('the graveyard and the pinball table', () => {
         };
         await tag(flashing);
         await tag(flashing);
-        expect(await score()).toBe('Score: 2');
+        expect(await score()).toBe('Score : 2');
         await tag(Number(Object.keys(POSTS).find(post => Number(post) !== flashing)));
-        expect(await score()).toBe('Score: 0');
+        expect(await score()).toBe('Score : 0');
         await tag(flashing);
         // The way out is not yet for them
         const hitpoints = hitpointsOf(me());
         await clickInView(player, time, 'object:15010@1971,5036', 'Exit');
         await until(() => hitpointsOf(me()) < hitpoints, 25);
         await time.advance(3);
-        expect(await score()).toBe('Score: 0');
+        expect(await score()).toBe('Score : 0');
         expect([inTheWorld(), me().position.y >= 5043]).toEqual([false, true]);
         for (let tagged = 0; tagged < 10; tagged++) {
             await tag(flashing);
