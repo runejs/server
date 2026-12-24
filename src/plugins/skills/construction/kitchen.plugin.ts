@@ -76,11 +76,16 @@ const stocks = new Map<number, { stock: Stock; from: string }>([
 ]);
 
 const A_PAGE = 4;
+/** poh_larder_examine; nothing is named for the shelves. */
+const LOOK_IN_LARDER = 3659;
 
 const search: objectInteractionActionHandler = async ({ player, object }) => {
     const { stock, from } = stocks.get(object.objectId)!;
     if (!homeOf(player)) {
         return;
+    }
+    if (from === 'larder') {
+        player.playAnimation(LOOK_IN_LARDER);
     }
     const pages = Math.ceil(stock.length / A_PAGE);
     let wanted: string | null = null;
@@ -117,12 +122,33 @@ const BARRELS = [
 const barrels = new Map(piecesOf('kitchen', 'barrel').map(({ objects }, place) => [objects[0], BARRELS[place]]));
 const GLASS = 'rs:beer_glass:7742';
 
-const fillGlass: itemOnObjectActionHandler = ({ player, object }) => {
+/** poh_barrel_use1 with the empty glass, then poh_barrel_use2 with each drink in it; Chef's Delight has none of its own, and goes by the beer's. */
+const HOLD_GLASS = 3660;
+const GLASS_FULL: Record<string, number> = {
+    'rs:cider:7752': 3666,
+    'rs:asgarnian_ale:7744': 3662,
+    'rs:greenmans_ale': 3663,
+    'rs:dragon_bitter:7748': 3664,
+};
+const BEER_FULL = 3661;
+const FILL_TICKS = 2;
+
+const fillGlass: itemOnObjectActionHandler = async ({ player, object }) => {
     const drink = barrels.get(object.objectId)!;
+    if (player.delayManager.isDelayed()) {
+        return;
+    }
+    player.playAnimation(HOLD_GLASS);
+    try {
+        await player.delayManager.scriptDelay(FILL_TICKS - 1);
+    } catch {
+        return;
+    }
     const slot = player.inventory.findIndex(gameId(GLASS));
     if (slot < 0) {
         return;
     }
+    player.playAnimation(GLASS_FULL[drink] ?? BEER_FULL);
     player.inventory.set(slot, { itemId: gameId(drink), amount: 1 });
     player.sendMessage(`You fill up your glass with ${findItem(drink)!.name.toLowerCase()}.`);
 };

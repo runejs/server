@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2561 (2 November and 28 August 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations and the servants' bell.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2561, 2563, 2568 and 2571 (28 August to 2 November 2006). Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations and the servants' bell.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -145,6 +145,117 @@
                 "curtains": {
                     "set": "curtains",
                     "hotspots": [15302]
+                }
+            }
+        },
+        "bedroom": {
+            "name": "Bedroom",
+            "level": 20,
+            "cost": 10000,
+            "button": 165,
+            "from": [1904, 5112],
+            "doors": [0, 3],
+            "spots": {
+                "bed": {
+                    "set": "beds",
+                    "hotspots": [15260]
+                },
+                "wardrobe": {
+                    "set": "wardrobes",
+                    "hotspots": [15261]
+                },
+                "dresser": {
+                    "set": "dressers",
+                    "hotspots": [15262]
+                },
+                "curtains": {
+                    "set": "curtains",
+                    "hotspots": [15263]
+                },
+                "rug": {
+                    "set": "rugs",
+                    "hotspots": [15264, 15265, 15266]
+                },
+                "fireplace": {
+                    "set": "fireplaces",
+                    "hotspots": [15267]
+                },
+                "clock": {
+                    "set": "clocks",
+                    "hotspots": [15268]
+                }
+            }
+        },
+        "study": {
+            "name": "Study",
+            "level": 40,
+            "cost": 50000,
+            "button": 170,
+            "from": [1888, 5096],
+            "doors": [0, 2, 3],
+            "spots": {
+                "lectern": {
+                    "set": "lecterns",
+                    "hotspots": [15420]
+                },
+                "globe": {
+                    "set": "globes",
+                    "hotspots": [15421]
+                },
+                "crystal_ball": {
+                    "set": "crystal_balls",
+                    "hotspots": [15422]
+                },
+                "wall_chart": {
+                    "set": "wall_charts",
+                    "hotspots": [15423]
+                },
+                "telescope": {
+                    "set": "telescopes",
+                    "hotspots": [15424]
+                },
+                "bookcase": {
+                    "set": "bookcases",
+                    "hotspots": [15425]
+                }
+            }
+        },
+        "formal_garden": {
+            "name": "Formal garden",
+            "level": 55,
+            "cost": 75000,
+            "button": 174,
+            "from": [1872, 5064],
+            "doors": [0, 1, 2, 3],
+            "open": true,
+            "spots": {
+                "centrepiece": {
+                    "set": "formal_centrepieces",
+                    "hotspots": [15368]
+                },
+                "big_plant_1": {
+                    "set": "big_flowers_1",
+                    "hotspots": [15373]
+                },
+                "big_plant_2": {
+                    "set": "big_flowers_2",
+                    "hotspots": [15374]
+                },
+                "small_plant_1": {
+                    "set": "small_flowers_1",
+                    "hotspots": [15375]
+                },
+                "small_plant_2": {
+                    "set": "small_flowers_2",
+                    "hotspots": [15376]
+                },
+                "hedging": {
+                    "set": "hedges",
+                    "hotspots": [15370, 15371, 15372]
+                },
+                "fencing": {
+                    "set": "fences",
+                    "hotspots": [15369]
                 }
             }
         }
@@ -1250,6 +1361,910 @@
                         "rs:gold_leaf:8784": 4
                     },
                     "objects": [13306]
+                }
+            ]
+        },
+        "beds": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "wooden_bed",
+                    "icon": "rs:wooden_bed",
+                    "level": 20,
+                    "xp": 117,
+                    "materials": {
+                        "rs:plank": 3,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "nails": 3,
+                    "objects": [13148]
+                },
+                {
+                    "key": "oak_bed",
+                    "icon": "rs:oak_bed",
+                    "level": 30,
+                    "xp": 210,
+                    "materials": {
+                        "rs:oak_plank": 3,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13149]
+                },
+                {
+                    "key": "large_oak_bed",
+                    "icon": "rs:large_oak_bed",
+                    "level": 34,
+                    "xp": 330,
+                    "materials": {
+                        "rs:oak_plank": 5,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13150]
+                },
+                {
+                    "key": "teak_bed",
+                    "icon": "rs:teak_bed",
+                    "level": 40,
+                    "xp": 300,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13151]
+                },
+                {
+                    "key": "large_teak_bed",
+                    "icon": "rs:large_teak_bed",
+                    "level": 45,
+                    "xp": 480,
+                    "materials": {
+                        "rs:teak_plank": 5,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13152]
+                },
+                {
+                    "key": "4_poster",
+                    "icon": "rs:4_poster",
+                    "level": 53,
+                    "xp": 450,
+                    "materials": {
+                        "rs:mahogany_plank": 3,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13153]
+                },
+                {
+                    "key": "gilded_4_poster",
+                    "icon": "rs:gilded_4_poster",
+                    "level": 60,
+                    "xp": 1330,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:bolt_of_cloth": 2,
+                        "rs:gold_leaf:8784": 2
+                    },
+                    "objects": [13154]
+                }
+            ]
+        },
+        "wardrobes": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "shoe_box",
+                    "icon": "rs:shoe_box",
+                    "level": 20,
+                    "xp": 58,
+                    "materials": {
+                        "rs:plank": 2
+                    },
+                    "nails": 2,
+                    "objects": [13155]
+                },
+                {
+                    "key": "oak_drawers",
+                    "icon": "rs:oak_drawers",
+                    "level": 27,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13156]
+                },
+                {
+                    "key": "oak_wardrobe",
+                    "icon": "rs:oak_wardrobe",
+                    "level": 39,
+                    "xp": 180,
+                    "materials": {
+                        "rs:oak_plank": 3
+                    },
+                    "objects": [13157]
+                },
+                {
+                    "key": "teak_drawers",
+                    "icon": "rs:teak_drawers",
+                    "level": 51,
+                    "xp": 180,
+                    "materials": {
+                        "rs:teak_plank": 2
+                    },
+                    "objects": [13158]
+                },
+                {
+                    "key": "teak_wardrobe",
+                    "icon": "rs:teak_wardrobe",
+                    "level": 63,
+                    "xp": 270,
+                    "materials": {
+                        "rs:teak_plank": 3
+                    },
+                    "objects": [13159]
+                },
+                {
+                    "key": "mahogany_wardrobe",
+                    "icon": "rs:mahogany_drobe",
+                    "level": 75,
+                    "xp": 420,
+                    "materials": {
+                        "rs:mahogany_plank": 3
+                    },
+                    "objects": [13160]
+                },
+                {
+                    "key": "gilded_wardrobe",
+                    "icon": "rs:gilded_wardrobe",
+                    "level": 87,
+                    "xp": 720,
+                    "materials": {
+                        "rs:mahogany_plank": 3,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13161]
+                }
+            ]
+        },
+        "dressers": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "shaving_stand",
+                    "icon": "rs:shaving_stand",
+                    "level": 21,
+                    "xp": 30,
+                    "materials": {
+                        "rs:plank": 1,
+                        "rs:molten_glass": 1
+                    },
+                    "nails": 1,
+                    "objects": [13162]
+                },
+                {
+                    "key": "oak_shaving_stand",
+                    "icon": "rs:oak_shaving_stand",
+                    "level": 29,
+                    "xp": 61,
+                    "materials": {
+                        "rs:oak_plank": 1,
+                        "rs:molten_glass": 1
+                    },
+                    "objects": [13163]
+                },
+                {
+                    "key": "oak_dresser",
+                    "icon": "rs:oak_dresser",
+                    "level": 37,
+                    "xp": 121,
+                    "materials": {
+                        "rs:oak_plank": 2,
+                        "rs:molten_glass": 1
+                    },
+                    "objects": [13164]
+                },
+                {
+                    "key": "teak_dresser",
+                    "icon": "rs:teak_dresser",
+                    "level": 46,
+                    "xp": 181,
+                    "materials": {
+                        "rs:teak_plank": 2,
+                        "rs:molten_glass": 1
+                    },
+                    "objects": [13165]
+                },
+                {
+                    "key": "fancy_teak_dresser",
+                    "icon": "rs:fancy_teak_dresser",
+                    "level": 56,
+                    "xp": 182,
+                    "materials": {
+                        "rs:teak_plank": 2,
+                        "rs:molten_glass": 2
+                    },
+                    "objects": [13166]
+                },
+                {
+                    "key": "mahogany_dresser",
+                    "icon": "rs:mahogany_dresser",
+                    "level": 64,
+                    "xp": 281,
+                    "materials": {
+                        "rs:mahogany_plank": 2,
+                        "rs:molten_glass": 1
+                    },
+                    "objects": [13167]
+                },
+                {
+                    "key": "gilded_dresser",
+                    "icon": "rs:gilded_dresser",
+                    "level": 74,
+                    "xp": 582,
+                    "materials": {
+                        "rs:mahogany_plank": 2,
+                        "rs:molten_glass": 2,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13168]
+                }
+            ]
+        },
+        "clocks": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "oak_clock",
+                    "icon": "rs:oak_clock",
+                    "level": 25,
+                    "xp": 142,
+                    "materials": {
+                        "rs:oak_plank": 2,
+                        "rs:clockwork": 1
+                    },
+                    "objects": [13169]
+                },
+                {
+                    "key": "teak_clock",
+                    "icon": "rs:teak_clock",
+                    "level": 55,
+                    "xp": 202,
+                    "materials": {
+                        "rs:teak_plank": 2,
+                        "rs:clockwork": 1
+                    },
+                    "objects": [13170]
+                },
+                {
+                    "key": "gilded_clock",
+                    "icon": "rs:gilded_clock",
+                    "level": 85,
+                    "xp": 602,
+                    "materials": {
+                        "rs:mahogany_plank": 2,
+                        "rs:clockwork": 1,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13171]
+                }
+            ]
+        },
+        "globes": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "globe",
+                    "icon": "rs:globe",
+                    "level": 41,
+                    "xp": 180,
+                    "materials": {
+                        "rs:oak_plank": 3
+                    },
+                    "objects": [13649]
+                },
+                {
+                    "key": "ornamental_globe",
+                    "icon": "rs:ornamental_globe",
+                    "level": 50,
+                    "xp": 270,
+                    "materials": {
+                        "rs:teak_plank": 3
+                    },
+                    "objects": [13650]
+                },
+                {
+                    "key": "lunar_globe",
+                    "icon": "rs:lunar_globe",
+                    "level": 59,
+                    "xp": 570,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13651]
+                },
+                {
+                    "key": "celestial_globe",
+                    "icon": "rs:celestial_globe",
+                    "level": 68,
+                    "xp": 570,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13652]
+                },
+                {
+                    "key": "armillary_sphere",
+                    "icon": "rs:armillary_sphere",
+                    "level": 77,
+                    "xp": 960,
+                    "materials": {
+                        "rs:mahogany_plank": 2,
+                        "rs:gold_leaf:8784": 2,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13653]
+                },
+                {
+                    "key": "small_orrery",
+                    "icon": "rs:small_orrery",
+                    "level": 86,
+                    "xp": 1320,
+                    "materials": {
+                        "rs:mahogany_plank": 3,
+                        "rs:gold_leaf:8784": 3
+                    },
+                    "objects": [13654]
+                },
+                {
+                    "key": "large_orrery",
+                    "icon": "rs:large_orrery",
+                    "level": 95,
+                    "xp": 1420,
+                    "materials": {
+                        "rs:mahogany_plank": 3,
+                        "rs:gold_leaf:8784": 5
+                    },
+                    "objects": [13655]
+                }
+            ]
+        },
+        "lecterns": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_lectern",
+                    "icon": "rs:oak_lectern",
+                    "level": 40,
+                    "xp": 60,
+                    "materials": {
+                        "rs:oak_plank": 1
+                    },
+                    "objects": [13642]
+                },
+                {
+                    "key": "eagle_lectern",
+                    "icon": "rs:eagle_lectern",
+                    "level": 47,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13643]
+                },
+                {
+                    "key": "demon_lectern",
+                    "icon": "rs:demon_lectern",
+                    "level": 47,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13644]
+                },
+                {
+                    "key": "teak_eagle_lectern",
+                    "icon": "rs:teak_eagle_lectern",
+                    "level": 57,
+                    "xp": 180,
+                    "materials": {
+                        "rs:teak_plank": 2
+                    },
+                    "objects": [13645]
+                },
+                {
+                    "key": "teak_demon_lectern",
+                    "icon": "rs:teak_demon_lectern",
+                    "level": 57,
+                    "xp": 180,
+                    "materials": {
+                        "rs:teak_plank": 2
+                    },
+                    "objects": [13646]
+                },
+                {
+                    "key": "mahogany_eagle_lectern",
+                    "icon": "rs:mahogany_eagle",
+                    "level": 67,
+                    "xp": 580,
+                    "materials": {
+                        "rs:mahogany_plank": 2,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13647]
+                },
+                {
+                    "key": "mahogany_demon_lectern",
+                    "icon": "rs:mahogany_demon",
+                    "level": 67,
+                    "xp": 580,
+                    "materials": {
+                        "rs:mahogany_plank": 2,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13648]
+                }
+            ]
+        },
+        "crystal_balls": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "crystal_ball",
+                    "icon": "rs:crystal_ball",
+                    "level": 42,
+                    "xp": 280,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:unpowered_orb": 1
+                    },
+                    "objects": [13659]
+                },
+                {
+                    "key": "elemental_sphere",
+                    "icon": "rs:elemental_sphere",
+                    "level": 54,
+                    "xp": 580,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:unpowered_orb": 1,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13660]
+                },
+                {
+                    "key": "crystal_of_power",
+                    "icon": "rs:crystal_of_power",
+                    "level": 66,
+                    "xp": 890,
+                    "materials": {
+                        "rs:mahogany_plank": 2,
+                        "rs:unpowered_orb": 1,
+                        "rs:gold_leaf:8784": 2
+                    },
+                    "objects": [13661]
+                }
+            ]
+        },
+        "telescopes": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "wooden_telescope",
+                    "icon": "rs:wooden_telescope",
+                    "level": 44,
+                    "xp": 121,
+                    "materials": {
+                        "rs:oak_plank": 2,
+                        "rs:molten_glass": 1
+                    },
+                    "objects": [13656]
+                },
+                {
+                    "key": "teak_telescope",
+                    "icon": "rs:teak_telescope",
+                    "level": 64,
+                    "xp": 181,
+                    "materials": {
+                        "rs:teak_plank": 2,
+                        "rs:molten_glass": 1
+                    },
+                    "objects": [13657]
+                },
+                {
+                    "key": "mahogany_telescope",
+                    "icon": "rs:mahogany_scope",
+                    "level": 84,
+                    "xp": 580,
+                    "materials": {
+                        "rs:mahogany_plank": 2,
+                        "rs:molten_glass": 1
+                    },
+                    "objects": [13658]
+                }
+            ]
+        },
+        "wall_charts": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "alchemical_chart",
+                    "icon": "rs:alchemical_chart",
+                    "level": 43,
+                    "xp": 30,
+                    "materials": {
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13662]
+                },
+                {
+                    "key": "astronomical_chart",
+                    "icon": "rs:astronomical_chart",
+                    "level": 63,
+                    "xp": 45,
+                    "materials": {
+                        "rs:bolt_of_cloth": 3
+                    },
+                    "objects": [13663]
+                },
+                {
+                    "key": "infernal_chart",
+                    "icon": "rs:infernal_chart",
+                    "level": 83,
+                    "xp": 60,
+                    "materials": {
+                        "rs:bolt_of_cloth": 4
+                    },
+                    "objects": [13664]
+                }
+            ]
+        },
+        "formal_centrepieces": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "exit_portal",
+                    "icon": "rs:exit_portal",
+                    "level": 1,
+                    "xp": 100,
+                    "materials": {
+                        "rs:iron_bar": 10
+                    },
+                    "objects": [13405]
+                },
+                {
+                    "key": "gazebo",
+                    "icon": "rs:gazebo",
+                    "level": 65,
+                    "xp": 1200,
+                    "materials": {
+                        "rs:mahogany_plank": 8,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13477]
+                },
+                {
+                    "key": "small_fountain",
+                    "icon": "rs:small_fountain",
+                    "level": 71,
+                    "xp": 500,
+                    "materials": {
+                        "rs:marble_block": 1
+                    },
+                    "objects": [13478]
+                },
+                {
+                    "key": "large_fountain",
+                    "icon": "rs:large_fountain",
+                    "level": 75,
+                    "xp": 1000,
+                    "materials": {
+                        "rs:marble_block": 2
+                    },
+                    "objects": [13479]
+                },
+                {
+                    "key": "posh_fountain",
+                    "icon": "rs:posh_fountain",
+                    "level": 81,
+                    "xp": 1500,
+                    "materials": {
+                        "rs:marble_block": 3
+                    },
+                    "objects": [13480]
+                }
+            ]
+        },
+        "big_flowers_1": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "sunflower",
+                    "icon": "rs:sunflower",
+                    "level": 66,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_sunflower": 1
+                    },
+                    "objects": [13443]
+                },
+                {
+                    "key": "marigolds",
+                    "icon": "rs:marigolds:8214",
+                    "level": 71,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_marigolds": 1
+                    },
+                    "objects": [13444]
+                },
+                {
+                    "key": "roses",
+                    "icon": "rs:roses",
+                    "level": 76,
+                    "xp": 122,
+                    "materials": {
+                        "rs:bagged_roses": 1
+                    },
+                    "objects": [13445]
+                }
+            ]
+        },
+        "small_flowers_1": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "sunflower",
+                    "icon": "rs:sunflower",
+                    "level": 66,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_sunflower": 1
+                    },
+                    "objects": [13446]
+                },
+                {
+                    "key": "marigolds",
+                    "icon": "rs:marigolds:8214",
+                    "level": 71,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_marigolds": 1
+                    },
+                    "objects": [13447]
+                },
+                {
+                    "key": "roses",
+                    "icon": "rs:roses",
+                    "level": 76,
+                    "xp": 122,
+                    "materials": {
+                        "rs:bagged_roses": 1
+                    },
+                    "objects": [13448]
+                }
+            ]
+        },
+        "big_flowers_2": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "rosemary",
+                    "icon": "rs:rosemary:8210",
+                    "level": 66,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_flower": 1
+                    },
+                    "objects": [13437]
+                },
+                {
+                    "key": "daffodils",
+                    "icon": "rs:daffodils",
+                    "level": 71,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_daffodils": 1
+                    },
+                    "objects": [13438]
+                },
+                {
+                    "key": "bluebells",
+                    "icon": "rs:bluebells",
+                    "level": 76,
+                    "xp": 122,
+                    "materials": {
+                        "rs:bagged_bluebells": 1
+                    },
+                    "objects": [13439]
+                }
+            ]
+        },
+        "small_flowers_2": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "rosemary",
+                    "icon": "rs:rosemary:8210",
+                    "level": 66,
+                    "xp": 70,
+                    "materials": {
+                        "rs:bagged_flower": 1
+                    },
+                    "objects": [13440]
+                },
+                {
+                    "key": "daffodils",
+                    "icon": "rs:daffodils",
+                    "level": 71,
+                    "xp": 100,
+                    "materials": {
+                        "rs:bagged_daffodils": 1
+                    },
+                    "objects": [13441]
+                },
+                {
+                    "key": "bluebells",
+                    "icon": "rs:bluebells",
+                    "level": 76,
+                    "xp": 122,
+                    "materials": {
+                        "rs:bagged_bluebells": 1
+                    },
+                    "objects": [13442]
+                }
+            ]
+        },
+        "hedges": {
+            "way": "plant",
+            "pieces": [
+                {
+                    "key": "thorny_hedge",
+                    "icon": "rs:thorny_hedge",
+                    "level": 56,
+                    "xp": 70,
+                    "materials": {
+                        "rs:thorny_hedge:8437": 1
+                    },
+                    "objects": [13456, 13458, 13457]
+                },
+                {
+                    "key": "nice_hedge",
+                    "icon": "rs:nice_hedge",
+                    "level": 60,
+                    "xp": 100,
+                    "materials": {
+                        "rs:nice_hedge:8439": 1
+                    },
+                    "objects": [13459, 13461, 13460]
+                },
+                {
+                    "key": "small_box_hedge",
+                    "icon": "rs:small_box_hedge",
+                    "level": 64,
+                    "xp": 122,
+                    "materials": {
+                        "rs:small_box_hedge:8441": 1
+                    },
+                    "objects": [13462, 13464, 13463]
+                },
+                {
+                    "key": "topiary_hedge",
+                    "icon": "rs:topiary_hedge",
+                    "level": 68,
+                    "xp": 141,
+                    "materials": {
+                        "rs:topiary_hedge:8443": 1
+                    },
+                    "objects": [13465, 13467, 13466]
+                },
+                {
+                    "key": "fancy_hedge",
+                    "icon": "rs:fancy_hedge",
+                    "level": 72,
+                    "xp": 158,
+                    "materials": {
+                        "rs:fancy_hedge:8445": 1
+                    },
+                    "objects": [13468, 13470, 13469]
+                },
+                {
+                    "key": "tall_fancy_hedge",
+                    "icon": "rs:tall_fancy_hedge",
+                    "level": 76,
+                    "xp": 223,
+                    "materials": {
+                        "rs:tall_fancy_hedge:8447": 1
+                    },
+                    "objects": [13471, 13473, 13472]
+                },
+                {
+                    "key": "tall_box_hedge",
+                    "icon": "rs:tall_box_hedge",
+                    "level": 80,
+                    "xp": 316,
+                    "materials": {
+                        "rs:tall_box_hedge:8449": 1
+                    },
+                    "objects": [13474, 13476, 13475]
+                }
+            ]
+        },
+        "fences": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "boundary_stones",
+                    "icon": "rs:boundary_stones",
+                    "level": 55,
+                    "xp": 100,
+                    "materials": {
+                        "rs:soft_clay": 10
+                    },
+                    "objects": [13449]
+                },
+                {
+                    "key": "wooden_fence",
+                    "icon": "rs:wooden_fence",
+                    "level": 59,
+                    "xp": 280,
+                    "materials": {
+                        "rs:plank": 10
+                    },
+                    "objects": [13450]
+                },
+                {
+                    "key": "stone_wall",
+                    "icon": "rs:stone_wall",
+                    "level": 63,
+                    "xp": 200,
+                    "materials": {
+                        "rs:limestone_brick": 10
+                    },
+                    "objects": [13451]
+                },
+                {
+                    "key": "iron_railings",
+                    "icon": "rs:iron_railings",
+                    "level": 67,
+                    "xp": 220,
+                    "materials": {
+                        "rs:iron_bar": 10,
+                        "rs:limestone_brick": 6
+                    },
+                    "objects": [13452]
+                },
+                {
+                    "key": "picket_fence",
+                    "icon": "rs:picket_fence",
+                    "level": 71,
+                    "xp": 640,
+                    "materials": {
+                        "rs:oak_plank": 10,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13453]
+                },
+                {
+                    "key": "garden_fence",
+                    "icon": "rs:garden_fence",
+                    "level": 75,
+                    "xp": 940,
+                    "materials": {
+                        "rs:teak_plank": 10,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13454]
+                },
+                {
+                    "key": "marble_wall",
+                    "icon": "rs:marble_wall",
+                    "level": 79,
+                    "xp": 4000,
+                    "materials": {
+                        "rs:marble_block": 8
+                    },
+                    "objects": [13455]
                 }
             ]
         }

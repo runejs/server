@@ -324,6 +324,44 @@ const chargeOrb =
         pause(player, 2);
     };
 
+/** Every bone held into the spell's fruit, with its look: false, and told so, when there is none. */
+const turnBones = (player: Player, { converts }: UtilitySpell): boolean => {
+    const slots = player.inventory.findAll(gameId('rs:bones'));
+    if (slots.length === 0) {
+        player.sendMessage("You aren't holding any bones!");
+        return false;
+    }
+    const { to, animation, graphic, sound } = converts![0];
+    for (const slot of slots) {
+        player.inventory.set(slot, { itemId: gameId(to), amount: 1 });
+    }
+    castLook(player, animation, graphic, sound);
+    return true;
+};
+
+/** The first piece of jewellery held that the spell is for, enchanted, with the spell's look: false when there is none. */
+const enchantOne = (player: Player, { converts }: UtilitySpell): boolean => {
+    const convert = converts!.find(({ from }) => player.inventory.has(gameId(from!)));
+    if (!convert) {
+        return false;
+    }
+    player.inventory.set(player.inventory.findIndex(gameId(convert.from!)), { itemId: gameId(convert.to), amount: 1 });
+    castLook(player, convert.animation, convert.graphic, convert.sound);
+    return true;
+};
+
+/**
+ * A spell out of a tablet: no level, no runes, no experience, and gone only if it did something.
+ */
+export const releaseSpell = (player: Player, key: string): boolean =>
+    spells[key].converts![0].from === null ? turnBones(player, spells[key]) : enchantOne(player, spells[key]);
+
+/** Such a spell as it is put into a tablet: what it asks for, and its experience. */
+export const spellForTablet = (key: string): { cast: CombatSpell; experience: number; unlock?: string } => {
+    const spell = spells[key] as UtilitySpell & { unlock?: string };
+    return { cast: asCast(spell), experience: spell.experience, unlock: spell.unlock };
+};
+
 /** Bones to Bananas: every bone held into a banana. */
 const bonesToBananas =
     (spell: UtilitySpell): buttonActionHandler =>
@@ -341,17 +379,11 @@ const bonesToBananas =
         if (!canCast(player, asCast(spell))) {
             return;
         }
-        const bones = gameId('rs:bones');
-        const slots = player.inventory.findAll(bones);
-        if (slots.length === 0) {
-            player.sendMessage("You aren't holding any bones!");
+        if (!turnBones(player, spell)) {
             return;
         }
-        const convert = spell.converts![0];
-        for (const slot of slots) {
-            player.inventory.set(slot, { itemId: gameId(convert.to), amount: 1 });
-        }
-        cast(player, spell, convert.animation, convert.graphic, convert.sound);
+        consumeRunes(player, asCast(spell));
+        player.skills.addExp('magic', spell.experience);
         pause(player, 2);
     };
 

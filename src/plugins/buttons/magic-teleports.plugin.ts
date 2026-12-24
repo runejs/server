@@ -225,6 +225,12 @@ const asSpell = (spell: Teleports): CombatSpell =>
         graphics: { impact: -1 },
     }) as CombatSpell;
 
+/** A teleport as it is put into a tablet: what it asks for, and its experience. */
+export const teleportForTablet = (spell: Teleports): { cast: CombatSpell; experience: number } => ({
+    cast: asSpell(spell),
+    experience: TeleportXP[spell],
+});
+
 const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
 
 /**

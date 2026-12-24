@@ -38,10 +38,12 @@ const COMPLIMENTS = [
     `Fantastic! You should be a model!`,
 ];
 
-interface Catalogue {
+export interface Catalogue {
     screen: PickerScreen;
     /** What the player looks like with these picked. */
     wear: (look: Appearance, picked: number[]) => Appearance;
+    /** What of it the player wears now: 0 for what has no picture. */
+    worn: (look: Appearance) => number[];
     incomplete: string;
 }
 
@@ -62,6 +64,7 @@ const top = (widget: number, firstStyle: number, kits: number[], armKits: number
         arms: armKits[arms - 1],
         torsoColor: colour - 1,
     }),
+    worn: ({ torso, arms, torsoColor }) => [kits.indexOf(torso) + 1, armKits.indexOf(arms) + 1, torsoColor + 1],
     incomplete: 'You must make a selection from all three categories.',
 });
 
@@ -79,10 +82,12 @@ const legwear = (widget: number, firstStyle: number, kits: [value: number, kit: 
         ],
     },
     wear: (look, [style, colour]) => ({ ...look, legs: new Map(kits).get(style)!, legColor: colour - 1 }),
+    worn: ({ legs, legColor }) => [kits.find(([, kit]) => kit === legs)?.[0] ?? 0, legColor + 1],
     incomplete: 'You must make a selection from both categories.',
 });
 
-const CATALOGUES = {
+/** Her catalogues; a house's wardrobe has the same (skills/construction/bedroom.plugin.ts). */
+export const CATALOGUES = {
     mansTop: top(207, 157, [18, 19, 21, 20, 23, 22, 25], [26, 27, 28, 29, 30, 31]),
     womansTop: top(202, 146, [56, 57, 58, 59, 60], [61, 62, 63, 64, 65]),
     mansLegwear: legwear(206, 128, [
