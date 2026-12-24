@@ -215,7 +215,10 @@ describe('the potions for the other skills', () => {
     });
 
     it('restores the skills that are not for fighting with a super restore', async () => {
-        for (const skill of ['mining', 'herblore'] as const) {
+        const drained = ['mining', 'herblore', 'slayer', 'farming', 'construction'] as const;
+        for (const skill of drained) {
+            // What a potion restores towards goes by the experience
+            self().skills.setExp(skill, self().skills.getExpForLevel(50));
             self().skills.setLevel(skill, 50);
             drainCurrentStat(self(), skill, 30, 0);
         }
@@ -223,6 +226,6 @@ describe('the potions for the other skills', () => {
         await player.click('item:0', 'Drink');
         await time.advance(2);
         // 8 and a quarter of 50
-        expect([self().skills.getLevel('mining'), self().skills.getLevel('herblore')]).toEqual([40, 40]);
+        expect(drained.map(skill => self().skills.getLevel(skill))).toEqual(drained.map(() => 40));
     });
 });
