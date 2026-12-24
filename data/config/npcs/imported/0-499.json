@@ -22075,55 +22075,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:uncut_sapphire",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_emerald",
-                "frequency": "1/512",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_ruby",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_talisman",
-                "frequency": "1/2730.67",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_diamond",
-                "frequency": "1/4096",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "1/8192",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key",
-                "frequency": "1/8192",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key:987",
-                "frequency": "1/8192",
-                "amount": 1,
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             }
         ],
-        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; its gem roll flattened into the main one, without what only Legends' Quest opens; Zybez (14 August 2006) has the same things"
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:418": {
         "cache": {
@@ -22276,55 +22233,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:uncut_sapphire",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_emerald",
-                "frequency": "1/512",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_ruby",
-                "frequency": "1/1024",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_talisman",
-                "frequency": "1/2730.67",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_diamond",
-                "frequency": "1/4096",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "1/8192",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key",
-                "frequency": "1/8192",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key:987",
-                "frequency": "1/8192",
-                "amount": 1,
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
                 "group": "main"
             }
         ],
-        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; its gem roll flattened into the main one, without what only Legends' Quest opens; Zybez (14 August 2006) has the same things"
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; Zybez (14 August 2006) has the same things"
     },
     "rs:zombie:419": {
         "cache": {
