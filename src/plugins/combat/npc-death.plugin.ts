@@ -28,9 +28,12 @@ const chanceOf = (frequency: string): number => {
     return numerator / denominator;
 };
 
+/** The dungeons lie north of this, 6400 tiles from the ground above them. */
+const NORTHMOST_ABOVE_GROUND = 6400;
+
 /**
- * Whether the killer may have this drop: at the quest stage(s) it names, and, for a quest item marked `unlessHeld`,
- * only while they have none carried or banked (2004scape's quest drops, the rat's tail for one).
+ * Whether the killer may have this drop: at the quest stage(s) it names; for a quest item marked `unlessHeld`, only while they
+ * have none carried or banked (2004scape's quest drops, the rat's tail for one); and above or below ground, where it says so.
  */
 const eligible = (drop: DropTable, killer: Player): boolean => {
     if (drop.questRequirement && !questStageMatches(questProgressOf(killer, drop.questRequirement.questId), drop.questRequirement)) {
@@ -39,7 +42,7 @@ const eligible = (drop: DropTable, killer: Player): boolean => {
     if (drop.unlessHeld && drop.itemKey && (killer.inventory.has(drop.itemKey) || killer.bank.has(drop.itemKey))) {
         return false;
     }
-    return true;
+    return drop.ground === undefined || (drop.ground === 'below') === killer.position.y > NORTHMOST_ABOVE_GROUND;
 };
 
 // Shared tables may name shared tables (the rare drop table names the gem table); a loop among them stops here

@@ -278,7 +278,7 @@ const SETTLED: Record<string, { truth: boolean; note?: string }> = {
     'npc_findhero = ^true': { truth: true },
     'inv_total(worn, ring_of_wealth) > 0': { truth: false, note: 'the ring of wealth is not worn (its gem table is not read)' },
     '%legendsquest = ^legends_complete': { truth: false, note: "Legends' Quest is taken as not done (no mega-rare gems)" },
-    'coordz(coord) > 6400': { truth: false, note: 'a guess: dropped above ground (nature talisman, not chaos)' },
+    'coordz(coord) > 6400': { truth: false, note: 'read as above ground (nature talisman, not chaos)' },
 };
 
 /**
