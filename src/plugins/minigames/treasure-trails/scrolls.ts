@@ -1,3 +1,4 @@
+import { questMap } from '@engine/plugins/loader';
 import type { Player } from '@engine/world/actor/player/player';
 import data from '../../../../data/config/treasure-trails.json';
 
@@ -80,8 +81,12 @@ export const carriedScroll = (player: Player): Found | undefined => {
     return item ? byItem.get(item.itemId) : undefined;
 };
 
-/** Whether the player can get to where a scroll sends them, as far as quests go. Nobody has done one the server lacks. */
-export const canFollow = (player: Player, { quest }: Scroll): boolean => quest === undefined || player.hasQuestRequirement(quest);
+/** Whether the quest that opens the way to where a scroll sends is in the game. */
+export const waysAreBuilt = ({ quest }: Scroll): boolean => quest === undefined || quest in questMap;
+
+/** Whether a scroll may come to this player: nobody is sent where the server has no way, nor past a quest they must have done. */
+export const canFollow = (player: Player, scroll: Scroll): boolean =>
+    waysAreBuilt(scroll) && (scroll.quest === undefined || player.hasQuestRequirement(scroll.quest));
 
 /** A scroll of a level for this player: any of them, one as likely as the next, and the last one too. */
 export const drawScroll = (player: Player, level: LevelName, roll: () => number): Scroll => {
