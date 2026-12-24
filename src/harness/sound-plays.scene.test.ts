@@ -20,7 +20,7 @@ describe('sounds the client plays once', () => {
         const scene = await Scene.create({ seed: 197 });
         try {
             scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
-            await scene.spawnNpc('rs:iron_dragon', { x: AT.x + 5, y: AT.y }, 'WEST', { respawn: false });
+            await scene.spawnNpc('rs:iron_dragon', { x: AT.x + 3, y: AT.y }, 'WEST', { respawn: false });
             const { time } = await scene.begin();
             scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 2000);
             const breaths = sounds(

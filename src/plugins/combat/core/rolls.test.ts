@@ -1,12 +1,13 @@
 import type { Actor } from '@engine/world/actor/actor';
 import { resolveSwing } from './rolls';
 
-/** Each damage roll's bounds, and it rolls the lowest. */
+/** Each roll's bounds, and it rolls the lowest, or the highest while a test says so. */
 const rolled: [number, number][] = [];
+let mockHighest = false;
 jest.mock('@engine/util/rng', () => ({
     randomBetween: (min: number, max: number) => {
         rolled.push([min, max]);
-        return min;
+        return mockHighest ? max : min;
     },
 }));
 jest.mock('./npc-details', () => ({ npcDetailsOf: () => ({}) }));
@@ -54,11 +55,11 @@ describe('a swing a hook sends through defence', () => {
         const verac = {
             ...npc,
             actionPipeline: {
-                call: async (_name: string, action: { stage: string; throughDefence?: boolean; multipliers: number[] }) => {
+                call: async (_name: string, action: { stage: string; throughDefence?: boolean; stopped?: boolean }) => {
                     if (action.stage === 'accuracy') {
                         action.throughDefence = true;
-                        // A protection prayer's nothing, which must not matter
-                        action.multipliers.push(0);
+                        // A protection prayer, which must not matter
+                        action.stopped = true;
                     }
                     stages.push([action.stage, action.throughDefence]);
                 },
@@ -72,8 +73,44 @@ describe('a swing a hook sends through defence', () => {
             ['accuracy', true],
             ['defence', true],
             ['maxHit', true],
+            ['beatsDefence', true],
             ['damage', true],
         ]);
+    });
+});
+
+describe('a swing a prayer stops', () => {
+    const stages: string[] = [];
+    const attacker = {
+        ...npc,
+        actionPipeline: {
+            call: async (_name: string, action: { stage: string; stopped?: boolean }) => {
+                stages.push(action.stage);
+                action.stopped = action.stage === 'accuracy' || undefined;
+            },
+        },
+    } as unknown as Actor;
+
+    beforeEach(() => {
+        rolled.length = 0;
+        stages.length = 0;
+        mockHighest = true;
+    });
+
+    afterEach(() => {
+        mockHighest = false;
+    });
+
+    it('does nothing, though its roll beats the defence and content is told so', async () => {
+        const hit = await resolveSwing(attacker, npc, { attackRoll: 1_000_000, maxHit: 20, attackType: 'ranged' }, 'ranged');
+        expect([hit.accurate, hit.damage]).toEqual([false, 0]);
+        expect(stages).toEqual(['accuracy', 'defence', 'maxHit', 'beatsDefence']);
+    });
+
+    it('is told of nothing when its roll does not', async () => {
+        const hit = await resolveSwing(attacker, npc, { attackRoll: 0, maxHit: 20, attackType: 'ranged' }, 'ranged');
+        expect(hit.accurate).toBe(false);
+        expect(stages).toEqual(['accuracy', 'defence', 'maxHit']);
     });
 });
 

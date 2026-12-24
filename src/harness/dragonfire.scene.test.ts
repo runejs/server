@@ -97,7 +97,8 @@ describe.each([
  * standing six tiles off, as a fire blast that lands with its flight, hot enough to burn through no protection.
  */
 describe('Elvarg breathing from afar', () => {
-    const ELVARG_TILE = { x: 3228, y: 3216 };
+    // Her south-west tile in the player's row, open ground between: that is where she looks from
+    const ELVARG_TILE = { x: 3228, y: 3218 };
     let scene: Scene;
     let distance: number;
     let ticksToLand: number;
