@@ -1,4 +1,5 @@
 import { findItem, findObject } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { activeWorld } from '@engine/world';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
@@ -29,6 +30,7 @@ import {
     rollChest,
     rollDoorSpawn,
     rollDoors,
+    rollFace,
     rollPuzzle,
     runVarp,
 } from './barrows-run';
@@ -136,6 +138,19 @@ const draining = new WeakSet<Player>();
 /** Players whose camera shakes since they looted the chest. */
 const shaken = new WeakSet<Player>();
 
+/** Shows a killed brother's face over the screen, which fades of itself (`barrows_chathead_fade`). */
+const haunt = (player: Player): void => {
+    const face = rollFace(data, runOf(player), inTunnels(player.position), random);
+    if (!face) {
+        return;
+    }
+    const { overlay, faces } = data;
+    player.outgoingPackets.setItemOnWidget(overlay, face.child, gameId(face.item), faces.zoom);
+    // The client starts an animation only where another was, and this one still stands at its unseen end
+    player.outgoingPackets.playWidgetAnimation(overlay, face.child, -1);
+    player.outgoingPackets.playWidgetAnimation(overlay, face.child, faces.animation);
+};
+
 /** The crypts and tunnels drain prayer while the player is down there; one timer however they move between them. */
 const drain = async (player: Player): Promise<void> => {
     if (draining.has(player)) {
@@ -149,6 +164,7 @@ const drain = async (player: Player): Promise<void> => {
                 return;
             }
             takePrayerPoints(player, prayerDrain(data, runOf(player)));
+            haunt(player);
         }
     } finally {
         draining.delete(player);

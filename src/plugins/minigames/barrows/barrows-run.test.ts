@@ -10,6 +10,7 @@ import {
     rollChest,
     rollDoorSpawn,
     rollDoors,
+    rollFace,
     rollPuzzle,
     runVarp,
 } from './barrows-run';
@@ -91,6 +92,13 @@ describe('a Barrows run', () => {
     it('drains 8 prayer points and one more for each brother killed', () => {
         expect(prayerDrain(data, run())).toBe(8);
         expect(prayerDrain(data, run({ killed: ['ahrim', 'dharok', 'guthan'] }))).toBe(11);
+    });
+
+    it('haunts the player with the killed alone, red in the crypts and green in the tunnels', () => {
+        expect(rollFace(data, run(), false, () => 0)).toBeNull();
+        const two = run({ killed: ['verac', 'dharok'] });
+        expect(rollFace(data, two, false, () => 0)).toEqual({ child: 6, item: 'rs:unnamed_4771' });
+        expect(rollFace(data, two, true, () => 0.99)).toEqual({ child: 2, item: 'rs:unnamed_4764' });
     });
 
     it('starts with no brother killed, a tunnel crypt, and a ladder', () => {
