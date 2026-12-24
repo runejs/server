@@ -1,9 +1,9 @@
-import type { ActionPipe } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { stringHookFilter } from '@engine/action/hook/hook-filters';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 
 /** The work a player takes a turn at. */
@@ -48,28 +48,20 @@ export interface SkillTurnActionHook extends ActionHook<SkillTurnAction, skillTu
 /** Answers at once whether it takes the turn: the skill asks in the middle of its own tick. */
 export type skillTurnActionHandler = (action: SkillTurnAction) => boolean;
 
-const skillTurnActionPipe = (action: SkillTurnAction, take: () => void): void => {
-    const hooks = getActionHooks<SkillTurnActionHook>('skill_turn').filter(
-        hook => !hook.works || stringHookFilter(hook.works, action.work),
-    );
-    if (hooks.some(hook => hook.handler?.(action))) {
-        take();
-    }
-};
-
 /**
  * Asked by a skill at each of its turns: whether something else takes it. What a taken turn costs is the skill's to say; most stop
- * there, with nothing spent.
+ * there, with nothing spent. The hooks are asked here and now rather than through the player's pipeline, whose answers come later;
+ * one that fails is logged, and the skill goes on.
  */
 export const skillTurnTaken = (player: Player, turn: SkillTurn): boolean => {
-    let taken = false;
-    void player.actionPipeline.call('skill_turn', { player, ...turn }, () => {
-        taken = true;
+    const hooks = getActionHooks<SkillTurnActionHook>('skill_turn').filter(hook => !hook.works || stringHookFilter(hook.works, turn.work));
+    return hooks.some(hook => {
+        try {
+            return hook.handler?.({ player, ...turn }) ?? false;
+        } catch (error) {
+            logger.error(`A hook asked about a turn at ${turn.work} failed`);
+            logger.error(error);
+            return false;
+        }
     });
-    return taken;
 };
-
-/**
- * Skill turn pipe definition.
- */
-export default ['skill_turn', skillTurnActionPipe] as ActionPipe;

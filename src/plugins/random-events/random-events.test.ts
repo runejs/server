@@ -1,4 +1,7 @@
-import { type SkillTurn, skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
+import { type SkillTurnActionHook, type SkillWork, skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
+import { actionHookMap } from '@engine/plugins/loader';
+import type { Player } from '@engine/world/actor/player/player';
+import { logger } from '@runejs/common';
 import * as data from '../../../data/config/random-events.json';
 import { LANDINGS } from './core/thrown';
 import { giftFor } from './old-man.plugin';
@@ -41,24 +44,40 @@ describe('where the ignored land', () => {
 });
 
 describe('a turn at a skill', () => {
-    const asked = (answer: boolean): { taken: boolean; seen: SkillTurn[] } => {
-        const seen: SkillTurn[] = [];
-        const player = {
-            actionPipeline: {
-                call: async (_type: string, turn: SkillTurn, take: () => void) => {
-                    seen.push(turn);
-                    if (answer) {
-                        take();
-                    }
-                },
-            },
-        };
-        return { taken: skillTurnTaken(player as never, { work: 'cooking' }), seen };
-    };
+    const player = {} as Player;
+    const hook = (works: SkillWork | undefined, handler: () => boolean): SkillTurnActionHook => ({ type: 'skill_turn', works, handler });
 
-    it('is taken when something takes it, and is known at once', () => {
-        expect(asked(true).taken).toBe(true);
-        expect(asked(false).taken).toBe(false);
-        expect(asked(true).seen[0].work).toBe('cooking');
+    beforeEach(() => {
+        actionHookMap.skill_turn = [];
+    });
+
+    it("is the skill's own when nothing asks for it", () => {
+        expect(skillTurnTaken(player, { work: 'cooking' })).toBe(false);
+    });
+
+    it('is taken by the first that wants it, and the rest are not asked', () => {
+        const last = jest.fn(() => true);
+        actionHookMap.skill_turn = [
+            hook('mining', () => true),
+            hook(undefined, () => false),
+            hook('cooking', () => true),
+            hook(undefined, last),
+        ];
+        expect(skillTurnTaken(player, { work: 'cooking' })).toBe(true);
+        expect(last).not.toHaveBeenCalled();
+        expect(skillTurnTaken(player, { work: 'flax' })).toBe(true);
+        expect(last).toHaveBeenCalledTimes(1);
+    });
+
+    it('goes on when what asks for it fails', () => {
+        const error = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+        actionHookMap.skill_turn = [
+            hook(undefined, () => {
+                throw new Error('a fault of an event');
+            }),
+        ];
+        expect(skillTurnTaken(player, { work: 'cooking' })).toBe(false);
+        expect(error).toHaveBeenCalled();
+        error.mockRestore();
     });
 });
