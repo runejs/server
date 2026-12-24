@@ -8,7 +8,7 @@ import { type Home, homeOf, ownHomeOf } from './home';
 import { hasMaterials, hindrance, materialLines, pieceName, takeMaterials } from './materials';
 import { hammerNail } from './nails';
 import { type OwnedRoom, exitPortals, kindOf } from './owned-house';
-import { type Piece, type Spot, type Way, builtAs, looksOf, rooms, spotOf } from './rooms';
+import { type Piece, type Spot, type Way, looksOf, rooms, spotOf } from './rooms';
 
 /**
  * Building furniture on the hotspots of a house in building mode, and taking it out again. The menu comes up a tick after the player is there; on a
@@ -194,23 +194,24 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
         return;
     }
     const room = home.roomOf(object);
-    const built = room && builtAs(kindOf(room), object.objectId);
-    if (!room || !built || room.pieces[built.spot.key] !== built.piece.key) {
+    const spot = home.spotAt(object);
+    const piece = spot?.pieces.find(({ key }) => key === room?.pieces[spot.key]);
+    if (!room || !spot || !piece || !looksOf(piece).includes(object.objectId)) {
         return;
     }
-    if (built.piece.key === 'exit_portal' && exitPortals(home.house) <= 1) {
+    if (piece.key === 'exit_portal' && exitPortals(home.house) <= 1) {
         player.sendMessage(LAST_PORTAL);
         return;
     }
     let sure = false;
     await dialogue([player], [options => titled('Really remove it?', ['Yes', [execute(() => (sure = true))], 'No', []])]);
-    const stillThere = home.house.rooms.includes(room) && room.pieces[built.spot.key] === built.piece.key;
+    const stillThere = home.house.rooms.includes(room) && room.pieces[spot.key] === piece.key;
     if (!sure || !stillThere || ownHomeOf(player) !== home || !home.building) {
         return;
     }
     player.playAnimation(REMOVE);
-    delete room.pieces[built.spot.key];
-    home.showSpot(room, built.spot);
+    delete room.pieces[spot.key];
+    home.showSpot(room, spot);
 };
 
 const spots = [...rooms.values()].flatMap(room => room.spots);
