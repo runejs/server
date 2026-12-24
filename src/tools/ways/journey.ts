@@ -8,7 +8,7 @@ import type { Tile } from '../dead-clicks/places';
 import { isTalk } from '../dead-clicks/waiting';
 import { type PlacedObject, Reach } from '../dead-clicks/walk';
 import { type Landing, toTile } from './landings';
-import { isDoor, isFurniture, isPassage, isWay } from './options';
+import { isDoor, isFurniture, isPassage, isWay, isWorkedOpen } from './options';
 import { type Outcome, Traveller, type Way } from './traveller';
 
 /**
@@ -62,22 +62,40 @@ export interface Journey {
     gone: Gone[];
     /** What a player can stand beside that ought to take them on, and that nothing answers. */
     dead: WayOf[];
-    /** The doors that answer a player and stay shut for them, with what is said. The walk goes through them all the same. */
+    /** The doors that answer a player and stay shut for them, with what is said. */
     shut: (WayOf & { said?: string })[];
 }
 
 const placeOf = ({ object, at }: PlacedObject): string => `${object.objectId}@${at.x},${at.y},${at.level}`;
 
-/** The doors nobody has got through or seen open, from any side. */
-const staysShut = (gone: Gone[], traveller: Traveller): Journey['shut'] => {
+/** How far a player goes to stand before a door, or through one to its other side. */
+const BESIDE = 2;
+const STRAIGHT_WALL = 0;
+
+/** Whether a tile lies across the edge that a door in a straight wall closes: its own tile's west, north, east or south one. */
+const isAcross = ({ x, y, orientation }: PlacedObject['object'], tile: Tile): boolean =>
+    [tile.x < x, tile.y > y, tile.x > x, tile.y < y][orientation & 3];
+
+/**
+ * Whether a click on a door took somebody through it, or away. One who only steps up to it has moved too, to another tile before
+ * it: the door has to lie between.
+ */
+export const tookThrough = ({ object }: PlacedObject, from: Tile, end: Tile, said?: string): boolean =>
+    Math.max(Math.abs(end.x - from.x), Math.abs(end.y - from.y)) > BESIDE ||
+    end.level !== from.level ||
+    (object.type === STRAIGHT_WALL ? isAcross(object, from) !== isAcross(object, end) : !said);
+
+/** The doors a player has clicked from every side they got to, and neither got through nor saw open. */
+const staysShut = (gone: Gone[], traveller: Traveller, worked: ReadonlySet<PlacedObject>): Journey['shut'] => {
     const doors = new Map<string, Journey['shut'][number]>();
     const open = new Set<string>();
     for (const { way, name, ends, said } of gone) {
-        if (!('placed' in way) || !isDoor(way.option) || isFurniture(name)) {
+        if (!('placed' in way) || !isDoor(way.option) || worked.has(way.placed) || isFurniture(name)) {
             continue;
         }
         const key = placeOf(way.placed);
-        if (ends.length || traveller.hasOpened(way.placed.at)) {
+        const { placed, from } = way;
+        if (ends.some(end => tookThrough(placed, from, end, said)) || traveller.hasOpened(placed)) {
             open.add(key);
         }
         doors.set(key, { placed: way.placed, option: way.option, name, said: doors.get(key)?.said ?? said });
@@ -86,14 +104,22 @@ const staysShut = (gone: Gone[], traveller: Traveller): Journey['shut'] => {
 };
 
 /** Everywhere a player gets to from the landings: on foot, through the doors that answer, and by every way that takes them on. */
-export const everywhereFrom = async (world: World, driver: ManualTickDriver, landings: Landing[]): Promise<Journey> => {
+export const everywhereFrom = async (
+    world: World,
+    driver: ManualTickDriver,
+    landings: Landing[],
+    /** Doors that open to a key, a lever or somebody else's help, which the stand-in does without. */
+    openOtherwise: ReadonlySet<number> = new Set(),
+): Promise<Journey> => {
     loadWholeMap(world);
     const optionsOf = objectOptions();
     const placed = objectsOn(world);
     const asked = new Map<number, boolean>();
     const ways: WayOf[] = [];
     const dead: WayOf[] = [];
-    const doors: { placed: PlacedObject; answered: string[] }[] = [];
+    const passed: { placed: PlacedObject; answered: string[] }[] = [];
+    const doors = new Set<PlacedObject>();
+    const worked = new Set<PlacedObject>();
     for (const each of placed) {
         if (!mayLead(each.object.objectId, asked)) {
             continue;
@@ -108,7 +134,14 @@ export const everywhereFrom = async (world: World, driver: ManualTickDriver, lan
             if (isWay(option, name)) {
                 ways.push({ placed: each, option, name });
             } else if (isDoor(option)) {
-                doors.push({ placed: each, answered: ['open'] });
+                if (isWorkedOpen(option)) {
+                    worked.add(each);
+                }
+                if (isWorkedOpen(option) || openOtherwise.has(each.object.objectId)) {
+                    passed.push({ placed: each, answered: ['open'] });
+                } else {
+                    doors.add(each);
+                }
                 // Some take whoever opens them somewhere: the shed in Lumbridge's swamp, a guild's door
                 ways.push({ placed: each, option, name });
             }
@@ -131,7 +164,7 @@ export const everywhereFrom = async (world: World, driver: ManualTickDriver, lan
 
     const reach = new Reach(
         world,
-        doors,
+        passed,
         landings.filter(({ from }) => !from).flatMap(({ at }) => at.map(toTile)),
     );
     const further = new Set(landings.filter(({ from }) => from));
@@ -167,11 +200,18 @@ export const everywhereFrom = async (world: World, driver: ManualTickDriver, lan
             }
         }
         if (!next.length && !landed) {
-            return { reach, placed, gone, dead: dead.filter(way => reach.reaches(way.placed)), shut: staysShut(gone, traveller) };
+            return { reach, placed, gone, dead: dead.filter(way => reach.reaches(way.placed)), shut: staysShut(gone, traveller, worked) };
         }
         const outcomes = await traveller.try(next.map(({ way }) => way));
         outcomes.forEach((outcome, index) => gone.push({ ...next[index], ...outcome }));
         reach.goOnFrom(outcomes.flatMap(({ ends }) => ends));
+        // A door is out of the way once it has opened for somebody, and not before: one may answer only that it is locked
+        for (const door of doors) {
+            if (traveller.hasOpened(door) && reach.reaches(door)) {
+                doors.delete(door);
+                reach.goOnThrough(door);
+            }
+        }
     }
 };
 

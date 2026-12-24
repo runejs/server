@@ -29,7 +29,7 @@ const TOP_LADDER = 2796;
 const TOP_AFTER_QUEST = new Position(2933, 4712, 2);
 /** The ladder up from the ground, which the tower's guard keeps, and the quest that has him let a player by. */
 const GUARDED = 2833;
-const WATCHTOWER = 'rs:watchtower';
+const WATCHTOWER = 'rs:watch_tower';
 const GUARD = 'rs:tower_guard';
 
 /**

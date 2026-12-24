@@ -121,26 +121,26 @@ describe('water and sand', () => {
         await scene.destroy();
     });
 
-    it('fills every bucket held at a sandpit, one every two ticks', async () => {
-        give('rs:bucket', 'rs:bucket', 'rs:bucket');
-        const at = () => scene.world.currentTick;
-        const animations: number[] = [];
-        const animation = jest.spyOn(self(), 'playAnimation').mockImplementation(id => {
-            if (id === FILL_WITH_SAND) {
-                animations.push(at());
-            }
-        });
+    it('fills one bucket a use at a sandpit, into the first free slot', async () => {
+        give('rs:vial', 'rs:bucket', 'rs:bucket', 'rs:bucket');
+        self().removeItem(0);
+        const animation = jest.spyOn(self(), 'playAnimation');
         const sound = jest.spyOn(self().outgoingPackets, 'playSound');
         try {
             await useOn('rs:bucket', 2645, 3222, 3224);
-            await until(() => count('rs:bucket_of_sand') === 3, 14);
-            expect(sound.mock.calls.filter(([id]) => id === SAND_BUCKET)).toHaveLength(3);
+            await until(() => count('rs:bucket_of_sand') > 0, 14);
+            // Time enough for the others, had they followed
+            await time.advance(6);
+            expect(sound.mock.calls.filter(([id]) => id === SAND_BUCKET)).toHaveLength(1);
+            expect(animation.mock.calls.filter(([id]) => id === FILL_WITH_SAND)).toHaveLength(1);
         } finally {
             animation.mockRestore();
             sound.mockRestore();
         }
-        expect(count('rs:bucket_of_sand')).toBe(3);
-        expect(animations.map(tick => tick - animations[0])).toEqual([0, 2, 4]);
+        const held = self()
+            .inventory.items.slice(0, 4)
+            .map(item => item?.itemId ?? null);
+        expect(held).toEqual([gameId('rs:bucket_of_sand'), null, gameId('rs:bucket'), gameId('rs:bucket')]);
         expect(await chat()).toContain('You fill the bucket with sand.');
     });
 

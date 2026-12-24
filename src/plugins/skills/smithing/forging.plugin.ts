@@ -42,7 +42,7 @@ const SMITHBARS_VARP = 210;
 const MODIFIED_SMITH_VARP = 211;
 const DARTS_LEARNED_VARP = 261;
 
-const TOURIST_TRAP = 'rs:tourist_trap';
+const TOURIST_TRAP = 'rs:the_tourist_trap';
 const DEATH_PLATEAU = 'rs:death_plateau';
 
 const completed = (player: Player, questId: string): boolean => player.quests.some(quest => quest.questId === questId && quest.complete);

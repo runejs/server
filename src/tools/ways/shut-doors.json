@@ -1,0 +1,33 @@
+{
+    "opens": {
+        "The Barrows: each run opens some of its doors and keeps others shut": [
+            6716, 6717, 6718, 6719, 6720, 6721, 6722, 6723, 6724, 6725, 6726, 6727, 6728, 6729, 6730, 6731, 6735, 6736, 6737, 6738, 6739,
+            6740, 6741, 6742, 6743, 6744, 6745, 6746, 6747, 6748, 6749, 6750
+        ],
+        "Taverley Dungeon: the jailer drops the key to the cells, and Velrak gives the one to the gate": [2623, 2631],
+        "Draynor Manor's cellar: its levers open them (Ernest the Chicken)": [141, 144, 145],
+        "Varrock's two gangs: who has joined, or done a job for the other, comes in (Shield of Arrav)": [2398, 2399],
+        "The H.A.M. hideout: the lock of the jail is picked": [5501],
+        "Waterbirth's dungeon: somebody stands on a pad before the door": [8958, 8959, 8960],
+        "Prince Ali's cell in Draynor Village: Lady Keli's key, copied (Prince Ali Rescue)": [2881],
+        "The Black Knights' Fortress: whoever is dressed as one of its guards": [2337],
+        "The hut in Edgeville with the dungeon under it: the brass key": [1804],
+        "Draynor Manor's closet: its key (Ernest the Chicken)": [131],
+        "Wydin's back room in Port Sarim: whoever works for him, in a white apron (Pirate's Treasure)": [2069],
+        "Melzar's Maze: Oziach's key, and in it the key each of its creatures drops (Dragon Slayer)": [2595, 2596, 2597, 2598, 2599, 2600, 2601],
+        "The magic door beneath Ice Mountain: the four things of the Oracle's rhyme (Dragon Slayer)": [2586],
+        "Elvarg's gates: whoever has come to kill her (Dragon Slayer)": [2607, 2608],
+        "The Khazard prison and its arena: whoever wears a guard's armour, and the cells with the keys (Fight Arena)": [79, 80, 81, 82]
+    },
+    "stays shut": {
+        "The cage of Wizard Frumscone's practice zombies, under the Wizards' Guild": [2154, 2155],
+        "The trapdoor to the H.A.M. hideout: it is picked, not opened": [5492],
+        "Locked for everybody, in Lost City 377 too": [73, 74, 1589, 1590, 1591],
+        "The cells of Port Sarim and Falador": [9563],
+        "Merlin's workshop, until the Holy Grail, which is not built": [24],
+        "Rellekka's mine, until The Fremennik Trials, which is not built": [4311, 4312],
+        "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
+        "Keep Le Faye's front door, from outside: whoever is in can let themselves out": [71, 72],
+        "The maze of the Rogues' Den, which waits for the end of the freeze": [7256]
+    }
+}

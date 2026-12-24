@@ -109,11 +109,11 @@ describe('a Watchtower teleport tablet broken in Lumbridge', () => {
     });
 
     it('is refused and kept while Watchtower is on the server and not done', async () => {
-        questMap['rs:watchtower'] = { id: 'rs:watchtower' } as Quest;
+        questMap['rs:watch_tower'] = { id: 'rs:watch_tower' } as Quest;
         try {
             expect(await breakOne()).toContain('You need to complete Watch Tower to use this tablet.');
         } finally {
-            delete questMap['rs:watchtower'];
+            delete questMap['rs:watch_tower'];
         }
         expect(tabletsLeft()).toBe(1);
         expect(self().position).toMatchObject(START);

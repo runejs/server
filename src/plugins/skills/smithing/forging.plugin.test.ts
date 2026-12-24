@@ -218,7 +218,7 @@ describe('a make link', () => {
         const smith = createSmith(bars(1, 'rs:bronze_bar'));
         expect(canForge(smith.player, product('dartTips', 'bronze'))).toBe(false);
         expect(smith.player.sendMessage).toHaveBeenCalledWith("You're not sure how to make darts yet.", true);
-        expect(canForge(createSmith(bars(1, 'rs:bronze_bar'), 99, ['rs:tourist_trap']).player, product('dartTips', 'bronze'))).toBe(true);
+        expect(canForge(createSmith(bars(1, 'rs:bronze_bar'), 99, ['rs:the_tourist_trap']).player, product('dartTips', 'bronze'))).toBe(true);
     });
 
     it('names the bars and the product when there are too few bars', () => {

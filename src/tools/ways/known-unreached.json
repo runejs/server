@@ -13,6 +13,7 @@
         "40_51 Ardougne Zoo and its walls": ["rs:archer","rs:monkey","rs:wolf"],
         "40_53": ["rs:duck","rs:duck:45"],
         "40_54": ["object 1308"],
+        "40_148 Frumscone's cage, under the Wizards' Guild": ["rs:zombie:75"],
         "41_48": ["rs:jungle_spider"],
         "41_51 Ardougne Zoo": ["rs:grizzly_bear","rs:unicorn"],
         "42_53": ["object 1281"],
@@ -44,20 +45,6 @@
         "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
         "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
         "45_69 Waterbirth Island and its dungeon": ["rs:dagannoth_prime","rs:dagannoth_rex","rs:dagannoth_supreme","rs:spinolyp","rs:spinolyp:2894","rs:spinolyp:2896"]
-    },
-    "fault WC-9: the staircase 1728 and gates 2154 of Yanille's dungeon are dead": {
-        "40_148 Yanille's dungeon": ["rs:chaos_druid","rs:salarin_the_twisted","rs:sigbert_the_adventurer","rs:zombie:75"],
-        "40_149 Yanille's dungeon": ["rs:poison_spider"]
-    },
-    "fault WC-10: the staircases 11888 to 11890 are dead": {
-        "45_52 Dark Wizards' Tower": ["rs:dark_wizard:3242","rs:dark_wizard:3243","rs:dark_wizard:3244","rs:dark_wizard:3245"]
-    },
-    "fault WC-13: the old ruin entrance 18266 is dead": {
-        "42_151 Witchaven's dungeon": ["object 2099","rs:hellhound","rs:hobgoblin:123","rs:ogre"]
-    },
-    "fault WC-16: Rellekka's mine gate 4311 is dead": {
-        "41_57 Rellekka's mine": ["object 2096","object 2097","object 2100","object 2101","object 2108","object 2109"],
-        "41_58 by Rellekka's mine": ["rs:hobgoblin:123"]
     },
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
@@ -152,6 +139,9 @@
     "quest: Fairytale I - Growing Pains": {
         "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320","rs:fungi:3345"]
     },
+    "quest: Family Crest": {
+        "42_151 Witchaven's dungeon": ["object 2099","rs:hellhound","rs:ogre"]
+    },
     "quest: Fishing Contest": {
         "44_154 under White Wolf Mountain": ["rs:dwarf:120","rs:holoy"]
     },
@@ -163,7 +153,7 @@
     },
     "quest: Heroes' Quest": {
         "42_148 the lava eels' pool": ["object 2630"],
-        "43_49 Scarface Pete's mansion": ["rs:grip","rs:pirate_guard"],
+        "43_49 Scarface Pete's mansion": ["rs:grip","rs:guard_dog","rs:pirate_guard"],
         "45_54 Heroes' Guild": ["object 409","rs:helemos"],
         "45_154 The mine under the Heroes' Guild": ["object 2096","object 2097","object 2102","object 2103","object 2104","object 2105","object 2106","object 2107","rs:blue_dragon","rs:giant_bat"]
     },
@@ -296,7 +286,9 @@
         "39_60 Miscellania": ["object 312","object 1307","object 2096","object 2097","object 4674","rs:alrik","rs:broddi","rs:chicken:1401","rs:chicken:1402","rs:einar","rs:fishmonger:1393","rs:greengrocer:1394","rs:halla","rs:penguin","rs:rabbit:1404","rs:ragnar","rs:ragnvald","rs:rannveig","rs:rooster:1403","rs:skraeling:1389","rs:skraeling:1391","rs:thora","rs:thorhild","rs:valgerd"],
         "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"],
         "40_60 Etceteria": ["object 9034","object 9036","object 15062","rs:banker:1360","rs:chicken:1401","rs:chicken:1402","rs:fishmonger","rs:greengrocer","rs:pyrefiend","rs:rabbit:1404","rs:rooster:1403","rs:skraeling","rs:skraeling:1368"],
-        "40_61 Etceteria": ["rs:penguin"]
+        "40_61 Etceteria": ["rs:penguin"],
+        "41_57 Rellekka's mine": ["object 2096","object 2097","object 2100","object 2101","object 2108","object 2109"],
+        "41_58 by Rellekka's mine": ["rs:hobgoblin:123"]
     },
     "quest: The Giant Dwarf": {
         "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],

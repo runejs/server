@@ -310,6 +310,12 @@ describe("Pirate's Treasure", () => {
         expect(held('rs:karamjan_rum')).toBe(1);
         expect(held('rs:banana')).toBe(0);
         expect(quest().metadata.crateRum).toBe(0);
+        // And out again, which Wydin asks nothing about
+        await player.click((await objectAt('Door', BACK_ROOM_DOOR_AT, 'Open')).ref, 'Open');
+        for (let tick = 0; tick < 15 && server().position.x < BACK_ROOM_DOOR_AT.x; tick++) {
+            await time.advance(1);
+        }
+        expect(server().position.x).toBe(BACK_ROOM_DOOR_AT.x);
     }, 120_000);
 
     it('keeps it all over a relog', async () => {

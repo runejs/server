@@ -35,6 +35,7 @@ describe("Black Knights' Fortress", () => {
     /** South of the guards' entrance, outside the fortress. */
     const OUTSIDE_ENTRANCE = { x: 3016, y: 3511, level: 0 };
     /** In the guards' hall, west of the door to the knights' meeting. */
+    const BEFORE_THE_LARGE_DOORS = { x: 3005, y: 3516, level: 0 };
     const BY_MEETING_DOOR = { x: 3018, y: 3515, level: 0 };
     /** Quests worth 11 quest points; Sheep Shearer's one more makes 12. */
     const ELEVEN_POINTS = {
@@ -301,11 +302,23 @@ describe("Black Knights' Fortress", () => {
         expect(lines).toContain('What was that you muttered?');
         expect(server().position.y).toBeLessThan(3515);
         expect((await journal()).text).toContain('I need to disguise myself to gain entry to the');
+
+        await goTo(BEFORE_THE_LARGE_DOORS);
+        for (const y of [3515, 3516]) {
+            expect((await operate('Large door', { x: 3007, y }, 'Open')).messages).toContain("You can't open this door.");
+        }
+        expect(server().position.x).toBeLessThanOrEqual(3007);
     }, 180_000);
 
     it('walks in dressed as a guard, and pushes the secret wall', async () => {
+        await goTo(OUTSIDE_ENTRANCE);
         await wear('rs:bronze_med_helm');
         await wear('rs:iron_chainbody');
+        // In and out again: nobody asks a guard who leaves
+        await operate('Sturdy door', { x: 3016, y: 3514 }, 'Open');
+        expect(at()).toBe('3016,3515,0');
+        await operate('Sturdy door', { x: 3016, y: 3514 }, 'Open');
+        expect(at()).toBe('3016,3514,0');
         expect(await talkTo('Fortress Guard')).toContain('Hey! Get back on duty!');
         // The door and the wall as OSRS recorded them (1698): their open leaves for two ticks, and their own sounds
         const { seen } = await observing(async () => {

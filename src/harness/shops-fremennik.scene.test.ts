@@ -4,7 +4,7 @@ import { questMap } from '@engine/plugins/loader';
 import type { Quest } from '@engine/world/actor/player/quest';
 import { type ShopVisit, visitShops } from './util/shop-visits';
 
-const QUEST = 'rs:fremennik_trials';
+const QUEST = 'rs:the_fremennik_trials';
 
 const visits: ShopVisit[] = [
     { keeper: 'rs:fish_monger', shop: 'rs:shop/viking_fishmonger', title: 'Fremennik Fish Monger', item: 'rs:lobster_pot', price: 26 },

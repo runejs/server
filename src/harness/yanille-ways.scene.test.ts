@@ -107,14 +107,14 @@ describe("Yanille's ways", () => {
     }, 60_000);
 
     it('climbs to the tower the quest leaves once it is done, and down from there to Yanille', async () => {
-        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watchtower' ? ({ id: key } as never) : null));
-        self().quests.push({ questId: 'rs:watchtower', progress: 'complete', complete: true } as never);
+        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watch_tower' ? ({ id: key } as never) : null));
+        self().quests.push({ questId: 'rs:watch_tower', progress: 'complete', complete: true } as never);
         try {
             await use(placedIn(TOWN, [2796])[0], 'climb-up', [2549, 3112, 1]);
             expect(where()).toEqual([2933, 4712, 2]);
         } finally {
             find.mockRestore();
-            self().quests = self().quests.filter(({ questId }) => questId !== 'rs:watchtower');
+            self().quests = self().quests.filter(({ questId }) => questId !== 'rs:watch_tower');
         }
         const [top] = placedIn({ west: 2926, east: 2940, south: 4704, north: 4720 }, [2797]);
         await use(top, 'climb-down');
@@ -122,7 +122,7 @@ describe("Yanille's ways", () => {
     });
 
     it('is kept from the tower by its guard once Watchtower is on the server and not begun', async () => {
-        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watchtower' ? ({ id: key } as never) : null));
+        const find = jest.spyOn(config, 'findQuest').mockImplementation(key => (key === 'rs:watch_tower' ? ({ id: key } as never) : null));
         try {
             const [ladder] = placedIn(TOWN, [2833]);
             await use(ladder, 'climb-up', [2544, 3112, 0]);

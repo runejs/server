@@ -29,8 +29,12 @@ const KIT: [item: string, amount: number][] = [
 ];
 /** For an object that has to be cut, and for no conversation: the monks let no axe onto Entrana. */
 const AXE = 'rs:rune_axe';
-/** What they wear: boots for the mountains. */
-const WORN: [slot: EquipmentSlot, item: string][] = [['feet', 'rs:climbing_boots']];
+/** What they wear: boots for the mountains, and what the guilds of the cooks and the crafters ask for at their doors. */
+const WORN: [slot: EquipmentSlot, item: string][] = [
+    ['feet', 'rs:climbing_boots'],
+    ['head', 'rs:chef_s_hat'],
+    ['torso', 'rs:brown_apron'],
+];
 /** How long a way may take: a ship's crossing is the longest. */
 const TICKS = 40;
 /** For how many ticks somebody has stood still, with nothing on hand and nothing open, before they are taken to be done. */
@@ -77,6 +81,7 @@ export const otherAnswers = (answers: number[], menus: number[]): number[][] =>
 const UNSENT = new Proxy({} as Player['outgoingPackets'], { get: () => () => undefined });
 
 const tileOf = ({ position: { x, y, level } }: Player): Tile => ({ x, y, level });
+const tileInKey = ({ x, y, level }: Tile): string => `${x},${y},${level}`;
 const samePlace = (one: Tile, other: Tile): boolean => one.x === other.x && one.y === other.y && one.level === other.level;
 
 /**
@@ -96,14 +101,14 @@ export class Traveller {
         const { globalInstance } = world;
         const hide = globalInstance.hideGameObject.bind(globalInstance);
         globalInstance.hideGameObject = object => {
-            this.opened.add(`${object.x},${object.y}`);
+            this.opened.add(tileInKey(object));
             hide(object);
         };
     }
 
     /** Whether the object there has opened, or gone some other way, for anybody so far. */
-    public hasOpened({ x, y }: Tile): boolean {
-        return this.opened.has(`${x},${y}`);
+    public hasOpened({ object }: PlacedObject): boolean {
+        return this.opened.has(tileInKey(object));
     }
 
     /** What comes of each way, by its place in the list. */

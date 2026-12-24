@@ -1464,7 +1464,7 @@
                 "rs:aberrant_specter:1607"
             ],
             "combatLevel": 65,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Aberrant Specters are fetid, vile ghosts. The very smell of them will paralyse and harm you. A nosepeg will help ignore their stink."
         },
         "abyssal_demons": {
@@ -1474,7 +1474,7 @@
                 "rs:abyssal_demon:4230"
             ],
             "combatLevel": 85,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Abyssal Demons are nasty creatures to fight. They aren't really part of this realm, and are able to move very quickly to trap their prey."
         },
         "ankou": {
@@ -1494,7 +1494,7 @@
                 "rs:banshee"
             ],
             "combatLevel": 20,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Banshees use a piercing scream to shock their enemies, you'll need some Earmuffs to protect yourself from them."
         },
         "basilisks": {
@@ -1585,7 +1585,7 @@
                 "rs:king_black_dragon"
             ],
             "combatLevel": 80,
-            "quest": "Dragon Slayer",
+            "quest": "rs:dragon_slayer",
             "tip": "Black Dragons are the strongest dragons and very fierce, watch out for their fiery breath."
         },
         "bloodveld": {
@@ -1595,7 +1595,7 @@
                 "rs:bloodveld:1619"
             ],
             "combatLevel": 50,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Bloodveld are strange demonic creatures, they use their long rasping tongue to feed on just about anything they can find."
         },
         "blue_dragons": {
@@ -1611,7 +1611,7 @@
                 "rs:baby_dragon:4666"
             ],
             "combatLevel": 65,
-            "quest": "Dragon Slayer",
+            "quest": "rs:dragon_slayer",
             "tip": "Blue Dragons aren't as strong as other dragons but they're still very powerful, watch out for their fiery breath."
         },
         "bronze_dragons": {
@@ -1620,7 +1620,7 @@
                 "rs:bronze_dragon"
             ],
             "combatLevel": 75,
-            "quest": "Dragon Slayer",
+            "quest": "rs:dragon_slayer",
             "tip": "Bronze Dragons are the weakest of the metallic dragons, their bronze scales are far thicker than normal bronze armour."
         },
         "catablepon": {
@@ -1662,7 +1662,7 @@
                 "rs:cave_horror:4357"
             ],
             "combatLevel": 85,
-            "quest": "Cabin Fever",
+            "quest": "rs:cabin_fever",
             "tip": "Cave Horrors can be found under Mos Le'Harmless. You will need a Witchwood Icon to fight them effectively."
         },
         "cave_slime": {
@@ -1714,7 +1714,7 @@
                 "rs:crawling_hand:1657",
                 "rs:crawling_hand:4226"
             ],
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Crawling Hands are undead severed hands, fast and dexterous they claw their victims."
         },
         "crocodiles": {
@@ -1749,7 +1749,7 @@
                 "rs:dagannoth_rex"
             ],
             "combatLevel": 75,
-            "quest": "Horror from the Deep",
+            "quest": "rs:horror_from_the_deep",
             "tip": "Dagannoth are large sea dwelling creatures which are very aggressive. You'll often find them in caves near sea water."
         },
         "dark_beasts": {
@@ -1758,7 +1758,7 @@
                 "rs:dark_beast"
             ],
             "combatLevel": 90,
-            "quest": "Mourning's End Part II",
+            "quest": "rs:mournings_ends_part_2",
             "tip": "Dark Beasts are large, dog-like predators. Their massively muscled bodies protect them from crushing weapons."
         },
         "dogs": {
@@ -1780,7 +1780,7 @@
                 "rs:dust_devil"
             ],
             "combatLevel": 70,
-            "quest": "Desert Treasure",
+            "quest": "rs:desert_treasure",
             "tip": "Dust Devils use clouds of dust, sand, ash, and whatever else they can inhale to blind and disorientate their victims."
         },
         "dwarves": {
@@ -1843,7 +1843,7 @@
                 "rs:ysgawyn"
             ],
             "combatLevel": 70,
-            "quest": "Regicide",
+            "quest": "rs:regicide",
             "tip": "Elves are quick, agile, and vicious fighters which often favour bows and polearms."
         },
         "fever_spiders": {
@@ -1852,7 +1852,7 @@
                 "rs:fever_spider"
             ],
             "combatLevel": 40,
-            "quest": "Rum Deal",
+            "quest": "rs:rum_deal",
             "tip": "Fever Spiders are giant spiders that carry the deadly Spider Fever. If you don't want to catch it I suggest you wear Slayer Gloves to fight them."
         },
         "fire_giants": {
@@ -1886,7 +1886,7 @@
                 "rs:gargoyle:1611"
             ],
             "combatLevel": 80,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Gargoyles are winged creatures of stone. You'll need to fight them to near death before breaking them apart with a Rock Hammer."
         },
         "ghosts": {
@@ -1914,7 +1914,7 @@
                 "rs:ghoul"
             ],
             "combatLevel": 25,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Ghouls aren't undead but they are stronger and tougher than they look. However they're also very cowardly and will run if they're losing a fight."
         },
         "goblins": {
@@ -2020,7 +2020,7 @@
                 "rs:green_dragon:4680"
             ],
             "combatLevel": 52,
-            "quest": "Dragon Slayer",
+            "quest": "rs:dragon_slayer",
             "tip": "Green Dragons are the weakest dragon but still very powerful, watch out for their fiery breath."
         },
         "harpie_bug_swarms": {
@@ -2108,7 +2108,7 @@
                 "rs:infernal_mage:1647"
             ],
             "combatLevel": 40,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Infernal Mages are dangerous spell users, beware of their magic spells and go properly prepared."
         },
         "iron_dragons": {
@@ -2117,7 +2117,7 @@
                 "rs:iron_dragon"
             ],
             "combatLevel": 80,
-            "quest": "Dragon Slayer",
+            "quest": "rs:dragon_slayer",
             "tip": "Iron Dragons are some of the weaker metallic dragons, their iron scales are far thicker than normal iron armour."
         },
         "jellies": {
@@ -2144,7 +2144,7 @@
                 "rs:jungle_horror:4352"
             ],
             "combatLevel": 65,
-            "quest": "Cabin Fever",
+            "quest": "rs:cabin_fever",
             "tip": "Jungle Horrors can be found all over Mos Le'Harmless. They are strong and aggressive, so watch out!"
         },
         "kalphite": {
@@ -2173,7 +2173,7 @@
                 "rs:killerwatt:3202"
             ],
             "combatLevel": 50,
-            "quest": "Ernest the Chicken",
+            "quest": "rs:ernest_the_chicken",
             "tip": "Killerwatts store huge amounts of energy in their bodies, which is released if they are touched. You'll need to wear heavily insulated boots to counter this shocking effect."
         },
         "kurask": {
@@ -2228,7 +2228,7 @@
                 "rs:mogre"
             ],
             "combatLevel": 30,
-            "quest": "Skippy and the Mogres",
+            "quest": "rs:skippy_and_the_mogres",
             "tip": "Mogres are a type of aquatic Ogre that is often mistaken for a giant mudskipper. You have to force them out of the water with a fishing explosive."
         },
         "monkeys": {
@@ -2297,7 +2297,7 @@
                 "rs:zygomite:3347"
             ],
             "combatLevel": 60,
-            "quest": "Lost City",
+            "quest": "rs:lost_city",
             "tip": "Mutated Zygomites are hard to destroy. They regenerate quickly so you will need to finish them with fungicide."
         },
         "nechryael": {
@@ -2306,7 +2306,7 @@
                 "rs:nechryael"
             ],
             "combatLevel": 85,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Nechryael are demons of decay which summon small winged beings to help them fight their victims."
         },
         "ogres": {
@@ -2326,7 +2326,7 @@
                 "rs:otherworldly_being"
             ],
             "combatLevel": 40,
-            "quest": "Lost City",
+            "quest": "rs:lost_city",
             "tip": "Otherworldly Beings are ethereal beings making them weak to magical attack."
         },
         "pyrefiends": {
@@ -2373,7 +2373,7 @@
                 "rs:sea_snake_young"
             ],
             "combatLevel": 50,
-            "quest": "Royal Trouble",
+            "quest": "rs:royal_trouble",
             "tip": "Sea Snakes are long and slithery with a venomous bite. The larger ones are more poisonous, so keep an eye on your health."
         },
         "shades": {
@@ -2401,7 +2401,7 @@
                 "rs:shadow_warrior"
             ],
             "combatLevel": 60,
-            "quest": "Legends' Quest",
+            "quest": "rs:legends_quest",
             "tip": "Shadow Warriors are dark and mysterious, they hide in the shadows so be wary of ambushes."
         },
         "skeletal_wyverns": {
@@ -2413,7 +2413,7 @@
                 "rs:skeletal_wyvern:3071"
             ],
             "combatLevel": 70,
-            "quest": "Elemental Workshop I",
+            "quest": "rs:elemental_workshop_i",
             "tip": "Skeletal Wyverns are extremely dangerous and they are hard to hit with arrows as they slip right through. To stand a good chance of surviving you'll need some elemental shielding from its icy breath."
         },
         "skeletons": {
@@ -2482,7 +2482,7 @@
                 "rs:steel_dragon:3590"
             ],
             "combatLevel": 85,
-            "quest": "Dragon Slayer",
+            "quest": "rs:dragon_slayer",
             "tip": "Steel Dragons are dangerous metallic dragons, their steel scales are far thicker than normal steel armour."
         },
         "suqah": {
@@ -2498,7 +2498,7 @@
                 "rs:suqah:4533"
             ],
             "combatLevel": 85,
-            "quest": "Lunar Diplomacy",
+            "quest": "rs:lunar_diplomacy",
             "tip": "Suqahs can only be found on the mystical Lunar Isle. They are capable of melee and magic attacks and often drop hide, teeth and herbs!"
         },
         "trolls": {
@@ -2566,7 +2566,7 @@
                 "rs:vampire:1225"
             ],
             "combatLevel": 35,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Vampires are extremely powerful beings. They feed on the blood of the living so watch out you don't get bitten."
         },
         "wall_beasts": {
@@ -2594,7 +2594,7 @@
                 "rs:wolfwoman:1035"
             ],
             "combatLevel": 60,
-            "quest": "Priest in Peril",
+            "quest": "rs:priest_in_peril",
             "tip": "Werewolves are feral creatures, they are strong and tough with sharp claws and teeth."
         },
         "wolves": {

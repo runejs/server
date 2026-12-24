@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { type Waiting, givenTwice } from '../dead-clicks/waiting';
-import { WAITING_WAYS, deadWithoutReason, waysWaiting } from './dead';
-import { sidesOf } from './journey';
+import { SHUT_DOORS, type ShutDoors, WAITING_WAYS, deadWithoutReason, doorsIn, shutWithoutReason, waysWaiting } from './dead';
+import { sidesOf, tookThrough } from './journey';
 import type { WayOf } from './journey';
 import { type Known, extended, newOnes, questsBuilt, trimmed, written } from './known';
 import { type Landing, landingsGone } from './landings';
@@ -74,6 +74,17 @@ describe('the ways', () => {
         expect(isWay('chop-down', 'Jungle Tree')).toBe(false);
     });
 
+    it('lead through a door only when it lies between: stepping up to it is not enough', () => {
+        // The large door of the Black Knights' Fortress, which closes the west edge of its tile
+        const door = { object: { objectId: 73, x: 3008, y: 3516, level: 0, type: 0, orientation: 0 }, at: { x: 3008, y: 3516, level: 0 } };
+        const at = (x: number, y: number, level = 0) => ({ x, y, level });
+        expect(tookThrough(door, at(3007, 3515), at(3007, 3516), "You can't open this door.")).toBe(false);
+        expect(tookThrough(door, at(3008, 3515), at(3008, 3516))).toBe(false);
+        expect(tookThrough(door, at(3007, 3516), at(3008, 3516), 'You go through the door.')).toBe(true);
+        expect(tookThrough(door, at(3007, 3516), at(2874, 9750))).toBe(true);
+        expect(tookThrough(door, at(3007, 3516), at(3007, 3516, 1))).toBe(true);
+    });
+
     it('are tried from each side of an object, but from no corner', () => {
         const around = [0, 1, 2].flatMap(x => [0, 1, 2].map(y => ({ x, y, level: 0 })));
         expect(sidesOf(around).map(side => side.map(({ x, y }) => [x, y]))).toEqual([[[1, 0]], [[1, 2]], [[0, 1]], [[2, 1]], [[1, 1]]]);
@@ -129,5 +140,17 @@ describe('a way that does nothing where a player stands', () => {
 
     it('has one reason and no more', () => {
         expect(givenTwice(JSON.parse(readFileSync(WAITING_WAYS, 'utf8')))).toEqual([]);
+    });
+
+    it('may be a door that stays shut, for a reason the list has', () => {
+        const known: ShutDoors = { opens: { 'a key': [2623] }, 'stays shut': { 'a cage': [2154] } };
+        const [locked, cage, stranger] = [way(2623, 'open', 'Gate'), way(2154, 'open', 'Gate'), way(141, 'open', 'Door')];
+        expect(shutWithoutReason([locked, cage, stranger], known)).toEqual([stranger]);
+    });
+
+    it('opens to a key or to nobody, not both', () => {
+        const known: ShutDoors = JSON.parse(readFileSync(SHUT_DOORS, 'utf8'));
+        const opens = doorsIn(known.opens);
+        expect([...doorsIn(known['stays shut'])].filter(id => opens.has(id))).toEqual([]);
     });
 });

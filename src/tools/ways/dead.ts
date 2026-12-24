@@ -1,13 +1,28 @@
 import { join } from 'path';
 import type { Tile } from '../dead-clicks/places';
 import { type Waiting, stillWaiting, withoutReason } from '../dead-clicks/waiting';
-import type { WayOf } from './journey';
+import type { Journey, WayOf } from './journey';
 
 /**
  * Why a door, a ladder, a gate or a cave mouth that a player can stand beside does nothing (waiting-ways.json): under each
  * reason, the object and its option, `4493 climb-up`. known-dead.json has them among thousands of others, most of them where
  * nobody comes; what bars a player's way has to work, or somebody has to have written here why it does not.
  */
+/**
+ * The doors that stay shut for the stand-in (shut-doors.json), by object id under what is the matter with them: those that open to
+ * a key, a lever or a second player, which the walk goes through, and those that open to nobody, which it does not.
+ */
+export const SHUT_DOORS = join('src', 'tools', 'ways', 'shut-doors.json');
+export type ShutDoors = Record<'opens' | 'stays shut', Record<string, number[]>>;
+
+export const doorsIn = (doors: Record<string, number[]>): Set<number> => new Set(Object.values(doors).flat());
+
+/** The doors that answered and stayed shut, and that the list has under neither. */
+export const shutWithoutReason = (shut: Journey['shut'], known: ShutDoors): Journey['shut'] => {
+    const named = new Set([...doorsIn(known.opens), ...doorsIn(known['stays shut'])]);
+    return shut.filter(({ placed }) => !named.has(placed.object.objectId));
+};
+
 export const WAITING_WAYS = join('src', 'tools', 'ways', 'waiting-ways.json');
 
 const keyOf = ({ placed }: WayOf): string => String(placed.object.objectId);

@@ -5,11 +5,14 @@ import { Sound, onObstacle, pDelay, tick, walkOverTo } from '@plugins/skills/agi
 
 /**
  * Cave mouths that anybody may walk into, and the ways back out: the Fremennik Slayer Dungeon east of Rellekka, the skeletal
- * wyverns' cavern in the Asgarnian Ice Dungeon, and the Goblin Cave east of the Fishing Guild.
+ * wyverns' cavern in the Asgarnian Ice Dungeon, the Goblin Cave east of the Fishing Guild, and the dungeon under Witchaven's old
+ * ruin, which asked for nothing in 2006 (the RuneScape wiki, 29 December 2006): only what lies behind its false wall is The Slug
+ * Menace's.
  */
 
 const SLAYER_DUNGEON = { in: 'rs:object/4499', out: 'rs:object/4500' };
 const ICY_CAVERN = { in: 'rs:object/10596', out: 'rs:object/10595' };
+const OLD_RUIN = { in: 'rs:object/18266', out: 'rs:object/18427' };
 const GOBLIN_CAVE = { in: 'rs:object/2', out: 'rs:object/13' };
 
 const into =
@@ -71,6 +74,26 @@ export default {
             options: 'enter',
             walkTo: true,
             handler: into(3056, 9562, 'You leave the icy cavern.'),
+        },
+        // Down two ticks after arriving, as recorded (cap3965).
+        // UNVERIFIED (MR-39): that nothing is played on the way, which that recording could not show, and the way up, taken to come
+        // out where one goes in. A recording of both would settle them.
+        {
+            type: 'object_interaction',
+            objectIds: OLD_RUIN.in,
+            options: 'climb-down',
+            walkTo: true,
+            scriptArriveDelay: true,
+            handler: into(2696, 9684),
+        },
+        {
+            type: 'object_interaction',
+            objectIds: OLD_RUIN.out,
+            at: { x: 2696, y: 9682, level: 0 },
+            options: 'climb-up',
+            walkTo: true,
+            scriptArriveDelay: true,
+            handler: into(2697, 3283),
         },
         { type: 'object_interaction', objectIds: GOBLIN_CAVE.in, options: 'enter', walkTo: true, arriveDelay: false, handler: crawlIn },
         { type: 'object_interaction', objectIds: GOBLIN_CAVE.out, options: 'climb-over', walkTo: true, handler: climbOut },

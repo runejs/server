@@ -7,6 +7,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Opened, walkOnFoot } from './util/walk-on-foot';
 
 /**
  * Ernest the Chicken played through the client, the 2006 rework: Veronica, the manor's front doors (which slam shut
@@ -26,6 +27,25 @@ describe('Ernest the Chicken', () => {
     const LEVER_BITS = 0b1111110;
     const BY_VERONICA = { x: 3110, y: 3333, level: 0 };
     const OUTSIDE_THE_FRONT_DOORS = { x: 3108, y: 3350, level: 0 };
+    /** From the library by the north hall and the kitchen to the room with the back door. */
+    const THROUGH_THE_MANOR = [
+        { x: 3103, y: 3362 },
+        { x: 3103, y: 3366 },
+        { x: 3104, y: 3369 },
+        { x: 3111, y: 3370 },
+        { x: 3117, y: 3362 },
+        { x: 3121, y: 3357 },
+    ];
+    /** By the garden's east side and the front of the manor. */
+    const ROUND_TO_VERONICA = [
+        { x: 3128, y: 3363 },
+        { x: 3128, y: 3355 },
+        { x: 3119, y: 3350 },
+        { x: 3109, y: 3345 },
+        { x: 3110, y: 3334 },
+    ];
+    const BACK_DOOR_AT = { x: 3123, y: 3361 };
+    const OUTSIDE_THE_BACK_DOOR = { x: 3123, y: 3361 };
     const IN_ODDENSTEINS_ROOM = { x: 3110, y: 3364, level: 2 };
     const BY_THE_FOUNTAIN = { x: 3089, y: 3335, level: 0 };
     const BY_THE_COMPOST = { x: 3086, y: 3360, level: 0 };
@@ -351,6 +371,11 @@ describe('Ernest the Chicken', () => {
         expect(at().x).toBeGreaterThanOrEqual(3108);
         await take('Rubber tube', RUBBER_TUBE_AT);
         expect(held('rs:rubber_tube')).toBe(1);
+        // Locked from inside too, and the key lets the player out
+        await clickInView((await object('Door', { x: 3107, y: 3367 })).ref, 'Open');
+        expect(await messagesUntil('You go through the door.')).toEqual(['You unlock the door.', 'You go through the door.']);
+        await time.advance(2);
+        expect(at().x).toBeLessThanOrEqual(3107);
     }, 120_000);
 
     it('finds the secret door behind the library’s bookcases and climbs down to the maze', async () => {
@@ -444,8 +469,16 @@ describe('Ernest the Chicken', () => {
         expect([at().x, at().y]).toEqual([3098, 3358]);
     }, 120_000);
 
-    it('tells Veronica that Ernest is a chicken', async () => {
-        await goTo(BY_VERONICA);
+    it('goes out by the back door, the only way out of the manor, and tells Veronica that Ernest is a chicken', async () => {
+        const doors: Opened[] = [];
+        for (const landmark of THROUGH_THE_MANOR) {
+            doors.push(...(await walkOnFoot(player, time, landmark, 1)));
+        }
+        doors.push(...(await walkOnFoot(player, time, OUTSIDE_THE_BACK_DOOR)));
+        expect(doors).toContainEqual({ name: 'Door', at: BACK_DOOR_AT });
+        for (const landmark of ROUND_TO_VERONICA) {
+            await walkOnFoot(player, time, landmark, 1);
+        }
         const said = await talkTo('Veronica');
         expect(said).toContain("Yes, he's a chicken.");
         expect(said).toContain('Eeeeeek!');

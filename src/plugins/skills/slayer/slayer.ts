@@ -62,13 +62,7 @@ export const taskSlayerLevel = (task: SlayerTask): number => Math.max(1, ...task
  * Whether a quest a task or master names is done: a quest the server does not have yet counts as done, as
  * `hasQuestRequirement` has it, so a task is not held back by a quest nobody can play.
  */
-const questDone = (player: Player, name: string | undefined): boolean => {
-    if (!name) {
-        return true;
-    }
-    const quest = Object.values(questMap).find(each => each.name.toLowerCase() === name.replace(/ \(.*\)$/, '').toLowerCase());
-    return quest ? player.hasQuestRequirement(quest.id) : true;
-};
+const questDone = (player: Player, quest: string | undefined): boolean => !quest || !questMap[quest] || player.hasQuestRequirement(quest);
 
 /** Whether a master takes a player of these levels on. */
 export const masterTakes = (master: SlayerMaster, combatLevel: number, slayerLevel: number): boolean =>

@@ -1,7 +1,8 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { WAITING_WAYS } from '../ways/dead';
 import { MADE_BY, itemSources } from './report';
-import { WAITING_ITEMS, WAITING_NPCS, type Waiting, givenTwice, isTalk, stillWaiting, withoutReason } from './waiting';
+import { WAITING_ITEMS, WAITING_NPCS, type Waiting, givenTwice, isTalk, stillWaiting, withoutReason, writtenWaiting } from './waiting';
 
 describe('the options that wait for something', () => {
     const waiting: Waiting = { 'The dwarf cannon': ['rs:cannon_base set-up'], Farming: ['rs:basket fill', 'rs:compost empty'] };
@@ -34,5 +35,10 @@ describe('the options that wait for something', () => {
         const list: Waiting = JSON.parse(readFileSync(file, 'utf8'));
         expect(givenTwice(list)).toEqual([]);
         expect(Object.keys(list).filter(reason => reason.split(' ').length < 3)).toEqual([]);
+    });
+
+    it.each([WAITING_ITEMS, WAITING_NPCS, WAITING_WAYS])('are written as they are kept, so that a trim changes no other line: %s', file => {
+        const kept = readFileSync(file, 'utf8');
+        expect(writtenWaiting(JSON.parse(kept))).toBe(kept);
     });
 });

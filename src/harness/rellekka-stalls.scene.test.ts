@@ -21,7 +21,7 @@ describe("Rellekka's market stalls", () => {
     const BARE = 4276;
     const FISH = { id: 4277, x: 2638, y: 3672 };
     const FUR = { id: 4278, x: 2638, y: 3676 };
-    const QUEST = 'rs:fremennik_trials';
+    const QUEST = 'rs:the_fremennik_trials';
     /** Parked out of the stalls' sight until a test wants them there. */
     const PARKED = new Position(2660, 3657, 0);
     let scene: Scene;

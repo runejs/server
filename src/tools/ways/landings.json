@@ -63,5 +63,15 @@
         "in": "src/plugins/skills/runecrafting/abyss-teleport.plugin.ts",
         "from": [[3106, 3558, 0]],
         "at": [[3042, 4810, 0], [3027, 4812, 0], [3017, 4822, 0], [3017, 4834, 0], [3020, 4843, 0], [3029, 4852, 0], [3039, 4856, 0], [3050, 4852, 0], [3061, 4840, 0], [3063, 4831, 0], [3060, 4822, 0], [3050, 4812, 0]]
+    },
+    "The pits under Yanille's Agility Dungeon, off the monkey bars": {
+        "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
+        "from": [[2598, 9489, 0]],
+        "at": [[2598, 9556, 0]]
+    },
+    "And off its ledge": {
+        "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
+        "from": [[2580, 9512, 0]],
+        "at": [[2578, 9580, 0]]
     }
 }
