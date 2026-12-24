@@ -181,6 +181,14 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Father Urhney's hut in Lumbridge Swamp, from The Restless Ghost's rework (farming_shed_poordoor): it has no open form of its own,
+        // and OSRS's recordings have it open to the Barbarian Village's, with the ordinary door's sound (cap1694 t4836), and shut again
+        // to itself (cap364 t2804)
+        closed: 15056,
+        open: 11617,
+        hinge: 'RIGHT',
+    },
+    {
         closed: 11621,
         open: 11625,
         hinge: 'LEFT',
@@ -324,6 +332,14 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
         sounds: BIG_DOOR,
     },
+    {
+        // The Slayer Tower's, to the gargoyles on the top floor: its open leaf stands as recorded (OSRS cap1142 t16)
+        // UNVERIFIED (MF-92): its sound, taken to be that of the tower's other doors. A recording of it opening would settle it.
+        closed: 5126,
+        open: 5128,
+        hinge: 'RIGHT',
+        sounds: BIG_DOOR,
+    },
 ];
 
 /** Whether the map itself has the object on the tile. */
@@ -452,6 +468,8 @@ export default {
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
+                'rs:object/5126',
+                'rs:object/5128',
                 'rs:object/11470',
                 'rs:object/11471',
                 'rs:object/7259',
@@ -471,6 +489,7 @@ export default {
                 'rs:object/12348',
                 'rs:object/11616',
                 'rs:object/11617',
+                'rs:object/15056',
                 'rs:object/14749',
                 'rs:object/14750',
                 'rs:object/8695',

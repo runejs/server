@@ -41,27 +41,13 @@
     "fault JM-14: nobody sails to Waterbirth Island": {
         "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
         "29_68 Waterbirth Island and its dungeon": ["rs:dagannoth:2887","rs:dagannoth:2888","rs:giant_rock_crab:2885","rs:wallasalki:2884"],
-        "38_158 Waterbirth Island and its dungeon": ["rs:dagannoth:2455"],
-        "39_58 Waterbirth Island and its dungeon": ["rs:hobgoblin"],
-        "39_158 Waterbirth Island and its dungeon": ["rs:dagannoth:2456","rs:wallasalki"],
         "45_69 Waterbirth Island and its dungeon": ["rs:dagannoth_prime","rs:dagannoth_rex","rs:dagannoth_supreme","rs:spinolyp","rs:spinolyp:2894","rs:spinolyp:2896"]
     },
-    "fault WC-1: the door 15056 of Father Urhney's hut is dead": {
-        "49_49 Father Urhney's hut": ["rs:father_urhney"]
+    "fault WC-5: the volcano's rocks 492 and rope 1764 are dead": {
+        "44_149 Karamja Dungeon": ["object 2098","rs:deadly_red_spider","rs:giant_bat","rs:lesser_demon","rs:skeleton"]
     },
-    "fault WC-2: the staircases 4493 to 4496 and doors 10527 and 10529 are dead": {
-        "53_55 Slayer Tower": ["rs:abyssal_demon","rs:bloodveld","rs:bloodveld:1619","rs:gargoyle","rs:infernal_mage","rs:infernal_mage:1644","rs:infernal_mage:1645","rs:infernal_mage:1646","rs:infernal_mage:1647","rs:nechryael"]
-    },
-    "fault WC-3: the ladders 1765 to 1768 of the Lava Maze are dead": {
-        "35_73 King Black Dragon's lair": ["rs:king_black_dragon"],
-        "47_160 Lava Maze Dungeon": ["object 2106","rs:black_dragon","rs:greater_demon","rs:poison_spider"]
-    },
-    "fault WC-7: the Fremennik Slayer Dungeon's entrance 4499 is dead": {
-        "42_156 Fremennik Slayer Dungeon": ["rs:basilisk","rs:jelly","rs:jelly:1638","rs:jelly:1639","rs:jelly:1640","rs:jelly:1641","rs:jelly:1642","rs:kurask","rs:kurask:1609","rs:turoth:1627","rs:turoth:1628","rs:turoth:1629","rs:turoth:1630"],
-        "43_156 Fremennik Slayer Dungeon": ["rs:cave_crawler","rs:cave_crawler:1601","rs:cave_crawler:1602","rs:cave_crawler:1603","rs:cockatrice","rs:pyrefiend","rs:pyrefiend:1634","rs:pyrefiend:1635","rs:pyrefiend:1636","rs:rockslug"]
-    },
-    "fault WC-8: the Goblin Cave's entrance 2 is dead": {
-        "40_153 Goblin Cave": ["rs:dungeon_rat","rs:giant_bat","rs:goblin","rs:goblin_with_helmet","rs:goblin_with_spear","rs:rat"]
+    "fault WC-6: the TzHaar's cave entrance 9358 is dead": {
+        "38_80 TzHaar City": ["object 9390","object 15576","object 15577","object 15578","object 15579","object 15580","object 15581","rs:tzhaar_hur_lek","rs:tzhaar_hur_tel","rs:tzhaar_hur:2600","rs:tzhaar_hur:2601","rs:tzhaar_hur:2602","rs:tzhaar_hur:2603","rs:tzhaar_ket_zuh","rs:tzhaar_ket:2614","rs:tzhaar_ket:2615","rs:tzhaar_ket:2616","rs:tzhaar_mej","rs:tzhaar_mej_roh","rs:tzhaar_mej:2592","rs:tzhaar_mej:2595","rs:tzhaar_mej:2597","rs:tzhaar_xil:2606","rs:tzhaar_xil:2607","rs:tzhaar_xil:2608","rs:tzhaar_xil:2609"]
     },
     "fault WC-9: the staircase 1728 and gates 2154 of Yanille's dungeon are dead": {
         "40_148 Yanille's dungeon": ["rs:chaos_druid","rs:salarin_the_twisted","rs:sigbert_the_adventurer","rs:zombie:75"],
@@ -70,20 +56,8 @@
     "fault WC-10: the staircases 11888 to 11890 are dead": {
         "45_52 Dark Wizards' Tower": ["rs:dark_wizard:3242","rs:dark_wizard:3243","rs:dark_wizard:3244","rs:dark_wizard:3245"]
     },
-    "fault WC-11: the ladders 14745 to 14747 are dead": {
-        "47_56 Dark Warriors' Fortress": ["rs:dark_warrior"]
-    },
-    "fault WC-12: the Wilderness course's ladder 14758 is dead": {
-        "46_161 under the Wilderness course": ["rs:skeleton:92"]
-    },
     "fault WC-13: the old ruin entrance 18266 is dead": {
         "42_151 Witchaven's dungeon": ["object 2099","rs:hellhound","rs:hobgoblin:123","rs:ogre"]
-    },
-    "fault WC-14: Golrie's ladder 5250 is dead": {
-        "39_149 under the Tree Gnome Village": ["rs:giant_bat","rs:hobgoblin","rs:zombie","rs:zombie:75"]
-    },
-    "fault WC-15: the wyverns' cavern 10596 is dead": {
-        "47_149 Asgarnian Ice Dungeon, the wyverns": ["rs:skeletal_wyvern","rs:skeletal_wyvern:3069","rs:skeletal_wyvern:3070","rs:skeletal_wyvern:3071"]
     },
     "fault WC-16: Rellekka's mine gate 4311 is dead": {
         "41_57 Rellekka's mine": ["object 2096","object 2097","object 2100","object 2101","object 2108","object 2109"],
@@ -91,9 +65,6 @@
     },
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
-    },
-    "fault WC-18: the climbing rocks 16535 and 16536 are dead": {
-        "52_44 Agility Pyramid": ["rs:simon_templeton"]
     },
     "freeze: Pest Control": {
         "41_41 Void Knights' Outpost": ["object 14367","rs:banker","rs:squire:3796","rs:squire:3798","rs:squire:3799","rs:warrior:1318"]

@@ -65,7 +65,7 @@ const sailorsVoyage = (sailor: Npc): Voyage => (sailor.position.x < 2815 ? TO_BR
 /** The officer's boarding: one line, "You pay 30 coins and board the ship." (Lost City 377's $sail_msg, and the wiki). */
 const OFFICER_PAID = 'You pay 30 coins and board the ship.';
 
-const sail = (player: Player, voyage: Voyage): Promise<void> => setSail(player, voyage, 'and board the ship.');
+const sail = (player: Player, voyage: Voyage): Promise<boolean> => setSail(player, voyage, 'and board the ship.');
 
 /**
  * Pay-fare, the 435's third option on the sailors and the customs officer (OSRS's, since May 2006): no dialogue and

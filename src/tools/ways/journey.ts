@@ -8,8 +8,8 @@ import type { Tile } from '../dead-clicks/places';
 import { isTalk } from '../dead-clicks/waiting';
 import { type PlacedObject, Reach } from '../dead-clicks/walk';
 import { type Landing, toTile } from './landings';
-import { isDoor, isPassage, isWay } from './options';
-import { Traveller, type Way } from './traveller';
+import { isDoor, isFurniture, isPassage, isWay } from './options';
+import { type Outcome, Traveller, type Way } from './traveller';
 
 /**
  * The tiles along each of an object's four sides, from all those around it. A way is tried from every side a player gets to, since
@@ -44,23 +44,55 @@ const mayLead = (objectId: number, asked: Map<number, boolean>): boolean => {
     return may;
 };
 
-export interface Gone {
+export interface Gone extends Outcome {
     way: Way;
     name: string;
-    ends: Tile[];
 }
 
+/** A way on an object, by what the object is called. */
+export interface WayOf {
+    placed: PlacedObject;
+    option: string;
+    name: string;
+}
+
+export interface Journey {
+    reach: Reach;
+    placed: PlacedObject[];
+    gone: Gone[];
+    /** What a player can stand beside that ought to take them on, and that nothing answers. */
+    dead: WayOf[];
+    /** The doors that answer a player and stay shut for them, with what is said. The walk goes through them all the same. */
+    shut: (WayOf & { said?: string })[];
+}
+
+const placeOf = ({ object, at }: PlacedObject): string => `${object.objectId}@${at.x},${at.y},${at.level}`;
+
+/** The doors nobody has got through or seen open, from any side. */
+const staysShut = (gone: Gone[], traveller: Traveller): Journey['shut'] => {
+    const doors = new Map<string, Journey['shut'][number]>();
+    const open = new Set<string>();
+    for (const { way, name, ends, said } of gone) {
+        if (!('placed' in way) || !isDoor(way.option) || isFurniture(name)) {
+            continue;
+        }
+        const key = placeOf(way.placed);
+        if (ends.length || traveller.hasOpened(way.placed.at)) {
+            open.add(key);
+        }
+        doors.set(key, { placed: way.placed, option: way.option, name, said: doors.get(key)?.said ?? said });
+    }
+    return [...doors].filter(([key]) => !open.has(key)).map(([, door]) => door);
+};
+
 /** Everywhere a player gets to from the landings: on foot, through the doors that answer, and by every way that takes them on. */
-export const everywhereFrom = async (
-    world: World,
-    driver: ManualTickDriver,
-    landings: Landing[],
-): Promise<{ reach: Reach; gone: Gone[]; placed: PlacedObject[] }> => {
+export const everywhereFrom = async (world: World, driver: ManualTickDriver, landings: Landing[]): Promise<Journey> => {
     loadWholeMap(world);
     const optionsOf = objectOptions();
     const placed = objectsOn(world);
     const asked = new Map<number, boolean>();
-    const ways: { placed: PlacedObject; option: string; name: string }[] = [];
+    const ways: WayOf[] = [];
+    const dead: WayOf[] = [];
     const doors: { placed: PlacedObject; answered: string[] }[] = [];
     for (const each of placed) {
         if (!mayLead(each.object.objectId, asked)) {
@@ -68,6 +100,9 @@ export const everywhereFrom = async (
         }
         for (const { option, answer, name } of optionsOf(each.object, each.at)) {
             if (answer === 'never') {
+                if ((isWay(option, name) || isDoor(option)) && !isFurniture(name)) {
+                    dead.push({ placed: each, option, name });
+                }
                 continue;
             }
             if (isWay(option, name)) {
@@ -104,12 +139,12 @@ export const everywhereFrom = async (
     const gone: Gone[] = [];
     const tried = new Set<string>();
     for (;;) {
-        const next: Omit<Gone, 'ends'>[] = [];
+        const next: Omit<Gone, keyof Outcome>[] = [];
         const once = (key: string): boolean => !tried.has(key) && !!tried.add(key);
         for (const { placed: each, option, name } of ways) {
             for (const [side, tiles] of sidesOf(reach.besides(each)).entries()) {
                 const from = tiles.find(tile => reach.has(tile));
-                if (from && once(`${each.object.objectId}@${each.at.x},${each.at.y},${each.at.level} ${option} ${side}`)) {
+                if (from && once(`${placeOf(each)} ${option} ${side}`)) {
                     next.push({ way: { from, option, placed: each }, name });
                 }
             }
@@ -132,11 +167,11 @@ export const everywhereFrom = async (
             }
         }
         if (!next.length && !landed) {
-            return { reach, gone, placed };
+            return { reach, placed, gone, dead: dead.filter(way => reach.reaches(way.placed)), shut: staysShut(gone, traveller) };
         }
-        const ends = await traveller.try(next.map(({ way }) => way));
-        ends.forEach((places, index) => gone.push({ ...next[index], ends: places }));
-        reach.goOnFrom(ends.flat());
+        const outcomes = await traveller.try(next.map(({ way }) => way));
+        outcomes.forEach((outcome, index) => gone.push({ ...next[index], ...outcome }));
+        reach.goOnFrom(outcomes.flatMap(({ ends }) => ends));
     }
 };
 

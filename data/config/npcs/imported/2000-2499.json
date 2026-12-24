@@ -724,7 +724,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 2
         },
         "block_walk": "none",
         "drop_table": [],
@@ -785,7 +785,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 1319,
                 "defend": 1339,
@@ -853,7 +853,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 1325,
                 "defend": 1339,
@@ -935,7 +935,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 2695,
                 "defend": 516,
@@ -1006,7 +1006,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 1330,
                 "defend": 1339,
@@ -1069,7 +1069,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 1333,
                 "defend": 1339,
@@ -1137,7 +1137,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "hunts_any_level": true
         },
         "___nothing": {
@@ -1188,7 +1188,7 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 710,
                 "defend": 713,
@@ -1248,7 +1248,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 710,
                 "defend": 713,
@@ -1426,7 +1427,7 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 776,
@@ -1496,7 +1497,7 @@
             "type": "melee",
             "attack_type": "slash",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 776,
@@ -1649,7 +1650,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -1723,7 +1725,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -1797,7 +1800,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -1871,7 +1875,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -1945,7 +1950,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2019,7 +2025,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2092,7 +2099,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2172,7 +2180,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2246,7 +2255,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2320,7 +2330,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2394,7 +2405,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2467,7 +2479,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2540,7 +2553,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 914,
@@ -2619,7 +2633,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "undead": true,
             "sounds": {
                 "attack": 448,
@@ -9245,7 +9260,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 4,
             "sounds": {
                 "attack": 232,
                 "defend": 231,
@@ -9425,7 +9440,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 4,
             "sounds": {
                 "defend": 238,
                 "death": 237
@@ -9591,7 +9606,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 233,
                 "defend": 235,
@@ -15663,7 +15678,10 @@
             "colours": [[32798, 21522], [32803, 32790], [32807, 32794], [32811, 32798], [32815, 32803]],
             "turn_speed": 0,
             "minimap": false
-        }
+        },
+        "skills": { "hitpoints": 1 },
+        "defensive_stats": { "ranged": 0 },
+        "combat": { "type": "melee", "retaliates": false }
     },
     "rs:door": {
         "cache": {
@@ -15703,7 +15721,10 @@
             "colours": [[32798, 21522], [32803, 32790], [32807, 32794], [32811, 32798], [32815, 32803]],
             "turn_speed": 0,
             "minimap": false
-        }
+        },
+        "skills": { "hitpoints": 1 },
+        "defensive_stats": { "ranged": 0 },
+        "combat": { "type": "melee", "retaliates": false }
     },
     "rs:door:2444": {
         "cache": {
@@ -15743,7 +15764,10 @@
             "colours": [[32798, 21522], [32803, 32790], [32807, 32794], [32811, 32798], [32815, 32803]],
             "turn_speed": 0,
             "minimap": false
-        }
+        },
+        "skills": { "hitpoints": 1 },
+        "defensive_stats": { "ranged": 0 },
+        "combat": { "type": "melee", "retaliates": false }
     },
     "rs:door:2447": {
         "cache": {
@@ -16354,7 +16378,7 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 1615,
                 "defend": 1622,
@@ -16860,7 +16884,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 4
         },
         "drop_table": [
             {
@@ -17235,7 +17259,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 4,
             "sounds": {
                 "defend": 1079,
                 "death": 1078

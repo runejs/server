@@ -605,7 +605,7 @@
         "npc": "rs:door_support:2443",
         "spawn_x": 2543,
         "spawn_y": 10143,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -633,28 +633,28 @@
         "npc": "rs:door_support",
         "spawn_x": 2545,
         "spawn_y": 10141,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:door_support:2446",
         "spawn_x": 2545,
         "spawn_y": 10145,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:egg",
         "spawn_x": 2546,
         "spawn_y": 10142,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:egg",
         "spawn_x": 2546,
         "spawn_y": 10144,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

@@ -74,5 +74,61 @@
                 "with": "rs:ranged_hood"
             }
         ]
+    },
+    "rs:shop/archeryshop2:cape": {
+        "___source": "on film with its hood, for 99000 coins, 24 October and 19 December 2006 (f1wFxagH05w, 1:05; ZDLGOcjsHlE, 0:38), last in a row without the studded chaps of the ordinary shop; its own stock, one that is back the next tick: the OSRS wiki's store page",
+        "extends": "rs:shop/archeryshop2",
+        "without": [
+            "rs:studded_chaps"
+        ],
+        "stock": [
+            {
+                "itemKey": "rs:fletching_cape",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:fletching_hood"
+            }
+        ]
+    },
+    "rs:shop/archeryshop2:cape_t": {
+        "___source": "on film with its hood, for 99000 coins, 24 October and 19 December 2006 (f1wFxagH05w, 1:05; ZDLGOcjsHlE, 0:38), last in a row without the studded chaps of the ordinary shop; its own stock, one that is back the next tick: the OSRS wiki's store page",
+        "extends": "rs:shop/archeryshop2",
+        "without": [
+            "rs:studded_chaps"
+        ],
+        "stock": [
+            {
+                "itemKey": "rs:fletching_cape_t",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:fletching_hood"
+            }
+        ]
+    },
+    "rs:shop/roguesden_shop:cape": {
+        "___source": "the OSRS wiki's store page: a stock of its own, with one cape that is back the next tick; Jagex's message at level 99 sends the master thief to his shop (PPf_ETztQ_Q, 17 January 2007)",
+        "___unverified": "UNVERIFIED (MF-42): that he sells the cape in his shop is OSRS's. A film of the shop open to a master, from 2006-07, would settle it.",
+        "extends": "rs:shop/roguesden_shop",
+        "stock": [
+            {
+                "itemKey": "rs:thieving_cape",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:thieving_hood"
+            }
+        ]
+    },
+    "rs:shop/roguesden_shop:cape_t": {
+        "___source": "the OSRS wiki's store page: a stock of its own, with one cape that is back the next tick; Jagex's message at level 99 sends the master thief to his shop (PPf_ETztQ_Q, 17 January 2007)",
+        "___unverified": "UNVERIFIED (MF-42): that he sells the cape in his shop is OSRS's. A film of the shop open to a master, from 2006-07, would settle it.",
+        "extends": "rs:shop/roguesden_shop",
+        "stock": [
+            {
+                "itemKey": "rs:thieving_cape_t",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:thieving_hood"
+            }
+        ]
     }
 }

@@ -95,7 +95,7 @@
             ]
         },
         "rs:gem_drop_table": {
-            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomjewel]; members; the ring of wealth is not worn (its gem table is not read); Legends' Quest is taken as not done (no mega-rare gems); a guess: dropped above ground (nature talisman, not chaos)",
+            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomjewel]; members; the ring of wealth is not worn (its gem table is not read); Legends' Quest is taken as not done (no mega-rare gems). By hand: the talisman is chaos below ground and nature above it (the script's coordz(coord) > 6400, where the killer stands; so the OSRS wiki, and Jagex's manual of 2 November 2006 names droppers of both that live so)",
             "drops": [
                 {
                     "itemKey": "rs:uncut_sapphire",
@@ -143,6 +143,14 @@
                     "itemKey": "rs:nature_talisman",
                     "frequency": "4/128",
                     "amount": 1,
+                    "ground": "above",
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:chaos_talisman",
+                    "frequency": "4/128",
+                    "amount": 1,
+                    "ground": "below",
                     "group": "main"
                 }
             ]

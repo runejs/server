@@ -2,6 +2,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { inMultiwayArea } from '../core/areas';
 import { queueHit } from '../core/hits';
 import { isStruckBeside } from '../core/npc-rules';
@@ -14,7 +15,9 @@ import { shoot } from '../core/strategies/ranged';
 
 /**
  * Chain-hit, from the specials of 14 June 2004: the axe is thrown for a tenth of the bar and, in a multi-way area,
- * springs from each creature it strikes to the next one near it, for another tenth a bounce, while the bar lasts.
+ * springs from each creature it strikes to another, for another tenth a bounce, while the bar lasts. All of them are within three
+ * tiles of the first and in its sight, and it is where the thrower and the next one stand that has to be multi-way (Lost City 377's
+ * pvm_rune_thrownaxe.rs2). So one axe opens the three doors under Waterbirth Island, as Jagex's Knowledge Base says (article 2595).
  * One axe is spent for the whole chain.
  */
 const ANIMATION = 1068;
@@ -27,17 +30,23 @@ const BOUNCE_REACH = 3;
 const MAX_BOUNCES = 5;
 
 /**
- * The next creature the axe can spring to: a fighting NPC near the last one struck, not yet struck this throw.
+ * The next creature the axe can spring to: a fighting NPC near the first one struck, not yet struck this throw.
  */
-const nextInChain = (attacker: Player, from: Actor, struck: Set<Actor>): Actor | undefined =>
+const nextInChain = (attacker: Player, first: Actor, struck: Set<Actor>): Actor | undefined =>
     activeWorld
-        .findNearbyNpcs(from.position, BOUNCE_REACH * 2 + 1, attacker.instance.instanceId)
-        .find(npc => !struck.has(npc) && isStruckBeside(attacker, npc, 'other'));
+        .findNearbyNpcs(first.position, BOUNCE_REACH * 2 + 1, attacker.instance.instanceId)
+        .find(
+            npc =>
+                !struck.has(npc) &&
+                inMultiwayArea(npc.position) &&
+                isStruckBeside(attacker, npc, 'other') &&
+                hasLineOfSight(first.position, npc.position, 1, npc.size, attacker.instance),
+        );
 
 const chainHit = async (attacker: Player, target: Actor): Promise<void> => {
     const show = { animation: ANIMATION, launchGraphic: LAUNCH_GRAPHIC, travelGraphic: TRAVEL_GRAPHIC, sound: SOUND };
     const left = await shoot(attacker, target, show);
-    if (left === null || !inMultiwayArea(target.position)) {
+    if (left === null || !inMultiwayArea(attacker.position)) {
         return;
     }
     const struck = new Set<Actor>([target]);
@@ -45,7 +54,7 @@ const chainHit = async (attacker: Player, target: Actor): Promise<void> => {
     // Each bounce leaves as the throw before it lands: the first lands as any thrown weapon (playerShotTicks)
     let delay = playerShotTicks(THROWN, distanceToFootprint(attacker, target));
     for (let bounce = 0; bounce < MAX_BOUNCES && specialEnergyOf(attacker) >= BOUNCE_COST; bounce++) {
-        const next = nextInChain(attacker, from, struck);
+        const next = nextInChain(attacker, target, struck);
         if (!next) {
             return;
         }

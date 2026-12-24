@@ -216,6 +216,8 @@ export class Shop {
 export interface ShopConfiguration {
     /** Another shop this one is a copy of, with a stock of its own: all it does not say itself is the other's, and its rows come after. */
     extends?: string;
+    /** Items of the other shop's that this one does not have. */
+    without?: string[];
     name: string;
     general_store?: boolean;
     shop_sell_rate?: number;
@@ -249,7 +251,7 @@ export function shopFactory(key: string, config: ShopConfiguration): Shop {
 
 /** The shop's config with what it takes over from the one it extends. */
 export const completed = (key: string, configs: Record<string, ShopConfiguration>): ShopConfiguration => {
-    const { extends: base, ...own } = configs[key];
+    const { extends: base, without = [], ...own } = configs[key];
     if (!base) {
         return own;
     }
@@ -257,7 +259,11 @@ export const completed = (key: string, configs: Record<string, ShopConfiguration
         throw new Error(`The shop ${key} extends ${base}, which is not there.`);
     }
     const other = completed(base, configs);
-    return { ...other, ...own, stock: [...other.stock, ...own.stock] };
+    const missing = without.find(item => !other.stock.some(({ itemKey }) => itemKey === item));
+    if (missing) {
+        throw new Error(`The shop ${key} leaves out ${missing}, which ${base} does not have.`);
+    }
+    return { ...other, ...own, stock: [...other.stock.filter(({ itemKey }) => !without.includes(itemKey)), ...own.stock] };
 };
 
 export async function loadShopConfigurations(path: string): Promise<{ [key: string]: Shop }> {

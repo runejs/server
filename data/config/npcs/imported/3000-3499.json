@@ -1433,7 +1433,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "demon": true,
             "sounds": {
                 "attack": 396,
@@ -1623,7 +1624,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "regeneration_ticks": 10
         },
         "drop_table": [
@@ -2156,7 +2158,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "regeneration_ticks": 10
         },
         "drop_table": [
@@ -2689,7 +2692,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "regeneration_ticks": 10
         },
         "drop_table": [
@@ -3222,7 +3226,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "regeneration_ticks": 10
         },
         "drop_table": [
@@ -5325,7 +5330,7 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 9,
             "sounds": {
                 "attack": 2743,
                 "defend": 2745,
@@ -8896,7 +8901,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "sounds": {
                 "defend": 351,
                 "death": 347
@@ -16381,7 +16387,7 @@
             "attack_type": "slash",
             "max_range": 11,
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
             "sounds": {
                 "attack": 776,
@@ -20026,7 +20032,8 @@
             "type": "melee",
             "attack_type": "slash",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 405,
                 "defend": 407,
@@ -22057,7 +22064,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 797,
                 "defend": 800,

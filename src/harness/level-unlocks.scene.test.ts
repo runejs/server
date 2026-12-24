@@ -112,6 +112,29 @@ describe('what a level opens', () => {
         expect(await talkThrough(player, time)).toContain('Members can now cast Ice Barrage!');
     });
 
+    it('tells a master of a skill where the cape is sold, in two boxes when four lines are too few', async () => {
+        raise('fletching', 99);
+        const said = await talkThrough(player, time);
+        const order = [
+            'Your fletching level is now 99.',
+            'Congratulations! You are now a master of Fletching.',
+            'Why not visit Hickton, who runs the bow and arrow',
+            'special that is only available to true masters of the',
+            'Fletching skill!',
+        ].map(line => said.indexOf(line));
+        expect(order).toEqual([...order].sort((a, b) => a - b));
+        expect(order[0]).toBeGreaterThanOrEqual(0);
+    });
+
+    it('first tells a master what the level opens, and says nothing of mastery at 98', async () => {
+        raise('smithing', 98);
+        expect(await talkThrough(player, time)).not.toContain('master');
+        raise('smithing', 99);
+        const said = await talkThrough(player, time);
+        expect(said.indexOf('Rune Two Handed Swords')).toBeGreaterThan(said.indexOf('Your smithing level is now 99.'));
+        expect(said.indexOf('You are now a master smith.')).toBeGreaterThan(said.indexOf('Rune Two Handed Swords'));
+    });
+
     it('does not come to a player who walks off from the level-up', async () => {
         raise('firemaking', 15);
         await time.advance(3);

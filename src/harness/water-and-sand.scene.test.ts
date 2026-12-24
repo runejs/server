@@ -10,6 +10,7 @@ const TAP_FILL = 2609;
 const WELL_FILL = 2615;
 const SAND_BUCKET = 2584;
 const FILL_WITH_SAND = 895;
+const FILL_WITH_WATER = 832;
 
 type Place = [where: string, id: number, x: number, y: number, name: string];
 
@@ -156,6 +157,69 @@ describe('water and sand', () => {
         }
         expect(count('rs:vial:water')).toBe(1);
         expect(await chat()).toContain(`You fill the vial from the ${name}.`);
+    });
+
+    describe('several held', () => {
+        const [, id, x, y] = SOURCES[1];
+        /** The ticks, from the first, at which the player bends to the water while `during` goes on. */
+        const bends = async (during: () => Promise<void>): Promise<number[]> => {
+            const ticks: number[] = [];
+            const animation = jest.spyOn(self(), 'playAnimation').mockImplementation(played => {
+                if (played === FILL_WITH_WATER) {
+                    ticks.push(scene.world.currentTick);
+                }
+            });
+            try {
+                await during();
+            } finally {
+                animation.mockRestore();
+            }
+            return ticks.map(tick => tick - ticks[0]);
+        };
+
+        it('fills every vial at one use, one a tick, with one line', async () => {
+            await goBeside(id, x, y);
+            give('rs:vial', 'rs:bucket', 'rs:vial', 'rs:vial', 'rs:vial', 'rs:vial');
+            const told = jest.spyOn(self(), 'sendMessage');
+            const ticks = await bends(async () => {
+                await useOn('rs:vial', id, x, y);
+                await until(() => count('rs:vial') === 0, 16);
+                await time.advance(3);
+            });
+            expect([count('rs:vial'), count('rs:vial:water'), count('rs:bucket')]).toEqual([0, 5, 1]);
+            expect(ticks).toEqual([0, 1, 2, 3, 4]);
+            const lines = told.mock.calls.map(([line]) => line);
+            told.mockRestore();
+            expect(lines).toEqual(['You fill the vial from the fountain.']);
+            expect(await chat()).toContain('You fill the vial from the fountain.');
+        });
+
+        it('stops filling vials when the player walks away', async () => {
+            await goBeside(id, x, y);
+            give(...Array(20).fill('rs:vial'));
+            await useOn('rs:vial', id, x, y);
+            await until(() => count('rs:vial:water') >= 3, 12);
+            const { position } = self();
+            await player.walkTo(position.x, position.y + 2);
+            await time.advance(3);
+            const filled = count('rs:vial:water');
+            expect(filled).toBeLessThan(20);
+            await time.advance(4);
+            expect(count('rs:vial:water')).toBe(filled);
+        });
+
+        it('fills one bucket a use, into the first free slot', async () => {
+            await goBeside(id, x, y);
+            give('rs:vial', 'rs:vial', 'rs:bucket', 'rs:bucket');
+            self().removeItem(0);
+            await useOn('rs:bucket', id, x, y);
+            await until(() => count('rs:bucket_of_water') > 0, 12);
+            await time.advance(4);
+            const held = self()
+                .inventory.items.slice(0, 4)
+                .map(item => item?.itemId ?? null);
+            expect(held).toEqual([gameId('rs:bucket_of_water'), gameId('rs:vial'), null, gameId('rs:bucket')]);
+        });
     });
 
     it.each(WELLS)('%s: fills a bucket at the well (object %i), not a jug', async (_where, id, x, y) => {

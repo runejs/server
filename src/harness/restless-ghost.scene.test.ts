@@ -7,9 +7,12 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { dialogueLine, readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+import { walkOnFoot } from './util/walk-on-foot';
 
 /**
- * The Restless Ghost played through the client, the 2006 rework: Father Aereck, Father Urhney's amulet worn, the coffin
+ * The Restless Ghost played through the client, the 2006 rework: Father Aereck, on foot across the swamp to Father Urhney's hut and back,
+ * his amulet worn, the coffin
  * opened and the ghost emerging and understood, then vanishing, a relog, the skull taken off the altar (its skeleton
  * getting up), the skull nearly dropped, the skull back in the coffin and the ghost's release cutscene, as 2006's videos show it. The coffin,
  * altar and corner skeleton show the quest's stage through varp 728. The rework's own animations and sounds are the
@@ -21,6 +24,16 @@ describe('The Restless Ghost', () => {
     const INVENTORY_TAB = 3;
     const BESIDE_AERECK = { x: 3243, y: 3207, level: 0 };
     const IN_URHNEYS_SHACK = { x: 3148, y: 3175, level: 0 };
+    /** Out of the churchyard, across the swamp and up to the hut's door, whose wall runs along the north of 3147,3172. */
+    const TO_URHNEY = [
+        { x: 3231, y: 3203 },
+        { x: 3228, y: 3186 },
+        { x: 3180, y: 3171 },
+        { x: 3147, y: 3170 },
+    ];
+    const PASSING_BY = 5;
+    const BEHIND_THE_DOOR = { x: 3147, y: 3174 };
+    const URHNEYS_DOOR = { name: 'Door', at: { x: 3147, y: 3172 } };
     const BY_THE_COFFIN = { x: 3250, y: 3195, level: 0 };
     const BY_THE_ALTAR = { x: 3121, y: 9567, level: 0 };
     const QUEST_VARP = 728;
@@ -85,12 +98,28 @@ describe('The Restless Ghost', () => {
     }, 120_000);
 
     it('gets the amulet of ghostspeak from Father Urhney', async () => {
-        await goTo(IN_URHNEYS_SHACK);
+        for (const leg of TO_URHNEY) {
+            await walkOnFoot(player, time, leg, PASSING_BY);
+        }
+        expect(await walkOnFoot(player, time, IN_URHNEYS_SHACK)).toEqual([URHNEYS_DOOR]);
         const said = await talkTo('Father Urhney', ['Father Aereck sent me to talk to you.', "He's got a ghost haunting his graveyard."]);
         expect(said).toContain('Father Urhney hands you an amulet.');
         expect(stage()).toBe(2);
         expect(server().inventory.has(id('rs:ghostspeak_amulet'))).toBe(true);
     }, 120_000);
+
+    it('goes back to the churchyard on foot, shutting the door from inside and opening it again', async () => {
+        // Standing right behind it, or the client's route leads over the doorstep and the player shuts it from outside
+        expect(await walkOnFoot(player, time, BEHIND_THE_DOOR)).toEqual([]);
+        await clickInView(player, time, (await entity('object', 'Door', 'Close')).ref, 'Close');
+        await time.until({ observation: 'message.CreateObject', where: { id: 15056 }, maxTicks: 15 });
+        expect((await player.look(0)).self.position).toMatchObject(BEHIND_THE_DOOR);
+        expect(await walkOnFoot(player, time, { x: 3147, y: 3170 })).toEqual([URHNEYS_DOOR]);
+        for (const leg of TO_URHNEY.slice(0, -1).reverse()) {
+            await walkOnFoot(player, time, leg, PASSING_BY);
+        }
+        await walkOnFoot(player, time, BESIDE_AERECK, 2);
+    }, 180_000);
 
     it("hears the ghost's story once the amulet is worn and the coffin opened", async () => {
         await player.openTab(INVENTORY_TAB);
