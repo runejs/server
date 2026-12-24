@@ -21,7 +21,7 @@ import { understandsGhosts, understood } from './ghostspeak';
  * recordings 1846's and 1857's. On film: the toll paid by Pay-toll, with its line (15 April 2007, YouTube CPmoRiTbTy4 at 5:58),
  * and the guard letting somebody through who has done the quest (25 June 2006, UK6rFZ_TLrc at 5:28).
  */
-// UNVERIFIED (MT-43): the guard's and the player's faces and the title over their menu; that the way out is free, after "whenever
+// UNVERIFIED (MT-41): the guard's and the player's faces and the title over their menu; that the way out is free, after "whenever
 // they want to enter"; and what the guards say to somebody without two tokens who offers them: here the toll again. A recording
 // or film of each would settle them.
 const BARRIER = 'rs:object/5259';

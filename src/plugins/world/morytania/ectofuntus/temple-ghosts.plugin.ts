@@ -18,7 +18,7 @@ import { settlePower, tokensEarned } from './power';
  * 377's, faces and all; the rest is the OSRS wiki's Transcript:Ghost disciple (rev 15058818), Transcript:Necrovarus (rev
  * 14887042) and Transcript:Ghosts Ahoy (rev 15297814). The disciples' other talk and Necrovarus' are his quest's.
  */
-// UNVERIFIED (MT-42): the faces of the lines only the transcripts have, the title over their menus, and what somebody without a
+// UNVERIFIED (MT-40): the faces of the lines only the transcripts have, the title over their menus, and what somebody without a
 // ghostspeak amulet gets at the tomb's door: here the ghosts' wail. A recording or film of each would settle them.
 const DISCIPLE = 'rs:ghost_disciple';
 const NECROVARUS = 'rs:necrovarus';

@@ -35,7 +35,7 @@ const IRON_DOOR = { open: 71, close: 70 };
 const BIG_DOOR = { open: 46, close: 45 };
 
 /** creakydoor_open, as OSRS records Port Phasmatys' kind of door (376 t5199), and its pair. */
-// UNVERIFIED (MT-44): shutting it is not recorded. A recording of it would settle the sound.
+// UNVERIFIED (MT-42): shutting it is not recorded. A recording of it would settle the sound.
 const CREAKY_DOOR = { open: 56, close: 49 };
 
 /**
