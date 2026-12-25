@@ -65,8 +65,9 @@ describe("Pirate's Treasure, as it was", () => {
         const said = await i.talkTo('Seaman Lorris', ['Yes please.']);
         expect(said).toContain('The trip will cost you 30 coins.');
         await i.reads('You pay 30 coins and board the ship.');
-        expect(await i.has('rs:coins')).toBe(70);
         expect(await i.hearOut([], 40)).toContain('The ship arrives at Karamja.');
+        // Read once the voyage's picture is off the pack
+        expect(await i.has('rs:coins')).toBe(70);
         await i.at('Gangplank', GANGPLANK_TO_KARAMJA, 'Cross', 8);
         expect((await player.look(0)).self.position).toMatchObject(ON_KARAMJA);
     }, 180_000);
