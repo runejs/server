@@ -11,6 +11,7 @@ import { Position } from '@engine/world/position';
 import { inCombat, isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { bestAxe } from '@plugins/skills/woodcutting/axes';
+import { WOODCUTTING_SOUNDS } from '@plugins/skills/woodcutting/woodcutting.constants';
 import { CRAFTING_LEVEL, DRAMEN_BRANCH, DRAMEN_STAFF, Stage, TREE_SPIRIT, WOODCUTTING_LEVEL, setStage, stageOf } from './stages';
 
 /**
@@ -24,7 +25,8 @@ const SPIRIT_NEAR = 6;
 const SPIRIT_STAYS_TICKS = 1000;
 const SPIRITS_WORDS = 'You must defeat me before touching the tree!';
 
-const CHOP_SOUND = { name: 'rs:sound/woodchop_4', delay: 10 };
+/** Lost City's delay, but not its woodchop_4: SJXpaIaoze0 (13 March 2013) has the sound of any other tree with each swing. */
+const CHOP_SOUND = { name: WOODCUTTING_SOUNDS.CHOP, delay: 10 };
 /** p_delay(1), and then the axe stops. */
 const SWING_TICKS = 2;
 

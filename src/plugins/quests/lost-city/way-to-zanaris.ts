@@ -9,7 +9,8 @@ import { DRAMEN_STAFF, QUEST_ID, Stage, stageOf } from './stages';
  * The shed in Lumbridge Swamp and the ring in Zanaris that leads back to it. The player fades out and in again (human_fairy_vanish and
  * human_fairy_appear), and is there two ticks after the message, still half to be seen as they go: N1KQVyVwFyA (12 March 2013, 10:09),
  * _Vly6Ed2PlE (18 March 2013, 10:47) and ycZSArj7FPE (26 June 2013, 8:23) alike. OSRS records it slower and with lights now (capture
- * 3173, ticks 6703 to 6707); Lost City 377 has the spells' teleport. The staff has to be worn.
+ * 3173, ticks 6703 to 6707); Lost City 377 has the spells' teleport. The door is heard and the crossing is not (SJXpaIaoze0, 13 March
+ * 2013, 10:55 to 10:58), though OSRS now has a sound with it. The staff has to be worn.
  */
 const DOOR_LEAF = 1532;
 const THE_RING = new Position(2452, 4473, 0);
@@ -17,18 +18,12 @@ const OUTSIDE_THE_SHED = new Position(3201, 3169, 0);
 
 const VANISH = 3265;
 const APPEAR = 3266;
-/**
- * UNVERIFIED (CQ-86): that the crossing is heard. The sound is the recording's; the films have only their players' voices. One with the
- * game's own sound would settle it.
- */
-const FAIRY_TELEPORT = 'rs:sound/ft_fairy_teleport';
 /** From the message, or the step onto the ring, to the fading; from there to the other side; and from there to the scroll. */
 const Ticks = { TO_FADE: 1, AWAY: 1, TO_SCROLL: 3 } as const;
 
 const crossTo = async (player: Player, landing: Position): Promise<boolean> => {
     await player.delayManager.applyDelay(Ticks.TO_FADE);
     player.playAnimation(VANISH);
-    player.playSound(FAIRY_TELEPORT);
     await player.delayManager.applyDelay(Ticks.AWAY);
     if (!landByTeleport(player, landing.copy())) {
         return false;

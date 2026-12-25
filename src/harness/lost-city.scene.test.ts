@@ -239,7 +239,7 @@ describe('Lost City', () => {
         expect(shimmers).toBeGreaterThanOrEqual(0);
         expect([vanishes - shimmers, tickOf(each => each.type === 'self.animation' && each.id === APPEAR) - shimmers]).toEqual([1, 2]);
         expect(tickOf(each => each.type === 'self.graphic')).toBe(-1);
-        expect(tickOf(each => each.type === 'message.PlaySound' && each.soundId === FAIRY_TELEPORT)).toBe(vanishes);
+        expect(tickOf(each => each.type === 'message.PlaySound' && each.soundId === FAIRY_TELEPORT)).toBe(-1);
         expect(at()).toEqual([RING.at.x, RING.at.y, 0]);
         await time.advance(3);
         const scroll = await screen();
