@@ -62,20 +62,24 @@ describe('what must be so at the Duel Arena', () => {
 
     it('1: shows the battle axe where one may challenge, and nowhere else, as one walks in and out', async () => {
         await begin(531, {}, {});
-        // Wherever the edge can be walked over in a straight line, two tiles either way
-        const edge = GROUNDS.x + GROUNDS.w - 1;
-        const across = (y: number): Position[] => [-1, 0, 1, 2].map(step => new Position(edge + step, y, 0));
-        const row = Array.from({ length: GROUNDS.h }, (_, up) => GROUNDS.y + up).find(y => {
-            const tiles = across(y);
-            return (
+        // Wherever an edge can be walked over in a straight line: a tile inside, the last one, and two outside
+        const { x, y, w, h } = GROUNDS;
+        const along = (length: number, tiles: (at: number) => [number, number][]) => Array.from({ length }, (_, at) => tiles(at));
+        const ways = [
+            ...along(h, at => [-1, 0, 1, 2].map(step => [x + w - 1 + step, y + at])),
+            ...along(h, at => [-1, 0, 1, 2].map(step => [x - step, y + at])),
+            ...along(w, at => [-1, 0, 1, 2].map(step => [x + at, y + h - 1 + step])),
+            ...along(w, at => [-1, 0, 1, 2].map(step => [x + at, y - step])),
+        ].map(way => way.map(([east, north]) => new Position(east, north, 0)));
+        const way = ways.find(
+            tiles =>
                 tiles.every(tile => isFree(one(), tile)) &&
-                tiles.slice(1).every((tile, step) => one().pathfinding.canMoveTo(tiles[step], tile))
-            );
-        });
-        expect(row).toBeDefined();
-        const [inside, , , outside] = across(row!);
+                tiles.slice(1).every((tile, step) => one().pathfinding.canMoveTo(tiles[step], tile)),
+        );
+        expect(way).toBeDefined();
+        const [inside, last, over, outside] = way!;
         await put(one(), inside.x, inside.y);
-        await put(two(), inside.x - 1, inside.y);
+        await put(two(), last.x, last.y);
         expect(await axeOf(d.first)).toBe(AXE);
         expect(await optionsOn(d.first, d.scene.secondUsername)).toContain('Challenge');
 
@@ -86,7 +90,9 @@ describe('what must be so at the Duel Arena', () => {
         expect(await axeOf(d.first)).not.toBe(AXE);
         expect(await optionsOn(d.first, d.scene.secondUsername)).not.toContain('Challenge');
 
-        // And one inside cannot challenge one who has left
+        // And one on the last tile inside cannot challenge one just over the edge
+        await put(one(), over.x, over.y);
+        expect(inChallengeArea(two().position)).toBe(true);
         await d.second.click((await seen(d.second, d.scene.username)).ref, 'Challenge');
         await d.time.advance(4);
         expect(await chat(d.second)).toContain('That player is not in the duel challenge area.');
