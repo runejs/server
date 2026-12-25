@@ -93,7 +93,7 @@ describe('Rune Mysteries', () => {
         expect(said).toContain('will be able to teleport it back here without too much effort.');
         expect(await talkThrough(player, time, [], 30)).toContain('Ok, I have retrieved it.');
         // The OSRS wiki's transcript of 31 March 2021: "casts a spell, that looks like a teleport"
-        expect(moves.mock.calls.flat()).toContain(714);
+        expect(moves.mock.calls.flat()).toContain(1818);
         moves.mockRestore();
         expect(has('rs:research_package')).toBe(true);
     }, 120_000);

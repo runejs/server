@@ -31,6 +31,7 @@ describe("Pirate's Treasure", () => {
     const BY_THE_CUSTOMS_OFFICER = { x: 2954, y: 3149, level: 0 };
     const PORT_SARIM_DECK = { x: 3032, y: 3217, level: 1 };
     const IN_WYDINS_STORE = { x: 3014, y: 3206, level: 0 };
+    const IN_GERRANTS_SHOP = { x: 3015, y: 3226, level: 0 };
     const BACK_ROOM_DOOR_AT = { x: 3012, y: 3204 };
     const BACK_ROOM_CRATE_AT = { x: 3009, y: 3207 };
     /** In Hector's old room, the chest in its north-west corner. */
@@ -163,12 +164,12 @@ describe("Pirate's Treasure", () => {
         ((await player.interfaces()).widgets.screen ?? []).filter(widget => widget.visible && widget.text).map(widget => widget.text!);
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         scene.placePlayer({
             at: BY_FRANK,
             skills: { attack: 60, strength: 60, defence: 60, hitpoints: 60 },
             equipment: { main_hand: RUNE_SCIMITAR },
-            inventory: [{ itemId: id('rs:coins'), amount: STARTING_COINS }, id('rs:spade'), id('rs:white_apron')],
+            inventory: [{ itemId: id('rs:coins'), amount: STARTING_COINS }, id('rs:spade')],
         });
         ({ player, time } = await scene.begin());
         heard = listen(time);
@@ -281,6 +282,22 @@ describe("Pirate's Treasure", () => {
         ]);
         expect(await talkThrough(player, time, [], 20)).toContain('The ship arrives at Port Sarim.');
         expect(held('rs:coins')).toBe(STARTING_COINS);
+    }, 180_000);
+
+    it("takes the apron off its hook in Gerrant's shop, once", async () => {
+        await goTo(IN_GERRANTS_SHOP);
+        const hanging = id('rs:white_apron:7957');
+        const takes = async (said: string): Promise<void> => {
+            const apron = (await player.look(6)).groundItems.find(item => item.id === hanging)!;
+            await player.click(apron.ref, 'Take');
+            expect(await messagesUntil(said, 12)).toContain(said);
+        };
+        await takes('You take an apron. It feels freshly starched and smells of laundry.');
+        expect([held('rs:white_apron'), held('rs:white_apron:7957')]).toEqual([1, 0]);
+        // It hangs there again for the next
+        await time.advance(12);
+        await takes('You already have one of those.');
+        expect(held('rs:white_apron')).toBe(1);
     }, 180_000);
 
     it('is hired by Wydin, and let into his back room only in the white apron', async () => {
@@ -433,7 +450,8 @@ describe("Pirate's Treasure", () => {
         // The 22 May 2006 rework: a chest of treasure, Hector's casket
         const said = await messagesUntil('and find a little chest of treasure.', 10);
         expect(said).toEqual(expect.arrayContaining(['You dig a hole in the ground...', 'and find a little chest of treasure.']));
-        await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 4 });
+        // In the tick of that line, not after it: SInMQzx1K1I (15 May 2007) 6:41.5
+        expect((await player.interfaces()).interfaces.screen).toBe(QUEST_SCROLL);
         // digspade, and quest_complete_2 with the scroll: Gk55SKrpRGE (25 February 2013), 18:57.65 and 19:01.3
         expect(heard.map(({ id }) => id)).toEqual([1470, 153]);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });

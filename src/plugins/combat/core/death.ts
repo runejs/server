@@ -3,6 +3,7 @@ import type { PlayerDeathRulesAction } from '@engine/action/pipe/player-death-ru
 import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
+import type { Hold } from '@engine/world/actor/player/lock';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
@@ -10,16 +11,25 @@ import { combatStateOf, forgetAttackers, maxHitpointsOf, setHitpoints } from './
 import { npcDetailsOf } from './npc-details';
 import { DEATH_SOUND_DISTANCE } from './sounds';
 
-/**
- * The player death sequence, and how long it plays before the respawn.
- */
+/** human_death. */
 export const PLAYER_DEATH_ANIMATION = 836;
+
+/**
+ * A player's death, from the blow that takes the last: they stand for three ticks, fall, and four ticks later, all in one tick, are told,
+ * lose what they lose and are back. So in all 21 recorded deaths in OSRS with the blow and the fall in view (three on ordinary worlds: 451
+ * t336, 4028 t664, 4041 t447); so on two films of the Fight Pits (SofE4ylLApU, 24 March 2007, 4:50.4 to 4:54.8; toS7kJ6gNps); and so in
+ * Lost City 377 (death.rs2: p_delay(1), human_death, p_delay(3), begun by the queue a tick after the blow).
+ */
+// UNVERIFIED (CB-61): that it is never sooner. On a film of 27 June 2006 (2TJp-tnFyxc, 0:50.6 to 0:54.1) it is two ticks and four, Elvarg's
+// next bolt being on its way as the first one killed. Lost City's engine would do the same with another hit behind the last on the
+// player's queue; OSRS's recordings with a shot in the air do not. A second film of 2006 of a player killed with a shot on its way settles it.
+const PLAYER_FALLS_AFTER = 3;
+const PLAYER_DEATH_TICKS = 4;
 
 /**
  * Where a dead player comes back unless content says otherwise: Lumbridge, by the castle.
  */
 export const PLAYER_RESPAWN = new Position(3222, 3218, 0);
-const PLAYER_DEATH_TICKS = 4;
 
 /**
  * How long an NPC lies dead before it is removed, when its config does not say.
@@ -33,6 +43,9 @@ const deathTicksFor = (actor: Actor): number => {
     return PLAYER_DEATH_TICKS;
 };
 
+/** How long after the last blow the actor still stands before they fall. */
+const fallsAfter = (actor: Actor): number => (isNpc(actor) ? (npcDetailsOf(actor)?.combat?.fallsAfter ?? 0) : PLAYER_FALLS_AFTER);
+
 const deathAnimationFor = (actor: Actor): number => {
     if (isNpc(actor)) {
         return npcDetailsOf(actor)?.combatAnimations?.death ?? PLAYER_DEATH_ANIMATION;
@@ -40,8 +53,20 @@ const deathAnimationFor = (actor: Actor): number => {
     return PLAYER_DEATH_ANIMATION;
 };
 
+/** The fall itself: the death's animation, and an NPC's cry. */
+const fall = (actor: Actor): void => {
+    actor.playAnimation(deathAnimationFor(actor));
+    if (!isNpc(actor)) {
+        return;
+    }
+    const death = npcDetailsOf(actor)?.combat?.sounds?.death;
+    if (death !== undefined) {
+        activeWorld.playLocationSound(actor.position, actor.instance.instanceId, death, 1, DEATH_SOUND_DISTANCE);
+    }
+};
+
 /**
- * Kills the actor: they stop what they are doing and are held for the length of the death animation. As it starts,
+ * Kills the actor: they stop what they are doing and are held until the death is over. As it starts,
  * content is told of an NPC through `npc_dying`; when it ends, of an NPC through `npc_death` or a player through
  * `player_death`. An NPC is removed afterwards and respawns on its timer; a player is left to the death plugin to revive.
  */
@@ -52,27 +77,33 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
     }
     state.dying = true;
     state.target = null;
-    // A cutscene or encounter holding a dying player lets go, so that the respawn can take them away
+    // A cutscene or encounter holding a dying player lets go, so that the respawn can take them away; and nothing they carry can be
+    // eaten, put away or dropped until it has
+    let hold: Hold | undefined;
     if (isPlayer(actor)) {
         actor.lock.breakAll('death');
+        hold = actor.lock.hold('death');
     }
 
     actor.interaction.cancel();
     actor.walkingQueue.clear();
     const ticks = deathTicksFor(actor);
-    // Held for the death; an actor leaving the world mid-death rejects the delay, which the wait below also sees
-    actor.delayManager.applyDelay(ticks).catch(() => undefined);
-    actor.playAnimation(deathAnimationFor(actor));
+    const stands = fallsAfter(actor);
+    // Held for the death; an actor leaving the world mid-death rejects the delay, which the waits below also see
+    actor.delayManager.applyDelay(stands + ticks).catch(() => undefined);
+    if (stands === 0) {
+        fall(actor);
+    }
     if (isNpc(actor)) {
-        const death = npcDetailsOf(actor)?.combat?.sounds?.death;
-        if (death !== undefined) {
-            activeWorld.playLocationSound(actor.position, actor.instance.instanceId, death, 1, DEATH_SOUND_DISTANCE);
-        }
         const dying: NpcDeathAction = { npc: actor, killer, damageLog: state.damageLog };
         await actor.actionPipeline.call('npc_dying', dying);
     }
 
     try {
+        if (stands > 0) {
+            await actor.tickQueue.requestTicks({ ticks: stands, type: QueueType.SOFT });
+            fall(actor);
+        }
         await actor.tickQueue.requestTicks({ ticks, type: QueueType.SOFT });
     } catch {
         // The actor left the world mid-death: nothing to finish
@@ -98,9 +129,13 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
             killer,
             rules: { dropItems: true, respawnAt: PLAYER_RESPAWN.copy() },
         };
-        await actor.actionPipeline.call('player_death_rules', rulesAction);
-        const action: PlayerDeathAction = { player: actor, killer, rules: rulesAction.rules };
-        await actor.actionPipeline.call('player_death', action);
+        try {
+            await actor.actionPipeline.call('player_death_rules', rulesAction);
+            const action: PlayerDeathAction = { player: actor, killer, rules: rulesAction.rules };
+            await actor.actionPipeline.call('player_death', action);
+        } finally {
+            hold?.release();
+        }
     }
 };
 

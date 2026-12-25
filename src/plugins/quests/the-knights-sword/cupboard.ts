@@ -8,6 +8,7 @@ import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import type { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -26,9 +27,6 @@ const CUPBOARD = { objectId: SHUT_CUPBOARD, ...CUPBOARD_AT, type: 10, orientatio
 const OPEN_TICKS = standsFor(300);
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
-/** cupboard_open and cupboard_close by their 435 ids. */
-const OPEN_SOUND = 'rs:sound/cupboard_open';
-const CLOSE_SOUND = 'rs:sound/cupboard_close';
 /**
  * Sir Vyvin's bedroom, behind the wall his cupboard stands against: "Sir Vyvin will stop you if he is in the room", unless someone
  * is talking to him (RuneScape wiki, 1 November 2006; tip.it, 2006), or he is behind the open door (RuneScape wiki, 1 July 2007).
@@ -65,17 +63,13 @@ const vyvinWatching = (player: Player): Npc | undefined =>
                 hasLineOfSight(npc.position, player.position, 1, 1, player.instance),
         );
 
-export const openCupboard: objectInteractionActionHandler = ({ player }) => {
-    player.playAnimation(OPEN_ANIMATION);
-    player.playSound(OPEN_SOUND);
-    showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS);
-};
+/** Without a sound, unlike Morgan's: 0FDhKi2PoLk (12 March 2013) 6:26.8, where the room's door is heard four seconds before. */
+// UNVERIFIED (MT-58): that it shuts as silently. A film or recording of it shut would settle it.
+export const openCupboard: objectInteractionActionHandler = ({ player }) =>
+    afterTheGesture(player, { animation: OPEN_ANIMATION }, () => showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS));
 
-export const shutCupboard: objectInteractionActionHandler = ({ player }) => {
-    player.playAnimation(CLOSE_ANIMATION);
-    player.playSound(CLOSE_SOUND);
-    showLocAs(player, CUPBOARD, SHUT_CUPBOARD);
-};
+export const shutCupboard: objectInteractionActionHandler = ({ player }) =>
+    afterTheGesture(player, { animation: CLOSE_ANIMATION }, () => showLocAs(player, CUPBOARD, SHUT_CUPBOARD));
 
 export const searchCupboard: objectInteractionActionHandler = ({ player }) => {
     const vyvin = vyvinWatching(player);

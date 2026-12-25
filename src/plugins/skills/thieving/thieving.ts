@@ -171,7 +171,8 @@ export const stun = async (
     // swings and is not heard. Lost City's thieving.rs2 plays its attack sound too
     player.playSound(ThievingSound.STUNNED);
     await hold(player, 1);
-    dealDamage(player, { damage: pocket.stunDamage });
+    // With the line, in 267 of 267 recorded catches
+    dealDamage(player, { damage: pocket.stunDamage, atOnce: true });
     player.sendMessage("You've been stunned!");
     holdStunned(player, pocket.stunTicks);
 };

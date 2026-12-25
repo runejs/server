@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Prince Ali Rescue played through the client: Hassan and Osman in Al Kharid, Ned's wig and rope, Aggie's yellow dye
@@ -32,6 +33,7 @@ describe('Prince Ali Rescue', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -138,6 +140,7 @@ describe('Prince Ali Rescue', () => {
             inventory: [{ itemId: id('rs:coins'), amount: STARTING_COINS }],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -318,9 +321,12 @@ describe('Prince Ali Rescue', () => {
         await use('rs:bronze_key');
         const door = await prisonDoor();
         const row = (await player.menuFor(door.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        heard.splice(0);
         await player.click(door.ref, row.option);
         expect(await messagesOver(4)).toContain('You unlock the door.');
         expect(at()).toBe(`${DOOR_AT.x},${DOOR_AT.y}`);
+        // iron_door_open: UHv5WzFKTsg (16 March 2013) 11:26.1, and out again at 11:55.0
+        expect(heard.map(({ id }) => id)).toContain(71);
 
         const said = await talkTo('Prince Ali');
         expect(said).toContain('Prince, I come to rescue you.');
@@ -335,9 +341,11 @@ describe('Prince Ali Rescue', () => {
     }, 180_000);
 
     it('lets the player out of the cell, and Keli, back, calls her guards on them', async () => {
+        heard.splice(0);
         await player.click((await prisonDoor()).ref, 'Open');
         await time.advance(4);
         expect(at()).toBe(`${OUTSIDE_THE_CELL.x},${OUTSIDE_THE_CELL.y}`);
+        expect(heard.map(({ id }) => id)).toContain(71);
 
         for (let tick = 0; tick < 120 && !scene.world.npcList.some(npc => npc?.key === 'rs:lady_keli'); tick++) {
             await time.advance(1);

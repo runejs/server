@@ -9,8 +9,10 @@ import type { Position } from '@engine/world/position';
  *   cutscene moves the player itself, so this is not a delay: a delay would stop scripted movement as well.
  * - `encounter`: leaving. The player fights, eats and uses interfaces as usual, but cannot step out of the
  *   encounter's bounds, be teleported out of them, or log out, until whatever holds them lets go.
+ * - `death`: using or dropping what they carry, which falls or is kept as they stand. Their prayers they may still
+ *   change. Walking and the world are refused by the death's own delay.
  */
-export type HoldKind = 'cutscene' | 'encounter';
+export type HoldKind = 'cutscene' | 'encounter' | 'death';
 
 export interface HoldOptions {
     /** The tiles an encounter keeps the player on. Without bounds an encounter only refuses logging out. */
@@ -45,6 +47,7 @@ export interface Hold {
 const DEFAULT_MESSAGES: Record<HoldKind, string> = {
     cutscene: "You can't do that right now.",
     encounter: 'A magical force keeps you here.',
+    death: '',
 };
 
 /**
@@ -65,6 +68,12 @@ const CUTSCENE_ALLOWED: ReadonlySet<number> = new Set([
     // The client closing its interfaces (a close button): the dialogue it shows is over
     176,
 ]);
+
+/**
+ * Clicks on what the player carries or wears: an item's options, its drop, an item used on something, a spell cast on one. Lost City
+ * 377's engine takes none of them from a player its script holds (OpHeldHandler, OpHeldUHandler, OpHeldTHandler, InvButtonHandler).
+ */
+const ITEM_CLICKS: ReadonlySet<number> = new Set([38, 98, 228, 26, 147, 124, 240, 102, 163, 29, 40, 208, 24, 110, 172, 21]);
 
 /** The logout tab's "Click here to logout" button. */
 export const LOGOUT_BUTTON = 6;
@@ -153,10 +162,13 @@ export class PlayerLock {
     }
 
     /**
-     * Whether a packet from the client is played or dropped. Only a cutscene drops input; an encounter's limits are
-     * checked where the player would leave.
+     * Whether a packet from the client is played or dropped. A cutscene drops nearly all input and a death what is done with
+     * items; an encounter's limits are checked where the player would leave.
      */
     public accepts(request: InboundRequest): boolean {
+        if (this.has('death') && ITEM_CLICKS.has(request.opcode)) {
+            return false;
+        }
         if (!this.has('cutscene')) {
             return true;
         }

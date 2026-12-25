@@ -68,7 +68,8 @@ describe('Dragon Slayer', () => {
     const RUNE_SCIMITAR = 1333;
     const RED_KEY = 1543;
     const BREATH = 84;
-    const DEATH = 92;
+    /** Her own, not every dragon's */
+    const DEATH = 4642;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -505,12 +506,14 @@ describe('Dragon Slayer', () => {
         );
         expect(breathHits.every(hit => Number(hit.damage) <= 10)).toBe(true);
 
-        // The scroll some four ticks after she starts to fall, and the player outside in the same moment
+        // She falls a tick after the last blow, and the scroll is there three after it, as on films of September and December 2006; the
+        // player stands outside in the same moment
         const fell = seen.find(observation => observation.type === 'npc.animation' && observation.animation === DEATH)!.tick;
+        const lastBlow = Math.max(...seen.filter(({ type, tick }) => type === 'npc.hit' && tick <= fell).map(({ tick }) => tick));
         const scroll = [...seen, ...(await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 6 })).observations].find(
             observation => observation.type === 'message.ShowScreenWidget',
         )!.tick;
-        expect(scroll - fell).toBe(4);
+        expect([fell - lastBlow, scroll - lastBlow]).toEqual([1, 3]);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(await screenText()).toEqual(
             expect.arrayContaining([
