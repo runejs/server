@@ -16,10 +16,15 @@ export interface KnownVarbits {
     quests: Record<string, Variable[]>;
     /** Not set because the system, the event or the place is not here: its name. */
     others: Record<string, Variable[]>;
+    /**
+     * What a quest of ours changes by a variable but no player ever sees, by why: "NPC 3289" for one that stands nowhere, "object 17431 as
+     * 17429" for a look none of the quest's stages gives it.
+     */
+    unseen: Record<string, string[]>;
 }
 
 const UNSET = ['wrong', 'quests', 'others'] as const;
-export const SECTIONS = ['set', 'byDeed', ...UNSET] as const;
+export const SECTIONS = ['set', 'byDeed', ...UNSET, 'unseen'] as const;
 
 /** A variable something in the cache changes by. */
 export interface Changing {
@@ -28,6 +33,16 @@ export interface Changing {
     varp: number;
     /** What changes by it: "object 2843". */
     things: string[];
+    /** The looks of each of them, where they are asked for. */
+    looks?: Looks[];
+}
+
+/** What an object or NPC is at each value of its variable: the number of an object or NPC, or -1 for nothing. */
+export interface Looks {
+    thing: string;
+    byValue: number[];
+    /** Whether it is on the map, or spawned. */
+    stands: boolean;
 }
 
 /** A quest the server has, with every value it sends for each of its variables, from its start to its end. */
@@ -62,8 +77,36 @@ const setBy = ({ known, quests }: Pick<Findings, 'known' | 'quests'>): ((changin
 };
 
 /**
- * What is wrong, in words: nothing sets a variable and no reason is given, a quest sends one that never changes, or the list has what
- * is not there. The last also tells a cache that was read only in part.
+ * What the cache has for the quests here and no player sees: a thing that changes by a variable one of them sends and stands nowhere, or a
+ * look that none of the values it sends gives. What goes by the player's deeds is not told by the stages, so only where it stands is asked.
+ */
+const unseenOf = (changing: Changing[], quests: QuestValues[], deeds: Set<Variable>): { quest: string; what: string; says: string }[] =>
+    changing.flatMap(({ variable, looks = [] }) => {
+        const senders = quests.filter(({ sends }) => sends.has(variable));
+        if (!senders.length) {
+            return [];
+        }
+        const quest = senders.map(({ name }) => name).join(' and ');
+        const values = senders.flatMap(({ sends }) => [...sends.get(variable)!]);
+        return looks.flatMap(({ thing, byValue, stands }) => {
+            if (!stands) {
+                return [{ quest, what: thing, says: `${quest} changes ${thing}, which stands nowhere` }];
+            }
+            const shown = new Set(values.map(value => byValue[value] ?? -1));
+            return deeds.has(variable)
+                ? []
+                : [...new Set(byValue)]
+                      .filter(look => !shown.has(look))
+                      .map(look => {
+                          const what = `${thing} as ${look === -1 ? 'nothing' : look}`;
+                          return { quest, what, says: `${quest} never shows ${what} (${named(variable)} at ${byValue.indexOf(look)})` };
+                      });
+        });
+    });
+
+/**
+ * What is wrong, in words: nothing sets a variable and no reason is given, a quest sends one that never changes or never shows
+ * all that changes by it, or the list has what is not there. The last also tells a cache that was read only in part.
  */
 export const faults = ({ known, changing, quests, setsSome }: Findings): string[] => {
     const isSet = setBy({ known, quests });
@@ -96,7 +139,13 @@ export const faults = ({ known, changing, quests, setsSome }: Findings): string[
     const idle = Object.keys(known.set)
         .filter(file => !setsSome(file))
         .map(file => `${file} sets no variable any more, and is listed as setting ${known.set[file].map(named).join(', ')}`);
-    return [...unset, ...still, ...idle, ...gone];
+    const unseen = unseenOf(changing, quests, deeds);
+    const excused = Object.values(known.unseen).flat();
+    const hidden = unseen.filter(({ what }) => !excused.includes(what)).map(({ says }) => says);
+    const seen = excused
+        .filter(what => !unseen.some(one => one.what === what))
+        .map(what => `${what} is listed as never seen, and nothing here says so any more`);
+    return [...unset, ...still, ...hidden, ...idle, ...gone, ...seen];
 };
 
 /** The list without the reasons for what is set by now. */

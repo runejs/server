@@ -7,7 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { roaldOnDrezel } from '@plugins/quests/priest-in-peril/king-roald';
-import { takeItems } from '@plugins/travel/fare';
+import { takeExactly } from '@plugins/travel/fare';
 import { BLACK_ARM_HALF, CERTIFICATE, COINS, PHOENIX_HALF, carried, completeQuest, isBlackArm, isComplete, isPhoenix } from './stages';
 
 const HEAP_OF_COINS = 'rs:coins:stack_250';
@@ -66,7 +66,10 @@ const tree = (player: Player): DialogueTree => {
             ],
             // Shown as a heap (Lost City 377's coins_250), not the single coin
             item => [HEAP_OF_COINS, `You hand over a certificate. The king gives you 600 gold coins.`],
-            execute(() => completeQuest(player)),
+            execute(() => {
+                takeExactly(player, [CERTIFICATE, 1]);
+                completeQuest(player);
+            }),
         ];
     }
     if (carried(player, PHOENIX_HALF) > 0 && carried(player, BLACK_ARM_HALF) > 0) {
@@ -100,8 +103,7 @@ export const certificateOnKingRoald: itemOnNpcActionHandler = async ({ player, n
     await talk(player, npc);
 };
 
-/** The reward on completion (377's queue): one certificate handed over, 600 coins. */
+/** The reward on completion (377's queue), the certificate handed over: 600 coins. */
 export const payReward = (player: Player): void => {
-    takeItems(player, gameId(CERTIFICATE), 1);
     giveOrDrop(player, { itemId: gameId(COINS), amount: REWARD_COINS });
 };

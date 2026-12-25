@@ -1,5 +1,5 @@
 import { widgets } from '@engine/config/config-handler';
-import { setDarkness } from '@engine/interface/fade';
+import { darken, lighten, setDarkness } from '@engine/interface/fade';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
@@ -60,13 +60,11 @@ const drift = async ({ instance }: Arena, { npc: id, from, enters, steps, leaves
 export const ride = async (player: Player, { seat, ticks, scenery }: Ride, type: CanoeType, landing: Position): Promise<boolean> => {
     const hold = player.lock.hold('cutscene');
     let backToTabs: (() => void) | undefined;
+    let landed = false;
     try {
-        for (let tick = 0; tick < Ticks.SET_OFF; tick++) {
-            setDarkness(player, tick === 0 ? 1 : 3);
-            await schedule(1);
-        }
+        void darken(player);
+        await schedule(Ticks.SET_OFF);
         const arena = openArena(player, { around: new Position(seat.x, seat.y, 0), sealed: true });
-        setDarkness(player, 4);
         setVarbit(player, RIDE_VARBIT, CANOE_TYPES.indexOf(type) + 1);
         player.outgoingPackets.setMinimapState(MinimapState.BLACK);
         backToTabs = putTabsAway(player);
@@ -79,25 +77,29 @@ export const ride = async (player: Player, { seat, ticks, scenery }: Ride, type:
                 return false;
             }
             if (tick === 1) {
-                setDarkness(player, 2);
+                void lighten(player);
                 player.camera.moveTo({ x: seat.x + CAMERA.dx, y: seat.y, height: CAMERA.height });
                 player.camera.lookAt({ ...seat, height: CAMERA.height });
                 player.playAnimation(Seq.PADDLE);
                 player.playSound(CanoeSound.PADDLE, PADDLE_SOUND_PLAYS);
-            } else if (tick === 2) {
-                setDarkness(player, 0);
-            } else if (tick >= ticks - Ticks.DARKEN) {
-                setDarkness(player, Math.min(4, tick - (ticks - Ticks.DARKEN) + 1) as 1 | 2 | 3 | 4);
+            } else if (tick === ticks - Ticks.DARKEN) {
+                void darken(player);
             }
         }
         player.stopAnimation();
         player.camera.reset();
         player.teleport(landing);
         await schedule(1);
+        landed = true;
         return true;
     } finally {
         setVarbit(player, RIDE_VARBIT, 0);
-        setDarkness(player, 0);
+        if (landed) {
+            // The landing is seen half lit first (7nkqivu7CmY, 0:57, and l3pv7PYFCrk, both of 2007; recording 1710, tick 6887)
+            void lighten(player);
+        } else {
+            setDarkness(player, 0);
+        }
         player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
         backToTabs?.();
         hold.release();

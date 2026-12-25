@@ -98,7 +98,8 @@ describe('the Karamja ship', () => {
         for (let i = 0; i < 20 && at() !== deck; i++) {
             await time.advance(1);
         }
-        const paidAt = messages.find(message => message.text === paid)!.tick;
+        // The last one: the fare's line is the same there and back
+        const paidAt = messages.filter(message => message.text === paid).at(-1)!.tick;
         const arrivedAt = moves.find(move => move.to === deck && move.tick >= paidAt)!.tick;
         return { ticks: arrivedAt - paidAt, sea };
     };
@@ -140,11 +141,11 @@ describe('the Karamja ship', () => {
         const said = await talkTo(player, chat, LORRIS, ['Yes please.']);
         expectSaid(said, ['Do you want to go on a trip to Karamja?', 'The trip will cost you 30 coins.', 'Yes please.']);
         expect(coins()).toBe(70);
-        out = await voyage('You pay the 30 coins...', '2956,3143,1');
+        out = await voyage('You pay 30 coins and board the ship.', '2956,3143,1');
         expect(at()).toBe('2956,3143,1');
         expect(out.sea.screen).toBe(SHIP_JOURNEY);
         expect(out.sea.tabs.filter((tab, index) => tab !== -1 && index !== FRIENDS && index !== IGNORE)).toEqual([]);
-        expect(await chatText(player)).toEqual(expect.arrayContaining(['You pay the 30 coins...', 'and board the ship.']));
+        expect(await chatText(player)).toContain('You pay 30 coins and board the ship.');
     }, 120_000);
 
     it('is at sea for nine ticks, as recorded', () => {
@@ -241,7 +242,7 @@ describe("the Karamja ship's Pay-fare, before Pirate's Treasure is done", () => 
         await scene.destroy();
     });
 
-    it('is the talk with Seaman Lorris, and the customs officer searches and confiscates the rum', async () => {
+    it('is refused, and Seaman Lorris names his price at once; the customs officer searches and confiscates the rum', async () => {
         scene = await Scene.create({ seed: 33 });
         await crew(scene);
         scene.placePlayer({
@@ -256,9 +257,13 @@ describe("the Karamja ship's Pay-fare, before Pirate's Treasure is done", () => 
         const chat = new Conversation(player, time);
         const at = (): string => `${me.position.x},${me.position.y},${me.position.level}`;
         await time.advance(2);
+        const told = jest.spyOn(me, 'sendMessage');
+        const refusals = () => told.mock.calls.filter(([line]) => String(line).startsWith('You may only use the Pay-fare option')).length;
 
         const out = await talkTo(player, chat, LORRIS, ['Yes please.'], 'Pay-fare');
-        expectSaid(out, ['Do you want to go on a trip to Karamja?', 'The trip will cost you 30 coins.']);
+        expectSaid(out, ['The trip to Karamja will cost you 30 coins.']);
+        expect(out.join(' ')).not.toContain('Do you want to go on a trip');
+        expect(refusals()).toBe(1);
         for (let i = 0; i < 20 && at() !== '2956,3143,1'; i++) {
             await time.advance(1);
         }
@@ -275,6 +280,7 @@ describe("the Karamja ship's Pay-fare, before Pirate's Treasure is done", () => 
             'Pay-fare',
         );
         expectSaid(searched, ['Aha, trying to smuggle rum are we?']);
+        expect(refusals()).toBe(2);
         expect(me.inventory.has(gameId('rs:karamjan_rum'))).toBe(false);
         expect(me.inventory.amount(COINS)).toBe(30);
         expect(at()).toBe('2956,3146,0');

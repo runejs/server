@@ -59,7 +59,7 @@ const grabFeather: npcInteractionActionHandler = async ({ player, npc }) => {
     npc.playAnimation(PECK_ANIMATION);
     player.playSound(ThievingSound.STUNNED);
     await player.delayManager.scriptDelay(0);
-    dealDamage(player, { damage: STUN_DAMAGE });
+    dealDamage(player, { damage: STUN_DAMAGE, atOnce: true });
     player.sendMessage("You've been stunned!");
     await player.delayManager.applyDelay(STUN_TICKS);
 };

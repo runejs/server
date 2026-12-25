@@ -130,6 +130,9 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
             }
         }
         if ('dialogue' in step) {
+            if (cutscene.caption !== undefined) {
+                problem(`${where}.dialogue`, "the chatbox shows the cutscene's caption all through, and a dialogue would take its place");
+            }
             step.dialogue.forEach((line, lineIndex) => {
                 if (line.continue === false && lineIndex !== step.dialogue.length - 1) {
                     problem(
@@ -145,6 +148,9 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
                     problem(`${where}.dialogue.${lineIndex}`, why);
                 }
             });
+        }
+        if ('sound' in step && step.sound.from) {
+            onStage(`${where}.sound`, step.sound.from);
         }
         if ('object' in step) {
             const change = step.object;
@@ -181,6 +187,9 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
         }
         if (ref === PLAYER && step.despawn !== undefined) {
             problem(where, 'the player cannot be taken off the stage');
+        }
+        if (step.hidden !== undefined && ref !== PLAYER) {
+            problem(`${where}.hidden`, 'only the player can be hidden; an NPC enters late or despawns');
         }
         if (step.exactMove) {
             if (ref !== PLAYER) {
