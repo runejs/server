@@ -1,5 +1,6 @@
 import { activeWorld } from '@engine/world';
 import { standsFor } from '@engine/world/script-length';
+import { serverConfig } from '@server/game/game-server';
 
 /** The most players `scale_by_playercount` counts. */
 const PLAYER_CAP = 2000;
@@ -17,5 +18,8 @@ const PLAYER_CAP = 2000;
 export const respawnTicks = (base: number, players: number): number =>
     standsFor(Math.round((base * (4000 - Math.min(players, PLAYER_CAP))) / 4000));
 
-/** How many players are on, for the respawns that shorten with them. */
-export const playersOnline = (): number => activeWorld?.playerList.filter(Boolean).length ?? 0;
+/**
+ * How many players the respawns that shorten with them count: those who are on, and never fewer than the server's config says
+ * (`respawnsAsWith`), so that a small server need not wait as long as an empty world of 2006.
+ */
+export const playersOnline = (): number => Math.max(activeWorld?.playerList.filter(Boolean).length ?? 0, serverConfig?.respawnsAsWith ?? 0);
