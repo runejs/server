@@ -9,6 +9,7 @@ import { standsFor } from '@engine/world/script-length';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -79,17 +80,15 @@ export const openHideoutDoor: objectInteractionActionHandler = async ({ player, 
     player.sendMessage('The door is securely locked.');
 };
 
-export const openChest: objectInteractionActionHandler = ({ player, object }) => {
-    player.playAnimation(OPEN_ANIMATION);
-    player.playSound(CHEST_OPEN_SOUND);
-    showLocAs(player, { ...object, objectId: SHUT_CHEST } as LandscapeObject, OPEN_CHEST, CHEST_OPEN_TICKS);
-};
+export const openChest: objectInteractionActionHandler = ({ player, object }) =>
+    afterTheGesture(player, { animation: OPEN_ANIMATION, sound: CHEST_OPEN_SOUND }, () =>
+        showLocAs(player, { ...object, objectId: SHUT_CHEST } as LandscapeObject, OPEN_CHEST, CHEST_OPEN_TICKS),
+    );
 
-export const closeChest: objectInteractionActionHandler = ({ player, object }) => {
-    player.playAnimation(CLOSE_ANIMATION);
-    player.playSound(CHEST_CLOSE_SOUND);
-    showLocAs(player, { ...object, objectId: SHUT_CHEST } as LandscapeObject, SHUT_CHEST);
-};
+export const closeChest: objectInteractionActionHandler = ({ player, object }) =>
+    afterTheGesture(player, { animation: CLOSE_ANIMATION, sound: CHEST_CLOSE_SOUND }, () =>
+        showLocAs(player, { ...object, objectId: SHUT_CHEST } as LandscapeObject, SHUT_CHEST),
+    );
 
 /** The chest's half of the shield, once: never to a player who has it (carried or banked) or has finished as a Phoenix. */
 export const searchChest: objectInteractionActionHandler = async ({ player }) => {

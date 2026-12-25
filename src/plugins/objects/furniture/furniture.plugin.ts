@@ -10,6 +10,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import type { LandscapeObject } from '@runejs/filestore';
 import { opens, search } from '../../../../data/config/furniture.json';
+import { afterTheGesture } from './after-the-gesture';
 
 /**
  * The furniture of the game's houses and castles, with the game's own lines: crates, boxes, sacks, bookcases and hay
