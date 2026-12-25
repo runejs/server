@@ -430,7 +430,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         const back = await until(() => {
             me().skills.setLevel('hitpoints', 99);
             return npcOf('gwd:general_graardor') !== undefined;
-        }, 200);
+        }, findNpc('gwd:general_graardor')!.respawnTime! + 20);
         expect(back).toBe(true);
         // A sergeant dies with the goblins' death, 471
         expect(heard).toContain(471);
