@@ -28,20 +28,24 @@ const HELD_UP_TICKS = 3;
 
 /** The tick he last had each of those he went up to about him. */
 const lastAbout = new WeakMap<Player, number>();
-const talksWith = new WeakMap<Npc, number>();
+const talksWith = new WeakMap<Npc, Set<Player>>();
 
 /** His talk, whoever began it: he goes up to nobody else meanwhile. */
 export const inTalk =
-    <Action extends { npc: Npc }>(talk: (action: Action) => unknown) =>
+    <Action extends { npc: Npc; player: Player }>(talk: (action: Action) => unknown) =>
     async (action: Action): Promise<void> => {
-        const { npc } = action;
-        talksWith.set(npc, (talksWith.get(npc) ?? 0) + 1);
+        const listeners = talksWith.get(action.npc) ?? new Set();
+        talksWith.set(action.npc, listeners.add(action.player));
         try {
             await talk(action);
         } finally {
-            talksWith.set(npc, talksWith.get(npc)! - 1);
+            listeners.delete(action.player);
         }
     };
+
+/** One who has left, or has nothing of his before them any more, does not keep him. */
+const talks = (romeo: Npc): boolean =>
+    [...(talksWith.get(romeo) ?? [])].some(player => player.active && player.interfaceState.chatboxWidget !== null);
 
 /** The talk he begins himself. */
 const speak = inTalk(talkToRomeo);
@@ -117,7 +121,7 @@ export const looksForSomebody: npcInitActionHandler = async ({ npc: romeo }) => 
         while (romeo.exists) {
             await romeo.tickQueue.requestTicks({ ticks: LOOKS_EVERY, pausable: true });
             const player = somebody(romeo);
-            const free = !romeo.interaction.active && !talksWith.get(romeo) && !isPerforming(romeo);
+            const free = !romeo.interaction.active && !talks(romeo) && !isPerforming(romeo);
             if (player && free && random() < GOES_UP_CHANCE) {
                 goUpTo(romeo, player);
             }
