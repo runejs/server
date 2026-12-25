@@ -63,7 +63,8 @@ export const readDossier: itemInteractionActionHandler = async ({ player }) => {
         player.interfaceState.openWidget(BOX, { slot: 'chatbox' });
         await activeWorld.ticks(BOX_SHUTS_AFTER);
         if (player.interfaceState.chatboxWidget?.widgetId === BOX) {
-            player.interfaceState.closeWidget('chatbox');
+            // The client is told too: a box that fills the chat area stays up on it otherwise
+            player.interfaceState.closeAllSlots();
         }
         await activeWorld.ticks(EXPLODES_AFTER - BOX_SHUTS_AFTER);
         const slot = player.inventory.findIndex(gameId(DOSSIER));

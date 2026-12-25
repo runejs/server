@@ -98,7 +98,7 @@ describe("Black Knights' Fortress", () => {
         const lines = scene.steps.flatMap(step => ('dialogue' in step ? step.dialogue.map(line => line.text) : []));
         expect(lines[0]).toBe('Where has Greldo got to with that magic cabbage!');
         expect(lines[lines.length - 1]).toBe('Meow!');
-        // BK_cabbage_hit, BK_cabbage_land, cat_attack: the recording's; no bubbling, froth or explosion sound
-        expect(scene.steps.flatMap(step => ('sound' in step ? [step.sound.id] : []))).toEqual([1414, 1416, 333]);
+        // bk_cabbage_hit, bk_cabbage_land and bk_cauldron_bubbles, as on the films of 2013; the cat makes no sound on them
+        expect(scene.steps.flatMap(step => ('sound' in step ? [step.sound.id] : []))).toEqual([1414, 1416, 1415]);
     });
 });

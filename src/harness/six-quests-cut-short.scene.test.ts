@@ -105,10 +105,7 @@ describe('six quests, cut short', () => {
         await hero.channel.click(`item:${slotOf(key)}`, option);
         await time.advance(1);
     };
-    const uses = async (
-        key: string,
-        on: (each: { type: string; name?: string; id?: number; at?: { x: number; y: number } }) => boolean,
-    ) => {
+    const uses = async (key: string, on: (each: EntityView) => boolean) => {
         await hero.inReach('', on);
         await picks(key, 'Use');
         const ref = await hero.inReach('Use', on);
