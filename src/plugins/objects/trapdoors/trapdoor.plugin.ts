@@ -30,10 +30,22 @@ const CASTLE_OPEN = 'rs:object/14880';
 const SEWER = 'rs:object/6434';
 const SEWER_OPEN = 'rs:object/6435';
 const SEWER_LADDER = 'rs:object/6436';
-const BY_THE_BANK = { x: 3118, y: 3244 };
-/** Where they come out below and above (OSRS's, the Shortest Path data). */
-const BELOW_THE_BANK = new Position(3118, 9644, 0);
+/** Where one comes out beside that ladder (OSRS's, the Shortest Path data). */
 const OUT_BY_THE_BANK = new Position(3118, 3243, 0);
+/**
+ * phasmatys_brewery_trapdoor, behind the bar of the Green Ghost in Port Phasmatys.
+ * UNVERIFIED (MR-92): that it opens, shuts and is climbed as the plain one is. Nobody climbs down it in any recording; one who does would settle it.
+ */
+const BREWERY = 'rs:object/7434';
+const BREWERY_OPEN = 'rs:object/7435';
+
+/** The trapdoors that do not lead straight down: where each is, and the tile beside its ladder below. */
+const LANDINGS: { at: { x: number; y: number }; below: Position }[] = [
+    // Draynor's sewer by the bank
+    { at: { x: 3118, y: 3244 }, below: new Position(3118, 9644, 0) },
+    // Port Phasmatys' brewery: the one side from which its ladder is climbed, by the cache
+    { at: { x: 3681, y: 3498 }, below: new Position(3682, 9961, 0) },
+];
 /** human_reachforladder. */
 const CLIMB_UP_ANIMATION = 828;
 
@@ -131,8 +143,9 @@ const climbDown: objectInteractionActionHandler = async ({ player, object }) => 
     player.sendMessage('You climb down through the trapdoor...');
     player.playAnimation(CLIMB_DOWN_ANIMATION);
     await player.delayManager.applyDelay(CLIMB_TICKS);
-    if (object.x === BY_THE_BANK.x && object.y === BY_THE_BANK.y) {
-        player.teleport(BELOW_THE_BANK.copy());
+    const landing = LANDINGS.find(({ at }) => at.x === object.x && at.y === object.y);
+    if (landing) {
+        player.teleport(landing.below.copy());
         return;
     }
     const { x, y, level } = player.position;
@@ -158,6 +171,7 @@ export default {
         ...trapdoor(TRAPDOOR, TRAPDOOR_OPEN),
         ...trapdoor(CASTLE, CASTLE_OPEN, true),
         ...trapdoor(SEWER, SEWER_OPEN),
+        ...trapdoor(BREWERY, BREWERY_OPEN),
         { type: 'object_interaction', objectIds: [ICE_DUNGEON, DWARVEN_MINE], options: 'climb-down', walkTo: true, handler: climbDown },
         {
             type: 'object_interaction',

@@ -404,11 +404,17 @@ describe("the Rogues' Den's maze", () => {
         expect(exp()[0] - before).toBe(2);
     });
 
-    it('has bars nobody gets through who has too little left, and holds that cost one each', async () => {
+    it('has bars and locks that throw out whoever has too little left, and holds that cost one each', async () => {
         await midRun([3050, 4997], 4, 99);
         await click(7251, [3049, 4997], 'Enter');
-        await until('the line', () => said.length > 0);
-        expect([at(), said]).toEqual([[3050, 4997], ["You don't have enough Agility skill left!"]]);
+        await until('the lobby', isOut);
+        expect(said).toEqual(["You don't have enough Agility skill left!"]);
+        await talk.through([]);
+        await midRun([3025, 4997], 99, 9);
+        await click(7246, [3024, 4997], 'Pick-lock');
+        await until('the lobby', isOut);
+        expect(said).toEqual(["You don't have enough Thieving skill left!"]);
+        await talk.through([]);
         await midRun([2982, 5087]);
         await go(use(7240, 2983, 5087, 'Climb', 2991, 5087));
         expect(levels()).toEqual([92, 99]);

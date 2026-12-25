@@ -23,10 +23,13 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     ],
     'npcs/al-kharid/shantay-pass.plugin.ts': [[2692, 1541]],
     'npcs/shilo-village/village.plugin.ts': [[2266, 1532]],
+    'npcs/zanaris/market-doors.plugin.ts': [
+        [12045, 12046],
+        [12047, 12048],
+    ],
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
     'objects/doors/whistle-door.plugin.ts': [[22, 11445]],
-    'objects/doors/zanaris-shed-door.plugin.ts': [[2406, 10363]],
     'objects/dungeon-entrances/taverley-dungeon/jail-and-gate.plugin.ts': [
         [2631, 1541],
         [2623, 1541],
@@ -77,7 +80,17 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     ],
     'quests/fight-arena/arena.ts': [[82, 1532]],
     'quests/fight-arena/khazard-guards.ts': [[81, 1532]],
+    'quests/lost-city/way-to-zanaris.ts': [[2406, 10363]],
     'quests/pirates-treasure/food-store.ts': [[2069, 2070]],
+    'quests/priest-in-peril/drezels-cell.ts': [[3463, 3464]],
+    'quests/priest-in-peril/mausoleum.ts': [
+        [3444, 3446],
+        [3445, 3446],
+    ],
+    'quests/priest-in-peril/temple-doors.ts': [
+        [3489, 3491],
+        [3490, 3492],
+    ],
     'quests/prince-ali-rescue/jail-door.ts': [[2881, 1541]],
     'quests/shield-of-arrav/black-arm-hideout.ts': [[2399, 1532]],
     'quests/shield-of-arrav/phoenix-hideout.ts': [
@@ -93,6 +106,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2307, 1562],
         [2308, 1563],
     ],
+    'random-events/evil-twin.plugin.ts': [[14982, 14983]],
     'travel/al-kharid-toll-gate.plugin.ts': [
         [2882, 1562],
         [2883, 1563],
@@ -159,6 +173,12 @@ const OTHERWISE = new Map<string, string>([
     ['3786 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
 ]);
 
+/** Zanaris' market: fairy_mushroom_gate_door_l_open and _r_open, which have a Close; the cache has no others. */
+const ONLY_ONE_OPEN_FORM: Leaf[] = [
+    [12045, 12046],
+    [12047, 12048],
+];
+
 const PLUGINS = 'src/plugins';
 const sourcesIn = (folder: string): string[] =>
     readdirSync(join(PLUGINS, folder), { withFileTypes: true }).flatMap(entry => {
@@ -194,7 +214,7 @@ describe('an open door', () => {
 
     it('cannot be clicked where it is walked through', () => {
         const leaves = [...Object.values(WALKED_THROUGH).flat(), ...lockedDoors.doors.map(({ object, leaf }): Leaf => [object, leaf])];
-        expect(leaves.filter(([, open]) => objectStore.getObject(open)!.options?.some(Boolean))).toEqual([]);
+        expect(leaves.filter(([, open]) => objectStore.getObject(open)!.options?.some(Boolean))).toEqual(ONLY_ONE_OPEN_FORM);
     });
 
     it('is not excused where nothing has to be', () => {

@@ -104,7 +104,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/jonny_the_beard.rs2\" [ai_queue3,jonny_the_beard]; members"
+        "drop_source": "2004scape \"drop tables/scripts/jonny_the_beard.rs2\" [ai_queue3,jonny_the_beard]; members; UNVERIFIED (MF-149): that he leaves the report to everybody, on the quest or not"
     },
     "rs:dr_harlow": {
         "cache": {

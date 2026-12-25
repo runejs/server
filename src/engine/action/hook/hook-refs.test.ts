@@ -1,6 +1,6 @@
-import { advancedNumberHookFilter } from '@engine/action/hook/hook-filters';
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { join, relative } from 'path';
+import { advancedNumberHookFilter } from '@engine/action/hook/hook-filters';
 import { itemNumbers, objectNumbers } from './hook-refs';
 
 jest.mock('@engine/config/config-handler', () => ({
@@ -28,8 +28,11 @@ const sources = (dir: string): string[] =>
 /** A mod's hooks, not its cache or configs. */
 const walkable = (dir: string): boolean => !relative(join(ROOT, 'mods'), dir).match(/^[^/\\]+[/\\](cache|config)\b/);
 
-/** A field of a hook declaration that names items or objects, and the value written for it (not a variable's type). */
-const ID_FIELD = /(?<!\b(?:const|let|var)\s+)\b(objectIds|itemIds|item1|item2|item|worldItem)\s*:\s*(\[[^\]]*\]|[^,\n}]+)/g;
+/**
+ * A field of a hook declaration that names items or objects, and the value written for it (not a variable's type, nor the `item:` within a
+ * key: the cache calls some things no more than "Item", `rs:item:7603`).
+ */
+const ID_FIELD = /(?<!\b(?:const|let|var)\s+)(?<!:)\b(objectIds|itemIds|item1|item2|item|worldItem)\s*:\s*(\[[^\]]*\]|[^,\n}]+)/g;
 
 /** A number in a value, once its quoted text is gone. */
 const NUMBER = /(?<![\w.])\d+(?![\w.])/;

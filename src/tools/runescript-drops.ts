@@ -236,7 +236,7 @@ export interface ReadScript {
 }
 
 /**
- * The facts a script may test that the reader decides, as the notes say: a members world, no treasure trails, and
+ * The facts a script may test that the reader decides, as the notes say: a members world, no clue scrolls, and
  * the plain path through the gem table.
  */
 export interface ScriptWorld {
@@ -495,11 +495,13 @@ export const readDrops = (body: Stmt[], world: ScriptWorld): ReadScript => {
                     }
                     const clue = /^~trail_(easy|medium|hard)cluedrop$/.exec(expr.name);
                     if (clue) {
-                        notes.add(`its ${clue[1]} clue scroll (1/${number(expr.args[0])}) left out: there are no treasure trails`);
+                        notes.add(
+                            `its ${clue[1]} clue scroll (1/${number(expr.args[0])}) left out: who has one is set by tip.it's pages of October 2006`,
+                        );
                         break;
                     }
                     if (expr.name === '~trail_checkmediumdrop') {
-                        notes.add("a medium clue's key left out: there are no treasure trails");
+                        notes.add("a medium clue's key left out: it is the treasure trails' own");
                         break;
                     }
                     const proc = world.procs.get(expr.name);

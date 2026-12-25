@@ -4910,9 +4910,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:black_guard:2131": {
         "cache": {
@@ -5206,9 +5210,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:black_guard:2132": {
         "cache": {
@@ -5500,9 +5508,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:black_guard:2133": {
         "cache": {
@@ -5794,9 +5806,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 48\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:black_guard_berserker": {
         "cache": {
@@ -6083,9 +6099,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:black_guard_berserker:2135": {
         "cache": {
@@ -6372,9 +6392,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:black_guard_berserker:2136": {
         "cache": {
@@ -6661,9 +6685,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard Berserker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 66; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:gnome_emissary": {
         "cache": {
@@ -9112,9 +9140,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:paladin (same name and level): 2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:paladin (same name and level): 2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128)"
     },
     "rs:unnamed_2257": {
         "cache": {
@@ -9395,9 +9427,13 @@
                 "frequency": "3/256",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/256"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal leech\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 41; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
+        "drop_source": "OSRS wiki \"Abyssal leech\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 41; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 256 is OSRS's of today); its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_guardian": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
@@ -9574,9 +9610,13 @@
                 "frequency": "3/256",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/256"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
+        "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 256 is OSRS's of today); its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_walker": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
@@ -9741,9 +9781,13 @@
                 "frequency": "3/256",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/256"
             }
         ],
-        "drop_source": "OSRS wiki \"Abyssal walker\" drops (fetched 2026-12-22); its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled abyssal head; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
+        "drop_source": "OSRS wiki \"Abyssal walker\" drops (fetched 2026-12-22); its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 256 is OSRS's of today); left out, not in the 435 cache: Ensouled abyssal head; its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:brian_o_richard": {
         "cache": {
@@ -10029,9 +10073,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2275": {
         "cache": {
@@ -10185,9 +10233,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2276": {
         "cache": {
@@ -10341,9 +10393,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2277": {
         "cache": {
@@ -10497,9 +10553,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2278": {
         "cache": {
@@ -10653,9 +10713,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2279": {
         "cache": {
@@ -10809,9 +10873,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2280": {
         "cache": {
@@ -10965,9 +11033,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2281": {
         "cache": {
@@ -11121,9 +11193,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:sir_spishyus": {
         "cache": {
@@ -11738,7 +11814,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:chicken:2314": {
         "cache": {
@@ -11816,7 +11892,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:chicken:2315": {
         "cache": {
@@ -11894,7 +11970,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pig:2316": {
         "cache": {
@@ -13213,9 +13289,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled elf head"
+        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head"
     },
     "rs:elf_warrior:2360": {
         "cache": {
@@ -13516,9 +13596,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled elf head"
+        "drop_source": "OSRS wiki \"Elf Warrior\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head"
     },
     "rs:elf_warrior:2361": {
         "cache": {
@@ -13844,9 +13928,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled elf head",
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head",
         "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
     },
     "rs:elf_warrior:2362": {
@@ -14171,9 +14259,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled elf head",
+        "drop_source": "OSRS wiki \"Elf Archer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Ensouled elf head",
         "___unverified": "UNVERIFIED (CB-22): the flight of its arrow, an ordinary bow's. A recording of one shooting would settle it"
     },
     "rs:goreu": {
@@ -14700,9 +14792,13 @@
                 "frequency": "1/139810.13",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
+        "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
         "respawn_time": 25,
         "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
     },
@@ -16273,9 +16369,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 137; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
+        "drop_source": "OSRS wiki \"Giant Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 137; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:boulder:2453": {
         "cache": {
@@ -16518,9 +16618,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth spawn\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Brimstone key"
     },
     "rs:dagannoth:2455": {
         "cache": {
@@ -17003,9 +17107,13 @@
                 "frequency": "2/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth (Waterbirth Island)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth (Waterbirth Island)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:dagannoth:2456": {
         "cache": {
@@ -17378,9 +17486,13 @@
                 "frequency": "1/597.36",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), clue scrolls (there are no treasure trails), the ribs for Rag and Bone Man",
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), the ribs for Rag and Bone Man; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)",
         "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-31): the Fremennik shirt, oyster pearls, opal bolt tips and the coins but for 23 and 38 are OSRS's alone; a list of 2005 to 2007 with them would settle it"
     },
     "rs:wallasalki": {
@@ -17836,9 +17948,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Wallasalki\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wallasalki bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
+        "drop_source": "OSRS wiki \"Wallasalki\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Wallasalki bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:freaky_forester": {
         "cache": {
@@ -17860,6 +17976,9 @@
         }
     },
     "rs:pheasant": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -17903,22 +18022,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2460": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -17963,22 +18078,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2461": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -18023,22 +18134,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2462": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -18083,20 +18190,13 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:evil_chicken": {
         "cache": {
@@ -18112,7 +18212,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 19,
+            "attack": 19,
+            "strength": 1,
+            "defence": 9,
+            "ranged": 1,
+            "magic": 19
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 1,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2464": {
         "cache": {
@@ -18128,7 +18296,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 38,
+            "strength": 1,
+            "defence": 19,
+            "ranged": 1,
+            "magic": 38
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 1,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2465": {
         "cache": {
@@ -18144,7 +18380,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 69,
+            "strength": 1,
+            "defence": 34,
+            "ranged": 1,
+            "magic": 69
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 2,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2466": {
         "cache": {
@@ -18160,7 +18464,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 81,
+            "strength": 1,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 81
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 3,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2467": {
         "cache": {
@@ -18176,7 +18548,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 105,
+            "attack": 121,
+            "strength": 1,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 121
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 4,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2468": {
         "cache": {
@@ -18192,7 +18632,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 159,
+            "strength": 1,
+            "defence": 79,
+            "ranged": 1,
+            "magic": 159
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 5,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:frog:2469": {
         "cache": {
@@ -18322,6 +18830,45 @@
             "options": ["Talk-to", null, null, null, null],
             "colours": [[8741, 22], [25238, 18], [10004, 0], [15252, 0], [28318, 50469], [7952, 56869]],
             "render_priority": true
+        },
+        "skills": {
+            "hitpoints": 255,
+            "attack": 50,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4230
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_range": 7,
+            "projectile": {
+                "travel": 27,
+                "profile": "bolt"
+            },
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_range": 7,
+                    "max_hit": 1
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "attack": 2695
+            }
         }
     },
     "rs:quiz_master": {
@@ -19071,9 +19618,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/138",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/138"
             }
         ],
-        "drop_source": "as its twin rs:tribesman (same name and level): 2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:tribesman (same name and level): 2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138)"
     },
     "rs:broodoo_victim": {
         "cache": {

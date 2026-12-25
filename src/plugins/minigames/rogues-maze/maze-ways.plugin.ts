@@ -12,7 +12,7 @@ import { directionOf, walkUpTo } from '@plugins/skills/agility/shortcut-moves';
 import type { LandscapeObject } from '@runejs/filestore';
 import { FACES, TRAPS, trapsAt } from './maze-map';
 import { JEWEL, endRun, putOut, runOf, spend } from './maze-run';
-import { NONE_LEFT, Seq, catchOut, searchTrap, tooTired } from './maze-traps';
+import { Seq, catchOut, searchTrap, tooTired } from './maze-traps';
 
 /**
  * What one clicks on to get about in the Rogues' Den's maze, by the 435's own objects: the traps to be searched, the contortion bars,
@@ -82,7 +82,7 @@ const bars = async ({ player, object }: ObjectInteractionAction): Promise<void> 
     const alongX = object.orientation % 2 === 1;
     const [dx, dy] = alongX ? [Math.sign(object.x - x), 0] : [0, Math.sign(object.y - y)];
     if (!spend(player, 'agility', COST.bars)) {
-        player.sendMessage(NONE_LEFT);
+        await tooTired(player);
         return;
     }
     await onObstacle(player, async () => {
@@ -159,7 +159,7 @@ const pickLock = async ({ player, object }: ObjectInteractionAction): Promise<vo
         return;
     }
     if (!spend(player, 'thieving', COST.lock)) {
-        player.sendMessage("You don't have enough Thieving skill left!");
+        await tooTired(player, Seq.SPIKED, 'Thieving');
         return;
     }
     await onObstacle(player, async () => {

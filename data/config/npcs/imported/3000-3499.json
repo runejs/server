@@ -2072,9 +2072,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3069": {
         "cache": {
@@ -2612,9 +2616,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3070": {
         "cache": {
@@ -3152,9 +3160,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3071": {
         "cache": {
@@ -3692,9 +3704,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:ice_giant:3072": {
         "cache": {
@@ -4025,9 +4041,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "3/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:unnamed_3074": {
         "cache": {
@@ -5529,9 +5549,13 @@
                 "frequency": "1/233016.89",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Harpie Bug Swarm\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Harpie Bug Swarm\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:count_draynor:3154": {
         "cache": {
@@ -6353,7 +6377,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3188": {
         "cache": {
@@ -6620,7 +6644,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3189": {
         "cache": {
@@ -6887,7 +6911,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3190": {
         "cache": {
@@ -7154,7 +7178,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3191": {
         "cache": {
@@ -7421,7 +7445,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3192": {
         "cache": {
@@ -7688,7 +7712,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3193": {
         "cache": {
@@ -7955,7 +7979,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3194": {
         "cache": {
@@ -8222,7 +8246,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3195": {
         "cache": {
@@ -8489,7 +8513,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3196": {
         "cache": {
@@ -8756,7 +8780,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:gull:3197": {
         "cache": {
@@ -10422,9 +10446,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:3227": {
         "cache": {
@@ -10580,9 +10608,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:guard:3228": {
         "cache": {
@@ -10771,9 +10803,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3229": {
         "cache": {
@@ -10971,9 +11007,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3230": {
         "cache": {
@@ -11162,9 +11202,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3231": {
         "cache": {
@@ -11361,9 +11405,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3232": {
         "cache": {
@@ -11560,9 +11608,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3233": {
         "cache": {
@@ -11759,9 +11811,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:gardener:3234": {
         "cache": {
@@ -12045,9 +12101,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:rusty": {
         "cache": {
@@ -12208,9 +12268,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:jeff": {
         "cache": {
@@ -12371,9 +12435,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:guard:3241": {
         "cache": {
@@ -12563,9 +12631,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:dark_wizard:3242": {
         "cache": {
@@ -12803,7 +12875,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3243": {
         "cache": {
@@ -13041,7 +13113,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3244": {
         "cache": {
@@ -13279,7 +13351,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3245": {
         "cache": {
@@ -13517,7 +13589,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:barbarian:3246": {
         "cache": {
@@ -14218,9 +14290,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:3265": {
         "cache": {
@@ -14392,9 +14468,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:3266": {
         "cache": {
@@ -14566,9 +14646,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:3267": {
         "cache": {
@@ -14740,9 +14824,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:dwarf:3268": {
         "cache": {
@@ -15250,7 +15338,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dwarf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 7; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Dwarf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 7; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019"
     },
     "rs:black_guard:3276": {
         "cache": {
@@ -15485,7 +15573,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3277": {
         "cache": {
@@ -15722,7 +15810,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3278": {
         "cache": {
@@ -15957,7 +16045,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3279": {
         "cache": {
@@ -16192,7 +16280,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:engineering_assistant": {
         "cache": {
@@ -16523,9 +16611,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:witch:3292": {
         "cache": {
@@ -16899,7 +16991,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Cow\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Cow bone"
+        "drop_source": "OSRS wiki \"Cow\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Cow bone"
     },
     "rs:sheep:3310": {
         "cache": {
@@ -17880,7 +17972,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
+        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:baby_mole": {
         "cache": {
@@ -20626,9 +20718,13 @@
                 "frequency": "1/233016.89",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Icefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Icefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:general_wartface:3407": {
         "cache": {

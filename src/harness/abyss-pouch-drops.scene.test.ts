@@ -6,7 +6,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
- * The Abyss's creatures drop essence pouches, the next size the killer has none of (RuneScape wiki, 2007), one kill in
+ * The Abyss's creatures drop essence pouches, the next size after the small one that the killer has none of (RuneScape wiki, 2006 and 2007), one kill in
  * 42 (Mod John C, 20 July 2014). A worn or banked pouch counts as had, and a player with all four gets none.
  */
 const id = (key: string): number => findItem(key)!.gameId;
@@ -61,17 +61,12 @@ describe("the Abyss's creatures' pouches", () => {
         return fallen.length;
     };
 
-    it('drop the small one first, which the player can pick up', async () => {
-        await kill(2000, true);
-        const [pouch, ...others] = await onTheGround();
-        expect(others).toEqual([]);
-        expect(pouch.id).toBe(id('rs:small_pouch'));
-        await player.click(pouch.ref, 'Take');
-        await time.advance(4);
-        expect(self().inventory.has('rs:small_pouch')).toBe(true);
+    it('drop none for one without the small one, which is the mages’ to give', async () => {
+        expect(await kill(2000, false)).toBe(0);
     });
 
-    it('drop the medium one next, empty and unworn, and count a worn one and a banked one as had', async () => {
+    it('drop the medium one first, empty and unworn, and count a worn one and a banked one as had', async () => {
+        self().giveItem('rs:small_pouch');
         self().savedMetadata.essencePouches = { medium: { count: 3, essence: 'pure', wear: 500 } };
         await kill(2000, true);
         const [medium] = await onTheGround();
