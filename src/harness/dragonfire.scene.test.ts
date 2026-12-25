@@ -153,3 +153,36 @@ describe('Elvarg breathing from afar', () => {
         expect(ticksToLand).toBe(Math.floor((51 - 5 + 10 * distance) / 30));
     });
 });
+
+/** On two films of 2006, some ninety of her attacks on a player beside her, her fire is the flame every time (staysUpClose). */
+describe('Elvarg beside a player', () => {
+    const BOLT_BURSTS = 131;
+    /** Of a breath beside one, and of a bolt that comes in. */
+    const [FLAME_SOUND, BOLT_SOUND] = [585, 156];
+    const seen: Observation[] = [];
+
+    beforeAll(async () => {
+        const scene = await Scene.create({ seed: 123 });
+        try {
+            scene.placePlayer({ at: PLAYER, skills: { defence: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+            const { time } = await scene.begin();
+            await scene.world.spawnNpc('rs:elvarg', new Position(DRAGON_TILE.x, DRAGON_TILE.y, 0), 'WEST', 0, null, { respawn: false });
+            for (let tick = 0; tick < 160; tick++) {
+                scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 99);
+                seen.push(...(await time.advance(1)).observations);
+            }
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
+
+    it('breathes the flame at them and never the bolt, from her first attack on', () => {
+        const breaths = seen.filter(({ type, animation }) => type === 'npc.animation' && animation === BREATH);
+        const bites = seen.filter(({ type, animation }) => type === 'npc.animation' && (animation === 80 || animation === 91));
+        expect(breaths.length).toBeGreaterThan(2);
+        expect(breaths.length + bites.length).toBeGreaterThan(30);
+        expect(seen.filter(({ type, id }) => type === 'self.graphic' && id === BOLT_BURSTS)).toEqual([]);
+        const heard = (sound: number) => seen.filter(({ type, soundId }) => type === 'message.PlaySound' && soundId === sound).length;
+        expect([heard(FLAME_SOUND), heard(BOLT_SOUND)]).toEqual([breaths.length, 0]);
+    });
+});

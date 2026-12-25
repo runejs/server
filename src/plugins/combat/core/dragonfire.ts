@@ -193,9 +193,19 @@ export const breatheFromAfar = (npc: Npc, player: Player): void => {
 };
 
 /**
- * How a dragon that breathes from afar fights this turn, and whether it changes its mind for the next, as
- * 2004scape's Elvarg does: keeping its distance it breathes, and half the time closes in; up close it goes back
- * to its distance one time in eight, then breathes or bites as any dragon does.
+ * How a dragon that breathes from afar fights this turn, and whether it changes its mind for the next, as Lost City 377 has it from a word
+ * of Jagex's of 2024: keeping its distance it breathes, and half the time closes in; up close a metal dragon goes back to its distance
+ * one time in eight, then breathes or bites as any dragon does. Iron and steel dragons are recorded breathing both ways at a player
+ * beside them (OSRS: 9 flying, 13 near).
  */
 export const BREATH_CLOSES_IN = 1 / 2;
 export const BREATH_BACKS_OFF = 1 / 8;
+
+/**
+ * Elvarg never sends her bolt at a player beside her: on two films, some ninety attacks with twenty-three breaths among them, every one is
+ * the flame (zmYEl97Smxs, 21 July 2006, 1:48 to 3:43; VPxaojkZOF4, 5 December 2006, 3:38 to 5:30). The one in eight is of the game
+ * after her lair was made anew.
+ */
+// UNVERIFIED (CB-62): what she does once she has been beside a player who then goes off: ours follows them to bite, and sends no bolt again
+// in that fight. A film of 2006 of somebody who runs from her and is still seen by her would settle it.
+export const staysUpClose = (npc: Npc): boolean => npcDetailsOf(npc)?.combat?.dragonfire?.rules === 'elvarg';
