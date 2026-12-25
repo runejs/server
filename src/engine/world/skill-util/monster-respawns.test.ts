@@ -40,6 +40,9 @@ it.each([
     ['rs:goblin:1769', 34],
     ['rs:kalphite_soldier', 49],
     ['rs:hobgoblin', 34],
+    // The Stronghold's own goblin, 16 of 16, and not the God Wars' of the same name and level, gone for 59
+    ['rs:goblin:4408', 34],
+    ['rs:rat:4415', 29],
     ['rs:mugger', 29],
 ])('%s is gone for the %d ticks recorded, on a full world', (key, gone) => {
     expect(respawnTicks(timeOf(key), FULL_WORLD)).toBe(gone);

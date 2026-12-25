@@ -1,8 +1,8 @@
+import { findNpc } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { Look, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { findNpc } from '@engine/config/config-handler';
 
 /**
  * Camelot as a quest needs it: the courtyard gate opens, the Round Table's knights stand where 2004 put them under
@@ -110,7 +110,6 @@ describe('Camelot', () => {
 
     describe('NPCs a quest spawns', () => {
         const SPAWN_AT = new Position(2760, 3510, 0);
-        const RESPAWN_TICKS = 25;
         let ownedSeenAfterDeath: boolean;
         let ordinarySeenAfterDeath: boolean;
         let despawnedSeen: boolean;
@@ -128,7 +127,7 @@ describe('Camelot', () => {
             // The death path ends in kill(true), which respawns whatever its spawn allows
             owned.kill(true);
             ordinary.kill(true);
-            await time.advance(RESPAWN_TICKS + 3);
+            await time.advance(findNpc('rs:goblin')!.respawnTime! + 3);
             const look = await player.look(10);
             ownedSeenAfterDeath = look.entities.some(
                 e => e.type === 'npc' && e.id === owned.id && e.at.x === SPAWN_AT.x && e.at.y === SPAWN_AT.y,

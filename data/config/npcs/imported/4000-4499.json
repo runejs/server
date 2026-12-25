@@ -14095,6 +14095,7 @@
         ]
     },
     "rs:rat:4396": {
+        "___unverified": "UNVERIFIED (CB-77): its respawn, 60 ticks on an empty world, is that of the rats a floor above, recorded twice (OSRS, sos_war_rat). A recording of one of these killed would settle it.",
         "cache": {
             "name": "Rat",
             "models": [9610],
@@ -14109,7 +14110,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 4,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 2,
             "attack": 1,
@@ -15487,7 +15488,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 120,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 16,
             "attack": 12,
@@ -16143,7 +16144,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 4,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 2,
             "attack": 1,
