@@ -1,3 +1,5 @@
+import type { DropTable } from '@engine/config/npc-config';
+
 /**
  * The monsters that ought to leave something and do not yet (known-dropless.json): why, and the NPC keys. One that rightly leaves
  * nothing is not among them: its own config says so, and who says it (`"___nothing": { "drops": "..." }`).
@@ -23,3 +25,12 @@ export const writtenDropless = (known: KnownDropless): string =>
     `{\n${Object.entries(known)
         .map(([reason, keys]) => `    ${JSON.stringify(reason)}: ${JSON.stringify(keys)}`)
         .join(',\n')}\n}\n`;
+
+const BONES = /(^|[:_])bones(_|:|$)|(^|[:_])ashes$/;
+
+/**
+ * Whether bones or ashes are all it ever leaves. Such a one needs its reason too (known-bones-only.json, in the same form): an import that loses a
+ * monster's table, or never had it, leaves just that.
+ */
+export const leavesBonesAlone = (drops: readonly DropTable[]): boolean =>
+    drops.length > 0 && drops.every(({ itemKey }) => itemKey !== undefined && BONES.test(itemKey));

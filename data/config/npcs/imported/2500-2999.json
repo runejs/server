@@ -4400,6 +4400,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2622,
+            "death": 2620
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2621,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 291,
+                "defend": 296,
+                "death": 295
+            }
         }
     },
     "rs:tz_kih:2628": {
@@ -4415,6 +4462,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2622,
+            "death": 2620
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2621,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 291,
+                "defend": 296,
+                "death": 295
+            }
         }
     },
     "rs:tz_kek": {
@@ -4430,6 +4524,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 40,
+            "strength": 60,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tz_kek:2630": {
@@ -4448,6 +4589,53 @@
             "scale_y": 160,
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 40,
+            "strength": 60,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tok_xil": {
@@ -4525,7 +4713,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:tok_xil:2632": {
@@ -4604,7 +4798,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:wise_old_man:2633": {
@@ -5548,9 +5748,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:thief (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:thief (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:man:2675": {
         "cache": {
@@ -5806,9 +6010,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2679": {
         "cache": {
@@ -5961,9 +6169,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2680": {
         "cache": {
@@ -6116,9 +6328,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:2681": {
         "cache": {
@@ -6271,9 +6487,13 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:goblin (same name and level): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:rat:2682": {
         "cache": {
@@ -6333,8 +6553,9 @@
                 "amountMax": 1,
                 "questRequirement": {
                     "questId": "rs:witchs_potion",
-                    "stage": 50
-                }
+                    "stages": [50, 75]
+                },
+                "unlessHeld": true
             },
             {
                 "itemKey": "rs:bones",
@@ -6557,9 +6778,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Hengel\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
+        "drop_source": "OSRS wiki \"Hengel\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (OSRS's alone; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:anja": {
         "cache": {
@@ -6775,9 +7000,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Anja\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
+        "drop_source": "OSRS wiki \"Anja\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (OSRS's alone; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its free-to-play-only drops left out: ours is a members world; its energy potions left out: in October 2006 none did (tip.it)"
     },
     "rs:hobgoblin:2685": {
         "cache": {
@@ -8060,9 +8289,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:mugger:2697": {
         "cache": {
@@ -8345,9 +8578,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:2700": {
         "cache": {
@@ -8535,9 +8772,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:2701": {
         "cache": {
@@ -8725,9 +8966,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:2702": {
         "cache": {
@@ -8915,9 +9160,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:2703": {
         "cache": {
@@ -9105,9 +9354,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:2704": {
         "cache": {
@@ -9893,9 +10146,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:skeleton:2725": {
         "cache": {
@@ -10088,9 +10345,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:gull:2726": {
         "cache": {
@@ -10235,6 +10496,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2622,
+            "death": 2620
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2621,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 291,
+                "defend": 296,
+                "death": 295
+            }
         }
     },
     "rs:tz_kih:2735": {
@@ -10250,6 +10558,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2622,
+            "death": 2620
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2621,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 291,
+                "defend": 296,
+                "death": 295
+            }
         }
     },
     "rs:tz_kek:2736": {
@@ -10268,6 +10623,53 @@
             "scale_y": 160,
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 40,
+            "strength": 60,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tz_kek:2737": {
@@ -10286,6 +10688,53 @@
             "scale_y": 160,
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 40,
+            "strength": 60,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tz_kek:2738": {
@@ -10303,6 +10752,53 @@
             "scale_y": 80,
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tok_xil:2739": {
@@ -10380,7 +10876,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:tok_xil:2740": {
@@ -10459,7 +10961,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:yt_mejkot": {
@@ -10477,6 +10985,54 @@
             "scale_y": 140,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 160,
+            "strength": 240,
+            "defence": 120,
+            "ranged": 240,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2635,
+            "death": 2638
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2637,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 25
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 608,
+                "defend": 610,
+                "death": 609
+            },
+            "death_ticks": 4
         }
     },
     "rs:yt_mejkot:2742": {
@@ -10495,6 +11051,54 @@
             "scale_y": 140,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 160,
+            "strength": 240,
+            "defence": 120,
+            "ranged": 240,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2635,
+            "death": 2638
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2637,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 25
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 608,
+                "defend": 610,
+                "death": 609
+            },
+            "death_ticks": 4
         }
     },
     "rs:ket_zek": {
@@ -10575,7 +11179,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 598,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:ket_zek:2744": {
@@ -10657,7 +11267,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 598,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:tztok_jad": {
@@ -10700,68 +11316,42 @@
             "death": 2654
         },
         "combat": {
+            "___source": "How and when he attacks is minigames/tzhaar/jad.plugin.ts",
+            "___attack_range": "The OSRS wiki's Fight Cave page: raised to 15 in October 2005",
             "projectile_origin": "centre",
             "type": "magic",
             "attack_type": "magic",
-            "attack_range": 10,
+            "attack_range": 15,
             "attacks": [
                 {
                     "type": "magic",
                     "attack_type": "magic",
-                    "animation": 2656,
-                    "sound": 159,
-                    "attack_range": 10,
-                    "projectile": {
-                        "launch": 447,
-                        "travel": 448,
-                        "profile": {
-                            "start_height": 128,
-                            "end_height": 31,
-                            "delay": 92,
-                            "slope": 16,
-                            "length": 16,
-                            "offset": 32,
-                            "step": 8,
-                            "launch_height": 512
-                        }
-                    },
-                    "impact": 157,
-                    "impact_height": 0,
+                    "attack_range": 15,
                     "weight": 1,
                     "max_hit": 95
                 },
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
-                    "animation": 2652,
-                    "attack_range": 10,
-                    "projectile": {
-                        "profile": {
-                            "start_height": 0,
-                            "end_height": 0,
-                            "delay": 150,
-                            "slope": 0,
-                            "length": 0,
-                            "offset": 0,
-                            "step": 0
-                        }
-                    },
-                    "impact": 451,
-                    "impact_height": 92,
+                    "attack_range": 15,
                     "weight": 1,
                     "max_hit": 97
                 },
                 {
                     "type": "melee",
                     "attack_type": "stab",
-                    "animation": 2655,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 97
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "death_ticks": 6,
+            "sounds": {
+                "defend": 410,
+                "death": 409
+            }
         },
         "drop_table": [],
         "drop_source": "OSRS wiki \"TzTok-Jad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 702; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: TzRek-Jad"
@@ -10782,6 +11372,52 @@
             "scale_y": 35,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 140,
+            "strength": 100,
+            "defence": 60,
+            "ranged": 120,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 100,
+            "ranged": 100
+        },
+        "animations": {
+            "defend": 2635,
+            "death": 2638
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2637,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 14
+                }
+            ],
+            "sounds": {
+                "attack": 608,
+                "defend": 610,
+                "death": 609
+            },
+            "death_ticks": 4
         }
     },
     "rs:solus_dellagar": {
@@ -12531,7 +13167,7 @@
                 "group": "main2"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark beast\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 182; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 2 times; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Dark bow, Potato cactus seed, Snape grass seed, Crystal shard, Brimstone key, Long bone, Curved bone",
+        "drop_source": "OSRS wiki \"Dark beast\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 182; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its main roll made 2 times; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Dark bow, Potato cactus seed, Snape grass seed, Crystal shard, Brimstone key, Long bone, Curved bone",
         "___unverified": "UNVERIFIED (CB-24): its magic shows nothing in the air. A video of the old model casting would settle it"
     },
     "rs:mourner:2784": {
@@ -19794,9 +20430,13 @@
                 "frequency": "1/5326.1",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/42"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth Supreme\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Supreme"
+        "drop_source": "OSRS wiki \"Dagannoth Supreme\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 42 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Supreme"
     },
     "rs:dagannoth_prime": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 150 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
@@ -20355,9 +20995,13 @@
                 "frequency": "1/5326.1",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/42"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth Prime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Prime"
+        "drop_source": "OSRS wiki \"Dagannoth Prime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 42 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Prime"
     },
     "rs:dagannoth_rex": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 150 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
@@ -20853,9 +21497,13 @@
                 "frequency": "1/5326.1",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/42"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth Rex\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Ensouled dagannoth head, Brimstone key, Pet Dagannoth Rex; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
+        "drop_source": "OSRS wiki \"Dagannoth Rex\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 42 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Ensouled dagannoth head, Brimstone key, Pet Dagannoth Rex; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:wallasalki:2884": {
         "cache": {
@@ -21310,9 +21958,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Wallasalki\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wallasalki bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
+        "drop_source": "OSRS wiki \"Wallasalki\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 98; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Wallasalki bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:giant_rock_crab:2885": {
         "cache": {
@@ -21741,9 +22393,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 137; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
+        "drop_source": "OSRS wiki \"Giant Rock Crab\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 137; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Potato cactus seed, Snape grass seed"
     },
     "rs:boulder:2886": {
         "cache": {
@@ -22167,9 +22823,13 @@
                 "frequency": "1/597.36",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), clue scrolls (there are no treasure trails), the ribs for Rag and Bone Man",
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006 (Dagannoth, level 88), and OSRS wiki \"Dagannoth (Waterbirth Island)\", level 88, 18 November 2026; amounts and rates OSRS's. Only inferred: that the rates of 2006 were OSRS's, and the items OSRS has and tip.it lacks: the Fremennik shirt, oyster pearls, opal bolt tips and coins but for 23 and 38. tip.it has a tinderbox besides, which OSRS gives the level 90 one only: left out. The seeds and talismans are the level 90 dagannoth's as our import has them, the talismans at 5 in 128 for 4. Left out: potato cactus and snape grass seeds, ensouled head, brimstone key (OSRS), the ribs for Rag and Bone Man; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)",
         "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MR-31): the Fremennik shirt, oyster pearls, opal bolt tips and the coins but for 23 and 38 are OSRS's alone; a list of 2005 to 2007 with them would settle it"
     },
     "rs:dagannoth:2888": {
@@ -22653,9 +23313,13 @@
                 "frequency": "2/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Dagannoth (Waterbirth Island)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
+        "drop_source": "OSRS wiki \"Dagannoth (Waterbirth Island)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 90; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key"
     },
     "rs:rock_lobster": {
         "cache": {
@@ -23034,9 +23698,13 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Rock lobster\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 127; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed"
+        "drop_source": "OSRS wiki \"Rock lobster\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 127; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Snape grass seed"
     },
     "rs:rock:2890": {
         "cache": {
