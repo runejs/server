@@ -105,7 +105,8 @@ describe('the fade on the screen', () => {
         // Every step of the way as deep as the last, a sixteenth
         expect(reached + 1).toBe(FRAMES);
         const offTheLine = falling.slice(0, FRAMES).map((part, frame) => Math.abs(part - (1 - (frame + 1) / FRAMES)));
-        expect(Math.max(...offTheLine)).toBeLessThan(0.03);
+        // Less than a step off, for the world behind it moves too: whoever walks there is lighter or darker than the ground
+        expect(Math.max(...offTheLine)).toBeLessThan(0.05);
         expect(Math.max(...patches(dark))).toBeLessThan(DARK);
         expect(brightness(dark, PANEL)).toBeCloseTo(panel, 0);
 
