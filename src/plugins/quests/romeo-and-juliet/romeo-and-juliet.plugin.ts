@@ -4,6 +4,7 @@ import type { QuestVarps } from '@engine/config/quest-config';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { talkToApothecary } from './apothecary';
+import { inTalk, looksForSomebody } from './approach';
 import { drinkCadavaPotion, lookAtCadavaPotion } from './cadava-potion';
 import { talkToFatherLawrence } from './father-lawrence';
 import { ROMEO_AND_JULIET_JOURNAL } from './journal';
@@ -41,13 +42,14 @@ export default {
         }),
     ],
     hooks: [
-        ...classicTalkHooks('rs:romeo', QUEST_ID, talkToRomeo),
+        ...classicTalkHooks('rs:romeo', QUEST_ID, inTalk(talkToRomeo)),
+        { type: 'npc_init', npcs: 'rs:romeo', handler: looksForSomebody },
         ...classicTalkHooks(JULIETS, QUEST_ID, talkToJuliet),
         ...classicTalkHooks('rs:father_lawrence', QUEST_ID, talkToFatherLawrence),
         ...classicTalkHooks('rs:apothecary', QUEST_ID, talkToApothecary),
         ...classicTalkHooks('rs:draul_leptoc', QUEST_ID, talkToDraul),
         ...classicTalkHooks('rs:phillipa', QUEST_ID, talkToPhillipa),
-        { type: 'item_on_npc', npcs: 'rs:romeo', itemIds: gameId(MESSAGE), walkTo: true, handler: messageOnRomeo },
+        { type: 'item_on_npc', npcs: 'rs:romeo', itemIds: gameId(MESSAGE), walkTo: true, handler: inTalk(messageOnRomeo) },
         {
             type: 'item_interaction',
             widgets: widgets.inventory,

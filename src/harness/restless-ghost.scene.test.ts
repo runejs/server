@@ -21,6 +21,8 @@ describe('The Restless Ghost', () => {
     const SEED = 67;
     const QUEST = 'rs:the_restless_ghost';
     const QUEST_SCROLL = 277;
+    /** What the fade is played in (fade.ts). */
+    const FADE = 120;
     const INVENTORY_TAB = 3;
     const BESIDE_AERECK = { x: 3243, y: 3207, level: 0 };
     const IN_URHNEYS_SHACK = { x: 3148, y: 3175, level: 0 };
@@ -261,6 +263,7 @@ describe('The Restless Ghost', () => {
             view: string;
             complete: boolean;
             light: [number | null, boolean];
+            at: string;
             skull: number;
         }> = [];
         for (let tick = 0; tick < 40; tick++) {
@@ -275,6 +278,7 @@ describe('The Restless Ghost', () => {
                 view: camera?.active ? `${x},${y},${heightAboveFloor}` : 'own',
                 complete: server().getQuest(QUEST).complete,
                 light: [server().interfaceState.screenOverlayWidget, server().interfaceState.widgetOpen('screen', QUEST_SCROLL)],
+                at: server().position.key,
                 skull: await varbit(2129),
             });
         }
@@ -294,6 +298,9 @@ describe('The Restless Ghost', () => {
         // "stranger.." three ticks after "Release! Thank you", the whirlwind out of the door after seven, and after nine the view from outside
         expect(thanks - placed).toBeGreaterThanOrEqual(4);
         expect(thanks - placed).toBeLessThanOrEqual(6);
+        // Where they laid it down, until the ghost stands before them in the light
+        const stands = new Set(seen.slice(placed, thanks - 1).map(({ at }) => at));
+        expect([...stands]).toEqual([seen[placed].at]);
         expect(inside).toBe(thanks);
         expect([says('stranger..'), outside, ...flights].map(tick => tick - thanks)).toEqual([3, 9, 7, 9, 11]);
         expect(on(o => o.type === 'npc.animation' && o.id === GHOST_ID && Number(o.animation) === GHOST_VANISH)).toEqual([thanks + 7]);
@@ -305,11 +312,11 @@ describe('The Restless Ghost', () => {
         const done = seen.findIndex(each => each.complete);
         expect(done - thanks).toBeGreaterThanOrEqual(15);
         expect(seen[seen.length - 1].view).toBe('own');
-        // The churchyard comes back out of the dark, a step a tick, and the scroll opens on the second
+        // The churchyard comes back out of the dark, and the scroll opens a tick later
         expect(seen.slice(done, done + 4).map(each => each.light)).toEqual([
-            [96, false],
-            [98, true],
-            [97, true],
+            [FADE, false],
+            [FADE, true],
+            [FADE, true],
             [null, true],
         ]);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });

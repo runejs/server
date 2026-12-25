@@ -233,6 +233,16 @@ describe('a walking queue', () => {
             expect(actor.position.x).toBe(3202);
         });
 
+        it('runs onto a tile two off, over a wall, for one who is set to walk, and leaves their pace as it was', () => {
+            const { actor, queue } = createWalker();
+            actor.pathfinding.canStep = () => false;
+            expect(queue.runOnto(new Position(3201, 3200, 0))).toBe(false);
+            expect(queue.runOnto(new Position(3202, 3200, 0))).toBe(true);
+            expect(actor.position.x).toBe(3202);
+            expect([actor.walkDirection, actor.runDirection]).toEqual([EAST, EAST]);
+            expect(queue.speed).toBeNull();
+        });
+
         it('is refused in a tick that has had its step, and onto a tile further off', () => {
             const { actor, queue, walk } = createWalker();
             expect(queue.stepOnto(new Position(3202, 3200, 0))).toBe(false);

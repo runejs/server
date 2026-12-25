@@ -27,6 +27,9 @@ const CUPBOARD = { objectId: SHUT_CUPBOARD, ...CUPBOARD_AT, type: 10, orientatio
 const OPEN_TICKS = standsFor(300);
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
+/** Both as OSRS records this very cupboard (3241 t1965 and t1972). The film 0FDhKi2PoLk (12 March 2013, 6:26.6) has music over it, and cannot tell. */
+const OPEN_SOUND = 'rs:sound/cupboard_open';
+const CLOSE_SOUND = 'rs:sound/cupboard_close';
 /**
  * Sir Vyvin's bedroom, behind the wall his cupboard stands against: "Sir Vyvin will stop you if he is in the room", unless someone
  * is talking to him (RuneScape wiki, 1 November 2006; tip.it, 2006), or he is behind the open door (RuneScape wiki, 1 July 2007).
@@ -63,13 +66,13 @@ const vyvinWatching = (player: Player): Npc | undefined =>
                 hasLineOfSight(npc.position, player.position, 1, 1, player.instance),
         );
 
-/** Without a sound, unlike Morgan's: 0FDhKi2PoLk (12 March 2013) 6:26.8, where the room's door is heard four seconds before. */
-// UNVERIFIED (MT-58): that it shuts as silently. A film or recording of it shut would settle it.
 export const openCupboard: objectInteractionActionHandler = ({ player }) =>
-    afterTheGesture(player, { animation: OPEN_ANIMATION }, () => showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS));
+    afterTheGesture(player, { animation: OPEN_ANIMATION, sound: OPEN_SOUND }, () =>
+        showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS),
+    );
 
 export const shutCupboard: objectInteractionActionHandler = ({ player }) =>
-    afterTheGesture(player, { animation: CLOSE_ANIMATION }, () => showLocAs(player, CUPBOARD, SHUT_CUPBOARD));
+    afterTheGesture(player, { animation: CLOSE_ANIMATION, sound: CLOSE_SOUND }, () => showLocAs(player, CUPBOARD, SHUT_CUPBOARD));
 
 export const searchCupboard: objectInteractionActionHandler = ({ player }) => {
     const vyvin = vyvinWatching(player);

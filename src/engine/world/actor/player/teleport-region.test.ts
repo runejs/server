@@ -48,6 +48,7 @@ const playerAt = (at: Position): Player => {
         _position: at,
         _lastMapRegionUpdatePosition: at,
         _arena: null,
+        instance: { map: null },
         lock: { mayStandOn: () => true },
         interaction: { cancel: () => undefined },
         walkingQueue: { clear: () => undefined },
@@ -58,6 +59,7 @@ const playerAt = (at: Position): Player => {
         camera: { flush: () => undefined },
         playerUpdateTask: { execute: async () => undefined },
         npcUpdateTask: { execute: async () => undefined },
+        tellOwnState: () => undefined,
         stepped: () => undefined,
     };
     for (const [name, value] of Object.entries(fields)) {
