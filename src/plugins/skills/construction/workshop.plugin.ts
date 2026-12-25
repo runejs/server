@@ -91,10 +91,11 @@ const workAt = async (player: Player, home: Home, bench: LandscapeObject, finish
     return true;
 };
 
-/** The workbench's screen (397): a button for each kind, in the order of its labels. */
+/** The workbench's screen (397): for each kind, in the order of its labels, a button and its picture, which the client sends as one too. */
 const BENCH_SCREEN = 397;
 const FIRST_KIND = 111;
-const KINDS: { button: number; offer: Pick<Spot, 'way' | 'pieces'> }[] = (
+const PICTURES = [72, 71, 73, 74, 75, 76, 77, 78, 79, 80, 81, 86, 82, 83, 84, 85];
+const KINDS: { buttons: number[]; offer: Pick<Spot, 'way' | 'pieces'> }[] = (
     [
         ['parlour', 'chair_1'],
         ['parlour', 'bookcase'],
@@ -113,7 +114,10 @@ const KINDS: { button: number; offer: Pick<Spot, 'way' | 'pieces'> }[] = (
         ['costume_room', 'fancy_dress_box'],
         ['costume_room', 'toy_box'],
     ] as const
-).map(([room, spot], kind) => ({ button: FIRST_KIND + kind, offer: rooms.get(room)!.spots.find(({ key }) => key === spot)! }));
+).map(([room, spot], kind) => ({
+    buttons: [FIRST_KIND + kind, PICTURES[kind]],
+    offer: rooms.get(room)!.spots.find(({ key }) => key === spot)!,
+}));
 /** "Up to level 20 Construction", 40, 60, 80, and everything. */
 const workbenches = new Map(piecesOf('workshop', 'workbench').map(({ objects }, place) => [objects[0], place < 4 ? 20 * (place + 1) : 99]));
 
@@ -175,7 +179,7 @@ const makeFlatpack = async (player: Player, bench: LandscapeObject, offer: Pick<
 
 const chooseKind: buttonActionHandler = ({ player, buttonId }) => {
     const bench = benches.get(player);
-    const kind = KINDS.find(({ button }) => button === buttonId);
+    const kind = KINDS.find(({ buttons }) => buttons.includes(buttonId));
     if (!bench || !kind || !player.interfaceState.widgetOpen('screen', BENCH_SCREEN)) {
         return;
     }
@@ -468,7 +472,7 @@ export default {
     pluginId: 'rs:house_workshop',
     hooks: [
         { type: 'object_interaction', objectIds: [...workbenches.keys()], options: 'work-at', walkTo: true, handler: openBench },
-        { type: 'button', widgetId: BENCH_SCREEN, buttonIds: KINDS.map(({ button }) => button), handler: chooseKind },
+        { type: 'button', widgetId: BENCH_SCREEN, buttonIds: KINDS.flatMap(({ buttons }) => buttons), handler: chooseKind },
         { type: 'object_interaction', objectIds: [...tables.keys()], options: 'craft', walkTo: true, handler: makeClockwork },
         { type: 'object_interaction', objectIds: [...toolStores.keys()], options: 'search', walkTo: true, handler: takeTool },
         { type: 'item_on_object', objectIds: repairBenches, itemIds: Object.keys(MENDINGS), walkTo: true, handler: mend },
