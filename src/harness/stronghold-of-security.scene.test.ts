@@ -115,6 +115,16 @@ describe('the Stronghold of Security, Vault of War', () => {
         expect(await chat.text()).not.toContain('Oh my! I just got sucked through that door... what a');
     });
 
+    it('lets go of who walks off in the middle of its reply', async () => {
+        await goTo(1858, 5236);
+        await player.click('object:16123@1858,5235', 'Open');
+        await answer(chat, time, await asked(chat), false);
+        await player.walkTo(1858, 5238);
+        await time.advance(4);
+        expect(at()).toBe('1858,5238');
+        expect(await chat.text()).toEqual([]);
+    });
+
     it('asks at the second, asks another after a wrong answer, and lets a right one through', async () => {
         await goTo(1858, 5236);
         await player.click('object:16123@1858,5235', 'Open');
