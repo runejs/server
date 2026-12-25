@@ -23,12 +23,13 @@ export const action: itemOnObjectActionHandler = async details => {
     }
 
     player.playAnimation(FILL_ANIMATION);
-    player.playSound(FILL_SOUND);
     await player.delayManager.applyDelay(FILL_TICKS);
 
     if (player.removeFirstItem(gameId('rs:grain')) === -1) {
         return;
     }
+    // With the line, a tick after the animation: OSRS cap1098, t15534 to 15535
+    player.playSound(FILL_SOUND);
     // On film: video doMzNSoNalU, 29 January 2007, at 2:50; Lost City the same. The lever's reminder is OSRS's
     player.sendMessage(`You put the grain in the hopper.`);
     player.savedMetadata[MILL_GRAIN] = 1;

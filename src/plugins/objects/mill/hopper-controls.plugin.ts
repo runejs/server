@@ -11,10 +11,6 @@ const LEVER_PULLED_OBJECT = 2722;
 /** Lost City's loc_change(hoppercontrol_inuse, 3). */
 const LEVER_DOWN_TICKS = standsFor(3);
 /**
- * Pulling the lever takes a tick, during which the player is delayed.
- */
-const OPERATE_TICKS = 1;
-/**
  * The client config the flour bin's model reads: 1 shows flour in it, 0 shows it empty.
  */
 export const FLOUR_BIN_CONFIG = 695;
@@ -22,8 +18,9 @@ export const FLOUR_BIN_CONFIG = 695;
 const BIN_HOLDS = 30;
 
 /**
- * Whatever grain the player had in the hopper becomes flour waiting in the bin below. An empty hopper says so at
- * once, before the arrive delay, as 2004Scape's script does; the lever is pulled after it.
+ * Whatever grain the player had in the hopper becomes flour waiting in the bin below, all on the tick the lever is pulled:
+ * animation, both sounds and the line (OSRS cap1098, t15538; Lost City the same). An empty hopper says so at once, before the
+ * arrive delay, as 2004Scape's script does; the lever is pulled after it.
  */
 export const action: objectInteractionActionHandler = async details => {
     const { player } = details;
@@ -38,7 +35,6 @@ export const action: objectInteractionActionHandler = async details => {
     player.playAnimation(OPERATE_ANIMATION);
     player.playSound(OPERATE_SOUND);
     player.personalInstance.replaceGameObject(LEVER_PULLED_OBJECT, details.object, LEVER_DOWN_TICKS);
-    await player.delayManager.applyDelay(OPERATE_TICKS);
 
     if (grain < 1) {
         return;
