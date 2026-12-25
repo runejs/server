@@ -15,6 +15,7 @@ import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The God Wars slice (the gwd mod mods.lock.json pins), on a server with the newer sequence format and the harness's
@@ -412,7 +413,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         }
         expect(drop).toBeDefined();
         expect(dying).toContain(soundOf('gwd:godwars_bandos_avatar_death'));
-        await player.click(drop!.ref, 'Take');
+        await clickInView(player, time, drop!.ref, 'Take');
         const taken = await until(() => {
             keepAlive();
             return me().inventory.has(bones);
