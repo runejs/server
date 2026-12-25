@@ -9,6 +9,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { pushPiece } from './util/push-piece';
 
 /** Level 3's own ways through the client: the wizards who guard its coordinates, and the puzzle boxes. */
 describe('treasure trails, level 3', () => {
@@ -111,11 +112,11 @@ describe('treasure trails, level 3', () => {
         const mixed = [...board()];
         expect(mixed).not.toEqual(whole('castle'));
 
-        // A piece beside the hole, moved as the client moves it
+        // A piece beside the hole, pushed with the mouse
         const hole = mixed.indexOf(null);
         const place = hole % 5 === 0 ? hole + 1 : hole - 1;
-        self().actionPipeline.call('item_interaction', self(), mixed[place], place, PUZZLE_SCREEN, 1, 'move');
-        await time.advance(1);
+        await pushPiece(player, place);
+        await time.advance(2);
         expect([board()[hole], board()[place]]).toEqual([mixed[place], null]);
 
         self().interfaceState.closeAllSlots();
