@@ -3,6 +3,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { hasBrokenPickaxe } from './mending.plugin';
 import { openShopOf } from './shops.plugin';
 
 /**
@@ -120,9 +121,9 @@ const SHOPKEEPERS: Shopkeeper[] = [
         ],
     },
     {
-        // Transcript:Nurmof (rev 14846446). Mending broken pickaxes is not built
+        // Transcript:Nurmof (rev 14846446). What he says of mending is Lost City's (mending.plugin.ts)
         npc: 'rs:nurmof',
-        talk: shop => [
+        talk: (shop, player) => [
             keeper => [Mood.happy, `Greetings and welcome to my pickaxe shop. Do you want to buy my premium quality pickaxes?`],
             options => [
                 `Yes, please.`,
@@ -137,6 +138,18 @@ const SHOPKEEPERS: Shopkeeper[] = [
                         `Of course they are! My pickaxes are made of higher grade metal than your ordinary bronze pickaxes, allowing you to mine that ore just a little bit faster than normal.`,
                     ],
                 ],
+                ...(hasBrokenPickaxe(player)
+                    ? [
+                          `Can you repair my pickaxe for me?`,
+                          [
+                              player => [Mood.sad, `Can you repair my pickaxe for me?`],
+                              keeper => [
+                                  Mood.shock,
+                                  `Of course I can, though the materials may cost you. Just hand me the pickaxe and I'll have a look.`,
+                              ],
+                          ],
+                      ]
+                    : []),
             ],
         ],
     },

@@ -9,7 +9,10 @@ export type WorldItem = {
     /** What the stack carries, as it lay in the pack it was dropped from. */
     data?: ItemData;
     position: Position;
+    /** Whose alone it is, until everybody sees it. */
     owner?: Player;
+    /** Who it came from, for as long as it lies there. */
+    droppedBy?: Player;
     expires?: number;
     respawns?: number;
     removed?: boolean;

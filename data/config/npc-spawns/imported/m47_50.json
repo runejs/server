@@ -258,5 +258,12 @@
         "spawn_level": 1,
         "movement_radius": 5,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frizzy_skernip",
+        "spawn_x": 3061,
+        "spawn_y": 3256,
+        "movement_radius": 5,
+        "face": "SOUTH"
     }
 ]

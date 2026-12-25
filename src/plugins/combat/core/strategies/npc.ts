@@ -9,7 +9,7 @@ import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
-import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
+import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, boltIsDue, breathe, breatheFromAfar, breathesByPlace, breathesThisTurn } from '../dragonfire';
 import { applySpellEffects, drainStat, isDrained } from '../effects';
 import { type PendingHit, queueHit, showBlock } from '../hits';
 import { chooseAttack, drainsAllowed, farthestReach, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
@@ -278,16 +278,17 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
     if (breathRange !== undefined) {
         combatStateOf(npc).breathMode = 'range';
     }
-    const keepingDistance = (): boolean => breathRange !== undefined && combatStateOf(npc).breathMode === 'range';
+    const keepingDistance = (target: Actor): boolean =>
+        breathRange !== undefined && (combatStateOf(npc).breathMode === 'range' || boltIsDue(npc, target));
     const attackAnimations = details?.combatAnimations?.attack;
     const animations = Array.isArray(attackAnimations) ? attackAnimations : attackAnimations !== undefined ? [attackAnimations] : [];
 
     return {
         reach: (attacker: Actor, target: Actor): boolean =>
-            withinMeleeReach(attacker, target, keepingDistance() ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target)),
+            withinMeleeReach(attacker, target, keepingDistance(target) ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target)),
 
         approach: (attacker: Actor, target: Actor): Position[] =>
-            rangeAgainst(target) === 1 && !keepingDistance() ? meleeApproachTiles(attacker, target) : [],
+            rangeAgainst(target) === 1 && !keepingDistance(target) ? meleeApproachTiles(attacker, target) : [],
 
         pursuit: 'direct',
 
@@ -305,8 +306,8 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             const reachFromHome = leash?.range ?? maxRange;
             const dx = Math.abs(target.position.x - home.x);
             const dy = Math.abs(target.position.y - home.y);
-            // A dragon keeping its distance reaches as far as its breath
-            const reach = keepingDistance() ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target);
+            // A dragon keeping its distance reaches as far as its breath, and Elvarg wherever she is
+            const reach = keepingDistance(target) || breathesByPlace(npc) ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target);
             if (reach > 1) {
                 return Math.max(dx, dy) <= reachFromHome + reach;
             }
@@ -372,6 +373,9 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             // off again, and breathes on some of its turns instead of biting
             if (breathRange !== undefined && isPlayer(target)) {
                 const state = combatStateOf(npc);
+                if (breathesByPlace(npc)) {
+                    state.breathMode = withinMeleeReach(npc, target) ? 'melee' : 'range';
+                }
                 if (state.breathMode === 'range') {
                     breatheFromAfar(npc, target);
                     if (random() < BREATH_CLOSES_IN) {
@@ -379,7 +383,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                     }
                     return;
                 }
-                if (random() < BREATH_BACKS_OFF) {
+                if (!breathesByPlace(npc) && random() < BREATH_BACKS_OFF) {
                     state.breathMode = 'range';
                 }
             }

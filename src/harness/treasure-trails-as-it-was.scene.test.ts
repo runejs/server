@@ -154,6 +154,17 @@ describe('treasure trails, as they were', () => {
     it("want Captain Bleemadge's puzzle solved, and the box brought along", async () => {
         await setOut(BLEEMADGES, 0);
         await beside('rs:captain_bleemadge');
+        // The mountain's wolves strike whoever stands there, and a blow shuts the box, as it does in the game
+        for (const npc of scene.world.npcList) {
+            if (
+                npc &&
+                npc.key !== 'rs:captain_bleemadge' &&
+                npc.position.level === self().position.level &&
+                npc.position.distanceBetween(self().position) < 20
+            ) {
+                scene.world.deregisterNpc(npc);
+            }
+        }
         expect(await walker.talk('Captain Bleemadge')).toEqual([
             'Captain Bleemadge You must complete this!',
             'The pilot has given you a puzzle box!',

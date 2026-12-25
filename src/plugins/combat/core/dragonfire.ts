@@ -4,11 +4,13 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { isPraying } from '../prayer/prayers';
+import { combatStateOf } from './combat-state';
 import { drainCurrentStat } from './effects';
 import { npcEffectiveLevel, roll } from './formulas';
 import { queueHit } from './hits';
 import { npcDetailsOf } from './npc-details';
 import { DRAGONFIRE, fireProjectile, flightDistance, flightTicks } from './projectiles';
+import { gapsBetween, withinMeleeReach } from './reach';
 import { playerDefenceRoll } from './rolls';
 /**
  * Dragonfire as 2004scape's `npc/scripts/dragon.rs2` and `quest_dragon/scripts/elvarg.rs2` have it. A dragon
@@ -193,9 +195,35 @@ export const breatheFromAfar = (npc: Npc, player: Player): void => {
 };
 
 /**
- * How a dragon that breathes from afar fights this turn, and whether it changes its mind for the next, as
- * 2004scape's Elvarg does: keeping its distance it breathes, and half the time closes in; up close it goes back
- * to its distance one time in eight, then breathes or bites as any dragon does.
+ * How a dragon that breathes from afar fights this turn, and whether it changes its mind for the next, as Lost City 377 has it from a word
+ * of Jagex's of 2024: keeping its distance it breathes, and half the time closes in; up close a metal dragon goes back to its distance
+ * one time in eight, then breathes or bites as any dragon does. Iron and steel dragons are recorded breathing both ways at a player
+ * beside them (OSRS: 9 flying, 13 near).
  */
 export const BREATH_CLOSES_IN = 1 / 2;
 export const BREATH_BACKS_OFF = 1 / 8;
+
+/**
+ * Elvarg breathes by where one stands when her turn comes: beside her the flame, on two films, some ninety attacks with twenty-three breaths
+ * among them, and never the bolt (zmYEl97Smxs, 21 July 2006, 1:48 to 3:43; VPxaojkZOF4, 5 December 2006, 3:38 to 5:30); anywhere else that
+ * she sees one, the bolt. The one in eight for going back to it is of the game after her lair was made anew.
+ */
+// UNVERIFIED (CB-62): that who has been beside her and then goes off is sent the bolt again. No film shows it of one player; 2TJp-tnFyxc (27
+// June 2006) has her up close with one at 0:17 to 0:26 and sending bolts at another across the ruins at 0:49, and the same state should
+// have the same answer: or whoever stepped behind a rock could shoot her dead unharmed. A film of 2006 of somebody who runs from her and is
+// still in her sight would settle it.
+export const breathesByPlace = (npc: Npc): boolean => npcDetailsOf(npc)?.combat?.dragonfire?.rules === 'elvarg';
+
+/** This near, a step more may bring her beside them in the same turn. */
+const A_STEP_OFF = 2;
+
+/** Whether her bolt is due: it is her turn, and one is not beside her nor to be with a step, or her step has not brought her there. */
+export const boltIsDue = (npc: Npc, target: Actor): boolean => {
+    const now = npc.tickQueue.currentTick;
+    const turn = combatStateOf(npc).nextAttackTick;
+    if (!breathesByPlace(npc) || now < turn || withinMeleeReach(npc, target)) {
+        return false;
+    }
+    const { dx, dy } = gapsBetween(npc, target);
+    return Math.max(dx, dy) > A_STEP_OFF || now > turn;
+};

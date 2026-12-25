@@ -122,6 +122,12 @@
             "name": "amulet"
         },
         {
+            "unstrung": "rs:emerald_amulet",
+            "with": "rs:magic_string",
+            "strung": "rs:emerald_amulet:6041",
+            "name": "amulet"
+        },
+        {
             "unstrung": "rs:ruby_amulet",
             "strung": "rs:ruby_amulet:1698",
             "name": "amulet"

@@ -165,6 +165,7 @@ export class WorldInstance {
             ...(item.data ? { data: item.data } : {}),
             position,
             owner,
+            droppedBy: owner,
             expires,
             respawns,
             instance: this,

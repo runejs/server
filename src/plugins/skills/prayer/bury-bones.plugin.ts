@@ -1,4 +1,5 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { itemMap, widgets } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
@@ -43,7 +44,13 @@ const action: itemInteractionActionHandler = details => {
     player.playSound(soundIds.buryBones);
     player.skills.addExp(Skill.PRAYER, xp);
     // The next world tick: the click is handled before this tick's queue runs, so a queued tick would land in this one
-    void schedule(1).then(() => player.sendMessage('You bury the bones.'));
+    void schedule(1).then(() => {
+        if (player.hasLeft) {
+            return;
+        }
+        player.sendMessage('You bury the bones.');
+        skillTurnTaken(player, { work: 'burying' });
+    });
 };
 
 /** Every item that buries, by its `prayerBuryXp`. */
