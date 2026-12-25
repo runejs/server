@@ -23,7 +23,8 @@ const KINDS = [
 ];
 export const JAD = 'rs:tztok_jad';
 export const LAST_WAVE = 63;
-const SMALL_TZ_KEK = 'rs:tz_kek:2738';
+/** What a dead Tz-Kek falls into, two of them. */
+export const SMALL_TZ_KEK = 'rs:tz_kek:2738';
 export const HEALER = 'rs:yt_hurkot';
 /** Everything that comes into the cave. */
 export const MONSTERS = [...KINDS.flatMap(({ npcs }) => npcs), SMALL_TZ_KEK, JAD, HEALER];

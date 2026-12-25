@@ -17,6 +17,7 @@ import { npcMagicRoll, npcMeleeRoll, npcRangedRoll, resolveMelee, resolveSwing }
 import { playFightSound } from '@plugins/combat/core/sounds';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { comesIn } from './comes-in';
 import { FROM_ANYWHERE, HEALER, HEALERS_COME_AT, JAD } from './waves';
 
 /**
@@ -31,6 +32,13 @@ import { FROM_ANYWHERE, HEALER, HEALERS_COME_AT, JAD } from './waves';
 const LOOSES_AFTER = 3;
 const EVERY_TICKS = 8;
 const AFTER_A_BITE = 4;
+/**
+ * 97: "All of TzTok-Jad's attacks can deal up to 97 damage" (the RuneScape wiki from 18 May 2007, after "93" and "96" that spring).
+ *
+ * UNVERIFIED (TZ-17): that all of it was so in 2006, and that his magic does two less, which is OSRS's (95, as his level and bonus give
+ * it). That wiki had "over 99" from July to October 2006, and Tip.it on 12 October 2006 that he "can one-hit all but the very best (90+
+ * hp)". A film of him striking somebody of 98 or 99 hitpoints without a prayer would settle it.
+ */
 const MAX_HIT = { magic: 95, ranged: 97, melee: 97 };
 
 const REARS_UP = { animation: 2656, sound: 159 };
@@ -137,7 +145,9 @@ const callHealers = async (jad: Npc): Promise<void> => {
     for (const { x, y } of HEALERS_COME_AT.slice(0, HEALERS - healersOf(jad).length)) {
         const place = new Position(x, y, jad.position.level);
         const at = freeTileAround(jad, place, 0, 1) ?? place;
-        await activeWorld.spawnNpc(HEALER, at, 'SOUTH', 0, jad.instance, { respawn: false });
+        if (!(await comesIn(HEALER, at, jad.instance))) {
+            return;
+        }
     }
 };
 

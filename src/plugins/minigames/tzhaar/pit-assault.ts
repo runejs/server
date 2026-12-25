@@ -7,7 +7,7 @@ import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { PIT, PIT_DOOR, somewhereInPit } from './pit-places';
-import { FROM_ANYWHERE } from './waves';
+import { FROM_ANYWHERE, SMALL_TZ_KEK } from './waves';
 
 /**
  * What the TzHaar do with a round that will not end: "sending in at first a wave of level 22 Tz-Kih", then "a wave of level 45 Tz-Kek",
@@ -25,7 +25,6 @@ const WAVES = [
     { after: 550, npcs: ['rs:tok_xil', 'rs:tok_xil:2632'] },
 ];
 const HITS_AFTER = 750;
-const SMALL_TZ_KEK = 'rs:tz_kek:2738';
 const KINDS = new Set([...WAVES.flatMap(({ npcs }) => npcs), SMALL_TZ_KEK]);
 /** A square of this many tiles a side about the door has all of the pit. */
 const SEARCHED = 100;

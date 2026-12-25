@@ -15,6 +15,7 @@ import { onLogoutAsked, tryLogout } from '@plugins/buttons/logout-asked';
 import { hitpointsOf, isDying, stillInTheFight } from '@plugins/combat/core/combat-state';
 import { revive } from '@plugins/combat/core/death';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { comesIn } from './comes-in';
 import { DEFEATED } from './defeated';
 import { hasFireCape, owe, payDues } from './dues';
 import { jalSays } from './mej-jal';
@@ -131,7 +132,10 @@ const nextWave = async (player: Player, run: CaveRun): Promise<void> => {
     player.music.jingle(WAVE_JINGLE);
     for (const [index, key] of monstersOf(run.wave).entries()) {
         const { x, y } = places[index];
-        const npc = await activeWorld.spawnNpc(key, new Position(x, y, 0), 'SOUTH', 0, run.arena.instance, { respawn: false });
+        const npc = await comesIn(key, new Position(x, y, 0), run.arena.instance);
+        if (!npc) {
+            return;
+        }
         turnOn(npc, player, { leash: FROM_ANYWHERE });
     }
     if (run.wave === LAST_WAVE) {

@@ -1,9 +1,11 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
+import { canStandAt } from '@engine/world/map/standing';
+import { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { caveRunOf } from '@plugins/minigames/tzhaar/fight-cave.plugin';
-import { JAD, LAST_WAVE, monstersOf, placesOf } from '@plugins/minigames/tzhaar/waves';
+import { JAD, LAST_WAVE, SMALL_TZ_KEK, monstersOf, placesOf } from '@plugins/minigames/tzhaar/waves';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -215,6 +217,56 @@ describe('the TzHaar Fight Cave', () => {
         }
         expect(caveRunOf(self())).toMatchObject({ start, wave: 3, wavesDone: 2 });
         expect(monsters().map(({ key }) => key)).toEqual(came);
+    }, 300_000);
+
+    it('sends the two a Tz-Kek falls into after one who shot it from across the cave, and who waits there', async () => {
+        await goIn();
+        await fightTo(3);
+        const [kek] = monsters();
+        expect(kek.key.startsWith('rs:tz_kek')).toBe(true);
+        /** Whether a monster gets from the one tile to the other, going straight at it as they do. */
+        const comesStraight = (from: Position, to: Position): boolean => {
+            for (let at = from, steps = 0; steps < 60; steps++) {
+                if (Math.abs(at.x - to.x) + Math.abs(at.y - to.y) <= 1) {
+                    return true;
+                }
+                const next = self().pathfinding.naiveStep(at, to);
+                if (!next) {
+                    return false;
+                }
+                at = next;
+            }
+            return false;
+        };
+        const farOff: Position[] = [];
+        for (let dx = -26; dx <= 26; dx++) {
+            for (let dy = -26; dy <= 26; dy++) {
+                const tile = new Position(kek.position.x + dx, kek.position.y + dy, 0);
+                if (Math.max(Math.abs(dx), Math.abs(dy)) >= 22 && canStandAt(self().instance, tile) && comesStraight(kek.position, tile)) {
+                    farOff.push(tile);
+                }
+            }
+        }
+        const stands = farOff[0];
+        expect(stands).toBeDefined();
+        self().teleport(stands.copy(), true, true);
+        dealDamage(kek, { damage: 1000, source: self() });
+
+        const small = () => monsters().filter(({ key }) => key === SMALL_TZ_KEK);
+        const apart = (npc: Npc) => Math.max(Math.abs(npc.position.x - stands.x), Math.abs(npc.position.y - stands.y));
+        for (let tick = 0; tick < 12 && small().length < 2; tick++) {
+            await time.advance(1);
+        }
+        const [one, other] = small();
+        // Further than a monster turned on somebody follows of itself (TURN_LEASH)
+        expect(Math.min(apart(one), apart(other))).toBeGreaterThan(16);
+        for (let tick = 0; tick < 40 && Math.max(apart(one), apart(other)) > 1; tick++) {
+            self().skills.setLevel('hitpoints', 5000);
+            await time.advance(1);
+        }
+        expect(at()).toEqual([stands.x, stands.y]);
+        expect([apart(one), apart(other)]).toEqual([1, 1]);
+        expect(caveRunOf(self())!.wave).toBe(3);
     }, 300_000);
 
     it('takes nothing from one whom the server stops as they die, and pays them as they come back', async () => {

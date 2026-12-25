@@ -11,6 +11,8 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { takePrayerPoints } from '@plugins/combat/prayer/prayers';
+import { comesIn } from './comes-in';
+import { FROM_ANYWHERE, SMALL_TZ_KEK } from './waves';
 
 /**
  * The ways of the monsters the TzHaar set on those who fight in their cave and their pit (19 September 2005), from Jagex's manual
@@ -35,16 +37,14 @@ const tzKihDrains: combatHitActionHandler = ({ source, target }) => {
  * stand where it was, on or beside its footprint, in the same tick, and set upon whoever killed it.
  */
 const TZ_KEK = ['rs:tz_kek', 'rs:tz_kek:2630', 'rs:tz_kek:2736', 'rs:tz_kek:2737'];
-const SMALL_TZ_KEK = 'rs:tz_kek:2738';
 const tzKekSplits: npcDeathActionHandler = async ({ npc, killer }) => {
     const at = npc.position.copy();
     for (let i = 0; i < 2; i++) {
         const tile = freeTileAround(npc, at, 0, 1) ?? at;
-        const small = await activeWorld.spawnNpc(SMALL_TZ_KEK, new Position(tile.x, tile.y, at.level), 'SOUTH', 0, npc.instance, {
-            respawn: false,
-        });
+        const small = await comesIn(SMALL_TZ_KEK, new Position(tile.x, tile.y, at.level), npc.instance);
         if (small && killer && isPlayer(killer) && !isDying(killer)) {
-            turnOn(small, killer);
+            // However far off it was shot from: the wave is not over until they are dead
+            turnOn(small, killer, { leash: FROM_ANYWHERE });
         }
     }
 };
