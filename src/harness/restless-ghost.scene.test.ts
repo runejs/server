@@ -98,7 +98,7 @@ describe('The Restless Ghost', () => {
 
     it('starts with Father Aereck, who sends the player to Father Urhney', async () => {
         const said = await talkTo('Father Aereck', ["I'm looking for a quest!", 'Ok, let me help then.']);
-        expect(said).toContain('He has a little shack in the far west of the swamps.');
+        expect(said).toContain('He has a little shack in the south-west of the swamps.');
         expect(stage()).toBe(1);
     }, 120_000);
 

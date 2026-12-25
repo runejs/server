@@ -392,7 +392,8 @@ export const askBarman = async (player: Player, npc: Npc): Promise<void> => {
             player => [Mood.happy, BARMAN_ASKED],
             barman => [
                 Mood.laugh,
-                `Oh, another silly human come to have his mind melted? You should take that barcrawl card to Blurberry - he always likes to serve the Fire Toad Blast himself!`,
+                // "her" on oNc9eBPkzW0 (5 April 2013), 3:45
+                `Oh, another silly human come to have ${player.appearance.gender === 0 ? 'his' : 'her'} mind melted? You should take that barcrawl card to Blurberry - he always likes to serve the Fire Toad Blast himself!`,
             ],
             player => [Mood.confused, `Um... thanks?!`],
         ],
