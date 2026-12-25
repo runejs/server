@@ -3,7 +3,7 @@ import { WorldInstance } from '@engine/world/instances';
 import { ComposedMap, LEVELS, type MapPiece, PIECE } from '@engine/world/map/composed-map';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
-import { type OwnedHouse, type OwnedRoom, type Place, beyond, houseOf, kindOf, roomAt } from './owned-house';
+import { GROUND_PLANE, type OwnedHouse, type OwnedRoom, type Place, beyond, houseOf, kindOf, planeOf, roomAt } from './owned-house';
 import { NOTHING, type Spot, cornerOnFloor, hasDoorway, opposite, spotOf } from './rooms';
 import { WINDOW_SPACE, inStyle, styles } from './styles';
 
@@ -96,11 +96,11 @@ export class Home {
         const style = styles[house.style];
         const pieces: (MapPiece | null)[][][] = Array.from({ length: LEVELS }, (_, floor) =>
             Array.from({ length: PLOT_ROOMS }, () =>
-                Array.from({ length: PLOT_ROOMS }, () => (floor === 0 ? { from: inStyle(style, GROUND), turn: 0 } : null)),
+                Array.from({ length: PLOT_ROOMS }, () => (floor === GROUND_PLANE ? { from: inStyle(style, GROUND), turn: 0 } : null)),
             ),
         );
         for (const room of house.rooms) {
-            pieces[room.level][MIDDLE + room.x][MIDDLE + room.y] = {
+            pieces[planeOf(room)][MIDDLE + room.x][MIDDLE + room.y] = {
                 from: inStyle(style, cornerOnFloor(kindOf(room), room.level)),
                 turn: room.turn,
             };
@@ -159,7 +159,7 @@ export class Home {
 
     /** Which place of the plot a tile is in, there being a room or not. */
     public placeOf({ x, y, level }: { x: number; y: number; level: number }): Place {
-        return { x: Math.floor((x - PLOT.x) / PIECE) - MIDDLE, y: Math.floor((y - PLOT.y) / PIECE) - MIDDLE, level };
+        return { x: Math.floor((x - PLOT.x) / PIECE) - MIDDLE, y: Math.floor((y - PLOT.y) / PIECE) - MIDDLE, level: level - GROUND_PLANE };
     }
 
     public roomOf(tile: { x: number; y: number; level: number }): OwnedRoom | undefined {

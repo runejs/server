@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { emotes } from '@plugins/buttons/player-emotes.plugin';
 import { maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { GROUND_PLANE } from '@plugins/skills/construction/owned-house';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -109,7 +110,7 @@ describe("a house's party games", () => {
         expect(await npc('Treasure fairy')).toBeUndefined();
         await player.openTab(Tab.INVENTORY);
         const feel = async (x: number, y: number): Promise<string> => {
-            host.self.teleport(new Position(x, y, 0), true, true);
+            host.self.teleport(new Position(x, y, GROUND_PLANE), true, true);
             await time.advance(1);
             await player.click(`item:${host.self.inventory.findIndex(STONE)}`, 'Feel');
             await time.advance(1);

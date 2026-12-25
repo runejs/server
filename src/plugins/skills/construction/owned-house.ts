@@ -65,8 +65,13 @@ export const giveHouse = (player: Player): void => {
 export interface Place {
     x: number;
     y: number;
+    /** Nought is the ground floor, one the floor above it, and one below it the dungeon. */
     level: number;
 }
+
+/** The plane of the world a house's ground floor is on, with the dungeon on the one below (OSRS, rsprox 2752, 2904). */
+export const GROUND_PLANE = 1;
+export const planeOf = ({ level }: Pick<Place, 'level'>): number => level + GROUND_PLANE;
 
 /** "There is a limit of 20 rooms" (Jagex's manual, article 2578, 2 November 2006); more came with levels on 9 July 2007. */
 export const MOST_ROOMS = 20;

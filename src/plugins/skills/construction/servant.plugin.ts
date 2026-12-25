@@ -18,7 +18,7 @@ import { depositToBank, removeFromContainer } from '@plugins/objects/bank/bank.p
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
 import { type Home, homeOf, ownHomeOf } from './home';
-import { type HiredServant, kindOf } from './owned-house';
+import { type HiredServant, kindOf, planeOf } from './owned-house';
 import { piecesOf } from './rooms';
 import { MATERIALS, SERVANTS, type Servant, TRIPS_A_WAGE, forWhom, servantOf, servantsRoom } from './servants';
 import { talkInTheGuild } from './servants-guild.plugin';
@@ -78,7 +78,7 @@ const ownPlace = (home: Home): Position | null => {
         return new Position(x + 1, y, level);
     }
     const { x, y } = home.cornerOf(room);
-    return new Position(x + MIDDLE_OF_ROOM, y + MIDDLE_OF_ROOM, room.level);
+    return new Position(x + MIDDLE_OF_ROOM, y + MIDDLE_OF_ROOM, planeOf(room));
 };
 
 type Said = [who: 'servant' | 'player', line: string];

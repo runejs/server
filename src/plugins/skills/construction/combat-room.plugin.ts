@@ -18,7 +18,7 @@ import { isFree } from '@plugins/combat/core/squares';
 import { turnedOff } from '@plugins/minigames/duel-arena/rules';
 import { Glide, onObstacle, pDelay, tick, walkOver } from '../agility/obstacles';
 import { type Home, homeOf } from './home';
-import type { OwnedRoom } from './owned-house';
+import { type OwnedRoom, planeOf } from './owned-house';
 import { PUGEL, RINGS, type RingKind, type Tile, across, around, isSame, nearestOf, objectsOf, ringIn } from './rings';
 import { piecesOf } from './rooms';
 import { type Stock, takeFrom } from './stock';
@@ -70,7 +70,7 @@ const offBeam = (player: Player): void => {
 
 const stepIn = (player: Player, fighter: Omit<Fighter, 'hold'>): void => {
     const hold = player.lock.hold('encounter', {
-        bounds: around(fighter.tiles, fighter.room.level),
+        bounds: around(fighter.tiles, planeOf(fighter.room)),
         message: "You can't teleport while in a combat ring.",
         logoutMessage: '',
     });
@@ -107,7 +107,7 @@ const refusal = (player: Player, kind: RingKind): string | undefined => {
 
 const isTaken = (home: Home, tile: Tile): boolean => [...home.instance.players.values()].some(({ position }) => isSame(position, tile));
 
-const at = ({ x, y }: Tile, { level }: OwnedRoom): Position => new Position(x, y, level);
+const at = ({ x, y }: Tile, room: OwnedRoom): Position => new Position(x, y, planeOf(room));
 
 const towards = (from: Tile, to: Tile): 0 | 1 | 2 | 3 => {
     if (to.x !== from.x) {

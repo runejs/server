@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { type Home, homeOf, ownHomeOf } from './home';
-import { MOST_ROOMS, type OwnedRoom, STAIRS, kindOf, roomAt } from './owned-house';
+import { MOST_ROOMS, type OwnedRoom, STAIRS, kindOf, planeOf, roomAt } from './owned-house';
 import { type RoomKind, piecesOf, rooms } from './rooms';
 import { removeRoom } from './rooms.plugin';
 import { whileLoading } from './visits';
@@ -20,12 +20,15 @@ import { whileLoading } from './visits';
  */
 const NOWHERE = "This doesn't seem to lead anywhere.";
 const HALLS = ['skill_hall', 'quest_hall'];
-/** The coordinates' floor above the ground. */
+/** Which of the house's floors a player is on. */
+const floorOf = (player: Player, home: Home): number => home.placeOf(player.position).level;
+
+/** The floor above the ground. */
 const UPSTAIRS = 1;
 
 const climbTo = (player: Player, level: number): void => {
     const { x, y } = player.position;
-    player.teleport(new Position(x, y, level), true, true);
+    player.teleport(new Position(x, y, planeOf({ level })), true, true);
 };
 
 /** Asks which of the halls to build, and builds it: the stairs below are its stairs. */
@@ -89,7 +92,7 @@ const go =
     (by: number): objectInteractionActionHandler =>
     ({ player }: ObjectInteractionAction) => {
         const home = homeOf(player);
-        return home && climb(player, home, player.position.level + by);
+        return home && climb(player, home, floorOf(player, home) + by);
     };
 
 /** A spiral staircase's first option asks, but at its head, where there is only one way. */
@@ -98,8 +101,8 @@ const eitherWay: objectInteractionActionHandler = async ({ player }) => {
     if (!home) {
         return;
     }
-    if (player.position.level > 0) {
-        return climb(player, home, player.position.level - 1);
+    if (floorOf(player, home) > 0) {
+        return climb(player, home, floorOf(player, home) - 1);
     }
     let by = 0;
     await dialogue(
@@ -110,7 +113,7 @@ const eitherWay: objectInteractionActionHandler = async ({ player }) => {
         ],
     );
     if (by && homeOf(player) === home) {
-        await climb(player, home, player.position.level + by);
+        await climb(player, home, floorOf(player, home) + by);
     }
 };
 

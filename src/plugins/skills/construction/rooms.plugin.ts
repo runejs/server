@@ -20,6 +20,7 @@ import {
     fitsThePlot,
     keepsAnything,
     kindOf,
+    planeOf,
     roomAt,
     turnsThatMeet,
     widestAt,
@@ -141,7 +142,7 @@ const outlineOf = (home: Home, kind: RoomKind, place: Place, turn: number): Land
     // Only its own floor
     const map = new ComposedMap(
         home.cornerOf(place),
-        Array.from({ length: LEVELS }, (_, level) => [[level === place.level ? piece : null]]),
+        Array.from({ length: LEVELS }, (_, plane) => [[plane === planeOf(place) ? piece : null]]),
     );
     drawing.composeMap(map);
     return map.allObjects.filter(({ objectId, type }) => type !== FLOOR && (spotOf(kind, objectId) || objectId in style.doors));

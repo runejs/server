@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { homeOf } from '@plugins/skills/construction/home';
+import { GROUND_PLANE } from '@plugins/skills/construction/owned-house';
 import { visit } from '@plugins/skills/construction/visits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -32,7 +33,7 @@ describe("a house's combat room", () => {
     const spot = ({ position }: Player): [number, number] => [position.x - GARDEN.x - ROOM.x * 8, position.y - GARDEN.y - ROOM.y * 8];
     const isInRing = (who: Player): boolean => spot(who).every(at => at >= 2 && at <= 5);
     const put = (who: Player, at: { x: number; y: number }): void =>
-        void who.teleport(new Position(GARDEN.x + ROOM.x * 8 + at.x, GARDEN.y + ROOM.y * 8 + at.y, 0), true, true);
+        void who.teleport(new Position(GARDEN.x + ROOM.x * 8 + at.x, GARDEN.y + ROOM.y * 8 + at.y, GROUND_PLANE), true, true);
     const wear = (who: Player, slot: number, key: string | null): void => {
         who.equipment.set(slot, key === null ? null : { itemId: gameId(key), amount: 1 });
         who.equipmentChanged();

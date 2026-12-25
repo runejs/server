@@ -11,6 +11,7 @@ import { schedule } from '@engine/world/task';
 import { isFree } from '@plugins/combat/core/squares';
 import { feelOf, tilesTo } from './fairy-hunt';
 import { type Home, homeOf } from './home';
+import { planeOf } from './owned-house';
 import { endGame, offerPrize } from './prizes';
 import { piecesOf } from './rooms';
 import { watchHouses } from './visits';
@@ -84,7 +85,7 @@ const hidingPlace = (player: Player, home: Home): Position | undefined => {
         const { x, y } = home.cornerOf(room);
         return Array.from(
             { length: ROOM_TILES ** 2 },
-            (_, i) => new Position(x + (i % ROOM_TILES), y + Math.floor(i / ROOM_TILES), room.level),
+            (_, i) => new Position(x + (i % ROOM_TILES), y + Math.floor(i / ROOM_TILES), planeOf(room)),
         );
     });
     const free = tiles.filter(tile => isFree(player, tile));

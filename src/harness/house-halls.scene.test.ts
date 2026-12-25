@@ -1,5 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
-import type { OwnedHouse } from '@plugins/skills/construction/owned-house';
+import { GROUND_PLANE, type OwnedHouse } from '@plugins/skills/construction/owned-house';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -57,12 +57,12 @@ describe("a house's halls", () => {
         await time.advance(5);
         expect(home.held(COINS)).toBe(15_000);
         expect(house().rooms.at(-1)).toEqual({ kind: 'quest_hall', ...HALL, level: 1, turn: 0, pieces: { stairs: 'oak_staircase' } });
-        expect(home.self.position.level).toBe(0);
+        expect(home.self.position.level).toBe(GROUND_PLANE);
     });
 
     it('is climbed up and down on the same tile', async () => {
         await home.use(13497, 'Climb-up');
-        await home.until(() => home.self.position.level === 1);
+        await home.until(() => home.self.position.level === GROUND_PLANE + 1);
         await time.advance(2);
         const { x, y } = home.self.position;
         expect(await home.see(13498)).toHaveLength(1);
@@ -72,7 +72,7 @@ describe("a house's halls", () => {
         await time.advance(8);
         expect(home.self.position.y).toBeGreaterThanOrEqual(GARDEN.y + 8);
         await home.use(13498, 'Climb-down');
-        await home.until(() => home.self.position.level === 0);
+        await home.until(() => home.self.position.level === GROUND_PLANE);
         await time.advance(2);
         expect(await home.see(13497)).toHaveLength(1);
         expect([x, y].every(Number.isInteger)).toBe(true);

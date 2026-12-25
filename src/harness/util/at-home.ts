@@ -1,6 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import type { OwnedHouse, OwnedRoom } from '@plugins/skills/construction/owned-house';
+import { GROUND_PLANE, type OwnedHouse, type OwnedRoom } from '@plugins/skills/construction/owned-house';
 import { arriveHome } from '@plugins/skills/construction/visits';
 import type { EntityView, PlayerChannel } from '../player';
 import type { Scene } from '../scene';
@@ -47,7 +47,7 @@ export class AtHome {
 
     /** Puts the player on a tile of the room at this place of the house. */
     public async standIn(room: { x: number; y: number }, tile: { x: number; y: number }): Promise<void> {
-        this.self.teleport(new Position(GARDEN.x + room.x * 8 + tile.x, GARDEN.y + room.y * 8 + tile.y, 0), true, true);
+        this.self.teleport(new Position(GARDEN.x + room.x * 8 + tile.x, GARDEN.y + room.y * 8 + tile.y, GROUND_PLANE), true, true);
         await this.time.advance(3);
     }
 
