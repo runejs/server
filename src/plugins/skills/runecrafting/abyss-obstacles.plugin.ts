@@ -72,6 +72,7 @@ const AFTER_STEP = 2;
 const PASS_EXPERIENCE = 25;
 /** The creatures do a player no damage while they are getting past (OSRS wiki: Abyss): none attacks, and no missile lands. */
 const UNHURT = { unhurt: true };
+// UNVERIFIED (MT-64), heard in no recording and on no film: boil_burst by Lost City 377 alone.
 /** The Abyss's own sound by Jagex's name for it (gamevals 2327); that it plays as the boil goes is what the name says. */
 const BOIL_BURSTS = 'rs:sound/boil_burst';
 

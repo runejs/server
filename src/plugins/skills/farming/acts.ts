@@ -267,6 +267,7 @@ export const cures = async (player: Player, object: string): Promise<void> => {
         player.sendMessage('The cure is for small plants: this one has to be pruned with secateurs.');
         return;
     }
+    // UNVERIFIED (MT-64), heard in no recording and on no film: farming_plantcure by Jagex's name for the sound alone.
     swings(player, Seq.CURES, 'farming_plantcure');
     if ((await takes(player, 2)) && patchOf(farm, object).health === 'ill' && swaps(player, 'rs:plant_cure', 'rs:vial')) {
         cure(farm, object, Date.now());

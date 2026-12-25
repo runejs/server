@@ -48,6 +48,8 @@ const TOP_CLIMB = 3063;
 
 /** The sounds of a recorded lap (OSRS, rune-js-research's cap1757), by the 435 cache's numbers. */
 const PyramidSound = {
+    // UNVERIFIED (MT-64), heard in no recording and on no film: handholds_grab_to_second by Lost City 377 alone; jump_further,
+    // pyramid_block, pyramid_scrape by Jagex's name for the sound alone.
     BLOCK: 1395,
     SCRAPE: 1396,
     HANDHOLDS: 2450,

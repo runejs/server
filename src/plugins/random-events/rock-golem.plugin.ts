@@ -16,6 +16,7 @@ addRandomEvent({
             npcs: GOLEMS,
             comes: ({ npc }) => {
                 npc.say('Rrrraaarrrrggghhhh, flee human!');
+                // UNVERIFIED (MT-64), heard in no recording and on no film: rock_spirit_appear by Lost City 377 alone.
                 player.playSound('rs:sound/rock_spirit_appear');
             },
             after: 3,

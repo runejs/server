@@ -252,6 +252,7 @@ const FINISHERS: [string[], Finisher][] = [
             tooEarly: "The rockslug isn't weak enough to be affected by the salt.",
             finished: 'The rockslug shrivels up and dies.',
             playerAnimation: 1574,
+            // UNVERIFIED (MT-64), heard in no recording and on no film: sprinkle_salt by Jagex's name for the sound alone.
             sound: 2719,
             playerGraphic: { id: 327, height: 92 },
             standsDown: true,
@@ -282,6 +283,7 @@ const FINISHERS: [string[], Finisher][] = [
             tooEarly: "The zygomite isn't weak enough to be affected by the fungicide.",
             finished: 'The Zygomite is covered in fungicide. It bubbles away to nothing!',
             playerAnimation: 3331,
+            // UNVERIFIED (MT-64), heard in no recording and on no film: zygo_spray by Jagex's name for the sound alone.
             sound: 1967,
             dies: 1,
         },
@@ -351,6 +353,7 @@ export const finishWithItem: itemOnNpcActionHandler = ({ player, npc, item }) =>
 
 /** A refill used on the spray fills it to ten, with zygo_reload (1964, by its name). */
 const FUNGICIDE = 'rs:fungicide';
+// UNVERIFIED (MT-64), heard in no recording and on no film: zygo_reload by Jagex's name for the sound alone.
 const RELOAD_SOUND = 1964;
 const refillSpray: itemOnItemActionHandler = ({ player, usedItem, usedWithItem }) => {
     const spray = [usedItem, usedWithItem].find(item => item.itemId !== findItem(FUNGICIDE)?.gameId);
@@ -440,12 +443,14 @@ const GAZES: [string[], Gaze][] = [
             protection: 'rs:ear_muffs',
             damage: { fixed: 6 },
             drains: { offence: 20, defence: 10, agility: 0 },
+            // UNVERIFIED (MT-64), heard in no recording and on no film: banshee_attack_normal by Jagex's name for the sound alone.
             sound: 284,
             playerAnimation: 1572,
         },
     ],
     [
         keysOf('rs:cockatrice'),
+        // UNVERIFIED (MT-64), heard in no recording and on no film: cockatrice_attack by Jagex's name for the sound alone.
         { protection: 'rs:mirror_shield', damage: { fixed: 11 }, drains: { offence: 40, defence: 20, agility: 20 }, sound: 363 },
     ],
     // basilisk_attack2, which LC plays for the gaze rather than its attack sound

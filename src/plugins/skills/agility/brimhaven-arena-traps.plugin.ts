@@ -23,6 +23,7 @@ const TrapSound = {
     ROOF_COLLAPSE: 1384,
     ROOF_COLLAPSE2: 1387,
     COLLAPSE_AVOID: 1379,
+    // UNVERIFIED (MT-64), heard in no recording and on no film: blade_hit, dart_fire_hit, roof_collapse2 by Lost City 377 alone.
     BLADE_HIT: 1376,
     LAND_FLAT: 2469,
     DART_HIT: 1382,

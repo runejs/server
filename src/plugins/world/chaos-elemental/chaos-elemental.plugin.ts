@@ -42,6 +42,9 @@ interface Spell {
     castSound: number;
     impactSound: number;
 }
+// UNVERIFIED (MT-64), heard in no recording and on no film: chaos_elemental_confusion_cast, chaos_elemental_confusion_impact,
+// chaos_elemental_discord_cast, chaos_elemental_discord_impact, chaos_elemental_madness_cast, chaos_elemental_madness_impact by Jagex's
+// name for the sound alone.
 const DISCORD: Spell = { launch: 556, travel: 557, impact: 558, castSound: 349, impactSound: 350 };
 const MADNESS: Spell = { launch: 550, travel: 551, impact: 552, castSound: 352, impactSound: 353 };
 const CONFUSION: Spell = { launch: 553, travel: 554, impact: 555, castSound: 344, impactSound: 346 };

@@ -24,6 +24,7 @@ import { die } from './death';
 import { departuresOf, isOutOfReach } from './departure';
 import { goesUnnoticed, npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
+import { npcSoundsOf, playFightSound } from './sounds';
 
 /**
  * A hit on its way to a target.
@@ -171,8 +172,22 @@ const blockAnimationOf = (target: Actor): number | undefined => {
 };
 
 /**
- * Lands a hit: takes the hitpoints, shows the splat, credits the source, plays the block unless the target
- * is animating already, tells content through `combat_hit`, and starts the death when nothing is left.
+ * An NPC cries out to the player who struck it in the tick the hit lands, by hand, bow, spell or special, on a zero too, and not
+ * where a spell splashed. Recorded in OSRS: 26,571 of 26,828 cries come with the splat and undelayed, 1,174 of 1,175 zeros have one
+ * (wt/music-tools/ear/crytick.py). On film: JmlR1NcDkGI (30 September 2006), 3:05.7 to 3:25.5, the Count 0.57 to 0.66 seconds after
+ * each swing of a battleaxe; 3eX72hQ7-PU and SJXpaIaoze0 (2013), 1.2 seconds after 56 shots of a bow, whatever the arrow's own flight.
+ */
+const cryOut = (target: Actor, { source, kind, recoil, splat, accurate }: PendingHit): void => {
+    // A spell that binds shows no splat either, but struck; a shove or a splash did not
+    const struck = splat !== false || accurate === true;
+    if (source && struck && isNpc(target) && kind !== 'poison' && !recoil) {
+        playFightSound([source], npcSoundsOf(target).defend);
+    }
+};
+
+/**
+ * Lands a hit: takes the hitpoints, shows the splat, has an NPC cry out, credits the source, tells content through
+ * `combat_hit`, and starts the death when nothing is left.
  */
 export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const state = combatStateOf(target);
@@ -197,6 +212,7 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     if (hit.splat !== false) {
         showSplat(target, hit, remaining);
     }
+    cryOut(target, hit);
 
     if (hit.source) {
         rememberAttack(target, hit.source, hit.damage);
