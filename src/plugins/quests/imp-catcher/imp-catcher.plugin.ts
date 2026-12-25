@@ -26,7 +26,9 @@ const STARTED = 1;
 const BEADS = ['rs:black_bead', 'rs:white_bead', 'rs:yellow_bead', 'rs:red_bead'];
 const AMULET = 'rs:amulet_of_accuracy';
 
-/** How long the beads stay on the table afterwards, for the player who brought them (2009scape's ImpCatcher.finish). */
+// UNVERIFIED (MF-141): how long the beads stay on the table afterwards, for the player who brought them: 2009scape's
+// ImpCatcher.finish. A video of 23 October 2007 (IPV_8q3bxwQ) still has them there some eight seconds on, and ends its view. One
+// of 2006 that stays in the room would settle it.
 const BEADS_ON_TABLE_TICKS = 80;
 
 const beadsCarried = (player: Player): number => BEADS.filter(bead => player.inventory.has(gameId(bead))).length;
@@ -103,6 +105,11 @@ const LEANS_OVER = 4;
 const BEADS_APPEAR = 8;
 /** The stars' own animation waits some four ticks, so they are seen from two and a half before the scroll. */
 const STARS_RISE = 11;
+/**
+ * mizgog_beads, 3.1 seconds after mizgog_placebeads and 6 before the scroll, on two films with the game's sound: 4OANJYvAE6g (3 March
+ * 2013), 2:31.05, 2:34.16 and 2:40.3, and vv17mWT6DNM, 0:33.33, 0:36.40 and 0:42.3. OSRS has it with the stars, three ticks after.
+ */
+const SPELL_HEARD = 9;
 /** How high over the table: photographed at six heights, three stars in the film's places say so within some five. */
 const STARS_HEIGHT = 110;
 const LENGTH = 18;
@@ -121,7 +128,7 @@ const beadsScene = (at: { x: number; y: number; level: number }): Cutscene =>
         player: { at },
         fade: false,
         steps: [
-            // The camera, and what is heard with what, are a recording's (OSRS, revision 240), as the TSPS project wrote them down
+            // The camera is a recording's (OSRS, revision 240), as the TSPS project wrote them down
             // (docs/f2p-varrock-parity.md, ImpCatcher.Quest.js at d9d9433). Under 800, from where the client draws the floors above too, and the tower's roof covers the room
             {
                 at: 0,
@@ -129,7 +136,7 @@ const beadsScene = (at: { x: number; y: number; level: number }): Cutscene =>
             },
             { at: 0, jingle: BEADS_JINGLE },
             { at: LEANS_OVER, sound: { id: soundId(PLACE_BEADS) } },
-            { at: STARS_RISE, sound: { id: soundId(BEADS_SPELL) } },
+            { at: SPELL_HEARD, sound: { id: soundId(BEADS_SPELL) } },
             { at: STARS_RISE, spotAnim: { id: STARS, at: { x: TABLE_POSITION.x, y: TABLE_POSITION.y, level: 2 }, height: STARS_HEIGHT } },
         ],
         length: LENGTH,
@@ -171,7 +178,7 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
         mizgog.resumeWandering();
     }
     BEADS.forEach(bead => player.removeFirstItem(gameId(bead)));
-    player.sendMessage('The wizard hands you an amulet.');
+    player.sendMessage('The Wizard hands you an amulet.');
     player.giveItem(AMULET);
     player.setQuestProgress(QUEST_ID, 'complete');
 };
@@ -320,6 +327,7 @@ export default {
                     rewardText: ['875 Magic XP', 'Amulet of Accuracy'],
                     itemId: gameId(AMULET),
                     modelZoom: 200,
+                    jingle: 'rs:quest_complete_1',
                 },
                 // 2004scape's imp_quest_complete: stat_advance(magic, 8750); the amulet came after the cutscene
                 giveRewards: (player: Player): void => player.skills.magic.addExp(875),

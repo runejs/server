@@ -68,6 +68,36 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:witchs_potion': 400,
 };
 
+/**
+ * The jingle each scroll opens with: heard on films of Jagex's restored August 2007 game, 25 February to 23 March 2013 (the series
+ * "Old School Runescape Quests" for all of them, Goblin Diplomacy, Ernest and Fight Arena on others too), where one of the three
+ * stands out at the scroll's second against the rest of the film (measured 25 December 2026, plans/server/review/quest-sounds.md).
+ * Seventeen are on OSRS recordings as well: fourteen the same, and Ernest, Imp Catcher and Doric's Quest others since.
+ */
+const JINGLES: { [jingle: string]: string[] } = {
+    'rs:quest_complete_1': [
+        'rs:black_knights_fortress',
+        'rs:cooks_assistant',
+        'rs:demon_slayer',
+        'rs:dorics_quest',
+        'rs:dragon_slayer',
+        'rs:druidic_ritual',
+        'rs:ernest_the_chicken',
+        'rs:fight_arena',
+        'rs:imp_catcher',
+        'rs:the_restless_ghost',
+    ],
+    'rs:quest_complete_2': ['rs:goblin_diplomacy', 'rs:pirates_treasure', 'rs:prince_ali_rescue', 'rs:the_knights_sword'],
+    'rs:quest_complete_3': [
+        'rs:romeo_and_juliet',
+        'rs:rune_mysteries',
+        'rs:sheep_shearer',
+        'rs:shield_of_arrav',
+        'rs:vampire_slayer',
+        'rs:witchs_potion',
+    ],
+};
+
 const questPlugins = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
         entry.isDirectory()
@@ -98,5 +128,17 @@ describe('the quest scrolls', () => {
 
     it.each(Object.entries(PICTURE_SIZES))('%s draws its picture at the screenshot’s size, %i', (questId, size) => {
         expect(quests.find(each => each.id === questId)!.onComplete.questCompleteWidget?.modelZoom).toBe(size);
+    });
+
+    it('open with the jingle of their quest', () => {
+        const heard = Object.keys(JINGLES).map(jingle => [
+            jingle,
+            quests
+                .filter(quest => quest.onComplete.questCompleteWidget?.jingle === jingle)
+                .map(quest => quest.id)
+                .sort(),
+        ]);
+        expect(Object.fromEntries(heard)).toEqual(JINGLES);
+        expect(Object.values(JINGLES).flat().sort()).toEqual(Object.keys(SCROLLS).sort());
     });
 });

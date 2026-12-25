@@ -15,8 +15,8 @@ import { LADY_KELI, Stage, nearestNpc, stageOf } from './stages';
 
 /** 2004scape's poshdooropen, the door swung open. */
 const OPEN_DOOR = 1541;
-/** grate_open and locked, as the 435 cache numbers them. */
-const GATE_SOUND = 'rs:sound/grate_open';
+/** iron_door_open, in and out: UHv5WzFKTsg (16 March 2013) 11:26.1 and 11:55.0; Lost City 377 has grate_open. */
+const GATE_SOUND = 'rs:sound/iron_door_open';
 const LOCKED_SOUND = 'rs:sound/locked';
 /** How near Keli may be for the door to be unlocked under her nose (2004scape's npc_find distance). */
 const KELI_WATCHES = 10;
@@ -46,8 +46,9 @@ const walkThrough = async (player: Player, door: LandscapeObject, leaving: boole
 
 export const openPrisonDoor: objectInteractionActionHandler = async ({ player, object }) => {
     if (outside(player, object)) {
-        // OSRS recording 3202, t5866; Lost City 377 has "The door is locked."
-        player.sendMessage('The gate is locked.');
+        // Lost City 377's. OSRS recording 3202, t5866, has "The gate is locked.", where the object is a "Prison Gate": it is
+        // still the "Prison Door" in our cache and on film (AYgahiNzRkw, 18 February 2007, 3:41)
+        player.sendMessage('The door is locked.');
         player.playSound(LOCKED_SOUND);
         return;
     }

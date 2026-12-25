@@ -271,16 +271,21 @@ describe("Black Knights' Fortress", () => {
             await itemOption('rs:dossier', 'Read');
             await time.advance(3);
             const box = await player.interfaces();
-            await time.advance(8);
+            await time.advance(10);
             return [...(box.widgets.dialogue ?? []), ...(box.widgets.chatbox ?? [])].map(widget => widget.text ?? '').join(' ');
         });
-        expect(boxed).toContain('Infiltrate fortress... sabotage secret weapon... self destruct in 3...2...1...');
+        expect(boxed).toContain('Infiltrate fortress... sabotage secret weapon... self destruct in 3...2...ARG!');
         const shown = seen.filter(o => o.type === 'self.animation' || o.type === 'self.graphic').filter(o => Number(o.id) !== -1);
         const reading = shown.find(o => o.type === 'self.animation' && o.id === 4549)!;
         const explosion = shown.find(o => o.type === 'self.graphic' && o.id === 770)!;
-        const cooling = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
-        expect([reading, explosion, cooling].every(Boolean)).toBe(true);
-        expect([explosion.tick - reading.tick, cooling.tick - explosion.tick]).toEqual([4, 2]);
+        const burnt = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
+        expect([reading, explosion, burnt].every(Boolean)).toBe(true);
+        // BWtNP4NQMhs (17 July 2007), 3:16.8 to 3:21.65; nothing to click in the box, which goes by itself
+        expect([explosion.tick - reading.tick, burnt.tick - reading.tick]).toEqual([8, 8]);
+        // BK_explosion with it: RVpmQL_ZljY (12 March 2013), 1:14.57 and 1:31.98
+        expect(ofType(seen, 'message.PlaySound', 'soundId')).toContainEqual({ tick: explosion.tick, id: 1418 });
+        expect(boxed).not.toContain('Click here to continue');
+        expect(server().interfaceState.chatboxWidget).toBeFalsy();
         expect(held('rs:dossier')).toBe(0);
         const lines = await talkTo('Sir Amik Varze');
         expect(lines).toContain("Here's the dossier on the case.");
@@ -359,10 +364,14 @@ describe("Black Knights' Fortress", () => {
         expect(server().position.level).toBe(0);
         const { result: lines, seen } = await observing(() => operateTalking('Grill', { x: 3026, y: 3507 }, 'Listen-at'));
         listenedFrom = { x: server().position.x, y: server().position.y, level: server().position.level };
+        // And stands up again when the last line is heard
+        expect(ofType(seen, 'self.animation').map(shown => shown.id)).toContain(4197);
         const bending = ofType(seen, 'self.animation').find(shown => shown.id === 4195)!;
         const bent = ofType(seen, 'self.animation').find(shown => shown.id === 4552)!;
         expect([bending, bent].every(Boolean)).toBe(true);
         expect(bent.tick - bending.tick).toBe(2);
+        // Up again once he has heard it all (1Z7QAs_ydIY, 1 August 2007, 4:55)
+        expect(ofType(seen, 'self.animation').some(shown => shown.id === 4197 && shown.tick > bent.tick)).toBe(true);
         expect(lines).toContain("So... how's the secret weapon coming along?");
         expect(lines).toContain("It's taken me FIVE YEARS, but it's almost ready.");
         expect(lines).toContain('grown by my cousin Helda who lives in Draynor Manor.');
@@ -396,8 +405,12 @@ describe("Black Knights' Fortress", () => {
     it('is warned off the knights’ meeting, goes in anyway, and climbs to the second secret wall', async () => {
         await goTo(BY_MEETING_DOOR);
         await clickInView(player, time, await loc('Door', { x: 3020, y: 3515 }), 'Open');
+        const putThere = jest.spyOn(server(), 'teleport');
         const { result: lines, shouts } = await hearing(() => talkThrough(player, time, ["I don't care. I'm going in anyway."], 120));
         expect(at()).toBe('3020,3515,0');
+        // They walk in, though the last box was answered between two ticks
+        expect(putThere).not.toHaveBeenCalled();
+        putThere.mockRestore();
 
         await operate('Ladder', { x: 3022, y: 3518 }, 'Climb-up');
         expect(server().position.level).toBe(1);
@@ -458,9 +471,9 @@ describe("Black Knights' Fortress", () => {
         expect(ofType(seen, 'self.graphic').map(shown => shown.id)).toContain(771);
         expect(ofType(seen, 'message.CreateProjectile', 'gfxId').map(shown => shown.id)).toEqual([772, 772]);
         expect(ofType(seen, 'message.CreateStationaryGFX').map(shown => shown.id)).toEqual([773]);
-        // The recording's sounds, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, cat_attack
+        // The films' sounds of 2013, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, BK_cauldron_bubbles
         const sounds = ofType(seen, 'message.PlaySound', 'soundId').map(shown => shown.id);
-        expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 333]);
+        expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 1415]);
         // The Ruined Potion jingle (5), as the scene's camera takes over
         const jingle = ofType(seen, 'message.PlayQuickSong', 'songId');
         expect(jingle.map(shown => shown.id)).toEqual([5]);

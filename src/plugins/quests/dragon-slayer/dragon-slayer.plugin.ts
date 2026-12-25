@@ -103,6 +103,7 @@ export default {
                     rewardText: ['Ability to wear Rune', 'Platebody', '18,650 Strength XP', '18,650 Defence XP'],
                     itemId: gameId(RUNE_PLATEBODY),
                     modelZoom: 220,
+                    jingle: 'rs:quest_complete_1',
                 },
                 // stat_advance(strength, 186500) and stat_advance(defence, 186500)
                 giveRewards: (player: Player): void => {

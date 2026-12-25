@@ -22,7 +22,12 @@ export default {
             varps: demonSlayerVarps,
             onComplete: {
                 // Silverlight on the scroll; the player keeps it
-                questCompleteWidget: { rewardText: ['Silverlight'], itemId: gameId(SILVERLIGHT), modelZoom: 260 },
+                questCompleteWidget: {
+                    rewardText: ['Silverlight'],
+                    itemId: gameId(SILVERLIGHT),
+                    modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
+                },
             },
         }),
     ],

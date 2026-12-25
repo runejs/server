@@ -1,4 +1,5 @@
 import { Position } from '@engine/world/position';
+import { activatePrayer, prayerByKey } from '@plugins/combat/prayer/prayers';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -36,21 +37,27 @@ const firstBreath = async (time: Lockstep): Promise<{ seen: Observation[]; damag
 describe.each([
     [
         'unprotected',
-        { equipment: {}, drinkAntifire: false },
+        { equipment: {}, drinkAntifire: false, praying: false },
         50,
-        ["You're horribly burnt by the dragon fire!", 'You manage to resist some of the dragon fire!'],
+        [["You're horribly burnt by the dragon fire!"], ['You manage to resist some of the dragon fire!']],
+    ],
+    [
+        'under Protect from Magic',
+        { equipment: {}, drinkAntifire: false, praying: true },
+        10,
+        [['Your prayers resist some of the dragon fire!']],
     ],
     [
         'behind an anti-dragon shield',
-        { equipment: { off_hand: ANTI_DRAGON_SHIELD }, drinkAntifire: false },
+        { equipment: { off_hand: ANTI_DRAGON_SHIELD }, drinkAntifire: false, praying: false },
         5,
-        ['Your shield absorbs most of the dragon fire!'],
+        [['Your shield absorbs most of the dragon fire!']],
     ],
     [
         'behind a shield, on antifire',
-        { equipment: { off_hand: ANTI_DRAGON_SHIELD }, drinkAntifire: true },
+        { equipment: { off_hand: ANTI_DRAGON_SHIELD }, drinkAntifire: true, praying: false },
         0,
-        ['Your shield absorbs most of the dragon fire!'],
+        [['Your shield absorbs most of the dragon fire!', "Your potion protects you from the heat of the dragon's breath!"]],
     ],
 ])('a green dragon breathing on a player %s', (_name, setup, maxHit, lines) => {
     let scene: Scene;
@@ -62,7 +69,7 @@ describe.each([
         scene = await Scene.create({ seed: 121 });
         scene.placePlayer({
             at: PLAYER,
-            skills: { defence: 99, hitpoints: 99 },
+            skills: { defence: 99, hitpoints: 99, prayer: 99 },
             equipment: setup.equipment,
             inventory: setup.drinkAntifire ? [ANTIFIRE_4] : [],
             settings: { autoRetaliateEnabled: false },
@@ -71,6 +78,9 @@ describe.each([
         ({ player, time } = await scene.begin());
         if (setup.drinkAntifire) {
             await player.click('item:0', 'Drink');
+        }
+        if (setup.praying) {
+            activatePrayer(scene.world.findPlayer(scene.username)!, prayerByKey('protect_from_magic')!);
         }
         breath = await firstBreath(time);
     }, 240_000);
@@ -88,7 +98,7 @@ describe.each([
     });
 
     it('says how the fire was taken', () => {
-        expect(messages(breath.seen).some(line => lines.includes(line))).toBe(true);
+        expect(lines).toContainEqual(messages(breath.seen).filter(line => /dragon fire|dragon's breath/.test(line)));
     });
 });
 
