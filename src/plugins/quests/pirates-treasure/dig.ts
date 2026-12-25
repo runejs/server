@@ -22,6 +22,14 @@ import { CASKET, COINS, EMERALD, GARDENER, GOLD_RING, QUEST_ID, Stage, stageOf, 
 
 export const DIG_SPOT = { x: 2999, y: 3383, level: 0 };
 const DIG_ANIMATION = 830;
+const DIG_SOUND = 'rs:sound/digspade';
+const CASKET_SOUND = 'rs:sound/casket_open';
+
+/** The spade's movement and sound together, as in every recording of one; here on Gk55SKrpRGE (25 February 2013), 18:57.65. */
+const swingSpade = (player: Player): void => {
+    player.playAnimation(DIG_ANIMATION);
+    player.playSound(DIG_SOUND);
+};
 /** Four ticks between the hole and the treasure: SInMQzx1K1I (15 May 2007) 6:39.0 and 6:41.5. Lost City 377's p_delay(4) is five. */
 const DIGGING = 3;
 /** How far the Gardener follows before he gives up and goes. */
@@ -74,7 +82,7 @@ const watchGardener = async (gardener: Npc, player: Player): Promise<void> => {
 };
 
 const gardenerComes = async (player: Player): Promise<void> => {
-    player.playAnimation(DIG_ANIMATION);
+    swingSpade(player);
     updateState(player, { gardenerCame: true });
     const { x, y, level } = player.position;
     // South of the player: SInMQzx1K1I (15 May 2007) 6:29.4, his shout and his first blow together
@@ -90,7 +98,7 @@ const gardenerComes = async (player: Player): Promise<void> => {
 };
 
 const findTreasure = async (player: Player): Promise<void> => {
-    player.playAnimation(DIG_ANIMATION);
+    swingSpade(player);
     player.sendMessage('You dig a hole in the ground...');
     try {
         await player.delayManager.scriptDelay(DIGGING);
@@ -107,11 +115,12 @@ const findTreasure = async (player: Player): Promise<void> => {
     giveOrDrop(player, { itemId: gameId(CASKET), amount: 1 });
 };
 
-/** Opening Hector's casket: 2009scape's rewards, and the line in the chat, as on videos of 15 May and 18 November 2007. */
+/** Opening Hector's casket: 2009scape's rewards, and the line in the chat, as on videos of 15 May and 18 November 2007; its sound is on Gk55SKrpRGE 19:05.2. */
 export const openCasket: itemInteractionActionHandler = ({ player, itemSlot }) => {
     if (player.inventory.remove(itemSlot) === null) {
         return;
     }
+    player.playSound(CASKET_SOUND);
     giveOrDrop(player, { itemId: gameId(COINS), amount: TREASURE_COINS });
     giveOrDrop(player, { itemId: gameId(GOLD_RING), amount: 1 });
     giveOrDrop(player, { itemId: gameId(EMERALD), amount: 1 });
