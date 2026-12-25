@@ -405,8 +405,8 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
         },
 
         ended: (): void => {
-            // Back to whatever the NPC was doing (wandering, or walking home), unless it is running
-            if (!isRetreating(npc)) {
+            // Back to whatever the NPC was doing (wandering, or walking home), unless it is running or can do nothing
+            if (!isRetreating(npc) && !combatStateOf(npc).laidLow) {
                 npc.resumeWandering();
             }
         },

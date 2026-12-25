@@ -170,6 +170,45 @@ describe('playing cutscenes', () => {
         expect(seen).toEqual(['held true', 'finished']);
     });
 
+    describe('that stays dark once the player is back', () => {
+        const dark = (darkWhenBack?: number): Cutscene => Cutscene.parse({ ...threeTicks('back'), fade: true, darkWhenBack });
+        /** Plays it until the follow-up is told, or for so many ticks: what was told, and when. */
+        const playUntilTold = async (cutscene: Cutscene, ticks: number) => {
+            const { player, covers, setMinimapState } = watcher();
+            const told = jest.fn(() => [covers[covers.length - 1], setMinimapState.mock.calls.length]);
+            const played = playCutscene(player, cutscene, { onPutBack: told });
+            let passed = 0;
+            for (; passed < ticks && !told.mock.calls.length; passed++) {
+                await tick();
+            }
+            return { player, covers, told, played, passed };
+        };
+
+        it('has the light, the minimap and what follows wait for so many ticks', async () => {
+            const atOnce = await playUntilTold(dark(), 30);
+            const later = await playUntilTold(dark(2), 30);
+            expect(later.passed - atOnce.passed).toBe(2);
+            // Still black, and the minimap back, as it is told; the light begins with it
+            expect(later.told.mock.results[0].value).toEqual([BLACK, 2]);
+            expect(later.covers[later.covers.length - 1]).toBe(FROM_BLACK);
+            await tick(4);
+            await expect(later.played).resolves.toBe('finished');
+            expect(later.told).toHaveBeenCalledTimes(1);
+        });
+
+        it('owes what follows to a player who logs out meanwhile', async () => {
+            const { passed } = await playUntilTold(dark(), 30);
+            const { player, told, played } = await playUntilTold(dark(2), passed);
+            expect(told).not.toHaveBeenCalled();
+            player.lock.breakAll('logout');
+            expect(told).toHaveBeenCalledTimes(1);
+            await tick(4);
+            await played;
+            expect(told).toHaveBeenCalledTimes(1);
+            expect(player.lock.has('cutscene')).toBe(false);
+        });
+    });
+
     it('comes back out of the dark, though it never went dark, and gives the player back even when what follows it fails', async () => {
         const { player, covers } = watcher();
         const failing = () => {

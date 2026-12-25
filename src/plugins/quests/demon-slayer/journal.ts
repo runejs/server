@@ -7,7 +7,8 @@ import { PRYSIN_KEY, QUEST_ID, ROVIN_KEY, Stage, TRAIBORN_KEY, bonesStillNeeded,
  * 2009scape's DemonSlayer journal (the 2009 game's), with Lost City 377's demon_journal.rs2 where 2009scape's is
  * broken: its "3rd Key" line drawn over another and its Traiborn always needing 25 bones. The keys are numbered as
  * 2009scape has them: the drain's first, Rovin's second, Traiborn's third. The lines' breaks and the empty lines are as on
- * two old screenshots of the first and the last page (Indio3's quest-journals, quest_demon).
+ * two old screenshots of the first and the last page (Indio3's quest-journals, quest_demon); the first page has no level for the demon, nor
+ * has Lost City 377.
  */
 const fortune = done(
     `I spoke to the Gypsy in Varrock Square who saw my future.\nUnfortunately it involved killing a demon who nearly\ndestroyed Varrock over 150 years ago.`,
@@ -62,7 +63,7 @@ export const DEMON_SLAYER_JOURNAL: QuestJournalHandler = {
     [Stage.notStarted]: journal(
         `I can start this quest by speaking to the ${red('Gypsy')} in the ${red('tent')}\nin ${red("Varrock's main square")}`,
         '',
-        `I must be able to defeat a level 27 ${red('apocalyptic demon')}!`,
+        `I must be able to defeat an apocalyptic demon!`,
     ),
     [Stage.talkedAris]: journal(fortune, needSilverlight, `I should ask ${red('Sir Prysin')} in ${red('Varrock Palace')} where it is.`),
     // Stages 2 to 28 alike: the keys decide

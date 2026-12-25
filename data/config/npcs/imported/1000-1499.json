@@ -715,11 +715,6 @@
                 "frequency": "32/128",
                 "amount": 15,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
         "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"
@@ -8478,11 +8473,6 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
         "drop_source": "OSRS wiki \"Penda\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it)"
@@ -35467,11 +35457,6 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
         "drop_source": "OSRS wiki \"Market Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
@@ -40263,11 +40248,6 @@
                 "frequency": "32/128",
                 "amount": 15,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
         "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"
@@ -40343,11 +40323,6 @@
                 "frequency": "32/128",
                 "amount": 15,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
         "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Chicken wing"

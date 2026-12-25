@@ -42,7 +42,7 @@ describe('two scorpions in Barbarian Village, a multi-way area', () => {
         await time.advance(6);
         expect(targets(scene, west)).toBe(scene.username);
         expect(targets(scene, east)).toBe(scene.username);
-        expect((await player.look(2)).entities.filter(entity => entity.type === 'npc').length).toBe(2);
+        expect((await player.look(2)).entities.filter(({ type, name }) => type === 'npc' && name === 'Scorpion').length).toBe(2);
     });
 });
 

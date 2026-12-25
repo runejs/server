@@ -193,7 +193,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
             await pDelay(0);
             await walkOver(player, 0, -1);
             player.overrideStance(null);
-            dealDamage(player, { damage: fallDamage(player, 0.09) });
+            dealDamage(player, { damage: fallDamage(player, 0.09), atOnce: true });
             return;
         }
         player.playSound(Sound.LOG_BALANCE, 2);
@@ -235,7 +235,7 @@ const ledge = ({ player }: ObjectInteractionAction) =>
             await pDelay(0);
             player.overrideStance(null);
             player.teleport(new Position(x, y - 1, level - 1));
-            dealDamage(player, { damage: fallDamage(player, 0.15) });
+            dealDamage(player, { damage: fallDamage(player, 0.15), atOnce: true });
             await pDelay(0);
             return;
         }

@@ -88,6 +88,8 @@ describe.each([
             npc.movementRadius = 0;
         }
         setHitpoints(next, 5000);
+        // Whether it reaches her, not whether she withstands it: the mole does six times out of seven
+        her.skills.setLevel('magic', 1);
         setSpellbook(me, 'ancient');
         // Nobody but the caster strikes anything, and until neither of the two is missed
         other.interaction.cancel();

@@ -194,12 +194,12 @@ describe("Taverley Dungeon's deep half", () => {
         const chat = new Conversation(player, time);
         const velrak = async () =>
             (await player.look(12)).entities.find(({ type, name }) => type === 'npc' && /velrak/i.test(name ?? ''))!.ref;
-        await player.click(await velrak(), 'Talk-to');
+        await clickInView(player, time, await velrak(), 'Talk-to');
         const said = (await chat.through(['So... do you know anywhere good to explore?', 'Yes please!'])).join(' ');
         expect(said).toContain('Thank you for rescuing me!');
         expect(said).toContain('Velrak reaches somewhere mysterious and passes you a key.');
         expect(has('rs:dusty_key')).toBe(true);
-        await player.click(await velrak(), 'Talk-to');
+        await clickInView(player, time, await velrak(), 'Talk-to');
         expect((await chat.through([])).join(' ')).toContain('Are you still here?');
 
         await clickInView(player, time, await objectNear(CELL, [2931, 9690]), 'Open');

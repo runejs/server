@@ -196,3 +196,14 @@ export const reachesEntity = (flags: TileFlags, from: Tile, fromSize: number, to
     }
     return false;
 };
+
+/** What keeps anybody off a tile, whichever side they come from: something solid on it, or no floor. */
+const NOT_STOOD_ON = 0x1280100;
+
+/**
+ * Whether a player on `from` can take an item lying on `at`: standing on it, as they walk onto its tile wherever there is a way;
+ * and from a tile beside it, no wall between, only where they cannot stand on it (a table, a shelf, a counter) or cannot take the
+ * step, being `held`. So Lost City 377's engine has it: an item is tried only in a turn without a step (Player.tryInteract).
+ */
+export const reachesGroundItem = (flags: TileFlags, from: Tile, at: Tile, held: boolean): boolean =>
+    (from.x === at.x && from.y === at.y) || ((held || (flags(at.x, at.y) & NOT_STOOD_ON) !== 0) && reachesEntity(flags, from, 1, at, 1));
