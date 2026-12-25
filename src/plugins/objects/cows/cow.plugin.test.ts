@@ -10,15 +10,17 @@ describe('milking a dairy cow', () => {
 
     let harness: ReturnType<typeof createPlayerHarness>;
 
-    const milk = (buckets: number) => {
+    /** The click comes between two ticks and is played in the coming one: from that one the ticks below are counted. */
+    const milk = async (buckets: number) => {
         harness = createPlayerHarness({ inventory: Array(buckets).fill(BUCKET) });
         Object.assign(harness.player.inventory, { has: (id: number) => harness.carried().includes(id) });
         void actionInteract({ player: harness.player, position: harness.player.position } as unknown as ObjectInteractionAction);
+        await harness.advance(1);
     };
     const milked = () => harness.carried().filter(id => id === MILK).length;
 
     it('takes two ticks for the first bucket, animation, sound and line with the milk', async () => {
-        milk(1);
+        await milk(1);
         await harness.advance(1);
         expect(milked()).toBe(0);
         expect(harness.player.playAnimation).not.toHaveBeenCalled();
@@ -30,7 +32,7 @@ describe('milking a dairy cow', () => {
     });
 
     it('goes on to the next bucket eight ticks later, and no further than there are buckets', async () => {
-        milk(2);
+        await milk(2);
         await harness.advance(9);
         expect(milked()).toBe(1);
         await harness.advance(1);
@@ -40,7 +42,7 @@ describe('milking a dairy cow', () => {
     });
 
     it('is over when the player walks off', async () => {
-        milk(2);
+        await milk(2);
         await harness.advance(3);
         harness.walkAway();
         await harness.advance(20);

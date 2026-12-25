@@ -86,6 +86,10 @@ describe('Romeo & Juliet', () => {
             if (tries === 20) {
                 throw new Error(`${name} never came within the player's reach.`);
             }
+            // One who has strolled out of the mouse's reach is walked up to
+            if (npc && tries % 5 === 4) {
+                await goTo({ x: npc.at.x, y: npc.at.y, level: server().position.level });
+            }
             await time.advance(2);
         }
         const said = [await talkThrough(player, time, choices, 200)];
@@ -273,7 +277,8 @@ describe('Romeo & Juliet', () => {
         await time.advance(1);
         const smoke = jest.spyOn(scene.world.npcList.find(npc => npc?.key === 'rs:apothecary') as Npc, 'playGraphics');
         const from = observed.length;
-        const said = await talkTo('Apothecary');
+        // He mixes it with the chat bare for three ticks, and the talk goes on
+        const said = `${await talkTo('Apothecary')} ${await talkThrough(player, time)}`;
         expect(saidInBox(said, 'You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.')).toBe(true);
         expect(said).toContain('The Apothecary gives you a Cadava potion.');
         // human_apothecary_create_potion
