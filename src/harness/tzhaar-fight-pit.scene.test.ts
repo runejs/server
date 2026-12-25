@@ -8,6 +8,7 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { currentChampion, isInPitFight } from '@plugins/minigames/tzhaar/fight-pit';
 import { inPit, inWaitingRoom } from '@plugins/minigames/tzhaar/pit-places';
 import { isViewing } from '@plugins/minigames/tzhaar/viewing-orb';
+import { mayBeVisited } from '@plugins/random-events/core/events';
 import { filestore } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -129,10 +130,13 @@ describe('the TzHaar Fight Pit', () => {
         await time.advance(10);
         // One alone waits
         expect(inWaitingRoom(one())).toBe(true);
+        // A random event may come to one who waits, and to nobody in a round (MR-90)
+        expect(mayBeVisited(one())).toBe(true);
 
         await enter(second, two);
         const gathered = await until(() => isInPitFight(one()) && isInPitFight(two()), 4);
         expect([inPit(one()), inPit(two())]).toEqual([true, true]);
+        expect([mayBeVisited(one()), mayBeVisited(two())]).toEqual([false, false]);
         expect(at(one())).not.toEqual(at(two()));
         await time.advance(1);
         expect((await shown(first, 'chatbox')).join(' ')).toContain('Wait for my signal before fighting.');

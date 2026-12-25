@@ -118,7 +118,7 @@ describe('treasure trails, level 2', () => {
                 }
             }
             await time.advance(2);
-            self().numericInputEvent.next(number);
+            await player.say(String(number));
             return talkThrough(player, time);
         };
         expect(await answer(8)).toContain(`Hmm, I don't think that's right.`);

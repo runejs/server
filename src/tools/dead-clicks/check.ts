@@ -6,6 +6,7 @@ import { ManualTickDriver } from '@engine/world/tick-driver';
 import { logger } from '@runejs/common';
 import { filestore, loadServerConfiguration } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from './answers';
+import { type Child, deadButtons } from './buttons';
 import { itemOptions, npcOptions, objectOptions } from './dead';
 import { type Dead, KNOWN_DEAD, type Kind, type KnownDead, extended, notKnown, trimmed, written } from './known';
 import { MADE_BY, itemSources } from './report';
@@ -15,6 +16,8 @@ import { type DeadOption, WAITING_ITEMS, WAITING_NPCS, type Waiting, isTalk, sti
  * `npm run clicks:check [-- --trim | --add]`, after `npm run build`: whether every option on the map's objects, the spawned
  * NPCs and the items is answered by some hook, or is one known-dead.json has. Prints the ones that are new and exits 1.
  * For the merge gate, not the unit tests: it loads the whole config, every plugin and the whole map, about 1.3 GB.
+ *
+ * The buttons of interfaces are looked at too (buttons.ts): none may be there that nothing answers, and no list excuses one.
  *
  * --trim takes out of the list what is answered by now, after a merge that fixed some. It can add nothing, keeps an NPC
  * the list has that this checkout does not spawn (a branch's, before its merge) while nothing answers it, and writes the
@@ -169,12 +172,16 @@ const main = async (): Promise<number> => {
     };
     tell(`Items players can come by, with an option that does nothing and no reason in ${WAITING_ITEMS}`, itemsLeft);
     tell(`NPCs in the world, with an option that does nothing and no reason in ${WAITING_NPCS}`, npcsLeft);
+    const buttons = deadButtons(
+        widgetId => (filestore.widgetStore.decodeWidget(widgetId) as unknown as { children?: Record<string, Child> }).children ?? {},
+    );
+    tell('Buttons a player clicks for nothing, or that are answered and never sent', buttons);
     if (!added.length) {
         console.log('Dead clicks: no new ones.');
-        return unexplained.length ? 1 : 0;
+        return unexplained.length || buttons.length ? 1 : 0;
     }
     console.log(`Dead clicks: ${added.length} new, which nothing answers:\n${added.map(line => `  ${line}`).join('\n')}`);
-    return process.argv.includes('--add') && !unexplained.length ? 0 : 1;
+    return process.argv.includes('--add') && !unexplained.length && !buttons.length ? 0 : 1;
 };
 
 main().then(

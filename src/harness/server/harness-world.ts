@@ -184,6 +184,8 @@ const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<Ha
         checkCredentials: true,
         showWelcome: false,
         newPlayerStart: 'demo',
+        // A scene has the visitors it asks for (src/plugins/random-events), and no others
+        randomEvents: false,
         ...(options.modsDir ? { modsDir: resolve(options.modsDir) } : {}),
         ...(options.mods ? { mods: options.mods } : {}),
         ...(options.modsCacheDir ? { modsCacheDir: resolve(options.modsCacheDir) } : {}),

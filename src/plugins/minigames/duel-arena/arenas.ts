@@ -26,7 +26,11 @@ export const OBSTACLE_RINGS: readonly Area[] = [
 
 export const RINGS: readonly Area[] = [...PLAIN_RINGS, ...OBSTACLE_RINGS];
 
-/** The walkways, the hospital and the ground about them (Lost City 377); the rings lie in the middle of it. */
+/**
+ * The walkways, the hospital and the ground about them; the rings lie in the middle of it.
+ * UNVERIFIED (DA-9): the edges are Lost City 377's. They leave out the scoreboard by the way in (3319, 3227), which Jagex's manual has "in the
+ * duel arena challenging area". A film of 2005-07 with the board and the corner of the screen in one picture would settle it.
+ */
 export const GROUNDS: Area = area('0_52_50_0_3', '0_53_51_1_61');
 
 /** Where both come to after a duel (on film: video QggKGBAl_X8, 23 February 2007, at 1:51; the tiles are Lost City 377's). */

@@ -2,6 +2,7 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { MagicOnItemAction } from '@engine/action/pipe/magic-on-item.action';
 import type { MagicOnObjectAction } from '@engine/action/pipe/magic-on-object.action';
 import type { MagicOnWorldItemAction } from '@engine/action/pipe/magic-on-world-item.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -9,7 +10,7 @@ import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
-import { pickupRefused } from '@plugins/items/item-rules';
+import { pickupRefused, staysWithPlayer } from '@plugins/items/item-rules';
 import { isTrailItem } from '@plugins/minigames/treasure-trails/scrolls';
 import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
 import * as data from '../../../../data/config/utility-spells.json';
@@ -123,6 +124,9 @@ const alchemy =
             player.sendMessage(refusal);
             return;
         }
+        if (staysWithPlayer(player, item.itemId)) {
+            return;
+        }
         const value = findItem(item.itemId)?.value ?? 0;
         const coins = Math.max(Math.floor((value * share) / 10), 1);
         cast(player, spell, look.animation, look.graphic, look.sound);
@@ -132,6 +136,8 @@ const alchemy =
             player.removeItem(itemSlot);
         }
         giveOrDrop(player, { itemId: gameId('rs:coins'), amount: coins });
+        // An event comes beside a spell that has been cast, and stops none
+        skillTurnTaken(player, { work: 'spells' });
         pause(player, pDelay);
     };
 
@@ -162,6 +168,7 @@ const enchant =
                 ? 'You successfully enchant the dragonstone amulet.'
                 : `You successfully enchant the ${name}.`,
         );
+        skillTurnTaken(player, { work: 'spells' });
         pause(player, 1);
     };
 
@@ -222,6 +229,7 @@ const superheat =
             }
         }
         player.giveItem(barKey);
+        skillTurnTaken(player, { work: 'spells' });
         pause(player, 1);
     };
 
@@ -235,7 +243,7 @@ const TELEGRAB_RANGE = 10;
 const telegrab =
     (spell: UtilitySpell) =>
     async ({ player, worldItem }: MagicOnWorldItemAction): Promise<void> => {
-        if (!canCast(player, asCast(spell))) {
+        if (!canCast(player, asCast(spell)) || skillTurnTaken(player, { work: 'spells' })) {
             return;
         }
         if (displayTeaGuarded(player, worldItem.itemId)) {
@@ -323,6 +331,9 @@ const chargeOrb =
             player.sendMessage(`This spell needs to be cast on ${/^[ae]/.test(element) ? 'an' : 'a'} ${element} obelisk.`);
             return;
         }
+        if (skillTurnTaken(player, { work: 'spells' })) {
+            return;
+        }
         const convert = spell.converts![0];
         player.removeFirstItem('rs:unpowered_orb');
         player.giveItem(convert.to);
@@ -351,6 +362,9 @@ const bonesToBananas =
         const slots = player.inventory.findAll(bones);
         if (slots.length === 0) {
             player.sendMessage("You aren't holding any bones!");
+            return;
+        }
+        if (skillTurnTaken(player, { work: 'spells' })) {
             return;
         }
         const convert = spell.converts![0];

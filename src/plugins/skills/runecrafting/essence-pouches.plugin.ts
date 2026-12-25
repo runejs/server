@@ -10,8 +10,9 @@ import { Skill } from '@engine/world/actor/skills';
  * medium 6 (Runecraft 25), large 9 (50), giant 12 (75) (OSRS wiki: Essence pouch). A pouch holds one kind of essence
  * at a time. Medium, large and giant pouches wear as they are filled, by 0 to 3 for each essence, and hold less as
  * they wear, taking on their degraded look, until they crumble: the thresholds are OSRS's own (its client scripts
- * 3670, 3671 and 3695, as Lost City 377's rcu_essence_pouches cites), the only ones known; whether 2006 wore them at
- * the same rate is not recorded. The lines are OSRS's as its recordings have them (566, 1837,
+ * 3670, 3671 and 3695, as Lost City 377's rcu_essence_pouches cites). By them a giant one first wears at its twelfth
+ * filling, give or take one or two, and the RuneScape wiki of 26 October 2006 has "after filling it twelve times" of
+ * a player's largest; of the others there is no number from then. The lines are OSRS's as its recordings have them (566, 1837,
  * 1840, 1850), but for the ones marked. What a pouch holds and its wear are kept with the player.
  */
 
@@ -238,8 +239,8 @@ export const hasSmallPouch = (player: Player): boolean => owns(player, SMALL);
 export const anotherSmallPouch = (player: Player): number | null => (hasSmallPouch(player) ? null : anew(player, SMALL));
 
 /**
- * The next pouch the Abyss's creatures may drop: "Medium to Giant are dropped", and "you can only get a pouch if you have all of the smaller pouches",
- * so none for one who has lost the small one (RuneScape wiki, 30 November 2006 and 30 June 2007). A worn or banked one counts. Null when there is none.
+ * The next pouch the Abyss's creatures may drop: "You can only get a pouch if you have all of the smaller pouches", so none for one who has lost the
+ * small one (RuneScape wiki, 26 October 2006), and "Medium to Giant are dropped" (27 June 2007). A worn or banked one counts. Null when there is none.
  */
 export const nextPouch = (player: Player): number | null => {
     const lacking = hasSmallPouch(player) && DROPPED.find(pouch => !owns(player, pouch));

@@ -20,6 +20,7 @@ import { schedule } from '@engine/world/task';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { setDropRule } from '@plugins/items/item-rules';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { setNoEventsRule } from '@plugins/random-events/core/events';
 import {
     BALLERS,
     BALLERS_WITH_BALL,
@@ -318,6 +319,9 @@ const notInterested = ({ player }: NpcInteractionAction): void => {
     player.sendMessage('The gnome is not interested in chatting.');
 };
 const goesIn = ({ player, npc }: NpcInteractionAction): Promise<void> => tackle(player, npc);
+
+// Lost City 377's macro_event_area keeps the random events off the pitch
+setNoEventsRule('gnomeball', player => isOnPitch(player.position));
 
 export default {
     pluginId: 'rs:gnomeball',

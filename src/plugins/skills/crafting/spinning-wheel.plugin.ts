@@ -1,5 +1,6 @@
 import { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -66,7 +67,7 @@ const widgetButtonIds: Map<number, SpinnableButton> = new Map<number, SpinnableB
     [95, { shouldTakeInput: false, count: 1, spinnable: bowString }],
     [94, { shouldTakeInput: false, count: 5, spinnable: bowString }],
     [93, { shouldTakeInput: false, count: 10, spinnable: bowString }],
-    [91, { shouldTakeInput: true, count: 0, spinnable: bowString }],
+    [92, { shouldTakeInput: true, count: 0, spinnable: bowString }],
     [107, { shouldTakeInput: false, count: 1, spinnable: magicAmuletString }],
     [106, { shouldTakeInput: false, count: 5, spinnable: magicAmuletString }],
     [105, { shouldTakeInput: false, count: 10, spinnable: magicAmuletString }],
@@ -138,7 +139,7 @@ const spinOne = (player: Player, spinnable: Spinnable): boolean => {
  */
 const spinProduct = (player: Player, spinnable: Spinnable, count: number): Promise<void> =>
     makeInBatches(player, count, {
-        ready: () => canSpin(player, spinnable),
+        ready: () => canSpin(player, spinnable) && !skillTurnTaken(player, { work: 'spinning' }),
         start: () => turnWheel(player),
         make: () => spinOne(player, spinnable),
     });

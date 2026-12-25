@@ -15,7 +15,7 @@ export const CONFIRM_SCREEN = {
     yours: { nothing: 102, oneColumn: 96, twoColumns: 94 },
     theirs: { nothing: 103, oneColumn: 90, twoColumns: 95 },
 };
-export const VICTORY_SCREEN = { widgetId: 110, spoils: 88, title: 91, claim: 92, name: 105, level: 104 };
+export const VICTORY_SCREEN = { widgetId: 110, spoils: 88, title: 91, name: 105, level: 104 };
 
 /** The confirm screen's one column has room for this many. */
 const ONE_COLUMN_ITEMS = 10;
@@ -85,3 +85,9 @@ export const openVictory = (player: Player, loser: { name: string; level: number
     player.interfaceState.openWidget(widgetId, { slot: 'screen' });
     sendItems(player, { widgetId, containerId: VICTORY_SCREEN.spoils }, spoils);
 };
+
+/**
+ * The battle axe that shows where one may challenge (Jagex's manual, 1956): it draws the cache's sprite "overlay_duel". 105, of the same
+ * size and in the same place, is a skull and crossbones.
+ */
+export const AXE_OVERLAY = 389;
