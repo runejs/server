@@ -3,6 +3,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { QUEST_ID as PRIEST_IN_PERIL, Stage } from '@plugins/quests/priest-in-peril/stages';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -112,6 +113,8 @@ describe("the members' monsters", () => {
         scene.placePlayer({ at: AT, skills: { attack: 99, hitpoints: 99, defence: 1, slayer: 99 } });
         scene.removeNpcsInView(AT);
         ({ player, time } = await scene.begin());
+        // The Temple guardian fights only somebody the voices behind the temple's doors have sent
+        self().setQuestProgress(PRIEST_IN_PERIL, Stage.agreedToKillDog);
         await time.advance(2);
     }, 240_000);
 

@@ -80,7 +80,7 @@ const warning = (risk: () => void): DialogueTree => [
     ],
     monk => [
         Mood.confused,
-        `so our prayers seem to have less effect down there. Oh, also, you won't be able to come back this way - This ladder only goes one way!`,
+        `so our prayers seem to have less effect down there. Oh, also, you won't be able to come back this way -  This ladder only goes one way!`,
     ],
     monk => [Mood.confused, `The only exit from the caves below is a portal which leads only to the deepest wilderness!`],
     options => [

@@ -41,7 +41,8 @@ export const standingIn = (world: World, placed: PlacedObject[]): Standing[] => 
     const optionsOf = objectOptions();
     return [
         ...world.npcList.flatMap(npc => {
-            const name = npc && nameOf(npc.key);
+            // In the world they share: one who went into a cave of their own on the way has its monsters there
+            const name = npc && npc.instance === world.globalInstance && nameOf(npc.key);
             const { x, y, level } = npc?.position ?? {};
             return name ? [{ key: npc.key, name, at: { x: x!, y: y!, level: level! } }] : [];
         }),
