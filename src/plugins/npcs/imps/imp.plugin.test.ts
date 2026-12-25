@@ -1,6 +1,8 @@
 import type { CombatHitAction } from '@engine/action/pipe/combat-hit.action';
 import { random } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
+import { flushPromises } from '@engine/world/actor/utils/_testing';
+import { Position } from '@engine/world/position';
 import { createCombatActor } from '@plugins/combat/core/_testing';
 import plugin, { takeATurn } from './imp.plugin';
 
@@ -74,5 +76,30 @@ describe("an imp's timer", () => {
         expect(npc.teleport).not.toHaveBeenCalled();
         expect(npc.playAnimation.mock.calls).toEqual([[animation]]);
         expect(npc.resumeWandering).toHaveBeenCalled();
+    });
+
+    describe('over a death', () => {
+        const appear = plugin.hooks.find(hook => hook.type === 'npc_init')!.handler as (action: { npc: Npc }) => void;
+        const SPAWN = new Position(3200, 3200, 0);
+        const spawned = () => {
+            const { actor, advance, tickQueue } = createCombatActor('npc', 'rs:imp');
+            Object.assign(actor, { instance: { playGraphic: jest.fn() }, original: { position: SPAWN, movementRadius: 5 } });
+            const npc = actor as unknown as Npc & { playAnimation: jest.Mock };
+            appear({ npc });
+            return { npc, advance, dies: () => tickQueue.destroy() };
+        };
+
+        it('goes on where it was, and does not start at seventy again', async () => {
+            rolls(0.9, 0, 0);
+            const first = spawned();
+            await first.advance(69);
+            expect(first.npc.playAnimation).not.toHaveBeenCalled();
+            first.dies();
+            await flushPromises();
+            rolls(0.9, 0, 0);
+            const again = spawned();
+            await again.advance(5);
+            expect(again.npc.playAnimation).toHaveBeenCalledTimes(1);
+        });
     });
 });

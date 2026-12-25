@@ -22,7 +22,7 @@ import { combatStateOf, hitpointsOf, inCombat } from '@plugins/combat/core/comba
  */
 const IMP = 'rs:imp';
 
-/** The timer: 70 ticks after it appears (Mod Ash), then 50 to 200. */
+/** The timer: 70 ticks after it first appears (Mod Ash), then 50 to 200. */
 const FIRST_TIMER_TICKS = 70;
 const TIMER_TICKS: [number, number] = [50, 200];
 
@@ -93,16 +93,26 @@ export const takeATurn = (npc: Npc): void => {
     }
 };
 
+/**
+ * What an imp's timer had left when it died, by its spawn: it goes on with that when it is back, and does not start anew (ten
+ * respawns in the OSRS recordings, the first antic 1 to 64 ticks after each, never 70; Lost City's engine leaves it alone too).
+ */
+const leftAtDeath = new WeakMap<Position, number>();
+
 const onTimer = async (npc: Npc): Promise<void> => {
-    let wait = FIRST_TIMER_TICKS;
+    const spawn = npc.original.position;
+    let wait = leftAtDeath.get(spawn) ?? FIRST_TIMER_TICKS;
     while (npc.exists) {
+        const since = npc.tickQueue.currentTick;
         try {
             await npc.tickQueue.requestTicks({ ticks: wait });
         } catch {
             // The imp left the world
+            leftAtDeath.set(spawn, Math.max(1, wait - (npc.tickQueue.currentTick - since)));
             return;
         }
         if (!npc.exists || combatStateOf(npc).dying) {
+            leftAtDeath.set(spawn, between(TIMER_TICKS));
             return;
         }
         takeATurn(npc);
