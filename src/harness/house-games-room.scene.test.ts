@@ -116,6 +116,8 @@ describe("a house's games room", () => {
             await openBoard(turn);
             const heard = (await turn.hears(() => press(turn, best))).map(({ id }) => id);
             const now = await word(host);
+            // The board is off the client as well
+            expect((await channelOf(turn).look(0)).interfaces.chatbox).not.toBe(Id.board);
             // poh_select for every guess but the one that has the word, which has its jingle alone
             expect(heard.filter(id => id === 970)).toHaveLength(now.includes('_') ? 1 : 0);
             if (now === shown) {
