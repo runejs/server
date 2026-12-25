@@ -9,6 +9,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
 import { leaveRoom } from './util/leave-room';
@@ -86,7 +87,7 @@ describe('a random event in a room of its own', () => {
         await talk.answer('Click here to continue');
         await talk.until('Go to this mat', 5);
         const mat = shown.indexOf(right ? wanted : (wanted + 1) % 4);
-        await player.click(`object:${10076 + mat}@${MATS[mat]},4820`, 'Use');
+        await clickInView(player, time, `object:${10076 + mat}@${MATS[mat]},4820`, 'Use');
         const seen: Observation[] = [];
         for (let tick = 0; tick < 25 && !seen.some(o => o.type === 'self.animation' && EXERCISES.includes(Number(o.id))); tick++) {
             seen.push(...(await time.advance(1)).observations);

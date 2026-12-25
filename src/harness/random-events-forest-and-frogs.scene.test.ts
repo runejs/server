@@ -162,7 +162,10 @@ describe('the forester and the frogs', () => {
 
         me().teleport(THESSALIAS.copy());
         await time.advance(3);
-        const thessalia = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:thessalia')!;
+        const thessalia = await scene.world.spawnNpc('rs:thessalia', THESSALIAS.step(1, 'WEST'), 'SOUTH', 0, me().instance, {
+            respawn: false,
+        });
+        await time.advance(2);
         await clickNpc(thessalia, 'Talk-to');
         const said = await talk.through(['I have a frog token...', 'A frog prince outfit, please!']);
         expect(said.join(' ')).toContain('That entitles you to a free costume!');

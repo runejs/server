@@ -94,6 +94,8 @@ describe('ScapeRune', () => {
         me().interfaceState.closeAllSlots();
         me().inventory.clear();
         await time.advance(10);
+        // A level gained in the test before is shown as soon as nothing else is, and an event waits for it
+        me().interfaceState.closeAllSlots();
         me().teleport(FIELD.copy());
         setHitpoints(me(), 50);
         await time.advance(2);
