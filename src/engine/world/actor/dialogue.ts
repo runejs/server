@@ -237,6 +237,17 @@ const minding = (player: Player, { npc, minds = 'beside' }: NpcParticipant): (()
           }
         : undefined;
 
+/** Whose head and name a line shows: an NPC that differs from player to player (by a varbit) as this player sees it. */
+const speakingAs = (player: Player, npc: Npc | number | string): number => {
+    if (typeof npc === 'number') {
+        return npc;
+    }
+    if (typeof npc === 'string') {
+        return findNpc(npc).gameId;
+    }
+    return (npc.childrenIds ? player.getMorphedNpcDetails(npc)?.gameId : undefined) ?? npc.id;
+};
+
 class DialogueFunction {
     constructor(
         public type: string,
@@ -492,7 +503,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             // Player or Npc dialogue.
 
             let dialogueDetails: [Emote, string];
-            let npc: Npc | number | string = -1;
+            let npc = -1;
             let npcName: string | undefined;
             let turnsSpeaker: (() => void) | undefined;
 
@@ -503,16 +514,9 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                     continue;
                 }
 
-                npc = participant.npc;
+                npc = speakingAs(player, participant.npc);
                 npcName = participant.name;
                 turnsSpeaker = minding(player, participant);
-                if (typeof npc !== 'number') {
-                    if (typeof npc === 'string') {
-                        npc = findNpc(npc).gameId;
-                    } else {
-                        npc = npc.id;
-                    }
-                }
 
                 dialogueDetails = dialogueAction(npc);
 
@@ -537,7 +541,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                 const animation = emoteAnimation(emote, lines.length);
                 if (dialogueType !== 'player') {
                     const npcDialogueAction: NpcDialogueAction = {
-                        npcId: npc as number,
+                        npcId: npc,
                         name: npcName,
                         turnsSpeaker,
                         animation,

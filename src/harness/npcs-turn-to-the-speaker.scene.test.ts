@@ -17,6 +17,8 @@ describe('an NPC spoken to', () => {
     const HASSAN = 'rs:hassan';
     /** Is greeted first. */
     const WORKMAN = 'rs:digsite_workman';
+    /** One the map knows without a name: whom a player sees there is told by a varbit of theirs. */
+    const RELDO = 'rs:unnamed_647';
     /** Open grass east of Lumbridge's castle. */
     const HERE = new Position(3238, 3226, 0);
     const WANDERS = 4;
@@ -108,6 +110,17 @@ describe('an NPC spoken to', () => {
         expect((await talk.text()).join(' ')).toContain('what can I do for you?');
         expect(facing(workman)).toBe(one());
         workman.despawn();
+        one().interfaceState.closeAllSlots();
+    }, 240_000);
+
+    it('turns too when it looks different from player to player, and speaks with the head this player sees', async () => {
+        const reldo = await spawn(RELDO, 0);
+        await beside(one(), reldo, 1);
+        await talks(first, reldo);
+        const box = await tickOf('his line', hasBox(one()));
+        expect((await new Conversation(first, time).text()).join(' ')).toMatch(/Reldo.*Hello stranger/);
+        expect((await tickOf('his turning', () => facing(reldo) === one())) - box).toBe(1);
+        reldo.despawn();
         one().interfaceState.closeAllSlots();
     }, 240_000);
 
