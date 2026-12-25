@@ -4198,7 +4198,7 @@
                     "materials": {
                         "rs:soft_clay": 10
                     },
-                    "objects": [13392]
+                    "objects": [13393]
                 },
                 {
                     "key": "attack_stone",
@@ -4208,7 +4208,7 @@
                     "materials": {
                         "rs:limestone_brick": 10
                     },
-                    "objects": [13393]
+                    "objects": [13392]
                 },
                 {
                     "key": "marble_attack_stone",
