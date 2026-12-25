@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import * as chance from '@engine/world/skill-util/stat-random';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -20,7 +21,7 @@ describe('The Golem', () => {
     const PICKS = 832;
     const DOOR_OPENS = 1909;
     const COMPLETE_JINGLE = 152;
-    const Sound = { clay: 1850, turn: 1852, door: 1848, program: 1849, pick: 2581 } as const;
+    const Sound = { clay: 1850, turn: 1852, door: 1848, program: 1849, pick: 2581, squawk: 832, stunned: 2727 } as const;
 
     const UZER = { x: 3487, y: 3092 };
     const STAIRS_DOWN = { x: 3492, y: 3090 };
@@ -252,6 +253,7 @@ describe('The Golem', () => {
             journal.splice(0);
             expect(await walker.useNpc('Curator', 'Pickpocket')).toEqual(['You steal a tiny key.']);
             expect(ticksOf(journal, 'sound', Sound.pick)).toEqual(ticksOf(journal, 'gesture', APPLIES_CLAY));
+            expect(sent.sounds.filter(({ id }) => id === Sound.pick).at(-1)?.delay).toBe(10);
             expect(walker.count('rs:display_cabinet_key')).toBe(1);
 
             await walker.climb('Climb-up');
@@ -390,10 +392,20 @@ describe('The Golem', () => {
             expect(['rs:vial', 'rs:black_mushroom', 'rs:pestle_and_mortar'].map(key => walker.count(key))).toEqual([0, 0, 1]);
 
             await walker.go(3414, 3154, 6);
-            for (let tries = 0; tries < 20 && !walker.count('rs:phoenix_feather'); tries++) {
-                await walker.useNpc('Desert Phoenix', 'Grab-feather');
-                await walker.step(10);
-            }
+            // Once in vain, as recorded (1788 t4360 to 4362), and then not
+            const grabs = jest.spyOn(chance, 'statRandom').mockReturnValue(false);
+            journal.splice(0);
+            await walker.useNpc('Desert Phoenix', 'Grab-feather');
+            await walker.step(10);
+            const [tried] = ticksOf(journal, 'line', "You attempt to grab the phoenix's tail-feather.");
+            expect(ticksOf(journal, 'line', 'You fail to grab the feather.')).toEqual([tried + 1]);
+            expect(ticksOf(journal, 'sound', Sound.squawk)).toEqual([tried + 1]);
+            expect(ticksOf(journal, 'line', "You've been stunned!")).toEqual([tried + 2]);
+            expect(ticksOf(journal, 'sound', Sound.stunned)).toEqual([tried + 2]);
+            grabs.mockReturnValue(true);
+            await walker.useNpc('Desert Phoenix', 'Grab-feather');
+            grabs.mockRestore();
+            expect(walker.count('rs:phoenix_feather')).toBe(1);
             await walker.combine('rs:phoenix_feather', 'rs:papyrus');
             expect(heard('You will need some kind of ink to write with.')).toBe(true);
             const feather = slotOf('rs:phoenix_feather');
