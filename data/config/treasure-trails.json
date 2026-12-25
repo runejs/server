@@ -464,7 +464,7 @@
                 "scroll": 2697,
                 "text": ["Speak to Ned in", "Draynor Village."],
                 "talk": {
-                    "npc": "rs:ned",
+                    "npc": "rs:ned:918",
                     "mood": "happy",
                     "line": "Well done!",
                     "box": "Ned has given you another clue!"
@@ -945,7 +945,7 @@
     },
     "medium": {
         "___": "Level 2, 80 scrolls: 31 of 5 May 2004, 28 of 26 October 2004 and 21 of 20 February 2006. 2829, a map to the east of the Ranging Guild, is in the cache and was never given out (Lost City; it is not among the maps of today's game either). Texts and places as for level 1; the coordinates agree with their places by the sextant's own reckoning, all of them. Kill for a key: the RuneScape wiki's guide of 31 October 2006, and for 2831 the monks it has, where Lost City still has Black Heather. 7278 is ERR CURE IT, the Recruiter, in that guide; OSRS has HICK JET, Jethick. Answers: that guide too, but for the palace's bookcases, 24 on our own map and in the guide of September 2007, where the older one has 18.",
-        "___unverified": "UNVERIFIED (MF-101): the words of those whom Lost City does not have (3611 to 3618, 7274 to 7285) are OSRS's transcripts; the Recruiter and Caroline have none anywhere, and only hand over and ask; Hajedy's is Lost City's. A film would settle each, as one has Femi's (_WMyqrv1SeQ, 16 July 2006, at 1:54) and Saba's (sI1Cv44LvSY, 27 March 2007, at 0:11). King Bolren's comma is OSRS's: Jagex put the trails' commas in between 26 November and 6 December 2006. (MF-104): the zoo's 40 animals and the longhall's 4 people are the guide's count of October 2006; ours stand as OSRS has them, and Jagex never said.",
+        "___unverified": "UNVERIFIED (MF-101): the words of those whom Lost City does not have (3611 to 3618, 7274 to 7285) are OSRS's transcripts; the Recruiter and Caroline have none anywhere, and only hand over and ask; Hajedy's is Lost City's. A film would settle each, as one has Femi's (_WMyqrv1SeQ, 16 July 2006, at 1:54) and Saba's (sI1Cv44LvSY, 27 March 2007, at 0:11). King Bolren's comma is OSRS's: Jagex put the trails' commas in between 26 November and 6 December 2006. (MF-104): the zoo's 40 animals and the longhall's 4 people are the guide's count of October 2006; ours stand as OSRS has them, and Jagex never said. (MF-145): that 2815, on Crandor, comes only to those who have done Dragon Slayer is ours: nobody else gets there to dig. Whether it was held back in 2006 has no source. A film or a forum post of somebody stuck with it would settle it.",
         "mostSteps": 5,
         "rewards": {
             "___": "As level 1's: 3 to 5 rewards, and Lost City's 26 ordinary ones. The rare ones have the skirts, the green dragonhide and the boaters that came by October 2006.",
@@ -1261,7 +1261,8 @@
                     "x": 2512,
                     "y": 3467,
                     "level": 0
-                }
+                },
+                "waitsFor": "rs:waterfall_quest"
             },
             {
                 "scroll": 2813,
@@ -1283,7 +1284,8 @@
                     "x": 2848,
                     "y": 3296,
                     "level": 0
-                }
+                },
+                "quest": "rs:dragon_slayer"
             },
             {
                 "scroll": 2817,
@@ -2017,7 +2019,8 @@
                     "mood": "happy",
                     "line": "Human done good!",
                     "box": "Fycie has given you another clue scroll!"
-                }
+                },
+                "waitsFor": "rs:big_chompy_bird_hunting"
             },
             {
                 "scroll": 7274,
@@ -2237,7 +2240,8 @@
                     "x": 2536,
                     "y": 3865,
                     "level": 0
-                }
+                },
+                "waitsFor": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7288,
@@ -2338,7 +2342,8 @@
                     "x": 2764,
                     "y": 3273,
                     "level": 0
-                }
+                },
+                "waitsFor": "rs:sea_slug_quest"
             },
             {
                 "scroll": 7301,
@@ -2385,7 +2390,8 @@
                     "x": 2537,
                     "y": 3881,
                     "level": 0
-                }
+                },
+                "waitsFor": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7307,
@@ -2457,7 +2463,7 @@
     },
     "hard": {
         "___": "Level 3, 87 scrolls: 31 of 5 May 2004, 38 of 26 October 2004 and 18 of 20 February 2006. Texts, places and answers as for the levels below. A follower of Zamorak guards the coordinates in the Wilderness, one of Saradomin the others (Jagex's manual, 5 November 2006). 7255 is \"There is no 'worthier' lord\" in the RuneScape wiki's guides of October 2006 to September 2007, and Lord Iorwerth's; OSRS has another text there since 2022.",
-        "___unverified": "UNVERIFIED (MF-101): the words of those Lost City does not have (3564 to 3577, 7268 to 7273) are OSRS's transcripts, and Lord Iorwerth has none: he only hands it over. A film would settle each, as these have: Captain Bleemadge (Yb53SKVt7z8, 16 August 2006, at 1:11), Bolkoy (TwihE8LB6FE, 2 July 2006, at 5:27), Abbot Langley (Yb53SKVt7z8 at 8:53), the coach and the gnome trainer (YT_tGdVMjGs, 26 November 2006, at 2:29 and 3:20), the parrot (JU6DlEsgv5Q, 23 February 2007, at 0:18), Heckel Funch (azPOMX71EV4, 3 March 2007, at 1:56) and General Bentnoze (zB_Ey_Auais, 14 March 2007, at 2:51). Heckel Funch's comma may be younger than October: Jagex put the trails' commas in between 26 November and 6 December 2006. (MF-108): 3524's map shows one crate by the Observatory, where ours has two side by side: either will do.",
+        "___unverified": "UNVERIFIED (MF-101): the words of those Lost City does not have (3564 to 3577, 7268 to 7273) are OSRS's transcripts, and Lord Iorwerth has none: he only hands it over. A film would settle each, as these have: Captain Bleemadge (Yb53SKVt7z8, 16 August 2006, at 1:11), Bolkoy (TwihE8LB6FE, 2 July 2006, at 5:27), Abbot Langley (Yb53SKVt7z8 at 8:53), the coach and the gnome trainer (YT_tGdVMjGs, 26 November 2006, at 2:29 and 3:20), the parrot (JU6DlEsgv5Q, 23 February 2007, at 0:18), Heckel Funch (azPOMX71EV4, 3 March 2007, at 1:56) and General Bentnoze (zB_Ey_Auais, 14 March 2007, at 2:51). Heckel Funch's comma may be younger than October: Jagex put the trails' commas in between 26 November and 6 December 2006. (MF-108): 3524's map shows one crate by the Observatory, where ours has two side by side: either will do. 3554 is in the Duel Arena, among the obstacles (the RuneScape wiki's guide of 7 September 2007, 02.46N 29.11E); OSRS moved it outside on 9 January 2020.",
         "mostSteps": 6,
         "rewards": {
             "___": "As level 1's: 4 to 6 rewards, and Lost City's 20 ordinary ones. The rare ones have the plateskirts, the gilded rune and the blue dragonhide that came by October 2006.",
@@ -3107,7 +3113,7 @@
                 "scroll": 2799,
                 "text": ["Generally speaking,", "his nose was very bent."],
                 "talk": {
-                    "npc": "rs:general_bentnoze",
+                    "npc": "rs:general_bentnoze:4493",
                     "box": "Bentnoze has given you another clue scroll!",
                     "puzzle": {
                         "box": 2800,
@@ -3221,7 +3227,8 @@
                     "y": 2891,
                     "level": 0
                 },
-                "guardian": "saradomin"
+                "guardian": "saradomin",
+                "waitsFor": "rs:legends_quest"
             },
             {
                 "scroll": 3534,
@@ -3233,7 +3240,8 @@
                     "y": 2914,
                     "level": 0
                 },
-                "guardian": "saradomin"
+                "guardian": "saradomin",
+                "waitsFor": "rs:legends_quest"
             },
             {
                 "scroll": 3536,
@@ -3245,7 +3253,8 @@
                     "y": 2902,
                     "level": 0
                 },
-                "guardian": "saradomin"
+                "guardian": "saradomin",
+                "waitsFor": "rs:legends_quest"
             },
             {
                 "scroll": 3538,
@@ -3257,7 +3266,8 @@
                     "y": 3024,
                     "level": 0
                 },
-                "guardian": "saradomin"
+                "guardian": "saradomin",
+                "waitsFor": "rs:the_grand_tree"
             },
             {
                 "scroll": 3540,
@@ -3319,7 +3329,8 @@
                     "y": 3030,
                     "level": 0
                 },
-                "guardian": "saradomin"
+                "guardian": "saradomin",
+                "waitsFor": "rs:watch_tower"
             },
             {
                 "scroll": 3550,
@@ -3347,15 +3358,16 @@
             },
             {
                 "scroll": 3554,
-                "text": ["02 degrees 39 minutes North", "29 degrees 58 minutes East"],
+                "text": ["02 degrees 46 minutes North", "29 degrees 11 minutes East"],
                 "sextant": true,
                 "casket": 3555,
                 "dig": {
-                    "x": 3399,
-                    "y": 3246,
+                    "x": 3374,
+                    "y": 3250,
                     "level": 0
                 },
-                "guardian": "saradomin"
+                "guardian": "saradomin",
+                "takenBy": "a duel with obstacles"
             },
             {
                 "scroll": 3556,
@@ -3638,7 +3650,8 @@
                     "x": 2591,
                     "y": 3879,
                     "level": 0
-                }
+                },
+                "waitsFor": "rs:the_fremennik_trials"
             },
             {
                 "scroll": 7245,
@@ -3691,7 +3704,8 @@
                     "x": 2723,
                     "y": 9891,
                     "level": 0
-                }
+                },
+                "waitsFor": "rs:elemental_workshop_i"
             },
             {
                 "scroll": 7251,

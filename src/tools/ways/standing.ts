@@ -27,11 +27,11 @@ export const isResource = (option: string, name: string): boolean => RESOURCE.te
 /** How near a player must get: a banker is spoken to across his counter, and an NPC walks about a little. */
 const NEAR = 2;
 
-/** Where the clue scrolls send players to search and dig, but for those that wait for a quest the server has not. Whom they send them to speak to answers, and is among the NPCs. */
+/** Where the clue scrolls send players to search and dig, but for those that wait for a quest the server has not, or lie where only a duel takes anybody. Whom they send them to speak to answers, and is among the NPCs. */
 const trailSpots = (): Standing[] =>
     levelNames
         .flatMap(level => levels[level].scrolls)
-        .filter(waysAreBuilt)
+        .filter(scroll => waysAreBuilt(scroll) && !scroll.takenBy)
         .flatMap(({ scroll, search, dig }): Standing[] => {
             const name = `clue scroll ${scroll}`;
             if (dig) {

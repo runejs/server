@@ -33,9 +33,7 @@ const everybody = (world: World, kinds: string[]): Standing[] =>
 /** What must be got to for a scroll, and any one of each will do. */
 const asksFor = (world: World, { scroll, search, dig, talk }: Scroll): { what: string; anyOf: Standing[] }[] => {
     const name = `clue scroll ${scroll}`;
-    const people = [talk && [talk.npc], talk?.challenge?.by && [talk.challenge.by], search?.lock?.from].flatMap(kinds =>
-        kinds ? [kinds] : [],
-    );
+    const people = [talk && [talk.npc], search?.lock?.from].flatMap(kinds => (kinds ? [kinds] : []));
     return [
         ...(dig ? [{ what: `the spot at ${at(dig)}`, anyOf: [{ key: name, name, at: dig, near: 1 }] }] : []),
         ...(search
@@ -69,7 +67,7 @@ const check = async (saves: string): Promise<number> => {
     }
     const lines = levelNames.flatMap(level =>
         levels[level].scrolls
-            .filter(scroll => waysAreBuilt(scroll) && scroll.quest === undefined)
+            .filter(scroll => waysAreBuilt(scroll) && scroll.quest === undefined && !scroll.takenBy)
             .flatMap(scroll => beyond(world, scroll, placed, reach).map(what => `  ${level} ${scroll.scroll}: ${what}`)),
     );
     console.log(

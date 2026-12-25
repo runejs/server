@@ -77,6 +77,8 @@ export interface Scroll {
     quest?: string;
     /** A quest that opens the way there and is not in the game yet: nobody is sent there before it is. */
     waitsFor?: string;
+    /** What takes a player there, where no way leads on foot: tools/ways only walks. */
+    takenBy?: string;
 }
 
 export interface Reward {
