@@ -1,3 +1,4 @@
+import { childrenOf } from '@engine/interface/children';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { filestore } from '@server/game/game-server';
 
@@ -30,8 +31,7 @@ const types = new Map<number, Record<string, { type: number }>>();
 const typeOf = (widgetId: number, childId: number): number | undefined => {
     let children = types.get(widgetId);
     if (!children) {
-        children =
-            (filestore.widgetStore.decodeWidget(widgetId) as unknown as { children?: Record<string, { type: number }> }).children ?? {};
+        children = childrenOf<{ type: number }>(filestore.widgetStore.decodeWidget(widgetId) as unknown as { type: number });
         types.set(widgetId, children);
     }
     return children[childId]?.type;

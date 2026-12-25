@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { itemSpawns, npcSpawns } from '@engine/config/config-handler';
+import { childrenOf } from '@engine/interface/children';
 import { activateGameWorld } from '@engine/world';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { logger } from '@runejs/common';
@@ -172,9 +173,7 @@ const main = async (): Promise<number> => {
     };
     tell(`Items players can come by, with an option that does nothing and no reason in ${WAITING_ITEMS}`, itemsLeft);
     tell(`NPCs in the world, with an option that does nothing and no reason in ${WAITING_NPCS}`, npcsLeft);
-    const buttons = deadButtons(
-        widgetId => (filestore.widgetStore.decodeWidget(widgetId) as unknown as { children?: Record<string, Child> }).children ?? {},
-    );
+    const buttons = deadButtons(widgetId => childrenOf<Child>(filestore.widgetStore.decodeWidget(widgetId) as unknown as Child));
     tell('Buttons a player clicks for nothing, or that are answered and never sent', buttons);
     if (!added.length) {
         console.log('Dead clicks: no new ones.');
