@@ -2,6 +2,7 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -15,10 +16,19 @@ import { SHAMUS, Stage, setStage, stageOf } from './stages';
 /**
  * Shamus the leprechaun and his tree in Lumbridge Swamp: Lost City 377's shamus.rs2 and [oploc1,leprechauntree]. Whoever goes to
  * chop the tree with an axe brings him out, for anybody to catch; he is gone once he has had his say, or after a minute.
+ *
+ * He is off at once, any way, and off again somewhere else before he gets there; caught, he stands till he is gone. So on ycZSArj7FPE
+ * (26 June 2013; 3:26 to 3:39, west and back east), _Vly6Ed2PlE (2:08, east) and twice on N1KQVyVwFyA (1:50 and 2:23, south). Lost City
+ * always sends him ten tiles east, and has him walk on as he talks.
  */
 const HOME = new Position(3139, 3211, 0);
-/** npc_walk(movecoord(npc_coord, 10, 0, 0)): off he runs, to the east. */
-const RUNS_TO = new Position(3149, 3211, 0);
+/**
+ * How far from there he goes: his wanderrange in Lost City 377's cache.
+ *
+ * UNVERIFIED (CQ-91): how far he means to go in one stretch, and that he turns off as often as any wandering NPC. On the films he is
+ * caught, or turns, after two, three and six tiles. A longer film of him left alone would settle it.
+ */
+const ROAMS = 15;
 const STAYS_TICKS = 100;
 /** npc_find(…, 15, 0): there is only one of him. */
 const NEAR_HOME = 15;
@@ -29,8 +39,8 @@ const shamusByHisTree = (player: Player): Npc | undefined =>
         .find(npc => npc.exists && Math.max(Math.abs(npc.position.x - HOME.x), Math.abs(npc.position.y - HOME.y)) <= NEAR_HOME);
 
 const comeOut = async (player: Player): Promise<void> => {
-    const shamus = await activeWorld.spawnNpc(SHAMUS, HOME.copy(), 'EAST', 0, player.instance, { respawn: false });
-    shamus.walkTo(RUNS_TO);
+    const shamus = await activeWorld.spawnNpc(SHAMUS, HOME.copy(), 'EAST', ROAMS, player.instance, { respawn: false });
+    shamus.walkTo(new Position(HOME.x + randomBetween(-ROAMS, ROAMS), HOME.y + randomBetween(-ROAMS, ROAMS), HOME.level));
     await activeWorld.ticks(STAYS_TICKS);
     if (shamus.exists) {
         shamus.despawn();
@@ -165,5 +175,6 @@ const whereIsZanaris = (goTo: GoTo<Label>): DialogueTree => [
 ];
 
 export const talkToShamus: npcInteractionActionHandler = async ({ player, npc }) => {
+    npc.walkingQueue.clear();
     await converse([player, { npc, key: 'shamus' }], parts(player, npc), 'caught');
 };

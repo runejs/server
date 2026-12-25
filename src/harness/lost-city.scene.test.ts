@@ -85,6 +85,26 @@ describe('Lost City', () => {
         )!;
         return { id: found.id!, at: { x: found.at.x, y: found.at.y } };
     };
+    /** Talks to Shamus, wherever he has got to. With what is said: on how many tiles he stood while a box was up, and whether by the player. */
+    const caught = async (choices: string[]): Promise<[string, [number, boolean]]> => {
+        const stood = new Set<string>();
+        let beside = true;
+        const advance = time.advance.bind(time);
+        const watched = jest.spyOn(time, 'advance').mockImplementation(async ticks => {
+            const passed = await advance(ticks);
+            const shamus = living('rs:shamus');
+            if (shamus && server().interfaceState.getWidget('chatbox')) {
+                stood.add(`${shamus.position.x},${shamus.position.y}`);
+                beside &&= shamus.position.distanceBetween(server().position) <= 1;
+            }
+            return passed;
+        });
+        try {
+            return [await talkTo('Shamus', choices), [stood.size, beside]];
+        } finally {
+            watched.mockRestore();
+        }
+    };
     const inPack = (key: string) => `item:${server().inventory.findIndex(id(key))}`;
 
     beforeAll(async () => {
@@ -139,20 +159,32 @@ describe('Lost City', () => {
         await until(() => !!living('rs:shamus'));
         await use(HIS_TREE, 'Chop');
         expect(await said()).toContain("Don't go choppin' down me house, now!");
-        const told = await talkTo('Shamus', ["I've been in that shed, I didn't see a city."]);
+        const [told, toldWhere] = await caught(["I've been in that shed, I didn't see a city."]);
         expect(told).toContain("Yer've caught me, to be sure!");
         expect(told).toContain('The leprechaun magically disappears.');
+        expect(toldWhere).toEqual([1, true]);
         expect(stage()).toBe(2);
         expect(living('rs:shamus')).toBeUndefined();
         await use(HIS_TREE, 'Chop');
         await until(() => !!living('rs:shamus'));
-        expect(await talkTo('Shamus', ['How do I get to Zanaris again?'])).toContain('Now leave me alone yer great elephant!');
+        const [again, againWhere] = await caught(['How do I get to Zanaris again?']);
+        expect(again).toContain('Now leave me alone yer great elephant!');
+        expect(againWhere).toEqual([1, true]);
         expect(living('rs:shamus')).toBeUndefined();
         expect(await journal()).toContain('in a cave on');
         // He goes again by himself when nobody catches him
         await use(HIS_TREE, 'Chop');
         await until(() => !!living('rs:shamus'));
-        await until(() => !living('rs:shamus'), 110);
+        const roamed: [number, number][] = [];
+        for (let tick = 0; tick < 110 && living('rs:shamus'); tick++) {
+            const { x, y } = living('rs:shamus')!.position;
+            roamed.push([x, y]);
+            await time.advance(1);
+        }
+        expect(living('rs:shamus')).toBeUndefined();
+        // Off at once, and any way: not along the row he comes out on, as Lost City sends him
+        expect(roamed[2]).not.toEqual([3139, 3211]);
+        expect(roamed.some(([, y]) => y !== 3211)).toBe(true);
     }, 300_000);
 
     it('sails to Entrana without the axe, and goes down the cave', async () => {
