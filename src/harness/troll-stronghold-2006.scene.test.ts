@@ -359,9 +359,9 @@ describe('the trolls, as they were in 2006', () => {
             };
         const blows = await landed(wear(['rs:rune_scimitar', 1]));
         const arrows = await landed(wear(['rs:shortbow', 1], ['rs:iron_arrow', 500]));
-        // By their numbers some 87 and 30 of a hundred, before those that land for nothing
+        // By the formulas some 86 and 40 of a hundred hurt it, and five more or fewer in as few attacks as these are nothing
         expect(blows).toBeGreaterThan(65);
-        expect(arrows).toBeLessThan(blows / 2);
+        expect(arrows).toBeLessThan((blows * 2) / 3);
     }, 400_000);
 
     it.each([
