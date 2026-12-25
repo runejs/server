@@ -32,11 +32,13 @@ import {
  */
 
 /** The player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
-// UNVERIFIED (CQ-39): both animations' use here and the two ticks between them are 2009scape's alone. A video or a recording of
-// someone listening at the grill would settle them.
+// All three, and the two ticks, are in a recording of the fortress (469, OSRS revision 233), as the TSPS project read it
+// (docs/f2p-falador-parity.md).
 const BENDING_TO_LISTEN = 4195;
 const BENT_LISTENING = 4552;
 const BENDS_FOR = 2;
+/** And stands up again when it is all heard (dttd_standing_after_listen_at_door). */
+const STANDING_UP = 4197;
 
 const voices = (player: Player) => [
     player,
@@ -92,6 +94,9 @@ export const listenAtGrill: objectInteractionActionHandler = async ({ player }) 
     await player.delayManager.applyDelay(BENDS_FOR);
     player.playAnimation(BENT_LISTENING);
     const heard = await dialogue(voices(player), spoilt ? ruined : thePlan);
+    if (heard) {
+        player.playAnimation(STANDING_UP);
+    }
     if (heard && stageOf(player) === Stage.started) {
         setStage(player, Stage.heardPlan);
     }
