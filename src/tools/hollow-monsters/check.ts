@@ -94,7 +94,9 @@ const main = async (): Promise<number> => {
     const bare = unexplained(new Set(spawned.filter(leavesBones)), bonesOnly);
     if (bare.length) {
         const lines = bare.map(key => `  ${key} (${findNpc(key)?.name})`).join('\n');
-        console.log(`Leave bones alone, and nobody says why: ${bare.length}. Give each its drops, or a reason (known-bones-only.json):\n${lines}`);
+        console.log(
+            `Leave bones alone, and nobody says why: ${bare.length}. Give each its drops, or a reason (known-bones-only.json):\n${lines}`,
+        );
     }
     return silent.length || bare.length || (added.length && !process.argv.includes('--add')) ? 1 : 0;
 };
