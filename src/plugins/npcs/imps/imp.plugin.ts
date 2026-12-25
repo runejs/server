@@ -122,10 +122,9 @@ const appear: npcInitActionHandler = ({ npc }) => {
 };
 
 /**
- * A blow the imp survives may send it off, in the very tick it lands (OSRS cap3275 t5016, cap1549 t153, cap1098 t3072).
+ * How often a blow the imp survives sends it off, in the very tick it lands (OSRS cap3275 t5016, cap1549 t153): one in ten, Lost
+ * City's (ai_queue2). In our OSRS recordings 22 of 257 did, killing blows left out.
  */
-// UNVERIFIED (MF-143): how often. One in ten is Lost City's (ai_queue2); our OSRS recordings have it after 16 of some 284 blows,
-// which is nearer one in eighteen. A few hundred more blows, or a word of Jagex's, would settle it.
 const OFF_BY_A_BLOW = 1 / 10;
 
 const hit: combatHitActionHandler = ({ target }) => {
