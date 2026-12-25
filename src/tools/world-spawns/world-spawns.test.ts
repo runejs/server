@@ -6,6 +6,7 @@ import {
     STANDS_STILL,
     classifyId,
     exclusionOf,
+    isObjectNow,
     itemExclusionOf,
     itemMeant,
     itemRenamed,
@@ -52,8 +53,10 @@ describe("a source's ground items", () => {
             hasKey: true,
             handSpawnNear: false,
             floorChanged: false,
+            objectNow: false,
         };
         expect(itemExclusionOf(facts)).toBeNull();
+        expect(itemExclusionOf({ ...facts, objectNow: true })).toEqual({ reason: 'object' });
         expect(itemExclusionOf({ ...facts, name435: 'bucket' })).toBeNull();
         expect(itemExclusionOf({ ...facts, name435: 'Pot' })).toEqual({ reason: 'id' });
         // Renamed by 2006, the same model: Lost City's Cog is the 435's White cog
@@ -75,6 +78,21 @@ describe("the source's slips among the ground items", () => {
         expect(itemMeant(155, { x: 2714, y: 3478, level: 0 })).toBe(1550);
         expect(itemMeant(155, { x: 2714, y: 3479, level: 0 })).toBe(155);
         expect(itemMeant(1550, { x: 2646, y: 3299, level: 0 })).toBe(1550);
+    });
+});
+
+describe('what had become an object of the map by October 2006', () => {
+    const spawned = (square: string) =>
+        JSON.parse(readFileSync(join('data', 'config', 'item-spawns', 'imported', `m${square}.json`), 'utf8'));
+
+    it.each([
+        ['the dwarf remains', 0, 'rs:dwarf_remains', '40_53', { x: 2567, y: 3444, level: 2 }],
+        ["the Dig Site's stone tablet", 699, 'rs:stone_tablet', '52_152', { x: 3374, y: 9747, level: 0 }],
+        ['the same, in the second copy of that dungeon', 699, 'rs:stone_tablet', '52_153', { x: 3374, y: 9811, level: 0 }],
+    ])('is not laid down as an item: %s', (_name, id, item, square, at) => {
+        expect(isObjectNow(id, at)).toBe(true);
+        expect(isObjectNow(id, { ...at, x: at.x + 1 })).toBe(false);
+        expect(spawned(square).filter((spawn: { item: string }) => spawn.item === item)).toEqual([]);
     });
 });
 

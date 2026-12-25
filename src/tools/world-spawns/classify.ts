@@ -580,10 +580,31 @@ const MISTYPED: readonly { id: number; at: { x: number; y: number; level: number
 export const itemMeant = (id: number, at: { x: number; y: number; level: number }): number =>
     MISTYPED.find(slip => slip.id === id && slip.at.x === at.x && slip.at.y === at.y && slip.at.level === at.level)?.meant ?? id;
 
+/**
+ * Things of quests that lay on the ground in the source's game of May 2006 and are objects of the 435's map, shown at some stages of
+ * their quest alone: the source's id and tile, and the object.
+ */
+const BECAME_OBJECTS: readonly { id: number; at: { x: number; y: number; level: number }; object: string }[] = [
+    { id: 0, at: { x: 2567, y: 3444, level: 2 }, object: 'the dwarf remains: 0, there at 3 of varp 0, Dwarf Cannon' },
+    { id: 699, at: { x: 3374, y: 9747, level: 0 }, object: "the Dig Site's stone tablet: 17369 beside it, there at 0 of varbit 2548" },
+    { id: 699, at: { x: 3374, y: 9811, level: 0 }, object: "the Dig Site's stone tablet: 17369 beside it, there at 0 of varbit 2548" },
+];
+
+/** Whether what the source lays on a tile is an object of the 435's map instead. */
+export const isObjectNow = (id: number, at: { x: number; y: number; level: number }): boolean =>
+    BECAME_OBJECTS.some(thing => thing.id === id && thing.at.x === at.x && thing.at.y === at.y && thing.at.level === at.level);
+
 /** Why a ground item placement is left out. */
-export type ItemExclusion = { reason: 'id' } | { reason: 'key' } | { reason: 'near-hand-spawn' } | { reason: 'floor' };
+export type ItemExclusion =
+    | { reason: 'object' }
+    | { reason: 'id' }
+    | { reason: 'key' }
+    | { reason: 'near-hand-spawn' }
+    | { reason: 'floor' };
 
 export interface ItemPlacementFacts {
+    /** It has become an object of the map (`isObjectNow`). */
+    objectNow: boolean;
     /** The source's name for the object, and the 435 item's of the same id. */
     nameSource: string | null;
     name435: string | null;
@@ -618,11 +639,14 @@ export const itemRenamed = ({ name435, nameSource, sameModel }: ItemPlacementFac
 };
 
 /**
- * Why a ground item placement is left out, or null when it is imported: an id that is another item in 435 (another
+ * Why a ground item placement is left out, or null when it is imported: an object of the map by now, an id that is another item in 435 (another
  * name and model, or none), one with no key, a hand-placed spawn of the item beside it, or a floor that changed. A
  * tile that scenery stands on is fine: items lie on tables.
  */
 export const itemExclusionOf = (facts: ItemPlacementFacts): ItemExclusion | null => {
+    if (facts.objectNow) {
+        return { reason: 'object' };
+    }
     const sameName = !!facts.name435 && !!facts.nameSource && facts.name435.toLowerCase() === facts.nameSource.toLowerCase();
     if (!sameName && !itemRenamed(facts)) {
         return { reason: 'id' };
