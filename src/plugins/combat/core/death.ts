@@ -16,13 +16,13 @@ export const PLAYER_DEATH_ANIMATION = 836;
 
 /**
  * A player's death, from the blow that takes the last: they stand for three ticks, fall, and four ticks later, all in one tick, are told,
- * lose what they lose and are back. So in all 21 recorded deaths in OSRS with the blow and the fall in view (three on ordinary worlds: 451
- * t336, 4028 t664, 4041 t447); so on two films of the Fight Pits (SofE4ylLApU, 24 March 2007, 4:50.4 to 4:54.8; toS7kJ6gNps); and so in
+ * lose what they lose and are back. So in all 30 recorded deaths in OSRS with the fall in view (three on ordinary worlds: 451 t336, 4028
+ * t664, 4041 t447); so on two films of the Fight Pits (SofE4ylLApU, 24 March 2007, 4:50.4 to 4:54.8; toS7kJ6gNps); and so in
  * Lost City 377 (death.rs2: p_delay(1), human_death, p_delay(3), begun by the queue a tick after the blow).
  */
 // UNVERIFIED (CB-61): that it is never sooner. On a film of 27 June 2006 (2TJp-tnFyxc, 0:50.6 to 0:54.1) it is two ticks and four, Elvarg's
 // next bolt being on its way as the first one killed. Lost City's engine would do the same with another hit behind the last on the
-// player's queue; OSRS's recordings with a shot in the air do not. A second film of 2006 of a player killed with a shot on its way settles it.
+// player's queue; OSRS's recordings with more hits landing the tick after do not. A second film of 2006 of a player killed with a shot on its way settles it.
 const PLAYER_FALLS_AFTER = 3;
 const PLAYER_DEATH_TICKS = 4;
 
