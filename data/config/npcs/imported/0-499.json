@@ -6104,8 +6104,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 36, the Clock Tower's dungeon); OSRS wiki \"Dungeon rat\" the same for those there"
     },
     "rs:unicorn": {
         "cache": {
@@ -8723,8 +8729,151 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_full_helm",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_kiteshield",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "6/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "3/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "14/128",
+                "amount": 38,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 52,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 88,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_root",
+                "frequency": "11/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Cyclops (Ardougne Zoo)\", 25 December 2026: the hill giant's own table, here as rs:hill_giant has it. UNVERIFIED (MF-150): that it was so in 2006; tip.it and the RuneScape wiki of June 2007 name the zoo on the page of the Warriors' Guild's cyclopes, who leave other things"
     },
     "rs:hill_giant": {
         "cache": {
@@ -10686,11 +10835,12 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_monkey_normal",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006, and Lost City 377 (mm_normal_monkey_bones): a monkey's own bones. Left out: the paw tip.it has besides, which no other source of the time has"
     },
     "rs:black_unicorn": {
         "cache": {
@@ -16314,8 +16464,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 36, the Clock Tower's dungeon); OSRS wiki \"Dungeon rat\" the same for those there"
     },
     "rs:bonzo": {
         "cache": {

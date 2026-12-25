@@ -124,8 +124,19 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:zamorak_robe",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:zamorak_robe:1035",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 69, Underground Pass: robe of Zamorak, top and bottom, for certain); OSRS wiki \"Disciple of Iban\" the same"
     },
     "rs:lord_iban": {
         "cache": {
