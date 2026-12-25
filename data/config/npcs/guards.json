@@ -22,8 +22,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"

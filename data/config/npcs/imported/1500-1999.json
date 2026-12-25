@@ -1349,11 +1349,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -1639,11 +1645,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -2224,11 +2236,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -2809,11 +2827,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -3099,11 +3123,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -18493,7 +18523,11 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 513,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -18691,7 +18725,11 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 513,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -18889,7 +18927,11 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 513,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -19087,7 +19129,11 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 513,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -19285,7 +19331,11 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 513,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -26674,11 +26724,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 2497,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -26733,11 +26786,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 2497,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -26792,11 +26848,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 2497,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -28458,6 +28517,7 @@
             "defend": 1791,
             "death": 1792
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack and its block are by the sounds' names alone (slime_attack, slime_hit); the death is recorded with its animation. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
@@ -28471,7 +28531,12 @@
                     "weight": 1,
                     "max_hit": 2
                 }
-            ]
+            ],
+            "sounds": {
+                "attack": 784,
+                "defend": 786,
+                "death": 785
+            }
         },
         "drop_table": [
             {
@@ -31578,11 +31643,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -31869,11 +31940,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -32456,11 +32533,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -33043,11 +33126,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -33334,11 +33423,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are the other ice trolls'; Lost City 289 has the block and the death too, but a mace's or a shard's attack for some. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {

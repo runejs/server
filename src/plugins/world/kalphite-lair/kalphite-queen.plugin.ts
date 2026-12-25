@@ -61,8 +61,14 @@ const profile = (
     step: number,
 ): ProjectileProfile => ({ startHeight, endHeight, delay, slope, length, offset, step });
 
+interface Blow {
+    animation: number;
+    sound?: number;
+}
+
 interface Form {
-    blows: [number, number];
+    /** Her two blows, at even odds; `sound` where it is not her `sounds.attack`. */
+    blows: [Blow, Blow];
     spinesAnimation: number;
     lightningAnimation: number;
     /** On her as she casts. */
@@ -79,7 +85,8 @@ export const FORMS = new Map<string, Form>([
     [
         FORM_1,
         {
-            blows: [1184, 1185],
+            // Her jaws, and her claws with a sound of their own (57 of 57 in recording #96)
+            blows: [{ animation: 1184 }, { animation: 1185, sound: 574 }],
             spinesAnimation: 1251,
             lightningAnimation: 1172,
             glow: 278,
@@ -94,7 +101,7 @@ export const FORMS = new Map<string, Form>([
     [
         FORM_2,
         {
-            blows: [1177, 1178],
+            blows: [{ animation: 1177 }, { animation: 1178 }],
             spinesAnimation: 1250,
             lightningAnimation: 1170,
             glow: 279,
@@ -242,8 +249,9 @@ const lightning = (npc: Npc, target: Player, form: Form): void => {
 };
 
 const blow = async (npc: Npc, target: Player, form: Form): Promise<void> => {
-    npc.playAnimation(form.blows[random() < 0.5 ? 0 : 1]);
-    playFightSound([target], npcSoundsOf(npc).attack);
+    const { animation, sound } = form.blows[random() < 0.5 ? 0 : 1];
+    npc.playAnimation(animation);
+    playFightSound([target], sound ?? npcSoundsOf(npc).attack);
     queueHit(target, await resolveMelee(npc, target, npcMeleeRoll(npc, 'stab')));
     showBlock(target);
 };
