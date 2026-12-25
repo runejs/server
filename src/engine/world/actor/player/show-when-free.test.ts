@@ -136,8 +136,8 @@ describe('what is shown once the player is free', () => {
     });
 
     it('comes a tick after the screen that held it back in the queue is closed, not in the same', async () => {
-        const { actor } = createMockActor('player');
-        Object.assign(actor.interfaceState!, { hasModalOpen: () => modal });
+        const { actor, hasModalOpenMock } = createMockActor('player');
+        hasModalOpenMock.mockImplementation(() => modal);
         queue = new TickQueue(actor);
         await turn(1);
         ask(1);
