@@ -66,7 +66,7 @@ const widgetButtonIds: Map<number, SpinnableButton> = new Map<number, SpinnableB
     [95, { shouldTakeInput: false, count: 1, spinnable: bowString }],
     [94, { shouldTakeInput: false, count: 5, spinnable: bowString }],
     [93, { shouldTakeInput: false, count: 10, spinnable: bowString }],
-    [91, { shouldTakeInput: true, count: 0, spinnable: bowString }],
+    [92, { shouldTakeInput: true, count: 0, spinnable: bowString }],
     [107, { shouldTakeInput: false, count: 1, spinnable: magicAmuletString }],
     [106, { shouldTakeInput: false, count: 5, spinnable: magicAmuletString }],
     [105, { shouldTakeInput: false, count: 10, spinnable: magicAmuletString }],
