@@ -14,7 +14,7 @@ import { type Loot, rollOne, thievingLevel } from './thieving';
 
 /**
  * The Rogues' Den under the Toad and Chicken in Burthorpe: the way in and out, and the four wall safes of its lobby. The maze
- * is not built.
+ * is minigames/rogues-maze.
  *
  * The trapdoor is recorded: a tick after the player gets there (OSRS cap3247 t1300, cap3131 t17378). A safe is worked at by itself, a try every four ticks, until it opens or springs a
  * trap: the OSRS wiki's Wall safe (lobby), whose odds are Jagex's and whose share of traps was measured over 4,780 tries.

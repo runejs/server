@@ -88,5 +88,10 @@
         "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
         "from": [[2580, 9512, 0]],
         "at": [[2578, 9580, 0]]
+    },
+    "The Rogues' Den's maze, once Brian has given his jewel": {
+        "in": "src/plugins/minigames/rogues-maze/brian.plugin.ts",
+        "from": [[3056, 4990, 1]],
+        "at": [[3056, 4992, 1]]
     }
 }
