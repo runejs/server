@@ -5,9 +5,12 @@ import { SIDES } from './rooms';
 /**
  * The roofs of a house: above every room with walls that has no other room on it, while building too. A garden has none, nor has the dungeon.
  *
- * Which piece goes where is recorded: 270 roofs of 14 houses (OSRS, rsprox 2742 to 2908), whose map is put together from the same pieces the 435's has
- * beside the rooms. It goes by the sides with another roof beside it on the same floor, and by nothing else: all but five of them, which are one owner's and
- * stand beside a room of a later year. None is recorded between two roofs from west to east alone: it lies as one that has either of them.
+ * Which piece goes where is recorded: over 800 roofs in 46 recordings of houses (OSRS, rsprox 425 to 2908), whose maps are put together from the same pieces the
+ * 435's has beside the rooms. It goes by the sides with another roof beside it on the same floor, and by nothing else: the eight that differ are one spot of
+ * one house, beside a room of a later year. None is recorded between two roofs from west to east alone: it lies as one that has either of them.
+ *
+ * UNVERIFIED (MF-169): that a house of October 2006 had them. The cache has every piece, for every style; the two films of 2006 that see rooms from a garden show
+ * none, but one of them draws none over Falador either. A film in high detail of a house from its garden would settle it.
  */
 type Shape = Pick<MapPiece, 'turn'> & { from: { x: number; y: number } };
 
