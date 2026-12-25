@@ -22,20 +22,21 @@ interface DoorConfig {
  */
 const GRATE = { open: 69, close: 68 };
 
-/**
- * The members' gates: iron_door_open, as OSRS records the one at 2933,3320, south of Taverley (cap1551 t97). Lost City
- * has them grate.
- */
-// UNVERIFIED (CW-18): shutting them is not recorded; iron_door_close is the pair of the sound they open with. A recording
-// of one shut would settle it.
+/** iron_door_open and iron_door_close, as OSRS records the trolls' cells (739 t3599, t3601). */
 const IRON_DOOR = { open: 71, close: 70 };
 
+/**
+ * The members' gates open with iron_door_open and shut with grate_close, as OSRS records the one south of Taverley
+ * (469 t1485, t1489; 1551 t97). Lost City has them grate both ways.
+ */
+const MEMBERS_GATE = { open: 71, close: 68 };
+
 /** bigdoor_open, as OSRS records the Slayer Tower's doors (cap1044 t114), and its pair. */
-// UNVERIFIED (CW-19): shutting them is not recorded. A recording of it would settle the sound.
+// UNVERIFIED (CW-19): shutting the tower's is not recorded; Draynor Manor's front doors, which open alike, shut so (OSRS, 100 t15440). A
+// recording of the tower's would settle it
 const BIG_DOOR = { open: 46, close: 45 };
 
-/** creakydoor_open, as OSRS records Port Phasmatys' kind of door (376 t5199), and its pair. */
-// UNVERIFIED (MT-42): shutting it is not recorded. A recording of it would settle the sound.
+/** creakydoor_open, as OSRS records Port Phasmatys' kind of door, and creakydoor_close (376 t5199, 378 t1879). */
 const CREAKY_DOOR = { open: 56, close: 49 };
 
 /** nicedoor_open and nicedoor_close, as OSRS records the Goblin Village's double doors, both ways (3243 t3608, t3610). */
@@ -306,13 +307,13 @@ export const doors: DoorConfig[] = [
         closed: 1596,
         open: 1560,
         hinge: 'LEFT',
-        sounds: IRON_DOOR,
+        sounds: MEMBERS_GATE,
     },
     {
         closed: 1597,
         open: 1561,
         hinge: 'RIGHT',
-        sounds: IRON_DOOR,
+        sounds: MEMBERS_GATE,
     },
     {
         // Falador's houses and the farms south of it, from the 2006 rework: Jagex's names pair them (24056 and 24055, 24057
