@@ -78,8 +78,12 @@ describe('the jingle of each quest’s scroll', () => {
             expect(opened).toBeDefined();
             const played = seen.filter(o => o.type === 'message.PlayQuickSong').map(o => [Number(o.songId), o.tick]);
             expect(played).toEqual([[jingle, opened!.tick]]);
-            player.interfaceState.closeAllSlots();
-            await time.advance(1);
+            // The scroll, and what a quest has to follow it, as the lesson of the Druidic Ritual: the next one's would wait for it
+            for (let tick = 0; tick < 4; tick++) {
+                player.interfaceState.closeAllSlots();
+                await time.advance(1);
+            }
+            expect(player.interfaceState.hasAnyOpen()).toBe(false);
         },
         60_000,
     );
