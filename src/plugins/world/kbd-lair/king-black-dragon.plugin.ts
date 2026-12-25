@@ -128,7 +128,10 @@ const harm = (npc: Npc, player: Player, kind: Kind): number => {
     }
     if (kind === 'fiery') {
         if (guard === 'prayer') {
-            player.sendMessage("You manage to resist some of the dragon's fiery breath!");
+            // UNVERIFIED (CB-59): the line is Vorkath's in OSRS's recordings; an ordinary dragon's "Your prayers resist some of the
+            // dragon fire!" is on a film of 20 September 2006 (lSV2whAirvY, 0:40). At him on 8 March 2006 nothing is said to a praying
+            // player (R3ozXHcQkgs, 1:14 to 1:32). A film of one at him from the autumn of 2006, the chat in view, would settle it.
+            player.sendMessage("Your prayers resist some of the dragon's fiery breath!");
         } else if (guard === 'bare') {
             player.sendMessage(BREATHS.fiery.unprotected);
         }

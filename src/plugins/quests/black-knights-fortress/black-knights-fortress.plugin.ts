@@ -26,6 +26,7 @@ export default {
                     rewardText: ['2500 Coins'],
                     itemId: gameId(BROKEN_CAULDRON),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: payReward,
             },

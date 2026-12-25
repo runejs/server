@@ -33,6 +33,7 @@ export default {
                     rewardText: ['1125 Prayer XP'],
                     itemId: gameId(SKULL),
                     modelZoom: 200,
+                    jingle: 'rs:quest_complete_1',
                 },
                 // 2004scape's priest_quest_complete: stat_advance(prayer, 11250)
                 giveRewards: (player: Player): void => player.skills.prayer.addExp(1125),

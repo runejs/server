@@ -20,6 +20,9 @@ const BEHIND_THE_CURTAIN = { x: 2953, y: 3511 };
 /** Before Wartface, where Grubfoot stands to be sent off. */
 const BEFORE_WARTFACE = { x: 2957, y: 3511 };
 
+/** How far he strolls from the curtain once he is changed: up to beside the generals, on both films. */
+const STROLLS = 3;
+
 /** The tick he is sent off to change, and the one the generals start to judge, after his question. */
 const CHANGING = 7;
 const VERDICT = CHANGING + 13;
@@ -34,7 +37,7 @@ const line = ([who, text]: Reaction) =>
 /**
  * As a video of 25 May 2007 shows all three (FVdWI8uTVH8, 4:14, 4:44 and 5:18): no fade, the minimap black and the side tabs
  * gone, the camera from the first line on (worked out from the floor's tile lines), and the changing room's ticks, the same
- * in each. He stays by the curtain while they judge him; that he strays from it in two of them is his ordinary wandering.
+ * in each; and so does one of 7 October 2006 (CZ0g7pr1-9g, 4:22, 5:12 and 5:41). He strolls about while they judge him.
  */
 /** A cutscene in which Grubfoot, wearing `from`, comes out of the changing room in `to`, and the generals react. */
 const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: Reaction[]): Cutscene => {
@@ -79,6 +82,7 @@ const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: 
             { at: CHANGING + 10, actor: 'grubfoot', walk: [BY_THE_CURTAIN], forced: true },
             { at: CHANGING + 10, dialogue: [{ who: 'text', text: `...And emerges wearing ${colour} armour.`, continue: false }] },
             { at: CHANGING + 11, object: { animate: { ...CURTAIN, anim: CURTAIN_CLOSING } } },
+            { at: CHANGING + 12, actor: 'grubfoot', strolls: STROLLS },
             { at: CHANGING + 12, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `What do you think?` }] },
             ...reacting,
         ],
@@ -87,7 +91,7 @@ const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: 
     });
 };
 
-// The three talks' words are those of a video of 25 May 2007 (FVdWI8uTVH8, 4:15 to 5:33), after the rework of July 2006;
+// The three talks' words are those of films of 7 October 2006 (CZ0g7pr1-9g) and 25 May 2007 (FVdWI8uTVH8, 4:15 to 5:33);
 // OSRS's transcript differs where the comments say so.
 /** The orange armour: too bright. */
 export const ORANGE_TRY_ON = tryOn('goblin_diplomacy_orange', GRUBFOOT.brown, GRUBFOOT.orange, 'orange', [
