@@ -211,7 +211,7 @@ describe('playing cutscenes', () => {
 
     it('is over in the tick its last line is clicked away', async () => {
         const { player } = watcher();
-        const lastWord = { ...threeTicks('last word'), steps: [{ at: 2, dialogue: [{ who: 'player', text: `Who's Juliet?` }] }] };
+        const lastWord = { ...threeTicks('last_word'), steps: [{ at: 2, dialogue: [{ who: 'player', text: `Who's Juliet?` }] }] };
         const over = jest.fn();
         void playCutscene(player, Cutscene.parse(lastWord)).then(over);
         await tick(6);
