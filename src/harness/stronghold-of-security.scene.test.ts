@@ -11,7 +11,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
-import { answer, asked } from './util/door-questions';
+import { answer, asked, whereDoorsAsk } from './util/door-questions';
 
 /**
  * The Stronghold of Security's way in and its first floor, walked as a player does: Litara, the hole, the door that greets and the one
@@ -135,37 +135,45 @@ describe('the Stronghold of Security, Vault of War', () => {
             expect(await chat.text()).toEqual([]);
         };
 
-        beforeEach(async () => {
+        beforeEach(() => goTo(1858, 5236));
+
+        it.each(stops)(
+            'by walking away %s',
+            whereDoorsAsk(async (_: string, goThere: () => Promise<void>) => {
+                await player.click('object:16123@1858,5235', 'Open');
+                await goThere();
+                await player.walkTo(1858, 5238);
+                await letsGo();
+            }),
+        );
+
+        it(
+            'by logging out in the middle of the reply',
+            whereDoorsAsk(async () => {
+                await player.click('object:16123@1858,5235', 'Open');
+                await stops[2][1]();
+                await scene.relog(time);
+                await time.advance(3);
+                expect(at()).toBe('1858,5236');
+                expect(await chat.text()).toEqual([]);
+            }),
+        );
+    });
+
+    it(
+        'asks at the second, asks again after a wrong answer, and lets a right one through',
+        whereDoorsAsk(async () => {
             await goTo(1858, 5236);
             await player.click('object:16123@1858,5235', 'Open');
-        });
-
-        it.each(stops)('by walking away %s', async (_, goThere) => {
-            await goThere();
-            await player.walkTo(1858, 5238);
-            await letsGo();
-        });
-
-        it('by logging out in the middle of the reply', async () => {
-            await stops[2][1]();
-            await scene.relog(time);
-            await time.advance(3);
+            await answer(chat, time, await asked(chat), false);
             expect(at()).toBe('1858,5236');
-            expect(await chat.text()).toEqual([]);
-        });
-    });
-
-    it('asks at the second, asks another after a wrong answer, and lets a right one through', async () => {
-        await goTo(1858, 5236);
-        await player.click('object:16123@1858,5235', 'Open');
-        await answer(chat, time, await asked(chat), false);
-        expect(at()).toBe('1858,5236');
-        await chat.click('Click here to continue');
-        await answer(chat, time, await asked(chat), true);
-        await chat.click('Click here to continue');
-        await time.advance(3);
-        expect(at()).toBe('1858,5235');
-    });
+            await chat.click('Click here to continue');
+            await answer(chat, time, await asked(chat), true);
+            await chat.click('Click here to continue');
+            await time.advance(3);
+            expect(at()).toBe('1858,5235');
+        }),
+    );
 
     it('lets the player back out of a room without a word, coming out a tick after the step', async () => {
         await player.click('object:16124@1859,5235', 'Open');

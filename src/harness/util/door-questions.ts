@@ -1,6 +1,23 @@
+import { currentSeed, rollAlways, seedRandom } from '@engine/util/rng';
 import { QUESTIONS, type Question } from '@plugins/world/stronghold/questions';
 import type { Lockstep } from '../time';
 import type { Conversation } from './conversation';
+
+/** A roll of the middle: no door lets by whoever it ought to ask, as one in twenty does. */
+const ASKS = 0.5;
+
+/** A test in which every door that may ask a question asks one. */
+export const whereDoorsAsk =
+    <T extends unknown[]>(test: (...args: T) => Promise<void>) =>
+    async (...args: T): Promise<void> => {
+        const seed = currentSeed()!;
+        rollAlways(ASKS);
+        try {
+            await test(...args);
+        } finally {
+            seedRandom(seed);
+        }
+    };
 
 /** The question a door of the Stronghold of Security puts, once it is on the screen. */
 export const asked = async (chat: Conversation): Promise<Question> => {

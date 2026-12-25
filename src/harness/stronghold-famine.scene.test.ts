@@ -10,7 +10,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
-import { answer, asked } from './util/door-questions';
+import { answer, asked, whereDoorsAsk } from './util/door-questions';
 
 /**
  * The Stronghold of Security's second floor: asked before the way down, its doors, the ropes and the ladder up, the portal, the Grain of
@@ -77,15 +77,18 @@ describe('the Stronghold of Security, Catacomb of Famine', () => {
         expect(await lines()).toContain('You climb down the ladder to the next level.');
     });
 
-    it('has a Rickety Door that asks', async () => {
-        await goTo(2037, 5245);
-        await player.click('object:16066@2037,5245', 'Open');
-        await answer(chat, time, await asked(chat), true);
-        expect(await chat.text()).toContain('Rickety Door');
-        await chat.click('Click here to continue');
-        await time.advance(3);
-        expect(at()).toBe('2036,5245');
-    });
+    it(
+        'has a Rickety Door that asks',
+        whereDoorsAsk(async () => {
+            await goTo(2037, 5245);
+            await player.click('object:16066@2037,5245', 'Open');
+            await answer(chat, time, await asked(chat), true);
+            expect(await chat.text()).toContain('Rickety Door');
+            await chat.click('Click here to continue');
+            await time.advance(3);
+            expect(at()).toBe('2036,5245');
+        }),
+    );
 
     it('rewards who searches the Grain of Plenty, and opens its portal to them', async () => {
         await goTo(2040, 5240);
