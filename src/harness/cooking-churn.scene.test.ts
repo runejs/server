@@ -3,6 +3,7 @@ import { KITCHEN, Kitchen } from './cooking-kitchen';
 const CHURN = 10093;
 const CHURN_AT = `object:${CHURN}@${KITCHEN.x - 1},${KITCHEN.y}`;
 const CHURNING = 2794;
+const CHURN_SOUND = 2574;
 /** "What would you like to make?" with three items and with two; "How many would you like to make?". */
 const THREE = 304;
 const TWO = 303;
@@ -23,7 +24,7 @@ describe('the dairy churn', () => {
     const choose = (widget: number, child: number, line: string) => kitchen.player.click(`widget:${(widget << 16) | child}`, line);
     /** The ticks of the animation, the experience and the lines, from the tick after the choice's click. */
     const watch = async (ticks: number) => {
-        const at = { animated: [] as number[], done: [] as number[], said: [] as string[] };
+        const at = { animated: [] as number[], done: [] as number[], said: [] as string[], strokes: [] as number[] };
         let { experience } = kitchen;
         for (let tick = 0; tick < ticks; tick++) {
             const { observations } = await kitchen.time.advance(1);
@@ -36,6 +37,9 @@ describe('the dairy churn', () => {
                     at.animated.push(tick);
                 } else if (seen.type === 'message.ReceiveChatboxMessage') {
                     at.said.push(String(seen.message));
+                } else if (seen.type === 'message.PlaySound' && Number(seen.soundId) === CHURN_SOUND) {
+                    // In client cycles from the animation's tick
+                    at.strokes.push((tick - at.animated[0]) * 30 + Number(seen.delay));
                 }
             }
         }
@@ -72,7 +76,10 @@ describe('the dairy churn', () => {
         const before = kitchen.experience;
         await kitchen.use(dairy, CHURN_AT, 3);
         await choose(widget, child, 'Make 1');
-        const { animated, done } = await watch(30);
+        const { animated, done, strokes } = await watch(30);
+        // One to each turn of the movement, and none once it is done
+        const turns = Math.ceil((ticks * 30 - 35) / 25);
+        expect(strokes).toEqual(Array.from({ length: turns }, (_, turn) => 35 + 25 * turn));
         expect(done.map(tick => tick - animated[0])).toEqual([ticks]);
         expect([...kitchen.held].sort()).toEqual(made);
         expect(kitchen.experience - before).toBeCloseTo(experience, 5);

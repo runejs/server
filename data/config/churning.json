@@ -1,9 +1,10 @@
 {
     "___source": "The dairy churn (24 October 2005): levels, experience and ticks from the OSRS wiki; the question, the choices, the animation, butter's line and its two waits (18 ticks for the first, 19 for the next) from OSRS recording cap90 at 8640-8685. The bucket comes back: the wiki has the product dropped when the inventory is full.",
-    "___unverified": "UNVERIFIED (CK-85): the lines other than milk's butter follow it; the refusal is worded as cooking's others. Recordings would settle them. It is silent: a sound named churn (2574) exists, but none is recorded.",
+    "___unverified": "UNVERIFIED (CK-85): the lines other than milk's butter follow it; the refusal is worded as cooking's others. Recordings would settle them. MT-63: that the churn was heard in 2006, as OSRS's cache has it on this very movement; none is recorded.",
     "___box": "The boxes 303 and 304, 'What would you like to make?', and 309 for the one thing butter makes",
     "churns": ["rs:object/10093", "rs:object/10094"],
     "animation": 2794,
+    "sound": "rs:sound/churn",
     "makes": {
         "rs:pot_of_cream": { "called": "cream", "level": 21 },
         "rs:butter": { "called": "butter", "level": 38 },
