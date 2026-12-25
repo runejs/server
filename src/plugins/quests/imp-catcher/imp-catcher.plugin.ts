@@ -282,17 +282,35 @@ const talkToMizgog: npcInteractionActionHandler = async ({ player, npc }) => {
     );
 };
 
-/** Grayzag, the rework's line (in 435 he can no longer be attacked: his only option is Talk-to). */
-const talkToGrayzag: npcInteractionActionHandler = ({ player, npc }) => {
-    dialogue(
-        [player, { npc, key: 'grayzag' }],
-        [
+/**
+ * Grayzag, by how far the player is with Mizgog's beads (in 435 he can no longer be attacked: his only option is Talk-to).
+ *
+ * UNVERIFIED (ST-7): the words are the OSRS transcript's alone, and the moods before and after the quest fitted to them; Lost City 377 has none for him. A
+ * film of him talked to would settle it.
+ */
+export const talkToGrayzag: npcInteractionActionHandler = ({ player, npc }) => {
+    const quest = player.getQuest(QUEST_ID);
+    let tree: DialogueTree;
+    if (quest.complete) {
+        tree = [
+            grayzag => [Mood.angry, `So you think finding those beads makes you clever, do you?`],
+            player => [Mood.happy, `Well yes, actually.`],
+            grayzag => [
+                Mood.angry,
+                `Well you'd better just watch your back, because when you least expect it I'll be there. You shouldn't go sticking your nose into other people's affairs, meddler.`,
+            ],
+        ];
+    } else if (quest.progress === 0) {
+        tree = [grayzag => [Mood.angry, `Not now, I'm trying to concentrate on a very difficult spell!`]];
+    } else {
+        tree = [
             grayzag => [
                 Mood.laugh,
                 `You're a fool, ${player.displayName}. Do you really think you'll find four imps out of thousands? Good luck. Ha!`,
             ],
-        ],
-    );
+        ];
+    }
+    dialogue([player, { npc, key: 'grayzag' }], tree);
 };
 
 /**

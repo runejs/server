@@ -17,6 +17,7 @@ import { type PlayerPlacement, writePlacedSave } from './save';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
+import { tellWidgetFaults, watchWidgets } from './util/widget-faults';
 
 export interface SceneOptions {
     seed: number;
@@ -165,6 +166,7 @@ export class Scene {
         if (options.hour !== undefined) {
             worldClock.setHour(options.hour);
         }
+        watchWidgets();
         return new Scene(harness, options);
     }
 
@@ -370,6 +372,7 @@ export class Scene {
         this.lockstep?.release();
         this.lockstep = null;
         this.harnessWorld = null;
+        tellWidgetFaults();
     }
 
     private serverPlayer(username: string = HARNESS_USERNAME): Player | null {
