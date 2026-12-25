@@ -144,6 +144,32 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         self().skills.setLevel('agility', 99);
     });
 
+    it("springs the Fremennik strange floor's trap with the jump, hurts a tick later and pays all the same", async () => {
+        const { self, put, use } = user;
+        self().skills.setLevel('agility', 81);
+        const LINE = 'You trigger the trap as you jump over it.';
+        let caught = false;
+        for (let jump = 0; jump < 40 && !caught; jump++) {
+            self().skills.setLevel('hitpoints', 99);
+            await put([2776, 10003]);
+            const before = self().skills.agility.exp;
+            await use(9326, [2774, 10003], 'Jump-over');
+            const heard = (await time.advance(12)).observations as Array<{ type: string; tick: number } & Record<string, unknown>>;
+            const tickOf = (test: (o: (typeof heard)[number]) => boolean) => heard.find(test)?.tick;
+            expect(self().skills.agility.exp - before).toBeCloseTo(5);
+            const told = tickOf(({ message }) => message === LINE);
+            if (told === undefined) {
+                continue;
+            }
+            caught = true;
+            expect(tickOf(({ type, id }) => type === 'self.animation' && id === 1603)).toBe(told);
+            expect(tickOf(({ type, soundId }) => type === 'message.PlaySound' && soundId === 1383)).toBe(told);
+            expect(tickOf(({ type }) => type === 'self.hit')).toBe(told + 1);
+        }
+        self().skills.setLevel('agility', 99);
+        expect(caught).toBe(true);
+    }, 300_000);
+
     it("climbs Trollheim's very easy rocks as recorded, or falls back hurt", async () => {
         const { self, put, use, where } = user;
         await put([2886, 3683]);

@@ -71,13 +71,15 @@ const jumpWay = (player: Player, object: { type: number; orientation: number }, 
 };
 
 /** The Fremennik strange floor's trap: how often it catches a jumper is the OSRS wiki's chart (research NS-52). */
-// UNVERIFIED (CW-56): its line and the 0 to 6 hitpoints are 2009scape's; the OSRS wiki says no more than "a few points of damage", and
-// none of the recorded jumps is caught. A recording or a video of one caught would settle both.
+// UNVERIFIED (CW-56): that it hurts from 0 to 6, 2009scape's; the OSRS wiki says "a few points of damage", and the one recorded took 6. More
+// of them would settle it.
 const FLOOR_TRAP: [number, number] = [0, 6];
+const SPIKES = { seq: 1111, sound: 'rs:sound/floor_spikes' };
 
 /**
- * A fence, or the Fremennik dungeon's strange floor: run up to and jumped over. The floor can catch the jumper in its
- * trap, landing them hurt and without the XP.
+ * A fence, or the Fremennik dungeon's strange floor: run up to and jumped over. The floor can catch the jumper in its trap: the line,
+ * the spikes and their sound with the jump itself, the hurt a tick later, and the XP all the same (OSRS 1862 t14754 to t14756, as much as
+ * for the clean jump at t14748).
  */
 const jumpTwo =
     (needed: number, xp: number, slip?: { low: number; high: number }) =>
@@ -87,11 +89,17 @@ const jumpTwo =
         }
         return onObstacle(player, async () => {
             const [dx, dy] = jumpWay(player, object, position);
-            await jumpOver(player, new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, player.position.level));
-            if (slip && !keepsFooting(player, slip.low, slip.high)) {
-                player.sendMessage('You trigger the trap as you jump over it.');
+            const isCaught = slip && !keepsFooting(player, slip.low, slip.high);
+            const over = new Position(player.position.x + 2 * dx, player.position.y + 2 * dy, player.position.level);
+            await jumpOver(player, over, () => {
+                if (isCaught) {
+                    player.sendMessage('You trigger the trap as you jump over it.');
+                    player.playSound(SPIKES.sound);
+                    player.instance.animateGameObject(object, SPIKES.seq);
+                }
+            });
+            if (isCaught) {
                 hurt(player, FLOOR_TRAP);
-                return;
             }
             player.skills.addExp('agility', xp);
         });

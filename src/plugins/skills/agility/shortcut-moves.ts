@@ -85,9 +85,10 @@ export const hurt = (player: Player, [min, max]: readonly [number, number]): voi
 /**
  * The fence jump, as OSRS records it (Varrock's fence, Burgh de Rott's, the Fremennik strange floor): from beside the
  * fence the player walks back two tiles, and three ticks later runs the two back up (1995, jump_blades) and the next
- * tick jumps two over, to `to` (1603, human_jump_hurdle), each glide 8 to 50 cycles. Resolves the tick after landing.
+ * tick jumps two over, to `to` (1603, human_jump_hurdle), each glide 8 to 50 cycles. `asItLeaps` is what comes with that jump.
+ * Resolves the tick after landing.
  */
-export const jumpOver = async (player: Player, to: Position): Promise<void> => {
+export const jumpOver = async (player: Player, to: Position, asItLeaps?: () => void): Promise<void> => {
     const [dx, dy] = towards(player.position, to);
     const direction = directionOf(dx, dy);
     const beside = player.position;
@@ -99,6 +100,7 @@ export const jumpOver = async (player: Player, to: Position): Promise<void> => {
     await tick();
     player.playAnimation(Seq.HURDLE_JUMP);
     player.exactMove(to, 50, direction, false, 8);
+    asItLeaps?.();
     await tick();
 };
 
