@@ -44,7 +44,10 @@ export const kept = (shed: Shed, name: ShelfName): { item: string; amount: numbe
         return undefined;
     }
     const { items } = SHELVES[name];
-    return isTool(name) ? { item: items[has - 1], amount: 1 } : { item: items[0], amount: has };
+    const [first] = items;
+    // Of a tool the number says which it is, and of the rest how many
+    const item = isTool(name) ? items[has - 1] : first;
+    return { item, amount: isTool(name) ? 1 : has };
 };
 
 /** How many more of it go in. */

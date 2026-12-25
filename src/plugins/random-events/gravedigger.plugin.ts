@@ -1,3 +1,4 @@
+import { objectNumber } from '@engine/action/hook/hook-refs';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
@@ -53,10 +54,12 @@ const SKULL = 'rs:item:7611';
 const BONES = 'rs:item:7598';
 const COFFIN_HOLDS = 9;
 
-/** The graves west to east, each with its stone. A grave stands empty as the object five on. */
-const GRAVES = [12721, 12722, 12723, 12724, 12725];
-const STONES = [12716, 12717, 12718, 12719, 12720];
-const EMPTY = 5;
+/** The graves west to east, filled and empty, and each one's stone. */
+const GRAVES = ['rs:object/12721', 'rs:object/12722', 'rs:object/12723', 'rs:object/12724', 'rs:object/12725'];
+const EMPTY_GRAVES = ['rs:object/12726', 'rs:object/12727', 'rs:object/12728', 'rs:object/12729', 'rs:object/12730'];
+const STONES = ['rs:object/12716', 'rs:object/12717', 'rs:object/12718', 'rs:object/12719', 'rs:object/12720'];
+/** Which of them an object is. */
+const placeIn = (row: string[], { objectId }: LandscapeObject): number => row.findIndex(key => objectNumber(key) === objectId);
 
 const COFFIN_WINDOW = 141;
 const FIRST_HELD = 3;
@@ -223,7 +226,7 @@ const bends = async (player: Player): Promise<boolean> => {
 
 const takesCoffin: objectInteractionActionHandler = async ({ player, object }) => {
     const graveyard = graveyardOf(player);
-    const grave = GRAVES.indexOf(object.objectId);
+    const grave = placeIn(GRAVES, object);
     const dead = graveyard?.graves[grave];
     if (!graveyard || dead === null || dead === undefined) {
         return;
@@ -236,13 +239,13 @@ const takesCoffin: objectInteractionActionHandler = async ({ player, object }) =
         graveyard.graves[grave] = null;
         player.giveItem(gameId(DEAD[dead].coffin));
         player.sendMessage('You take the coffin from the grave.');
-        void player.instance.replaceGameObject(object.objectId + EMPTY, object);
+        void player.instance.replaceGameObject(objectNumber(EMPTY_GRAVES[grave])!, object);
     }
 };
 
 const putsCoffin: itemOnObjectActionHandler = async ({ player, object, item }) => {
     const graveyard = graveyardOf(player);
-    const grave = GRAVES.indexOf(object.objectId - EMPTY);
+    const grave = placeIn(EMPTY_GRAVES, object);
     const dead = COFFINS.findIndex(coffin => gameId(coffin) === item.itemId);
     if (!graveyard || graveyard.graves[grave] !== null || dead === -1) {
         return;
@@ -250,7 +253,7 @@ const putsCoffin: itemOnObjectActionHandler = async ({ player, object, item }) =
     if ((await bends(player)) && player.removeFirstItem(item.itemId) !== -1) {
         graveyard.graves[grave] = dead;
         player.sendMessage('You put the coffin into the grave.');
-        const full: LandscapeObject = { ...object, objectId: GRAVES[grave] };
+        const full: LandscapeObject = { ...object, objectId: objectNumber(GRAVES[grave])! };
         void player.instance.replaceGameObject(full, object);
     }
 };
@@ -260,7 +263,7 @@ const readsStone: objectInteractionActionHandler = ({ player, object }) => {
     if (!graveyard) {
         return;
     }
-    const { sign } = DEAD[graveyard.stones[STONES.indexOf(object.objectId)]];
+    const { sign } = DEAD[graveyard.stones[placeIn(STONES, object)]];
     player.sendMessage('You examine the gravestone. It shows...');
     player.interfaceState.openWidget(STONE_WINDOW, { slot: 'chatbox' });
     const { outgoingPackets: client } = player;
@@ -294,8 +297,6 @@ const checksCoffin = ({ player, itemId }: { player: Player; itemId: number }): v
     );
 };
 
-const refs = (ids: number[]) => ids.map(id => `rs:object/${id}` as const);
-
 export default {
     pluginId: 'rs:random_event_gravedigger',
     hooks: [
@@ -308,15 +309,15 @@ export default {
             walkTo: true,
             handler: talksToLeo,
         },
-        { type: 'object_interaction', objectIds: refs(GRAVES), options: 'take-coffin', walkTo: true, handler: takesCoffin },
+        { type: 'object_interaction', objectIds: GRAVES, options: 'take-coffin', walkTo: true, handler: takesCoffin },
         {
             type: 'item_on_object',
-            objectIds: refs(GRAVES.map(grave => grave + EMPTY)),
+            objectIds: EMPTY_GRAVES,
             itemIds: COFFINS,
             walkTo: true,
             handler: putsCoffin,
         },
-        { type: 'object_interaction', objectIds: refs(STONES), options: 'read', walkTo: true, handler: readsStone },
+        { type: 'object_interaction', objectIds: STONES, options: 'read', walkTo: true, handler: readsStone },
         { type: 'object_interaction', objectIds: 'rs:object/12731', options: 'deposit', walkTo: true, handler: openDepositBoxInterface },
         { type: 'item_interaction', itemIds: COFFINS, options: 'check', handler: checksCoffin },
         // The stone's own "Click here to continue"
