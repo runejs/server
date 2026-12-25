@@ -40,6 +40,7 @@ import {
     duellists,
     widget,
 } from './util/duellists';
+import { listen } from './util/listen';
 
 /**
  * Duels at the Duel Arena between two clients, on the 435's own screens: the challenge from the menu and from the chatbox, the
@@ -118,9 +119,17 @@ describe('duels at the Duel Arena', () => {
         await d.second.screenshot('.harness/duel-sure.png');
         expect(held(winner)[COINS]).toBe(1000);
 
+        const heard = listen(d.time);
+        const jingles = (): number[] =>
+            heard
+                .splice(0)
+                .filter(({ jingle }) => jingle)
+                .map(({ id }) => id);
         await d.first.click(widget(CONFIRM_SCREEN, 143));
         await d.second.click(widget(CONFIRM_SCREEN, 143));
         await d.time.advance(2);
+        // duel_start
+        expect(jingles()).toEqual([97]);
         // In one of the three without obstacles, their stakes laid down and their helmets off
         const ring = PLAIN_RINGS.find(area => areaContains(area, winner.position));
         expect(ring && areaContains(ring, loser.position)).toBe(true);
@@ -144,6 +153,8 @@ describe('duels at the Duel Arena', () => {
 
         expect(await chat(d.first)).toContain(`Well done! You have defeated ${loser.displayName}!`);
         expect(await screenOf(d.first)).toBe(VICTORY_SCREEN);
+        // duel_win2, and nothing between the two
+        expect(jingles()).toEqual([98]);
         await d.first.screenshot('.harness/duel-won.png');
         for (const player of [winner, loser]) {
             expect(areaContains(HOSPITAL, player.position)).toBe(true);
