@@ -1,5 +1,5 @@
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
 import { box } from '@plugins/skills/cooking/by-hand';
 import { type Order, endOrder, minutesUp, orderOf, timeLine } from './orders';
 
@@ -23,30 +23,30 @@ export const dropLate = async (player: Player): Promise<void> => {
     );
 };
 
-/** Tells an order's time each whole minute, until it is delivered or too late; gone with the player, and begun again at their login. */
+/**
+ * Tells an order's time each whole minute, until it is delivered or too late; gone with the player, and begun again at their login.
+ * By the world's ticks, as a wait of the player's own would shut the conversation they are in.
+ */
 export const watchClock = async (player: Player): Promise<void> => {
     const order = orderOf(player);
     if (!order) {
         return;
     }
     let told = minutesUp(order.until);
-    try {
-        for (;;) {
-            await player.tickQueue.requestTicks({ ticks: LOOK_TICKS, type: QueueType.SOFT });
-            if (orderOf(player) !== order) {
-                return;
-            }
-            const minutes = minutesUp(order.until);
-            if (minutes <= 0) {
-                await dropLate(player);
-                return;
-            }
-            if (minutes < told) {
-                told = minutes;
-                player.sendMessage(timeLine(minutes));
-            }
+    for (;;) {
+        await activeWorld.ticks(LOOK_TICKS);
+        // Not them either once they have logged in again: that player has a clock of their own
+        if (activeWorld.playerList[player.worldIndex] !== player || orderOf(player) !== order) {
+            return;
         }
-    } catch {
-        // They have left the world
+        const minutes = minutesUp(order.until);
+        if (minutes <= 0) {
+            await dropLate(player);
+            return;
+        }
+        if (minutes < told) {
+            told = minutes;
+            player.sendMessage(timeLine(minutes));
+        }
     }
 };
