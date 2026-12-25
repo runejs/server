@@ -258,6 +258,7 @@ describe('The Restless Ghost', () => {
             view: string;
             complete: boolean;
             light: [number | null, boolean];
+            at: string;
         }> = [];
         for (let tick = 0; tick < 40; tick++) {
             const { observations } = await time.advance(1);
@@ -271,6 +272,7 @@ describe('The Restless Ghost', () => {
                 view: camera?.active ? `${x},${y},${heightAboveFloor}` : 'own',
                 complete: server().getQuest(QUEST).complete,
                 light: [server().interfaceState.screenOverlayWidget, server().interfaceState.widgetOpen('screen', QUEST_SCROLL)],
+                at: server().position.key,
             });
         }
         const on = (of: (observation: Observation) => boolean): number[] =>
@@ -287,6 +289,9 @@ describe('The Restless Ghost', () => {
         // "stranger.." three ticks after "Release! Thank you", the whirlwind out of the door after seven, and after nine the view from outside
         expect(thanks - placed).toBeGreaterThanOrEqual(4);
         expect(thanks - placed).toBeLessThanOrEqual(6);
+        // Where they laid it down, until the ghost stands before them in the light
+        const stands = new Set(seen.slice(placed, thanks - 1).map(({ at }) => at));
+        expect([...stands]).toEqual([seen[placed].at]);
         expect(inside).toBe(thanks);
         expect([says('stranger..'), outside, ...flights].map(tick => tick - thanks)).toEqual([3, 9, 7, 9, 11]);
         expect(on(o => o.type === 'npc.animation' && o.id === GHOST_ID && Number(o.animation) === GHOST_VANISH)).toEqual([thanks + 7]);

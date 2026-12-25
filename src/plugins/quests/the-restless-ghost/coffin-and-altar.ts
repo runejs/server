@@ -127,7 +127,7 @@ export const skullOnOpenCoffin: itemOnObjectActionHandler = async ({ player }) =
         }
     };
     // The scroll opens a tick after the first dark picture of the churchyard, before the light is back (QcLBljlGwOo, 6:37.5)
-    await playCutscene(player, ghostReleased(), { onPutBack: laidToRest });
+    await playCutscene(player, ghostReleased(player.position), { onPutBack: laidToRest });
 };
 
 /**

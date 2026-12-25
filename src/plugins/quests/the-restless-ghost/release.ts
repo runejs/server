@@ -46,11 +46,13 @@ const GHOST_SIGH = 748;
 const DOOR = { id: 1530, at: { x: 3247, y: 3193 } };
 const OPEN_DOOR = { id: 1531, at: { x: 3246, y: 3193 }, type: 0, rotation: 1 };
 
-export const ghostReleased = (): Cutscene =>
+/** Until it is dark the player stands in the crypt where they laid the skull down, its door shut again (7_wYkNHq8rs, 12 December 2006, 8:25). */
+export const ghostReleased = (from: { x: number; y: number }): Cutscene =>
     Cutscene.parse({
         id: 'restless_ghost_release',
         // The videos show this copy's southern edge cutting the river off
         stage: { around: { x: 3248, y: 3188 }, radiusChunks: 1 },
+        player: { at: { x: from.x, y: from.y } },
         actors: { ghost: { npc: GHOST, at: GHOST_STANDS, face: 'SOUTH', enters: FADE_IN } },
         fade: false,
         // Four pictures a tick apart: nearly black, two lighter ones with the scroll open, and the full light (QcLBljlGwOo, 6:37 to 6:38.5)
