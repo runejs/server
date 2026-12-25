@@ -224,7 +224,13 @@ describe('duels at the Duel Arena', () => {
         expect(held(loser)).toEqual({ [COINS]: 495, [LOBSTER]: 1, [RUNE_HELM]: 1 });
         await click(first, VICTORY_SCREEN, 92);
         expect(held(winner)).toEqual({ [COINS]: 1005, [LOBSTER]: 2, [RUNE_HELM]: 1 });
-        expect((await optionsOn(first, scene.secondUsername))[0]).not.toBe('Fight');
+        // Each has come to a place of their own in the hospital, maybe out of the other's sight
+        winner.teleport(new Position(AT.x, AT.y, 0));
+        loser.teleport(new Position(BESIDE.x, BESIDE.y, 0));
+        await time.advance(3);
+        const afterwards = await optionsOn(first, scene.secondUsername);
+        expect(afterwards).toContain('Challenge');
+        expect(afterwards).not.toContain('Fight');
         expect(winner.interfaceState.screenOverlayWidget).toBe(AXE);
     }, 400_000);
 
