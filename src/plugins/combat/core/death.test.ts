@@ -34,6 +34,8 @@ describe('an NPC that dies', () => {
 
     it('stands as long as its config says, and lies as long as ever after it', async () => {
         const plain = await death({ deathTicks: 3 });
-        expect(await death({ deathTicks: 3, fallsAfter: 1 })).toEqual({ falls: 1, gone: plain.gone + 1 });
+        // Killed between ticks here, from where a wait counts from the coming tick; in the game it dies in its own turn
+        const late = plain.gone - 3;
+        expect(await death({ deathTicks: 3, fallsAfter: 1 })).toEqual({ falls: 1 + late, gone: 4 + late });
     });
 });
