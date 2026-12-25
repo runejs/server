@@ -2,14 +2,14 @@ import { gameId } from '@engine/config/item-keys';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { red } from '@plugins/quests/journal-text';
 import type { Home } from './home';
 import type { OwnedHouse } from './owned-house';
 import { piecesOf } from './rooms';
 
 /**
  * The prize for a game in the games room: coins in its chest, which "anyone can add", offered by the owner as they start a game; the winner gets a key to it
- * (Jagex's manual, article 2565, 28 August 2006). The question, the key's line and what the chest says are recorded (OSRS, by the notes of the tsps clone,
- * Prizes.Construction.js).
+ * (Jagex's manual, article 2565, 28 August 2006). The question, the key's line and what the chest says are recorded (OSRS, rsprox 2745, 2749, 2756).
  */
 export type HouseGame =
     | 'hoop_and_stick'
@@ -41,8 +41,10 @@ const KEY_SOUND = 933;
 const HOLDS = [500, 1000, 1500];
 const CHESTS = piecesOf('games_room', 'storage');
 const chestIn = ({ rooms }: OwnedHouse): number => CHESTS.findIndex(({ key }) => rooms.some(({ pieces }) => pieces.storage === key));
-/** How many more coins a house's chest takes. */
-export const roomFor = (house: OwnedHouse): number => Math.max(0, (HOLDS[chestIn(house)] ?? 0) - (house.prize ?? 0));
+/** How many coins a house's chest holds at most. */
+export const mostIn = (house: OwnedHouse): number => HOLDS[chestIn(house)] ?? 0;
+
+export const withCommas = (coins: number): string => coins.toLocaleString('en-US');
 
 /** The game a prize is offered for, by the house somebody is in. */
 const offered = new WeakMap<Home, HouseGame>();
@@ -51,7 +53,7 @@ const offered = new WeakMap<Home, HouseGame>();
 export const chestSays = (home: Home): string => {
     const game = offered.get(home);
     return (
-        `You must have a prize key or be in building mode to take the prize. Prize amount: ${home.house.prize ?? 0}. ` +
+        `You must have a prize key or be in building mode to take the prize. Prize amount: ${red(withCommas(home.house.prize ?? 0))}. ` +
         (game ? `The prize will be awarded to ${GOES_TO[game]}.` : 'No game is currently being played for the prize.')
     );
 };

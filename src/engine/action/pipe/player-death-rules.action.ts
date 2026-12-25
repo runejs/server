@@ -25,7 +25,7 @@ export interface PlayerDeathRules {
     dropIn?: WorldInstance;
     // Whether the player comes back in the arena they died in, which stays open: `respawnAt` is a tile of it. It closes unless said
     staysInArena?: boolean;
-    // What the chatbox says of it, when a place has its own words for a death there
+    // What the chatbox says of it, when a place has its own words for a death there; an empty line for none
     says?: string;
     // Whether the killer hears one of the game's lines on the loser; content that has its own says false. They do unless said
     tellKiller?: boolean;

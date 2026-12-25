@@ -50,6 +50,8 @@
         "94": "dice_win",
         "97": "duel_start",
         "98": "duel_win2",
+        "109": "game_lose",
+        "110": "game_win",
         "152": "quest_complete_1",
         "153": "quest_complete_2",
         "154": "quest_complete_3",

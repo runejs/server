@@ -19,7 +19,7 @@ describe("a house's combat room", () => {
     const HAND = equipmentIndex('main_hand');
     const HEAD = equipmentIndex('head');
     const Id = { rack: 13383, boxingRopes: [13129, 13130, 13131, 13132], barrier: 13145, beam: 13142, ends: [13143, 13144] };
-    const Anim = { jab: 3678, bash: 3595, fallOff: 3597 };
+    const Anim = { jab: 3678, bash: 3595 };
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -142,6 +142,7 @@ describe("a house's combat room", () => {
         expect([guest.held('rs:lobster'), guest.self.equipment.items[HAND]?.itemId]).toEqual([1, gameId(GLOVES)]);
         expect(hitpointsOf(guest.self)).toBe(maxHitpointsOf(guest.self));
         expect(isInRing(host.self)).toBe(true);
+        expect(await guest.chat()).not.toContain('Oh dear, you are dead!');
         // Out of the ring nobody is offered a fight
         const { entities } = await friend.look(15);
         const winner = entities.find(({ type, name }) => type === 'player' && name?.toLowerCase().includes(HOST))!;
@@ -180,7 +181,7 @@ describe("a house's combat room", () => {
         expect(spot(host.self)).toEqual([2, 5]);
     });
 
-    it('is whacked off the balance beam with a pugel', async () => {
+    it('is a beam to walk along, and to be knocked off by a blow that lands, sooner or later', async () => {
         await settle('balance_beam');
         put(host.self, { x: 1, y: 5 });
         put(guest.self, { x: 6, y: 5 });
@@ -197,24 +198,42 @@ describe("a house's combat room", () => {
         ] as const) {
             who.self.giveItem(PUGEL);
             await who.use(end, 'Stand-on');
-            await time.advance(7);
+            await time.advance(4);
             expect(who.self.equipment.items[HAND]?.itemId).toBe(gameId(PUGEL));
             expect(who.held(PUGEL)).toBe(1);
         }
         expect([spot(host.self), spot(guest.self)]).toEqual([
-            [3, 5],
-            [4, 5],
+            [2, 5],
+            [5, 5],
         ]);
-        const seen = await beat(friend, host, HOST);
-        expect(seen.winner).toContain(Anim.bash);
-        expect(seen.loser).toContain(Anim.fallOff);
-        expect(spot(host.self)).not.toEqual([3, 5]);
-        expect([host.self.equipment.items[HAND], host.held(PUGEL)]).toEqual([null, 1]);
-        await guest.use(Id.beam, 'Get-down');
+        // Along it, from either end, until they stand side by side
+        for (const who of [host, guest]) {
+            await who.use(Id.beam, 'Stand-on');
+            await time.advance(4);
+        }
+        expect(spot(guest.self)[0] - spot(host.self)[0]).toBe(1);
+        host.self.settings.autoRetaliateEnabled = true;
+        guest.self.settings.autoRetaliateEnabled = true;
+        const bashes = jest.spyOn(host.self, 'playAnimation');
+        await attack(player, GUEST);
+        const isUp = ({ self }: AtHome): boolean => self.equipment.items[HAND]?.itemId === gameId(PUGEL);
+        for (let tick = 0; tick < 6000 && isUp(host) && isUp(guest); tick += 4) {
+            await time.advance(4);
+            [host, guest].filter(isUp).forEach(({ self }) => setHitpoints(self, maxHitpointsOf(self)));
+        }
+        const [down, up] = isUp(host) ? [guest, host] : [host, guest];
+        expect([isUp(down), isUp(up)]).toEqual([false, true]);
+        expect(bashes.mock.calls.map(([animation]) => (typeof animation === 'number' ? animation : animation!.id))).toContain(Anim.bash);
+        bashes.mockRestore();
+        // Beside the beam, with all they had, and not dead
+        expect(spot(down.self)[1]).not.toBe(5);
+        expect(down.held(PUGEL)).toBe(1);
+        expect(isDying(down.self)).toBe(false);
+        await up.use(Id.ends[0], 'Get-down');
         await time.advance(4);
-        expect(spot(guest.self)[1]).not.toBe(5);
-        expect(guest.self.equipment.items[HAND]).toBeNull();
-    });
+        expect(spot(up.self)[1]).not.toBe(5);
+        expect(up.self.equipment.items[HAND]).toBeNull();
+    }, 900_000);
 
     it('keeps its gloves and pugels in the house', async () => {
         await settle('boxing_ring');

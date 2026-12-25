@@ -1,18 +1,22 @@
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerDeathRulesActionHandler } from '@engine/action/pipe/player-death-rules.action';
 import { findItem } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { random } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
 import { setEquipRule } from '@engine/world/actor/player/equip-rules';
 import type { Hold } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
+import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
-import { setFall } from '@plugins/combat/core/death';
+import { isDying } from '@plugins/combat/core/combat-state';
 import { setFightGround } from '@plugins/combat/core/pvp-terms';
 import { isFree } from '@plugins/combat/core/squares';
 import { wieldedWeapon } from '@plugins/combat/core/weapons';
-import { Glide, onObstacle, pDelay, walkOver } from '../agility/obstacles';
+import { Glide, onObstacle, pDelay, tick, walkOver } from '../agility/obstacles';
 import { type Home, homeOf } from './home';
 import type { OwnedRoom } from './owned-house';
 import { PUGEL, RINGS, type RingKind, type Tile, across, around, isSame, nearestOf, objectsOf, ringIn } from './rings';
@@ -35,7 +39,7 @@ interface Fighter {
 const fighters = new WeakMap<Player, Fighter>();
 
 const NAME = 'rs:house_combat_room';
-/** UNVERIFIED (MF-154): that it is Attack and not a duellist's Fight. */
+/** On the others from when one is in, and gone as one is out (OSRS, rsprox 2530, 2770, 2772, 2773). */
 const OPTION = 'Attack';
 
 const HAND = equipmentIndex('main_hand');
@@ -51,11 +55,23 @@ const setPugel = (player: Player, held: boolean): void => {
     player.equipmentChanged();
 };
 
+/** balance_beam_ready and balance_beam_walk, and no other way to go: neither sideways nor at a run. */
+const ON_THE_BEAM = [3594, 3594, 3600, -1, -1, -1, -1];
+const onBeam = (player: Player): void => {
+    player.overrideStance(ON_THE_BEAM);
+    setPugel(player, true);
+};
+const offBeam = (player: Player): void => {
+    if (player.equipment.items[HAND]?.itemId === gameId(PUGEL)) {
+        player.overrideStance(null);
+        setPugel(player, false);
+    }
+};
+
 const stepIn = (player: Player, fighter: Omit<Fighter, 'hold'>): void => {
-    // UNVERIFIED (MF-154): the words. That nobody teleports out of a combat ring is the OSRS wiki's
     const hold = player.lock.hold('encounter', {
         bounds: around(fighter.tiles, fighter.room.level),
-        message: "You can't teleport out of here while you are in the ring.",
+        message: "You can't teleport while in a combat ring.",
         logoutMessage: '',
     });
     fighters.set(player, { ...fighter, hold });
@@ -70,11 +86,12 @@ const stepOut = (player: Player): void => {
     fighters.delete(player);
     fighter.hold.release();
     player.showPlayerOption(OPTION, false);
-    if (fighter.kind === 'balance_beam') {
-        setPugel(player, false);
-    }
 };
-watchHouses({ out: stepOut, anew: stepOut });
+const leaves = (player: Player): void => {
+    offBeam(player);
+    stepOut(player);
+};
+watchHouses({ out: leaves, anew: leaves });
 
 /** Why the player may not go in with what they have on. */
 const refusal = (player: Player, kind: RingKind): string | undefined => {
@@ -107,14 +124,16 @@ const ringOf = (player: Player, tile: Tile & { level: number }) => {
     return ring && { home: home!, room: room!, ...ring };
 };
 
-/** human_get_over_combatring_nogloves, and _redgloves and _bluegloves for one who has those on: 39 client cycles each. */
+/**
+ * human_get_over_combatring_nogloves, and _redgloves and _bluegloves for one who has those on: a tile, the same in and out of all three rings (OSRS, rsprox
+ * 2770 and 2772, 22 climbs; the blue gloves in none of them).
+ */
 const CLIMB_OVER = 3688;
 const CLIMB_IN_GLOVES = new Map([
     [gameId('rs:boxing_gloves'), 3689],
     [gameId('rs:boxing_gloves:7673'), 3690],
 ]);
-/** UNVERIFIED (MF-154): that the body moves over with the climb, from its start to its end. A recording or a film of a climb would settle it. */
-const OVER_CYCLES = 39;
+const OVER = { from: 30, to: 69, ticks: 2 };
 
 const climbOver: objectInteractionActionHandler = async ({ player, object }) => {
     const ring = ringOf(player, object);
@@ -128,11 +147,16 @@ const climbOver: objectInteractionActionHandler = async ({ player, object }) => 
         return;
     }
     const to = at(inside ? object : nearestOf(ring.tiles, player.position), ring.room);
-    stepOut(player);
     await onObstacle(player, async () => {
-        player.playAnimation(CLIMB_IN_GLOVES.get(player.equipment.items[HAND]?.itemId ?? -1) ?? CLIMB_OVER);
-        player.exactMove(to, OVER_CYCLES, towards(player.position, to), true);
-        await pDelay(1);
+        if (!player.interaction.movedSince(player.tickQueue.currentTick - 1)) {
+            // A tick after the click from beside it, as it is a tick after the last step from elsewhere
+            await tick();
+        }
+        stepOut(player);
+        const climb = CLIMB_IN_GLOVES.get(player.equipment.items[HAND]?.itemId ?? -1) ?? CLIMB_OVER;
+        player.playAnimation({ id: climb, delay: OVER.from });
+        player.exactMove(to, OVER.to, towards(player.position, to), true, OVER.from);
+        await pDelay(OVER.ticks - 1);
     });
     if (!inside && homeOf(player) === ring.home) {
         stepIn(player, ring);
@@ -159,27 +183,29 @@ const walkThrough: objectInteractionActionHandler = async ({ player, object }) =
     }
 };
 
-/** balance_beam_getup and balance_beam_jumpoff, and how long they last. */
-const GET_UP = { animation: 3599, cycles: 52, delay: 1 };
-const JUMP_OFF = { animation: 3598, cycles: 66, delay: 1 };
-const FALL_OFF = 3597;
+/** balance_beam_getup, _jumpoff and _falloff, each with the client's cycles the body moves in, a tile (OSRS, rsprox 2530 and 2773). */
+const GET_UP = { animation: 3599, from: 0, to: 37 };
+const JUMP_OFF = { animation: 3598, from: 34, to: 46 };
+const FALL_OFF = { animation: 3597, from: 6, to: 15 };
+/** land_flat */
+const LAND_FLAT = 2469;
+/** How long the pugel is still in one's hands after a fall. */
+const LIES_TICKS = 2;
 
 /** poh_balancebeam_middle, between its two ends. */
 const MIDDLE = 13142;
 
-/**
- * Up on an end of the beam, and along it to meet them in the middle: nobody can walk on it by themselves. "Climbing on to beam.", and that it is only
- * from an end, are recorded (OSRS, by the notes of the tsps clone).
- *
- * UNVERIFIED (MF-154): that they are brought to the middle. "Climb up onto an end of the balance beam, and try to whack your opponent down!" (Jagex) and
- * its walk, balance_beam_walk, are all there is. A film of two on a beam would settle it.
- */
+/** Up on an end of the beam, and for one who is on it along to where they click. */
 const standOn: objectInteractionActionHandler = async ({ player, object }) => {
     const ring = ringOf(player, object);
-    if (!ring || fighters.has(player)) {
+    if (!ring) {
         return;
     }
     const { home, room, tiles } = ring;
+    if (fighters.get(player)?.kind === 'balance_beam') {
+        await alongBeam(player, home, object);
+        return;
+    }
     if (object.objectId === MIDDLE) {
         player.sendMessage('You should get on the balance beam at one end.');
         return;
@@ -189,23 +215,44 @@ const standOn: objectInteractionActionHandler = async ({ player, object }) => {
         player.sendMessage(why);
         return;
     }
-    const [end, middle] = isSame(tiles[0], object) ? tiles : [...tiles].reverse();
-    if (isTaken(home, end) || isTaken(home, middle)) {
+    const [end, next] = isSame(tiles[0], object) ? tiles : [...tiles].reverse();
+    if (isTaken(home, end)) {
         // UNVERIFIED (MF-154): ours
         player.sendMessage('Somebody is standing there already.');
         return;
     }
     player.sendMessage('Climbing on to beam.');
-    stepIn(player, ring);
-    setPugel(player, true);
+    onBeam(player);
     await onObstacle(player, async () => {
         player.playAnimation(GET_UP.animation);
-        player.exactMove(at(end, room), GET_UP.cycles, towards(end, middle), true);
-        await pDelay(GET_UP.delay);
-        if (homeOf(player) === home) {
-            await walkOver(player, middle.x - end.x, middle.y - end.y);
-        }
+        player.exactMove(at(end, room), GET_UP.to, towards(end, next), true, GET_UP.from);
+        await tick();
     });
+    if (homeOf(player) === home) {
+        stepIn(player, ring);
+    }
+};
+
+/** A tile a tick, as far as nobody is in the way. */
+const alongBeam = async (player: Player, home: Home, { x, y }: Tile): Promise<void> => {
+    const [dx, dy] = [Math.sign(x - player.position.x), Math.sign(y - player.position.y)];
+    while (!isSame(player.position, { x, y }) && fighters.get(player)?.kind === 'balance_beam') {
+        if (isTaken(home, { x: player.position.x + dx, y: player.position.y + dy })) {
+            return;
+        }
+        await walkOver(player, dx, dy);
+    }
+};
+
+/** Off the beam to a side of it where there is room, whichever way it lies. */
+const down = (player: Player, { tiles, room }: Fighter, { animation, from, to }: typeof GET_UP): void => {
+    const { x, y } = player.position;
+    const [dx, dy] = tiles[0].x === tiles[1].x ? [1, 0] : [0, 1];
+    const beside = [1, -1].map(way => at({ x: x + way * dx, y: y + way * dy }, room));
+    const lands = beside.find(tile => isFree(player, tile)) ?? beside[0];
+    stepOut(player);
+    player.playAnimation(animation);
+    player.exactMove(lands, to, towards(player.position, lands), true, from);
 };
 
 const getDown: objectInteractionActionHandler = async ({ player }) => {
@@ -213,17 +260,35 @@ const getDown: objectInteractionActionHandler = async ({ player }) => {
     if (fighter?.kind !== 'balance_beam') {
         return;
     }
-    const { tiles, room } = fighter;
-    // To either side of it, whichever way it lies
-    const { x, y } = player.position;
-    const sideways = tiles[0].x === tiles[1].x ? [1, 0] : [0, 1];
-    const beside = [1, -1].map(way => at({ x: x + way * sideways[0], y: y + way * sideways[1] }, room));
-    const to = beside.find(tile => isFree(player, tile)) ?? beside[0];
-    stepOut(player);
+    offBeam(player);
     await onObstacle(player, async () => {
-        player.playAnimation(JUMP_OFF.animation);
-        player.exactMove(to, JUMP_OFF.cycles, towards(player.position, to), true);
-        await pDelay(JUMP_OFF.delay);
+        down(player, fighter, JUMP_OFF);
+        await tick();
+    });
+};
+
+/**
+ * A blow that lands may knock one off the beam, whatever hitpoints they have left: 2 of 78 did, and none of 226 that did nothing (OSRS, rsprox 2530 and
+ * 2773, two pairs of players). They have lost, and nothing else.
+ *
+ * UNVERIFIED (MF-154): that it is as likely for everybody. "Fighting on the beam is a test of agility as well as combat" (the game book): so Agility should
+ * tell, but by how much nobody has written, and two falls do not show. More recorded fights of players of known Agility would settle it.
+ */
+const KNOCKED_OFF = 2 / 78;
+const struck: combatHitActionHandler = async ({ hit, source, target }) => {
+    if (!isPlayer(target) || !source || !isPlayer(source) || hit.damage === 0 || isDying(target)) {
+        return;
+    }
+    const fighter = fighters.get(target);
+    if (fighter?.kind !== 'balance_beam' || fighters.get(source)?.room !== fighter.room || random() >= KNOCKED_OFF) {
+        return;
+    }
+    source.interaction.cancel();
+    activeWorld.playLocationSound(target.position, target.instance.instanceId, LAND_FLAT, 1, SOUND_REACH);
+    await onObstacle(target, async () => {
+        down(target, fighter, FALL_OFF);
+        await activeWorld.ticks(LIES_TICKS);
+        offBeam(target);
     });
 };
 
@@ -243,17 +308,11 @@ setFightGround(NAME, (player, other, means) => {
 
 setEquipRule(NAME, (player, item) => {
     const fighter = fighters.get(player);
-    return fighter && !RINGS[fighter.kind].wears(item) ? [RINGS[fighter.kind].onlyThat] : undefined;
+    return fighter && !RINGS[fighter.kind].wears(item) ? [RINGS[fighter.kind].onlyPutsOn] : undefined;
 });
 
-/**
- * One is beaten when the last of their hitpoints is gone, on the beam as in the rings.
- *
- * UNVERIFIED (MF-154): that nobody falls off the beam sooner. "The first person to fall off the balance beam is considered the loser" (the OSRS wiki),
- * and of what makes them fall nothing is written. A film of two on a beam to the end would settle it.
- */
-setFall(NAME, player => (fighters.get(player)?.kind === 'balance_beam' ? FALL_OFF : undefined));
-
+/** How far off a fall is heard. */
+const SOUND_REACH = 10;
 const ROOM_TILES = 8;
 
 /** Somewhere in the room that is not in the ring. */
@@ -273,10 +332,11 @@ const beaten: playerDeathRulesActionHandler = ({ player, rules }) => {
         rules.dropItems = false;
         rules.respawnAt = beside;
         rules.staysInArena = true;
+        rules.says = '';
     }
 };
 
-/** The question and the names are recorded (OSRS, by the notes of the tsps clone). */
+/** The question and the names are recorded (OSRS, rsprox 2768). */
 const RACK: Stock = [
     ['rs:boxing_gloves', 'Red boxing gloves'],
     ['rs:boxing_gloves:7673', 'Blue boxing gloves'],
@@ -289,12 +349,7 @@ const HAS = [2, 4, 5];
 const racks = new Map(piecesOf('combat_room', 'storage').map(({ objects }, place) => [objects[0], RACK.slice(0, HAS[place])]));
 
 const search: objectInteractionActionHandler = ({ player, object }) =>
-    takeFrom(
-        player,
-        racks.get(object.objectId)!,
-        'You need at least one free inventory space to take from the rack.',
-        'What do you want to take?',
-    );
+    takeFrom(player, racks.get(object.objectId)!, "You don't have any free inventory space.", 'What do you want to take?');
 
 const ROPES = (['boxing_ring', 'fencing_ring', 'combat_ring'] as const).flatMap(objectsOf);
 /** The magic barriers round the pedestals. */
@@ -313,6 +368,7 @@ export default {
         // After the arena's own, which puts whoever dies in a house outside it
         { type: 'player_death_rules', priority: -10, handler: beaten },
         // After the respawn, which is at 10
-        { type: 'player_death', handler: ({ player }) => stepOut(player) },
+        { type: 'player_death', handler: ({ player }) => leaves(player) },
+        { type: 'combat_hit', targets: 'player', sources: 'player', handler: struck },
     ],
 } satisfies ContentPlugin;

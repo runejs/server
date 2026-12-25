@@ -1,4 +1,4 @@
-import { chestSays, endGame, offerPrize, roomFor } from './prizes';
+import { chestSays, endGame, mostIn, offerPrize } from './prizes';
 
 let mockAnswer = true;
 jest.mock('@engine/world/instances', () => ({ WorldInstance: jest.fn() }));
@@ -18,17 +18,16 @@ const homeWith = (storage: string, prize?: number) => {
     return {
         owner,
         home: { owner, house } as never as Parameters<typeof offerPrize>[1],
-        house: house as never as Parameters<typeof roomFor>[0],
+        house: house as never as Parameters<typeof mostIn>[0],
     };
 };
 
 describe('the prize of a games room', () => {
     it('is no more than its chest holds', () => {
-        expect(['oak_prize_chest', 'teak_prize_chest', 'mahogany_prize_chest'].map(chest => roomFor(homeWith(chest).house))).toEqual([
+        expect(['oak_prize_chest', 'teak_prize_chest', 'mahogany_prize_chest'].map(chest => mostIn(homeWith(chest).house))).toEqual([
             500, 1000, 1500,
         ]);
-        expect(roomFor(homeWith('oak_prize_chest', 400).house)).toBe(100);
-        expect(roomFor({ rooms: [] } as never)).toBe(0);
+        expect(mostIn({ rooms: [] } as never)).toBe(0);
     });
 
     it('goes to the winner of the game its owner offers it for, once', async () => {
@@ -36,7 +35,7 @@ describe('the prize of a games room', () => {
         const guest = someone();
         mockAnswer = true;
         await offerPrize(guest as never, home, 'dartboard');
-        expect(chestSays(home)).toContain('Prize amount: 300. No game is currently being played for the prize.');
+        expect(chestSays(home)).toContain('Prize amount: <col=800000>300</col>. No game is currently being played for the prize.');
         await offerPrize(owner as never, home, 'dartboard');
         await offerPrize(owner as never, home, 'hangman');
         expect(chestSays(home)).toContain('The prize will be awarded to the winner of the darts game.');
@@ -59,6 +58,6 @@ describe('the prize of a games room', () => {
         expect(chestSays(home)).toContain('No game');
         const empty = homeWith('oak_prize_chest');
         await offerPrize(empty.owner as never, empty.home, 'jester');
-        expect(chestSays(empty.home)).toContain('Prize amount: 0. No game');
+        expect(chestSays(empty.home)).toContain('Prize amount: <col=800000>0</col>. No game');
     });
 });

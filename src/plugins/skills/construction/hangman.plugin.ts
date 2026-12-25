@@ -7,6 +7,7 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 import { FORMS, Hangman, MOST_LETTERS, WORDS } from './hangman';
 import { type Home, homeOf } from './home';
@@ -16,11 +17,11 @@ import { watchHouses } from './visits';
 
 /**
  * Hangman in the games room, for everybody in the house: the figure stands in the machine's place while it is played (3944 to 3953, "Guess-letter" and
- * "Banish"; the hanged one has "Reset"), and its window (393) is in the chatbox. What is said, the sound and the turns are recorded (OSRS, by the notes of
- * the tsps clone, Hangman.Construction.js); "Hangman word:" is on a film of 2006-07 too (SlF81mtidlA, 1:45).
+ * "Banish"; the hanged one has "Reset"), and its window (393) is in the chatbox, a guess at a time. The words, the turns, the sounds and the tick between a
+ * guess and its answer are recorded (OSRS, rsprox 2747 to 2751); "Hangman word:" is on a film of 2006-07 too (SlF81mtidlA, 1:45).
  *
- * UNVERIFIED (MF-156): that a turn waits only for others who have guessed in the same game, and that the word is told when he hangs. A film or a recording of
- * two at it, and of one lost, would settle both.
+ * UNVERIFIED (MF-156): that a turn waits only for others who have guessed in the same game, and all of a game that is lost, which nobody has recorded: that
+ * the word is told as he hangs. A film or a recording would settle both.
  */
 const MACHINE = piecesOf('games_room', 'game').find(({ key }) => key === 'hangman')!.objects;
 const FIGURES = Array.from({ length: FORMS }, (_, form) => (form === 0 ? 'rs:hangman_game' : `rs:hangman_game:${3944 + form}`));
@@ -28,8 +29,8 @@ const FIGURES = Array.from({ length: FORMS }, (_, form) => (form === 0 ? 'rs:han
 const BOARD = 393;
 const ALPHABET = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const Child = { GUESS: 27, GUESSED: 28, WORD: 29, HOW: 31 } as const;
-/** poh_select */
-const WRONG = 970;
+/** poh_select, for the one who guesses */
+const GUESSED = 970;
 
 interface Played {
     game: Hangman;
@@ -37,12 +38,20 @@ interface Played {
     machine: LandscapeObject;
     /** Who has guessed in it, the last of them last. */
     guessers: Player[];
+    /** A guess has been made and its answer is still to come. */
+    answering?: boolean;
 }
 const played = new WeakMap<Home, Played>();
 /** The letters somebody is putting together, to guess them at once. */
 const together = new WeakMap<Player, string[]>();
 
 const tellAll = ({ instance }: Home, line: string): void => instance.players.forEach(player => player.sendMessage(line));
+
+/** The word as it is known, from the figure and in every chatbox. */
+const tellWord = (home: Home, { game, figure }: Played): void => {
+    figure.say(game.shown);
+    tellAll(home, `Hangman word: ${game.shown}`);
+};
 
 const packAway = (home: Home): void => {
     const now = played.get(home);
@@ -94,10 +103,10 @@ const activate: objectInteractionActionHandler = async ({ player, object }) => {
         return;
     }
     home.instance.despawnGameObject(object);
-    const game = aWord();
-    played.set(home, { game, figure, machine: object, guessers: [] });
+    const now: Played = { game: aWord(), figure, machine: object, guessers: [] };
+    played.set(home, now);
+    tellWord(home, now);
     player.sendMessage('You activate the hangman game.');
-    tellAll(home, `Hangman word: ${game.shown}`);
 };
 
 const showBoard = (player: Player, { shown }: Hangman): void => {
@@ -116,37 +125,38 @@ const look: npcInteractionActionHandler = ({ player }) => {
     }
 };
 
-const guess = (player: Player, home: Home, now: Played, letters: string[]): void => {
+const guess = async (player: Player, home: Home, now: Played, letters: string[]): Promise<void> => {
     const { game, guessers, figure } = now;
-    const close = (): void => player.interfaceState.closeWidget('chatbox', BOARD);
-    if (guessers.at(-1) === player && guessers.some(other => other !== player && homeOf(other) === home)) {
-        close();
+    player.interfaceState.closeWidget('chatbox', BOARD);
+    if (now.answering || (guessers.at(-1) === player && guessers.some(other => other !== player && homeOf(other) === home))) {
         player.sendMessage("You've just had your turn.");
         return;
     }
     guessers.push(player);
+    player.playSound(GUESSED);
     if (!game.guess(letters)) {
-        home.instance.players.forEach(each => each.playSound(WRONG));
         figure.changeType(FIGURES[game.form]);
     }
+    now.answering = true;
+    await schedule(1);
+    now.answering = false;
+    if (played.get(home) !== now) {
+        return;
+    }
     if (game.won) {
-        close();
         tellAll(home, `Hangman word: ${game.word}! ${player.displayName} is the winner!`);
+        player.music.jingle('game_win');
         endGame(home, 'hangman', player);
         putBack(home);
-        return;
-    }
-    if (game.lost) {
-        close();
+    } else if (game.lost) {
         tellAll(home, `Hangman word: ${game.word}!`);
         endGame(home, 'hangman');
-        return;
+    } else {
+        tellWord(home, now);
     }
-    tellAll(home, `Hangman word: ${game.shown}`);
-    showBoard(player, game);
 };
 
-const click: buttonActionHandler = ({ player, buttonId }) => {
+const click: buttonActionHandler = async ({ player, buttonId }) => {
     const home = homeOf(player);
     const now = home && played.get(home);
     if (!now || now.game.won || now.game.lost) {
@@ -159,7 +169,7 @@ const click: buttonActionHandler = ({ player, buttonId }) => {
             together.set(player, []);
             player.outgoingPackets.toggleWidgetVisibility(BOARD, Child.HOW, false);
         } else if (picked.length > 0) {
-            guess(player, home, now, picked);
+            await guess(player, home, now, picked);
         }
         return;
     }
@@ -168,7 +178,7 @@ const click: buttonActionHandler = ({ player, buttonId }) => {
         return;
     }
     if (!picked) {
-        guess(player, home, now, [letter]);
+        await guess(player, home, now, [letter]);
     } else if (picked.length === MOST_LETTERS) {
         player.sendMessage('You can only guess five letters.');
     } else if (!picked.includes(letter)) {
@@ -190,7 +200,7 @@ const reset: npcInteractionActionHandler = async ({ player }) => {
     now.game = aWord();
     now.guessers = [];
     now.figure.changeType(FIGURES[0]);
-    tellAll(home, `Hangman word: ${now.game.shown}`);
+    tellWord(home, now);
 };
 
 const banish: npcInteractionActionHandler = ({ player }) => {

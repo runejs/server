@@ -62,17 +62,31 @@ describe("a house's games room", () => {
         await scene.destroy();
     });
 
-    it('takes coins from anybody into the chest, five hundred at most, and shows them to one without a key', async () => {
+    it('adds coins to the chest for anybody, five hundred at most, and says how it stands to one without a key', async () => {
+        const said = async (): Promise<string> => {
+            const { widgets } = await friend.interfaces();
+            return [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].map(({ text }) => text).join(' ');
+        };
+        const adds = async (amount: number): Promise<void> => {
+            await guest.use(Id.chest, 'Open');
+            await guest.until(async () => (await said()).includes('Prize amount:'));
+            expect(await said()).toContain('No game is currently being played');
+            await guest.choose('Click here to continue');
+            await guest.choose('Yes');
+            await friend.say(`${amount}`);
+            await time.advance(2);
+        };
         guest.self.giveItem({ itemId: gameId(COINS), amount: 800 });
-        await guest.useOn(COINS, Id.chest);
+        await adds(501);
+        expect(await said()).toContain('That chest can only store 500 coins.');
+        expect(prize()).toBeUndefined();
+        await guest.choose('Click here to continue');
+        await adds(500);
+        expect(await said()).toContain('You add 500 coins.');
         expect([prize(), guest.held(COINS)]).toEqual([500, 300]);
-        await guest.use(Id.chest, 'Open');
-        await time.advance(4);
-        const { widgets } = await friend.interfaces();
-        const said = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].map(({ text }) => text).join(' ');
-        expect(said).toContain('Prize amount: 500.');
-        expect(said).toContain('No game is currently being played for the prize.');
-        expect(prize()).toBe(500);
+        await guest.choose('Click here to continue');
+        await time.advance(5);
+        expect(await guest.see(Id.chest)).toHaveLength(1);
     });
 
     it('is asked whether the prize is for the game, and puts the figure in the place of the machine', async () => {
@@ -104,8 +118,9 @@ describe("a house's games room", () => {
             if ((await word(host)) === shown) {
                 wrong.add(best);
             }
-            if (guesses === 1) {
+            if (guesses === 1 && (await word(host)).includes('_')) {
                 // The same one again: not before the other
+                await openBoard(turn);
                 await press(turn, 'Q');
                 expect(await turn.chat()).toContain("You've just had your turn.");
             }
@@ -138,6 +153,7 @@ describe("a house's games room", () => {
         await host.press(Id.board, Id.guess);
         expect(await word(host)).toMatch(/^_+$/);
         for (let wrong = 2; wrong < FORMS; wrong++) {
+            await openBoard(host);
             await press(host, 'Q');
         }
         expect(await word(host)).not.toContain('_');
@@ -147,5 +163,36 @@ describe("a house's games room", () => {
         await clickInView(player, time, (await figure(host))!.ref, 'Banish');
         await host.until(async () => (await figure(host)) === undefined);
         expect(await host.see(Id.machine)).toHaveLength(1);
+    });
+
+    it('has ten hoops for each of them, thrown from where they stand, and a board of who scores what', async () => {
+        await host.settle([{ kind: 'games_room', ...ROOM, turn: 0, pieces: { ranging_game: 'hoop_and_stick' } }]);
+        void visit(guest.self, homeOf(host.self)!, () => true);
+        await time.advance(4);
+        await host.standIn(ROOM, { x: 3, y: 4 });
+        await guest.standIn(ROOM, { x: 4, y: 5 });
+        const before = [host, guest].map(({ self }) => self.skills.ranged.exp);
+        const STICK = [13398, 13399];
+        const board = async (who: AtHome): Promise<Map<number, string>> =>
+            new Map(((await channelOf(who).interfaces()).widgets.walkable ?? []).map(({ id, text }) => [id & 0xffff, text ?? '']));
+        for (const who of [host, guest]) {
+            const stood = who.self.position.copy();
+            for (let shot = 1; shot <= 10; shot++) {
+                const [stick] = await who.see(...STICK);
+                await clickInView(channelOf(who), time, stick.ref, 'Hoop');
+                await time.advance(3);
+                const row = who === host ? 0 : 1;
+                expect((await board(who)).get(10 + row)).toBe(`${shot}`);
+            }
+            expect(who.self.position.equals(stood)).toBe(true);
+        }
+        const seen = await board(host);
+        const scores = [14, 15].map(child => Number(seen.get(child)));
+        const gained = [host, guest].map(({ self }, at) => self.skills.ranged.exp - before[at]);
+        expect(gained).toEqual(scores.map(score => score * 2.5));
+        const best = Math.max(...scores);
+        expect([18, 19].map(child => seen.get(child))).toEqual(scores.map(score => (score === best ? 'Winner!' : '')));
+        await time.advance(22);
+        expect((await player.look(0)).interfaces.walkable).toBeNull();
     });
 });
