@@ -240,7 +240,8 @@ const handIn = (player: Player, stage: number): { tree: DialogueTree; completes:
     } else {
         const remaining = still - giving;
         tree.push(
-            text => `You give Fred ${giving} ${giving === 1 ? 'ball' : 'balls'} of wool.`,
+            // One is "a ball" on a video of 7 October 2005 (eQEYx8hwA_I, 9:28)
+            text => `You give Fred ${giving === 1 ? 'a ball' : `${giving} balls`} of wool.`,
             player => [Emote.GENERIC, `That's all I've got so far.`],
             fred => [Emote.GENERIC, `I need ${remaining} more before I can pay you.`],
             player => [Emote.GENERIC, `Ok I'll work on it.`],
