@@ -96,24 +96,16 @@ const searchHay =
 
 const open =
     (openId: (object: LandscapeObject) => number, animation: number, ticks: number, sound?: string): objectInteractionActionHandler =>
-    ({ player, object }) => {
-        player.playAnimation(animation);
-        if (sound !== undefined) {
-            player.playSound(sound);
-        }
-        void player.instance.replaceGameObject(openId(object), object, ticks);
-    };
+    ({ player, object }) =>
+        afterTheGesture(player, { animation, sound }, () => void player.instance.replaceGameObject(openId(object), object, ticks));
 
 const shut =
     (closedId: number, sound?: string): objectInteractionActionHandler =>
-    ({ player, object }) => {
-        player.playAnimation(CLOSE_ANIMATION);
-        if (sound !== undefined) {
-            player.playSound(sound);
-        }
-        player.instance.despawnGameObject(object);
-        player.instance.showGameObject({ ...object, objectId: closedId });
-    };
+    ({ player, object }) =>
+        afterTheGesture(player, { animation: CLOSE_ANIMATION, sound }, () => {
+            player.instance.despawnGameObject(object);
+            player.instance.showGameObject({ ...object, objectId: closedId });
+        });
 
 /** Coffins: a line and a creak each way, and no animation (Lost City 377's coffins.rs2). */
 // UNVERIFIED (SO-4): the lines and the time it stays open are Lost City 377's; no recording has a coffin of these.
