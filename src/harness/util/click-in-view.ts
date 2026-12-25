@@ -35,7 +35,7 @@ export const clickInView = async (player: PlayerChannel, time: Lockstep, ref: st
     throw new Error(`${option} is not offered for ${ref} from any angle tried`);
 };
 
-/** How far about a tile, and how far above it, something thin that hangs there is looked for, in pixels. */
+/** How far about a tile, and how far above it, something thin is looked for, in pixels. */
 const ASIDE = 90;
 const ABOVE = 200;
 /** Closer than a rope is wide, and than its knots are high. */
@@ -44,10 +44,11 @@ const STEP_UP = 15;
 const HEADINGS = 6;
 
 /**
- * Clicks an option on something thin that hangs over a tile, by going over that part of the view with the mouse until the client offers
- * it. The rope of a swing six tiles long hangs over the middle of them, where pointing at the object by its own tile never finds it.
+ * Clicks an option on something thin over a tile, by going over that part of the view with the mouse until the client offers it: the rope
+ * of a swing six tiles long, which hangs over the middle of them, or the rim of an arch about a door. Pointing at such an object by its
+ * own tile never finds it. The option may be the whole line of the menu, where something else there has the same option.
  */
-export const clickHanging = async (
+export const clickThin = async (
     player: PlayerChannel,
     time: Lockstep,
     { x, y }: { x: number; y: number },
@@ -61,7 +62,7 @@ export const clickHanging = async (
                 for (let up = 0; up <= ABOVE; up += STEP_UP) {
                     const at = [below.screen.x + dx, below.screen.y - up] as const;
                     const offered = await player.menuAt(...at).catch(() => null);
-                    if (offered?.menu.some(row => row.option === option)) {
+                    if (offered?.menu.some(row => row.option === option || row.text === option)) {
                         await player.menuPick(...at, option);
                         return;
                     }

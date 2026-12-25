@@ -2,7 +2,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { clickHanging, clickInView } from './util/click-in-view';
+import { clickInView, clickThin } from './util/click-in-view';
 
 /**
  * 2004Scape's agility shortcuts, each used once from where a player comes to it: where it lands them and what it pays.
@@ -80,7 +80,7 @@ describe('agility shortcuts', () => {
         self().teleport(new Position(...from, 0));
         await time.advance(3);
         const before = xp();
-        await clickHanging(player, time, { x, y }, 'Swing-on');
+        await clickThin(player, time, { x, y }, 'Swing-on');
         for (let tick = 0; tick < 15 && where() !== `${to},0`; tick++) {
             await time.advance(1);
         }

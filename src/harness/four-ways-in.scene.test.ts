@@ -3,8 +3,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { clickInView } from './util/click-in-view';
-import { clickObject } from './util/object-user';
+import { clickInView, clickThin } from './util/click-in-view';
 
 /**
  * Four ways in that said "Nothing interesting happens.": the Duel Arena's gate (Lost City 377), the Slayer Tower's doors,
@@ -119,7 +118,8 @@ describe('four ways in', () => {
         it('open from the arch over them too', async () => {
             await put([3428, 3534]);
             await swing(4491, 'Close');
-            await clickObject(player, time, { objectId: 4489, x: 3429, y: 3535 }, 'Open');
+            // Its rim about the leaf; it has no name, and that is what the client shows of it
+            await clickThin(player, time, { x: 3429, y: 3535 }, 'Open null');
             await time.advance(6);
             expect([leaves(), statues()]).toEqual([
                 [false, true],
