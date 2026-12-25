@@ -10,6 +10,7 @@ import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import * as data from '../../../data/config/charter-ships.json';
 
 /**
@@ -126,11 +127,13 @@ const sail = async (player: Player, to: Port, fare: number): Promise<void> => {
         return;
     }
     player.music.jingle(SAILING_JINGLE);
+    // The fare is paid: whoever leaves the world on the way has landed when they come back
+    const lands = evenIfTheyLeave(player, () => player.teleport(to.dock));
     for (const [tick, darkness] of VOYAGE_DARKNESS.entries()) {
         setDarkness(player, darkness);
         if (tick === LANDING_TICK) {
             player.sendMessage(`You pay ${fare.toLocaleString('en-US')} coins and sail to ${to.name}.`);
-            player.teleport(to.dock);
+            lands();
         }
         if (tick === VOYAGE_DARKNESS.length - 1) {
             break;
@@ -138,7 +141,6 @@ const sail = async (player: Player, to: Port, fare: number): Promise<void> => {
         // On the world's clock, as fade.ts paces a fade: a delay run from the dialogue would hold a tick more
         await activeWorld.ticks(1);
         if (!activeWorld.playerOnline(player)) {
-            // Left the world: before landing they log back in where they boarded, the fare spent as on any ship
             return;
         }
     }

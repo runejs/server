@@ -134,6 +134,7 @@ describe('Vampire Slayer', () => {
         const said = await talkToHarlow();
         expect(said).toContain('You give a beer to Dr Harlow.');
         expect(said).toContain('Dr Harlow appears to sober up slightly.');
+        expect(said).toContain("Well you're gonna to need a stake, otherwise he'll just regenerate.");
         expect(said).toContain('Dr Harlow hands you a stake.');
         expect(said).toContain('But remember, a vampire is still a dangerous foe!');
         expect(stage()).toBe(3);
@@ -195,6 +196,7 @@ describe('Vampire Slayer', () => {
         const counts: { id: number; animation: number | null }[] = [];
         // The step out is one frame of four client cycles, gone before the next look: it is read as it arrives
         const played: { id: number; animation: number }[] = [];
+        let lidHeard = false;
         await player.click((await objectAt('Coffin', COFFIN_AT, 'Open')).ref, 'Open');
         let lidLifted = -1;
         let shutAgain = -1;
@@ -203,6 +205,7 @@ describe('Vampire Slayer', () => {
             server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
             const { observations } = await time.advance(1);
             fightMessages.push(...messages(observations));
+            lidHeard ||= observations.some(({ type, soundId }) => type === 'message.PlaySound' && soundId === 54);
             played.push(
                 ...observations
                     .filter(observation => observation.type === 'npc.animation')
@@ -226,12 +229,16 @@ describe('Vampire Slayer', () => {
         // shut in between, and shuts some 55 ticks after the lid lifted, as on two videos of 2006
         expect(coffinForms).toEqual([2614, 11208, null, 2615, 2614]);
         expect(shutAgain - lidLifted).toBe(55);
+        expect(lidHeard).toBe(true);
         expect(counts).toContainEqual({ id: npcId('rs:count_draynor:3154'), animation: 3114 });
         expect(counts.map(seen => seen.id)).toContain(npcId('rs:count_draynor'));
         expect(played).toContainEqual({ id: npcId('rs:count_draynor'), animation: 3115 });
         // He rose for this player alone
         const count = scene.world.npcList.find(npc => npc?.key === 'rs:count_draynor');
         expect(count?.instance.instanceId).toBe(server().personalInstance.instanceId);
+        // On the tile he always steps out to, where this player stood, and off it to fight
+        expect(count?.initialPosition).toMatchObject({ x: 3077, y: 9774 });
+        expect(count?.position.equals(server().position)).toBe(false);
     }, 120_000);
 
     it('is weakened by the garlic and, with a stake but no hammer, regenerates at no hitpoints', async () => {

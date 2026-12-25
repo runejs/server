@@ -1,6 +1,6 @@
-import type { Player } from '@engine/world/actor/player/player';
 import { type CutsceneOutcome, playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
+import type { Player } from '@engine/world/actor/player/player';
 import { ensureIncantation, spoken } from './incantation';
 
 /**
@@ -38,7 +38,8 @@ export const arisVision = (incantation: string[]): Cutscene =>
         stage: { around: { x: 3227, y: 3369 }, radiusChunks: 1 },
         player: { at: ARRIVAL },
         steps: [
-            // t10409-10414: the minimap and tabs gone, the player is Wally, the camera on the circle and swaying
+            // t10409-10414: the minimap and tabs gone, the player is Wally, the camera on the circle and swaying. The light comes up
+            // as Aris speaks, on the well beyond the circle, which stands there until she has been read (KcQD8oBqIE8, 7J-eNJ66auE)
             { at: 0, minimap: 'black' },
             { at: 0, tabs: 'hidden' },
             { at: 0, actor: 'player', transform: WALLY },

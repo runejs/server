@@ -22,6 +22,8 @@ import { COUNT, RISING_COUNT, underWay } from './stages';
 export const SHUT_COFFIN = 2614;
 export const OPEN_COFFIN = 2615;
 export const LIFTING_LID = 11208;
+/** Heard as the lid lifts: a film of 30 September 2006 (JmlR1NcDkGI, 2:56.7) with the game's own sound, matched to it by its waveform. */
+const LID_SOUND = 'rs:sound/coffin_open';
 const COFFIN = { objectId: SHUT_COFFIN, x: 3077, y: 9775, level: 0, type: 10, orientation: 3 } as LandscapeObject;
 /**
  * A coffin opened outside the quest just stands open, without a word, on a video uploaded 21 October 2006 (LfUTWKG5Ey4,
@@ -49,8 +51,13 @@ const COUNT_ATTACKS = 11;
 const COFFIN_SHUTS = LID_LIFTS + 55;
 /** Where he rises: the coffin's own tile, his size-2 model lying in it; facing south it lies along the coffin (seen in the client). */
 const RISING_AT = new Position(COFFIN.x, COFFIN.y, COFFIN.level);
-/** Where he steps out to: the south side of the coffin, the recording's tile east of the player there. */
-const STEPS_OUT_TO = [new Position(3078, 9774, 0), new Position(3077, 9774, 0)];
+/**
+ * Where he steps out to: always this one of the two tiles at the coffin's foot, though the player stand on it. On film (67aR5-_INcU, 28
+ * November 2006, 1:15 to 1:17) he is then not seen for a second, as the client draws only one of two on a tile, till he steps off them to
+ * the side and strikes; and he stands beside a player on the other tile (tNKmQDNKR3Y, 10 September 2006, 0:14). OSRS's recording has him on the other
+ * with the player on this one.
+ */
+const STEPS_OUT_TO = new Position(3077, 9774, 0);
 
 /** The players whose Count is rising now, so a second click does not raise another. */
 const rising = new WeakSet<Player>();
@@ -64,6 +71,7 @@ const riseFromTheCoffin = async (player: Player): Promise<void> => {
     try {
         await wait(0, LID_LIFTS);
         showLocAs(player, COFFIN, LIFTING_LID);
+        player.playSound(LID_SOUND);
         await wait(LID_LIFTS, COUNT_RISES);
         showLocAs(player, COFFIN, null);
         risingCount = await activeWorld.spawnNpc(RISING_COUNT, RISING_AT, 'SOUTH', 0, instance, { respawn: false });
@@ -72,8 +80,7 @@ const riseFromTheCoffin = async (player: Player): Promise<void> => {
         risingCount.despawn();
         risingCount = null;
         showLocAs(player, COFFIN, OPEN_COFFIN, COFFIN_SHUTS - COUNT_STEPS_OUT);
-        const out = STEPS_OUT_TO.find(tile => !tile.equals(player.position)) ?? STEPS_OUT_TO[0];
-        const count = await activeWorld.spawnNpc(COUNT, out, 'WEST', 0, instance, { respawn: false });
+        const count = await activeWorld.spawnNpc(COUNT, STEPS_OUT_TO, 'WEST', 0, instance, { respawn: false });
         count.playAnimation(STEP_OUT_ANIMATION);
         claimCount(count, player);
         // He swings the tick after he steps out
