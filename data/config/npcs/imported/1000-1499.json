@@ -6237,6 +6237,8 @@
             "death": 20
         },
         "combat": {
+            "falls_after": 1,
+            "___falls_after": "It rears to fall 0.8 seconds after the last blow, 0.12 into its death's sequence, and is gone 1.8 after it: Nhgp_fe9Ld4 (9 March 2013), 3:30.3 to 3:32.1. _YOX1OcqCvI (18 April 2007), 1:06.1, runs at twice its speed there and fits.",
             "type": "melee",
             "attack_type": "stab"
         },

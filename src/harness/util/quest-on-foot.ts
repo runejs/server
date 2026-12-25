@@ -11,6 +11,12 @@ import { walkOnFoot } from './walk-on-foot';
 /** A piece of scenery by its id and its tile. */
 export type Thing = { id: number; at: { x: number; y: number } };
 
+/** Ticks from the blow that took an NPC's last hitpoints to the first of each of these seen after it. */
+export const sinceTheLastBlow = (seen: Observation[], npcId: number, ...comes: ((each: Observation) => boolean)[]): number[] => {
+    const blow = seen.findIndex(each => each.type === 'npc.hit' && each.id === npcId && each.hitpoints === 0);
+    return comes.map(come => (seen.slice(blow + 1).find(come)?.tick ?? Number.NaN) - seen[blow].tick);
+};
+
 const INVENTORY_TAB = 3;
 
 /** What a quest's scene does over and over: walk, click, talk, listen, fight and read, all as a player does them in the client. */

@@ -2,7 +2,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
-import { type Thing, questOnFoot } from './util/quest-on-foot';
+import { type Thing, questOnFoot, sinceTheLastBlow } from './util/quest-on-foot';
 import { walkOnFoot } from './util/walk-on-foot';
 
 /**
@@ -14,6 +14,8 @@ import { walkOnFoot } from './util/walk-on-foot';
 describe('Priest in Peril', () => {
     const QUEST = 'rs:priest_in_peril';
     const VARP = 302;
+    const GUARDIAN = 1047;
+    const GUARDIAN_FALLS = 20;
     const QUEST_REWARD_INTERFACE = 277;
     const MONUMENT_INTERFACE = 272;
     const PRAYER_XP = 1406;
@@ -194,7 +196,16 @@ describe('Priest in Peril', () => {
 
     it('has the player kill the dog, and the voices laugh', async () => {
         await downTheTrapdoor();
-        await kill('Temple guardian', 'rs:temple_guardian');
+        const fight = await kill('Temple guardian', 'rs:temple_guardian');
+        // Its fall, and the stage as it is gone: Nhgp_fe9Ld4 (9 March 2013), 3:30.3 to 3:32.1
+        expect(
+            sinceTheLastBlow(
+                fight,
+                GUARDIAN,
+                each => each.type === 'npc.animation' && each.id === GUARDIAN && each.animation === GUARDIAN_FALLS,
+                each => each.type === 'message.SetVarpValue' && each.index === VARP,
+            ),
+        ).toEqual([1, 3]);
         expect(stage()).toBe(3);
         await walk({ x: 3405, y: 9906 });
         await upTheLadder();

@@ -3,7 +3,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { type Thing, questOnFoot } from './util/quest-on-foot';
+import { type Thing, questOnFoot, sinceTheLastBlow } from './util/quest-on-foot';
 import { walkOnFoot } from './util/walk-on-foot';
 
 /**
@@ -182,13 +182,15 @@ describe('Lost City', () => {
         await until(() => !!living(SPIRIT));
         const spirit = living(SPIRIT)!.id;
         const fight = await kill('Tree spirit', SPIRIT);
-        // Its fall, and the box as it is gone, from the last blow: N1KQVyVwFyA (12 March 2013), 7:54.9 to 7:57.9
-        const tickOf = (sees: (seen: Observation) => boolean) => fight.find(sees)!.tick;
-        const lastBlow = tickOf(each => each.type === 'npc.hit' && each.id === spirit && each.hitpoints === 0);
-        expect([
-            tickOf(each => each.type === 'npc.animation' && each.id === spirit && each.animation === GHOST_DEATH) - lastBlow,
-            tickOf(each => each.type === 'message.ShowChatboxWidget' && each.tick > lastBlow) - lastBlow,
-        ]).toEqual([2, 5]);
+        // Its fall, and the box as it is gone: N1KQVyVwFyA (12 March 2013), 7:54.9 to 7:57.9
+        expect(
+            sinceTheLastBlow(
+                fight,
+                spirit,
+                each => each.type === 'npc.animation' && each.id === spirit && each.animation === GHOST_DEATH,
+                each => each.type === 'message.ShowChatboxWidget',
+            ),
+        ).toEqual([2, 5]);
         expect(await said()).toContain('With the Tree Spirit defeated you can now chop the tree.');
         expect(stage()).toBe(3);
         expect(await journal()).toContain('defeated I can cut a');
