@@ -187,6 +187,11 @@ export class Npc extends Actor {
         this.minded = { player, reach, look: this.minded?.player === player && this.looksAtMinded() ? this.looks : null };
     }
 
+    /** Whether it minds a player it speaks to, and so keeps still: what it does of itself, it leaves for as long. */
+    public get mindsSomebody(): boolean {
+        return this.minded !== null;
+    }
+
     /** Whether it still looks at whom it minds of its own accord: no script has turned it since. */
     private looksAtMinded(): boolean {
         const { minded } = this;
