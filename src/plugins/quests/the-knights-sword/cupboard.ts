@@ -8,6 +8,7 @@ import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import type { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -64,15 +65,11 @@ const vyvinWatching = (player: Player): Npc | undefined =>
 
 /** Without a sound, unlike Morgan's: 0FDhKi2PoLk (12 March 2013) 6:26.8, where the room's door is heard four seconds before. */
 // UNVERIFIED (MT-58): that it shuts as silently. A film or recording of it shut would settle it.
-export const openCupboard: objectInteractionActionHandler = ({ player }) => {
-    player.playAnimation(OPEN_ANIMATION);
-    showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS);
-};
+export const openCupboard: objectInteractionActionHandler = ({ player }) =>
+    afterTheGesture(player, { animation: OPEN_ANIMATION }, () => showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS));
 
-export const shutCupboard: objectInteractionActionHandler = ({ player }) => {
-    player.playAnimation(CLOSE_ANIMATION);
-    showLocAs(player, CUPBOARD, SHUT_CUPBOARD);
-};
+export const shutCupboard: objectInteractionActionHandler = ({ player }) =>
+    afterTheGesture(player, { animation: CLOSE_ANIMATION }, () => showLocAs(player, CUPBOARD, SHUT_CUPBOARD));
 
 export const searchCupboard: objectInteractionActionHandler = ({ player }) => {
     const vyvin = vyvinWatching(player);

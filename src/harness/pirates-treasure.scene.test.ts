@@ -450,7 +450,8 @@ describe("Pirate's Treasure", () => {
         // The 22 May 2006 rework: a chest of treasure, Hector's casket
         const said = await messagesUntil('and find a little chest of treasure.', 10);
         expect(said).toEqual(expect.arrayContaining(['You dig a hole in the ground...', 'and find a little chest of treasure.']));
-        await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 4 });
+        // In the tick of that line, not after it: SInMQzx1K1I (15 May 2007) 6:41.5
+        expect((await player.interfaces()).interfaces.screen).toBe(QUEST_SCROLL);
         // digspade, and quest_complete_2 with the scroll: Gk55SKrpRGE (25 February 2013), 18:57.65 and 19:01.3
         expect(heard.map(({ id }) => id)).toEqual([1470, 153]);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });

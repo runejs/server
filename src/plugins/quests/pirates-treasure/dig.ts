@@ -101,6 +101,7 @@ const gardenerComes = async (player: Player): Promise<void> => {
 const findTreasure = async (player: Player): Promise<void> => {
     swingSpade(player);
     player.sendMessage('You dig a hole in the ground...');
+    // The line, the casket and the scroll are in one still of both films, SInMQzx1K1I 6:41.5 and Gk55SKrpRGE 19:00.5
     if (!(await waitsThere(player, DIGGING)) || stageOf(player) !== Stage.readNote) {
         return;
     }
