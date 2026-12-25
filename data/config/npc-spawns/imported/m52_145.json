@@ -38,7 +38,7 @@
         "npc": "rs:genie:3022",
         "spawn_x": 3371,
         "spawn_y": 9320,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

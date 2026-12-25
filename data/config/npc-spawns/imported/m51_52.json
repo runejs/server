@@ -24,14 +24,14 @@
         "npc": "rs:chancy:339",
         "spawn_x": 3270,
         "spawn_y": 3391,
-        "movement_radius": 3,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:da_vinci:337",
         "spawn_x": 3274,
         "spawn_y": 3390,
-        "movement_radius": 3,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -59,7 +59,7 @@
         "npc": "rs:guidor",
         "spawn_x": 3285,
         "spawn_y": 3381,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

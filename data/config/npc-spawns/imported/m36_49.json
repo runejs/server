@@ -178,7 +178,7 @@
         "npc": "rs:banker:2354",
         "spawn_x": 2352,
         "spawn_y": 3166,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -199,7 +199,7 @@
         "npc": "rs:banker:2355",
         "spawn_x": 2354,
         "spawn_y": 3166,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

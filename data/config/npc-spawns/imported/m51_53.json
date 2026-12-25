@@ -24,7 +24,7 @@
         "npc": "rs:tea_seller",
         "spawn_x": 3271,
         "spawn_y": 3411,
-        "movement_radius": 2,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

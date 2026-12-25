@@ -108,28 +108,28 @@
         "npc": "rs:nardah_banker",
         "spawn_x": 3425,
         "spawn_y": 2889,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:nardah_banker",
         "spawn_x": 3425,
         "spawn_y": 2891,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:nardah_banker",
         "spawn_x": 3425,
         "spawn_y": 2893,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:nardah_banker",
         "spawn_x": 3425,
         "spawn_y": 2894,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -192,7 +192,7 @@
         "npc": "rs:radat",
         "spawn_x": 3442,
         "spawn_y": 2920,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

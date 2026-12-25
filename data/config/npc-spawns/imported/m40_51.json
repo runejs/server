@@ -402,7 +402,7 @@
         "npc": "rs:parrots",
         "spawn_x": 2612,
         "spawn_y": 3287,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -423,7 +423,7 @@
         "npc": "rs:parrots",
         "spawn_x": 2613,
         "spawn_y": 3287,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
