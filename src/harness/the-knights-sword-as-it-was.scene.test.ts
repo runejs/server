@@ -108,7 +108,7 @@ describe("The Knight's Sword, as it was", () => {
         await time.advance(3);
         expect(await searches()).toContain('You find a small portrait in here which you take.');
         expect(await i.has('rs:portrait')).toBe(1);
-        expect(await friend.hearOut(['Can I distract you for a minute?'])).toContain('My work here is done.');
+        expect(await friend.hearOut(['Can I just distract you for a minute?'])).toContain('My work here is done.');
         vyvin().resumeWandering();
     }, 240_000);
 

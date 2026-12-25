@@ -44,7 +44,7 @@ const sayOverhead = async (player: Player, parts: string[]): Promise<void> => {
 };
 
 const interrupting: DialogueTree = [
-    lawrence => [Mood.neutral, `"...and let Saradomin light the way for you... " Urgh!`],
+    lawrence => [Mood.neutral, `"...and let Saradomin light the way for you... "\nUrgh!`],
     lawrence => [Mood.neutral, `Can't you see that I'm in the middle of a Sermon?!`],
     player => [Mood.neutral, `But Romeo sent me!`],
     lawrence => [Mood.neutral, `But I'm busy delivering a sermon to my congregation!`],

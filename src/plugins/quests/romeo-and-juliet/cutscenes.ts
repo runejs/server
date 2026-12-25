@@ -100,7 +100,7 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
                     who: 'npc',
                     actor: 'phillipa',
                     emote: Mood.angry,
-                    text: `OH NO...JULIET HAS...DIED?....Oooooohhhhhh....(sob), (sob).Juliet...my poor dead cousin!`,
+                    text: `OH NO...JULIET HAS...DIED?....\nOooooohhhhhh....(sob), (sob).Juliet...my poor dead cousin!`,
                 },
             ],
         },
@@ -179,7 +179,8 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
             at: 0,
             dialogue: [
                 { who: 'npc', actor: 'romeo', emote: Mood.neutral, text: `This is pretty scary...` },
-                { who: 'player', emote: Mood.neutral, text: `Oh, be quiet...` },
+                // So on film, with the space before the comma: aY_iTO5mqSo (26 February 2013), 14:42
+                { who: 'player', emote: Mood.neutral, text: `Oh , be quiet...` },
             ],
         },
         { at: 0, fade: 'in' },

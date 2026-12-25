@@ -167,11 +167,12 @@ const disguise = (player: Player, goTo: GoTo<Label>): DialogueTree => [
         ? leela => [Mood.neutral, `You have the skin paint, well done. I thought you would struggle to make that.`]
         : leela => [
               Mood.neutral,
-              `We still need something to colour the Prince's skin lighter. There's a witch close to here. She knows about many things. She may know some way to make the skin lighter.`,
+              `We still need something to colour the Prince's skin\nlighter. There's a witch close to here. She knows about\nmany things. She may know some way to make the\nskin lighter.`,
           ],
     ...(hasDisguise(player.inventory) ? [leela => [Mood.neutral, `You do have everything for the disguise.`]] : []),
     carries(player, ROPE)
-        ? leela => [Mood.shifty, `You have the rope I see, to tie up Keli. That will be the most dangerous part of the plan.`]
+        ? // UNVERIFIED (CQ-101): gfWdQJH2Pmc (15 January 2008), 4:38; Lost City 377 has "the rope"
+          leela => [Mood.shifty, `You have rope I see, to tie up Keli. That will be the most dangerous part of the plan.`]
         : leela => [
               Mood.shifty,
               `You will still need some rope to tie up Keli, of course. I heard that there was a good rope maker around here...`,

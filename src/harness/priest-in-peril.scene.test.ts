@@ -256,8 +256,9 @@ describe('Priest in Peril', () => {
         await use(CELL_DOOR, 'Open');
         await hear('The door is securely locked shut.');
         await use(CELL_DOOR, 'Talk-through');
-        const briefly = await said(["You're right, we don't."]);
-        expect(briefly).toContain('the entire land is in grave peril!');
+        const briefly = await said(["You're right, we don't.", 'No.']);
+        expect(briefly).toMatch(/the entire land is in grave peril![\s\S]*Will you aid me and all of Misthalin/);
+        expect(briefly).toContain('Then leave me to my fate villain');
         expect(stage()).toBe(4);
         await use(CELL_DOOR, 'Talk-through');
         const tale = await said(['Tell me anyway.', 'Yes.']);

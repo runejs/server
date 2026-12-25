@@ -68,7 +68,7 @@ const notStarted = (player: Player, npc: Npc): DialogueTree => [
 ];
 
 const fromRomeo = (player: Player, npc: Npc): DialogueTree => [
-    player => [Mood.neutral, `Juliet, I come from Romeo. He begs me to tell you that he cares still.`],
+    player => [Mood.neutral, `Juliet, I come from Romeo.\nHe begs me to tell you that he cares still.`],
     juliet => [Mood.neutral, `Oh how my heart soars to hear this news! Please take this message to him with great haste.`],
     player => [Mood.neutral, `Well, I hope it's good news...he was quite upset when I left him.`],
     juliet => [

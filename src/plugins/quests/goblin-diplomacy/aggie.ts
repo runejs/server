@@ -133,7 +133,8 @@ const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
         return [text => `You don't have enough coins to pay for the dye!`];
     }
     return [
-        player => [Mood.neutral, `Okay, make me some ${dye.colour} dye please.`],
+        // UNVERIFIED (CQ-101): other than the choice: gfWdQJH2Pmc (15 January 2008), 2:28, of the yellow; Lost City 377 has the choice's words
+        player => [Mood.neutral, `Ok make me some ${dye.colour} dye please.`],
         execute(() => {
             payCoins(player, DYE_PRICE);
             takeItems(player, gameId(dye.ingredient), dye.needed);

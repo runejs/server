@@ -58,7 +58,8 @@ const ownsApron = (player: Player): boolean => player.inventory.has(WHITE_APRON)
 
 const askForJob = (player: Player): DialogueTree => [
     player => [Mood.quiz, `Can I get a job here?`],
-    wydin => [Mood.neutral, `Well, you're keen, I'll give you that. Okay, I'll give you a go. Have you got your own white apron?`],
+    // SInMQzx1K1I (15 May 2007), 4:12 to 4:14; a comma after "Okay" by 2013 (Gk55SKrpRGE, 4:55)
+    wydin => [Mood.neutral, `Well, you're keen, I'll give you that. Okay. I'll give you a go. Have you got your own white apron?`],
     ...(ownsApron(player)
         ? [
               player => [Mood.happy, `Yes, I have one right here.`],

@@ -569,7 +569,7 @@ describe('six quests, cut short', () => {
             await leavesAndComesBack();
             expect([stage(FORTRESS), hero.stands().held]).toEqual([1, false]);
             await hero.clicks('Listen-at', each => each.type === 'object' && each.id === 2342);
-            await readsTo('Yeth, Mithreth.');
+            await readsTo('Yeth, Mithtreth.');
             await goesOn();
             expect(stage(FORTRESS)).toBe(2);
         }, 300_000);
