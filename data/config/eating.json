@@ -353,12 +353,6 @@
     "rs:seaweed_sandwich": {
         "refused": "You really, really do not want to eat that."
     },
-    "rs:fishlike_thing": {
-        "refused": "It looks vile and smells even worse. You're not eating that!"
-    },
-    "rs:fishlike_thing:6206": {
-        "refused": "It looks vile and smells even worse. You're not eating that!"
-    },
     "rs:equa_toad_s_legs": {
         "first": "You eat the equa toad's legs. They're a bit chewy.",
         "healed": null,

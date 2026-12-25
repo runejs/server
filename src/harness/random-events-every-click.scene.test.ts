@@ -265,7 +265,7 @@ describe('the random events, click by click', () => {
             q.give({ 'rs:fishlike_thing': 1 });
             await time.advance(1);
             await q.clicksItem('rs:fishlike_thing', 'Eat');
-            expect(await q.told(3)).toContain("It looks vile and smells even worse. You're not eating that!");
+            await talk.until("You're not eating that!", 5);
             expect(q.held('rs:fishlike_thing')).toBe(1);
         });
         judged();

@@ -26,7 +26,8 @@ import { type Stay, awaited, roomEvent, stayIn } from './core/rooms';
  * Fishing for anyone else, Jagex's (2 November 2006).
  *
  * UNVERIFIED (MR-67): the camera of the southern and western statues, which is the two recorded ones' turned round; that a try at the net
- * never fails; and what is said of a wrong fish, which is on no film.
+ * never fails; and what is said of a wrong fish, and to one who would eat any, which is on no film: the second is in a box as what is said of
+ * a catch is.
  */
 const KEY = 'evil bob';
 const ISLANDER = 'rs:evil_bob:2479';
@@ -418,5 +419,13 @@ export default {
             handler: ({ player, item }) => uncooks(player, item.itemId),
         },
         { type: 'object_interaction', objectIds: 'rs:object/8987', options: 'enter', walkTo: true, handler: goesOut },
+        {
+            type: 'item_interaction',
+            itemIds: CAUGHT,
+            options: 'eat',
+            // Before the eating of everything else
+            priority: 20,
+            handler: ({ player }) => void catches(player, "It looks vile and smells even worse. You're not eating that!"),
+        },
     ],
 } satisfies ContentPlugin;
