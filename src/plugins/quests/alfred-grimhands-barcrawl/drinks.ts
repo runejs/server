@@ -5,7 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import { drainStat } from '@plugins/combat/core/effects';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { evenIfTheyLeave } from '@plugins/quests/even-if-they-leave';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { type BarId, hasSigned, offersBarcrawl, sign, underWay } from './stages';
