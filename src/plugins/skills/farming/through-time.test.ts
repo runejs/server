@@ -13,7 +13,11 @@ import { type Farm, type Kind, clear, crops, isGrown, kinds, passTime, patchOf, 
  * and the year turns. None of it may cost a crop anything, nor give it anything.
  */
 const mockConfig = { playerSavePath: '' };
-jest.mock('@server/game/game-server', () => ({ serverConfig: mockConfig }));
+jest.mock('@server/game/game-server', () => ({
+    get serverConfig() {
+        return mockConfig;
+    },
+}));
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
