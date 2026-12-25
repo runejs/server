@@ -45,7 +45,7 @@ describe('Pest Control', () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 105 });
+        scene = await Scene.create({ seed: 105, leaveOutNpcSpawns: [] });
         serverConfig.pestControlMinimumPlayers = 1;
         scene.placePlayer({ at: { x: 2657, y: 2639 } });
         ({ player, time } = await scene.begin());
