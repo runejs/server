@@ -6,6 +6,7 @@ import { Position } from '@engine/world/position';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { Fighter, VARROCK, teleportRunes } from './util/cut-short';
 
@@ -53,20 +54,28 @@ describe('six quests, cut short', () => {
     };
     const npcOf = (key: string, level = 0): Npc | undefined =>
         scene.world.npcList.find((npc): npc is Npc => !!npc?.exists && npc.key === key && npc.position.level === level) ?? undefined;
-    /** Puts somebody beside an NPC, who stays where they are. */
-    const besides = async (who: Player, npc: Npc) => {
-        npc.haltRandomMovement();
-        npc.walkingQueue.clear();
-        const { x, y, level } = npc.position;
-        const tile = [
+    /** A tile one can step to from where somebody stands. */
+    const nextTo = ({ position, pathfinding }: Player | Npc): Position =>
+        [
             [0, -1],
             [1, 0],
             [-1, 0],
             [0, 1],
         ]
-            .map(([dx, dy]) => new Position(x + dx, y + dy, level))
-            .find(to => npc.pathfinding.canMoveTo(npc.position, to))!;
-        await puts(who, [tile.x, tile.y, tile.level]);
+            .map(([dx, dy]) => new Position(position.x + dx, position.y + dy, position.level))
+            .find(to => pathfinding.canMoveTo(position, to))!;
+    /** Puts somebody beside an NPC, who stays where they are. */
+    const besides = async (who: Player, npc: Npc) => {
+        npc.haltRandomMovement();
+        npc.walkingQueue.clear();
+        const { x, y, level } = nextTo(npc);
+        await puts(who, [x, y, level]);
+    };
+    const walksOff = async () => {
+        const { x, y } = nextTo(hero.player);
+        await hero.channel.walkTo(x, y);
+        await time.advance(3);
+        expect([hero.player.position.x, hero.player.position.y]).toEqual([x, y]);
     };
     /** Reads on, picking each choice as it is offered, until the box says this. */
     const readsTo = async (text: string, choices: string[] = [], channel = hero.channel) => {
@@ -163,9 +172,7 @@ describe('six quests, cut short', () => {
             await besides(hero.player, keli()!);
             await uses('rs:rope', each => each.type === 'npc' && each.name === 'Lady Keli');
             await readsTo('You overpower Keli');
-            const { x, y } = hero.player.position;
-            await hero.channel.walkTo(x + (x > 3125 ? -2 : 2), y);
-            await time.advance(3);
+            await walksOff();
             expect([held('rs:rope'), stage(PRINCE_ALI), !!keli(), await box()]).toEqual([1, 40, true, '']);
 
             teleportRunes().forEach(rune => hero.player.giveItem(rune));
@@ -261,7 +268,7 @@ describe('six quests, cut short', () => {
             await readsTo('Yep, sounds fine.', ['Would you like to buy my grey wolf fur?']);
             const talk = new Conversation(hero.channel, time);
             await talk.click('Yep, sounds fine.');
-            await readsTo('Yep, sounds fine.');
+            await readsTo(CONTINUE);
             await goesOn();
             await until('the first of them sold', () => held('rs:grey_wolf_fur') < 8);
             await leavesAndComesBack();
@@ -394,7 +401,7 @@ describe('six quests, cut short', () => {
             await goesOn();
             await goesOn().catch(() => undefined);
             expect(held('rs:portrait')).toBe(0);
-            await other.click(`npc:${vyvin.worldIndex}`, 'Talk-to');
+            await clickInView(other, time, `npc:${vyvin.worldIndex}`, 'Talk-to');
             await readsTo('Greetings traveller.', [], other);
             await hero.clicks('Search', cupboard);
             await readsTo('You find a small portrait');
@@ -415,8 +422,8 @@ describe('six quests, cut short', () => {
 
         it('leaves the dossier to one who walks off, teleports or shuts the window before it explodes', async () => {
             await reads();
-            await hero.channel.walkTo(2956, 3337);
-            await time.advance(12);
+            await walksOff();
+            await time.advance(9);
             expect([held('rs:dossier'), await box()]).toEqual([1, '']);
             await reads();
             await hero.teleports();
