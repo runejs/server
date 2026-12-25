@@ -5,8 +5,8 @@ import { Scene } from './scene';
 const INVENTORY_TAB = 3;
 
 /**
- * What breaks off work that goes on by itself (research/WORLD-RULES.md): a step always, 76 of 78 recorded; a drop not what is being
- * made, whose next piece comes on its beat (cooking 3 of 3, fletching 6 of 6; cap1102 t9906, cap3276 t5685).
+ * What breaks off work that goes on by itself (research/WORLD-RULES.md): a step, 76 of 78 recorded, and a drop, 10 of 10 (cooking
+ * at 1102 t9906, t10300 and t10395, the rest with pickaxes and axes). Lost City 377's engine has both so.
  */
 describe('cooking that goes on by itself', () => {
     const RAW = 'rs:raw_shrimp';
@@ -35,12 +35,12 @@ describe('cooking that goes on by itself', () => {
         return done.map(tick => tick - done[0]);
     };
 
-    it('keeps its beat when something is dropped', async () => {
+    it('stops when something is dropped', async () => {
         const drops = async () => {
             await kitchen.player.openTab(INVENTORY_TAB);
             await kitchen.player.click(`item:${kitchen.held.indexOf('rs:bones')}`, 'Drop');
         };
-        expect(await beats(drops)).toEqual([0, 3, 7, 11]);
+        expect(await beats(drops)).toEqual([0, 3]);
         expect(kitchen.held).not.toContain('rs:bones');
     }, 120_000);
 
@@ -90,7 +90,7 @@ describe('mining that goes on by itself', () => {
         expect(await swingsOnAfter(() => begun.player.walkTo(x - 1, y))).toBe(false);
     }, 120_000);
 
-    it('and at a drop, as ours has it: no recording tells', async () => {
+    it('stops when something is dropped', async () => {
         const drops = async () => {
             await begun.player.openTab(INVENTORY_TAB);
             await begun.player.click(`item:${self().inventory.findIndex(gameId('rs:bones'))}`, 'Drop');
