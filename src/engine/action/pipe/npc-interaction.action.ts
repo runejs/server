@@ -1,6 +1,6 @@
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
-import { PASS, getActionHooks } from '@engine/action/hook/action-hook';
+import { PASS, askFirst, getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
 import { nothingCameOfIt, nothingInteresting } from '@engine/action/nothing-interesting';
 import type { UnhandledAction } from '@engine/action/unhandled';
@@ -98,7 +98,9 @@ const npcInteractionActionPipe = (
     );
     const variationOf = (morphedNpc ?? findNpc(npc.key))?.variationOf;
     const answerAs = variationOf && !hooks.some(plugin => plugin.npcs && stringHookFilter(plugin.npcs, key)) ? variationOf : key;
-    let matchingHooks = hooks.filter(plugin => !plugin.npcs || stringHookFilter(plugin.npcs, answerAs));
+    const allHooks = hooks.filter(plugin => !plugin.npcs || stringHookFilter(plugin.npcs, answerAs));
+    const firstHooks = allHooks.filter(plugin => plugin.first);
+    let matchingHooks = allHooks.filter(plugin => !plugin.first);
     const questActions = matchingHooks.filter(plugin => plugin.questRequirement !== undefined);
 
     if (questActions.length !== 0) {
@@ -116,14 +118,14 @@ const npcInteractionActionPipe = (
         at: { x: position.x, y: position.y, level: position.level },
     };
 
-    if (matchingHooks.length === 0) {
+    if (matchingHooks.length === 0 && firstHooks.length === 0) {
         nothingInteresting(player, { kind: 'actor', actor: npc }, tried);
         return null;
     }
 
     const walkToPlugins = matchingHooks.filter(plugin => plugin.walkTo);
 
-    if (walkToPlugins.length > 0) {
+    if (walkToPlugins.length > 0 || firstHooks.length > 0) {
         player.interact({
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
@@ -131,8 +133,16 @@ const npcInteractionActionPipe = (
             approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () => {
                 const action = { player, npc, position: npc.position, option };
-                const inTurn = walkToPlugins.filter(plugin => plugin.mayPass);
-                const alongside = walkToPlugins.filter(plugin => !plugin.mayPass);
+                const answer = askFirst(firstHooks, action);
+                if (answer !== PASS) {
+                    return settled([answer]);
+                }
+                if (matchingHooks.length === 0) {
+                    return settled([nothingCameOfIt(player, tried)]);
+                }
+                const theRest = walkToPlugins.length ? walkToPlugins : matchingHooks;
+                const inTurn = theRest.filter(plugin => plugin.mayPass);
+                const alongside = theRest.filter(plugin => !plugin.mayPass);
                 const answers = alongside.map(plugin => plugin.handler?.(action));
                 const answered = async (): Promise<void> => {
                     if (!(await answerInTurn(inTurn, action)) && alongside.length === 0) {
