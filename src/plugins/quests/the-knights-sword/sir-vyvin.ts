@@ -13,8 +13,7 @@ import { Mood } from '@plugins/quests/mesanim';
 const talkers = new WeakMap<Npc, Set<Player>>();
 
 /** Whether somebody else has his ear. */
-export const listensToAnother = (vyvin: Npc, player: Player): boolean =>
-    [...(talkers.get(vyvin) ?? [])].some(other => other !== player);
+export const listensToAnother = (vyvin: Npc, player: Player): boolean => [...(talkers.get(vyvin) ?? [])].some(other => other !== player);
 
 export const talkToSirVyvin: npcInteractionActionHandler = async ({ player, npc }) => {
     const talking = talkers.get(npc) ?? new Set<Player>();
