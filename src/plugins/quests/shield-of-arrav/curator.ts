@@ -4,7 +4,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { takeItems } from '@plugins/travel/fare';
+import { takeExactly } from '@plugins/travel/fare';
 import { BLACK_ARM_HALF, BlackArm, CERTIFICATE, PHOENIX_HALF, Phoenix, carried, gangsOf } from './stages';
 
 /**
@@ -40,8 +40,7 @@ const shield = (player: Player): DialogueTree | null => {
             curator => [Mood.happy, `Yes, certainly. Please hand over the shield.`],
             text => `You hand over the shield parts.`,
             execute(() => {
-                takeItems(player, gameId(PHOENIX_HALF), 1);
-                takeItems(player, gameId(BLACK_ARM_HALF), 1);
+                takeExactly(player, [PHOENIX_HALF, 1], [BLACK_ARM_HALF, 1]);
                 // One at a time: a certificate does not stack
                 for (let written = 0; written < CERTIFICATES_WRITTEN; written++) {
                     giveOrDrop(player, { itemId: gameId(CERTIFICATE), amount: 1 });

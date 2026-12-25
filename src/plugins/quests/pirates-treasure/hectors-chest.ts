@@ -5,6 +5,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { showLocAs } from '@plugins/quests/personal-locs';
+import { waitsThere } from '@plugins/quests/waits-there';
 import { CHEST_KEY, PIRATE_MESSAGE, Stage, setStage, stageOf } from './stages';
 
 /**
@@ -41,15 +42,15 @@ export const openChest: objectInteractionActionHandler = ({ player }) => {
 };
 
 export const keyOnChest: itemOnObjectActionHandler = async ({ player, object }) => {
-    try {
-        await player.delayManager.scriptDelay(UNLOCKING);
-        showLocAs(player, object, OPEN_CHEST, OPEN_TICKS);
-        player.playSound(CHEST_OPEN);
-        // Both lines at once on film, 5:55.9 (OSRS's transcript has both too)
-        player.sendMessage('You unlock the chest.');
-        player.sendMessage("All that's in the chest is a message...");
-        await player.delayManager.scriptDelay(LOOKING_IN);
-    } catch {
+    if (!(await waitsThere(player, UNLOCKING))) {
+        return;
+    }
+    showLocAs(player, object, OPEN_CHEST, OPEN_TICKS);
+    player.playSound(CHEST_OPEN);
+    // Both lines at once on film, 5:55.9 (OSRS's transcript has both too)
+    player.sendMessage('You unlock the chest.');
+    player.sendMessage("All that's in the chest is a message...");
+    if (!(await waitsThere(player, LOOKING_IN))) {
         return;
     }
     player.sendMessage('You take the message from the chest.');
