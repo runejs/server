@@ -168,7 +168,7 @@ describe('Goblin Diplomacy', () => {
                 return;
             }
             for (const npc of scene.world.npcList) {
-                if (npc && npc.instanceId === server().instanceId) {
+                if (npc && npc.instance === server().instance) {
                     const { x, y } = npc.position;
                     staged.set(`npc:${npc.name}`, [...(staged.get(`npc:${npc.name}`) ?? []), { x, y }]);
                 }
