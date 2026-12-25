@@ -371,6 +371,12 @@ const still = (player: Player): void => {
     loseBlowsOnTheWay(player);
 };
 
+/**
+ * Puts one of the two in the ring, by the duel's rules, with its jingle.
+ *
+ * UNVERIFIED (MT-68): that jingle, duel_start, and the winner's, duel_win2, are Lost City 377's, with both moments; in none of 486 recordings, and on no
+ * film here with its sound. A film of 2005-07 of a duel with its sound would settle both.
+ */
 const enterRing = (duel: Duel, player: Player, ring: Area, tile: Position): void => {
     const { rules } = duel;
     still(player);
@@ -397,7 +403,7 @@ const enterRing = (duel: Duel, player: Player, ring: Area, tile: Position): void
         player.freeze(Number.POSITIVE_INFINITY, 'You can not move.');
     }
     player.showPlayerOption(FIGHT_OPTION, true);
-    player.music.jingle('duel_start');
+    player.music.jingle('rs:duel_start');
 };
 
 /** Counts down, a tick a word (on film: video HFp6hOkiCns, 16 July 2006, 8:03 to 8:08), and stops a fight that will not end. */
@@ -490,7 +496,7 @@ const finish = (duel: Duel, winner: Player, resigned: boolean, gone: Player | nu
         return;
     }
     winner.sendMessage(resigned ? `Well done! ${loser.displayName} resigned!` : `Well done! You have defeated ${loser.displayName}!`);
-    winner.music.jingle('duel_win2');
+    winner.music.jingle('rs:duel_win2');
     const beaten = { name: loser.displayName, level: loser.skills.getCombatLevel() };
     if (winnerDying) {
         wonDying.set(winner, () => showVictory(winner, beaten, resigned));
