@@ -15,7 +15,7 @@ import { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { setFightGround } from '@plugins/combat/core/pvp-terms';
 import { isFree } from '@plugins/combat/core/squares';
-import { wieldedWeapon } from '@plugins/combat/core/weapons';
+import { turnedOff } from '@plugins/minigames/duel-arena/rules';
 import { Glide, onObstacle, pDelay, tick, walkOver } from '../agility/obstacles';
 import { type Home, homeOf } from './home';
 import type { OwnedRoom } from './owned-house';
@@ -299,11 +299,9 @@ setFightGround(NAME, (player, other, means) => {
         return undefined;
     }
     if (!mine || mine.room !== theirs?.room) {
-        return { refusal: 'You can only fight somebody who is in the ring with you.' };
+        return { refusal: 'You can only attack your opponent!' };
     }
-    const { means: allowed, onlyThose } = RINGS[mine.kind];
-    const unarmed = mine.kind === 'balance_beam' && wieldedWeapon(player)?.key !== PUGEL;
-    return allowed.includes(means) && !unarmed ? { allowed: true } : { refusal: onlyThose };
+    return RINGS[mine.kind].means.includes(means) ? { allowed: true } : { refusal: turnedOff(means) };
 });
 
 setEquipRule(NAME, (player, item) => {

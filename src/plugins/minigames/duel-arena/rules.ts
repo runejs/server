@@ -118,6 +118,9 @@ const MEANS_RULES: Readonly<Record<FightMeans, { rule: DuelRule; line: string }>
     magic: { rule: 'noMagic', line: 'Magic has been turned off for this duel.' },
 };
 
+/** What is said of a way of attacking that a fight between two leaves out: a duel by its rules, a ring in a house by its kind. */
+export const turnedOff = (means: FightMeans): string => MEANS_RULES[means].line;
+
 /** Why the rules refuse a way of attacking, or undefined. */
 export const meansRefusal = (rules: number, means: FightMeans): string | undefined => {
     const { rule, line } = MEANS_RULES[means];

@@ -171,7 +171,7 @@ describe("a house's combat room", () => {
         ]);
         await attack(player, GUEST);
         await time.advance(3);
-        expect(await host.chat()).toContain('You can only use ranged or magic attacks from here.');
+        expect(await host.chat()).toContain('Melee has been turned off for this duel.');
         wear(host.self, HAND, 'rs:shortbow');
         host.self.equipment.set(equipmentIndex('quiver'), { itemId: gameId('rs:bronze_arrow'), amount: 200 });
         host.self.equipmentChanged();

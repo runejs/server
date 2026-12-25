@@ -12,7 +12,7 @@ import { NOTHING, piecesOf, rooms } from './rooms';
  * 2006; the game book: "boxers may fight bare-fisted if they wish", "any weapons can be used in the fencing ring, but no armour of any kind can be worn").
  * What is said of it is recorded (OSRS, rsprox 2770, 2772, 2773). That the boxing and fencing rings take no combat spells is the OSRS wiki's.
  *
- * UNVERIFIED (MF-154): the words for another way of fighting are ours. A film of 2006-07 or a recording of it refused would settle them.
+ * One who fights another way than the ring's is told what a duel says (the Duel Arena's words, two of the three on film), by the coordinator's ruling on MF-154.
  */
 export type RingKind = 'boxing_ring' | 'fencing_ring' | 'combat_ring' | 'ranging_pedestals' | 'balance_beam';
 
@@ -24,8 +24,6 @@ interface Rules {
     /** Said to one who is in and puts something else on. */
     onlyPutsOn: string;
     means: readonly FightMeans[];
-    /** Said to one who fights by other means. */
-    onlyThose: string;
 }
 
 const GLOVES = ['rs:boxing_gloves', 'rs:boxing_gloves:7673'];
@@ -41,29 +39,25 @@ export const RINGS: Readonly<Record<RingKind, Rules>> = {
         onlyThat: "You can't wear weapons or armour in the boxing ring (except boxing gloves).",
         onlyPutsOn: "You can't equip any item other than the boxing gloves in the boxing ring.",
         means: ['melee'],
-        onlyThose: 'You can only box in the boxing ring.',
     },
     fencing_ring: {
         wears: item => ['main_hand', 'quiver'].includes(slotOf(item) ?? ''),
         onlyThat: "You can't wear any armour in the fencing ring.",
         onlyPutsOn: 'You can only equip weapons in the fencing ring.',
         means: ['melee', 'ranged'],
-        onlyThose: 'You cannot use combat spells in the fencing ring.',
     },
-    combat_ring: { wears: anything, onlyThat: '', onlyPutsOn: '', means: EVERY_MEANS, onlyThose: '' },
+    combat_ring: { wears: anything, onlyThat: '', onlyPutsOn: '', means: EVERY_MEANS },
     ranging_pedestals: {
         wears: anything,
         onlyThat: '',
         onlyPutsOn: '',
         means: ['ranged', 'magic'],
-        onlyThose: 'You can only use ranged or magic attacks from here.',
     },
     balance_beam: {
         wears: item => !['main_hand', 'off_hand'].includes(slotOf(item) ?? ''),
         onlyThat: 'You must free your hands so you can wield the pugel stick.',
         onlyPutsOn: 'You cannot equip weapons or shields on the balance beam.',
         means: ['melee'],
-        onlyThose: 'You can only use a pugel on the balance beam.',
     },
 };
 
