@@ -51,6 +51,7 @@ import {
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { Rights } from '@engine/world/actor/player/rights';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
