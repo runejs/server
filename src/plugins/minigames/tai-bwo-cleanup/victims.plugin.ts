@@ -1,12 +1,13 @@
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { ItemOnNpcAction } from '@engine/action/pipe/item-on-npc.action';
-import { findItem } from '@engine/config/config-handler';
+import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
+import { getItemOptions } from '@engine/world/items/item';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { drainStat } from '@plugins/combat/core/effects';
 import { dealDamage } from '@plugins/combat/core/hits';
@@ -67,7 +68,7 @@ const weaken: combatHitActionHandler = ({ hit, source, target }) => {
     (target as Player).sendMessage('You feel incredibly weakened.');
 };
 
-const isFood = (itemId: number): boolean => !!findItem(itemId)?.options?.some(option => option?.toLowerCase() === 'eat');
+const isFood = (itemId: number): boolean => getItemOptions(itemId, widgets.inventory).some(option => option?.toLowerCase() === 'eat');
 
 const offer = ({ player, npc, item }: ItemOnNpcAction): void => {
     const slot = player.inventory.findIndex(item.itemId);

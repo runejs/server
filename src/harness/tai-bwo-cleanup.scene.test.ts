@@ -279,7 +279,7 @@ describe("Tai Bwo Wannai's cleanup", () => {
         enemy.despawn();
     });
 
-    it("has a Broodoo's victim that balm hurts and food does not", async () => {
+    it("has a Broodoo's victim that balm hurts and food does not, and a pale one that food does", async () => {
         await goTo(2809, 3079);
         const victim = await scene.world.spawnNpc('rs:broodoo_victim:2501', new Position(2811, 3079, 0), 'WEST', 0, null, {
             respawn: false,
@@ -288,9 +288,9 @@ describe("Tai Bwo Wannai's cleanup", () => {
         self().giveItem('rs:relicym_s_balm_2');
         self().giveItem('rs:cabbage');
         await time.advance(2);
-        const offer = async (slot: number) => {
+        const offer = async (slot: number, to = victim) => {
             await player.click(`item:${slot}`, 'Use');
-            const { ref } = (await player.look(8)).entities.find(({ type, index }) => type === 'npc' && index === victim.worldIndex)!;
+            const { ref } = (await player.look(8)).entities.find(({ type, index }) => type === 'npc' && index === to.worldIndex)!;
             const row = (await player.menuFor(ref)).menu.find(({ option }) => option.startsWith('Use'))!;
             await player.click(ref, row.option);
             await until('an answer', () => said.some(line => !line.startsWith('You feel')));
@@ -306,6 +306,17 @@ describe("Tai Bwo Wannai's cleanup", () => {
         ]);
         expect(self().inventory.has(gameId('rs:relicym_s_balm_1'))).toBe(true);
         victim.despawn();
+
+        const pale = await scene.world.spawnNpc('rs:broodoo_victim:2503', new Position(2811, 3079, 0), 'WEST', 0, null, { respawn: false });
+        await time.advance(2);
+        said.length = 0;
+        await offer(1, pale);
+        expect(said.filter(line => !line.startsWith('You feel')).slice(0, 2)).toEqual([
+            'You offer the food to the Broodoo Victim...',
+            'The entity snatches the food and eats it.',
+        ]);
+        expect(self().inventory.has(gameId('rs:cabbage'))).toBe(false);
+        pale.despawn();
     });
 
     it('has the spar and the favour of a section cut saved with a player who leaves the world in that very tick', async () => {
@@ -317,9 +328,7 @@ describe("Tai Bwo Wannai's cleanup", () => {
         const roll = jest.requireActual<typeof import('@engine/world/skill-util/stat-random')>('@engine/world/skill-util/stat-random');
         jest.spyOn(roll, 'statRandom').mockReturnValue(true);
         // Any of the light jungle that is not cut to the ground, for the first bush may still be
-        const standing = (await player.look(6)).entities.find(
-            ({ type, id }) => type === 'object' && id !== undefined && id >= 9010 && id < 9014,
-        );
+        const standing = (await player.look(6)).entities.find(({ type, id }) => type === 'object' && !!id && id >= 9010 && id < 9014);
         await click(standing!.id!, [standing!.at.x, standing!.at.y], 'Hack');
         await until('the cut', () => me.skills.woodcutting.exp > exp);
         const spars = (): number => me.inventory.items.filter(item => item && SPARS.includes(item.itemId)).length;
