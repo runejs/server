@@ -92,9 +92,7 @@ describe("a house's halls", () => {
         await home.standIn(HALL, { x: 6, y: 2 });
         const smithing = home.self.skills.smithing.exp;
         await home.use(15384, 'Build');
-        await home.until(async () => (await home.screen()) === 394);
-        const shown = (await player.interfaces()).widgets.screen!.find(({ id }) => id === ((394 << 16) | 106))!;
-        await player.click(shown.items!.find(({ slot }) => slot === 0)!.ref, 'Build');
+        await home.pick(394, 0);
         await time.advance(4);
         expect(ARMOUR.map(key => home.held(key))).toEqual([0, 0, 0]);
         expect(home.self.skills.smithing.exp - smithing).toBe(25);

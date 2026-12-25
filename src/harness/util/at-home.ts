@@ -6,6 +6,7 @@ import type { EntityView, PlayerChannel } from '../player';
 import type { Scene } from '../scene';
 import type { Lockstep } from '../time';
 import { clickInView } from './click-in-view';
+import { type PictureMenu, pickPicture } from './pick-picture';
 
 /** The south-west tile of the garden a house begins with; the rooms lie around it, eight tiles each. */
 export const GARDEN = { x: 6448, y: 6448 };
@@ -127,6 +128,12 @@ export class AtHome {
             await this.time.advance(1);
         }
         throw new Error('It did not come to that');
+    }
+
+    /** Chooses the picture at this place of a furniture menu, once it is up. */
+    public async pick(menu: PictureMenu, place: number): Promise<void> {
+        await this.until(async () => (await this.screen()) === menu);
+        await pickPicture(this.player, menu, place);
     }
 
     public async screen(): Promise<number | null> {
