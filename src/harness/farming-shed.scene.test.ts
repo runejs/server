@@ -66,7 +66,7 @@ describe("the farmer's shed and bin", () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 2231 });
+        scene = await Scene.create({ seed: 2231, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: BY_THE_BIN, skills: { farming: 50, hitpoints: 50 } });
         ({ player, time } = await scene.begin());
     }, 300_000);
@@ -140,10 +140,10 @@ describe("the farmer's shed and bin", () => {
         await player.openTab(3);
         await time.advance(1);
         await player.click(`item:${me().inventory.findIndex(gameId('rs:empty_sack'))}`, 'Fill');
-        await time.advance(1);
+        await time.advance(2);
         expect([held('rs:onions_10'), held('rs:onion')]).toEqual([1, 2]);
         await player.click(`item:${me().inventory.findIndex(gameId('rs:onions_10'))}`, 'Remove-one');
-        await time.advance(1);
+        await time.advance(2);
         expect([held('rs:onions_9'), held('rs:onion')]).toEqual([1, 3]);
     }, 120_000);
 });

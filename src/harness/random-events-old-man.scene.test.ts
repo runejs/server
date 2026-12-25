@@ -155,7 +155,7 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         const landed = me().position.copy();
         expect(CORNERS.some(corner => corner.equals(landed))).toBe(true);
         expect(CORNERS.map(corner => wayFrom(corner).length).every(doors => doors > 10)).toBe(true);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await time.advance(1);
         expect((await player.varp(LEFT)).value).toBeGreaterThanOrEqual(99);
 
@@ -179,7 +179,8 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         expect(left).toBeGreaterThan(0);
         expect(left).toBeLessThan(100);
         await clickInView(player, time, `object:${SHRINE}`, 'Touch');
-        const seen = await until(inTheWorld, 20);
+        // Across the middle, and seven ticks more
+        const seen = await until(inTheWorld, 60);
         expect(seen.some(o => o.type === 'self.animation' && Number(o.id) === 862)).toBe(true);
         expect(me().position.equals(FIELD)).toBe(true);
         const things = me().inventory.items.filter(Boolean);
@@ -190,7 +191,9 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
 
     it('has nothing left for one who takes more than five minutes, but lets them out', async () => {
         await inTheMaze();
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
+        await time.advance(2);
+        expect(varp(LEFT)).toBeGreaterThanOrEqual(99);
         await time.advance(502);
         expect(varp(LEFT)).toBe(0);
         me().jumpTo(BESIDE_SHRINE.copy());
@@ -202,7 +205,7 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
 
     it('has a chest with something in it, at a hundredth part of the reward', async () => {
         await inTheMaze();
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         me().jumpTo(new Position(2890, 4598, 0));
         await time.advance(2);
         const before = varp(LEFT);
@@ -221,7 +224,7 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         const seen = await until(() => held('rs:strange_box') === 1, 8);
         expect(lines(seen)).toEqual(['Greetings Harness!', "Here you go Harness, it's all yours!"]);
         await talk.until('You have been given a Mysterious box!', 3);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await time.advance(8);
         expect(oldMen()).toEqual([]);
         expect(eventWith(me())).toBeUndefined();
@@ -251,7 +254,7 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
             );
             expect(side).toBeGreaterThanOrEqual(0);
             await clickPart(CUBE, 7 + (right ? side : (side + 1) % 3));
-            return (await time.advance(1)).observations;
+            return (await time.advance(2)).observations;
         };
         expect(said(await answer(false))).toContain('Oh dear, you have answered the question incorrectly and so the cube has');
         expect(held('rs:strange_box')).toBe(2);
@@ -310,7 +313,7 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         expect(bringEvent(me(), 'strange box')).toBe(true);
         await until(() => held('rs:strange_box') === 1, 8);
         await talk.until('You have been given a Mysterious box!', 3);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await until(() => held('rs:strange_box') === 2, 160);
         expect([held('rs:jug'), held('rs:coins')]).toEqual([jugs, 500]);
         // Room made is taken by one of the heap
@@ -378,7 +381,9 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         const { x, y, level } = ESSENCE_MINE_EXITS.aubury;
         me().teleport(new Position(x, y, level));
         await time.advance(3);
-        const aubury = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:aubury')!;
+        const aubury = await scene.world.spawnNpc('rs:aubury', new Position(x + 1, y, level), 'SOUTH', 0, me().instance, {
+            respawn: false,
+        });
         expect(bringEvent(me(), 'lost and found', { work: 'essence mine', teleport: { runes: [] } })).toBe(true);
         const { teleportToEssenceMine } = await import('@plugins/skills/runecrafting/essence-mine.plugin');
         void teleportToEssenceMine(me(), aubury, 'aubury');

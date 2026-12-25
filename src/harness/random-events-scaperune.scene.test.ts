@@ -110,8 +110,8 @@ describe('ScapeRune', () => {
         await taken('evil bob', 'No... what? Noooooooo!');
         const said = await talk.through([]);
         expect(said.join(' ')).toContain('I am your leader, you are but a slave!');
-        // Room for a net and a fish: two jugs are put down
-        for (let put = 0; put < 2; put++) {
+        // Room for a net, a fish and another cast: three jugs are put down
+        for (let put = 0; put < 3; put++) {
             await player.openTab(3);
             await time.advance(1);
             await player.click(`item:${me().inventory.findIndex(gameId('rs:jug'))}`, 'Drop');
@@ -129,7 +129,7 @@ describe('ScapeRune', () => {
             await talk.until(wasTold ? 'Look... over t-t-there!' : "I need help, I've been kidnapped by an evil cat!", 30);
             wasTold = true;
             for (let page = 0; page < pages; page++) {
-                await talk.click('Click here to continue');
+                await talk.answer('Click here to continue');
                 await time.advance(1);
             }
             await until(() => moves.mock.calls.length >= 2, 3);
@@ -154,7 +154,7 @@ describe('ScapeRune', () => {
                 return;
             }
             await talk.until("it's cooked already??", 16);
-            await talk.click('Click here to continue');
+            await talk.answer('Click here to continue');
         };
         const uncooks = async (caught: string, raw: string): Promise<void> => {
             me().jumpTo(new Position(2525, 4781, 0));
@@ -203,14 +203,14 @@ describe('ScapeRune', () => {
         const pete = about('rs:prison_pete')[0];
         await clickNpc(pete, 'Talk-to');
         await talk.until('What would you like to say?', 12);
-        await talk.click('How do I get out of here?');
+        await talk.answer('How do I get out of here?');
         expect((await talk.through([])).join(' ')).toContain("Bring me any keys you get, and I'll try them on the doors.");
 
         const pulls = async (first: boolean): Promise<string> => {
             await clickInView(player, time, `object:${LEVER}`, 'Pull');
             if (first) {
                 await talk.until("That's right, pull it.", 20);
-                await talk.click('Click here to continue');
+                await talk.answer('Click here to continue');
             }
             const seen = await until(() => me().interfaceState.widgetOpen('screen', 273), 20);
             seen.push(...(await time.advance(1)).observations);
@@ -229,7 +229,7 @@ describe('ScapeRune', () => {
             await time.advance(1);
             await player.click(`item:${me().inventory.findIndex(gameId('rs:prison_key:6966'))}`, 'Return');
             await talk.until("Ooh, thanks! I'll see if it's the right one...", 40);
-            await talk.click('Click here to continue');
+            await talk.answer('Click here to continue');
             await talk.until(answer, 8);
             await talk.through([]);
         };
@@ -253,6 +253,7 @@ describe('ScapeRune', () => {
         wentHome();
         expect(held('rs:prison_key:6966')).toBe(0);
         await talk.until('Here, have a present!', 5);
+        await talk.through([]);
         const got = me().inventory.items.filter(item => item && item.itemId !== gameId('rs:coins'));
         expect(got.length === 1 || held('rs:coins') === 1200).toBe(true);
         expect(held('rs:coins')).toBeGreaterThanOrEqual(700);

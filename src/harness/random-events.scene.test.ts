@@ -6,7 +6,7 @@ import { Position } from '@engine/world/position';
 import { attackRefused } from '@plugins/combat/core/attack-rules';
 import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { isTrading, offer, requestTrade } from '@plugins/player/trade/trade';
-import { bringEvent, eventOver, makeEventDue } from '@plugins/random-events/core/events';
+import { bringEvent, eventOver, eventWith, makeEventDue } from '@plugins/random-events/core/events';
 import { LANDINGS } from '@plugins/random-events/core/thrown';
 import { serverConfig } from '@server/game/game-server';
 import type { Observation } from './clock';
@@ -15,6 +15,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
+import { leaveRoom } from './util/leave-room';
 
 /**
  * The random events that come to anyone (plans/server/review/random-events.md, part 1): the genie, the old man, the drunken dwarf
@@ -49,6 +50,20 @@ describe('a random event', () => {
         const found = PlayerChannel.find(await channel.look(12), name, 'Talk-to');
         expect(found).not.toBeNull();
         await channel.click(found!.ref, 'Talk-to');
+    };
+
+    /** Whichever of them all has come is gone again, and the player back from wherever it took them. */
+    const isLetBe = async (): Promise<void> => {
+        const isNear = ({ position }: Npc): boolean => position.distanceBetween(FIELD) < 20;
+        await time.advance(12);
+        await leaveRoom(me(), time);
+        scene.world.npcList.filter((npc): npc is Npc => !!npc?.exists && npc.scripted && isNear(npc)).forEach(npc => npc.despawn());
+        eventOver(me());
+        me().interfaceState.closeAllSlots();
+        await time.advance(10);
+        me().teleport(FIELD.copy());
+        setHitpoints(me(), 99);
+        await time.advance(3);
     };
 
     beforeAll(async () => {
@@ -292,13 +307,16 @@ describe('a random event', () => {
         };
         await cook();
         expect(held('rs:raw_shrimp')).toBe(1);
-        const came = VISITORS.filter(key => visitor(key));
-        expect(came).toHaveLength(1);
+        expect(eventWith(me())).toBeDefined();
+        await isLetBe();
         // Used again, it is cooked: the chance was one
+        me().inventory.clear();
+        me().giveItem(gameId('rs:raw_shrimp'));
+        await player.openTab(3);
+        await time.advance(1);
         await cook();
         expect(held('rs:raw_shrimp')).toBe(0);
-        visitor(came[0])?.despawn();
-    });
+    }, 120_000);
 
     it('comes again to one who logs out on it', async () => {
         bringEvent(me(), 'genie');
@@ -324,17 +342,17 @@ describe('a random event', () => {
         try {
             const keypad = widgets.bank.pinKeypadWidget.widgetId;
             me().interfaceState.openWidget(keypad, { slot: 'screen' });
-            const visitors = () => scene.world.npcList.filter(npc => npc?.exists && VISITORS.includes(npc.key));
             await time.advance(cameAt + 510 - scene.world.currentTick);
             // Whatever the draw of these five minutes was
             makeEventDue(me());
             await time.advance(5);
-            expect(visitors()).toEqual([]);
+            expect(eventWith(me())).toBeUndefined();
             me().interfaceState.closeAllSlots();
             await time.advance(2);
-            expect(visitors()).toHaveLength(1);
+            expect(eventWith(me())).toBeDefined();
         } finally {
             serverConfig.randomEvents = false;
+            await isLetBe();
         }
     }, 300_000);
 });

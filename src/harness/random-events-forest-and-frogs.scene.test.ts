@@ -79,7 +79,7 @@ describe('the forester and the frogs', () => {
         expect(bringEvent(me(), 'forester')).toBe(true);
         expect(lines(await until(() => !inTheWorld(), 12))).toEqual(['Ah, Harness, just the person I need!']);
         const asked = (await talk.until("Bring me the raw pheasant when you're done.", 8)).join(' ');
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         return ['one', 'two', 'three', 'four'].indexOf(/(\w+) tailed/.exec(asked)![1]) + 1;
     };
     /** One blow, which is all it takes, and its meat picked up. */
@@ -146,16 +146,16 @@ describe('the forester and the frogs', () => {
         await talk.until('Speak to the frog princess!', 12);
         await clickNpc(about('rs:frog:2469')[0], 'Talk-to');
         await talk.until('Will you help me?', 12);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         const choices = await talk.text();
         const yes = choices.find(choice => ['Okay.', 'Alright.', 'Sure, I will.', 'Yeah, okay.', 'I suppose so, sure.'].includes(choice))!;
-        await talk.click(yes);
+        await talk.answer(yes);
         await talk.until(yes, 4);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         const seen = await until(() => held('rs:frog_token') === 1, 10);
         expect(seen.some(o => o.type === 'self.animation' && Number(o.id) === 2376)).toBe(true);
         await talk.until('Thank you so much, Harness.', 4);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await time.advance(6);
         expect(frogs()).toEqual([]);
         expect(eventWith(me())).toBeUndefined();

@@ -135,9 +135,9 @@ describe("a member's random event", () => {
             expect(lines((await time.advance(3)).observations)).toEqual(['Excuse me, Harness, could you help me?']);
             await clickNpc(visitors('rs:dr_jekyll')[0], 'Talk-to');
             await talk.until(`I've run out of ${wanted}`, 10);
-            await talk.click('Click here to continue');
+            await talk.answer('Click here to continue');
             if (answer) {
-                await talk.click(answer);
+                await talk.answer(answer);
             }
             await talk.through([]);
             expect(held(potion)).toBe(1);
@@ -172,8 +172,16 @@ describe("a member's random event", () => {
         await until(() => !me().position.equals(FIELD) && me().lock.confined, 14);
         const cage = me().position.copy();
         expect(me().instance).toBe(scene.world.globalInstance);
-        const pelted = lines((await time.advance(4)).observations);
         const south = cage.y === 3407 ? 1 : -1;
+        const tramp = await scene.world.spawnNpc(
+            'rs:tramp:2792',
+            new Position(cage.x + 2, cage.y + 3 * south, 0),
+            'SOUTH',
+            0,
+            me().instance,
+            { respawn: false },
+        );
+        const pelted = lines((await time.advance(4)).observations);
         const door = `object:6836@${cage.x},${cage.y + south}`;
         /** The lock's shape and the three keys', by what the client is told of them. */
         const models = jest.spyOn(me().outgoingPackets, 'updateWidgetModel1');
@@ -209,6 +217,7 @@ describe("a member's random event", () => {
         said.mockRestore();
         models.mockRestore();
         expect(pelted).toContain('Take that you thief!');
+        tramp.despawn();
         expect(eventWith(me())).toBeUndefined();
         // The pack is as it was, or has more coins: anything else lies at their feet
         expect(JSON.stringify(me().inventory.items) === before || held('rs:coins') > 300).toBe(true);

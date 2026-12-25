@@ -68,11 +68,18 @@ const royalFor = (player: Player): Royal =>
 interface Court {
     visit: Visit;
     frogs: Npc[];
+    isGone?: true;
 }
 const courts = new WeakMap<Npc, Court>();
 
-const goAway = ({ visit, frogs }: Court): void => {
-    for (const frog of frogs.filter(({ exists }) => exists)) {
+/** All of them at once, the crier's leaving too, which has this done again. */
+const goAway = (court: Court): void => {
+    if (court.isGone) {
+        return;
+    }
+    court.isGone = true;
+    const { visit, frogs } = court;
+    for (const frog of frogs.filter(({ exists, hasLeft }) => exists && !hasLeft)) {
         puffOfSmoke(frog.instance, frog.position);
         frog.despawn();
     }
@@ -113,6 +120,10 @@ const gathers = async (visit: Visit): Promise<void> => {
     const tiles = tilesAround(visit);
     for (const key of [ROYAL, ...Array.from({ length: COURTIERS }, () => COURTIER)]) {
         const frog = await activeWorld.spawnNpc(key, oneOf(tiles).copy(), 'SOUTH', COURT_RADIUS, player.instance, { respawn: false });
+        if (court.isGone) {
+            frog.despawn();
+            return;
+        }
         court.frogs.push(frog);
         courts.set(frog, court);
         puffOfSmoke(frog.instance, frog.position);

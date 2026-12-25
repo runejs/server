@@ -65,7 +65,7 @@ describe('a random event in a room of its own', () => {
     /** What the player has open, until it says this. */
     const continues = async (text: string): Promise<void> => {
         await talk.until(text, 20);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
     };
 
     /** One drill, on the right mat or the next one. */
@@ -75,7 +75,7 @@ describe('a random event in a room of its own', () => {
         const signs = me().metadata.configs![SIGNS];
         const shown = [0, 2, 4, 6].map(shift => (signs >> shift) & 3);
         expect([...shown].sort()).toEqual([0, 1, 2, 3]);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await talk.until('Go to this mat', 5);
         const mat = shown.indexOf(right ? wanted : (wanted + 1) % 4);
         await player.click(`object:${10076 + mat}@${MATS[mat]},4820`, 'Use');
@@ -182,7 +182,12 @@ describe('a random event in a room of its own', () => {
                     }
                 }
             }
-            await time.advance(1);
+            // The last of them comes with the next tick
+            for (const o of (await time.advance(1)).observations) {
+                if (o.type === 'message.SetWidgetItemModel') {
+                    shown.push(Number(o.itemId));
+                }
+            }
             expect(shown).toHaveLength(3);
             const kinds = shown.map(id => Math.floor((id - 6189) / 2));
             const odd = kinds.findIndex(kind => kinds.filter(each => each === kind).length === 1);
@@ -195,7 +200,7 @@ describe('a random event in a room of its own', () => {
             await answer(true);
         }
         await talk.until('Mystery Box', 20);
-        await talk.click('Mystery Box');
+        await talk.answer('Mystery Box');
         await time.advance(3);
         expect(isHome()).toBe(true);
         expect(held('rs:mystery_box')).toBe(1);

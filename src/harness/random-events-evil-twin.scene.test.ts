@@ -91,13 +91,13 @@ describe('the evil twin', () => {
         const seen = (await player.look(12)).entities.find(({ name }) => name === 'Molly')!;
         await clickInView(player, time, seen.ref, 'Talk-to');
         await talk.until('Thanks for coming!', 12);
-        expect((await talk.through(['No thanks.'])).join(' ')).toContain('My twin looks exactly like me');
+        expect((await talk.through(['No thanks.'], 200)).join(' ')).toContain('My twin looks exactly like me');
         await clickInView(player, time, door, 'Open');
         await until(() => me().position.x === 1865, 15);
         await time.advance(2);
         await clickInView(player, time, door, 'Open');
         await talk.until('You need to finish grabbing my twin', 10);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await usesClaw();
         return { twin, others: suspects.filter(suspect => suspect !== twin) };
     };

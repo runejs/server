@@ -89,11 +89,11 @@ describe('the graveyard and the pinball table', () => {
         expect(bringEvent(me(), 'gravedigger', { work: 'burying' })).toBe(true);
         await until(() => !inTheWorld(), 14);
         await talk.until("I don't know who else to turn to!", 8);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await talk.until("I've put the wrong coffins into these graves.", 4);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await talk.until('bury it in the grave with the correct gravestone.', 4);
-        await talk.click('Click here to continue');
+        await talk.answer('Click here to continue');
         await until(() => me().interfaceState.widgetOpen('screen', 220), 4);
         me().interfaceState.closeAllSlots();
         await time.advance(1);
@@ -127,7 +127,7 @@ describe('the graveyard and the pinball table', () => {
             const seen = await until(() => me().interfaceState.widgetOpen('chatbox', 175), 20);
             seen.push(...(await time.advance(1)).observations);
             const sign = Number(seen.filter(o => o.type === 'message.SetWidgetModel').at(-1)!.modelId);
-            await talk.click('Click here to continue');
+            await talk.answer('Click here to continue');
             return OWNERS.findIndex(([shown]) => shown === sign);
         };
         const ownerOfCoffin = async (coffin: number): Promise<number> => {
@@ -179,9 +179,9 @@ describe('the graveyard and the pinball table', () => {
             const leo = (await player.look(20)).entities.find(({ name }) => name === 'Leo')!;
             await clickInView(player, time, leo.ref, 'Talk-to');
             await talk.until('There, finished!', 20);
-            await talk.click('There, finished!');
+            await talk.answer('There, finished!');
             await talk.until('There, finished!', 3);
-            await talk.click('Click here to continue');
+            await talk.answer('Click here to continue');
         };
         await finished();
         expect((await talk.through([])).join(' ')).toContain("it's just not right.");
