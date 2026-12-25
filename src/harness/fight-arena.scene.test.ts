@@ -348,8 +348,8 @@ describe('Fight Arena', () => {
         expect(await hears(537)).toBe(true);
         await beat('rs:khazard_scorpion');
         await readThrough(() => fighting('rs:bouncer'), read);
-        // His cage: 10:03.0
-        expect(doorsHeard()).toEqual([71]);
+        // His cage, sent twice in one tick: 10:03.15, twice as loud as the cells' doors
+        expect(doorsHeard()).toEqual([71, 71]);
         expect(stage()).toBe(10);
         expect(read.join(' ')).toContain('Time for my puppy. Guards! Guards! Bring on Bouncer!');
         expect(read.join(' ')).toContain("Today's second round of battle is between the outsider and Bouncer.");
