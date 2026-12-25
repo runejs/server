@@ -48,7 +48,6 @@ const DIVED_PAST: Record<ObstacleKind, { seq?: number; sound: string }> = {
     saw: { seq: 2208, sound: 'rs:sound/saw_rise_and_spin' },
 };
 const COST = { dive: 3, search: 1 };
-export const NONE_LEFT = "You don't have enough Agility skill left!";
 
 /**
  * UNVERIFIED (CW-91): how long a trap that has been searched lets one by. The line says "temporarily", and on film three are searched
@@ -79,9 +78,14 @@ export const catchOut = async (player: Player, { player: animation, sound, line 
     void putOut(player);
 };
 
-/** Too little Agility left for what they are at: it gets them. */
-export const tooTired = (player: Player, animation = Seq.SPIKED): Promise<void> =>
-    catchOut(player, { player: animation, sound: 'rs:sound/rogue_pendulum_hit', line: NONE_LEFT });
+/**
+ * Too little left of a skill for what they are at: it gets them, whatever it is. "If you happen to run out of points, you will fail the
+ * obstacle and be returned to the entrance" (Jagex, 1985); the OSRS wiki's Rogues' Den has the same of all of them, the contortion bars too.
+ *
+ * UNVERIFIED (SQ-5): the line, and what is seen and heard. A film or a recording of one who runs out would settle them.
+ */
+export const tooTired = (player: Player, animation = Seq.SPIKED, skill: 'Agility' | 'Thieving' = 'Agility'): Promise<void> =>
+    catchOut(player, { player: animation, sound: 'rs:sound/rogue_pendulum_hit', line: `You don't have enough ${skill} skill left!` });
 
 const spring = (player: Player, { kind, object }: Trap): Promise<void> => {
     const { seq } = SPRINGS[kind];

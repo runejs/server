@@ -3,6 +3,7 @@ import type { PluginHook } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { standsFor } from '@engine/world/script-length';
+import { LOOT_LIES_TICKS } from '@plugins/combat/core/drop-for';
 import type { LandscapeObject } from '@runejs/filestore';
 import { opens } from '../../../../data/config/furniture.json';
 import { type Scroll, scrollOf } from './scrolls';
@@ -15,8 +16,6 @@ import { solve } from './trail';
 const OPEN = 536;
 const SOUNDS = { chest: 'rs:sound/chest_open', drawers: 'rs:sound/cupboard_open' };
 const STANDS_OPEN_TICKS = standsFor(5);
-/** How long a key lies there: Lost City's ^lootdrop_duration, as any drop. */
-const KEY_LIES_TICKS = 200;
 
 type Kind = 'chest' | 'drawers';
 const openOf = (object: number): { kind: Kind; open: number } => {
@@ -115,7 +114,7 @@ export const lockHooks = (scrolls: Scroll[]): PluginHook[] =>
                     if (!has(killer, lock.key) && !killer.bank.has(lock.key)) {
                         npc.instance.spawnWorldItem({ itemId: lock.key, amount: 1 }, npc.position.clone(), {
                             owner: killer,
-                            expires: KEY_LIES_TICKS,
+                            expires: LOOT_LIES_TICKS,
                         });
                     }
                 },
