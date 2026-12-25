@@ -36,6 +36,8 @@ const makes = (item: string): Contents | undefined => {
     }
     return data.rots.compost.includes(item) ? 'compost' : undefined;
 };
+/** Whether it makes supercompost, with others of its kind. */
+export const isForSupercompost = (item: string): boolean => makes(item) === 'supercompost';
 export const ROTS = [...data.rots.compost, ...data.rots.supercompost];
 
 export const binOf = (farm: Farm, object: string): Bin | undefined => farm.bins?.[object];

@@ -53,20 +53,25 @@ export const shows = (player: Player, object: string): void =>
 export const showsBin = (player: Player, object: string): void =>
     setVarbit(player, bins.get(object)!, looksOfBin(binOf(farmOf(player), object)));
 
-/** Every patch and bin as it is now, for one who has just come. */
-export const showsAll = (player: Player): void => {
+/** Every patch and bin as it is now, for one who has just come. The patches that changed while they were away. */
+export const showsAll = (player: Player): Set<string> => {
     const farm = farmOf(player);
-    passTime(farm, Date.now(), rolls);
+    const changed = passTime(farm, Date.now(), rolls);
     Object.keys(farm.patches)
         .filter(object => places.has(object))
         .forEach(object => shows(player, object));
     Object.keys(farm.bins ?? {})
         .filter(object => bins.has(object))
         .forEach(object => showsBin(player, object));
+    return changed;
 };
 
 /** What has grown since, or fallen ill. */
-export const showsChanges = (player: Player): void => passTime(farmOf(player), Date.now(), rolls).forEach(object => shows(player, object));
+export const showsChanges = (player: Player): Set<string> => {
+    const changed = passTime(farmOf(player), Date.now(), rolls);
+    changed.forEach(object => shows(player, object));
+    return changed;
+};
 
 const Seq = { RAKES: 2273, DIBS: 2291, TREATS: 2283, WATERS: 2293, CURES: 2288, DIGS: 830, PICKS_HERB: 2282, PICKS_FLOWER: 2292 };
 const WATER_DROPS = { id: 410, height: 92, delay: 0 };

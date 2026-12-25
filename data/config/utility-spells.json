@@ -238,6 +238,13 @@
                     "animation": 720,
                     "graphic": 115,
                     "sound": "rs:sound/enchant_emerald_amulet"
+                },
+                {
+                    "from": "rs:emerald_amulet:6041",
+                    "to": "rs:amulet_of_nature",
+                    "animation": 720,
+                    "graphic": 115,
+                    "sound": "rs:sound/enchant_emerald_amulet"
                 }
             ],
             "wrongItem": "This spell can only be cast on emerald rings and amulets.",

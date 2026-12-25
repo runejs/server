@@ -1,13 +1,12 @@
 {
-    "___source": "Levels, experience, seeds: Jagex's manual, article 1883 (16 July 2006) and 1875 (2 November 2006); how many of a flower, four jute seeds, and how many fruit, berries and spines a plant holds: tip.it, 31 October 2006. Patches, varbits, and the values they take (first: a crop's first stage; grown, check, stump, ill, dead: what each says, the last two in its second stage): the 435 cache, held to it by farm.test.ts.",
+    "___source": "Levels, experience, seeds: Jagex's manual, article 1883 (16 July 2006) and 1875 (2 November 2006); how many of a flower, four jute seeds, and how many fruit, berries and spines a plant holds: tip.it, 31 October 2006. Patches, varbits, and the values they take (first: a crop's first stage; grown, check, stump, ill, dead: what each says, the last two in its second stage): the 435 cache, held to it by farm.test.ts. Who looks after which patch, and for what: Jagex's manual, articles 1884 and 1881 (2 November 2006); how a gardener says it: the OSRS wiki's transcripts of Kragen, Fayeth and Taria, and ours after them.",
     "___unverified": "UNVERIFIED (MR-76, MR-77, MR-82): minutes, odds (a harvest that takes no life, at level 1 and at 99, of 256) and illness (of 128, a stage) are the OSRS wiki's where it has them, and 16 of 128 is ours; tip.it's growing times of October 2006 fit the minutes. A crop measured on film would settle them.",
     "kinds": {
         "allotment": {
             "called": "allotment",
             "minutes": 10,
             "illness": 16,
-            "watered": true,
-            "protected": true
+            "watered": true
         },
         "flower": {
             "called": "flower patch",
@@ -239,7 +238,7 @@
             "object": "rs:object/7965",
             "varbit": 707,
             "kind": "fruit tree",
-            "field": "Catherby shore"
+            "field": "Catherby"
         },
         {
             "object": "rs:object/7577",
@@ -263,7 +262,7 @@
             "object": "rs:object/7580",
             "varbit": 735,
             "kind": "bush",
-            "field": "South of Ardougne"
+            "field": "Ardougne"
         },
         {
             "object": "rs:object/7771",
@@ -1360,6 +1359,69 @@
             "rs:toadflax",
             "rs:grimy_toadflax"
         ]
+    },
+    "gardeners": {
+        "rs:elstan": ["rs:object/8550", "rs:object/8551"],
+        "rs:dantaera": ["rs:object/8552", "rs:object/8553"],
+        "rs:kragen": ["rs:object/8554", "rs:object/8555"],
+        "rs:lyra": ["rs:object/8556", "rs:object/8557"],
+        "rs:rhonen": ["rs:object/8176"],
+        "rs:francis": ["rs:object/8174"],
+        "rs:selena": ["rs:object/8173"],
+        "rs:vasquen": ["rs:object/8175"],
+        "rs:alain": ["rs:object/8388"],
+        "rs:heskel": ["rs:object/8389"],
+        "rs:treznor": ["rs:object/8390"],
+        "rs:fayeth": ["rs:object/8391"],
+        "rs:bolongo": ["rs:object/7962"],
+        "rs:gileth": ["rs:object/7963"],
+        "rs:garth": ["rs:object/7964"],
+        "rs:ellena": ["rs:object/7965"],
+        "rs:dreven": ["rs:object/7577"],
+        "rs:taria": ["rs:object/7578"],
+        "rs:rhazien": ["rs:object/7579"],
+        "rs:torrell": ["rs:object/7580"],
+        "rs:frizzy_skernip": ["rs:object/8338"],
+        "rs:yulf_squecks": ["rs:object/8382"],
+        "rs:praistan_ebola": ["rs:object/8383"]
+    },
+    "charges": {
+        "potato": { "items": { "rs:compost": 2 }, "called": "2 buckets of compost" },
+        "onion": { "items": { "rs:potatoes_10": 1 }, "called": "one sack of potatoes" },
+        "cabbage": { "items": { "rs:onions_10": 1 }, "called": "one sack of onions" },
+        "tomato": { "items": { "rs:cabbages_10": 2 }, "called": "2 sacks of cabbages" },
+        "sweetcorn": { "items": { "rs:jute_fibre": 10 }, "called": "10 jute fibres" },
+        "strawberry": { "items": { "rs:apples_5": 1 }, "called": "one basket of apples" },
+        "watermelon": { "items": { "rs:curry_leaf": 10 }, "called": "10 curry leaves" },
+        "hammerstone": { "items": { "rs:marigolds": 1 }, "called": "one bunch of marigolds" },
+        "asgarnian": { "items": { "rs:onions_10": 1 }, "called": "one sack of onions" },
+        "yanillian": { "items": { "rs:tomatoes_5": 1 }, "called": "one basket of tomatoes" },
+        "krandorian": { "items": { "rs:cabbages_10": 3 }, "called": "3 sacks of cabbages" },
+        "wildblood": { "items": { "rs:nasturtiums": 1 }, "called": "one bunch of nasturtiums" },
+        "barley": { "items": { "rs:compost": 3 }, "called": "3 buckets of compost" },
+        "jute": { "items": { "rs:barley_malt": 6 }, "called": "6 handfuls of barley malt" },
+        "oak": { "items": { "rs:tomatoes_5": 1 }, "called": "one basket of tomatoes" },
+        "willow": { "items": { "rs:apples_5": 1 }, "called": "one basket of apples" },
+        "maple": { "items": { "rs:oranges_5": 1 }, "called": "one basket of oranges" },
+        "yew": { "items": { "rs:cactus_spine": 10 }, "called": "10 cactus spines" },
+        "magic": { "items": { "rs:coconut": 25 }, "called": "25 coconuts" },
+        "redberry": { "items": { "rs:cabbages_10": 4 }, "called": "4 sacks of cabbages" },
+        "cadavaberry": { "items": { "rs:tomatoes_5": 3 }, "called": "3 baskets of tomatoes" },
+        "dwellberry": { "items": { "rs:strawberries_5": 3 }, "called": "3 baskets of strawberries" },
+        "jangerberry": { "items": { "rs:watermelon": 6 }, "called": "6 watermelons" },
+        "whiteberry": { "items": { "rs:mushroom": 8 }, "called": "8 Bittercap mushrooms" },
+        "poison ivy": { "items": { "rs:coconut": 15 }, "called": "15 coconuts" },
+        "apple": { "items": { "rs:sweetcorn:5986": 9 }, "called": "9 sweetcorn" },
+        "banana": { "items": { "rs:apples_5": 4 }, "called": "4 baskets of apples" },
+        "orange": { "items": { "rs:strawberries_5": 3 }, "called": "3 baskets of strawberries" },
+        "curry": { "items": { "rs:bananas_5": 5 }, "called": "5 baskets of bananas" },
+        "pineapple": { "items": { "rs:watermelon": 10 }, "called": "10 watermelons" },
+        "papaya": { "items": { "rs:pineapple": 10 }, "called": "10 pineapples" },
+        "palm": { "items": { "rs:papaya_fruit": 15 }, "called": "15 papaya fruit" },
+        "spirit tree": {
+            "items": { "rs:monkey_nuts": 5, "rs:monkey_bar": 1, "rs:ground_tooth": 1 },
+            "called": "5 monkey nuts, a monkey bar and a ground-up Suqah tooth"
+        }
     },
     "containers": {
         "___source": "Jagex's manual, article 1876 (2 November 2006): ten to a sack, five to a basket, and what goes into which.",

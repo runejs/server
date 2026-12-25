@@ -22,6 +22,7 @@ import {
     treats,
     waters,
 } from './acts';
+import { hums } from './amulet-of-nature.plugin';
 import { crops, hasten, places } from './farm';
 import { CANS } from './shed';
 import {
@@ -55,13 +56,13 @@ const looksAfter = async (player: Player): Promise<void> => {
     // What the client is told as it is still logging in may be lost
     await activeWorld.ticks(1);
     if (isHere) {
-        showsAll(player);
+        hums(player, showsAll(player));
         potsGrow(player, Date.now());
     }
     while (isHere) {
         await activeWorld.ticks(LOOKS_OVER_TICKS);
         if (isHere) {
-            showsChanges(player);
+            hums(player, showsChanges(player));
             potsGrow(player, Date.now());
         }
     }
@@ -101,7 +102,7 @@ const TOOLS: [items: ItemRef[], act: (player: Player, patch: string, item: strin
 const grow: commandActionHandler = ({ player, args, isConsole }) => {
     const minutes = Number(args.minutes);
     hasten(farmOf(player), minutes);
-    showsChanges(player);
+    hums(player, showsChanges(player));
     player.sendLogMessage(`Your patches are ${minutes} minutes further on.`, isConsole);
 };
 

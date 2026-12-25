@@ -1,11 +1,15 @@
 import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { setVarbit } from '@engine/util/varbits';
+import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import { amountOptions, withItemAmount } from '@engine/world/actor/player/item-amount';
 import type { Player } from '@engine/world/actor/player/player';
 import { ItemContainer } from '@engine/world/items/item-container';
+import { Mood } from '@plugins/quests/mesanim';
 import { farmOf } from './acts';
 import {
     MAGIC_SECATEURS_VARBIT,
@@ -25,7 +29,8 @@ import {
  * The Tool Leprechaun's "Exchange": his shed on the screen, and what the player carries of its kind beside it. Both windows are the cache's
  * (125 and 126), which count by themselves; OSRS opens the same two (recording 1858).
  *
- * UNVERIFIED (MR-80): what is said to one whose tool has its place taken. His talk is not here yet.
+ * UNVERIFIED (MR-80): what is said to one whose tool has its place taken; and his talk, the OSRS wiki's (rev 15143534) without what the shed
+ * did not take in 2006 (Jagex's manual, 1876): ultracompost, plant cure, and produce changed for bank notes.
  */
 const LEPRECHAUNS = ['rs:tool_leprechaun', 'rs:tool_leprechaun:4965'];
 const SHED = 125;
@@ -84,6 +89,65 @@ const opens = ({ player }: { player: Player }): void => {
     shows(player);
 };
 
+/** What the leprechaun says before asking whether to open the shed: as he is spoken to, and to the two questions. */
+const SAYS = {
+    greets: [
+        leprechaun => [
+            Mood.happy,
+            `Ah, 'tis a foine day to be sure! Were yez wantin' me to store yer tools, or maybe ye might be wantin' yer stuff back from me?`,
+        ],
+    ],
+    what: [
+        player => [Mood.quiz, `What can you store?`],
+        leprechaun => [Mood.happy, `We'll hold onto yer rake, yer seed dibber, yer spade, yer secateurs, yer waterin' can and yer trowel.`],
+        leprechaun => [Mood.happy, `We'll take a few buckets off yer hands too, and even yer compost an' supercompost!`],
+        leprechaun => [Mood.quiz, `So... do ye want to be using the store?`],
+    ],
+    where: [
+        player => [Mood.quiz, `What do you do with the tools you're storing? They can't possibly all fit in your pockets!`],
+        leprechaun => [
+            Mood.happy,
+            `We leprechauns have a shed where we keep 'em. It's a magic shed, so ye can get yer items back from any of us leprechauns whenever ye want. Saves ye havin' to carry loads of stuff around the country!`,
+        ],
+        leprechaun => [Mood.quiz, `So... do ye want to be using the store?`],
+    ],
+} satisfies Record<string, DialogueTree>;
+type Subject = keyof typeof SAYS;
+
+/** One turn of the talk, and what the player wants next. What was asked last is not offered again. */
+const asks = async (player: Player, npc: Npc, subject: Subject): Promise<Subject | 'opens' | undefined> => {
+    let wants = undefined as Subject | 'opens' | undefined;
+    const wanting = (what: Subject | 'opens') => [execute(() => (wants = what))];
+    await dialogue(
+        [player, { npc, key: 'leprechaun' }],
+        [
+            ...SAYS[subject],
+            options => [
+                `Yes please.`,
+                wanting('opens'),
+                ...(subject === 'what' ? [] : [`What can you store?`, wanting('what')]),
+                ...(subject === 'where' ? [] : [`What do you do with the tools you're storing?`, wanting('where')]),
+                `No thanks, I'll keep hold of my stuff.`,
+                [
+                    player => [Mood.neutral, `No thanks, I'll keep hold of my stuff.`],
+                    leprechaun => [Mood.neutral, `Ye must be dafter than ye look if ye likes luggin' yer tools everywhere ye goes!`],
+                ],
+            ],
+        ],
+    );
+    return wants;
+};
+
+const talksTo: npcInteractionActionHandler = async ({ player, npc }) => {
+    let wants: Subject | 'opens' | undefined = 'greets';
+    while (wants !== undefined && wants !== 'opens') {
+        wants = await asks(player, npc, wants);
+    }
+    if (wants === 'opens') {
+        opens({ player });
+    }
+};
+
 const isOpen = (player: Player): boolean => player.interfaceState.widgetOpen('screen', SHED);
 
 const stores = (player: Player, itemId: number, amount: number): void => {
@@ -134,6 +198,7 @@ const moves =
 export default {
     pluginId: 'rs:tool_leprechaun',
     hooks: [
+        { type: 'npc_interaction', npcs: LEPRECHAUNS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talksTo },
         { type: 'npc_interaction', npcs: LEPRECHAUNS, options: 'exchange', walkTo: true, handler: opens },
         ...[
             { widgetId: SHED, of: 'shed' as const, verb: 'remove', how: takesBack },

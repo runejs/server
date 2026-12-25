@@ -66,6 +66,12 @@ export interface Regrowth {
     minutes: number;
 }
 
+/** What is wanted for looking after a crop, and how it is said. */
+export interface Charge {
+    items: Record<string, number>;
+    called: string;
+}
+
 export interface PatchPlace {
     object: string;
     varbit: number;
@@ -93,6 +99,8 @@ export interface Patch {
     branches?: number;
     stump?: true;
     scarecrow?: true;
+    /** A gardener is paid to look after it: it can't fall ill. */
+    paid?: true;
     /** When it changes next, in milliseconds; never, when unset. */
     due?: number;
 }
@@ -102,6 +110,8 @@ export interface Farm {
     early: number;
     patches: Record<string, Patch>;
     bins?: Record<string, Bin>;
+    /** The patch the player's amulet of nature is attuned to. */
+    attuned?: string;
     /** What the leprechauns keep. */
     shed?: Shed;
     /** When the seedlings that have been watered are saplings. */
@@ -110,6 +120,7 @@ export interface Farm {
 
 export const crops = new Map(Object.entries(data.crops as unknown as Record<string, Crop>));
 export const places = new Map((data.patches as PatchPlace[]).map(place => [place.object, place]));
+export const charges = new Map(Object.entries(data.charges as unknown as Record<string, Charge>));
 export const kinds = data.kinds as Record<Kind, { called: string; minutes: number; illness: number; watered?: boolean; pruned?: boolean }>;
 
 const MINUTE = 60_000;
@@ -272,7 +283,7 @@ const stagePasses = (farm: Farm, object: string, patch: Patch, at: number, roll:
         }
         return;
     }
-    if (!isKeptWell(farm, object) && roll() * ILLNESS_OF < illness) {
+    if (!patch.paid && !isKeptWell(farm, object) && roll() * ILLNESS_OF < illness) {
         patch.health = 'ill';
         patch.due = stageEnds(farm, at, PACES.find(pace => pace > minutes) ?? minutes);
         return;

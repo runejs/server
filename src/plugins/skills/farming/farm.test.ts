@@ -1,7 +1,10 @@
 import { gameId } from '@engine/config/item-keys';
 import { Filestore } from '@runejs/filestore';
+import { gardeners } from '../../../../data/config/farming.json';
 import {
     type Farm,
+    charges,
+    clear,
     crops,
     fell,
     growsAgain,
@@ -57,6 +60,20 @@ describe('the farming data', () => {
         expect(keys.filter(key => !(gameId(key) > 0))).toEqual([]);
         // Every seed and sapling is planted for one crop
         expect(new Set([...crops.values()].map(({ seed }) => seed)).size).toBe(crops.size);
+    });
+
+    it('has one gardener to each patch that is looked after, and a charge of real things for all that grows there', () => {
+        const LOOKED_AFTER = ['allotment', 'hops', 'tree', 'fruit tree', 'bush', 'spirit tree'];
+        const patches = [...places.values()].filter(({ kind }) => LOOKED_AFTER.includes(kind)).map(({ object }) => object);
+        expect(Object.values(gardeners).flat().sort()).toEqual(patches.sort());
+        expect([...charges.keys()].sort()).toEqual(
+            [...crops]
+                .filter(([, { kind }]) => LOOKED_AFTER.includes(kind))
+                .map(([name]) => name)
+                .sort(),
+        );
+        const things = [...charges.values()].flatMap(({ items }) => Object.keys(items));
+        expect(things.filter(key => !(gameId(key) > 0))).toEqual([]);
     });
 
     it.each([...crops])('has every look of %s right', (name, crop) => {
@@ -183,6 +200,17 @@ describe('a farm', () => {
         planted(other, 'rs:object/8552', 'sweetcorn');
         passTime(other, NOON + 10 * MINUTE, ALWAYS_ILL);
         expect(patchOf(other, 'rs:object/8552').health).toBeUndefined();
+    });
+
+    it('never falls ill while a gardener is paid, and pays again for what is planted next', () => {
+        const mine = farm();
+        planted(mine, FALADOR.allotment, 'potato');
+        patchOf(mine, FALADOR.allotment).paid = true;
+        passTime(mine, NOON + 40 * MINUTE, ALWAYS_ILL);
+        expect(patchOf(mine, FALADOR.allotment)).toMatchObject({ stage: 4 });
+        expect(patchOf(mine, FALADOR.allotment).health).toBeUndefined();
+        clear(mine, FALADOR.allotment, NOON);
+        expect(patchOf(mine, FALADOR.allotment).paid).toBeUndefined();
     });
 
     it('is overgrown again when it is left alone, and never more than that', () => {
