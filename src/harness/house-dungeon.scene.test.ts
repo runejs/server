@@ -147,6 +147,7 @@ describe('the dungeon under a house', () => {
         const west = (await home.see(Id.doorway)).find(({ at }) => at.x === GARDEN.x + 8 * ENTRANCE.x && at.y < GARDEN.y + 8)!;
         await clickInView(player, time, west.ref, 'Build');
         await home.until(async () => (await home.screen()) === ROOM_MENU);
+        await player.scroll(`widget:${(ROOM_MENU << 16) | CORRIDOR_BUTTON}`);
         await home.press(ROOM_MENU, CORRIDOR_BUTTON);
         await home.choose('Build');
         await time.advance(5);
