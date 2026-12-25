@@ -27,6 +27,8 @@ export interface OwnedHouse {
     rooms: OwnedRoom[];
     locked?: boolean;
     servant?: HiredServant;
+    /** The coins in the games room's chest. */
+    prize?: number;
 }
 
 /** Who works in a house, and what they carry for its owner: kept with it, so that nothing they carry is lost with a trip that is cut short. */
