@@ -152,5 +152,7 @@ export const elvargDying: npcDyingActionHandler = ({ npc, killer }) => {
         return;
     }
     const slain = evenIfTheyLeave(killer, () => slayElvarg(killer));
-    void schedule(SCROLL_AFTER_TICKS).then(slain);
+    // In the slayer's own turn, after the skeletons outside have had theirs: they strike a tick later at the soonest, and the scroll is
+    // seen before their blow shuts it. On the films named above it stands for 1.1, 1 and some 2 ticks, and goes with a skeleton's 0
+    killer.tickQueue.requestTicks({ ticks: SCROLL_AFTER_TICKS }).then(slain, () => undefined);
 };

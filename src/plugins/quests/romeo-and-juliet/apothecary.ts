@@ -2,7 +2,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
-import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { dialogue, execute, goto } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
@@ -90,6 +90,48 @@ const brewsPotions = (player: Player): DialogueTree => [
     ],
 ];
 
+/**
+ * What he is asked about the berries: the menu is on three films (LoKzbkkwbfM, 30 July 2007, 8:19; VjKTYp7oDaY, 12 November 2007, 0:56;
+ * 2ITKaS_a2Qg, 26 November 2007, 2:01), his answers in the OSRS wiki's transcript.
+ */
+const aboutTheBerries: DialogueTree = [
+    (options, tag_BERRY_QUESTIONS) => [
+        `What do these berries look like?`,
+        [
+            player => [Mood.quiz, `What do these berries look like?`],
+            apothecary => [
+                Mood.neutral,
+                `They're a nice bright pink colour, with green leaves, stalks are a pale brown colour...you can't miss them. They look pretty tasty, but I wouldn't advise eating them.`,
+            ],
+            goto('tag_BERRY_QUESTIONS'),
+        ],
+        `Where can I get these berries?`,
+        [
+            player => [Mood.quiz, `Where can I get these berries?`],
+            apothecary => [
+                Mood.neutral,
+                `I think I saw some recently in the local vicinity. Oh yes, that's right! There was a little bit of commotion when some kids visited the south eastern Varrock mining pit. The trip was disrupted because some kids`,
+            ],
+            apothecary => [
+                Mood.neutral,
+                `had found some cadavaberry bushes and they started picking them. They wrapped that trip up pretty quickly!`,
+            ],
+            goto('tag_BERRY_QUESTIONS'),
+        ],
+        `How are these berries dangerous?`,
+        [
+            player => [Mood.quiz, `How are these berries dangerous?`],
+            apothecary => [
+                Mood.neutral,
+                `Hmm, they're generally okay, but if handled improperly they can be a bit nasty. And I certainly wouldn't advise drinking the potion!`,
+            ],
+            goto('tag_BERRY_QUESTIONS'),
+        ],
+        `Ok, thanks.`,
+        [player => [Mood.neutral, `Ok, thanks.`]],
+    ],
+];
+
 const lawrenceSentMe = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Apothecary. Father Lawrence sent me.`],
     player => [Mood.neutral, `I need a Cadava potion to help Romeo and Juliet.`],
@@ -99,7 +141,7 @@ const lawrenceSentMe = (player: Player): DialogueTree => [
     apothecary => [Mood.neutral, `You will have to find them while I get the rest ready.`],
     apothecary => [Mood.neutral, `Bring them here when you have them. But be careful. They are nasty.`],
     execute(() => player.setQuestProgress(QUEST_ID, Stage.spokenApothecary)),
-    player => [Mood.neutral, `Ok, thanks.`],
+    ...aboutTheBerries,
 ];
 
 /**
