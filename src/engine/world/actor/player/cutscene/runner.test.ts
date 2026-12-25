@@ -157,6 +157,16 @@ describe('playing cutscenes', () => {
             expect(mockSpawnNpc.mock.calls.map(([, , , strolls]) => strolls)).toEqual([0, 5]);
         });
 
+        it('sets an actor strolling from where it stands when a step says so', async () => {
+            const { player } = watcher();
+            const [own, copy] = [npc(), { ...npc(), strollFromHere: jest.fn() }];
+            mockSpawnNpc.mockReset().mockResolvedValue(copy);
+            const played = playCutscene(player, twoGuards([{ at: 1, actor: 'copy', strolls: 3 }]), { cast: { own: own as never } });
+            await tick(5);
+            await expect(played).resolves.toBe('finished');
+            expect(copy.strollFromHere.mock.calls).toEqual([[3]]);
+        });
+
         it('takes one out of the world as a death does when a step says so: it comes back in its time, a copy does not', async () => {
             const { player } = watcher();
             const [own, copy] = [npc(), npc()];

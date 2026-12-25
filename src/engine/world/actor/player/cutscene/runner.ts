@@ -368,6 +368,9 @@ class CutsceneRun {
                 (actor as Npc).transformInto(step.transform);
             }
         }
+        if (step.strolls && actor !== this.player) {
+            (actor as Npc).strollFromHere(step.strolls);
+        }
         if (step.despawn) {
             const npc = actor as Npc;
             npc.kill(this.borrowed.delete(npc));
