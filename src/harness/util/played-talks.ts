@@ -4,7 +4,6 @@ import { findItem, findNpc } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
-import { TOLERANCE_TICKS, isTolerated } from '@plugins/combat/core/tolerance';
 import type { Interfaces, PlayerChannel, WidgetView } from '../player';
 import { Scene } from '../scene';
 import type { Lockstep } from '../time';
@@ -108,7 +107,8 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
         beforeAll(async () => {
             scene = await Scene.create({ seed });
             scene.removeNpcsInView(PLAYER);
-            scene.placePlayer({ at: PLAYER });
+            // Above level 52: the jail guards set upon whoever has no more than twice their level, before a word is said
+            scene.placePlayer({ at: PLAYER, skills: { attack: 60, strength: 60, defence: 60, hitpoints: 60 } });
             ({ player, time } = await scene.begin());
         }, 240_000);
 
@@ -228,12 +228,6 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
             '$quest: $person',
             async ({ quest, done, person, talks }) => {
                 expect(findNpc(person)).toBeTruthy();
-                if (findNpc(person)!.combat?.aggressive) {
-                    // The jail guards fall upon whoever comes, and talk only to one they have grown used to
-                    while (!isTolerated(server())) {
-                        await time.advance(TOLERANCE_TICKS / 20);
-                    }
-                }
                 const wrong: { at: string; heard: string[]; wanted: string[][] }[] = [];
                 for (const talk of talks) {
                     const says = talk.says.map(lines => lines.map(line => line.split('{player}').join(server().displayName)));
