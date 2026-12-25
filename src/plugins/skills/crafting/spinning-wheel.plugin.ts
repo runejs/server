@@ -123,6 +123,9 @@ const spinOne = (player: Player, spinnable: Spinnable): boolean => {
     if (input === undefined || player.removeFirstItem(input) === -1) {
         return false;
     }
+    // UNVERIFIED (CW-117): that nothing is said of the piece. The wheel had no screen yet when it was "You spin the wool into a nice ball of
+    // wool." (eQEYx8hwA_I, 7 October 2005, 6:56; Lost City 377 has it too, of May 2006); with the screen, OSRS says nothing
+    // (r227/cap1718 t7454). A film of October 2006 to July 2007 of somebody spinning would settle it.
     player.giveItem(spinnable.output);
     player.skills.addExp(Skill.CRAFTING, spinnable.experience);
     return true;

@@ -1,5 +1,6 @@
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { queueHit } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
@@ -51,6 +52,41 @@ describe('the Queen fighting one player, with another beside them', () => {
     it('strikes the player beside her target too', () => {
         expect(targetLost).toBeGreaterThan(0);
         expect(besideLost).toBeGreaterThan(0);
+    });
+});
+
+describe('the Queen with a player at her feet', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 574, leaveOutNpcSpawns: [] });
+        scene.placePlayer({ at: PLAYER, skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } });
+        const { time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 5000);
+        const her = queen();
+        me.teleport(new Position(her.position.x + 2, her.position.y - 1, her.position.level));
+        turnOn(her, me);
+        seen = (await time.advance(160)).observations;
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it.each([
+        ['claws', 1185, 574],
+        ['jaws', 1184, 563],
+    ])('strikes with her %s (%i), heard as %i', (_part, animation, sound) => {
+        const blows = seen.filter(o => o.type === 'npc.animation' && Number(o.animation) === animation);
+        expect(blows.length).toBeGreaterThan(0);
+        const heard = blows.map(({ tick }) =>
+            seen
+                .filter(o => o.tick === tick && o.type === 'message.PlaySound' && [574, 563].includes(Number(o.soundId)))
+                .map(o => o.soundId),
+        );
+        expect(heard).toEqual(blows.map(() => [sound]));
     });
 });
 

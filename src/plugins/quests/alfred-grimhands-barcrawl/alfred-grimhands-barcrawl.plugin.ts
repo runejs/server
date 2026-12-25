@@ -3,6 +3,7 @@ import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interacti
 import { widgets } from '@engine/config/config-handler';
 import { Quest } from '@engine/world/actor/player/quest';
 import { offerChoice } from '@plugins/npcs/extra-choices';
+import { ACROSS_THE_BAR } from '@plugins/npcs/falador/rising-sun.plugin';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { readCard } from './card';
 import { BARMAN_ASKED, askBarman, cardOnBarkeeper, cardOnBarman, orderBarcrawlDrink } from './drinks';
@@ -84,6 +85,7 @@ const cardOn = (bar: BarId) => ({
     npcs: BARKEEPERS[bar],
     itemIds: CARD,
     walkTo: true,
+    approachRange: bar === 'risingSun' ? ACROSS_THE_BAR : undefined,
     handler: cardOnBarkeeper(bar),
 });
 

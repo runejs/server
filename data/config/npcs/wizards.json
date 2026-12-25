@@ -2,12 +2,17 @@
     "rs:dark_wizard": {
         "killable": true,
         "respawn_time": 100,
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
             "aggressive": true,
             "aggression_radius": 5,
-            "attack_range": 7
+            "attack_range": 7,
+            "sounds": {
+                "defend": 516,
+                "death": 512
+            }
         },
         "offensive_stats": {
             "speed": 4,
