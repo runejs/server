@@ -397,7 +397,7 @@ const enterRing = (duel: Duel, player: Player, ring: Area, tile: Position): void
         player.freeze(Number.POSITIVE_INFINITY, 'You can not move.');
     }
     player.showPlayerOption(FIGHT_OPTION, true);
-    player.music.jingle('duel_start');
+    player.music.jingle('rs:duel_start');
 };
 
 /** Counts down, a tick a word (on film: video HFp6hOkiCns, 16 July 2006, 8:03 to 8:08), and stops a fight that will not end. */
@@ -490,7 +490,7 @@ const finish = (duel: Duel, winner: Player, resigned: boolean, gone: Player | nu
         return;
     }
     winner.sendMessage(resigned ? `Well done! ${loser.displayName} resigned!` : `Well done! You have defeated ${loser.displayName}!`);
-    winner.music.jingle('duel_win2');
+    winner.music.jingle('rs:duel_win2');
     const beaten = { name: loser.displayName, level: loser.skills.getCombatLevel() };
     if (winnerDying) {
         wonDying.set(winner, () => showVictory(winner, beaten, resigned));

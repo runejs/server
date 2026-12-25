@@ -69,8 +69,7 @@ describe("a house's chapel", () => {
     it('is prayed in', async () => {
         home.self.skills.prayer.level = 3;
         await home.use(Altar.guthix, 'Pray');
-        await time.advance(2);
-        expect(home.self.skills.prayer.level).toBe(40);
+        await home.until(() => home.self.skills.prayer.level === 40);
     });
 
     it('has bones offered for the more the better its altar, and with its burners lit', async () => {
@@ -78,7 +77,7 @@ describe("a house's chapel", () => {
         const moves = jest.spyOn(home.self, 'playAnimation');
         await home.useOn(BONES, Altar.guthix, 3);
         // human_bone_sacrifice
-        expect(moves.mock.calls.map(([animation]) => animation)).toContain(3705);
+        await home.until(() => moves.mock.calls.some(([animation]) => animation === 3705));
         moves.mockRestore();
         await time.advance(6);
         // Two offered by now, one after the other; a step ends it

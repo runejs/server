@@ -81,6 +81,7 @@ describe("a player's own house", () => {
     /** House Options, behind the button of the options tab. */
     const openOptions = async (): Promise<void> => {
         await player.openTab(11);
+        await time.advance(1);
         await player.click(`widget:${(261 << 16) | 5}`);
         await until(async () => (await player.look(0)).interfaces.tabArea === Screen.options);
     };

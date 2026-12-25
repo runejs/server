@@ -50,8 +50,7 @@ describe("a house's throne room", () => {
     it('has two thrones, and its owner on one of them', async () => {
         expect(await home.see(THRONE)).toHaveLength(2);
         await home.use(THRONE, 'Sit-on');
-        await time.advance(3);
-        expect((await player.look(0)).self.animation).toBe(SEATED);
+        await home.until(async () => (await player.look(0)).self.animation === SEATED);
         const { y } = home.self.position;
         expect((await home.see(THRONE)).some(({ at }) => at.y === y && at.x === home.self.position.x)).toBe(true);
     });

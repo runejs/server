@@ -33,6 +33,8 @@ describe('a servant', () => {
         await player.say(String(count));
         await time.advance(1);
     };
+    /** The servants' is the second, with a wall towards the first. */
+    const HERS = { x: 1, y: 1 };
     const bedroom = (x: number) => ({ kind: 'bedroom', x, y: 1, turn: 0, pieces: { bed: 'wooden_bed' } });
 
     beforeAll(async () => {
@@ -68,7 +70,7 @@ describe('a servant', () => {
 
     it('brings from the bank what is asked for, as much as she can carry, after her time', async () => {
         await home.goHome();
-        await home.standIn({ x: 0, y: 1 }, { x: 4, y: 5 });
+        await home.standIn(HERS, { x: 4, y: 5 });
         await talk(['Go to the bank...', 'Bring something from the bank', 'Oak planks'], 40);
         await amount(20);
         await talkThrough(player, time, [], 6);
@@ -104,7 +106,7 @@ describe('a servant', () => {
     it('works on only once she is paid', async () => {
         house().servant!.trips = 8;
         await home.goHome();
-        await home.standIn({ x: 0, y: 1 }, { x: 4, y: 5 });
+        await home.standIn(HERS, { x: 4, y: 5 });
         const said = await talk(["Okay, here's 3,000 coins."], 40);
         expect(said).toContain('My fee is 3000 coins.');
         expect(home.held(COINS)).toBe(13_500);
