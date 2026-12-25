@@ -181,7 +181,9 @@ export const cabbageScene = (): Cutscene =>
     Cutscene.parse({
         id: 'black_knights_fortress_cabbage',
         darkAfter: DARK_TICKS,
-        stage: { around: CAULDRON, radiusChunks: 1 },
+        // The ground floor alone: the films look down into the witch's room from above, with nothing of the tower over it (RVpmQL_ZljY,
+        // 7:18 to 7:40; vNPISjaWfvQ, 23 November 2007). How far the game's copy reaches they do not show, so this one goes on past their view
+        stage: { around: CAULDRON, radiusChunks: 2, cut: 1 },
         player: { at: VANTAGE },
         actors: {
             // Both stroll about the room meanwhile: up to five tiles in TSPS's notes of a recording, and on film (vNPISjaWfvQ, 2:21 to 2:31)

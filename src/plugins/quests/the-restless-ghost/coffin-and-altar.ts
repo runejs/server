@@ -127,7 +127,7 @@ export const skullOnOpenCoffin: itemOnObjectActionHandler = async ({ player }) =
         }
     };
     // The scroll opens a tick after the first dark picture of the churchyard, before the light is back (QcLBljlGwOo, 6:37.5)
-    await playCutscene(player, ghostReleased(), { onPutBack: laidToRest });
+    await playCutscene(player, ghostReleased(player.position), { onPutBack: laidToRest });
     if (stageOf(player) !== 'complete') {
         // Cut short: the skull is in their pack, and not in the coffin
         player.sendQuestVarps(QUEST_ID);

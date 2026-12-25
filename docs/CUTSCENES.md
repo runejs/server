@@ -174,7 +174,7 @@ A cutscene is one JSON object. Every object in the format is strict: a field not
 | `stage`                                   | Meaning |
 | ----------------------------------------- | ------- |
 | `"shared"`                                | In place, in the shared world. Actors, objects, items and effects are the player's alone; everyone else is still about, and the player still sees them. `player.at` is required. |
-| `{ "around": Tile, "radiusChunks"?: int }` | A private copy of the place around the tile, for the player alone: the same tiles, objects and collision, but nobody else is in it and nobody else sees it. `radiusChunks` (0 to 3, default 1) is how many 8-tile chunks it reaches past the middle chunk each way; 1 makes a 24 by 24 tile square. The copy is sealed: the player cannot walk out of it. |
+| `{ "around": Tile, "radiusChunks"?: int, "more"?: { north?, east?, south?, west? }, "cut"?: int }` | A private copy of the place around the tile, for the player alone: the same tiles, objects and collision, but nobody else is in it and nobody else sees it. `radiusChunks` (0 to 3, default 1) is how many 8-tile chunks it reaches past the middle chunk each way; 1 makes a 24 by 24 tile square. `more` gives it further chunks on some sides (1 to 3). Beyond them the world lies empty, or with `cut` (1 to 4, how many floors the copy has) there is nothing to be seen beyond or above: for a copy a recording or a film shows to end there. The copy is sealed: the player cannot walk out of it. |
 
 A private stage covers whole chunks: from `((around.x >> 3) - radiusChunks) * 8` to
 `((around.x >> 3) + radiusChunks) * 8 + 7`, and the same for `y`, on `around`'s floor. Every tile a cutscene on a
