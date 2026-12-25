@@ -7,11 +7,13 @@ const ITEMS = 2;
 const BOX = 3;
 const TEXT = 4;
 const MODEL = 6;
+/** Words under the mouse. */
+const TOOLTIP = 8;
 
 /** What each packet about a child needs that child to be: told to any other, the client draws nothing new and says nothing. */
 const NEEDS = {
     toggleWidgetVisibility: [LAYER],
-    updateWidgetString: [TEXT],
+    updateWidgetString: [TEXT, TOOLTIP],
     updateWidgetColor: [TEXT, BOX],
     setItemOnWidget: [MODEL],
     setWidgetNpcHead: [MODEL],
