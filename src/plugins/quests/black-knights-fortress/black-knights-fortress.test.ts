@@ -1,5 +1,5 @@
-import { PlayerQuest } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
+import { PlayerQuest } from '@engine/config/quest-config';
 import { cutsceneProblems } from '@engine/world/actor/player/cutscene/problems';
 import { journalEntryFor } from '@engine/world/actor/player/quest';
 import { BLACK_KNIGHTS_FORTRESS_JOURNAL, notStartedJournal, startedJournal } from './journal';
