@@ -28520,6 +28520,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
+            "undead": true,
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
