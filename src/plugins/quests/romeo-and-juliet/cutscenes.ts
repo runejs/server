@@ -60,12 +60,12 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
         { at: 0, minimap: 'black' },
         { at: 0, tabs: 'hidden' },
         { at: 0, jingle: CADAVA_POTION },
-        // Her room as the player sees it themselves, while it is still dusk, and then the camera with her first words (aY_iTO5mqSo, 13:05)
-        { at: DRINKS, camera: ALONG_THE_BALCONY },
         { at: 0, actor: 'juliet', face: 'player' },
         { at: 0, actor: 'draul', face: 'player' },
         { at: 0, actor: 'phillipa', face: 'juliet' },
         { at: 0, actor: 'player', face: 'juliet' },
+        // Her room as the player sees it themselves, while it is still dusk, and then the camera with her first words (aY_iTO5mqSo, 13:05)
+        { at: DRINKS, camera: ALONG_THE_BALCONY },
         {
             at: DRINKS,
             dialogue: [
