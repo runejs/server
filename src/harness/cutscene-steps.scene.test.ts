@@ -195,6 +195,8 @@ describe('a cutscene', () => {
         for (let guard = 0; outcome === undefined && guard < 20; guard++) {
             await step('fading out and back in where the player started, with their own camera');
         }
+        // Over in the tick it is light again, which the client is told with the next
+        await step('light again');
         seen.outcome = outcome;
         seen.backAt = { x: owner.position.x, y: owner.position.y };
         seen.heldAfter = owner.lock.locked;

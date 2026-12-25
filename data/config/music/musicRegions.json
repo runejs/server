@@ -2329,8 +2329,7 @@
             "songId": 3,
             "songName": "Unknown Land",
             "musicTabButtonId": 156,
-            "regionIds": [12338, 8524],
-            "___unverified": "UNVERIFIED (MT-34): square 33_76, which looks like a copy of a place for a quest's scenes, has no source for its song. A film or recording of that scene would settle it."
+            "regionIds": [12338, 8524]
         },
         {
             "songId": 70,

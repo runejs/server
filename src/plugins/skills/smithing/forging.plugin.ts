@@ -127,6 +127,9 @@ export const canForge = (player: Player, smithable: Smithable): boolean => {
     return true;
 };
 
+/** The label of the box that holds a lantern's frame: the oil lantern's of iron, the bullseye's of steel. */
+const LANTERN_LABEL = 171;
+
 /** Whether a product is on the screen for this player and bar. */
 const shown = (player: Player, product: string, metal: Metal): boolean =>
     smithable(product, metal) !== null && (product !== 'claws' || knowsClaws(player));
@@ -171,6 +174,7 @@ export const openForgingInterface: itemOnObjectActionHandler = ({ player, item, 
         );
         player.outgoingPackets.sendUpdateAllWidgetItems({ widgetId: ANVIL_WIDGET, containerId }, container);
     }
+    player.outgoingPackets.updateWidgetString(ANVIL_WIDGET, LANTERN_LABEL, metal === 'steel' ? 'Bullseye lantern' : 'Oil lantern frame');
     for (const { layerId, product } of screenLayers) {
         player.outgoingPackets.toggleWidgetVisibility(ANVIL_WIDGET, layerId, !shown(player, product, metal));
     }

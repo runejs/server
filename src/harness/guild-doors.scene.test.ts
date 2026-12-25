@@ -5,6 +5,7 @@ import type { Look, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
+import { type Heard, listen } from './util/listen';
 
 /**
  * The guilds' doors, as 2004Scape's scripts have them: each keeper turns away a player short of the guild's
@@ -15,11 +16,13 @@ import { Conversation } from './util/conversation';
 describe('the guild doors', () => {
     type Tile = { x: number; y: number };
     const INVISIBLE_WALL = 83;
+    const BIG_DOOR_OPEN = 46;
 
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
     let chat: Conversation;
+    let heard: Heard[];
 
     const self = () => scene.world.findPlayer(scene.username)!;
     const isTile = (look: Look, tile: Tile): boolean => look.self.position.x === tile.x && look.self.position.y === tile.y;
@@ -38,7 +41,11 @@ describe('the guild doors', () => {
         shownBeside: number;
         look: Look;
         text: string;
+        /** The sounds played since the click. */
+        heard: number[];
     }
+
+    const sounds = (): number[] => heard.filter(each => !each.jingle).map(each => each.id);
 
     /**
      * Clicks the object and waits for `answer`, counting the ticks the player was shown on the tile they walked up to
@@ -49,6 +56,7 @@ describe('the guild doors', () => {
         if (!target) {
             throw new Error(`No object ${id} at ${at.x},${at.y} in view.`);
         }
+        heard.splice(0);
         await player.click(target.ref, option);
         const positions: string[] = [];
         for (let tick = 0; tick < 20; tick++) {
@@ -58,11 +66,11 @@ describe('the guild doors', () => {
             if (answer(look)) {
                 const walkedUpTo = positions.length && positions[positions.length - 1] !== here ? positions[positions.length - 1] : here;
                 const text = talking(look) ? (await chat.text()).join(' ') : '';
-                return { shownBeside: positions.filter(position => position === walkedUpTo).length, look, text };
+                return { shownBeside: positions.filter(position => position === walkedUpTo).length, look, text, heard: sounds() };
             }
             positions.push(here);
         }
-        return { shownBeside: -1, look: await player.look(12), text: '' };
+        return { shownBeside: -1, look: await player.look(12), text: '', heard: sounds() };
     };
 
     const wear = (key: string, slot: 'torso' | 'head'): void => {
@@ -126,6 +134,7 @@ describe('the guild doors', () => {
         scene.placePlayer({ at: { x: 2933, y: 3292 } });
         ({ player, time } = await scene.begin());
         chat = new Conversation(player, time);
+        heard = listen(time);
         await time.advance(2);
         const skills = self().skills;
         skills.setLevel('crafting', 1);
@@ -288,6 +297,9 @@ describe('the guild doors', () => {
             expect(isTile(championsIn.look, CHAMPIONS_INSIDE)).toBe(true);
             expect(championsIn.text).toContain('Greetings bold adventurer. Welcome to the guild of Champions.');
             expect(isTile(championsOut.look, CHAMPIONS_DOOR)).toBe(true);
+            expect(championsIn.heard).toEqual([BIG_DOOR_OPEN]);
+            expect(championsOut.heard).toEqual([BIG_DOOR_OPEN]);
+            expect(championsShort.heard).toEqual([]);
         });
     });
 
@@ -308,6 +320,7 @@ describe('the guild doors', () => {
 
         it('lets a mage of 66 through the tick after they walk up, both leaves swinging open', () => {
             expect(magicIn.shownBeside).toBe(1);
+            expect(magicIn.heard).toEqual([BIG_DOOR_OPEN]);
             expect(magicSwungOnServer).toEqual([
                 [1523, 2585, 3087, 3],
                 [1522, 2585, 3088, 1],

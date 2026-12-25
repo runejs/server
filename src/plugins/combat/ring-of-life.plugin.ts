@@ -6,10 +6,10 @@ import type { Player } from '@engine/world/actor/player/player';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { gfxIds } from '@engine/world/config/gfx-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
-import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { landByTeleport } from '@plugins/items/teleports/crossing';
-import { decodeCoord, wildernessLevel } from './core/areas';
+import { inRing } from '@plugins/minigames/duel-arena/arenas';
+import { wildernessLevel } from './core/areas';
 import { hitpointsOf, isDying, maxHitpointsOf } from './core/combat-state';
 import { PLAYER_RESPAWN } from './core/death';
 import { depart, isOutOfReach } from './core/departure';
@@ -34,19 +34,6 @@ const LANDS_WITHIN = 2;
 const ARRIVE_AT = 3;
 const TELEPORT_GRAPHIC_HEIGHT = 92;
 
-/** The Duel Arena's six rings, the three with obstacles among them (Lost City 377, duelarena.dbrow). */
-const DUEL_ARENA = [
-    ['0_52_50_5_44', '0_52_50_29_58'],
-    ['0_52_50_36_25', '0_52_50_60_39'],
-    ['0_52_50_5_6', '0_52_50_29_20'],
-    ['0_52_50_36_44', '0_52_50_60_58'],
-    ['0_52_50_5_25', '0_52_50_29_39'],
-    ['0_52_50_36_6', '0_52_50_60_20'],
-].map(([from, to]) => ({ from: decodeCoord(from), to: decodeCoord(to) }));
-
-const inDuelArena = ({ x, y, level }: Position): boolean =>
-    DUEL_ARENA.some(({ from, to }) => level === from.level && x >= from.x && x <= to.x && y >= from.y && y <= to.y);
-
 const wearsRing = (player: Player): boolean => player.getEquippedItem('ring')?.itemId === gameId(RING_OF_LIFE);
 
 const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
@@ -68,7 +55,7 @@ const save = async (wearer: Player): Promise<void> => {
     if (!needsSaving(wearer) || isOutOfReach(wearer) || isTeleblocked(wearer)) {
         return;
     }
-    if (wildernessLevel(wearer.position) > WILDERNESS_LIMIT || inDuelArena(wearer.position)) {
+    if (wildernessLevel(wearer.position) > WILDERNESS_LIMIT || inRing(wearer.position)) {
         return;
     }
     const landing = freeTileAround(wearer, PLAYER_RESPAWN, 0, LANDS_WITHIN) ?? PLAYER_RESPAWN.copy();

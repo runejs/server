@@ -64,10 +64,6 @@
     "freeze: the Ranging Guild's tower, and Hemenster's contest": {
         "41_53 Ranging Guild": ["object 1308","rs:tower_advisor","rs:tower_advisor:685","rs:tower_advisor:686","rs:tower_advisor:687"]
     },
-    "freeze: the swamp caves wait for light sources": {
-        "49_149 Lumbridge Swamp Caves": ["rs:big_frog","rs:cave_bug","rs:cave_crawler","rs:cave_crawler:1602","rs:cave_crawler:1603","rs:cave_slime","rs:fishing_spot:2067"],
-        "50_149 Lumbridge Swamp Caves": ["rs:big_frog","rs:cave_bug","rs:cave_goblin","rs:cave_goblin:1823","rs:cave_goblin:1824","rs:cave_goblin:1825","rs:cave_slime","rs:fishing_spot:2068","rs:giant_frog","rs:rockslug","rs:rockslug:1623"]
-    },
     "freeze: the Warriors' Guild": {
         "44_55 Warriors' Guild": ["object 2213","rs:anton","rs:lidio","rs:lilly"]
     },
@@ -326,7 +322,7 @@
     },
     "quest: Troll Stronghold": {
         "43_158 under Trollheim": ["rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111"],
-        "44_157 Troll Stronghold": ["rs:berry:1129","rs:mountain_troll","rs:mountain_troll:1107","rs:mountain_troll:1108","rs:mountain_troll:1109","rs:mountain_troll:1110","rs:mountain_troll:1111","rs:mountain_troll:1112","rs:mountain_troll:1138","rs:troll_general","rs:troll_general:1116","rs:troll_general:1117","rs:twig:1128"]
+        "44_157 before the cells, behind the prison door": ["rs:berry:1129","rs:twig:1128"]
     },
     "quest: Underground Pass": {
         "31_73 Iban's temple": ["rs:iban_disciple","rs:wizard"],

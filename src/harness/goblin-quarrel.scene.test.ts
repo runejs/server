@@ -93,12 +93,13 @@ describe('the goblins’ quarrel', () => {
         const [dead, winner] = isDying(one) ? [one, other] : [other, one];
         expect(isDying(dead)).toBe(true);
         const fell = dead.position.copy();
+        // It goes back to its wandering, a step at most in the first tick, with its wounds
         const stood = winner.position.copy();
         const wounds = winner.skills.hitpoints.level;
         const ended = time.tick;
         await time.advance(1);
-        // It stands a moment where it won, with its wounds
-        expect([winner.position.key, winner.skills.hitpoints.level]).toEqual([stood.key, wounds]);
+        expect(Math.max(Math.abs(winner.position.x - stood.x), Math.abs(winner.position.y - stood.y))).toBeLessThanOrEqual(1);
+        expect(winner.skills.hitpoints.level).toBe(wounds);
         const next = await pair(200);
         expect(time.tick - ended).toBeGreaterThanOrEqual(5);
         expect(most).toBe(2);

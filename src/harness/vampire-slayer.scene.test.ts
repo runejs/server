@@ -6,6 +6,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Vampire Slayer played through the client, the 2006 rework: Morgan, Dr Harlow sent for a beer and then given one for
@@ -30,6 +31,7 @@ describe('Vampire Slayer', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -102,6 +104,7 @@ describe('Vampire Slayer', () => {
             equipment: { main_hand: RUNE_SCIMITAR },
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -131,6 +134,7 @@ describe('Vampire Slayer', () => {
     it('trades the beer for a stake and the way to kill a vampire', async () => {
         server().giveItem('rs:beer');
         await time.advance(1);
+        heard.splice(0);
         const said = await talkToHarlow();
         expect(said).toContain('You give a beer to Dr Harlow.');
         expect(said).toContain('Dr Harlow appears to sober up slightly.');
@@ -139,6 +143,8 @@ describe('Vampire Slayer', () => {
         expect(said).toContain('But remember, a vampire is still a dangerous foe!');
         expect(stage()).toBe(3);
         expect([held('rs:beer'), held('rs:stake')]).toEqual([0, 1]);
+        // JmlR1NcDkGI (30 September 2006) 1:01 to 1:18 has only the inn's own noises, which the client makes by itself
+        expect(heard).toEqual([]);
     }, 180_000);
 
     it('keeps the stage over a relog, with the 2009 journal for it', async () => {
@@ -157,6 +163,8 @@ describe('Vampire Slayer', () => {
         await goTo(BY_THE_CUPBOARD);
         await player.click((await objectAt('Cupboard', CUPBOARD_AT, 'Open')).ref, 'Open');
         expect(await messagesUntil('You open the cupboard.', 10)).toContain('You open the cupboard.');
+        // It opens the tick after the hand goes to it
+        await time.advance(1);
         await player.click((await objectAt('Cupboard', CUPBOARD_AT, 'Search')).ref, 'Search');
         const said = await messagesUntil('The cupboard contains garlic. You take a clove.', 10);
         expect(said).toContain('The cupboard contains garlic. You take a clove.');

@@ -254,6 +254,18 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The trolls' stronghold's, and its cells', which are of iron: both open and the cells' shut as recorded (OSRS cap739 t3599, t4949)
+        closed: 3776,
+        open: 3777,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 3763,
+        open: 3764,
+        hinge: 'RIGHT',
+        sounds: IRON_DOOR,
+    },
+    {
         // The Rogues' Den, between the way in and the lobby; swings as recorded (OSRS cap3247)
         closed: 7259,
         open: 7260,
@@ -478,6 +490,10 @@ export default {
                 'rs:object/5128',
                 'rs:object/11470',
                 'rs:object/11471',
+                'rs:object/3776',
+                'rs:object/3777',
+                'rs:object/3763',
+                'rs:object/3764',
                 'rs:object/7259',
                 'rs:object/7260',
                 'rs:object/1512',

@@ -4,9 +4,7 @@ import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { animationIds } from '@engine/world/config/animation-ids';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
-import { TELEPORT_ANIMATION, TELEPORT_GRAPHIC, TELEPORT_GRAPHIC_HEIGHT, TELEPORT_SOUND } from '@plugins/objects/levers/lever-teleport';
 import { Mood } from '@plugins/quests/mesanim';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
@@ -215,19 +213,20 @@ const deliveredYet = (player: Player): DialogueTree => [
  * "Wizard Sedridor casts a spell, that looks like a teleport, to retrieve a new research package" (the OSRS wiki's transcript of
  * 31 March 2021, before the quest was rewritten), between his two lines.
  *
- * UNVERIFIED (MR-12): that it is the game's own teleport cast, animation, graphic and sound, and how long it takes. A film or a
- * recording of a package lost before 2022 would settle it.
+ * UNVERIFIED (MR-12): that it is the cast of Teleother, which sends something and leaves the caster where he is, and that he speaks once
+ * it is over: in a teleport of one's own (714) the caster shrinks away to nothing. A film or a recording of a package lost before 2022
+ * would settle it.
  */
-const RETRIEVING = 3;
+const FETCHES = { animation: 1818, graphic: { id: 343, height: 0, delay: 0 }, sound: 'rs:sound/tele_other_cast' };
+/** The animation's 77 client cycles are over in the third tick. */
+const RETRIEVING = 2;
 
 const retrievesPackage = async (player: Player, wizard: Npc): Promise<void> => {
     player.interfaceState.closeAllSlots();
-    wizard.playAnimation(TELEPORT_ANIMATION);
-    wizard.playGraphics({ id: TELEPORT_GRAPHIC, height: TELEPORT_GRAPHIC_HEIGHT });
-    wizard.playSound(TELEPORT_SOUND);
-    const waited = await waitsThere(player, RETRIEVING);
-    wizard.playAnimation(animationIds.reset);
-    if (!waited) {
+    wizard.playAnimation(FETCHES.animation);
+    wizard.playGraphics(FETCHES.graphic);
+    wizard.playSound(FETCHES.sound);
+    if (!(await waitsThere(player, RETRIEVING))) {
         return;
     }
     await dialogue(

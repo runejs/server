@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, renameSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { itemIdentity } from '@engine/config/config-handler';
 import type { PlayerQuest } from '@engine/config/quest-config';
@@ -169,7 +169,9 @@ export function savePlayerData(player: Player): boolean {
     };
 
     try {
-        writeFileSync(filePath, JSON.stringify(writeSaveItems(playerSave, itemIdentity), null, 4));
+        // Put in the old one's place whole: a server killed in the middle of writing leaves the save as it was, not half a file
+        writeFileSync(`${filePath}.new`, JSON.stringify(writeSaveItems(playerSave, itemIdentity), null, 4));
+        renameSync(`${filePath}.new`, filePath);
         return true;
     } catch (error) {
         logger.error(`Error saving player data for ${player.username}.`);

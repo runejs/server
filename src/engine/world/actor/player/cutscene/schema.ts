@@ -1,4 +1,5 @@
 import { SongKeySchema } from '@engine/config/song-registry';
+import { tabIndex } from '@engine/interface/interface-state';
 import { Emote } from '@engine/world/actor/dialogue';
 import { z } from 'zod';
 
@@ -26,6 +27,8 @@ export const Tile = z.strictObject({
 export type Tile = z.infer<typeof Tile>;
 
 export const Direction = z.enum(['NORTH', 'SOUTH', 'EAST', 'WEST', 'NORTHEAST', 'NORTHWEST', 'SOUTHEAST', 'SOUTHWEST']);
+
+const TabName = z.string().refine(name => Object.hasOwn(tabIndex, name), 'the name of a side tab, as in tabIndex');
 
 /** A declared actor's name, or the player watching. */
 export const ActorRef = Name;
@@ -109,6 +112,18 @@ export const ActorStep = z
                 delay: z.int().min(0).max(65535).optional(),
             })
             .optional(),
+        /**
+         * A hit splat and the bar of hitpoints over the actor's head, for show: nobody is hurt. `left` of `of` hitpoints
+         * are left on the bar once it has landed.
+         */
+        hit: z
+            .strictObject({
+                damage: z.int().min(0).max(255),
+                left: z.int().min(0),
+                of: z.int().min(1),
+            })
+            .refine(hit => hit.left <= hit.of, { message: 'a bar has no more left than there is of it', path: ['left'] })
+            .optional(),
         /** Words over the actor's head. */
         say: z.string().min(1).max(80).optional(),
         /**
@@ -144,6 +159,7 @@ export const ActorStep = z
                 step.face,
                 step.anim,
                 step.gfx,
+                step.hit,
                 step.say,
                 step.transform,
                 step.hidden,
@@ -249,9 +265,28 @@ export const WorldStep = z.union([
     }),
     z.strictObject({
         at: Tick,
-        /** A sound effect for the player, after `delay` client cycles of 20 ms (none when absent). */
-        sound: z.strictObject({ id: z.int().min(0).max(65535), delay: z.int().min(0).max(65535).optional() }),
+        /**
+         * A sound effect for the player, after `delay` client cycles of 20 ms (none when absent). With `from`, it comes from
+         * a tile and is heard within `radius` tiles of it, fainter with the distance; its delay is then 255 at most.
+         */
+        sound: z
+            .strictObject({
+                id: z.int().min(0).max(65535),
+                delay: z.int().min(0).max(65535).optional(),
+                from: Tile.optional(),
+                radius: z.int().min(1).max(15).optional(),
+            })
+            .refine(sound => (sound.from === undefined) === (sound.radius === undefined), {
+                message: 'a sound from a tile says how far it is heard, and only such a sound does',
+                path: ['radius'],
+            })
+            .refine(sound => sound.from === undefined || (sound.delay ?? 0) <= 255, {
+                message: 'the delay of a sound from a tile is 255 at most',
+                path: ['delay'],
+            }),
     }),
+    /** An interface drawn over the game view, under any fade or darkness, or null for none: a cracked lens, a spyglass. */
+    z.strictObject({ at: Tick, overlay: z.int().min(0).max(65534).nullable() }),
     z.strictObject({
         at: Tick,
         /**
@@ -325,14 +360,29 @@ export const ActorDeclaration = z.strictObject({
     strolls: z.int().min(1).max(16).optional(),
 });
 
+/** More chunks of a private copy on some sides than its radius gives it. */
+export const MoreChunks = z.strictObject({
+    north: z.int().min(1).max(3).optional(),
+    east: z.int().min(1).max(3).optional(),
+    south: z.int().min(1).max(3).optional(),
+    west: z.int().min(1).max(3).optional(),
+});
+
 export const Stage = z.union([
     /** In place, in the shared world. Actors and objects are the player's alone; everyone else is still about. */
     z.literal('shared'),
     /**
      * A private copy of the place for the player alone, around a tile: nobody else is in it and nobody else sees it.
-     * `radiusChunks` is how many 8-tile chunks it reaches past the middle one, each way.
+     * `radiusChunks` is how many 8-tile chunks it reaches past the middle one, each way, and `more` how many more on some sides.
+     * With `cut`, the number of its floors, the player sees nothing beyond them or above, where the game's own copy is known to end; without
+     * it the world lies there, empty.
      */
-    z.strictObject({ around: Tile, radiusChunks: z.int().min(0).max(3).optional() }),
+    z.strictObject({
+        around: Tile,
+        radiusChunks: z.int().min(0).max(3).optional(),
+        more: MoreChunks.optional(),
+        cut: z.int().min(1).max(4).optional(),
+    }),
 ]);
 
 export const Cutscene = z.strictObject({
@@ -341,10 +391,22 @@ export const Cutscene = z.strictObject({
     /** Where the player stands when the cutscene starts, and which way they face. */
     player: z.strictObject({ at: Tile.optional(), face: Direction.optional() }).optional(),
     actors: z.record(Name, ActorDeclaration).optional(),
+    /** Words the chatbox shows from before the first fade until after the last, with nothing to click. Not with dialogue steps. */
+    caption: z.string().min(1).max(80).optional(),
+    /** What is taken off the player's screen from before the first fade until the last one lifts. */
+    hides: z
+        .strictObject({
+            minimap: z.enum(['locked', 'black']).optional(),
+            /** All side tabs, or all but these. */
+            tabs: z.union([z.literal('all'), z.strictObject({ but: z.array(TabName).min(1) })]).optional(),
+        })
+        .optional(),
     /** Fade to black on the way in and out. On when absent; a cutscene that moves the player hides the move. */
     fade: z.boolean().optional(),
+    /** How many ticks the screen has to go black, on the way in and out: the stage is set, and the player back, as they are over. */
+    darkAfter: z.int().min(2).max(5).optional(),
     /**
-     * The player's own place comes back out of the dark afterwards, a step lighter each tick, though the cutscene never went dark
+     * The player's own place comes back out of the dark afterwards, though the cutscene never went dark
      * before it. With `fade` it does so anyway.
      */
     lightens: z.boolean().optional(),
