@@ -211,9 +211,10 @@ describe("a house's games room", () => {
         const STICK = 13398;
         const board = async (who: AtHome): Promise<Map<number, string>> =>
             new Map(((await channelOf(who).interfaces()).widgets.walkable ?? []).map(({ id, text }) => [id & 0xffff, text ?? '']));
-        for (const who of [host, guest]) {
-            const stood = who.self.position.copy();
-            for (let shot = 1; shot <= 10; shot++) {
+        const stood = [host, guest].map(({ self }) => self.position.copy());
+        // By turns: the game is over once everybody who has begun has had their ten
+        for (let shot = 1; shot <= 10; shot++) {
+            for (const who of [host, guest]) {
                 // Not while the last hoop is on it: it turns back into the bare one under the mouse
                 await host.until(() => host.standing(STICK) === 1);
                 await who.until(async () => (await who.see(STICK)).length === 1);
@@ -221,8 +222,8 @@ describe("a house's games room", () => {
                 const row = who === host ? 0 : 1;
                 await who.until(async () => (await board(who)).get(10 + row) === `${shot}`, 8);
             }
-            expect(who.self.position.equals(stood)).toBe(true);
         }
+        expect([host, guest].map(({ self }, at) => self.position.equals(stood[at]))).toEqual([true, true]);
         const seen = await board(host);
         const scores = [14, 15].map(child => Number(seen.get(child)));
         const gained = [host, guest].map(({ self }, at) => self.skills.ranged.exp - before[at]);
