@@ -149,11 +149,12 @@ export class Fighter {
             const shown = await this.channel.interfaces();
             const text = JSON.stringify(shown.widgets);
             const next = [...choices, 'Click here to continue'].map(line => dialogueLine(shown, line)).find(Boolean);
-            // A box that has just changed is clicked only once drawn again
-            if (next && text === previous) {
+            // A box that has just changed is clicked only once drawn again, and one that is clicked not again until it is answered
+            const click = next && text === previous;
+            if (click) {
                 await this.channel.click(next.ref);
             }
-            previous = text;
+            previous = click ? '' : text;
             await this.time.advance(1);
         }
         if (!done()) {
