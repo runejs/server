@@ -125,8 +125,12 @@ export const repairHole: objectInteractionActionHandler = ({ player }) => {
 // UNVERIFIED (CQ-51): that a plank makes no sound, and that the climbs in the ship look the same up and down, as Lost City has
 // them. A film with its sound would settle it.
 /** A plank on the hole: 30 steel nails and a hammer to fix it, three to close it. */
-export const plankOnHole: itemOnObjectActionHandler = async ({ player }) => {
+export const itemOnHole: itemOnObjectActionHandler = async ({ player, item }) => {
     const say = (line: string) => dialogue([player], [text => line]);
+    if (item.itemId !== gameId(PLANK)) {
+        await say(`That won't help get the ship seaworthy.`);
+        return;
+    }
     const stage = stageOf(player);
     if (stage !== 'complete' && stage < Stage.boughtShip) {
         await say(`You need to buy the ship first.`);

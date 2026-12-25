@@ -567,6 +567,22 @@ describe('Ernest the Chicken', () => {
         expect(await chickenInRoom()).toBe(false);
     }, 120_000);
 
+    it('has no key in the heap for one who has done the quest', async () => {
+        while (server().removeFirstItem('rs:key') !== -1);
+        if (held('rs:spade') === 0) {
+            server().giveItem('rs:spade');
+        }
+        const before = server().position.copy();
+        await goTo(BY_THE_COMPOST);
+        await player.click((await object('Compost heap', { x: 3084, y: 3360 })).ref, 'Search');
+        expect(await messagesUntil('... but you find nothing of interest.')).toEqual([
+            'You dig through the compost...',
+            '... but you find nothing of interest.',
+        ]);
+        expect(held('rs:key')).toBe(0);
+        await goTo(before);
+    }, 120_000);
+
     it('has the professor’s and Veronica’s lines for after', async () => {
         expect(await talkTo('Professor Oddenstein', ['What does the portal machine do?'])).toContain("It's a teleport machine.");
         expect(await talkTo('Professor Oddenstein', ['Is this your house?'])).toContain(

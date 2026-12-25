@@ -16,7 +16,7 @@ import { MINE_CHEST, openMagicDoor } from './dwarven-mine';
 import { talkToGuildmaster } from './guildmaster';
 import { DRAGON_SLAYER_JOURNAL } from './journal';
 import { talkToJenkins, talkToKlarense } from './klarense';
-import { boardShip, climbDownIntoHold, climbUpToDeck, leaveShip, plankOnHole, repairHole } from './lady-lumbridge';
+import { boardShip, climbDownIntoHold, climbUpToDeck, itemOnHole, leaveShip, repairHole } from './lady-lumbridge';
 import {
     MELZARS_CHEST,
     climbDownToCellar,
@@ -53,7 +53,6 @@ import {
     ORACLE,
     ORANGE_KEY,
     OZIACH,
-    PLANK,
     QUEST_ID,
     RED_KEY,
     REWARD_XP,
@@ -241,7 +240,7 @@ export default {
         },
         { type: 'object_interaction', objectIds: 'rs:object/2592', options: 'climb-up', walkTo: true, handler: climbUpToDeck },
         { type: 'object_interaction', objectIds: 'rs:object/2589', options: 'repair', walkTo: true, handler: repairHole },
-        { type: 'item_on_object', objectIds: 'rs:object/2589', itemIds: PLANK, walkTo: true, handler: plankOnHole },
+        { type: 'item_on_object', objectIds: 'rs:object/2589', walkTo: true, handler: itemOnHole },
         // Crandor: the rock opening and the rope, the secret wall to Karamja, and Elvarg's gates
         { type: 'object_interaction', objectIds: 'rs:object/2609', options: 'climb-down', walkTo: true, handler: climbDownRockOpening },
         { type: 'object_interaction', objectIds: 'rs:object/2610', options: 'climb', walkTo: true, handler: climbRope },
