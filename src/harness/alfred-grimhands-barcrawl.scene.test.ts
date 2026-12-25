@@ -1,5 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -77,12 +78,19 @@ describe("Alfred Grimhand's Barcrawl", () => {
         await time.advance(1);
         return said;
     };
+    /** What the last drink brought. */
+    const drinking: Observation[] = [];
+    /** How many ticks after a line of the last drink its hit came. */
+    const hurtAfter = (line: string): number =>
+        drinking.find(({ type }) => type === 'self.hit')!.tick -
+        drinking.find(({ type, message }) => type === 'message.ReceiveChatboxMessage' && message === line)!.tick;
     /** Waits out a drink: the card signed for this bar, and the player free of the drink's delays. Returns what a box then says. */
     const drunkAt = async (bar: string): Promise<string[]> => {
+        drinking.length = 0;
         for (let tick = 0; tick < 40 && (!signed().includes(bar) || server().delayManager.isDelayed()); tick++) {
-            await time.advance(1);
+            drinking.push(...(await time.advance(1)).observations);
         }
-        await time.advance(2);
+        drinking.push(...(await time.advance(2)).observations);
         const { widgets } = await player.interfaces();
         const box = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])]
             .filter(widget => widget.visible && widget.text)
@@ -208,6 +216,8 @@ describe("Alfred Grimhand's Barcrawl", () => {
         expect(said).toContain('so it will cost you 70 coins.');
         await drunkAt('risingSun');
         expect(await chat()).toEqual(expect.arrayContaining(['You stumble around the room.', 'The barmaid signs your card.']));
+        // In one still on film (hE2dmiDaoK4, 13 June 2013, 4:18.7)
+        expect(hurtAfter('The barmaid signs your card.')).toBe(0);
         expect(held('rs:coins')).toBe(STARTING_COINS - 130);
     }, 180_000);
 
@@ -247,6 +257,8 @@ describe("Alfred Grimhand's Barcrawl", () => {
         // On film nothing is said after his drink
         expect(await drunkAt('blurberry')).toEqual([]);
         expect(await chat()).toContain('Blurberry signs your card.');
+        // 1.8 seconds on film (hE2dmiDaoK4, 12:00.7 to 12:02.5)
+        expect(hurtAfter('Blurberry signs your card.')).toBe(3);
     }, 180_000);
 
     it('drinks at the other five, each from the menu', async () => {
@@ -257,6 +269,8 @@ describe("Alfred Grimhand's Barcrawl", () => {
         expect(dragon.said).toContain('oh and some cheap beer.');
         expect(dragon.told).toContain('You can just about make out the bartender signing your barcrawl card.');
         expect((await orderAt('flyingHorse', [BARCRAWL])).told).toContain('signing your barcrawl card');
+        // In one still on film (hE2dmiDaoK4, 9:54.4)
+        expect(hurtAfter('signing your barcrawl card')).toBe(0);
         expect((await orderAt('forestersArms', [BARCRAWL])).told).toContain('The bartender scrawls his signature on your card.');
         const zambo = await orderAt('karamjaSpirits', ["I'm doing Alfred Grimhand's barcrawl."]);
         expect(zambo.told).toContain('Zambo signs your card.');
