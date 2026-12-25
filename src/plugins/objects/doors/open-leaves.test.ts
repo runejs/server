@@ -21,6 +21,15 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [9038, 9040],
         [9039, 9041],
     ],
+    'minigames/warriors-guild/entrance.ts': [
+        [15653, 15655],
+        [15647, 15649],
+        [15650, 15652],
+        [15641, 15643],
+        [15644, 15646],
+        [15658, 15659],
+        [15660, 15661],
+    ],
     'npcs/al-kharid/shantay-pass.plugin.ts': [[2692, 1541]],
     'npcs/shilo-village/village.plugin.ts': [[2266, 1532]],
     'npcs/zanaris/market-doors.plugin.ts': [
