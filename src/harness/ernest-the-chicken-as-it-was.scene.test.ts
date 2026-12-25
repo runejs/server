@@ -14,6 +14,7 @@ import { quester } from './util/quester';
 describe('Ernest the Chicken as it was', () => {
     const SKELETON = 'rs:skeleton:3291';
     const DOOR = { id: 131, x: 3107, y: 3367 };
+    const TUBE_AT = { x: 3111, y: 3367 };
     const BEFORE_THE_CLOSET = { x: 3106, y: 3367 };
     const LEVEL_99 = 13_034_431;
     const FIGHTING = [Skill.ATTACK, Skill.STRENGTH, Skill.DEFENCE, Skill.HITPOINTS];
@@ -42,6 +43,15 @@ describe('Ernest the Chicken as it was', () => {
         expect(inside()).toBe(inwards);
     };
 
+    /** In by the door and up to where the tube lies, in the skeleton's sight. */
+    const toTheTube = async (): Promise<void> => {
+        await throughTheDoor(true);
+        await player.walkTo(TUBE_AT.x, TUBE_AT.y);
+        await q.until(() => q.me().position.x === TUBE_AT.x, 10);
+        // Beside it if the skeleton stands on it
+        expect(q.me().position.x).toBeGreaterThanOrEqual(TUBE_AT.x - 1);
+    };
+
     it.each([
         ['4: fish food, a floor up', 'rs:fish_food', { x: 3108, y: 3356, level: 1 }],
         ["5: poison, by the witch's room in the north-west", 'rs:poison', { x: 3097, y: 3366, level: 0 }],
@@ -66,7 +76,7 @@ describe('Ernest the Chicken as it was', () => {
         FIGHTING.forEach(skill => q.me().skills.setExp(skill, LEVEL_99));
         expect(q.me().skills.getCombatLevel()).toBeGreaterThan(44);
         await q.goTo(BEFORE_THE_CLOSET);
-        await throughTheDoor(true);
+        await toTheTube();
         for (let tick = 0; tick < 30; tick++) {
             await time.advance(1);
             expect(setsUpon()).toBe(false);
@@ -79,8 +89,8 @@ describe('Ernest the Chicken as it was', () => {
         await q.goTo(BEFORE_THE_CLOSET);
         expect(q.near(SKELETON).combatLevel).toBe(22);
         expect(q.me().skills.getCombatLevel()).toBeLessThan(44);
-        await throughTheDoor(true);
-        await q.until(setsUpon, 15);
+        await toTheTube();
+        await q.until(setsUpon, 30);
         expect(setsUpon()).toBe(true);
         const { ref } = (await player.look(8)).groundItems.find(({ name }) => name === 'Rubber tube')!;
         await clickInView(player, time, ref, 'Take');

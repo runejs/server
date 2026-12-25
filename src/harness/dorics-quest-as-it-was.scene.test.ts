@@ -1,4 +1,5 @@
 import { Skill } from '@engine/world/actor/skills';
+import { rockFor } from '@plugins/skills/mining/rocks';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -62,9 +63,8 @@ describe("Doric's Quest as it was", () => {
     }, 180_000);
 
     it('8: iron wants Mining 15', async () => {
-        const IRON_ROCKS = [2092, 2093];
         await q.goTo({ x: 2981, y: 3234 });
-        const rock = (await player.look(8)).entities.find(({ type, id }) => type === 'object' && IRON_ROCKS.includes(id ?? 0))!;
+        const rock = (await player.look(8)).entities.find(({ type, id }) => type === 'object' && rockFor(id ?? 0)?.ore === 'rs:iron_ore')!;
         q.me().skills.setLevel(Skill.MINING, 14);
         await clickInView(player, time, rock.ref, 'Mine');
         expect(await talkThrough(player, time)).toContain('You need a Mining level of 15 to mine this rock.');
