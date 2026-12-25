@@ -57,7 +57,9 @@ describe('what monsters cast', () => {
                 .map(({ animation }) => Number(animation)),
             on: of('self.graphic').map(({ id }) => Number(id)),
             told: of('message.ReceiveChatboxMessage').map(({ message }) => String(message)),
-            says: of('npc.chat').map(({ text }) => String(text)),
+            says: of('npc.chat')
+                .filter(({ index }) => index === npc.worldIndex)
+                .map(({ text }) => String(text)),
             flies: of('message.CreateProjectile').length,
         };
     };
@@ -131,7 +133,18 @@ describe('what monsters cast', () => {
         await gone(monk);
     }, 120_000);
 
+    it('a highwayman calls out once, and strikes from beside', async () => {
+        const highwayman = await fought('rs:highwayman', 30, 5);
+        expect(highwayman.says).toEqual(['Stand and deliver!']);
+        expect(highwayman.casts).toContain(386);
+        expect(Math.abs(highwayman.npc.position.x - self().position.x)).toBeLessThanOrEqual(1);
+        await gone(highwayman);
+    }, 120_000);
+
     it('a Necromancer curses and calls up a zombie, which sets upon the player and is gone after 200 ticks', async () => {
+        // By the tower, where more than one may set upon a player, as in Lumbridge they may not
+        self().teleport(new Position(2670, 3240, 0));
+        await time.advance(3);
         const necromancer = await fought('rs:necromancer', 160);
         expect(necromancer.casts).toEqual(expect.arrayContaining([422, 718]));
         const zombies = () => scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:summoned_zombie');
@@ -144,12 +157,4 @@ describe('what monsters cast', () => {
         }
         expect(zombies()).toHaveLength(0);
     }, 300_000);
-
-    it('a highwayman calls out once, and strikes from beside', async () => {
-        const highwayman = await fought('rs:highwayman', 30, 5);
-        expect(highwayman.says).toEqual(['Stand and deliver!']);
-        expect(highwayman.casts).toContain(386);
-        expect(Math.abs(highwayman.npc.position.x - self().position.x)).toBeLessThanOrEqual(1);
-        await gone(highwayman);
-    }, 120_000);
 });
