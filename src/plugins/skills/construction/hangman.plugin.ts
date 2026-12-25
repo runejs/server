@@ -180,7 +180,7 @@ const click: buttonActionHandler = ({ player, buttonId }) => {
 const reset: npcInteractionActionHandler = async ({ player }) => {
     const home = homeOf(player);
     const now = home && played.get(home);
-    if (!now?.game.lost) {
+    if (!home || !now?.game.lost) {
         return;
     }
     await offerPrize(player, home, 'hangman');
