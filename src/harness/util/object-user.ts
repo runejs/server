@@ -11,7 +11,10 @@ const IN_VIEW = 12;
 /** From how many places the mouse looks for an option before it is given up. */
 const TRIES = 3;
 
-/** Clicks an option of the object on this tile, as the client shows it. Rejects when the client offers it from no angle. */
+/**
+ * Clicks an option of the object on this tile, as the client shows it. Rejects when the client offers it from no angle. An object with no
+ * name (the arch over a door) is missing from what the client tells of its surroundings, and is pointed at by its tile all the same.
+ */
 export const clickObject = async (
     player: PlayerChannel,
     time: Lockstep,
@@ -20,11 +23,12 @@ export const clickObject = async (
 ): Promise<void> => {
     const { entities } = await player.look(IN_VIEW);
     const shown = entities.find(({ type, id, at }) => type === 'object' && id === objectId && at.x === x && at.y === y);
-    const offered = shown?.options.find(each => each.toLowerCase() === option.toLowerCase());
-    if (!shown || !offered) {
-        throw new Error(`the client shows no ${objectId} at ${x},${y} to ${option}: ${shown ? shown.options : 'it is not there'}`);
+    const options = shown?.options ?? findObject(objectId)?.options ?? [];
+    const offered = options.find(each => each?.toLowerCase() === option.toLowerCase());
+    if (!offered) {
+        throw new Error(`${objectId} at ${x},${y} has no ${option}: ${options}`);
     }
-    await clickInView(player, time, shown.ref, offered);
+    await clickInView(player, time, shown?.ref ?? `object:${objectId}@${x},${y}`, offered);
 };
 
 /**
