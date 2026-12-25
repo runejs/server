@@ -6168,8 +6168,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 36, the Clock Tower's dungeon); OSRS wiki \"Dungeon rat\" the same for those there"
     },
     "rs:unicorn": {
         "cache": {
@@ -8795,8 +8801,151 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_full_helm",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_kiteshield",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "6/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "3/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "14/128",
+                "amount": 38,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 52,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 88,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_root",
+                "frequency": "11/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Cyclops (Ardougne Zoo)\", 25 December 2026: the hill giant's own table, here as rs:hill_giant has it. UNVERIFIED (MF-150): that it was so in 2006; tip.it and the RuneScape wiki of June 2007 name the zoo on the page of the Warriors' Guild's cyclopes, who leave other things"
     },
     "rs:hill_giant": {
         "cache": {
@@ -10762,11 +10911,12 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_monkey_normal",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006, and Lost City 377 (mm_normal_monkey_bones): a monkey's own bones. Left out: the paw tip.it has besides, which no other source of the time has"
     },
     "rs:black_unicorn": {
         "cache": {
@@ -15102,9 +15252,121 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_scimitar",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_sq_shield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "3/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "3/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "37/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "26/128",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 53,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 80,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Guard Bandit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "drop_source": "the table of the bandit 22 inside the same camp (rs:bandit, 2004scape \"drop tables/scripts/bandit.rs2\"), rates and all. UNVERIFIED (MF-151): that he shares it. For it: tip.it's own page of him, 12 October 2006, has 10 coins and an iron scimitar, and RuneHQ (April 2005) and the RuneScape wiki (2007-08) saw nearly that table from him, 53 coins, coal, water runes, gems and half a key among it; against it: OSRS gives him bones alone. Left out: silver and 88 coins, which that table has not. Ruled by the coordinator, 25 December 2026; a film of him killed would settle it"
     },
     "rs:barbarian_guard": {
         "cache": {
@@ -16434,8 +16696,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 36, the Clock Tower's dungeon); OSRS wiki \"Dungeon rat\" the same for those there"
     },
     "rs:bonzo": {
         "cache": {
@@ -17377,13 +17645,9 @@
                 "death": 512
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ]
+        "___nothing": {
+            "drops": "nothing at all, no bones: the RuneScape wiki, 21 October 2006 (\"always drops none, other drops none\"), and Lost City 377"
+        }
     },
     "rs:lucien:273": {
         "cache": {
@@ -25605,14 +25869,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:orbs_of_protection",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orbs of protection left out: Tree Gnome Village's, taken from his satchel by who is after them"
     },
     "rs:khazard_commander": {
         "cache": {
@@ -25666,14 +25925,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:orb_of_protection",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orb of protection left out: Tree Gnome Village's, out of a chest there"
     },
     "rs:gnome_troop": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",

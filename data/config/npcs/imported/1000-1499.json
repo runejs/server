@@ -51,14 +51,9 @@
                 "itemKey": "rs:ashes",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:amulet_of_holthion",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Holthion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
+        "drop_source": "OSRS wiki \"Holthion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021; its Amulet of holthion left out: Underground Pass's, for who has found the doll"
     },
     "rs:dark_mage": {
         "cache": {
@@ -129,8 +124,19 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:zamorak_robe",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:zamorak_robe:1035",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 69, Underground Pass: robe of Zamorak, top and bottom, for certain); OSRS wiki \"Disciple of Iban\" the same"
     },
     "rs:lord_iban": {
         "cache": {
@@ -20559,11 +20565,6 @@
                 "amount": 1
             },
             {
-                "itemKey": "rs:cell_key_1",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:steel_med_helm",
                 "frequency": "4/128",
                 "amount": 1,
@@ -20942,7 +20943,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Twig\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 71; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled troll head, Brimstone key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Twig\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 71; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled troll head, Brimstone key, Long bone, Curved bone; its Cell key 1 left out: it drops for who has none (prison-guards.plugin.ts)"
     },
     "rs:berry": {
         "cache": {
@@ -21000,11 +21001,6 @@
                 "amount": 1
             },
             {
-                "itemKey": "rs:cell_key_2",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:steel_med_helm",
                 "frequency": "4/128",
                 "amount": 1,
@@ -21383,7 +21379,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Berry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 71; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled troll head, Brimstone key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Berry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 71; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled troll head, Brimstone key, Long bone, Curved bone; its Cell key 2 left out: it drops for who has none (prison-guards.plugin.ts)"
     },
     "rs:twig:1128": {
         "cache": {
@@ -21443,11 +21439,6 @@
                 "amount": 1
             },
             {
-                "itemKey": "rs:cell_key_1",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:steel_med_helm",
                 "frequency": "4/128",
                 "amount": 1,
@@ -21826,7 +21817,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Twig\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 71; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled troll head, Brimstone key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Twig\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 71; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled troll head, Brimstone key, Long bone, Curved bone; its Cell key 1 left out: it drops for who has none (prison-guards.plugin.ts)"
     },
     "rs:berry:1129": {
         "cache": {
@@ -21889,11 +21880,6 @@
                 "amount": 1
             },
             {
-                "itemKey": "rs:cell_key_2",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:steel_med_helm",
                 "frequency": "4/128",
                 "amount": 1,
@@ -22272,7 +22258,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Berry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 71; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled troll head, Brimstone key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Berry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 71; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Troll bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled troll head, Brimstone key, Long bone, Curved bone; its Cell key 2 left out: it drops for who has none (prison-guards.plugin.ts)"
     },
     "rs:thrower_troll:1130": {
         "cache": {

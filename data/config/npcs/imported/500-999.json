@@ -375,11 +375,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -392,7 +387,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:nazastarool:508": {
         "cache": {
@@ -449,11 +444,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -466,7 +456,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:nazastarool:509": {
         "cache": {
@@ -517,11 +507,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -534,7 +519,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:hajedy": {
         "cache": {
@@ -5243,8 +5228,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "RuneScape wiki \"Giant rat\", 26 November 2006, which names Melzar's Maze; Lost City 377 the same. The key is Dragon Slayer's (melzars-maze.ts)"
     },
     "rs:ghost:749": {
         "cache": {
@@ -7367,24 +7358,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_shirt",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_robe",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_boots",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Rowdy slave\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 10; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Rowdy slave\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 10; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Slave shirt left out: it drops for who carries none (rowdy-slave.plugin.ts); its Slave robe left out: it drops for who carries none (rowdy-slave.plugin.ts); its Slave boots left out: it drops for who carries none (rowdy-slave.plugin.ts)"
     },
     "rs:unnamed_828": {
         "cache": {
@@ -7478,14 +7454,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:metal_key",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Mercenary Captain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Mercenary Captain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Metal key left out: it goes into the pack of who has none (mercenary-captain.plugin.ts)"
     },
     "rs:captain_siad": {
         "cache": {
@@ -9064,11 +9035,12 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "RuneScape wiki \"Ogre shaman\", 17 December 2007. UNVERIFIED (MF-153): that he left big bones before his rework of 5 December 2006 too, as every other ogre did"
     },
     "rs:watchtower_wizard": {
         "cache": {
@@ -9134,8 +9106,147 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "the ogre's own table (rs:ogre): tip.it, 12 October 2006, has the very same eleven seeds on the page of the level 53 ogre (243) and on theirs (97); how often is OSRS's of today for the ogre, UNVERIFIED (MF-152). They leave them killed: nothing is stolen from them (rune-js-research, BONES-ONLY-2006.md)"
     },
     "rs:ogre_merchant": {
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
@@ -9183,8 +9294,147 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "the ogre's own table (rs:ogre): tip.it, 12 October 2006, has the very same eleven seeds on the page of the level 53 ogre (243) and on theirs (100, as level 60); how often is OSRS's of today for the ogre, UNVERIFIED (MF-152). They leave them killed: nothing is stolen from them (rune-js-research, BONES-ONLY-2006.md)"
     },
     "rs:ogre_trader:875": {
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
@@ -9232,8 +9482,147 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "the ogre's own table (rs:ogre): tip.it, 12 October 2006, has the very same eleven seeds on the page of the level 53 ogre (243) and on theirs (97); how often is OSRS's of today for the ogre, UNVERIFIED (MF-152). They leave them killed: nothing is stolen from them (rune-js-research, BONES-ONLY-2006.md)"
     },
     "rs:ogre_trader:876": {
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
@@ -9281,8 +9670,147 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "the ogre's own table (rs:ogre): tip.it, 12 October 2006, has the very same eleven seeds on the page of the level 53 ogre (243) and on theirs (97); how often is OSRS's of today for the ogre, UNVERIFIED (MF-152). They leave them killed: nothing is stolen from them (rune-js-research, BONES-ONLY-2006.md)"
     },
     "rs:tower_guard": {
         "cache": {
@@ -11265,14 +11793,10 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:chunk_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"San Tojalon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
+        "drop_source": "OSRS wiki \"San Tojalon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Chunk of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:irvig_senay": {
         "cache": {
@@ -11328,14 +11852,10 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:hunk_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Irvig Senay\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 100; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
+        "drop_source": "OSRS wiki \"Irvig Senay\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 100; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Hunk of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:ranalph_devere": {
         "cache": {
@@ -11390,14 +11910,10 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:lump_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Ranalph Devere\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
+        "drop_source": "OSRS wiki \"Ranalph Devere\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Lump of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:boulder": {
         "cache": {
@@ -12293,9 +12809,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Giant rat bone left out: it drops only for Rag and Bone Man"
+        "drop_source": "tip.it, 12 October 2006 (page 209, Underground Pass: rat meat for certain); OSRS has bones alone today"
     },
     "rs:slave": {
         "cache": {
@@ -13470,14 +13991,9 @@
                 "itemKey": "rs:ashes",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:amulet_of_othanian",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
+        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021; its Amulet of othanian left out: Underground Pass's, for who has found the doll"
     },
     "rs:doomion": {
         "cache": {
@@ -13531,13 +14047,8 @@
                 "itemKey": "rs:ashes",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:amulet_of_doomion",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
+        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021; its Amulet of doomion left out: Underground Pass's, for who has found the doll"
     }
 }
