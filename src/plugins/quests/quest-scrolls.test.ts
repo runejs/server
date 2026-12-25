@@ -30,6 +30,7 @@ const SCROLLS: { [questId: string]: string[] } = {
         '12,175 Attack XP',
         '2,175 Thieving XP',
     ],
+    'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
     'rs:goblin_diplomacy': ['You have completed the Goblin Diplomacy Quest!', '5 Quest Points', '200 Crafting XP', 'A gold bar'],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     'rs:black_knights_fortress': ["You have completed Black Knights' Fortress!", '3 Quest Points', '2500 Coins'],
@@ -84,7 +85,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
  * The jingle each scroll opens with: heard on films of Jagex's restored August 2007 game, 25 February to 23 March 2013 (the series
  * "Old School Runescape Quests" for all of them, Goblin Diplomacy, Ernest and Fight Arena on others too), where one of the three
  * stands out at the scroll's second against the rest of the film (measured 25 December 2026, plans/server/review/quest-sounds.md).
- * Seventeen are on OSRS recordings as well: fourteen the same, and Ernest, Imp Catcher and Doric's Quest others since.
+ * Seventeen are on OSRS recordings as well: fourteen the same, and Ernest, Imp Catcher and Doric's Quest others since. The Golem's is on
+ * no film: OSRS recordings 3333 (t1260) and 1788 (t4402), the same on both.
  */
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
@@ -97,6 +99,7 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:ernest_the_chicken',
         'rs:fight_arena',
         'rs:imp_catcher',
+        'rs:the_golem',
         'rs:the_restless_ghost',
     ],
     'rs:quest_complete_2': [
