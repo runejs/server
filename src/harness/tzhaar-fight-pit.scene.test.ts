@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { getVarbitMorphIndex } from '@engine/util/varbits';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -7,6 +8,7 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { currentChampion, isInPitFight } from '@plugins/minigames/tzhaar/fight-pit';
 import { inPit, inWaitingRoom } from '@plugins/minigames/tzhaar/pit-places';
 import { isViewing } from '@plugins/minigames/tzhaar/viewing-orb';
+import { filestore } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -27,6 +29,8 @@ const OVERLAY = 373;
 /** The count of foes as the overlay has it: the client puts the number in as it draws, and "You're the Winner!" at none. */
 const FOES = 'Foes Remaining: %1';
 const FOES_VARP = 560;
+/** Which view of the orb the client has, and that one is a rock. */
+const [VIEW_VARBIT, MORPHED_VARBIT] = [1050, 996];
 const RED_SKULL = 1;
 const SIGNAL_AFTER = 51;
 const PAUSE = 50;
@@ -50,6 +54,11 @@ describe('the TzHaar Fight Pit', () => {
             .filter(({ text, visible, id }) => text && visible && (where === 'chatbox' || id >> 16 === where))
             .map(({ text }) => text!);
 
+    const varbit = async (varbitId: number): Promise<number> => {
+        const { index } = filestore.configStore.varbitStore.getVarbit(varbitId)!;
+        return getVarbitMorphIndex(varbitId, { [index]: (await first.varp(index)).value });
+    };
+    const views = async (): Promise<number[]> => [await varbit(VIEW_VARBIT), await varbit(MORPHED_VARBIT)];
     const foes = async (channel: PlayerChannel): Promise<number> => (await channel.varp(FOES_VARP)).value;
 
     const pass = async (channel: PlayerChannel, door: number, done: () => boolean): Promise<void> => {
@@ -279,6 +288,27 @@ describe('the TzHaar Fight Pit', () => {
         await scene.login(time);
         await until(() => Boolean(one()) && !inPit(one()), 6);
         expect(inWaitingRoom(one()) || isInPitFight(one())).toBe(true);
+    }, 300_000);
+
+    it('has one who was looking into the orb as the server went down come back as themselves, in the waiting room', async () => {
+        await enter(first, one);
+        await first.click((await first.look(8)).entities.find(({ type, id }) => type === 'object' && id === ORB)!.ref, 'Look-into');
+        await until(() => isViewing(one()), 10);
+        await time.advance(2);
+        expect(await views()).toEqual([1, 1]);
+        // A server that goes down without a word: it saves a rock, and tells the client nothing more
+        const { savedMetadata } = one();
+        one().onLogout(() => {
+            savedMetadata.npcTransformation = ROCK;
+        });
+        const told = jest.spyOn(one().outgoingPackets, 'updateClientConfig').mockImplementation(() => undefined);
+        one().logout();
+        told.mockRestore();
+        await scene.login(time);
+        await until(() => Boolean(one()) && inWaitingRoom(one()), 6);
+        await time.advance(1);
+        expect(await views()).toEqual([0, 0]);
+        expect([one().savedMetadata.npcTransformation, isViewing(one())]).toEqual([undefined, false]);
     }, 300_000);
 
     it('shows the pit to one who looks into the orb, from its five boulders, and takes them in with the rest', async () => {

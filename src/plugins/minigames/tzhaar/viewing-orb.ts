@@ -44,6 +44,12 @@ export const lookFrom = (player: Player, button: number): void => {
     }
 };
 
+/** Has the client show nobody looking: it keeps what it was last told of it, over a new login too, if the server went down meanwhile. */
+export const showNoView = (player: Player): void => {
+    setVarbit(player, VIEW_VARBIT, 0);
+    setVarbit(player, MORPHED_VARBIT, 0);
+};
+
 /** Brings a viewer back to where they stood; nothing for anybody else. */
 export const stopViewing = (player: Player): void => viewers.get(player)?.();
 
@@ -67,8 +73,7 @@ export const lookIntoOrb = (player: Player): void => {
         if (player.interfaceState.widgetOpen('tabarea', PANEL)) {
             player.interfaceState.closeAllSlots();
         }
-        setVarbit(player, VIEW_VARBIT, 0);
-        setVarbit(player, MORPHED_VARBIT, 0);
+        showNoView(player);
         player.transformInto(null);
         player.teleport(stood);
     });

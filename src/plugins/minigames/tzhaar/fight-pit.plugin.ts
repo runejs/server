@@ -25,7 +25,7 @@ import {
     inWaitingRoom,
     somewhereInWaitingRoom,
 } from './pit-places';
-import { ORB_PANEL, lookFrom, lookIntoOrb, stopViewing } from './viewing-orb';
+import { ORB_PANEL, lookFrom, lookIntoOrb, showNoView, stopViewing } from './viewing-orb';
 
 /** Once they stand in the waiting room. */
 const PAID_AFTER_LOGIN = 2;
@@ -73,6 +73,7 @@ const onLogin: playerInitActionHandler = ({ player }) => {
     if (inPit(player) && hitpointsOf(player) === 0) {
         revive(player);
     }
+    showNoView(player);
     settleWith(player, PAID_AFTER_LOGIN);
     void schedule(1).then(() => {
         if (inPit(player)) {

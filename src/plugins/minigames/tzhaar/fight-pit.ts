@@ -6,6 +6,7 @@ import { isDying } from '@plugins/combat/core/combat-state';
 import { revive } from '@plugins/combat/core/death';
 import { type FightGround, setFightGround } from '@plugins/combat/core/pvp-terms';
 import { showRedSkull } from '@plugins/combat/core/skull';
+import { logger } from '@runejs/common';
 import { casteName } from './caste';
 import { owe, payDues } from './dues';
 import { MEJ_KAH, kahSays } from './mej-kah';
@@ -227,7 +228,12 @@ export const keepTime = async (): Promise<void> => {
         inside.size > 0 || viewersNow().length > 0 || activeWorld.playerList.some(player => player && inWaitingRoom(player));
     try {
         while (anybody()) {
-            turn();
+            try {
+                turn();
+            } catch (error) {
+                // One turn's fault ends no round: the next is taken all the same
+                logger.error("Error in the Fight Pit's round", error);
+            }
             await activeWorld.ticks(1);
         }
     } finally {
