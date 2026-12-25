@@ -2,7 +2,6 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -40,7 +39,7 @@ const shamusByHisTree = (player: Player): Npc | undefined =>
 
 const comeOut = async (player: Player): Promise<void> => {
     const shamus = await activeWorld.spawnNpc(SHAMUS, HOME.copy(), 'EAST', ROAMS, player.instance, { respawn: false });
-    shamus.walkTo(new Position(HOME.x + randomBetween(-ROAMS, ROAMS), HOME.y + randomBetween(-ROAMS, ROAMS), HOME.level));
+    shamus.wanderOff();
     await activeWorld.ticks(STAYS_TICKS);
     if (shamus.exists) {
         shamus.despawn();
@@ -175,6 +174,5 @@ const whereIsZanaris = (goTo: GoTo<Label>): DialogueTree => [
 ];
 
 export const talkToShamus: npcInteractionActionHandler = async ({ player, npc }) => {
-    npc.walkingQueue.clear();
     await converse([player, { npc, key: 'shamus' }], parts(player, npc), 'caught');
 };
