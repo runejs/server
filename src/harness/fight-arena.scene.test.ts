@@ -9,6 +9,7 @@ import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Fight Arena played through the client: Lady Servil's plea, the Khazard armour from the guard's chest, the prison's
@@ -41,6 +42,13 @@ describe('Fight Arena', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
+    /** The doors and gates heard of late: door_open 62, grate_open 69, iron_door_open 71. */
+    const doorsHeard = (): number[] =>
+        heard
+            .splice(0)
+            .map(({ id }) => id)
+            .filter(id => [62, 69, 71].includes(id));
     const seen: Record<string, unknown> = {};
 
     const server = () => scene.world.findPlayer(scene.username)!;
@@ -166,6 +174,7 @@ describe('Fight Arena', () => {
             inventory: [{ itemId: id('rs:coins'), amount: 10 }],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -303,13 +312,18 @@ describe('Fight Arena', () => {
         const hengrad = await talkTo('rs:hengrad');
         expect(hengrad).toContain('Wait.. sshh, the guard is coming.');
         const read: string[] = [];
+        doorsHeard();
         await readThrough(() => fighting('rs:khazard_scorpion'), read);
+        // The cell, the arena's door, and the scorpion's cage in silence: Oltfw1gvWjQ (17 March 2013) 8:11.9 and 8:24.0
+        expect(doorsHeard()).toEqual([71, 62]);
         expect(read.join(' ')).toContain("everyone's favourite scorpion commence.");
         // Out of the cell and through the arena's door
         expect(server().position).toMatchObject({ x: 2603, y: 3155, level: 0 });
         expect([all('rs:khazard_scorpion').length, fighter('rs:khazard_scorpion')!.respawns]).toEqual([1, true]);
         await beat('rs:khazard_scorpion');
         await readThrough(() => fighting('rs:bouncer'), read);
+        // His cage: 10:03.0
+        expect(doorsHeard()).toEqual([71]);
         expect(stage()).toBe(10);
         expect(read.join(' ')).toContain('Time for my puppy. Guards! Guards! Bring on Bouncer!');
         expect(read.join(' ')).toContain("Today's second round of battle is between the outsider and Bouncer.");

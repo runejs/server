@@ -104,12 +104,12 @@ const lawrenceSentMe = (player: Player): DialogueTree => [
 
 /**
  * The Apothecary mixes the potion in a burst of smoke, on film (QSFUImmUpKs, 7 June 2007, 3:52): human_apothecary_create_potion, the 435
- * cache's sequence of this update, with a vial in his hand. The smoke, its sound and the ticks are a recording's (OSRS, revision 240), as the
+ * cache's sequence of this update, with a vial in his hand. The smoke and the ticks are a recording's (OSRS, revision 240), as the
  * TSPS project wrote them down (docs/f2p-varrock-parity.md).
  */
 const CREATE_POTION_ANIMATION = 3283;
+/** Without a sound: aY_iTO5mqSo (26 February 2013) 10:58.4, a film with the game's own; OSRS has smokepuff with it. */
 const SMOKEPUFF_LARGE = { id: 188, height: 64, delay: 0 };
-const SMOKEPUFF_SOUND = 1930;
 const MIXES_AFTER_TICKS = 1;
 const MIXES_FOR_TICKS = 2;
 
@@ -129,7 +129,6 @@ const makesThePotion = async (player: Player, npc: Npc): Promise<void> => {
         await player.delayManager.scriptDelay(MIXES_AFTER_TICKS);
         npc.playAnimation(CREATE_POTION_ANIMATION);
         npc.playGraphics(SMOKEPUFF_LARGE);
-        player.playSound(SMOKEPUFF_SOUND);
         await player.delayManager.scriptDelay(MIXES_FOR_TICKS);
     } catch {
         // They have left, with their berries

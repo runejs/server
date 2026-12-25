@@ -443,6 +443,10 @@
             "aggressive": true,
             "aggression_radius": 7
         },
+        "animations": {
+            "death": 4642,
+            "___unverified": "UNVERIFIED (MR-83): the cache's dragon_death_elvarg, newer than Lost City 377 (May 2006), which gives her every dragon's 92; 2009scape has 4642 for her alone. A film of her death after October 2006 would settle it: she falls some 0.3 s later than with 92."
+        },
         "drop_table": [
             {
                 "itemKey": "rs:bones_dragon",

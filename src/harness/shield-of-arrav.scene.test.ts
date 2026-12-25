@@ -37,6 +37,8 @@ describe('Shield of Arrav', () => {
     const BY_STRAVEN = { x: 3247, y: 9780, level: 0 };
     const HIDEOUT_DOOR = 'object:2397@3247,9779';
     const OPEN_DOOR = 1535;
+    /** The gangs' doors: XUJMpARk6BI (26 February 2013) 6:35.2, 13:19.6, 14:43.7, and OSRS recording 1710. */
+    const NICEDOOR_OPEN = 81;
     const HIDEOUT_LADDER_UP = 'object:2405@3244,9783';
     const HIDEOUT_LADDER_DOWN = 'object:1754@3244,3383';
     const HIDEOUT_LADDER_TOP = { x: 3244, y: 3382 };
@@ -93,6 +95,8 @@ describe('Shield of Arrav', () => {
         useOn: (key: string, ref: string) => Promise<string[]>;
         clickAndHear: (ref: string, option: string, choices?: string[]) => Promise<string>;
         clickAndSee: (ref: string, option: string, ticks?: number) => Promise<string[]>;
+        /** The sounds of the last clickAndSee. */
+        sounds: number[];
         journal: () => Promise<{ text: string; clipped: string[] }>;
         questLineColour: () => Promise<string | undefined>;
     }
@@ -144,12 +148,16 @@ describe('Shield of Arrav', () => {
             return said;
         };
         /** Clicks, and gathers the chatbox's messages over the ticks that follow. */
+        const sounds: number[] = [];
         const clickAndSee = async (ref: string, option: string, ticks = 6) => {
+            sounds.length = 0;
             await objectInReach(ref, option);
             await channel().click(ref, option);
             const said: string[] = [];
             for (let tick = 0; tick < ticks; tick++) {
-                said.push(...messages((await time.advanceAll(1))[client]));
+                const seen = (await time.advanceAll(1))[client];
+                said.push(...messages(seen));
+                sounds.push(...seen.filter(o => o.type === 'message.PlaySound').map(o => Number(o.soundId)));
             }
             return said;
         };
@@ -186,6 +194,7 @@ describe('Shield of Arrav', () => {
             },
             clickAndHear,
             clickAndSee,
+            sounds,
             journal: async () => {
                 server().interfaceState.closeAllSlots();
                 await time.advance(1);
@@ -447,15 +456,16 @@ describe('Shield of Arrav', () => {
         // From beside the door's own tile it stands open from the message on, three ticks: iWb7Oj_H8bs, 1:58.0 to 1:59.7
         await walkOnFoot(first.channel, time, { x: 3248, y: 9779 });
         await first.channel.click(HIDEOUT_DOOR, 'Open');
-        const at = { said: -1, open: -1, shut: -1 };
+        const at = { said: -1, open: -1, shut: -1, heard: -1 };
         for (let tick = 0; tick < 8; tick++) {
             const seen = (await time.advanceAll(1))[0];
             at.said = messages(seen).includes('The door automatically opens for you.') ? tick : at.said;
+            at.heard = seen.some(o => o.type === 'message.PlaySound' && Number(o.soundId) === NICEDOOR_OPEN) ? tick : at.heard;
             at.open = seen.some(o => o.type === 'message.CreateObject' && Number(o.id) === OPEN_DOOR) ? tick : at.open;
             at.shut = seen.some(o => o.type === 'message.CreateObject' && Number(o.id) === 2397) ? tick : at.shut;
         }
         expect(at.said).toBeGreaterThan(-1);
-        expect([at.open - at.said, at.shut - at.said]).toEqual([0, 3]);
+        expect([at.heard - at.said, at.open - at.said, at.shut - at.said]).toEqual([0, 0, 3]);
         expect(first.server().position.y).toBe(9780);
     }, 180_000);
 
@@ -513,6 +523,7 @@ describe('Shield of Arrav', () => {
 
         await second.goTo({ x: 3251, y: 3384, level: 0 });
         expect(await second.clickAndSee(WEAPON_STORE_DOOR, 'Open', 8)).toContain('You slip out through the door.');
+        expect(second.sounds).toContain(NICEDOOR_OPEN);
         expect(second.server().position.y).toBe(3386);
     }, 300_000);
 
@@ -526,6 +537,7 @@ describe('Shield of Arrav', () => {
         expect(await second.clickAndSee(BLACK_ARM_DOOR, 'Open', 12)).toContain(
             'You hear heavy bolts being drawn back as the door is unlocked.',
         );
+        expect(second.sounds).toContain(NICEDOOR_OPEN);
         expect(second.server().position.y).toBe(3388);
         await second.clickAndSee(BLACK_ARM_STAIRS, 'Climb-up');
         expect(second.server().position.level).toBe(1);

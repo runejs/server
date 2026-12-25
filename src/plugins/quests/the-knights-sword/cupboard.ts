@@ -11,6 +11,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
+import { listensToAnother } from './sir-vyvin';
 import { PORTRAIT, SIR_VYVIN, Stage, owns, reachedStage } from './stages';
 
 /**
@@ -25,9 +26,6 @@ const CUPBOARD = { objectId: SHUT_CUPBOARD, ...CUPBOARD_AT, type: 10, orientatio
 const OPEN_TICKS = standsFor(300);
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
-/** cupboard_open and cupboard_close by their 435 ids. */
-const OPEN_SOUND = 'rs:sound/cupboard_open';
-const CLOSE_SOUND = 'rs:sound/cupboard_close';
 /**
  * Sir Vyvin's bedroom, behind the wall his cupboard stands against: "Sir Vyvin will stop you if he is in the room", unless someone
  * is talking to him (RuneScape wiki, 1 November 2006; tip.it, 2006), or he is behind the open door (RuneScape wiki, 1 July 2007).
@@ -53,12 +51,6 @@ export const searchOutcome = (portraitTold: boolean, vyvinNear: boolean, ownsPor
 const inBedroom = ({ x, y, level }: Position): boolean =>
     level === BEDROOM.level && x >= BEDROOM.from.x && x <= BEDROOM.to.x && y >= BEDROOM.from.y && y <= BEDROOM.to.y;
 
-/** Whether somebody else has his attention. */
-const isDistractedFrom = (npc: Npc, player: Player): boolean => {
-    const { faceActor } = npc.metadata;
-    return !!faceActor && faceActor !== player;
-};
-
 const vyvinWatching = (player: Player): Npc | undefined =>
     activeWorld
         .findNpcsByKey(SIR_VYVIN, player.instance.instanceId)
@@ -66,19 +58,19 @@ const vyvinWatching = (player: Player): Npc | undefined =>
             npc =>
                 npc.exists &&
                 inBedroom(npc.position) &&
-                !isDistractedFrom(npc, player) &&
+                !listensToAnother(npc, player) &&
                 hasLineOfSight(npc.position, player.position, 1, 1, player.instance),
         );
 
+/** Without a sound, unlike Morgan's: 0FDhKi2PoLk (12 March 2013) 6:26.8, where the room's door is heard four seconds before. */
+// UNVERIFIED (MT-58): that it shuts as silently. A film or recording of it shut would settle it.
 export const openCupboard: objectInteractionActionHandler = ({ player }) => {
     player.playAnimation(OPEN_ANIMATION);
-    player.playSound(OPEN_SOUND);
     showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS);
 };
 
 export const shutCupboard: objectInteractionActionHandler = ({ player }) => {
     player.playAnimation(CLOSE_ANIMATION);
-    player.playSound(CLOSE_SOUND);
     showLocAs(player, CUPBOARD, SHUT_CUPBOARD);
 };
 
