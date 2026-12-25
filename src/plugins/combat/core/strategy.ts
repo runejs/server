@@ -2,11 +2,16 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Position } from '@engine/world/position';
 
+/** What a player's swing is made with, for the places that allow only some. */
+export type FightMeans = 'melee' | 'ranged' | 'magic';
+
 /**
  * How an attacker fights: melee with the wielded weapon, an NPC with its config, later a bow or a spell. The
  * loop decides when to swing; the strategy decides what a swing is.
  */
 export interface AttackStrategy {
+    /** What a player's swing is made with; an NPC's has none. */
+    means?: FightMeans;
     /**
      * Whether the attacker can hit the target from where they stand.
      */

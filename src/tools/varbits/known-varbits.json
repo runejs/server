@@ -2,6 +2,8 @@
     "set": {
         "src/plugins/minigames/barrows/barrows.ts": ["varp 452", "varp 453"],
         "src/plugins/objects/mill/flour-bin.plugin.ts": ["varp 695"],
+        "src/plugins/skills/brewing/brewing.plugin.ts": [736, 737, 738, 739],
+        "src/plugins/skills/farming/acts.ts": [700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 718, 719, 720, 722, 724, 726, 728, 729, 730, 731, 732, 733, 734, 735, 740, 741, 742, 743, 744, 746, 748, 780, 781, 782, 783],
         "src/plugins/skills/runecrafting/abyss-obstacles.plugin.ts": [625],
         "src/plugins/skills/runecrafting/runecrafting-tiara.plugin.ts": ["varp 491"],
         "src/plugins/skills/thieving/ham-hideout.plugin.ts": [235],
@@ -9,6 +11,7 @@
         "src/plugins/skills/woodcutting/canoes/ride.ts": [1843]
     },
     "byDeed": {
+        "The Golem": [348, 349, 350, 351, 352, 354, 355],
         "Demon Slayer": [2569],
         "Ernest the Chicken": [1788, 1789, 1790, 1791, 1792, 1793, 1794, 1795, 1796, 1797, 1798, 1799, 1800, 1801, 1802]
     },
@@ -64,7 +67,6 @@
         "The Eyes of Glouphrie": [2502, 2503, 2504, 2505, 2506, 2507, 2508, 2509],
         "The Feud": [334, 335, 336, 338, 340, 344],
         "The Giant Dwarf": [575, 576, 577, 579, 581, 582],
-        "The Golem": [346, 348, 349, 350, 351, 352, 354, 355],
         "The Hand in the Sand": [1535, 1536, 1537],
         "The Lost Tribe": [532, 538, 540],
         "The Tourist Trap": [2801, 2803, 2805, 2807, 2808, 2809],
@@ -74,11 +76,9 @@
     "others": {
         "Agility Pyramid": [1550, 1551, 1552, 1553, 1554, 1555, 1556],
         "Blast Furnace": [936],
-        "Brewing": [736, 737, 738, 739, 2286, 2287],
         "Champions' Challenge": [1452, 1453, 1454, 1455, 1456, 1457, 1458, 1459, 1460, 1461],
         "Christmas 2005 event": [1471, 1472],
         "Construction: the house's servant": [2190],
-        "Farming": [700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 718, 719, 720, 722, 724, 726, 728, 729, 730, 731, 732, 733, 734, 735, 740, 741, 742, 743, 744, 746, 748, 780, 781, 782, 783],
         "Hallowe'en 2006": [2827, 2828, 2829, 2830, 2831, 2832, 2833, 2834, 2835, 2836, 2837, 2838, 2839, 2840, 2841, 2842, 2843, 2844, 2845, 2846, 2847, 2848, 2849, 2850, 2851, 2852, 2853, 2854, 2855, 2856, 2857, 2858, 2859, 2860, 2861],
         "Imp Catcher's table 16171: the ending changes the plain one on the map": ["varp 160"],
         "Keldagrim: the drunken dwarf's kebab": [559],
@@ -89,7 +89,15 @@
         "Tai Bwo Wannai Cleanup": [892, 894, 895, 896, 897, 898, 899, 900, 901],
         "Temple Trekking": [1954],
         "Throne of Miscellania": [2135, 2136, 2137, 2138, 2139],
+        "Trouble Brewing": [2286, 2287],
         "Warriors' Guild": [2252, 2253, 2254, 2255, 2256],
         "Waterbirth Island: Jarvald's passage": [814]
+    },
+    "unseen": {
+        "Demon Slayer: the key is in the sewer once its player has washed it down": ["object 17431 as 17429"],
+        "Ernest the Chicken: a second hidden rift like the one in Draynor Manor (11355), which the map of 2006 does not use": ["object 11359"],
+        "Ernest the Chicken: spawned for his player alone as he is himself again; none stands there after the quest (OSRS recording 3209)": ["NPC 3289"],
+        "The Golem: he comes along to the throne room in Shadow of the Storm (agrith_golem_throneroom), which is not built": ["NPC 2926"],
+        "The Restless Ghost: the coffin opened, in the shut one's place for as long as it is open": ["object 15061"]
     }
 }

@@ -7,7 +7,11 @@
             "attack_type": "magic",
             "aggressive": true,
             "aggression_radius": 5,
-            "attack_range": 7
+            "attack_range": 7,
+            "sounds": {
+                "defend": 513,
+                "death": 512
+            }
         },
         "offensive_stats": {
             "speed": 4,
@@ -46,7 +50,22 @@
                     "magic": 6
                 },
                 "combat": {
-                    "spell": "rs:wind_strike"
+                    "attacks": [
+                        {
+                            "type": "magic",
+                            "attack_type": "magic",
+                            "animation": 711,
+                            "spell": "rs:water_strike",
+                            "weight": 1
+                        },
+                        {
+                            "type": "magic",
+                            "attack_type": "magic",
+                            "animation": 716,
+                            "spell": "rs:confuse",
+                            "weight": 1
+                        }
+                    ]
                 },
                 "metadata": {
                     "level": 7
@@ -253,7 +272,22 @@
                     "magic": 22
                 },
                 "combat": {
-                    "spell": "rs:fire_strike"
+                    "attacks": [
+                        {
+                            "type": "magic",
+                            "attack_type": "magic",
+                            "animation": 711,
+                            "spell": "rs:earth_strike",
+                            "weight": 1
+                        },
+                        {
+                            "type": "magic",
+                            "attack_type": "magic",
+                            "animation": 717,
+                            "spell": "rs:weaken",
+                            "weight": 1
+                        }
+                    ]
                 },
                 "metadata": {
                     "level": 20

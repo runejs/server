@@ -11,6 +11,9 @@ import { BEER, QUEST_ID, STAKE, Stage, carries, stageOf } from './stages';
  * Dr Harlow in the Blue Moon Inn: 2004scape's harlow.rs2, which recording 3275 matches line for line after the rework
  * (only the inn changed), with 2009scape's "Morgan needs your help!" as the recording has it. Each talk past Morgan's
  * asks for a beer again; a player who brings one hears about the stake, and gets one unless they carry one already.
+ *
+ * UNVERIFIED (ST-3): that one with a stake in the bank gets another is Lost City 377's too. The OSRS transcript has him say that they have "already got
+ * one stored somewhere", and give none. A film of either would settle it.
  */
 /** The player hands the beer over (Jagex's vampireslayer_give_beer), as the box shows it. */
 const GIVE_BEER_ANIMATION = 3116;
@@ -55,9 +58,10 @@ const howToKill = (player: Player): DialogueTree => {
                   ],
               ]
             : [
+                  // "gonna to", as he has it on a film of 30 September 2006 (JmlR1NcDkGI, 1:12)
                   harlow => [
                       Mood.quiz,
-                      `Well, you're going to need a stake, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I just happen to have one with me.`,
+                      `Well you're gonna to need a stake, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I just happen to have one with me.`,
                   ],
                   execute(() => giveOrDrop(player, { itemId: gameId(STAKE), amount: 1 })),
                   item => [STAKE, `Dr Harlow hands you a stake.`],

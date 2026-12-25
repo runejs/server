@@ -1,6 +1,11 @@
+import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue } from '@engine/world/actor/dialogue';
+import { isPlayer } from '@engine/world/actor/util';
+import { ownsAny } from '@plugins/combat/core/drop-for';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 
 /**
  * The Mercenary Captain at the gate of the Desert Mining Camp, watched, quest or none (Lost City 377's mercenary_captain.rs2; the
@@ -16,9 +21,38 @@ const watch = async ({ player }: NpcInteractionAction): Promise<void> => {
     );
 };
 
+const KEY = 'rs:metal_key';
+
+/**
+ * The key to the camp's gate, for whoever has none: into the pack, not onto the ground, quest or none. Tip.it's page of 12 October 2006 has him
+ * leave bones alone.
+ *
+ * UNVERIFIED (MF-148): Lost City's words, which it has from the game before the quest's rework. It tells one who has the key banked so; it doubts
+ * that itself, and it is left out here. A film of him killed would settle both.
+ */
+const loseTheKey: npcDeathActionHandler = async ({ killer }) => {
+    if (!killer || !isPlayer(killer)) {
+        return;
+    }
+    killer.sendMessage('You kill the captain!');
+    if (ownsAny(killer, KEY)) {
+        return;
+    }
+    giveOrDrop(killer, { itemId: gameId(KEY), amount: 1 });
+    killer.sendMessage('The mercenary captain drops a metal key on the floor. You quickly grab the key');
+    killer.sendMessage('and add it to your inventory.');
+    void dialogue(
+        [killer],
+        [item => [KEY, `The mercenary captain drops a metal key on the floor. You quickly grab the key and add it to your inventory.`]],
+    );
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:mercenary_captain',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:mercenary_captain', options: 'watch', walkTo: true, handler: watch }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:mercenary_captain', options: 'watch', walkTo: true, handler: watch },
+        { type: 'npc_death', npcs: 'rs:mercenary_captain', handler: loseTheKey },
+    ],
 };
 
 export default plugin;

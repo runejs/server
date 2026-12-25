@@ -24,6 +24,7 @@ import { die } from './death';
 import { departuresOf, isOutOfReach } from './departure';
 import { goesUnnoticed, npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
+import { npcSoundsOf, playFightSound } from './sounds';
 
 /**
  * A hit on its way to a target.
@@ -104,14 +105,28 @@ export interface DamageOptions {
     delay?: number;
     // A ring of recoil's return blow, which no ring recoils from in turn
     recoil?: boolean;
+    // Lands now and not on the target's queue: Lost City's ~damage_self, a script hurting its own player. A script that goes on after
+    // a wait does so behind that turn's queue, so a hit put on it would come a tick after the script's own lines
+    atOnce?: boolean;
 }
 
 /**
  * Deals damage that is no swing's, as a boss's special or a hazard does: it lands like any hit (the splat, the
  * `combat_hit` hooks, a defeat or a death), but no roll is made and no protection prayer turns it aside.
  */
-export const dealDamage = (target: Actor, { damage, source = null, kind = 'hit', delay = 0, recoil }: DamageOptions): void => {
-    queueHit(target, { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil });
+export const dealDamage = (
+    target: Actor,
+    { damage, source = null, kind = 'hit', delay = 0, recoil, atOnce = false }: DamageOptions,
+): void => {
+    const hit: PendingHit = { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil };
+    if (!atOnce) {
+        queueHit(target, hit);
+        return;
+    }
+    if (isPlayer(target)) {
+        target.interfaceState.closeAllSlots();
+    }
+    arrive(target, hit, departuresOf(target)).catch(error => logger.error('Error landing a hit', error));
 };
 
 /**
@@ -157,8 +172,39 @@ const blockAnimationOf = (target: Actor): number | undefined => {
 };
 
 /**
- * Lands a hit: takes the hitpoints, shows the splat, credits the source, plays the block unless the target
- * is animating already, tells content through `combat_hit`, and starts the death when nothing is left.
+ * An NPC cries out to the player who struck it in the tick the hit lands, by hand, bow, spell or special, on a zero too, and not
+ * where a spell splashed. Recorded in OSRS: 26,571 of 26,828 cries come with the splat and undelayed, 1,174 of 1,175 zeros have one
+ * (wt/music-tools/ear/crytick.py). On film: JmlR1NcDkGI (30 September 2006), 3:05.7 to 3:25.5, the Count 0.57 to 0.66 seconds after
+ * each swing of a battleaxe; 3eX72hQ7-PU and SJXpaIaoze0 (2013), 1.2 seconds after 56 shots of a bow, whatever the arrow's own flight.
+ */
+const cryOut = (target: Actor, { source, kind, recoil, splat, accurate }: PendingHit): void => {
+    // A spell that binds shows no splat either, but struck; a shove or a splash did not
+    const struck = splat !== false || accurate === true;
+    if (source && struck && isNpc(target) && kind !== 'poison' && !recoil) {
+        playFightSound([source], npcSoundsOf(target).defend);
+    }
+};
+
+/**
+ * How many hits have landed on each actor, and which of them left it nothing. Hits due in one tick land one behind the other before the
+ * first has been told to content, so that by the death it is known whether one landed behind the killing one (death.ts).
+ */
+const landings = new WeakMap<Actor, { landed: number; killing: number }>();
+
+/** Counts the hit in; whether another has landed behind the one that killed is asked once content has heard of it. */
+const countLanding = (target: Actor, kills: boolean): (() => boolean) => {
+    const count = landings.get(target) ?? { landed: 0, killing: 0 };
+    landings.set(target, count);
+    count.landed++;
+    if (kills) {
+        count.killing = count.landed;
+    }
+    return () => count.landed > count.killing;
+};
+
+/**
+ * Lands a hit: takes the hitpoints, shows the splat, has an NPC cry out, credits the source, tells content through
+ * `combat_hit`, and starts the death when nothing is left.
  */
 export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const state = combatStateOf(target);
@@ -174,6 +220,7 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const before = hitpointsOf(target);
     const damage = Math.min(hit.damage, before);
     const remaining = before - damage;
+    const hitBehind = countLanding(target, before > 0 && remaining === 0);
     hit = { ...hit, damage };
     if (state.damageLog.size + state.damageByAbsent.size !== 0 && isWhole(target)) {
         // It has healed in full since the last blow, by whatever means: Lost City 377 clears the hero points then
@@ -183,6 +230,7 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     if (hit.splat !== false) {
         showSplat(target, hit, remaining);
     }
+    cryOut(target, hit);
 
     if (hit.source) {
         rememberAttack(target, hit.source, hit.damage);
@@ -194,14 +242,14 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
 
     hit.landed?.();
 
-    const { source, delay: _delay, landed: _landed, splat: _splat, accurate: _accurate, poison: venom, ...struck } = hit;
-    const action: CombatHitAction = { hit: struck, source, target, poison: venom };
+    const { source, delay: _delay, landed: _landed, splat, accurate: _accurate, poison: venom, ...struck } = hit;
+    const action: CombatHitAction = { hit: splat === false ? { ...struck, unseen: true } : struck, source, target, poison: venom };
     await target.actionPipeline.call('combat_hit', action);
 
     // Read again rather than trusting `remaining`: a combat_hit hook may have healed the target
     if (hitpointsOf(target) === 0 && !state.dying && !(await spared(target, source))) {
         // The death runs for its own ticks; the hit that caused it has landed
-        die(target, topDamageDealer(state)).catch(error => logger.error('Error running a death', error));
+        die(target, topDamageDealer(state), { hitBehind: hitBehind() }).catch(error => logger.error('Error running a death', error));
     }
 };
 

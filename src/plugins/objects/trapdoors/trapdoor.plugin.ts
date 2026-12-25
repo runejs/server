@@ -1,5 +1,6 @@
 import { objectNumber } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
@@ -29,10 +30,22 @@ const CASTLE_OPEN = 'rs:object/14880';
 const SEWER = 'rs:object/6434';
 const SEWER_OPEN = 'rs:object/6435';
 const SEWER_LADDER = 'rs:object/6436';
-const BY_THE_BANK = { x: 3118, y: 3244 };
-/** Where they come out below and above (OSRS's, the Shortest Path data). */
-const BELOW_THE_BANK = new Position(3118, 9644, 0);
+/** Where one comes out beside that ladder (OSRS's, the Shortest Path data). */
 const OUT_BY_THE_BANK = new Position(3118, 3243, 0);
+/**
+ * phasmatys_brewery_trapdoor, behind the bar of the Green Ghost in Port Phasmatys.
+ * UNVERIFIED (MR-92): that it opens, shuts and is climbed as the plain one is. Nobody climbs down it in any recording; one who does would settle it.
+ */
+const BREWERY = 'rs:object/7434';
+const BREWERY_OPEN = 'rs:object/7435';
+
+/** The trapdoors that do not lead straight down: where each is, and the tile beside its ladder below. */
+const LANDINGS: { at: { x: number; y: number }; below: Position }[] = [
+    // Draynor's sewer by the bank
+    { at: { x: 3118, y: 3244 }, below: new Position(3118, 9644, 0) },
+    // Port Phasmatys' brewery: the one side from which its ladder is climbed, by the cache
+    { at: { x: 3681, y: 3498 }, below: new Position(3682, 9961, 0) },
+];
 /** human_reachforladder. */
 const CLIMB_UP_ANIMATION = 828;
 
@@ -43,6 +56,8 @@ export const TRAPDOOR_OPEN_TICKS = standsFor(500);
 const CLIMB_DOWN_ANIMATION = 827;
 /** The bend takes a tick (p_delay(0)) before the player drops through. */
 const CLIMB_TICKS = 1;
+/** From the bend to a trapdoor that has one, to its swinging. */
+const SWING_TICKS = 1;
 
 /** The dungeons lie 6400 tiles north of the land above them. */
 const DUNGEON_OFFSET = 6400;
@@ -72,20 +87,38 @@ const shut = (instance: WorldInstance, key: string): void => {
     instance.showGameObject(trapdoor.original);
 };
 
+/** The sound, and for a trapdoor with an animation the bend to it: a tick once the player stands still, before it swings. */
+const bendTo = async (player: Player, sound: number, animation?: number, arriveDelay?: () => Promise<void>): Promise<void> => {
+    if (animation === undefined) {
+        player.playSound(sound);
+        return;
+    }
+    await arriveDelay?.();
+    player.playAnimation(animation);
+    player.playSound(sound);
+    await player.delayManager.applyDelay(SWING_TICKS);
+};
+
 /**
  * Open for a trapdoor: the open one swapped in for {@link TRAPDOOR_OPEN_TICKS}, unless shut before, with its line and
- * its sound. The plain trapdoor's and others' (the Werewolf course's) share it, each with its own open id and sound.
+ * its sound. The plain trapdoor's and others' (the Werewolf course's) share it, each with its own open id and sound, and
+ * some with an animation: the player bends to it once the line is said, and it swings the tick after (OSRS 376 t6277 to
+ * t6280).
  */
 export const openTrapdoor =
-    (openId: string, sound: number): objectInteractionActionHandler =>
-    async ({ player, object, cacheOriginal }) => {
+    (openId: string, sound: number, animation?: number): objectInteractionActionHandler =>
+    async ({ player, object, cacheOriginal, arriveDelay }) => {
         const instance = player.instance;
         const key = keyOf(instance, object);
         if (!cacheOriginal || opened.has(key)) {
             return;
         }
         player.sendMessage('The trapdoor opens...');
-        player.playSound(sound);
+        await bendTo(player, sound, animation, arriveDelay);
+        // Somebody else's may have swung it meanwhile
+        if (opened.has(key)) {
+            return;
+        }
         const trapdoor = { opening: ++lastOpening, original: object, open: { ...object, objectId: objectNumber(openId)! } };
         opened.set(key, trapdoor);
         instance.hideGameObject(object);
@@ -99,10 +132,10 @@ export const openTrapdoor =
 
 /** Close for an open trapdoor: shut again at once, with its line and its sound. */
 export const closeTrapdoor =
-    (sound: number): objectInteractionActionHandler =>
-    ({ player, object }) => {
+    (sound: number, animation?: number): objectInteractionActionHandler =>
+    async ({ player, object, arriveDelay }) => {
         player.sendMessage('You close the trapdoor.');
-        player.playSound(sound);
+        await bendTo(player, sound, animation, arriveDelay);
         shut(player.instance, keyOf(player.instance, object));
     };
 
@@ -110,8 +143,9 @@ const climbDown: objectInteractionActionHandler = async ({ player, object }) => 
     player.sendMessage('You climb down through the trapdoor...');
     player.playAnimation(CLIMB_DOWN_ANIMATION);
     await player.delayManager.applyDelay(CLIMB_TICKS);
-    if (object.x === BY_THE_BANK.x && object.y === BY_THE_BANK.y) {
-        player.teleport(BELOW_THE_BANK.copy());
+    const landing = LANDINGS.find(({ at }) => at.x === object.x && at.y === object.y);
+    if (landing) {
+        player.teleport(landing.below.copy());
         return;
     }
     const { x, y, level } = player.position;
@@ -137,6 +171,7 @@ export default {
         ...trapdoor(TRAPDOOR, TRAPDOOR_OPEN),
         ...trapdoor(CASTLE, CASTLE_OPEN, true),
         ...trapdoor(SEWER, SEWER_OPEN),
+        ...trapdoor(BREWERY, BREWERY_OPEN),
         { type: 'object_interaction', objectIds: [ICE_DUNGEON, DWARVEN_MINE], options: 'climb-down', walkTo: true, handler: climbDown },
         {
             type: 'object_interaction',

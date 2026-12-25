@@ -12,6 +12,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { asItFalls } from '@plugins/combat/core/death';
 import { canAffordSkillcape, hasRoomForSkillcape, isMaster, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
@@ -345,11 +346,9 @@ const struck: combatHitActionHandler = ({ target, source }) => {
 
 /**
  * A kill counts for the player who did the most damage and for the one who struck last, their Slayer experience, the
- * monster's hitpoints, split between them (Jagex, 31 January 2005 and the FAQ of 2007). It counts as the death begins:
- * the last of a task says so with the jingle of a Slayer level in the tick of the death animation (recorded, OSRS 1445).
+ * monster's hitpoints, split between them (Jagex, 31 January 2005 and the FAQ of 2007).
  */
-const kill: npcDyingActionHandler = ({ npc, killer }) => {
-    const slayers = [...new Set([killer, finalBlows.get(npc) ?? null])].filter((actor): actor is Player => !!actor && isPlayer(actor));
+const count = (npc: Npc, slayers: Player[]): void => {
     for (const slayer of slayers) {
         const task = currentTask(slayer);
         if (!task || !countsFor(task.task, npc.key)) {
@@ -362,6 +361,16 @@ const kill: npcDyingActionHandler = ({ npc, killer }) => {
             slayer.music.jingle(COMPLETED_JINGLE);
         }
     }
+};
+
+/**
+ * It counts as the monster falls, not with the blow: 75 of 76 recorded kills in OSRS's ordinary worlds, the fall one or two ticks after
+ * the blow; and the last of a task says so in that tick too, with the jingle of a Slayer level (1445).
+ */
+const kill: npcDyingActionHandler = dying => {
+    const { npc, killer } = dying;
+    const slayers = [...new Set([killer, finalBlows.get(npc) ?? null])].filter((actor): actor is Player => !!actor && isPlayer(actor));
+    asItFalls(dying, () => count(npc, slayers));
 };
 
 /**

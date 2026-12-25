@@ -5,7 +5,8 @@ import { attackRefused } from './core/attack-rules';
 import { startCombat } from './core/combat-loop';
 import { npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc } from './core/npc-rules';
-import { canAttackPlayer, pvpStrategy } from './core/pvp';
+import { pvpStrategy } from './core/pvp';
+import { canAttackPlayer } from './core/pvp-terms';
 import { spellbookOf } from './core/spellbook';
 import { ANCIENT_SPELLBOOK_WIDGET, SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
 import { magic } from './core/strategies/magic';
@@ -38,7 +39,7 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
 };
 
 /**
- * A combat spell cast on another player: the Wilderness rules, then one cast under them.
+ * A combat spell cast on another player: the rules of where they stand, then one cast under them.
  */
 const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetId, buttonId }) => {
     const spell = spellByButton(buttonId, widgetId);
@@ -47,7 +48,7 @@ const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetI
         (spell.book ?? 'standard') !== spellbookOf(player) ||
         attackRefused(player, otherPlayer, 'magic') ||
         !canCast(player, spell) ||
-        !canAttackPlayer(player, otherPlayer)
+        !canAttackPlayer(player, otherPlayer, 'magic')
     ) {
         return;
     }

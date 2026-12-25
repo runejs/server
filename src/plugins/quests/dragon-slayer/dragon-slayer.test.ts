@@ -1,17 +1,20 @@
 import type { ItemDetails } from '@engine/config/item-config';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { flushPromises } from '@engine/world/actor/utils/_testing';
 import { Position } from '@engine/world/position';
 import { createCombatActor } from '@plugins/combat/core/_testing';
 import { rememberAttack } from '@plugins/combat/core/combat-state';
 import { ANSWERS } from '@plugins/npcs/barbarian-village/oracle-wisdom';
-import { REFUSAL, heroesArmourRule } from './armour';
-import { elvargDied } from './crandor';
+import { HEROES_ARMOUR, REFUSAL, heroesArmourRule } from './armour';
+import { elvargDying } from './crandor';
 import { DOOR_ITEMS } from './dwarven-mine';
 import { COMPLETE_JOURNAL, type JournalView, notStartedJournal, underWayJournal } from './journal';
 import { HoldLevel, holdLevelFor, ownsTheShip } from './lady-lumbridge';
 import { KEY_DROPS } from './melzars-maze';
 import { DRAGON_COMPLETE, type DragonState, Oracle, Stage, gettingMapParts, toldEverything, varpOf } from './stages';
+
+jest.mock('@engine/world/task', () => ({ schedule: jest.fn(() => Promise.resolve()) }));
 
 /** The journal's text without its colours. */
 const plain = (text: string): string => text.replace(/<\/?(col|str)[^>]*>/g, '');
@@ -92,6 +95,10 @@ describe('Dragon Slayer', () => {
             expect(text).toContain('First, a drink used by a mage.');
             expect(text).toContain("Last, a bowl that's not seen heat.");
             expect(text).toContain('One-third of the map was stolen by a goblin from the Goblin Village.');
+            // Broken by hand, as on the page (3eX72hQ7-PU, 2013, 12:12)
+            expect(plain(underWayJournal(Stage.spokenToOziach, view({}, toldAll)))).toContain(
+                "One-third of the map is in Melzar's Maze, near\nRimmington.",
+            );
             expect(text).toContain('I should ask the Duke of Lumbridge for an anti-dragonbreath shield.');
             expect(text).toContain('I should see if there is a ship for sale in Port Sarim.');
         });
@@ -144,28 +151,35 @@ describe('Dragon Slayer', () => {
                 getQuest: () => quest,
                 sendQuestVarps: jest.fn(),
                 position: new Position(2846, 9636, 0),
+                onLogout: () => () => undefined,
                 setQuestProgress,
             }) as unknown as Player & { setQuestProgress: jest.Mock };
         };
-        const died = (npc: Npc, killer: Player) => elvargDied({ npc, killer, damageLog: new Map() });
+        const dies = async (npc: Npc, killer: Player): Promise<void> => {
+            await elvargDying({ npc, killer, damageLog: new Map(), fallsIn: 1 });
+            await flushPromises();
+        };
 
-        it('ends the quest for who hurt her most and hit her last, though another swings at her as she falls', () => {
+        it('ends the quest for who hurt her most and hit her last, though another swings at her as she falls', async () => {
             const npc = createCombatActor('npc').actor as unknown as Npc;
             const [killer, other] = [slayer('one'), slayer('other')];
             rememberAttack(npc, other, 5);
             rememberAttack(npc, killer, 75);
             // A miss, or an arrow still in the air
             rememberAttack(npc, other);
-            died(npc, killer);
+            const waits = jest.spyOn(killer.tickQueue, 'requestTicks').mockResolvedValue(undefined);
+            await dies(npc, killer);
+            // In the slayer's own turn, so that the scroll is seen before a skeleton outside strikes
+            expect(waits).toHaveBeenCalledWith({ ticks: 3 });
             expect(killer.setQuestProgress).toHaveBeenCalledWith('rs:dragon_slayer', 'complete');
         });
 
-        it('ends it for nobody when another hit her last', () => {
+        it('ends it for nobody when another hit her last', async () => {
             const npc = createCombatActor('npc').actor as unknown as Npc;
             const [killer, other] = [slayer('one'), slayer('other')];
             rememberAttack(npc, killer, 75);
             rememberAttack(npc, other, 5);
-            died(npc, killer);
+            await dies(npc, killer);
             expect(killer.setQuestProgress).not.toHaveBeenCalled();
         });
     });
@@ -201,18 +215,17 @@ describe('Dragon Slayer', () => {
 
     describe('the armour of heroes', () => {
         const player = (complete: boolean) => ({ hasQuestRequirement: () => complete }) as unknown as Player;
-        const item = (key: string, quests?: Record<string, string>) =>
-            ({ key, equipmentData: quests ? { requirements: { quests } } : {} }) as unknown as ItemDetails;
+        const item = (key: string) => ({ key }) as unknown as ItemDetails;
 
-        it('refuses the rune platebody and the green dragonhide body until the quest is complete', () => {
-            expect(heroesArmourRule(player(false), item('rs:rune_platebody'))).toEqual(REFUSAL);
-            expect(heroesArmourRule(player(false), item('rs:green_d_hide_body'))).toEqual(REFUSAL);
-            expect(heroesArmourRule(player(true), item('rs:rune_platebody'))).toBeUndefined();
+        it.each([...HEROES_ARMOUR])('refuses %s until the quest is complete', key => {
+            expect(heroesArmourRule(player(false), item(key))).toEqual(REFUSAL);
+            expect(heroesArmourRule(player(true), item(key))).toBeUndefined();
         });
 
-        it('leaves other armour be, and the god platebodies to their own configs', () => {
-            expect(heroesArmourRule(player(false), item('rs:rune_chainbody'))).toBeUndefined();
-            expect(heroesArmourRule(player(false), item('rs:guthix_platebody', { 'rs:dragon_slayer': 'complete' }))).toBeUndefined();
+        it('leaves other armour be, the blue trimmed bodies and the rune chainbody', () => {
+            for (const key of ['rs:rune_chainbody', 'rs:d_hide_body_g:7374', 'rs:d_hide_body_t:7376']) {
+                expect(heroesArmourRule(player(false), item(key))).toBeUndefined();
+            }
         });
     });
 });

@@ -145,7 +145,8 @@ module.exports = {
     // runner: "jest-runner",
 
     // The paths to modules that run some code to configure or set up the testing environment before each test
-    // setupFiles: [],
+    // The cache is read whole in every test, also by one that makes its own filestore
+    setupFiles: ['<rootDir>/src/engine/cache/whole-files.ts'],
 
     // A list of paths to modules that run some code to configure or set up the testing framework before each test
     // setupFilesAfterEnv: [],

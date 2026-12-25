@@ -9,6 +9,7 @@ import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Fight Arena played through the client: Lady Servil's plea, the Khazard armour from the guard's chest, the prison's
@@ -41,6 +42,13 @@ describe('Fight Arena', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
+    /** The doors and gates heard of late: door_open 62, grate_open 69, iron_door_open 71. */
+    const doorsHeard = (): number[] =>
+        heard
+            .splice(0)
+            .map(({ id }) => id)
+            .filter(id => [62, 69, 71].includes(id));
     const seen: Record<string, unknown> = {};
 
     const server = () => scene.world.findPlayer(scene.username)!;
@@ -130,6 +138,17 @@ describe('Fight Arena', () => {
         }
     };
     /** Brings one of the player's fights to nothing, as the player's own kill. */
+    /** Whether the player hears the sound within the ticks that a few blows take, kept whole meanwhile. */
+    const hears = async (sound: number): Promise<boolean> => {
+        for (let tick = 0; tick < 30; tick++) {
+            server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
+            const { observations } = await time.advance(1);
+            if (observations.some(({ type, soundId }) => type === 'message.PlaySound' && soundId === sound)) {
+                return true;
+            }
+        }
+        return false;
+    };
     const beat = async (key: string): Promise<void> => {
         for (let tick = 0; tick < 20 && !fighting(key); tick++) {
             await time.advance(1);
@@ -166,6 +185,7 @@ describe('Fight Arena', () => {
             inventory: [{ itemId: id('rs:coins'), amount: 10 }],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -231,7 +251,11 @@ describe('Fight Arena', () => {
         expect([held('rs:khali_brew'), held('rs:coins')]).toEqual([1, 5]);
 
         await goTo(BY_THE_STAIRS);
+        const moves = jest.spyOn(all('rs:khazard_guard:254')[0], 'playAnimation');
         const drunk = await talkTo('rs:khazard_guard:254');
+        // He drinks the once, as he finishes the bottle: Oltfw1gvWjQ (17 March 2013) 5:02.6
+        expect(moves.mock.calls).toEqual([[829]]);
+        moves.mockRestore();
         expect(drunk).toContain('You hand a bottle of Khali brew to the guard.');
         expect(drunk).toContain("Here, 'hiccup', take the keysch.");
         expect([held('rs:khali_brew'), held('rs:khazard_cell_keys'), stage()]).toEqual([0, 1, 5]);
@@ -296,6 +320,14 @@ describe('Fight Arena', () => {
         expect(said).toContain('Guards! Take him to the cells.');
         expect(said).toContain('The General seems to have taken a liking to you.');
         expect(server().position).toMatchObject({ x: 2600, y: 3142, level: 0 });
+        // The guard stands on before the cell with his box clicked away, and is gone 30 ticks after he came (Oltfw1gvWjQ 7:41 to 7:48)
+        const [guard] = all('rs:khazard_guard:257');
+        expect(guard.position).toMatchObject({ x: 2600, y: 3141 });
+        for (let tick = 0; tick < 30 && guard.exists; tick++) {
+            await time.advance(1);
+            expect(guard.position).toMatchObject({ x: 2600, y: 3141 });
+        }
+        expect(all('rs:khazard_guard:257')).toEqual([]);
         expect(await journal()).toContain("I'm going to have to fight in the Arena!");
     }, 300_000);
 
@@ -303,13 +335,21 @@ describe('Fight Arena', () => {
         const hengrad = await talkTo('rs:hengrad');
         expect(hengrad).toContain('Wait.. sshh, the guard is coming.');
         const read: string[] = [];
+        doorsHeard();
         await readThrough(() => fighting('rs:khazard_scorpion'), read);
+        // The cell, the arena's door, and the scorpion's cage in silence: Oltfw1gvWjQ (17 March 2013) 8:11.9 and 8:24.0
+        expect(doorsHeard()).toEqual([71, 62]);
         expect(read.join(' ')).toContain("everyone's favourite scorpion commence.");
         // Out of the cell and through the arena's door
         expect(server().position).toMatchObject({ x: 2603, y: 3155, level: 0 });
         expect([all('rs:khazard_scorpion').length, fighter('rs:khazard_scorpion')!.respawns]).toEqual([1, true]);
+        // insect_attack, every scorpion's in Lost City 377. That film has 3611 scorpion_attack, which came with the new
+        // scorpion of May 2007 and is not in the 435's cache
+        expect(await hears(537)).toBe(true);
         await beat('rs:khazard_scorpion');
         await readThrough(() => fighting('rs:bouncer'), read);
+        // His cage, sent twice in one tick: 10:03.15, twice as loud as the cells' doors
+        expect(doorsHeard()).toEqual([71, 71]);
         expect(stage()).toBe(10);
         expect(read.join(' ')).toContain('Time for my puppy. Guards! Guards! Bring on Bouncer!');
         expect(read.join(' ')).toContain("Today's second round of battle is between the outsider and Bouncer.");
@@ -324,6 +364,9 @@ describe('Fight Arena', () => {
     }, 400_000);
 
     it('kills the General, and has Lady Servil reward the player', async () => {
+        // Struck, his armour rings (blade2_mail), on the same film
+        await player.click(await npcInReach('rs:general_khazard', 'Attack'), 'Attack');
+        expect(await hears(28)).toBe(true);
         await beat('rs:general_khazard');
         for (let tick = 0; tick < 10 && stage() !== 13; tick++) {
             await time.advance(1);

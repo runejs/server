@@ -74,6 +74,20 @@ describe('PlayerLock', () => {
         expect(lock.mayStandOn(new Position(110, 205, 0))).toBe(true);
     });
 
+    it('takes no click on an item from one who is dying, and lets them pray and speak', () => {
+        const lock = new PlayerLock();
+        const [EAT, DROP, USE_ON_ITEM, CHAT] = [38, 29, 40, 75];
+        const dying = lock.hold('death');
+        for (const opcode of [EAT, DROP, USE_ON_ITEM]) {
+            expect(lock.accepts(request(opcode))).toBe(false);
+        }
+        for (const opcode of [BUTTON, CHAT, KEEPALIVE]) {
+            expect(lock.accepts(request(opcode))).toBe(true);
+        }
+        dying.release();
+        expect(lock.accepts(request(EAT))).toBe(true);
+    });
+
     it('releases each hold once, and only its own', () => {
         const lock = new PlayerLock();
         const first = lock.hold('cutscene');
@@ -102,5 +116,20 @@ describe('PlayerLock', () => {
         expect(broken).toEqual(['cutscene:death']);
         expect(cutscene.held).toBe(false);
         expect(lock.locked).toBe(false);
+    });
+
+    it('keeps a player in a room, but lets them log out of it', () => {
+        const lock = new PlayerLock();
+        const room = lock.hold('room', { bounds: { x: 10, y: 10, w: 5, h: 5, level: 0 } });
+        expect(lock.mayStandOn(new Position(12, 12, 0))).toBe(true);
+        expect(lock.mayStandOn(new Position(15, 12, 0))).toBe(false);
+        expect(lock.mayStandOn(new Position(12, 12, 1))).toBe(false);
+        expect(lock.logoutRefusal()).toBeNull();
+        expect(lock.confined).toBe(true);
+        expect(lock.untouchable).toBe(false);
+        expect(lock.accepts(request(WALK))).toBe(true);
+        room.release();
+        expect(lock.confined).toBe(false);
+        expect(lock.mayStandOn(new Position(15, 12, 0))).toBe(true);
     });
 });

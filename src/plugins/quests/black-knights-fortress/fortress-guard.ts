@@ -6,7 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
-import { FORTRESS_DOOR_LEAF, THE_MEETING, knightsAttack } from './fortress';
+import { FORTRESS_DOOR, FORTRESS_DOOR_LEAF, THE_MEETING, knightsAttack } from './fortress';
 import { FORTRESS_GUARD, QUEST_ID, Stage, npcsNear, wearsDisguise } from './stages';
 
 /**
@@ -78,9 +78,6 @@ const turnedAway = (player: Player, guard: Npc): Promise<boolean> => {
     );
 };
 
-/** How the guards' entrance opens. */
-const ENTRANCE = { sound: 'rs:sound/bigdoor_open' };
-
 /**
  * The guards' entrance. It stands on the outer tile and closes its north edge: from outside, only a player in the
  * uniform goes in, and anyone else is turned away by a guard near it (or, with none near, simply not let in). Anyone
@@ -95,7 +92,7 @@ export const openEntrance: objectInteractionActionHandler = async ({ player, obj
         }
         return;
     }
-    await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, outside, ENTRANCE);
+    await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, outside, FORTRESS_DOOR);
 };
 
 /**
@@ -105,7 +102,7 @@ export const openEntrance: objectInteractionActionHandler = async ({ player, obj
  */
 export const openMeetingDoor: objectInteractionActionHandler = async ({ player, object }) => {
     if (onDoorAxis(player, object)) {
-        await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, true);
+        await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, true, FORTRESS_DOOR);
         return;
     }
     const [guard] = npcsNear(player, FORTRESS_GUARD, player.position, MEETING_DOOR_WATCH);
@@ -118,18 +115,20 @@ export const openMeetingDoor: objectInteractionActionHandler = async ({ player, 
         [
             guard => [
                 Mood.neutral,
-                `I wouldn't go in there if I were you. Those Black Knights are in an important meeting. They said they'd kill anyone who went in there!`,
+                // 6RNx7Sbut8A 4:55 and cbJE-AjhON4 5:23, both 28 February 2007; a full stop by 2013 (RVpmQL_ZljY, 6:44)
+                `I wouldn't go in there if I were you. Those Black Knights are in an important meeting; They said they'd kill anyone who went in there!`,
             ],
             options => [
-                `Okay, I won't.`,
-                [player => [Mood.neutral, `Okay, I won't.`], guard => [Mood.neutral, `Wise move.`]],
+                // 6RNx7Sbut8A (28 February 2007) 4:56; "Okay" only by 23 November 2007 (vNPISjaWfvQ, 2:05)
+                `Ok, I won't.`,
+                [player => [Mood.neutral, `Ok, I won't.`], guard => [Mood.neutral, `Wise move.`]],
                 `I don't care. I'm going in anyway.`,
                 [player => [Mood.neutral, `I don't care. I'm going in anyway.`], execute(() => (goingIn = true))],
             ],
         ],
     );
     if (goingIn) {
-        await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, false);
+        await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, false, FORTRESS_DOOR);
         knightsAttack(player, THE_MEETING, THE_MEETING);
     }
 };

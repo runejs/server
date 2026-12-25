@@ -294,6 +294,18 @@ describe('a bar behind a quest', () => {
         expect(questAllows(withQuests(smelter, [{ questId: QUEST, complete: false }]), GATED.bar)).toBe(false);
     });
 
+    it('is made of the ore used on a furnace, after the quest and not before', async () => {
+        for (const complete of [false, true]) {
+            const smelter = createSmelter(['rs:blurite_ore'], 8);
+            withQuests(smelter, [{ questId: QUEST, complete }]);
+            void smeltOre({ player: smelter.player, item: { itemId: gameId('rs:blurite_ore'), amount: 1 } } as Parameters<
+                typeof smeltOre
+            >[0]);
+            await smelter.advance(6);
+            expect([smelter.held('rs:blurite_ore'), smelter.held('rs:blurite_bar')]).toEqual(complete ? [0, 1] : [1, 0]);
+        }
+    });
+
     it('is not smelted, the ore kept, until the quest is complete', async () => {
         const smelter = createSmelter(ores(1, 'rs:copper_ore', 'rs:tin_ore'));
         withQuests(smelter, [{ questId: QUEST, complete: false }]);

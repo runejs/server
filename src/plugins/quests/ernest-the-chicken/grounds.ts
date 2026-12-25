@@ -20,6 +20,7 @@ const pDelay = (player: Player, n: number): Promise<void> => player.delayManager
 const say = (player: Player, mood: Emote, line: string): Promise<boolean> => dialogue([player], [player => [mood, line]]);
 
 const DIG_ANIMATION = 830;
+const DIG_SOUND = 'rs:sound/digspade';
 /** human_pickpocket: a hand in the fountain, or the food poured in. */
 const FOUNTAIN_ANIMATION = 881;
 const FISH_SWIM_SOUND = 'rs:sound/fish_swim';
@@ -29,12 +30,16 @@ const DIGGING = 2;
 /**
  * The compost heap: dug through with a spade, carried (2009scape's Search) or used on it (2004scape's), for the
  * closet key; a player who has the key already finds nothing.
+ *
+ * UNVERIFIED (ST-14): nor does one who has finished the quest: Lost City 377's. OSRS's transcript has the key found and not when. A film of the
+ * heap dug afterwards would settle it.
  */
 const dig = async (player: Player): Promise<void> => {
     player.playAnimation(DIG_ANIMATION);
+    player.playSound(DIG_SOUND);
     player.sendMessage('You dig through the compost...');
     await pDelay(player, DIGGING);
-    if (player.inventory.has(CLOSET_KEY)) {
+    if (player.inventory.has(CLOSET_KEY) || stageOf(player) === 'complete') {
         player.sendMessage('... but you find nothing of interest.');
         return;
     }
@@ -83,14 +88,21 @@ export const searchFountain: objectInteractionActionHandler = async ({ player })
     }
     player.sendMessage('Something in the water bites you.');
     player.forceChat('Ow!');
-    dealDamage(player, { damage: 1 });
+    dealDamage(player, { damage: 1, atOnce: true });
     await pDelay(player, 0);
     await say(player, Mood.confused, `... and a lot of piranhas! I can't get the gauge out.`);
 };
 
-/** Something sprinkled on the water: Jagex's ernest_sprinkle. */
-// UNVERIFIED (CQ-26): that it is heard with the pour; the cache only names it. A video with its sound would settle it.
+/**
+ * Something sprinkled on the water, and the piranhas coming for it two ticks later: Jagex's ernest_sprinkle, faint, and fish_swim on
+ * a film of 25 February 2013 (SLogUIAyXc0, 11:37.6 and 11:38.8).
+ */
 const SPRINKLE_SOUND = 'rs:sound/ernest_sprinkle';
+
+const startEating = (player: Player): void => {
+    player.playSound(FISH_SWIM_SOUND);
+    player.sendMessage('The piranhas start eating the food...');
+};
 
 /**
  * The poisoned food poured in: the piranhas eat it and die, line by line as in Lost City 377 (quest_haunted.rs2), which says
@@ -105,7 +117,7 @@ export const poisonedFoodOnFountain: itemOnObjectActionHandler = async ({ player
     player.sendMessage('You pour the poisoned fish food into the fountain.');
     player.getQuest(QUEST_ID).metadata.fountainPoisoned = true;
     await pDelay(player, 1);
-    player.sendMessage('The piranhas start eating the food...');
+    startEating(player);
     await pDelay(player, 2);
     player.sendMessage('... then die and float to the surface.');
 };
@@ -113,6 +125,9 @@ export const poisonedFoodOnFountain: itemOnObjectActionHandler = async ({ player
 /**
  * Plain fish food feeds them (the OSRS wiki's transcript, its lines only; that the food is used up is a guess from
  * its "pour"). Once they are dead it does nothing, as any food but the poisoned in Lost City 377.
+ *
+ * UNVERIFIED (ST-15): anything else used on the fountain does nothing either, by Lost City 377; in OSRS's transcript "Something in the water
+ * bites you." A film of it would settle it.
  */
 export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) => {
     if (fountainPoisoned(player)) {
@@ -127,7 +142,7 @@ export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) 
     player.playSound(SPRINKLE_SOUND);
     player.sendMessage('You pour the fish food into the fountain.');
     await pDelay(player, 1);
-    player.sendMessage('The piranhas start eating the food...');
+    startEating(player);
     await pDelay(player, 2);
     player.sendMessage('Now they seem hungrier than ever!');
 };

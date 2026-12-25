@@ -171,7 +171,7 @@
         "npc": "rs:unnamed_3110",
         "spawn_x": 2788,
         "spawn_y": 3176,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -367,7 +367,7 @@
         "npc": "rs:mime",
         "spawn_x": 2811,
         "spawn_y": 3192,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

@@ -15,6 +15,7 @@ import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The God Wars slice (the gwd mod mods.lock.json pins), on a server with the newer sequence format and the harness's
@@ -75,6 +76,11 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             await time.advance(1);
         }
         return done();
+    };
+    /** His sergeants fight on once he is down: the player has to outlast them, and a death says so itself. */
+    const keepAlive = (): void => {
+        expect(isDying(me())).toBe(false);
+        me().skills.setLevel('hitpoints', 99);
     };
     const followers = (): Npc[] =>
         scene.world.npcList.filter((npc): npc is Npc => !!npc && !isDying(npc) && !!findNpc(npc.key)?.metadata?.bandos_follower);
@@ -382,26 +388,41 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         jest.restoreAllMocks();
         const dying = listen();
         void die(graardor, me());
+        // He falls the tick after the blow, or the one after that when he was on his way (monster-falls.scene)
+        const falling = await time.until({
+            observation: 'npc.animation',
+            where: { index: graardor.worldIndex, animation: 7020 },
+            maxTicks: 3,
+        });
+        expect(falling.observations.some(o => o.type === 'npc.animation' && o.animation === 7020)).toBe(true);
         // His death runs 8 ticks from its sequence before he is gone (captured, 76 of 76), his 7020 played out
-        const falling = (await time.advance(1)).observations;
-        expect(falling.some(o => o.type === 'npc.animation' && o.index === graardor.worldIndex)).toBe(true);
         let gone = 0;
         while (graardor.exists && gone < 12) {
             await time.advance(1);
+            keepAlive();
             gone++;
         }
         expect(gone).toBe(8);
         const bones = findItem('rs:bones_big')!.gameId;
         // His death runs its ticks, then the big bones he always drops lie where he fell
-        let drop: { ref: string } | undefined;
+        let drop: { ref: string; at: { x: number; y: number } } | undefined;
         for (let tick = 0; tick < 15 && !drop; tick++) {
             await time.advance(1);
+            keepAlive();
             drop = (await player.look()).groundItems.find(item => item.id === bones);
         }
         expect(drop).toBeDefined();
         expect(dying).toContain(soundOf('gwd:godwars_bandos_avatar_death'));
-        await player.click(drop!.ref, 'Take');
-        expect(await until(() => me().inventory.has(bones), 20)).toBe(true);
+        // Where he fell is the dice's: up to the bones first, his sergeants standing about them
+        me().teleport(new Position(drop!.at.x, drop!.at.y, me().position.level));
+        await time.advance(1);
+        keepAlive();
+        await clickInView(player, time, drop!.ref, 'Take');
+        const taken = await until(() => {
+            keepAlive();
+            return me().inventory.has(bones);
+        }, 20);
+        expect(taken).toBe(true);
         expect(me().savedMetadata['gwd:general_graardor_kills']).toBe(1);
     });
 
@@ -414,7 +435,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         const back = await until(() => {
             me().skills.setLevel('hitpoints', 99);
             return npcOf('gwd:general_graardor') !== undefined;
-        }, 200);
+        }, findNpc('gwd:general_graardor')!.respawnTime! + 20);
         expect(back).toBe(true);
         // A sergeant dies with the goblins' death, 471
         expect(heard).toContain(471);

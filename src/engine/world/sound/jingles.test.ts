@@ -1,4 +1,5 @@
-import { readFileSync } from 'fs';
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
 import { type Song, SongRegistry } from '@engine/config/song-registry';
 import { JingleEvents, JinglesFileSchema, namedGameJingles } from './jingles';
 
@@ -69,6 +70,18 @@ describe('jingles', () => {
         const registry = new SongRegistry(regions, [], 'data/music', 'cache', namedGameJingles(file));
         const game = JingleEvents.load(file, key => registry.find(key));
         const idOf = (key: string | null): number | undefined => (key ? registry.find(key)?.id : undefined);
+
+        it('knows every jingle the plugins play by a name spelled out: a wrong one is silent', () => {
+            const files = (dir: string): string[] =>
+                readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
+                    entry.isDirectory() ? files(join(dir, entry.name)) : entry.name.endsWith('.ts') ? [join(dir, entry.name)] : [],
+                );
+            const played = files('src/plugins').flatMap(file =>
+                [...readFileSync(file, 'utf8').matchAll(/\.jingle\('([^']+)'\)/g)].map(([, key]) => `${file}: ${key}`),
+            );
+            expect(played.length).toBeGreaterThan(1);
+            expect(played.filter(line => !registry.find(line.split(': ')[1]))).toEqual([]);
+        });
 
         it("names every event's jingle, by the jingle id space's names", () => {
             expect(idOf('rs:advance_attack')).toBe(29);

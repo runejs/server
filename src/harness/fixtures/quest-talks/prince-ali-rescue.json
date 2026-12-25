@@ -1,0 +1,272 @@
+{
+    "quest": "rs:prince_ali_rescue",
+    "people": [
+        {
+            "npc": "rs:hassan",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Greetings I am Hassan, Chancellor to the Emir of Al- Kharid.",
+                            "MENU Can I help you? You must need some help here in the desert. | It's just too hot here. How can you stand it? | Do you mind if I just kill your warriors?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [["npc: Have you found the spymaster, Osman, yet? You cannot proceed in your task without reporting to him."]]
+                },
+                {
+                    "stages": [20],
+                    "says": [["npc: I understand the Spymaster has hired you. I will pay the reward only when the Prince is rescued."]]
+                },
+                {
+                    "stages": [30, 40, 50],
+                    "says": [["npc: I see you are getting on well with the rescue. Obtaining a key must have saved you some time."]]
+                },
+                {
+                    "stages": [100],
+                    "says": [
+                        [
+                            "npc: You have the eternal gratitude of the Emir for rescuing his son. I am authorised to pay you 700 coins.",
+                            "chat: The chancellor pays you 700 coins."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: You are a friend of the town of Al-Kharid. If we have more tasks to complete, we will ask you. Please, keep in contact. Good employees are not easy to find."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:osman",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello, I am Osman. With what can I assist you?",
+                            "MENU You don't seem very tough. Who are you? | I hear wild rumours about a prince. | I am just being nosy."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "player: The chancellor trusts me. I have come for instructions.",
+                            "npc: Our prince is captive by the Lady Keli. We just need to make the rescue. There are two things we need you to do.",
+                            "MENU What is the first thing I must do? | What is the second thing you need?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [20],
+                    "says": [
+                        [
+                            "player: Can you tell me what I still need to get?",
+                            "npc: A print of the key in soft clay and a bronze bar. Then, collect the key from Leela.",
+                            "npc: You need to make a blonde wig somehow. Leela may help.",
+                            "npc: You will need a skirt that looks the same as Keli's",
+                            "npc: Something to make the prince's skin appear lighter.",
+                            "npc: A rope with which to tie Keli up.",
+                            "npc: Once you have everything, go to Leela. She must be ready to get the prince away."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [30, 40, 50],
+                    "says": [["npc: I hear from Leela that you are well on the way with the rescue. I am always kept informed, you know."]]
+                },
+                {
+                    "stages": [100],
+                    "says": [["npc: The prince is safe and on his way home with Leela. You can pick up your payment from the chancellor."]]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["npc: Well done, A great rescue. I will remember you if I have anything dangerous to do."]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:leela",
+            "talks": [
+                {
+                    "stages": [0, 10],
+                    "says": [["player: What are you waiting here for?", "npc: That is no concern of yours, adventurer."]]
+                },
+                {
+                    "stages": [20],
+                    "says": [
+                        [
+                            "player: I am here to help you free the prince.",
+                            "npc: Your employment is known to me. Now, do you know all that we need to make the break?",
+                            "MENU I must make a disguise. What do you suggest? | I need to get the key made. | What can I do with the guards? | I will go and get the rest of the escape equipment."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [30],
+                    "says": [
+                        [
+                            "npc: Ok now, you have all the basic equipment. What are your plans to stop the guard interfering?",
+                            "MENU I haven't spoken to him yet. | I was going to attack him. | I hoped to get him drunk. | Maybe I could bribe him to leave."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [40],
+                    "says": [
+                        [
+                            "npc: You're back. How are things going with that guard?",
+                            "player: He's been dealt with.",
+                            "npc: Great! I think that means we're ready. Go in and use some rope to tie Keli up. Once she's dealt with, use the key to free the Prince. Don't forget to give him his disguise so the guards outside don't spot him."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "says": [["npc: You should carry on, get in and rescue the prince. Keli is sharp, she won't stay tied up long."]]
+                },
+                {
+                    "stages": [100, "complete"],
+                    "says": [
+                        [
+                            "npc: Thank you, Al-Kharid will forever owe you for your help. I think that if there is ever anything that needs to be done, you will be someone they can rely on."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:joe:916",
+            "talks": [
+                {
+                    "stages": [0, 10, 20],
+                    "says": [
+                        [
+                            "npc: Hi, I'm Joe, door guard for Lady Keli.",
+                            "player: Hi, who are you guarding here?",
+                            "npc: Can't say, all very secret. You should get out of here. I am not supposed to talk while I guard."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [30],
+                    "says": [
+                        [
+                            "MENU I have some beer here, fancy one? | Tell me about the life of a guard. | What did you want to be when you were a boy? | I had better leave, I don't want trouble."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [40, 50],
+                    "says": [
+                        [
+                            "npc: Halt! Who goes there?",
+                            "player: Hello friend, I am just rescuing the prince, is that ok?",
+                            "npc: Thatsh a funny joke. You are lucky I am shober. Go in peace, friend."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [100, "complete"],
+                    "says": [
+                        [
+                            "npc: Halt! Who goes there? Friend or foe?",
+                            "player: Hi friend, I am just checking out things here.",
+                            "npc: The Prince got away, I am in trouble. I better not talk to you, they are not sure I was drunk.",
+                            "player: I won't say anything, your secret is safe with me."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:jail_guard:917",
+            "talks": [
+                {
+                    "stages": [0, 10, 20, 30, 40, 50, 100, "complete"],
+                    "says": [
+                        [
+                            "player: Hi, who are you guarding here?",
+                            "npc: Can't say, all very secret. You should get out of here. I am not supposed to talk while I guard.",
+                            "MENU Hey, chill out, I won't cause you trouble. | I had better leave, I don't want trouble."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:lady_keli",
+            "talks": [
+                {
+                    "stages": [0, 10, 20, 30, 40],
+                    "says": [
+                        [
+                            "player: Are you the famous Lady Keli? Leader of the toughest gang of mercenary killers around?",
+                            "npc: I am Keli, you have heard of me then?",
+                            "MENU Heard of you? You are famous in RuneScape! | I have heard a little, but I think Katrine is tougher. | I have heard rumours that you kill people. | No I have never really heard of you."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50, 100, "complete"],
+                    "says": [["over: You tricked me, and tied me up, Guards kill this stranger!!"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:prince_ali",
+            "talks": [
+                {
+                    "stages": [0, 10, 20, 30, 40, 100, "complete"],
+                    "says": [
+                        [
+                            "npc: I owe you my life for that escape. You cannot help me this time, they know who you are. Go in peace, friend of Al-Kharid."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "says": [
+                        [
+                            "player: Prince, I come to rescue you.",
+                            "npc: That is very very kind of you, how do I get out?",
+                            "player: With a disguise. I have removed the Lady Keli. She is tied up, but will not stay tied up for long."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:ned:918",
+            "talks": [
+                {
+                    "stages": [0, 10, 100, "complete"],
+                    "says": [
+                        [
+                            "npc: Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
+                            "MENU Yes, I would like some rope. | No thanks, Ned. I don't need any."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [20, 30, 40, 50],
+                    "says": [
+                        [
+                            "npc: Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
+                            "MENU Ned, could you make other things from wool? | Yes, I would like some rope. | No thanks, Ned. I don't need any."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -15,6 +15,7 @@ import { shoot } from '../core/strategies/ranged';
  * wiki). In the game they take Death to the Dorgeshuun, which is not built.
  */
 
+// UNVERIFIED (MT-64), heard in no recording and on no film: DTTD_bone_dagger_stab by Jagex's name for the sound alone.
 /**
  * The animation and the graphic are Jagex's by name (dttd_dagger_sp_attack_spotanim); from the feet its streak lies along the dagger.
  *

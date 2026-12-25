@@ -20,6 +20,14 @@ const STARTS = 2;
 const HUMS = 2;
 const FIRES = 3;
 const TURNS = 2;
+/**
+ * Ernest's coins are told of, and the scroll opens these ticks later, the room in view meanwhile: two pictures of it on both videos.
+ *
+ * UNVERIFIED (CQ-92): that it is two, and that the coins come with the scroll. Both videos are at one or two pictures a second here,
+ * which fits one to three. The same moment at ten a second would settle it.
+ */
+const COINS_TO_SCROLL = 2;
+const HANDS_COINS = 'Ernest hands you 300 coins.';
 
 /** The arm of his strange machine (11550), where the stars burst on the video, and where he works it (2009scape's tile). */
 const MACHINE = new Position(3111, 3366, 2);
@@ -28,16 +36,22 @@ const WORKING_THE_MACHINE = 832;
 /** Where the room's chicken is spawned. */
 const CHICKENS_PLACE = new Position(3110, 3366, 2);
 
-/** Jagex's stun_casting, stun_travel and stunned, told by their white and yellow stars; the cycles read off the video. */
+/**
+ * Jagex's stun_casting, stun_travel and stunned, told by their white and yellow stars. The bolt's heights and cycles and the two sounds are a
+ * recording's (OSRS, revision 240), as the TSPS project wrote them down (ErnestTheChicken.Quest.js at d9d9433); the video has its cycles so too.
+ */
 const STUN_CASTING = 173;
 const STUN_TRAVEL = 174;
 const STUNNED = 80;
-const BOLT_LEAVES = 16;
-const BOLT_LANDS = 42;
-/** 2009scape's heights for its bolt here. */
-const BOLT_FROM = 40;
-const BOLT_TO = 36;
-const STUNNED_HEIGHT = 60;
+const BOLT_LEAVES = 15;
+const BOLT_LANDS = 45;
+const BOLT_FROM = 3;
+const BOLT_TO = 0;
+const BOLT_SLOPE = 0;
+const STUNNED_HEIGHT = 45;
+/** The machine's rumble (Jagex's swan_rumble) and the stun's. */
+const RUMBLE = 1790;
+const STUN_ALL = 187;
 /** Jagex's chicken_into_human. */
 const CHICKEN_INTO_HUMAN = 1564;
 
@@ -64,6 +78,7 @@ const fire = (player: Player, chicken: Npc): void => {
         BOLT_LANDS,
         projectileLockOn(chicken),
         BOLT_LEAVES,
+        BOLT_SLOPE,
     );
     chicken.playGraphics({ id: STUNNED, height: STUNNED_HEIGHT, delay: BOLT_LANDS });
 };
@@ -75,13 +90,16 @@ const ernestStandsAt = async (player: Player, at: Position): Promise<Npc> => {
     return ernest;
 };
 
-/** Ernest is himself again, but the quest's end has not come: the player left while he thanked them. */
-export const finishIfRestored = (player: Player): boolean => {
-    if (stageOf(player) !== Stage.spokenToOddenstein || player.getQuest(QUEST_ID).metadata.ernestRestored !== true) {
-        return false;
+/** Whether Ernest is himself again, but the quest's end has not come. */
+const isRestored = (player: Player): boolean =>
+    stageOf(player) === Stage.spokenToOddenstein && player.getQuest(QUEST_ID).metadata.ernestRestored === true;
+
+/** For a player who left while Ernest thanked them, or before the scroll: the end, as they are back. */
+export const finishIfRestored = (player: Player): void => {
+    if (isRestored(player)) {
+        player.sendMessage(HANDS_COINS);
+        player.setQuestProgress(QUEST_ID, 'complete');
     }
-    player.setQuestProgress(QUEST_ID, 'complete');
-    return true;
 };
 
 /** Ticks from the one the script runs in, or from the next when a clicked line started it (p_delay's one more). */
@@ -104,7 +122,9 @@ export const startTheMachine = async (player: Player, oddenstein: Npc): Promise<
             oddenstein.playAnimation(WORKING_THE_MACHINE);
         }
         player.sendMessage('The machine hums and shakes.');
+        player.playSound(RUMBLE);
         await ticks(player, FIRES);
+        player.playSound(STUN_ALL);
         const chicken = roomChicken(player);
         if (chicken) {
             fire(player, chicken);
@@ -137,11 +157,22 @@ export const startTheMachine = async (player: Player, oddenstein: Npc): Promise<
             ernest => [Mood.neutral, `Of course, of course.`],
         ],
     );
-    finishIfRestored(player);
+    if (!isRestored(player)) {
+        return;
+    }
+    player.sendMessage(HANDS_COINS);
+    try {
+        await ticks(player, COINS_TO_SCROLL);
+    } catch {
+        // Logged out meanwhile: finishIfRestored has the end for them
+        return;
+    }
+    if (isRestored(player)) {
+        player.setQuestProgress(QUEST_ID, 'complete');
+    }
 };
 
-/** 2004scape's haunted_quest_complete and 2009scape's finish: 300 coins, and its line. */
+/** 2004scape's haunted_quest_complete and 2009scape's finish. */
 export const ernestRewards = (player: Player): void => {
-    player.sendMessage('Ernest hands you 300 coins.');
     giveOrDrop(player, { itemId: gameId(COINS), amount: 300 });
 };

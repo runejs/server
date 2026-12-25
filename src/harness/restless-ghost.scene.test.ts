@@ -1,6 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
-import { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -21,6 +20,9 @@ import { walkOnFoot } from './util/walk-on-foot';
 describe('The Restless Ghost', () => {
     const SEED = 67;
     const QUEST = 'rs:the_restless_ghost';
+    const QUEST_SCROLL = 277;
+    /** What the fade is played in (fade.ts). */
+    const FADE = 120;
     const INVENTORY_TAB = 3;
     const BESIDE_AERECK = { x: 3243, y: 3207, level: 0 };
     const IN_URHNEYS_SHACK = { x: 3148, y: 3175, level: 0 };
@@ -43,9 +45,12 @@ describe('The Restless Ghost', () => {
     const GHOST_VANISH = 4018;
     const SKELETON_GET_UP = 4017;
     const WHIRLWIND = 668;
+    const SHADE_SIGH = 748;
     const RG_GHOST_APPROACH = 1743;
+    const BIGGHOST_APPEAR = 1595;
     const RG_PLACE_SKULL = 1744;
-    const RG_SKELETON_ATTACK = 1745;
+    /** armed_skeleton, five times on qEqaJ9uCjoA (25 February 2013), 7:36.3 to 7:57.4; RG_skeleton_attack (1745) is not to be heard there. */
+    const ARMED_SKELETON = 775;
     const RG_SKELETON_AWAKE = 1746;
 
     let scene: Scene;
@@ -92,8 +97,8 @@ describe('The Restless Ghost', () => {
     });
 
     it('starts with Father Aereck, who sends the player to Father Urhney', async () => {
-        const said = await talkTo('Father Aereck', ["I'm looking for a quest!", 'Okay, let me help then.']);
-        expect(said).toContain('He has a little shack in the far west of the swamps.');
+        const said = await talkTo('Father Aereck', ["I'm looking for a quest!", 'Ok, let me help then.']);
+        expect(said).toContain('He has a little shack in the south-west of the swamps.');
         expect(stage()).toBe(1);
     }, 120_000);
 
@@ -136,9 +141,8 @@ describe('The Restless Ghost', () => {
         const said = await talkTo('Restless ghost', ['Yep, now tell me what the problem is.']);
         expect(said).toContain('I should think it is probably because a warlock has come along and stolen my skull.');
         expect(stage()).toBe(3);
-        // It emerged: restless_ghost_appear, and RG_ghost_approach with the coffin's own sound
+        // It emerged: restless_ghost_appear
         expect(npcAnimations(opened, GHOST_ID)).toContain(GHOST_APPEAR);
-        expect(sounds(opened)).toEqual(expect.arrayContaining([54, RG_GHOST_APPROACH]));
         // As OSRS recorded the rising (3171, 2392): the whirlwind from the coffin to 3250,3195, then two ticks on the
         // ghost there
         const rising = opened.find(o => o.type === 'message.CreateProjectile' && Number(o.gfxId) === 668);
@@ -150,6 +154,13 @@ describe('The Restless Ghost', () => {
         expect([rising!.endX, rising!.endY].map(Number)).toEqual([0, 3]);
         const appeared = opened.find(o => o.type === 'npc.animation' && Number(o.id) === GHOST_ID && Number(o.animation) === GHOST_APPEAR);
         expect(appeared!.tick - rising!.tick).toBe(2);
+        // Heard, as on a film of 2013: the lid, the whirlwind a tick later, and the ghost with its coming
+        const heard = opened.filter(o => o.type === 'message.PlaySound').map(o => [Number(o.soundId), o.tick - rising!.tick]);
+        expect(heard).toEqual([
+            [54, -1],
+            [RG_GHOST_APPROACH, 0],
+            [BIGGHOST_APPEAR, 2],
+        ]);
         expect(scene.world.npcList.find(npc => npc?.key === 'rs:restless_ghost')?.position).toMatchObject({ x: 3250, y: 3195 });
     }, 180_000);
 
@@ -194,13 +205,24 @@ describe('The Restless Ghost', () => {
         expect(server().inventory.has(id('rs:ghosts_skull'))).toBe(true);
         expect(await varbit(2130)).toBe(1);
         expect(await varbit(2128)).toBe(1);
-        // It gets up (restless_skeleton_get_up, RG_skeleton_awake) before it swings at the player
+        // It gets up (restless_skeleton_get_up, RG_skeleton_awake) in the tick of the line, before it swings at the player
+        const told = seen.find(o => messages([o]).includes('The skeleton in the corner suddenly comes to life!'))!.tick;
         expect(npcAnimations(seen, SKELETON_ID)[0]).toBe(SKELETON_GET_UP);
+        expect(seen.find(o => npcAnimations([o], SKELETON_ID).includes(SKELETON_GET_UP))!.tick).toBe(told);
+        // Once: raised in the player's own turn, it was sent again in the next tick, and he began to get up anew
+        expect(npcAnimations(seen, SKELETON_ID).filter(animation => animation === SKELETON_GET_UP)).toHaveLength(1);
         expect(sounds(seen)).toContain(RG_SKELETON_AWAKE);
         expect((await player.look(6)).entities.some(seen => seen.type === 'npc' && seen.name === 'Skeleton')).toBe(true);
-        // Its attacks sound as its own, RG_skeleton_attack
-        const swung = await time.until({ observation: 'message.PlaySound', where: { soundId: RG_SKELETON_ATTACK }, maxTicks: 20 });
-        expect(swung.matched).toBe(true);
+        // Its blows sound as any armed skeleton's
+        if (!sounds(seen).includes(ARMED_SKELETON)) {
+            const until = { observation: 'message.PlaySound', where: { soundId: ARMED_SKELETON }, maxTicks: 20 };
+            seen.push(...(await time.until(until)).observations);
+        }
+        const swung = seen.find(o => sounds([o]).includes(ARMED_SKELETON));
+        expect(swung).toBeDefined();
+        // The fourth tick after the line on film (7_wYkNHq8rs, 12 December 2006, 6:30.3 and 6:32.7), read to a tenth of a second
+        expect(swung!.tick - told).toBeGreaterThanOrEqual(3);
+        expect(swung!.tick - told).toBeLessThanOrEqual(5);
     }, 120_000);
 
     it('leaves the skeleton behind, and is asked before the skull is dropped, in a menu of its own title', async () => {
@@ -231,11 +253,19 @@ describe('The Restless Ghost', () => {
         await player.click(`item:${server().inventory.findIndex(id('rs:ghosts_skull'))}`, 'Use');
         await time.advance(1);
         const row = (await player.menuFor(coffin.ref)).menu.find(each => each.target.includes('Coffin') && each.option.startsWith('Use'))!;
-        const graphics = jest.spyOn(Npc.prototype, 'playGraphics');
         await player.click(coffin.ref, row.option);
 
         // Tick by tick, as two videos of 2006 show the ending
-        const seen: Array<{ observations: Observation[]; text: string; canContinue: boolean; view: string; complete: boolean }> = [];
+        const seen: Array<{
+            observations: Observation[];
+            text: string;
+            canContinue: boolean;
+            view: string;
+            complete: boolean;
+            light: [number | null, boolean];
+            at: string;
+            skull: number;
+        }> = [];
         for (let tick = 0; tick < 40; tick++) {
             const { observations } = await time.advance(1);
             const interfaces = await player.interfaces();
@@ -247,28 +277,34 @@ describe('The Restless Ghost', () => {
                 canContinue: dialogueLine(interfaces, 'Click here to continue') !== undefined,
                 view: camera?.active ? `${x},${y},${heightAboveFloor}` : 'own',
                 complete: server().getQuest(QUEST).complete,
+                light: [server().interfaceState.screenOverlayWidget, server().interfaceState.widgetOpen('screen', QUEST_SCROLL)],
+                at: server().position.key,
+                skull: await varbit(2129),
             });
         }
-        const whirlwinds = graphics.mock.calls.filter(([graphic]) => typeof graphic === 'object' && graphic.id === WHIRLWIND);
-        graphics.mockRestore();
         const on = (of: (observation: Observation) => boolean): number[] =>
             seen.flatMap((each, tick) => (each.observations.some(of) ? [tick] : []));
         const placed = on(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'You put the skull in the coffin.')[0];
         expect(placed).toBeGreaterThanOrEqual(0);
         expect(sounds(seen[placed].observations)).toContain(RG_PLACE_SKULL);
+        // It is seen in the coffin from then on
+        expect(seen.slice(placed).every(({ skull }) => skull === 1)).toBe(true);
         const says = (text: string) => on(o => o.type === 'npc.chat' && o.id === GHOST_ID && o.text === text)[0];
         const thanks = says('Release! Thank you');
         const inside = seen.findIndex(each => each.view === '3252,3193,350');
-        const outside = seen.findIndex(each => each.view === '3240,3193,1050');
-        const flights = on(o => o.type === 'message.CreateProjectile');
+        const outside = seen.findIndex(each => each.view === '3240,3193,900');
+        const flights = on(o => o.type === 'message.CreateProjectile' && Number(o.gfxId) === WHIRLWIND);
 
-        // "stranger.." three ticks after "Release! Thank you", the whirlwind after seven, and after nine the view from outside
+        // "stranger.." three ticks after "Release! Thank you", the whirlwind out of the door after seven, and after nine the view from outside
         expect(thanks - placed).toBeGreaterThanOrEqual(4);
         expect(thanks - placed).toBeLessThanOrEqual(6);
+        // Where they laid it down, until the ghost stands before them in the light
+        const stands = new Set(seen.slice(placed, thanks - 1).map(({ at }) => at));
+        expect([...stands]).toEqual([seen[placed].at]);
         expect(inside).toBe(thanks);
-        expect([says('stranger..'), outside, ...flights].map(tick => tick - thanks)).toEqual([3, 9, 9, 11]);
+        expect([says('stranger..'), outside, ...flights].map(tick => tick - thanks)).toEqual([3, 9, 7, 9, 11]);
         expect(on(o => o.type === 'npc.animation' && o.id === GHOST_ID && Number(o.animation) === GHOST_VANISH)).toEqual([thanks + 7]);
-        expect(whirlwinds).toEqual([[expect.objectContaining({ id: WHIRLWIND, height: 0 })]]);
+        expect(sounds(seen[thanks + 7].observations)).toContain(SHADE_SIGH);
         // Its line stands in the chatbox all the while, with nothing to click
         const playing = seen.slice(thanks, thanks + 15);
         expect(playing.every(each => each.text.includes('Release! Thank you stranger..') && !each.canContinue)).toBe(true);
@@ -276,8 +312,17 @@ describe('The Restless Ghost', () => {
         const done = seen.findIndex(each => each.complete);
         expect(done - thanks).toBeGreaterThanOrEqual(15);
         expect(seen[seen.length - 1].view).toBe('own');
+        // The churchyard comes back out of the dark, and the scroll opens a tick later
+        expect(seen.slice(done, done + 4).map(each => each.light)).toEqual([
+            [FADE, false],
+            [FADE, true],
+            [FADE, true],
+            [null, true],
+        ]);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(server().inventory.has(id('rs:ghosts_skull'))).toBe(false);
+        // The player is left in the crypt's doorway
+        expect([server().position.x, server().position.y]).toEqual([3247, 3193]);
         expect(await varbit(2129)).toBe(1);
         // The altar's corner skeleton lies there again, as 168 of our OSRS recordings have it
         expect([await varbit(2130), await varbit(2128)]).toEqual([1, 0]);

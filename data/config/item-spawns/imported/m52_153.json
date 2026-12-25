@@ -66,12 +66,6 @@
         "respawn": 100
     },
     {
-        "item": "rs:stone_tablet",
-        "spawn_x": 3374,
-        "spawn_y": 9811,
-        "respawn": 100
-    },
-    {
         "item": "rs:bones",
         "spawn_x": 3376,
         "spawn_y": 9822,

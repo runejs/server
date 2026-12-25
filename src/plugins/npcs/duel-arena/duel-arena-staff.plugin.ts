@@ -40,6 +40,7 @@ const heal = async (player: Player, npc: Npc, key: string, before?: string): Pro
         }
     }
     npc.playAnimation(PICKPOCKET);
+    // UNVERIFIED (MT-64), heard in no recording and on no film: heal by Lost City 377 alone.
     player.playSound('rs:sound/heal');
     const most = maxHitpointsOf(player);
     setHitpoints(player, Math.min(most, hitpointsOf(player) + Math.floor(most / 5) + 2));

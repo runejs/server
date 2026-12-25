@@ -49,10 +49,19 @@ describe('milking a dairy cow', () => {
         expect((await player.look(0)).interfaces.chatbox).toBeNull();
     }, 120_000);
 
-    it('fills a bucket', async () => {
+    it('fills one bucket after the other, eight ticks apart', async () => {
+        server().giveItem(id('rs:bucket'));
         server().giveItem(id('rs:bucket'));
         await milk(BY_GILLIES_COW);
-        expect(messages((await time.advance(8)).observations)).toContain('You milk the cow.');
-        expect(server().inventory.has(id('rs:bucket_of_milk'))).toBe(true);
+        const filled: number[] = [];
+        for (let tick = 0; tick < 24; tick++) {
+            if (messages((await time.advance(1)).observations).includes('You milk the cow.')) {
+                filled.push(tick);
+            }
+        }
+        expect(filled).toHaveLength(2);
+        expect(filled[1] - filled[0]).toBe(8);
+        expect(server().inventory.amount(id('rs:bucket_of_milk'))).toBe(2);
+        expect(server().inventory.has(id('rs:bucket'))).toBe(false);
     }, 120_000);
 });

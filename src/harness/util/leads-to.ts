@@ -15,13 +15,13 @@ const FARTHEST = 400_000;
 
 /**
  * Whether the ground can be walked from one tile to another by its walls and what stands on it, with every door as it is: for
- * the scenes of the ways, that a player let into a place has a way out of it on foot.
+ * the scenes of the ways, that a player let into a place has a way out of it on foot. It gives up after so many tiles.
  */
-export const leadsTo = (instance: WorldInstance, from: Tile, to: Tile, level = 0): boolean => {
+export const leadsTo = (instance: WorldInstance, from: Tile, to: Tile, level = 0, farthest = FARTHEST): boolean => {
     const keyOf = (x: number, y: number) => x * 100_000 + y;
     const been = new Set<number>([keyOf(...from)]);
     const queue = [from];
-    for (let i = 0; i < queue.length && queue.length < FARTHEST; i++) {
+    for (let i = 0; i < queue.length && queue.length < farthest; i++) {
         const [x, y] = queue[i];
         if (x === to[0] && y === to[1]) {
             return true;

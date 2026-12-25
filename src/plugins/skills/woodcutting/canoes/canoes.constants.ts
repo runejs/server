@@ -41,7 +41,7 @@ export interface CanoeType {
     experience: number;
     /** How many stations along the river it can reach; the waka's reach includes the Wilderness pond. */
     reach: number;
-    /** Children of the shaping widget that mean "make this": the lit layer first, then its inner button. */
+    /** Children of the shaping widget the client sends for this canoe: the button on its lit picture, then the "Ok" on its dim one. */
     shapeButtons: readonly number[];
     /**
      * The shaping widget draws each canoe twice: a dim layer shown by default and a lit, clickable layer hidden

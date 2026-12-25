@@ -4,13 +4,14 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { takeItems } from '@plugins/travel/fare';
+import { askOfStatuette } from '@plugins/quests/the-golem/museum';
+import { takeExactly } from '@plugins/travel/fare';
 import { BLACK_ARM_HALF, BlackArm, CERTIFICATE, PHOENIX_HALF, Phoenix, carried, gangsOf } from './stages';
 
 /**
  * The Curator of Varrock Museum: 377's curator.rs2. He takes the two halves of the shield from a gang member and
- * writes two certificates, one for the player and one for the friend who helped. His lines for the Dig Site and The
- * Golem, which are not built, are left out.
+ * writes two certificates, one for the player and one for the friend who helped. The Golem has a question of its own for him
+ * (the-golem/museum.ts). His lines for the Dig Site, which is not built, are left out.
  */
 
 export const CERTIFICATES_WRITTEN = 2;
@@ -40,8 +41,7 @@ const shield = (player: Player): DialogueTree | null => {
             curator => [Mood.happy, `Yes, certainly. Please hand over the shield.`],
             text => `You hand over the shield parts.`,
             execute(() => {
-                takeItems(player, gameId(PHOENIX_HALF), 1);
-                takeItems(player, gameId(BLACK_ARM_HALF), 1);
+                takeExactly(player, [PHOENIX_HALF, 1], [BLACK_ARM_HALF, 1]);
                 // One at a time: a certificate does not stack
                 for (let written = 0; written < CERTIFICATES_WRITTEN; written++) {
                     giveOrDrop(player, { itemId: gameId(CERTIFICATE), amount: 1 });
@@ -64,8 +64,9 @@ const shield = (player: Player): DialogueTree | null => {
     return null;
 };
 
-const menu: DialogueTree = [
+const menu = (player: Player): DialogueTree => [
     options => [
+        ...askOfStatuette(player),
         `Have you any interesting news?`,
         [player => [Mood.quiz, `Have you any interesting news?`], curator => [Mood.neutral, `No, I'm only interested in old stuff.`]],
         `Do you know where I could find any treasure?`,
@@ -81,6 +82,6 @@ const menu: DialogueTree = [
 export const talkToCurator: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
         [player, { npc, key: 'curator' }],
-        [curator => [Mood.neutral, `Welcome to the museum of Varrock.`], ...(shield(player) ?? menu)],
+        [curator => [Mood.neutral, `Welcome to the museum of Varrock.`], ...(shield(player) ?? menu(player))],
     );
 };

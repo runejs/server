@@ -192,7 +192,7 @@
         "npc": "rs:klarense",
         "spawn_x": 3047,
         "spawn_y": 3204,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -256,6 +256,13 @@
         "spawn_x": 3046,
         "spawn_y": 3207,
         "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frizzy_skernip",
+        "spawn_x": 3061,
+        "spawn_y": 3256,
         "movement_radius": 5,
         "face": "SOUTH"
     }

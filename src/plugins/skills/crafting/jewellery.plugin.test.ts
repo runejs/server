@@ -1,6 +1,7 @@
 import type { WidgetInteractionAction } from '@engine/action/pipe/widget-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { createCombatActor } from '@plugins/combat/core/_testing';
+import { Filestore } from '@runejs/filestore';
 import * as data from '../../../../data/config/crafting.json';
 import plugin from './jewellery.plugin';
 
@@ -50,7 +51,7 @@ describe('casting at a furnace, from the tick the choice is played in', () => {
 
     it('makes silver at the same rhythm', async () => {
         const [symbol] = data.silver.items;
-        const five = data.silver.links.first + data.silver.amounts.indexOf(5);
+        const five = symbol.links + data.silver.amounts.indexOf(5);
         expect(await atFurnace([symbol.mould, 'rs:silver_bar', 'rs:silver_bar'], data.silver.screen, five, 12)).toEqual([
             '0 furnace',
             '2 piece',
@@ -58,4 +59,16 @@ describe('casting at a furnace, from the tick the choice is played in', () => {
             '5 piece',
         ]);
     });
+});
+
+/** What the 435's own screen 438 says on its links: "Make X", "Make 10", "Make 5" and "Make 1", for each of the eight pieces. */
+it('knows every link of the silver casting screen by what it says', () => {
+    const { children } = new Filestore('cache', { xteas: {} }).widgetStore.decodeWidget(data.silver.screen) as unknown as {
+        children: Record<string, { hintText?: string }>;
+    };
+    for (const { links } of data.silver.items) {
+        expect(data.silver.amounts.map((_, offset) => children[links + offset].hintText)).toEqual(
+            data.silver.amounts.map(amount => `Make ${amount}`),
+        );
+    }
 });

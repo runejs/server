@@ -1,0 +1,179 @@
+import { widgets } from '@engine/config/config-handler';
+import type { InterfaceState } from '@engine/interface/interface-state';
+import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
+import type { Look } from '../player';
+
+/**
+ * Whether the server and the client agree on what windows are open. `closeWidget` tells the client nothing but for a dialogue, so the server
+ * can take a window for closed that stands on the player's screen, "Are you sure you want to destroy this object?" after Yes and No alike; or
+ * for open what the client has shut. Neither fails a scene that asks the server alone.
+ *
+ * The client is asked only in the tick the server shuts one, in the tick after any change, and at a scene's end. A window that is gone from
+ * the client a tick later was in the way of nobody, if the server took it away in its own tick. If the scene did, with its closeAllSlots
+ * between two ticks, or the player's next click, then it stood there until they did, and is counted.
+ */
+type Place = 'fullscreen' | 'screen' | 'tabarea' | 'chatbox' | 'dialogue' | 'overlay';
+export type Windows = Record<Place, number | null>;
+
+const STILL_FOR = 1;
+/** What the player has just clicked shut is gone from their client a little before the server hears of it: so long it may be missing. */
+const LOST_FOR = 2;
+
+/** What the server takes for open. */
+export const serverWindows = (state: InterfaceState): Windows => {
+    const { full, screen, tabarea, chatbox } = state.widgetSlots;
+    const underDialogue = state['chatOverlayShown'] ? state['_chatOverlayWidget'] : null;
+    return {
+        fullscreen: full?.widgetId ?? null,
+        screen: screen?.widgetId ?? null,
+        tabarea: tabarea?.widgetId ?? null,
+        // The client has a dialogue in a place of its own, over the chatbox
+        chatbox: chatbox && !chatbox.multi ? chatbox.widgetId : null,
+        dialogue: chatbox?.multi ? chatbox.widgetId : underDialogue,
+        overlay: state.screenOverlayWidget,
+    };
+};
+
+/** What the client shows. */
+export const clientWindows = ({ fullscreen, screen, tabArea, chatbox, dialogue, walkable }: Look['interfaces']): Windows => ({
+    fullscreen,
+    screen,
+    tabarea: tabArea,
+    chatbox,
+    dialogue,
+    overlay: walkable,
+});
+
+/** Shown with the server's knowledge and not in its books: the form the client opens by itself, and the welcome screen (Player.init). */
+const unregistered = (id: number): boolean => id === widgets.reportAbuse || id === widgets.welcomeScreen;
+
+/** What stands on the client that the server has not, and what the server has that the client does not show. */
+export const compareWindows = (server: Windows, client: Windows): { left: string[]; lost: string[] } => {
+    const left: string[] = [];
+    const lost: string[] = [];
+    for (const place of Object.keys(server) as Place[]) {
+        const [theirs, ours] = [client[place], server[place]];
+        if (theirs === ours) {
+            continue;
+        }
+        if (theirs !== null && !unregistered(theirs)) {
+            left.push(`${theirs} in ${place}`);
+        }
+        if (ours !== null) {
+            lost.push(`${ours} in ${place}`);
+        }
+    }
+    return { left, lost };
+};
+
+const left = new Set<string>();
+const lost = new Set<string>();
+
+/** The players whose windows were all taken away since the last tick, and not by the world's own work in one. */
+const clearedBetweenTicks = new Set<OutboundPacketHandler>();
+let inTick = false;
+
+/** The world's tick, told from what a scene or a click does between two. */
+export const asTheWorldsTick = async (tick: () => Promise<void>): Promise<void> => {
+    inTick = true;
+    try {
+        await tick();
+    } finally {
+        inTick = false;
+    }
+};
+
+/** From now on the windows of this scene are counted. */
+export const watchWindows = (): void => {
+    left.clear();
+    lost.clear();
+    clearedBetweenTicks.clear();
+    const packets = OutboundPacketHandler.prototype;
+    if (Object.hasOwn(packets, 'windowsWatched')) {
+        return;
+    }
+    Object.defineProperty(packets, 'windowsWatched', { value: true });
+    const { closeActiveWidgets } = packets;
+    packets.closeActiveWidgets = function () {
+        if (!inTick) {
+            clearedBetweenTicks.add(this);
+        }
+        closeActiveWidgets.call(this);
+    };
+};
+
+/** What was left and what was lost, each once. */
+export const windowFaults = (): { left: string[]; lost: string[] } => ({ left: [...left], lost: [...lost] });
+
+const shutOne = (before: Windows | null, now: Windows): boolean =>
+    !!before && (Object.keys(now) as Place[]).some(place => before[place] !== null && now[place] === null);
+
+/** Watches one player's windows, tick by tick. */
+export class WindowWatch {
+    private before: Windows | null = null;
+    private still = 0;
+    private standing: string[] = [];
+    private missing: string[] = [];
+
+    /** @param shows asks the client what it shows; null from one that is not in the game, or gone */
+    public constructor(private readonly shows: () => Promise<Windows | null>) {}
+
+    /** After every tick, when the client has read all the server sent in it. `state` is null while the player is not in the world. */
+    public async afterTick(state: InterfaceState | null): Promise<void> {
+        const cleared = state && clearedBetweenTicks.delete(state['player'].outgoingPackets);
+        const now = state && serverWindows(state);
+        if (!now || !this.isAsBefore(now)) {
+            const isShut = now && shutOne(this.before, now);
+            this.before = now;
+            this.still = 0;
+            // An overlay and a dialogue are not what a clearing of the screen takes away
+            this.standing = isShut ? (await this.compare(now)).left.filter(window => !/ in (overlay|dialogue)$/.test(window)) : [];
+            this.missing = [];
+            return;
+        }
+        this.still++;
+        if (this.still === STILL_FOR) {
+            const found = await this.compare(now);
+            [...found.left, ...(cleared ? this.standing : [])].forEach(window => left.add(window));
+            this.missing = found.lost;
+        } else if (this.still === STILL_FOR + LOST_FOR && this.missing.length) {
+            const { lost: missing } = await this.compare(now);
+            missing.filter(window => this.missing.includes(window)).forEach(window => lost.add(window));
+        }
+    }
+
+    /**
+     * At the scene's end, for what no change of the server's told of. Of what changed in the last tick, or by the scene since, the client
+     * need not have heard yet.
+     */
+    public async atTheEnd(state: InterfaceState | null): Promise<void> {
+        const now = state && serverWindows(state);
+        if (now && this.still >= STILL_FOR && this.isAsBefore(now)) {
+            (await this.compare(now)).left.forEach(window => left.add(window));
+        }
+    }
+
+    private isAsBefore(now: Windows): boolean {
+        return JSON.stringify(now) === JSON.stringify(this.before);
+    }
+
+    private async compare(server: Windows): Promise<{ left: string[]; lost: string[] }> {
+        const client = await this.shows();
+        return client ? compareWindows(server, client) : { left: [], lost: [] };
+    }
+}
+
+/** Set to `red`, it has a scene fail for its windows. */
+const HOW_LOUD = 'RUNEJS_WINDOW_FAULTS';
+
+/** At a scene's end: "WINDOW LEFT: 94 in chatbox" and "WINDOW LOST: ...", a line each in its log; or a red scene, if asked for. */
+export const tellWindowFaults = (): void => {
+    const lines = [
+        ...(left.size ? [`WINDOW LEFT: ${[...left].join('; ')}`] : []),
+        ...(lost.size ? [`WINDOW LOST: ${[...lost].join('; ')}`] : []),
+    ];
+    if (lines.length && process.env[HOW_LOUD] === 'red') {
+        throw new Error(`The server and the client do not have the same windows open:\n${lines.join('\n')}`);
+    }
+    lines.forEach(line => process.stdout.write(`${line}\n`));
+};

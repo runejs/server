@@ -50,8 +50,10 @@ export interface NpcCombatAnimationRefs {
 }
 
 export interface DropTable {
-    /** The item dropped; a drop names this or a shared {@link table}. */
+    /** The item dropped; a drop names this, a shared {@link table} or a {@link maker}. */
     itemKey?: string;
+    /** What content makes the item when this drop lands, by the name it goes by (setDropMaker): one that depends on the killer. */
+    maker?: string;
     /**
      * A shared table (data/config/drop-tables.json, as the herb or gem table) rolled when this drop lands, giving
      * whatever it gives in place of an item.
@@ -137,6 +139,8 @@ export interface NpcAttackServerConfig {
      * for Steelwill's cast and Grimspike's axe, as recorded.
      */
     sound_radius?: number;
+    /** How long after the attack's tick the client plays that sound, in its cycles of 20 ms (Tok-Xil's spines). */
+    sound_delay?: number;
     /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock), by number or key. */
     miss_sound?: CacheRef;
     ammunition?: string;
@@ -172,13 +176,33 @@ export interface NpcAttackServerConfig {
      * at a player more than a tile away, and slashes one beside him).
      */
     min_range?: number;
+    /** What becomes of a curse, or of `drains`, on a target whose stat is lowered already: see NpcCurseHabit. */
+    when_lowered?: NpcCurseHabit;
+    /**
+     * It strikes in the tick it is made, and the target shows only what it takes: no splash, and no nought (the zap of the
+     * Monks of Zamorak).
+     */
+    at_once?: boolean;
+    /** How many ticks a magic attack of its own (no spell) holds the target's feet when it lands. */
+    freeze?: number;
+    /** What the NPC casts in the same turn as this blow, by this chance (the catablepon's breath with its bite). */
+    along?: NpcAttackServerConfig & { chance: number };
 }
+
+/**
+ * What an NPC does with a curse whose stat is lowered already: it `holds` it back and attacks another way (when unset; the dark
+ * wizards, as recorded), casts it and `splashes` (Ahrim, 34 of 34), casts it and it `lands` but lowers nothing more (the chaos
+ * druid, whose spell holds as well), or casts it and it `stacks` (the catablepon).
+ */
+export type NpcCurseHabit = 'holds' | 'splashes' | 'lands' | 'stacks';
 
 /** A stat an attack lowers: by `constant` plus `percent` of the target's base level. */
 export interface NpcStatDrain {
     skill: 'attack' | 'strength' | 'defence' | 'ranged' | 'magic' | 'prayer';
     constant: number;
     percent: number;
+    /** What a player is told of it, when it is not "You feel weakened." */
+    line?: string;
 }
 
 export interface NpcAttackConfig {
@@ -193,6 +217,7 @@ export interface NpcAttackConfig {
     /** The sound as the attack is made, in place of the NPC's attack sound. */
     sound?: number;
     soundRadius?: number;
+    soundDelay?: number;
     missSound?: number;
     ammunition?: string;
     animation?: number;
@@ -205,6 +230,19 @@ export interface NpcAttackConfig {
     impactSoundRadius?: number;
     say?: string;
     minRange?: number;
+    whenLowered?: NpcCurseHabit;
+    atOnce?: boolean;
+    freeze?: number;
+    along?: NpcAttackConfig & { chance: number };
+}
+
+/**
+ * How an NPC that casts from afar comes up to its target: after a cast it walks up by the one chance, and by the other it
+ * walks up instead of casting. From then on it fights that target from beside.
+ */
+export interface NpcClosesIn {
+    after: number;
+    instead?: number;
 }
 
 export interface NpcCombatServerConfig {
@@ -223,6 +261,9 @@ export interface NpcCombatServerConfig {
     retaliates?: boolean;
     // How many ticks the death animation is given before the NPC is removed
     death_ticks?: number;
+    // How many ticks after the last blow it begins to fall, for one that is not as the rest: one, or two if it was walking, when
+    // unset. `death_ticks` count from the fall
+    falls_after?: number;
     // A ranged NPC's graphics: the one over its head as it shoots, and the one that flies
     projectile?: NpcProjectileRef;
     // Where its projectiles leave from: its south-west tile (2004scape's npc_coord, the default), its centre (the
@@ -283,12 +324,15 @@ export interface NpcCombatServerConfig {
     ignores_protection_prayers?: boolean;
     // Lets go of a target more than this many tiles from it, besides its leash
     loses_interest_beyond?: number;
+    // Casts from afar and comes up to fight from beside (the druids)
+    closes_in?: NpcClosesIn;
     // Ticks to each hitpoint it heals; every NPC's 100 when unset
     regeneration_ticks?: number;
-    // The share of the usual combat experience it gives, 0 to 1: a quarter for the Abyss's creatures, for the
-    // random events' guardians and for Chronozon.
-    // UNVERIFIED (SV-6): the guardians' and Chronozon's quarter is Lost City 377's; the OSRS wiki has a fortieth for some and
-    // all of it for the watchman. A film of 2005-07 with the experience in view would settle it.
+    // The share of the usual combat experience it gives, 0 to 1: a quarter for the Abyss's creatures and for Chronozon, a
+    // sixteenth for the random events' guardians.
+    // UNVERIFIED (SV-6): the guardians' sixteenth is RuneHQ's alone (1 April 2006: "about 1/4 of a point xp per 1 HP damage you do,
+    // instead of the usual 4 xp"). Lost City 377 has a quarter for them, and for Chronozon, which is why he has one here; the OSRS
+    // wiki has a fortieth for some and all of it for the watchman. A film of 2005-07 with the experience in view would settle it.
     experience_share?: number;
 }
 
@@ -301,6 +345,7 @@ export interface NpcCombatConfig {
     maxRange?: number;
     retaliates: boolean;
     deathTicks?: number;
+    fallsAfter?: number;
     projectile?: { launch?: number; travel?: number; profile?: ProjectileProfile };
     projectileOrigin: ProjectileOrigin;
     projectileDistance: ProjectileDistance;
@@ -329,6 +374,7 @@ export interface NpcCombatConfig {
     unnoticed: boolean;
     ignoresProtectionPrayers: boolean;
     losesInterestBeyond?: number;
+    closesIn?: NpcClosesIn;
     regenerationTicks?: number;
     experienceShare: number;
 }
@@ -351,6 +397,7 @@ export interface NpcServerConfig {
     skills?: NpcSkills;
     killable?: boolean;
     // Ticks between the NPC's removal on death and its return
+    // How many ticks it is gone on an empty world; half of it on a full one (world/skill-util/respawn.ts)
     respawn_time?: number;
     combat?: NpcCombatServerConfig;
     offensive_stats?: {
@@ -467,7 +514,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         projectile: combat.projectile,
         ammunition: combat.ammunition,
     };
-    return (combat.attacks?.length ? combat.attacks : [base]).map(attack => ({
+    const translate = (attack: NpcAttackServerConfig): NpcAttackConfig => ({
         type: attack.type ?? base.type,
         attackType:
             attack.attack_type ?? (attack.type === 'magic' ? 'magic' : attack.type === 'ranged' ? 'ranged' : (base.attack_type ?? 'crush')),
@@ -485,13 +532,19 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         minHit: attack.min_hit,
         sound: attack.sound === undefined ? undefined : ref('sounds', attack.sound, `${where}'s attack sound`),
         soundRadius: attack.sound_radius,
+        soundDelay: attack.sound_delay,
         missSound: attack.miss_sound === undefined ? undefined : ref('sounds', attack.miss_sound, `${where}'s miss sound`),
         drains: attack.drains,
         impactSoundRadius: attack.impact_sound_radius,
         impactSound: attack.impact_sound === undefined ? undefined : ref('sounds', attack.impact_sound, `${where}'s impact sound`),
         say: attack.say,
         minRange: attack.min_range,
-    }));
+        whenLowered: attack.when_lowered,
+        atOnce: attack.at_once,
+        freeze: attack.freeze,
+        along: attack.along && { ...translate(attack.along), chance: attack.along.chance },
+    });
+    return (combat.attacks?.length ? combat.attacks : [base]).map(translate);
 };
 
 /** Combat animations with their references resolved. */
@@ -567,6 +620,7 @@ export function translateNpcServerConfig(
                   maxRange: config.combat.max_range,
                   retaliates: config.combat.retaliates ?? true,
                   deathTicks: config.combat.death_ticks,
+                  fallsAfter: config.combat.falls_after,
                   projectile: resolveProjectile(config.combat.projectile, ref, npcKey ?? 'An NPC'),
                   projectileOrigin: config.combat.projectile_origin ?? 'south_west',
                   projectileDistance: config.combat.projectile_distance ?? 'edge',
@@ -602,6 +656,7 @@ export function translateNpcServerConfig(
                   unnoticed: config.combat.unnoticed ?? false,
                   ignoresProtectionPrayers: config.combat.ignores_protection_prayers ?? false,
                   losesInterestBeyond: config.combat.loses_interest_beyond,
+                  closesIn: config.combat.closes_in,
                   regenerationTicks: config.combat.regeneration_ticks,
                   experienceShare: config.combat.experience_share ?? 1,
               }

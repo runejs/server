@@ -11,15 +11,14 @@ import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { bars } from '@plugins/skills/smithing/forging-constants';
-import { DORICS_QUEST_JOURNAL } from './journal';
+import { DORICS_QUEST_JOURNAL, MATERIALS } from './journal';
 
 /**
  * Doric's Quest as reworked on 16 January 2006, when Doric became a maker of pickaxes (2004scape still has the older
  * RuneScape Classic Doric, who makes amulets). Stages are 2004scape's `doricquest` (0, 10, then 100 complete); the
  * dialogue is the OSRS wiki's transcript of the rework without its later additions: the "Start Doric's Quest?" box,
- * the materials-already-held shortcut (26 Jul 2018), and the pickaxe he now gives at the start: tip.it's guide of
- * 12 March 2006, after the rework, lists what he gives without it, and the first dated mention of it is of 29 May 2008.
- * That guide has the whetstone. Moods follow 2004scape where its lines match.
+ * and the materials-already-held shortcut (26 Jul 2018). Tip.it's guide of 12 March 2006 has the whetstone. Moods follow
+ * 2004scape where its lines match.
  */
 export const QUEST_ID = 'rs:dorics_quest';
 const STARTED = 10;
@@ -29,14 +28,11 @@ const DORICS_ANVIL = 'rs:object/2782';
 /** His whetstone (named so in the 435 cache), and what it sharpens: Devious Minds' sword (tip.it's guide, July 2006). */
 const DORICS_WHETSTONE = 'rs:object/10641';
 const SHARPENED = 'rs:mithril_2h_sword';
+// UNVERIFIED (MF-140): which pickaxe it is, that it comes with the words, and that whoever has one already gets another: OSRS's,
+// by its wiki and TSPS's recording. The words are on film; its pictures, or another film of 2006 with the pack open, would settle it.
+const HIS_PICKAXE = 'rs:bronze_pickaxe';
 /** How close Doric has to be to catch someone at his anvil (2004scape: npc_find within 5). */
 const WATCHING_DISTANCE = 5;
-
-const MATERIALS: [string, number][] = [
-    ['rs:clay', 6],
-    ['rs:copper_ore', 4],
-    ['rs:iron_ore', 2],
-];
 
 const hasMaterials = (player: Player): boolean =>
     MATERIALS.every(([key, amount]) => player.inventory.findAll(gameId(key)).length >= amount);
@@ -67,15 +63,20 @@ const whereOrBack = (player: Player): DialogueTree => [
     ],
 ];
 
+/** The two answers as a film of 7 September 2006 has them (umCTXiw4hZ0, 0:14); OSRS's transcript is without "the". */
 const startOptions = (player: Player): DialogueTree => [
     options => [
-        `Yes, I will get you materials.`,
+        `Yes, I will get you the materials.`,
         [
             player => [Mood.happy, `Yes, I will get you the materials.`],
-            execute(() => player.setQuestProgress(QUEST_ID, STARTED)),
+            execute(() => {
+                player.setQuestProgress(QUEST_ID, STARTED);
+                giveOrDrop(player, { itemId: gameId(HIS_PICKAXE), amount: 1 });
+            }),
+            // The pickaxe is on film: a video of 7 September 2006 (umCTXiw4hZ0, 0:17)
             doric => [
                 Mood.neutral,
-                `Clay is what I use more than anything, to make casts. Could you get me 6 clay, 4 copper ore, and 2 iron ore, please? I could pay a little, and let you use my anvils.`,
+                `Clay is what I use more than anything, to make casts. Could you get me 6 clay, 4 copper ore, and 2 iron ore, please? I could pay a little, and let you use my anvils. Take this pickaxe with you just in case you need it.`,
             ],
             ...whereOrBack(player),
         ],
@@ -158,11 +159,15 @@ const notStarted = (player: Player): DialogueTree => [
     ],
 ];
 
+/** Jagex's human_dwarf_recieve and dwarf_hand_over, with the box: a recording's (OSRS, revision 240), as the TSPS project wrote it down. */
+const HANDS_OVER = 3071;
+const TAKES = 3072;
+
 /**
  * Asked for the materials: handed over and paid for when all are carried (completion follows the dialogue), or a
  * reminder of what is still wanted.
  */
-const materials = (player: Player): { tree: DialogueTree; completes: () => boolean } => {
+const materials = (player: Player, npc: Npc): { tree: DialogueTree; completes: () => boolean } => {
     let handedOver = false;
     const asked: DialogueTree = [doric => [Mood.neutral, `Have you got my materials yet, traveller?`]];
     if (!hasMaterials(player)) {
@@ -185,6 +190,12 @@ const materials = (player: Player): { tree: DialogueTree; completes: () => boole
                 `Many thanks! Pass them here, please. I can spare you some coins for your trouble, and please use my anvils any time you want.`,
             ],
             execute(() => {
+                player.playAnimation(HANDS_OVER);
+                npc.playAnimation(TAKES);
+            }),
+            item => ['rs:copper_ore', `You hand the clay, copper, and iron to Doric.`],
+            // Theirs until the box is clicked away, as recorded
+            execute(() => {
                 if (!hasMaterials(player)) {
                     return;
                 }
@@ -195,7 +206,6 @@ const materials = (player: Player): { tree: DialogueTree; completes: () => boole
                 }
                 handedOver = true;
             }),
-            item => ['rs:copper_ore', `You hand the clay, copper, and iron to Doric.`],
         ],
         completes: () => handedOver,
     };
@@ -220,7 +230,7 @@ const talkToDoric: npcInteractionActionHandler = async ({ player, npc }) => {
     if (quest.complete) {
         await talk(player, npc, afterQuest);
     } else if (quest.progress === STARTED) {
-        const { tree, completes } = materials(player);
+        const { tree, completes } = materials(player, npc);
         await talk(player, npc, tree, completes);
     } else {
         await talk(player, npc, notStarted(player));
@@ -240,7 +250,7 @@ const useDoricsAnvil: itemOnObjectActionHandler = async ({ player, object }) => 
         return;
     }
     if (player.getQuest(QUEST_ID).progress === STARTED) {
-        const { tree, completes } = materials(player);
+        const { tree, completes } = materials(player, doric);
         await talk(player, doric, tree, completes);
         return;
     }
@@ -282,6 +292,7 @@ export default {
                     rewardText: ['1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
                     itemId: gameId('rs:steel_pickaxe'),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 // 2004scape: 180 coins from Doric, stat_advance(mining, 13000)
                 giveRewards: (player: Player): void => {

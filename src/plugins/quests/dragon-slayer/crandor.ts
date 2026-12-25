@@ -1,4 +1,4 @@
-import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
+import type { npcDyingActionHandler } from '@engine/action/pipe/npc-dying.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
@@ -13,6 +13,7 @@ import {
     stepThrough,
     walkThroughDoor,
 } from '@plugins/objects/doors/walk-through-door';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import type { LandscapeObject } from '@runejs/filestore';
 import { DRAGON_COMPLETE, QUEST_ID, Stage, dragonquest, stateOf, updateState } from './stages';
 
@@ -120,8 +121,13 @@ const inLair = (position: Position): boolean =>
     position.level === 0 && position.x >= LAIR.x1 && position.x <= LAIR.x2 && position.y >= LAIR.y1 && position.y <= LAIR.y2;
 
 /**
- * As she falls the player stands outside the gate with the scroll before them, four ticks after the last blow (her
- * death_ticks, and one for the scroll): videos of 21 July and 16 September 2006 (zmYEl97Smxs, 3:43; FZZRg4PFBj8, 0:43). Lost
+ * From the last blow to the scroll: 1.9, 2.0 and 2.0 seconds on films of 21 July, 16 September and 5 December 2006 (zmYEl97Smxs, 3:42.9
+ * to 3:44.8; FZZRg4PFBj8, 0:42.9 to 0:44.9; VPxaojkZOF4, 5:29.2 to 5:31.2), read to a tenth or a fifth of a second.
+ */
+const SCROLL_AFTER_TICKS = 3;
+
+/**
+ * As she falls the player stands outside the gate with the scroll before them, in the same moment on those films. Lost
  * City's dragon_complete: out of her lair, the ship's hire and repairs forgotten, and the quest done (its rewards are the
  * quest's own, given as it completes).
  */
@@ -141,9 +147,12 @@ export const slayElvarg = (player: Player): void => {
  */
 // UNVERIFIED (CQ-54): that the most damage is not enough either without the last blow, as Lost City 377 has it (elvarg.rs2). In the
 // video that player is dead. A film of two players at her, the one who hurt her most alive as the other finishes her, would settle it.
-export const elvargDied: npcDeathActionHandler = ({ npc, killer }) => {
+export const elvargDying: npcDyingActionHandler = ({ npc, killer }) => {
     if (!killer || !isPlayer(killer) || isUnsuspecting(npc, killer) || dragonquest(killer) >= DRAGON_COMPLETE) {
         return;
     }
-    slayElvarg(killer);
+    const slain = evenIfTheyLeave(killer, () => slayElvarg(killer));
+    // In the slayer's own turn, after the skeletons outside have had theirs: they strike a tick later at the soonest, and the scroll is
+    // seen before their blow shuts it. On the films named above it stands for 1.1, 1 and some 2 ticks, and goes with a skeleton's 0
+    killer.tickQueue.requestTicks({ ticks: SCROLL_AFTER_TICKS }).then(slain, () => undefined);
 };

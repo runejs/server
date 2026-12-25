@@ -34,6 +34,10 @@ const IRON_DOOR = { open: 71, close: 70 };
 // UNVERIFIED (CW-19): shutting them is not recorded. A recording of it would settle the sound.
 const BIG_DOOR = { open: 46, close: 45 };
 
+/** creakydoor_open, as OSRS records Port Phasmatys' kind of door (376 t5199), and its pair. */
+// UNVERIFIED (MT-42): shutting it is not recorded. A recording of it would settle the sound.
+const CREAKY_DOOR = { open: 56, close: 49 };
+
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
  * scripts give `loc_del` and `loc_add`, five minutes.
@@ -247,11 +251,30 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Port Phasmatys' (ahoy_harbour_door), swung as OSRS 376 and 1846 have them. The one to Necrovarus' tomb is his quest's
+        closed: 5244,
+        open: 5245,
+        hinge: 'RIGHT',
+        sounds: CREAKY_DOOR,
+    },
+    {
         // Draynor Manor's panelled doors (the 2006 rework's; 2004Scape has none). As an OSRS recording has five of
         // them open (rune-js-research, MOVEMENT.md): the open leaf one tile across the edge, turned clockwise
         closed: 11470,
         open: 11471,
         hinge: 'RIGHT',
+    },
+    {
+        // The trolls' stronghold's, and its cells', which are of iron: both open and the cells' shut as recorded (OSRS cap739 t3599, t4949)
+        closed: 3776,
+        open: 3777,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 3763,
+        open: 3764,
+        hinge: 'RIGHT',
+        sounds: IRON_DOOR,
     },
     {
         // The Rogues' Den, between the way in and the lobby; swings as recorded (OSRS cap3247)
@@ -478,6 +501,12 @@ export default {
                 'rs:object/5128',
                 'rs:object/11470',
                 'rs:object/11471',
+                'rs:object/3776',
+                'rs:object/3777',
+                'rs:object/3763',
+                'rs:object/3764',
+                'rs:object/5244',
+                'rs:object/5245',
                 'rs:object/7259',
                 'rs:object/7260',
                 'rs:object/1512',

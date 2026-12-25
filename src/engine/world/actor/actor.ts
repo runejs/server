@@ -39,7 +39,7 @@ export type ActorType = 'player' | 'npc';
  * Handles an entity within the game world.
  */
 /** Lets the promise work a queue's resolutions started run to its end: everything already queued, and its own. */
-const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
+export const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
 
 export abstract class Actor {
     public readonly type: ActorType;
@@ -197,8 +197,6 @@ export abstract class Actor {
         });
     }
 
-    public walkTo(target: Actor): boolean;
-    public walkTo(position: Position): boolean;
     public walkTo(target: Actor | Position): boolean {
         const desiredPosition = target instanceof Position ? target : target.position;
 
@@ -222,6 +220,9 @@ export abstract class Actor {
         return true;
     }
 
+    /** Counts the times the actor was turned to another, so that a look's own end ends no later one. */
+    protected looks = 0;
+
     public face(
         face: Position | Actor | null,
         clearWalkingQueue: boolean = true,
@@ -244,8 +245,14 @@ export abstract class Actor {
             this.stopFacing = face.onLeave(() => this.clearFaceActor());
             this.metadata.faceActorClearedByWalking = clearedByWalking;
 
+            const look = ++this.looks;
             if (autoClear) {
-                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => this.clearFaceActor());
+                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => {
+                    // Not a later look, at somebody else or held on purpose
+                    if (this.looks === look) {
+                        this.clearFaceActor();
+                    }
+                });
             }
         }
 
@@ -617,7 +624,20 @@ export abstract class Actor {
         await queueSettled();
 
         // The turn's movement is the interaction's to take: it checks reach, steps, and checks again
+        this.actedIn = turnClock.tick;
         this.interaction.tick();
+    }
+
+    /** The world tick the actor's own doings (what was clicked) last had their turn in. */
+    private actedIn: number | null = null;
+
+    /**
+     * Whether what runs now is the actor's script gone on from its pause (`p_delay`): in the actor's turn, ahead of what was clicked.
+     * What such a script queues for no ticks on is still this tick's: the game goes on with a script first, plays the queue after it,
+     * and the click last (Lost City 377's engine, World.processPlayers). What a click queues is the next tick's.
+     */
+    protected get goesOnFromPause(): boolean {
+        return turnClock.inProgress && this.tickQueue.hadTurn && this.actedIn !== turnClock.tick;
     }
 
     /**

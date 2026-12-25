@@ -1,4 +1,3 @@
-import { findObject } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Observation } from './clock';
@@ -6,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { ObjectUser } from './util/object-user';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
 
 /**
@@ -23,12 +23,11 @@ describe("Varrock's ways", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let user: ObjectUser;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = ({ x, y, level }: { x: number; y: number; level: number }) => new Position(x, y, level);
     const use = async (object: LandscapeObject, option: string, ticks: number) => {
-        const { cacheOriginal } = scene.world.findObjectAtLocation(self(), object.objectId, at(object));
-        const config = findObject(object.objectId);
-        await self().actionPipeline.call('object_interaction', self(), object, config, at(object), option, cacheOriginal);
+        await user.use(object, option);
         await time.advance(ticks);
     };
     /** The object the player sees there or by it that the map does not have. */
@@ -67,6 +66,7 @@ describe("Varrock's ways", () => {
         scene = await Scene.create({ seed: 76 });
         scene.placePlayer({ at: { x: 3253, y: 3421 } });
         ({ player, time } = await scene.begin());
+        user = new ObjectUser(scene, player, time);
         await time.advance(2);
     }, 180_000);
 
@@ -84,7 +84,7 @@ describe("Varrock's ways", () => {
         async (_, ids, areas, count) => {
             const objects = areas.flatMap(area => placedIn(area, ids));
             expect(objects).toHaveLength(count);
-            expect(await thereAndBack(scene, time, objects)).toEqual([]);
+            expect(await thereAndBack(scene, player, time, objects)).toEqual([]);
         },
         600_000,
     );
@@ -145,5 +145,9 @@ describe("Varrock's ways", () => {
     it("goes down to the bank's cellar three ticks after getting there, on the row it came by", async () => {
         // From inside the bank's back door, which stands shut
         expect((await timed([3184, 3434], 1733, 'Climb-down', [3186, 3434], 12)).moves).toEqual([[3, 3190, 9834]]);
+    });
+
+    it('was offered every one of these options by the client, at the mouse', () => {
+        expect(user.neverClicked).toEqual([]);
     });
 });

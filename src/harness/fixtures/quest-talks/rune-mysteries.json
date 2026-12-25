@@ -1,0 +1,187 @@
+{
+    "quest": "rs:rune_mysteries",
+    "people": [
+        {
+            "npc": "rs:duke_horacio",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 5, "complete"],
+                    "says": [["npc: Greetings. Welcome to my castle.", "MENU Have you any quests for me? | Where can I find money?"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:sedridor",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?",
+                            "MENU Nothing thanks, I'm just looking around. | What are you doing down here?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?",
+                            "MENU Nothing thanks, I'm just looking around. | What are you doing down here? | I'm looking for the head wizard."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?",
+                            "npc: Wow! This is... incredible!",
+                            "npc: Th-this talisman you brought me...! It is the last piece of the puzzle, I think! Finally! The legacy of our ancestors... it will return to us once more!",
+                            "npc: I need time to study this, {player}. Can you please do me this task while I study this talisman you have brought me? In the mighty town of Varrock, which",
+                            "npc: is located North East of here, there is a certain shop that sells magical runes. I have in this package all of the research I have done relating to the Rune Stones, and",
+                            "npc: require somebody to take them to the shopkeeper so that he may share my research and offer me his insights. Do this thing for me, and bring back what he gives you,",
+                            "npc: and if my suspicions are correct, I will let you into the knowledge of one of the greatest secrets this world has ever known! A secret so powerful that it destroyed the",
+                            "npc: original Wizards' Tower all of those centuries ago! My research, combined with this mysterious talisman... I cannot believe the answer to the mysteries is so close now!",
+                            "npc: Do this thing for me {player}. Be rewarded in a way you can never imagine.",
+                            "MENU Yes, certainly. | No, I'm busy."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "npc: Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?",
+                            "player: ...I lost the package you gave me.",
+                            "npc: You WHAT?",
+                            "npc: Tch, that was really very careless of you. Luckily as head wizard I have great powers, and will be able to teleport it back here without too much effort.",
+                            "npc: Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "npc: Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?",
+                            "npc: Ah, {player}. How goes your quest? Have you delivered the research notes to my friend Aubury yet?",
+                            "player: Yes, I have.",
+                            "npc: And did he give you anything in return?",
+                            "player: No... he told me to go back after he'd had a quick look at the research you sent him.",
+                            "npc: I think perhaps you should go and speak to him again then, adventurer."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "says": [
+                        [
+                            "npc: Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?",
+                            "npc: Ah, {player}. How goes your quest? Have you delivered the research notes to my friend Aubury yet?",
+                            "player: Yes, I have. He gave me some research notes to pass on to you.",
+                            "npc: May I have his notes then?",
+                            "player: Uh... I kind of... lost them...",
+                            "npc: You did? You are extremely careless aren't you? I suggest you go and speak to Aubury once more, with luck he will have made copies of his research."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "carried": ["rs:notes"],
+                    "says": [
+                        [
+                            "npc: Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?",
+                            "npc: Ah, {player}. How goes your quest? Have you delivered the research notes to my friend Aubury yet?",
+                            "player: Yes, I have. He gave me some research notes to pass on to you.",
+                            "npc: May I have his notes then?",
+                            "player: Sure. I have them here.",
+                            "npc: Well, before you hand them over to me, as you have been nothing but truthful with me to this point, and I admire that in an adventurer, I will let you into the secret of our research.",
+                            "npc: Now as you may or may not know, many centuries ago, the wizards at this Tower learnt the secret of creating Rune Stones, which allowed us to cast Magic very easily.",
+                            "npc: When this Tower was burnt down the secret of creating runes was lost to us for all time... except it wasn't. Some months ago, while searching these ruins for information from the old days,",
+                            "npc: I came upon a scroll, almost destroyed, that detailed a magical rock deep in the icefields of the North, closed off from access by anything other than magical means.",
+                            "npc: This rock was called the 'Rune Essence' by the magicians who studied its powers. Apparently, by simply breaking a chunk from it, a Rune Stone could be fashioned very quickly and easily at certain",
+                            "npc: elemental altars that were scattered across the land back then. Now, this is an interesting little piece of history, but not much use to us as modern wizards without access to the Rune Essence,",
+                            "npc: or these elemental altars. This is where you and Aubury come into this story. A few weeks back, Aubury discovered in a standard delivery of runes to his store, a parchment detailing a",
+                            "npc: teleportation spell that he had never come across before. To his shock, when cast it took him to a strange rock he had never encountered before... yet that felt strangely familiar...",
+                            "npc: As I'm sure you have now guessed, he had discovered a portal leading to the mythical Rune Essence. As soon as he told me of this spell, I saw the importance of his find,",
+                            "npc: for if we could but find the elemental altars spoken of in the ancient texts, we would once more be able to create runes as our ancestors had done! It would be the saviour of the wizards' art!",
+                            "player: I'm still not sure how I fit into this little story of yours...",
+                            "npc: You haven't guessed? This talisman you brought me... it is the key to the elemental altar of air! When you hold it next, it will direct you towards",
+                            "npc: the entrance to the long forgotten Air Altar! By bringing pieces of the Rune Essence to the Air Temple, you will be able to fashion your own Air Runes!",
+                            "npc: And this is not all! By finding other talismans similar to this one, you will eventually be able to craft every rune that is available on this world! Just",
+                            "npc: as our ancestors did! I cannot stress enough what a find this is! Now, due to the risks involved of letting this mighty power fall into the wrong hands",
+                            "npc: I will keep the teleport skill to the Rune Essence a closely guarded secret, shared only by myself and those Magic users around the world whom I trust enough to keep it.",
+                            "npc: This means that if any evil power should discover the talismans required to enter the elemental temples, we will be able to prevent their access to the Rune Essence and prevent",
+                            "npc: tragedy befalling this world. I know not where the temples are located, nor do I know where the talismans have been scattered to in this land, but I now",
+                            "npc: return your Air Talisman to you. Find the Air Temple, and you will be able to charge your Rune Essences to become Air Runes at will. Any time",
+                            "npc: you wish to visit the Rune Essence, speak to me or Aubury and we will open a portal to that mystical place for you to visit.",
+                            "player: So only you and Aubury know the teleport spell to the Rune Essence?",
+                            "npc: No... there are others... whom I will tell of your authorisation to visit that place. When you speak to them, they will know you, and grant you access to that place when asked.",
+                            "npc: Use the Air Talisman to locate the air temple, and use any further talismans you find to locate the other missing elemental temples. Now... my research notes please?",
+                            "box: You hand the head wizard the research notes. He hands you back the Air Talisman."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?",
+                            "MENU Nothing thanks, I'm just looking around. | Can you teleport me to the Rune Essence?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:aubury",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3],
+                    "says": [["npc: Do you want to buy some runes?", "MENU Yes please! | Oh, it's a rune shop. No thank you, then."]]
+                },
+                {
+                    "stages": [3],
+                    "carried": ["rs:research_package"],
+                    "says": [
+                        [
+                            "npc: Do you want to buy some runes?",
+                            "MENU Yes please! | Oh, it's a rune shop. No thank you, then. | I have been sent here with a package for you."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "npc: My gratitude to you adventurer for bringing me these research notes. I notice that you brought the head wizard a special talisman that was the key to our finally unlocking the puzzle.",
+                            "npc: Combined with the information I had already collated regarding the Rune Essence, I think we have finally unlocked the power to",
+                            "npc: ...no. I am getting ahead of myself. Please take this summary of my research back to the head wizard at the Wizards' Tower. I trust his judgement on whether to let you in on our little secret or not.",
+                            "box: Aubury gives you his research notes."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "says": [
+                        [
+                            "npc: I suggest you take those research notes of mine back to the head wizard at the Wizards' Tower.",
+                            "player: I can't... I lost them...",
+                            "npc: Well, luckily I have duplicates. It's a good thing they are written in code, I would not want the wrong kind of person to get access to the information contained within."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Do you want to buy some runes?",
+                            "MENU Yes please! | Oh, it's a rune shop. No thank you, then. | Can you teleport me to the Rune Essence?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

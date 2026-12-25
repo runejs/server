@@ -1,4 +1,5 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { random } from '@engine/util/rng';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -10,8 +11,8 @@ import { CADAVA_POTION, QUEST_ID, Stage, carries, stageOf } from './stages';
 /**
  * Father Lawrence in north-east Varrock's church: 2009scape's FatherLawrenceDialogue, 2004scape's moods where it has
  * the line. With the potion carried he says the OSRS transcript's and 2004scape's line, which 2009scape lacks: its
- * berry hint reads wrong to a player holding the potion. The berry hint itself is kept as written, though in 435
- * cadava berries come from imps, not from bushes by the mine.
+ * berry hint reads wrong to a player holding the potion. In 435 the berries by the mine lie on the ground: the bushes one picks
+ * them from came after its cache.
  *
  * The sermon's words are the OSRS transcript's; how it plays is on four videos of 2007 (research/CUTSCENES-ON-FILM.md 3;
  * LoKzbkkwbfM, 30 July, 5:18 to 5:33, for the camera and the ticks): the view cuts to the congregation asleep in the pews
@@ -20,15 +21,16 @@ import { CADAVA_POTION, QUEST_ID, Stage, carries, stageOf } from './stages';
 
 /** The bald man in the pews, Jeremy Clerksin, whose head the videos show over the name "Congregation". */
 const CONGREGATION = 'rs:jeremy_clerksin';
-/** From the altar over the open book: worked out from where five things of the church stand in the picture. */
-const PEWS_CAMERA = { moveTo: { x: 3254, y: 3486, height: 315 }, lookAt: { x: 3255, y: 3481, height: 50 } };
+/**
+ * From the altar over the open book. The camera and the ticks are a recording's (OSRS, revision 240), as the TSPS project wrote them down
+ * (RomeoAndJuliet.Quest.js at d9d9433); the films show the same.
+ */
+const PEWS_CAMERA = { moveTo: { x: 3254, y: 3486, height: 325 }, lookAt: { x: 3256, y: 3476, height: 25 } };
 const ASLEEP_TICKS = 5;
 const CAPTIVE_TICKS = 9;
 
 /** The player's line over their head, in the transcript's three parts. */
 const CAPTIVE_AUDIENCE = [`Yes, well, it certainly seems`, `like you have a captive`, `audience!`];
-// UNVERIFIED (CQ-2): the first part comes with the chatbox line and the others follow in one or two ticks each on the
-// videos of 20 November and 24 December 2007 (AJU5eVg5Zls, 1grrZMIsT88), whose speed is uneven. A steadier one would tell.
 const OVERHEAD_TICKS = 2;
 
 const sayOverhead = async (player: Player, parts: string[]): Promise<void> => {
@@ -42,7 +44,7 @@ const sayOverhead = async (player: Player, parts: string[]): Promise<void> => {
 };
 
 const interrupting: DialogueTree = [
-    lawrence => [Mood.neutral, `"...and let Saradomin light the way for you... " Urgh!`],
+    lawrence => [Mood.neutral, `"...and let Saradomin light the way for you... "\nUrgh!`],
     lawrence => [Mood.neutral, `Can't you see that I'm in the middle of a Sermon?!`],
     player => [Mood.neutral, `But Romeo sent me!`],
     lawrence => [Mood.neutral, `But I'm busy delivering a sermon to my congregation!`],
@@ -122,28 +124,58 @@ const didYouFindTheApothecary = (player: Player): DialogueTree => [
           ] as DialogueTree)),
 ];
 
+/** To one who has not begun the quest. These words and the next are Lost City 377's, and the OSRS transcript has the same. */
+const DO_YOU_SEEK_A_QUEST: DialogueTree = [
+    lawrence => [Mood.neutral, `Hello adventurer, do you seek a quest?`],
+    options => [
+        `I am always looking for a quest.`,
+        [
+            player => [Mood.happy, `I am always looking for a quest.`],
+            lawrence => [Mood.neutral, `Well, I see poor Romeo wandering around the square. I think he may need help.`],
+            lawrence => [Mood.sad, `I was helping him and Juliet to meet,\nbut it became impossible.`],
+            lawrence => [Mood.happy, `I am sure he can use some help.`],
+        ],
+        `No, I prefer just to kill things.`,
+        [
+            player => [Mood.happy, `No, I prefer just to kill things.`],
+            lawrence => [Mood.happy, `That's a fine career in these lands.\nThere is more that needs killing every day.`],
+        ],
+        `Can you recommend a good bar?`,
+        [
+            player => [Mood.neutral, `Can you recommend a good bar?`],
+            lawrence => [Mood.angry, `Drinking will be the death of you.`],
+            lawrence => [Mood.neutral, `But the Blue Moon in the city is cheap enough.`],
+            lawrence => [Mood.happy, `And providing you buy one drink an hour they let you stay all night.`],
+        ],
+    ],
+];
+
+/** While he is not needed: until Romeo has the message, and from Juliet's drinking the potion on. */
+const inTheTimesOfWhiskey = (): DialogueTree => [
+    lawrence => [Mood.happy, `Oh to be a father in the times of whiskey.`],
+    lawrence => [Mood.happy, `I sing and I drink and I wake up in gutters.`],
+    ...((random() < 0.5
+        ? [lawrence => [Mood.happy, `Top of the morning to you.`]]
+        : [
+              lawrence => [Mood.sad, `To err is human, to forgive, quite difficult.`],
+              lawrence => [Mood.sad, `I need a think I drink.`],
+          ]) as DialogueTree),
+];
+
 export const talkToFatherLawrence: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);
     let tree: DialogueTree;
-    if (stage === 'complete') {
-        tree = [
-            player => [Mood.neutral, `Hi again!`],
-            lawrence => [Mood.happy, `I sing and I drink and I wake up in gutters.`],
-            lawrence => [Mood.happy, `Top of the morning to you.`],
-        ];
+    if (stage === Stage.notStarted) {
+        tree = DO_YOU_SEEK_A_QUEST;
     } else if (stage === Stage.passedMessage) {
         void sermon(player, npc);
         return;
     } else if (stage === Stage.spokenFather) {
         tree = [lawrence => [Mood.quiz, `Ah, have you found the Apothecary yet? Remember, Cadava potion, for Juliet.`]];
-    } else if (stage >= Stage.spokenApothecary) {
+    } else if (stage === Stage.spokenApothecary) {
         tree = didYouFindTheApothecary(player);
     } else {
-        tree = [
-            lawrence => [Mood.happy, `Oh to be a father in the times of whiskey.`],
-            lawrence => [Mood.happy, `I sing and I drink and I wake up in gutters.`],
-            lawrence => [Mood.happy, `Top of the morning to you.`],
-        ];
+        tree = inTheTimesOfWhiskey();
     }
     dialogue([player, { npc, key: 'lawrence' }], tree);
 };

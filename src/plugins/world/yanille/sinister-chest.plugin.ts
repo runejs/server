@@ -16,6 +16,7 @@ const CHEST = 'rs:object/377';
 const OPEN_CHEST = 3368;
 const KEY = 'rs:sinister_key';
 const LOCKED = 'rs:sound/locked';
+// UNVERIFIED (MT-64), heard in no recording and on no film: gas_hiss by Lost City 377 alone.
 const GAS = 'rs:sound/gas_hiss';
 /** Lost City's p_delay(3), and its loc_change for 5. */
 const UNLOCKING = 3;

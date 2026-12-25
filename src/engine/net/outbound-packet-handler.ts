@@ -11,7 +11,7 @@ import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import type { WorldItem } from '@engine/world/items/world-item';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
-import type { ConstructedChunk, ConstructedRegion } from '@engine/world/map/region';
+import { LEVELS, type MapOfPieces, PIECE } from '@engine/world/map/composed-map';
 import { Position } from '@engine/world/position';
 import { ByteBuffer, logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -19,6 +19,9 @@ import { serverConfig } from '@server/game/game-server';
 
 /** How many tiles each way the map is that a client has at a time. */
 const CLIENT_MAP_SIZE = 104;
+/** The pieces of eight tiles the client holds each way, and how many of them lie before the player's own. */
+const PIECES_SENT = CLIENT_MAP_SIZE / PIECE;
+const PIECES_BEFORE = 6;
 
 /** The definition packet's type byte. */
 const DEFINITION_TYPES = { item: 0 } as const;
@@ -33,6 +36,21 @@ export enum MinimapState {
 }
 
 /**
+ * The packets that mean nothing to a client that gets them later: a sound, a flight, a line of chat (lost, as in the game); and those counted
+ * from the map it had, which it is sent anew with everything on it.
+ */
+const OF_THE_MOMENT: ReadonlySet<number> = new Set([
+    // Jingles and sounds; projectiles and graphics
+    ...[40, 131, 9, 1, 202],
+    // Private messages, chat, the console
+    ...[51, 71, 82, 83, 85],
+    // Maps, chunks, ground items and objects, and the tile they are counted from
+    ...[23, 166, 63, 64, 175, 74, 241, 143, 49, 254],
+    // The camera's places and shakes; the blinking of a tab; the logout
+    ...[253, 234, 255, 88, 181],
+]);
+
+/**
  * A helper class for sending various network packets back to the game client.
  */
 export class OutboundPacketHandler {
@@ -42,6 +60,10 @@ export class OutboundPacketHandler {
     private socket: Socket;
     private updatingQueue: Buffer[];
     private packetQueue: Buffer[];
+    /** The map of pieces the client was sent last; none when it has the world's own. */
+    private piecesSent: MapOfPieces | null = null;
+    /** Whether a map went to a connection that was gone: the client that comes back has the one from before it, and may pass over the next. */
+    private mapMissed = false;
 
     public constructor(player: Player) {
         this.updatingQueue = [];
@@ -51,12 +73,12 @@ export class OutboundPacketHandler {
     }
 
     /**
-     * Writes to a new connection from now on, for a player who reconnected. Whatever was queued for the old one is
-     * dropped.
+     * Writes to a new connection from now on, for a player who reconnected. Of what was queued since the old one went, the client
+     * is told what lasts (a window, a tab, a hint), in its order, and nothing of what only had its moment.
      */
     public attach(socket: Socket): void {
         this.socket = socket;
-        this.packetQueue = [];
+        this.packetQueue = this.packetQueue.filter(([opcode]) => !OF_THE_MOMENT.has(opcode));
         this.updatingQueue = [];
     }
 
@@ -488,6 +510,16 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Has a widget's model turn by itself: how fast about its x and its y axis, in 2048ths of a circle for each client cycle. */
+    public turnWidgetModel(widgetId: number, childId: number, x: number, y: number): void {
+        const packet = new Packet(117);
+        packet.put(x, 'SHORT');
+        packet.put(y, 'SHORT', 'LITTLE_ENDIAN');
+        packet.put((widgetId << 16) | childId, 'INT', 'LITTLE_ENDIAN');
+
+        this.queue(packet);
+    }
+
     public updateWidgetModel1(widgetId: number, childId: number, modelId: number): void {
         const packet = new Packet(250);
         packet.put(modelId, 'SHORT', 'LITTLE_ENDIAN');
@@ -729,7 +761,8 @@ export class OutboundPacketHandler {
     public showPlayerHintIcon(player: Player): void {
         const packet = new Packet(186);
         packet.put(10, 'BYTE');
-        packet.put(player.worldIndex, 'SHORT');
+        // The client counts players from one, as the player updates name them
+        packet.put(player.worldIndex + 1, 'SHORT');
 
         // Packet requires a length of 6, so send some extra junk
         packet.put(0);
@@ -803,74 +836,65 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
-    public constructMapRegion(mapData: ConstructedRegion): void {
+    /**
+     * Sends the part of a composed map around where the player stands. The client passes over a map around the piece it has one around already
+     * (MovedStatics.method789), so another map there is sent a piece aside first: the game puts a house on other ground each time (OSRS, cap1102).
+     */
+    public sendComposedMap(map: MapOfPieces): void {
+        if (this.mapMissed || (this.piecesSent !== map && this.hasMapAroundHere())) {
+            this.sendComposedMapAround(map, 1);
+        }
+        this.piecesSent = map;
+        this.mapMissed = this.player.linkDead;
+        this.sendComposedMapAround(map, 0);
         this.player.lastMapRegionUpdatePosition = this.player.position;
+    }
+
+    /** Whether the client's map lies around the piece the player stands on: it passes over any other sent around that. */
+    private hasMapAroundHere(): boolean {
+        const { lastMapRegionUpdatePosition: last, position } = this.player;
+        return last.chunkX === position.chunkX && last.chunkY === position.chunkY;
+    }
+
+    /**
+     * Sends a composed map piece by piece, around the piece so many west of the player's: the client copies them from its own cache and turns them. After
+     * them come the keys of the map squares they are from, each once, in the order the client meets them.
+     */
+    private sendComposedMapAround(map: MapOfPieces, west: number): void {
+        const { chunkLocalX, chunkLocalY, chunkX, chunkY, level } = this.player.position;
         const packet = new Packet(23, PacketType.DYNAMIC_LARGE);
+        packet.put(chunkLocalY, 'short');
+        packet.put(chunkLocalX + west * PIECE, 'short', 'le');
+        packet.put(chunkX - west + PIECES_BEFORE, 'short');
+        packet.put(level);
+        packet.put(chunkY + PIECES_BEFORE, 'short');
 
-        packet.put(this.player.position.chunkLocalY, 'short');
-        packet.put(this.player.position.chunkLocalX, 'short', 'le');
-        packet.put(this.player.position.chunkX + 6, 'short');
-        packet.put(this.player.position.level);
-        packet.put(this.player.position.chunkY + 6, 'short');
-
+        const squares = new Set<string>();
         packet.openBitBuffer();
-
-        const mapWorldX = mapData.renderPosition.x;
-        const mapWorldY = mapData.renderPosition.y;
-
-        const topCornerMapChunk = activeWorld.chunkManager.getChunkForWorldPosition(
-            new Position(mapWorldX, mapWorldY, this.player.position.level),
-        );
-        const playerChunk = activeWorld.chunkManager.getChunkForWorldPosition(this.player.position);
-
-        const offsetX = playerChunk.position.x - (topCornerMapChunk.position.x - 2);
-        const offsetY = playerChunk.position.y - (topCornerMapChunk.position.y - 2);
-
-        mapData.drawOffsetX = offsetX - 6; // 6 === center
-        mapData.drawOffsetY = offsetY - 6; // 6 === center
-
-        for (let level = 0; level < 4; level++) {
-            for (let x = 0; x < 13; x++) {
-                for (let y = 0; y < 13; y++) {
-                    let mapTileOffsetX = x + mapData.drawOffsetX;
-                    let mapTileOffsetY = y + mapData.drawOffsetY;
-                    if (mapTileOffsetX < 0) {
-                        mapTileOffsetX = 0;
+        for (let at = 0; at < LEVELS; at++) {
+            for (let x = 0; x < PIECES_SENT; x++) {
+                for (let y = 0; y < PIECES_SENT; y++) {
+                    const piece = map.pieceAt({ x: (chunkX - west + x) * PIECE, y: (chunkY + y) * PIECE, level: at });
+                    packet.putBits(1, piece ? 1 : 0);
+                    if (!piece) {
+                        continue;
                     }
-                    if (mapTileOffsetX > 12) {
-                        mapTileOffsetX = 12;
-                    }
-                    if (mapTileOffsetY < 0) {
-                        mapTileOffsetY = 0;
-                    }
-                    if (mapTileOffsetY > 12) {
-                        mapTileOffsetY = 12;
-                    }
-
-                    const constructedChunk: ConstructedChunk | null = mapData.chunks[level][mapTileOffsetX][mapTileOffsetY];
-                    packet.putBits(1, constructedChunk === null ? 0 : 1);
-                    if (constructedChunk !== null) {
-                        const { templatePosition, orientation } = constructedChunk;
-                        packet.putBits(2, templatePosition?.level & 0x3);
-                        packet.putBits(10, templatePosition?.x / 8);
-                        packet.putBits(11, templatePosition?.y / 8);
-                        packet.putBits(2, orientation || 0);
-                        packet.putBits(1, 0); // unused
-                    }
+                    packet.putBits(2, piece.from.level & 3);
+                    packet.putBits(10, piece.from.x >> 3);
+                    packet.putBits(11, piece.from.y >> 3);
+                    packet.putBits(2, piece.turn & 3);
+                    packet.putBits(1, 0); // unused
+                    squares.add(`l${piece.from.x >> 6}_${piece.from.y >> 6}`);
                 }
             }
         }
-
         packet.closeBitBuffer();
 
         const encryptionEnabled = serverConfig.encryptionEnabled === undefined ? true : serverConfig.encryptionEnabled;
 
-        // Put the xtea keys for the two construction room template maps
-        // Map coords: 29,79 && 30,79
-        for (let mapX = 29; mapX <= 30; mapX++) {
-            const xteaRegion = xteaRegions[`l${mapX}_79`];
-            for (let seeds = 0; seeds < 4; seeds++) {
-                packet.put(encryptionEnabled ? (xteaRegion?.key[seeds] ?? 0) : 0, 'int');
+        for (const square of squares) {
+            for (let seed = 0; seed < 4; seed++) {
+                packet.put(encryptionEnabled ? (xteaRegions[square]?.key[seed] ?? 0) : 0, 'int');
             }
         }
 
@@ -881,20 +905,32 @@ export class OutboundPacketHandler {
      * Sends the map around where the player stands now. From here on, and not from when it was asked for, the client counts
      * every tile from this map: it moves the objects and ground items it holds over to it, and drops its graphics,
      * projectiles and sounds. So only sending a map moves {@link Actor.lastMapRegionUpdatePosition}, here and in
-     * {@link constructMapRegion}; what is sent between a teleport and its map is counted from the map before.
+     * {@link sendComposedMap}; what is sent between a teleport and its map is counted from the map before. One who had a map of
+     * pieces here has the world's sent a piece aside first, for the same reason as there.
      */
     public updateCurrentMapChunk(): void {
+        if (this.mapMissed || (this.piecesSent && this.hasMapAroundHere())) {
+            this.sendWorldMapAround(1);
+        }
+        this.piecesSent = null;
+        this.mapMissed = this.player.linkDead;
+        this.sendWorldMapAround(0);
         this.player.lastMapRegionUpdatePosition = this.player.position;
+    }
+
+    /** Sends the world's own map around the piece so many west of the player's. */
+    private sendWorldMapAround(west: number): void {
+        const { chunkLocalX, chunkLocalY, chunkX, chunkY, level } = this.player.position;
         const packet = new Packet(166, PacketType.DYNAMIC_LARGE);
-        packet.put(this.player.position.chunkLocalY, 'short');
-        packet.put(this.player.position.chunkX + 6, 'short', 'le');
-        packet.put(this.player.position.chunkLocalX, 'short');
-        packet.put(this.player.position.chunkY + 6, 'short', 'le');
-        packet.put(this.player.position.level);
+        packet.put(chunkLocalY, 'short');
+        packet.put(chunkX - west + PIECES_BEFORE, 'short', 'le');
+        packet.put(chunkLocalX + west * PIECE, 'short');
+        packet.put(chunkY + PIECES_BEFORE, 'short', 'le');
+        packet.put(level);
 
         const encryptionEnabled = serverConfig.encryptionEnabled === undefined ? true : serverConfig.encryptionEnabled;
 
-        for (const [mapX, mapY] of keyedMapSquares(this.player.position.chunkX + 6, this.player.position.chunkY + 6)) {
+        for (const [mapX, mapY] of keyedMapSquares(chunkX - west + PIECES_BEFORE, chunkY + PIECES_BEFORE)) {
             const xteaRegion = xteaRegions[`l${mapX}_${mapY}`];
             for (let seeds = 0; seeds < 4; seeds++) {
                 packet.put(encryptionEnabled ? (xteaRegion?.key[seeds] ?? 0) : 0, 'int');
@@ -939,7 +975,8 @@ export class OutboundPacketHandler {
     }
 
     public queue(packet: Packet, updateTask: boolean = false): void {
-        if (!this.socket || this.socket.destroyed) {
+        // What there is to say while the connection is gone waits for the client that comes back ({@link attach})
+        if (!this.socket || (this.socket.destroyed && (updateTask || OF_THE_MOMENT.has(packet.packetId)))) {
             return;
         }
 

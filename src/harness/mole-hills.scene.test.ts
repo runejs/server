@@ -10,6 +10,7 @@ import { clickInView } from './util/click-in-view';
  * player into the mole tunnels a tick later, and beside one does nothing; the rope at the south end climbs out by the well.
  */
 const SPADE = 952;
+const LIT_TORCH = 594;
 const HILL = 12202;
 const HILLS = [
     { x: 2984, y: 3387 },
@@ -39,7 +40,7 @@ describe("Falador Park's mole hills", () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 691 });
-        scene.placePlayer({ at: { x: 2996, y: 3376 }, inventory: [{ itemId: SPADE, amount: 1 }] });
+        scene.placePlayer({ at: { x: 2996, y: 3376 }, inventory: [SPADE, LIT_TORCH] });
         ({ player, time } = await scene.begin());
         await player.openTab(3);
         await time.advance(1);

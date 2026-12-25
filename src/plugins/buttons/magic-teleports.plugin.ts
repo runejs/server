@@ -1,6 +1,7 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { ButtonAction, ButtonActionHook } from '@engine/action/pipe/button.action';
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
+import { type SkillTurn, skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem, findQuest, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
@@ -16,7 +17,7 @@ import { Position } from '@engine/world/position';
 import { wildernessLevel } from '@plugins/combat/core/areas';
 import { stillInTheFight } from '@plugins/combat/core/combat-state';
 import { depart, onDeparture } from '@plugins/combat/core/departure';
-import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
+import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { breakRum, landByTeleport } from '@plugins/items/teleports/crossing';
 import { openHouse } from '@plugins/skills/construction/house';
@@ -257,7 +258,9 @@ const HOME_TELEPORT_STAGES: { at: number; animation: number; graphic?: number; h
     { at: 21, animation: animationIds.homeTeleport, graphic: gfxIds.homeTeleport },
 ];
 const HOME_TELEPORT_TICKS = 24;
-/** Its sounds are heard this many tiles around (45 of 45 recorded). */
+/** Its sounds are heard this many tiles around (45 of 45 recorded in OSRS). */
+// UNVERIFIED (MT-60): that others heard them in 2006. OSRS made the sounds of teleports carry at some time since. A film with the
+// game's sound, of somebody else going home beside its player, would settle it.
 const HOME_TELEPORT_SOUND_RADIUS = 4;
 
 const insufficient = 'You do not have enough runes to cast this spell.';
@@ -406,6 +409,11 @@ const homeTeleport = async (player: Player): Promise<void> => {
 export const keptFromTeleporting = (player: Player, landing: Position): boolean =>
     teleportBlocked(player) || tooDeepInTheWilderness(player) || heldHere(player, landing);
 
+/** What a skill's turn tells of a teleport spell about to be cast. */
+export const teleportTurn = (player: Player, spell: CombatSpell): SkillTurn['teleport'] => ({
+    runes: [...runesSpent(player, spell)].map(([itemId, amount]) => ({ itemId, amount })),
+});
+
 /** How a teleport looks and sounds, and the ticks from its animation to the arrival. */
 export interface TeleportLook {
     animation: number;
@@ -440,9 +448,10 @@ export const leaveByTeleport = async (player: Player, look: TeleportLook, before
     return true;
 };
 
-const STANDARD_LOOK: TeleportLook = {
+export const STANDARD_LOOK: TeleportLook = {
     animation: animationIds.teleport,
     graphic: { id: gfxIds.teleport, height: 92 },
+    // UNVERIFIED (MT-65): that the caster alone hears it, see spell-teleport.ts
     sound: player => player.outgoingPackets.playSound(soundIds.teleport),
     arriveAt: ARRIVE_AT,
 };
@@ -467,7 +476,7 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     if (landing && heldHere(player, landing)) {
         return;
     }
-    if (!landing && player.lock.has('encounter')) {
+    if (!landing && player.lock.confined) {
         player.sendMessage(player.lock.leaveRefusal);
         return;
     }
@@ -485,6 +494,9 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
         const refusal = questRefusal(player, spell);
         if (refusal) {
             player.sendMessage(refusal);
+            return;
+        }
+        if (skillTurnTaken(player, { work: 'spells', teleport: landing ? teleportTurn(player, asCast) : undefined })) {
             return;
         }
         consumeRunes(player, asCast);

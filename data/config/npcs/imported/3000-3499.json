@@ -699,7 +699,7 @@
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 22,
             "attack": 19,
@@ -760,7 +760,7 @@
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 22,
             "attack": 19,
@@ -821,7 +821,7 @@
             "colours": [[25238, 10508], [8741, 6930], [61, 5652], [25238, 54317], [8078, 289], [4550, 3489]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 22,
             "attack": 19,
@@ -1550,7 +1550,7 @@
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
         },
         "killable": true,
-        "respawn_time": 15,
+        "respawn_time": 30,
         "skills": {
             "hitpoints": 200,
             "attack": 125,
@@ -1585,6 +1585,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2985,
+                    "sound": 769,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -1593,6 +1594,7 @@
                     "type": "melee",
                     "attack_type": "slash",
                     "animation": 2986,
+                    "sound": 773,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -1626,7 +1628,11 @@
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
             "aggression_radius": 3,
-            "regeneration_ticks": 10
+            "regeneration_ticks": 10,
+            "sounds": {
+                "defend": 771,
+                "death": 770
+            }
         },
         "drop_table": [
             {
@@ -2066,9 +2072,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3069": {
         "cache": {
@@ -2084,7 +2094,7 @@
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
         },
         "killable": true,
-        "respawn_time": 15,
+        "respawn_time": 30,
         "skills": {
             "hitpoints": 200,
             "attack": 125,
@@ -2119,6 +2129,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2985,
+                    "sound": 769,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -2127,6 +2138,7 @@
                     "type": "melee",
                     "attack_type": "slash",
                     "animation": 2986,
+                    "sound": 773,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -2160,7 +2172,11 @@
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
             "aggression_radius": 3,
-            "regeneration_ticks": 10
+            "regeneration_ticks": 10,
+            "sounds": {
+                "defend": 771,
+                "death": 770
+            }
         },
         "drop_table": [
             {
@@ -2600,9 +2616,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3070": {
         "cache": {
@@ -2618,7 +2638,7 @@
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
         },
         "killable": true,
-        "respawn_time": 15,
+        "respawn_time": 30,
         "skills": {
             "hitpoints": 200,
             "attack": 125,
@@ -2653,6 +2673,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2985,
+                    "sound": 769,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -2661,6 +2682,7 @@
                     "type": "melee",
                     "attack_type": "slash",
                     "animation": 2986,
+                    "sound": 773,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -2694,7 +2716,11 @@
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
             "aggression_radius": 3,
-            "regeneration_ticks": 10
+            "regeneration_ticks": 10,
+            "sounds": {
+                "defend": 771,
+                "death": 770
+            }
         },
         "drop_table": [
             {
@@ -3134,9 +3160,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:skeletal_wyvern:3071": {
         "cache": {
@@ -3152,7 +3182,7 @@
             "colours": [[103, 40030], [82, 41174], [61, 41162], [41, 41145], [0, 38061]]
         },
         "killable": true,
-        "respawn_time": 15,
+        "respawn_time": 30,
         "skills": {
             "hitpoints": 200,
             "attack": 125,
@@ -3187,6 +3217,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2985,
+                    "sound": 769,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -3195,6 +3226,7 @@
                     "type": "melee",
                     "attack_type": "slash",
                     "animation": 2986,
+                    "sound": 773,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -3228,7 +3260,11 @@
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
             "aggression_radius": 3,
-            "regeneration_ticks": 10
+            "regeneration_ticks": 10,
+            "sounds": {
+                "defend": 771,
+                "death": 770
+            }
         },
         "drop_table": [
             {
@@ -3668,9 +3704,13 @@
                 "frequency": "1/15374.31",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Skeletal Wyvern\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 140; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature); left out, not in the 435 cache: Brimstone key, Draconic visage"
     },
     "rs:ice_giant:3072": {
         "cache": {
@@ -4001,9 +4041,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "3/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:unnamed_3074": {
         "cache": {
@@ -5290,7 +5334,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 25,
             "attack": 54,
@@ -5505,9 +5549,13 @@
                 "frequency": "1/233016.89",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Harpie Bug Swarm\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Harpie Bug Swarm\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 46; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:count_draynor:3154": {
         "cache": {
@@ -6081,7 +6129,7 @@
             "colours": [[8741, 807], [9104, 530], [25238, 7834], [22177, 807]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -6114,7 +6162,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6324,17 +6372,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3188": {
         "cache": {
@@ -6353,7 +6396,7 @@
             "colours": [[8741, 807], [9104, 530], [25238, 7834], [22177, 807]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -6386,7 +6429,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6596,17 +6639,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3189": {
         "cache": {
@@ -6625,7 +6663,7 @@
             "colours": [[8741, 807], [9104, 530], [25238, 7834], [22177, 807]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -6658,7 +6696,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6868,17 +6906,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3190": {
         "cache": {
@@ -6897,7 +6930,7 @@
             "colours": [[8741, 530], [9104, 807], [25238, 16022], [22177, 530], [39145, 7834], [11162, 11138]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -6930,7 +6963,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7140,17 +7173,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3191": {
         "cache": {
@@ -7169,7 +7197,7 @@
             "colours": [[8741, 530], [9104, 807], [25238, 10772], [22177, 530], [39145, 7834], [11162, 11138]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -7202,7 +7230,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7412,17 +7440,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3192": {
         "cache": {
@@ -7441,7 +7464,7 @@
             "colours": [[8741, 530], [9104, 807], [25238, 5652], [22177, 530], [39145, 7834], [11162, 11138]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -7474,7 +7497,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7684,17 +7707,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3193": {
         "cache": {
@@ -7713,7 +7731,7 @@
             "colours": [[8741, 807], [9104, 807], [25238, 10772], [22177, 807], [39145, 7834], [11162, 11138]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -7746,7 +7764,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7956,17 +7974,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3194": {
         "cache": {
@@ -7985,7 +7998,7 @@
             "colours": [[8741, 807], [9104, 807], [25238, 10772], [22177, 807], [39145, 7834], [11162, 11138]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -8018,7 +8031,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8228,17 +8241,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3195": {
         "cache": {
@@ -8257,7 +8265,7 @@
             "colours": [[8741, 664], [9104, 123], [25238, 21778], [22177, 40609]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -8290,7 +8298,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8500,17 +8508,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3196": {
         "cache": {
@@ -8529,7 +8532,7 @@
             "colours": [[8741, 929], [9104, 123], [25238, 21778], [22177, 40609], [39145, 22032], [6798, 0]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -8562,7 +8565,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8772,17 +8775,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:gull:3197": {
         "cache": {
@@ -8845,7 +8843,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 250,
+        "respawn_time": 500,
         "skills": {
             "hitpoints": 250,
             "attack": 270,
@@ -9077,7 +9075,7 @@
             "turn_speed": 900
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 51,
             "attack": 50,
@@ -9421,7 +9419,7 @@
             "turn_speed": 900
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 51,
             "attack": 50,
@@ -10090,14 +10088,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -10447,9 +10446,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:3227": {
         "cache": {
@@ -10605,9 +10608,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:guard:3228": {
         "cache": {
@@ -10652,8 +10659,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"
@@ -10795,9 +10803,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3229": {
         "cache": {
@@ -10839,23 +10851,23 @@
             "ranged": 15
         },
         "animations": {
-            "attack": 426,
+            "attack": 427,
             "defend": 424,
             "death": 836
         },
         "combat": {
             "sounds": {
+                "attack": 2695,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
             "projectile": {
-                "launch": 19,
-                "travel": 10
-            },
-            "ammunition": "rs:bronze_arrow"
+                "travel": 27,
+                "profile": "bolt"
+            }
         },
         "drop_table": [
             {
@@ -10994,9 +11006,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3230": {
         "cache": {
@@ -11185,9 +11201,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3231": {
         "cache": {
@@ -11236,14 +11256,15 @@
         "combat": {
             "sounds": {
                 "defend": 1979,
-                "attack": 2549
+                "attack": 2693
             },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
             "projectile": {
                 "launch": 19,
-                "travel": 10
+                "travel": 10,
+                "profile": "arrow"
             },
             "ammunition": "rs:bronze_arrow"
         },
@@ -11384,9 +11405,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3232": {
         "cache": {
@@ -11435,14 +11460,15 @@
         "combat": {
             "sounds": {
                 "defend": 1979,
-                "attack": 2549
+                "attack": 2693
             },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
             "projectile": {
                 "launch": 19,
-                "travel": 10
+                "travel": 10,
+                "profile": "arrow"
             },
             "ammunition": "rs:bronze_arrow"
         },
@@ -11583,9 +11609,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:guard:3233": {
         "cache": {
@@ -11634,14 +11664,15 @@
         "combat": {
             "sounds": {
                 "defend": 1979,
-                "attack": 2549
+                "attack": 2693
             },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
             "projectile": {
                 "launch": 19,
-                "travel": 10
+                "travel": 10,
+                "profile": "arrow"
             },
             "ammunition": "rs:bronze_arrow"
         },
@@ -11782,9 +11813,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:1 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:gardener:3234": {
         "cache": {
@@ -11804,7 +11839,7 @@
             "colours": [[8741, 16026], [25238, 37394], [123, 5572]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 7,
             "attack": 2,
@@ -11835,7 +11870,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -11926,7 +11961,7 @@
             "colours": [[25238, 7830], [8741, 908], [6798, 10673], [8860, 914]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 7,
             "attack": 1,
@@ -11957,7 +11992,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12068,9 +12103,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:rusty": {
         "cache": {
@@ -12089,7 +12128,7 @@
             "colours": [[8741, 22412], [25238, 9096], [7952, 4391], [6798, 0]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 7,
             "attack": 1,
@@ -12120,7 +12159,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12231,9 +12270,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:jeff": {
         "cache": {
@@ -12252,7 +12295,7 @@
             "colours": [[8741, 4502], [25238, 5786], [4626, 2952]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 7,
             "attack": 1,
@@ -12283,7 +12326,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12394,9 +12437,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:guard:3241": {
         "cache": {
@@ -12586,9 +12633,13 @@
                 "frequency": "2/128",
                 "amount": 30,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard:0 (same name and level): 2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
     },
     "rs:dark_wizard:3242": {
         "cache": {
@@ -12606,7 +12657,7 @@
             "colours": [[25238, 262], [8741, 262], [6798, 103]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 25,
             "attack": 20,
@@ -12659,7 +12710,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12826,7 +12877,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3243": {
         "cache": {
@@ -12844,7 +12895,7 @@
             "colours": [[25238, 262], [8741, 262], [6798, 103]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 25,
             "attack": 20,
@@ -12897,7 +12948,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13064,7 +13115,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#High level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3244": {
         "cache": {
@@ -13082,7 +13133,7 @@
             "colours": [[25238, 262], [8741, 262], [6798, 10508]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 15,
             "attack": 5,
@@ -13135,7 +13186,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13302,7 +13353,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:dark_wizard:3245": {
         "cache": {
@@ -13320,7 +13371,7 @@
             "colours": [[25238, 262], [8741, 262], [6798, 10508]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 15,
             "attack": 5,
@@ -13373,7 +13424,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13540,7 +13591,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Dark wizard#Low level\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its energy potions left out: in October 2006 none did (tip.it); left out, not in the 435 cache: Looting bag"
     },
     "rs:barbarian:3246": {
         "cache": {
@@ -13928,12 +13979,13 @@
             "attack_range": 7,
             "projectile": {
                 "launch": 18,
-                "travel": 9
+                "travel": 9,
+                "profile": "arrow"
             },
             "ammunition": "rs:iron_arrow",
             "sounds": {
                 "attack": 2693,
-                "defend": 516
+                "defend": 513
             }
         }
     },
@@ -14084,7 +14136,7 @@
             "colours": [[14238, 14883], [41, 5289], [12500, 5305], [0, 15250], [2974, 2718], [8086, 8598]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 12,
             "attack": 3,
@@ -14241,9 +14293,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:3265": {
         "cache": {
@@ -14258,7 +14314,7 @@
             "colours": [[14238, 14878], [41, 5285], [12500, 5305], [0, 15248], [2974, 2842], [8086, 8598]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 12,
             "attack": 3,
@@ -14415,9 +14471,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:3266": {
         "cache": {
@@ -14432,7 +14492,7 @@
             "colours": [[14238, 14883], [41, 7335], [12500, 5305], [0, 15248], [2974, 3862], [8086, 8598]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 12,
             "attack": 3,
@@ -14589,9 +14649,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin:3267": {
         "cache": {
@@ -14606,7 +14670,7 @@
             "colours": [[14238, 17052], [41, 7335], [12500, 6331], [0, 15248], [2974, 3740], [8086, 8598]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 12,
             "attack": 3,
@@ -14763,9 +14827,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:dwarf:3268": {
         "cache": {
@@ -14871,14 +14939,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15054,7 +15123,7 @@
             "colours": [[8485, 8604], [61, 6550], [33, 11175], [49, 26], [2578, 5772], [5784, 6257]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 10,
             "attack": 6,
@@ -15080,11 +15149,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 2497,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15269,7 +15341,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Dwarf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 7; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Dwarf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 7; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019"
     },
     "rs:black_guard:3276": {
         "cache": {
@@ -15286,7 +15358,7 @@
             "colours": [[61, 12], [57, 12], [37, 12], [7054, 28]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 30,
             "attack": 20,
@@ -15312,11 +15384,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15501,7 +15576,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3277": {
         "cache": {
@@ -15520,7 +15595,7 @@
             "scale_y": 130
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 30,
             "attack": 20,
@@ -15546,11 +15621,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15735,7 +15813,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3278": {
         "cache": {
@@ -15752,7 +15830,7 @@
             "colours": [[61, 12], [57, 12], [37, 12], [5784, 9529]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 30,
             "attack": 20,
@@ -15778,11 +15856,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15967,7 +16048,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:black_guard:3279": {
         "cache": {
@@ -15984,7 +16065,7 @@
             "colours": [[61, 12], [57, 12], [37, 12], [7054, 28]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 30,
             "attack": 20,
@@ -16010,11 +16091,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -16199,7 +16283,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "drop_source": "OSRS wiki \"Black Guard#Level 25\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it"
     },
     "rs:engineering_assistant": {
         "cache": {
@@ -16358,7 +16442,7 @@
             "ambient": 5
         },
         "killable": true,
-        "respawn_time": 70,
+        "respawn_time": 140,
         "skills": {
             "hitpoints": 29,
             "attack": 15,
@@ -16530,9 +16614,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:witch:3292": {
         "cache": {
@@ -16854,7 +16942,7 @@
             "options": ["Talk-to", "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 45,
+        "respawn_time": 90,
         "skills": {
             "hitpoints": 8,
             "attack": 1,
@@ -16906,7 +16994,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Cow\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Cow bone"
+        "drop_source": "OSRS wiki \"Cow\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Cow bone"
     },
     "rs:sheep:3310": {
         "cache": {
@@ -17190,8 +17278,8 @@
             }
         ],
         "drop_source": "OSRS wiki \"Baby tanglefoot\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
-        "respawn_time": 25,
-        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
+        "respawn_time": 100,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it"
     },
     "rs:baby_tanglefoot:3320": {
         "cache": {
@@ -17252,8 +17340,8 @@
             }
         ],
         "drop_source": "OSRS wiki \"Baby tanglefoot\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
-        "respawn_time": 25,
-        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
+        "respawn_time": 100,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it"
     },
     "rs:gate_keeper:3321": {
         "cache": {
@@ -17887,7 +17975,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
+        "drop_source": "OSRS wiki \"Giant Mole\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 230; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Immaculate mole skin, Brimstone key, Long bone, Baby Mole, Curved bone; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:baby_mole": {
         "cache": {
@@ -17982,7 +18070,7 @@
             "turn_speed": 900
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 65,
             "attack": 65,
@@ -18255,7 +18343,7 @@
             "turn_speed": 900
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 75,
             "attack": 75,
@@ -20486,7 +20574,7 @@
             "contrast": 60
         },
         "killable": true,
-        "respawn_time": 15,
+        "respawn_time": 30,
         "skills": {
             "hitpoints": 15,
             "attack": 10,
@@ -20511,6 +20599,7 @@
             "defend": 1581,
             "death": 1580
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (icefiend_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "magic",
@@ -20527,7 +20616,9 @@
             ],
             "demon": true,
             "sounds": {
-                "attack": 531
+                "attack": 531,
+                "defend": 533,
+                "death": 532
             }
         },
         "drop_table": [
@@ -20630,9 +20721,13 @@
                 "frequency": "1/233016.89",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Icefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Ecumenical key"
+        "drop_source": "OSRS wiki \"Icefiend\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Looting bag, Ecumenical key"
     },
     "rs:general_wartface:3407": {
         "cache": {
@@ -20864,7 +20959,7 @@
             "scale_y": 256
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 19,
             "attack": 19,
@@ -20939,7 +21034,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 20,
             "attack": 29,
@@ -21004,7 +21099,7 @@
             "scale_y": 256
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 20,
             "attack": 30,
@@ -21067,7 +21162,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 18,
             "attack": 17,
@@ -22080,8 +22175,8 @@
             }
         ],
         "drop_source": "OSRS wiki \"Big Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 84; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Snake corpse left out: Recipe for Disaster's",
-        "respawn_time": 25,
-        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
+        "respawn_time": 100,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it"
     },
     "rs:culinaromancer:3485": {
         "cache": {

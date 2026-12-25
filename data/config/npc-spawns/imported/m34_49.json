@@ -31,7 +31,7 @@
         "npc": "rs:tyras_guard:1206",
         "spawn_x": 2185,
         "spawn_y": 3144,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -66,7 +66,7 @@
         "npc": "rs:tyras_guard:1203",
         "spawn_x": 2188,
         "spawn_y": 3171,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

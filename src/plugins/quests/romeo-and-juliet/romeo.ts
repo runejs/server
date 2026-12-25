@@ -48,7 +48,7 @@ const whereIsJuliet: DialogueTree = [
             romeo => [Mood.neutral, `So much can I tell you...`],
             player => [Mood.neutral, `Yes..`],
             romeo => [Mood.neutral, `So much to tell...why, where do I start!`],
-            player => [Mood.happy, `Yes..yes!  Please go on...don't let me interrupt...`],
+            player => [Mood.happy, `Yes..yes!\nPlease go on...don't let me interrupt...`],
             romeo => [Mood.confused, `Ermmm.....`],
             romeo => [Mood.confused, `...`],
             player => [Mood.quiz, `You can't remember can you?`],
@@ -60,13 +60,17 @@ const whereIsJuliet: DialogueTree = [
     ],
 ];
 
-/** "...tell her that she is the love of my long", put right, and the quest taken on or not: every way in ends here. */
+/**
+ * "...tell her that she is the love of my long", put right, and the quest taken on or not: every way in ends here. The two choices, and the
+ * break in his line, as on aY_iTO5mqSo (26 February 2013), 0:36 to 0:40; "ok" on LoKzbkkwbfM (30 July 2007) too. Old School's transcript has
+ * "Yes, okay." and "Maybe later?".
+ */
 const tellHerThat = (player: Player): DialogueTree => [
-    romeo => [Mood.neutral, `Oh yeah...what you said...tell her that, it sounds much better! Oh you're so good at this!`],
+    romeo => [Mood.neutral, `Oh yeah...what you said...tell her that, it sounds much better!\nOh you're so good at this!`],
     options => [
-        `Yes, okay. I'll let her know.`,
+        `Yes, ok, I'll let her know.`,
         [
-            player => [Mood.neutral, `Yes, okay. I'll let her know.`],
+            player => [Mood.neutral, `Yes, ok, I'll let her know.`],
             execute(() => {
                 if (stageOf(player) === Stage.notStarted) {
                     player.setQuestProgress(QUEST_ID, Stage.spokenRomeo);
@@ -78,12 +82,12 @@ const tellHerThat = (player: Player): DialogueTree => [
             romeo => [Mood.neutral, `I see I've picked a true professional...!`],
             ...whereIsJuliet,
         ],
-        `Sorry Romeo, I've got better things to do right now. Maybe later?`,
+        `Sorry Romeo, I've got better things to do right now but maybe later?`,
         [
             player => [Mood.quiz, `Sorry Romeo, I've got better things to do right now. Maybe later?`],
             romeo => [
                 Mood.neutral,
-                `Oh, okay, well, I guess my Juliet and I can spend some time apart.  And as the old saying goes, 'Absinthe makes the heart glow longer'.`,
+                `Oh, okay, well, I guess my Juliet and I can spend some time apart. And as the old saying goes, 'Absinthe makes the heart glow longer'.`,
             ],
             player => [Mood.quiz, `Don't you mean that, 'Absence makes the...`],
             player => [Mood.neutral, `Actually forget it...`],
@@ -98,12 +102,12 @@ const seenHer = (player: Player): DialogueTree => [
     romeo => [Mood.happy, `Golly...yes, yes...you make her sound very interesting!`],
     romeo => [Mood.happy, `And I'll bet she's a bit of a fox!`],
     player => [Mood.neutral, `Well, I guess she could be considered attractive...`],
-    romeo => [Mood.happy, `I'll bet she is! Wooooooooo!`],
+    romeo => [Mood.happy, `I'll bet she is!\nWooooooooo!`],
     romeo => [Mood.neutral, `Sorry, all that jubilation has made me forget what we were talking about.`],
     player => [Mood.neutral, `You were asking me about Juliet? You seemed to know her?`],
     romeo => [Mood.happy, `Oh yes, Juliet!`],
     romeo => [Mood.neutral, `The fox...could you tell her that she is the love of my long and that I life to be with her?`],
-    player => [Mood.quiz, `What? Surely you mean that she is the love of your life and that you long to be with her?`],
+    player => [Mood.quiz, `What?\nSurely you mean that she is the love of your life and that you long to be with her?`],
     ...tellHerThat(player),
 ];
 
@@ -242,7 +246,7 @@ const readsTheMessage = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Well are you going to open it or not?`],
     romeo => [
         Mood.neutral,
-        `Oh yes, yes, of course! 'Dearest Romeo, I am very pleased that you sent ${player.displayName} to look for me and to tell me that you still hold affliction...', Affliction! She thinks I'm diseased?`,
+        `Oh yes, yes, of course!\n'Dearest Romeo, I am very pleased that you sent ${player.displayName} to look for me and to tell me that you still hold affliction...', Affliction! She thinks I'm diseased?`,
     ],
     player => [Mood.neutral, `'Affection?'`],
     romeo => [
@@ -366,7 +370,8 @@ const toTheCrypt: DialogueTree = [
         `The Cadava potion...you know, the one which will make her appear dead! She's in the crypt, pop along and claim your true love.`,
     ],
     romeo => [Mood.neutral, `But I'm scared...will you come with me?`],
-    player => [Mood.neutral, `Oh, ok...come on! I think I saw the entrance when I visited there last...`],
+    // The space before the comma is Jagex's: aY_iTO5mqSo (26 February 2013), 14:36
+    player => [Mood.neutral, `Oh , ok...come on! I think I saw the entrance when I visited there last...`],
 ];
 
 export const talkToRomeo: npcInteractionActionHandler = async ({ player, npc }) => {
@@ -394,9 +399,8 @@ export const talkToRomeo: npcInteractionActionHandler = async ({ player, npc }) 
         if (!(await talk(toTheCrypt)) || stageOf(player) !== Stage.julietCrypt) {
             return;
         }
-        if ((await playCutscene(player, CRYPT_CUTSCENE)) === 'finished' && stageOf(player) === Stage.julietCrypt) {
-            player.setQuestProgress(QUEST_ID, 'complete');
-        }
+        // The scroll opens before the light is back (QSFUImmUpKs, 7 June 2007, 6:31)
+        await playCutscene(player, CRYPT_CUTSCENE, { onPutBack: () => player.setQuestProgress(QUEST_ID, 'complete') });
     }
 };
 

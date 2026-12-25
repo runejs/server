@@ -11,7 +11,7 @@ import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * Witch's Potion, which was not reworked before 2007: 2004scape's hetty.rs2 and quest_hetty.rs2, line for line, with
- * their moods; the journal is 2009scape's. 2004scape's `hetty` varp is 1 started, 2 ingredients given; here those are
+ * their moods; the journal is Lost City 377's. 2004scape's `hetty` varp is 1 started, 2 ingredients given; here those are
  * 50 and 75, the stages saves already hold. The rat's tail drops only while the quest is under way and only to a
  * player with none carried or banked (2004scape's rat.rs2; data/config/npcs/general.json). Burnt meat comes from
  * cooking.
@@ -143,13 +143,11 @@ const asked = done(
 const brought = done(`I brought her an onion, a rat's tail, a piece of burnt meat\nand an eye of newt which she used to make a potion.`);
 
 /**
- * 2009scape's WitchsPotion journal (its "told me." mid-sentence read as "told me"); the ingredients' page line for line as
- * videos of 9 July and 9 October 2007 show it (CAPfy7F-sPk, 2:48, and 8oy3aAc0JvQ, 0:32).
+ * Lost City 377's hetty_journal.rs2, which names five films for it; the ingredients' page line for line as videos of 9 July and
+ * 9 October 2007 show it (CAPfy7F-sPk, 2:48, and 8oy3aAc0JvQ, 0:32).
  */
 const WITCHS_POTION_JOURNAL: QuestJournalHandler = {
-    0: journal(
-        `I can start this quest by speaking to ${red('Hetty')} who in her\nhouse in ${red('Rimmington')}, West of ${red('Port Sarim')}.`,
-    ),
+    0: journal(`I can start this quest by talking to ${red('Hetty')} in her house in\n${red('Rimmington')}.`),
     [STARTED]: (player: Player) => {
         const item = (key: string, have: string, need: string) => (player.inventory.has(gameId(key)) ? done(have) : red(need));
         return journal(
@@ -162,14 +160,8 @@ const WITCHS_POTION_JOURNAL: QuestJournalHandler = {
             item('rs:eye_of_newt', 'I have an eye of newt with me', 'An eye of newt'),
         );
     },
-    [INGREDIENTS_GIVEN]: journal(asked, brought, `I should drink from the ${red('cauldron')} and improve my magic!`),
-    complete: journal(
-        done(`I have spoken to Hetty.`),
-        asked,
-        brought,
-        done(`I drank from the cauldron and my magic power increased!`),
-        QUEST_COMPLETE,
-    ),
+    [INGREDIENTS_GIVEN]: journal(brought, '', `I should drink from the ${red('cauldron')} and improve my magic!`),
+    complete: journal(brought, '', done(`I drank from the cauldron and my magic power increased!`), '', QUEST_COMPLETE),
 };
 
 export default {
@@ -186,6 +178,7 @@ export default {
                     rewardText: ['325 Magic XP'],
                     itemId: gameId('rs:eye_of_newt'),
                     modelZoom: 400,
+                    jingle: 'rs:quest_complete_3',
                 },
                 // 2004scape's hetty_quest_complete: stat_advance(magic, 3250)
                 giveRewards: (player: Player): void => player.skills.magic.addExp(325),

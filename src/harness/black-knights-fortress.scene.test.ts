@@ -10,9 +10,12 @@ import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { leadsTo } from './util/leads-to';
 
 /** The fade's last cover, solid black. */
 const FULL_BLACK = 317;
+/** What the fade is played in (fade.ts). */
+const FADE = 120;
 
 /**
  * Black Knights' Fortress, as the 7 August 2006 rework has it, played through the client: Sir Amik turning away a
@@ -33,7 +36,11 @@ describe("Black Knights' Fortress", () => {
     /** Sir Amik's room upstairs in Falador's castle. */
     const BY_AMIK = { x: 2958, y: 3337, level: 2 };
     /** South of the guards' entrance, outside the fortress. */
+    /** How many tiles about the player are looked over for a way to somebody. */
+    const ON_THIS_SIDE = 1500;
     const OUTSIDE_ENTRANCE = { x: 3016, y: 3511, level: 0 };
+    /** West of the entrance's own tile: from here the door is stepped to first, and is heard two ticks before it opens. */
+    const BESIDE_ENTRANCE = { x: 3015, y: 3514, level: 0 };
     /** In the guards' hall, west of the door to the knights' meeting. */
     const BEFORE_THE_LARGE_DOORS = { x: 3005, y: 3516, level: 0 };
     const BY_MEETING_DOOR = { x: 3018, y: 3515, level: 0 };
@@ -123,19 +130,31 @@ describe("Black Knights' Fortress", () => {
         server().teleport(new Position(to.x, to.y, to.level));
         await time.advance(3);
     };
-    /** An NPC in view and in the mouse's reach: they wander, so the player waits for one to come into it. */
+    /**
+     * An NPC in view, in the mouse's reach and on this side of the walls, the nearest of its name: they wander, so the player waits for one
+     * to come. Six guards share a name, and some of them are behind the door.
+     */
     const npcInReach = async (name: string, option: string) => {
         for (let tries = 0; ; tries++) {
-            const npc = (await player.look(10)).entities.find(seen => seen.type === 'npc' && seen.name === name);
-            const menu = npc ? await player.menuFor(npc.ref).catch(() => null) : null;
-            const row = menu?.menu.find(each => each.option.startsWith(option));
-            if (npc && row) {
-                return { npc, row };
+            const { x, y, level } = server().position;
+            const away = ({ at }: { at: { x: number; y: number } }) => Math.hypot(at.x - x, at.y - y);
+            const here = (await player.look(10)).entities
+                .filter(seen => seen.type === 'npc' && seen.name === name)
+                .filter(({ at }) => leadsTo(server().instance, [x, y], [at.x, at.y], level, ON_THIS_SIDE))
+                .sort((a, b) => away(a) - away(b));
+            let shown = false;
+            for (const npc of here) {
+                const menu = await player.menuFor(npc.ref).catch(() => null);
+                const row = menu?.menu.find(each => each.option.startsWith(option));
+                if (row) {
+                    return { npc, row };
+                }
+                shown ||= !!menu;
             }
             if (tries === 20) {
                 throw new Error(`${name} never came within the player's reach for ${option}.`);
             }
-            if (npc && !menu) {
+            if (here.length && !shown) {
                 await player.camera('left', 20);
             }
             await time.advance(2);
@@ -271,16 +290,21 @@ describe("Black Knights' Fortress", () => {
             await itemOption('rs:dossier', 'Read');
             await time.advance(3);
             const box = await player.interfaces();
-            await time.advance(8);
+            await time.advance(10);
             return [...(box.widgets.dialogue ?? []), ...(box.widgets.chatbox ?? [])].map(widget => widget.text ?? '').join(' ');
         });
-        expect(boxed).toContain('Infiltrate fortress... sabotage secret weapon... self destruct in 3...2...1...');
+        expect(boxed).toContain('Infiltrate fortress... sabotage secret weapon... self destruct in 3...2...ARG!');
         const shown = seen.filter(o => o.type === 'self.animation' || o.type === 'self.graphic').filter(o => Number(o.id) !== -1);
         const reading = shown.find(o => o.type === 'self.animation' && o.id === 4549)!;
         const explosion = shown.find(o => o.type === 'self.graphic' && o.id === 770)!;
-        const cooling = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
-        expect([reading, explosion, cooling].every(Boolean)).toBe(true);
-        expect([explosion.tick - reading.tick, cooling.tick - explosion.tick]).toEqual([4, 2]);
+        const burnt = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
+        expect([reading, explosion, burnt].every(Boolean)).toBe(true);
+        // BWtNP4NQMhs (17 July 2007), 3:16.8 to 3:21.65; nothing to click in the box, which goes by itself
+        expect([explosion.tick - reading.tick, burnt.tick - reading.tick]).toEqual([8, 8]);
+        // BK_explosion with it: RVpmQL_ZljY (12 March 2013), 1:14.57 and 1:31.98
+        expect(ofType(seen, 'message.PlaySound', 'soundId')).toContainEqual({ tick: explosion.tick, id: 1418 });
+        expect(boxed).not.toContain('Click here to continue');
+        expect(server().interfaceState.chatboxWidget).toBeFalsy();
         expect(held('rs:dossier')).toBe(0);
         const lines = await talkTo('Sir Amik Varze');
         expect(lines).toContain("Here's the dossier on the case.");
@@ -320,6 +344,7 @@ describe("Black Knights' Fortress", () => {
         await operate('Sturdy door', { x: 3016, y: 3514 }, 'Open');
         expect(at()).toBe('3016,3514,0');
         expect(await talkTo('Fortress Guard')).toContain('Hey! Get back on duty!');
+        await goTo(BESIDE_ENTRANCE);
         // The door and the wall as OSRS recorded them (1698): their open leaves for two ticks, and their own sounds
         const { seen } = await observing(async () => {
             await operate('Sturdy door', { x: 3016, y: 3514 }, 'Open');
@@ -349,9 +374,11 @@ describe("Black Knights' Fortress", () => {
         expect(server().position.level).toBe(2);
         await operate('Ladder', { x: 3025, y: 3513 }, 'Climb-down');
         expect(at()).toBe('3025,3514,1');
-        const { shouts } = await operate('Sturdy door', { x: 3025, y: 3511 }, 'Open');
+        const { result, seen } = await observing(() => operate('Sturdy door', { x: 3025, y: 3511 }, 'Open'));
         expect(at()).toBe('3025,3511,1');
-        expect(shouts).toContain('Die, intruder!');
+        expect(result.shouts).toContain('Die, intruder!');
+        // bigdoor_open here too: OSRS recording 469, t5949
+        expect(ofType(seen, 'message.PlaySound', 'soundId').map(shown => shown.id)).toContain(46);
     }, 240_000);
 
     it('bends to listen at the grill and overhears the witch’s plan', async () => {
@@ -359,15 +386,19 @@ describe("Black Knights' Fortress", () => {
         expect(server().position.level).toBe(0);
         const { result: lines, seen } = await observing(() => operateTalking('Grill', { x: 3026, y: 3507 }, 'Listen-at'));
         listenedFrom = { x: server().position.x, y: server().position.y, level: server().position.level };
+        // And stands up again when the last line is heard
+        expect(ofType(seen, 'self.animation').map(shown => shown.id)).toContain(4197);
         const bending = ofType(seen, 'self.animation').find(shown => shown.id === 4195)!;
         const bent = ofType(seen, 'self.animation').find(shown => shown.id === 4552)!;
         expect([bending, bent].every(Boolean)).toBe(true);
         expect(bent.tick - bending.tick).toBe(2);
+        // Up again once he has heard it all (1Z7QAs_ydIY, 1 August 2007, 4:55)
+        expect(ofType(seen, 'self.animation').some(shown => shown.id === 4197 && shown.tick > bent.tick)).toBe(true);
         expect(lines).toContain("So... how's the secret weapon coming along?");
         expect(lines).toContain("It's taken me FIVE YEARS, but it's almost ready.");
         expect(lines).toContain('grown by my cousin Helda who lives in Draynor Manor.');
         expect(lines).toContain('THAT would ENTIRELY wreck the potion!');
-        expect(lines).toContain('Yeth, Mithreth.');
+        expect(lines).toContain('Yeth, Mithtreth.');
         expect(stage()).toBe(2);
         expect((await operate('Grill', { x: 3026, y: 3507 }, 'Listen-at', 3)).messages).toContain("I can't hear much right now.");
     }, 180_000);
@@ -396,8 +427,12 @@ describe("Black Knights' Fortress", () => {
     it('is warned off the knights’ meeting, goes in anyway, and climbs to the second secret wall', async () => {
         await goTo(BY_MEETING_DOOR);
         await clickInView(player, time, await loc('Door', { x: 3020, y: 3515 }), 'Open');
+        const putThere = jest.spyOn(server(), 'teleport');
         const { result: lines, shouts } = await hearing(() => talkThrough(player, time, ["I don't care. I'm going in anyway."], 120));
         expect(at()).toBe('3020,3515,0');
+        // They walk in, though the last box was answered between two ticks
+        expect(putThere).not.toHaveBeenCalled();
+        putThere.mockRestore();
 
         await operate('Ladder', { x: 3022, y: 3518 }, 'Climb-up');
         expect(server().position.level).toBe(1);
@@ -423,11 +458,11 @@ describe("Black Knights' Fortress", () => {
         expect(await cauldron()).toBe(0);
         const minimap = jest.spyOn(server().outgoingPackets, 'setMinimapState');
         const tabs = jest.spyOn(server().outgoingPackets, 'sendTabWidget');
-        const covers: { tick: number; black: boolean }[] = [];
+        const covers: { tick: number; widget: number }[] = [];
         const coverScreen = server().interfaceState.coverScreen.bind(server().interfaceState);
-        jest.spyOn(server().interfaceState, 'coverScreen').mockImplementation(widget => {
-            covers.push({ tick: scene.world.currentTick, black: widget === FULL_BLACK });
-            coverScreen(widget);
+        jest.spyOn(server().interfaceState, 'coverScreen').mockImplementation((widget, fill) => {
+            covers.push({ tick: scene.world.currentTick, widget });
+            return coverScreen(widget, fill);
         });
         const { result: lines, seen } = await observing(async () => {
             await useOn('rs:cabbage', 'Hole', { x: 3031, y: 3507 });
@@ -439,16 +474,18 @@ describe("Black Knights' Fortress", () => {
         });
         // Black between the throw and the scene, and again at the end; the minimap black and the tabs gone from the throw
         // to the end, not back for a moment in between: three videos of 2007
-        const blacks: number[] = [];
-        covers.forEach((cover, index) => {
-            const lasts = (covers[index + 1]?.tick ?? cover.tick) - cover.tick;
-            if (cover.black && covers[index - 1]?.black) {
-                blacks[blacks.length - 1] += lasts;
-            } else if (cover.black) {
-                blacks.push(lasts);
-            }
-        });
-        expect(blacks).toEqual([2, 1]);
+        const course = covers.map(({ tick, widget }) => [tick - covers[0].tick, widget]);
+        // The scene is there two ticks into the dark, which runs on over it; the light comes back eight ticks after it began to go
+        // (RVpmQL_ZljY, 12 March 2013, 7:13.6 to 7:18.6), and at the end as soon as the hole is there again (7:40.4)
+        expect(course.slice(0, 3)).toEqual([
+            [0, FADE],
+            [3, FULL_BLACK],
+            [8, FADE],
+        ]);
+        expect(course.slice(3).map(([tick, widget]) => [tick - course[3][0], widget])).toEqual([
+            [0, FADE],
+            [2, FADE],
+        ]);
         expect(minimap.mock.calls.map(([state]) => state)).toEqual([MinimapState.BLACK, MinimapState.BLACK, MinimapState.NORMAL]);
         const tabsBack = tabs.mock.calls.findIndex(([, widget]) => widget !== null);
         expect(tabsBack).toBe(2 * Object.values(tabIndex).length);
@@ -458,15 +495,18 @@ describe("Black Knights' Fortress", () => {
         expect(ofType(seen, 'self.graphic').map(shown => shown.id)).toContain(771);
         expect(ofType(seen, 'message.CreateProjectile', 'gfxId').map(shown => shown.id)).toEqual([772, 772]);
         expect(ofType(seen, 'message.CreateStationaryGFX').map(shown => shown.id)).toEqual([773]);
-        // The recording's sounds, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, cat_attack
+        // The films' sounds of 2013, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, BK_cauldron_bubbles
         const sounds = ofType(seen, 'message.PlaySound', 'soundId').map(shown => shown.id);
-        expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 333]);
-        // The Ruined Potion jingle (5), as the scene's camera takes over
+        expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 1415]);
+        // The Ruined Potion jingle (5), as the scene below is there, eight ticks after the throw; its camera two later, the witch's words sixteen
         const jingle = ofType(seen, 'message.PlayQuickSong', 'songId');
         expect(jingle.map(shown => shown.id)).toEqual([5]);
         // The area's music stops under it: the song "silence" (147), as recorded
         expect(ofType(seen, 'message.PlaySong', 'songId')).toContainEqual({ tick: jingle[0].tick, id: 147 });
-        expect(seen.some(o => o.type.startsWith('message.Cutscene') && o.tick === jingle[0].tick)).toBe(true);
+        const since = (tick: number | undefined) => (tick === undefined ? undefined : tick - jingle[0].tick);
+        expect(since(ofType(seen, 'self.animation').find(shown => shown.id === 4553)?.tick)).toBe(-8);
+        expect(since(seen.find(o => o.type.startsWith('message.Cutscene') && o.tick >= jingle[0].tick)?.tick)).toBe(2);
+        expect(since(seen.find(o => o.type === 'message.ShowChatboxWidget' && o.tick >= jingle[0].tick)?.tick)).toBe(16);
         // The witch cries and the captain panics
         const npcAnims = seen.filter(o => o.type === 'npc.animation').map(o => Number(o.animation));
         expect(npcAnims).toEqual(expect.arrayContaining([860, 2105]));

@@ -21,6 +21,46 @@
     ],
     "areas": [
         {
+            "name": "A player's own house, on the plot where all of them stand (RuneScape wiki, 5 January 2007; OSRS recordings)",
+            "song": "rs:home_sweet_home",
+            "box": {
+                "x": 6400,
+                "y": 6400,
+                "w": 104,
+                "h": 104
+            }
+        },
+        {
+            "name": "The beekeeper's field (OSRS recording 1875)",
+            "song": "rs:horizon",
+            "box": {
+                "x": 1920,
+                "y": 5034,
+                "w": 20,
+                "h": 22
+            }
+        },
+        {
+            "name": "The random events' pinball table (OSRS recording 1098)",
+            "song": "rs:pinball_wizard",
+            "box": {
+                "x": 1964,
+                "y": 5034,
+                "w": 17,
+                "h": 19
+            }
+        },
+        {
+            "name": "Leo the gravedigger's graveyard (OSRS recording 1150)",
+            "song": "rs:spooky",
+            "box": {
+                "x": 1920,
+                "y": 4992,
+                "w": 16,
+                "h": 16
+            }
+        },
+        {
             "name": "Mos Le'Harmless, the eastern shore north of the Trouble Brewing ground (UNVERIFIED, MT-33)",
             "song": "rs:life_s_a_beach",
             "box": {

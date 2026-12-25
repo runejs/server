@@ -6,6 +6,7 @@ import { queueHit, showBlock } from '../core/hits';
 import { playerMeleeRoll, resolveMelee } from '../core/rolls';
 import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
 
+// UNVERIFIED (MT-64), heard in no recording and on no film: impale by Lost City 377 alone.
 /** Impale: for a quarter of the bar, a blow a tenth harder, and the next one a tick later (Lost City 377, pvm_rune_claws.rs2). */
 const SHOW: SpecialShow = { animation: 923, graphic: 274, sound: 2534 };
 const DAMAGE = 1.1;

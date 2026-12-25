@@ -24,7 +24,7 @@
         "npc": "rs:lord_daquarius",
         "spawn_x": 2892,
         "spawn_y": 9680,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

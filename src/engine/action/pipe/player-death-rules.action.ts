@@ -23,6 +23,10 @@ export interface PlayerDeathRules {
     // Where what is lost falls: the instance the player died in unless said (a private arena's death in the shared
     // world, where the player can walk back for it)
     dropIn?: WorldInstance;
+    // What the chatbox says of it, when a place has its own words for a death there
+    says?: string;
+    // Whether the killer hears one of the game's lines on the loser; content that has its own says false. They do unless said
+    tellKiller?: boolean;
 }
 
 /**

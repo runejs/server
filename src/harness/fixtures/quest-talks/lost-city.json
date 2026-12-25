@@ -1,0 +1,180 @@
+{
+    "quest": "rs:lost_city",
+    "people": [
+        {
+            "npc": "rs:warrior",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello there traveller.",
+                            "MENU What are you camped out here for? | Do you know any good adventures I can go on?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: So let me get this straight: I need to search the trees around here for a leprechaun; and then when I find him, he will tell me where this 'Zanaris' is?",
+                            "npc: What? How did you know that? Uh... I mean, no, no you're very wrong. Very wrong, and not right at all, and I definitely didn't tell you about that at all."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, 5],
+                    "says": [
+                        [
+                            "player: Have you found anything yet?",
+                            "npc: We're still searching for Zanaris...GAH! I mean we're not doing anything here at all.",
+                            "player: I haven't found it yet either."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "player: Hey, thanks for all the information. It REALLY helped me out in finding the lost city of Zanaris and all.",
+                            "npc: Oh please don't say that anymore! If the rest of my party knew I'd helped you they'd probably throw me out and make me walk home by myself!",
+                            "npc: So anyway, what have you found out? Where is the fabled Zanaris? Is it all the legends say it is?",
+                            "player: You know.... I think I'll keep that to myself."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:archer:649",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Why are you guys hanging around here?",
+                            "npc: (ahem)...'Guys'?",
+                            "player: Uh... yeah, sorry about that. Why are you all standing around out here?",
+                            "npc: Well, that's really none of your business."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: So I hear theres a leprechaun around here who can show me the way to Zanaris?",
+                            "npc: ...W-what? How did you..?",
+                            "npc: No. You're wrong. Now go away."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, 5, "complete"],
+                    "says": [
+                        [
+                            "player: So you didn't find the entrance to Zanaris yet, huh?",
+                            "npc: Don't tell me a novice like YOU has found it!",
+                            "player: Yep. Found it REALLY easily too.",
+                            "npc: ...I cannot believe that someone like YOU could find the portal where experienced adventurers such as ourselves could not.",
+                            "player: Believe what you want. Enjoy your little camp fire."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:monk:651",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["player: Why are all of you standing around here?", "npc: None of your business. Get lost."]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Have you found the tree with the leprechaun yet?",
+                            "npc: No, we've looked for ages but haven't... Hey! Wait a minute! How did you know about that?",
+                            "player: Thanks for the information!",
+                            "npc: ...You tricked me. I'm not talking to you anymore."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, 5, "complete"],
+                    "says": [["npc: I already told you. I'm not talking to you anymore."]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:wizard:652",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Why are all of you standing around here?",
+                            "npc: Hahaha you dare talk to a mighty wizard such as myself? I bet you can't even cast windstrike yet amateur!",
+                            "player: ...You're an idiot."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Found that leprechaun yet?",
+                            "npc: Hahaha go away amateur! You're not worthy of joining our great group!",
+                            "player: ...right."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, 5, "complete"],
+                    "says": [
+                        ["npc: Hahaha you're such an amateur!", "npc: Go away and play with some cabbage amateur!", "player: ...right."]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:shamus",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Ay yer big elephant! Yer've caught me, to be sure! What would an elephant like yer be wanting wid ol' Shamus then?",
+                            "player: I'm not sure.",
+                            "npc: Well you'll have to be catchin' me again when yer are, elephant!",
+                            "box: The leprechaun magically disappears."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Ay yer big elephant! Yer've caught me, to be sure! What would an elephant like yer be wanting wid ol' Shamus then?",
+                            "player: I want to find Zanaris.",
+                            "npc: Zanaris is it now? Well well well... Yer'll be needing to be going to that funny little shed out there in the swamp, so you will.",
+                            "player: ...but... I thought... Zanaris was a city...?",
+                            "npc: Aye that it is!",
+                            "MENU How does it fit in a shed then? | I've been in that shed, I didn't see a city."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, 5, "complete"],
+                    "says": [
+                        [
+                            "npc: Ay yer big elephant! Yer've caught me, to be sure! What would an elephant like yer be wanting wid ol' Shamus then?",
+                            "MENU I'm not sure. | How do I get to Zanaris again?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

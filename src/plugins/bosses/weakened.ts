@@ -3,6 +3,7 @@ import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { callOffFight } from '../combat/core/call-off';
 import { combatStateOf, maxHitpointsOf, setHitpoints } from '../combat/core/combat-state';
 import { turnOn } from '../combat/core/turn-on';
 import { fightOf } from './boss-fight';
@@ -61,25 +62,32 @@ const box = (player: Player, message: string, held = false): Promise<boolean> =>
     dialogue([player], [(text: unknown) => message], held ? { held: true } : undefined);
 
 /**
- * Weakens a boss brought to nothing: nobody fights it, it becomes its weakened form, and the player is asked at once.
+ * Weakens a boss brought to nothing: nobody fights it from now on, and the tick after the blow it becomes its weakened form, is heard to,
+ * and the player is asked. It does not stir from its tile until it is finished or rises (OSRS recording 1843, t10167 to t10209).
  */
 export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
-    for (const actor of [npc, player]) {
-        const state = combatStateOf(actor);
-        if (state.target === npc || state.target === player) {
-            state.target = null;
-        }
+    combatStateOf(npc).laidLow = true;
+    callOffFight(npc, player);
+    npc.haltRandomMovement();
+    const state: Weakened = { player, boss: npc.key, step, asking: true };
+    weakened.set(npc, state);
+    void sink(npc, state);
+};
+
+const sink = async (npc: Npc, state: Weakened): Promise<void> => {
+    const { player, step } = state;
+    await activeWorld.ticks(1);
+    if (weakened.get(npc) !== state || !npc.exists) {
+        return;
     }
-    const boss = npc.key;
     npc.changeType(step.into);
     if (step.sound !== undefined) {
         player.playSound(step.sound);
     }
-    const state: Weakened = { player, boss, step, asking: false };
-    weakened.set(npc, state);
     if (step.lasts !== undefined) {
         void wearOff(npc, state, step.lasts);
     }
+    state.asking = false;
     void askAgain(npc, player);
 };
 
@@ -123,6 +131,8 @@ export const askAgain = async (npc: Npc, player: Player): Promise<void> => {
 /** The boss itself again, at full hitpoints. */
 const healed = (npc: Npc, boss: string): void => {
     npc.changeType(boss);
+    delete combatStateOf(npc).laidLow;
+    npc.resumeWandering();
     combatStateOf(npc).maxHitpoints = npc.skills.hitpoints.level;
     setHitpoints(npc, maxHitpointsOf(npc));
 };

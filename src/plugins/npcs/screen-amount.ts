@@ -1,7 +1,7 @@
 import type { Player } from '@engine/world/actor/player/player';
 import type { ParentWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
-import { take } from 'rxjs/operators';
+import { askNumber } from './ask-number';
 
 /**
  * The amount a trader's screen button asks for, read from its own text in the cache ("Buy 5", "Tan X", "Buy All", the
@@ -17,16 +17,6 @@ export const screenAmount = async (player: Player, widgetId: number, buttonId: n
     if (amount !== 'X') {
         return Number(amount);
     }
-    player.outgoingPackets.showNumberInputDialogue();
-    const asked = await new Promise<number | null>(resolve => {
-        const input = player.numericInputEvent.pipe(take(1)).subscribe(value => {
-            interrupted.unsubscribe();
-            resolve(value);
-        });
-        const interrupted = player.interrupted$.pipe(take(1)).subscribe(() => {
-            input.unsubscribe();
-            resolve(null);
-        });
-    });
+    const asked = await askNumber(player);
     return asked !== null && asked > 0 ? asked : null;
 };

@@ -31,6 +31,12 @@ const deliverAMessage = (player: Player, npc: Npc): DialogueTree => [
     ...givesMessage(player, npc),
 ];
 
+/**
+ * To somebody Romeo has not sent.
+ *
+ * UNVERIFIED (MR-94): the words of the three choices, and of what is said after each up to the message, are 2009scape's alone; no film,
+ * recording or transcript has them. A film would settle it.
+ */
 const notStarted = (player: Player, npc: Npc): DialogueTree => [
     juliet => [
         Mood.sad,
@@ -62,7 +68,7 @@ const notStarted = (player: Player, npc: Npc): DialogueTree => [
 ];
 
 const fromRomeo = (player: Player, npc: Npc): DialogueTree => [
-    player => [Mood.neutral, `Juliet, I come from Romeo. He begs me to tell you that he cares still.`],
+    player => [Mood.neutral, `Juliet, I come from Romeo.\nHe begs me to tell you that he cares still.`],
     juliet => [Mood.neutral, `Oh how my heart soars to hear this news! Please take this message to him with great haste.`],
     player => [Mood.neutral, `Well, I hope it's good news...he was quite upset when I left him.`],
     juliet => [
@@ -137,7 +143,10 @@ const stillThePotion = (player: Player): DialogueTree => [
     juliet => [Mood.neutral, `Fair luck to you, the end is close.`],
 ];
 
-const handsOverThePotion: DialogueTree = [
+/** The south balcony, where she drinks it. */
+const onTheBalcony = ({ position: { x, y } }: Npc): boolean => x >= 3155 && x <= 3161 && (y === 3425 || y === 3426);
+
+const handsOverThePotion = (npc: Npc): DialogueTree => [
     player => [
         Mood.neutral,
         `Hi Juliet! I have an interesting proposition for you...suggested by Father Lawrence. It may be the only way you'll be able to escape from this house and be with Romeo.`,
@@ -159,10 +168,16 @@ const handsOverThePotion: DialogueTree = [
         Mood.neutral,
         `Please go to Romeo and make sure he understands. Although I love his gormless, lovelorn soppy ways, he can be a bit dense sometimes and I don't want to wake up in that crypt on my own.`,
     ],
-    juliet => [
-        Mood.neutral,
-        `Before I swig this potion down, let me stand on the balcony so that I might see the sun one last time before I am committed to the crypt.`,
-    ],
+    // Not when she stands there already: three films of 2007 (wOOq9nJ4ih4, vvkgo0mo5xA, AJU5eVg5Zls) against one of her indoors
+    // (1grrZMIsT88, 3:39)
+    ...(onTheBalcony(npc)
+        ? []
+        : ([
+              juliet => [
+                  Mood.neutral,
+                  `Before I swig this potion down, let me stand on the balcony so that I might see the sun one last time before I am committed to the crypt.`,
+              ],
+          ] satisfies DialogueTree)),
 ];
 
 /** The balcony cutscene, then the potion is gone and Juliet in the crypt; cut short, the player keeps the potion. */
@@ -175,11 +190,19 @@ const drinksThePotion = async (player: Player): Promise<void> => {
     }
 };
 
+/** Once the quest is done: Lost City 377's juliet_postquest, and Old School's transcript. */
+const leftInTheCrypt: DialogueTree = [
+    juliet => [Mood.angry, `I sat in that cold crypt for ages waiting for Romeo.`],
+    juliet => [Mood.angry, `That useless fool never showed up.`],
+    juliet => [Mood.angry, `And all I got was indigestion.\nI am done with men like him.`],
+    juliet => [Mood.angry, `Now go away before I call my father!`],
+];
+
 export const talkToJuliet: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = stageOf(player);
     const talk = (tree: DialogueTree) => dialogue([player, { npc, key: 'juliet' }], tree);
     if (stage === 'complete') {
-        await talk([juliet => [Mood.angry, `Oh, Romeo, that no good scoundrel!`]]);
+        await talk(leftInTheCrypt);
     } else if (stage === Stage.notStarted) {
         await talk(notStarted(player, npc));
     } else if (stage === Stage.spokenRomeo) {
@@ -193,10 +216,11 @@ export const talkToJuliet: npcInteractionActionHandler = async ({ player, npc })
     } else if (stage === Stage.spokenApothecary) {
         if (!carries(player, CADAVA_POTION)) {
             await talk(stillThePotion(player));
-        } else if ((await talk(handsOverThePotion)) && carries(player, CADAVA_POTION)) {
+        } else if ((await talk(handsOverThePotion(npc))) && carries(player, CADAVA_POTION)) {
             await drinksThePotion(player);
         }
     } else if (stage === Stage.julietCrypt) {
+        // UNVERIFIED (MR-94): her words are 2009scape's alone. A film would settle it.
         await talk([juliet => [Mood.neutral, `Quickly! Go and tell Romeo the plan!`], player => [Mood.neutral, `I'm on my way!`]]);
     }
 };

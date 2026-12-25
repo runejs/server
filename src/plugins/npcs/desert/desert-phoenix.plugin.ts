@@ -11,11 +11,11 @@ import { STUNNED_GRAPHIC, Seq, ThievingSound, thievingLevel } from '@plugins/ski
 
 /**
  * The Desert Phoenix by the Ruins of Uzer (11 April 2005), whose tail-feather makes The Golem's pen: a level 25 theft that
- * asks nothing of the quest (Lost City 377's golem_phoenix.rs2). The theft itself is OSRS capture 3333's, line, animation
- * and sound.
+ * asks nothing of the quest (Lost City 377's golem_phoenix.rs2). The theft is OSRS capture 3333's, line, animation and sound, and the
+ * failure capture 1788's (t4360 to 4363).
  *
- * UNVERIFIED (OO-9): the odds, which Lost City took from a warrior's pocket; and how long it stuns, a warrior's too. Its
- * failure is Lost City's, with no recording of one. Recordings of failed grabs would settle all three.
+ * UNVERIFIED (OO-9): the odds, which Lost City took from a warrior's pocket; and how long it stuns, a warrior's too: the one recorded
+ * was over by the eighth tick. Recordings of more failed grabs would settle both.
  */
 const FEATHER = 'rs:phoenix_feather';
 const PEN = 'rs:phoenix_quill_pen';
@@ -26,6 +26,7 @@ const STUN_TICKS = 8;
 const STUN_DAMAGE = 1;
 /** firebird_attack */
 const PECK_ANIMATION = 115;
+const SQUAWK_SOUND = 'rs:sound/terrorbird_attack';
 
 /** One feather or pen to a player, wherever they keep it. */
 const hasOne = (player: Player): boolean => [FEATHER, PEN].some(key => player.inventory.has(gameId(key)) || player.bank.has(gameId(key)));
@@ -51,15 +52,15 @@ const grabFeather: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
     npc.say('Squawk!');
-    npc.face(player, false);
+    player.playSound(SQUAWK_SOUND);
     player.sendMessage('You fail to grab the feather.');
     await player.delayManager.scriptDelay(0);
+    npc.face(player, false);
     player.playGraphics(STUNNED_GRAPHIC);
     player.playAnimation(blockAnimationFor(player));
     npc.playAnimation(PECK_ANIMATION);
     player.playSound(ThievingSound.STUNNED);
-    await player.delayManager.scriptDelay(0);
-    dealDamage(player, { damage: STUN_DAMAGE });
+    dealDamage(player, { damage: STUN_DAMAGE, atOnce: true });
     player.sendMessage("You've been stunned!");
     await player.delayManager.applyDelay(STUN_TICKS);
 };

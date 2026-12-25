@@ -93,7 +93,7 @@ describe('slayer', () => {
         expect(bestMaster(100, 50)).toBe('duradel');
     });
 
-    it("gives no task whose monsters stand nowhere: the Stronghold of Security's, and those of quests the world lacks", () => {
+    it('gives no task whose monsters stand nowhere: those of quests the world lacks', () => {
         // Brought out by a script: fished up, or out of a fungus, a shadow or a hole in the wall, which do stand somewhere
         const broughtOut: Record<string, string[]> = {
             mogres: [],
@@ -106,7 +106,7 @@ describe('slayer', () => {
         const marked = Object.entries(data.tasks).filter(([, task]) => 'nowhere' in task && task.nowhere);
         // A monster put in the world takes the mark off its task
         expect(marked.map(([id]) => id)).toEqual(absent.map(([id]) => id));
-        expect(marked).toHaveLength(7);
+        expect(marked).toHaveLength(3);
         expect(
             Object.values(broughtOut)
                 .flat()
@@ -165,6 +165,20 @@ describe('slayer', () => {
             questDone: quest => !quest,
         }).map(each => each.task);
         expect(noQuest).not.toContain('banshees');
+    });
+
+    it.each([
+        ['rs:dragon_slayer', ['black_dragons', 'blue_dragons', 'bronze_dragons', 'green_dragons', 'iron_dragons', 'steel_dragons']],
+        ['rs:ernest_the_chicken', ['killerwatts']],
+        ['rs:lost_city', ['mutated_zygomites', 'otherworldly_beings']],
+    ])('keeps for those who have done %s: %s', (behind, tasks) => {
+        const given = (questDone: (quest?: string) => boolean) =>
+            slayerMasterIds().flatMap(id =>
+                eligibleAssignments(slayerMaster(id)!, { combatLevel: 126, slayerLevel: 99, questDone }).map(({ task }) => task),
+            );
+        const without = given(quest => quest !== behind);
+        const kept = given(() => true).filter(task => !without.includes(task));
+        expect([...new Set(kept)].sort()).toEqual(tasks);
     });
 
     it('has Turael replace only a task he never sets himself', () => {

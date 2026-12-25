@@ -10,6 +10,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import type { LandscapeObject } from '@runejs/filestore';
 import { opens, search } from '../../../../data/config/furniture.json';
+import { afterTheGesture } from './after-the-gesture';
 
 /**
  * The furniture of the game's houses and castles, with the game's own lines: crates, boxes, sacks, bookcases and hay
@@ -71,8 +72,6 @@ const searchBooks: objectInteractionActionHandler = async ({ player }) => {
 /** Mod Ash's odds, 25 October 2018 (the OSRS wiki's Haystack); 71 recorded searches gave 9 needles and 1 prick. */
 const SHARP_PERCENT = 2;
 const NEEDLE_PERCENT = 10;
-/** The sound of the one prick recorded (OSRS cap3179), and its delay in client cycles. */
-const PRICK_SOUND = { sound: 'rs:sound/human_hit_3', delay: 20 };
 
 /** Hay: a bend into it, and three ticks later a needle, something sharp, or nothing (OSRS caps 1718 and 3179). */
 const searchHay =
@@ -83,8 +82,7 @@ const searchHay =
         await pDelay(player, 2);
         const roll = Math.floor(random() * 100);
         if (roll < SHARP_PERCENT) {
-            dealDamage(player, { damage: 1 });
-            player.playSound(PRICK_SOUND.sound, 1, PRICK_SOUND.delay);
+            dealDamage(player, { damage: 1, atOnce: true });
             await dialogue([player], [player => [Mood.sad, `Ow! There's something sharp in there!`]]);
         } else if (roll < SHARP_PERCENT + NEEDLE_PERCENT) {
             giveOrDrop(player, { itemId: gameId('rs:needle'), amount: 1 });
@@ -96,24 +94,16 @@ const searchHay =
 
 const open =
     (openId: (object: LandscapeObject) => number, animation: number, ticks: number, sound?: string): objectInteractionActionHandler =>
-    ({ player, object }) => {
-        player.playAnimation(animation);
-        if (sound !== undefined) {
-            player.playSound(sound);
-        }
-        void player.instance.replaceGameObject(openId(object), object, ticks);
-    };
+    ({ player, object }) =>
+        afterTheGesture(player, { animation, sound }, () => void player.instance.replaceGameObject(openId(object), object, ticks));
 
 const shut =
     (closedId: number, sound?: string): objectInteractionActionHandler =>
-    ({ player, object }) => {
-        player.playAnimation(CLOSE_ANIMATION);
-        if (sound !== undefined) {
-            player.playSound(sound);
-        }
-        player.instance.despawnGameObject(object);
-        player.instance.showGameObject({ ...object, objectId: closedId });
-    };
+    ({ player, object }) =>
+        afterTheGesture(player, { animation: CLOSE_ANIMATION, sound }, () => {
+            player.instance.despawnGameObject(object);
+            player.instance.showGameObject({ ...object, objectId: closedId });
+        });
 
 /** Coffins: a line and a creak each way, and no animation (Lost City 377's coffins.rs2). */
 // UNVERIFIED (SO-4): the lines and the time it stays open are Lost City 377's; no recording has a coffin of these.

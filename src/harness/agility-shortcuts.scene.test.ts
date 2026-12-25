@@ -2,7 +2,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { clickInView } from './util/click-in-view';
+import { clickInView, clickThin } from './util/click-in-view';
 
 /**
  * 2004Scape's agility shortcuts, each used once from where a player comes to it: where it lands them and what it pays.
@@ -72,21 +72,19 @@ describe('agility shortcuts', () => {
         expect(await shortcut([2597, 3477], 2296, [2599, 3477], 'Walk-across', [2603, 3477])).toBeCloseTo(8.5);
     });
 
-    it('swings to Moss Giant Island', async () => {
-        // The 435 client draws no rope here (only the tree it hangs from), so no mouse finds it reliably: the click is
-        // the one its packet would make, straight into the object interaction
-        self().teleport(new Position(2707, 3209, 0));
+    // From the start of each swing: its rope hangs over the middle of the six tiles it takes
+    it.each([
+        ['to Moss Giant Island', [2709, 3209], [2708, 3209], [2704, 3209]],
+        ['back from it', [2705, 3205], [2706, 3205], [2709, 3205]],
+    ] as [string, [number, number], [number, number], [number, number]][])('swings %s', async (_, from, [x, y], to) => {
+        self().teleport(new Position(...from, 0));
         await time.advance(3);
-        const { activeWorld } = await import('@engine/world');
-        const { findObject } = await import('@engine/config/config-handler');
-        const rope = new Position(2705, 3209, 0);
-        const { object } = activeWorld.findObjectAtLocation(self(), 2322, rope);
         const before = xp();
-        self().actionPipeline.call('object_interaction', self(), object, findObject(2322), rope, 'swing-on', true);
-        for (let tick = 0; tick < 15 && where() !== '2704,3209,0'; tick++) {
+        await clickThin(player, time, { x, y }, 'Swing-on');
+        for (let tick = 0; tick < 15 && where() !== `${to},0`; tick++) {
             await time.advance(1);
         }
-        expect(where()).toBe('2704,3209,0');
+        expect(where()).toBe(`${to},0`);
         await time.advance(6);
         expect(xp() - before).toBeCloseTo(3);
     });

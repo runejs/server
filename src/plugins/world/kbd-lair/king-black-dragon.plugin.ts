@@ -54,6 +54,7 @@ const BREATHS: Record<Kind, Breath> = {
     fiery: { animation: 81, travel: 393, sound: 585, unprotected: "You're horribly burnt by the dragon's fiery breath!" },
     toxic: { animation: 83, travel: 394, sound: 587, unprotected: "You're badly scalded by the dragon's toxic breath!" },
     icy: { animation: 82, travel: 395, sound: 586, unprotected: "You're chilled to the bone by the dragon's icy breath!" },
+    // UNVERIFIED (MT-64), heard in no recording and on no film: lightningbreath by Lost City 377 alone.
     shocking: { animation: 84, travel: 396, sound: 584, unprotected: "You're zapped by the dragon's shocking breath!" },
 };
 /** Fire from afar comes from the middle head alone (Lost City). */
@@ -128,7 +129,10 @@ const harm = (npc: Npc, player: Player, kind: Kind): number => {
     }
     if (kind === 'fiery') {
         if (guard === 'prayer') {
-            player.sendMessage("You manage to resist some of the dragon's fiery breath!");
+            // UNVERIFIED (CB-59): the line is Vorkath's in OSRS's recordings; an ordinary dragon's "Your prayers resist some of the
+            // dragon fire!" is on a film of 20 September 2006 (lSV2whAirvY, 0:40). At him on 8 March 2006 nothing is said to a praying
+            // player (R3ozXHcQkgs, 1:14 to 1:32). A film of one at him from the autumn of 2006, the chat in view, would settle it.
+            player.sendMessage("Your prayers resist some of the dragon's fiery breath!");
         } else if (guard === 'bare') {
             player.sendMessage(BREATHS.fiery.unprotected);
         }

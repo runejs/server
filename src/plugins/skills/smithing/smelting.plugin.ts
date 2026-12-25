@@ -1,6 +1,7 @@
 import type { ButtonActionHook, buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ItemOnObjectActionHook, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { questMap } from '@engine/plugins/loader';
@@ -124,6 +125,10 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
             return;
         }
 
+        if (skillTurnTaken(player, { work: 'smelting' })) {
+            return;
+        }
+
         player.playAnimation(animationIds.smelting);
         player.outgoingPackets.playSound(soundIds.smelting);
         if (bar.processMessage) {
@@ -239,6 +244,9 @@ export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) =>
     if (!player.hasItemInInventory(gameId('rs:steel_bar'))) {
         return;
     }
+    if (skillTurnTaken(player, { work: 'cannonballs' })) {
+        return;
+    }
 
     player.sendMessage('You heat the steel bar into a liquid state.');
     player.playAnimation(animationIds.smelting);
@@ -262,7 +270,7 @@ export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) =>
  * An ore used on a furnace smelts one bar; coal, or iron with the coal and the level for it, makes steel.
  *
  * UNVERIFIED (SM-1): Lost City 377's `smelt_ore`, which is 2004's. Whether 2006 opened screen 311 here instead is unknown; a
- * 2005-07 video of an ore used on a furnace would settle it.
+ * 2005-07 video of an ore used on a furnace would settle it. Blurite, which that game had no bar of, goes as the others do (QE-5).
  */
 export const smeltOre: itemOnObjectActionHandler = async ({ player, item }) => {
     const steel =
@@ -301,6 +309,8 @@ export default {
             objectIds: furnacesToUse,
             itemIds: [...oreBars.keys()],
             walkTo: true,
+            // Lost City 377's smelt_ore; the other things a furnace is used for wait nothing there
+            scriptArriveDelay: true,
             handler: smeltOre,
         } as ItemOnObjectActionHook,
         {

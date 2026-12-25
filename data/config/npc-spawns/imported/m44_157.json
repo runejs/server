@@ -66,7 +66,7 @@
         "npc": "rs:guard:1150",
         "spawn_x": 2857,
         "spawn_y": 10075,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -199,7 +199,7 @@
         "spawn_x": 2844,
         "spawn_y": 10057,
         "spawn_level": 1,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

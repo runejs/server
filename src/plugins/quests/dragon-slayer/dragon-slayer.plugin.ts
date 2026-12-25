@@ -9,14 +9,14 @@ import { offerAtDuke } from '@plugins/quests/rune-mysteries/duke-horacio';
 import { heroesArmourRule } from './armour';
 import { talkToBentnozeForDragonSlayer } from './bentnoze';
 import { closeChest, openChest, searchChest } from './chests';
-import { climbDownRockOpening, climbRope, elvargDied, openLeftGate, openRightGate, openSecretWall } from './crandor';
+import { climbDownRockOpening, climbRope, elvargDying, openLeftGate, openRightGate, openSecretWall } from './crandor';
 import { joinPieces, studyMap } from './crandor-map';
 import { offersShield, shieldBranch } from './duke-horacio';
 import { MINE_CHEST, openMagicDoor } from './dwarven-mine';
 import { talkToGuildmaster } from './guildmaster';
 import { DRAGON_SLAYER_JOURNAL } from './journal';
 import { talkToJenkins, talkToKlarense } from './klarense';
-import { boardShip, climbDownIntoHold, climbUpToDeck, leaveShip, plankOnHole, repairHole } from './lady-lumbridge';
+import { boardShip, climbDownIntoHold, climbUpToDeck, itemOnHole, leaveShip, repairHole } from './lady-lumbridge';
 import {
     MELZARS_CHEST,
     climbDownToCellar,
@@ -53,7 +53,6 @@ import {
     ORACLE,
     ORANGE_KEY,
     OZIACH,
-    PLANK,
     QUEST_ID,
     RED_KEY,
     REWARD_XP,
@@ -103,6 +102,7 @@ export default {
                     rewardText: ['Ability to wear Rune', 'Platebody', '18,650 Strength XP', '18,650 Defence XP'],
                     itemId: gameId(RUNE_PLATEBODY),
                     modelZoom: 220,
+                    jingle: 'rs:quest_complete_1',
                 },
                 // stat_advance(strength, 186500) and stat_advance(defence, 186500)
                 giveRewards: (player: Player): void => {
@@ -155,7 +155,7 @@ export default {
         },
         { type: 'npc_death', npcs: WORMBRAIN, handler: wormbrainDied },
         { type: 'npc_death', npcs: [MAZE_RAT, MAZE_GHOST, MAZE_SKELETON, MAZE_ZOMBIE, MELZAR, MAZE_DEMON], handler: mazeCreatureDied },
-        { type: 'npc_death', npcs: ELVARG, handler: elvargDied },
+        { type: 'npc_dying', npcs: ELVARG, handler: elvargDying },
         // The map
         {
             type: 'item_interaction',
@@ -240,7 +240,7 @@ export default {
         },
         { type: 'object_interaction', objectIds: 'rs:object/2592', options: 'climb-up', walkTo: true, handler: climbUpToDeck },
         { type: 'object_interaction', objectIds: 'rs:object/2589', options: 'repair', walkTo: true, handler: repairHole },
-        { type: 'item_on_object', objectIds: 'rs:object/2589', itemIds: PLANK, walkTo: true, handler: plankOnHole },
+        { type: 'item_on_object', objectIds: 'rs:object/2589', walkTo: true, handler: itemOnHole },
         // Crandor: the rock opening and the rope, the secret wall to Karamja, and Elvarg's gates
         { type: 'object_interaction', objectIds: 'rs:object/2609', options: 'climb-down', walkTo: true, handler: climbDownRockOpening },
         { type: 'object_interaction', objectIds: 'rs:object/2610', options: 'climb', walkTo: true, handler: climbRope },

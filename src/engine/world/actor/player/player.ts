@@ -62,7 +62,6 @@ import type { ContainerUpdateEvent } from '@engine/world/items/item-container';
 import { ItemContainer, getItemFromContainer } from '@engine/world/items/item-container';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
 import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
-import { onCustomMap } from '@engine/world/map/region';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
 import { PlayerMusic } from '@engine/world/sound/player-music';
@@ -71,7 +70,7 @@ import { filestore, serverConfig } from '@server/game/game-server';
 import { startsOnTutorialIsland } from '@server/game/game-server-config';
 import { Subject } from 'rxjs';
 import { v4 } from 'uuid';
-import { Actor } from '../actor';
+import { Actor, queueSettled } from '../actor';
 import { dialogue } from '../dialogue';
 import type { Npc } from '../npc';
 import type { SkillName } from '../skills';
@@ -106,20 +105,28 @@ export interface PlayerOption {
 
 export const playerOptions: PlayerOption[] = [
     {
+        // Third: "Challenge" is before it at the Duel Arena (Jagex's own picture of the menu, 2006), and the client answers a
+        // challenge in the chatbox with the first one's packet
         option: 'Follow',
-        index: 0,
+        index: 2,
         placement: 'BOTTOM',
     },
 ];
 
 /**
  * Offers another option on players, from content (a plugin's "Trade with"): players logging in from then on are shown
- * it in its place in the menu. A place already taken keeps what it has.
+ * it in its place in the menu. Options that are only there when shown may share a place, as they are never shown together; two others
+ * that want the same one are a fault of the content's: the plugin that asks second does not load, which stops a release (varbits:check).
  */
 export const registerPlayerOption = (option: PlayerOption): void => {
-    if (!playerOptions.some(existing => existing.index === option.index)) {
-        playerOptions.push(option);
+    if (playerOptions.some(existing => existing.option === option.option)) {
+        return;
     }
+    const inTheWay = playerOptions.find(({ index, onlyWhenShown }) => index === option.index && !(onlyWhenShown && option.onlyWhenShown));
+    if (inTheWay) {
+        throw new Error(`"${option.option}" and "${inTheWay.option}" want the same place (${option.index}) among the options on a player.`);
+    }
+    playerOptions.push(option);
 };
 
 /** How a character starts on Tutorial Island: in the RuneScape Guide's house (Lost City 377's start_tutorial), bare. */
@@ -177,12 +184,14 @@ export { Rights };
  * Lost City 377's engine has it (World.ts, TIMEOUT_NO_RESPONSE).
  */
 export const LINK_DEAD_TICKS = 100;
+/** And how long, at the very most, for what has to be finished first, as a death: past this something has failed, and it holds nobody. */
+export const FINISHED_BY_TICKS = 5 * LINK_DEAD_TICKS;
 
 /** What keeps a player in the world whose connection is gone, besides an encounter. */
 export interface LostPlayerHold {
     /** Kept while it says so, for LINK_DEAD_TICKS at most. */
     keeps: (player: Player) => boolean;
-    /** Kept while it says so, however long: what has begun with them is finished first. */
+    /** Kept while it says so, for FINISHED_BY_TICKS at most: what has begun with them is finished first. */
     finishes?: (player: Player) => boolean;
     /** Notes, as a new login of theirs takes the place of the one who was kept, what it is to give to that one. */
     carries?: (player: Player) => (next: Player) => void;
@@ -234,6 +243,8 @@ export class Player extends Actor {
     public stanceOverride: number[] | null = null;
     /** The item a script shows in the player's right hand, their weapon and shield hidden, by game id; null when none. */
     public shownInHand: number | null = null;
+    /** Nothing of the player is drawn, for them or anybody else: a script has them out of the picture where they stand. */
+    public unseen: boolean = false;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
     /** Their friends, ignores and private chat, which the world's `social` looks after. */
@@ -256,6 +267,8 @@ export class Player extends Actor {
     private _inCipher: Isaac;
     private _outCipher: Isaac;
     private _linkDead = false;
+    /** A client took this character up again since its last update: what was sent while it was gone went nowhere. */
+    private cameBack = false;
     private readonly logoutListeners = new Set<() => void>();
     private readonly sidebarWidgets = new Map<SidebarTab, number | null>();
     private readonly _outgoingPackets: OutboundPacketHandler;
@@ -315,12 +328,8 @@ export class Player extends Actor {
         playerChunk.addPlayer(this);
 
         this.outgoingPackets.updateCurrentMapChunk();
-        this.outgoingPackets.chatboxMessage('Welcome to RuneJS.');
+        this.outgoingPackets.chatboxMessage(this.savedMetadata.welcome ?? 'Welcome to RuneJS.');
 
-        this.skills.values.forEach((skill, index) => this.outgoingPackets.updateSkill(index, this.skills.getLevel(index), skill.exp));
-
-        this.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, this.inventory);
-        this.outgoingPackets.sendUpdateAllWidgetItems(widgets.equipment, this.equipment);
         for (const item of this.equipment.items) {
             if (item) {
                 await this.equipmentEvent(item.itemId, 'equip');
@@ -391,14 +400,8 @@ export class Player extends Actor {
             });
         }
 
-        for (const playerOption of playerOptions.filter(({ onlyWhenShown }) => !onlyWhenShown)) {
-            this.outgoingPackets.updatePlayerOption(playerOption.option, playerOption.index, playerOption.placement);
-        }
-
-        this.updateBonuses();
-        this.updateCarryWeight(true);
-        this.updateQuestTab();
-        this.updateMusicTab();
+        this.tellOwnState();
+        this.startSong();
 
         this.inventory.containerUpdated.subscribe(event => this.inventoryUpdated(event));
         this.playerEvents.on('exp', amt => {
@@ -424,9 +427,7 @@ export class Player extends Actor {
 
         activeWorld.spawnWorldItems(this);
 
-        if (!this.metadata.customMap) {
-            this.chunkChanged(playerChunk);
-        }
+        this.chunkChanged(playerChunk);
 
         this.outgoingPackets.flushQueue();
         logger.info(`${this.username}:${this.worldIndex} has logged in.`);
@@ -441,38 +442,94 @@ export class Player extends Actor {
 
     /**
      * The client's connection has gone. A player whom an encounter or other content holds (`holdLostPlayers`: a fight, a
-     * death) stays in the world: it plays out without them (they can die in it), and they are logged out once it lets go of
-     * them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile picks the same character up
-     * (`reattach`). Anyone else is logged out at once.
+     * death), or who is in the middle of something (`comesToAnEnd`), stays in the world: it plays out without them (they can die in
+     * it), and they are logged out once it lets go of them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile
+     * picks the same character up (`reattach`). Anyone else is logged out at once.
      */
     public connectionLost(): void {
         if (!this.active || this._linkDead) {
             return;
         }
         const holds = [...lostPlayerHolds.values()];
-        const finishes = (): boolean => holds.some(hold => hold.finishes?.(this));
-        const kept = (): boolean => this.lock.has('encounter') || holds.some(hold => hold.keeps(this));
-        if (!kept() && !finishes()) {
+        const answering = this.hasBoxOpen();
+        const isHeld = (tick: number): boolean =>
+            (tick < FINISHED_BY_TICKS && holds.some(hold => hold.finishes?.(this))) ||
+            (tick < LINK_DEAD_TICKS &&
+                // A tick at least for what waited on the box about to be shut, which may hold them from then on
+                ((tick === 0 && answering) ||
+                    this.lock.has('encounter') ||
+                    this.delayManager.isDelayed() ||
+                    holds.some(hold => hold.keeps(this))));
+        const failed = (error: unknown): void => {
+            logger.error(`${this.username} is let go: what held them after their connection was lost failed.`);
+            logger.error(error);
+        };
+        const held = (tick: number): boolean => {
+            try {
+                return isHeld(tick);
+            } catch (error) {
+                failed(error);
+                return false;
+            }
+        };
+        if (!held(0)) {
             this.logout();
             return;
         }
         this._linkDead = true;
-        logger.info(`${this.username} lost their connection in a fight or the like; held in the world.`);
-        // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An encounter's own
-        // words stay up, for whoever reconnects to it
-        if (!this.lock.has('encounter')) {
-            this.interfaceState.closeAllSlots();
-        }
+        logger.info(`${this.username} lost their connection in the middle of something; held in the world.`);
+        const lost = this._socket;
+        // Not once a client has come back, though it be gone again in the same tick: that loss is waited out by itself, from its beginning
+        const isGone = (): boolean => this._linkDead && this._socket === lost;
         const holdOut = async (): Promise<void> => {
-            for (let tick = 0; this._linkDead && (finishes() || (tick < LINK_DEAD_TICKS && kept())); tick++) {
-                await activeWorld.ticks(1);
+            try {
+                // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An
+                // encounter's own words stay up, for whoever reconnects to it
+                if (!this.lock.has('encounter')) {
+                    this.interfaceState.closeAllSlots();
+                }
+                for (let tick = 0; isGone() && held(tick); tick++) {
+                    await activeWorld.ticks(1);
+                }
+            } catch (error) {
+                failed(error);
             }
-            if (this._linkDead) {
+            if (isGone()) {
                 this._linkDead = false;
                 this.logout();
             }
         };
         void holdOut();
+    }
+
+    /** Whether a window or box is open that a script may wait on. */
+    private hasBoxOpen(): boolean {
+        return this.interfaceState.hasModalOpen() || this.interfaceState.widgetOpen('chatbox');
+    }
+
+    /**
+     * Before the player leaves of their own will, lets what has begun with them come to its end: their windows are shut, which a
+     * conversation takes as walking away, and a script that holds them runs on until it lets go, LINK_DEAD_TICKS at most. So a fare
+     * that is paid gets them there, and a teleport's runes too. Lost City 377's engine lets nobody go before that (World.ts,
+     * processLogouts: closeModal, and then only one who `canAccess`).
+     *
+     * UNVERIFIED (CB-60): that the game of 2006 did so. A film of somebody logging out or shutting the window at sea or in the middle of
+     * a teleport, and where they come back, would settle it.
+     */
+    public async comesToAnEnd(): Promise<void> {
+        const answering = this.hasBoxOpen();
+        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.delayManager.isDelayed();
+        try {
+            if (answering) {
+                this.interfaceState.closeAllSlots();
+            }
+            for (let tick = 0; this.active && tick < LINK_DEAD_TICKS && goesOn(tick); tick++) {
+                await activeWorld.ticks(1);
+            }
+        } catch (error) {
+            logger.error(`${this.username} is let go: what was to come to its end before they leave failed.`);
+            logger.error(error);
+        }
     }
 
     /**
@@ -483,7 +540,10 @@ export class Player extends Actor {
      */
     public async makeWay(): Promise<((next: Player) => void) | null> {
         const holds = [...lostPlayerHolds.values()];
-        while (this._linkDead && holds.some(hold => hold.finishes?.(this))) {
+        const goesOn = (tick: number): boolean =>
+            (tick < FINISHED_BY_TICKS && holds.some(hold => hold.finishes?.(this))) ||
+            (tick < LINK_DEAD_TICKS && this.delayManager.isDelayed());
+        for (let tick = 0; this._linkDead && goesOn(tick); tick++) {
             await activeWorld.ticks(1);
         }
         if (!this.active) {
@@ -500,7 +560,8 @@ export class Player extends Actor {
 
     /**
      * A reconnecting client takes over a link-dead player: the game carries on writing to the new connection, and
-     * the client, which kept its own state through the reconnection, resumes where it was.
+     * the client, which kept its own state through the reconnection, resumes where it was. The world round it and the
+     * character's own state may have changed meanwhile, so its next update has all of that anew.
      */
     public reattach(socket: Socket, inCipher: Isaac, outCipher: Isaac): void {
         this._socket = socket;
@@ -508,6 +569,7 @@ export class Player extends Actor {
         this._outCipher = outCipher;
         this._outgoingPackets.attach(socket);
         this._linkDead = false;
+        this.cameBack = true;
         // Their client still shows what was closed while it was away
         if (!this.interfaceState.hasAnyOpen()) {
             this._outgoingPackets.closeActiveWidgets();
@@ -597,7 +659,10 @@ export class Player extends Actor {
         logger.info(`${this.username} has logged out.`);
     }
 
-    /** One who has left keeps no one: a script that still holds the player would hold everyone their client was shown. */
+    /**
+     * One who has left keeps no one: a script that still holds the player would hold everyone their client was shown. One who is back
+     * is shown them again.
+     */
     private forgetWhoWasNear(): void {
         this.trackedPlayers = [];
         this.trackedNpcs = [];
@@ -630,6 +695,37 @@ export class Player extends Actor {
         if (this._arena === arena) {
             this._arena = null;
         }
+    }
+
+    /**
+     * Tells the client the character's own state as the server has it: at a login, and again to a client that reconnects, which may have
+     * missed any of it. What belongs to a login alone (the greeting, the `player_init` hooks) is not in here.
+     */
+    private tellOwnState(): void {
+        this.skills.values.forEach((skill, index) => this.outgoingPackets.updateSkill(index, this.skills.getLevel(index), skill.exp));
+        this.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, this.inventory);
+        this.outgoingPackets.sendUpdateAllWidgetItems(widgets.equipment, this.equipment);
+        for (const { option, index, placement, onlyWhenShown } of playerOptions) {
+            if (!onlyWhenShown || this.shownPlayerOptions.has(option)) {
+                this.outgoingPackets.updatePlayerOption(option, index, placement);
+            }
+        }
+        this.updateBonuses();
+        this.updateCarryWeight(true);
+        this.outgoingPackets.updateRunEnergy(Math.floor(this._runEnergy / 100));
+        this.updateQuestTab();
+        this.updateMusicTab();
+    }
+
+    /**
+     * Has the client told again where it is and what and who is about: the map (which it passes over when it has that one), everybody
+     * near (it lets go of all it knew of, whom the update no longer counts), themselves with what they wear, and the state of the chunks.
+     */
+    private showWorldAnew(): void {
+        this.updateFlags.mapRegionUpdateRequired = true;
+        this.updateFlags.appearanceUpdateRequired = true;
+        this.forgetWhoWasNear();
+        this.refreshChunks();
     }
 
     /**
@@ -740,14 +836,18 @@ export class Player extends Actor {
      * but the client would never be sent the region, and `reset()` would then drop the flag.
      */
     public async update(): Promise<void> {
+        if (this.cameBack) {
+            this.cameBack = false;
+            this.showWorldAnew();
+            this.tellOwnState();
+            this.metadata.configs?.forEach((value, configId) => this.outgoingPackets.updateClientConfig(configId, value));
+        }
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
         if (regionSent) {
-            if (onCustomMap(this.position)) {
-                if (this.metadata.customMap) {
-                    this.outgoingPackets.constructMapRegion(this.metadata.customMap);
-                } else {
-                    logger.warn(`Player ${this.username} is in custom map area but has no custom map set.`);
-                }
+            const { map, cutOut } = this.instance;
+            const pieces = map?.covers(this.position) ? map : cutOut?.pieceAt(this.position) ? cutOut : null;
+            if (pieces) {
+                this.outgoingPackets.sendComposedMap(pieces);
             } else {
                 this.outgoingPackets.updateCurrentMapChunk();
             }
@@ -872,31 +972,48 @@ export class Player extends Actor {
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
      * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
      *
-     * `wait` is how many ticks it comes after it is asked for, and after the click that closes what was in its way (asked in
-     * the player's own turn, a tick at least). None for a quest's scroll, which opens in the tick its conversation's last page
-     * is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and all 31 recorded). One for a level-up, which is never on the
+     * `wait` is how many ticks it comes after it is asked for, and after the click that closes what was in its way. None for a
+     * quest's scroll, which opens in the tick its conversation's last page is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and
+     * all 31 recorded), and in that of a script's last pause (a treasure dug up, on film: SInMQzx1K1I 6:41.5, Gk55SKrpRGE 19:00.5);
+     * asked for by what was clicked itself, it comes the tick after ({@link goesOnFromPause}). One for a level-up, which is never on the
      * tick of its experience (34 at one tick, 93 at two), and comes a tick after a box is clicked away (cap1843 t7571): another
-     * level-up's too, which it never opens over (44 recorded, 36 of them one tick after; cap70 t3458, t3925).
+     * level-up's too, which it never opens over (44 recorded, 36 of them one tick after; cap70 t3458, t3925). So does a screen that
+     * is closed: a quest's scroll is gone, the game behind it seen, before the level-up opens (FVdWI8uTVH8, 25 May 2007, 5:41). A blow
+     * that shuts the scroll brings the level-up with it (zmYEl97Smxs, 21 July 2006, 3:45.4; FZZRg4PFBj8, 16 September 2006, 0:46.0).
      */
     public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
         const busy = (): boolean => this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen();
-        let ticks = turnClock.inProgress ? 1 : wait;
+        // The turn in which something was last closed: a click between two turns is played in the coming one, but a monster's blow comes
+        // before the player's turn, and what it closed was gone by then. The tick queue holds what is due while a screen is open, so it
+        // may come out of its wait in the very turn the screen is gone
+        let closedIn = -1;
+        const closings = this.interfaceState.closed.subscribe(() => {
+            closedIn = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
+        });
         try {
-            for (;;) {
-                await this.tickQueue.requestTicks({ ticks });
+            if (wait === 0 && this.goesOnFromPause) {
+                // The rest of the script's step first
+                await Promise.resolve();
                 if (!busy()) {
+                    show();
+                    return;
+                }
+            }
+            for (let ticks: number = wait; ; ticks = 1) {
+                await this.tickQueue.requestTicks({ ticks });
+                if (wait > 0) {
+                    // After all else the turn's queue brings, as Lost City's engine queue is played after the player's own: whoever
+                    // strikes back at the blow would shut it again
+                    await queueSettled();
+                }
+                if (!busy() && (wait === 0 || closedIn !== this.tickQueue.currentTick)) {
                     break;
                 }
-                while (busy()) {
-                    await this.tickQueue.requestTicks({ ticks: 1 });
-                }
-                if (wait === 0) {
-                    break;
-                }
-                ticks = wait;
             }
         } catch {
             return;
+        } finally {
+            closings.unsubscribe();
         }
         show();
     }
@@ -904,8 +1021,8 @@ export class Player extends Actor {
     /**
      * The quest's completion as the player sees it, as 2004scape's and Lost City's send_quest_complete play it from a
      * queued script: once no conversation or screen is open (a quest completed in a conversation's last step shows it
-     * after the conversation closes, not to be closed with it), the quest scroll with its item drawn as the item, a
-     * quest-complete jingle and "Congratulations! Quest complete!".
+     * after the conversation closes, not to be closed with it), the quest scroll with its item drawn as the item, the
+     * quest's jingle and "Congratulations! Quest complete!".
      */
     private showQuestComplete(questData: Quest): void {
         const scroll = questData.onComplete.questCompleteWidget;
@@ -933,7 +1050,7 @@ export class Player extends Actor {
             );
         }
         this.interfaceState.openWidget(widgets.questReward, { slot: 'screen', multi: false });
-        const jingle = jingleEvents.questComplete(random());
+        const jingle = scroll.jingle ?? jingleEvents.questComplete(random());
         if (jingle) {
             this.music.jingle(jingle);
         }
@@ -1195,10 +1312,22 @@ export class Player extends Actor {
         this.updateFlags.appearanceUpdateRequired = true;
     }
 
+    /** Takes the player out of the picture where they stand, or puts them back in it: the appearance is sent again. */
+    public setUnseen(unseen: boolean): void {
+        this.unseen = unseen;
+        this.updateFlags.appearanceUpdateRequired = true;
+    }
+
     /** Shows an item in the player's right hand, their weapon and shield hidden, or with null what they wield again. */
     public showInHand(itemId: number | null): void {
         this.shownInHand = itemId;
         this.updateFlags.appearanceUpdateRequired = true;
+    }
+
+    /** The option in a place of the menu: the one shown there, or else the first that ever is, which has its own answer elsewhere. */
+    public playerOptionAt(index: number): PlayerOption | undefined {
+        const here = playerOptions.filter(option => option.index === index);
+        return here.find(({ option }) => this.shownPlayerOptions.has(option)) ?? here[0];
     }
 
     /** Gives the player an option on other players that is not there from login, or takes it away. */
@@ -1784,10 +1913,8 @@ export class Player extends Actor {
         });
     }
 
-    /**
-     * Updates the player's music tab progress.
-     */
-    private updateMusicTab(): void {
+    /** Has a song to be listening to, and plays it for a player who chooses their own. */
+    private startSong(): void {
         if (!this.savedMetadata['currentSongIdPlaying']) {
             this.savedMetadata['currentSongIdPlaying'] = findSongIdAt(this.position);
         }
@@ -1795,7 +1922,12 @@ export class Player extends Actor {
         if (this.settings.musicPlayerMode === MusicPlayerMode.MANUAL) {
             this.playSong(this.savedMetadata['currentSongIdPlaying']);
         }
+    }
 
+    /**
+     * Updates the player's music tab progress.
+     */
+    private updateMusicTab(): void {
         Object.keys(musicRegions).forEach(key => {
             const musicData = musicRegions[key];
             let color = colors.red;

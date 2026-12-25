@@ -81,7 +81,7 @@ const ORACLE_RHYME = [
 /** `~ds_map_pieces`: each piece found, or where it is, until Ned has the map. */
 export const mapPieces = (stage: number, view: JournalView): string[] => {
     return [
-        view.melzarsPiece ? melzarsPieceDone : `One-third of the map is in ${red("Melzar's Maze")}, near ${red('Rimmington')}.`,
+        view.melzarsPiece ? melzarsPieceDone : `One-third of the map is in ${red("Melzar's Maze")}, near\n${red('Rimmington')}.`,
         ...(view.minePiece
             ? [minePieceDone]
             : view.state.oracle === Oracle.spokenToOracle

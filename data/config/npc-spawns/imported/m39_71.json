@@ -45,7 +45,7 @@
         "npc": "rs:tamayu:1169",
         "spawn_x": 2523,
         "spawn_y": 4567,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -59,7 +59,7 @@
         "npc": "rs:the_shaikahan:1173",
         "spawn_x": 2524,
         "spawn_y": 4567,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -94,14 +94,14 @@
         "npc": "rs:the_shaikahan:1173",
         "spawn_x": 2540,
         "spawn_y": 4566,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:tamayu:1170",
         "spawn_x": 2541,
         "spawn_y": 4565,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

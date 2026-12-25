@@ -2,6 +2,7 @@ import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.act
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
@@ -13,11 +14,11 @@ import { TRY_ONS } from './cutscenes';
 import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, grubfootFor, stageOf, wantedAt } from './stages';
 
 /**
- * Generals Bentnoze and Wartface. Their talk is the OSRS wiki's transcript, each general with his own lines whoever is
- * clicked: Wartface wants green, Bentnoze red. Its "Start the Goblin Diplomacy quest?" box is later OSRS; its two
- * answers are ordinary options here, worded as the player says them. Where a film of 2006 has other words, they are the
- * film's. While the quest is under way the third question is 2009scape's (where to get the armour, or handing it over), as
- * the transcript only says "above". Moods: goblin chat, and 2004scape's for the player where it has the line.
+ * Generals Bentnoze and Wartface, each with his own lines whoever is clicked: Wartface wants green, Bentnoze red. The talk is
+ * that of three films: 7 October 2006 (CZ0g7pr1-9g), 25 May 2007 (FVdWI8uTVH8) and 13 March 2013 (4AmdpaX2yb0, 0:17 to 0:52), which
+ * is the game of August 2007 and shows the quest taken on. The OSRS wiki's transcript is a later rewriting: it has other
+ * words at the offer, a way out of each menu and more to ask. 2009scape agrees with the films wherever they can be
+ * compared. What no film chooses is Lost City 377's, and OSRS's only where that has nothing. Moods: goblin chat, and 2004scape's for the player where it has the line.
  */
 
 type General = 'bentnoze' | 'wartface';
@@ -35,27 +36,21 @@ const speakers = (player: Player, npc: Npc) => {
     return [player, speaker('bentnoze'), speaker('wartface')];
 };
 
-/** The menu each talk comes back to: the first questions, or those after hearing of the goblin new century. */
-type Menu = 'topics' | 'moreTopics';
 type Label =
-    | Menu
     | 'opener'
     | 'looksFat'
     | 'notFat'
+    | 'topics'
     | 'why'
-    | 'newCentury'
     | 'peace'
-    | 'morePeace'
     | 'pick'
     | 'colours'
     | 'red'
     | 'green'
-    | 'different'
     | 'howToGetIt'
     | 'where'
     | 'whereArmour'
-    | 'whereDye'
-    | 'leave';
+    | 'whereDye';
 
 /** One of their five quarrels, picked at random each time. */
 const quarrels = (goTo: GoTo<Label>): DialogueTree[] => [
@@ -68,14 +63,7 @@ const quarrels = (goTo: GoTo<Label>): DialogueTree[] => [
         wartface => [Mood.goblin, `SHUT UP!`],
         bentnoze => [Mood.goblin, `Even this human think you look fat! Don't you, human?`],
         player => [Mood.neutral, `Um...`],
-        options => [
-            `Yes, he looks fat.`,
-            [goTo('looksFat')],
-            `No, he doesn't look fat.`,
-            [goTo('notFat')],
-            `I'll leave you to it.`,
-            [goTo('leave')],
-        ],
+        options => [`Yes, he looks fat.`, [goTo('looksFat')], `No, he doesn't look fat.`, [goTo('notFat')]],
     ],
     [
         wartface => [Mood.goblin, `I tell all goblins in village to wear green armour now!`],
@@ -85,7 +73,7 @@ const quarrels = (goTo: GoTo<Label>): DialogueTree[] => [
         wartface => [Mood.goblin, `Human! What colour armour they wearing out there?`],
         player => [Mood.neutral, `Half of them are wearing red and half of them green.`],
         wartface => [Mood.goblin, `Shut up human! They wearing green armour really! Human lying because he scared of you!`],
-        bentnoze => [Mood.goblin, `Human scared of me not you? Then you think me bigger general!`],
+        bentnoze => [Mood.goblin, `Human scared of me not you! Then you think me bigger general!`],
         wartface => [Mood.goblin, `What? Me mean...`],
         wartface => [Mood.goblin, `Shut up! Me bigger general!`],
         goTo('topics'),
@@ -116,13 +104,6 @@ const quarrels = (goTo: GoTo<Label>): DialogueTree[] => [
     ],
 ];
 
-const peace = (back: ReturnType<GoTo<Label>>): DialogueTree => [
-    player => [Mood.confused, `Wouldn't you prefer peace?`],
-    wartface => [Mood.goblin, `Goblins not so good at peace. Maybe peace be okay though, as long as it peace wearing green armour.`],
-    bentnoze => [Mood.goblin, `But green too much like skin. Nearly make you look naked!`],
-    back,
-];
-
 /** The talk from the quarrel on. `wanted` is the colour asked for, once the quest is under way. */
 const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => void): Parts<Label> => {
     /** The question about the armour itself, which the quest's stage and the player's pack decide. */
@@ -131,7 +112,8 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             return [`Do you want me to pick an armour colour for you?`, [goTo('pick')]];
         }
         return player.inventory.has(wanted.mail)
-            ? [`I have some ${wanted.colour} armour here.`, [...hasIt(wanted), execute(onHandingOver)]]
+            ? // UNVERIFIED (CQ-99): without a full stop, which the spoken line has: wsmyzUKOY14 (2013), 3:12 to 3:14, 3:59 and 4:36
+              [`I have some ${wanted.colour} armour here`, [...hasIt(wanted), execute(onHandingOver)]]
             : [`Where am I meant to get ${wanted.colour} armour?`, [goTo('howToGetIt')]];
     };
     const colour = wanted?.colour ?? 'orange';
@@ -156,67 +138,56 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
                 `Wouldn't you prefer peace?`,
                 [goTo('peace')],
                 ...aboutArmour(goTo),
-                `I'll leave you to it.`,
-                [goTo('leave')],
             ],
         ],
+        // UNVERIFIED (MF-144): this answer and the next, and that they lead back to the choice: Lost City 377's, 2009scape much the
+        // same. The films have both questions in the menu and ask neither. A film of either would settle it.
         why: goTo => [
             player => [Mood.confused, `Why are you arguing about the colour of your armour?`],
             bentnoze => [
                 Mood.goblin,
-                `We decide to celebrate goblin new century by changing colour of our armour. Brown get boring after a bit. We want change.`,
+                `We decide to celebrate goblin new century by changing colour of our armour, brown get boring after a bit.\nWe want change.`,
             ],
-            wartface => [
-                Mood.goblin,
-                `Problem is, we can't agree on new colour. We think maybe we use old goblin tribe colours, but Bentnoze from rubbish Thorobshuun tribe and me from much better Garagorshuun tribe.`,
-            ],
-            bentnoze => [Mood.goblin, `Thorobshuun tribe colour is red! Way better than silly green of Garagorshuun tribe.`],
-            wartface => [Mood.goblin, `Shut up!`],
-            goTo('moreTopics'),
+            wartface => [Mood.goblin, `Problem is they want different change to us.`],
+            goTo('topics'),
         ],
-        moreTopics: goTo => [
-            options => [
-                `What is the goblin new century?`,
-                [goTo('newCentury')],
-                `Wouldn't you prefer peace?`,
-                [goTo('morePeace')],
-                ...aboutArmour(goTo),
-                `I'll leave you to it.`,
-                [goTo('leave')],
-            ],
+        peace: goTo => [
+            player => [Mood.confused, `Wouldn't you prefer peace?`],
+            wartface => [Mood.goblin, `Yeah peace is good as long as it peace wearing green armour.`],
+            bentnoze => [Mood.goblin, `But green too much like skin. Nearly make you look naked!`],
+            goTo('topics'),
         ],
-        newCentury: goTo => [
-            player => [Mood.quiz, `What is the goblin new century?`],
-            bentnoze => [
-                Mood.goblin,
-                `Goblin century mark year of battle on Plain of Mud. That when Big High War God give goblin commandments.`,
-            ],
-            player => [Mood.quiz, `Big High War God?`],
-            wartface => [Mood.goblin, `Big High War God is god for goblins. He take us and make us strong, not stupid like humans.`],
-            bentnoze => [Mood.goblin, `Me bet Big High War God would pick red armour.`],
-            wartface => [Mood.goblin, `Shut up! Big High War God would hate you!`],
-            goTo('moreTopics'),
-        ],
-        peace: goTo => peace(goTo('topics')),
-        morePeace: goTo => peace(goTo('moreTopics')),
         pick: goTo => [
             player => [Mood.confused, `Do you want me to pick an armour colour for you?`],
-            wartface => [Mood.goblin, `Yes, as long as you pick green.`],
+            wartface => [Mood.goblin, `Yes as long as you pick green.`],
             bentnoze => [Mood.goblin, `No you have to pick red!`],
             goTo('colours'),
         ],
         colours: goTo => [
             options => [
-                `You should wear red.`,
+                `You should wear red`,
                 [goTo('red')],
-                `You should wear green.`,
+                `You should wear green`,
                 [goTo('green')],
                 `What about a different colour?`,
-                [goTo('different')],
-                `I'll leave you to it.`,
-                [goTo('leave')],
+                [
+                    player => [Mood.neutral, `What about a different colour? Not green or red?`],
+                    bentnoze => [Mood.goblin, `That would mean me wrong... but at least Wartface not right!`],
+                    wartface => [Mood.goblin, `Me dunno what that look like. Have to see armour before we decide.`],
+                    bentnoze => [Mood.goblin, `Human! You bring us armour in new colour!`],
+                    wartface => [Mood.goblin, `What colour we try?`],
+                    bentnoze => [Mood.goblin, `Orange armour might be good.`],
+                    execute(() => {
+                        if (stageOf(player) === 0) {
+                            player.setQuestProgress(QUEST_ID, Stage.wantsOrange);
+                        }
+                    }),
+                    wartface => [Mood.goblin, `Yep bring us orange armour.`],
+                ],
             ],
         ],
+        // UNVERIFIED (MF-144): what they say to red and to green, and that it leads back to the choice: the OSRS transcript's alone.
+        // The film of 2013 has both in the menu and takes neither; Lost City and 2009scape have none. A film of either would settle it.
         red: goTo => [
             player => [Mood.neutral, `You should wear red.`],
             bentnoze => [Mood.goblin, `See? Even stupid human think red best. Now we all wear red!`],
@@ -234,36 +205,10 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             bentnoze => [Mood.goblin, `Go away human. You not know anything.`],
             goTo('colours'),
         ],
-        different: goTo => [
-            player => [Mood.neutral, `What about a different colour?`],
-            bentnoze => [Mood.goblin, `That would mean me wrong... but at least Wartface not right!`],
-            wartface => [
-                Mood.goblin,
-                `Well Bentnoze never been right in his life. Still, maybe new colour good, but will have to see armour before decide.`,
-            ],
-            bentnoze => [Mood.goblin, `Human! You bring us armour in new colour!`],
-            options => [
-                `I can do that.`,
-                [
-                    player => [Mood.neutral, `I can do that.`],
-                    execute(() => {
-                        if (stageOf(player) === 0) {
-                            player.setQuestProgress(QUEST_ID, Stage.wantsOrange);
-                        }
-                    }),
-                    wartface => [Mood.goblin, `What colour we try?`],
-                    bentnoze => [Mood.goblin, `Orange armour might be good.`],
-                    wartface => [Mood.goblin, `Yep, bring us orange armour.`],
-                    goTo('howToGetIt'),
-                ],
-                `Actually, I think I'll leave you to it.`,
-                [player => [Mood.neutral, `Actually, I think I'll leave you to it.`]],
-            ],
-        ],
         howToGetIt: goTo => [
             player => [Mood.confused, `Where am I meant to get ${colour} armour?`],
             bentnoze => [Mood.goblin, `Well first you get goblin armour...`],
-            wartface => [Mood.goblin, `...and then you dye it ${colour}!`],
+            wartface => [Mood.goblin, `...And then you dye it ${colour}!`],
             bentnoze => [Mood.goblin, `Even human should be able to work that out!`],
             goTo('where'),
         ],
@@ -276,40 +221,59 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             wartface => [Mood.goblin, `There some spare armour around village somewhere. You can take that.`],
             bentnoze => [Mood.goblin, `It in crates somewhere. Can't remember which crates now.`],
         ],
-        // UNVERIFIED (CQ-53): that this answer ends the talk too, and that the player says the choice as it stands: the video chooses
-        // only the other, which does both. A film of this one chosen would settle it.
+        // UNVERIFIED (CQ-53): the answer, which 2009scape has and ends the talk with, and OSRS's transcript nearly the same: the
+        // video chooses only the other. A film of this one chosen would settle it.
         whereDye: () => [
             player => [Mood.confused, `But where do I get dye?`],
             bentnoze => [Mood.goblin, `You go north of here into wilderness. There you find many ways to die!`],
             player => [Mood.neutral, `No, D-Y-E, not D-I-E.`],
             wartface => [Mood.goblin, `Stupid Bentnoze, you not know how to spell!`],
             bentnoze => [Mood.goblin, `Shut up Wartface!`],
-            player => [Mood.neutral, `Do you know where I can get dye?`],
+            player => [Mood.neutral, `Do you know where I can get dye though?`],
             bentnoze => [Mood.goblin, `Me not know where dye come from.`],
             player => [Mood.neutral, `Well where did you get your red and green dye from?`],
             wartface => [Mood.goblin, `Some goblin or other, he steal it. Say he steal it from old witch in Draynor Village.`],
             bentnoze => [Mood.goblin, `Maybe you can get more dye from her?`],
         ],
-        leave: () => [player => [Mood.neutral, `I'll leave you to it.`]],
     };
 };
 
 const hasIt = ({ colour }: Wanted): DialogueTree => [player => [Mood.quiz, `I have some ${colour} armour here.`]];
 
+/** The quest's scroll opens within a tick or two of the quest's end (Player.showWhenFree), and is the player's to close. */
+const SCROLL_OPENS_IN = 2;
+/**
+ * Until the scroll is closed, and no tick longer: the level-up that waits for it comes a tick after, and is to be seen back in the
+ * village, as on both films.
+ */
+const scrollClosed = async (player: Player): Promise<void> => {
+    const open = (): boolean => !player.hasLeft && player.interfaceState.hasModalOpen();
+    for (let tick = 0; tick < SCROLL_OPENS_IN && !open(); tick++) {
+        await activeWorld.ticks(1);
+    }
+    while (open()) {
+        await activeWorld.ticks(1);
+    }
+};
+
 /**
  * Grubfoot tries the armour on; once he has (the cutscene played to its end) the generals keep the armour and want
  * the next colour, or, the brown, hand over the reward. Cut short, the player keeps the armour (2009scape takes it at
- * the cutscene's end).
+ * the cutscene's end). The scroll stands over the hut as the cutscene shows it, and the player is back in the village once it is
+ * closed: two films, 25 May 2007 (FVdWI8uTVH8, 5:33 to 5:42) and 7 October 2006 (CZ0g7pr1-9g, 5:57 and 9:00).
  */
 const tryItOn = async (player: Player, wanted: Wanted): Promise<void> => {
     const stage = stageOf(player);
-    if ((await playCutscene(player, TRY_ONS[wanted.colour])) !== 'finished') {
-        return;
-    }
-    if (stageOf(player) !== stage || player.removeFirstItem(wanted.mail) === -1) {
-        return;
-    }
-    player.setQuestProgress(QUEST_ID, wanted.next);
+    const handOver = async (): Promise<void> => {
+        if (stageOf(player) !== stage || player.removeFirstItem(wanted.mail) === -1) {
+            return;
+        }
+        player.setQuestProgress(QUEST_ID, wanted.next);
+        if (wanted.next === 'complete') {
+            await scrollClosed(player);
+        }
+    };
+    await playCutscene(player, TRY_ONS[wanted.colour], { atEnd: handOver });
 };
 
 /** 2004scape's quest_gobdip_complete, 2009scape's GoblinDiplomacy.finish: 200 Crafting XP and a gold bar. */

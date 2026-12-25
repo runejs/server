@@ -143,7 +143,7 @@
         "npc": "rs:jarvald:2438",
         "spawn_x": 2544,
         "spawn_y": 3761,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

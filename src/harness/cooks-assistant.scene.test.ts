@@ -3,10 +3,10 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
- * Cook's Assistant played through the client: the Cook's start (the options and lines of the 2006 rework, as
- * recording 1718 has them), one ingredient handed in, a relog, the rest handed in, the quest scroll, and the Cook's
+ * Cook's Assistant played through the client: the Cook's start (the options and lines of the 2006 rework), one ingredient handed in, a relog, the rest handed in, the quest scroll, and the Cook's
  * talk once the quest is done (OSRS wiki, Transcript:Cook (Lumbridge)).
  */
 describe("Cook's Assistant", () => {
@@ -18,6 +18,7 @@ describe("Cook's Assistant", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -32,6 +33,7 @@ describe("Cook's Assistant", () => {
         scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: IN_THE_KITCHEN, inventory: [id('rs:bucket_of_milk')] });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -52,9 +54,9 @@ describe("Cook's Assistant", () => {
             ]);
         }, 120_000);
 
-        it('offers the four 2006 options, the cake one worded as it is spoken', () => {
+        it('offers the four options of the 2006 rework', () => {
             expect(said).toContain('What am I to do?');
-            expect(said).toContain("You're a cook, why don't you bake me a cake?");
+            expect(said).toContain('Can you make me a cake?');
             expect(said).toContain('Nice hat!');
         });
 
@@ -109,14 +111,21 @@ describe("Cook's Assistant", () => {
     describe('handing in the rest', () => {
         let said: string;
         let scroll: string[];
+        let handed: Heard[];
 
         beforeAll(async () => {
             server().giveItem(id('rs:pot_of_flour'));
             server().giveItem(id('rs:egg'));
             await time.advance(1);
+            heard.splice(0);
             said = await talkToCook();
+            handed = heard.splice(0);
             scroll = ((await player.interfaces()).widgets.screen ?? []).map(widget => widget.text ?? '');
         }, 120_000);
+
+        it('is heard only as its scroll opens: lBk4UFWyPFU (25 February 2013), OSRS recording 1718', () => {
+            expect(handed.map(({ id }) => id)).toEqual([152]);
+        });
 
         it('ends as the 2006 Cook ends it', () => {
             expect(said).toContain("You've brought me everything I need! I am saved! Thank you!");

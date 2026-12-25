@@ -11,6 +11,7 @@ import { widgetScripts } from '@engine/world/config/widget';
 import type { Item } from '@engine/world/items/item';
 import { cleanData, fromNote, sameData, toNote } from '@engine/world/items/item';
 import type { ItemContainer } from '@engine/world/items/item-container';
+import { staysWithPlayer } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
 import { openBankPastPin, openPinSettings } from './bank-pin-screens';
@@ -53,7 +54,7 @@ export const depositItem: itemInteractionActionHandler = details =>
 /** Moves up to `amount` of the clicked item from the inventory to the bank: from the bank's screen or a deposit box. */
 export const depositToBank = (details: ItemInteractionAction, amount: number): void => {
     // Check if the player has the item
-    if (!details.player.hasItemInInventory(details.itemId)) {
+    if (!details.player.hasItemInInventory(details.itemId) || staysWithPlayer(details.player, details.itemId)) {
         return;
     }
 
@@ -294,7 +295,8 @@ export const btnAction: buttonActionHandler = details => {
 const bankerTalk = async (player: Player, banker: { npc: Npc | string; key: 'banker' }): Promise<'bank' | 'pin' | null> => {
     let choice: 'bank' | 'pin' | null = null;
     await dialogue(
-        [player, banker],
+        // Over the counter: they look at the player from where they stand (Lost City 377's ~chatnpcrange)
+        [player, { ...banker, minds: 'any' }],
         [
             banker => [Mood.quiz, `Good day, how may I help you?`],
             options => [

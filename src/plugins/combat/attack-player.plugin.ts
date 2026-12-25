@@ -10,18 +10,24 @@ import { attackRefused } from './core/attack-rules';
 import { isAutocasting } from './core/autocast';
 import { startCombat } from './core/combat-loop';
 import { combatStateOf, flinchTicks, isDying } from './core/combat-state';
-import { canAttackPlayer, pvpStrategy } from './core/pvp';
+import { FIGHT_OPTION, pvpStrategy } from './core/pvp';
+import { canAttackPlayer } from './core/pvp-terms';
 import { restoreSkull } from './core/skull';
+import { playerStrategy } from './core/strategies/player';
 import { isWalkingOn } from './core/walking-on';
 
 /**
- * The Attack option on another player: a fight under the Wilderness rules.
+ * The Attack option on another player, or a duellist's Fight: a fight under the rules of where they stand.
  */
 const attack: playerInteractionActionHandler = ({ player, otherPlayer }) => {
-    if (attackRefused(player, otherPlayer, isAutocasting(player) ? 'magic' : 'other') || !canAttackPlayer(player, otherPlayer)) {
+    const strategy = playerStrategy(player);
+    if (
+        attackRefused(player, otherPlayer, isAutocasting(player) ? 'magic' : 'other') ||
+        !canAttackPlayer(player, otherPlayer, strategy.means)
+    ) {
         return;
     }
-    startCombat(player, otherPlayer, pvpStrategy(player, otherPlayer));
+    startCombat(player, otherPlayer, pvpStrategy(player, otherPlayer, strategy));
 };
 
 /**
@@ -36,12 +42,16 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
     if (isWalkingOn(player)) {
         return;
     }
-    if (attackRefused(player, attacker, isAutocasting(player) ? 'magic' : 'other', true) || !canAttackPlayer(player, attacker)) {
+    const own = playerStrategy(player);
+    if (
+        attackRefused(player, attacker, isAutocasting(player) ? 'magic' : 'other', true) ||
+        !canAttackPlayer(player, attacker, own.means, true)
+    ) {
         return;
     }
     const state = combatStateOf(player);
     const now = player.tickQueue.currentTick;
-    const strategy = pvpStrategy(player, attacker);
+    const strategy = pvpStrategy(player, attacker, own);
     if (now >= state.nextAttackTick) {
         state.nextAttackTick = now + flinchTicks(strategy.speed(player));
     }
@@ -54,6 +64,8 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
  * puts Attack last on a player of a higher combat level, whatever placement it is sent.
  */
 registerPlayerOption({ option: 'Attack', index: 1, placement: 'BOTTOM', onlyWhenShown: true });
+/** A duellist's word for it, in the same place and first of all: a left click (on film: video HFp6hOkiCns, 16 July 2006, at 8:38). */
+registerPlayerOption({ option: FIGHT_OPTION, index: 1, placement: 'TOP', onlyWhenShown: true });
 
 const offerAttack = (player: Player): void => player.showPlayerOption('Attack', inWilderness(player.position));
 
@@ -67,7 +79,7 @@ const onLogin: playerInitActionHandler = ({ player }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:attack_player',
     hooks: [
-        { type: 'player_interaction', options: 'attack', walkTo: false, handler: attack },
+        { type: 'player_interaction', options: ['attack', FIGHT_OPTION.toLowerCase()], walkTo: false, handler: attack },
         { type: 'combat_hit', targets: 'player', sources: 'player', handler: retaliate },
         { type: 'player_init', handler: onLogin },
         { type: 'area_enter', areas: WILDERNESS_AREAS, handler: crossedBorder },

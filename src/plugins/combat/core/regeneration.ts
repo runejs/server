@@ -77,7 +77,8 @@ const regenerateHitpoints = async (actor: Actor, run: number): Promise<void> => 
             continue;
         }
         const hitpoints = hitpointsOf(actor);
-        if (hitpoints < maxHitpointsOf(actor)) {
+        // At nothing they have just been killed, in this very tick, and the death has not begun yet: a point back would call it off
+        if (hitpoints > 0 && hitpoints < maxHitpointsOf(actor)) {
             setHitpoints(actor, hitpoints + 1);
         }
         // An NPC's stats keep the common pace, however fast it heals
@@ -118,7 +119,20 @@ const restoreNpcStats = (npc: Npc): void => {
 const restoringSkills = (player: Player): number[] =>
     player.skills.values.map((_, skill) => skill).filter(skill => skill !== Skill.HITPOINTS && skill !== Skill.PRAYER);
 
+/** A place's own say over whether a player's skills come back to their levels there (the Rogues' Den's maze, where none does). */
+export type RestoringRule = (player: Player) => boolean;
+
+const restoringRules = new Map<string, RestoringRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setRestoringRule = (name: string, rule: RestoringRule): void => {
+    restoringRules.set(name, rule);
+};
+
 const nudgeSkill = (player: Player, skill: number, towards: 'up' | 'down'): void => {
+    if ([...restoringRules.values()].some(rule => !rule(player))) {
+        return;
+    }
     const { level, exp } = player.skills.get(skill);
     const base = player.skills.getLevelForExp(exp);
     if ((towards === 'up' && level < base) || (towards === 'down' && level > base)) {

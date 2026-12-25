@@ -1,0 +1,194 @@
+{
+    "quest": "rs:demon_slayer",
+    "people": [
+        {
+            "npc": "rs:gypsy_aris",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello young one. Cross my palm with silver and the future will be revealed to you.",
+                            "MENU Ok, here you go. | Who are you calling young one?! | No, I don't believe in that stuff. | With silver?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Greetings. How goes thy quest?",
+                            "player: I'm still working on it.",
+                            "npc: Well if you need any advice I'm always here, young one.",
+                            "MENU What is the magical incantation? | Where can I find Silverlight? | Stop calling me that! | Well I'd better press on with it."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 28],
+                    "says": [
+                        [
+                            "npc: How goes the quest?",
+                            "player: I found Sir Prysin. Unfortunately I haven't got the sword yet. He's made it complicated for me.",
+                            "npc: Ok, hurry, we haven't much time.",
+                            "MENU What is the magical incantation? | Well I'd better press on with it."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [29],
+                    "says": [
+                        [
+                            "npc: How goes the quest?",
+                            "player: I have the sword now. I just need to kill the demon, I think.",
+                            "npc: Yep, that's right.",
+                            "MENU What is the magical incantation? | Well I'd better press on with it. | Where can I find the demon?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Greetings young one.",
+                            "npc: You're a hero now. That was a good bit of demonslaying.",
+                            "MENU How do you know I killed it? | Thanks. | Stop calling me that!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:sir_prysin",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello, who are you?",
+                            "MENU I am a mighty adventurer. Who are you? | I'm not sure, I was hoping you could tell me."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Hello, who are you?",
+                            "MENU I am a mighty adventurer. Who are you? | I'm not sure, I was hoping you could tell me. | Gypsy Aris said I should come and talk to you."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 28],
+                    "says": [
+                        [
+                            "npc: So how are you doing with getting the keys?",
+                            "player: I haven't found any of them yet.",
+                            "MENU Can you remind me where all the keys were again? | I'm still looking."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [29],
+                    "says": [
+                        [
+                            "npc: Have you sorted that demon out yet?",
+                            "player: Not yet. And I, um, lost Silverlight.",
+                            "npc: Yes, I know, someone returned it to me. Take better care of it this time."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Hello. I've heard you stopped the demon, well done!",
+                            "MENU Yes, that's right. | Yes, although I'm afraid I've lost Silverlight."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:captain_rovin",
+            "talks": [
+                {
+                    "stages": [0, 1, 29, "complete"],
+                    "says": [
+                        [
+                            "npc: What are you doing up here? Only the palace guards are allowed up here.",
+                            "MENU I am one of the palace guards. | What about the King?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 28],
+                    "says": [
+                        [
+                            "npc: What are you doing up here? Only the palace guards are allowed up here.",
+                            "MENU I am one of the palace guards. | What about the King? | Yes I know, but this is important."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:traiborn",
+            "talks": [
+                {
+                    "stages": [0, 1, 29, "complete"],
+                    "says": [
+                        ["npc: Ello young thingummywut.", "MENU What's a thingummywut? | Teach me to be a mighty and powerful wizard."]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: Ello young thingummywut.",
+                            "MENU What's a thingummywut? | Teach me to be a mighty and powerful wizard. | I need to get a key given to you by Sir Prysin."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "npc: How are you doing finding bones?",
+                            "player: I haven't got any at the moment.",
+                            "npc: Never mind. Keep working on it."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "carried": ["rs:bones*25"],
+                    "says": [
+                        [
+                            "npc: How are you doing finding bones?",
+                            "player: I have some bones.",
+                            "npc: Give 'em here then.",
+                            "box: You give Traiborn 25 sets of bones.",
+                            "npc: Hurrah! That's all 25 sets of bones.",
+                            "npc: Wings of dark and colour too, Spreading in the morning dew; Locked away I have a key; Return it now, please, unto me.",
+                            "box: Traiborn hands you a key.",
+                            "player: Thank you very much.",
+                            "npc: Not a problem for a friend of Sir What's-his-face."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [28],
+                    "says": [
+                        [
+                            "npc: Ello young thingummywut.",
+                            "player: I've lost the key you gave to me.",
+                            "npc: Yes I know, it was returned to me. If you want it back you're going to have to collect another 25 sets of bones."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -53,8 +53,9 @@ export interface CombatSpell {
     // Its graphics, over the caster at 92 and on the target at 124 unless it names another height. The impact, or the
     // splash, shows as the flight ends, or this many client cycles after the cast (the god spells', which fly nothing)
     graphics: { cast?: number; castHeight?: number; projectile?: number; impact: number; impactHeight?: number; impactDelay?: number };
-    // A curse: the skill it lowers, by a constant plus a percentage of the target's base level
-    drain?: { skill: SkillName; constant: number; percent: number };
+    // A curse: the skill it lowers, by a constant plus a percentage of the level as it stands, and what a player is told of it when
+    // it is not "You feel weakened." (Confuse; both lines on a film of 18 October 2006, gVR4QA1ciD8)
+    drain?: { skill: SkillName; constant: number; percent: number; line?: string };
     // A binding: how many ticks the target is held for
     freeze?: number;
     // What a god spell or a Shadow spell lowers on a hit, without refusing the cast when it cannot

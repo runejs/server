@@ -1,5 +1,5 @@
-import { PlayerQuest } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
+import { PlayerQuest } from '@engine/config/quest-config';
 import { cutsceneProblems } from '@engine/world/actor/player/cutscene/problems';
 import { journalEntryFor } from '@engine/world/actor/player/quest';
 import { BLACK_KNIGHTS_FORTRESS_JOURNAL, notStartedJournal, startedJournal } from './journal';
@@ -98,7 +98,7 @@ describe("Black Knights' Fortress", () => {
         const lines = scene.steps.flatMap(step => ('dialogue' in step ? step.dialogue.map(line => line.text) : []));
         expect(lines[0]).toBe('Where has Greldo got to with that magic cabbage!');
         expect(lines[lines.length - 1]).toBe('Meow!');
-        // BK_cabbage_hit, BK_cabbage_land, cat_attack: the recording's; no bubbling, froth or explosion sound
-        expect(scene.steps.flatMap(step => ('sound' in step ? [step.sound.id] : []))).toEqual([1414, 1416, 333]);
+        // bk_cabbage_hit, bk_cabbage_land and bk_cauldron_bubbles, as on the films of 2013; the cat makes no sound on them
+        expect(scene.steps.flatMap(step => ('sound' in step ? [step.sound.id] : []))).toEqual([1414, 1416, 1415]);
     });
 });

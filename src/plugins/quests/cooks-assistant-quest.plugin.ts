@@ -133,7 +133,8 @@ const startQuestAction: npcInteractionActionHandler = details => {
             options => [
                 `What's wrong?`,
                 [],
-                `You're a cook, why don't you bake me a cake?`,
+                // Asked otherwise than it is spoken: doMzNSoNalU (29 January 2007, 0:12), Z02cqg2L0nM (29 July 2007, 0:07), 2009scape
+                `Can you make me a cake?`,
                 [
                     player => [Emote.HAPPY, `You're a cook, why don't you bake me a cake?`],
                     cook => [Emote.SAD, `*sniff* Don't talk to me about cakes...`],
@@ -192,6 +193,7 @@ const startQuestAction: npcInteractionActionHandler = details => {
                     `them in time now. He'll sack me! What will I do? I have four children and a goat to ` +
                     `look after. Would you help me? Please?`,
             ],
+            // Both answers, the second with its capital, on doMzNSoNalU (29 January 2007) and Z02cqg2L0nM (29 July 2007), 0:19 of each
             options => [
                 `I'm always happy to help a cook in distress.`,
                 [
@@ -206,7 +208,7 @@ const startQuestAction: npcInteractionActionHandler = details => {
                     player => [Emote.GENERIC, `So where do I find these ingredients then?`],
                     ingredientQuestions(player),
                 ],
-                `I can't right now, maybe later.`,
+                `I can't right now, Maybe later.`,
                 [
                     player => [Emote.GENERIC, `No, I don't feel like it. Maybe later.`],
                     cook => [Emote.ANGRY, `Fine. I always knew you Adventurer types were callous beasts. ` + `Go on your merry way!`],
@@ -368,6 +370,7 @@ export default {
                     rewardText: ['300 Cooking XP'],
                     itemId: gameId('rs:cake:0'),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => player.skills.cooking.addExp(300),
             },

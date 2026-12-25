@@ -1,0 +1,165 @@
+import { InterfaceState } from '@engine/interface/interface-state';
+import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
+import { WindowWatch, type Windows, asTheWorldsTick, compareWindows, tellWindowFaults, watchWindows, windowFaults } from './window-faults';
+
+jest.mock('@server/game/game-server', () => ({ serverConfig: {} }));
+jest.mock('@engine/config/config-handler', () => ({ widgets: { reportAbuse: 314, welcomeScreen: 378 }, xteaRegions: {} }));
+jest.mock('@engine/world', () => ({ activeWorld: {} }));
+
+const NONE: Windows = { fullscreen: null, screen: null, tabarea: null, chatbox: null, dialogue: null, overlay: null };
+
+/** A player's windows with a client that shows what it is given to show. */
+const player = () => {
+    const outgoingPackets = Object.assign(Object.create(OutboundPacketHandler.prototype), { queue: () => undefined });
+    const state = new InterfaceState({ outgoingPackets, interrupt: () => undefined } as never);
+    let shown: Windows | null = NONE;
+    const asked = jest.fn(async () => shown);
+    const watch = new WindowWatch(asked);
+    return {
+        state,
+        asked,
+        watch,
+        shows: (windows: Partial<Windows> | null) => (shown = windows && { ...NONE, ...windows }),
+        ticks: async (ticks: number) => {
+            for (let tick = 0; tick < ticks; tick++) {
+                await watch.afterTick(state);
+            }
+        },
+    };
+};
+
+describe('the windows the server has open, held against those the client shows', () => {
+    beforeEach(watchWindows);
+
+    it('are the same for a box answered and taken away, and for a dialogue, an overlay and a screen with its tab', async () => {
+        const { state, shows, ticks } = player();
+        state.openWidget(12, { slot: 'screen', multi: true });
+        state.openWidget(266, { slot: 'tabarea', multi: true });
+        state.openScreenOverlayWidget(24);
+        shows({ screen: 12, tabarea: 266, overlay: 24 });
+        await ticks(5);
+        state.closeAllSlots();
+        state.openWidget(241, { slot: 'chatbox', multi: true });
+        shows({ dialogue: 241, overlay: 24 });
+        await ticks(5);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
+    });
+
+    it('names the box the server took for closed and told nobody of', async () => {
+        const { state, shows, ticks } = player();
+        state.openWidget(94, { slot: 'chatbox' });
+        shows({ chatbox: 94 });
+        await ticks(4);
+        state.closeWidget('chatbox');
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: ['94 in chatbox'], lost: [] });
+    });
+
+    it('names one the client does not show, but not one the player has just clicked shut', async () => {
+        const { state, shows, ticks } = player();
+        state.openWidget(12, { slot: 'screen' });
+        shows({});
+        await ticks(3);
+        state.closeAllSlots();
+        await ticks(6);
+        expect(windowFaults().lost).toEqual([]);
+        state.openWidget(300, { slot: 'screen' });
+        await ticks(5);
+        expect(windowFaults()).toEqual({ left: [], lost: ['300 in screen'] });
+    });
+
+    it('names a box that stood till the scene cleared the screen by hand, but not one the server itself took away a tick later', async () => {
+        const { state, shows, ticks } = player();
+        for (const byHand of [false, true]) {
+            state.openWidget(94, { slot: 'chatbox' });
+            shows({ chatbox: 94 });
+            await ticks(4);
+            state.closeWidget('chatbox');
+            await ticks(1);
+            if (byHand) {
+                state.closeAllSlots();
+            } else {
+                await asTheWorldsTick(async () => state.closeAllSlots());
+            }
+            shows({});
+            await ticks(3);
+            expect(windowFaults().left).toEqual(byHand ? ['94 in chatbox'] : []);
+        }
+    });
+
+    it("asks the client nothing while the server's windows stay as they are", async () => {
+        const { state, asked, ticks } = player();
+        await ticks(50);
+        expect(asked).toHaveBeenCalledTimes(1);
+        state.openWidget(12, { slot: 'screen' });
+        state.closeAllSlots();
+        await ticks(50);
+        expect(asked).toHaveBeenCalledTimes(1);
+    });
+
+    it('finds at the end what no change told of, but not what the scene itself has just done', async () => {
+        const { state, shows, ticks, watch } = player();
+        await ticks(5);
+        shows({ screen: 399 });
+        await watch.atTheEnd(state);
+        expect(windowFaults().left).toEqual(['399 in screen']);
+        watchWindows();
+        state.openWidget(12, { slot: 'screen' });
+        await watch.atTheEnd(state);
+        expect(windowFaults().left).toEqual([]);
+    });
+
+    it('waits for the packet of an overlay lifted in the last tick, at the end and when the scene clears the screen', async () => {
+        const { state, shows, ticks, watch } = player();
+        state.coverScreen(120);
+        shows({ overlay: 120 });
+        await ticks(4);
+        state.uncoverScreen();
+        await ticks(1);
+        await watch.atTheEnd(state);
+        state.closeAllSlots();
+        shows({});
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
+    });
+
+    it('leaves alone the form the client opens by itself, a client that is gone, and a player who is not in the world', async () => {
+        expect(compareWindows(NONE, { ...NONE, screen: 314 })).toEqual({ left: [], lost: [] });
+        const { state, shows, ticks, watch } = player();
+        state.openWidget(12, { slot: 'screen' });
+        shows(null);
+        await ticks(6);
+        await watch.afterTick(null);
+        await watch.atTheEnd(null);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
+    });
+
+    describe('at the scene’s end', () => {
+        const before = process.env.RUNEJS_WINDOW_FAULTS;
+        const found = async (): Promise<void> => {
+            const { shows, ticks } = player();
+            shows({ screen: 399 });
+            await ticks(3);
+        };
+        afterEach(() => {
+            jest.restoreAllMocks();
+            if (before === undefined) {
+                delete process.env.RUNEJS_WINDOW_FAULTS;
+            } else {
+                process.env.RUNEJS_WINDOW_FAULTS = before;
+            }
+        });
+
+        it('are a line in its log, and red only when asked for', async () => {
+            const said = jest.spyOn(process.stdout, 'write').mockReturnValue(true);
+            delete process.env.RUNEJS_WINDOW_FAULTS;
+            tellWindowFaults();
+            expect(said).not.toHaveBeenCalled();
+            await found();
+            tellWindowFaults();
+            expect(said).toHaveBeenCalledWith('WINDOW LEFT: 399 in screen\n');
+            process.env.RUNEJS_WINDOW_FAULTS = 'red';
+            expect(tellWindowFaults).toThrow('WINDOW LEFT: 399 in screen');
+        });
+    });
+});

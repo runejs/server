@@ -47,7 +47,7 @@ visitShops('Morytania and the pirates', 144, visits, ({ self, trade }) => {
     it('has the ghost shopkeeper make sense to a wearer of the ghostspeak amulet alone', async () => {
         const deaf = await trade('rs:ghost_shopkeeper');
         expect(deaf.talk).toContain('Woooo wooo wooooo woooo');
-        expect(deaf.messages).toContain('You cannot understand the ghost.');
+        expect(deaf.talk).toContain('You cannot understand the ghost.');
         expect(deaf.screen).not.toContain('Port Phasmatys General Store');
         self().equipment.set(equipmentIndex('neck'), { itemId: gameId('rs:ghostspeak_amulet'), amount: 1 });
         expect((await trade('rs:ghost_shopkeeper')).screen).toContain('Port Phasmatys General Store');

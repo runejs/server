@@ -5,6 +5,7 @@ import type { Item } from '@engine/world/items/item';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { SURROUNDING_CHUNK_RADIUS } from '@engine/world/map/chunk-manager';
 import { CollisionMap } from '@engine/world/map/collision-map';
+import type { ComposedMap, MapOfPieces } from '@engine/world/map/composed-map';
 import { Occupancy } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
@@ -104,11 +105,46 @@ export class WorldInstance {
      */
     public readonly players: Map<string, Player> = new Map<string, Player>();
 
+    private _map: ComposedMap | null = null;
+    /** Whether the map's walls stand: they go with everything else as the last one leaves. */
+    private raised = false;
+
+    /** The world's map cut out for those in here, who see nothing beyond it; none for all of it. */
+    public cutOut: MapOfPieces | null = null;
+
     /**
      * Creates a new game world instance.
      * @param instanceId The instanceId to apply to this new world instance.
      */
     public constructor(public readonly instanceId: string) {}
+
+    /** The map of its own this instance has, where it is not the world's. */
+    public get map(): ComposedMap | null {
+        return this._map;
+    }
+
+    /**
+     * Gives the instance a map of its own, or another in place of the one it has. What content changed in the instance goes with the old map; items on the
+     * ground stay where they lie. Everybody in it is sent the new one.
+     */
+    public composeMap(map: ComposedMap): void {
+        const lying = [...this.chunkModifications.values()].flatMap(({ mods }) =>
+            [...mods.values()].flatMap(({ worldItems }) => worldItems),
+        );
+        this.chunkModifications.clear();
+        this._map = map;
+        map.raise(this);
+        this.raised = true;
+        for (const item of lying) {
+            const { chunk, mods } = this.getTileModifications(item.position);
+            mods.worldItems.push(item);
+            chunk.mods.set(item.position.key, mods);
+        }
+        for (const player of this.players.values()) {
+            player.updateFlags.mapRegionUpdateRequired = true;
+            player.refreshChunks();
+        }
+    }
 
     /**
      * Spawns a new world item in this instance.
@@ -129,6 +165,7 @@ export class WorldInstance {
             ...(item.data ? { data: item.data } : {}),
             position,
             owner,
+            droppedBy: owner,
             expires,
             respawns,
             instance: this,
@@ -596,6 +633,11 @@ export class WorldInstance {
      */
     public addPlayer(player: Player): void {
         this.players.set(player.username, player);
+        // The last one out took the walls along (removePlayer)
+        if (this._map && !this.raised) {
+            this._map.raise(this);
+            this.raised = true;
+        }
     }
 
     /**
@@ -609,6 +651,7 @@ export class WorldInstance {
 
         if (this.instanceId !== activeWorld.globalInstance.instanceId && this.players.size === 0) {
             this.chunkModifications.clear();
+            this.raised = false;
             const instancedNpcs = activeWorld.findNpcsByInstance(this.instanceId);
             instancedNpcs?.forEach(npc => npc.despawn());
         }

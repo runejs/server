@@ -1,0 +1,53 @@
+{
+    "quest": "rs:witchs_potion",
+    "people": [
+        {
+            "npc": "rs:hetty",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: What could you want with an old woman like me?",
+                            "MENU I am in search of a quest. | I've heard that you are a witch."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "says": [
+                        [
+                            "npc: So have you found the things for the potion?",
+                            "player: No, not yet.",
+                            "npc: Well I can't make the potion without them! Remember... You need an eye of newt, a rat's tail, an onion, and a piece of burnt meat. Off you go dear!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "carried": ["rs:onion", "rs:rats_tail", "rs:burnt_meat", "rs:eye_of_newt"],
+                    "says": [
+                        [
+                            "npc: So have you found the things for the potion?",
+                            "player: Yes I have everything!",
+                            "npc: Excellent, can I have them then?",
+                            "box: You pass the ingredients to Hetty and she puts them all into her cauldron. Hetty closes her eyes and begins to chant. The cauldron bubbles mysteriously.",
+                            "player: Well, is it ready?",
+                            "npc: Ok, now drink from the cauldron."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [75],
+                    "says": [["npc: Well are you going to drink the potion or not?"]]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        ["npc: How's your magic coming along?", "player: I'm practicing and slowly getting better.", "npc: Good, good."]
+                    ]
+                }
+            ]
+        }
+    ]
+}

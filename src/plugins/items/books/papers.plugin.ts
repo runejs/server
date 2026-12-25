@@ -92,7 +92,8 @@ const ORANGE_PAPYRUS = [
     'draining on the body...',
 ];
 
-const readLetter: itemInteractionActionHandler = ({ player }) => showScroll(player, LETTER);
+/** Elissa's letter: The Golem's, which reads it so. */
+export const readLetter: itemInteractionActionHandler = ({ player }) => showScroll(player, LETTER);
 
 const readTattered: itemInteractionActionHandler = async ({ player }) => {
     let reads = false;
@@ -169,7 +170,6 @@ const readTablet: itemInteractionActionHandler = async ({ player }) => {
 };
 
 const PAPERS: [string, itemInteractionActionHandler][] = [
-    ['rs:letter:4615', readLetter],
     ['rs:tattered_scroll', readTattered],
     ['rs:crumpled_scroll', readCrumpled],
     ['rs:bervirius_notes', readNotes],
