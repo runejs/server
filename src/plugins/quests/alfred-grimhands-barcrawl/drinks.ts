@@ -314,8 +314,9 @@ const runStep = async (player: Player, drink: Drink, step: Step): Promise<void> 
     } else if ('damage' in step) {
         const hitpoints = player.skills.getLevel('hitpoints');
         if (hitpoints > 0) {
-            player.interfaceState.closeAllSlots();
-            dealDamage(player, { damage: drinkDamage(hitpoints, step.damage) });
+            // In the very still the card is signed in, at the Rising Sun and the Flying Horse (hE2dmiDaoK4, 13 June 2013, 4:18.7 and
+            // 9:54.4), and three ticks after it at Blurberry's (12:02.5)
+            dealDamage(player, { damage: drinkDamage(hitpoints, step.damage), atOnce: true });
         }
     } else if ('say' in step) {
         player.forceChat(step.say);

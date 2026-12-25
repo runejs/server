@@ -3,7 +3,7 @@ import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { dialogueLine, readJournal, talkThrough } from './talk';
+import { dialogueLine, readJournal, talkThrough, talkUntil } from './talk';
 import type { Lockstep } from './time';
 
 /**
@@ -41,10 +41,18 @@ describe('Sheep Shearer', () => {
             .filter(observation => observation.type === 'message.ReceiveChatboxMessage')
             .map(observation => String(observation.message));
 
-    const talkToFred = async (choices: string[] = [], maxTicks?: number): Promise<string> => {
+    const goUpToFred = async (): Promise<void> => {
         const fred = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Fred the Farmer')!;
         await player.click(fred.ref, 'Talk-to');
+    };
+    const talkToFred = async (choices: string[] = [], maxTicks?: number): Promise<string> => {
+        await goUpToFred();
         return talkThrough(player, time, choices, maxTicks);
+    };
+    /** Talks to him until this line is on the screen, and leaves it there. */
+    const talkToFredUntil = async (line: string): Promise<void> => {
+        await goUpToFred();
+        await talkUntil(player, time, interfaces => dialogueLine(interfaces, line) !== undefined, ["I'm back!"]);
     };
 
     beforeAll(async () => {
@@ -220,12 +228,9 @@ describe('Sheep Shearer', () => {
             server().giveItem(id('rs:ball_of_wool'));
             await time.advance(1);
             const counted = stage();
-            const talk = talkToFred(["I'm back!"]);
-            for (let turn = 0; turn < 200; turn++) {
-                await new Promise(resolve => setImmediate(resolve));
-            }
+            await talkToFredUntil("Give 'em here then.");
             server().removeFirstItem(id('rs:ball_of_wool'));
-            expect(await talk).toContain("Give 'em here then.");
+            expect(await talkThrough(player, time, [], 40)).not.toContain('You give Fred');
             expect(stage()).toBe(counted);
         }, 120_000);
     });
@@ -282,19 +287,7 @@ describe('Sheep Shearer', () => {
             Object.assign(server().getQuest(QUEST), { complete: false, progress: 20 });
             server().giveItem(id('rs:ball_of_wool'));
             await time.advance(1);
-            const fred = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Fred the Farmer')!;
-            await player.click(fred.ref, 'Talk-to');
-            for (let turn = 0; turn < 60; turn++) {
-                await time.advance(1);
-                const interfaces = await player.interfaces();
-                if (dialogueLine(interfaces, "That's the last of them.")) {
-                    break;
-                }
-                const next = dialogueLine(interfaces, "I'm back!") ?? dialogueLine(interfaces, 'Click here to continue');
-                if (next) {
-                    await player.click(next.ref);
-                }
-            }
+            await talkToFredUntil("That's the last of them.");
             expect(balls()).toBe(0);
             expect(server().getQuest(QUEST).complete).toBe(false);
             await scene.relog(time);

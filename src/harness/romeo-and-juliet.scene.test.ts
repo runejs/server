@@ -290,7 +290,8 @@ describe('Romeo & Juliet', () => {
         expect(said).toContain('The Apothecary gives you a Cadava potion.');
         // human_apothecary_create_potion
         expect(npcAnimations(from, 638)).toContain(3283);
-        // smokepuff_large
+        // smokepuff_large, which makes no sound
+        expect(heardSince(from, [1930])).toEqual([]);
         expect(smoke.mock.calls).toEqual([[expect.objectContaining({ id: 188 })]]);
         expect(server().inventory.has(id('rs:cadava_berries'))).toBe(false);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(true);

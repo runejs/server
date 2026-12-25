@@ -1,5 +1,11 @@
 [
     {
+        "item": "rs:white_apron:7957",
+        "spawn_x": 3016,
+        "spawn_y": 3229,
+        "respawn": 10
+    },
+    {
         "item": "rs:white_apron",
         "spawn_x": 3009,
         "spawn_y": 3204,
