@@ -6,8 +6,7 @@ import type { Lockstep } from './time';
 import { type Heard, listen } from './util/listen';
 
 /**
- * Cook's Assistant played through the client: the Cook's start (the options and lines of the 2006 rework, as
- * recording 1718 has them), one ingredient handed in, a relog, the rest handed in, the quest scroll, and the Cook's
+ * Cook's Assistant played through the client: the Cook's start (the options and lines of the 2006 rework), one ingredient handed in, a relog, the rest handed in, the quest scroll, and the Cook's
  * talk once the quest is done (OSRS wiki, Transcript:Cook (Lumbridge)).
  */
 describe("Cook's Assistant", () => {
@@ -55,9 +54,9 @@ describe("Cook's Assistant", () => {
             ]);
         }, 120_000);
 
-        it('offers the four 2006 options, the cake one worded as it is spoken', () => {
+        it('offers the four options of the 2006 rework', () => {
             expect(said).toContain('What am I to do?');
-            expect(said).toContain("You're a cook, why don't you bake me a cake?");
+            expect(said).toContain('Can you make me a cake?');
             expect(said).toContain('Nice hat!');
         });
 

@@ -125,7 +125,8 @@ describe('a click that nothing answers', () => {
     });
 
     it.each(kinds)('%s: at once in place, without a step', async (_, at, act) => {
-        await stand({ x: at.x, y: at.y - 1 });
+        // What lies on the floor is used from its own tile, all else from beside it (taken-from-a-table: reachesGroundItem)
+        await stand(at === DROPPED ? at : { x: at.x, y: at.y - 1 });
         await act();
         await time.advance(4);
         expect(said.map(({ line }) => line)).toEqual([NOTHING]);
