@@ -15,8 +15,8 @@ import { LADY_KELI, Stage, nearestNpc, stageOf } from './stages';
 
 /** 2004scape's poshdooropen, the door swung open. */
 const OPEN_DOOR = 1541;
-/** grate_open and locked, as the 435 cache numbers them. */
-const GATE_SOUND = 'rs:sound/grate_open';
+/** iron_door_open, in and out: UHv5WzFKTsg (16 March 2013) 11:26.1 and 11:55.0; Lost City 377 has grate_open. */
+const GATE_SOUND = 'rs:sound/iron_door_open';
 const LOCKED_SOUND = 'rs:sound/locked';
 /** How near Keli may be for the door to be unlocked under her nose (2004scape's npc_find distance). */
 const KELI_WATCHES = 10;
