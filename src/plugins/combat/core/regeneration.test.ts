@@ -22,6 +22,16 @@ describe('a hurt NPC', () => {
         expect(await left('rs:goblin', 101)).toEqual({ healed: 1, attack: 1 });
     });
 
+    it('is given nothing back once it has nothing left, or a kill in the tick it heals would come to nothing', async () => {
+        const npc = createCombatActor('npc', 'rs:goblin');
+        combatStateOf(npc.actor).maxHitpoints = 50;
+        restartHitpointsRegeneration(npc.actor);
+        await npc.advance(99);
+        npc.actor.skills.setLevel('hitpoints', 0);
+        await npc.advance(2);
+        expect(hitpointsOf(npc.actor)).toBe(0);
+    });
+
     it('heals at its own pace where its config has one, its stats at the common one', async () => {
         expect(await left('rs:kurask', 101)).toEqual({ healed: 20, attack: 1 });
     });
