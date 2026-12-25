@@ -33,8 +33,13 @@ const PLAYER_DEATH_TICKS = 4;
 export const PLAYER_RESPAWN = new Position(3222, 3218, 0);
 
 /**
- * How long an NPC lies dead before it is removed, when its config does not say.
+ * How long an NPC lies dead before it is removed, when its config does not say: the same for all, the end of a long death cut off. Two
+ * steel dragons on a film of 2 January 2007 (EyrELRk80sI, 0:48.8 and 0:52.2; it runs at twice the speed) are gone three ticks after the
+ * last blow; and so Lost City 377 (npc_death.rs2: npc_delay(1)).
  */
+// UNVERIFIED (CB-66): that no other kind lay longer yet in October 2006. OSRS's do by kind (a dragon five or six ticks, a demon five), and in
+// Old School of 17 March 2013 the Khazard scorpion some three and Bouncer six (Oltfw1gvWjQ, 9:26 and 13:13). A film of 6 August 2006
+// (e97JyqxsPc8, 1:10 to 2:00) has both of these die.
 const NPC_DEATH_TICKS = 2;
 
 const deathTicksFor = (actor: Actor): number => {
