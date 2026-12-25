@@ -95,7 +95,8 @@ describe('the random events, click by click', () => {
             await tries(`the certers' ${letter}`, async () => {
                 await comes('certers');
                 await time.advance(3);
-                await clicksNpc(visitor('rs:'), 'Talk-to');
+                const certer = ['rs:niles', 'rs:miles', 'rs:giles'].map(visitor).find(npc => npc)!;
+                await clicksNpc(certer, 'Talk-to');
                 await until(() => isOpen('screen', 184), 12);
                 await presses(184, letter);
                 expect(isOpen('screen', 184)).toBe(false);
@@ -199,7 +200,7 @@ describe('the random events, click by click', () => {
             await talk.until('on that mat', 10);
         });
         await tries('a pheasant used on the forester', async () => {
-            await taken('freaky forester');
+            await taken('forester');
             q.me().interfaceState.closeAllSlots();
             q.give({ 'rs:raw_pheasant': 1 });
             await time.advance(1);
@@ -218,7 +219,7 @@ describe('the random events, click by click', () => {
                 await taken('pinball');
                 await talk.until('tagging the flashing pillars.', 8);
                 await talk.through([]);
-                await clicksNpc(visitor(troll), 'Talk-to');
+                await clicksNpc(visitor(troll), 'Talk-To');
                 await talk.until('what am I supposed to do here again?', 15);
             });
         }
@@ -264,7 +265,7 @@ describe('the random events, click by click', () => {
             q.give({ 'rs:fishlike_thing': 1 });
             await time.advance(1);
             await q.clicksItem('rs:fishlike_thing', 'Eat');
-            await talk.until("You're not eating that!", 5);
+            expect(await q.told(3)).toContain("It looks vile and smells even worse. You're not eating that!");
             expect(q.held('rs:fishlike_thing')).toBe(1);
         });
         judged();

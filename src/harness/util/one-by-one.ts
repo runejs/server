@@ -6,7 +6,10 @@ export const oneByOne = () => {
             try {
                 await click();
             } catch (error) {
-                wrong.push(`${what}: ${String((error as Error).message ?? error).split('\n')[0]}`);
+                const lines = String((error as Error).message ?? error).split('\n');
+                // Jest has what was wanted and what came further down
+                const [first, ...rest] = lines.map(line => line.trim()).filter(line => line);
+                wrong.push([`${what}: ${first}`, ...rest.filter(line => /^(Expected|Received)/.test(line))].join(' | '));
             }
         },
         judged: (): void => expect(wrong).toEqual([]),
