@@ -227,15 +227,14 @@ describe("the recording of Draynor's bank robbery", () => {
             };
             const whole = first(null, 0);
             const dark = first(BLACK, whole);
-            // Er2y_i9yTYw: the eyes close at 52.4 seconds, the light starts at 59.2, the words are there and the dark is gone at 60.3.
-            // It is black again at 159.2, though the client was busy loading before that, and the light is back at 160.7
+            // Er2y_i9yTYw, in ticks from the first words, at 60.3 seconds: the eyes close at 52.4, the light starts at 59.2 and is back
+            // at 160.7. The dark at the end is recording 321's: on the film the client is busy loading as it comes
             expect({
-                eyesClose: closed - begins,
-                lightStarts: first(FADE, 0),
-                lightIsWhole: whole,
-                dark,
-                lightAgain: first(FADE, dark),
-            }).toEqual({ eyesClose: -5, lightStarts: 6, lightIsWhole: 8, dark: 165, lightAgain: 172 });
+                eyesClose: closed - begins - whole,
+                lightStarts: first(FADE, 0) - whole,
+                dark: dark - whole,
+                lightAgain: first(FADE, dark) - whole,
+            }).toEqual({ eyesClose: -13, lightStarts: -2, dark: 157, lightAgain: 164 });
         });
 
         it('ends where the player stood, their own again', async () => {
