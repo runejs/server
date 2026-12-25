@@ -4,6 +4,7 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { combatStateOf, maxHitpointsOf, setHitpoints } from '../combat/core/combat-state';
+import { callOffRetreat } from '../combat/core/retreat';
 import { turnOn } from '../combat/core/turn-on';
 import { fightOf } from './boss-fight';
 
@@ -72,7 +73,8 @@ export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
         }
     }
     combatStateOf(npc).laidLow = true;
-    // The blow has it turn on the player before it brings it to nothing: that fight ends here, and the walk to them
+    // The blow that brings it to nothing has it run from the player, or turn on them, before that is known: neither goes on
+    callOffRetreat(npc);
     npc.interrupt('interaction');
     npc.interaction.cancel();
     npc.haltRandomMovement();
