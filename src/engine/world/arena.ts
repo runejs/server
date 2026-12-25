@@ -12,7 +12,7 @@ import { v4 } from 'uuid';
  * of its own. Or a place that is nowhere in the world: an instance with a map of its own (`instance`), which others may share. Nobody outside sees the player, and the player sees nobody outside: no other players, none of the
  * shared NPCs, none of the shared world's changes to objects. NPCs spawned into `instance` are there for the
  * player alone, and fight, walk and chase on the real collision, since the copy stands where the place does. Beyond its
- * chunks there is nothing to be seen, as in the game's own.
+ * chunks the world lies empty, or there is nothing (`cut`).
  *
  * It closes, putting the player back in the shared world, on `close()` (back where they were when it opened), on
  * any teleport it did not make (the player arrives where the teleport takes them), on death (the respawn's
@@ -60,6 +60,8 @@ export interface ArenaOptions {
     radiusChunks?: number;
     /** More chunks on some sides than on others. */
     more?: MoreChunks;
+    /** The place ends at the copy's edge: the player sees nothing of the world beyond. Without it they see it lie there, empty. */
+    cut?: boolean;
     /** A sealed arena cannot be walked out of: a step past its edge puts the player back on the last tile inside. */
     sealed?: boolean;
     /**
@@ -99,7 +101,7 @@ class PrivateArena implements Arena {
             ? { x: map.at.x, y: map.at.y, w: map.width * CHUNK, h: map.depth * CHUNK }
             : chunksAround(around, options.radiusChunks ?? 1, options.more);
 
-        if (!map) {
+        if (!map && options.cut) {
             this.instance.cutOut = cutOut(this.bounds);
         }
         player.instance = this.instance;

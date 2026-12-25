@@ -9,7 +9,7 @@ import type { LandscapeObject } from '@runejs/filestore';
  * one ({@link WorldInstance.composeMap}) is that place for everybody in it: it is what their clients are sent, its walls are what stops them, and its
  * objects are what their clicks find. The pieces are copied, so nothing done there touches the map they come from.
  *
- * No piece may be from under a bridge, which the game's map keeps a level up: the client would not lower it here.
+ * No piece may be from under a bridge, which the game's map keeps a level up: {@link raise} would not lower its walls.
  *
  * The client turns the pieces itself, so all sums here are its own (Landscape.java: getRotatedTileX and Y, getRotatedObjectX and Y).
  */
@@ -33,7 +33,8 @@ export interface MapOfPieces {
 
 /**
  * The world's own map where it stands, and nothing of it beyond these tiles: a private copy of a place ends where it was cut out (OSRS, recordings
- * 1723 and 1843; films of 2006, w7uLKC_rYfc). Its walls and objects are the world's, so nothing is raised for it.
+ * 1723 and 1843; films of 2006, w7uLKC_rYfc). Its walls and objects are the world's, so nothing is raised for it. A bridge may be in it: every
+ * level comes along, unturned, and the client lowers a bridge by the level above it (Landscape.java, constructMapRegionObjects).
  */
 export const cutOut = (within: { x: number; y: number; w: number; h: number }): MapOfPieces => ({
     pieceAt: ({ x, y, level }) =>

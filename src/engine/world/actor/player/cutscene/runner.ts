@@ -244,6 +244,7 @@ class CutsceneRun {
                 around,
                 radiusChunks: cutscene.stage.radiusChunks ?? 1,
                 more: cutscene.stage.more,
+                cut: cutscene.stage.cut,
                 sealed: true,
             });
             this.arena = arena;

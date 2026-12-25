@@ -35,7 +35,7 @@ export const ghostReleased = (): Cutscene =>
     Cutscene.parse({
         id: 'restless_ghost_release',
         // The videos show this copy's southern edge cutting the river off
-        stage: { around: { x: 3248, y: 3188 }, radiusChunks: 1 },
+        stage: { around: { x: 3248, y: 3188 }, radiusChunks: 1, cut: true },
         actors: { ghost: { npc: GHOST, at: GHOST_STANDS, face: 'SOUTH', enters: FADE_IN } },
         fade: false,
         steps: [

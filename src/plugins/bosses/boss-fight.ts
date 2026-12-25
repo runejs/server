@@ -404,6 +404,7 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         around,
         radiusChunks: definition.arena.radiusChunks,
         more: definition.arena.more,
+        cut: definition.arena.cut,
         sealed: definition.arena.sealed,
         keeper: definition.keeper,
         death: definition.death,

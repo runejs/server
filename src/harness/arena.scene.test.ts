@@ -41,13 +41,6 @@ describe('a quest arena', () => {
     const playerNames = async (channel: PlayerChannel) =>
         (await channel.look(10)).entities.filter(entity => entity.type === 'player').map(entity => entity.name?.toLowerCase());
 
-    /** How many things of the map the client has within twenty tiles, and how many of them lie outside these bounds. */
-    const scenery = async ({ x, y, w, h }: Arena['bounds']): Promise<{ inside: number; beyond: number }> => {
-        const objects = (await player.look(20)).entities.filter(entity => entity.type === 'object');
-        const inside = objects.filter(({ at }) => at.x >= x && at.x < x + w && at.y >= y && at.y < y + h).length;
-        return { inside, beyond: objects.length - inside };
-    };
-
     beforeAll(async () => {
         scene = await Scene.create({ seed: 51 });
         scene.placePlayer({ at: FIRST, skills: FIGHTER });
@@ -84,7 +77,6 @@ describe('a quest arena', () => {
         }
 
         seen.npcsInArena = await npcIds(player);
-        seen.sceneryInArena = await scenery(arena!.bounds);
         seen.playersInArena = await playerNames(player);
         seen.npcsBySecond = await npcIds(second);
         seen.playersBySecond = await playerNames(second);
@@ -107,7 +99,6 @@ describe('a quest arena', () => {
         seen.backAt = { x: owner.position.x, y: owner.position.y };
         seen.inGlobal = owner.instance === activeWorld.globalInstance;
         seen.npcsAfter = await npcIds(player);
-        seen.sceneryAfter = await scenery(arena!.bounds);
         seen.secondSeesFirstAgain = await playerNames(second);
 
         // Two players, each in an arena of their own at the same place
@@ -174,15 +165,6 @@ describe('a quest arena', () => {
             hook => (hook as NpcInteractionActionHook).npcs !== 'rs:sir_tristram',
         );
         await scene.destroy();
-    });
-
-    it('ends where it was cut out: nothing of the world is seen beyond it, and all of it again afterwards', () => {
-        const inArena = seen.sceneryInArena as { inside: number; beyond: number };
-        const after = seen.sceneryAfter as { inside: number; beyond: number };
-        expect(inArena.inside).toBeGreaterThan(0);
-        expect(inArena.beyond).toBe(0);
-        expect(after.beyond).toBeGreaterThan(0);
-        expect(after.inside).toBeGreaterThanOrEqual(inArena.inside);
     });
 
     it('fades the view out to black and back in', () => {

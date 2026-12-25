@@ -331,9 +331,14 @@ export const Stage = z.union([
     /**
      * A private copy of the place for the player alone, around a tile: nobody else is in it and nobody else sees it.
      * `radiusChunks` is how many 8-tile chunks it reaches past the middle one, each way, and `more` how many more on some sides.
-     * Beyond them the player sees nothing.
+     * With `cut` the player sees nothing beyond them, where the game's own copy is known to end; without it the world lies there, empty.
      */
-    z.strictObject({ around: Tile, radiusChunks: z.int().min(0).max(3).optional(), more: MoreChunks.optional() }),
+    z.strictObject({
+        around: Tile,
+        radiusChunks: z.int().min(0).max(3).optional(),
+        more: MoreChunks.optional(),
+        cut: z.boolean().optional(),
+    }),
 ]);
 
 export const Cutscene = z.strictObject({

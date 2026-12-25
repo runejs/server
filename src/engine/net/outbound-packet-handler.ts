@@ -47,6 +47,8 @@ export class OutboundPacketHandler {
     private packetQueue: Buffer[];
     /** The map of pieces the client was sent last; none when it has the world's own. */
     private piecesSent: MapOfPieces | null = null;
+    /** Whether a map went to a connection that was gone: the client that comes back has the one from before it. */
+    private mapMissed = false;
 
     public constructor(player: Player) {
         this.updatingQueue = [];
@@ -63,6 +65,9 @@ export class OutboundPacketHandler {
         this.socket = socket;
         this.packetQueue = [];
         this.updatingQueue = [];
+        if (this.mapMissed) {
+            this.player.updateFlags.mapRegionUpdateRequired = true;
+        }
     }
 
     public resetCamera(): void {
@@ -813,10 +818,11 @@ export class OutboundPacketHandler {
      * (MovedStatics.method789), so another map there is sent a piece aside first: the game puts a house on other ground each time (OSRS, cap1102).
      */
     public sendComposedMap(map: MapOfPieces): void {
-        if (this.piecesSent !== map && this.hasMapAroundHere()) {
+        if (this.mapMissed || (this.piecesSent !== map && this.hasMapAroundHere())) {
             this.sendComposedMapAround(map, 1);
         }
         this.piecesSent = map;
+        this.mapMissed = this.player.linkDead;
         this.sendComposedMapAround(map, 0);
         this.player.lastMapRegionUpdatePosition = this.player.position;
     }
@@ -880,10 +886,11 @@ export class OutboundPacketHandler {
      * pieces here has the world's sent a piece aside first, for the same reason as there.
      */
     public updateCurrentMapChunk(): void {
-        if (this.piecesSent && this.hasMapAroundHere()) {
+        if (this.mapMissed || (this.piecesSent && this.hasMapAroundHere())) {
             this.sendWorldMapAround(1);
         }
         this.piecesSent = null;
+        this.mapMissed = this.player.linkDead;
         this.sendWorldMapAround(0);
         this.player.lastMapRegionUpdatePosition = this.player.position;
     }

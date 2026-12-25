@@ -36,7 +36,7 @@ export const arisVision = (incantation: string[]): Cutscene =>
     Cutscene.parse({
         id: 'demon_slayer_aris_vision',
         // The recording's copy, tile for tile: x 3216 to 3239, y 3360 to 3391
-        stage: { around: { x: 3227, y: 3369 }, radiusChunks: 1, more: { north: 1 } },
+        stage: { around: { x: 3227, y: 3369 }, radiusChunks: 1, more: { north: 1 }, cut: true },
         player: { at: ARRIVAL },
         steps: [
             // t10409-10414: the minimap and tabs gone, the player is Wally, the camera on the circle and swaying
