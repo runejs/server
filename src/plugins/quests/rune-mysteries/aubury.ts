@@ -54,6 +54,7 @@ const thePackage = (player: Player): DialogueTree => {
         }),
         aubury => [
             Mood.neutral,
+            // UNVERIFIED (CW-115): "this" twice, on film (khWXGF8spNs, 21 July 2007, 2:31); Lost City 377 has it once. A film of 2006 would settle it.
             `This... this is incredible. Please, give me a few moments to quickly look over this, and then talk to me again.`,
         ],
     ];

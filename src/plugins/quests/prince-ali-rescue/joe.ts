@@ -4,9 +4,9 @@ import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { type GoTo, converse } from '@plugins/quests/conversation';
 import { JOE_FIRST_BEERS, JOE_MORE_BEERS, enoughBeerForJoe } from './recipes';
 import { BEER, Stage, setStage, stageOf } from './stages';
 
@@ -30,7 +30,7 @@ const beer = (player: Player): DialogueTree => {
     const beers = player.inventory.amount(BEER);
     const offered: DialogueTree = [
         player => [Mood.happy, `I have some beer here, fancy one?`],
-        guard => [Mood.happy, `Ah, that would be lovely, just one now, just to wet my throat.`],
+        guard => [Mood.happy, `Ah, that would be lovely, just one now,\njust to wet my throat.`],
         player => [Mood.neutral, `Of course, it must be tough being here without a drink.`],
     ];
     if (beers <= 0) {
@@ -53,13 +53,13 @@ const beer = (player: Player): DialogueTree => {
         ...first,
         player => [Mood.happy, `Would you care for another, my friend?`],
         guard => [Mood.bored, `I better not, I don't want to be drunk on duty.`],
-        player => [Mood.happy, `Here, just keep these for later, I hate to see a thirsty guard.`],
+        player => [Mood.happy, `Here, just keep these for later,\nI hate to see a thirsty guard.`],
         execute(() => {
             if (takeItems(player, gameId(BEER), JOE_MORE_BEERS) === JOE_MORE_BEERS) {
                 setStage(player, Stage.guardDrunk);
             }
         }),
-        text => `You hand two more beers to the guard. He takes a sip of one, and then he drinks them both.`,
+        text => `You hand two more beers to the guard.\nHe takes a sip of one, and then he drinks them both.`,
         guard => [Mood.confused, `Franksh, that wash just what I need to shtay on guard. No more beersh, I don't want to get drunk.`],
         text => `The guard is drunk, and no longer a problem.`,
     ];

@@ -46,6 +46,7 @@ const askAboutPaste = (player: Player): DialogueTree => [
                       execute(() => handWater(player)),
                       text =>
                           `You hand the ash, flour, water and redberries to Aggie.\nAggie tips the ingredients into a cauldron\nand mutters some words.`,
+                      // UNVERIFIED (CW-115): the big A of "MarbleArch", on film (gfWdQJH2Pmc, 6:03); Lost City 377 has none. A film of 2006 would settle it.
                       aggie => [Mood.confused, `Tourniquet, Fenderbaum, Tottenham, Marshmallow, MarbleArch.`],
                       execute(() => mixPaste(player)),
                       text => `Aggie hands you the skin paste.`,
