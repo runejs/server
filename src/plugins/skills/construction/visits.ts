@@ -55,8 +55,18 @@ export const whileLoading = async (player: Player, change: () => void, house = h
     }
 };
 
+/** What else happens as an owner comes home and goes, and as a guest comes in: a servant's doings, say. Each hears of it once the player is there. */
+interface HouseWatcher {
+    ownerIn?: (home: Home) => void;
+    /** The owner, who is out of the house by now. */
+    ownerOut?: (home: Home) => void;
+    guestIn?: (home: Home, guest: Player) => void;
+}
+const watchers: HouseWatcher[] = [];
+export const watchHouses = (watcher: HouseWatcher): void => void watchers.push(watcher);
+
 /** Two tiles north of the exit portal: recorded, and on film (WeXMyY1Xn1s, 14 August 2006, 3:08). */
-const arrivalIn = (home: Home): Position => {
+export const arrivalIn = (home: Home): Position => {
     const room = home.house.rooms.find(({ pieces }) => Object.values(pieces).includes('exit_portal'))!;
     const portal = home.hotspotsIn(room).find(({ objectId }) => {
         const spot = spotOf(kindOf(room), objectId);
@@ -76,7 +86,9 @@ export const arriveHome = (player: Player, building: boolean, returnTo?: Positio
     arena.onClose(() => {
         leaveBehind(player);
         expelGuests(home);
+        watchers.forEach(({ ownerOut }) => ownerOut?.(home));
     });
+    watchers.forEach(({ ownerIn }) => ownerIn?.(home));
 };
 
 export const guestsOf = ({ instance, owner }: Home): Player[] => [...instance.players.values()].filter(player => player !== owner);
@@ -99,6 +111,7 @@ export const visit = (player: Player, home: Home, mayVisit: () => boolean): Prom
             if (mayVisit()) {
                 const arena = openArena(player, { around: arrivalIn(home), instance: home.instance, returnTo: outside });
                 arena.onClose(() => leaveBehind(player));
+                watchers.forEach(({ guestIn }) => guestIn?.(home, player));
             }
         },
         home.house,

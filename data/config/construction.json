@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568, 2570 and 2571 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the servants' bell, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568, 2570 and 2571 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -124,7 +124,7 @@
             "button": 163,
             "from": [1888, 5112],
             "doors": [0, 2, 3],
-            "waiting": [15303, 15304],
+            "waiting": [15303],
             "spots": {
                 "table": {
                     "set": "dining_tables",
@@ -145,6 +145,10 @@
                 "curtains": {
                     "set": "curtains",
                     "hotspots": [15302]
+                },
+                "bell_pull": {
+                    "set": "bell_pulls",
+                    "hotspots": [15304]
                 }
             }
         },
@@ -3691,6 +3695,45 @@
                         "zamorak": [13261, 13234, 13243, 13252, 13225, 13270],
                         "bob": [13255, 13228, 13237, 13246, 13219, 13264]
                     }
+                }
+            ]
+        },
+        "bell_pulls": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "rope_bell_pull",
+                    "icon": "rs:rope_bell_pull",
+                    "level": 26,
+                    "xp": 64,
+                    "materials": {
+                        "rs:oak_plank": 1,
+                        "rs:rope": 1
+                    },
+                    "objects": [13307]
+                },
+                {
+                    "key": "bell_pull",
+                    "icon": "rs:bell_pull",
+                    "level": 37,
+                    "xp": 120,
+                    "materials": {
+                        "rs:teak_plank": 1,
+                        "rs:bolt_of_cloth": 2
+                    },
+                    "objects": [13308]
+                },
+                {
+                    "key": "posh_bell_pull",
+                    "icon": "rs:posh_bell_pull",
+                    "level": 60,
+                    "xp": 420,
+                    "materials": {
+                        "rs:teak_plank": 1,
+                        "rs:bolt_of_cloth": 2,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13309]
                 }
             ]
         },

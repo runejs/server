@@ -36,6 +36,11 @@ export class AtHome {
                 ...rooms.map(room => ({ ...room, level: 0 })),
             ],
         } satisfies OwnedHouse;
+        await this.goHome(building);
+    }
+
+    /** Puts the player in the house they have, by its portal. */
+    public async goHome(building = false): Promise<void> {
         arriveHome(this.self, building);
         await this.time.advance(3);
     }

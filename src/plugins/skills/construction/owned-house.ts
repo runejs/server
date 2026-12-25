@@ -26,6 +26,19 @@ export interface OwnedHouse {
     style: string;
     rooms: OwnedRoom[];
     locked?: boolean;
+    servant?: HiredServant;
+}
+
+/** Who works in a house, and what they carry for its owner: kept with it, so that nothing they carry is lost with a trip that is cut short. */
+export interface HiredServant {
+    kind: string;
+    /** Trips since they were last paid. */
+    trips: number;
+    /** Whether they stay by the portal and greet who comes in. */
+    greets?: boolean;
+    carrying?: { item: string; amount: number };
+    /** The last thing they were sent for. */
+    last?: { to: 'bank' | 'sawmill'; item: string };
 }
 
 const KEY = 'house';
