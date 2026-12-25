@@ -208,7 +208,7 @@ describe('duels at the Duel Arena', () => {
         expect(await chat(first)).toContain('FIGHT!');
         // The left click on one's opponent
         expect((await optionsOn(first, scene.secondUsername))[0]).toBe('Fight');
-        // The arrow over the opponent comes and goes: one of these has it
+        // To look at: the arrow over the opponent, and FIGHT! over both
         for (const moment of [1, 2, 3, 4]) {
             await first.screenshot(`.harness/duel-ring-${moment}.png`);
             await time.advance(1);
