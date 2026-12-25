@@ -98,7 +98,8 @@ describe('the Karamja ship', () => {
         for (let i = 0; i < 20 && at() !== deck; i++) {
             await time.advance(1);
         }
-        const paidAt = messages.find(message => message.text === paid)!.tick;
+        // The last one: the fare's line is the same there and back
+        const paidAt = messages.filter(message => message.text === paid).at(-1)!.tick;
         const arrivedAt = moves.find(move => move.to === deck && move.tick >= paidAt)!.tick;
         return { ticks: arrivedAt - paidAt, sea };
     };
