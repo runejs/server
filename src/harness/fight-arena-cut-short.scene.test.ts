@@ -172,8 +172,6 @@ describe('The Khazard fights, cut short', () => {
         }
         expect(all(SCORPION)).toHaveLength(1);
         await at(DEFEATED_SCORPION);
-        // Left out by the fight that was broken off, it may stand in Bouncer's way: he does not go round another
-        all(SCORPION)[0].teleport(new Position(IN_THE_ARENA.x - 5, IN_THE_ARENA.y + 9, 0));
         await fightAgain(BOUNCER);
     }, 300_000);
 
