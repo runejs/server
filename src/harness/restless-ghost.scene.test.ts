@@ -47,7 +47,8 @@ describe('The Restless Ghost', () => {
     const RG_GHOST_APPROACH = 1743;
     const BIGGHOST_APPEAR = 1595;
     const RG_PLACE_SKULL = 1744;
-    const RG_SKELETON_ATTACK = 1745;
+    /** armed_skeleton, five times on qEqaJ9uCjoA (25 February 2013), 7:36.3 to 7:57.4; RG_skeleton_attack (1745) is not to be heard there. */
+    const ARMED_SKELETON = 775;
     const RG_SKELETON_AWAKE = 1746;
 
     let scene: Scene;
@@ -207,7 +208,7 @@ describe('The Restless Ghost', () => {
         expect(sounds(seen)).toContain(RG_SKELETON_AWAKE);
         expect((await player.look(6)).entities.some(seen => seen.type === 'npc' && seen.name === 'Skeleton')).toBe(true);
         // Its attacks sound as its own, RG_skeleton_attack
-        const swung = await time.until({ observation: 'message.PlaySound', where: { soundId: RG_SKELETON_ATTACK }, maxTicks: 20 });
+        const swung = await time.until({ observation: 'message.PlaySound', where: { soundId: ARMED_SKELETON }, maxTicks: 20 });
         expect(swung.matched).toBe(true);
     }, 120_000);
 
