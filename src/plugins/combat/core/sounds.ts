@@ -1,3 +1,4 @@
+import type { CacheRef } from '@engine/config/cache-refs';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
@@ -8,10 +9,11 @@ import { npcDetailsOf } from './npc-details';
 import { wieldedWeapon } from './weapons';
 
 /**
- * The sounds of a fight, as the 2004scape scripts play them: a swing's sound goes to the swinger and, when the
+ * The sounds of a fight, as the 2004scape scripts play them but for the last two: a swing's sound goes to the swinger and, when the
  * target is a player, to them as well; an NPC's attack sound goes to the player it strikes; an NPC's block
- * sound goes to whoever struck it; its death to whoever struck it down ({@link playDeathSound}). A player struck cries out, or
- * hears the blow on their shield or armour (hit-sounds.plugin.ts).
+ * sound goes to whoever struck it. A player's spell is heard about its target as it lands ({@link playLanding}), and a monster's
+ * death by whoever struck it down ({@link playDeathSound}). A player struck cries out, or hears the blow on their shield or
+ * armour (hit-sounds.plugin.ts).
  */
 
 /**
@@ -47,6 +49,24 @@ export const swingSoundOf = (player: Player, style: AttackStyle): number | undef
 };
 
 export const npcSoundsOf = (npc: Npc): { attack?: number; defend?: number; death?: number } => npcDetailsOf(npc)?.combat?.sounds ?? {};
+
+/** How far off a player's spell is heard as it lands, in tiles. */
+const LANDING_HEARD = 10;
+
+/**
+ * A player's spell as it lands or splashes, once it has flown: placed on its target, so everybody within ten tiles hears it, whoever cast it; the cast
+ * itself its caster hears alone.
+ *
+ * Recorded in OSRS: 38,732 of 38,800 landings and 1,215 of 1,233 splashes of the recorder's own casts, and other players' just so. A monster's spell has no one
+ * rule: an infernal mage's is its target's alone, Ahrim's is placed.
+ *
+ * UNVERIFIED (MT-70): that it was so in 2006. A film with its sound, by somebody who stands by as another casts, would settle it.
+ */
+export const playLanding = (target: Actor, sound: CacheRef | undefined, clientDelay: number): void => {
+    if (sound !== undefined) {
+        activeWorld.playLocationSound(target.position, target.instance.instanceId, sound, 1, LANDING_HEARD, LANDING_HEARD, clientDelay);
+    }
+};
 
 /** How many tiles off a death is heard that is no player's doing. */
 const NOBODYS_DEATH_HEARD = 10;
