@@ -14,7 +14,7 @@ import { CANS } from './shed';
 /**
  * What takes longer than a season: trees, fruit trees, bushes, cactuses and the like, which begin in a pot, are found in perfect health once
  * they have grown, and bear again and again. Jagex's manual (1875, 2 November 2006); how picking, checking, planting a sapling and sowing in a
- * pot go is recorded in OSRS (1885), with its lines.
+ * pot go is recorded in OSRS (1885), with its lines; the cactus' is on a film of 26 January 2007 (t8KBBpVzOP4, 0:13).
  *
  * UNVERIFIED (MR-82): how fast fruit, berries, spines and branches grow again; that a branch is cut without fail and an ill tree pruned at the
  * first try; how many roots a stump has; how the pot is filled; that a tree felled stands again as any other does, and a fruit tree falls at
@@ -209,6 +209,8 @@ export const picksFruit = async (player: Player, object: string): Promise<void> 
         player.giveItem(gameId(crop.produce!));
         if (crop.kind === 'fruit tree') {
             player.sendMessage(`You pick ${aOrAn(nameOf(crop.produce!))}.`);
+        } else if (crop.kind === 'cactus') {
+            player.sendMessage('You carefully pick a spine from the cactus.');
         }
         player.skills.addExp('farming', crop.harvesting!);
         patch.fruit--;
