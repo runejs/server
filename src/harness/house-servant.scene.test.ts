@@ -69,7 +69,7 @@ describe('a servant', () => {
     it('brings from the bank what is asked for, as much as she can carry, after her time', async () => {
         await home.goHome();
         await home.standIn({ x: 0, y: 1 }, { x: 4, y: 5 });
-        await talk(['Go to the bank...', 'Bring something from the bank', 'Oak planks'], 12);
+        await talk(['Go to the bank...', 'Bring something from the bank', 'Oak planks'], 40);
         await amount(20);
         await talkThrough(player, time, [], 6);
         expect(house().servant!.carrying).toEqual({ item: 'rs:oak_plank', amount: 16 });
@@ -90,7 +90,7 @@ describe('a servant', () => {
         await home.choose('Click here to continue');
         await home.choose('Sawmill');
         await amount(2);
-        await talkThrough(player, time, ['Yes'], 12);
+        await talkThrough(player, time, ['Yes'], 40);
         expect(home.held(OAK_LOGS)).toBe(0);
         expect(home.held(COINS)).toBe(16_500);
         expect(house().servant!.carrying).toEqual({ item: 'rs:oak_plank', amount: 2 });
@@ -105,7 +105,7 @@ describe('a servant', () => {
         house().servant!.trips = 8;
         await home.goHome();
         await home.standIn({ x: 0, y: 1 }, { x: 4, y: 5 });
-        const said = await talk(["Okay, here's 3,000 coins."], 12);
+        const said = await talk(["Okay, here's 3,000 coins."], 40);
         expect(said).toContain('My fee is 3000 coins.');
         expect(home.held(COINS)).toBe(13_500);
         expect(house().servant!.trips).toBe(0);

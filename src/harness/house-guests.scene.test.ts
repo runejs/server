@@ -13,7 +13,6 @@ describe('a friend in the house', () => {
     const EXIT = 13405;
     const CHAIR = 13584;
     const [HOST, GUEST] = ['harness', 'harness2'];
-    const HOUSE_OPTIONS = 398;
     const EXPEL = 15;
 
     let scene: Scene;
@@ -76,12 +75,7 @@ describe('a friend in the house', () => {
     });
 
     it('is out before the portal with one press of a button', async () => {
-        await player.openTab(11);
-        await time.advance(1);
-        await player.click(`widget:${(261 << 16) | 5}`);
-        await time.advance(1);
-        await home.press(HOUSE_OPTIONS, EXPEL);
-        await time.advance(2);
+        await home.houseOption(EXPEL);
         expect(isIn(visitor.self)).toBe(false);
         expect(isIn(home.self)).toBe(true);
         expect(visitor.self.position.distanceBetween(new Position(FRONT.x, FRONT.y, 0))).toBeLessThan(6);

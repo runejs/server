@@ -10,7 +10,7 @@ describe("a house's chapel", () => {
     const CHAPEL = { x: 0, y: 1 };
     const Altar = { saradomin: 13188, guthix: 13190 };
     const Burner = { cold: 13208, lit: 13209 };
-    const BONES = 'rs:big_bones';
+    const BONES = 'rs:bones_big';
     const BIG_BONES_XP = 15;
 
     let scene: Scene;
