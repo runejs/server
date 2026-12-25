@@ -64,12 +64,22 @@ export class Fighter {
         return { x, y, level, shared, held: player.lock.locked, foes };
     }
 
-    /** Casts Varrock Teleport from the spellbook, and waits for where it leaves them. */
+    /** Casts Varrock Teleport from the spellbook, with runes for it whatever a death has cost them, and waits for where it leaves them. */
     public async teleports(): Promise<void> {
+        const { player } = this;
+        for (const rune of teleportRunes()) {
+            if (!player.inventory.has(rune.itemId)) {
+                player.giveItem(rune);
+            }
+        }
+        const from = player.position.copy();
         await this.channel.openTab(MAGIC_TAB);
         await this.time.advance(1);
         await this.channel.click(VARROCK_TELEPORT);
         await this.time.advance(8);
+        if (this.player.position.withinInteractionDistance(from, 8)) {
+            throw new Error('The teleport never took them away.');
+        }
     }
 
     /**
