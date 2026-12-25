@@ -5,7 +5,7 @@ import { combatStateOf, hitpointsOf, isDying, stillInTheFight } from '@plugins/c
 import { dealDamage } from '@plugins/combat/core/hits';
 import type { EntityView, PlayerChannel } from '../player';
 import type { Scene } from '../scene';
-import { dialogueLine } from '../talk';
+import { talkUntil } from '../talk';
 import type { Lockstep } from '../time';
 
 const MAGIC_TAB = 6;
@@ -64,12 +64,22 @@ export class Fighter {
         return { x, y, level, shared, held: player.lock.locked, foes };
     }
 
-    /** Casts Varrock Teleport from the spellbook, and waits for where it leaves them. */
+    /** Casts Varrock Teleport from the spellbook, with runes for it whatever a death has cost them, and waits for where it leaves them. */
     public async teleports(): Promise<void> {
+        const { player } = this;
+        for (const rune of teleportRunes()) {
+            if (!player.inventory.has(rune.itemId)) {
+                player.giveItem(rune);
+            }
+        }
+        const from = player.position.copy();
         await this.channel.openTab(MAGIC_TAB);
         await this.time.advance(1);
         await this.channel.click(VARROCK_TELEPORT);
         await this.time.advance(8);
+        if (this.player.position.withinInteractionDistance(from, 8)) {
+            throw new Error('The teleport never took them away.');
+        }
     }
 
     /**
@@ -144,28 +154,8 @@ export class Fighter {
     }
 
     /** Clicks a conversation on, picking `choices` where they are offered, only until `done`: the box then up is left there. */
-    public async talksUntil(done: () => boolean, choices: string[] = []): Promise<void> {
-        const wanted = [...choices];
-        for (let tick = 0, previous = ''; tick < 120 && !done(); tick++) {
-            const shown = await this.channel.interfaces();
-            const text = JSON.stringify(shown.widgets);
-            const choice = wanted.map(line => dialogueLine(shown, line)).find(Boolean);
-            const next = choice ?? dialogueLine(shown, 'Click here to continue');
-            // A box that has just changed is clicked only once drawn again, and one that is clicked not again until it is answered
-            const click = next && text === previous;
-            if (click) {
-                await this.channel.click(next.ref);
-                // Picked once: the player then says it, in a line that is not to be clicked
-                if (choice) {
-                    wanted.splice(wanted.indexOf(choice.text!), 1);
-                }
-            }
-            previous = click ? '' : text;
-            await this.time.advance(1);
-        }
-        if (!done()) {
-            throw new Error('The conversation never came that far.');
-        }
+    public talksUntil(done: () => boolean, choices: string[] = []): Promise<void> {
+        return talkUntil(this.channel, this.time, done, choices);
     }
 
     /** Whole again: the fights here are about how they end, not about who is stronger. */

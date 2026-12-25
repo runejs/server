@@ -23,13 +23,15 @@ const BREATH_HEIGHT = 92;
 // 2004scape's `dragonbreath`, matched to the cache by content
 const BREATH_SOUND = 585;
 
-// Elvarg's breath from afar: the fire blast's flight and impact. 2004scape plays `fire_wave_all`, which matches
-// no sound in this cache; the fire wave's cast sound stands in
-// UNVERIFIED (CB-36): that sound, for her and for the metal dragons. OSRS plays `dragonslayer_dragonball` (3749, recorded), which came
-// after the 435. A film with sound of either breathing from afar before 2007 would settle it.
+// Elvarg's breath from afar: the fire blast's flight and impact, and its impact's sound as it lands, once each breath and none as it
+// leaves: heard some thirty times on a film of 23 March 2013 (3eX72hQ7-PU, 35:48 to 37:04), the game of August 2007
+// UNVERIFIED (CB-36): that sound in 2006, as the film is of after her lair was made anew; and the metal dragons', for whom the fire
+// wave's cast sound stands in. OSRS plays `dragonslayer_dragonball` (3749, recorded), which came after the 435. A film with sound of
+// either breathing from afar before 2007 would settle it.
 const FIREBLAST_TRAVEL = 130;
 const FIREBLAST_IMPACT = 131;
-const FAR_BREATH_SOUND = 162;
+const FIREBLAST_HIT_SOUND = 'rs:sound/fireblast_hit';
+const METAL_BREATH_SOUND = 162;
 
 /**
  * An antifire potion lasts six minutes (`%dragonresist = map_clock + 600`).
@@ -171,9 +173,13 @@ export const breatheFromAfar = (npc: Npc, player: Player): void => {
     if (far?.launch !== undefined) {
         npc.playGraphics({ id: far.launch, delay: 0, height: BREATH_HEIGHT });
     }
-    player.playSound(FAR_BREATH_SOUND);
     const distance = flightDistance(npc, player);
     const cycles = fireProjectile(npc, player, far?.travel ?? FIREBLAST_TRAVEL, distance, far?.profile ?? DRAGONFIRE);
+    if (far) {
+        player.playSound(METAL_BREATH_SOUND);
+    } else {
+        player.playSound(FIREBLAST_HIT_SOUND, 1, cycles);
+    }
     const impact = far ? far.impact : FIREBLAST_IMPACT;
     if (impact !== undefined) {
         player.playGraphics({ id: impact, delay: cycles, height: BREATH_HEIGHT });

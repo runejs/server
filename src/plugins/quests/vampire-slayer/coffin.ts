@@ -22,6 +22,8 @@ import { COUNT, RISING_COUNT, underWay } from './stages';
 export const SHUT_COFFIN = 2614;
 export const OPEN_COFFIN = 2615;
 export const LIFTING_LID = 11208;
+/** Heard as the lid lifts: a film of 30 September 2006 (JmlR1NcDkGI, 2:56.7) with the game's own sound, matched to it by its waveform. */
+const LID_SOUND = 'rs:sound/coffin_open';
 const COFFIN = { objectId: SHUT_COFFIN, x: 3077, y: 9775, level: 0, type: 10, orientation: 3 } as LandscapeObject;
 /**
  * A coffin opened outside the quest just stands open, without a word, on a video uploaded 21 October 2006 (LfUTWKG5Ey4,
@@ -69,6 +71,7 @@ const riseFromTheCoffin = async (player: Player): Promise<void> => {
     try {
         await wait(0, LID_LIFTS);
         showLocAs(player, COFFIN, LIFTING_LID);
+        player.playSound(LID_SOUND);
         await wait(LID_LIFTS, COUNT_RISES);
         showLocAs(player, COFFIN, null);
         risingCount = await activeWorld.spawnNpc(RISING_COUNT, RISING_AT, 'SOUTH', 0, instance, { respawn: false });
