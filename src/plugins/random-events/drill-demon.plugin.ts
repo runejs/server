@@ -18,9 +18,12 @@ import { type Stay, roomEvent, stayIn, things } from './core/rooms';
  * The words, the exercises and their ticks are recorded in OSRS (1134 and 1846), whose five right ones they are too. The set is three
  * pieces, "which can no longer be traded" (tip.it, 31 October 2006).
  *
- * UNVERIFIED (MR-52): all of that for 2006, whose guides have the exercises and the clothes but neither how many nor a word he says
- * besides "Drop and give me 100 pushups, Private!" (tip.it): that one is his as he comes. And what he gives to one who has the set,
- * which is the mime's 500 coins; the RuneScape wiki of 2007 has coins or gems. Films of May 2007 would settle most of it.
+ * That five right ones are enough, and his words but the order for push ups, are on two films of 21 and 24 May 2007 (ljih_LsIyFM,
+ * 2nxgYXs7cCw). The sign's picture, which stands in the box after each order there, is an item of a later cache than ours.
+ *
+ * UNVERIFIED (MR-52): the order for push ups and the word for a wrong exercise, by the others; what he says as he comes, which is tip.it's
+ * ("Drop and give me 100 pushups, Private!"); and what he gives to one who has the set, the mime's 500 coins, where the RuneScape wiki of
+ * 2007 has coins or gems.
  */
 const KEY = 'drill demon';
 const DAMIEN = 'rs:sergeant_damien';
@@ -29,10 +32,10 @@ const UNIFORM = ['rs:camo_helmet', 'rs:camo_top', 'rs:camo_bottoms'];
 
 /** By the number a sign's varbit takes for it: what its picture shows. */
 const EXERCISES = [
-    { animation: 2764, ticks: 5, order: 'Get yourself over there and jog on that mat, private!', prompt: 'jog on the spot' },
-    { animation: 2763, ticks: 7, order: 'Get on that mat and give me sit ups, private!', prompt: 'do some sit ups' },
-    { animation: 2762, ticks: 6, order: 'Drop and give me push ups on that mat, private!', prompt: 'do some push ups' },
-    { animation: 2761, ticks: 8, order: 'I want to see you on that mat doing star jumps, private!', prompt: 'do some star jumps' },
+    { animation: 2764, ticks: 5, order: 'Get yourself over there and jog on that mat private!', prompt: 'jog on the spot' },
+    { animation: 2763, ticks: 7, order: 'Get on that mat and give me sit ups private!', prompt: 'do some sit ups' },
+    { animation: 2762, ticks: 6, order: 'Drop and give me push ups on that mat private!', prompt: 'do some push ups' },
+    { animation: 2761, ticks: 8, order: 'I want to see you on that mat doing star jumps private!', prompt: 'do some starjumps' },
 ];
 /** The mats west to east, each two tiles long, and the varbit of the sign behind each. */
 const MATS = [
@@ -99,7 +102,7 @@ addRandomEvent(
         cast: [{ npc: DAMIEN, at: new Position(3163, 4818, 0), face: 'NORTH' }],
         plays: async stay => {
             const { player } = stay;
-            await says(stay, 'Move yourself, Private! Follow my orders and you may, just may, leave here in a fit state for my corps!');
+            await says(stay, 'Move yourself private! Follow my orders and you may, just may, leave here in a fit state for my corps!');
             let opening = '';
             for (let right = 0; right < RIGHT_ONES; ) {
                 if (await drills(stay, opening)) {
@@ -109,7 +112,7 @@ addRandomEvent(
                     opening = 'Wrong exercise, worm! ';
                 }
             }
-            await says(stay, "Well I'll be, you actually did it, Private. Now take this and get out of my sight.");
+            await says(stay, "Well I'll be, you actually did it private. Now take this and get yourself out of my sight.");
             showSigns(player, [0, 0, 0, 0]);
             const missing = UNIFORM.filter(piece => !owns(player, piece));
             return things(missing.length > 0 ? single(oneOf(missing)) : FOR_ONE_WHO_HAS_ALL);

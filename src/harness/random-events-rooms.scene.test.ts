@@ -115,14 +115,14 @@ describe('a random event in a room of its own', () => {
         const seen = await taken('drill demon');
         expect(seen.filter(o => o.type === 'npc.chat').map(o => o.text)).toEqual(['Drop and give me 100 pushups, Private!']);
         expect(tabsShut()).toBe(true);
-        await continues('Move yourself, Private!');
+        await continues('Move yourself private!');
         await drill(true);
         await drill(false);
         await talk.until('Wrong exercise, worm!', 15);
         for (let right = 1; right < 5; right++) {
             await drill(true);
         }
-        await continues('you actually did it, Private.');
+        await continues('you actually did it private.');
         await time.advance(3);
         expect(isHome()).toBe(true);
         expect(tabsShut()).toBe(false);
@@ -218,11 +218,11 @@ describe('a random event in a room of its own', () => {
         expect(isHome()).toBe(false);
         expect(tabsShut()).toBe(true);
         expect(hosts('rs:sergeant_damien')).toHaveLength(1);
-        await continues('Move yourself, Private!');
+        await continues('Move yourself private!');
         for (let right = 0; right < 5; right++) {
             await drill(true);
         }
-        await continues('you actually did it, Private.');
+        await continues('you actually did it private.');
         await time.advance(3);
         expect(isHome()).toBe(true);
         expect(pack()).toBe(before);
