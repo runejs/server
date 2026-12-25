@@ -31,6 +31,11 @@ export interface CutsceneOptions {
     /** Hears each tick of the cutscene's clock as it plays, with the steps that started on it. */
     onTick?: (tick: number, steps: Step[]) => void;
     /**
+     * Called once it has played to its end and the player is back where it leaves them, before the picture lightens again: a quest
+     * whose scroll stands there before the light does. Not when it was cut short.
+     */
+    onPutBack?: () => void;
+    /**
      * NPCs of the world that play a part themselves, by the actor's name, instead of a copy made for the cutscene. Such an
      * NPC starts from where it stands (its walks count from there, not from the actor's `at`), does not wander meanwhile,
      * and goes back to what it did when the cutscene is over. A `despawn` step takes it out of the world as a death does: it
@@ -368,6 +373,9 @@ class CutsceneRun {
                 (actor as Npc).transformInto(step.transform);
             }
         }
+        if (step.hidden !== undefined && actor === this.player) {
+            this.player.setUnseen(step.hidden);
+        }
         if (step.strolls && actor !== this.player) {
             (actor as Npc).strollFromHere(step.strolls);
         }
@@ -485,7 +493,7 @@ class CutsceneRun {
 
     /**
      * Shows each line in the chatbox and waits for the player to click on. The cutscene's clock stands still until
-     * they have; closing the chatbox skips the rest of the lines.
+     * they have, but the light goes on changing; closing the chatbox skips the rest of the lines.
      */
     private async speak(lines: DialogueLine[]): Promise<void> {
         for (const line of lines) {
@@ -495,14 +503,26 @@ class CutsceneRun {
             // A line without continue is up as soon as it is shown, and the clock goes on
             const options = line.continue === false ? { held: true } : undefined;
             let shown: boolean;
+            let waiting = !options;
+            void this.fadeWhile(() => waiting);
             try {
                 shown = await Promise.race([dialogue(participants, [dialogueLine(line)], options), this.aborted.then(() => false)]);
             } catch {
                 shown = false;
+            } finally {
+                waiting = false;
             }
             if (!shown || this.abortedBy) {
                 return;
             }
+        }
+    }
+
+    /** Goes on with a fade under way, a step a tick, while the clock stands still. */
+    private async fadeWhile(waiting: () => boolean): Promise<void> {
+        while (this.fading && waiting() && !this.abortedBy) {
+            this.stepFade();
+            await this.tick();
         }
     }
 
@@ -644,8 +664,11 @@ class CutsceneRun {
         }
     }
 
-    /** Gives the player back the look they had before a `transform` step. */
+    /** Gives the player back the look they had before a `transform` or a `hidden` step. */
     private restoreLook(): void {
+        if (this.player.unseen) {
+            this.player.setUnseen(false);
+        }
         if (this.ownLook) {
             this.player.transformInto(this.ownLook.npc ?? null);
             this.ownLook = null;
@@ -725,12 +748,20 @@ class CutsceneRun {
             }
         }
 
-        if (reason === null && this.fades) {
-            await this.fadeFully('in');
-        } else if (this.darkness !== 0) {
-            setDarkness(player, 0);
+        try {
+            if (reason === null) {
+                this.options.onPutBack?.();
+            }
+        } finally {
+            // Whatever the quest's own part did, the player gets their light and their freedom back
+            if (reason === null && (this.fades || this.cutscene.lightens)) {
+                this.darkness = DARKNESS_STEPS;
+                await this.fadeFully('in');
+            } else if (this.darkness !== 0) {
+                setDarkness(player, 0);
+            }
+            this.hold.release();
         }
-        this.hold.release();
     }
 }
 

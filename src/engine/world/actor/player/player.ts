@@ -234,6 +234,8 @@ export class Player extends Actor {
     public stanceOverride: number[] | null = null;
     /** The item a script shows in the player's right hand, their weapon and shield hidden, by game id; null when none. */
     public shownInHand: number | null = null;
+    /** Nothing of the player is drawn, for them or anybody else: a script has them out of the picture where they stand. */
+    public unseen: boolean = false;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
     /** Their friends, ignores and private chat, which the world's `social` looks after. */
@@ -1192,6 +1194,12 @@ export class Player extends Actor {
      */
     public overrideStance(stance: readonly number[] | null): void {
         this.stanceOverride = stance ? [...stance] : null;
+        this.updateFlags.appearanceUpdateRequired = true;
+    }
+
+    /** Takes the player out of the picture where they stand, or puts them back in it: the appearance is sent again. */
+    public setUnseen(unseen: boolean): void {
+        this.unseen = unseen;
         this.updateFlags.appearanceUpdateRequired = true;
     }
 

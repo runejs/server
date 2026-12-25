@@ -53,6 +53,8 @@ export const ghostReleased = (): Cutscene =>
         stage: { around: { x: 3248, y: 3188 }, radiusChunks: 1 },
         actors: { ghost: { npc: GHOST, at: GHOST_STANDS, face: 'SOUTH', enters: FADE_IN } },
         fade: false,
+        // Four pictures a tick apart: nearly black, two lighter ones with the scroll open, and the full light (QcLBljlGwOo, 6:37 to 6:38.5)
+        lightens: true,
         steps: [
             { at: 0, minimap: 'black' },
             { at: 0, tabs: 'hidden' },
