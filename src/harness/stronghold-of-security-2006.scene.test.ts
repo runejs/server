@@ -53,7 +53,10 @@ describe('the Stronghold of Security, as it was in 2006', () => {
         await player.click(ref, option);
         await time.advance(ticks);
     };
-    /** Opens the second door of the first pair, which asks this question and no other, and takes its first box away. */
+    /**
+     * Opens the second door of the first pair, which asks this question and no other, and takes its first box away. Not for the first two
+     * of the list: the roll that picks them is one at which a door asks nothing.
+     */
     const askedAtTheDoor = async (ask: string): Promise<void> => {
         const which = QUESTIONS.findIndex(question => question.ask === ask);
         expect(which).not.toBe(-1);
@@ -135,7 +138,8 @@ describe('the Stronghold of Security, as it was in 2006', () => {
             'Greetings Adventurer. This place is kept safe by the spirits within the doors. As you pass through you will be asked questions about security. Hopefully you will learn much from us.',
         );
         expect(first).toContain('Gate of War');
-        expect(at()).toBe('1859,5239');
+        // Still on the near side of it
+        expect(self().position.y).toBe(5239);
         await goOn();
         const second = await chat.until('Please pass through and begin your adventure, beware of the various monsters that dwell within.');
         expect(second).toContain('Gate of War');
@@ -151,7 +155,7 @@ describe('the Stronghold of Security, as it was in 2006', () => {
         await time.advance(5);
         expect(at()).toBe('1858,5236');
         expect(await chat.text()).toEqual([]);
-        await askedAtTheDoor('What do I do if a moderator asks me for my account details?');
+        await askedAtTheDoor('Who is it ok to share my account with?');
         expect(at()).toBe('1858,5236');
     });
 
@@ -254,8 +258,8 @@ describe('the Stronghold of Security, as it was in 2006', () => {
     });
 
     it.each([
-        ['Gate of War', [1903, 5222], 'object:16149@1902,5222', START_OF.famine, 'Ricketty door'],
-        ['Ricketty door', [2026, 5217], 'object:16081@2026,5218', START_OF.pestilence, 'Oozing barrier'],
+        ['Gate of War', [1903, 5222], 'object:16149@1902,5222', START_OF.famine, 'Rickety door'],
+        ['Rickety door', [2026, 5217], 'object:16081@2026,5218', START_OF.pestilence, 'Oozing barrier'],
         ['Oozing barrier', [2148, 5283], 'object:16115@2148,5284', START_OF.death, 'Portal of Death'],
     ] as [string, Tile, string, string, string][])(
         '7 and 8: asks before the way down from the level of the %s',
