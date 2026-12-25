@@ -53,7 +53,8 @@ const giveMeAQuest = (player: Player): DialogueTree => [
             ],
             mizgog => [Mood.sad, `But they stole my four magical beads. There was a red one, a yellow one, a black one, and a white one.`],
             mizgog => [Mood.sad, `These imps have now spread out all over the kingdom. Could you get my beads back for me?`],
-            // The second answer is on IPV_8q3bxwQ (23 October 2007, 0:24); the first is OSRS's, whose "Start the Imp Catcher quest?" box is later
+            // The second answer is on IPV_8q3bxwQ (23 October 2007, 0:24).
+            // UNVERIFIED (ST-13): "I'll try." as a choice is OSRS's transcript's; Lost City 377 has the player say it unasked. A film would settle it.
             options => [
                 `I'll try.`,
                 [
