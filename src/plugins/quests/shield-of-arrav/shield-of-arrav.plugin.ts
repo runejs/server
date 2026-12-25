@@ -60,6 +60,7 @@ export default {
                     rewardText: ['600 coins'],
                     itemId: gameId(COINS),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_3',
                 },
                 giveRewards: payReward,
             },

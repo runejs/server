@@ -320,6 +320,7 @@ export default {
                     rewardText: ['875 Magic XP', 'Amulet of Accuracy'],
                     itemId: gameId(AMULET),
                     modelZoom: 200,
+                    jingle: 'rs:quest_complete_1',
                 },
                 // 2004scape's imp_quest_complete: stat_advance(magic, 8750); the amulet came after the cutscene
                 giveRewards: (player: Player): void => player.skills.magic.addExp(875),

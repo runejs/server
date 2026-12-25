@@ -186,6 +186,7 @@ export default {
                     rewardText: ['325 Magic XP'],
                     itemId: gameId('rs:eye_of_newt'),
                     modelZoom: 400,
+                    jingle: 'rs:quest_complete_3',
                 },
                 // 2004scape's hetty_quest_complete: stat_advance(magic, 3250)
                 giveRewards: (player: Player): void => player.skills.magic.addExp(325),

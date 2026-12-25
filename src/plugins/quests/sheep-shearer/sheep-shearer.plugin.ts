@@ -400,6 +400,7 @@ export default {
                     rewardText: ['150 Crafting XP', '60 coins'],
                     itemId: gameId('rs:shears'),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_3',
                 },
                 // 2004scape's sheep_complete: 60 coins and 150 Crafting experience
                 giveRewards: (player: Player): void => {
