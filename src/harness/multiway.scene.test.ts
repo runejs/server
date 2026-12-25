@@ -118,7 +118,12 @@ describe.each([
         const other = await scene.world.spawnNpc('rs:goblin', tile, 'EAST', 0, null, { respawn: false });
         turnOn(attacker, self);
         await time.until({ observation: 'self.hit', maxTicks: 20 });
-        await player.click(`npc:${other.worldIndex}`, 'Attack');
+        if (to <= 4) {
+            await player.click(`npc:${other.worldIndex}`, 'Attack');
+        } else {
+            // Further off than the scene's small window shows it, as a click there reaches the server
+            void self.actionPipeline.call('npc_interaction', self, other, other.position, 'attack');
+        }
         for (let tick = 1; tick <= 8 && !told; tick++) {
             const { observations } = await time.advance(1);
             if (observations.some(({ type, message }) => type === 'message.ReceiveChatboxMessage' && message === LINE)) {
