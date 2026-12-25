@@ -157,6 +157,8 @@ describe('Vampire Slayer', () => {
         await goTo(BY_THE_CUPBOARD);
         await player.click((await objectAt('Cupboard', CUPBOARD_AT, 'Open')).ref, 'Open');
         expect(await messagesUntil('You open the cupboard.', 10)).toContain('You open the cupboard.');
+        // It opens the tick after the hand goes to it
+        await time.advance(1);
         await player.click((await objectAt('Cupboard', CUPBOARD_AT, 'Search')).ref, 'Search');
         const said = await messagesUntil('The cupboard contains garlic. You take a clove.', 10);
         expect(said).toContain('The cupboard contains garlic. You take a clove.');
