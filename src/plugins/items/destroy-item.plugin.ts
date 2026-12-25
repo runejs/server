@@ -49,7 +49,8 @@ const answer: widgetInteractionActionHandler = ({ player, childId }) => {
     if (!player.interfaceState.widgetOpen('chatbox', DESTROY_BOX)) {
         return;
     }
-    player.interfaceState.closeWidget('chatbox');
+    // Off the client's screen too, which closeWidget alone does not see to
+    player.interfaceState.closeAllSlots();
     // Only the item asked about, still where it was
     if (childId !== Child.YES || !about || !getItemFromContainer(about.itemId, about.slot, player.inventory)) {
         return;
