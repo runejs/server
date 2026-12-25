@@ -64,7 +64,7 @@ const playerAt = (at: Position): Player => {
     for (const [name, value] of Object.entries(fields)) {
         Object.defineProperty(player, name, { value, writable: true, configurable: true });
     }
-    Object.defineProperty(player, 'outgoingPackets', { value: new OutboundPacketHandler(player) });
+    Object.defineProperty(player, '_outgoingPackets', { value: new OutboundPacketHandler(player) });
     return player;
 };
 
