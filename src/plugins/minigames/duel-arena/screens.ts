@@ -85,3 +85,9 @@ export const openVictory = (player: Player, loser: { name: string; level: number
     player.interfaceState.openWidget(widgetId, { slot: 'screen' });
     sendItems(player, { widgetId, containerId: VICTORY_SCREEN.spoils }, spoils);
 };
+
+/**
+ * The battle axe that shows where one may challenge (Jagex's manual, 1956): it draws the cache's sprite "overlay_duel". 105, of the same
+ * size and in the same place, is a skull and crossbones.
+ */
+export const AXE_OVERLAY = 389;
