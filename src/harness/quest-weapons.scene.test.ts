@@ -133,27 +133,37 @@ describe.each([
     ['wielding Silverlight', { equipment: { main_hand: SILVERLIGHT } }, null],
 ])('attacking Delrith %s', (_name, placement, refusal) => {
     let scene: Scene;
+    /** Seen from there, and too far to be struck. */
+    const AWAY = 7;
     let delrith: Npc;
     let seen: Observation[];
+    let told: number;
+    let beside: number;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 74 });
         scene.placePlayer({ at: PLAYER, skills: { attack: 40, strength: 40, hitpoints: 40 }, ...placement });
-        delrith = await scene.spawnNpc('rs:delrith', { x: PLAYER.x + 2, y: PLAYER.y });
+        delrith = await scene.spawnNpc('rs:delrith', { x: PLAYER.x + AWAY, y: PLAYER.y });
         const { player, time } = await scene.begin();
         await player.click((await npcNamed(player, 'Delrith')).ref, 'Attack');
-        seen = (await time.advance(6)).observations;
+        const clicked = scene.world.currentTick;
+        seen = (await time.advance(9)).observations;
+        told = (seen.find(({ type, message }) => type === 'message.ReceiveChatboxMessage' && message === refusal)?.tick ?? 0) - clicked;
+        const at = scene.world.findPlayer(scene.username)!.position;
+        beside = delrith.position.x - at.x;
     }, 180_000);
 
     afterAll(async () => {
         await scene.destroy();
     });
 
-    it(refusal ? 'is refused with the game words' : 'is a fight', () => {
+    it(refusal ? 'is refused with the game words, once they stand beside him' : 'is a fight', () => {
         const target = scene.truth().player.combat.target;
         if (refusal) {
             expect(messages(seen)).toContain(refusal);
             expect(target).toBeNull();
+            // Run up to him first: six tiles, two a tick from the tick of the click
+            expect({ told, beside }).toEqual({ told: Math.ceil((AWAY - 1) / 2), beside: 1 });
         } else {
             expect(target).toBe('rs:delrith');
             expect(seen.some(observation => observation.type === 'npc.hit')).toBe(true);
