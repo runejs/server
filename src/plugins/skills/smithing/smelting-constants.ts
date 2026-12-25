@@ -138,7 +138,7 @@ const RUNITE: Bar = {
 
 /** The bar an ore used on a furnace makes, but for iron that has coal to go with it (Lost City 377's `smeltsto`). */
 export const oreBars: Map<number, Bar> = new Map(
-    [BRONZE, IRON, SILVER, GOLD, PERFECT_GOLD, MITHRIL, ADAMANTITE, RUNITE]
+    [BRONZE, BLURITE, IRON, SILVER, GOLD, PERFECT_GOLD, MITHRIL, ADAMANTITE, RUNITE]
         .flatMap((bar): [number, Bar][] => bar.ingredients.map(({ itemId }) => [itemId, bar]))
         .filter(([itemId]) => itemId !== gameId('rs:coal'))
         .concat([[gameId('rs:coal'), STEEL]]),
