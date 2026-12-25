@@ -284,7 +284,7 @@ whenTimePasses('brewing', (player, hasJustCome) => {
 export default {
     pluginId: 'rs:brewing',
     hooks: [
-        { type: 'item_on_object', objectIds: VATS, itemIds: [...ADDINGS.keys()], walkTo: true, handler: adds },
+        { type: 'item_on_object', objectIds: VATS, itemIds: [...ADDINGS.keys()], walkTo: true, scriptArriveDelay: true, handler: adds },
         { type: 'object_interaction', objectIds: VALVES, options: 'turn', walkTo: true, handler: turnsValve },
         { type: 'object_interaction', objectIds: BARRELS, options: 'level', walkTo: true, handler: measures },
         { type: 'object_interaction', objectIds: BARRELS, options: 'drain', walkTo: true, handler: empties },
@@ -293,6 +293,7 @@ export default {
             objectIds: BARRELS,
             itemIds: GLASS,
             walkTo: true,
+            scriptArriveDelay: true,
             handler: fills(GLASS, 1, Seq.FILLS_GLASS, ({ glass }, kind) => glass[kind]),
         },
         {
@@ -300,9 +301,17 @@ export default {
             objectIds: BARRELS,
             itemIds: KEG,
             walkTo: true,
+            scriptArriveDelay: true,
             handler: fills(KEG, KEG_HOLDS, Seq.FILLS_KEG, ({ keg }, kind) => `${keg[kind]}${KEG_HOLDS}`),
         },
-        { type: 'item_on_object', objectIds: APPLE_BARREL, itemIds: [APPLE, BUCKET], walkTo: true, handler: crushesApples },
+        {
+            type: 'item_on_object',
+            objectIds: APPLE_BARREL,
+            itemIds: [APPLE, BUCKET],
+            walkTo: true,
+            scriptArriveDelay: true,
+            handler: crushesApples,
+        },
         { type: 'item_on_item', items: [{ item1: 'rs:knife', item2: 'rs:calquat_fruit' }], handler: scoopsKeg },
     ],
 } satisfies ContentPlugin;
