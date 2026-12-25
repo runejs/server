@@ -8,8 +8,14 @@ export type Stock = [item: string, called: string][];
 /** The most an options menu holds. */
 const MOST = 5;
 
-/** Has the player take one thing out of a stock, from a list in pages. */
-export const takeFrom = async (player: Player, stock: Stock, packIsFull: string, title = 'Select an Option'): Promise<void> => {
+/** Has the player take one thing out of a stock, from a list in pages; `taken` hears what it was, once they have it. */
+export const takeFrom = async (
+    player: Player,
+    stock: Stock,
+    packIsFull: string,
+    title = 'Select an Option',
+    taken?: (item: string) => void,
+): Promise<void> => {
     const home = homeOf(player);
     if (!home) {
         return;
@@ -29,7 +35,12 @@ export const takeFrom = async (player: Player, stock: Stock, packIsFull: string,
             break;
         }
     }
-    if (wanted !== null && homeOf(player) === home && !player.giveItem(wanted)) {
+    if (wanted === null || homeOf(player) !== home) {
+        return;
+    }
+    if (player.giveItem(wanted)) {
+        taken?.(wanted);
+    } else {
         await dialogue([player], [text => packIsFull]);
     }
 };

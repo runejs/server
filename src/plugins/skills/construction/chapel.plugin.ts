@@ -37,10 +37,10 @@ const ACCEPTED = [
     'The gods are very pleased with your offering.',
 ];
 
-/** human_cooking, poh_bone_sacrifice and poh_offer_bones. */
-const Offer = { animation: 896, graphic: 624, sound: 'rs:sound/poh_offer_bones' };
+/** human_bone_sacrifice (OSRS, 4,594 times), poh_bone_sacrifice and poh_offer_bones, which nobody else hears. */
+const Offer = { animation: 3705, graphic: 624, sound: 'rs:sound/poh_offer_bones' };
 /**
- * UNVERIFIED (MF-135): that the player goes on until the bones are gone, one every five ticks, and the movement: 2009scape's. A film of 2006-07 of
+ * UNVERIFIED (MF-135): that the player goes on until the bones are gone, one every five ticks: 2009scape's. A film of 2006-07 of
  * several offered would settle them.
  */
 const OFFER_TICKS = 5;
@@ -122,6 +122,8 @@ const light: objectInteractionActionHandler = async ({ player, object }) => {
     if (incense) {
         takeItems(player, gameId(Kindling.herb), 1);
         player.sendMessage('You burn some marrentill in the incense burner.');
+        // OSRS, rsprox 572 ticks 1600 to 1604, 34 of them; a torch and a candle nobody recorded
+        player.playSound('rs:sound/fire_crackling_med');
     }
     player.playAnimation(LIGHT);
     const lit = home.swap(object, lamp.lit!);

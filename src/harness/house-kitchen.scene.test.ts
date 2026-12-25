@@ -7,6 +7,7 @@ import { AtHome } from './util/at-home';
 
 /** A furnished kitchen and dining room through the client: tea from the shelf to the cup, the barrel, the bench, and nothing of it taken out. */
 describe("a house's kitchen", () => {
+    const PICK = 2581;
     const [KETTLE, FULL, HOT] = ['rs:kettle', 'rs:full_kettle', 'rs:hot_kettle'].map(key => gameId(key));
 
     let scene: Scene;
@@ -48,8 +49,9 @@ describe("a house's kitchen", () => {
         await home.use(13549, 'Search');
         await home.choose('More');
         await home.choose('Pie dish');
-        await home.use(13567, 'Search');
-        await home.choose('Tea Leaves');
+        // Nothing till something is taken, and then a sound to it
+        expect(await home.hears(() => home.use(13567, 'Search'))).toEqual([]);
+        expect(await home.hears(() => home.choose('Tea Leaves'))).toEqual([{ id: PICK, delay: 0 }]);
         expect(
             ['rs:kettle', 'rs:teapot:7714', 'rs:porcelain_cup:7732', 'rs:beer_glass:7742', 'rs:pie_dish', 'rs:tea_leaves'].map(key =>
                 home.held(key),
