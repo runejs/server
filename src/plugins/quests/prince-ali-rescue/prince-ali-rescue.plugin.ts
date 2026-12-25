@@ -45,7 +45,12 @@ export default {
             journalHandler: PRINCE_ALI_RESCUE_JOURNAL,
             onComplete: {
                 // Coins; the reward line is on film too (AYgahiNzRkw, 18 February 2007)
-                questCompleteWidget: { rewardText: ['700 coins'], itemId: gameId(COINS), modelZoom: 260 },
+                questCompleteWidget: {
+                    rewardText: ['700 coins'],
+                    itemId: gameId(COINS),
+                    modelZoom: 260,
+                    jingle: 'rs:quest_complete_2',
+                },
                 giveRewards: payReward,
             },
         }),

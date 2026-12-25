@@ -18,6 +18,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import {
     ARENA_ENTER,
     BOUNCER_CAGE,
+    LEAD_GUARD_COMES,
     OGRE_CAGE,
     SCORPION_CAGE,
     TO_THE_CELLS,
@@ -33,6 +34,7 @@ import {
     JEREMY,
     JEREMY_IN_ARENA,
     JUSTIN,
+    LEAD_GUARD,
     OGRE,
     SCORPION,
     SKULL,
@@ -76,13 +78,32 @@ const GENERAL_COMES_IN = { x: 2606, y: 3154 };
 /** How long one added stays, if nobody kills it (377's npc_add, 500; the General's are Lost City's guess). */
 const ADDED_FOR_TICKS = 500;
 
+/**
+ * The guard who takes the player to the cells stands before the cell when his box is long clicked away, and is gone 30 ticks after he
+ * came: Oltfw1gvWjQ (17 March 2013) 7:31.1 to 7:48.8, Y6eWjQnV4Mo (3 June 2007) 2:21 to 2:39, and Lost City's npc_add.
+ */
+const LEAD_GUARD_STAYS_TICKS = 30;
+
 /** 377's p_aprange(2): how near an approach-option NPC answers from, through cell bars. */
 const APPROACH_RANGE = 2;
 
-/** Adds one of a kind to the world for a while (377's npc_add), when the one that belongs there is taken. */
-const addFor = async (player: Player, npcKey: string, at: Tile, face: Direction): Promise<Npc> => {
-    const npc = await activeWorld.spawnNpc(npcKey, tile(at.x, at.y), face, 0, player.instance, { respawn: false });
-    void activeWorld.ticks(ADDED_FOR_TICKS).then(() => {
+/**
+ * How far they roam, those of the map and those added alike (Lost City 377's wanderrange). One left with nobody to fight cannot get
+ * back into its shut cage, and without room to roam would stand before it, in the way of the next one let out.
+ */
+const CREATURE_ROAMS = 5;
+const GENERAL_ROAMS = 1;
+
+/** Adds somebody to the world for a while (377's npc_add): another of a kind when the one that belongs there is taken, or a guard. */
+const addFor = async (
+    player: Player,
+    npcKey: string,
+    at: Tile,
+    face: Direction,
+    { roams = 0, ticks = ADDED_FOR_TICKS }: { roams?: number; ticks?: number },
+): Promise<Npc> => {
+    const npc = await activeWorld.spawnNpc(npcKey, tile(at.x, at.y), face, roams, player.instance, { respawn: false });
+    void activeWorld.ticks(ticks).then(() => {
         if (npc.exists) {
             npc.despawn();
         }
@@ -109,7 +130,7 @@ const fromItsCage = async (player: Player, npcKey: string): Promise<Npc | null> 
             return null;
         }
     }
-    return addFor(player, npcKey, cage, 'WEST');
+    return addFor(player, npcKey, cage, 'WEST', { roams: CREATURE_ROAMS });
 };
 
 /** Plays one of the quest's scenes where everybody sees it, the world's own people in their parts. */
@@ -301,7 +322,8 @@ export const sentToTheCells = async (
     }
     // As 377 has it, before the player is taken there
     setStage(player, Stage.sentToJail);
-    await playOut(player, TO_THE_CELLS);
+    const { at, face } = LEAD_GUARD_COMES;
+    await playOut(player, TO_THE_CELLS, { guard: await addFor(player, LEAD_GUARD, at, face, { ticks: LEAD_GUARD_STAYS_TICKS }) });
 };
 
 /** Justin's thanks for his life: the transcript's comma when the ogre falls. */
@@ -327,7 +349,7 @@ const summonBouncer = async (player: Player): Promise<void> => {
 const angryGeneral = async (player: Player): Promise<Npc> => {
     const { x, y } = player.position;
     const general = npcNearTile(player, { x: x + 8, y }, GENERAL_KHAZARD, GENERAL_NEAR);
-    return general && !inCombat(general) ? general : addFor(player, GENERAL_KHAZARD, GENERAL_COMES_IN, 'SOUTH');
+    return general && !inCombat(general) ? general : addFor(player, GENERAL_KHAZARD, GENERAL_COMES_IN, 'SOUTH', { roams: GENERAL_ROAMS });
 };
 
 /** 377's `[label,general_khazard_attack]`: the Servils go free, and the General comes at the player. */

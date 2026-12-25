@@ -38,7 +38,8 @@ const handRum = (player: Player): DialogueTree => [
             giveOrDrop(player, { itemId: gameId(CHEST_KEY), amount: 1 });
         }
     }),
-    item => [CHEST_KEY, `Frank happily takes the rum... ... and hands you a key.`],
+    // UNVERIFIED (CW-115): without a full stop, on film (SInMQzx1K1I, 15 May 2007, 5:01); Lost City 377 has one. A film of 2006 would settle it.
+    item => [CHEST_KEY, `Frank happily takes the rum... ... and hands you a key`],
     frank => [Mood.shifty, `This be Hector's key. I believe it opens his chest in his old room in the Blue Moon Inn in Varrock.`],
     frank => [Mood.neutral, `With any luck his treasure will be in there.`],
     options => [

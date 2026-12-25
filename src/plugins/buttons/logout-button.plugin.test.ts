@@ -11,7 +11,7 @@ describe('the log-out button after a hit', () => {
     const letsGo = async (after: number): Promise<boolean> => {
         const player = createCombatActor('player');
         const logout = jest.fn();
-        Object.assign(player.actor, { logout });
+        Object.assign(player.actor, { logout, comesToAnEnd: () => Promise.resolve() });
         said = player.actor.sendMessage as jest.Mock;
         await player.advance(1);
         rememberAttack(player.actor, createCombatActor('npc').actor, 1);

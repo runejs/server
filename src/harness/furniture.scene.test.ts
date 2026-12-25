@@ -49,6 +49,22 @@ describe('furniture', () => {
         return chatOf((await time.advance(5)).observations);
     };
 
+    /** How many ticks after the hand goes to it the client sees it as `becomes`. */
+    const movesAfter = async (id: number, x: number, y: number, option: string, becomes: number[]): Promise<number | null> => {
+        const hand = jest.spyOn(scene.world.findPlayer(scene.username)!, 'playAnimation');
+        const target = (await objectAt(x, y)).find(e => e.id === id)!;
+        await player.click(target.ref, option);
+        let gesture: number | null = null;
+        let moved: number | null = null;
+        for (let tick = 0; tick < 8 && moved === null; tick++) {
+            await time.advance(1);
+            gesture ??= hand.mock.calls.length > 0 ? tick : null;
+            moved = (await objectAt(x, y)).some(e => becomes.includes(e.id!)) ? tick : null;
+        }
+        hand.mockRestore();
+        return gesture === null || moved === null ? null : moved - gesture;
+    };
+
     const results: Record<string, unknown> = {};
 
     beforeAll(async () => {
@@ -95,6 +111,10 @@ describe('furniture', () => {
         results.chestSearch = await use(378, 2748, 3495, 'Search');
         await use(378, 2748, 3495, 'Shut');
         results.chestShut = (await objectAt(2748, 3495)).map(e => e.id);
+        const chestMoves = [await movesAfter(375, 2748, 3495, 'Open', [378]), await movesAfter(378, 2748, 3495, 'Shut', [375])];
+        await standAt(2765, 3497, 1);
+        const wardrobeMoves = await movesAfter(388, 2765, 3496, 'Open', [389, 390]);
+        results.moves = [...chestMoves, wardrobeMoves];
     });
 
     afterAll(async () => {
@@ -131,6 +151,10 @@ describe('furniture', () => {
         expect(results.chestSearch).toEqual(['You find nothing.']);
         expect(results.chestShut).toContain(375);
         expect(results.chestShut).not.toContain(378);
+    });
+
+    it('moves lids and doors a tick after the hand goes to them, as recorded', () => {
+        expect(results.moves).toEqual([1, 1, 1]);
     });
 
     it('opens the spooky wardrobe, empty or with its skeleton, and closes it', () => {

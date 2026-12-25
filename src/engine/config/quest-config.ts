@@ -36,6 +36,8 @@ export interface QuestCompletion {
         modelRotationX?: number;
         modelRotationY?: number;
         modelZoom?: number;
+        /** The jingle it opens with, each quest's own; without one, any of those of jingles.json. */
+        jingle?: string;
     };
     giveRewards?: ((player?: Player) => void) | ((player?: Player) => Promise<void>);
 }

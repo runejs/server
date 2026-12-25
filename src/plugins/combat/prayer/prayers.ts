@@ -238,12 +238,30 @@ export const injure = (player: Player, ticks: number): void => {
     }
 };
 
+/** Content's refusal of any prayer where the player is, as the line that says so, or undefined to let them be (a duel). */
+export type PrayerRule = (player: Player) => string | undefined;
+
+const prayerRules = new Map<string, PrayerRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setPrayerRule = (name: string, rule: PrayerRule): void => {
+    prayerRules.set(name, rule);
+};
+
 /**
  * Turns a prayer on, turning off whatever it excludes, and starts the drain if none is running.
  * Refuses without points, saying so only when the level would otherwise allow it, and refuses below the
  * level with a message box. The client lights the button on its own, so a refusal has to put it out again.
  */
 export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
+    for (const rule of prayerRules.values()) {
+        const refusal = rule(player);
+        if (refusal !== undefined) {
+            player.sendMessage(refusal);
+            showPrayer(player, prayer, false);
+            return false;
+        }
+    }
     if (player.skills.prayer.level < 1) {
         if (player.skills.prayer.levelForExp >= prayer.level) {
             // UNVERIFIED (MR-9): Lost City 377's line, in no recording or film we have read

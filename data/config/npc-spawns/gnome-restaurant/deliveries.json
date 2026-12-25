@@ -1,0 +1,220 @@
+[
+    {
+        "npc": "rs:gianne_jnr",
+        "spawn_x": 2439,
+        "spawn_y": 3502,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "EAST"
+    },
+    {
+        "npc": "rs:timble",
+        "spawn_x": 2442,
+        "spawn_y": 3503,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spang",
+        "spawn_x": 2439,
+        "spawn_y": 3503,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:spang",
+        "spawn_x": 2442,
+        "spawn_y": 3501,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tamble",
+        "spawn_x": 2442,
+        "spawn_y": 3503,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:terrorchick_gnome",
+        "spawn_x": 2439,
+        "spawn_y": 3502,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:terrorchick_gnome",
+        "spawn_x": 2440,
+        "spawn_y": 3500,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:perrdur",
+        "spawn_x": 2447,
+        "spawn_y": 3501,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dalila",
+        "spawn_x": 2448,
+        "spawn_y": 3500,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "WEST"
+    },
+    {
+        "npc": "rs:burkor",
+        "spawn_x": 2420,
+        "spawn_y": 3474,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:damwin",
+        "spawn_x": 2417,
+        "spawn_y": 3496,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:eebel",
+        "spawn_x": 2416,
+        "spawn_y": 3414,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ermin",
+        "spawn_x": 2488,
+        "spawn_y": 3409,
+        "spawn_level": 1,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:froono",
+        "spawn_x": 2435,
+        "spawn_y": 3403,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard_vemmeldo",
+        "spawn_x": 2446,
+        "spawn_y": 3418,
+        "spawn_level": 1,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:meegle",
+        "spawn_x": 2378,
+        "spawn_y": 3433,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sarble",
+        "spawn_x": 2417,
+        "spawn_y": 3517,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wurbel",
+        "spawn_x": 2395,
+        "spawn_y": 3477,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ambassador_ferrnook",
+        "spawn_x": 3209,
+        "spawn_y": 3474,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ambassador_gimblewap",
+        "spawn_x": 2572,
+        "spawn_y": 3299,
+        "spawn_level": 1,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ambassador_spanfipple",
+        "spawn_x": 2984,
+        "spawn_y": 3342,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brambickle",
+        "spawn_x": 2786,
+        "spawn_y": 3862,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:captain_daerkin",
+        "spawn_x": 3362,
+        "spawn_y": 3222,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:captain_ninto",
+        "spawn_x": 2869,
+        "spawn_y": 9877,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:penwie",
+        "spawn_x": 2932,
+        "spawn_y": 2972,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:professor_imblewyn",
+        "spawn_x": 2590,
+        "spawn_y": 3092,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:professor_manglethorp",
+        "spawn_x": 2868,
+        "spawn_y": 10198,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:professor_onglewip",
+        "spawn_x": 3115,
+        "spawn_y": 3160,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wingstone",
+        "spawn_x": 3380,
+        "spawn_y": 2893,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

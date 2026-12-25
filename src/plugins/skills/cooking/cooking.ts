@@ -13,6 +13,8 @@ export interface Food {
     burnt?: string;
     /** An item given back with the result, as a cake's tin. */
     also?: string;
+    /** Not begun without room in the pack for that: it is said, and nothing cooks. */
+    needsRoom?: boolean;
     level?: number;
     experience?: number;
     fire?: CookingOdds;

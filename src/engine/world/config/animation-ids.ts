@@ -30,8 +30,6 @@ export const animationIds = {
         slash: 451,
         armBlock: 424,
     },
-    fadeOut: 3541,
-    fadeIn: 2115,
     transparent: 15,
     teleport: 714,
 };

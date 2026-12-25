@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import { inWilderness } from '@plugins/combat/core/areas';
+import { inRing } from '@plugins/minigames/duel-arena/arenas';
 import type { Subscription } from 'rxjs';
 import { type Offer, inventoryLessOffer, offerItems, offerLess, offerMore, offerStillHeld, settle } from './trade-offer';
 
@@ -54,7 +55,7 @@ const trades = new WeakMap<Player, Trade>();
 /** Whom each player last asked to trade. */
 const requests = new WeakMap<Player, Player>();
 
-const stacks = (itemId: number): boolean => {
+export const stacks = (itemId: number): boolean => {
     const item = findItem(itemId);
     return Boolean(item && (item.stackable || item.bankNoteId != null));
 };
@@ -62,14 +63,14 @@ const stacks = (itemId: number): boolean => {
 const sideOf = (trade: Trade, player: Player): Side => (trade.sides[0].player === player ? trade.sides[0] : trade.sides[1]);
 const otherSide = (trade: Trade, player: Player): Side => (trade.sides[0].player === player ? trade.sides[1] : trade.sides[0]);
 
-const sendItems = (player: Player, widget: { widgetId: number; containerId: number }, items: (Item | null)[]): void => {
+export const sendItems = (player: Player, widget: { widgetId: number; containerId: number }, items: (Item | null)[]): void => {
     const container = new ItemContainer(Math.max(items.length, 28));
     container.setAll(items, false);
     player.outgoingPackets.sendUpdateAllWidgetItems(widget, container);
 };
 
 /** Whether a player is still in the world (not logged out). */
-const online = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
+export const online = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
 const busy = (player: Player): boolean => trades.has(player) || player.interfaceState.hasModalOpen() || player.lock.has('cutscene');
 
@@ -184,6 +185,11 @@ const open = (first: Player, second: Player): void => {
 
 /** "Trade with" another player, or accepting their request from the chatbox: the same packet. */
 export const requestTrade = (player: Player, other: Player): void => {
+    if (inRing(player.position) || inRing(other.position)) {
+        // On film: video nUwvlFkcsqA, 30 October 2007
+        player.sendMessage("You can't trade in a duel arena.");
+        return;
+    }
     if (busy(other)) {
         // On film: video 6ot_WXoGYl8, 5 November 2006, at 2:43; Lost City and OSRS name the other player
         player.sendMessage('Other player is busy at the moment.');

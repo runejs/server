@@ -368,6 +368,7 @@ export default {
                     rewardText: ['300 Cooking XP'],
                     itemId: gameId('rs:cake:0'),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => player.skills.cooking.addExp(300),
             },

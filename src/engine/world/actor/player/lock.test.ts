@@ -74,6 +74,20 @@ describe('PlayerLock', () => {
         expect(lock.mayStandOn(new Position(110, 205, 0))).toBe(true);
     });
 
+    it('takes no click on an item from one who is dying, and lets them pray and speak', () => {
+        const lock = new PlayerLock();
+        const [EAT, DROP, USE_ON_ITEM, CHAT] = [38, 29, 40, 75];
+        const dying = lock.hold('death');
+        for (const opcode of [EAT, DROP, USE_ON_ITEM]) {
+            expect(lock.accepts(request(opcode))).toBe(false);
+        }
+        for (const opcode of [BUTTON, CHAT, KEEPALIVE]) {
+            expect(lock.accepts(request(opcode))).toBe(true);
+        }
+        dying.release();
+        expect(lock.accepts(request(EAT))).toBe(true);
+    });
+
     it('releases each hold once, and only its own', () => {
         const lock = new PlayerLock();
         const first = lock.hold('cutscene');
