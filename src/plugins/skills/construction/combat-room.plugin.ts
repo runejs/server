@@ -83,7 +83,9 @@ const refusal = (player: Player, kind: RingKind): string | undefined => {
     if (!worn.every(wears)) {
         return onlyThat;
     }
-    return kind === 'balance_beam' && !player.inventory.has(PUGEL) ? 'You need a pugel to fight on the balance beam.' : undefined;
+    return kind === 'balance_beam' && !player.inventory.has(PUGEL)
+        ? 'You must have a pugel stick to fight on the balance beam.'
+        : undefined;
 };
 
 const isTaken = (home: Home, tile: Tile): boolean => [...home.instance.players.values()].some(({ position }) => isSame(position, tile));
@@ -105,9 +107,14 @@ const ringOf = (player: Player, tile: Tile & { level: number }) => {
     return ring && { home: home!, room: room!, ...ring };
 };
 
-// UNVERIFIED (MF-154): the look and pace of it are those of the lumber yard's fence (CW-30). A film of 2006-07 of anyone going into a ring would settle it.
-const CLIMB_OVER = 839;
-const OVER_CYCLES = 60;
+/** human_get_over_combatring_nogloves, and _redgloves and _bluegloves for one who has those on: 39 client cycles each. */
+const CLIMB_OVER = 3688;
+const CLIMB_IN_GLOVES = new Map([
+    [gameId('rs:boxing_gloves'), 3689],
+    [gameId('rs:boxing_gloves:7673'), 3690],
+]);
+/** UNVERIFIED (MF-154): that the body moves over with the climb, from its start to its end. A recording or a film of a climb would settle it. */
+const OVER_CYCLES = 39;
 
 const climbOver: objectInteractionActionHandler = async ({ player, object }) => {
     const ring = ringOf(player, object);
@@ -123,7 +130,7 @@ const climbOver: objectInteractionActionHandler = async ({ player, object }) => 
     const to = at(inside ? object : nearestOf(ring.tiles, player.position), ring.room);
     stepOut(player);
     await onObstacle(player, async () => {
-        player.playAnimation(CLIMB_OVER);
+        player.playAnimation(CLIMB_IN_GLOVES.get(player.equipment.items[HAND]?.itemId ?? -1) ?? CLIMB_OVER);
         player.exactMove(to, OVER_CYCLES, towards(player.position, to), true);
         await pDelay(1);
     });
@@ -140,6 +147,7 @@ const walkThrough: objectInteractionActionHandler = async ({ player, object }) =
     const inside = fighters.has(player);
     const to = isSame(player.position, object) ? across(object) : object;
     if (!inside && isTaken(ring.home, to)) {
+        // UNVERIFIED (MF-154): ours
         player.sendMessage('Somebody is standing there already.');
         return;
     }
@@ -156,9 +164,12 @@ const GET_UP = { animation: 3599, cycles: 52, delay: 1 };
 const JUMP_OFF = { animation: 3598, cycles: 66, delay: 1 };
 const FALL_OFF = 3597;
 
+/** poh_balancebeam_middle, between its two ends. */
+const MIDDLE = 13142;
+
 /**
- * Up on the end of the beam that is nearer, or the other if somebody has that side, and along it to meet them in the middle: nobody can walk on it by
- * themselves.
+ * Up on an end of the beam, and along it to meet them in the middle: nobody can walk on it by themselves. "Climbing on to beam.", and that it is only
+ * from an end, are recorded (OSRS, by the notes of the tsps clone).
  *
  * UNVERIFIED (MF-154): that they are brought to the middle. "Climb up onto an end of the balance beam, and try to whack your opponent down!" (Jagex) and
  * its walk, balance_beam_walk, are all there is. A film of two on a beam would settle it.
@@ -169,21 +180,22 @@ const standOn: objectInteractionActionHandler = async ({ player, object }) => {
         return;
     }
     const { home, room, tiles } = ring;
+    if (object.objectId === MIDDLE) {
+        player.sendMessage('You should get on the balance beam at one end.');
+        return;
+    }
     const why = refusal(player, ring.kind);
     if (why) {
         player.sendMessage(why);
         return;
     }
-    const sides = [tiles.slice(0, 2), tiles.slice(2).reverse()].filter(side => !side.some(tile => isTaken(home, tile)));
-    if (sides.length === 0) {
-        player.sendMessage('There is no more room on the balance beam.');
+    const [end, middle] = isSame(tiles[0], object) ? tiles : [...tiles].reverse();
+    if (isTaken(home, end) || isTaken(home, middle)) {
+        // UNVERIFIED (MF-154): ours
+        player.sendMessage('Somebody is standing there already.');
         return;
     }
-    const end = nearestOf(
-        sides.map(([first]) => first),
-        player.position,
-    );
-    const middle = sides.find(([first]) => first === end)![1];
+    player.sendMessage('Climbing on to beam.');
     stepIn(player, ring);
     setPugel(player, true);
     await onObstacle(player, async () => {
@@ -264,20 +276,25 @@ const beaten: playerDeathRulesActionHandler = ({ player, rules }) => {
     }
 };
 
-/** UNVERIFIED (MF-154): what the list calls them. A film of 2006-07 of a rack being searched would settle it. */
+/** The question and the names are recorded (OSRS, by the notes of the tsps clone). */
 const RACK: Stock = [
     ['rs:boxing_gloves', 'Red boxing gloves'],
     ['rs:boxing_gloves:7673', 'Blue boxing gloves'],
     ['rs:wooden_sword', 'Wooden sword'],
     ['rs:wooden_shield:7676', 'Wooden shield'],
-    [PUGEL, 'Pugel'],
+    [PUGEL, 'Pugel stick'],
 ];
 /** How many of those each rack has. */
 const HAS = [2, 4, 5];
 const racks = new Map(piecesOf('combat_room', 'storage').map(({ objects }, place) => [objects[0], RACK.slice(0, HAS[place])]));
 
 const search: objectInteractionActionHandler = ({ player, object }) =>
-    takeFrom(player, racks.get(object.objectId)!, 'You need at least one free inventory space to take from the rack.');
+    takeFrom(
+        player,
+        racks.get(object.objectId)!,
+        'You need at least one free inventory space to take from the rack.',
+        'What do you want to take?',
+    );
 
 const ROPES = (['boxing_ring', 'fencing_ring', 'combat_ring'] as const).flatMap(objectsOf);
 /** The magic barriers round the pedestals. */

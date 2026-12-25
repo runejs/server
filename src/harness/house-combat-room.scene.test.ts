@@ -18,7 +18,7 @@ describe("a house's combat room", () => {
     const PUGEL = 'rs:pugel';
     const HAND = equipmentIndex('main_hand');
     const HEAD = equipmentIndex('head');
-    const Id = { rack: 13383, boxingRopes: [13129, 13130, 13131, 13132], barrier: 13145, beam: 13142 };
+    const Id = { rack: 13383, boxingRopes: [13129, 13130, 13131, 13132], barrier: 13145, beam: 13142, ends: [13143, 13144] };
     const Anim = { jab: 3678, bash: 3595, fallOff: 3597 };
 
     let scene: Scene;
@@ -109,7 +109,7 @@ describe("a house's combat room", () => {
         wear(host.self, HEAD, 'rs:bronze_full_helm');
         await host.use(Id.boxingRopes[0], 'Climb-over');
         await time.advance(6);
-        expect(await host.chat()).toContain('You can only wear boxing gloves in the boxing ring.');
+        expect(await host.chat()).toContain("You can't wear weapons or armour in the boxing ring (except boxing gloves).");
         expect(isInRing(host.self)).toBe(false);
         wear(host.self, HEAD, null);
         wear(host.self, HAND, GLOVES);
@@ -187,10 +187,16 @@ describe("a house's combat room", () => {
         await time.advance(2);
         await host.use(Id.beam, 'Stand-on');
         await time.advance(5);
-        expect(await host.chat()).toContain('You need a pugel to fight on the balance beam.');
-        for (const who of [host, guest]) {
+        expect(await host.chat()).toContain('You should get on the balance beam at one end.');
+        await host.use(Id.ends[0], 'Stand-on');
+        await time.advance(5);
+        expect(await host.chat()).toContain('You must have a pugel stick to fight on the balance beam.');
+        for (const [who, end] of [
+            [host, Id.ends[0]],
+            [guest, Id.ends[1]],
+        ] as const) {
             who.self.giveItem(PUGEL);
-            await who.use(Id.beam, 'Stand-on');
+            await who.use(end, 'Stand-on');
             await time.advance(7);
             expect(who.self.equipment.items[HAND]?.itemId).toBe(gameId(PUGEL));
             expect(who.held(PUGEL)).toBe(1);

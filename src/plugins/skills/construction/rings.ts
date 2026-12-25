@@ -11,7 +11,10 @@ import { NOTHING, piecesOf, rooms } from './rooms';
  * The rings of a combat room: where one fights in each, what one may have on there, and what one fights with (Jagex's manual, article 2566, 25 August
  * 2006). That the boxing and fencing rings take no jewellery and no combat spells is the OSRS wiki's.
  *
- * UNVERIFIED (MF-154): every word said here. A film of 2006-07 of any of them refused would settle it.
+ * The three refusals of what one has on are recorded (OSRS, by the notes of the tsps clone, CombatRings.Construction.js); bare fists are
+ * allowed in the boxing ring by the game book.
+ *
+ * UNVERIFIED (MF-154): the words for another way of fighting are ours. A film of 2006-07 of it refused would settle them.
  */
 export type RingKind = 'boxing_ring' | 'fencing_ring' | 'combat_ring' | 'ranging_pedestals' | 'balance_beam';
 
@@ -35,13 +38,13 @@ const EVERY_MEANS: readonly FightMeans[] = ['melee', 'ranged', 'magic'];
 export const RINGS: Readonly<Record<RingKind, Rules>> = {
     boxing_ring: {
         wears: ({ gameId: id }) => GLOVES.some(key => gameId(key) === id),
-        onlyThat: 'You can only wear boxing gloves in the boxing ring.',
+        onlyThat: "You can't wear weapons or armour in the boxing ring (except boxing gloves).",
         means: ['melee'],
         onlyThose: 'You can only box in the boxing ring.',
     },
     fencing_ring: {
-        wears: item => slotOf(item) === 'main_hand',
-        onlyThat: 'You can only have a weapon in the fencing ring.',
+        wears: item => ['main_hand', 'quiver'].includes(slotOf(item) ?? ''),
+        onlyThat: "You can't wear any armour in the fencing ring.",
         means: ['melee', 'ranged'],
         onlyThose: 'You cannot use combat spells in the fencing ring.',
     },
@@ -54,7 +57,7 @@ export const RINGS: Readonly<Record<RingKind, Rules>> = {
     },
     balance_beam: {
         wears: item => !['main_hand', 'off_hand'].includes(slotOf(item) ?? ''),
-        onlyThat: 'You need to have both hands free to use the balance beam.',
+        onlyThat: 'You must free your hands so you can wield the pugel stick.',
         means: ['melee'],
         onlyThose: 'You can only use a pugel on the balance beam.',
     },
