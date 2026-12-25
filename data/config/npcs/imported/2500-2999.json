@@ -8401,8 +8401,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"
@@ -8590,8 +8591,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"
@@ -8779,8 +8781,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"
@@ -8968,8 +8971,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"
@@ -9157,8 +9161,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"
@@ -9421,6 +9426,7 @@
         "animations": {
             "defend": 415
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9435,7 +9441,11 @@
                     "weight": 1,
                     "max_hit": 4
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 516,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -9501,6 +9511,7 @@
         "animations": {
             "defend": 415
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9515,7 +9526,11 @@
                     "weight": 1,
                     "max_hit": 2
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 516,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -9581,6 +9596,7 @@
         "animations": {
             "defend": 415
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9595,7 +9611,11 @@
                     "weight": 1,
                     "max_hit": 6
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 516,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -9661,6 +9681,7 @@
         "animations": {
             "defend": 415
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9675,7 +9696,11 @@
                     "weight": 1,
                     "max_hit": 1
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 516,
+                "death": 512
+            }
         },
         "drop_table": [
             {
@@ -22413,7 +22438,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 4
+            "aggression_radius": 4,
+            "sounds": {
+                "attack": 1623,
+                "defend": 1622,
+                "death": 1621
+            }
         },
         "drop_table": [
             {

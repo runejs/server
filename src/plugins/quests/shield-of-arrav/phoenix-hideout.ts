@@ -38,8 +38,8 @@ import { blackArmDog, cantEnter, mission, talkWithStraven } from './straven';
  * door's own row (inside) steps out, one outside is put on the door's tile, which is inside.
  */
 
-/** The swung-open door 377 shows (its loc_1535). */
-const OPEN_DOOR = 1535;
+/** The doors standing open in their own look, as the Black Arm Gang's is recorded; 377 hangs another. */
+const OPEN_DOOR = 1532;
 /** How near the door Straven stops a player (377's npc_find distance). */
 const STRAVEN_GUARDS = 1;
 /** How near the Weaponsmaster sees a crossbow taken. */

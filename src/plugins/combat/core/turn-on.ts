@@ -1,5 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { callOffFight } from './call-off';
 import { startCombat } from './combat-loop';
 import { combatStateOf, isDying, maxHitpointsOf, setHitpoints } from './combat-state';
 import { npcDetailsOf } from './npc-details';
@@ -47,16 +48,10 @@ export const turnOn = (npc: Npc, player: Player, options: TurnOnOptions = {}): b
 
 /**
  * Ends a fight between an NPC and a player without a death, as a quest does when a beaten foe yields: neither
- * swings again (each one's fight loop sees its target gone on its next tick and stops), the NPC becomes `as` again
- * if given, with that NPC's own skills, at full hitpoints, and wanders as before if its spawn lets it.
+ * swings again, the NPC neither runs from the player nor comes after them for the last blow, and becomes `as` again if given, with that NPC's own skills, at full hitpoints, and wanders as before if its spawn lets it.
  */
 export const standDown = (npc: Npc, player: Player, options: { as?: string } = {}): void => {
-    for (const actor of [npc, player]) {
-        const state = combatStateOf(actor);
-        if (state.target === npc || state.target === player) {
-            state.target = null;
-        }
-    }
+    callOffFight(npc, player);
     const state = combatStateOf(npc);
     delete state.leash;
     if (options.as) {

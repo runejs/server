@@ -33,7 +33,8 @@ export interface CutsceneOptions {
     onTick?: (tick: number, steps: Step[]) => void;
     /**
      * Called once it has played to its end and the player is back where it leaves them, before the picture lightens again: a quest
-     * whose scroll stands there before the light does. Not when it was cut short.
+     * whose scroll stands there before the light does. Also when they log out while it stays dark for them there (`darkWhenBack`). Not
+     * when it was cut short before.
      */
     onPutBack?: () => void;
     /**
@@ -154,6 +155,8 @@ class CutsceneRun {
     private music: MusicHold | null = null;
     // Whether an `overlay` step has its interface over the game view
     private pictured = false;
+    /** What follows, from when the player is back until it is told: owed to them even if they log out in the dark. */
+    private owed: (() => void) | null = null;
 
     public constructor(
         private readonly player: Player,
@@ -218,6 +221,13 @@ class CutsceneRun {
             this.restoreLook();
         }
         this.abort(reason);
+        this.payOwed();
+    }
+
+    private payOwed(): void {
+        const { owed } = this;
+        this.owed = null;
+        owed?.();
     }
 
     private abort(reason: Abort): void {
@@ -771,11 +781,17 @@ class CutsceneRun {
         this.music?.release({ lingerTicks: MUSIC_LINGER_TICKS });
         this.music = null;
         const handsOver = this.followed && reason === null;
-        if (this.hidden.minimap && !handsOver) {
-            player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
-        }
-        if (this.hidden.tabs && !handsOver) {
-            this.showTabs(true);
+        const undress = (): void => {
+            if (this.hidden.minimap && !handsOver) {
+                player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
+            }
+            if (this.hidden.tabs && !handsOver) {
+                this.showTabs(true);
+            }
+        };
+        const darkWhenBack = (reason === null && this.fades && this.cutscene.darkWhenBack) || 0;
+        if (darkWhenBack === 0) {
+            undress();
         }
         if (this.pictured) {
             this.showPicture(null);
@@ -840,7 +856,14 @@ class CutsceneRun {
 
         try {
             if (reason === null) {
-                this.options.onPutBack?.();
+                this.owed = this.options.onPutBack ?? null;
+                if (darkWhenBack !== 0) {
+                    for (let tick = 0; tick < darkWhenBack && !this.abortedBy; tick++) {
+                        await this.tick();
+                    }
+                    undress();
+                }
+                this.payOwed();
             }
         } finally {
             // Whatever the quest's own part did, the player gets their light and their freedom back

@@ -161,7 +161,7 @@ const shiloLog = ({ player }: ObjectInteractionAction) =>
         if (!keepsFooting(player, 90, 250)) {
             await washAshore(player, { into: new Position(2908, 3050, 0), flow: [0, 2], turn, edge: shore, bank: ashore });
             player.skills.addExp('agility', data.shiloLog.failXp);
-            dealDamage(player, { damage: fallDamage(player, 0.06) });
+            dealDamage(player, { damage: fallDamage(player, 0.06), atOnce: true });
             return;
         }
         player.sendMessage('You make it across the log without any problems.');
@@ -291,7 +291,7 @@ const karamjaStone = ({ player, position }: ObjectInteractionAction) => {
             await pDelay(2);
             player.sendMessage('You get washed up on the side of the river.');
             player.sendMessage('After being nearly half drowned.');
-            dealDamage(player, { damage: bound + randomBetween(0, Math.max(0, bound - 1)) + 1 });
+            dealDamage(player, { damage: bound + randomBetween(0, Math.max(0, bound - 1)) + 1, atOnce: true });
             player.skills.addExp('agility', data.karamjaStones.failXp);
             return;
         }

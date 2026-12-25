@@ -252,7 +252,7 @@ describe('duels at the Duel Arena', () => {
         const said = await chat(d.first);
         for (const line of [
             'Use of food has been turned off for this duel.',
-            'Use of drinks has been turned off for this duel.',
+            'Use of potions has been turned off for this duel.',
             'Ranging has been turned off for this duel.',
             'You cannot drop items here.',
         ]) {

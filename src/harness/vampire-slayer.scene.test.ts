@@ -153,6 +153,9 @@ describe('Vampire Slayer', () => {
         expect(stage()).toBe(3);
         const journal = await readJournal(player, time, 'Vampire Slayer');
         expect(journal.text).toContain('Dr Harlow gave me a stake to finish off the Vampire');
+        // What is still to be fetched, and nothing the player does not have
+        expect(journal.text).toMatch(/find some <?.*garlic.*in .*Morgan's.* house\..*I'll also need a .*hammer/);
+        expect(journal.text).not.toContain("I've got a hammer");
         expect(journal.text).toContain("that's living in the basement.");
         expect(journal.clipped).toEqual([]);
         server().interfaceState.closeAllSlots();

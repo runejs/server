@@ -110,6 +110,7 @@ const lawrenceSentMe = (player: Player): DialogueTree => [
 const CREATE_POTION_ANIMATION = 3283;
 /** Without a sound: aY_iTO5mqSo (26 February 2013) 10:58.4, a film with the game's own; OSRS has smokepuff with it. */
 const SMOKEPUFF_LARGE = { id: 188, height: 64, delay: 0 };
+/** On film too: the box gone at 10:57.35, the smoke seen from 10:58.2, "Phew!" at 10:59.05 (the same). */
 const MIXES_AFTER_TICKS = 1;
 const MIXES_FOR_TICKS = 2;
 
@@ -126,10 +127,10 @@ const makesThePotion = async (player: Player, npc: Npc): Promise<void> => {
         return;
     }
     try {
-        await player.delayManager.scriptDelay(MIXES_AFTER_TICKS);
+        await player.delayManager.scriptDelay(MIXES_AFTER_TICKS - 1);
         npc.playAnimation(CREATE_POTION_ANIMATION);
         npc.playGraphics(SMOKEPUFF_LARGE);
-        await player.delayManager.scriptDelay(MIXES_FOR_TICKS);
+        await player.delayManager.scriptDelay(MIXES_FOR_TICKS - 1);
     } catch {
         // They have left, with their berries
         return;
