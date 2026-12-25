@@ -10,7 +10,7 @@ describe('a name asked for in the chatbox', () => {
     const shown = jest.fn();
     const type = (name: string): void => {
         const buffer = new ByteBuffer(nameInput.size);
-        buffer.writeBigInt64BE(stringToLong(name));
+        buffer.put(stringToLong(name), 'LONG');
         nameInput.handler(player, { buffer } as never);
     };
 

@@ -1,5 +1,5 @@
-import type { ItemInteractionActionHook } from '@engine/action/pipe/item-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import type { PluginHook } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { materialLines, pieceName } from './materials';
 import type { Piece, Spot } from './rooms';
@@ -77,7 +77,7 @@ export const openFurnitureMenu = (
     );
 };
 
-export const furnitureMenuHook: ItemInteractionActionHook = {
+export const furnitureMenuHook: PluginHook = {
     type: 'item_interaction',
     widgets: Object.values(MENUS).map(({ widget, pictures }) => ({ widgetId: widget, containerId: pictures })),
     handler: ({ player, widgetId, itemSlot }) => {

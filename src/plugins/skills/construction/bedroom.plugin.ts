@@ -132,8 +132,13 @@ const pickFrom = (player: Player, catalogue: Catalogue, allowed: boolean[]): voi
         player,
         catalogue.screen,
         catalogue.worn(player.appearance),
-        picked =>
-            picked.includes(0) ? player.sendMessage(catalogue.incomplete) : dress(player, catalogue.wear(player.appearance, picked)),
+        picked => {
+            if (picked.includes(0)) {
+                player.sendMessage(catalogue.incomplete);
+            } else {
+                dress(player, catalogue.wear(player.appearance, picked));
+            }
+        },
         choice => (allowed[choice] ? null : BETTER('wardrobe')),
     );
 };
