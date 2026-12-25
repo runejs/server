@@ -96,6 +96,8 @@ const nextRoll = new WeakMap<Player, number>();
 
 /** One go at a tree, from the click until the axe stops. */
 interface Chop {
+    /** The tree on the map; none for one that a player has grown. */
+    tree?: LandscapeObject;
     player: Player;
     treeData: Tree;
     /** The tree is still there. */
@@ -248,13 +250,14 @@ const startWoodcutting = async ({ player, object: tree }: { player: Player; obje
         await chops({
             player,
             treeData,
+            tree,
             stands: () => objectStillThere(player, tree),
             falls: () => fell(player, tree, treeData),
         });
     }
 };
 
-const chops = async (how: Pick<Chop, 'player' | 'treeData' | 'stands' | 'falls'>): Promise<void> => {
+const chops = async (how: Pick<Chop, 'player' | 'treeData' | 'tree' | 'stands' | 'falls'>): Promise<void> => {
     const { player } = how;
     const chop: Chop = { ...how, swinging: false, interrupted: false };
     const stop = (): void => {
