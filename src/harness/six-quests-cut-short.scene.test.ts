@@ -3,6 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -122,6 +123,13 @@ describe('six quests, cut short', () => {
         }) as never;
         return told;
     };
+    /** Reads on through whatever boxes are left, however the talk ends. */
+    const readsOut = async (boxes = 5) => {
+        for (let box = 0; box < boxes; box++) {
+            await goesOn().catch(() => undefined);
+            await time.advance(1);
+        }
+    };
     const until = async (what: string, so: () => boolean, atMost = 40) => {
         for (let tick = 0; tick < atMost; tick++) {
             if (so()) {
@@ -206,6 +214,25 @@ describe('six quests, cut short', () => {
             await readsTo('The prince has escaped, well done!');
             await goesOn();
         }, 240_000);
+
+        it('has Hassan pay once, whenever the window is shut', async () => {
+            set(PRINCE_ALI, 100);
+            carry([]);
+            await besides(hero.player, npcOf('rs:hassan')!);
+            await talksTo('Hassan');
+            await readsTo('I am authorised to pay you 700 coins.');
+            await leavesAndComesBack();
+            expect([held('rs:coins'), stage(PRINCE_ALI)]).toEqual([0, 100]);
+            for (let talk = 0; talk < 2; talk++) {
+                await besides(hero.player, npcOf('rs:hassan')!);
+                await talksTo('Hassan');
+                await readsTo(CONTINUE);
+                await readsOut();
+                expect([held('rs:coins'), stage(PRINCE_ALI)]).toEqual([700, 'complete']);
+                hero.player.interfaceState.closeAllSlots();
+                await time.advance(1);
+            }
+        }, 300_000);
     });
 
     describe('Shield of Arrav', () => {
@@ -329,6 +356,51 @@ describe('six quests, cut short', () => {
             expect(held('rs:chest_key') + held('rs:pirate_message')).toBeLessThanOrEqual(1);
         }, 180_000);
 
+        it("opens Hector's chest to two at once, each to their own message", async () => {
+            const both = [hero.player, them()];
+            both.forEach(who => {
+                set(PIRATE, 2, {}, who);
+                carry(['rs:chest_key'], who);
+            });
+            await puts(hero.player, [3219, 3395, 1]);
+            await puts(them(), [3218, 3395, 1]);
+            await other.openTab(INVENTORY_TAB);
+            await time.advance(1);
+            await other.click(`item:${them().inventory.findIndex(gameId('rs:chest_key'))}`, 'Use');
+            await time.advance(1);
+            const theirs = (await other.look(6)).entities.find(isChest)!;
+            const row = (await other.menuFor(theirs.ref)).menu.find(each => each.option.startsWith('Use'))!;
+            await uses('rs:chest_key', isChest);
+            await other.click(theirs.ref, row.option);
+            await time.advance(12);
+            expect(both.map(who => [held('rs:chest_key', who), held('rs:pirate_message', who)])).toEqual([
+                [0, 1],
+                [0, 1],
+            ]);
+        }, 180_000);
+
+        it('has Luthas pay for a crate once, whenever the window is shut', async () => {
+            set(PIRATE, 1, { employed: 1, crateBananas: 10, crateRum: 1 });
+            carry([]);
+            await besides(hero.player, npcOf('rs:luthas')!);
+            await talksTo('Luthas');
+            await readsTo("Well done, here's your payment.");
+            await leavesAndComesBack();
+            expect([held('rs:coins'), hero.player.getQuest(PIRATE).metadata.crateBananas]).toEqual([0, 10]);
+            await besides(hero.player, npcOf('rs:luthas')!);
+            await talksTo('Luthas');
+            await readsTo("Well done, here's your payment.");
+            await goesOn();
+            await until('the coins', () => held('rs:coins') > 0);
+            await leavesAndComesBack();
+            const { crateBananas, crateRum } = hero.player.getQuest(PIRATE).metadata;
+            expect([held('rs:coins'), crateBananas, crateRum]).toEqual([30, 0, 2]);
+            await besides(hero.player, npcOf('rs:luthas')!);
+            await talksTo('Luthas');
+            await readsTo("Hello I'm Luthas");
+            expect(held('rs:coins')).toBe(30);
+        }, 300_000);
+
         it('has the treasure still in the ground for one who shuts the window over the hole', async () => {
             const digs = async () => {
                 await puts(hero.player, [2999, 3383]);
@@ -382,6 +454,49 @@ describe('six quests, cut short', () => {
     });
 
     describe("The Knight's Sword", () => {
+        it('has Thurgo neither fed by a pie nor working with iron that is no longer there', async () => {
+            const thurgo = () => npcOf('rs:thurgo')!;
+            set(SWORD, 2);
+            carry(['rs:redberry_pie:0']);
+            await besides(hero.player, thurgo());
+            await talksTo('Thurgo');
+            await readsTo('You hand over the pie.', ['Would you like a redberry pie?']);
+            await picks('rs:redberry_pie:0', 'Drop');
+            await readsOut();
+            expect([held('rs:redberry_pie:0'), stage(SWORD)]).toEqual([0, 2]);
+
+            set(SWORD, 6);
+            carry(['rs:blurite_ore', ['rs:iron_bar', 2]]);
+            await besides(hero.player, thurgo());
+            await talksTo('Thurgo');
+            await readsTo('Thurgo starts to make the sword.');
+            await picks('rs:iron_bar', 'Drop');
+            await readsOut();
+            expect(['rs:blurite_sword', 'rs:blurite_ore', 'rs:iron_bar'].map(key => held(key))).toEqual([0, 1, 1]);
+        }, 240_000);
+
+        it('hands the squire the sword once, whenever the window is shut', async () => {
+            const smithing = () => hero.player.skills.smithing.exp;
+            set(SWORD, 6);
+            carry(['rs:blurite_sword']);
+            const before = smithing();
+            const gives = async () => {
+                await besides(hero.player, npcOf('rs:squire')!);
+                await talksTo('Squire');
+                await readsTo('You give the sword to the squire.');
+            };
+            await gives();
+            await leavesAndComesBack();
+            expect([held('rs:blurite_sword'), stage(SWORD), smithing()]).toEqual([1, 6, before]);
+            await gives();
+            await goesOn();
+            await until('the scroll', () => stage(SWORD) === 'complete');
+            const earned = smithing();
+            expect([held('rs:blurite_sword'), earned > before]).toEqual([0, true]);
+            await leavesAndComesBack();
+            expect([held('rs:blurite_sword'), stage(SWORD), smithing()]).toEqual([0, 'complete', earned]);
+        }, 300_000);
+
         it('has Sir Vyvin look the other way while a friend talks to him, and back once they have done', async () => {
             const vyvin = npcOf('rs:sir_vyvin', 2)!;
             vyvin.haltRandomMovement();
@@ -445,6 +560,53 @@ describe('six quests, cut short', () => {
             await goesOn();
             expect(stage(FORTRESS)).toBe(2);
         }, 300_000);
+    });
+
+    describe("The Black Knights' secret ways", () => {
+        /** Into the meeting past the guard's warning, and the knights set on them. */
+        const breaksIn = async () => {
+            set(FORTRESS, 1);
+            carry([]);
+            teleportRunes().forEach(rune => hero.player.giveItem(rune));
+            hero.heal();
+            await puts(hero.player, [3019, 3515]);
+            await hero.clicks('Open', each => each.type === 'object' && each.id === 2338 && each.at?.x === 3020);
+            const GOES_IN = "I don't care. I'm going in anyway.";
+            await readsTo(GOES_IN);
+            await new Conversation(hero.channel, time).click(GOES_IN);
+            await readsTo(GOES_IN);
+            await goesOn();
+            await until('the knights', () => hero.stands().foes.length > 0);
+        };
+
+        it('has the knights leave off whoever teleports out of the meeting, or is gone from the world', async () => {
+            await breaksIn();
+            await hero.teleports();
+            await time.advance(3);
+            expect([Math.abs(hero.player.position.x - VARROCK.x) < 8, hero.stands().foes]).toEqual([true, []]);
+
+            await breaksIn();
+            const gone = hero.player;
+            await hero.shutsTheWindow();
+            await hero.untilGone();
+            await time.advance(3);
+            expect(scene.world.npcList.filter(npc => npc?.exists && combatStateOf(npc).target === gone).length).toBe(0);
+            await hero.comesBack();
+            expect(hero.stands().held).toBe(false);
+        }, 360_000);
+
+        it('leaves the secret wall shut behind two who push it from its two sides', async () => {
+            const WALL = { x: 3030, y: 3510 };
+            await puts(hero.player, [WALL.x, 3510, 1]);
+            await puts(them(), [WALL.x, 3509, 1]);
+            const wall = `object:2341@${WALL.x},${WALL.y}`;
+            await hero.channel.click(wall, 'Push');
+            await other.click(wall, 'Push');
+            await time.advance(12);
+            expect([hero.player.position.y, them().position.y]).toEqual([3509, 3510]);
+            const seen = (await hero.channel.look(6)).entities.filter(each => each.type === 'object' && [2341, 17142].includes(each.id!));
+            expect(seen.map(({ id, at }) => [id, at.x, at.y])).toEqual([[2341, WALL.x, WALL.y]]);
+        }, 180_000);
     });
 
     describe('Rune Mysteries', () => {
