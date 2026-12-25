@@ -34,7 +34,17 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     'rs:black_knights_fortress': ["You have completed Black Knights' Fortress!", '3 Quest Points', '2500 Coins'],
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
+    // Not among those screenshots: ycZSArj7FPE (26 June 2013, 8:26)
+    'rs:lost_city': ['You have completed the Lost City Of Zanaris Quest!', '3 Quest Points', 'Access to Zanaris'],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
+    // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
+    'rs:priest_in_peril': [
+        'You have completed the Priest In Peril Quest!',
+        '1 Quest Point',
+        '1406 Prayer XP',
+        'Wolfbane dagger',
+        'Route to Canifis',
+    ],
     'rs:prince_ali_rescue': ['You have completed the Prince Ali Rescue Quest!', '3 Quest Points', '700 coins'],
     'rs:the_restless_ghost': ['You have completed the Restless Ghost Quest!', '1 Quest Point', '1125 Prayer XP'],
     'rs:romeo_and_juliet': ['You have completed the Romeo & Juliet Quest!', '5 Quest Points'],
@@ -57,7 +67,9 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:imp_catcher': 200,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
+    'rs:lost_city': 260,
     'rs:pirates_treasure': 260,
+    'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
     'rs:the_restless_ghost': 200,
     'rs:romeo_and_juliet': 200,
@@ -87,7 +99,14 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:imp_catcher',
         'rs:the_restless_ghost',
     ],
-    'rs:quest_complete_2': ['rs:goblin_diplomacy', 'rs:pirates_treasure', 'rs:prince_ali_rescue', 'rs:the_knights_sword'],
+    'rs:quest_complete_2': [
+        'rs:goblin_diplomacy',
+        'rs:lost_city',
+        'rs:pirates_treasure',
+        'rs:priest_in_peril',
+        'rs:prince_ali_rescue',
+        'rs:the_knights_sword',
+    ],
     'rs:quest_complete_3': [
         'rs:romeo_and_juliet',
         'rs:rune_mysteries',

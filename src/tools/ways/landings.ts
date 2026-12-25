@@ -8,12 +8,13 @@ type Corner = [x: number, y: number, level: number];
  * Where players land who neither walked nor clicked an object or an NPC to get there: a spell, a jewel, a new player's first
  * step. With `from`, they land only once they get to one of those tiles, and by more than one click: a canoe is chosen on its
  * map, a hole is dug, Saniboch is paid before he lets anybody in. `in` is the file or folder that has
- * the tiles they land on.
+ * the tiles they land on, and `quest` the one without which nobody lands there.
  */
 export interface Landing {
     in: string;
     from?: Corner[];
     at: Corner[];
+    quest?: string;
 }
 
 export const LANDINGS = join('src', 'tools', 'ways', 'landings.json');

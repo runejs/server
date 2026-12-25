@@ -24,7 +24,7 @@ export interface Arena {
     /** The tiles the copy covers: whole chunks around where it opened. */
     readonly bounds: Area;
     readonly open: boolean;
-    /** Where the player comes back from a death here, and is put on close(): where they stood when it opened. */
+    /** Where the player comes back from a death here, and is put on close(): where they stood when it opened, or `returnTo`. */
     readonly returnPosition: Position;
     /** The NPC that keeps what the player loses dying here, until they ask for it; none means a death costs nothing. */
     readonly keeper: string | null;
@@ -50,8 +50,10 @@ export type ArenaCloseReason = 'closed' | 'teleport' | 'death' | 'walked-out' | 
 export type ArenaDeath = 'free' | 'ordinary';
 
 export interface ArenaOptions {
-    /** The middle of the copy. The player is moved to this tile inside it. */
+    /** The middle of the copy. The player is moved to this tile inside it, unless `entrance` says another. */
     around: Position;
+    /** Where the player stands as it opens. */
+    entrance?: Position;
     /** An instance that has a map of its own ({@link WorldInstance.composeMap}): the arena is that map, and not a copy of the world. */
     instance?: WorldInstance;
     /** Where the player comes out, by `close()`, a death or a logout: where they stood when it opened, unless said. */
@@ -108,7 +110,7 @@ class PrivateArena implements Arena {
             this.instance.cutOut = cutOut(this.bounds, options.cut);
         }
         player.instance = this.instance;
-        this.lastInside = new Position(around.x, around.y, around.level);
+        this.lastInside = options.entrance?.copy() ?? new Position(around.x, around.y, around.level);
         player.teleport(this.lastInside.copy());
         player.refreshChunks();
 

@@ -3,6 +3,7 @@ import { join } from 'path';
 import { type NpcDetails, type NpcServerConfig, resolveNpcExtends, translateNpcServerConfig } from '@engine/config/npc-config';
 import type { ProjectileProfile } from '@engine/config/projectile-profiles';
 import { Position } from '@engine/world/position';
+import { FIRES } from '@plugins/minigames/tzhaar/jad.plugin';
 import { FORMS } from '@plugins/world/kalphite-lair/kalphite-queen.plugin';
 import { createCombatActor } from './_testing';
 import { flightCycles, flightDistance, projectileOrigin } from './projectiles';
@@ -34,9 +35,8 @@ type Shot = [player: Tile, from: Tile, lands: number];
 
 /**
  * Shots of monsters larger than a tile, one from each side they were recorded from (OSRS, rsprox): where they leave from
- * and when they land. Jad's fire leaves three ticks after his animation, which our profile counts in.
+ * and when they land; Jad's counted from the tick his fire leaves.
  */
-const JAD_WAITS = 90;
 const RECORDED: [name: string, key: string, size: number, profile: (details: NpcDetails) => ProjectileProfile, shots: Shot[]][] = [
     [
         'Ket-Zek',
@@ -68,11 +68,11 @@ const RECORDED: [name: string, key: string, size: number, profile: (details: Npc
         'TzTok-Jad',
         'rs:tztok_jad',
         5,
-        attack(0),
+        () => FIRES[0].profile,
         [
-            [[-2, -3], [2, 2], 42 + JAD_WAITS],
-            [[-4, 7], [2, 2], 50 + JAD_WAITS],
-            [[10, 0], [2, 2], 66 + JAD_WAITS],
+            [[-2, -3], [2, 2], 42],
+            [[-4, 7], [2, 2], 50],
+            [[10, 0], [2, 2], 66],
         ],
     ],
     [

@@ -8,10 +8,9 @@ import { random, randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
+import { LOOT_LIES_TICKS } from './core/drop-for';
+import { dropMaker } from './core/drop-makers';
 import { npcDetailsOf } from './core/npc-details';
-
-/** How long a drop lies there: Lost City's ^lootdrop_duration, and OSRS's (458 recorded). What a player drops lies 300. */
-const DROP_EXPIRY_TICKS = 200;
 
 /**
  * The chance of a drop as written in the table: `always`, or a fraction such as `1/128`.
@@ -51,7 +50,7 @@ const MAX_TABLE_DEPTH = 4;
 /**
  * The drops a kill gives: each ungrouped drop rolled on its own, and one roll per group, landing on the drop whose
  * share of the roll it falls in (nothing when it falls past the group's chances added up). A drop that names a
- * shared table gives what a roll of that table gives, so every drop returned names an item.
+ * shared table gives what a roll of that table gives, so every drop returned names an item or a maker.
  */
 export const rollDrops = (
     table: DropTable[],
@@ -106,6 +105,17 @@ const dropLoot: npcDeathActionHandler = ({ npc, killer }) => {
     const where = npc.position.clone();
 
     for (const drop of rollDrops(table, killer)) {
+        if (drop.maker !== undefined) {
+            const make = dropMaker(drop.maker);
+            if (!make) {
+                logger.error(`Drop table of ${npc.key} names an unknown maker ${drop.maker}`);
+            }
+            const made = make?.(killer);
+            if (made) {
+                npc.instance.spawnWorldItem(made, where, { owner: killer, expires: LOOT_LIES_TICKS });
+            }
+            continue;
+        }
         const item = drop.itemKey ? findItem(drop.itemKey) : null;
         if (!item) {
             logger.error(`Drop table of ${npc.key} names an unknown item ${drop.itemKey}`);
@@ -113,7 +123,7 @@ const dropLoot: npcDeathActionHandler = ({ npc, killer }) => {
         }
         const least = drop.amount ?? 1;
         const amount = randomBetween(least, Math.max(least, drop.amountMax ?? least));
-        npc.instance.spawnWorldItem({ itemId: item.gameId, amount }, where, { owner: killer, expires: DROP_EXPIRY_TICKS });
+        npc.instance.spawnWorldItem({ itemId: item.gameId, amount }, where, { owner: killer, expires: LOOT_LIES_TICKS });
     }
 };
 

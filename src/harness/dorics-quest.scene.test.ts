@@ -37,7 +37,7 @@ describe("Doric's Quest", () => {
         await player.click(anvil.ref, row.option);
         return talkThrough(player, time, [
             'Sorry, would it be OK if I used your anvils?',
-            'Yes, I will get you materials.',
+            'Yes, I will get you the materials.',
             "Certainly, I'll be right back!",
         ]);
     };

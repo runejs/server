@@ -9,7 +9,7 @@ import { waitsThere } from '@plugins/quests/waits-there';
 import { COINS, CRATE_PAY, CRATE_SIZE, CrateRum, Employer, type HuntState, employ, stateOf, updateState, worksFor } from './stages';
 
 /**
- * Luthas, who runs the banana plantation on Karamja: 2004scape's luthas.rs2 (its members' clue scroll left out), with
+ * Luthas, who runs the banana plantation on Karamja: 2004scape's luthas.rs2 (a clue scroll is the treasure trails'), with
  * the line the quest's rework of May 2006 gave him. He
  * gives the job of filling his export crate, and pays 30 coins for it full; the crate, and any rum hidden in it,
  * goes off to Wydin's store.
