@@ -170,11 +170,17 @@ describe("The Knight's Sword", () => {
         expect(heard.map(({ id }) => id)).toEqual([]);
 
         // "Sir Vyvin will stop you if he is in the room": the RuneScape wiki, 1 November 2006
+        // Two tiles serve the cupboard, and not both are in his sight from there: which was walked to hangs on where he was talked to
+        await goTo(BY_CUPBOARD);
         vyvin().haltRandomMovement();
         vyvin().teleport(new Position(ACROSS_THE_BEDROOM.x, ACROSS_THE_BEDROOM.y, ACROSS_THE_BEDROOM.level));
         await time.advance(1);
         await player.click(cupboard(2272), 'Search');
         let said = await talkThrough(player, time, [], 40);
+        expect([vyvin(), server()].map(({ position: { x, y } }) => [x, y])).toEqual([
+            [ACROSS_THE_BEDROOM.x, ACROSS_THE_BEDROOM.y],
+            [BY_CUPBOARD.x, BY_CUPBOARD.y],
+        ]);
         expect(said).toContain('HEY! Just WHAT do you THINK you are DOING???');
         expect(said).toContain('Maybe you need to get Sir Vyvin further away from his cupboard...');
         expect(held('rs:portrait')).toBe(0);
