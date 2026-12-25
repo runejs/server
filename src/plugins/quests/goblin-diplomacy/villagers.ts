@@ -42,6 +42,7 @@ export const talkToArmedGoblin: npcInteractionActionHandler = async ({ player, n
         [player, { npc, key: 'goblin' }],
         [
             goblin => [Mood.goblinchat, colour === 'red' ? `Red armour best!` : `Green armour best.`],
+            // UNVERIFIED (ST-12): OSRS's words and order; Lost City 377 has "Err ok." first, then the question. A film of the choices would settle it.
             options => [
                 `Why is ${colour} best?`,
                 [player => [Mood.confused, `Why is ${colour} best?`], goblin => [Mood.goblinchat, REASONS[colour]]],

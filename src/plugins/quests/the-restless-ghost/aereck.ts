@@ -50,9 +50,8 @@ const nicePlace: DialogueTree = [
 const lookingForAQuest = (player: Player): DialogueTree => [
     player => [Mood.happy, `I'm looking for a quest.`],
     aereck => [Mood.happy, `That's lucky, I need someone to do a quest for me.`],
-    // The rework's "Start The Restless Ghost quest?" box is later OSRS; its two answers are ordinary options here
+    // The two answers as on 7_wYkNHq8rs (12 December 2006, 0:43); OSRS has "Okay", under a "Start The Restless Ghost quest?" of its own
     options => [
-        // 7_wYkNHq8rs (12 December 2006, 0:43), Lost City 377; OSRS has "Okay"
         `Ok, let me help then.`,
         [
             player => [Mood.happy, `Ok, let me help then.`],
