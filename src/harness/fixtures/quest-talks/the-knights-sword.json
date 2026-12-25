@@ -1,0 +1,227 @@
+{
+    "quest": "rs:the_knights_sword",
+    "people": [
+        {
+            "npc": "rs:squire",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello. I am the squire to Sir Vyvin.",
+                            "MENU And how is life as a squire? | Wouldn't you prefer to be a squire for me?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1, 2],
+                    "says": [
+                        [
+                            "npc: So how are you doing getting a sword?",
+                            "player: I'm looking for Imcando dwarves to help me.",
+                            "npc: Please try and find them quickly... I am scared Sir Vyvin will find out!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "npc: So how are you doing getting a sword?",
+                            "player: I have found an Imcando Dwarf named Thurgo! I have given him Redberry pie, I hope he will help me now."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "npc: So how are you doing getting a sword?",
+                            "player: I've found an Imcando dwarf but he needs a picture of the sword before he can make it.",
+                            "npc: A picture eh? Hmmm.... The only one I can think of is in a small portrait of Sir Vyvin's father... Sir Vyvin keeps it in a cupboard in his room I think.",
+                            "player: Ok, I'll try and get that then.",
+                            "npc: Please don't let him catch you! He MUSTN'T know what happened!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "says": [
+                        [
+                            "npc: So how are you doing getting a sword?",
+                            "player: I didn't get the picture yet...",
+                            "npc: Please try and get it quickly... I am scared Sir Vyvin will find out!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "says": [
+                        [
+                            "npc: So how are you doing getting a sword?",
+                            "player: I've found a dwarf who will make the sword, I've just got to find the materials for it now!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "carried": ["rs:blurite_sword"],
+                    "says": [
+                        [
+                            "npc: So how are you doing getting a sword?",
+                            "player: I have retrieved your sword for you.",
+                            "npc: Thank you, thank you, thank you! I was seriously worried I would have to own up to Sir Vyvin!",
+                            "box: You give the sword to the squire."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Hello friend! Many thanks for all of your help! Vyvin never even realised it was a different sword, and I still have my job!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:reldo",
+            "talks": [
+                {
+                    "stages": [0, 2, 3, 4, 5, 6, "complete"],
+                    "says": [["npc: Hello stranger.", "MENU Do you have anything to trade? | What do you do? | I'm in search of a quest."]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Hello stranger.",
+                            "MENU Do you have anything to trade? | What do you do? | I'm in search of a quest. | What do you know about the Imcando dwarves?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:thurgo",
+            "talks": [
+                {
+                    "stages": [0, 1],
+                    "says": [["box: Thurgo doesn't appear to be interested in talking."]]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "player: Hello. Are you an Imcando dwarf?",
+                            "npc: Maybe. Who wants to know?",
+                            "player: Can you make me a special sword?",
+                            "npc: No, I don't do that anymore. I'm getting old."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "carried": ["rs:redberry_pie:0"],
+                    "says": [["MENU Hello. Are you an Imcando dwarf? | Would you like a redberry pie?"]]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "player: Can you make me a special sword?",
+                            "npc: Well, after bringing me my favorite food I guess I should give it a go. What sort of sword is it?",
+                            "player: I need you to make a sword for one of Falador's knights. He had one which was passed down through five generations, but his squire has lost it. So we need an identical one to replace it.",
+                            "npc: A Knight's sword eh? Well I'd need to know exactly how it looked before I could make a new one.",
+                            "npc: All the Faladian knights used to have swords with unique designs according to their position. Could you bring me a picture or something?",
+                            "player: I'll go and ask his squire and see if I can find one."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4, 5],
+                    "says": [
+                        [
+                            "player: About that sword...",
+                            "npc: Have you got a picture of the sword for me yet?",
+                            "player: Sorry, not yet.",
+                            "npc: Well, come back when you do."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4, 5, 6],
+                    "carried": ["rs:blurite_sword"],
+                    "says": [
+                        ["player: About that sword...", "player: Thanks for all your help in getting it for me!", "npc: No worries mate."]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "carried": ["rs:portrait"],
+                    "says": [
+                        [
+                            "player: About that sword...",
+                            "player: I have found a picture of the sword I would like you to make.",
+                            "box: You give the portrait to Thurgo. Thurgo studies the portrait.",
+                            "npc: Ok. You'll need to get me some stuff in order for me to make this.",
+                            "npc: I'll need two iron bars to make the sword to start with. I'll also need an ore called blurite. It's useless for making actual weapons for fighting with except crossbows, but I'll need some as decoration for the hilt.",
+                            "npc: It is a fairly rare sort of ore... The only place I know where to get it is under this cliff here...",
+                            "npc: But it is guarded by a very powerful ice giant.",
+                            "npc: Most of the rocks in that cliff are pretty useless, and don't contain much of anything, but there's DEFINITELY some blurite in there.",
+                            "npc: You'll need a little bit of mining experience to be able to find it.",
+                            "player: Ok. I'll go and find them then."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "says": [
+                        [
+                            "player: About that sword...",
+                            "npc: How are you doing finding those sword materials?",
+                            "player: I don't have any of them yet...",
+                            "npc: Well, come back when you do. Remember: I need a blurite ore and two iron bars."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "carried": ["rs:blurite_ore", "rs:iron_bar*2"],
+                    "says": [
+                        [
+                            "player: About that sword...",
+                            "npc: How are you doing finding those sword materials?",
+                            "player: I have them right here.",
+                            "box: You give the blurite ore and two iron bars to Thurgo. Thurgo starts to make the sword. Thurgo hands you a sword.",
+                            "player: Thank you very much!",
+                            "npc: Just remember to call in with more pie some time!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        ["player: About that sword...", "player: Thanks for all your help in getting it for me!", "npc: No worries mate."]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:sir_vyvin",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 5, 6, "complete"],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Greetings traveller.",
+                            "MENU Do you have anything to trade? | Why are there so many knights in this city? | Can I distract you for a minute?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,91 @@
+{
+    "quest": "rs:enter_the_abyss",
+    "done": ["rs:rune_mysteries"],
+    "people": [
+        {
+            "npc": "rs:mage_of_zamorak",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["npc: Meet me in Varrock's Chaos Temple. Here is not the place to talk."]]
+                },
+                {
+                    "stages": [1, 2, 3],
+                    "says": [["npc: I already told you! Meet me in the Varrock Chaos Temple!"]]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["npc: This is no place to talk! Meet me at the Varrock Chaos Temple!"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:mage_of_zamorak:2261",
+            "talks": [
+                {
+                    "stages": [0, 1],
+                    "says": [
+                        [
+                            "npc: Ah, you again. What was it you wanted? The Wilderness is hardly the appropriate place for a conversation now, is it?",
+                            "MENU I'd like to buy some runes! | Where do you get your runes from? | All hail Zamorak! | Nothing, thanks."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: Well? Have you managed to use my scrying orb to obtain the information yet?",
+                            "player: Uh... No.... I kind of lost that orb thingy that you gave me...",
+                            "npc: What? Incompetent fool. Take this. And do not make me regret allying myself with you.",
+                            "player: Actually, I had something I wanted to ask you...",
+                            "npc: I assumed the task to be self-explanatory. What is it you wish to know?",
+                            "MENU What am I supposed to be doing again? | What's in this for me, anyway? | You're not going to use this for evil are you? | Can I have another crystal ball thing?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "carried": ["rs:scrying_orb"],
+                    "says": [
+                        [
+                            "npc: Well? Have you managed to use my scrying orb to obtain the information yet?",
+                            "player: Yes I have! I've got it right here!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "carried": ["rs:scrying_orb:5519"],
+                    "says": [
+                        [
+                            "npc: Well? Have you managed to use my scrying orb to obtain the information yet?",
+                            "player: No... Actually, I had something I wanted to ask you...",
+                            "npc: I assumed the task to be self-explanatory. What is it you wish to know?",
+                            "MENU What am I supposed to be doing again? | What's in this for me, anyway? | You're not going to use this for evil are you? | Can I have another crystal ball thing?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "player: So... that's my end of the deal upheld. What do I get in return?",
+                            "npc: Indeed, a deal is always a deal.",
+                            "npc: I offer you three things as reward for your efforts on behalf of my Lord Zamorak;",
+                            "npc: The first is knowledge. I offer you my collected research on the abyss. I also offer you 1000 points of experience in RuneCrafting for your trouble.",
+                            "npc: Your second gift is convenience. Here, you may take this pouch I discovered amidst my research. You will find it to have certain... interesting properties.",
+                            "npc: Your final gift is that of movement. I will from now on offer you a teleport to the abyss whenever you should require it.",
+                            "player: Huh? Abyss? What are you talking about? You told me that you would help me with RuneCrafting!",
+                            "npc: And so I have done. Read my research notes, they may enlighten you somewhat."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["MENU So what is this 'abyss' stuff? | Is this abyss dangerous? | Can you teleport me there now?"]]
+                }
+            ]
+        }
+    ]
+}

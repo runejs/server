@@ -1,0 +1,677 @@
+{
+    "quest": "rs:dragon_slayer",
+    "people": [
+        {
+            "npc": "rs:guild_master",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["npc: Greetings!", "MENU What is this place? | Do you know where I could get a Rune Plate mail body?"]]
+                },
+                {
+                    "stages": [1, 2, 3, 7, 8, 9, "complete"],
+                    "says": [
+                        [
+                            "npc: Greetings!",
+                            "player: What is this place?",
+                            "npc: This is the Champions' Guild. Only adventurers who have proved themselves worthy by gaining influence from quests are allowed in here."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:oziach",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["npc: Aye, 'tis a fair day my friend.", "MENU I'm not your friend. | Yes, it's a very nice day."]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Aye, 'tis a fair day my friend.",
+                            "MENU Can you sell me some Rune plate mail? | I'm not your friend. | Yes, it's a very nice day."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 7, 8, 9],
+                    "says": [
+                        ["npc: So how is thy quest going?", "MENU So where can I find this dragon? | Where can I get an antidragon shield?"]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "player: I have slain the dragon!",
+                            "npc: Well done!",
+                            "MENU Can I buy a rune plate mail body now please? | Thank you."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:oracle",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A bird in the hand can make a tasty snack."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A woodchuck does not chuck wood."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: An answer is unimportant; it is the question that matters."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Beware the cabbage: it is both green AND leafy."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Capes are always in fashion!"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Do not fear the dragons...fear their kin."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Everyone you know will one day be dead."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: He who uses the power of custard mixes it with his tears."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Help wanted? Enquire within."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: If a tree falls in the forest and no one is around, then nobody gets woodcutting exp."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Is it time to wake up? I am not sure..."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: It's not you; it's me."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Jas left a stone behind."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Pies...they're great, aren't they?"],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Sometimes you get lucky, sometimes you don't."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: The chicken came before the egg."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The goblins will never make up their minds on their own."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The great snake of Guthix guards more than she knows."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The light at the end of the tunnel is the demon-infested lava pit."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: There are no crisps at the party."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: They say that ham does not mix well with other kinds of meat."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Too many cooks spoil the anchovy pizza."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Yes, I can. But I'm not going to."]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A bird in the hand can make a tasty snack."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A woodchuck does not chuck wood."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: An answer is unimportant; it is the question that matters."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Beware the cabbage: it is both green AND leafy."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Capes are always in fashion!"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Do not fear the dragons...fear their kin."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Don't judge a book by its cover - judge it on its' grammar and, punctuation."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Everyone you know will one day be dead."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: He who uses the power of custard mixes it with his tears."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Help wanted? Enquire within."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: If a tree falls in the forest and no one is around, then nobody gets woodcutting exp."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Is it time to wake up? I am not sure..."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: It's not you; it's me."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Jas left a stone behind."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Many secrets are buried under this land."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: No. I'm not in the mood."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Nothing like a tasty fish."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Pies...they're great, aren't they?"],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Sometimes you get lucky, sometimes you don't."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The God Wars are over...as long as the thing they were fighting over remains hidden."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: The chicken came before the egg."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The goblins will never make up their minds on their own."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The great snake of Guthix guards more than she knows."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The light at the end of the tunnel is the demon-infested lava pit."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: There are no crisps at the party."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: They say that ham does not mix well with other kinds of meat."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Too many cooks spoil the anchovy pizza."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Yes, I can. But I'm not going to."]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A bird in the hand can make a tasty snack."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A woodchuck does not chuck wood."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: An answer is unimportant; it is the question that matters."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Beware the cabbage: it is both green AND leafy."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Do not fear the dragons...fear their kin."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Don't judge a book by its cover - judge it on its' grammar and, punctuation."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Everyone you know will one day be dead."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: He who uses the power of custard mixes it with his tears."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Help wanted? Enquire within."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Is it time to wake up? I am not sure..."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: It's not you; it's me."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Jas left a stone behind."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Many secrets are buried under this land."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: No. I'm not in the mood."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Nothing like a tasty fish."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Pies...they're great, aren't they?"],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Sometimes you get lucky, sometimes you don't."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The God Wars are over...as long as the thing they were fighting over remains hidden."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: The chicken came before the egg."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The goblins will never make up their minds on their own."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The great snake of Guthix guards more than she knows."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The light at the end of the tunnel is the demon-infested lava pit."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: There are no crisps at the party."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: They say that ham does not mix well with other kinds of meat."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Too many cooks spoil the anchovy pizza."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Yes, I can. But I'm not going to."]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A bird in the hand can make a tasty snack."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A woodchuck does not chuck wood."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: An answer is unimportant; it is the question that matters."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Beware the cabbage: it is both green AND leafy."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Capes are always in fashion!"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Do not fear the dragons...fear their kin."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Don't judge a book by its cover - judge it on its' grammar and, punctuation."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Help wanted? Enquire within."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: If a tree falls in the forest and no one is around, then nobody gets woodcutting exp."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Is it time to wake up? I am not sure..."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: It's not you; it's me."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Jas left a stone behind."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Many secrets are buried under this land."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Nothing like a tasty fish."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Pies...they're great, aren't they?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: The chicken came before the egg."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The goblins will never make up their minds on their own."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The light at the end of the tunnel is the demon-infested lava pit."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: There are no crisps at the party."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: They say that ham does not mix well with other kinds of meat."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Too many cooks spoil the anchovy pizza."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Yes, I can. But I'm not going to."]
+                    ]
+                },
+                {
+                    "stages": [7],
+                    "says": [
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A bird in the hand can make a tasty snack."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A woodchuck does not chuck wood."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: An answer is unimportant; it is the question that matters."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Beware the cabbage: it is both green AND leafy."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Do not fear the dragons...fear their kin."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Don't judge a book by its cover - judge it on its' grammar and, punctuation."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Everyone you know will one day be dead."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: He who uses the power of custard mixes it with his tears."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Help wanted? Enquire within."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Is it time to wake up? I am not sure..."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: It's not you; it's me."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Jas left a stone behind."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Many secrets are buried under this land."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: No. I'm not in the mood."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Nothing like a tasty fish."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Pies...they're great, aren't they?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: The chicken came before the egg."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The goblins will never make up their minds on their own."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The light at the end of the tunnel is the demon-infested lava pit."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: There are no crisps at the party."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: They say that ham does not mix well with other kinds of meat."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Too many cooks spoil the anchovy pizza."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Yes, I can. But I'm not going to."]
+                    ]
+                },
+                {
+                    "stages": [8],
+                    "says": [
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A bird in the hand can make a tasty snack."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A woodchuck does not chuck wood."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Beware the cabbage: it is both green AND leafy."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Capes are always in fashion!"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Do not fear the dragons...fear their kin."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Don't judge a book by its cover - judge it on its' grammar and, punctuation."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Everyone you know will one day be dead."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: He who uses the power of custard mixes it with his tears."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: If a tree falls in the forest and no one is around, then nobody gets woodcutting exp."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Is it time to wake up? I am not sure..."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: It's not you; it's me."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Jas left a stone behind."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Many secrets are buried under this land."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: No. I'm not in the mood."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Nothing like a tasty fish."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Pies...they're great, aren't they?"],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Sometimes you get lucky, sometimes you don't."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The God Wars are over...as long as the thing they were fighting over remains hidden."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The goblins will never make up their minds on their own."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The great snake of Guthix guards more than she knows."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The light at the end of the tunnel is the demon-infested lava pit."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: There are no crisps at the party."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: They say that ham does not mix well with other kinds of meat."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Too many cooks spoil the anchovy pizza."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Yes, I can. But I'm not going to."]
+                    ]
+                },
+                {
+                    "stages": [9],
+                    "says": [
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A bird in the hand can make a tasty snack."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A woodchuck does not chuck wood."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: An answer is unimportant; it is the question that matters."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Beware the cabbage: it is both green AND leafy."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Capes are always in fashion!"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Do not fear the dragons...fear their kin."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Everyone you know will one day be dead."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: He who uses the power of custard mixes it with his tears."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Help wanted? Enquire within."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: If a tree falls in the forest and no one is around, then nobody gets woodcutting exp."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Is it time to wake up? I am not sure..."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: It's not you; it's me."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Jas left a stone behind."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Many secrets are buried under this land."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Nothing like a tasty fish."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Pies...they're great, aren't they?"],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Sometimes you get lucky, sometimes you don't."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The God Wars are over...as long as the thing they were fighting over remains hidden."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: The chicken came before the egg."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The great snake of Guthix guards more than she knows."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The light at the end of the tunnel is the demon-infested lava pit."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: There are no crisps at the party."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: They say that ham does not mix well with other kinds of meat."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Too many cooks spoil the anchovy pizza."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Yes, I can. But I'm not going to."]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A bird in the hand can make a tasty snack."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: A woodchuck does not chuck wood."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: An answer is unimportant; it is the question that matters."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Beware the cabbage: it is both green AND leafy."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Capes are always in fashion!"],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Don't judge a book by its cover - judge it on its' grammar and, punctuation."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Everyone you know will one day be dead."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: He who uses the power of custard mixes it with his tears."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Help wanted? Enquire within."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: If a tree falls in the forest and no one is around, then nobody gets woodcutting exp."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Is it time to wake up? I am not sure..."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: It's not you; it's me."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Jas left a stone behind."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Many secrets are buried under this land."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Nothing like a tasty fish."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: Sometimes you get lucky, sometimes you don't."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The God Wars are over...as long as the thing they were fighting over remains hidden."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: The chicken came before the egg."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The goblins will never make up their minds on their own."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The great snake of Guthix guards more than she knows."
+                        ],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: The light at the end of the tunnel is the demon-infested lava pit."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: There are no crisps at the party."],
+                        [
+                            "player: Can you impart your wise knowledge to me, O Oracle?",
+                            "npc: They say that ham does not mix well with other kinds of meat."
+                        ],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Too many cooks spoil the anchovy pizza."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
+                        ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:klarense",
+            "talks": [
+                {
+                    "stages": [0, 1],
+                    "says": [
+                        [
+                            "npc: You're interested in a trip on the Lady Lumbridge are you? I admit she looks fine, but she isn't seaworthy right now.",
+                            "MENU Do you know when she will be seaworthy? | Ah well, nevermind."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: You're interested in a trip on the Lady Lumbridge are you? I admit she looks fine, but she isn't seaworthy right now.",
+                            "MENU Do you know when she will be seaworthy? | Would you take me to Crandor Isle when it's ready? | I don't suppose I could buy it? | Ah well, nevermind."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3, 7, 8],
+                    "says": [
+                        [
+                            "MENU So would you like to sail this ship to Crandor Isle for me? | So; what needs fixing on this ship? | What are you going to do now you don't have a ship? | Can I board the ship now?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9],
+                    "says": [
+                        [
+                            "npc: Wow! You sure are lucky! Seems the Lady Lumbridge just washed right up into the dock by herself!",
+                            "npc: She's pretty badly damaged, though...",
+                            "MENU So would you like to sail this ship to Crandor Isle for me? | So; what needs fixing on this ship? | What are you going to do now you don't have a ship? | Can I board the ship now?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "player: Hey, that's my ship!",
+                            "npc: No, it's not. It may, to the untrained eye, at first appear to be the Lady Lumbridge, but it is definitely not. It's my new ship. It just happens to look slightly similar, is all.",
+                            "player: It has Lady Lumbridge painted out and 'Klarense's Cruiser' painted over it!",
+                            "npc: Nope, you're mistaken. It's my new boat.",
+                            "player: Well will you at least take me to Crandor in it?",
+                            "npc: Nope. I don't take passengers on my ship.",
+                            "player: Argh!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:cabin_boy_jenkins",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 7, 8, 9, "complete"],
+                    "says": [
+                        [
+                            "npc: Ahoy! What d'ye think of yer ship then?",
+                            "MENU I'm ready to go back to shore. | I'd like to inspect her some more. | Can you sail this ship to Crandor?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:wormbrain",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 7, 8, 9, "complete"],
+                    "says": [["MENU What are you in for? | Sorry, thought this was a zoo."]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:ned",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 7, 8, 9, "complete"],
+                    "says": [["MENU Is the ship ready to sail back? | So are you enjoying this exotic island vacation?"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:ned:918",
+            "talks": [
+                {
+                    "stages": [0, 1, 8, "complete"],
+                    "says": [
+                        [
+                            "npc: Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
+                            "MENU Yes, I would like some rope. | No thanks, Ned. I don't need any."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 7],
+                    "says": [
+                        [
+                            "npc: Why hello there, me friends call me Ned. I was a man of the sea, but it's past me now. Could I be making or selling you some rope?",
+                            "MENU You're a sailor? Could you take me to the island of Crandor? | Yes, I would like some rope. | No thanks, Ned. I don't need any."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9],
+                    "says": [
+                        [
+                            "npc: Hello there lad.",
+                            "player: How did you get back from Crandor?",
+                            "npc: I got towed back by a passing friendly whale.",
+                            "npc: Anyway, would you like me to make some rope while you're here?",
+                            "MENU Can you take me to Crandor again? | Yes, I would like some rope. | No thanks Ned, I don't need any."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:duke_horacio",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 7, 8, 9],
+                    "says": [["npc: Greetings. Welcome to my castle.", "MENU Have you any quests for me? | Where can I find money?"]]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Greetings. Welcome to my castle.",
+                            "MENU I seek a shield that will protect me from the dragon's breath. | Have you any quests for me? | Where can I find money?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}
