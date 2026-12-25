@@ -82,7 +82,8 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
         return false;
     }
     // Past a corner one may see another and not be seen: the ray is not the same both ways. A monster's is taken from its target to itself,
-    // as Lost City 377's engine has found the game to do (PathingEntity.inApproachDistance), so that whoever can shoot it, it can shoot
+    // as Lost City 377's engine has found the game to do (PathingEntity.inApproachDistance), so that whoever can shoot it, it can shoot;
+    // of two monsters each one's from the other
     const [from, fromSize, to, toSize] = isNpc(attacker)
         ? [target.position, size, attacker.position, attackerSize]
         : [attacker.position, attackerSize, target.position, size];

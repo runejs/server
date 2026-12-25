@@ -126,4 +126,18 @@ describe('sight from afar', () => {
         const shot = [player.position.key, giant.position.key, 1, 2];
         expect(rays).toEqual([shot, shot]);
     });
+
+    it('goes from the target too when a monster attacks another (goblins, guards), so each sees whoever sees it: meant so, as in Lost City', () => {
+        const goblin = actor(3200, 3200).actor;
+        const guard = actor(3204, 3203, { key: 'rs:guard' }).actor;
+        const sight = jest.mocked(hasLineOfSight);
+        sight.mockClear();
+
+        withinMeleeReach(goblin, guard, 8);
+        withinMeleeReach(guard, goblin, 8);
+        expect(sight.mock.calls.map(([from, to]) => [from.key, to.key])).toEqual([
+            [guard.position.key, goblin.position.key],
+            [goblin.position.key, guard.position.key],
+        ]);
+    });
 });
