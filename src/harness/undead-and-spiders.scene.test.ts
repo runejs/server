@@ -86,11 +86,15 @@ describe.each([
 
 describe('the Salve amulet and the chaos gauntlets', () => {
     let scene: Scene;
+    const foes = new Map<string, Npc>();
     const self = () => scene.world.findPlayer(scene.username)!;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 4081 });
         scene.placePlayer({ at: AT, skills: ALL, equipment: { neck: id('rs:salve_amulet'), hands: id('rs:chaos_gauntlets') } });
+        for (const [place, foe] of ['rs:skeleton', 'rs:zombie', 'rs:goblin'].entries()) {
+            foes.set(foe, (await scene.spawnNpc(foe, { x: AT.x + 4, y: AT.y + place }, 'WEST', { respawn: false })) as Npc);
+        }
         await scene.begin();
     }, 240_000);
 
@@ -100,11 +104,10 @@ describe('the Salve amulet and the chaos gauntlets', () => {
 
     /** The most of many blows that cannot miss, of a swing that would hit up to 20. */
     const hardest = async (foe: string, combatType: 'melee' | 'ranged' | 'magic'): Promise<number> => {
-        const npc = (await scene.spawnNpc(foe, { x: AT.x + 3, y: AT.y }, 'WEST', { respawn: false })) as Npc;
         const swing = { attackRoll: 1, maxHit: 20, attackType: 'slash' as const, stance: 'aggressive' as const };
         const hits: number[] = [];
         for (let blow = 0; blow < 500; blow++) {
-            hits.push((await resolveSwing(self(), npc, swing, combatType, 0, { guaranteed: true })).damage);
+            hits.push((await resolveSwing(self(), foes.get(foe)!, swing, combatType, 0, { guaranteed: true })).damage);
         }
         return Math.max(...hits);
     };
@@ -140,7 +143,7 @@ describe.each([
     let time: Lockstep;
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 1537 });
+        scene = await Scene.create({ seed: 1537, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at, skills: ALL });
         ({ time } = await scene.begin());
     }, 240_000);
