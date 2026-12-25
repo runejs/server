@@ -8,7 +8,9 @@ import { CADAVA_POTION, MESSAGE, Stage, carries, stageOf } from './stages';
  * Juliet's father and cousin. 2009scape gives each one stage-blind talk that reads like a placeholder; the OSRS
  * transcripts' talk follows the quest (Draul noticing the message or the potion is in the wiki's trivia), so it is
  * theirs here, with moods chosen to fit (no source has any): the quest's own page from its beginning to its end, and
- * the two people's pages before and after it. Lost City 377 has neither of them. The balcony and crypt cutscenes spawn their own.
+ * the two people's pages before and after it. The balcony and crypt cutscenes spawn their own.
+ *
+ * UNVERIFIED (ST-6): their words are the OSRS transcripts' alone, for Lost City 377 has neither of them. A film of 2007 of either would settle it.
  */
 
 /** Before the quest. */
