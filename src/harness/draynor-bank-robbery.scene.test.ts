@@ -111,6 +111,8 @@ describe("the recording of Draynor's bank robbery", () => {
         const stood: Record<string, (string | null)[]> = {};
         const captions = new Set<string>();
         const overlays: Record<number, number | null> = {};
+        /** Where the camera is and looks, while the dark lifts. */
+        const views: Record<number, string> = {};
         let said = '';
         let closed = 0;
         let begins = 0;
@@ -137,10 +139,23 @@ describe("the recording of Draynor's bank robbery", () => {
                 }
                 const look = await player.look(0);
                 overlays[tick] = look.interfaces.walkable;
+                if (tick < 12) {
+                    const { position, yaw, pitch } = (await player.cutsceneCamera())!;
+                    views[tick] = JSON.stringify([position, yaw, pitch]);
+                }
                 (await chatbox()).forEach(line => captions.add(line));
                 if (tick === 60) {
                     during.tabs = look.interfaces.tabs;
                     during.look = server().savedMetadata.npcTransformation;
+                    // The first and the last tile of it, one beyond, the upper floor and the roof
+                    const { cutOut } = server().instance;
+                    during.stage = [
+                        [2112, 4896, 0],
+                        [2143, 4919, 0],
+                        [2144, 4919, 0],
+                        [2128, 4910, 1],
+                        [2128, 4910, 2],
+                    ].map(([x, y, level]) => cutOut!.pieceAt({ x, y, level }) !== null);
                     during.camera = (await player.cutsceneCamera())?.active;
                 }
                 await frames.capture(player, tick, `tick ${tick} of the tape`);
@@ -235,6 +250,13 @@ describe("the recording of Draynor's bank robbery", () => {
                 dark: dark - whole,
                 lightAgain: first(FADE, dark) - whole,
             }).toEqual({ eyesClose: -13, lightStarts: -2, dark: 157, lightAgain: 164 });
+        });
+
+        it('has its view standing still from the first light on, over a stage without roofs', () => {
+            const light = Object.keys(overlays).map(Number).find(tick => overlays[tick] === FADE)!;
+            expect(new Set([0, 1, 2, 3, 4].map(after => views[light + after])).size).toBe(1);
+            expect(JSON.parse(views[light])[0]).toMatchObject({ x: 2139, y: 4910, heightAboveFloor: 900 });
+            expect(during.stage).toEqual([true, true, false, true, false]);
         });
 
         it('ends where the player stood, their own again', async () => {
