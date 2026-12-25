@@ -1,5 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { distanceToFootprint } from '@plugins/combat/core/reach';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { activatePrayer, deactivateAllPrayers, prayerByKey } from '@plugins/combat/prayer/prayers';
 import { Scene } from './scene';
@@ -8,7 +9,7 @@ import { Scene } from './scene';
  * A vampire of the Haunted Woods (world/morytania/vampires.plugin.ts): among his claws a bite now and then, which takes a point of
  * Strength when it hurts, and gives him back what it took.
  */
-const AT = { x: 3222, y: 3230 };
+const AT = { x: 3222, y: 3218 };
 const [BITES, CLAWS] = [1263, 1264];
 const BITE_SOUND = 886;
 
@@ -32,6 +33,9 @@ describe("a vampire's bite", () => {
             activatePrayer(self, prayerByKey('protect_from_melee')!);
         }
         turnOn(vampire, self, { leash: 100 });
+        await time.advance(6);
+        // Beside them by now: something in his way would leave the fight without a blow
+        expect(distanceToFootprint(self, vampire)).toBe(1);
         const attacks: { kind: number; strength: number; healed: number; sounded: boolean }[] = [];
         for (let tick = 0; tick < ticks; tick++) {
             self.skills.setLevel('hitpoints', 5000);
