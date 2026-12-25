@@ -225,7 +225,8 @@ export interface NpcCombatServerConfig {
     retaliates?: boolean;
     // How many ticks the death animation is given before the NPC is removed
     death_ticks?: number;
-    // How many ticks after the last blow it begins to fall: at once when unset. `death_ticks` count from the fall
+    // How many ticks after the last blow it begins to fall, for one that is not as the rest: one, or two if it was walking, when
+    // unset. `death_ticks` count from the fall
     falls_after?: number;
     // A ranged NPC's graphics: the one over its head as it shoots, and the one that flies
     projectile?: NpcProjectileRef;

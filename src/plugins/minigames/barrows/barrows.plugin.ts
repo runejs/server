@@ -2,12 +2,13 @@ import type { areaEnterActionHandler } from '@engine/action/pipe/area-enter.acti
 import type { areaLeaveActionHandler } from '@engine/action/pipe/area-leave.action';
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
-import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
+import type { npcDyingActionHandler } from '@engine/action/pipe/npc-dying.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { widgets } from '@engine/config/config-handler';
 import { isPlayer } from '@engine/world/actor/util';
 import type { Area } from '@engine/world/map/area';
+import { asItFalls } from '@plugins/combat/core/death';
 import {
     answerPuzzle,
     cameUp,
@@ -17,7 +18,7 @@ import {
     data,
     dig,
     loggedIn,
-    npcDied,
+    npcFell,
     openChest,
     openDoor,
     searchChest,
@@ -65,9 +66,11 @@ const chest: objectInteractionActionHandler = ({ player, option }) => {
     closeChest(player);
 };
 const puzzle: buttonActionHandler = ({ player, buttonId }) => answerPuzzle(player, buttonId);
-const died: npcDeathActionHandler = ({ npc, killer }) => {
+// Counted as it falls, not as it is gone: 204 of 205 brothers recorded (OSRS 1694, 1846, 4059)
+const dying: npcDyingActionHandler = action => {
+    const { npc, killer } = action;
     if (killer && isPlayer(killer)) {
-        npcDied(npc, killer);
+        asItFalls(action, () => npcFell(npc, killer));
     }
 };
 const init: playerInitActionHandler = ({ player }) => loggedIn(player);
@@ -102,7 +105,7 @@ export default {
         { type: 'object_interaction', objectIds: doors, options: 'open', walkTo: true, handler: door },
         { type: 'object_interaction', objectIds: tunnel.chest.loc, options: ['open', 'search', 'close'], walkTo: true, handler: chest },
         { type: 'button', widgetId: data.puzzle.widget, buttonIds: data.puzzle.answers, handler: puzzle },
-        { type: 'npc_death', handler: died },
+        { type: 'npc_dying', handler: dying },
         { type: 'area_enter', areas: depths, handler: entered },
         { type: 'area_leave', areas: depths, handler: left },
         { type: 'player_init', handler: init },

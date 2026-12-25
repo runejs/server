@@ -109,7 +109,7 @@ describe('the Queen brought down', () => {
         const drops = jest.spyOn(her.instance, 'spawnWorldItem');
         // A blow that empties her first form, as a player's would
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
-        seen = (await time.advance(24)).observations;
+        seen = (await time.advance(28)).observations;
         after = { key: her.key, hitpoints: hitpointsOf(her) };
         const first = drops.mock.calls.length;
         // And her second
@@ -124,8 +124,9 @@ describe('the Queen brought down', () => {
         await scene.destroy();
     });
 
-    it('dies, cracks open four ticks on and rises in her second form, whole', () => {
+    it('stands three ticks more, dies, cracks open four ticks on and rises in her second form, whole', () => {
         const died = seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1190)!.tick;
+        expect(died - seen.find(o => o.type === 'npc.hit' && o.hitpoints === 0)!.tick).toBe(3);
         expect(seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1187)!.tick).toBe(died + 4);
         expect(seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1181)!.tick).toBe(died + 4);
         expect(after).toEqual({ key: 'rs:kalphite_queen:1160', hitpoints: 255 });

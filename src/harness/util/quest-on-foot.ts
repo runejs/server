@@ -173,6 +173,10 @@ export const questOnFoot = (
             .scene.world.npcList.filter(npc => npc?.key === key && npc.exists && npc.position.level === level)
             .sort((one, other) => away(one) - away(other));
         for (let tick = 0; tick < 400 && prey.exists; tick++) {
+            if (isDying(server())) {
+                const blows = seen.filter(each => each.type === 'self.hit').map(each => each.damage);
+                throw new Error(`The player falls to the ${name}, or to whoever else is about, struck for ${blows.join(', ')}.`);
+            }
             // Not once it is falling: that click would be played after it is gone, and close whatever its death has opened
             if (tick % 20 === 0 && !isDying(prey)) {
                 await clickNpc(name, 'Attack', prey.worldIndex).catch(() => undefined);
