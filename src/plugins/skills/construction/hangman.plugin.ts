@@ -13,6 +13,7 @@ import { FORMS, Hangman, MOST_LETTERS, WORDS } from './hangman';
 import { type Home, homeOf } from './home';
 import { endGame, offerPrize } from './prizes';
 import { piecesOf } from './rooms';
+import { Turns } from './turns';
 import { watchHouses } from './visits';
 
 /**
@@ -36,8 +37,7 @@ interface Played {
     game: Hangman;
     figure: Npc;
     machine: LandscapeObject;
-    /** Who has guessed in it, the last of them last. */
-    guessers: Player[];
+    turns: Turns;
     /** A guess has been made and its answer is still to come. */
     answering?: boolean;
 }
@@ -103,7 +103,7 @@ const activate: objectInteractionActionHandler = async ({ player, object }) => {
         return;
     }
     home.instance.despawnGameObject(object);
-    const now: Played = { game: aWord(), figure, machine: object, guessers: [] };
+    const now: Played = { game: aWord(), figure, machine: object, turns: new Turns() };
     played.set(home, now);
     tellWord(home, now);
     player.sendMessage('You activate the hangman game.');
@@ -126,13 +126,12 @@ const look: npcInteractionActionHandler = ({ player }) => {
 };
 
 const guess = async (player: Player, home: Home, now: Played, letters: string[]): Promise<void> => {
-    const { game, guessers, figure } = now;
+    const { game, turns, figure } = now;
     player.interfaceState.closeWidget('chatbox', BOARD);
-    if (now.answering || (guessers.at(-1) === player && guessers.some(other => other !== player && homeOf(other) === home))) {
-        player.sendMessage("You've just had your turn.");
+    if (now.answering || !turns.mayGo(player)) {
         return;
     }
-    guessers.push(player);
+    turns.goes(player);
     player.playSound(GUESSED);
     if (!game.guess(letters)) {
         figure.changeType(FIGURES[game.form]);
@@ -198,7 +197,7 @@ const reset: npcInteractionActionHandler = async ({ player }) => {
         return;
     }
     now.game = aWord();
-    now.guessers = [];
+    now.turns = new Turns();
     now.figure.changeType(FIGURES[0]);
     tellWord(home, now);
 };
