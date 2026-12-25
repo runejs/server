@@ -31,6 +31,11 @@ export interface CutsceneOptions {
     /** Hears each tick of the cutscene's clock as it plays, with the steps that started on it. */
     onTick?: (tick: number, steps: Step[]) => void;
     /**
+     * Called once it has played to its end and the player is back where it leaves them, before the picture lightens again: a quest
+     * whose scroll stands there before the light does. Not when it was cut short.
+     */
+    onPutBack?: () => void;
+    /**
      * NPCs of the world that play a part themselves, by the actor's name, instead of a copy made for the cutscene. Such an
      * NPC starts from where it stands (its walks count from there, not from the actor's `at`), does not wander meanwhile,
      * and goes back to what it did when the cutscene is over. A `despawn` step takes it out of the world as a death does: it
@@ -725,12 +730,20 @@ class CutsceneRun {
             }
         }
 
-        if (reason === null && this.fades) {
-            await this.fadeFully('in');
-        } else if (this.darkness !== 0) {
-            setDarkness(player, 0);
+        try {
+            if (reason === null) {
+                this.options.onPutBack?.();
+            }
+        } finally {
+            // Whatever the quest's own part did, the player gets their light and their freedom back
+            if (reason === null && (this.fades || this.cutscene.lightens)) {
+                this.darkness = DARKNESS_STEPS;
+                await this.fadeFully('in');
+            } else if (this.darkness !== 0) {
+                setDarkness(player, 0);
+            }
+            this.hold.release();
         }
-        this.hold.release();
     }
 }
 

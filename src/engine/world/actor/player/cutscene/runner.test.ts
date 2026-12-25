@@ -42,6 +42,7 @@ const threeTicks = (id: string): Cutscene =>
 const watcher = () => {
     const setMinimapState = jest.fn();
     const playSound = jest.fn();
+    const covers: (number | null)[] = [];
     const player = {
         username: 'watcher',
         lock: new PlayerLock(),
@@ -51,7 +52,12 @@ const watcher = () => {
         instance: { name: 'world' },
         interaction: { cancel: jest.fn() },
         walkingQueue: { clear: jest.fn(), speed: null },
-        interfaceState: { closeAllSlots: jest.fn(), chatboxWidget: null },
+        interfaceState: {
+            closeAllSlots: jest.fn(),
+            chatboxWidget: null,
+            coverScreen: (widget: number) => covers.push(widget),
+            uncoverScreen: () => covers.push(null),
+        },
         outgoingPackets: { setMinimapState },
         camera: { reset: jest.fn() },
         playSound,
@@ -59,7 +65,7 @@ const watcher = () => {
         stopAnimation: jest.fn(),
         clearFaceActor: jest.fn(),
     };
-    return { player: player as unknown as Player, setMinimapState, playSound };
+    return { player: player as unknown as Player, setMinimapState, playSound, covers };
 };
 
 describe('playing cutscenes', () => {
@@ -87,6 +93,33 @@ describe('playing cutscenes', () => {
         await expect(row).resolves.toBe('finished');
         expect(playSound).toHaveBeenCalledTimes(2);
         expect(setMinimapState.mock.calls).toEqual([[MinimapState.BLACK], [MinimapState.BLACK], [MinimapState.NORMAL]]);
+        expect(player.lock.has('cutscene')).toBe(false);
+    });
+
+    it('says when the player is put back, before it is over, and only when it was not cut short', async () => {
+        const { player } = watcher();
+        const seen: string[] = [];
+        const played = playCutscene(player, threeTicks('told'), { onPutBack: () => seen.push(`held ${player.lock.has('cutscene')}`) }).then(
+            outcome => seen.push(outcome),
+        );
+        await tick(5);
+        await played;
+        expect(seen).toEqual(['held true', 'finished']);
+    });
+
+    it('comes back out of the dark, though it never went dark, and gives the player back even when what follows it fails', async () => {
+        const { player, covers } = watcher();
+        const failing = () => {
+            throw new Error('no such reward');
+        };
+        const played = playCutscene(player, { ...threeTicks('dark'), lightens: true }, { onPutBack: failing }).catch(
+            error => error.message,
+        );
+        await tick(3);
+        expect(covers).toEqual([96]);
+        await tick(4);
+        expect(covers).toEqual([96, 98, 97, null]);
+        await expect(played).resolves.toBe('no such reward');
         expect(player.lock.has('cutscene')).toBe(false);
     });
 

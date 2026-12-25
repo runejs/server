@@ -20,6 +20,7 @@ import { walkOnFoot } from './util/walk-on-foot';
 describe('The Restless Ghost', () => {
     const SEED = 67;
     const QUEST = 'rs:the_restless_ghost';
+    const QUEST_SCROLL = 277;
     const INVENTORY_TAB = 3;
     const BESIDE_AERECK = { x: 3243, y: 3207, level: 0 };
     const IN_URHNEYS_SHACK = { x: 3148, y: 3175, level: 0 };
@@ -234,7 +235,14 @@ describe('The Restless Ghost', () => {
         await player.click(coffin.ref, row.option);
 
         // Tick by tick, as two videos of 2006 show the ending
-        const seen: Array<{ observations: Observation[]; text: string; canContinue: boolean; view: string; complete: boolean }> = [];
+        const seen: Array<{
+            observations: Observation[];
+            text: string;
+            canContinue: boolean;
+            view: string;
+            complete: boolean;
+            light: [number | null, boolean];
+        }> = [];
         for (let tick = 0; tick < 40; tick++) {
             const { observations } = await time.advance(1);
             const interfaces = await player.interfaces();
@@ -246,6 +254,7 @@ describe('The Restless Ghost', () => {
                 canContinue: dialogueLine(interfaces, 'Click here to continue') !== undefined,
                 view: camera?.active ? `${x},${y},${heightAboveFloor}` : 'own',
                 complete: server().getQuest(QUEST).complete,
+                light: [server().interfaceState.screenOverlayWidget, server().interfaceState.widgetOpen('screen', QUEST_SCROLL)],
             });
         }
         const on = (of: (observation: Observation) => boolean): number[] =>
@@ -273,6 +282,13 @@ describe('The Restless Ghost', () => {
         const done = seen.findIndex(each => each.complete);
         expect(done - thanks).toBeGreaterThanOrEqual(15);
         expect(seen[seen.length - 1].view).toBe('own');
+        // The churchyard comes back out of the dark, a step a tick, and the scroll opens on the second
+        expect(seen.slice(done, done + 4).map(each => each.light)).toEqual([
+            [96, false],
+            [98, true],
+            [97, true],
+            [null, true],
+        ]);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(server().inventory.has(id('rs:ghosts_skull'))).toBe(false);
         // The player is left in the crypt's doorway
