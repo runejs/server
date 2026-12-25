@@ -1585,6 +1585,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2985,
+                    "sound": 769,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -1593,6 +1594,7 @@
                     "type": "melee",
                     "attack_type": "slash",
                     "animation": 2986,
+                    "sound": 773,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -1626,7 +1628,11 @@
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
             "aggression_radius": 3,
-            "regeneration_ticks": 10
+            "regeneration_ticks": 10,
+            "sounds": {
+                "defend": 771,
+                "death": 770
+            }
         },
         "drop_table": [
             {
@@ -2119,6 +2125,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2985,
+                    "sound": 769,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -2127,6 +2134,7 @@
                     "type": "melee",
                     "attack_type": "slash",
                     "animation": 2986,
+                    "sound": 773,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -2160,7 +2168,11 @@
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
             "aggression_radius": 3,
-            "regeneration_ticks": 10
+            "regeneration_ticks": 10,
+            "sounds": {
+                "defend": 771,
+                "death": 770
+            }
         },
         "drop_table": [
             {
@@ -2653,6 +2665,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2985,
+                    "sound": 769,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -2661,6 +2674,7 @@
                     "type": "melee",
                     "attack_type": "slash",
                     "animation": 2986,
+                    "sound": 773,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -2694,7 +2708,11 @@
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
             "aggression_radius": 3,
-            "regeneration_ticks": 10
+            "regeneration_ticks": 10,
+            "sounds": {
+                "defend": 771,
+                "death": 770
+            }
         },
         "drop_table": [
             {
@@ -3187,6 +3205,7 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 2985,
+                    "sound": 769,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -3195,6 +3214,7 @@
                     "type": "melee",
                     "attack_type": "slash",
                     "animation": 2986,
+                    "sound": 773,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -3228,7 +3248,11 @@
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
             "aggression_radius": 3,
-            "regeneration_ticks": 10
+            "regeneration_ticks": 10,
+            "sounds": {
+                "defend": 771,
+                "death": 770
+            }
         },
         "drop_table": [
             {
@@ -6324,11 +6348,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
@@ -6594,11 +6613,6 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             },
             {
                 "itemKey": "rs:bones",
@@ -6868,11 +6882,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
@@ -7138,11 +7147,6 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             },
             {
                 "itemKey": "rs:bones",
@@ -7412,11 +7416,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
@@ -7682,11 +7681,6 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             },
             {
                 "itemKey": "rs:bones",
@@ -7956,11 +7950,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
@@ -8226,11 +8215,6 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             },
             {
                 "itemKey": "rs:bones",
@@ -8500,11 +8484,6 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
@@ -8770,11 +8749,6 @@
                 "frequency": "1/699050.67",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             },
             {
                 "itemKey": "rs:bones",
@@ -10090,14 +10064,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -10652,8 +10627,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"
@@ -10845,8 +10821,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "ranged",
             "attack_type": "ranged",
@@ -14871,14 +14848,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15080,11 +15058,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 2497,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15312,11 +15293,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15546,11 +15530,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -15778,11 +15765,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -16010,11 +16000,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -20511,6 +20504,7 @@
             "defend": 1581,
             "death": 1580
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (icefiend_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "magic",
@@ -20527,7 +20521,9 @@
             ],
             "demon": true,
             "sounds": {
-                "attack": 531
+                "attack": 531,
+                "defend": 533,
+                "death": 532
             }
         },
         "drop_table": [

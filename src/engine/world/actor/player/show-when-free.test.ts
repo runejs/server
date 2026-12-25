@@ -21,11 +21,20 @@ describe('what is shown once the player is free', () => {
             { wait },
         );
 
+    /** Whatever is open is gone, as the interface state tells of it. */
+    const closes = (): void => {
+        modal = false;
+        chatbox = false;
+        closed.next({});
+    };
+
     const turn = async (tick: number, during?: () => void): Promise<void> => {
         turnClock.tick = tick;
         turnClock.inProgress = true;
         queue.tick();
         during?.();
+        // What the queue brings, and what waits for all of that
+        await flushPromises();
         await flushPromises();
         turnClock.inProgress = false;
     };
@@ -108,7 +117,7 @@ describe('what is shown once the player is free', () => {
         ask(1);
         await turn(2);
         await turn(3);
-        modal = false;
+        closes();
         await turn(4);
         expect(show).not.toHaveBeenCalled();
         await turn(5);
@@ -128,7 +137,7 @@ describe('what is shown once the player is free', () => {
         await turn(3);
         await turn(4);
         expect([show.mock.calls.length, second.mock.calls.length]).toEqual([1, 0]);
-        chatbox = false;
+        closes();
         await turn(5);
         expect(second).not.toHaveBeenCalled();
         await turn(6);
@@ -144,12 +153,46 @@ describe('what is shown once the player is free', () => {
         modal = true;
         await turn(2);
         await turn(3);
-        modal = false;
-        closed.next({});
+        closes();
         await turn(4);
         expect(show).not.toHaveBeenCalled();
         await turn(5);
         expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it('comes in the tick of the blow that shuts the screen in its way, when a level-up (zmYEl97Smxs, 21 July 2006)', async () => {
+        const { actor, hasModalOpenMock } = createMockActor('player');
+        hasModalOpenMock.mockImplementation(() => modal);
+        queue = new TickQueue(actor);
+        await turn(1);
+        ask(1);
+        modal = true;
+        await turn(2);
+        await turn(3);
+        // NPCs strike before the player's turn
+        turnClock.tick = 4;
+        turnClock.inProgress = true;
+        closes();
+        await turn(4);
+        expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it('stays, when a level-up, though the player strikes back in the same turn, which shuts what is open', async () => {
+        show.mockImplementationOnce(() => (chatbox = true));
+        ask(1);
+        await turn(2);
+        const strikesBack = async (): Promise<void> => {
+            await queue.requestTicks({ ticks: 1 });
+            for (let calls = 0; calls < 20; calls++) {
+                await Promise.resolve();
+            }
+            if (chatbox) {
+                closes();
+            }
+        };
+        void strikesBack();
+        await turn(3);
+        expect([show.mock.calls.length, chatbox]).toEqual([1, true]);
     });
 
     it('waits again for a box that opens meanwhile', async () => {
@@ -157,13 +200,13 @@ describe('what is shown once the player is free', () => {
         ask(1);
         await turn(2);
         await turn(3);
-        modal = false;
+        closes();
         await turn(4);
         modal = true;
         await turn(5);
         await turn(6);
         expect(show).not.toHaveBeenCalled();
-        modal = false;
+        closes();
         await turn(7);
         await turn(8);
         expect(show).toHaveBeenCalledTimes(1);
