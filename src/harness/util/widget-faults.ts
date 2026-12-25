@@ -8,6 +8,8 @@ const ITEMS = 2;
 const BOX = 3;
 const TEXT = 4;
 const MODEL = 6;
+/** Items by their names, in columns: the second screens of a trade and a duel. */
+const ITEMS_AS_WORDS = 7;
 /** Words under the mouse. */
 const TOOLTIP = 8;
 
@@ -63,7 +65,7 @@ export const watchWidgets = (): void => {
     }
     const sendItems = packets.sendUpdateAllWidgetItems;
     packets.sendUpdateAllWidgetItems = function (widget, container) {
-        check('sendUpdateAllWidgetItems', [ITEMS], widget.widgetId, widget.containerId);
+        check('sendUpdateAllWidgetItems', [ITEMS, ITEMS_AS_WORDS], widget.widgetId, widget.containerId);
         sendItems.call(this, widget, container);
     };
 };

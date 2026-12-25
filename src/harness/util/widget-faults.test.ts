@@ -23,6 +23,8 @@ describe('what an interface’s child is told, held against the 435’s own inte
         ['the bank', 12, 89],
         ['a shop', 300, 75],
         ['a puzzle box', 363, 1],
+        ["a trade's second screen, in words", 334, 98],
+        ["a duel's second screen, in words", 106, 90],
     ])('finds the items of %s where the server puts them', (_, widgetId, containerId) => {
         packets.sendUpdateAllWidgetItems({ widgetId, containerId }, pack);
         expect(widgetFaults()).toEqual([]);
