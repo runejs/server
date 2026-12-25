@@ -46,7 +46,7 @@ export const handler: buttonActionHandler = async ({ player, buttonId }) => {
         lines = ['Invalid Quest Stage'];
     }
 
-    player.modifyWidget(widgets.questJournal, { childId: 2, text: '@dre@' + quest.name });
+    player.modifyWidget(widgets.questJournal, { childId: 2, text: '@dre@' + (quest.journalTitle ?? quest.name) });
 
     for (let i = 0; i < JOURNAL_ROWS; i++) {
         if (i === 0) {

@@ -47,14 +47,33 @@ describe('Romeo & Juliet, as it was', () => {
         // He may have come up himself, with the same words
         const said = await walker.talk('Romeo', [
             'Perhaps I could help to find her for you?',
-            "Sorry Romeo, I've got better things to do right now. Maybe later?",
+            "Sorry Romeo, I've got better things to do right now but maybe later?",
         ]);
         expect(said[0]).toMatch(/^Romeo .*Juliet/);
         expect(said[1]).toBe("Yes, I have seen her actually! | No sorry, I haven't seen her. | Perhaps I could help to find her for you?");
         expect(said).toContain("Harness What? Surely you mean that 'she is the love of your life and that you long to be with her?'");
-        expect(said).toContain("Yes, okay. I'll let her know. | Sorry Romeo, I've got better things to do right now. Maybe later?");
+        expect(said).toContain("Yes, ok, I'll let her know. | Sorry Romeo, I've got better things to do right now but maybe later?");
         expect(stage()).toBe(0);
     }, 180_000);
+
+    it('is asked by Father Lawrence whether they seek a quest, and is sent to Romeo or to the Blue Moon', async () => {
+        await walker.go(3254, 3482, 1);
+        expect(await walker.talk('Father Lawrence', ['I am always looking for a quest.'])).toEqual([
+            'Father Lawrence Hello adventurer, do you seek a quest?',
+            'I am always looking for a quest. | No, I prefer just to kill things. | Can you recommend a good bar?',
+            'Harness I am always looking for a quest.',
+            'Father Lawrence Well, I see poor Romeo wandering around the square. I think he may need help.',
+            'Father Lawrence I was helping him and Juliet to meet, but it became impossible.',
+            'Father Lawrence I am sure he can use some help.',
+        ]);
+        expect(await walker.talk('Father Lawrence', ['No, I prefer just to kill things.'])).toContain(
+            "Father Lawrence That's a fine career in these lands. There is more that needs killing every day.",
+        );
+        expect(await walker.talk('Father Lawrence', ['Can you recommend a good bar?'])).toContain(
+            'Father Lawrence And providing you buy one drink an hour they let you stay all night.',
+        );
+        expect(stage()).toBe(0);
+    }, 240_000);
 
     it('gets past Draul Leptoc, and begins with Juliet as well', async () => {
         await walker.go(3157, 3434);
@@ -112,6 +131,9 @@ describe('Romeo & Juliet, as it was', () => {
         expect(said).toContain(
             "Apothecary They're a nice bright pink colour, with green leaves, stalks are a pale brown colour...you can't miss them. They look pretty tasty, but I wouldn't advise eating them.",
         );
+        expect(said).toContain(
+            "Apothecary Hmm, they're generally Ok, but if handled improperly they can be a bit nasty. And I certainly wouldn't advise drinking the potion!",
+        );
         expect(said[said.length - 1]).toBe('Harness Ok, thanks.');
         expect(stage()).toBe(50);
     }, 180_000);
@@ -141,6 +163,20 @@ describe('Romeo & Juliet, as it was', () => {
         expect(await walker.talk('Romeo')).toContain("Romeo Ooohh, that's the potion is it? Rather you than me!");
     }, 180_000);
 
+    const hearsOfWhiskey = async (): Promise<void> => {
+        await walker.go(3254, 3482, 1);
+        const said = await walker.talk('Father Lawrence');
+        expect(said.slice(0, 2)).toEqual([
+            'Father Lawrence Oh to be a father in the times of whiskey.',
+            'Father Lawrence I sing and I drink and I wake up in gutters.',
+        ]);
+        // One of two, by chance
+        expect([
+            ['Father Lawrence Top of the morning to you.'],
+            ['Father Lawrence To err is human, to forgive, quite difficult.', 'Father Lawrence I need a think I drink.'],
+        ]).toContainEqual(said.slice(2));
+    };
+
     it('ends with five quest points and nothing else', async () => {
         await upToJuliet();
         await walker.talk('Juliet');
@@ -150,6 +186,8 @@ describe('Romeo & Juliet, as it was', () => {
         const carried = () => walker.me.inventory.items.filter(Boolean).length;
         const before = { points: walker.me.getQuestPoints(), learnt: learnt(), carried: carried() };
         await downFromJuliet();
+        // He is needed no more, and asks after no berries
+        await hearsOfWhiskey();
         await walker.go(3211, 3424, 2);
         await walker.talk('Romeo');
         await walker.outcome();
@@ -157,4 +195,9 @@ describe('Romeo & Juliet, as it was', () => {
         expect(await walker.screen()).toContain('You have completed the Romeo & Juliet Quest!');
         expect({ points: walker.me.getQuestPoints() - 5, learnt: learnt(), carried: carried() }).toEqual(before);
     }, 420_000);
+
+    it('is greeted by Father Lawrence the same way afterwards', async () => {
+        walker.me.interfaceState.closeAllSlots();
+        await hearsOfWhiskey();
+    }, 240_000);
 });

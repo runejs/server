@@ -215,6 +215,11 @@ describe('Priest in Peril', () => {
                 each => each.type === 'message.SetVarpValue' && each.index === VARP,
             ),
         ).toEqual([1, 3]);
+        // The wolf's attack and hit, and its death for everybody near: SkUOcFQUtMo (3 March 2013), 4:48.19 to 5:41.75
+        const heard = fight
+            .filter(({ type }) => type === 'message.PlaySound' || type === 'message.PlaySoundAtPosition')
+            .map(({ soundId }) => Number(soundId));
+        expect(heard).toEqual(expect.arrayContaining([909, 912, 911]));
         // Nothing is said of it
         const falls = fight.findIndex(each => each.type === 'npc.animation' && each.id === GUARDIAN && each.animation === GUARDIAN_FALLS);
         expect(messages(fight.slice(falls))).toEqual([]);

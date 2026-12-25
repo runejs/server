@@ -16,6 +16,9 @@ import type { Shed } from './shed';
  *
  * UNVERIFIED (MR-77): how likely allotments, hops and flowers are to fall ill, and that water halves it, are ours: Jagex says that they do
  * and that it helps, and nobody how much. The herbs' 27 in 128 is the OSRS wiki's.
+ *
+ * UNVERIFIED (MR-93): that goutweed asks for no quest. Jagex's manual (1883, 16 July 2006; 1987, 9 December 2006) has its level and
+ * experience and names none; the OSRS wiki asks for Eadgar's Ruse.
  */
 export type Kind = keyof typeof data.kinds;
 export type Compost = 'compost' | 'supercompost';
