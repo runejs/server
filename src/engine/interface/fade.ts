@@ -65,22 +65,24 @@ export const fadeOut = async (player: Player): Promise<void> => {
 /** Brings the game view back from black. */
 export const fadeIn = lighten;
 
-/** From the view's starting to go dark until what is behind it changes, and from there until it starts to lighten. */
-const HIDDEN = { AFTER_TICKS: 2, FOR_TICKS: 1 } as const;
+/** From the view's starting to go dark until what is behind it changes. */
+const HIDES_AFTER_TICKS = 2;
 
 /**
  * Hides a change, a move to somewhere else say, behind a short dark: it is made two ticks into the darkening, which runs on to black
- * over it, and a tick later the light comes back. Settles as it starts to. Says whether it was made: a player who has left the world
- * meanwhile has nothing more happen to them here.
+ * over it, and `darkFor` ticks later the light comes back; at 0 it does so from black at once. Settles as it starts to. Says whether
+ * it was made: a player who has left the world meanwhile has nothing more happen to them here.
  */
-export const hideInTheDark = async (player: Player, change: () => void): Promise<boolean> => {
+export const hideInTheDark = async (player: Player, darkFor: number, change: () => void): Promise<boolean> => {
     void darken(player);
-    await activeWorld.ticks(HIDDEN.AFTER_TICKS);
+    await activeWorld.ticks(HIDES_AFTER_TICKS);
     if (!activeWorld.playerOnline(player)) {
         return false;
     }
     change();
-    await activeWorld.ticks(HIDDEN.FOR_TICKS);
+    if (darkFor > 0) {
+        await activeWorld.ticks(darkFor);
+    }
     void lighten(player);
     return true;
 };
