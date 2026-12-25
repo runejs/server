@@ -31,29 +31,6 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
     }
 };
 
-/**
- * The churn's strokes, in client cycles: where OSRS's cache hangs `churn` on player_churns_milk_medium (2794, frame 7), which goes round
- * its last five frames of five cycles each. The 435's sequences carry no sounds, so the server sends them.
- */
-const FIRST_STROKE = 35;
-const STROKE_EVERY = 25;
-const TICK_CYCLES = 30;
-
-/** Churns for so many ticks, a tick's strokes at a time, so that whoever goes away takes the sound with them. */
-const churnFor = async (player: Player, ticks: number): Promise<boolean> => {
-    let stroke = FIRST_STROKE;
-    for (let tick = 1; tick <= ticks; tick++) {
-        const from = (tick - 1) * TICK_CYCLES;
-        for (; stroke < from + TICK_CYCLES; stroke += STROKE_EVERY) {
-            player.playSound(data.sound, 1, stroke - from);
-        }
-        if (!(await wait(player, 1))) {
-            return false;
-        }
-    }
-    return true;
-};
-
 /** Asks what to make of a dairy, then churns until the number asked for, or the dairy, runs out. */
 const churn = async (player: Player, from: string): Promise<void> => {
     const { called, emptied, into } = dairies[from];
@@ -76,7 +53,7 @@ const churn = async (player: Player, from: string): Promise<void> => {
         player.playAnimation(animation);
         // The first is done a tick sooner than those after it: 18 ticks from the choice's own tick, then 19 (OSRS recording
         // cap90, 8648 to 8666 to 8685)
-        if (!(await churnFor(player, made === 0 ? ticks - 1 : ticks)) || !take(player, [from])) {
+        if (!(await wait(player, made === 0 ? ticks - 1 : ticks)) || !take(player, [from])) {
             return;
         }
         // With a full pack the bucket takes the milk's place and the product is dropped (the OSRS wiki)

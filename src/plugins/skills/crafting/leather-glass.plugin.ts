@@ -100,22 +100,12 @@ const sew = (player: Player, row: LeatherRow): boolean => {
     return true;
 };
 
-/**
- * When the needle is heard, in client cycles from the movement's start: where OSRS's cache hangs `stitching` on human_leather_crafting
- * (1249, frame 1). The 435's sequences carry no sounds, so the server sends it.
- *
- * UNVERIFIED (MT-63): that it was heard so in 2006. The sound is the 435's, made for this by its name; Lost City plays none. A film of
- * leather being sewn, with the game's own sound, would settle it.
- */
-const STITCHING_DELAY = 4;
-
 const sewMany = (player: Player, row: LeatherRow, amount: number): Promise<void> =>
     makeInBatches(player, amount, {
         ready: () => canSew(player, row),
-        start: () => {
-            player.playAnimation(data.leather.animation);
-            player.playSound(data.sounds.stitching, 1, STITCHING_DELAY);
-        },
+        // UNVERIFIED (MT-63): that sewing is silent. A sound named stitching (2592) is in the 435, whose sequences carry none, so the
+        // server would have had to send it; only OSRS's cache has it on this movement. A film with the game's own sound would settle it
+        start: () => player.playAnimation(data.leather.animation),
         make: () => sew(player, row),
     });
 

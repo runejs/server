@@ -76,8 +76,11 @@ const canCut = (player: Player, log: Log, product: string): boolean => {
  * The knife's strokes, in client cycles from the movement's start: where OSRS's cache hangs `fletch` on human_fletching (1248, frames
  * 4, 6 and 8). The 435's sequences carry no sounds, so the server sends them.
  *
- * UNVERIFIED (MT-63): that it was heard so in 2006. Lost City 289 plays it once as the knife is put to the log, 377 not at all. A film
- * of logs being cut, with the game's own sound, would settle it.
+ * 3eX72hQ7-PU (2013, the game of August 2007), 30:19.2 to 30:30.9, has them in just this rhythm, three strokes 19 cycles apart and
+ * anew every 110, the movement's own length, by a bank; who cuts there is not in the picture.
+ *
+ * UNVERIFIED (MT-63): that it was heard so in October 2006. Lost City 289 plays it once as the knife is put to the log; 377 has neither
+ * the sound nor the movement. A film of 2006 with the game's own sound would settle it.
  */
 const KNIFE_STROKES = [16, 35, 54];
 
