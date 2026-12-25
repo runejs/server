@@ -138,6 +138,17 @@ describe('Fight Arena', () => {
         }
     };
     /** Brings one of the player's fights to nothing, as the player's own kill. */
+    /** Whether the player hears the sound within the ticks that a few blows take, kept whole meanwhile. */
+    const hears = async (sound: number): Promise<boolean> => {
+        for (let tick = 0; tick < 30; tick++) {
+            server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
+            const { observations } = await time.advance(1);
+            if (observations.some(({ type, soundId }) => type === 'message.PlaySound' && soundId === sound)) {
+                return true;
+            }
+        }
+        return false;
+    };
     const beat = async (key: string): Promise<void> => {
         for (let tick = 0; tick < 20 && !fighting(key); tick++) {
             await time.advance(1);
@@ -332,6 +343,8 @@ describe('Fight Arena', () => {
         // Out of the cell and through the arena's door
         expect(server().position).toMatchObject({ x: 2603, y: 3155, level: 0 });
         expect([all('rs:khazard_scorpion').length, fighter('rs:khazard_scorpion')!.respawns]).toEqual([1, true]);
+        // Its sting is heard three times on that film, 8:40.0 to 8:46.6: rock_crab_attack
+        expect(await hears(718)).toBe(true);
         await beat('rs:khazard_scorpion');
         await readThrough(() => fighting('rs:bouncer'), read);
         // His cage: 10:03.0
@@ -350,6 +363,9 @@ describe('Fight Arena', () => {
     }, 400_000);
 
     it('kills the General, and has Lady Servil reward the player', async () => {
+        // Struck, his armour rings (blade2_mail), on the same film
+        await player.click(await npcInReach('rs:general_khazard', 'Attack'), 'Attack');
+        expect(await hears(28)).toBe(true);
         await beat('rs:general_khazard');
         for (let tick = 0; tick < 10 && stage() !== 13; tick++) {
             await time.advance(1);
