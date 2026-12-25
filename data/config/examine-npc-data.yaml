@@ -7638,6 +7638,16 @@
   examine: "A boney ghost"
 - id: 4383 # Ankou, wiki 2006
   examine: "A boney ghost"
+- id: 4384 # Skeleton, wiki 2006
+  examine: "Could do with gaining a few pounds."
+- id: 4385 # Skeleton, wiki 2006
+  examine: "Could do with gaining a few pounds."
+- id: 4386 # Skeleton, wiki 2006
+  examine: "Could do with gaining a few pounds."
+- id: 4387 # Ghost, wiki 2006
+  examine: "Eeek! A ghost!"
+- id: 4388 # Ghost, wiki 2006
+  examine: "Eeek! A ghost!"
 - id: 4389 # Flesh Crawler, wiki 2006
   examine: "I don't think insect repellent will work..."
 - id: 4390 # Flesh Crawler, wiki 2006
@@ -7686,6 +7696,10 @@
   examine: "An ugly green creature."
 - id: 4412 # Goblin, wiki 2006
   examine: "An ugly green creature."
+- id: 4413 # Wolf, wiki 2006
+  examine: "Not man's best friend."
+- id: 4414 # Wolf, wiki 2006
+  examine: "Not man's best friend."
 - id: 4415 # Rat, wiki 2006
   examine: "A popular dwarven delicacy."
 - id: 4416 # Bee keeper, wiki, by name

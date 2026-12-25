@@ -14,12 +14,17 @@
         "The hut in Edgeville with the dungeon under it: the brass key": [1804],
         "Draynor Manor's closet: its key (Ernest the Chicken)": [131],
         "Wydin's back room in Port Sarim: whoever works for him, in a white apron (Pirate's Treasure)": [2069],
-        "Melzar's Maze: Oziach's key, and in it the key each of its creatures drops (Dragon Slayer)": [2595, 2596, 2597, 2598, 2599, 2600, 2601],
+        "Melzar's Maze: Oziach's key, and in it the key each of its creatures drops (Dragon Slayer)": [
+            2595, 2596, 2597, 2598, 2599, 2600, 2601
+        ],
         "The magic door beneath Ice Mountain: the four things of the Oracle's rhyme (Dragon Slayer)": [2586],
         "Elvarg's gates: whoever has come to kill her (Dragon Slayer)": [2607, 2608],
-        "The Khazard prison and its arena: whoever wears a guard's armour, and the cells with the keys (Fight Arena)": [79, 80, 81, 82]
+        "The Khazard prison and its arena: whoever wears a guard's armour, and the cells with the keys (Fight Arena)": [79, 80, 81, 82],
+        "The Rogues' Den's maze: Brian O'Richard lets in whoever brings nothing but his jewel": [7256],
+        "The Hardwood Grove in Tai Bwo Wannai: whoever pays its keeper a hundred trading sticks": [9038, 9039]
     },
     "stays shut": {
+        "Necrovarus' tomb over the Ectofuntus, until Ghosts Ahoy, which is not built": [5244],
         "The cage of Wizard Frumscone's practice zombies, under the Wizards' Guild": [2154, 2155],
         "The trapdoor to the H.A.M. hideout: it is picked, not opened": [5492],
         "Locked for everybody, in Lost City 377 too": [73, 74, 1589, 1590, 1591],
@@ -28,6 +33,7 @@
         "Rellekka's mine, until The Fremennik Trials, which is not built": [4311, 4312],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "Keep Le Faye's front door, from outside: whoever is in can let themselves out": [71, 72],
-        "The trolls' stronghold: its storeroom, whose keys a quest gives, and its secret door, until one has come out by it": [3762, 3810]
+        "The trolls' stronghold: its storeroom, whose keys a quest gives, and its secret door, until one has come out by it": [3762, 3810],
+        "The Gift of Peace in the Stronghold of Security: a chest, which gives its reward and lets nobody through": [16135]
     }
 }

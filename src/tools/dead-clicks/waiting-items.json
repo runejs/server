@@ -2,11 +2,20 @@
     "Built on fix/water-and-sand, not merged yet": ["rs:bucket_of_sand empty"],
     "The admins' tool, no player's": ["rs:rotten_potato mash", "rs:rotten_potato slice"],
     "The dwarf multicannon, which is not built": ["rs:cannon_base set-up", "rs:instruction_manual read"],
-    "Mixing cocktails, which is not built": [
+    "An odd cocktail, which came of mixing before 7 August 2006: nobody can make one any more": [
         "rs:odd_cocktail empty",
         "rs:odd_cocktail:2096 empty",
         "rs:odd_cocktail:2098 empty",
         "rs:odd_cocktail:2100 empty"
+    ],
+    "The cocktails' pictures on the shaker's screen, which nobody can hold: the drinks themselves are other items, without it": [
+        "rs:blurberry_special:9520 empty",
+        "rs:choc_saturday:9518 empty",
+        "rs:drunk_dragon:9516 empty",
+        "rs:fruit_blast:9514 empty",
+        "rs:pineapple_punch:9512 empty",
+        "rs:short_green_guy:9510 empty",
+        "rs:wizard_blizzard:9508 empty"
     ],
     "Farming's containers, with Farming": ["rs:basket fill", "rs:compost empty", "rs:empty_sack fill"],
     "Castle Wars, which is not built": ["rs:barricade set-up"],

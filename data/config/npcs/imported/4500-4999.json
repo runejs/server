@@ -13496,7 +13496,53 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10295, 28723], [10291, 26673], [10287, 21553], [10283, 15405], [10279, 15405], [10275, 7335]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 22,
+            "strength": 23,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 710,
+                "defend": 713,
+                "death": 711
+            }
+        },
+        "drop_source": "tip.it's page of 12 October 2006: bones",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:giant_rat:4945": {
         "cache": {
@@ -13510,7 +13556,53 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10295, 5165], [10291, 59437], [10287, 45], [10283, 43], [10279, 43], [10275, 167]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 30,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 22,
+            "strength": 23,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 710,
+                "defend": 713,
+                "death": 711
+            }
+        },
+        "drop_source": "tip.it's page of 12 October 2006: bones",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:ignatius_vulcan": {
         "cache": {

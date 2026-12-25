@@ -1,0 +1,455 @@
+{
+    "___source": "What the doors of the Stronghold of Security ask, read off films: lR35WRKmLxc of 8 July 2006, e-ACKt36TYk of 27 October 2006, IMb-MoHY-lE of 5 November 2006 and MAfWZ7x-cO0 of 23 April 2007. 'passes' lets the player through. 'You recovery questions' is Jagex's own.",
+    "___unverified": "UNVERIFIED (SOS-7): what has a 'from' is on none of them: '2009' is 2009scape's, with Jagex's name put back and its typing errors mended, 'osrs' is today's, and 'ours' is the right answer's reply turned round, as the films' own replies to other questions are. A film of the reply would settle each.",
+    "questions": [
+        {
+            "ask": "What do I do if a moderator asks me for my account details?",
+            "choices": [
+                {
+                    "say": "Tell them whatever they want to know.",
+                    "reply": "Wrong! Never give your account details to anyone! This includes things like recovery answers, contact details and passwords. Never use personal details for recoveries or bank PINs!",
+                    "from": "2009"
+                },
+                {
+                    "say": "Politely tell them no.",
+                    "passes": true,
+                    "reply": "Ok! Don't tell them the details. But reporting the incident to Jagex would help. Use the Report Abuse button. Never use personal details for recoveries or bank PINs!",
+                    "from": "2009"
+                },
+                {
+                    "say": "Politely tell them no and then use the 'Report Abuse' button.",
+                    "passes": true,
+                    "reply": "Correct! Report any attempt to gain your account details as it is a very serious breach of RuneScape's rules. Never use personal details for recoveries or bank PINs!"
+                }
+            ]
+        },
+        {
+            "ask": "My friend uses this great add-on program he got from a website, should I?",
+            "choices": [
+                {
+                    "say": "No, it might steal my password.",
+                    "passes": true,
+                    "reply": "Correct! The only safe add-on for RuneScape is the Windows client available from our RuneScape website."
+                },
+                {
+                    "say": "I'll give it a try and see if I like it.",
+                    "reply": "Wrong! Some programs steal your password without you even knowing, this only requires running the program once, even if you don't use it.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Sure, he's used it a lot, so can I.",
+                    "reply": "Wrong! The program may steal your password and is against the rules to use.",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "Who is it ok to share my account with?",
+            "choices": [
+                {
+                    "say": "My friends",
+                    "reply": "Wrong! Your account may only be used by you.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Relatives",
+                    "reply": "Wrong! Your account may only be used by you.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Nobody",
+                    "passes": true,
+                    "reply": "Correct! Your account may only be used by you."
+                }
+            ]
+        },
+        {
+            "ask": "Why do I need to type in recovery questions?",
+            "choices": [
+                {
+                    "say": "To help me recover my password if I forget it or it is stolen.",
+                    "passes": true,
+                    "reply": "Correct! You recovery questions will help Jagex staff protect and return your account if it is stolen. Never use personal details for recoveries or bank PINs!"
+                },
+                {
+                    "say": "To let Jagex know more about its players.",
+                    "reply": "Wrong! Jagex values players opinions, but we use polls and forums to see what you think. The recoveries are not there to gain personal information about anybody but to protect your account. Never use personal details for recoveries or bank PINs!",
+                    "from": "2009"
+                },
+                {
+                    "say": "To see if I can type in random letters on my keyboard.",
+                    "reply": "Wrong! Typing random letters into your recoveries won't help you or the Jagex staff - you'll never remember them anyway! Never use personal details for recoveries or bank PINs!",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "What are recovery questions used for?",
+            "choices": [
+                {
+                    "say": "Recovering your account if it is stolen.",
+                    "reply": "Wrong! If you set recovery questions that you can remember, you can use them to set a new password on your account if you forget the current one. Don't use personal details for your recoveries.",
+                    "from": "ours"
+                },
+                {
+                    "say": "Recovering your account if you forget your password.",
+                    "passes": true,
+                    "reply": "Correct! If you set recovery questions that you can remember, you can use them to set a new password on your account if you forget the current one. Don't use personal details for your recoveries."
+                },
+                {
+                    "say": "Recovering your billing details.",
+                    "reply": "Wrong! If you set recovery questions that you can remember, you can use them to set a new password on your account if you forget the current one. Don't use personal details for your recoveries.",
+                    "from": "ours"
+                }
+            ]
+        },
+        {
+            "ask": "Who can I give my password to?",
+            "choices": [
+                {
+                    "say": "My friends",
+                    "reply": "Wrong! Your password should be kept secret from everyone. You should *never* give it out under any circumstances.",
+                    "from": "2009"
+                },
+                {
+                    "say": "My brother or sister",
+                    "reply": "Wrong! Your password should be kept secret from everyone. You should *never* give it out under any circumstances.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Nobody",
+                    "passes": true,
+                    "reply": "Correct! Your password should be kept secret from everyone. You should *never* give it out under any circumstances."
+                }
+            ]
+        },
+        {
+            "ask": "How will Jagex contact me if I have been chosen to be a moderator?",
+            "choices": [
+                {
+                    "say": "Email.",
+                    "reply": "Wrong! Jagex never uses email to contact you, this is a scam and a fake, do not reply to it and delete it straight away. Jagex will only contact you through your Game Inbox available on our website.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Website popup.",
+                    "reply": "Wrong! Jagex would never use such an insecure method to pick you. We will contact you through your Game Inbox available on our website.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Game Inbox on the RuneScape website.",
+                    "passes": true,
+                    "reply": "Correct! We only contact our players via the game Inbox which you can access from our RuneScape website."
+                }
+            ]
+        },
+        {
+            "ask": "How often should you change your recovery questions?",
+            "choices": [
+                {
+                    "say": "Never",
+                    "reply": "Never changing your recovery questions will lead to an insecure account due to keyloggers or friends knowing enough about you to guess them. Don't use personal details for your recoveries.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Every couple of months",
+                    "passes": true,
+                    "reply": "Correct! This is the ideal, every few months change your questions, but make sure you can remember the answers! Don't use personal details for your recoveries."
+                },
+                {
+                    "say": "Every day",
+                    "reply": "Normally recovery questions will take 14 days to become active, so there's no point in changing them everyday! Don't use personal details for your recoveries.",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "A website says I can become a player moderator by giving them my password, what do I do?",
+            "choices": [
+                {
+                    "say": "Nothing.",
+                    "passes": true,
+                    "reply": "This is one solution, however someone will fall for this scam sooner or later. Tell us about it through the RuneScape website. Remember that moderators are hand picked by Jagex.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Give them my password.",
+                    "reply": "Wrong! This will almost certainly lead to your account being hijacked. No website can make you a moderator as they are hand picked by Jagex."
+                },
+                {
+                    "say": "Don't tell them anything and inform Jagex through the game website.",
+                    "passes": true,
+                    "reply": "Correct! By informing us we can have the site taken down so other people will not have their accounts hijacked by this scam. Remember that moderators are hand picked by Jagex."
+                }
+            ]
+        },
+        {
+            "ask": "Will Jagex block me from saying my PIN in game?",
+            "choices": [
+                {
+                    "say": "Yes.",
+                    "reply": "Wrong! Jagex does NOT block your PIN so don't type it! Never use personal details for recoveries or bank PINs!"
+                },
+                {
+                    "say": "No.",
+                    "passes": true,
+                    "reply": "Correct! Jagex will not block your PIN so don't type it! Never use personal details for recoveries or bank PINs!"
+                }
+            ]
+        },
+        {
+            "ask": "Does Jagex really hide your password if you accidentally say it in game?",
+            "choices": [
+                {
+                    "say": "Yes - Jagex blocks your password.",
+                    "reply": "Wrong! We do not block your password. Do not say it in game as someone may steal your account!",
+                    "from": "ours"
+                },
+                {
+                    "say": "No - Jagex does not block your password.",
+                    "passes": true,
+                    "reply": "Correct! We do not block your password. Do not say it in game as someone may steal your account!"
+                }
+            ]
+        },
+        {
+            "ask": "Can I leave my account logged in while I'm out of the room?",
+            "choices": [
+                {
+                    "say": "Yes",
+                    "reply": "Wrong! You should logout in case you are attacked or receive a random event. Leaving your character logged in can also allow someone to steal your items or entire account!"
+                },
+                {
+                    "say": "No",
+                    "passes": true,
+                    "reply": "Correct! This is the safest, both in terms of security and keeping your items! Leaving your character logged in can also allow someone to steal your items or entire account!"
+                },
+                {
+                    "say": "If I'm going to be quick.",
+                    "reply": "Wrong! You should logout in case you are attacked or receive a random event. Leaving your character logged in can also allow someone to steal your items or entire account!"
+                }
+            ]
+        },
+        {
+            "ask": "Where should I enter my RuneScape password?",
+            "choices": [
+                {
+                    "say": "On RuneScape and all fansites.",
+                    "reply": "Wrong! Always use a unique password purely for your RuneScape account.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Only on the RuneScape website.",
+                    "passes": true,
+                    "reply": "Correct! Always make sure you are entering your password only on the RuneScape website as other sites may try to steal it."
+                },
+                {
+                    "say": "On all websites I visit.",
+                    "reply": "Wrong! This is very insecure and may lead to your account being stolen.",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "What is an example of a good bank PIN?",
+            "from": "2009",
+            "choices": [
+                {
+                    "say": "Your real life bank PIN.",
+                    "reply": "This is a bad idea as if someone happens to find out your bank PIN on RuneScape, they then have access to your bank account.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Your birthday.",
+                    "reply": "Not a good idea because you know how many presents you get for your birthday. So you can imagine how many people know this date. Never use personal details for recoveries or bank PINs!",
+                    "from": "2009"
+                },
+                {
+                    "say": "The birthday of a famous person or event.",
+                    "passes": true,
+                    "reply": "Well done! Unless you tell someone, they are unlikely to guess who or what you have chosen, and you can always look it up. Never use personal details for recoveries or bank PINs!",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "What do I do if I think I have a keylogger or virus?",
+            "choices": [
+                {
+                    "say": "Virus scan my computer then change my password and recoveries.",
+                    "passes": true,
+                    "reply": "Correct! Removing the keylogger must be the priority, otherwise anything you type can be given away. Remember to change your password and recovery questions afterwards."
+                },
+                {
+                    "say": "Change my password and recoveries then virus scan my computer.",
+                    "reply": "Wrong! If you change your password and recoveries while you still have the keylogger, they will still be insecure. Remove the keylogger first. Never use personal details for recoveries or bank PINs!",
+                    "from": "2009"
+                },
+                {
+                    "say": "Nothing, it will go away on its own.",
+                    "reply": "Wrong! This could mean your account may be accessed by someone else. Remove the keylogger then change your password and recoveries. Never use personal details for recoveries or bank PINs!",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "Recovery answers should be...",
+            "choices": [
+                {
+                    "say": "Memorable",
+                    "passes": true,
+                    "reply": "Correct! A good recovery answer that not many people will know, you won't forget, will stay the same and that you wouldn't accidentally give away. Remember: Don't use personal details for your recoveries."
+                },
+                {
+                    "say": "Easy to guess",
+                    "reply": "This is a bad idea as anyone who knows you could guess them. Remember: Don't use personal details for your recoveries.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Random gibberish",
+                    "reply": "This is a bad idea because it is very difficult to remember and you won't be able to recover your account! Remember: Don't use personal details for your recoveries.",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "What do you do if someone tells you that you have won the RuneScape Lottery and asks you for your password or recoveries to award your prize?",
+            "choices": [
+                {
+                    "say": "Give them the information they asked for.",
+                    "reply": "Wrong! There is no RuneScape Lottery! Never give your account details to anyone. Press the 'Report Abuse' button and fill in the offending player's name and the correct category.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Don't tell them anything and ignore them.",
+                    "passes": true,
+                    "reply": "Quite good. But we should try to stop scammers. So please report them using the 'Report Abuse' button."
+                },
+                {
+                    "say": "Don't tell them anything and click the 'Report Abuse' button.",
+                    "passes": true,
+                    "reply": "Correct! Press the 'Report Abuse' button and fill in the offending player's name and the correct category."
+                }
+            ]
+        },
+        {
+            "ask": "What should I do if I think someone knows my recovery answers?",
+            "choices": [
+                {
+                    "say": "Tell them never to use them.",
+                    "reply": "Wrong! This does nothing to help the security of your account. You should reset your questions through the 'Lost password' link on our website.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Use the Account Management section on the RuneScape website.",
+                    "reply": "Wrong! If you use the Account Management section to change your recovery questions, it will take 14 days to come into effect, someone may have access to your account this time.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Use the 'Recover a Lost Password' section on the RuneScape website.",
+                    "passes": true,
+                    "reply": "Correct! If you provide all the correct information this will reset your questions within 24 hours and make your account secure again.",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "What do you do if someone asks you for your password or recoveries to make you a member for free?",
+            "choices": [
+                {
+                    "say": "Give them the information they asked for.",
+                    "reply": "Wrong! Never give your account details to anyone. Press the 'Report Abuse' button and fill in the offending player's name and the correct category.",
+                    "from": "ours"
+                },
+                {
+                    "say": "Don't tell them anything and ignore them.",
+                    "passes": true,
+                    "reply": "Quite good. But we should try to stop scammers. So please report them using the 'Report Abuse' button."
+                },
+                {
+                    "say": "Don't tell them anything and click the 'Report Abuse' button.",
+                    "passes": true,
+                    "reply": "Correct! Press the 'Report Abuse' button and fill in the offending player's name and the correct category."
+                }
+            ]
+        },
+        {
+            "ask": "What do you do if someone asks you for your password or recoveries to make you a player moderator?",
+            "choices": [
+                {
+                    "say": "Don't give them the information and send a 'Abuse report'.",
+                    "passes": true,
+                    "reply": "Correct! Press the 'Report Abuse' button and fill in the offending player's name and the correct category.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Don't tell them anything and ignore them.",
+                    "passes": true,
+                    "reply": "Quite good. But we should try to stop scammers. So please report them using the 'Report Abuse' button."
+                },
+                {
+                    "say": "Give them the information they asked for.",
+                    "reply": "Wrong! Jagex never ask for your account information especially to become a player moderator. Press the 'Report Abuse' button and fill in the offending player's name and the correct category.",
+                    "from": "2009"
+                }
+            ]
+        },
+        {
+            "ask": "Where can I find cheats for RuneScape?",
+            "choices": [
+                {
+                    "say": "On the RuneScape website.",
+                    "reply": "Wrong! There are NO RuneScape cheats coded into the game. Any sites claiming to have cheats are fakes and may lead to your account being stolen if you give them your password.",
+                    "from": "2009"
+                },
+                {
+                    "say": "By searching the internet.",
+                    "reply": "Wrong! There are NO RuneScape cheats coded into the game. Any sites claiming to have cheats are fakes and may lead to your account being stolen if you give them your password.",
+                    "from": "2009"
+                },
+                {
+                    "say": "Nowhere.",
+                    "passes": true,
+                    "reply": "Correct! There are NO RuneScape cheats coded into the game. Any sites claiming to have cheats are fakes and may lead to your account being stolen if you give them your password."
+                }
+            ]
+        },
+        {
+            "ask": "My friend asks me for my password so that he can do a difficult quest for me. Do I give it to him?",
+            "choices": [
+                {
+                    "say": "Yes. He is my best friend and I already spent ages trying this quest.",
+                    "reply": "Wrong! Don't give your password to anyone otherwise you can lose everything you have worked so hard for.",
+                    "from": "osrs"
+                },
+                {
+                    "say": "Don't give him my password.",
+                    "passes": true,
+                    "reply": "Correct! You can make it alone and the success will taste even better. Don't forget you can ask people for advice too!"
+                },
+                {
+                    "say": "Let him do the quest, but in the same room the whole time.",
+                    "reply": "Wrong! Never let anyone use your account for any reason - they might try to keep it by changing the password! You'd be held responsible if they broke the rules on your account too.",
+                    "from": "osrs"
+                }
+            ]
+        },
+        {
+            "ask": "How do I set a bank PIN?",
+            "from": "osrs",
+            "choices": [
+                {
+                    "say": "Talk to any banker in RuneScape.",
+                    "passes": true,
+                    "reply": "Correct! Simply talking to a banker will give you the option to set a bank PIN.",
+                    "from": "osrs"
+                },
+                {
+                    "say": "Use the account management section on the website.",
+                    "reply": "Wrong! Your password can be changed from the account management section, but you must talk to a banker to set a bank PIN.",
+                    "from": "osrs"
+                }
+            ]
+        }
+    ]
+}
