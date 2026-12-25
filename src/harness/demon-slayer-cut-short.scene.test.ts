@@ -150,7 +150,10 @@ describe('Delrith, cut short', () => {
 
     it('goes into the vortex for one whose window is shut meanwhile, or can be faced again', async () => {
         if (stage() === 'complete') {
-            fighter.player.setQuestProgress(QUEST, HAS_SILVERLIGHT);
+            // Set back by hand: the game itself keeps a completed quest completed
+            const quest = fighter.player.getQuest(QUEST);
+            quest.complete = false;
+            quest.progress = HAS_SILVERLIGHT;
         }
         await facesHim();
         await banishesHim();
