@@ -4837,8 +4837,7 @@
                 "attack": 601,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:tok_xil:2632": {
@@ -4922,8 +4921,7 @@
                 "attack": 601,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:wise_old_man:2633": {
@@ -10996,8 +10994,7 @@
                 "attack": 601,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:tok_xil:2740": {
@@ -11081,8 +11078,7 @@
                 "attack": 601,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:yt_mejkot": {
@@ -11146,8 +11142,7 @@
                 "attack": 608,
                 "defend": 610,
                 "death": 609
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:yt_mejkot:2742": {
@@ -11212,8 +11207,7 @@
                 "attack": 608,
                 "defend": 610,
                 "death": 609
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:ket_zek": {
@@ -11299,8 +11293,7 @@
                 "attack": 598,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:ket_zek:2744": {
@@ -11387,8 +11380,7 @@
                 "attack": 598,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:tztok_jad": {
@@ -11462,7 +11454,6 @@
             ],
             "aggressive": true,
             "aggression_radius": 1,
-            "death_ticks": 6,
             "sounds": {
                 "defend": 410,
                 "death": 409
@@ -11531,8 +11522,7 @@
                 "attack": 608,
                 "defend": 610,
                 "death": 609
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:solus_dellagar": {
