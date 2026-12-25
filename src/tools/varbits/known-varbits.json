@@ -11,6 +11,7 @@
         "src/plugins/skills/woodcutting/canoes/ride.ts": [1843]
     },
     "byDeed": {
+        "The Golem": [348, 349, 350, 351, 352, 354, 355],
         "Demon Slayer": [2569],
         "Ernest the Chicken": [1788, 1789, 1790, 1791, 1792, 1793, 1794, 1795, 1796, 1797, 1798, 1799, 1800, 1801, 1802]
     },
@@ -96,6 +97,7 @@
         "Demon Slayer: the key is in the sewer once its player has washed it down": ["object 17431 as 17429"],
         "Ernest the Chicken: a second hidden rift like the one in Draynor Manor (11355), which the map of 2006 does not use": ["object 11359"],
         "Ernest the Chicken: spawned for his player alone as he is himself again; none stands there after the quest (OSRS recording 3209)": ["NPC 3289"],
+        "The Golem: he comes along to the throne room in Shadow of the Storm (agrith_golem_throneroom), which is not built": ["NPC 2926"],
         "The Restless Ghost: the coffin opened, in the shut one's place for as long as it is open": ["object 15061"]
     }
 }

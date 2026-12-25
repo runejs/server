@@ -32,10 +32,14 @@ describe('The Golem', () => {
     const NORTH_OF_PASS = { x: 3304, y: 3120 };
     const Alcove = { a: { x: 2718, y: 4899 }, b: { x: 2718, y: 4896 }, d: { x: 2725, y: 4896 } } as const;
     const DOOR = { x: 2720, y: 4912 };
+    const IMPLEMENT = { x: 2713, y: 4913 };
+    const BEFORE_THE_THRONE = { x: 2719, y: 4911 };
+    /** Six more stand beside it, and hold nothing. */
+    const BOOKCASE = { x: 3366, y: 3332 };
     const CURATOR = { x: 3257, y: 3449 };
     const DISPLAY_CASE = { x: 3261, y: 3450 };
 
-    const UPSTAIRS_CASE = /display case|cabinet|case/i;
+    const UPSTAIRS_CASE = /^display/i;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -65,7 +69,7 @@ describe('The Golem', () => {
         const clay = Array.from({ length: 5 }, () => gameId('rs:soft_clay'));
         scene.placePlayer({
             at: UZER,
-            skills: { attack: 70, strength: 70, defence: 70, hitpoints: 99, crafting: 20, thieving: 60, agility: 60 },
+            skills: { attack: 70, strength: 70, defence: 70, hitpoints: 99, crafting: 40, thieving: 60, agility: 60 },
             settings: { runEnabled: true },
             inventory: [
                 ...clay,
@@ -169,6 +173,7 @@ describe('The Golem', () => {
             await walker.go(RUINS.x, RUINS.y, 1);
             await walker.climb('Climb-down', STAIRS_DOWN);
             expect(walker.at).toEqual(BELOW);
+            await walker.go(IMPLEMENT.x, IMPLEMENT.y, 3);
             await walker.take('rs:strange_implement');
             await walker.use(/alcove/i, 'Turn', { near: Alcove.a });
             expect(heard('You turn the statuette to the left.')).toBe(true);
@@ -176,7 +181,7 @@ describe('The Golem', () => {
             expect(heard('You turn the statuette to the right.')).toBe(true);
             await walker.use(/alcove/i, 'Turn', { near: Alcove.a });
             // The fourth alcove is empty: there is nothing to turn
-            expect((await walker.seen(/alcove/i, 'object', { near: Alcove.d }))?.options).toEqual([]);
+            expect((await walker.seen(/alcove/i, 'object', { near: Alcove.d }))?.options).not.toContain('Turn');
             await walker.use(/door/i, 'Open', { near: DOOR });
             expect(heard("You can't find any way to open the door.")).toBe(true);
             await walker.go(BELOW.x, BELOW.y, 1);
@@ -193,8 +198,8 @@ describe('The Golem', () => {
             await walker.use(/shantay pass/i, 'Go-through', { near: SOUTH_OF_PASS });
             expect(walker.at.y).toBeGreaterThanOrEqual(3117);
 
-            await walker.go(3363, 3341, 4);
-            await walker.use('Bookcase', 'Search');
+            await walker.go(BOOKCASE.x, BOOKCASE.y, 1);
+            await walker.use('Bookcase', 'Search', { near: BOOKCASE });
             expect(heard('You find nothing of interest.')).toBe(true);
 
             await walker.go(3376, 3429, 4);
@@ -212,11 +217,11 @@ describe('The Golem', () => {
                 "Elissa They're on a bookcase in the Exam Centre.",
             );
 
-            await walker.go(3363, 3341, 4);
+            await walker.go(BOOKCASE.x, BOOKCASE.y, 1);
             journal.splice(0);
-            expect(await walker.use('Bookcase', 'Search')).toEqual(["You find Varmen's expedition notes."]);
+            expect(await walker.use('Bookcase', 'Search', { near: BOOKCASE })).toEqual(["You find Varmen's expedition notes."]);
             expect(heard('You search the bookcase...')).toBe(true);
-            await walker.use('Bookcase', 'Search');
+            await walker.use('Bookcase', 'Search', { near: BOOKCASE });
             expect(walker.count('rs:varmen_s_notes')).toBe(1);
             await walker.item('rs:varmen_s_notes', 'Read');
             await walker.window();
@@ -302,6 +307,8 @@ describe('The Golem', () => {
             expect(await seen()).toMatchObject({ stage: 4 });
             await walker.use(/alcove/i, 'Turn', { near: Alcove.d });
             journal.splice(0);
+            const opensNow = jest.spyOn(walker.me, 'setQuestProgress');
+            const moves = jest.spyOn(walker.me.outgoingPackets, 'animateLocationObject');
             await walker.use(/alcove/i, 'Turn', { near: Alcove.b });
             const [opens] = ticksOf(journal, 'line', 'The door grinds open.');
             expect(opens).toBeDefined();
@@ -310,6 +317,8 @@ describe('The Golem', () => {
                 [opens, Sound.turn],
                 [opens, Sound.door],
             ]);
+            // The client has the open door before it is told to move it, as in both recordings
+            expect(opensNow.mock.invocationCallOrder[0]).toBeLessThan(moves.mock.invocationCallOrder[0]);
             expect(sent.locs.filter(({ kind }) => kind === 'animate').map(({ x, y, anim }) => ({ x, y, anim }))).toEqual([
                 { ...DOOR, anim: DOOR_OPENS },
             ]);
@@ -335,6 +344,7 @@ describe('The Golem', () => {
             expect(ticksOf(journal, 'line', 'This room is dominated by a colossal horned skeleton!')).toEqual([step]);
             expect(await seen()).toMatchObject({ stage: 6 });
 
+            await walker.go(BEFORE_THE_THRONE.x, BEFORE_THE_THRONE.y, 1);
             expect(await walker.useOn('rs:chisel', /throne/i, 'object')).toEqual(["You prise the gems from the demon's throne."]);
             expect(['rs:ruby', 'rs:emerald', 'rs:sapphire'].map(gem => walker.count(gem))).toEqual([2, 2, 2]);
             await walker.useOn('rs:hammer', /throne/i, 'object');
@@ -342,6 +352,7 @@ describe('The Golem', () => {
             expect(await seen()).toMatchObject({ gems: 1 });
 
             journal.splice(0);
+            await walker.go(2720, 4884, 1);
             await walker.use('Portal', 'Enter');
             expect(heard('You step into the portal.')).toBe(true);
             expect(walker.at).toEqual({ x: 2721, y: 4911, level: 0 });

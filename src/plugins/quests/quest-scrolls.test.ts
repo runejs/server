@@ -66,6 +66,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:fight_arena': 260,
     'rs:goblin_diplomacy': 260,
     'rs:imp_catcher': 200,
+    'rs:the_golem': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
