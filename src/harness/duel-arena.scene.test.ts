@@ -205,9 +205,14 @@ describe('duels at the Duel Arena', () => {
 
         await time.advance(COUNTDOWN_TICKS);
         await bringTogether();
+        expect(await chat(first)).toContain('FIGHT!');
         // The left click on one's opponent
         expect((await optionsOn(first, scene.secondUsername))[0]).toBe('Fight');
-        await first.screenshot('.harness/duel-ring.png');
+        // The arrow over the opponent comes and goes: one of these has it
+        for (const moment of [1, 2, 3, 4]) {
+            await first.screenshot(`.harness/duel-ring-${moment}.png`);
+            await time.advance(1);
+        }
         setHitpoints(loser, 1);
         await first.click((await seen(first, scene.secondUsername)).ref);
         await fightOut(loser);
