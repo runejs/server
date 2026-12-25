@@ -3,7 +3,6 @@ import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import { random } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
-import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { combatStateOf, hitpointsOf, inCombat } from '@plugins/combat/core/combat-state';
 
@@ -30,10 +29,11 @@ const TELEPORT_CHANCE = 1 / 4;
 /** Laughing, playing the chicken, scratching. */
 const ANTICS = [4287, 4288, 4289];
 
-/** smokepuff: graphic 86 at the height 2004Scape plays it, sound 1930 in the cache's numbering (2004Scape's 164). */
+/** smokepuff: graphic 86 at the height 2004Scape plays it. */
 const SMOKEPUFF = 86;
 const SMOKE_HEIGHT = 124;
-const SMOKEPUFF_SOUND = 1930;
+/** Heard by all near where it vanished, and not where it lands: 160 times in the OSRS recordings (cap3275 t5016). */
+const SMOKEPUFF_SOUND = 'rs:sound/smokepuff2';
 
 /** How far an imp may land from where it vanished (map_findsquare's 20). */
 const TELEPORT_RANGE = 20;
@@ -69,11 +69,8 @@ const letGo = (npc: Npc): void => {
 
 /** A puff of smoke where the imp was, the imp on a free tile within 20, and a puff there. */
 export const teleportImp = (npc: Npc): void => {
-    const target = combatStateOf(npc).target;
     npc.instance.playGraphic(npc.position.copy(), SMOKEPUFF, SMOKE_HEIGHT);
-    if (target && isPlayer(target)) {
-        target.playSound(SMOKEPUFF_SOUND);
-    }
+    npc.playSound(SMOKEPUFF_SOUND);
     npc.teleport(findSquare(npc));
     npc.instance.playGraphic(npc.position.copy(), SMOKEPUFF, SMOKE_HEIGHT);
     letGo(npc);
@@ -124,10 +121,16 @@ const appear: npcInitActionHandler = ({ npc }) => {
     void onTimer(npc);
 };
 
-/** One hit in ten that the imp survives sends it off (ai_queue2). */
+/**
+ * A blow the imp survives may send it off, in the very tick it lands (OSRS cap3275 t5016, cap1549 t153, cap1098 t3072).
+ */
+// UNVERIFIED (MF-143): how often. One in ten is Lost City's (ai_queue2); our OSRS recordings have it after 16 of some 284 blows,
+// which is nearer one in eighteen. A few hundred more blows, or a word of Jagex's, would settle it.
+const OFF_BY_A_BLOW = 1 / 10;
+
 const hit: combatHitActionHandler = ({ target }) => {
     const npc = target as Npc;
-    if (hitpointsOf(npc) > 0 && !combatStateOf(npc).dying && random() < 0.1) {
+    if (hitpointsOf(npc) > 0 && !combatStateOf(npc).dying && random() < OFF_BY_A_BLOW) {
         teleportImp(npc);
     }
 };
