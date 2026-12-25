@@ -110,6 +110,7 @@ export const everywhereFrom = async (
     landings: Landing[],
     /** Doors that open to a key, a lever or somebody else's help, which the stand-in does without. */
     openOtherwise: ReadonlySet<number> = new Set(),
+    questsDone = true,
 ): Promise<Journey> => {
     loadWholeMap(world);
     const optionsOf = objectOptions();
@@ -168,7 +169,7 @@ export const everywhereFrom = async (
         landings.filter(({ from }) => !from).flatMap(({ at }) => at.map(toTile)),
     );
     const further = new Set(landings.filter(({ from }) => from));
-    const traveller = new Traveller(world, driver);
+    const traveller = new Traveller(world, driver, questsDone);
     const gone: Gone[] = [];
     const tried = new Set<string>();
     for (;;) {

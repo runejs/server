@@ -86,8 +86,8 @@ const samePlace = (one: Tile, other: Tile): boolean => one.x === other.x && one.
 
 /**
  * Tries ways as a player does, through the engine's own pipes and the hooks' own handlers, in a world with nobody else in it: a
- * stand-in of level 99, with a full purse, who has done every quest the server has and none it has not. Where they stand when it is
- * over is where the way leads.
+ * stand-in of level 99, with a full purse, who has done every quest the server has and none it has not, or none at all. Where they
+ * stand when it is over is where the way leads.
  */
 export class Traveller {
     private joined = 0;
@@ -97,6 +97,7 @@ export class Traveller {
     public constructor(
         private readonly world: World,
         private readonly driver: ManualTickDriver,
+        private readonly questsDone = true,
     ) {
         const { globalInstance } = world;
         const hide = globalInstance.hideGameObject.bind(globalInstance);
@@ -223,7 +224,7 @@ export class Traveller {
             player.skills.setExp(skill, player.skills.getExpForLevel(99));
             player.skills.setLevel(skill, 99);
         });
-        for (const questId of Object.keys(questMap)) {
+        for (const questId of this.questsDone ? Object.keys(questMap) : []) {
             const quest = player.getQuest(questId);
             quest.progress = 'complete';
             quest.complete = true;

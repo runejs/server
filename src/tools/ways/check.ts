@@ -1,19 +1,12 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
-import { tmpdir } from 'os';
-import { join } from 'path';
-import { itemSpawns } from '@engine/config/config-handler';
+import { readFileSync, writeFileSync } from 'fs';
 import { questMap } from '@engine/plugins/loader';
-import { activateGameWorld } from '@engine/world';
-import { ManualTickDriver } from '@engine/world/tick-driver';
-import { logger } from '@runejs/common';
-import { loadServerConfiguration, serverConfig } from '@server/game/game-server';
-import { keepOutOfTheCatalogue } from '../dead-clicks/answers';
 import { type Waiting, writtenWaiting } from '../dead-clicks/waiting';
 import { SHUT_DOORS, type ShutDoors, WAITING_WAYS, deadWithoutReason, doorsIn, inWords, shutWithoutReason, waysWaiting } from './dead';
 import { everywhereFrom } from './journey';
 import { KNOWN_UNREACHED, type Known, count, extended, newOnes, questsBuilt, trimmed, written } from './known';
 import { landingsGone, readLandings } from './landings';
 import { outOfReach, standingIn } from './standing';
+import { LEAST_TILES, loadWorld, runWithSaves } from './world';
 
 /**
  * `npm run ways:check [-- --trim | --add "<reason>" | --doors]`, after `npm run build`: whether players can get to every monster that fights,
@@ -40,37 +33,6 @@ import { outOfReach, standingIn } from './standing';
  * --trim takes out what players get to by now, and the reasons of the ways that work. It adds nothing, and writes the file only when something goes.
  * --add puts the new ones in for the reason given, for a place whose way in comes later: say so in the merge. Then it exits 0.
  */
-/** Everything the walk needs to have found: fewer, and it set out from nowhere or the map did not load. */
-const LEAST_TILES = 500_000;
-
-const loadWorld = async (saves: string): Promise<{ world: Awaited<ReturnType<typeof activateGameWorld>>; driver: ManualTickDriver }> => {
-    logger.pinoLogger.level = 'silent';
-    // The loader only logs a plugin it cannot load, and every way of that plugin's would look shut
-    const failures: string[] = [];
-    const error = logger.error.bind(logger);
-    logger.error = (...messages: unknown[]): void => {
-        if (String(messages[0]).startsWith('Error loading plugin')) {
-            failures.push(String(messages[0]));
-        }
-        error(...messages);
-    };
-    if ((await loadServerConfiguration()) === null) {
-        throw new Error('No usable server config.');
-    }
-    // The stand-ins are nobody's players: they skip the tutorial, and whatever is saved of them is thrown away
-    serverConfig.newPlayerStart = 'demo';
-    serverConfig.playerSavePath = saves;
-    itemSpawns.length = 0;
-    const driver = new ManualTickDriver();
-    const world = await activateGameWorld(driver);
-    if (failures.length) {
-        throw new Error(failures.join('\n'));
-    }
-    logger.pinoLogger.level = 'silent';
-    keepOutOfTheCatalogue();
-    return { world, driver };
-};
-
 const check = async (saves: string): Promise<number> => {
     const known: Known = JSON.parse(readFileSync(KNOWN_UNREACHED, 'utf8'));
     const adds = process.argv.indexOf('--add');
@@ -142,19 +104,4 @@ const check = async (saves: string): Promise<number> => {
     return moved.length || built.length || unexplained.length || unnamed.length || (added.length && !reason) ? 1 : 0;
 };
 
-const main = async (): Promise<number> => {
-    const saves = mkdtempSync(join(tmpdir(), 'runejs-ways-'));
-    try {
-        return await check(saves);
-    } finally {
-        rmSync(saves, { recursive: true, force: true });
-    }
-};
-
-main().then(
-    code => process.exit(code),
-    error => {
-        console.error(error);
-        process.exit(1);
-    },
-);
+runWithSaves(check);
