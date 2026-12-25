@@ -95,13 +95,17 @@ const parts = (player: Player) => ({
     trained: (goTo: GoTo<Label>): DialogueTree => [
         player => [Mood.happy, `You must have trained a lot for this work.`],
         keli => [Mood.angry, `I have used a sword since I was a small girl. I stabbed three people before I was 6 years old.`],
+        // The four and their order: aCLYSayRErw (29 November 2007), 3:51; Lost City 377 has three, without the one just asked.
+        // UNVERIFIED (CQ-97): that asked again she says the same and offers them again: Old School's transcript. Nobody on film asks twice.
         options => [
             `What is your latest plan then?`,
             [goTo('plan')],
-            `I should not disturb someone as tough as you.`,
-            [goTo('notDisturb')],
+            `You must have trained a lot for this work.`,
+            [goTo('trained')],
             `I think Katrine is still tougher.`,
             [goTo('stillKatrine')],
+            `I should not disturb someone as tough as you.`,
+            [goTo('notDisturb')],
         ],
     ],
     never: (goTo: GoTo<Label>): DialogueTree => [
