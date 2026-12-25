@@ -89,7 +89,8 @@ interface Adding {
     /** What the vat is to hold before it. */
     into: (vat: Vat | undefined) => boolean;
     makes: (player: Player, object: string) => void;
-    says: string;
+    /** What is said once it is in, with what the thing is called. */
+    says: string | ((name: string) => string);
 }
 
 const becomes =
@@ -98,7 +99,7 @@ const becomes =
         breweryAt(farmOf(player), object).vat = vat;
     };
 
-const mainIngredients = brews.map(({ ingredient, amount, level, called }, brew): [string, Adding] => {
+const mainIngredients = brews.map(({ ingredient, amount, level }, brew): [string, Adding] => {
     const isCider = brew === CIDER;
     return [
         ingredient,
@@ -110,9 +111,7 @@ const mainIngredients = brews.map(({ ingredient, amount, level, called }, brew):
             animation: isCider ? Seq.POURS : Seq.SPRINKLES,
             into: vat => (isCider ? vat === undefined : vat?.step === 'malt'),
             makes: (player, object) => becomes({ ...breweryAt(farmOf(player), object).vat, step: 'hops', brew })(player, object),
-            says: isCider
-                ? 'You add the apple mush to the vat.'
-                : `You add the ${findItem(ingredient)?.name.toLowerCase() ?? called} to the vat.`,
+            says: name => `You add the ${name} to the vat.`,
         },
     ];
 });
@@ -186,7 +185,7 @@ const adds: itemOnObjectActionHandler = async ({ player, object, item }) => {
             usesUp(player, key, amount, leaves);
             makes(player, vat);
             shows(player, vat);
-            player.sendMessage(says);
+            player.sendMessage(typeof says === 'string' ? says : says(name));
         }
     }
 };
