@@ -1,5 +1,4 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { type GoTo, converse } from '@plugins/quests/conversation';
