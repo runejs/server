@@ -239,7 +239,7 @@ describe('Goblin Diplomacy', () => {
 
     it('finds a goblin mail in the crate behind the generals’ hut, once', async () => {
         const heard = jest.spyOn(server(), 'playSound');
-        expect(await searchCrate({ x: 2959, y: 3514 })).toContain('You find some goblin mail in the crate.');
+        expect(await searchCrate({ x: 2959, y: 3514 })).toContain('You find some goblin armour.');
         expect(held('rs:goblin_mail')).toBe(1);
         expect(heard).toHaveBeenCalledWith('rs:sound/pick');
         await player.click((await object('Crate', { x: 2959, y: 3514 })).ref, 'Search');
@@ -250,7 +250,7 @@ describe('Goblin Diplomacy', () => {
 
     it('finds another in the western hut', async () => {
         await goTo(BY_THE_WESTERN_HUT);
-        expect(await searchCrate({ x: 2951, y: 3508 })).toContain('You find some goblin mail in the crate.');
+        expect(await searchCrate({ x: 2951, y: 3508 })).toContain('You find some goblin armour.');
         expect(held('rs:goblin_mail')).toBe(2);
     }, 120_000);
 
@@ -259,7 +259,7 @@ describe('Goblin Diplomacy', () => {
         await player.click((await object('Ladder', { x: 2954, y: 3497 })).ref, 'Climb-up');
         await time.advance(4);
         expect(server().position.level).toBe(2);
-        expect(await searchCrate({ x: 2955, y: 3498 })).toContain('You find some goblin mail in the crate.');
+        expect(await searchCrate({ x: 2955, y: 3498 })).toContain('You find some goblin armour.');
         expect(held('rs:goblin_mail')).toBe(3);
         await player.click((await object('Ladder', { x: 2954, y: 3497 })).ref, 'Climb-down');
         await time.advance(4);
