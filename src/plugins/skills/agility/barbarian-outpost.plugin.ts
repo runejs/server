@@ -37,11 +37,11 @@ import {
 const COURSE = 'barbarian_outpost';
 const GUARD = 'rs:barbarian_guard:384';
 const GUARD_REACH = 5;
-/** The gate's leaves and what they swing to (2004Scape's outpost_gate: loc_1562 and loc_1563). */
+/** The gate's leaves and what they swing to, left to left, as OSRS records it (cap1060 t439); 2004Scape has the two changed about. */
 const GATE_LEFT = 2115;
 const GATE_RIGHT = 2116;
-const GATE_LEFT_OPEN = 1563;
-const GATE_RIGHT_OPEN = 1562;
+const GATE_LEFT_OPEN = 1562;
+const GATE_RIGHT_OPEN = 1563;
 /** The pit below the ropeswing (2004Scape's 0_39_155_54_29). */
 const ROPESWING_PIT = new Position(2550, 9949, 0);
 /** The wall whose crossing finishes the lap (2004Scape's 0_39_55_46_33). */

@@ -6,7 +6,8 @@ import { onDoorAxis, walkThroughDoor } from './walk-through-door';
  * quest_zanaris.rs2). The way from it to Zanaris, with a dramen staff in hand, is Lost City's (the quest).
  */
 const DOOR = 'rs:object/2406';
-const DOOR_LEAF = 1532;
+/** `zanarisdoor_open`, its own planks: as on ycZSArj7FPE (26 June 2013), 8:23. */
+const DOOR_LEAF = 10363;
 
 const throughDoor = ({ player, object }: ObjectInteractionAction): Promise<void> =>
     walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
