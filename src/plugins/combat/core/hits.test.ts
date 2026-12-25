@@ -191,12 +191,15 @@ describe('a hit on a goblin', () => {
             await inTurn(() => land(goblin.actor, hit({ damage: 5 })));
         });
 
-        it('should start the death: dying, held, playing the death animation', () => {
+        it('should start the death: dying, held, and the death animation the tick after', async () => {
             expect(hitpointsOf(goblin.actor)).toBe(0);
             expect(combatStateOf(goblin.actor).dying).toBe(true);
             expect(goblin.delayManager.isDelayed()).toBe(true);
-            expect(goblin.actor.playAnimation).toHaveBeenLastCalledWith(313);
             expect(goblin.actor.interaction.cancel).toHaveBeenCalled();
+            expect(goblin.actor.playAnimation).not.toHaveBeenCalledWith(313);
+            // Killed between two turns, from where a wait counts from the coming one
+            await goblin.advance(2);
+            expect(goblin.actor.playAnimation).toHaveBeenLastCalledWith(313);
         });
 
         it('should ignore a further hit', async () => {
@@ -205,8 +208,8 @@ describe('a hit on a goblin', () => {
             expect(combatStateOf(goblin.actor).damageLog.get(player.actor)).toBe(5);
         });
 
-        it('should tell content and remove the goblin once the death ticks have passed', async () => {
-            await goblin.advance(2);
+        it('should tell content and remove the goblin once it has fallen and the death ticks have passed', async () => {
+            await goblin.advance(3);
             expect(goblin.actor.actionPipeline.call).not.toHaveBeenCalledWith('npc_death', expect.anything());
 
             await goblin.advance(1);

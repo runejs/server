@@ -5,19 +5,24 @@ import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filt
 import type { NpcDeathAction } from '@engine/action/pipe/npc-death.action';
 import { isPlayer } from '@engine/world/actor/util';
 
+export interface NpcDyingAction extends NpcDeathAction {
+    // How many ticks it still stands before it falls: 0 when it falls in this one
+    fallsIn: number;
+}
+
 /**
- * Defines an NPC dying hook: content that counts the kill as the NPC begins to die, such as a Slayer task. Every
- * matching hook runs in the tick the death animation starts, when nothing can spare the NPC any longer. What belongs to
- * the end of the death, such as drops, is `npc_death`'s.
+ * Defines an NPC dying hook: content that takes note of the kill as the NPC begins to die. Every matching hook runs in the
+ * tick of the last blow, when nothing can spare the NPC any longer; it falls `fallsIn` ticks later. What belongs to the end of
+ * the death, such as drops, is `npc_death`'s.
  */
-export interface NpcDyingActionHook extends ActionHook<NpcDeathAction, npcDyingActionHandler> {
+export interface NpcDyingActionHook extends ActionHook<NpcDyingAction, npcDyingActionHandler> {
     // A single NPC key or a list of NPC keys that this hook applies to. Omit for all.
     npcs?: string | string[];
 }
 
-export type npcDyingActionHandler = (action: NpcDeathAction) => void | Promise<void>;
+export type npcDyingActionHandler = (action: NpcDyingAction) => void | Promise<void>;
 
-const npcDyingActionPipe = async (action: NpcDeathAction): Promise<void> => {
+const npcDyingActionPipe = async (action: NpcDyingAction): Promise<void> => {
     const { npc, killer } = action;
     const hooks = getActionHooks<NpcDyingActionHook>('npc_dying').filter(
         hook =>

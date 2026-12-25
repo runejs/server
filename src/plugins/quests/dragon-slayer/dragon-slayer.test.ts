@@ -152,7 +152,7 @@ describe('Dragon Slayer', () => {
             }) as unknown as Player & { setQuestProgress: jest.Mock };
         };
         const dies = async (npc: Npc, killer: Player): Promise<void> => {
-            await elvargDying({ npc, killer, damageLog: new Map() });
+            await elvargDying({ npc, killer, damageLog: new Map(), fallsIn: 1 });
             await flushPromises();
         };
 
