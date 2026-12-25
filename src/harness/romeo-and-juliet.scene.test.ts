@@ -18,7 +18,6 @@ import type { Lockstep } from './time';
 describe('Romeo & Juliet', () => {
     const SEED = 83;
     const QUEST = 'rs:romeo_and_juliet';
-    const QUEST_SCROLL = 277;
     /** What the fade is played in, and its animations to black and back (fade.ts). */
     const FADE = 120;
     const TO_BLACK = 1377;
@@ -416,27 +415,8 @@ describe('Romeo & Juliet', () => {
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
         await goTo(BESIDE_ROMEO);
-        // Which way the light goes after each tick, and whether the quest's scroll is open
-        const light: [number | null, boolean][] = [];
-        const { interfaceState, outgoingPackets } = server();
-        let fading: number | null = null;
-        const play = outgoingPackets.playWidgetAnimation.bind(outgoingPackets);
-        const animations = jest.spyOn(outgoingPackets, 'playWidgetAnimation').mockImplementation((widget, child, animation) => {
-            fading = widget === FADE ? animation : fading;
-            play(widget, child, animation);
-        });
-        const watch = scene.world.tickComplete.subscribe(() =>
-            setImmediate(() =>
-                light.push([
-                    interfaceState.screenOverlayWidget === FADE ? fading : null,
-                    interfaceState.widgetOpen('screen', QUEST_SCROLL),
-                ]),
-            ),
-        );
         const from = observed.length;
         const said = await talkTo('Romeo');
-        watch.unsubscribe();
-        animations.mockRestore();
         expect(said).toContain("Romeo, it's all set.");
         expect(said).toContain("Hi Romeo...I'm Phillipa!");
         expect(said).toContain("Who's Juliet?");
@@ -455,13 +435,12 @@ describe('Romeo & Juliet', () => {
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         // Dark for three ticks, and the scroll opens a tick after the square starts to come back
-        const opened = light.findIndex(([, scroll]) => scroll);
-        expect(light.slice(opened - 4, opened + 1)).toEqual([
-            [TO_BLACK, false],
-            [TO_BLACK, false],
-            [TO_BLACK, false],
-            [FROM_BLACK, false],
-            [FROM_BLACK, true],
+        const fades = observedSince(from)
+            .filter(o => o.type === 'message.AnimateWidgetModel' && o.widgetId === FADE)
+            .map(o => [Number(o.animationId), o.tick - scroll.tick]);
+        expect(fades.slice(-2)).toEqual([
+            [TO_BLACK, -4],
+            [FROM_BLACK, -1],
         ]);
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
