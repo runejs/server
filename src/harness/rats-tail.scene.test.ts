@@ -3,6 +3,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /** A rat killed for Witch's Potion: its tail lies there for a player who is on the quest and has none, and for nobody else (Lost City 377's rat.rs2). */
 describe("a rat's tail", () => {
@@ -30,7 +31,7 @@ describe("a rat's tail", () => {
         const rat = await scene.world.spawnNpc('rs:rat', new Position(HERE.x + 1, HERE.y, 0), 'WEST');
         await time.advance(3);
         const seen = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.index === rat.worldIndex)!;
-        await player.click(seen.ref, 'Attack');
+        await clickInView(player, time, seen.ref, 'Attack');
         for (let tick = 0; tick < 60 && rat.exists; tick++) {
             await time.advance(1);
         }

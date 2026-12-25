@@ -79,6 +79,17 @@ describe('Goblin Diplomacy', () => {
     let scrollOverTheHut = false;
     /** Reads on through a talk and any cutscene it starts, closing the scroll at its end, until the player is free. */
     const readOn = async (choices: string[] = []): Promise<string> => {
+        // Where the client has everybody, tick by tick, as long as the cutscene lasts
+        const advance = time.advance.bind(time);
+        const watched = jest.spyOn(time, 'advance').mockImplementation(async ticks => {
+            const step = await advance(ticks);
+            if (server().lock.has('cutscene')) {
+                for (const seen of (await player.look(12)).entities.filter(each => each.type === 'npc')) {
+                    staged.set(`npc:${seen.name}`, [...(staged.get(`npc:${seen.name}`) ?? []), { x: seen.at.x, y: seen.at.y }]);
+                }
+            }
+            return step;
+        });
         const said = [await talkThrough(player, time, choices, 200)];
         for (let round = 0; round < 200 && server().lock.has('cutscene'); round++) {
             said.push(await talkThrough(player, time, [], 4));
@@ -92,14 +103,8 @@ describe('Goblin Diplomacy', () => {
                 expect(server().lock.has('cutscene')).toBe(false);
                 said.push(await talkThrough(player, time, [], 20));
             }
-            // Over meanwhile: what is in view now is the village again, with its own Grubfoot
-            if (!server().lock.has('cutscene')) {
-                break;
-            }
-            for (const seen of (await player.look(12)).entities.filter(each => each.type === 'npc')) {
-                staged.set(`npc:${seen.name}`, [...(staged.get(`npc:${seen.name}`) ?? []), { x: seen.at.x, y: seen.at.y }]);
-            }
         }
+        watched.mockRestore();
         await time.advance(2);
         return said.join(' ');
     };
