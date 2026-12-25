@@ -240,6 +240,10 @@ class CutsceneRun {
         const ticks = direction === 'out' ? (this.cutscene.darkAfter ?? DARKNESS_STEPS) : DARKNESS_STEPS;
         for (let step = 0; step < ticks && !this.abortedBy; step++) {
             this.stepFade();
+            if (direction === 'in' && this.darkness === 0) {
+                // Light again: nothing more to wait for
+                break;
+            }
             await this.tick();
         }
         this.fading = null;
