@@ -37,9 +37,9 @@ const machineOrHouse: DialogueTree = [options => [`What does this machine do?`, 
 /**
  * After the quest his machine has a rift in it, and he answers for that: the OSRS wiki's Transcript:Professor Oddenstein,
  * which like 2009scape has him wait for the question, without the greeting.
+ *
+ * UNVERIFIED (ST-11): Lost City 377 has him say what he said before the quest. A film of him afterwards would settle it.
  */
-// UNVERIFIED (CQ-35): the words, OSRS's alone; that they were there in 2006 follows from the rift, which the 435 cache has
-// and the killerwatts of 20 February 2006 came with. The faces have no source. A film of 2006 would settle both.
 const portalOrHouse: DialogueTree = [
     options => [
         `What does the portal machine do?`,

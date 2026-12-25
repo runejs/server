@@ -140,8 +140,14 @@ export const talkToAereck: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);
     let tree: DialogueTree;
     if (stage === 'complete') {
-        // Recording 1858 (rune-js-research): his greeting once the ghost is gone
-        tree = [aereck => [Mood.happy, `Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!`]];
+        tree = [
+            // Recording 1858 (rune-js-research): his greeting once the ghost is gone
+            aereck => [Mood.happy, `Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!`],
+            // UNVERIFIED (ST-8): these two are the OSRS transcript's. In Lost City 377 he still welcomes one to the church, and gives the same
+            // answer to "I'm looking for a quest!". A film of him after the quest would settle it.
+            player => [Mood.happy, `I'm looking for a new quest.`],
+            aereck => [Mood.happy, `Sorry, I only had the one quest.`],
+        ];
     } else if (stage === Stage.notStarted) {
         tree = [
             aereck => [Mood.happy, `Welcome to the church of holy Saradomin.`],
