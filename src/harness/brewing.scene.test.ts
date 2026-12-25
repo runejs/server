@@ -9,10 +9,11 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { Conversation } from './util/conversation';
 
 /**
- * Brewing in Keldagrim (plans/server/review/brewing.md, part 1): an Asgarnian ale from the water to the last glass and a keg, apple mush, and
- * a brew let out too soon.
+ * Brewing in Keldagrim (plans/server/review/brewing.md): an Asgarnian ale from the water to the last glass and a keg, apple mush, a brew let
+ * out too soon, and Blandebir's yeast.
  */
 const BREWERY = new Position(2916, 10193, 1);
 const VAT = { object: 'rs:object/7494', ref: 'object:7494@2917,10194' };
@@ -53,7 +54,7 @@ describe('brewing', () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 2233 });
+        scene = await Scene.create({ seed: 2233, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: BREWERY, skills: { cooking: 30, hitpoints: 50 } });
         ({ player, time } = await scene.begin());
     }, 300_000);
@@ -130,5 +131,23 @@ describe('brewing', () => {
         await uses('rs:cooking_apple', APPLES);
         await until(() => held('rs:apple_mush') === 1, 20);
         expect([held('rs:cooking_apple'), held('rs:bucket')]).toEqual([1, 0]);
+    }, 300_000);
+
+    it('is told of by Blandebir, who fills a pot with yeast for 25 coins', async () => {
+        const talk = new Conversation(player, time);
+        const talksTo = async (choices: string[]): Promise<string> => {
+            const { ref } = (await player.look(12)).entities.find(({ type, name }) => type === 'npc' && name === 'Blandebir')!;
+            await clickInView(player, time, ref, 'Talk-to');
+            return (await talk.through(choices)).join(' ');
+        };
+        const asks = 'Do you have any spare ale yeast?';
+        const enough = "That's all I need to know, thanks.";
+        give({ 'rs:pot': 1 });
+        expect(await talksTo(['How do I brew cider?', asks, enough])).toContain("I don't have enough money I'm afraid.");
+
+        me().giveItem({ itemId: gameId('rs:coins'), amount: 30 });
+        await talksTo([asks, "That's a good deal - please fill my pot with ale yeast for 25GP.", enough]);
+        expect([held('rs:ale_yeast'), held('rs:pot'), held('rs:coins')]).toEqual([1, 0, 5]);
+        expect(await talksTo([asks, enough])).toContain("I don't have an empty pot, or enough money I'm afraid.");
     }, 300_000);
 });
