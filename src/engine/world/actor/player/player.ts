@@ -177,12 +177,14 @@ export { Rights };
  * Lost City 377's engine has it (World.ts, TIMEOUT_NO_RESPONSE).
  */
 export const LINK_DEAD_TICKS = 100;
+/** And how long, at the very most, for what has to be finished first, as a death: past this something has failed, and it holds nobody. */
+export const FINISHED_BY_TICKS = 5 * LINK_DEAD_TICKS;
 
 /** What keeps a player in the world whose connection is gone, besides an encounter. */
 export interface LostPlayerHold {
     /** Kept while it says so, for LINK_DEAD_TICKS at most. */
     keeps: (player: Player) => boolean;
-    /** Kept while it says so, however long: what has begun with them is finished first. */
+    /** Kept while it says so, for FINISHED_BY_TICKS at most: what has begun with them is finished first. */
     finishes?: (player: Player) => boolean;
     /** Notes, as a new login of theirs takes the place of the one who was kept, what it is to give to that one. */
     carries?: (player: Player) => (next: Player) => void;
@@ -234,6 +236,8 @@ export class Player extends Actor {
     public stanceOverride: number[] | null = null;
     /** The item a script shows in the player's right hand, their weapon and shield hidden, by game id; null when none. */
     public shownInHand: number | null = null;
+    /** Nothing of the player is drawn, for them or anybody else: a script has them out of the picture where they stand. */
+    public unseen: boolean = false;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
     public achievements: string[] = [];
     /** Their friends, ignores and private chat, which the world's `social` looks after. */
@@ -441,31 +445,54 @@ export class Player extends Actor {
 
     /**
      * The client's connection has gone. A player whom an encounter or other content holds (`holdLostPlayers`: a fight, a
-     * death) stays in the world: it plays out without them (they can die in it), and they are logged out once it lets go of
-     * them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile picks the same character up
-     * (`reattach`). Anyone else is logged out at once.
+     * death), or who is in the middle of something (`comesToAnEnd`), stays in the world: it plays out without them (they can die in
+     * it), and they are logged out once it lets go of them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile
+     * picks the same character up (`reattach`). Anyone else is logged out at once.
      */
     public connectionLost(): void {
         if (!this.active || this._linkDead) {
             return;
         }
         const holds = [...lostPlayerHolds.values()];
-        const finishes = (): boolean => holds.some(hold => hold.finishes?.(this));
-        const kept = (): boolean => this.lock.has('encounter') || holds.some(hold => hold.keeps(this));
-        if (!kept() && !finishes()) {
+        const answering = this.hasBoxOpen();
+        const isHeld = (tick: number): boolean =>
+            (tick < FINISHED_BY_TICKS && holds.some(hold => hold.finishes?.(this))) ||
+            (tick < LINK_DEAD_TICKS &&
+                // A tick at least for what waited on the box about to be shut, which may hold them from then on
+                ((tick === 0 && answering) ||
+                    this.lock.has('encounter') ||
+                    this.delayManager.isDelayed() ||
+                    holds.some(hold => hold.keeps(this))));
+        const failed = (error: unknown): void => {
+            logger.error(`${this.username} is let go: what held them after their connection was lost failed.`);
+            logger.error(error);
+        };
+        const held = (tick: number): boolean => {
+            try {
+                return isHeld(tick);
+            } catch (error) {
+                failed(error);
+                return false;
+            }
+        };
+        if (!held(0)) {
             this.logout();
             return;
         }
         this._linkDead = true;
-        logger.info(`${this.username} lost their connection in a fight or the like; held in the world.`);
-        // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An encounter's own
-        // words stay up, for whoever reconnects to it
-        if (!this.lock.has('encounter')) {
-            this.interfaceState.closeAllSlots();
-        }
+        logger.info(`${this.username} lost their connection in the middle of something; held in the world.`);
         const holdOut = async (): Promise<void> => {
-            for (let tick = 0; this._linkDead && (finishes() || (tick < LINK_DEAD_TICKS && kept())); tick++) {
-                await activeWorld.ticks(1);
+            try {
+                // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An
+                // encounter's own words stay up, for whoever reconnects to it
+                if (!this.lock.has('encounter')) {
+                    this.interfaceState.closeAllSlots();
+                }
+                for (let tick = 0; this._linkDead && held(tick); tick++) {
+                    await activeWorld.ticks(1);
+                }
+            } catch (error) {
+                failed(error);
             }
             if (this._linkDead) {
                 this._linkDead = false;
@@ -473,6 +500,36 @@ export class Player extends Actor {
             }
         };
         void holdOut();
+    }
+
+    /** Whether a window or box is open that a script may wait on. */
+    private hasBoxOpen(): boolean {
+        return this.interfaceState.hasModalOpen() || this.interfaceState.widgetOpen('chatbox');
+    }
+
+    /**
+     * Before the player leaves of their own will, lets what has begun with them come to its end: their windows are shut, which a
+     * conversation takes as walking away, and a script that holds them runs on until it lets go, LINK_DEAD_TICKS at most. So a fare
+     * that is paid gets them there, and a teleport's runes too. Lost City 377's engine lets nobody go before that (World.ts,
+     * processLogouts: closeModal, and then only one who `canAccess`).
+     *
+     * UNVERIFIED (CB-60): that the game of 2006 did so. A film of somebody logging out or shutting the window at sea or in the middle of
+     * a teleport, and where they come back, would settle it.
+     */
+    public async comesToAnEnd(): Promise<void> {
+        const answering = this.hasBoxOpen();
+        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.delayManager.isDelayed();
+        try {
+            if (answering) {
+                this.interfaceState.closeAllSlots();
+            }
+            for (let tick = 0; this.active && tick < LINK_DEAD_TICKS && goesOn(tick); tick++) {
+                await activeWorld.ticks(1);
+            }
+        } catch (error) {
+            logger.error(`${this.username} is let go: what was to come to its end before they leave failed.`);
+            logger.error(error);
+        }
     }
 
     /**
@@ -483,7 +540,10 @@ export class Player extends Actor {
      */
     public async makeWay(): Promise<((next: Player) => void) | null> {
         const holds = [...lostPlayerHolds.values()];
-        while (this._linkDead && holds.some(hold => hold.finishes?.(this))) {
+        const goesOn = (tick: number): boolean =>
+            (tick < FINISHED_BY_TICKS && holds.some(hold => hold.finishes?.(this))) ||
+            (tick < LINK_DEAD_TICKS && this.delayManager.isDelayed());
+        for (let tick = 0; this._linkDead && goesOn(tick); tick++) {
             await activeWorld.ticks(1);
         }
         if (!this.active) {
@@ -1192,6 +1252,12 @@ export class Player extends Actor {
      */
     public overrideStance(stance: readonly number[] | null): void {
         this.stanceOverride = stance ? [...stance] : null;
+        this.updateFlags.appearanceUpdateRequired = true;
+    }
+
+    /** Takes the player out of the picture where they stand, or puts them back in it: the appearance is sent again. */
+    public setUnseen(unseen: boolean): void {
+        this.unseen = unseen;
         this.updateFlags.appearanceUpdateRequired = true;
     }
 

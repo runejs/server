@@ -19,7 +19,8 @@ const LEVER_SOUND = 'rs:sound/lever';
 /** The clunk of the doors, a moment after the lever or the foot of the ladder. */
 const CLUNK = { id: 'rs:sound/ernest_clunk', delay: 5 };
 const LOCKED_SOUND = 'rs:sound/locked';
-const DOOR_OPEN_SOUND = 'rs:sound/door_open';
+/** Every door gone through on a film of 25 February 2013 (SLogUIAyXc0, 4:26.8 to 8:28.7). */
+const DOOR_OPEN_SOUND = 'rs:sound/iron_door_open';
 /** macro_lever_switch_down and _up. */
 const LEVER_DOWN_ANIMATION = 2140;
 const LEVER_UP_ANIMATION = 2139;
@@ -45,6 +46,8 @@ export const pullLever: objectInteractionActionHandler = async ({ player, object
 
 export const inspectLever: objectInteractionActionHandler = ({ player, object }) => {
     const down = isDown(leversOf(player.getQuest(QUEST_ID)), leverAt(object.objectId));
+    // OSRS recording 3209, t10887
+    player.playSound(LEVER_SOUND);
     player.sendMessage(`The lever is ${down ? 'down' : 'up'}.`);
 };
 

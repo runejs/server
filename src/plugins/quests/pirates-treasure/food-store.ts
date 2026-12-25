@@ -10,6 +10,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
+import { waitsThere } from '@plugins/quests/waits-there';
 import {
     BANANA,
     CrateRum,
@@ -176,18 +177,18 @@ export const openBackRoomDoor: objectInteractionActionHandler = async ({ player,
 /** The crate in the back room (2071): the rum shipped from Karamja, then a banana if the player wants one. */
 export const searchBackRoomCrate: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('There are a lot of bananas in the crate.');
-    try {
-        await player.delayManager.scriptDelay(SEARCHING);
-        if (stateOf(player).crateRum === CrateRum.shipped) {
-            player.sendMessage('You find your bottle of rum in amongst the bananas.');
-            player.playAnimation(PICKUP_TABLE);
-            updateState(player, { crateRum: CrateRum.none });
-            giveOrDrop(player, { itemId: gameId(KARAMJAN_RUM), amount: 1 });
-            player.playSound(PICK);
-            await player.delayManager.scriptDelay(FOUND_RUM);
-        }
-    } catch {
+    if (!(await waitsThere(player, SEARCHING))) {
         return;
+    }
+    if (stateOf(player).crateRum === CrateRum.shipped) {
+        player.sendMessage('You find your bottle of rum in amongst the bananas.');
+        player.playAnimation(PICKUP_TABLE);
+        updateState(player, { crateRum: CrateRum.none });
+        giveOrDrop(player, { itemId: gameId(KARAMJAN_RUM), amount: 1 });
+        player.playSound(PICK);
+        if (!(await waitsThere(player, FOUND_RUM))) {
+            return;
+        }
     }
     let takes = false;
     await dialogue([player], [options => titled(`Do you want to take a banana?`, [`Yes.`, [execute(() => (takes = true))], `No.`, []])]);

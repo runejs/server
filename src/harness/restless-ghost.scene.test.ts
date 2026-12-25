@@ -20,6 +20,7 @@ import { walkOnFoot } from './util/walk-on-foot';
 describe('The Restless Ghost', () => {
     const SEED = 67;
     const QUEST = 'rs:the_restless_ghost';
+    const QUEST_SCROLL = 277;
     const INVENTORY_TAB = 3;
     const BESIDE_AERECK = { x: 3243, y: 3207, level: 0 };
     const IN_URHNEYS_SHACK = { x: 3148, y: 3175, level: 0 };
@@ -44,6 +45,7 @@ describe('The Restless Ghost', () => {
     const WHIRLWIND = 668;
     const SHADE_SIGH = 748;
     const RG_GHOST_APPROACH = 1743;
+    const BIGGHOST_APPEAR = 1595;
     const RG_PLACE_SKULL = 1744;
     const RG_SKELETON_ATTACK = 1745;
     const RG_SKELETON_AWAKE = 1746;
@@ -136,9 +138,8 @@ describe('The Restless Ghost', () => {
         const said = await talkTo('Restless ghost', ['Yep, now tell me what the problem is.']);
         expect(said).toContain('I should think it is probably because a warlock has come along and stolen my skull.');
         expect(stage()).toBe(3);
-        // It emerged: restless_ghost_appear, and RG_ghost_approach with the coffin's own sound
+        // It emerged: restless_ghost_appear
         expect(npcAnimations(opened, GHOST_ID)).toContain(GHOST_APPEAR);
-        expect(sounds(opened)).toEqual(expect.arrayContaining([54, RG_GHOST_APPROACH]));
         // As OSRS recorded the rising (3171, 2392): the whirlwind from the coffin to 3250,3195, then two ticks on the
         // ghost there
         const rising = opened.find(o => o.type === 'message.CreateProjectile' && Number(o.gfxId) === 668);
@@ -150,6 +151,13 @@ describe('The Restless Ghost', () => {
         expect([rising!.endX, rising!.endY].map(Number)).toEqual([0, 3]);
         const appeared = opened.find(o => o.type === 'npc.animation' && Number(o.id) === GHOST_ID && Number(o.animation) === GHOST_APPEAR);
         expect(appeared!.tick - rising!.tick).toBe(2);
+        // Heard, as on a film of 2013: the lid, the whirlwind a tick later, and the ghost with its coming
+        const heard = opened.filter(o => o.type === 'message.PlaySound').map(o => [Number(o.soundId), o.tick - rising!.tick]);
+        expect(heard).toEqual([
+            [54, -1],
+            [RG_GHOST_APPROACH, 0],
+            [BIGGHOST_APPEAR, 2],
+        ]);
         expect(scene.world.npcList.find(npc => npc?.key === 'rs:restless_ghost')?.position).toMatchObject({ x: 3250, y: 3195 });
     }, 180_000);
 
@@ -243,7 +251,14 @@ describe('The Restless Ghost', () => {
         await player.click(coffin.ref, row.option);
 
         // Tick by tick, as two videos of 2006 show the ending
-        const seen: Array<{ observations: Observation[]; text: string; canContinue: boolean; view: string; complete: boolean }> = [];
+        const seen: Array<{
+            observations: Observation[];
+            text: string;
+            canContinue: boolean;
+            view: string;
+            complete: boolean;
+            light: [number | null, boolean];
+        }> = [];
         for (let tick = 0; tick < 40; tick++) {
             const { observations } = await time.advance(1);
             const interfaces = await player.interfaces();
@@ -255,6 +270,7 @@ describe('The Restless Ghost', () => {
                 canContinue: dialogueLine(interfaces, 'Click here to continue') !== undefined,
                 view: camera?.active ? `${x},${y},${heightAboveFloor}` : 'own',
                 complete: server().getQuest(QUEST).complete,
+                light: [server().interfaceState.screenOverlayWidget, server().interfaceState.widgetOpen('screen', QUEST_SCROLL)],
             });
         }
         const on = (of: (observation: Observation) => boolean): number[] =>
@@ -282,6 +298,13 @@ describe('The Restless Ghost', () => {
         const done = seen.findIndex(each => each.complete);
         expect(done - thanks).toBeGreaterThanOrEqual(15);
         expect(seen[seen.length - 1].view).toBe('own');
+        // The churchyard comes back out of the dark, a step a tick, and the scroll opens on the second
+        expect(seen.slice(done, done + 4).map(each => each.light)).toEqual([
+            [96, false],
+            [98, true],
+            [97, true],
+            [null, true],
+        ]);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(server().inventory.has(id('rs:ghosts_skull'))).toBe(false);
         // The player is left in the crypt's doorway

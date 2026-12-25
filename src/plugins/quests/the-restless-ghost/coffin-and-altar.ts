@@ -120,11 +120,14 @@ export const skullOnOpenCoffin: itemOnObjectActionHandler = async ({ player }) =
     } catch {
         return;
     }
-    if ((await playCutscene(player, ghostReleased())) !== 'finished' || player.removeFirstItem(SKULL) === -1) {
-        return;
-    }
-    setVarbit(player, COFFIN_WITH_HEAD, 1);
-    player.setQuestProgress(QUEST_ID, 'complete');
+    const laidToRest = (): void => {
+        if (player.removeFirstItem(SKULL) !== -1) {
+            setVarbit(player, COFFIN_WITH_HEAD, 1);
+            player.setQuestProgress(QUEST_ID, 'complete');
+        }
+    };
+    // The scroll opens a tick after the first dark picture of the churchyard, before the light is back (QcLBljlGwOo, 6:37.5)
+    await playCutscene(player, ghostReleased(), { onPutBack: laidToRest });
 };
 
 /**

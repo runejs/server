@@ -4,14 +4,22 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * The rework's two cutscenes, each on a private stage: the words are 2009scape's (JulietCutscenePlugin, RJCutscenePlugin),
  * how they play is filmed. Its chatheads are mostly null (the default head, here Mood.neutral), THINKING is Mood.confused
- * and FURIOUS Mood.angry. The jingles are the OSRS wiki's: "Cadava Potion" (120) on Juliet's drink and "Romeo Falls in Love"
- * (168) on Romeo's "Wow! You're a fox!".
+ * and FURIOUS Mood.angry.
+ *
+ * The sound is a film's of 26 February 2013 (aY_iTO5mqSo), the game of August 2007: the jingle "Cadava Potion" (120) from 13:05.8, as
+ * the balcony is seen, Juliet's gulp 7.7 seconds and four lines later (liquid, 13:13.49) and her cry as she falls (female_death,
+ * 13:16.50); and "Romeo Falls in Love" (168) from 14:40.3, all through the crypt, 41 seconds before the scroll (15:21.3).
  */
 
 /*
  * The cameras and the pauses that wait for nobody are those of a recording (OSRS, revision 240), as the TSPS project wrote them down
  * (docs/f2p-varrock-parity.md, RomeoAndJuliet.Quest.js at d9d9433); the films of 2007 show the same pictures.
  */
+
+const CADAVA_POTION = 'rs:jingle_120';
+const ROMEO_FALLS_IN_LOVE = 'rs:jingle_168';
+const LIQUID = 2401;
+const FEMALE_DEATH = 505;
 
 /** The door from Juliet's room to its south balcony (435: wall 1533, type 0, rotation 3), and its open leaf. */
 const BALCONY_DOOR = { id: 1533, at: { x: 3158, y: 3427 } };
@@ -43,6 +51,7 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
     steps: [
         { at: 0, minimap: 'black' },
         { at: 0, tabs: 'hidden' },
+        { at: 0, jingle: CADAVA_POTION },
         { at: 0, camera: ALONG_THE_BALCONY },
         { at: 0, actor: 'juliet', face: 'player' },
         { at: 0, actor: 'draul', face: 'player' },
@@ -59,9 +68,10 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
         },
         // human_drink_from_vial_cadava, the 435 cache's drink of this update, the cadava potion in her hand
         { at: 5, actor: 'juliet', anim: 3284 },
-        { at: 5, jingle: 120 },
+        { at: 5, sound: { id: LIQUID } },
         { at: 7, dialogue: [{ who: 'npc', actor: 'juliet', emote: Mood.confused, text: `Urk!` }] },
         { at: 8, actor: 'juliet', anim: 836 },
+        { at: 8, sound: { id: FEMALE_DEATH } },
         {
             at: 11,
             dialogue: [
@@ -149,7 +159,9 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
     steps: [
         { at: 0, minimap: 'black' },
         { at: 0, tabs: 'hidden' },
-        // A line on the first tick holds the clock, and the fade with it, in the dark
+        { at: 0, jingle: ROMEO_FALLS_IN_LOVE },
+        // The first two lines are spoken in the dark
+        { at: 0, darkness: 4 },
         {
             at: 0,
             dialogue: [
@@ -157,6 +169,7 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
                 { who: 'player', emote: Mood.neutral, text: `Oh, be quiet...` },
             ],
         },
+        { at: 0, fade: 'in' },
         { at: 4, camera: BY_THE_STAIRS },
         { at: 6, dialogue: [{ who: 'player', emote: Mood.neutral, text: `We're here. Look, Juliet is over there!` }] },
         { at: LOOK, camera: { ...OVER_THE_CRYPT, speed: SWING } },
@@ -170,10 +183,10 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
                 { who: 'npc', actor: 'romeo', emote: Mood.neutral, text: `Ohhh, ok then...` },
             ],
         },
-        { at: TO_THE_BODY + 1, camera: BESIDE_JULIET },
         // Round the coffins and the wall between them on the way the client's pathfinder takes, as 2009scape's
         // addPath and Pathfinder do: a straight line from the tomb stops at the wall east of Juliet (2330,4643)
         { at: TO_THE_BODY, actor: 'romeo', walk: [CRYPT_WEST_END, { x: 2323, y: 4643 }] },
+        { at: TO_THE_BODY + 1, camera: BESIDE_JULIET },
         // Phillipa comes down the stairs as Romeo finds the body, and walks up to him while he talks to it
         { at: HE_SPEAKS, actor: 'phillipa', walk: [CRYPT_WEST_END, { x: 2325, y: 4644 }], ticks: PHILLIPA_WALK_TICKS },
         {
@@ -190,7 +203,6 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
             dialogue: [{ who: 'npc', actor: 'phillipa', emote: Mood.neutral, text: `Hi Romeo...I'm Phillipa!` }],
         },
         { at: HE_SPEAKS + 1 + PHILLIPA_WALK_TICKS, actor: 'romeo', face: 'phillipa' },
-        { at: HE_SPEAKS + 1 + PHILLIPA_WALK_TICKS, jingle: 168 },
         {
             at: HE_SPEAKS + 1 + PHILLIPA_WALK_TICKS,
             dialogue: [

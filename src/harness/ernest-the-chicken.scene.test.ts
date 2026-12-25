@@ -7,6 +7,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 import { type Opened, walkOnFoot } from './util/walk-on-foot';
 
 /**
@@ -57,6 +58,12 @@ describe('Ernest the Chicken', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
+    /** The sounds of the last while, each with the ticks since the first, by Jagex's numbers. */
+    const lastHeard = (...ids: number[]): [id: number, after: number][] => {
+        const sounds = heard.splice(0).filter(({ id }) => ids.includes(id));
+        return sounds.map(({ id, tick }) => [id, tick - sounds[0].tick]);
+    };
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -253,6 +260,7 @@ describe('Ernest the Chicken', () => {
         scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: BY_VERONICA, skills: { hitpoints: 60, defence: 50, attack: 50, strength: 50 } });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
         // The rubber tube and the oil can lie where 2004scape puts them (data/config/item-spawns/draynor)
     }, 240_000);
 
@@ -329,12 +337,18 @@ describe('Ernest the Chicken', () => {
         expect(await messagesOver(2)).toContain('You poison the fish food.');
         expect([held('rs:fish_food'), held('rs:poison'), held('rs:poisoned_fish_food')]).toEqual([0, 0, 1]);
 
+        heard.splice(0);
         await useOn('rs:poisoned_fish_food', fountain);
         const poured = await messagesUntil('... then die and float to the surface.');
         expect(poured).toEqual([
             'You pour the poisoned fish food into the fountain.',
             'The piranhas start eating the food...',
             '... then die and float to the surface.',
+        ]);
+        // ernest_sprinkle, and fish_swim as they come for it: SLogUIAyXc0 (25 February 2013), 11:37.6 and 11:38.8
+        expect(lastHeard(1566, 2601)).toEqual([
+            [1566, 0],
+            [2601, 2],
         ]);
         // Dead, they take no more plain food
         server().giveItem('rs:fish_food');
@@ -358,8 +372,11 @@ describe('Ernest the Chicken', () => {
         await player.click(heap, 'Search');
         expect(await talkThrough(player, time, [], 40)).toContain("I'm not looking through that with my hands!");
         server().giveItem('rs:spade');
+        heard.splice(0);
         await player.click(heap, 'Search');
         expect(await messagesUntil('... and find a small key.')).toEqual(['You dig through the compost...', '... and find a small key.']);
+        // digspade
+        expect(lastHeard(1470)).toEqual([[1470, 0]]);
         expect(held('rs:key')).toBe(1);
     }, 120_000);
 
@@ -405,7 +422,10 @@ describe('Ernest the Chicken', () => {
         await pull('A', LEVERS_AT.A);
         // A and B down open 4to7 alone: door 144, bit 7 (a config of exactly 128, which the client once read as -128)
         expect([await levers(), await doors()]).toEqual([0b110, 1 << 7]);
+        heard.splice(0);
         await through('4to7');
+        // iron_door_open, as every door of the maze on that film
+        expect(lastHeard(71, 62)).toEqual([[71, 0]]);
         await pull('D', LEVERS_AT.D);
         await through('4to5');
         await through('5to8');
@@ -426,8 +446,10 @@ describe('Ernest the Chicken', () => {
         await time.advance(2);
         expect([at().x, at().y]).toEqual([before.x, before.y]);
         expect([await levers(), await doors()]).toEqual([0b1110000, 0b100001011]);
+        heard.splice(0);
         await player.click((await object('Lever F', LEVERS_AT.F)).ref, 'Inspect');
         expect(await messagesOver(4)).toContain('The lever is down.');
+        expect(lastHeard(2400, 1565)).toEqual([[2400, 0]]);
     }, 120_000);
 
     it('reaches the oil can through the rest of the maze', async () => {

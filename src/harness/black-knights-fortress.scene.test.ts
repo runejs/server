@@ -282,6 +282,8 @@ describe("Black Knights' Fortress", () => {
         expect([reading, explosion, burnt].every(Boolean)).toBe(true);
         // BWtNP4NQMhs (17 July 2007), 3:16.8 to 3:21.65; nothing to click in the box, which goes by itself
         expect([explosion.tick - reading.tick, burnt.tick - reading.tick]).toEqual([8, 8]);
+        // BK_explosion with it: RVpmQL_ZljY (12 March 2013), 1:14.57 and 1:31.98
+        expect(ofType(seen, 'message.PlaySound', 'soundId')).toContainEqual({ tick: explosion.tick, id: 1418 });
         expect(boxed).not.toContain('Click here to continue');
         expect(server().interfaceState.chatboxWidget).toBeFalsy();
         expect(held('rs:dossier')).toBe(0);
@@ -403,8 +405,12 @@ describe("Black Knights' Fortress", () => {
     it('is warned off the knights’ meeting, goes in anyway, and climbs to the second secret wall', async () => {
         await goTo(BY_MEETING_DOOR);
         await clickInView(player, time, await loc('Door', { x: 3020, y: 3515 }), 'Open');
+        const putThere = jest.spyOn(server(), 'teleport');
         const { result: lines, shouts } = await hearing(() => talkThrough(player, time, ["I don't care. I'm going in anyway."], 120));
         expect(at()).toBe('3020,3515,0');
+        // They walk in, though the last box was answered between two ticks
+        expect(putThere).not.toHaveBeenCalled();
+        putThere.mockRestore();
 
         await operate('Ladder', { x: 3022, y: 3518 }, 'Climb-up');
         expect(server().position.level).toBe(1);
@@ -465,9 +471,9 @@ describe("Black Knights' Fortress", () => {
         expect(ofType(seen, 'self.graphic').map(shown => shown.id)).toContain(771);
         expect(ofType(seen, 'message.CreateProjectile', 'gfxId').map(shown => shown.id)).toEqual([772, 772]);
         expect(ofType(seen, 'message.CreateStationaryGFX').map(shown => shown.id)).toEqual([773]);
-        // The recording's sounds, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, cat_attack
+        // The films' sounds of 2013, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, BK_cauldron_bubbles
         const sounds = ofType(seen, 'message.PlaySound', 'soundId').map(shown => shown.id);
-        expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 333]);
+        expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 1415]);
         // The Ruined Potion jingle (5), as the scene's camera takes over
         const jingle = ofType(seen, 'message.PlayQuickSong', 'songId');
         expect(jingle.map(shown => shown.id)).toEqual([5]);

@@ -15,6 +15,19 @@ export const payCoins = (player: Player, amount: number): void => {
     player.inventory.set(slot, stack.amount === amount ? null : { itemId: coins, amount: stack.amount - amount });
 };
 
+/**
+ * Takes exactly these, or nothing: for what a script takes after a box, behind which the player may have dropped it. Without them it
+ * throws, as {@link payCoins} does, which ends the conversation there.
+ */
+export const takeExactly = (player: Player, ...wanted: [itemKey: string, amount: number][]): void => {
+    for (const [key, amount] of wanted) {
+        if (player.inventory.amount(gameId(key)) < amount) {
+            throw new Error(`${player.username} was asked for ${amount} of ${key} without carrying them`);
+        }
+    }
+    wanted.forEach(([key, amount]) => takeItems(player, gameId(key), amount));
+};
+
 /** Takes up to `most` of an item from the player (2004Scape's inv_del), and says how many were taken. */
 export const takeItems = (player: Player, itemId: number, most: number): number => {
     let taken = 0;

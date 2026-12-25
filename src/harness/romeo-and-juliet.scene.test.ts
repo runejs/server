@@ -18,6 +18,7 @@ import type { Lockstep } from './time';
 describe('Romeo & Juliet', () => {
     const SEED = 83;
     const QUEST = 'rs:romeo_and_juliet';
+    const QUEST_SCROLL = 277;
     const BESIDE_ROMEO = { x: 3211, y: 3422, level: 0 };
     const BESIDE_LAWRENCE = { x: 3254, y: 3477, level: 0 };
     const BESIDE_APOTHECARY = { x: 3195, y: 3406, level: 0 };
@@ -33,6 +34,12 @@ describe('Romeo & Juliet', () => {
         observedSince(from)
             .filter(o => o.type === 'npc.animation' && o.id === npcId)
             .map(o => Number(o.animation));
+    /** What is heard: the sounds and jingles sent, in order, by Jagex's names' numbers. */
+    const heardSince = (from: number, ids: number[]): { id: number; tick: number }[] =>
+        observedSince(from)
+            .filter(o => o.type === 'message.PlaySound' || o.type === 'message.PlayQuickSong')
+            .map(o => ({ id: Number(o.type === 'message.PlaySound' ? o.soundId : o.songId), tick: o.tick }))
+            .filter(({ id }) => ids.includes(id));
     const INVENTORY_TAB = 3;
     /**
      * Whether a box the client wrapped over several lines said this: an item box's lines come back out of order, so
@@ -350,6 +357,12 @@ describe('Romeo & Juliet', () => {
         expect(julietAnimations).toContain(3284);
         expect(julietAnimations).not.toContain(1327);
         expect(said).toContain('Right...bottoms up!');
+        // "Cadava Potion" as the balcony is seen; her gulp and her cry with the two movements: aY_iTO5mqSo (26 February 2013) 13:05 to 13:17
+        const heard = heardSince(from, [120, 2401, 505]);
+        expect(heard.map(({ id }) => id)).toEqual([120, 2401, 505]);
+        const moved = [3284, 836].map(anim => observedSince(from).find(o => o.type === 'npc.animation' && o.animation === anim)!.tick);
+        expect(heard.slice(1).map(({ tick }) => tick)).toEqual(moved);
+        expect(moved[0] - heard[0].tick).toBeGreaterThan(4);
         expect(said).toContain('OH NO...JULIET HAS...DIED?');
         expect(said).toContain('Poor Juliet...make preparations for her body to be placed in the Crypt...');
         expect(server().lock.has('cutscene')).toBe(false);
@@ -370,11 +383,23 @@ describe('Romeo & Juliet', () => {
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
         await goTo(BESIDE_ROMEO);
+        // What darkens the picture after each tick, and whether the quest's scroll is open
+        const light: [number | null, boolean][] = [];
+        const { interfaceState } = server();
+        const watch = scene.world.tickComplete.subscribe(() =>
+            setImmediate(() => light.push([interfaceState.screenOverlayWidget, interfaceState.widgetOpen('screen', QUEST_SCROLL)])),
+        );
+        const from = observed.length;
         const said = await talkTo('Romeo');
+        watch.unsubscribe();
         expect(said).toContain("Romeo, it's all set.");
         expect(said).toContain("Hi Romeo...I'm Phillipa!");
         expect(said).toContain("Who's Juliet?");
         await time.advance(3);
+        // "Romeo Falls in Love" from the crypt's first moment, on that film 41 seconds before the scroll and its jingle
+        const [theme, scroll, ...more] = heardSince(from, [168, 152, 153, 154]);
+        expect([theme.id, scroll.id, more.length]).toEqual([168, 154, 0]);
+        expect(scroll.tick - theme.tick).toBeGreaterThan(48);
         // The crypt is the cutscene's own map, with Juliet lying on her tomb as scenery
         expect(seenAt('object:Juliet', { x: 2322, y: 4642, level: 0 })).toBe(true);
         // Phillipa stops two tiles short of Romeo, as filmed, and stands there when she introduces herself
@@ -384,6 +409,13 @@ describe('Romeo & Juliet', () => {
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
+        // The square is still dark when the scroll opens, and lightens behind it
+        const opened = light.findIndex(([, scroll]) => scroll);
+        expect(light.slice(opened - 2, opened + 1)).toEqual([
+            [317, false],
+            [96, false],
+            [98, true],
+        ]);
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
     }, 240_000);

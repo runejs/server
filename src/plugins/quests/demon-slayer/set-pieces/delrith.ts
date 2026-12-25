@@ -58,8 +58,13 @@ const WIZARD_1 = { x: 3226, y: 3371 };
 const WIZARD_2 = { x: 3229, y: 3371 };
 const WIZARD_3 = { x: 3226, y: 3368 };
 const DENATH = { x: 3229, y: 3368 };
-// Between the circle's southeast and east arches, and out of the picture
-const DENATH_RUNS_TO = { x: 3237, y: 3368 };
+// Between the circle's southeast and east arches, and out of the picture (t10134-10143)
+const DENATH_RUNS_TO = { x: 3239, y: 3368 };
+// Off the table, on its south side (t10127, t10128)
+const DELRITH_STEPS_DOWN = [
+    { x: 3227, y: 3368 },
+    { x: 3227, y: 3367 },
+];
 // Each faces the middle from their corner (the spawn facing in the same NPC_ADD)
 const FACING = { first: 'SOUTHEAST', second: 'SOUTHWEST', third: 'NORTHEAST', denath: 'NORTHWEST' } as const;
 // The explosion's four rocks fly from the table's corners three tiles out, and burst where they land (t10117, t10118)
@@ -116,6 +121,8 @@ export const delrithSummoned: Cutscene = Cutscene.parse({
         { at: 0, song: 'rs:song_195' },
         { at: 0, minimap: 'black' },
         { at: 0, tabs: 'hidden' },
+        // The player is nowhere in the picture, though the camera looks over their tile (w7uLKC_rYfc, 0:12 to 0:20)
+        { at: 0, actor: 'player', hidden: true },
         ...wizards.map(actor => ({ at: 0, actor, anim: CHANTING })),
         // t10111: over the player's shoulder, at once, then a slow pan east
         { at: 1, camera: { moveTo: { x: 3224, y: 3376, height: 475 }, lookAt: { x: 3227, y: 3369, height: 300 } } },
@@ -159,6 +166,8 @@ export const delrithSummoned: Cutscene = Cutscene.parse({
         // t10126: the table broken
         { at: 12, object: { remove: { id: SUMMONING_STONE_TABLE, at: TABLE } } },
         { at: 12, object: { add: { id: BROKEN_STONE_TABLE, at: TABLE } } },
+        // t10127-10128: Delrith steps down over its far side, where the fight finds him
+        { at: 13, actor: 'delrith', walk: DELRITH_STEPS_DOWN, forced: true },
         // t10128: behind the player
         { at: 14, camera: { moveTo: { x: 3226, y: 3375, height: 500 }, lookAt: { x: 3227, y: 3367, height: 300 } } },
         // t10129: the chanting stops as Denath laughs
@@ -179,7 +188,7 @@ export const delrithSummoned: Cutscene = Cutscene.parse({
         { at: 15, dialogue: [{ who: 'npc', actor: 'first', emote: 'SHOCKED', text: "Who's that?" }] },
         { at: 15, dialogue: [{ who: 'npc', actor: 'denath', emote: 'WORRIED', text: 'Noo! Not Silverlight! Delrith is not ready yet!' }] },
         // t10134: the camera pulls slowly back and up. As his line comes up Denath runs out of the picture to the left, within a
-        // second and a half (w7uLKC_rYfc, 0:29); in the recording he stands there through the fight
+        // second and a half (w7uLKC_rYfc, 0:29), where the recording has him walk
         { at: 15, actor: 'denath', run: [DENATH_RUNS_TO], cutShort: true },
         { at: 15, camera: { moveTo: { x: 3226, y: 3383, height: 1000 }, speed: { base: 1, scale: 1 } } },
         { at: 15, dialogue: [{ who: 'npc', actor: 'denath', emote: 'SKEPTICAL', text: "I've got to get out of here..." }] },
