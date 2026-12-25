@@ -31,6 +31,12 @@ const deliverAMessage = (player: Player, npc: Npc): DialogueTree => [
     ...givesMessage(player, npc),
 ];
 
+/**
+ * To somebody Romeo has not sent.
+ *
+ * UNVERIFIED (MR-94): the words of the three choices, and of what is said after each up to the message, are 2009scape's alone; no film,
+ * recording or transcript has them. A film would settle it.
+ */
 const notStarted = (player: Player, npc: Npc): DialogueTree => [
     juliet => [
         Mood.sad,
@@ -188,6 +194,7 @@ export const talkToJuliet: npcInteractionActionHandler = async ({ player, npc })
     const stage = stageOf(player);
     const talk = (tree: DialogueTree) => dialogue([player, { npc, key: 'juliet' }], tree);
     if (stage === 'complete') {
+        // UNVERIFIED (MR-94): 2009scape's words alone. A film would settle it.
         await talk([juliet => [Mood.angry, `Oh, Romeo, that no good scoundrel!`]]);
     } else if (stage === Stage.notStarted) {
         await talk(notStarted(player, npc));
@@ -206,6 +213,7 @@ export const talkToJuliet: npcInteractionActionHandler = async ({ player, npc })
             await drinksThePotion(player);
         }
     } else if (stage === Stage.julietCrypt) {
+        // UNVERIFIED (MR-94): her words are 2009scape's alone. A film would settle it.
         await talk([juliet => [Mood.neutral, `Quickly! Go and tell Romeo the plan!`], player => [Mood.neutral, `I'm on my way!`]]);
     }
 };

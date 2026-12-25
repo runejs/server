@@ -34,6 +34,7 @@ const strengthPotion = (player: Player): DialogueTree => {
             player => [Mood.neutral, `Ok, I'll look out for them.`],
         ];
     }
+    // UNVERIFIED (MR-94): "Certainly, just hand over the ingredients and 5 coins.", here and below, is 2009scape's alone. A film would settle it.
     if (player.hasCoins(STRENGTH_POTION_FEE) === -1) {
         // 2009scape ends the talk here with a game message
         return [
@@ -81,6 +82,7 @@ const brewsPotions = (player: Player): DialogueTree => [
         ],
         `Can you make a potion that makes it seem like I'm dead?`,
         [
+            // UNVERIFIED (MR-94): this question and his two answers are 2009scape's words alone. A film would settle it.
             player => [Mood.neutral, `Can you make a potion that makes it seem like I'm dead?`],
             apothecary => [
                 Mood.neutral,

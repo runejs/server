@@ -150,6 +150,7 @@ const theThingExplained = (player: Player): DialogueTree => [
         `Erm I'm a bit worried about this Thing.`,
         [
             player => [Emote.WORRIED, `Erm I'm a bit worried about this Thing.`],
+            // UNVERIFIED (MR-94): his words here are 2009scape's alone. A film would settle it.
             fred => [
                 Emote.SKEPTICAL,
                 `I'm sure it's nothing to worry about. Just because my last shearer was seen bolting out of the field screaming for his life doesn't mean anything.`,
