@@ -373,7 +373,7 @@ describe('duels at the Duel Arena', () => {
         expect((await first.varp(RULES_VARP)).value).toBe((1 << 1) | (1 << 9) | (1 << 13) | (1 << 19));
 
         const before = held(player);
-        await first.click('item:0', 'Wield');
+        await first.click('item:0', 'Wear');
         await time.advance(2);
         await first.openTab(5);
         await time.advance(1);
