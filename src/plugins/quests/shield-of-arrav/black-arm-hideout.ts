@@ -15,8 +15,8 @@ import { BLACK_ARM_HALF, BlackArm, GANG_DOOR, gangsOf, isBlackArm, owns } from '
  * quest_blackarmgang.rs2, and cupboards.rs2 for the cupboard, which opens and shuts without a message.
  */
 
-/** The swung-open door 377 shows (its loc_1535). */
-const OPEN_DOOR = 1535;
+/** The door standing open in its own look, as OSRS records it (cap3219 t3201, `blackarmdoor_open` there); 377 hangs another. */
+const OPEN_DOOR = 1532;
 
 const SHUT_CUPBOARD = 2400;
 const OPEN_CUPBOARD = 2401;

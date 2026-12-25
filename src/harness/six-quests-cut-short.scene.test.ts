@@ -311,7 +311,7 @@ describe('six quests, cut short', () => {
             await time.advance(1);
             await other.click(door, 'Open').catch(() => undefined);
             await time.advance(12);
-            const seen = (await hero.channel.look(6)).entities.filter(each => each.type === 'object' && [2397, 1535].includes(each.id!));
+            const seen = (await hero.channel.look(6)).entities.filter(each => each.type === 'object' && [2397, 1532].includes(each.id!));
             expect(seen.map(({ id, at }) => [id, at.x, at.y])).toEqual([[2397, DOOR.x, DOOR.y]]);
             // Shut for one who is no Phoenix
             set(ARRAV, 0, {}, hero.player);

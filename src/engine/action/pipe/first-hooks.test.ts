@@ -22,6 +22,8 @@ describe('hooks asked first', () => {
         delayManager: { isDelayed: () => false },
         getMorphedNpcDetails: () => null,
         outgoingPackets: { chatboxMessage: say },
+        tickQueue: { currentTick: 0 },
+        interaction: { movedSince: () => false },
         sendMessage: say,
         interact: ({ run }: { run: () => unknown }) => run(),
     } as unknown as Player;

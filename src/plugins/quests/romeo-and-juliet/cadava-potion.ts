@@ -40,7 +40,7 @@ const passOut = async (player: Player, apothecary: Npc): Promise<void> => {
         return;
     }
     let dark = false;
-    const wait = (from: number, to: number) => player.delayManager.scriptDelay(to - from);
+    const wait = (from: number, to: number) => player.delayManager.scriptDelay(to - from - 1);
     await wait(0, DRINK.at);
     const slot = player.removeFirstItem(CADAVA_POTION);
     if (slot === -1) {

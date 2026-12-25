@@ -3,8 +3,9 @@ import type { ActionHook } from '@engine/action/hook/action-hook';
 import { PASS, askFirst, getActionHooks, runHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
 import { type ObjectRef, objectNumbers } from '@engine/action/hook/hook-refs';
-import { reportUnhandled } from '@engine/action/unhandled';
-import { settled } from '@engine/world/actor/interaction';
+import { NOTHING_INTERESTING, nothingInteresting } from '@engine/action/nothing-interesting';
+import { type UnhandledAction, reportUnhandled } from '@engine/action/unhandled';
+import { type InteractionTarget, settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
@@ -135,19 +136,17 @@ const objectInteractionActionPipe = (
         matchingHooks = questActions;
     }
 
-    const unanswered = (): void => {
-        player.sendMessage('Nothing interesting happens.');
-        reportUnhandled(player, {
-            kind: 'object',
-            target: String(landscapeObject.objectId),
-            name: objectConfig.name ?? `object ${landscapeObject.objectId}`,
-            option,
-            at: { x: position.x, y: position.y, level: position.level },
-        });
+    const target: InteractionTarget = { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) };
+    const tried: UnhandledAction = {
+        kind: 'object',
+        target: String(landscapeObject.objectId),
+        name: objectConfig.name ?? `object ${landscapeObject.objectId}`,
+        option,
+        at: { x: position.x, y: position.y, level: position.level },
     };
 
     if (matchingHooks.length === 0 && firstHooks.length === 0) {
-        unanswered();
+        nothingInteresting(player, target, tried);
         return null;
     }
 
@@ -155,7 +154,7 @@ const objectInteractionActionPipe = (
 
     if (walkToPlugins.length > 0 || firstHooks.length > 0) {
         player.interact({
-            target: { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
+            target,
             arriveDelay: walkToPlugins.every(plugin => plugin.arriveDelay !== false),
             arriveDelayTicks: walkToPlugins.some(plugin => plugin.scriptArriveDelay) ? 2 : 1,
             approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
@@ -174,7 +173,10 @@ const objectInteractionActionPipe = (
                     return settled([answer]);
                 }
                 if (matchingHooks.length === 0) {
-                    return unanswered();
+                    // The tick after the last step has been waited for on the way
+                    reportUnhandled(player, tried);
+                    player.sendMessage(NOTHING_INTERESTING);
+                    return undefined;
                 }
                 return settled(runHooks(walkToPlugins.length ? walkToPlugins : matchingHooks, action));
             },
