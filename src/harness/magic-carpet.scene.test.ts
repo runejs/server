@@ -6,6 +6,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 
 /**
@@ -80,7 +81,8 @@ describe('the magic carpets', () => {
     };
     const talkTo = async (name: string) => {
         const merchant = (await player.look(12)).entities.find(entity => entity.type === 'npc' && entity.name === name)!;
-        await player.click(merchant.ref, 'Talk-to');
+        // He strolls about, and may stand beyond the edge of the picture
+        await clickInView(player, time, merchant.ref, 'Talk-to');
         await time.advance(3);
     };
     const animations = (seen: Observation[]) => seen.filter(({ type }) => type === 'self.animation').map(({ id }) => id);

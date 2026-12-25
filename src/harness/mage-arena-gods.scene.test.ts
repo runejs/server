@@ -5,6 +5,7 @@ import type { Observation } from './clock';
 import type { Interfaces, PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The gods' chamber, from 2004scape's scripts and a live OSRS recording: the sparkling pool only wets the boots of a
@@ -68,6 +69,11 @@ describe("the gods' chamber", () => {
         const target = (await player.look(12)).entities.find(
             entity => entity.type === type && entity.name === name && (x === undefined || (entity.at.x === x && entity.at.y === y)),
         )!;
+        if (type === 'npc') {
+            // He strolls about, and may stand beyond the edge of the picture
+            await clickInView(player, time, target.ref, option);
+            return;
+        }
         await player.click(target.ref, option);
     };
 
