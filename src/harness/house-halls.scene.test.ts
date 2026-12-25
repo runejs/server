@@ -134,11 +134,12 @@ describe("a house's halls", () => {
         await home.settle(rooms);
         expect(home.self.position.level).toBe(GROUND_PLANE);
         expect(await above()).toEqual({ spots: 0, steps: 1 });
-        await setBuildingMode(home.self, homeOf(home.self)!, true);
-        await time.advance(3);
+        // Not waited for: its picture stands until ticks have passed
+        void setBuildingMode(home.self, homeOf(home.self)!, true);
+        await time.advance(5);
         expect((await above()).spots).toBeGreaterThan(0);
-        await setBuildingMode(home.self, homeOf(home.self)!, false);
-        await time.advance(3);
+        void setBuildingMode(home.self, homeOf(home.self)!, false);
+        await time.advance(5);
         expect(await above()).toEqual({ spots: 0, steps: 1 });
     });
 });
