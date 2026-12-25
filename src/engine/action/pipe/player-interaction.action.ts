@@ -2,7 +2,7 @@ import type { RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
-import { reportUnhandled } from '@engine/action/unhandled';
+import { nothingInteresting } from '@engine/action/nothing-interesting';
 import { settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
@@ -58,14 +58,17 @@ const playerInteractionActionPipe = (
     }
 
     if (matchingHooks.length === 0) {
-        player.sendMessage('Nothing interesting happens.');
-        reportUnhandled(player, {
-            kind: 'player',
-            target: 'player',
-            name: otherPlayer.username,
-            option,
-            at: { x: position.x, y: position.y, level: position.level },
-        });
+        nothingInteresting(
+            player,
+            { kind: 'actor', actor: otherPlayer },
+            {
+                kind: 'player',
+                target: 'player',
+                name: otherPlayer.username,
+                option,
+                at: { x: position.x, y: position.y, level: position.level },
+            },
+        );
         return null;
     }
 

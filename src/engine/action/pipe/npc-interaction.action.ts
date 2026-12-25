@@ -2,7 +2,7 @@ import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { PASS, getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
-import { reportUnhandled } from '@engine/action/unhandled';
+import { nothingInteresting } from '@engine/action/nothing-interesting';
 import { findNpc } from '@engine/config/config-handler';
 import { settled } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
@@ -107,14 +107,17 @@ const npcInteractionActionPipe = (
         // Not every NPC has something to say: the player gets the game's answer for an option with no script, the server
         // log the details. Lost City 377's engine (Player.ts, its default op) and 2004scape send "Nothing interesting
         // happens." for any of them, Talk-to included; an NPC that refused to talk in 2006 was scripted to say so.
-        player.outgoingPackets.chatboxMessage('Nothing interesting happens.');
-        reportUnhandled(player, {
-            kind: 'npc',
-            target: morphedNpc?.key || npc.key,
-            name: morphedNpc?.name || npc.name,
-            option,
-            at: { x: position.x, y: position.y, level: position.level },
-        });
+        nothingInteresting(
+            player,
+            { kind: 'actor', actor: npc },
+            {
+                kind: 'npc',
+                target: morphedNpc?.key || npc.key,
+                name: morphedNpc?.name || npc.name,
+                option,
+                at: { x: position.x, y: position.y, level: position.level },
+            },
+        );
         return null;
     }
 
