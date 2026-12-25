@@ -3,7 +3,8 @@ import { GROUND_PLANE, type OwnedHouse, type OwnedRoom } from '@plugins/skills/c
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { AtHome } from './util/at-home';
+import { AtHome, GARDEN } from './util/at-home';
+import { clickInView } from './util/click-in-view';
 import type { PictureMenu } from './util/pick-picture';
 
 /** The dungeon under a house through the client, as its owner builds it: down the trapdoor and the garden's entrance, a cage and who lives in it, and up again. */
@@ -142,7 +143,9 @@ describe('the dungeon under a house', () => {
         await home.until(() => plane() === GROUND_PLANE - 1);
         await time.advance(2);
         expect(await home.see(Id.stairs)).toHaveLength(1);
-        await home.use(Id.doorway, 'Build');
+        // One of this room's, and not of the oubliette's beyond the wall
+        const west = (await home.see(Id.doorway)).find(({ at }) => at.x === GARDEN.x + 8 * ENTRANCE.x && at.y < GARDEN.y + 8)!;
+        await clickInView(player, time, west.ref, 'Build');
         await home.until(async () => (await home.screen()) === ROOM_MENU);
         await home.press(ROOM_MENU, CORRIDOR_BUTTON);
         await home.choose('Build');
