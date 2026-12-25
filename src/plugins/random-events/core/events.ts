@@ -75,9 +75,21 @@ export const eventOver = (player: Player): void => {
     withPlayer.delete(player);
 };
 
+/** Whether no event may come to a player, for something else that they are about: a round of a minigame. */
+export type NoEventsRule = (player: Player) => boolean;
+const noEvents = new Map<string, NoEventsRule>();
+
+/**
+ * Keeps the random events from players as long as a rule says so; one that has come already doesn't follow them there. Jagex's article has them
+ * "at any time, and at any place" (17 June to 6 December 2006), so a minigame needs a source to ask for this.
+ */
+export const setNoEventsRule = (key: string, rule: NoEventsRule): void => {
+    noEvents.set(key, rule);
+};
+
 /**
  * Whether a player is where events come at all: not on Tutorial Island, nor in an instance (a cutscene's stage, a boss's arena, a
- * quest's), nor held by an encounter, nor dead or gone. Banks and the Wilderness are no refuge (Lost City 377, from film).
+ * quest's), nor held by an encounter, nor dead or gone, nor where a rule keeps them away. Banks and the Wilderness are no refuge (Lost City 377, from film).
  */
 export const mayBeVisited = (player: Player): boolean =>
     !player.hasLeft &&
@@ -85,7 +97,8 @@ export const mayBeVisited = (player: Player): boolean =>
     !isDying(player) &&
     !inTutorial(player) &&
     player.instance === activeWorld.globalInstance &&
-    !player.lock.confined;
+    !player.lock.confined &&
+    ![...noEvents.values()].some(rule => rule(player));
 
 /**
  * Whether a player is free to be taken up by something: no script holds them, and nothing is open in front of them, a trade or the
