@@ -249,7 +249,12 @@ class DialogueFunction {
 }
 
 export const execute = (execute: Function): DialogueFunction => new DialogueFunction('execute', execute);
-export const goto = (to: string | Function): GoToAction => new GoToAction(to);
+/**
+ * On to somewhere else in the conversation: a tag of the tree it stands in, or whatever a function answers when it comes to that, a tag or
+ * a tree. As trees, answers can lead to each other from anywhere, and round in circles: `goto(theHistory)`, with
+ * `const theHistory = (player: Player): DialogueTree => [...]`.
+ */
+export const goto = (to: string | ((player: Player) => string | DialogueTree)): GoToAction => new GoToAction(to);
 
 type ParsedDialogueTree = (DialogueAction | DialogueFunction | string)[];
 
@@ -271,7 +276,11 @@ class GoToAction implements DialogueAction {
     public tag: string;
     public type = 'GOTO';
 
-    constructor(public to: string | Function) {}
+    constructor(
+        public to: string | Function,
+        /** Who speaks in a tree gone to. As a function, as a conversation's tree is copied whole, and no NPC is to be. */
+        public participants: () => NpcParticipant[] = () => [],
+    ) {}
 }
 
 interface ActorDialogueAction extends DialogueAction {
@@ -355,7 +364,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
         }
 
         if (dialogueAction instanceof GoToAction) {
-            parsedDialogueTree.push(dialogueAction);
+            parsedDialogueTree.push(new GoToAction(dialogueAction.to, () => npcParticipants));
             continue;
         }
 
@@ -576,14 +585,20 @@ async function runDialogueAction(
 
     if (dialogueAction.type === 'GOTO' && !tag) {
         // Goto dialogue.
-        const goToAction = dialogueAction as GoToAction;
-        if (typeof goToAction.to === 'function') {
-            const goto: string = goToAction.to();
-            await runParsedDialogue(player, player.metadata.dialogueTree, goto, additionalOptions);
-        } else {
-            await runParsedDialogue(player, player.metadata.dialogueTree, goToAction.to, additionalOptions);
+        const { to, participants } = dialogueAction as GoToAction;
+        const place: string | DialogueTree = typeof to === 'function' ? to(player) : to;
+        if (typeof place === 'string') {
+            await runParsedDialogue(player, player.metadata.dialogueTree, place, additionalOptions);
+            return tag;
         }
-        return tag;
+        const { dialogueIndices, dialogueTree } = player.metadata;
+        player.metadata.dialogueIndices = {};
+        const tree = parseDialogueTree(player, participants(), place);
+        player.metadata.dialogueTree = tree;
+        const isHeardOut = await runParsedDialogue(player, tree, undefined, additionalOptions);
+        player.metadata.dialogueIndices = dialogueIndices;
+        player.metadata.dialogueTree = dialogueTree;
+        return isHeardOut ? tag : false;
     }
 
     let widgetId: number = -1;
