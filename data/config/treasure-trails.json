@@ -6,10 +6,10 @@
         "mostSteps": 4,
         "rewards": {
             "___": "Lost City 377's numbers: 2 to 4 rewards, as OSRS still has, and the first 27 of `ordinary`, one as likely as the next. Its rare list is that of 2004; what came by October 2006 is added from the RuneScape wiki's guide of 31 October 2006 and Jagex's manual of 5 November 2006.",
-            "___unverified": "UNVERIFIED (MF-94): how rare. Lost City reckons 1 in 97 for its 22 rare pieces, back from Jagex's 1 in 21 of the end of 2006, each piece as rare as it was in 2004; for the 30 of October 2006 that makes 1 in 71. That firelighters and pages take a place each among the ordinary ones, and 3 to 5 firelighters, is OSRS's of today. Many opened caskets on film from 2006 would settle it.",
+            "___unverified": "UNVERIFIED (MF-94): how rare. Jagex's Mod John C on the list of 67 pieces that came with or after December 2006: 1 in 21 for the rare list, so 1 in 1407 for each piece. Each as rare in October 2006, the 30 of then make 1 in 47. That firelighters and pages take a place each among the ordinary ones, and 3 to 5 firelighters, is OSRS's of today. Many opened caskets on film from 2006 would settle it.",
             "least": 2,
             "most": 4,
-            "rareOneIn": 71,
+            "rareOneIn": 47,
             "ordinary": [
                 [
                     {
@@ -949,10 +949,10 @@
         "mostSteps": 5,
         "rewards": {
             "___": "As level 1's: 3 to 5 rewards, and Lost City's 26 ordinary ones. The rare ones have the skirts, the green dragonhide and the boaters that came by October 2006.",
-            "___unverified": "UNVERIFIED (MF-94): how rare. Lost City reckons 1 in 77 for its 18; for these 29, each as rare, 1 in 48. Pages and firelighters, 4 to 10, by OSRS.",
+            "___unverified": "UNVERIFIED (MF-94): how rare. By the same sum, 1 in 21 of 44 pieces, 1 in 924 for each: 1 in 32 for these 29. Pages and firelighters, 4 to 10, by OSRS.",
             "least": 3,
             "most": 5,
-            "rareOneIn": 48,
+            "rareOneIn": 32,
             "ordinary": [
                 [
                     {
@@ -2467,10 +2467,10 @@
         "mostSteps": 6,
         "rewards": {
             "___": "As level 1's: 4 to 6 rewards, and Lost City's 20 ordinary ones. The rare ones have the plateskirts, the gilded rune and the blue dragonhide that came by October 2006.",
-            "___unverified": "UNVERIFIED (MF-94): how rare. Lost City reckons 1 in 57 for its 33; for these 47, each as rare, 1 in 40. Pages and firelighters, 9 to 15, by OSRS.",
+            "___unverified": "UNVERIFIED (MF-94): how rare. By the same sum, 1 in 21 of 67 pieces, 1 in 1407 for each: 1 in 30 for these 47. Pages and firelighters, 9 to 15, by OSRS.",
             "least": 4,
             "most": 6,
-            "rareOneIn": 40,
+            "rareOneIn": 30,
             "ordinary": [
                 [
                     {
