@@ -388,6 +388,8 @@ export const Cutscene = z.strictObject({
         .optional(),
     /** Fade to black on the way in and out. On when absent; a cutscene that moves the player hides the move. */
     fade: z.boolean().optional(),
+    /** How many ticks the screen takes to go black, on the way in and out: the stage is set, and the player back, as they are over. */
+    darkAfter: z.int().min(2).max(4).optional(),
     /**
      * The player's own place comes back out of the dark afterwards, a step lighter each tick, though the cutscene never went dark
      * before it. With `fade` it does so anyway.
