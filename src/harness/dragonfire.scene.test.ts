@@ -1,3 +1,5 @@
+import { hasLineOfSight } from '@engine/world/map/line-of-sight';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { activatePrayer, prayerByKey } from '@plugins/combat/prayer/prayers';
 import type { Observation } from './clock';
@@ -15,6 +17,9 @@ const DRAGON_TILE = { x: 3223, y: 3216 };
 const ANTI_DRAGON_SHIELD = 1540;
 const ANTIFIRE_4 = 2452;
 const BREATH = 84;
+const BOLT_BURSTS = 131;
+/** Of a breath beside one, and of a bolt that comes in. */
+const [FLAME_SOUND, BOLT_SOUND] = [585, 156];
 
 const messages = (observations: Observation[]): string[] =>
     observations
@@ -154,11 +159,8 @@ describe('Elvarg breathing from afar', () => {
     });
 });
 
-/** On two films of 2006, some ninety of her attacks on a player beside her, her fire is the flame every time (staysUpClose). */
+/** On two films of 2006, some ninety of her attacks on a player beside her, her fire is the flame every time (breathesByPlace). */
 describe('Elvarg beside a player', () => {
-    const BOLT_BURSTS = 131;
-    /** Of a breath beside one, and of a bolt that comes in. */
-    const [FLAME_SOUND, BOLT_SOUND] = [585, 156];
     const seen: Observation[] = [];
 
     beforeAll(async () => {
@@ -184,5 +186,99 @@ describe('Elvarg beside a player', () => {
         expect(seen.filter(({ type, id }) => type === 'self.graphic' && id === BOLT_BURSTS)).toEqual([]);
         const heard = (sound: number) => seen.filter(({ type, soundId }) => type === 'message.PlaySound' && soundId === sound).length;
         expect([heard(FLAME_SOUND), heard(BOLT_SOUND)]).toEqual([breaths.length, 0]);
+    });
+});
+
+/** In her own lair, among its ruins: who has stood beside her and steps behind one is no safer from her than who comes in at the gate. */
+describe('Elvarg and a player who steps off from beside her to where she sees them and cannot come', () => {
+    const LAIR = { x: 2852, y: 9637 };
+    const BREATHES_TO = 8;
+    const TURN = 4;
+    let ticksToFirst: number;
+    let bolts: number[];
+    let flames: number;
+
+    beforeAll(async () => {
+        const scene = await Scene.create({ seed: 124 });
+        try {
+            scene.placePlayer({
+                at: { x: LAIR.x - 3, y: LAIR.y },
+                skills: { defence: 99, hitpoints: 99 },
+                settings: { autoRetaliateEnabled: false },
+            });
+            const { time } = await scene.begin();
+            const player = scene.world.findPlayer(scene.username)!;
+            const elvarg = await scene.world.spawnNpc('rs:elvarg', new Position(LAIR.x, LAIR.y, 0), 'WEST', 0, null, { respawn: false });
+            const heard: { tick: number; sound: number }[] = [];
+            const pass = async (ticks: number): Promise<void> => {
+                for (let tick = 0; tick < ticks; tick++) {
+                    player.skills.setLevel('hitpoints', 99);
+                    for (const { type, soundId, tick: at } of (await time.advance(1)).observations) {
+                        if (type === 'message.PlaySound') {
+                            heard.push({ tick: at, sound: Number(soundId) });
+                        }
+                    }
+                }
+            };
+            const heardOf = (sound: number): number[] => heard.filter(each => each.sound === sound).map(({ tick }) => tick);
+
+            const beside = [...Array(6).keys()]
+                .map(dy => new Position(elvarg.position.x - 1, elvarg.position.y + dy, 0))
+                .find(tile => canStandAt(player.instance, tile))!;
+            player.teleport(beside);
+            for (let tick = 0; tick < 200 && heardOf(FLAME_SOUND).length < 2; tick++) {
+                await pass(1);
+            }
+            flames = heardOf(FLAME_SOUND).length;
+
+            /** Whether she comes beside the tile, going straight at it as monsters do. */
+            const comesTo = (tile: Position): boolean => {
+                const { size, pathfinding } = elvarg;
+                for (let at = elvarg.position, steps = 0; steps < 40; steps++) {
+                    const gapX = Math.max(tile.x - (at.x + size - 1), at.x - tile.x, 0);
+                    const gapY = Math.max(tile.y - (at.y + size - 1), at.y - tile.y, 0);
+                    if (gapX + gapY <= 2) {
+                        return true;
+                    }
+                    const next = pathfinding.naiveStep(at, tile);
+                    if (!next) {
+                        return false;
+                    }
+                    at = next;
+                }
+                return false;
+            };
+            const { x, y } = elvarg.position;
+            const hidden: Position[] = [];
+            for (let dx = -BREATHES_TO; dx < elvarg.size + BREATHES_TO; dx++) {
+                for (let dy = -BREATHES_TO; dy < elvarg.size + BREATHES_TO; dy++) {
+                    const tile = new Position(x + dx, y + dy, 0);
+                    const seesIt = hasLineOfSight(elvarg.position, tile, elvarg.size, 1, player.instance);
+                    if (canStandAt(player.instance, tile) && seesIt && !comesTo(tile)) {
+                        hidden.push(tile);
+                    }
+                }
+            }
+            expect(hidden.length).toBeGreaterThan(0);
+            player.teleport(hidden[0].copy());
+            const left = scene.world.currentTick;
+            await pass(40);
+            bolts = heardOf(BOLT_SOUND).filter(tick => tick >= left);
+            ticksToFirst = bolts[0] - left;
+            expect([player.position.x, player.position.y]).toEqual([hidden[0].x, hidden[0].y]);
+        } finally {
+            await scene.destroy();
+        }
+    }, 300_000);
+
+    it('has breathed her flame at them, twice at least', () => {
+        expect(flames).toBeGreaterThanOrEqual(2);
+    });
+
+    it('sends her bolt after them within two of her turns, and turn after turn', () => {
+        expect(ticksToFirst).toBeLessThanOrEqual(2 * TURN + 1);
+        // A turn of hers is spent walking at them now and then, and never two
+        expect(bolts.length).toBeGreaterThanOrEqual(5);
+        expect(Math.max(...bolts.slice(1).map((tick, index) => tick - bolts[index]))).toBeLessThanOrEqual(2 * TURN);
     });
 });
