@@ -72,6 +72,9 @@ export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
         }
     }
     combatStateOf(npc).laidLow = true;
+    // The blow has it turn on the player before it brings it to nothing: that fight ends here, and the walk to them
+    npc.interrupt('interaction');
+    npc.interaction.cancel();
     npc.haltRandomMovement();
     npc.walkingQueue.clear();
     const state: Weakened = { player, boss: npc.key, step, asking: true };
