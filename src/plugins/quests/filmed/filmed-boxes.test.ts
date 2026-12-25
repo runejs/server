@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { wrapDialogueText } from '@engine/world/actor/dialogue-lines';
 import ts from 'typescript';
+import { FIGHT_ARENA } from './fight-arena';
 import { GOBLIN_DIPLOMACY } from './goblin-diplomacy';
 import { PIRATES_TREASURE } from './pirates-treasure';
 import { ROMEO_AND_JULIET } from './romeo-and-juliet';
@@ -39,6 +40,7 @@ describe.each([
     ["Pirate's Treasure", PIRATES_TREASURE, ['quests/pirates-treasure']],
     ["The Knight's Sword", THE_KNIGHTS_SWORD, ['quests/the-knights-sword', 'npcs/varrock']],
     ['Goblin Diplomacy', GOBLIN_DIPLOMACY, ['quests/goblin-diplomacy']],
+    ['Fight Arena', FIGHT_ARENA, ['quests/fight-arena']],
 ] as const)('%s, as filmed', (_, boxes, folders) => {
     const written = writtenIn([...folders]);
 

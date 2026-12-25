@@ -10,6 +10,9 @@ import { CADAVA_POTION, MESSAGE, Stage, carries, stageOf } from './stages';
  * theirs here, with moods chosen to fit (no source has any): the quest's own page from its beginning to its end, and
  * the two people's pages before and after it. The balcony and crypt cutscenes spawn their own.
  *
+ * Where that transcript has two spaces between sentences they are one here: on the one box of it that a film shows, two stood for a new line
+ * (romeo.ts, "Yes..yes!"), and which of these do is not known (CQ-100).
+ *
  * UNVERIFIED (ST-6): their words are the OSRS transcripts' alone, for Lost City 377 has neither of them. A film of 2007 of either would settle it.
  */
 
@@ -51,7 +54,7 @@ const snooping: DialogueTree = [
             player => [Mood.neutral, `Well, I admit, he's probably not the sharpest knife in the cutlery draw...`],
             draul => [
                 Mood.angry,
-                `Sharp? I've seen keener wit in root vegetables.  Anyway, stop changing the subject. Get out of here and don't think you can sneak up those stairs to see Juliet, because I'll catch you and then you'll be for it!`,
+                `Sharp? I've seen keener wit in root vegetables. Anyway, stop changing the subject. Get out of here and don't think you can sneak up those stairs to see Juliet, because I'll catch you and then you'll be for it!`,
             ],
             player => [Mood.sad, `That seems a bit harsh....`],
             draul => [Mood.angry, `Harsh but fair I think you'll find...now get OUT!`],
@@ -59,14 +62,14 @@ const snooping: DialogueTree = [
         `I've just come to have a chat with Juliet.`,
         [
             player => [Mood.neutral, `I've just come to have a chat with Juliet.`],
-            draul => [Mood.angry, `What on earth about?  I hope you're not in cahoots with that good for nothing Romeo!`],
+            draul => [Mood.angry, `What on earth about? I hope you're not in cahoots with that good for nothing Romeo!`],
             player => [Mood.shifty, `Err..no of course not....why would I be?`],
             draul => [
                 Mood.angry,
                 `He's been trying to wooo my daughter for an age. Up until now she's had the good sense to just ignore him. I just don't know what's gotten into her recently so that she would give him the time of day.`,
             ],
-            player => [Mood.happy, `Well, love is mysterious!  Perhaps one day someone may even learn to love you!`],
-            draul => [Mood.angry, `What!  Someone may fall in love with me...what are you trying to insinuate?`],
+            player => [Mood.happy, `Well, love is mysterious! Perhaps one day someone may even learn to love you!`],
+            draul => [Mood.angry, `What! Someone may fall in love with me...what are you trying to insinuate?`],
             player => [Mood.scared, `Err...Nothing....I guess I'd better be going now...`],
         ],
         `Oh...just looking around...`,
@@ -74,7 +77,7 @@ const snooping: DialogueTree = [
             player => [Mood.neutral, `Oh...just looking around...`],
             draul => [
                 Mood.angry,
-                `Just looking around! This is MY house!  You might have at least 'ASKED' to view my considerably well appointed abode...but no, you've just burst in with all the elegance of a Troll at a tea party.`,
+                `Just looking around! This is MY house! You might have at least 'ASKED' to view my considerably well appointed abode...but no, you've just burst in with all the elegance of a Troll at a tea party.`,
             ],
             player => [Mood.neutral, `I can see that you're busy ranting so I'll just nip off and investigate a bit.`],
         ],
@@ -124,8 +127,8 @@ const keenSenses = (hasPotion: boolean): DialogueTree => [
     ...(hasPotion
         ? ([
               text => `Draul notices the potion!`,
-              draul => [Mood.angry, `Hey!  What's that in your hands? Looks like some sort of potion to me!`],
-              player => [Mood.shifty, `Err...no! Nope! Not a potion!  Some medicine...I have a terrible cough  ...cough...cough....see?`],
+              draul => [Mood.angry, `Hey! What's that in your hands? Looks like some sort of potion to me!`],
+              player => [Mood.shifty, `Err...no! Nope! Not a potion! Some medicine...I have a terrible cough ...cough...cough....see?`],
               player => [
                   Mood.neutral,
                   `Except, I can't drink too much or else it makes me feel 'really' tired. One sip of this and the lights go out...I mean, I'm asleep in a minute.`,

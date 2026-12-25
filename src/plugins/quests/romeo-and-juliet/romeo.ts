@@ -87,7 +87,7 @@ const tellHerThat = (player: Player): DialogueTree => [
             player => [Mood.quiz, `Sorry Romeo, I've got better things to do right now. Maybe later?`],
             romeo => [
                 Mood.neutral,
-                `Oh, okay, well, I guess my Juliet and I can spend some time apart.  And as the old saying goes, 'Absinthe makes the heart glow longer'.`,
+                `Oh, okay, well, I guess my Juliet and I can spend some time apart. And as the old saying goes, 'Absinthe makes the heart glow longer'.`,
             ],
             player => [Mood.quiz, `Don't you mean that, 'Absence makes the...`],
             player => [Mood.neutral, `Actually forget it...`],
