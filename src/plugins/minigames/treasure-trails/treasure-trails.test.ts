@@ -122,10 +122,10 @@ describe('a trail of level 1', () => {
         expect([count(0), count(0.99)]).toEqual([2, 4]);
     });
 
-    it('gives a rare piece one time in 71, and else one of the ordinary ones, as many as it says', () => {
+    it('gives a rare piece one time in 47, and else one of the ordinary ones, as many as it says', () => {
         const first = (...rolls: number[]) => drawRewards({ ...easy.rewards, least: 1, most: 1 }, rolling(0, ...rolls))[0];
-        expect(first(1 / 71 - 0.0001, 0)).toEqual({ itemId: items.ids['rs:black_full_helm_t'], amount: 1 });
-        expect(first(1 / 71, 0, 0, 0)).toEqual({ itemId: items.ids['rs:coins'], amount: 50 });
+        expect(first(1 / 47 - 0.0001, 0)).toEqual({ itemId: items.ids['rs:black_full_helm_t'], amount: 1 });
+        expect(first(1 / 47, 0, 0, 0)).toEqual({ itemId: items.ids['rs:coins'], amount: 50 });
         expect(first(0.5, 0, 0, 0.9999)).toEqual({ itemId: items.ids['rs:coins'], amount: 200 });
     });
 });
