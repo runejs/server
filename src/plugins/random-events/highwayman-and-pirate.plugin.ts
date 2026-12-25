@@ -5,7 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { addRandomEvent } from './core/events';
+import { addRandomEvent, isFree } from './core/events';
 import { Gesture, calls, gesture, isWoman, tells, vanishesSoon } from './core/manners';
 import { aGift } from './core/rewards';
 import { SMOKE_SOUND } from './core/smoke';
@@ -114,12 +114,15 @@ addRandomEvent({
         }),
 });
 
-/** The first bolt that wounds has all their coins. */
+/** The first bolt that wounds has all the coins they carry, but never those of a player who is held by a script or a window and can't act. */
 const robs: combatHitActionHandler = ({ hit, source, target }) => {
     if (hit.damage <= 0 || source === null || visitOf(source as Npc)?.player !== target) {
         return;
     }
     const player = target as Player;
+    if (!isFree(player)) {
+        return;
+    }
     const coins = player.inventory.findIndex(gameId('rs:coins'));
     if (coins !== -1) {
         player.inventory.remove(coins);
