@@ -233,7 +233,9 @@ describe('a random event of a skill', () => {
             expect(guardian.combatLevel).toBe(79);
             expect(combatStateOf(guardian).target).toBe(me());
             expect(attackRefused(me(), guardian, 'other', true)).toBe(false);
-            expect(attackRefused({ sendMessage: () => undefined } as unknown as Player, guardian, 'other', true)).toBe(true);
+            // Somebody else, who stands where they stand
+            const stranger: Player = Object.create(me(), { sendMessage: { value: () => undefined } });
+            expect(attackRefused(stranger, guardian, 'other', true)).toBe(true);
 
             me().teleport(new Position(FIELD.x + 20, FIELD.y, 0));
             await time.advance(25);
