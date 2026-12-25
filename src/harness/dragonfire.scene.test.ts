@@ -251,7 +251,7 @@ describe('Elvarg and a player who steps off from beside her to where she sees th
                 }
                 return at;
             };
-            const seesFrom = (from: Position, tile: Position): boolean => hasLineOfSight(from, tile, elvarg.size, 1, player.instance);
+            const seesFrom = (from: Position, tile: Position): boolean => hasLineOfSight(tile, from, 1, elvarg.size, player.instance);
             const { x, y } = elvarg.position;
             const hidden: Position[] = [];
             for (let dx = -BREATHES_TO; dx < elvarg.size + BREATHES_TO; dx++) {
