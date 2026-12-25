@@ -177,7 +177,8 @@
             "graphic": 142,
             "projectile": 143,
             "impact": 144,
-            "sound": 192
+            "sound": "rs:sound/telegrab_cast_and_fire",
+            "hitSound": "rs:sound/telegrab_hit"
         }
     },
     "spells": {

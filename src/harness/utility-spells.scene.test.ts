@@ -147,7 +147,12 @@ describe('the spells that are not for fighting', () => {
             let free = -1;
             for (let tick = 0; tick < 10; tick++) {
                 const { observations } = await time.advance(1);
-                if (observations.some(o => o.type === 'self.animation' && o.id === CAST_TELEGRAB)) cast = tick;
+                if (observations.some(o => o.type === 'self.animation' && o.id === CAST_TELEGRAB)) {
+                    cast = tick;
+                    const heard = observations.filter(o => o.type.startsWith('message.PlaySound')).map(o => Number(o.soundId));
+                    // telegrab_cast_and_fire, and telegrab_hit at the item
+                    expect(heard).toEqual(expect.arrayContaining([3006, 3007]));
+                }
                 if (fetched < 0 && count('rs:bronze_dagger') === 1) fetched = tick;
                 if (cast >= 0 && free < 0 && !self().delayManager.isDelayed()) free = tick;
             }
