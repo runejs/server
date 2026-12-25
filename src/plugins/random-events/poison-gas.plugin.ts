@@ -28,6 +28,7 @@ const hurtsThoseBeside = ({ x, y, level }: LandscapeObject, player: Player): voi
             continue;
         }
         if (Math.max(Math.abs(position.x - x), Math.abs(position.y - y)) <= REACHES) {
+            // UNVERIFIED (MT-64), heard in no recording and on no film: gas_hiss by Lost City 377 alone.
             each.playSound('rs:sound/gas_hiss');
             dealDamage(each, { damage: randomBetween(HURTS.least, HURTS.most), kind: 'poison' });
         }

@@ -414,6 +414,7 @@ const attachLimbs =
         player.giveItem(limbs.product);
         player.skills.addExp('fletching', limbs.xp);
         player.playAnimation(limbs.animation);
+        // UNVERIFIED (MT-64), heard in no recording and on no film: fletch_crossbow by Jagex's name for the sound alone.
         player.playSound(data.sounds.fletchCrossbow);
         player.sendMessage('You attach the stock to the limbs and create an unstrung crossbow.');
     };

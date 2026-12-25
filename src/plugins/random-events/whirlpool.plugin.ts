@@ -51,6 +51,7 @@ addRandomEvent({
         if (!spot || !whirlpool || !turnSpot(spot, whirlpool, TURNS_TICKS)) {
             return false;
         }
+        // UNVERIFIED (MT-64), heard in no recording and on no film: whirlpool by Lost City 377 alone.
         player.playSound('rs:sound/whirlpool');
         eventOver(player);
         return true;

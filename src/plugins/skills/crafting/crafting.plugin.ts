@@ -158,6 +158,7 @@ const onWheel = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
             return player.inventory.has(gameId('rs:soft_clay'));
         },
         start: () => {
+            // UNVERIFIED (MT-64), heard in no recording and on no film: pottery by Lost City 377 alone.
             player.playSound(data.sounds.pottery);
             player.playAnimation(data.animations.wheel);
         },

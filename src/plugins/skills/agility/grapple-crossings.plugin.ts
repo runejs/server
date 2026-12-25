@@ -20,6 +20,7 @@ import { Glide, onObstacle, tick } from './obstacles';
 
 type Tile = readonly [x: number, y: number];
 
+// UNVERIFIED (MT-64), heard in no recording and on no film: crossbow_grapple_splash by Jagex's name for the sound alone.
 const Sound = { SPLASH: 2929, CLIMBING: 2454 } as const;
 const Seq = { FIRE: 4230, FIRE_UP_CLIFF: 4460 } as const;
 /** watersplash. */

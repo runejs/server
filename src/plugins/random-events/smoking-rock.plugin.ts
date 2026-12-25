@@ -42,6 +42,7 @@ const struck = new WeakMap<Player, number>();
 const bursts = (player: Player, rock: LandscapeObject): void => {
     player.stopAnimation();
     player.instance.playGraphic(new Position(rock.x, rock.y, rock.level), BLAST.graphic, BLAST.height);
+    // UNVERIFIED (MT-64), heard in no recording and on no film: gas_explosion, gas_hiss by Lost City 377 alone.
     player.playSound('rs:sound/gas_explosion');
     player.sendMessage('A spark from your pickaxe ignites the gas!');
     player.sendMessage('The blast damages your pickaxe!');

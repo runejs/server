@@ -112,6 +112,7 @@ export const FORMS = new Map<string, Form>([
             spineProfile: profile(50, 31, 10, 10, 16, 170, 8),
             // 255→124, start 10, angle 10, progress 170, ending 16 + 3 per tile (63)
             lightningProfile: profile(64, 31, 10, 10, 6, 170, 3),
+            // UNVERIFIED (MT-64), heard in no recording and on no film: kalthite_lightning_glow by Jagex's name for the sound alone.
             castSound: { id: 558 },
         },
     ],

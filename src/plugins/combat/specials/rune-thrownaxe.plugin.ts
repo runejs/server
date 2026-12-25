@@ -24,6 +24,7 @@ import { shoot } from '../core/strategies/ranged';
 const ANIMATION = 1068;
 const LAUNCH_GRAPHIC = 257;
 const TRAVEL_GRAPHIC = 258;
+// UNVERIFIED (MT-64), heard in no recording and on no film: chainshot by Jagex's name for the sound alone.
 /** Heard for the throw and for each bounce, all in its tick (OSRS recording 1863: 11 for 11). */
 const SOUND = 2528;
 const BOUNCE_COST = 100;

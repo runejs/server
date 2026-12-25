@@ -81,8 +81,8 @@ describe('fletching', () => {
         const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
         await player.click(`widget:${(305 << 16) | 9}`);
         await time.advance(4);
-        // Cutting logs is silent (OSRS sends no sound, nor does Lost City's cut_logs.rs2)
-        expect(sounds).not.toHaveBeenCalled();
+        // The knife's three strokes: OSRS sends none for them, as its cache has them on the movement itself
+        expect(sounds.mock.calls).toEqual([16, 35, 54].map(delay => [2605, 1, delay]));
         sounds.mockRestore();
         expect(count('rs:arrow_shaft')).toBe(15);
         expect(count('rs:logs')).toBe(0);

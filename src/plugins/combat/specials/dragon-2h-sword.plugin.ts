@@ -18,6 +18,7 @@ import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/sp
  * UNVERIFIED (CB-32): its sound, `dragon_axe_thunder` to Jagex, which is 2009scape's choice; no recording has the special and Lost City
  * has none of it. A film of it with sound, or a recording, would settle it.
  */
+// UNVERIFIED (MT-64), heard in no recording and on no film: dragon_axe_thunder by Lost City 377 alone.
 const SHOW: SpecialShow = { animation: 3157, graphic: 559, height: 0, sound: 2530 };
 const MAX_TARGETS = 14;
 

@@ -27,6 +27,7 @@ const WINDOW = 191;
 const SHOWN_IN = [5, 6, 7];
 const ZOOM = 100;
 const RIGHT_ONES = 4;
+// UNVERIFIED (MT-64), heard in no recording and on no film: quiz_correct by Jagex's name for the sound alone.
 const CORRECT = 'rs:sound/quiz_correct';
 const WINNER = 'rs:jingle_110';
 

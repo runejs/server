@@ -125,6 +125,7 @@ const goHome: objectInteractionActionHandler = ({ player }) => player.teleport(M
  */
 const BALL = 'rs:killerwatt:3202';
 const BIPED = 'rs:killerwatt';
+// UNVERIFIED (MT-64), heard in no recording and on no film: killerwatt_transforms by Jagex's name for the sound alone.
 const TRANSFORM_SOUND = 582;
 
 const calmDown = async (killerwatt: Npc): Promise<void> => {
