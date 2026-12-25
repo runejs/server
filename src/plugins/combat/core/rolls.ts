@@ -54,6 +54,11 @@ const MAGIC_STYLE_BONUS = 1;
  * The defender's roll against an attack of the given type: a player's defence under their stance, an NPC's
  * defence level and configured bonus. Against magic a player defends with seven parts magic to three parts
  * defence, and an NPC with its magic level, both against the magic defence bonus.
+ *
+ * UNVERIFIED (MT-62): that so low a magic level leaves so little of the magic defence: a mountain troll has 0 and +200, and 83 in a hundred
+ * spells of a level 99 mage without robes get by. Lost City 377 and OSRS reckon so. Jagex's manual calls the trolls "extremely resilient to
+ * Magic" (article 2659, 2 November 2006), and the RuneScape wiki has it "not easy" (31 December 2006). 54 kinds stand like that, trolls
+ * and animated armour among them. A film of 2006 of some thirty casts at a troll would settle it.
  */
 const defenceRoll = (defender: Actor, attackType: AttackType): number => {
     if (isPlayer(defender)) {
