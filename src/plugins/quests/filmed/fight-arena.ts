@@ -1,6 +1,6 @@
 import type { FilmedBox } from './filmed-box';
 
-/** Oltfw1gvWjQ (March 2013). Left out: the box that says "him" or "her". */
+/** Oltfw1gvWjQ (March 2013). Left out: the box that says "him" or "her". Y: Y6eWjQnV4Mo, 3 June 2007, whose other 22 boxes are the same as the later film's. */
 export const FIGHT_ARENA: readonly FilmedBox[] = [
     ['0:09', "Hi there, looks like you're in some trouble."],
     ['0:12', "Oh I wish this broken cart was my only problem. sob..|I've got to find my family.. sob."],
@@ -138,4 +138,7 @@ export const FIGHT_ARENA: readonly FilmedBox[] = [
         'My son and husband are safe and recovering at home.|Without you they would certainly be dead. I am truly|grateful for your service.',
     ],
     ['16:07', 'All I can offer in return is material wealth. Please take|these coins as a sign of my gratitude.'],
+    ['Y 2:12', 'Are you alright?'],
+    ['Y 6:43', "You can run, Khazard's interest is in me now."],
+    ['Y 6:44', "My thanks, we'll be ok now. I suggest you run too,|General Khazard is mighty and his anger fearsome."],
 ];

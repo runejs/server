@@ -1,6 +1,6 @@
 import type { FilmedBox } from './filmed-box';
 
-/** Gk55SKrpRGE (25 February 2013). Left out: the box that says "lad" or "lass". */
+/** Gk55SKrpRGE (25 February 2013). Left out: the box that says "lad" or "lass". S: SInMQzx1K1I, 15 May 2007, whose other boxes are the same as the later film's. */
 export const PIRATES_TREASURE: readonly FilmedBox[] = [
     ['0:09', 'Arr, Matey!'],
     ['0:12', "I'm in search of treasure."],
@@ -38,7 +38,6 @@ export const PIRATES_TREASURE: readonly FilmedBox[] = [
     ['4:52', 'No, thank you.'],
     ['4:52', 'What can you recommend?'],
     ['4:52', 'Can I get a job here?'],
-    ['4:55', "Well, you're keen, I'll give you that. Okay, I'll give you|a go. Have you got your own white apron?"],
     ['4:57', "Well, you can't work here unless you have a white|apron. Health and safety regulations, you understand."],
     ['4:58', 'Where can I get one of those?'],
     ['5:00', 'Well, I get all of mine over at the clothing shop in|Varrock. They sell them cheap there.'],
@@ -58,4 +57,13 @@ export const PIRATES_TREASURE: readonly FilmedBox[] = [
     ['7:14', "So why didn't you ever get it?"],
     ['7:17', "I'm not allowed in the Blue Moon Inn. Apparently I'm|a drunken trouble maker."],
     ['7:23', "Nothin' at the moment, but then again the Customs|Agents are on the warpath right now."],
+    ['S 0:33', 'Arr!'],
+    ['S 0:37', 'What sort of price?'],
+    ['S 0:41', 'Ok, I will bring you some rum'],
+    ['S 0:43', 'Ok, I will bring you some rum.'],
+    ['S 0:49', "Well I'll give it a shot."],
+    ['S 2:55', 'You fill the crate with bananas.'],
+    ['S 3:37', "Have ye brought some rum for yer ol' mate Frank?"],
+    ['S 4:14', "Well, you're keen, I'll give you that. Okay. I'll give you|a go. Have you got your own white apron?"],
+    ['S 4:16', 'Yes, I have one right here.'],
 ];

@@ -1,6 +1,6 @@
 import type { FilmedBox } from './filmed-box';
 
-/** 0FDhKi2PoLk (12 March 2013), Reldo's part with it. */
+/** 0FDhKi2PoLk (12 March 2013), Reldo's part with it. E: 8dheLKtf_5o, 21 June 2007, whose other boxes are the same as the later film's. */
 export const THE_KNIGHTS_SWORD: readonly FilmedBox[] = [
     ['1:35', 'So how are you doing getting a sword?'],
     ['1:36', "I'm still looking for Imcando dwarves to help me..."],
@@ -72,4 +72,15 @@ export const THE_KNIGHTS_SWORD: readonly FilmedBox[] = [
     ['10:06', 'You give the blurite ore and two iron bars to Thurgo. Thurgo starts|to make the sword. Thurgo hands you a sword.'],
     ['10:20', 'Thank you very much!'],
     ['10:21', 'Just remember to call in with more pie some time!'],
+    ['E 0:48', 'Why are there so many knights in this city?'],
+    ['E 0:48', 'Can I just distract you for a minute?'],
+    [
+        'E 0:49',
+        "Can I just talk to you very slowly for a few minutes,|while I distract you, so that my friend over there can|do something while you're busy being distracted by me?",
+    ],
+    ['E 0:50', "I'm... not sure what you're asking me... you want to|join the White Knights?"],
+    ['E 0:50', "Nope. I'm just trying to distract you."],
+    ['E 0:51', '... ...you are very odd.'],
+    ['E 0:51', 'So can I distract you some more?'],
+    ['E 0:51', "... ...I don't think I want to talk to you anymore."],
 ];
