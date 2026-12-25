@@ -904,8 +904,8 @@ export class Player extends Actor {
     /**
      * The quest's completion as the player sees it, as 2004scape's and Lost City's send_quest_complete play it from a
      * queued script: once no conversation or screen is open (a quest completed in a conversation's last step shows it
-     * after the conversation closes, not to be closed with it), the quest scroll with its item drawn as the item, a
-     * quest-complete jingle and "Congratulations! Quest complete!".
+     * after the conversation closes, not to be closed with it), the quest scroll with its item drawn as the item, the
+     * quest's jingle and "Congratulations! Quest complete!".
      */
     private showQuestComplete(questData: Quest): void {
         const scroll = questData.onComplete.questCompleteWidget;
@@ -933,7 +933,7 @@ export class Player extends Actor {
             );
         }
         this.interfaceState.openWidget(widgets.questReward, { slot: 'screen', multi: false });
-        const jingle = jingleEvents.questComplete(random());
+        const jingle = scroll.jingle ?? jingleEvents.questComplete(random());
         if (jingle) {
             this.music.jingle(jingle);
         }

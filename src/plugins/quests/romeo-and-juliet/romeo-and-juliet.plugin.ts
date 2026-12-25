@@ -35,6 +35,7 @@ export default {
                     rewardText: [],
                     itemId: gameId(CADAVA_POTION),
                     modelZoom: 200,
+                    jingle: 'rs:quest_complete_3',
                 },
             },
         }),
