@@ -7,7 +7,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { wornGod } from './other-gods';
-import { EMPTY_ORB, FULL_ORB, QUEST_ID, RESEARCH_NOTES, SMALL_POUCH, Stage, VARROCK_MAGE, stageOf, stateOf } from './stages';
+import { EMPTY_ORB, FULL_ORB, QUEST_ID, RESEARCH_NOTES, SMALL_POUCH, Stage, stageOf, stateOf } from './stages';
 
 /**
  * The Mage of Zamorak in Varrock's Chaos Temple. Box by box as the films have him (stages.ts), and where they do not go the RuneScape
@@ -504,7 +504,7 @@ const openingFor = (stage: ReturnType<typeof stageOf>): Label => {
 };
 
 export const talkInVarrock: npcInteractionActionHandler = async ({ player, npc }) => {
-    const participants = [player, { npc: VARROCK_MAGE, key: 'mage' }];
+    const participants = [player, { npc, key: 'mage' }];
     if (wornGod(player)) {
         await dialogue(participants, [
             mage => [

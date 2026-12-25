@@ -39,13 +39,13 @@ export const JOE_MORE_BEERS = 2;
 export const pasteWater = (held: Holdings): string | null =>
     holds(held, BUCKET_OF_WATER) ? BUCKET_OF_WATER : holds(held, JUG_OF_WATER) ? JUG_OF_WATER : null;
 
+/** What goes into Aggie's skin paste besides the water. */
+export const PASTE_DRY = [REDBERRIES, POT_OF_FLOUR, ASHES] as const;
+
 /** Aggie's skin paste: ash, flour and water for the base, redberries for the colour. */
 export const pasteIngredients = (held: Holdings): string[] | null => {
     const water = pasteWater(held);
-    if (!water || !holds(held, REDBERRIES) || !holds(held, POT_OF_FLOUR) || !holds(held, ASHES)) {
-        return null;
-    }
-    return [REDBERRIES, POT_OF_FLOUR, water, ASHES];
+    return water && PASTE_DRY.every(key => holds(held, key)) ? [...PASTE_DRY, water] : null;
 };
 
 /** The disguise: a blonde wig, a skirt like Keli's and something to lighten the prince's skin. */

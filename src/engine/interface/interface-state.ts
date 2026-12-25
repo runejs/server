@@ -78,6 +78,11 @@ export interface WidgetClosedEvent {
     data?: number;
 }
 
+/** Something put over the game view, told from another by itself. */
+export interface ScreenCover {
+    readonly widgetId: number;
+}
+
 /**
  * Control's a Player's Game Interface state.
  */
@@ -88,8 +93,10 @@ export class InterfaceState {
     private readonly player: Player;
     /** What the place the player is in shows over the game view: a run's count, the Wilderness level. */
     private placeOverlay: number | null;
-    /** What lies over that for a while: a step of a fade, or darkness. */
-    private screenCover: number | null;
+    /** What a scene draws over the game view, over the place's own: a cracked lens. */
+    private picture: number | null;
+    /** What lies over them all for a while: a fade, or darkness. */
+    private screenCover: ScreenCover | null;
     private _chatOverlayWidget: number | null;
     /**
      * Whether the client is showing a chat dialogue (a level-up box), which it keeps in a slot of its own that
@@ -119,6 +126,7 @@ export class InterfaceState {
 
         this.widgetSlots = {};
         this.placeOverlay = null;
+        this.picture = null;
         this.screenCover = null;
         this._chatOverlayWidget = null;
         this.clearSlots();
@@ -183,9 +191,30 @@ export class InterfaceState {
         }
     }
 
-    /** Covers the game view and the place's overlay, for a fade or darkness. */
-    public coverScreen(widgetId: number): void {
-        this.setOverlay(() => (this.screenCover = widgetId));
+    /** Draws a scene's picture over the game view, in the place's overlay's stead, or with null takes it away. */
+    public showPicture(widgetId: number | null): void {
+        this.setOverlay(() => (this.picture = widgetId));
+    }
+
+    /**
+     * Covers the game view and what else is over it, for a fade or darkness. `fill` puts into the widget what the cache's own lacks, and
+     * is called before it is shown: the client starts its animations from the beginning as it shows it, the one there already too.
+     */
+    public coverScreen(widgetId: number, fill?: () => void): ScreenCover {
+        const cover = { widgetId };
+        if (fill) {
+            this.screenCover = cover;
+            fill();
+            this.player.outgoingPackets.showScreenOverlayWidget(widgetId);
+        } else {
+            this.setOverlay(() => (this.screenCover = cover));
+        }
+        return cover;
+    }
+
+    /** Whether a cover is still the one over the game view. */
+    public isCoveredBy(cover: ScreenCover): boolean {
+        return this.screenCover === cover;
     }
 
     /** Takes the cover off, and the place's overlay is back. */
@@ -430,6 +459,6 @@ export class InterfaceState {
     }
 
     public get screenOverlayWidget(): number | null {
-        return this.screenCover ?? this.placeOverlay;
+        return this.screenCover?.widgetId ?? this.picture ?? this.placeOverlay;
     }
 }

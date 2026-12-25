@@ -161,10 +161,23 @@ export class WalkingQueue {
      * had a step already, since the client is told of one a tick, nor where an encounter keeps the player.
      */
     public stepOnto(to: Position): boolean {
+        return this.scriptedStep(to, 1);
+    }
+
+    /** The same onto a tile two off, which the client shows as a run whatever the actor's own pace (OSRS recording 3209, t11751). */
+    public runOnto(to: Position): boolean {
+        const own = this.speed;
+        this.speed = 'run';
+        const taken = this.scriptedStep(to, 2);
+        this.speed = own;
+        return taken;
+    }
+
+    private scriptedStep(to: Position, reach: 1 | 2): boolean {
         const { x, y } = this.actor.position;
         const distance = Math.max(Math.abs(to.x - x), Math.abs(to.y - y));
         this.clear();
-        if (distance !== 1 || !turnClock.inProgress || this.steppedOn === turnClock.tick) {
+        if (distance !== reach || !turnClock.inProgress || this.steppedOn === turnClock.tick) {
             return false;
         }
         this._valid = true;

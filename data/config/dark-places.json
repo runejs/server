@@ -1,0 +1,27 @@
+{
+    "___source": "Where it is dark: 2009scape's DarkZone, the OSRS wiki's Darkness, and Jagex's Knowledge Base 2588 and 2749 for the first two. The gas is the wiki's map of the hazards laid over the 435's own floor (89% of the tiles agree, the rope's to the tile)",
+    "___keepsLight": "The Temple of Ikov's room below the dark stairs, lit: its dark copy is another room (Lost City 377's ikov_dungeon.rs2)",
+    "keepsLight": [{ "x": 2624, "y": 9752, "w": 64, "h": 24, "level": 0 }],
+    "places": [
+        {
+            "name": "Lumbridge Swamp Caves",
+            "areas": [{ "x": 3136, "y": 9536, "w": 128, "h": 64, "level": 0 }],
+            "gas": [
+                { "x": 3154, "y": 9584, "w": 20, "h": 12, "level": 0 },
+                { "x": 3201, "y": 9551, "w": 12, "h": 10, "level": 0 }
+            ],
+            "exit": { "object": 5946, "x": 3169, "y": 9572, "level": 0, "option": "climb", "within": 4 }
+        },
+        {
+            "name": "Falador Mole Lair",
+            "areas": [
+                { "x": 1728, "y": 5120, "w": 64, "h": 128, "level": 0 },
+                { "x": 1728, "y": 5120, "w": 64, "h": 128, "level": 1 }
+            ]
+        },
+        {
+            "name": "Mos Le'Harmless Cave",
+            "areas": [{ "x": 3712, "y": 9344, "w": 128, "h": 128, "level": 0 }]
+        }
+    ]
+}

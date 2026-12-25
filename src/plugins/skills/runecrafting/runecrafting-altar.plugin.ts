@@ -109,6 +109,8 @@ export default {
             itemIds: getEntityIds(talismans, 'id'),
             objectIds: getEntityIds(altars, 'entranceId'),
             walkTo: true,
+            // Held up two ticks after the last step, 20 of the 20 recorded (OSRS cap90 t10067, cap1636 t5181); Enter comes at one
+            scriptArriveDelay: true,
             handler: enterAltar,
         },
         {

@@ -309,6 +309,8 @@ export default {
             objectIds: furnacesToUse,
             itemIds: [...oreBars.keys()],
             walkTo: true,
+            // Lost City 377's smelt_ore; the other things a furnace is used for wait nothing there
+            scriptArriveDelay: true,
             handler: smeltOre,
         } as ItemOnObjectActionHook,
         {

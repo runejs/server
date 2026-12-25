@@ -1,5 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
-import { Interaction, type InteractionRequest, settled } from '@engine/world/actor/interaction';
+import { Interaction, type InteractionRequest, type InteractionTarget, settled } from '@engine/world/actor/interaction';
 import { createActorHarness, flushPromises } from '@engine/world/actor/utils/_testing';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
@@ -129,6 +129,7 @@ function createInteractionHarness() {
         start,
         walkTo,
         walkToReach,
+        tileFlags,
         canMoveTo,
         face,
         clearFaceActor,
@@ -280,6 +281,47 @@ describe('an interaction', () => {
 
             expect(run).toHaveBeenCalledTimes(1);
             expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+        });
+    });
+
+    describe('with a ground item to take', () => {
+        const at = new Position(3200, 3201, 0);
+        const item = { position: at, removed: false } as WorldItem;
+
+        it('should step onto its tile first, though it lies beside them', async () => {
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+            expect(run).not.toHaveBeenCalled();
+
+            await harness.advance(2);
+
+            expect(harness.actor.position).toEqual(at);
+            expect(run).toHaveBeenCalledTimes(1);
+        });
+
+        it('should take it from beside the table it lies on', async () => {
+            harness.tileFlags.mockImplementation((x, y) => (x === at.x && y === at.y ? 0x100 : 0));
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+
+            await harness.advance(1);
+
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+            expect(run).toHaveBeenCalledTimes(1);
+        });
+
+        it('should ask for the way as near to it as there is, for the table it may lie on', () => {
+            harness.start({ target: { kind: 'item', item: { ...item, position: new Position(3200, 3204, 0) } as WorldItem } });
+
+            expect(harness.walkToReach).toHaveBeenCalledWith(expect.any(Function), 16, { x: 3200, y: 3204, width: 1, length: 1 });
+        });
+
+        it('should take what lies beside them where they are frozen', async () => {
+            harness.isFrozen.mockReturnValue(true);
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.sendMessage).not.toHaveBeenCalled();
         });
     });
 
@@ -729,6 +771,27 @@ describe('an interaction', () => {
 
             const { x, y } = harness.actor.position;
             expect(Math.abs(x - 3200) + Math.abs(y - 3200)).toBe(1);
+        });
+
+        it('should act a turn after it stepped off the target, and at once when it walks up', async () => {
+            const beside = (actor: { position: Position }, target: InteractionTarget) =>
+                target.kind === 'actor' &&
+                Math.abs(actor.position.x - target.actor.position.x) + Math.abs(actor.position.y - target.actor.position.y) === 1;
+            const asInAFight = { pursuit: 'direct', repeat: true, arriveDelay: false, reach: beside } as const;
+            const under = { position: new Position(3200, 3200, 0), size: 1 } as Actor;
+            const run = harness.start({ ...asInAFight, target: { kind: 'actor', actor: under } });
+
+            await harness.advance(1);
+            expect(run).not.toHaveBeenCalled();
+            await harness.advance(1);
+            expect(run).toHaveBeenCalledTimes(1);
+
+            const { x, y } = harness.actor.position;
+            const twoOff = { position: new Position(x + 2, y, 0), size: 1 } as Actor;
+            const walkedUp = harness.start({ ...asInAFight, target: { kind: 'actor', actor: twoOff } });
+
+            await harness.advance(1);
+            expect(walkedUp).toHaveBeenCalledTimes(1);
         });
     });
 

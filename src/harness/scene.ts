@@ -1,3 +1,4 @@
+import { once } from 'events';
 import { mkdirSync } from 'fs';
 import { join, resolve } from 'path';
 import type { ModsConfig } from '@engine/mods/sources';
@@ -106,6 +107,8 @@ const SETTLE_TICKS = 1;
 const LOGIN_SCREEN = 10;
 const REGION_LOADING = 25;
 const FIRST_SYNC_TICK_BUDGET = 5;
+/** Real time between the steps of a client that reconnects, for the login server to answer it. */
+const RECONNECT_STEP_MS = 20;
 
 interface ClientStatus {
     gameStatus: number;
@@ -371,6 +374,31 @@ export class Scene {
 
     private serverPlayer(username: string = HARNESS_USERNAME): Player | null {
         return this.harness.world.findPlayer(username);
+    }
+
+    /**
+     * The first player's connection drops, the world goes on without it for as long as `meanwhile` has it, and their client reconnects by
+     * itself and takes the same character up again. Something has to keep the character in the world, or it is logged out.
+     */
+    public async dropConnection(time: Lockstep, meanwhile: (tick: (ticks: number) => Promise<void>) => Promise<void>): Promise<void> {
+        const character = this.serverPlayer()!;
+        const { socket } = character;
+        socket.destroy();
+        await once(socket, 'close');
+        if (!character.linkDead) {
+            throw new Error('Nothing keeps the player in the world without a connection.');
+        }
+        await meanwhile(ticks => this.harness.tickDriver!.advance(ticks));
+        // Until it is back there is only the dead connection's count of bytes, which the new one never reaches: none are waited for
+        const client = this.clientAt(0);
+        let inGame = false;
+        for (let step = 0; step < LOGIN_STEP_BUDGET && (character.linkDead || !inGame); step++) {
+            await new Promise(resolve => setTimeout(resolve, RECONNECT_STEP_MS));
+            ({ inGame } = await client.call<ClientStatus>('tick', { loops: 30, awaitBytes: 0, serverTick: time.tick }));
+        }
+        if (character.linkDead || !inGame) {
+            throw new Error(`The client did not reconnect within ${LOGIN_STEP_BUDGET} steps.`);
+        }
     }
 
     /** The second player's client is lost, `killed` or `frozen` (ClientProcess.lose), and the scene goes on without it. */

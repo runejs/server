@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Prince Ali Rescue played through the client: Hassan and Osman in Al Kharid, Ned's wig and rope, Aggie's yellow dye
@@ -32,6 +33,7 @@ describe('Prince Ali Rescue', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -138,6 +140,7 @@ describe('Prince Ali Rescue', () => {
             inventory: [{ itemId: id('rs:coins'), amount: STARTING_COINS }],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -204,7 +207,14 @@ describe('Prince Ali Rescue', () => {
             give(key);
         }
         await time.advance(1);
+        const packs = new Set<string>();
+        const watch = scene.world.tickComplete.subscribe(() =>
+            packs.add([held('rs:bucket_of_water'), held('rs:pot_of_flour'), held('rs:paste')].join(' ')),
+        );
         said = await talkTo('Aggie', ['Could you think of a way to make skin paste?', 'Yes please. Mix me some skin paste.']);
+        watch.unsubscribe();
+        // The water first, the rest as she hands over the paste: gfWdQJH2Pmc (15 January 2008), 6:00 to 6:06
+        expect([...packs]).toEqual(['1 1 0', '0 1 0', '0 0 1']);
         expect(said).toContain('Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch.');
         expect(said).toContain('That will make you look good at the Varrock dances.');
         expect([held('rs:paste'), held('rs:ashes'), held('rs:bucket_of_water'), held('rs:bucket')]).toEqual([1, 0, 0, 0]);
@@ -298,7 +308,7 @@ describe('Prince Ali Rescue', () => {
     it('will not unlock the door under Keli’s nose, and ties her up', async () => {
         await goTo(OUTSIDE_THE_CELL);
         await player.click((await prisonDoor()).ref, 'Open');
-        expect(await messagesOver(4)).toContain('The gate is locked.');
+        expect(await messagesOver(4)).toContain('The door is locked.');
         await use('rs:bronze_key');
         const door = await prisonDoor();
         const row = (await player.menuFor(door.ref)).menu.find(each => each.option.startsWith('Use'))!;
@@ -318,9 +328,12 @@ describe('Prince Ali Rescue', () => {
         await use('rs:bronze_key');
         const door = await prisonDoor();
         const row = (await player.menuFor(door.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        heard.splice(0);
         await player.click(door.ref, row.option);
         expect(await messagesOver(4)).toContain('You unlock the door.');
         expect(at()).toBe(`${DOOR_AT.x},${DOOR_AT.y}`);
+        // iron_door_open: UHv5WzFKTsg (16 March 2013) 11:26.1, and out again at 11:55.0
+        expect(heard.map(({ id }) => id)).toContain(71);
 
         const said = await talkTo('Prince Ali');
         expect(said).toContain('Prince, I come to rescue you.');
@@ -335,9 +348,11 @@ describe('Prince Ali Rescue', () => {
     }, 180_000);
 
     it('lets the player out of the cell, and Keli, back, calls her guards on them', async () => {
+        heard.splice(0);
         await player.click((await prisonDoor()).ref, 'Open');
         await time.advance(4);
         expect(at()).toBe(`${OUTSIDE_THE_CELL.x},${OUTSIDE_THE_CELL.y}`);
+        expect(heard.map(({ id }) => id)).toContain(71);
 
         for (let tick = 0; tick < 120 && !scene.world.npcList.some(npc => npc?.key === 'rs:lady_keli'); tick++) {
             await time.advance(1);
@@ -345,16 +360,14 @@ describe('Prince Ali Rescue', () => {
         await scene.world.spawnNpc('rs:jail_guard:917', new Position(3124, 3246, 0), 'SOUTH', 0, null, { respawn: false });
         const { npc } = await npcInReach('Lady Keli', 'Talk-to');
         await player.click(npc.ref, 'Talk-to');
-        const shouts: string[] = [];
-        for (let tick = 0; tick < 20 && !shouts.includes("Yes M'lady"); tick++) {
-            shouts.push(
-                ...(await time.advance(1)).observations
-                    .filter(observation => observation.type === 'npc.chat')
-                    .map(observation => String((observation as { text?: unknown }).text)),
-            );
+        let shouts: string[] = [];
+        for (let tick = 0; tick < 20 && shouts.length === 0; tick++) {
+            shouts = (await time.advance(1)).observations
+                .filter(observation => observation.type === 'npc.chat')
+                .map(observation => String((observation as { text?: unknown }).text));
         }
-        expect(shouts).toContain('You tricked me, and tied me up, Guards kill this stranger!!');
-        expect(shouts).toContain("Yes M'lady");
+        // In one tick: AYgahiNzRkw (18 February 2007) 4:36.0 and 4:39.2
+        expect(shouts).toEqual(expect.arrayContaining(['You tricked me, and tied me up, Guards kill this stranger!!', "Yes M'lady"]));
     }, 240_000);
 
     it('takes the 700 coins from Hassan and completes the quest', async () => {

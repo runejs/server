@@ -1735,7 +1735,8 @@
                 "equipment_slot": "off_hand",
                 "requirements": {
                     "skills": {
-                        "defence": 25
+                        "defence": 25,
+                        "magic": 25
                     }
                 },
                 "offensive_bonuses": {

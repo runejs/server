@@ -26,8 +26,6 @@ import { TravelLocations } from '@engine/world/config/travel-locations';
 import type { Direction } from '@engine/world/direction';
 import { WorldInstance } from '@engine/world/instances';
 import { ChunkManager } from '@engine/world/map/chunk-manager';
-import { type ConstructedRegion, onCustomMap } from '@engine/world/map/region';
-import { getTemplateLocalX, getTemplateLocalY } from '@engine/world/map/region';
 import { Position } from '@engine/world/position';
 import { slowTicks } from '@engine/world/slow-ticks';
 import { schedule } from '@engine/world/task';
@@ -113,6 +111,8 @@ export class World {
     public readonly npcList: Npc[] = new Array(World.MAX_NPCS).fill(null);
     private lastPlayerSlot = -1;
     private lastNpcSlot = -1;
+    /** Those who joined the world since the tick's turns began, raised in the turn of a player or an NPC. */
+    private raisedThisTick: Npc[] = [];
     public readonly chunkManager: ChunkManager = new ChunkManager();
     public readonly examine: ExamineCache = new ExamineCache();
     public readonly scenerySpawns: LandscapeObject[];
@@ -204,14 +204,8 @@ export class World {
 
         const objectChunk = this.chunkManager.getChunkForWorldPosition(objectPosition);
 
-        let customMap = false;
-        if (isPlayer(actor) && actor.metadata.customMap && onCustomMap(objectPosition)) {
-            customMap = true;
-            const templateMapObject = this.findCustomMapObject(actor, objectId, objectPosition);
-            if (templateMapObject) {
-                return { object: templateMapObject, cacheOriginal: true };
-            }
-        }
+        // An instance may have a map of its own there (a player's house)
+        const composed = isPlayer(actor) && actor.instance?.map?.covers(objectPosition) ? actor.instance.map : null;
 
         let cacheOriginal = true;
 
@@ -231,7 +225,9 @@ export class World {
             tileModifications = this.globalInstance.getTileModifications(objectPosition);
         }
 
-        let landscapeObject = customMap ? null : objectChunk.getFilestoreLandscapeObject(objectId, objectPosition);
+        let landscapeObject = composed
+            ? composed.objectAt(objectId, objectPosition)
+            : objectChunk.getFilestoreLandscapeObject(objectId, objectPosition);
         if (!landscapeObject) {
             const tileObjects = [...tileModifications.mods.spawnedObjects];
 
@@ -268,86 +264,6 @@ export class World {
             object: landscapeObject,
             cacheOriginal,
         };
-    }
-
-    /**
-     * Locates a map template object from the actor's active custom map (if applicable).
-     * @param actor The actor to find the object for.
-     * @param objectId The ID of the object to find.
-     * @param objectPosition The position of the copied object to find the template of.
-     */
-    public findCustomMapObject(actor: Actor, objectId: number, objectPosition: Position): LandscapeObject | null {
-        const map = (actor?.metadata?.customMap as ConstructedRegion) || null;
-
-        if (!map) {
-            return null;
-        }
-
-        const objectConfig = findObject(objectId);
-
-        if (!objectConfig) {
-            return null;
-        }
-
-        const objectChunk = this.chunkManager.getChunkForWorldPosition(objectPosition);
-        const mapChunk = activeWorld.chunkManager.getChunkForWorldPosition(map.renderPosition);
-
-        const chunkIndexX = objectChunk.position.x - (mapChunk.position.x - 2);
-        const chunkIndexY = objectChunk.position.y - (mapChunk.position.y - 2);
-
-        const objectTile = map.chunks[actor.position.level][chunkIndexX][chunkIndexY];
-
-        const tileX = objectTile.templatePosition.x;
-        const tileY = objectTile.templatePosition.y;
-        const tileOrientation = objectTile.orientation;
-
-        const objectLocalX = objectPosition.x - (objectChunk.position.x + 6) * 8;
-        const objectLocalY = objectPosition.y - (objectChunk.position.y + 6) * 8;
-
-        const mapTemplateWorldX = tileX;
-        const mapTemplateWorldY = tileY;
-        const mapTemplateChunk = activeWorld.chunkManager.getChunkForWorldPosition(
-            new Position(mapTemplateWorldX, mapTemplateWorldY, objectPosition.level),
-        );
-
-        const templateLocalX = getTemplateLocalX(
-            tileOrientation,
-            objectLocalX,
-            objectLocalY,
-            objectConfig?.rendering?.sizeX || 1,
-            objectConfig?.rendering?.sizeY || 1,
-        );
-        const templateLocalY = getTemplateLocalY(
-            tileOrientation,
-            objectLocalX,
-            objectLocalY,
-            objectConfig?.rendering?.sizeX || 1,
-            objectConfig?.rendering?.sizeY || 1,
-        );
-
-        const templateObjectPosition = new Position(
-            mapTemplateWorldX + templateLocalX,
-            mapTemplateWorldY + templateLocalY,
-            objectPosition.level,
-        );
-        const realObject = mapTemplateChunk.getFilestoreLandscapeObject(objectId, templateObjectPosition);
-
-        if (!realObject) {
-            return null;
-        }
-
-        realObject.x = objectPosition.x;
-        realObject.y = objectPosition.y;
-        realObject.level = objectPosition.level;
-
-        let rotation = realObject.orientation + objectTile.orientation;
-        if (rotation > 3) {
-            rotation -= 4;
-        }
-
-        realObject.orientation = rotation;
-
-        return realObject || null;
     }
 
     /**
@@ -688,6 +604,7 @@ export class World {
         } catch (error) {
             failed('scheduled work', error);
         }
+        this.raisedThisTick = [];
 
         if (activePlayers.length !== 0) {
             // An NPC nobody is near, with nothing to do but wander, skips its turn: thousands of them across the map
@@ -729,8 +646,11 @@ export class World {
             }
 
             slowTicks.stage('updates to clients');
+            const raised = this.raisedThisTick;
+            this.raisedThisTick = [];
             await forEach(activePlayers, player => player.update());
-            await forEach([...activePlayers, ...activeNpcs], actor => actor.reset());
+            // With the NPCs raised during the turns: they have been seen too, and would play their first animation twice
+            await forEach([...activePlayers, ...activeNpcs, ...raised], actor => actor.reset());
             // A paused NPC something marked for an update anyway (a world event): cleared, so no one later sees it late
             await forEach(
                 pausedNpcs.filter(npc => npc.updateFlags.updateBlockRequired || npc.metadata.teleporting),
@@ -879,6 +799,7 @@ export class World {
         this.lastNpcSlot = index;
         npc.worldIndex = index;
         this.npcList[index] = npc;
+        this.raisedThisTick.push(npc);
         npc.enterMap(this.npcTree);
         await npc.init();
         return true;

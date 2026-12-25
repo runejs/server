@@ -3,12 +3,12 @@ import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { readJournal, talkThrough } from './talk';
+import { dialogueLine, readJournal, talkThrough, talkUntil } from './talk';
 import type { Lockstep } from './time';
 
 /**
  * Sheep Shearer played through the client: Fred's start as recording 1718 has it, five balls of wool handed in, a
- * relog, The Thing (the penguin in a sheep's coat) sheared at and told to Fred, and the last fifteen balls for the pay:
+ * relog, The Thing (the penguin in a sheep's coat) sheared at and told to Fred, one more ball, and the last fourteen for the pay:
  * 60 coins and 150 Crafting experience.
  */
 describe('Sheep Shearer', () => {
@@ -41,10 +41,18 @@ describe('Sheep Shearer', () => {
             .filter(observation => observation.type === 'message.ReceiveChatboxMessage')
             .map(observation => String(observation.message));
 
-    const talkToFred = async (choices: string[] = [], maxTicks?: number): Promise<string> => {
+    const goUpToFred = async (): Promise<void> => {
         const fred = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Fred the Farmer')!;
         await player.click(fred.ref, 'Talk-to');
+    };
+    const talkToFred = async (choices: string[] = [], maxTicks?: number): Promise<string> => {
+        await goUpToFred();
         return talkThrough(player, time, choices, maxTicks);
+    };
+    /** Talks to him until this line is on the screen, and leaves it there. */
+    const talkToFredUntil = async (line: string): Promise<void> => {
+        await goUpToFred();
+        await talkUntil(player, time, interfaces => dialogueLine(interfaces, line) !== undefined, ["I'm back!"]);
     };
 
     beforeAll(async () => {
@@ -215,7 +223,20 @@ describe('Sheep Shearer', () => {
         });
     });
 
-    describe('the last fifteen balls', () => {
+    describe('a ball dropped while Fred asks for it', () => {
+        it('is neither taken nor counted', async () => {
+            server().giveItem(id('rs:ball_of_wool'));
+            await time.advance(1);
+            const counted = stage();
+            await talkToFredUntil("Give 'em here then.");
+            server().removeFirstItem(id('rs:ball_of_wool'));
+            expect(await talkThrough(player, time, [], 40)).not.toContain('You give Fred');
+            expect(stage()).toBe(counted);
+        }, 120_000);
+    });
+
+    describe('one more, then the last fourteen balls', () => {
+        let one: string;
         let said: string;
         let scroll: string[];
         let coins: number;
@@ -223,7 +244,10 @@ describe('Sheep Shearer', () => {
 
         beforeAll(async () => {
             craftingBefore = server().skills.crafting.exp;
-            for (let i = 0; i < 15; i++) {
+            server().giveItem(id('rs:ball_of_wool'));
+            await time.advance(1);
+            one = await talkToFred(["I'm back!"]);
+            for (let i = 0; i < 14; i++) {
                 server().giveItem(id('rs:ball_of_wool'));
             }
             await time.advance(1);
@@ -233,6 +257,11 @@ describe('Sheep Shearer', () => {
                 .inventory.items.filter(item => item?.itemId === id('rs:coins'))
                 .reduce((sum, item) => sum + item!.amount, 0);
         }, 120_000);
+
+        it('calls one of them "a ball"', () => {
+            expect(one).toContain('You give Fred a ball of wool.');
+            expect(one).toContain('I need 14 more before I can pay you.');
+        });
 
         it('ends with the last of them and Fred paying', () => {
             expect(said).toContain("That's the last of them.");
@@ -247,6 +276,25 @@ describe('Sheep Shearer', () => {
             expect(scroll).toContain('You have completed the Sheep Shearer Quest!');
             expect(coins).toBe(60);
             expect(server().skills.crafting.exp - craftingBefore).toBe(150);
+        });
+    });
+
+    describe('a player who logs out over "That\'s the last of them."', () => {
+        beforeAll(async () => {
+            // The quest once more, one ball short
+            server().interfaceState.closeAllSlots();
+            await talkThrough(player, time, [], 30);
+            Object.assign(server().getQuest(QUEST), { complete: false, progress: 20 });
+            server().giveItem(id('rs:ball_of_wool'));
+            await time.advance(1);
+            await talkToFredUntil("That's the last of them.");
+            expect(balls()).toBe(0);
+            expect(server().getQuest(QUEST).complete).toBe(false);
+            await scene.relog(time);
+        }, 180_000);
+
+        it('has been paid for the wool Fred has', () => {
+            expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         });
     });
 });

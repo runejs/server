@@ -54,7 +54,8 @@ const thePackage = (player: Player): DialogueTree => {
         }),
         aubury => [
             Mood.neutral,
-            `This... is incredible. Please, give me a few moments to quickly look over this, and then talk to me again.`,
+            // UNVERIFIED (CW-115): "this" twice, on film (khWXGF8spNs, 21 July 2007, 2:31); Lost City 377 has it once. A film of 2006 would settle it.
+            `This... this is incredible. Please, give me a few moments to quickly look over this, and then talk to me again.`,
         ],
     ];
 };
@@ -74,7 +75,8 @@ export const talkToAubury: npcInteractionActionHandler = async ({ player, npc })
             ],
             aubury => [
                 Mood.neutral,
-                `Combined with the information I had already already collated regarding the Rune Essence, I think we have finally unlocked the power to`,
+                // UNVERIFIED (CW-115): "already" once, on film (khWXGF8spNs, 21 July 2007, 2:45); Lost City 377 has it twice. A film of 2006 would settle it.
+                `Combined with the information I had already collated regarding the Rune Essence, I think we have finally unlocked the power to`,
             ],
             aubury => [
                 Mood.neutral,

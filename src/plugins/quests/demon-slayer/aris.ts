@@ -1,7 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { schedule } from '@engine/world/task';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
@@ -18,24 +20,43 @@ import { QUEST_ID, Stage, setStage, stageOf } from './stages';
  */
 
 /**
- * Her crystal ball, as OSRS recorded it (recordings 1723, t10369-10373, and 1843, t3219-3222): taken up, glowing with
- * each line she reads in it, and put back, each with its spot anim and sound. Only the first and last have an animation
- * of their own. 2971 is heard within five tiles there; here by the player.
+ * Her crystal ball, as OSRS recorded it (recordings 1723, t10369-10373, and 1843, t3219-3222): taken up, looked into, and put
+ * back, each with its spot anim and sound. While she looks into it, it glows and hums every tick however slowly she is read: on a
+ * film of 16 March 2013 (DAi7yl-AZug) from 0:13.6 to 0:19.7, and on fourteen ticks running in recording 75 (t20601), for all
+ * within five tiles; the rest is the player's own to hear.
  */
 const CRYSTAL_BALL = {
     attaining: { animation: 4614, graphics: 779, sound: 'rs:sound/ds_crystal_ball_start' },
-    reading: { animation: null, graphics: 780, sound: 'rs:sound/ds_crystal_ball_anim' },
     returning: { animation: 4615, graphics: 781, sound: 'rs:sound/ds_crystal_ball_end' },
 } as const;
+const GLOWING = { graphics: 780, sound: 'rs:sound/ds_crystal_ball_anim', heardWithin: 5 };
+
+/** Whose future she is looking into. */
+const lookedInto = new WeakSet<Player>();
 
 const useBall = (player: Player, npc: Npc, step: keyof typeof CRYSTAL_BALL) =>
     execute(() => {
         const { animation, graphics, sound } = CRYSTAL_BALL[step];
-        if (animation !== null) {
-            npc.playAnimation(animation);
-        }
+        lookedInto.delete(player);
+        npc.playAnimation(animation);
         npc.playGraphics({ id: graphics, height: 0, delay: 0 });
         player.playSound(sound);
+    });
+
+const glow = async (player: Player, npc: Npc): Promise<void> => {
+    do {
+        npc.playGraphics({ id: GLOWING.graphics, height: 0, delay: 0 });
+        activeWorld.playLocationSound(npc.position, npc.instance.instanceId, GLOWING.sound, 1, GLOWING.heardWithin, GLOWING.heardWithin);
+        await schedule(1);
+        // Until she puts it back, or the player walks off in the middle of it
+    } while (lookedInto.has(player) && player.interfaceState.chatboxWidget && npc.exists);
+    lookedInto.delete(player);
+};
+
+const lookIntoBall = (player: Player, npc: Npc) =>
+    execute(() => {
+        lookedInto.add(player);
+        void glow(player, npc);
     });
 
 /** The incantation as Aris says it: the player's own five words, "Purchai... Aber... Gabindo... Carlem... Camerinthum". */
@@ -175,11 +196,9 @@ const startParts = (player: Player, npc: Npc, onVision: () => void): Parts<Start
                     Mood.happy,
                     `Come closer, and listen carefully to what the future holds for you, as I peer into the swirling mists of the crystal ball.`,
                 ],
-                useBall(player, npc, 'reading'),
+                lookIntoBall(player, npc),
                 aris => [Mood.neutral, `I can see images forming. I can see you.`],
-                useBall(player, npc, 'reading'),
                 aris => [Mood.confused, `You are holding a very impressive looking sword. I'm sure I recognise that sword...`],
-                useBall(player, npc, 'reading'),
                 aris => [Mood.confused, `There is a big dark shadow appearing now.`],
                 useBall(player, npc, 'returning'),
                 aris => [Mood.scared, `Aaargh!`],

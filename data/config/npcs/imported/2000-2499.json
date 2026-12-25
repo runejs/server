@@ -19111,7 +19111,52 @@
                 "walk": 2396
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 3,
+            "attack": 5,
+            "strength": 1,
+            "defence": 45,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 2,
+            "slash": 2,
+            "crush": 5,
+            "magic": 2,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2397,
+            "defend": 2399,
+            "death": 2398
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 819,
+                "defend": 821,
+                "death": 820
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:proboscis",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki, its page of 24 May 2026: levels, speed and drops; animations and sounds recorded (OSRS, captures 1858 and 1102)"
     },
     "rs:mosquito_swarm": {
         "cache": {
@@ -19124,7 +19169,52 @@
                 "walk": 2396
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 9,
+            "attack": 10,
+            "strength": 1,
+            "defence": 45,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 2,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 2,
+            "slash": 2,
+            "crush": 5,
+            "magic": 2,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2397,
+            "defend": 2399,
+            "death": 2398
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 819,
+                "defend": 821,
+                "death": 820
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:proboscis",
+                "frequency": "always",
+                "amount": 3
+            }
+        ],
+        "drop_source": "OSRS wiki, its page of 24 May 2026: levels, speed and drops; animations and sounds recorded (OSRS, captures 1858 and 1102)"
     },
     "rs:mosquito_swarm:2495": {
         "cache": {
@@ -19137,7 +19227,52 @@
                 "walk": 2396
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 15,
+            "attack": 15,
+            "strength": 1,
+            "defence": 45,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 2,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 2,
+            "slash": 2,
+            "crush": 5,
+            "magic": 2,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2397,
+            "defend": 2399,
+            "death": 2398
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 819,
+                "defend": 821,
+                "death": 820
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:proboscis",
+                "frequency": "always",
+                "amount": 5
+            }
+        ],
+        "drop_source": "OSRS wiki, its page of 24 May 2026: levels, speed and drops; animations and sounds recorded (OSRS, captures 1858 and 1102)"
     },
     "rs:tribesman:2496": {
         "cache": {
@@ -19411,7 +19546,10 @@
             "magic": 0,
             "ranged": 0
         },
-        "animations": {},
+        "animations": {
+            "defend": 430,
+            "death": 836
+        },
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -19447,6 +19585,13 @@
                 "attack": 151,
                 "defend": 1266
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:tribal_mask",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     }
 }

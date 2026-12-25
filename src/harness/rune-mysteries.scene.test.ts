@@ -5,6 +5,7 @@ import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { type Heard, listen } from './util/listen';
 import { standBeside } from './util/stand-beside';
 
 /**
@@ -23,6 +24,7 @@ describe('Rune Mysteries', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const has = (key: string) => server().inventory.has(findItem(key)!.gameId);
@@ -53,6 +55,7 @@ describe('Rune Mysteries', () => {
         // wanders in, as in 2006, and a hit closes a conversation, as it did then (OSRS recordings, Lost City 377)
         scene.placePlayer({ at: BESIDE_DUKE, skills: { attack: 20, strength: 20, defence: 20, hitpoints: 20 } });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -85,6 +88,19 @@ describe('Rune Mysteries', () => {
         expect(has('rs:research_package')).toBe(true);
     }, 120_000);
 
+    it('has Sedridor cast a lost package back', async () => {
+        server().removeFirstItem('rs:research_package');
+        const sedridor = scene.world.npcList.find(npc => npc?.name === 'Sedridor')!;
+        const moves = jest.spyOn(sedridor, 'playAnimation');
+        const said = await talkTo('Sedridor');
+        expect(said).toContain('will be able to teleport it back here without too much effort.');
+        expect(await talkThrough(player, time, [], 30)).toContain('Ok, I have retrieved it.');
+        // The OSRS wiki's transcript of 31 March 2021: "casts a spell, that looks like a teleport"
+        expect(moves.mock.calls.flat()).toContain(1818);
+        moves.mockRestore();
+        expect(has('rs:research_package')).toBe(true);
+    }, 120_000);
+
     it('has the 2009 journal for the package', async () => {
         const journal = await readJournal(player, time, 'Rune Mysteries Quest');
         expect(journal.text).toContain('I should take this Research Package to Aubury in Varrock');
@@ -95,6 +111,7 @@ describe('Rune Mysteries', () => {
 
     it('has Aubury take the package, then give his notes', async () => {
         await goTo(BESIDE_AUBURY);
+        heard.splice(0);
         const handed = await talkTo('Aubury', ['I have been sent here with a package for you.']);
         expect(handed).toContain('You hand Aubury the research package.');
         expect(stage()).toBe(4);
@@ -102,10 +119,13 @@ describe('Rune Mysteries', () => {
         expect(notes).toContain('Aubury gives you his research notes.');
         expect(stage()).toBe(5);
         expect(has('rs:notes')).toBe(true);
+        // Nothing is heard as things change hands: 3DFPeYm6GAI (9 March 2013)
+        expect(heard).toEqual([]);
     }, 180_000);
 
     it('ends with Sedridor telling the secret and giving the talisman back', async () => {
         await goTo(BESIDE_SEDRIDOR);
+        heard.splice(0);
         const said = await talkTo('Sedridor');
         expect(said).toContain("This rock was called the 'Rune Essence' by the magicians who studied its powers.");
         expect(said).toContain('You hand the head wizard the research notes. He hands you back the Air Talisman.');
@@ -113,6 +133,8 @@ describe('Rune Mysteries', () => {
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(has('rs:air_talisman')).toBe(true);
         expect(has('rs:notes')).toBe(false);
+        // Nor here, but for quest_complete_3
+        expect(heard.map(({ id }) => id)).toEqual([154]);
     }, 240_000);
 
     it('lets Aubury send the player into the Rune Essence mine', async () => {

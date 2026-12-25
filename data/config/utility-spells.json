@@ -52,6 +52,10 @@
         ],
         "telegrab": [
             {
+                "line": "It seems to be firmly on the hook. I cannot get that this way.",
+                "items": ["rs:white_apron:7957"]
+            },
+            {
                 "line": "I can't use Telekinetic Grab on this object.",
                 "items": [
                     "rs:holy_grail",

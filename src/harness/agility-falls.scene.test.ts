@@ -14,6 +14,8 @@ import { shortcutUser } from './util/use-shortcut';
 type Tile = [number, number];
 const SHILO_LOG = 2332;
 /** Taverley's pipe needs it, the highest of them. */
+/** A lit bullseye lantern, for the stones in the swamp's caves: water does not put it out. */
+const LANTERN = 4550;
 const LEVEL = 70;
 /** The stones are sure from 70 up. */
 const STONES_LEVEL = 60;
@@ -57,7 +59,7 @@ describe('falling off agility shortcuts', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 72 });
-        scene.placePlayer({ at: { x: 3149, y: 9906 }, skills: { agility: LEVEL, hitpoints: 99 } });
+        scene.placePlayer({ at: { x: 3149, y: 9906 }, skills: { agility: LEVEL, hitpoints: 99 }, inventory: [LANTERN] });
         const begun = await scene.begin();
         time = begun.time;
         user = shortcutUser(scene, begun.player, time);
