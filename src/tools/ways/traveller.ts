@@ -243,6 +243,7 @@ export class Traveller {
         player.interfaceState.closeAllSlots();
         // Nobody is watching their screen
         player.update = () => Promise.resolve();
+        player.save = () => undefined;
         player.teleport(new Position(x, y, level));
         return player;
     }
@@ -282,14 +283,9 @@ export class Traveller {
         player.interfaceState.closeWidget('chatbox', box.widgetId, 1 + row);
     }
 
+    /** Out of the world as anybody who logs out: one who is still in the list of an instance is kept in memory, and there are thousands. */
     private leave(player: Player): void {
-        try {
-            player.lock.breakAll('logout');
-        } catch {
-            // Whatever held them was no more ready for it than a player who is torn away
-        }
         player.interfaceState.closeAllSlots();
-        this.world.chunkManager.getChunkForWorldPosition(player.position).removePlayer(player);
-        this.world.deregisterPlayer(player);
+        player.logout();
     }
 }
