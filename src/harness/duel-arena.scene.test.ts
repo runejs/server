@@ -1,7 +1,7 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
+import { Position } from '@engine/world/position';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
-import { freeTileAround } from '@plugins/combat/core/squares';
 import { HOSPITAL, OBSTACLE_RINGS, PLAIN_RINGS } from '@plugins/minigames/duel-arena/arenas';
 import type { PlayerChannel, WidgetView } from './player';
 import type { PlayerPlacement } from './save';
@@ -125,11 +125,13 @@ describe('duels at the Duel Arena', () => {
         }
     };
 
-    /** A ring is wider than the view: puts the second player beside the first, wherever there is room. */
+    /** A ring is wider than the view, and its walls hide who stands under them: both go to the middle of theirs, side by side. */
     const bringTogether = async (): Promise<void> => {
-        const near = freeTileAround(two(), one().position, 1, 1)!;
-        two().teleport(near);
-        await time.advance(2);
+        const { x, y, w, h } = PLAIN_RINGS.find(area => areaContains(area, one().position))!;
+        const middle = new Position(x + Math.floor(w / 2), y + Math.floor(h / 2), 0);
+        one().teleport(middle);
+        two().teleport(new Position(middle.x + 1, middle.y, 0));
+        await time.advance(3);
     };
 
     /** Fights until one of them is dying and back, or gives up waiting. */
