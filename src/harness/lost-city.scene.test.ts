@@ -59,6 +59,8 @@ describe('Lost City', () => {
     ];
     const OUTSIDE_THE_SHED = { x: 3201, y: 3169 };
     const SHED_DOOR: Thing = { id: 2406, at: { x: 3202, y: 3169 } };
+    /** The same planks standing open. */
+    const SHED_DOOR_OPEN = 10363;
     const RING: Thing = { id: 12094, at: { x: 2452, y: 4473 } };
     const MARKET_DOOR: Thing = { id: 12047, at: { x: 2469, y: 4437 } };
     const MILL_LADDER = { x: 2403, y: 4458 };
@@ -238,6 +240,7 @@ describe('Lost City', () => {
         const vanishes = tickOf(each => each.type === 'self.animation' && each.id === VANISH);
         expect(shimmers).toBeGreaterThanOrEqual(0);
         expect([vanishes - shimmers, tickOf(each => each.type === 'self.animation' && each.id === APPEAR) - shimmers]).toEqual([1, 2]);
+        expect(tickOf(each => each.type === 'message.CreateObject' && each.id === SHED_DOOR_OPEN)).toBe(shimmers);
         expect(tickOf(each => each.type === 'self.graphic')).toBe(-1);
         expect(tickOf(each => each.type === 'message.PlaySound' && each.soundId === FAIRY_TELEPORT)).toBe(-1);
         expect(at()).toEqual([RING.at.x, RING.at.y, 0]);

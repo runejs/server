@@ -12,7 +12,8 @@ import { DRAMEN_STAFF, QUEST_ID, Stage, stageOf } from './stages';
  * 3173, ticks 6703 to 6707); Lost City 377 has the spells' teleport. The door is heard and the crossing is not (SJXpaIaoze0, 13 March
  * 2013, 10:55 to 10:58), though OSRS now has a sound with it. The staff has to be worn.
  */
-const DOOR_LEAF = 1532;
+/** The shed's own door standing open, `zanarisdoor_open`: the planks of ycZSArj7FPE, 8:23, not the yellow house door Lost City hangs there. */
+const DOOR_LEAF = 10363;
 const THE_RING = new Position(2452, 4473, 0);
 const OUTSIDE_THE_SHED = new Position(3201, 3169, 0);
 
