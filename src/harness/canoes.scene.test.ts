@@ -14,6 +14,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * Canoes through the client, at the real Lumbridge station, held to OSRS's recorded trips tick by tick (cap1723, Lumbridge
@@ -28,6 +29,8 @@ const widgetRef = (widgetId: number, child: number): string => `widget:${(widget
 
 class Trip {
     public scene!: Scene;
+    /** The station the player is at. */
+    public here = LUMBRIDGE;
     public player!: PlayerChannel;
     public time!: Lockstep;
 
@@ -47,11 +50,11 @@ class Trip {
     /** The station, named by the stage the client draws, so found by where it stands. */
     public async station() {
         const { entities } = await this.player.look();
-        return entities.find(({ type, at }) => type === 'object' && at.x === LUMBRIDGE.at.x && at.y === LUMBRIDGE.at.y)!;
+        return entities.find(({ type, at }) => type === 'object' && at.x === this.here.at.x && at.y === this.here.at.y)!;
     }
 
     public async click(option: string): Promise<void> {
-        await this.player.click((await this.station()).ref, option);
+        await clickInView(this.player, this.time, (await this.station()).ref, option);
     }
 
     /** What the client got, by tick: animations, sounds, lines, moves, Woodcutting XP. */
@@ -78,15 +81,10 @@ class Trip {
         return seen;
     }
 
-    /** A choice on the shaping interface. The harness cannot attribute a click on any but the log's text button. */
+    /** A click in the middle of a canoe's picture on the shaping interface, where the client offers to make it. */
     public async shape(name: string): Promise<void> {
-        const type = canoe(name);
-        if (type.dimLayer === null) {
-            await this.player.click(widgetRef(SHAPE_WIDGET, type.shapeButtons[1]));
-        } else {
-            // Not awaited: the carving takes ticks
-            void this.self.actionPipeline.call('button', this.self, SHAPE_WIDGET, type.shapeButtons[1]);
-        }
+        const { x, y, width, height } = (await this.widget(SHAPE_WIDGET, canoe(name).litLayer))!;
+        await this.player.menuPick(x + width / 2, y + height / 2, `Make ${name} canoe`);
     }
 
     public async widget(widgetId: number, child: number): Promise<WidgetView | undefined> {
@@ -240,10 +238,29 @@ describe('canoes that cannot, and players who cannot', () => {
         const shown = await Promise.all(CANOE_STATIONS.map(async ({ layer }) => (await trip!.widget(DESTINATION_WIDGET, layer))?.visible));
         expect(shown).toEqual([false, true, false, false]);
         expect((await trip.widget(DESTINATION_WIDGET, WILDERNESS_POND.layer))?.visible).toBe(false);
-        // Nor by asking anyway
+        // Nor by asking anyway: no client can, with the option hidden, so the request is made by hand
         void trip.self.actionPipeline.call('button', trip.self, DESTINATION_WIDGET, EDGEVILLE.travelButtons[0]);
         await trip.time.advance(4);
         expect((await trip.player.look()).self.position).toEqual(BOARD_AT);
+    }, 240_000);
+
+    it("goes to the Champions' Guild in a dugout, and home from there in a stable one", async () => {
+        const guild = CANOE_STATIONS[1];
+        trip = await Trip.at(FELL_AT, 99, AXE_ITEM.rune);
+        for (const [name, paid, from, to] of [
+            ['dugout', 60, LUMBRIDGE, guild],
+            ['stable dugout', 90, guild, LUMBRIDGE],
+        ] as const) {
+            trip.here = from;
+            const before = trip.self.skills.woodcutting.exp;
+            await trip.toTheMap(name);
+            expect(trip.self.skills.woodcutting.exp - before).toBeCloseTo(paid);
+            const [button] = to.travelButtons;
+            await trip.player.click(widgetRef(DESTINATION_WIDGET, button));
+            const heard = (await trip.watch(36)).filter(([, what]) => what === 'ReceiveChatboxMessage').map(([, , line]) => line);
+            expect(heard).toContain(`You arrive at ${to.arrivalName}.`);
+            expect((await trip.player.look()).self.position).toMatchObject(to.lands);
+        }
     }, 240_000);
 
     it('takes a waka into the Wilderness, where the player walks back', async () => {

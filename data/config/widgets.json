@@ -150,22 +150,22 @@
                 "log": {
                     "litLayer": 8,
                     "dimLayer": null,
-                    "buttons": [8, 24]
+                    "buttons": [24]
                 },
                 "dugout": {
                     "litLayer": 6,
                     "dimLayer": 32,
-                    "buttons": [6, 37, 32]
+                    "buttons": [25, 37]
                 },
                 "stableDugout": {
                     "litLayer": 3,
                     "dimLayer": 35,
-                    "buttons": [3, 38, 35]
+                    "buttons": [26, 38]
                 },
                 "waka": {
                     "litLayer": 13,
                     "dimLayer": 29,
-                    "buttons": [13, 39, 29]
+                    "buttons": [27, 39]
                 }
             }
         },
