@@ -226,9 +226,25 @@ describe("Tai Bwo Wannai's cleanup", () => {
         await until('the trees', () => at()[0] === 2820);
         await player.walkTo(2818, 3084);
         await until('the gate', () => at()[0] === 2818);
+        // Asked first, with no log in the pack; stays, and then goes (OSRS 1757 t22020)
+        for (const [answer, x] of [
+            ['Erk! No, I want to stay in the grove.', 2817],
+            ['Yes, I wanna get out of here!', 2816],
+        ] as const) {
+            await click(9039, [2817, 3084], 'Open');
+            const asked = (await new Conversation(player, time).through([answer])).join(' ');
+            expect(asked).toContain("You don't seem to have any Teak or Mahogany logs. Are you sure you wish to leave?");
+            await until(answer, () => at()[0] === x);
+            await time.advance(2);
+        }
+        expect(before - amountOf('rs:trading_sticks')).toBe(100);
+        // And with one goes as they please
+        self().giveItem('rs:teak_logs');
+        self().teleport(new Position(2817, 3084, 0));
+        await time.advance(2);
         await click(9039, [2817, 3084], 'Open');
         await until('the village', () => at()[0] === 2816);
-        expect(before - amountOf('rs:trading_sticks')).toBe(100);
+        self().removeFirstItem(gameId('rs:teak_logs'));
     });
 
     it('has a skewer made of a spar, and a spider put on it', async () => {

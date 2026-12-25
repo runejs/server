@@ -13,11 +13,10 @@ import { asks, choose, say, says } from './talk';
  * The hardwood grove, whose teak and mahogany Murcaily tends: 100 trading sticks each time one goes in (Jagex's Knowledge Base, article
  * 1987), asked for at the gate or paid at once by its second option, and nothing to come out. Whoever has not helped the village may go
  * in all the same, but not cut: the gate, the talk for that and the trees' line are recorded (OSRS, captures 1858 at 20684 and 1102 at
- * 17304).
+ * 17304), and so is the warning to whoever leaves without a log (1757 at 22020).
  *
  * UNVERIFIED (CW-105): Murcaily's question to one who has helped, here his line of today for those who go in free with the price in it;
- * what one hears who cannot pay; and the warning to whoever leaves without a log, which the OSRS wiki mentions without its words and
- * which is not here. A film or a recording of each would settle it.
+ * and what one hears who cannot pay. A film or a recording of each would settle it.
  */
 const DOORS = { left: 9038, right: 9039, leftOpen: 9040, rightOpen: 9041 };
 const DOOR_SOUND = 40;
@@ -26,6 +25,7 @@ const STICKS = 'rs:trading_sticks';
 const TREES = ['rs:object/9034', 'rs:object/9036'];
 const GROVE = { x: 2817, y: 3076, w: 14, h: 16, level: 0 };
 const MURCAILY = 'rs:murcaily';
+const LOGS = ['rs:teak_logs', 'rs:mahogany_logs'];
 
 const goThrough = ({ player, object }: ObjectInteractionAction): Promise<void> =>
     walkThroughDoubleDoor(player, object, DOORS, onDoorAxis(player, object), DOOR_SOUND);
@@ -53,6 +53,28 @@ const payAndGoIn = async (action: ObjectInteractionAction): Promise<void> => {
     await goThrough(action);
 };
 
+const LEAVE = 'Yes, I wanna get out of here!';
+const STAY = 'Erk! No, I want to stay in the grove.';
+
+/** Out through the gate: whoever has no log to show for it is asked first. */
+const leaves = async (action: ObjectInteractionAction): Promise<void> => {
+    const { player } = action;
+    if (LOGS.some(log => player.inventory.has(gameId(log)))) {
+        await goThrough(action);
+        return;
+    }
+    const isRead = await dialogue([player], [text => "You don't seem to have any Teak or Mahogany logs.\nAre you sure you wish to leave?"]);
+    if (!isRead || (await choose({ player, npc: MURCAILY }, LEAVE, STAY)) !== LEAVE) {
+        return;
+    }
+    try {
+        await onTheirTurn(player);
+    } catch {
+        return;
+    }
+    await goThrough(action);
+};
+
 const ANYWAY = 'I just want to go in anyway.';
 const PAY = `I'll pay ${PRICE} trading sticks.`;
 const PASS_BY = "Nah thanks, I'll give it a miss at the moment I think.";
@@ -62,7 +84,7 @@ const gate =
     async (action: ObjectInteractionAction): Promise<void> => {
         const { player, object } = action;
         if (onDoorAxis(player, object)) {
-            await goThrough(action);
+            await leaves(action);
             return;
         }
         const talk = { player, npc: MURCAILY };
