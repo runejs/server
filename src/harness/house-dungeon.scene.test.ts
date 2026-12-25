@@ -120,6 +120,8 @@ describe('the dungeon under a house', () => {
     });
 
     it('has a ladder up, which opens the trapdoor', async () => {
+        // Out of the cage, which was built around whoever stood on its floor
+        await home.standIn(BELOW, { x: 1, y: 5 });
         await home.use(Id.ladder.place, 'Build');
         await take(394, 0);
         expect(below('oubliette').pieces.ladder).toBe('oak_ladder');

@@ -40,7 +40,7 @@ describe("a house's throne room", () => {
     it('has its floor laid all at once', async () => {
         expect(await home.see(FLOOR.hotspot)).toHaveLength(4);
         await home.use(FLOOR.hotspot, 'Build');
-        await home.pick(394, 0);
+        await home.pick(396, 0);
         await home.until(() => house().rooms[1].pieces.floor === 'floor_decoration');
         await time.advance(2);
         expect(await home.see(FLOOR.laid)).toHaveLength(4);
