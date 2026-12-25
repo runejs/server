@@ -187,11 +187,14 @@ const askNecrovarus = async ({ player, npc }: NpcInteractionAction): Promise<voi
     );
 };
 
+/** Their quests' talk is heard before this. */
+const talk = { type: 'npc_interaction', options: 'talk-to', walkTo: true, priority: -20, mayPass: true };
+
 export default {
     pluginId: 'rs:ectofuntus_ghosts',
     hooks: [
-        { type: 'npc_interaction', npcs: DISCIPLE, options: 'talk-to', walkTo: true, handler: understood(talkToDisciple) },
-        { type: 'npc_interaction', npcs: NECROVARUS, options: 'talk-to', walkTo: true, handler: understood(askNecrovarus) },
+        { ...talk, npcs: DISCIPLE, handler: understood(talkToDisciple) },
+        { ...talk, npcs: NECROVARUS, handler: understood(askNecrovarus) },
         { type: 'object_interaction', ...TOMB_DOOR, options: 'open', walkTo: true, handler: turnAway },
     ],
 } as ContentPlugin;

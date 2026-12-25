@@ -1,9 +1,11 @@
+import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
-import { BONEMEAL_OF, BONES, boneName, bonesOf } from './bones';
+import { BONEMEALS, BONEMEAL_OF, BONES, boneName, bonesIn, bonesOf } from './bones';
 
 /**
  * The bone grinder over the Ectofuntus, in three parts since 23 January 2006: a loader the bones are used on, a handle and a
@@ -19,6 +21,7 @@ const POT = 'rs:pot';
 const LOAD = { animation: { id: 1649, delay: 5 }, sound: 'rs:sound/fill_grinder', soundDelay: 5 };
 const WIND = { animation: { id: 1648, delay: 10 }, sound: 'rs:sound/grinder_grinding', soundDelay: 10 };
 const SCOOP = { animation: { id: 1650, delay: 5 }, sound: 'rs:sound/grinder_empty', soundDelay: 5 };
+const POURED_OUT = 'rs:sound/sand_bucket';
 /** The player winds this long, and the bones are ground. */
 const WIND_TICKS = 3;
 
@@ -105,6 +108,17 @@ const emptyBin = ({ player }: { player: Player }): void => {
     player.sendMessage(`You fill a pot with crushed ${boneName(load.bones)}.`);
 };
 
+/** Poured out over the ground: OSRS recording 377. */
+const emptyPot: itemInteractionActionHandler = ({ player, itemId, itemSlot }) => {
+    const bones = bonesIn(BONEMEALS.find(meal => gameId(meal) === itemId) ?? '');
+    if (!bones || player.inventory.items[itemSlot]?.itemId !== itemId) {
+        return;
+    }
+    player.inventory.set(itemSlot, { itemId: gameId(POT), amount: 1 });
+    player.playSound(POURED_OUT);
+    player.sendMessage(`You empty the pot of crushed ${boneName(bones)}.`);
+};
+
 const used = { walkTo: true, scriptArriveDelay: true };
 
 export default {
@@ -115,5 +129,6 @@ export default {
         { type: 'object_interaction', objectIds: GRINDER, options: 'status', ...used, handler: status },
         { type: 'object_interaction', objectIds: BIN, options: 'empty', ...used, handler: emptyBin },
         { type: 'item_on_object', objectIds: BIN, itemIds: POT, ...used, handler: emptyBin },
+        { type: 'item_interaction', widgets: widgets.inventory, itemIds: BONEMEALS, options: 'empty', handler: emptyPot },
     ],
 } as ContentPlugin;

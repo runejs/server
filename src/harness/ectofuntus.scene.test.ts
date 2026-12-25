@@ -263,6 +263,14 @@ describe('the Ectofuntus', () => {
         expect(await boxes()).toContain(`There isn't room to put any more in.`);
         expect(held('rs:bonemeal')).toBe(1);
         expect(await talkTo('rs:ghost_disciple', 0)).toContain(`Certainly, mortal. Here's 60 ectotokens.`);
+
+        seen = [];
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click(`item:${self().inventory.findIndex(gameId('rs:bonemeal'))}`, 'Empty');
+        await time.advance(2);
+        expect(said()).toEqual(['You empty the pot of crushed bones.']);
+        expect([held('rs:bonemeal'), heard()]).toEqual([0, [2584]]);
     }, 600_000);
 
     it('pays the way into Port Phasmatys, and the way out is free', async () => {

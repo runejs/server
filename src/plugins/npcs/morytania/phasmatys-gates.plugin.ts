@@ -194,6 +194,9 @@ const talkToVillager = async ({ player, npc }: NpcInteractionAction): Promise<vo
     await dialogue([player, { npc, key: 'villager' }], [villager => [Mood.neutral, SAYINGS[randomBetween(0, SAYINGS.length - 1)]]]);
 };
 
+/** Their quests' talk is heard before this. */
+const talk = { type: 'npc_interaction', options: 'talk-to', walkTo: true, priority: -20, mayPass: true };
+
 export default {
     pluginId: 'rs:phasmatys_gates',
     hooks: [
@@ -206,7 +209,7 @@ export default {
             scriptArriveDelay: true,
             handler: payToll,
         },
-        { type: 'npc_interaction', npcs: GUARD, options: 'talk-to', walkTo: true, handler: talkToGuard },
-        { type: 'npc_interaction', npcs: 'rs:ghost_villager', options: 'talk-to', walkTo: true, handler: understood(talkToVillager) },
+        { ...talk, npcs: GUARD, handler: talkToGuard },
+        { ...talk, npcs: 'rs:ghost_villager', handler: understood(talkToVillager) },
     ],
 } as ContentPlugin;

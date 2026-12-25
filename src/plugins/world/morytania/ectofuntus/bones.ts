@@ -45,7 +45,10 @@ export const boneName = (bones: string): string => (findItem(bones)?.name ?? 'bo
 /** Four times what burying the bones gives (Jagex's manual, article 1710; tip.it's calculator of 22 October 2006). */
 const TIMES_BURYING = 4;
 
+/** The bones a pot of bonemeal is of, by key; undefined for anything else. */
+export const bonesIn = (bonemeal: string): string | undefined => BONES.find(bones => BONEMEAL_OF[bones] === bonemeal);
+
 export const worshipXp = (bonemeal: string): number => {
-    const bones = BONES.find(kind => BONEMEAL_OF[kind] === bonemeal);
+    const bones = bonesIn(bonemeal);
     return TIMES_BURYING * ((bones && findItem(bones)?.metadata?.prayerBuryXp) || 0);
 };
