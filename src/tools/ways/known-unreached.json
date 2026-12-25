@@ -140,9 +140,6 @@
     "quest: Fishing Contest": {
         "44_154 under White Wolf Mountain": ["rs:captain_ninto","rs:dwarf:120","rs:holoy"]
     },
-    "quest: Ghosts Ahoy": {
-        "57_54 Port Phasmatys": ["object 5276","object 11666","rs:ghost_banker","rs:ghost_shopkeeper","rs:trader_crewmember:4652","rs:trader_crewmember:4655","rs:unnamed_1687"]
-    },
     "quest: Hazeel Cult": {
         "40_151 the cult's cave, and the Clock Tower's rats": ["rs:alomone","rs:clivet","rs:dungeon_rat","rs:hazeel_cultist","rs:rat"]
     },
