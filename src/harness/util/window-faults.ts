@@ -126,7 +126,8 @@ export class WindowWatch {
             const isShut = now && shutOne(this.before, now);
             this.before = now;
             this.still = 0;
-            this.standing = isShut ? (await this.compare(now)).left : [];
+            // An overlay and a dialogue are not what a clearing of the screen takes away
+            this.standing = isShut ? (await this.compare(now)).left.filter(window => !/ in (overlay|dialogue)$/.test(window)) : [];
             this.missing = [];
             return;
         }
@@ -141,10 +142,13 @@ export class WindowWatch {
         }
     }
 
-    /** At the scene's end, for what no change of the server's told of. What the scene itself did since the last tick the client has not heard. */
+    /**
+     * At the scene's end, for what no change of the server's told of. Of what changed in the last tick, or by the scene since, the client
+     * need not have heard yet.
+     */
     public async atTheEnd(state: InterfaceState | null): Promise<void> {
         const now = state && serverWindows(state);
-        if (now && this.isAsBefore(now)) {
+        if (now && this.still >= STILL_FOR && this.isAsBefore(now)) {
             (await this.compare(now)).left.forEach(window => left.add(window));
         }
     }

@@ -109,6 +109,20 @@ describe('the windows the server has open, held against those the client shows',
         expect(windowFaults().left).toEqual([]);
     });
 
+    it('waits for the packet of an overlay lifted in the last tick, at the end and when the scene clears the screen', async () => {
+        const { state, shows, ticks, watch } = player();
+        state.coverScreen(120);
+        shows({ overlay: 120 });
+        await ticks(4);
+        state.uncoverScreen();
+        await ticks(1);
+        await watch.atTheEnd(state);
+        state.closeAllSlots();
+        shows({});
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
+    });
+
     it('leaves alone the form the client opens by itself, a client that is gone, and a player who is not in the world', async () => {
         expect(compareWindows(NONE, { ...NONE, screen: 314 })).toEqual({ left: [], lost: [] });
         const { state, shows, ticks, watch } = player();
