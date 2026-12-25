@@ -16,8 +16,10 @@ export const clickInView = async (player: PlayerChannel, time: Lockstep, ref: st
         for (let step = 0; step < 12; step++) {
             await time.advance(1);
             const menu = await player.menuFor(ref).catch(() => null);
-            if (menu?.options.includes(option)) {
-                await player.click(ref, option);
+            // With something held out to use, the client names it: "Use Brass key with"
+            const offered = menu?.options.find(each => each === option || (option === 'Use' && each.startsWith('Use ')));
+            if (offered) {
+                await player.click(ref, offered);
                 return;
             }
             await player.camera('down', 15);

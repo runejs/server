@@ -1,9 +1,10 @@
-import { findObject, widgets } from '@engine/config/config-handler';
-import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+import { ObjectUser } from './util/object-user';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
 
 /**
@@ -12,17 +13,18 @@ import { type Area, placedIn, thereAndBack } from './util/there-and-back';
  * Kharid's palace, Lumbridge Castle's dining room, the Dark Knights' Fortress and the Goblin Village.
  */
 const TOWNS: Area = { west: 2940, east: 3310, south: 3136, north: 3650 };
+const INVENTORY_TAB = 3;
 
 describe("The free towns' ways", () => {
     let scene: Scene;
+    let player: PlayerChannel;
     let time: Lockstep;
+    let user: ObjectUser;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = ({ x, y, level }: LandscapeObject) => new Position(x, y, level);
     const seen = (id: number, where: Position) => scene.world.findObjectAtLocation(self(), id, where);
     const use = async (object: LandscapeObject, option: string, ticks: number) => {
-        const { cacheOriginal } = seen(object.objectId, at(object));
-        const config = findObject(object.objectId);
-        await self().actionPipeline.call('object_interaction', self(), object, config, at(object), option, cacheOriginal);
+        await user.use(object, option);
         await time.advance(ticks);
     };
     /** One of these the player swung, on the object's tile or by it. */
@@ -41,7 +43,8 @@ describe("The free towns' ways", () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 77 });
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
-        ({ time } = await scene.begin());
+        ({ player, time } = await scene.begin());
+        user = new ObjectUser(scene, player, time);
         await time.advance(2);
     }, 180_000);
 
@@ -52,7 +55,7 @@ describe("The free towns' ways", () => {
     it('climbs every staircase, and back again from where each lands', async () => {
         const stairs = placedIn(TOWNS, [12536, 12538, 7056, 7057, 17143, 17155]);
         expect(stairs).toHaveLength(10);
-        expect(await thereAndBack(scene, time, stairs)).toEqual([]);
+        expect(await thereAndBack(scene, player, time, stairs)).toEqual([]);
     }, 300_000);
 
     it("goes on up and down from the Wizards' Tower's middle floor", async () => {
@@ -82,7 +85,7 @@ describe("The free towns' ways", () => {
                 await time.advance(1);
                 await use(trapdoor, 'open', 3);
                 expect(seen(openId, at(trapdoor)).object).toBeTruthy();
-                expect(await thereAndBack(scene, time, [open])).toEqual([]);
+                expect(await thereAndBack(scene, player, time, [open])).toEqual([]);
                 self().teleport(at(trapdoor));
                 await time.advance(1);
                 await use(open, 'close', 3);
@@ -160,21 +163,29 @@ describe("The free towns' ways", () => {
     it('goes through the locked door by Edgeville with the brass key alone, both ways', async () => {
         const [door] = placedIn(TOWNS, [1804]);
         const [inside, outside] = [new Position(3115, 3450, 0), new Position(3115, 3449, 0)];
-        const withItem = async (itemId: number) => {
-            const item = { itemId, amount: 1 };
-            const config = findObject(door.objectId);
-            await self().actionPipeline.call('item_on_object', self(), door, config, at(door), item, widgets.inventory.widgetId, 0, true);
+        const withItem = async (key: string) => {
+            self().inventory.clear();
+            self().giveItem(key);
+            await player.openTab(INVENTORY_TAB);
+            await time.advance(1);
+            await player.click('item:0', 'Use');
+            const shown = (await player.look(5)).entities.find(({ type, id }) => type === 'object' && id === door.objectId)!;
+            await clickInView(player, time, shown.ref, 'Use');
             await time.advance(8);
         };
         self().teleport(outside.copy());
         await time.advance(1);
         await use(door, 'open', 6);
         expect(self().position.equals(outside)).toBe(true);
-        await withItem(gameId('rs:knife'));
+        await withItem('rs:knife');
         expect(self().position.equals(outside)).toBe(true);
-        await withItem(gameId('rs:brass_key'));
+        await withItem('rs:brass_key');
         expect(self().position.equals(inside)).toBe(true);
-        await withItem(gameId('rs:brass_key'));
+        await withItem('rs:brass_key');
         expect(self().position.equals(outside)).toBe(true);
+    });
+
+    it('was offered every one of these options by the client, at the mouse', () => {
+        expect(user.neverClicked).toEqual([]);
     });
 });

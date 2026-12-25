@@ -1,10 +1,10 @@
-import { findObject } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { clickObject } from './util/object-user';
 
 /**
  * Four ways in that said "Nothing interesting happens.": the Duel Arena's gate (Lost City 377), the Slayer Tower's doors,
@@ -119,16 +119,7 @@ describe('four ways in', () => {
         it('open from the arch over them too', async () => {
             await put([3428, 3534]);
             await swing(4491, 'Close');
-            const arch = scene.world.findObjectAtLocation(self(), 4489, new Position(3429, 3535, 0));
-            await self().actionPipeline.call(
-                'object_interaction',
-                self(),
-                arch.object,
-                findObject(4489),
-                new Position(3429, 3535, 0),
-                'open',
-                arch.cacheOriginal,
-            );
+            await clickObject(player, time, { objectId: 4489, x: 3429, y: 3535 }, 'Open');
             await time.advance(6);
             expect([leaves(), statues()]).toEqual([
                 [false, true],
