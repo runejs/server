@@ -19,6 +19,9 @@ import type { SkillName } from './skills';
 /** 2004Scape's wanderMode: a one-in-eight chance a tick of setting off somewhere new. */
 const WANDER_CHANCE = 1 / 8;
 
+/** How often an NPC that is to wander off at once looks for a way that is open. */
+const WAYS_TRIED = 20;
+
 /** An NPC that has gone this many wandering ticks without a step, off its spawn, is put back on it (2004Scape). */
 export const WANDER_HOME_TICKS = 500;
 
@@ -313,6 +316,24 @@ export class Npc extends Actor {
         this.initiateRandomMovement();
     }
 
+    /** A random tile within the wander radius of the spawn; none when that is where it stands. */
+    private somewhereToWander(): Position | null {
+        const range = this.movementRadius;
+        const x = this.initialPosition.x + Math.round(random() * range * 2 - range);
+        const y = this.initialPosition.y + Math.round(random() * range * 2 - range);
+        return x !== this.position.x || y !== this.position.y ? this.initialPosition.copy().setX(x).setY(y) : null;
+    }
+
+    /** Has it wander off in its next turn, any way that is open, and not when the chance comes: one that is let out, or flees. */
+    public wanderOff(): void {
+        for (let tries = 0; tries < WAYS_TRIED; tries++) {
+            this.wanderTo = this.somewhereToWander();
+            if (this.wanderTo && this.pathfinding.naiveStep(this.position, this.wanderTo)) {
+                return;
+            }
+        }
+    }
+
     /**
      * A wandering tick, as 2004Scape's wanderMode has it: a one-in-eight chance, even mid-walk, of setting off for a
      * random tile within the wander radius of the spawn (not of where the NPC stands), then a naive step towards
@@ -343,10 +364,7 @@ export class Npc extends Actor {
 
         if (activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, this.instance.instanceId).length !== 0) {
             if (random() < WANDER_CHANCE) {
-                const range = this.movementRadius;
-                const x = this.initialPosition.x + Math.round(random() * range * 2 - range);
-                const y = this.initialPosition.y + Math.round(random() * range * 2 - range);
-                this.wanderTo = x !== this.position.x || y !== this.position.y ? this.initialPosition.copy().setX(x).setY(y) : null;
+                this.wanderTo = this.somewhereToWander();
             }
             const step = this.wanderTo ? this.pathfinding.naiveStep(this.position, this.wanderTo) : null;
             if (step) {

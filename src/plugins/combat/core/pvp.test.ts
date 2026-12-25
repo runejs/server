@@ -2,7 +2,8 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { createCombatActor } from './_testing';
 import { combatStateOf } from './combat-state';
-import { type FightTerms, canAttackPlayer, deservesSkull, pvpExperienceMultiplier, setFightGround } from './pvp';
+import { pvpExperienceMultiplier } from './pvp';
+import { type FightTerms, canAttackPlayer, deservesSkull, setFightGround } from './pvp-terms';
 
 jest.mock('./skull', () => ({ skull: jest.fn() }));
 

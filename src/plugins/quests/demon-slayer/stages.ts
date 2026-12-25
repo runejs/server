@@ -47,8 +47,8 @@ export const ROVIN_KEY = 'rs:silverlight_key:2400';
 export const PRYSIN_KEY = 'rs:silverlight_key:2401';
 export const BONES = ['rs:bones', 'rs:bones:2530'];
 export const COINS = 'rs:coins';
-export const BUCKET_OF_WATER = 'rs:bucket_of_water';
-export const BUCKET = 'rs:bucket';
+/** What holds the water for the drain, and what is left of it: a bucket or a jug (tip.it's guide of 3 September 2006). */
+export const DRAIN_WATER: Record<string, string> = { 'rs:bucket_of_water': 'rs:bucket', 'rs:jug_of_water': 'rs:jug' };
 
 export const stageOf = (player: Player): number | 'complete' => {
     const quest = player.getQuest(QUEST_ID);
