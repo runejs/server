@@ -19,7 +19,7 @@ describe('an NPC that dies', () => {
         npc.interaction.movedSince.mockImplementation(((tick: number) => walked && now - 1 >= tick) as () => boolean);
         void die(npc.actor, null, { atOnce });
         await flushPromises();
-        expect(npc.actor.actionPipeline.call).toHaveBeenCalledWith('npc_dying', expect.anything());
+        const [[, { fallsIn }]] = npc.actor.actionPipeline.call.mock.calls.filter(([event]) => event === 'npc_dying');
         let [falls, gone] = [-1, -1];
         for (let tick = 0; tick < 12 && gone < 0; tick++) {
             falls = falls < 0 && npc.actor.playAnimation.mock.calls.length > 0 ? tick : falls;
@@ -27,6 +27,8 @@ describe('an NPC that dies', () => {
             await npc.advance(1);
         }
         expect(npc.actor.playAnimation.mock.calls).toEqual([[FALL]]);
+        // What it says of itself as it is struck dead holds
+        expect(fallsIn).toBe(atOnce ? falls : falls - LATE);
         return { falls, gone };
     };
     /** Killed between ticks here, from where a wait counts from the coming tick; in the game it dies in its own turn. */

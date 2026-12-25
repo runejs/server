@@ -1,4 +1,5 @@
 import type { NpcDeathAction } from '@engine/action/pipe/npc-death.action';
+import type { NpcDyingAction } from '@engine/action/pipe/npc-dying.action';
 import type { PlayerDeathRulesAction } from '@engine/action/pipe/player-death-rules.action';
 import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action';
 import { activeWorld } from '@engine/world';
@@ -113,7 +114,7 @@ export const die = async (actor: Actor, killer: Actor | null, { atOnce = false }
         fall(actor);
     }
     if (isNpc(actor)) {
-        const dying: NpcDeathAction = { npc: actor, killer, damageLog: state.damageLog };
+        const dying: NpcDyingAction = { npc: actor, killer, damageLog: state.damageLog, fallsIn: stands };
         await actor.actionPipeline.call('npc_dying', dying);
     }
 
