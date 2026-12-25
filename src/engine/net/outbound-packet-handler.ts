@@ -47,7 +47,7 @@ export class OutboundPacketHandler {
     private packetQueue: Buffer[];
     /** The map of pieces the client was sent last; none when it has the world's own. */
     private piecesSent: MapOfPieces | null = null;
-    /** Whether a map went to a connection that was gone: the client that comes back has the one from before it. */
+    /** Whether a map went to a connection that was gone: the client that comes back has the one from before it, and may pass over the next. */
     private mapMissed = false;
 
     public constructor(player: Player) {
@@ -65,9 +65,6 @@ export class OutboundPacketHandler {
         this.socket = socket;
         this.packetQueue = [];
         this.updatingQueue = [];
-        if (this.mapMissed) {
-            this.player.updateFlags.mapRegionUpdateRequired = true;
-        }
     }
 
     public resetCamera(): void {

@@ -1,4 +1,3 @@
-import type { Socket } from 'net';
 import type { Packet } from '@engine/net/packet';
 import type { Player } from '@engine/world/actor/player/player';
 import type { ComposedMap } from '@engine/world/map/composed-map';
@@ -17,7 +16,6 @@ describe('sending a composed map', () => {
         position: Position;
         lastMapRegionUpdatePosition: Position;
         linkDead: boolean;
-        updateFlags: { mapRegionUpdateRequired: boolean };
     };
     let handler: OutboundPacketHandler;
     let centres: number[];
@@ -28,7 +26,6 @@ describe('sending a composed map', () => {
             position: at,
             lastMapRegionUpdatePosition: new Position(2953, 3224, 0),
             linkDead: false,
-            updateFlags: { mapRegionUpdateRequired: false },
         };
         handler = new OutboundPacketHandler(player as unknown as Player);
         centres = [];
@@ -69,17 +66,11 @@ describe('sending a composed map', () => {
         expect(worldCentres).toEqual([(at.x >> 3) - 1, at.x >> 3]);
     });
 
-    it('has a client that comes back sent the map that changed while it was gone, and no other', () => {
-        const back = () => handler.attach({} as Socket);
+    it('sends a client that comes back its map a piece aside first when that changed while it was gone, and once', () => {
         handler.sendComposedMap(compose());
-        back();
-        expect(player.updateFlags.mapRegionUpdateRequired).toBe(false);
-
         player.linkDead = true;
         handler.updateCurrentMapChunk();
         player.linkDead = false;
-        back();
-        expect(player.updateFlags.mapRegionUpdateRequired).toBe(true);
         worldCentres = [];
         handler.updateCurrentMapChunk();
         handler.updateCurrentMapChunk();

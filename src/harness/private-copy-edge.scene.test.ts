@@ -1,5 +1,4 @@
-import { once } from 'events';
-import type { Player } from '@engine/world/actor/player/player';
+import { type Player, holdLostPlayers } from '@engine/world/actor/player/player';
 import { type Arena, openArena } from '@engine/world/arena';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
@@ -7,9 +6,6 @@ import { queueHit } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-
-/** Wall-clock time between client steps while it reconnects, for the login server to answer. */
-const RECONNECT_STEP_MS = 20;
 
 /**
  * A private copy that ends where it was cut out: the client has nothing beyond its edge, a bridge in it holds, and whichever way the player leaves it,
@@ -55,24 +51,11 @@ describe('a private copy that ends at its edge', () => {
             expect(standing()).toEqual(bank);
         }
     };
-    /** The world's clock alone, without stepping the client: as if it were gone. */
-    const tickWithoutClient = (ticks: number): Promise<void> =>
-        (scene as unknown as { harness: { tickDriver: { advance(n: number): Promise<void> } } }).harness.tickDriver.advance(ticks);
-    /** The connection drops, something happens meanwhile, and the client reconnects by itself: until it has, there are no bytes to wait for. */
     const dropped = async (meanwhile: () => void): Promise<void> => {
-        const character = self();
-        const { socket } = character;
-        socket.destroy();
-        await once(socket, 'close');
-        meanwhile();
-        await tickWithoutClient(3);
-        const client = (scene as unknown as { client: { call<T>(op: string, args: object): Promise<T> } }).client;
-        let inGame = false;
-        for (let step = 0; step < 600 && (character.linkDead || !inGame); step++) {
-            await new Promise(resolve => setTimeout(resolve, RECONNECT_STEP_MS));
-            ({ inGame } = await client.call<{ inGame: boolean }>('tick', { loops: 30, awaitBytes: 0, serverTick: 0 }));
-        }
-        expect([character.linkDead, inGame, self() === character]).toEqual([false, true, true]);
+        await scene.dropConnection(time, async tick => {
+            meanwhile();
+            await tick(3);
+        });
         await time.advance(4);
     };
 
@@ -81,9 +64,12 @@ describe('a private copy that ends at its edge', () => {
         scene.placePlayer({ at: { x: ON_THE_BRIDGE.x, y: ON_THE_BRIDGE.y } });
         ({ player, time } = await scene.begin());
         await time.advance(3);
+        // An encounter keeps its player: these copies have none
+        holdLostPlayers('scene', { keeps: () => true });
     }, 240_000);
 
     afterAll(async () => {
+        holdLostPlayers('scene', { keeps: () => false });
         await scene?.destroy();
     });
 
