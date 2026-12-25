@@ -172,10 +172,10 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
                 { who: 'npc', actor: 'romeo', emote: Mood.neutral, text: `Ohhh, ok then...` },
             ],
         },
-        { at: TO_THE_BODY + 1, camera: BESIDE_JULIET },
         // Round the coffins and the wall between them on the way the client's pathfinder takes, as 2009scape's
         // addPath and Pathfinder do: a straight line from the tomb stops at the wall east of Juliet (2330,4643)
         { at: TO_THE_BODY, actor: 'romeo', walk: [CRYPT_WEST_END, { x: 2323, y: 4643 }] },
+        { at: TO_THE_BODY + 1, camera: BESIDE_JULIET },
         // Phillipa comes down the stairs as Romeo finds the body, and walks up to him while he talks to it
         { at: HE_SPEAKS, actor: 'phillipa', walk: [CRYPT_WEST_END, { x: 2325, y: 4644 }], ticks: PHILLIPA_WALK_TICKS },
         {
