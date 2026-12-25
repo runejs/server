@@ -5346,7 +5346,7 @@
             "ambient": 5
         },
         "killable": true,
-        "respawn_time": 70,
+        "respawn_time": 140,
         "skills": {
             "hitpoints": 29,
             "attack": 15,
