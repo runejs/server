@@ -52,7 +52,8 @@ export const styles: Record<string, Style> = {
         cost: 5000,
         east: 0,
         level: 1,
-        wall: 1902,
+        // brickwall_nosharelight, for the rooms' own 1902: the client lights a wall that shares its light only as the map loads, and leaves one put there later black
+        wall: 13090,
         window: 13091,
         chapelWindow: 13728,
         throneFloor: 15428,
@@ -66,7 +67,8 @@ export const styles: Record<string, Style> = {
         cost: 7500,
         east: 0,
         level: 2,
-        wall: 1415,
+        // desertwall_nosharelight, for the rooms' own 1415
+        wall: 13010,
         window: 13005,
         chapelWindow: 13732,
         throneFloor: 15429,

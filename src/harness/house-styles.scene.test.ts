@@ -14,7 +14,7 @@ describe('a house moved and redecorated', () => {
     const COINS = gameId('rs:coins');
     const Portal = { taverley: 15477 };
     const TAVERLEY = { x: 2893, y: 3465 };
-    const Whitewashed = { window: 13005, wall: 1415, doors: [13006, 13007], open: [13008, 13009] };
+    const Whitewashed = { window: 13005, wall: 13010, doors: [13006, 13007], open: [13008, 13009] };
 
     let scene: Scene;
     let player: PlayerChannel;
