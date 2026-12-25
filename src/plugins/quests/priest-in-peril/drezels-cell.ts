@@ -27,13 +27,13 @@ import {
  * trapped_drezel.rs2 and vampire_coffin.rs2, with the words of Nhgp_fe9Ld4 (9 March 2013) where they differ.
  */
 const DOOR_OPEN = 3464;
-const GRATE_OPEN = 'rs:sound/grate_open';
+/** As on SkUOcFQUtMo (3 March 2013), 22:43 to 23:38. */
+const IRON_DOOR_OPEN = 'rs:sound/iron_door_open';
 /** throw_bucketofwater. */
 const THROW_WATER = 1077;
 /**
- * UNVERIFIED (CQ-72): that the pouring is heard. The cache has a holy_water_pour, made for this quest by its name and its place;
- * Lost City plays none, and the films have music over it. One with the game's own sound would settle it. Nothing is drawn on the
- * coffin, though the cache has a graphic for it (272): Tdac7gIa-kA (8:11) and _YOX1OcqCvI (5:05) show it bare.
+ * Heard on SkUOcFQUtMo (3 March 2013), 23:05. Nothing is drawn on the coffin, though the cache has a graphic for it (272):
+ * Tdac7gIa-kA (8:11) and _YOX1OcqCvI (5:05) show it bare.
  */
 const POUR = 'rs:sound/holy_water_pour';
 
@@ -342,7 +342,7 @@ export const openCellDoor: objectInteractionActionHandler = async ({ player, obj
         player.sendMessage('The door is securely locked shut.');
         return;
     }
-    await walkThroughDoor(player, object, DOOR_OPEN, entering, { sound: GRATE_OPEN });
+    await walkThroughDoor(player, object, DOOR_OPEN, entering, { sound: IRON_DOOR_OPEN });
 };
 
 export const talkThroughCellDoor: objectInteractionActionHandler = async action => {
@@ -371,7 +371,7 @@ export const keyOnCellDoor: itemOnObjectActionHandler = async ({ player, object,
     setStage(player, Stage.unlockedCell);
     player.sendMessage('You unlock the cell door.');
     if (await dialogue([player, { npc: DREZEL, key: 'drezel' }], [drezel => [Mood.happy, `Oh! Thank you! You have found the key!`]])) {
-        await walkThroughDoor(player, object, DOOR_OPEN, onDoorAxis(player, object), { sound: GRATE_OPEN });
+        await walkThroughDoor(player, object, DOOR_OPEN, onDoorAxis(player, object), { sound: IRON_DOOR_OPEN });
     }
 };
 

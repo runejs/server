@@ -1,5 +1,5 @@
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
 
 /**
  * The skull: the mark of a player who attacked another unprovoked in the Wilderness. It hangs over their head
@@ -27,6 +27,8 @@ const counting = new WeakSet<Player>();
 /**
  * Counts the skull down a tick at a time, saving what is left so it carries over a logout, and takes the icon
  * off when it runs out. A fresh skull on a skulled player restarts the twenty minutes through the saved count.
+ *
+ * By the world's clock, not the player's own queue: a soft task there closes whatever window they have open, each tick.
  */
 const countDown = async (player: Player): Promise<void> => {
     if (counting.has(player)) {
@@ -35,9 +37,8 @@ const countDown = async (player: Player): Promise<void> => {
     counting.add(player);
     try {
         while (isSkulled(player)) {
-            try {
-                await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT });
-            } catch {
+            await activeWorld.ticks(1);
+            if (player.hasLeft) {
                 return;
             }
             player.savedMetadata.skullTicks = (player.savedMetadata.skullTicks ?? 1) - 1;

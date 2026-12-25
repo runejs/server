@@ -69,7 +69,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:the_knights_sword': 200,
     'rs:lost_city': 260,
     'rs:pirates_treasure': 260,
-    'rs:priest_in_peril': 250,
+    'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
     'rs:the_restless_ghost': 200,
     'rs:romeo_and_juliet': 200,

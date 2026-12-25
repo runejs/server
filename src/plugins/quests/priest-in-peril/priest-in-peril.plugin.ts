@@ -91,7 +91,7 @@ export default {
                     title: 'You have completed the Priest In Peril Quest!',
                     rewardText: ['1406 Prayer XP', 'Wolfbane dagger', 'Route to Canifis'],
                     itemId: gameId(WOLFBANE),
-                    modelZoom: 250,
+                    modelZoom: 260,
                 },
                 giveRewards: (player: Player): void => {
                     giveOrDrop(player, { itemId: gameId(WOLFBANE), amount: 1 });
