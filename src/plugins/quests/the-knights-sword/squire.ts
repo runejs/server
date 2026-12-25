@@ -218,7 +218,7 @@ const statusReport = (player: Player, stage: number): DialogueTree => {
         return swordReport(player);
     }
     return [
-        // 0FDhKi2PoLk (12 March 2013), 1:36; Lost City 377 has "I'm looking for Imcando dwarves to help me."
+        // UNVERIFIED (CQ-96): 0FDhKi2PoLk (12 March 2013), 1:36; Lost City 377 has "I'm looking for Imcando dwarves to help me."
         player => [Mood.sad, `I'm still looking for Imcando dwarves to help me...`],
         squire => [Mood.sad, `Please try and find them quickly... I am scared Sir Vyvin will find out!`],
     ];

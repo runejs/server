@@ -47,7 +47,7 @@ const parts = (player: Player): Parts<Label> => ({
         player => [Mood.shifty, ANNOYING_CUSTOMS],
         luthas => [Mood.neutral, `Well I know her pretty well. She doesn't cause me any trouble any more.`],
         luthas => [Mood.neutral, `She doesn't even search my export crates any more. She knows they only contain bananas.`],
-        // Gk55SKrpRGE (25 February 2013), 3:47 to 3:50; Lost City 377 ends before it
+        // UNVERIFIED (CQ-96): Gk55SKrpRGE (25 February 2013), 3:47 to 3:50; Lost City 377 ends before it
         player => [Mood.shifty, `Really? How interesting. Whereabouts do you send those to?`],
         luthas => [
             Mood.neutral,

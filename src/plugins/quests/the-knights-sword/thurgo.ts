@@ -46,7 +46,7 @@ const pieParts = (player: Player): Parts<Label> => ({
         options => [`Hello. Are you an Imcando dwarf?`, [goTo('whoWants')], `Would you like some redberry pie?`, [goTo('pie')]],
     ],
     whoWants: (goTo: GoTo<Label>): DialogueTree => [
-        // "are" twice: a slip of Jagex's, which the choice has not (UzGY466KA84, 27 December 2007, 1:14; 0FDhKi2PoLk, 12 March 2013, 4:43)
+        // UNVERIFIED (CQ-96): "are" twice: a slip of Jagex's, which the choice has not (UzGY466KA84, 27 December 2007, 1:14; 0FDhKi2PoLk, 12 March 2013, 4:43)
         player => [Mood.quiz, `Hello. Are you are an Imcando dwarf?`],
         thurgo => [Mood.angry, `Maybe. Who wants to know?`],
         ...(carries(player, REDBERRY_PIE)
@@ -58,7 +58,7 @@ const pieParts = (player: Player): Parts<Label> => ({
         thurgo => [Mood.angry, `No, I don't do that anymore. I'm getting old.`],
     ],
     pie: (): DialogueTree => [
-        // UzGY466KA84 (27 December 2007), 1:19, and 0FDhKi2PoLk (12 March 2013), 4:41 for the choices too; Lost City 377 has "a redberry pie"
+        // UNVERIFIED (CQ-96): UzGY466KA84 (27 December 2007), 1:19, and 0FDhKi2PoLk (12 March 2013), 4:41 for the choices too; Lost City 377 has "a redberry pie"
         player => [Mood.quiz, `Would you like some redberry pie?`],
         text => `You see Thurgo's eyes light up.`,
         thurgo => [Mood.happy, `I'd never say no to a redberry pie! They're GREAT stuff!`],

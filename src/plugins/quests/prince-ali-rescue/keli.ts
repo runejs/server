@@ -151,7 +151,7 @@ const parts = (player: Player) => ({
             `I can expect a high reward to be paid very soon for this guy. I can't tell you who he is, but he is a lot colder now.`,
         ],
         options => [
-            // aCLYSayRErw (29 November 2007), 3:53; Lost City 377 has no comma, and no "please" below
+            // UNVERIFIED (CQ-96): aCLYSayRErw (29 November 2007), 3:53; Lost City 377 has no comma, and no "please" below
             `Ah, I see. You must have been very skillful.`,
             [goTo('skillful')],
             `Thats great, are you sure they will pay?`,
@@ -220,7 +220,7 @@ const parts = (player: Player) => ({
         ...(stageOf(player) === Stage.spokenOsman && carries(player, SOFT_CLAY)
             ? [
                   options => [
-                      // aCLYSayRErw, 3:57, and gfWdQJH2Pmc (15 January 2008), 8:06
+                      // UNVERIFIED (CQ-96): aCLYSayRErw, 3:57, and gfWdQJH2Pmc (15 January 2008), 8:06
                       `Could I touch the key for a moment please?`,
                       [goTo('touchKey')],
                       `I should not disturb someone as tough as you.`,

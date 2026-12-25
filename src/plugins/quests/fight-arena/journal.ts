@@ -70,6 +70,7 @@ export const completeJournal = (defeatedGeneral: boolean): string =>
 export const FIGHT_ARENA_JOURNAL: QuestJournalHandler = {
     [Stage.notStarted]: page(
         `I can start this quest by speaking to ${red('Lady Servil')} just\n${red('North-West')} of the ${red('Khazard Port.')}`,
+        // UNVERIFIED (CQ-96): Oltfw1gvWjQ, 0:02, has no full stop here; Lost City 377 has one
         `I must be able to defeat a ${red('level 137')} enemy`,
     ),
     [Stage.started]: page(metLadyServil, `I should go to the ${red('Fight Arena')} and try to find her family.`),
