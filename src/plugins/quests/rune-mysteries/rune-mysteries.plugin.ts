@@ -41,6 +41,7 @@ export default {
                     rewardText: ['Runecrafting skill', 'Air talisman'],
                     itemId: gameId('rs:air_talisman'),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_3',
                 },
             },
         }),

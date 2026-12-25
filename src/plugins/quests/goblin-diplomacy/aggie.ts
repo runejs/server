@@ -13,8 +13,8 @@ import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
 
 /**
  * Aggie the witch in Draynor, who makes the dyes: 2004scape's aggie.rs2, whose script 2009scape's AggieDialogue cuts
- * down (no way out of the dye menu, no choice before she makes one). 2009scape adds her dye-making: she turns to her
- * cauldron and plays aggie_dye_making (4352, in the 435 cache).
+ * down (no way out of the dye menu, no choice before she makes one). Her dye-making is as OSRS recordings 90 and 549 have it
+ * (stirTheCauldron).
  *
  * Only her dyes and small talk are here. Prince Ali Rescue's skin paste is that quest's: 2004scape offers
  * "Could you think of a way to make skin paste?" first in her menu while %princequest is between
@@ -22,7 +22,12 @@ import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
  */
 
 const CAULDRON = new Position(3085, 3258, 0);
+/** Where she stirs it from, whichever is nearest: the three tiles recorded. */
+const BY_THE_CAULDRON = [new Position(3086, 3259, 0), new Position(3086, 3258, 0), new Position(3085, 3259, 0)];
+/** aggie_dye_making, in the 435 cache. */
 const DYE_MAKING = 4352;
+/** Longer than she needs from anywhere in her house. */
+const WALK_TICKS = 8;
 const HUMAN_PICKPOCKET = 881;
 const PICK_SOUND = 'rs:sound/pick';
 const DYE_PRICE = 5;
@@ -78,6 +83,33 @@ const OTHER_COLOURS = `What other colours can you make?`;
 /** The ingredient as the player asks after it. */
 const gathered = (dye: Dye): string => (dye.colour === 'red' ? 'redberries' : dye.short);
 
+/**
+ * She goes up to her cauldron as the box opens, and stirs it: at once if she stands by it, else the tick after she is there
+ * (OSRS recordings 90, t5341 to 5342, and 549, t3355 to 3357 and t3360).
+ */
+const stirTheCauldron = async (npc: Npc): Promise<void> => {
+    const [place] = [...BY_THE_CAULDRON].sort((a, b) => npc.position.distanceBetween(a) - npc.position.distanceBetween(b));
+    if (!npc.position.equals(place)) {
+        npc.haltRandomMovement();
+        npc.face(null);
+        npc.walkingQueue.clear();
+        npc.pathfinding.walkTo(place, { pathingSearchRadius: WALK_TICKS });
+        try {
+            for (let tick = 0; tick < WALK_TICKS && !npc.position.equals(place); tick++) {
+                await npc.tickQueue.requestTicks({ ticks: 1 });
+            }
+            await npc.tickQueue.requestTicks({ ticks: 1 });
+        } catch {
+            // She has left the world
+            return;
+        } finally {
+            npc.resumeWandering();
+        }
+    }
+    npc.face(CAULDRON, false);
+    npc.playAnimation(DYE_MAKING);
+};
+
 /** 2004scape's @aggie_red_dye and the like: the ingredients and the coins are checked first, then she makes it. */
 const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
     if (player.inventory.amount(gameId(dye.ingredient)) < dye.needed) {
@@ -93,13 +125,11 @@ const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
             takeItems(player, gameId(dye.ingredient), dye.needed);
             // Woad leaves stack, so what she takes may leave no room
             giveOrDrop(player, { itemId: gameId(dye.key), amount: 1 });
-            npc.face(CAULDRON, false);
-            npc.playAnimation(DYE_MAKING);
+            void stirTheCauldron(npc);
         }),
         item => [
             dye.key,
-            // UNVERIFIED (CQ-32): "produces" is a video's of 25 May 2007 (FVdWI8uTVH8, 1:31); Lost City 377 has "takes a red
-            // bottle from nowhere". One of 2006 would settle it.
+            // On film: a video of 7 October 2006 (CZ0g7pr1-9g, 1:30); Lost City 377 has "takes a red bottle from nowhere"
             `You hand the ${dye.handed} and payment to Aggie. Aggie produces a ${dye.colour} bottle and hands it to you.`,
         ],
     ];
@@ -115,8 +145,8 @@ const otherColours: DialogueTree = [
 /**
  * What each dye takes, and what to do about it.
  */
-// UNVERIFIED (CQ-32): the last two answers to a recipe are in that video (1:28, 1:58 and 2:21), which chooses neither; what
-// follows them is OSRS's transcript. Lost City 377 has only the first three.
+// UNVERIFIED (CQ-32): the last two answers to a recipe are in a video of 7 October 2006 (CZ0g7pr1-9g, 1:25), which chooses
+// neither; what follows them is OSRS's transcript. Lost City 377 has only the first three.
 const dyeMenu = (player: Player, npc: Npc): DialogueTree => [
     (options, tag_DYE_MENU) => [
         ...DYES.flatMap(dye => [
@@ -200,9 +230,10 @@ const topics = (player: Player, npc: Npc): DialogueTree => [
         `What could you make for me?`,
         [
             player => [Mood.quiz, `What could you make for me?`],
+            // On film: CZ0g7pr1-9g, 7 October 2006, 1:13
             aggie => [
                 Mood.neutral,
-                `I mostly just make what I find pretty. I sometimes make dye for the women's clothes, brighten the place up. I can make red, yellow and blue dyes. Would you like some?`,
+                `I mostly just make what I find pretty. I sometimes make dye for the women's clothes to brighten the place up. I can make red, yellow and blue dyes. If you'd like some, just bring me the appropriate ingredients.`,
             ],
             ...dyeMenu(player, npc),
         ],

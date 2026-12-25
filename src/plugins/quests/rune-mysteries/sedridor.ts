@@ -6,7 +6,9 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { waitsThere } from '@plugins/quests/waits-there';
 import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
+import { takeExactly } from '@plugins/travel/fare';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
 
 /**
@@ -159,7 +161,7 @@ const handOverTalisman = (player: Player): DialogueTree => {
     return [
         player => [Mood.neutral, `Ok, here you are.`],
         execute(() => {
-            player.removeFirstItem(TALISMAN);
+            takeExactly(player, [TALISMAN, 1]);
             player.setQuestProgress(QUEST_ID, Stage.givenTalisman);
         }),
         text => `You hand the Talisman to the wizard.`,
@@ -207,7 +209,39 @@ const deliveredYet = (player: Player): DialogueTree => [
     ],
 ];
 
-const packageOut = (player: Player): DialogueTree =>
+/**
+ * "Wizard Sedridor casts a spell, that looks like a teleport, to retrieve a new research package" (the OSRS wiki's transcript of
+ * 31 March 2021, before the quest was rewritten), between his two lines.
+ *
+ * UNVERIFIED (MR-12): that it is the cast of Teleother, which sends something and leaves the caster where he is, and that he speaks once
+ * it is over: in a teleport of one's own (714) the caster shrinks away to nothing. A film or a recording of a package lost before 2022
+ * would settle it.
+ */
+const FETCHES = { animation: 1818, graphic: { id: 343, height: 0, delay: 0 }, sound: 'rs:sound/tele_other_cast' };
+/** The animation's 77 client cycles are over in the third tick. */
+const RETRIEVING = 2;
+
+const retrievesPackage = async (player: Player, wizard: Npc): Promise<void> => {
+    player.interfaceState.closeAllSlots();
+    wizard.playAnimation(FETCHES.animation);
+    wizard.playGraphics(FETCHES.graphic);
+    wizard.playSound(FETCHES.sound);
+    if (!(await waitsThere(player, RETRIEVING))) {
+        return;
+    }
+    await dialogue(
+        [player, { npc: wizard, key: 'wizard' }],
+        [
+            wizard => [
+                Mood.neutral,
+                `Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again.`,
+            ],
+            execute(() => giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 })),
+        ],
+    );
+};
+
+const packageOut = (player: Player, retrieves: () => void): DialogueTree =>
     ownsAnywhere(player, PACKAGE)
         ? [
               ...deliveredYet(player),
@@ -228,12 +262,7 @@ const packageOut = (player: Player): DialogueTree =>
                   Mood.neutral,
                   `Tch, that was really very careless of you. Luckily as head wizard I have great powers, and will be able to teleport it back here without too much effort.`,
               ],
-              wizard => [
-                  Mood.neutral,
-                  `Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again.`,
-              ],
-              // UNVERIFIED (MR-12): that he shows nothing as he does it; no source says whether he casts
-              execute(() => giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 })),
+              execute(retrieves),
           ];
 
 const packageDelivered = (player: Player): DialogueTree => [
@@ -385,6 +414,7 @@ export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc 
     ];
     let completes = () => false;
     let teleport = false;
+    let retrieves = false;
     let rest: DialogueTree;
 
     if (stage === Stage.notStarted) {
@@ -403,7 +433,7 @@ export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc 
     } else if (stage === Stage.givenTalisman) {
         rest = incredible(player);
     } else if (stage === Stage.receivedPackage) {
-        rest = packageOut(player);
+        rest = packageOut(player, () => (retrieves = true));
     } else if (stage === Stage.givenPackage) {
         rest = packageDelivered(player);
     } else if (stage === Stage.receivedNotes) {
@@ -425,6 +455,9 @@ export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc 
 
     if (completes()) {
         player.setQuestProgress(QUEST_ID, 'complete');
+    }
+    if (retrieves) {
+        await retrievesPackage(player, npc);
     }
     if (teleport) {
         await teleportToEssenceMine(player, npc, 'sedridor');

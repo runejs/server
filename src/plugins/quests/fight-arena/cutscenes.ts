@@ -19,11 +19,12 @@ import { BOUNCER, JEREMY, JUSTIN, LEAD_GUARD, OGRE, SCORPION } from './stages';
  *
  * The open leaf is put down and the shut door taken away, and the map's own door is put back when they shut. Lost City's
  * invisible wall in the doorway (inviswall) is left out: nothing walks the stage but what the steps move. Sounds by the
- * 435's synth ids: door_open 62, grate_open 69.
+ * 435's synth ids: door_open 62, and iron_door_open 71 for the cells, as heard on Oltfw1gvWjQ (17 March 2013) at Jeremy's cell (5:50.3),
+ * as the player is locked up (7:35.0) and fetched (8:11.9); Lost City has grate_open there.
  */
 
 const DOOR_OPEN_SOUND = 62;
-const GRATE_OPEN_SOUND = 69;
+const CELL_DOOR_SOUND = 71;
 /**
  * 377's human_closedoorl and human_closedoorr. The guard does reach for the cell's door on film, as he shuts it
  * (Y6eWjQnV4Mo at 2:27) and before he opens it (NHsQfeSPUb0 at 3:10).
@@ -137,7 +138,7 @@ export const jeremySetFree = (player: Tile, withJeremy: boolean): Cutscene => {
             // p_delay($delay): the gate opens
             { at: later + 2, actor: 'player', face: { x: BESIDE_THE_GATE.x, y: BESIDE_THE_GATE.y - 1 } },
             ...swing(later + 2, JEREMYS_DOOR, JEREMYS_DOOR_AT, GATE_LEAF, JEREMYS_DOOR_LEAF_AT, WALL, 1),
-            { at: later + 2, sound: { id: GRATE_OPEN_SOUND } },
+            { at: later + 2, sound: { id: CELL_DOOR_SOUND } },
             // ai_queue11, $delay + 1 ticks on: npc_tele(movecoord(0_40_49_56_31, 1, 0, 0))
             ...jeremys({ at: later + 2, actor: 'jeremy', teleport: JEREMYS_DOOR_AT }),
             // ai_queue12
@@ -267,7 +268,7 @@ export const TO_THE_CELLS: Cutscene = Cutscene.parse({
         // ~forcemove(0_40_49_40_5)
         { at: 1, actor: 'player', walk: [rsCoord('0_40_49_40_5')], ticks: 5 },
         ...swing(6, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 0),
-        { at: 6, sound: { id: GRATE_OPEN_SOUND } },
+        { at: 6, sound: { id: CELL_DOOR_SOUND } },
         // ~forcemove(movecoord(coord, 0, 0, 1)): into the cell
         { at: 6, actor: 'player', walk: [CELL_DOOR_AT], ticks: 1 },
         // p_delay(0): "looks right?"
@@ -317,7 +318,7 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
         { at: 16, actor: 'guard', anim: CLOSE_DOOR_RIGHT },
         // p_delay(0): the cell door opens, and the player is put out
         ...swing(17, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 0),
-        { at: 17, sound: { id: GRATE_OPEN_SOUND } },
+        { at: 17, sound: { id: CELL_DOOR_SOUND } },
         { at: 17, actor: 'player', teleport: CELL_DOOR_LEAF_AT },
         // p_delay(1)
         { at: 19, actor: 'guard', walk: [rsCoord('0_40_49_46_6')], ticks: 7 },
@@ -355,7 +356,7 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
  * UNVERIFIED (FAR-2): that the wait for the gates is the creature's walk is read from the ogre's script. It does differ from film
  * to film; one that shows where the creature starts would settle it.
  */
-const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile): Cutscene => {
+const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile, sound?: number): Cutscene => {
     const delay = Math.max(Math.abs(creatureAt.x - cage.x), Math.abs(creatureAt.y - cage.y));
     const opens = delay + 1;
     return Cutscene.parse({
@@ -370,6 +371,7 @@ const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: 
             camMoveTo(0, { x: cage.x - 6, y: cage.y }, 400, 2, 6),
             ...(delay > 0 ? [{ at: 0, actor: 'creature', walk: [cage], ticks: opens }] : []),
             ...openCage(opens, { x: cage.x - 1, y: cage.y }),
+            ...(sound === undefined ? [] : [{ at: opens, sound: { id: sound } }]),
             { at: opens, actor: 'creature', walk: [outOfCage(cage)], ticks: 2 },
             camReset(opens + 2),
         ],
@@ -384,5 +386,6 @@ export const outOfCage = (cage: Tile): Tile => ({ x: cage.x - 2, y: cage.y });
 export const releaseScorpion = (player: Tile, creatureAt: Tile): Cutscene =>
     release('fight_arena_release_scorpion', SCORPION, SCORPION_CAGE, player, creatureAt);
 
+/** His cage alone is heard as it opens: Oltfw1gvWjQ (17 March 2013) 10:03.0, where the ogre's and the scorpion's open in silence. */
 export const releaseBouncer = (player: Tile, creatureAt: Tile): Cutscene =>
-    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt);
+    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt, CELL_DOOR_SOUND);

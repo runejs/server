@@ -28,6 +28,7 @@ export default {
                     rewardText: ['250 Herblore XP', 'Access to Herblore skill'],
                     itemId: gameId(MARRENTILL),
                     modelZoom: 200,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
                     teachFundamentals(player);

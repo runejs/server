@@ -2,6 +2,7 @@ import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.act
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
@@ -296,20 +297,33 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
 
 const hasIt = ({ colour }: Wanted): DialogueTree => [player => [Mood.quiz, `I have some ${colour} armour here.`]];
 
+/** The quest's scroll opens within a tick or two of the quest's end (Player.showWhenFree), and is the player's to close. */
+const SCROLL_OPENS_IN = 2;
+const scrollClosed = async (player: Player): Promise<void> => {
+    await activeWorld.ticks(SCROLL_OPENS_IN);
+    while (!player.hasLeft && player.interfaceState.hasModalOpen()) {
+        await activeWorld.ticks(1);
+    }
+};
+
 /**
  * Grubfoot tries the armour on; once he has (the cutscene played to its end) the generals keep the armour and want
  * the next colour, or, the brown, hand over the reward. Cut short, the player keeps the armour (2009scape takes it at
- * the cutscene's end).
+ * the cutscene's end). The scroll stands over the hut as the cutscene shows it, and the player is back in the village once it is
+ * closed: two films, 25 May 2007 (FVdWI8uTVH8, 5:33 to 5:42) and 7 October 2006 (CZ0g7pr1-9g, 5:57 and 9:00).
  */
 const tryItOn = async (player: Player, wanted: Wanted): Promise<void> => {
     const stage = stageOf(player);
-    if ((await playCutscene(player, TRY_ONS[wanted.colour])) !== 'finished') {
-        return;
-    }
-    if (stageOf(player) !== stage || player.removeFirstItem(wanted.mail) === -1) {
-        return;
-    }
-    player.setQuestProgress(QUEST_ID, wanted.next);
+    const handOver = async (): Promise<void> => {
+        if (stageOf(player) !== stage || player.removeFirstItem(wanted.mail) === -1) {
+            return;
+        }
+        player.setQuestProgress(QUEST_ID, wanted.next);
+        if (wanted.next === 'complete') {
+            await scrollClosed(player);
+        }
+    };
+    await playCutscene(player, TRY_ONS[wanted.colour], { atEnd: handOver });
 };
 
 /** 2004scape's quest_gobdip_complete, 2009scape's GoblinDiplomacy.finish: 200 Crafting XP and a gold bar. */
