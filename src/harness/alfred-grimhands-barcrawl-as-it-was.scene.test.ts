@@ -1,4 +1,6 @@
+import type { SkillName } from '@engine/world/actor/skills';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
+import { restoreStats } from '@plugins/combat/core/effects';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -30,6 +32,22 @@ describe('the barcrawl as it was', () => {
         ['blurberry', 'rs:blurberry', { x: 2480, y: 3490, level: 1 }, 10, [1, 3]],
         ['blueMoon', 'rs:blue_moon_inn_bartender', { x: 3226, y: 3399 }, 50, [1, 1]],
     ];
+    /**
+     * What each lowers besides: the OSRS wiki's ten, of which that page has seven the same. It differs at three: no Magic at the Jolly Boar, no
+     * Fishing at the Rising Sun, and Ranged and Fishing at the Blue Moon with no Strength.
+     */
+    const LOWERS: Record<string, SkillName[]> = {
+        rustyAnchor: [],
+        risingSun: ['attack', 'defence', 'ranged', 'fishing'],
+        karamjaSpirits: [],
+        jollyBoar: ['attack', 'defence', 'magic', 'crafting', 'mining'],
+        forestersArms: ['attack', 'defence', 'woodcutting', 'fletching', 'firemaking'],
+        flyingHorse: [],
+        dragonInn: ['attack', 'defence'],
+        deadMansChest: ['attack', 'defence', 'prayer', 'cooking', 'herblore'],
+        blurberry: [],
+        blueMoon: ['attack', 'defence', 'strength', 'smithing'],
+    };
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -62,13 +80,22 @@ describe('the barcrawl as it was', () => {
         for (const [bar, npc, at, price, [least, most]] of BARS) {
             q.me().inventory.clear();
             q.give({ [CARD]: 1, 'rs:coins': 100 });
+            restoreStats(q.me());
             setHitpoints(q.me(), HITPOINTS);
+            const before = q.me().skills.values.map(({ level }) => level);
             await q.goTo(at);
             await q.uses(CARD, `npc:${q.near(npc).worldIndex}`);
             await talkThrough(player, time, [], 60);
             await q.until(() => signed().includes(bar) && !q.me().delayManager.isDelayed(), 40);
             await time.advance(2);
             const hurt = HITPOINTS - q.me().skills.hitpoints.level;
+            const { skills } = q.me();
+            const lowered = before.flatMap((level, id) =>
+                id !== skills.getSkillId('hitpoints') && skills.values[id].level < level ? [id] : [],
+            );
+            if (`${lowered}` !== `${LOWERS[bar].map(skill => skills.getSkillId(skill)).sort((one, other) => one - other)}`) {
+                wrong.push(`${bar}: lowers skills ${lowered}`);
+            }
             if (!signed().includes(bar) || q.held('rs:coins') !== 100 - price || hurt < least || hurt > most) {
                 wrong.push(
                     `${bar}: ${signed().includes(bar) ? 'signed' : 'not signed'}, ${100 - q.held('rs:coins')} coins, ${hurt} hitpoints`,
