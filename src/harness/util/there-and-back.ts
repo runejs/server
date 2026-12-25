@@ -3,13 +3,15 @@ import { activeWorld } from '@engine/world';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
+import type { PlayerChannel } from '../player';
 import type { Scene } from '../scene';
 import type { Lockstep } from '../time';
+import { ObjectUser } from './object-user';
 
 /**
  * For the scenes of the ways up and down: climbs every staircase, ladder or trapdoor given, from every side a player can use
  * it from, and climbs back from wherever that lands. One that leads nowhere, onto no ground, or where a player is left with
- * no way back is named in the result.
+ * no way back is named in the result, and so is a kind the client never offers to the mouse.
  */
 
 export interface Area {
@@ -69,13 +71,17 @@ const sizeOf = ({ objectId }: LandscapeObject): number => {
     return Math.max(rendering?.sizeX || 1, rendering?.sizeY || 1);
 };
 
-export const thereAndBack = async (scene: Scene, time: Lockstep, objects: readonly LandscapeObject[]): Promise<string[]> => {
+export const thereAndBack = async (
+    scene: Scene,
+    player: PlayerChannel,
+    time: Lockstep,
+    objects: readonly LandscapeObject[],
+): Promise<string[]> => {
+    const objectUser = new ObjectUser(scene, player, time);
     const self = () => scene.world.findPlayer(scene.username)!;
     const wrong: string[] = [];
     const use = async (object: LandscapeObject, option: string) => {
-        const at = new Position(object.x, object.y, object.level);
-        const { cacheOriginal } = scene.world.findObjectAtLocation(self(), object.objectId, at);
-        await self().actionPipeline.call('object_interaction', self(), object, findObject(object.objectId), at, option, cacheOriginal);
+        await objectUser.use(object, option);
         // Until they are through, or stand still: a climb still under way would carry the next try off
         for (let still = 0, ticks = 0; still < STILL_TICKS && ticks < LONGEST_TICKS; ticks++) {
             const before = self().position.copy();
@@ -137,5 +143,5 @@ export const thereAndBack = async (scene: Scene, time: Lockstep, objects: readon
             wrong.push(`${nameOf(object)} leads nowhere`);
         }
     }
-    return wrong;
+    return [...wrong, ...objectUser.neverClicked.map(kind => `${kind} is not offered to the mouse`)];
 };

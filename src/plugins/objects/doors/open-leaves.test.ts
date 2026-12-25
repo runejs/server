@@ -173,10 +173,11 @@ const OTHERWISE = new Map<string, string>([
     ['3786 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
 ]);
 
-/** Zanaris' market: fairy_mushroom_gate_door_l_open and _r_open, which have a Close; the cache has no others. */
+/** Zanaris' market: fairy_mushroom_gate_door_l_open and _r_open, and Molly's door in the Evil Twin's event, which have a Close; the cache has no others. */
 const ONLY_ONE_OPEN_FORM: Leaf[] = [
     [12045, 12046],
     [12047, 12048],
+    [14982, 14983],
 ];
 
 const PLUGINS = 'src/plugins';
