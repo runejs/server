@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
-import { maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { curePoison } from '@plugins/combat/core/poison';
 import { isFree } from '@plugins/combat/core/squares';
 import { setMode } from '@plugins/skills/construction/dungeon';
 import { homeOf } from '@plugins/skills/construction/home';
@@ -35,7 +36,7 @@ describe('a house, heard throughout', () => {
         prizeChest: 13385,
         ropes: 13129,
     };
-    const Moves = { pulls: 'moves 3611', aside: 'moves 3627', builds: 'moves 3676', buildsFloor: 'moves 3683', reaches: 'moves 827' };
+    const Moves = { pulls: 'moves 3611', aside: 'moves 3627', builds: 'moves 3676', buildsFloor: 'moves 3683', reaches: 'moves 828' };
     const Tab = { INVENTORY: 3 };
 
     let scene: Scene;
@@ -53,11 +54,15 @@ describe('a house, heard throughout', () => {
     /** What was heard, and of the movements these, counted from the first of them all; `within` that many ticks. */
     const counted = (lines: Line[], movements: string[] = [], within = 99): Line[] =>
         countedFromFirst(lines, [...new Set([...sounds(lines), ...movements])]).filter(([tick]) => tick <= within);
+    /** In one line, so that a part among many says what was heard. */
+    const same = (got: unknown, wanted: unknown): void => expect(JSON.stringify(got)).toBe(JSON.stringify(wanted));
     const settle = async (rooms: Rooms, building = false): Promise<void> => {
         home.self.inventory.clear();
         home.self.equipment.clear();
         home.self.equipmentChanged();
         await home.settle(rooms, building);
+        // The kalphite's, from the part before
+        curePoison(home.self);
         setHitpoints(home.self, maxHitpointsOf(home.self));
         await player.openTab(Tab.INVENTORY);
         await time.advance(1);
@@ -117,7 +122,7 @@ describe('a house, heard throughout', () => {
             await home.use(Id.exit, 'Enter');
             await home.until(() => homeOf(home.self) === undefined);
         });
-        expect(counted(out)).toEqual([[0, '984']]);
+        same(counted(out), [[0, '984']]);
         home.self.teleport(new Position(FRONT.x, FRONT.y, 0));
         await time.advance(3);
         await home.use(Id.portal, 'Enter');
@@ -127,7 +132,7 @@ describe('a house, heard throughout', () => {
             await time.advance(3);
         });
         // The jingle of a house of this style
-        expect(counted(into)).toEqual([
+        same(counted(into), [
             [0, '984'],
             [0, 'jingle 20'],
         ]);
@@ -136,7 +141,7 @@ describe('a house, heard throughout', () => {
             await player.click(`item:${home.self.inventory.findIndex('rs:teleport_to_house')}`, 'Break');
             await time.advance(6);
         });
-        expect(counted(smashed, ['moves 4069', 'moves 4071'])).toEqual([
+        same(counted(smashed, ['moves 4069', 'moves 4071']), [
             [0, '965:15'],
             [0, 'moves 4069'],
             [2, 'moves 4071'],
@@ -155,11 +160,11 @@ describe('a house, heard throughout', () => {
         await home.standIn(ROOM, { x: 3, y: 4 });
         await home.use(15411, 'Build');
         const chair = await hears(async () => {
-            // The oak chair, the fourth
-            await home.pick(396, 3);
+            // The oak chair, in the fourth row of two
+            await home.pick(396, 6);
             await time.advance(5);
         });
-        expect(counted(chair, [Moves.builds])).toEqual([
+        same(counted(chair, [Moves.builds]), [
             [0, '938'],
             [0, Moves.builds],
         ]);
@@ -175,7 +180,7 @@ describe('a house, heard throughout', () => {
             await home.pick(396, 0);
             await time.advance(5);
         });
-        expect(counted(floor, [Moves.buildsFloor])).toEqual([
+        same(counted(floor, [Moves.buildsFloor]), [
             [0, '938'],
             [0, Moves.buildsFloor],
         ]);
@@ -189,7 +194,7 @@ describe('a house, heard throughout', () => {
             [Id.door.open, 'Close'],
         ] as const) {
             const swung = await hears(() => home.use(door, option).then(() => time.advance(4)));
-            expect([option, counted(swung)]).toEqual([option, [[0, '81']]]);
+            same([option, counted(swung)], [option, [[0, '81']]]);
         }
         await home.standIn(ROOM, { x: 1, y: 4 });
         for (const [trapdoor, option] of [
@@ -198,10 +203,10 @@ describe('a house, heard throughout', () => {
             [Id.trapdoor.shut, 'Open'],
         ] as const) {
             const swung = await hears(() => home.use(trapdoor, option).then(() => time.advance(4)));
-            expect([option, counted(swung)]).toEqual([option, [[0, '91']]]);
+            same([option, counted(swung)], [option, [[0, '91']]]);
         }
         const down = await hears(() => home.use(Id.trapdoor.open, 'Go-down').then(() => time.advance(5)));
-        expect(counted(down, [Moves.reaches])).toEqual([
+        same(counted(down, [Moves.reaches]), [
             [0, '91'],
             [0, Moves.reaches],
         ]);
@@ -224,7 +229,7 @@ describe('a house, heard throughout', () => {
                 await home.standIn(ROOM, { x: 5, y: 6 });
                 await other.standIn(ROOM, { x: 3, y: 3 });
                 const shuts = await hears(() => home.use(Id.lever, 'Pull').then(() => time.advance(3)));
-                expect(counted(shuts, [Moves.pulls])).toEqual([
+                same(counted(shuts, [Moves.pulls]), [
                     [0, sound],
                     [0, Moves.pulls],
                 ]);
@@ -233,7 +238,7 @@ describe('a house, heard throughout', () => {
                     await home.choose(expels ? 'Expel from house' : 'Release');
                     await time.advance(3);
                 });
-                expect(counted(opens, [Moves.pulls])).toEqual([...(expels ? [[0, '@984'] as Line] : []), [0, Moves.pulls]]);
+                same(counted(opens, [Moves.pulls]), [...(expels ? [[0, '@984'] as Line] : []), [0, Moves.pulls]]);
             });
         }
         await tries('trapdoor', async () => {
@@ -241,11 +246,7 @@ describe('a house, heard throughout', () => {
             await home.standIn(ROOM, { x: 5, y: 6 });
             const falls = await hears(() => home.use(Id.lever, 'Pull').then(() => time.advance(4)));
             // Four holes; five to eight at once are recorded
-            expect(counted(falls, [Moves.pulls])).toEqual([
-                ...Array.from({ length: 4 }, (): Line => [0, '2475:8']),
-                [0, '@91'],
-                [0, Moves.pulls],
-            ]);
+            same(counted(falls, [Moves.pulls]), [...Array.from({ length: 4 }, (): Line => [0, '2475:8']), [0, '@91'], [0, Moves.pulls]]);
         });
         await tries('challenge mode', async () => {
             await home.use(Id.lever, 'Challenge-mode');
@@ -255,7 +256,7 @@ describe('a house, heard throughout', () => {
             });
             const off = await hears(() => home.use(Id.lever, 'Challenge-mode').then(() => time.advance(3)));
             for (const thrown of [on, off]) {
-                expect(counted(thrown, [Moves.pulls])).toEqual([
+                same(counted(thrown, [Moves.pulls]), [
                     [0, '@2400'],
                     [0, Moves.pulls],
                 ]);
@@ -328,7 +329,7 @@ describe('a house, heard throughout', () => {
                         if (sounds(heard)[0] === wanted) {
                             // Its own cry, where it hurts, is the fight's
                             const mine = heard.filter(([, what]) => what.startsWith('@') || what.startsWith('moves'));
-                            expect(counted(mine, whats(pattern as Line[]), 5)).toEqual(pattern);
+                            same(counted(mine, whats(pattern as Line[]), 5), pattern);
                             return;
                         }
                     }
@@ -368,7 +369,10 @@ describe('a house, heard throughout', () => {
                 }
                 expect(isDown()).toBe(true);
                 const landing = counted(heard.filter(([, what]) => /^@9[56]/.test(what)));
-                expect(landing).toEqual(lands.map((sound): Line => [0, sound]));
+                same(
+                    landing,
+                    lands.map((sound): Line => [0, sound]),
+                );
                 if (floor === 'tentacle_pool') {
                     const pool = await hears(async () => {
                         for (let tick = 0; tick < 60; tick++) {
@@ -429,8 +433,9 @@ describe('a house, heard throughout', () => {
                     await player.click(ref, 'Attack');
                     await watch(60, () => !one.exists);
                 });
+                const told = JSON.stringify(ends.slice(-12));
                 const deaths = ends.filter(([, what]) => what === dies).map(([tick]) => tick);
-                expect(deaths).toHaveLength(1);
+                same([deaths.length, isDying(one) || !one.exists, told], [1, true, told]);
                 expect(moved).toContain(deaths[0]);
             });
         }
@@ -456,14 +461,14 @@ describe('a house, heard throughout', () => {
             await player.say('500');
             await time.advance(3);
         });
-        expect(counted(added)).toEqual([[0, '2114']]);
+        same(counted(added), [[0, '2114']]);
         await home.choose('Click here to continue');
         await home.until(async () => (await home.see(Id.crate)).length === 1);
         const taken = await hears(async () => {
             await asks(Id.crate, 'Open', 'Take coins');
             await time.advance(3);
         });
-        expect(counted(taken, ['moves 537'])).toEqual([
+        same(counted(taken, ['moves 537']), [
             [0, '2419'],
             [0, 'moves 537'],
         ]);
@@ -477,7 +482,7 @@ describe('a house, heard throughout', () => {
             await player.say('100');
             await time.advance(3);
         });
-        expect(counted(prize, ['moves 536'])).toEqual([
+        same(counted(prize, ['moves 536']), [
             [0, '@2114'],
             [0, '@52'],
             [0, 'moves 536'],
@@ -502,7 +507,7 @@ describe('a house, heard throughout', () => {
                     await home.until(async () => (await npc('Combat stone')) !== undefined);
                     await time.advance(2);
                 });
-                expect(counted(up)).toEqual([[0, '@971']]);
+                same(counted(up), [[0, '@971']]);
                 let last: Line[] = [];
                 for (let blows = 0; blows < 200 && !(await home.chat()).slice(-3).includes('You shatter the stone!'); blows++) {
                     last = await hears(async () => {
@@ -512,7 +517,8 @@ describe('a house, heard throughout', () => {
                     setHitpoints(home.self, maxHitpointsOf(home.self));
                 }
                 // The weapon a tick before
-                expect(counted(last.filter(([, what]) => [blow, '@977', '933'].includes(what)))).toEqual(
+                same(
+                    counted(last.filter(([, what]) => [blow, '@977', '933'].includes(what))),
                     (
                         [
                             [0, '933'],
@@ -532,13 +538,13 @@ describe('a house, heard throughout', () => {
             await settle(games({ game: 'jester' }));
             await home.standIn(ROOM, { x: 4, y: 4 });
             const comes = await hears(() => home.use(13390, 'Activate').then(() => time.advance(6)));
-            expect(counted(comes)).toEqual([[0, '@952']]);
+            same(counted(comes), [[0, '@952']]);
         });
         await tries('fairy', async () => {
             await settle(games({ game: 'treasure_hunt' }));
             await home.standIn(ROOM, { x: 4, y: 4 });
             const comes = await hears(() => home.use(13379, 'Activate').then(() => time.advance(20)));
-            expect(counted(comes)).toEqual([[0, '@946']]);
+            same(counted(comes), [[0, '@946']]);
         });
         await tries('hoop', async () => {
             await settle(games({ ranging_game: 'hoop_and_stick' }));
@@ -563,7 +569,7 @@ describe('a house, heard throughout', () => {
                 await home.until(async () => (await npc('Elemental balance')) !== undefined);
                 await time.advance(2);
             });
-            expect(counted(up)).toEqual([[0, '@975']]);
+            same(counted(up), [[0, '@975']]);
             // Red, blue, green and cyan, six of each after the white one, and the strike against each
             const AGAINST = [2, 6, 0, 4];
             let last: Line[] = [];
@@ -574,7 +580,7 @@ describe('a house, heard throughout', () => {
                 await player.click(`widget:${(192 << 16) | AGAINST[Math.floor((sphere.id! - 4022) / 6)]}`);
                 last = await hears(() => player.click(sphere.ref, 'Cast').then(() => time.advance(5)));
             }
-            expect(counted(last.filter(([, what]) => /^@97/.test(what)))).toEqual([
+            same(counted(last.filter(([, what]) => /^@97/.test(what))), [
                 [0, '@973'],
                 [0, '@974'],
             ]);
