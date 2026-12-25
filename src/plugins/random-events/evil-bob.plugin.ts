@@ -3,6 +3,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { random } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { CameraSpeed } from '@engine/world/actor/player/camera';
 import type { Player } from '@engine/world/actor/player/player';
@@ -11,7 +12,6 @@ import { Position } from '@engine/world/position';
 import { STANDARD_LOOK, leaveByTeleport } from '@plugins/buttons/magic-teleports.plugin';
 import { Mood } from '@plugins/quests/mesanim';
 import { addRandomEvent } from './core/events';
-import { oneOf } from './core/rewards';
 import { type Stay, awaited, roomEvent, stayIn } from './core/rooms';
 
 /**
@@ -19,14 +19,14 @@ import { type Stay, awaited, roomEvent, stayIn } from './core/rooms';
  * he has had the fish he likes. One of his servants shows where those are caught; they come out of the sea cooked, and are uncooked for
  * him. Fish from another side cost one more of the right ones.
  *
- * What is done and said on the island, the servant's camera and every tick are recorded in OSRS (73 and 1718), as is the look of the
- * way out. How he takes a player ("meow", and what they cry) and "Welcome back to RuneScape." are the RuneScape wiki's of 1 August
- * 2007; that he sleeps "after two fishes (normally)" is RuneHQ's (28 May 2006), and the 650 experience, in Magic for one taken from
- * their spells and in Fishing for anyone else, Jagex's (2 November 2006).
+ * What is said on the island and after, that it is one for everybody, that two fish are enough, that the net is of no use to one who has not
+ * been told where, for each catch anew, and that a logout changes nothing are on a film of 6 July 2006 (M4efMeE4XDI). The servant's camera,
+ * the ticks and the look of the way out are recorded in OSRS (73 and 1718). How he takes a player ("meow", and what they cry) and "Welcome
+ * back to RuneScape." are the RuneScape wiki's of 1 August 2007; the 650 experience, in Magic for one taken from their spells and in
+ * Fishing for anyone else, Jagex's (2 November 2006).
  *
- * UNVERIFIED (MR-67): the words for 2006, the camera of the southern and western statues, which is the two recorded ones' turned round,
- * and that a try at the net never fails (both recorded ones caught at once). Films of 13 July and 7 October 2006 (A3Yc6gQjo1I,
- * WVzg1HJYhl0) would settle most.
+ * UNVERIFIED (MR-67): the camera of the southern and western statues, which is the two recorded ones' turned round; that a try at the net
+ * never fails; and what is said of a wrong fish, which is on no film.
  */
 const KEY = 'evil bob';
 const ISLANDER = 'rs:evil_bob:2479';
@@ -66,14 +66,23 @@ const AT_ONCE: CameraSpeed = { base: 232, scale: 232 };
 const SLOWLY: CameraSpeed = { base: 2, scale: 2 };
 
 interface Slavery {
-    shore: Shore;
+    /** Which of the shores has the fish he likes. */
+    shore: number;
     wanted: number;
     asleep: boolean;
+    /** The servant has told them all, and has shown them where to fish next. */
+    knows: boolean;
+    isShown: boolean;
 }
-const slaveries = new WeakMap<Stay, Slavery>();
+const newSlavery = (): Slavery => ({ shore: anyShore(), wanted: FISH_WANTED, asleep: false, knows: false, isShown: false });
+const anyShore = (): number => Math.floor(random() * SHORES.length);
+const slaveryIn = (stay: Stay): Slavery => {
+    stay.remembers.slavery ??= newSlavery();
+    return stay.remembers.slavery as Slavery;
+};
 const slaveryOf = (player: Player): Slavery | undefined => {
     const stay = stayIn(player, KEY);
-    return stay && slaveries.get(stay);
+    return stay && slaveryIn(stay);
 };
 
 const leaves = awaited<void>();
@@ -81,6 +90,16 @@ const leaves = awaited<void>();
 const talks = (player: Player, tree: DialogueTree): Promise<boolean> => dialogue([player, { npc: ISLANDER, key: 'bob' }], tree);
 
 const catches = (player: Player, words: string): Promise<boolean> => dialogue([player], [text => words]);
+
+const ARRIVES: DialogueTree = [
+    player => [Mood.quiz, 'Huh?'],
+    player => [Mood.angry, 'Where am I?'],
+    bob => [Mood.happy, 'On my island.'],
+    player => [Mood.angry, 'Take me to your leader!'],
+    bob => [Mood.happy, 'I am your leader, you are but a slave!'],
+    player => [Mood.angry, 'I am not a slave! I am a free person!'],
+    bob => [Mood.evillaugh, 'Ah-ha-ha-ha-ha-ha!'],
+];
 
 addRandomEvent(
     roomEvent({
@@ -93,6 +112,8 @@ addRandomEvent(
         },
         lands: new Position(2528, 4772, 0),
         bounds: { x: 2509, y: 4764, w: 35, h: 28, level: 0 },
+        shared: true,
+        welcomesBack: 'Welcome to ScapeRune.',
         cast: [
             { npc: ISLANDER, at: new Position(2524, 4777, 0), face: 'SOUTH' },
             { npc: SERVANTS[0], at: new Position(2526, 4778, 0), face: 'SOUTH' },
@@ -116,17 +137,12 @@ addRandomEvent(
         takenBack: [NET, ...CAUGHT, ...RAW],
         plays: async stay => {
             const { player } = stay;
-            slaveries.set(stay, { shore: oneOf(SHORES), wanted: FISH_WANTED, asleep: false });
-            player.sendMessage('Welcome to ScapeRune.');
-            void talks(player, [
-                player => [Mood.quiz, 'Huh?'],
-                player => [Mood.angry, 'Where am I?'],
-                bob => [Mood.happy, 'On my island.'],
-                player => [Mood.angry, 'Take me to your leader!'],
-                bob => [Mood.happy, 'I am your leader, you are but a slave!'],
-                player => [Mood.angry, 'I am not a slave! I am a free person!'],
-                bob => [Mood.evillaugh, 'Ah-ha-ha-ha-ha-ha!'],
-            ]);
+            // Where the fish is, from the first
+            slaveryIn(stay);
+            if (!stay.isBack) {
+                player.sendMessage('Welcome to ScapeRune.');
+                void talks(player, ARRIVES);
+            }
             await leaves.next(stay);
             player.playAnimation(Seq.RASPBERRY);
             player.forceChat('Be seeing you!');
@@ -140,7 +156,7 @@ addRandomEvent(
                     [back],
                     [
                         player => [Mood.quiz, 'Now what was that all about? Did any of that really happen?'],
-                        text => `You feel somehow that you've become better at ${isMagic ? 'Magic' : 'Fishing'}.`,
+                        text => `You feel somehow that you've become better at ${isMagic ? 'magic' : 'fishing'}.`,
                     ],
                 );
             };
@@ -155,14 +171,14 @@ const showsTheShore = async (stay: Stay, { shore }: Slavery): Promise<void> => {
     const { player } = stay;
     const hold = player.lock.hold('cutscene');
     const { camera, interfaceState } = player;
+    const { statue, to, at } = SHORES[shore];
     try {
         interfaceState.openScreenOverlayWidget(WATCH_WINDOW);
-        void dialogue([player], [text => "Evil Bob's servant points at a fishing spot."], { held: true });
         const target = ([x, y]: [number, number], height: number) => ({ x, y, height });
         camera.moveTo(target(CAMERA_FROM, 550), AT_ONCE);
-        camera.lookAt(target(shore.statue, 350), AT_ONCE);
-        camera.moveTo(target(shore.to, 500), SLOWLY);
-        camera.lookAt(target(shore.at, 250), SLOWLY);
+        camera.lookAt(target(statue, 350), AT_ONCE);
+        camera.moveTo(target(to, 500), SLOWLY);
+        camera.lookAt(target(at, 250), SLOWLY);
         await stay.ticks(WATCH_TICKS);
     } finally {
         camera.reset();
@@ -178,17 +194,21 @@ const asksServant: npcInteractionActionHandler = async ({ player, npc }) => {
     if (!stay || !slavery) {
         return;
     }
+    const asks: DialogueTree = [
+        player => [Mood.angry, "I need help, I've been kidnapped by an evil cat!"],
+        servant => [Mood.scared, "Meow! Errr... I c-c-c-can't help you... He'll kill us all!"],
+        player => [Mood.angry, "Now you listen to me! He's just a little cat! There must be something I can do!"],
+        servant => [Mood.scared, 'F-f-f-fish... give him the f-f-f-fish he likes and he might f-f-f-fall asleep.'],
+    ];
     const isTold = await dialogue(
         [player, { npc, key: 'servant' }],
         [
-            player => [Mood.angry, "I need help, I've been kidnapped by an evil cat!"],
-            servant => [Mood.scared, "Meow! Errr... I c-c-c-can't help you... He'll kill us all!"],
-            player => [Mood.angry, "Now you listen to me! He's just a little cat! There must be something I can do!"],
-            servant => [Mood.scared, 'F-f-f-fish... give him the f-f-f-fish he likes and he might f- f-f-fall asleep.'],
+            ...(slavery.knows ? [] : asks),
             servant => [Mood.scared, 'Look... over t-t-there! That fishing spot c-c-contains the f-f-f-fish he likes.'],
         ],
     );
     if (isTold) {
+        Object.assign(slavery, { knows: true, isShown: true });
         // It ends with the stay
         await showsTheShore(stay, slavery).catch(() => undefined);
     }
@@ -290,20 +310,20 @@ const feeds: itemOnNpcActionHandler = ({ player, npc: bob, item }) => {
         ]);
     } else if (is([DISLIKED.raw]) && takeOne(player, DISLIKED.raw)) {
         slavery.wanted++;
-        player.sendMessage('Evil Bob seems more attentive of you.');
         void talks(player, [
             bob => [Mood.angry, 'What was this? That was absolutely disgusting!'],
             bob => [Mood.angry, "Don't you know what kind of fish I like? Talk to my other servants for some advice."],
+            text => 'Evil Bob seems more attentive of you.',
         ]);
     } else if (is([LIKED.raw]) && takeOne(player, LIKED.raw)) {
         slavery.wanted--;
         if (slavery.wanted > 0) {
             // The next has to be found again
-            slavery.shore = oneOf(SHORES);
-            player.sendMessage('Evil Bob seems slightly less attentive of you.');
+            slavery.shore = anyShore();
             void talks(player, [
                 bob => [Mood.happy, "Mmm, mmm... that's delicious."],
                 bob => [Mood.neutral, 'Now get me another one, you no good human!'],
+                text => 'Evil Bob seems slightly less attentive of you.',
             ]);
             return;
         }
@@ -331,6 +351,13 @@ const fishes: objectInteractionActionHandler = async ({ player, position }) => {
         player.sendMessage("You can't carry any more fish.");
         return;
     }
+    if (!slavery.isShown) {
+        await catches(
+            player,
+            "You don't know if this is a good place to go fishing. Perhaps you should ask someone, like one of the human servants.",
+        );
+        return;
+    }
     player.sendMessage('You cast out your net...');
     player.playAnimation(Seq.NETS);
     player.playSound('rs:sound/net');
@@ -340,7 +367,9 @@ const fishes: objectInteractionActionHandler = async ({ player, position }) => {
         // They did something else
         return;
     }
-    const { caught } = slavery.shore.isHere(position.x, position.y) ? LIKED : DISLIKED;
+    // They are shown one catch at a time
+    slavery.isShown = false;
+    const { caught } = SHORES[slavery.shore].isHere(position.x, position.y) ? LIKED : DISLIKED;
     player.stopAnimation();
     player.giveItem(gameId(caught));
     await dialogue([player], [item => [caught, "You catch a... what is this?? Is this a fish?? And... it's cooked already??"]]);

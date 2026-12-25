@@ -119,16 +119,20 @@ describe('ScapeRune', () => {
         }
 
         const bob = about('rs:evil_bob:2479')[0];
+        let wasTold = false;
         /** Which side the servant's camera goes to. */
         const shown = async (): Promise<number> => {
             const moves = jest.spyOn(me().camera, 'moveTo');
             await clickNpc(about('rs:servant:2481')[0], 'Talk-to');
-            await talk.until("I need help, I've been kidnapped by an evil cat!", 30);
-            for (let line = 0; line < 5; line++) {
+            // All of it once, and after that only where to look
+            const pages = wasTold ? 1 : 5;
+            await talk.until(wasTold ? 'Look... over t-t-there!' : "I need help, I've been kidnapped by an evil cat!", 30);
+            wasTold = true;
+            for (let page = 0; page < pages; page++) {
                 await talk.click('Click here to continue');
                 await time.advance(1);
             }
-            await talk.until("Evil Bob's servant points at a fishing spot.", 3);
+            await until(() => moves.mock.calls.length >= 2, 3);
             const { x, y } = moves.mock.calls.at(-1)![0];
             moves.mockRestore();
             await until(() => !me().lock.has('cutscene'), 12);
@@ -169,6 +173,10 @@ describe('ScapeRune', () => {
         let side = await shown();
         expect(side).toBeGreaterThanOrEqual(0);
         await catches((side + 1) % 4);
+        // Good for one catch
+        await clickInView(player, time, `object:${SIDES[(side + 1) % 4].spot}`, 'Net');
+        await talk.until("You don't know if this is a good place to go fishing.", 8);
+        await talk.through([]);
         await feeds('rs:fishlike_thing:6206', 'Uncook it first!');
         await uncooks('rs:fishlike_thing:6206', 'rs:raw_fishlike_thing:6204');
         await feeds('rs:raw_fishlike_thing:6204', 'That was absolutely disgusting!');
@@ -252,7 +260,24 @@ describe('ScapeRune', () => {
         expect(scene.world.npcList.filter(npc => npc?.exists && npc.scripted && npc.key === 'rs:prison_pete')).toEqual([]);
     }, 900_000);
 
-    it('begins again for one who logs out in either', async () => {
+    it('is an island where a logout changes nothing', async () => {
+        await taken('evil bob', 'No... what? Noooooooo!');
+        await talk.through([]);
+        me().giveItem(gameId('rs:small_fishing_net:6209'));
+        me().giveItem(gameId('rs:fishlike_thing'));
+        const slavery = JSON.stringify(me().savedMetadata.randomEventRoom.remembers);
+        expect(slavery).toContain('shore');
+        await scene.relog(time);
+        await time.advance(3);
+        expect((await player.look(0)).chat.map(({ text }) => text)).toContain('Welcome to ScapeRune.');
+        expect([inTheWorld(), held('rs:small_fishing_net:6209'), held('rs:fishlike_thing')]).toEqual([false, 1, 1]);
+        expect(JSON.stringify(me().savedMetadata.randomEventRoom.remembers)).toBe(slavery);
+        await leaveRoom(me(), time);
+        wentHome();
+        expect([held('rs:small_fishing_net:6209'), held('rs:fishlike_thing'), me().savedMetadata.welcome]).toEqual([0, 0, undefined]);
+    }, 300_000);
+
+    it('is a prison that begins again for one who logs out', async () => {
         await taken('prison pete', 'Aaaarrrrgh!');
         me().giveItem(gameId('rs:prison_key:6966'));
         await scene.relog(time);

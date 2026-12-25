@@ -29,7 +29,7 @@ import { appears, tileBeside, vanish, visitorTicks, whileThere } from './visitor
  * to one he throws away. OSRS asks first, since 2014. A film of any of them would settle it.
  *
  * UNVERIFIED (MR-51): that everybody has a room to themselves but where films of 2006 show several players in one (see `shared`), where
- * all of OSRS's are shared; that one who logs out begins again when they are back; and that one who dies there, of poison say, loses
+ * all of OSRS's are shared; that one who logs out begins again when they are back, but on Evil Bob's island (see `welcomesBack`); and that one who dies there, of poison say, loses
  * nothing and is back where they were taken from. A film of a login in a room would settle the second.
  */
 export interface Room {
@@ -50,6 +50,8 @@ export interface Room {
     props?: string[];
     /** Those they may not even carry out. */
     takenBack?: string[];
+    /** A logout changes nothing there: they go on where they were, with all they had, and are welcomed with this. */
+    welcomesBack?: string;
     /** What lies there for the taking, and is there again so many ticks later. */
     lies?: { item: string; at: Position[]; respawns: number };
     /** All that happens there. The player goes back when it is done, and has what it gives once they are. */
@@ -84,6 +86,10 @@ export interface Stay {
     readonly player: Player;
     readonly host: Npc;
     readonly cast: readonly Npc[];
+    /** They logged out here, and are back. */
+    readonly isBack: boolean;
+    /** What the room remembers of the player, through a logout as well. */
+    readonly remembers: Record<string, unknown>;
     /** What is owed to the player who was sent here, kept through a logout. */
     readonly owed: Item[];
     /** The work they were taken from, if any, kept as well. */
@@ -104,6 +110,7 @@ interface Away {
     /** The tile they go to when they are done: the one they were taken from, or the one they were on their way to. */
     from: [x: number, y: number, level: number];
     owed?: Item[];
+    remembers?: Record<string, unknown>;
     /** What they had put down there when they logged out: at their feet once they are back. */
     putDown?: Item[];
     work?: SkillWork;
@@ -208,6 +215,7 @@ class OpenStay implements Stay {
     public constructor(
         public readonly player: Player,
         private readonly room: Room,
+        public readonly isBack: boolean,
     ) {
         this.ended = new Promise<never>((_, reject) => {
             this.end = reject;
@@ -239,6 +247,15 @@ class OpenStay implements Stay {
 
     public get host(): Npc {
         return this.cast[0];
+    }
+
+    public get remembers(): Record<string, unknown> {
+        const away = awayOf(this.player);
+        if (!away) {
+            return {};
+        }
+        away.remembers ??= {};
+        return away.remembers;
     }
 
     public get owed(): Item[] {
@@ -275,8 +292,13 @@ class OpenStay implements Stay {
         if (!this.open) {
             return;
         }
-        // What one who logged out there still had of it: all begins again
-        this.takesBack();
+        if (room.welcomesBack) {
+            player.savedMetadata.welcome = room.welcomesBack;
+        }
+        if (!this.isBack || !room.welcomesBack) {
+            // What one who logged out there still had of it: all begins again
+            this.takesBack();
+        }
         await this.ticks(1);
         // After the login's own, for one who logs in here
         this.shutTabs();
@@ -309,6 +331,7 @@ class OpenStay implements Stay {
         this.takesBack();
         this.close();
         delete player.savedMetadata[SAVED];
+        delete player.savedMetadata.welcome;
         if (this.room.looks) {
             player.transformInto(null);
         }
@@ -386,7 +409,7 @@ export const awaited = <T>() => {
     };
 };
 
-const enter = (player: Player, room: Room): void => whileThere(new OpenStay(player, room).run());
+const enter = (player: Player, room: Room, isBack = false): void => whileThere(new OpenStay(player, room, isBack).run());
 
 /** Puts the player in a room now; `backTo` is where they go when they are done with it, and the rest what the save keeps with it. */
 export const sendTo = (player: Player, room: Room, backTo: Position, keeps: Pick<Away, 'owed' | 'work'> = {}): void => {
@@ -476,10 +499,11 @@ export const stayOn = (player: Player): void => {
     const room = rooms.get(away.room);
     if (room) {
         eventStays(player, room.key);
-        enter(player, room);
+        enter(player, room, true);
         return;
     }
     delete player.savedMetadata[SAVED];
+    delete player.savedMetadata.welcome;
     // As it may have left them
     player.transformInto(null);
     player.teleport(new Position(...away.from));
