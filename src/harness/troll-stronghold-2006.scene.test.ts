@@ -174,9 +174,16 @@ describe('the trolls, as they were in 2006', () => {
                         `on me ${underAttackBy(me).map(other => (other as Npc).key)}`,
                     ].join(', '),
                 );
+                expect([me.position.x, me.position.y, canStandAt(activeWorld.globalInstance, me.position)]).toEqual([
+                    me.position.x,
+                    me.position.y,
+                    true,
+                ]);
                 if (flew && !self().position.equals(before)) {
                     const middle = [dad().position.x + 1, dad().position.y + 1];
                     flights.push(Math.max(Math.abs(self().position.x - middle[0]), Math.abs(self().position.y - middle[1])));
+                    // Back to the middle, or he would have them against the rock before long, where nobody flies
+                    self().teleport(new Position(2911, 3612, 0));
                 }
             }
             moves.mockRestore();

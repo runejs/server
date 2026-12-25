@@ -1,12 +1,15 @@
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
-import { hasLineOfSight, hasLineOfWalk } from './line-of-sight';
+import { hasLineOfSight, hasLineOfWalk, standable } from './line-of-sight';
 
 /** The flags of a few tiles, by `x,y`; every other tile is open. */
 const mockFlags: Record<string, number> = {};
+/** Those whose floor the map itself has blocked, by `x,y`. */
+const mockRock = new Set<string>();
 jest.mock('@engine/world', () => ({
     activeWorld: {
         chunkManager: {
+            getTile: ({ x, y }: { x: number; y: number }) => ({ blocked: mockRock.has(`${x},${y}`) }),
             getChunkForWorldPosition: () => ({
                 position: { x: 0, y: 0, level: 0 },
                 collisionMap: {
@@ -40,6 +43,13 @@ describe('the lines of sight and of walk', () => {
         expect([sees(at(12, 10)), walks(at(12, 10))]).toEqual([true, false]);
         mockFlags['11,10'] = 0x200000;
         expect([sees(at(12, 10)), walks(at(12, 10))]).toEqual([true, false]);
+    });
+
+    it('part at the rock and water of the map, which are not among the collision flags', () => {
+        mockRock.add('11,10');
+        expect([sees(at(12, 10)), walks(at(12, 10))]).toEqual([true, false]);
+        expect([standable(at(11, 10), instance), standable(at(12, 10), instance)]).toEqual([false, true]);
+        mockRock.clear();
     });
 
     it('do not walk onto a tile with something on it, though it is seen', () => {
