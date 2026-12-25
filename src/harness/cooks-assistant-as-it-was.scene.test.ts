@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { Scene } from './scene';
+import { type Heard, listen } from './util/listen';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -22,6 +23,7 @@ describe("Cook's Assistant, as it was", () => {
 
     let scene: Scene;
     let walker: Walker;
+    let heard: Heard[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 41, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
@@ -35,6 +37,7 @@ describe("Cook's Assistant, as it was", () => {
             settings: { runEnabled: true },
         });
         const { player, time } = await scene.begin();
+        heard = listen(time);
         walker = new Walker(scene, player, time);
     }, 240_000);
 
@@ -103,7 +106,12 @@ describe("Cook's Assistant, as it was", () => {
         await walker.climb('Climb-up', { x: 3164, y: 3307 });
         await walker.climb('Climb-up', { x: 3164, y: 3307 });
         await walker.useOn('rs:grain', 'Hopper', 'object');
+        heard.splice(0);
         await walker.use('Hopper controls', 'Operate');
+        // The lever and the millstones in one moment: lBk4UFWyPFU (25 February 2013), 2:52.80
+        const mill = heard.splice(0).filter(({ id }) => id === 2400 || id === 2579);
+        expect(mill.map(({ id }) => id)).toEqual([2400, 2579]);
+        expect(mill[0].tick).toBe(mill[1].tick);
         await walker.climb('Climb-down', { x: 3164, y: 3307 });
         await walker.climb('Climb-down', { x: 3164, y: 3307 });
         await walker.use(/flour bin/i, 'Empty');

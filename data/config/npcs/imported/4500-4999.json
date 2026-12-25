@@ -2952,7 +2952,22 @@
             "aggressive": true,
             "aggression_radius": 3,
             "attack_range": 7,
-            "spell": "rs:wind_strike"
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:water_strike",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 716,
+                    "spell": "rs:confuse",
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -3179,7 +3194,22 @@
             "aggressive": true,
             "aggression_radius": 3,
             "attack_range": 7,
-            "spell": "rs:wind_strike"
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:water_strike",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 716,
+                    "spell": "rs:confuse",
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -3406,7 +3436,22 @@
             "aggressive": true,
             "aggression_radius": 5,
             "attack_range": 7,
-            "spell": "rs:fire_strike"
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:earth_strike",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 717,
+                    "spell": "rs:weaken",
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -3633,7 +3678,22 @@
             "aggressive": true,
             "aggression_radius": 5,
             "attack_range": 7,
-            "spell": "rs:fire_strike"
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:earth_strike",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 717,
+                    "spell": "rs:weaken",
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {

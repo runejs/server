@@ -20,9 +20,10 @@ import { type Stay, roomEvent, stayIn, things } from './core/rooms';
  * The tramp's throws, the sounds, the words and the ticks at the end are recorded in OSRS (559, 1108 and 1840); the window and its four
  * shapes, locks and keys, are the cache's. The rewards are the RuneScape wiki's (9 April 2007), with the OSRS wiki's odds.
  *
+ * Whoever passes may pelt the prisoner as well (items/rotten-tomatoes.plugin.ts).
+ *
  * UNVERIFIED (MR-73): what the guard says as he comes, which is OSRS's; and what one is told who comes to the lock too soon. That a
- * wrong key has the keys swing faster (RuneHQ, 28 May 2006), and that other players may pelt the prisoner with the tomatoes sold by the
- * cages, are not built. A film of any would settle it.
+ * wrong key has the keys swing faster (RuneHQ, 28 May 2006) is not built. A film of any would settle it.
  */
 const KEY = 'pillory';
 const GUARD = 'rs:pillory_guard';

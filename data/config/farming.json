@@ -651,6 +651,20 @@
             "ill": 167,
             "dead": 170
         },
+        "goutweed": {
+            "kind": "herb",
+            "seed": "rs:gout_tuber",
+            "produce": "rs:goutweed",
+            "level": 29,
+            "planting": 105,
+            "harvesting": 45,
+            "first": 192,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [39, 80],
+            "ill": 198,
+            "dead": 201
+        },
         "barley": {
             "kind": "hops",
             "seed": "rs:barley_seed",
