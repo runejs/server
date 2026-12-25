@@ -70,8 +70,16 @@ describe('a random event in a room of its own', () => {
 
     /** One drill, on the right mat or the next one. */
     const drill = async (right: boolean): Promise<Observation[]> => {
-        const said = (await talk.until('private!', 20)).join(' ');
-        const wanted = ORDERS.findIndex(order => said.includes(order));
+        // The page before it ends in "private!" too, and the client shows it a tick longer
+        let wanted = -1;
+        for (let tick = 0; tick < 20 && wanted === -1; tick++) {
+            const said = (await talk.text()).join(' ');
+            wanted = ORDERS.findIndex(order => said.includes(order));
+            if (wanted === -1) {
+                await time.advance(1);
+            }
+        }
+        expect(wanted).not.toBe(-1);
         const signs = me().metadata.configs![SIGNS];
         const shown = [0, 2, 4, 6].map(shift => (signs >> shift) & 3);
         expect([...shown].sort()).toEqual([0, 1, 2, 3]);
@@ -175,20 +183,16 @@ describe('a random event in a room of its own', () => {
         /** What is shown, by the packets that showed it. */
         const answer = async (right: boolean): Promise<void> => {
             const shown: number[] = [];
-            for (let tick = 0; tick < 40 && !me().interfaceState.widgetOpen('chatbox', 191); tick++) {
+            for (let tick = 0; tick < 40 && shown.length < 3; tick++) {
                 for (const o of (await time.advance(1)).observations) {
                     if (o.type === 'message.SetWidgetItemModel') {
                         shown.push(Number(o.itemId));
                     }
                 }
             }
-            // The last of them comes with the next tick
-            for (const o of (await time.advance(1)).observations) {
-                if (o.type === 'message.SetWidgetItemModel') {
-                    shown.push(Number(o.itemId));
-                }
-            }
             expect(shown).toHaveLength(3);
+            // They can be clicked once the client has drawn them
+            await time.advance(1);
             const kinds = shown.map(id => Math.floor((id - 6189) / 2));
             const odd = kinds.findIndex(kind => kinds.filter(each => each === kind).length === 1);
             await player.click(things()[right ? odd : (odd + 1) % 3]);

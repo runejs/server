@@ -25,7 +25,8 @@ import { leaveRoom } from './util/leave-room';
 const FIELD = new Position(3222, 3218, 0);
 const DOORS = [3628, 3629, 3630, 3631, 3632];
 const SHRINE = '3634@2911,4575';
-const BESIDE_SHRINE = new Position(2910, 4576, 0);
+/** Just inside the last door, on the shrine's own edge, from where it is touched (OSRS, 1764). */
+const AT_SHRINE = new Position(2911, 4576, 0);
 const LEFT = 531;
 const CUBE = 190;
 const VARROCK = 12;
@@ -93,7 +94,7 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         const came = new Map<string, { from: Position; door?: Door }>([[corner.key, { from: corner }]]);
         const next = [corner];
         for (let tile = next.shift(); tile; tile = next.shift()) {
-            if (tile.equals(BESIDE_SHRINE)) {
+            if (tile.equals(AT_SHRINE)) {
                 const doors: Door[] = [];
                 for (let at = tile; !at.equals(corner); at = came.get(at.key)!.from) {
                     const { door } = came.get(at.key)!;
@@ -179,7 +180,7 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         expect(left).toBeGreaterThan(0);
         expect(left).toBeLessThan(100);
         await clickInView(player, time, `object:${SHRINE}`, 'Touch');
-        // Across the middle, and seven ticks more
+        // Seven ticks from the touch
         const seen = await until(inTheWorld, 60);
         expect(seen.some(o => o.type === 'self.animation' && Number(o.id) === 862)).toBe(true);
         expect(me().position.equals(FIELD)).toBe(true);
@@ -196,7 +197,7 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         expect(varp(LEFT)).toBeGreaterThanOrEqual(99);
         await time.advance(502);
         expect(varp(LEFT)).toBe(0);
-        me().jumpTo(BESIDE_SHRINE.copy());
+        me().jumpTo(AT_SHRINE.copy());
         await time.advance(2);
         await clickInView(player, time, `object:${SHRINE}`, 'Touch');
         await until(inTheWorld, 20);
@@ -262,7 +263,9 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         expect(held('rs:strange_box')).toBe(1);
 
         // Left alone, dropped, put away and made gold of: one more each time, and never fewer
-        const waited = said(await until(() => held('rs:strange_box') === 2, 160));
+        const waiting = await until(() => held('rs:strange_box') === 2, 160);
+        // The line comes with the next tick
+        const waited = said([...waiting, ...(await time.advance(1)).observations]);
         expect(waited).toContain('Oh dear, you have taken so long that the cube has replicated.');
         await player.openTab(3);
         await time.advance(1);
