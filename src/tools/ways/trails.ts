@@ -47,11 +47,18 @@ const asksFor = (world: World, { scroll, search, dig, talk }: Scroll): { what: s
     ];
 };
 
-/** What a scroll asks for that is out of reach, or is nowhere. */
-const beyond = (world: World, scroll: Scroll, placed: PlacedObject[], reach: Reach): string[] =>
-    asksFor(world, scroll)
-        .filter(({ anyOf }) => outOfReach(anyOf, placed, reach).length === anyOf.length)
-        .map(({ what }) => what);
+/** What each scroll asks for that is out of reach, or is nowhere. */
+const beyond = (world: World, scrolls: Scroll[], placed: PlacedObject[], reach: Reach): { scroll: Scroll; what: string }[] => {
+    const asked = scrolls.flatMap(scroll => asksFor(world, scroll).map(each => ({ scroll, ...each })));
+    const out = new Set(
+        outOfReach(
+            asked.flatMap(({ anyOf }) => anyOf),
+            placed,
+            reach,
+        ),
+    );
+    return asked.filter(({ anyOf }) => anyOf.every(each => out.has(each)));
+};
 
 /** The doors that open without any quest: a quest's own say so in their reason, its name in brackets at the end. */
 const withoutQuests = (opens: ShutDoors['opens']): ShutDoors['opens'] => {
@@ -71,11 +78,10 @@ const check = async (saves: string): Promise<number> => {
     if (reach.size < LEAST_TILES) {
         throw new Error(`Only ${reach.size} tiles were reached: the map did not load, or the walk set out from nowhere.`);
     }
-    const lines = levelNames.flatMap(level =>
-        levels[level].scrolls
-            .filter(scroll => waysAreBuilt(scroll) && scroll.quest === undefined && !scroll.takenBy)
-            .flatMap(scroll => beyond(world, scroll, placed, reach).map(what => `  ${level} ${scroll.scroll}: ${what}`)),
-    );
+    const lines = levelNames.flatMap(level => {
+        const scrolls = levels[level].scrolls.filter(scroll => waysAreBuilt(scroll) && scroll.quest === undefined && !scroll.takenBy);
+        return beyond(world, scrolls, placed, reach).map(({ scroll, what }) => `  ${level} ${scroll.scroll}: ${what}`);
+    });
     console.log(
         lines.length
             ? `Trails: ${lines.length} that nobody without a quest${level === VETERAN.level ? '' : ` and of level ${level}`} can follow, and that name none:\n${lines.join('\n')}`
