@@ -136,5 +136,8 @@ export const npcNear = (player: Player, npcKey: string, distance: number): Npc |
  *
  * UNVERIFIED (CW-110): the film is a year after our cache. Lost City 377 opens the door as the player goes through it, two ticks
  * after the message. A film of 2006 would settle it.
+ *
+ * All three sound alike, and not as other doors: XUJMpARk6BI (26 February 2013) 6:35.2, 13:19.6, 14:43.7; OSRS recording 1710 for the
+ * weapon store's (t101) and the Black Arms' (t226).
  */
-export const GANG_DOOR = { opensAtOnce: true };
+export const GANG_DOOR = { opensAtOnce: true, sound: 'rs:sound/nicedoor_open' };

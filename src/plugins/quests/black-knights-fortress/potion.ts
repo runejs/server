@@ -115,7 +115,7 @@ export const listenAtGrill: objectInteractionActionHandler = async ({ player }) 
  * cauldron at 3031,3507 (heights 500 to 50, cycles 0 to 100, angle 192, progress 128), the bubbles
  * (bkfortress_cauldron_cabbage_bubbles 773) on the cauldron a hundred cycles on, and BK_cabbage_land; five, the
  * cauldron sabotaged (varbit 2494), "My potion!" and her emote_cry (860); one, the captain's line and his
- * emote_panic (2105), and the cat's "Meow!" with cat_attack. The 435's projectile heights are in fours (130 is 32,
+ * emote_panic (2105), and the cat's "Meow!". The sounds are the films' of 2013 (below). The 435's projectile heights are in fours (130 is 32,
  * 500 is 125, 50 is 12). The recording holds the song "silence" under the jingle, as here, and starts "Knightmare"
  * after the scene: that song came out on 24 July 2007 with King's Ransom and is not in the 435, so the area's own song
  * comes back.
@@ -233,13 +233,15 @@ export const cabbageScene = (): Cutscene =>
                 },
             },
             { at: 19, spotAnim: { id: CAULDRON_BUBBLING, at: CAULDRON, delay: 100 } },
-            { at: 19, sound: { id: soundId('rs:sound/bk_cabbage_land') } },
+            { at: 19, sound: { id: soundId('rs:sound/bk_cabbage_land'), delay: 12 } },
+            // The cauldron boils over 2.75 seconds after the cabbage is heard to land, on two films (13BEI71pCgw, 24 February 2013,
+            // 4:15.0; RVpmQL_ZljY 7:37.6), and the cat makes no sound on either; OSRS has these the other way about
+            { at: RUINS, sound: { id: soundId('rs:sound/bk_cauldron_bubbles') } },
             { at: RUINS, dialogue: [{ who: 'npc', npc: WITCH, emote: Mood.shock, text: `My potion!` }] },
             { at: RUINS, actor: 'witch', anim: WITCH_CRIES },
             { at: RUINS + 1, dialogue: [{ who: 'npc', npc: CAPTAIN, emote: Mood.scared, text: `Oh boy, this doesn't look good!` }] },
             { at: RUINS + 1, actor: 'captain', anim: CAPTAIN_PANICS },
             { at: RUINS + 1, dialogue: [{ who: 'npc', npc: BLACK_CAT, emote: Mood.neutral, text: `Meow!` }] },
-            { at: RUINS + 1, sound: { id: soundId('rs:sound/cat_attack') } },
         ],
         length: RUINS + 2,
         end: 'return',

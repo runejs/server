@@ -8,22 +8,25 @@ import { DOSSIER } from './stages';
  * Reading Sir Amik's dossier (9589): the player reads it, it explodes in their hands, and they blow on them to cool
  * them down; the dossier is gone (the OSRS wiki's Dossier page, released with the rework on 7 August 2006). The
  * animations are Jagex's reading_dossier (4549, which shows the held dossier 9590 in the player's hand by itself) and
- * exploding_dossier (4551), the explosion dossier_explosion_spotanim (770).
+ * exploding_dossier (4551), the explosion dossier_explosion_spotanim (770) with
+ * BK_explosion.
  *
  * All of it is on film, BWtNP4NQMhs (17 July 2007): the box with the reading, no "Click here to continue" in it, 3:16.8; the box
- * gone 3:20.7; the explosion and the burnt hands 3:21.65. OSRS counts down in the box instead, and explodes at the same tick.
+ * gone 3:20.7; the explosion and the burnt hands 3:21.65. RVpmQL_ZljY (12 March 2013) has it twice, with the game's sound: the box
+ * at 1:09.8 and 1:27.3, gone 4.2 seconds later both times, the bang at 1:14.57 and 1:31.98. OSRS counts down in the box instead, and
+ * explodes at the same tick.
  *
  * The Dossier page: "If the dialogue begins, from reading the dossier, clicking away to move will cancel the paper's
- * destruction." A player who walks off before the explosion keeps it. No sound is known for any of it.
+ * destruction." A player who walks off before the explosion keeps it.
  */
 const READING = 4549;
 const EXPLOSION = 770;
 const BURNT_HANDS = 4551;
+const BANG = 'rs:sound/bk_explosion';
 
-// UNVERIFIED (CQ-39): the wait from the click to the reading, 2009scape's alone; and that the box goes at 6 rather than 7, the film
-// being between them. A recording of the dossier read would settle both.
+// UNVERIFIED (CQ-39): the wait from the click to the reading, 2009scape's alone. A recording of the dossier read would settle it.
 const READS_AFTER = 1;
-const BOX_SHUTS_AFTER = 6;
+const BOX_SHUTS_AFTER = 7;
 const EXPLODES_AFTER = 8;
 
 /** The cache's box of two lines with nothing to click. */
@@ -60,6 +63,7 @@ export const readDossier: itemInteractionActionHandler = async ({ player }) => {
         player.removeItem(slot);
         player.playGraphics({ id: EXPLOSION, height: 0 });
         player.playAnimation(BURNT_HANDS);
+        player.playSound(BANG);
     } finally {
         watching.unsubscribe();
     }

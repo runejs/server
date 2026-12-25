@@ -7,6 +7,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Pirate's Treasure played through the client: Redbeard Frank asks for Karamja rum; on Karamja Zambo's shop sells it
@@ -49,6 +50,7 @@ describe("Pirate's Treasure", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -169,6 +171,7 @@ describe("Pirate's Treasure", () => {
             inventory: [{ itemId: id('rs:coins'), amount: STARTING_COINS }, id('rs:spade'), id('rs:white_apron')],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -361,7 +364,10 @@ describe("Pirate's Treasure", () => {
             await time.advance(1);
         }
         expect(await screenText()).toEqual(
-            expect.arrayContaining(['Visit the city of the White Knights. In the park,', 'Saradomin points to the X which marks the spot.']),
+            expect.arrayContaining([
+                'Visit the city of the White Knights. In the park,',
+                'Saradomin points to the X which marks the spot.',
+            ]),
         );
         expect(stage()).toBe(3);
         expect((await journal()).text).toContain(
@@ -422,11 +428,14 @@ describe("Pirate's Treasure", () => {
     it('digs up a little chest of treasure once the gardener is beaten, and the quest is done', async () => {
         // The fight can carry the player off the spot (the gardener wanders or flees): back to it, as a player would
         await goTo(BY_THE_STATUE);
+        heard.splice(0);
         await itemOption('rs:spade', 'Dig');
         // The 22 May 2006 rework: a chest of treasure, Hector's casket
         const said = await messagesUntil('and find a little chest of treasure.', 10);
         expect(said).toEqual(expect.arrayContaining(['You dig a hole in the ground...', 'and find a little chest of treasure.']));
         await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 4 });
+        // digspade, and quest_complete_2 with the scroll: Gk55SKrpRGE (25 February 2013), 18:57.65 and 19:01.3
+        expect(heard.map(({ id }) => id)).toEqual([1470, 153]);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(await screenText()).toEqual(
             expect.arrayContaining(["You have completed the Pirate's Treasure Quest!", "One-Eyed Hector's Treasure", 'Chest']),
@@ -446,9 +455,12 @@ describe("Pirate's Treasure", () => {
     }, 180_000);
 
     it("opens Hector's casket for the treasure, and Frank wants no share", async () => {
+        heard.splice(0);
         await itemOption('rs:casket:7956', 'Open');
         // In the chat, not in a box, on two videos of 2007
         expect(await messagesOver(2)).toContain("You open the casket, and find One-Eyed Hector's treasure.");
+        // casket_open: that film, 19:05.2
+        expect(heard.map(({ id }) => id)).toEqual([50]);
         expect(server().interfaceState.chatboxWidget).toBeFalsy();
         expect([held('rs:casket:7956'), held('rs:coins'), held('rs:gold_ring'), held('rs:emerald')]).toEqual([
             0,
