@@ -162,7 +162,7 @@ describe("Pirate's Treasure", () => {
         ((await player.interfaces()).widgets.screen ?? []).filter(widget => widget.visible && widget.text).map(widget => widget.text!);
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [] });
+        scene = await Scene.create({ seed: SEED, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         scene.placePlayer({
             at: BY_FRANK,
             skills: { attack: 60, strength: 60, defence: 60, hitpoints: 60 },
