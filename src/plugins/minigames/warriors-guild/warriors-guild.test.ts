@@ -1,6 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
-import { hasRoomForSuit, metalOf, suitOf, suitsKept } from './animator';
+import { hasRoomForSuit, losesHeart, metalOf, suitOf, suitsKept } from './animator';
 import { KINDS, isRightFor, nextKind } from './dummies';
 import { isWarrior, strengthOfAPush } from './entrance';
 import { earnKegTokens, earnTokens, kegTokens, payTokens, tokensEarned, writeKegsIn } from './tokens';
@@ -109,6 +109,12 @@ describe('the magical animators', () => {
             undefined,
             undefined,
         ]);
+    });
+
+    it('run away only when nearly beaten, about one blow in five', () => {
+        const runs = (left: number, of: number) => Array.from({ length: 5_000 }, () => losesHeart(left, of)).filter(Boolean).length;
+        expect([runs(12, 120), runs(0, 120), runs(1, 10)]).toEqual([0, 0, 0]);
+        expect(Math.abs(runs(11, 120) - 1_000)).toBeLessThan(200);
     });
 
     it('leaves nothing with Shanomi of a player who has lost nothing, and needs three places to give a suit back', () => {

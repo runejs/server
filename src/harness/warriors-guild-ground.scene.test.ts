@@ -3,7 +3,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { SkillName } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
 import { attackStyleTables, selectStyle, weaponStyleOf } from '@plugins/combat/core/attack-styles';
-import { isDying, setHitpoints } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, isDying, setHitpoints } from '@plugins/combat/core/combat-state';
 import { ANIMATED, type Metal, suitOf, suitsKept } from '@plugins/minigames/warriors-guild/animator';
 import { KINDS, POSTER_WINDOW, isRightFor } from '@plugins/minigames/warriors-guild/dummies';
 import { tokensEarned } from '@plugins/minigames/warriors-guild/tokens';
@@ -228,6 +228,32 @@ describe("the Warriors' Guild's ground floor", () => {
         },
         300_000,
     );
+
+    it('has a nearly beaten suit run for the corner, not to be hit on the way, and fight on from there', async () => {
+        // A fist too weak to fell it before it runs
+        wields(null);
+        q.me().skills.setLevel('strength', 1);
+        await layDown('rune');
+        await q.until(() => armour() !== undefined, 12);
+        const suit = armour()!;
+        await time.advance(3);
+        const corner = () => suit.position.x === 2849 && suit.position.y === 3534;
+        // Kept near its end until the dice have it run
+        for (let tick = 0; tick < 300 && !combatStateOf(suit).laidLow; tick++) {
+            setHitpoints(suit, 11);
+            setHitpoints(q.me(), 99);
+            await time.advance(1);
+        }
+        expect(combatStateOf(suit).laidLow).toBe(true);
+        const left = hitpointsOf(suit);
+        await q.until(corner, 20);
+        expect([corner(), hitpointsOf(suit)]).toEqual([true, left]);
+        await time.advance(2);
+        expect(combatStateOf(suit).target).toBe(q.me());
+        suit.despawn();
+        q.me().skills.setLevel('strength', 99);
+        await time.advance(1);
+    }, 300_000);
 
     it('asks for the whole suit, and Shanomi for plain plate', async () => {
         await q.goTo(BEFORE_IT);

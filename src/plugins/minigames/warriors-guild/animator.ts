@@ -1,3 +1,4 @@
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { playerDeathActionHandler } from '@engine/action/pipe/player-death.action';
 import { gameId } from '@engine/config/item-keys';
@@ -10,7 +11,9 @@ import { isNpc } from '@engine/world/actor/util';
 import type { LandscapeObject } from '@engine/world/map/landscape-object';
 import { Position } from '@engine/world/position';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
-import { inCombat, isDying } from '@plugins/combat/core/combat-state';
+import { callOffFight } from '@plugins/combat/core/call-off';
+import { combatStateOf, hitpointsOf, inCombat, isDying, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { loseBlowsOnTheWay } from '@plugins/combat/core/departure';
 import { setHuntRule } from '@plugins/combat/core/hunt';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
@@ -19,9 +22,6 @@ import { Mood } from '@plugins/quests/mesanim';
  * The two magical animators: a full helm, platebody and platelegs of one plain metal rise and fight whoever laid them there (Jagex's
  * manual, article 2626). What each metal's armour can do, and what is left of it, stands with the NPCs. Every tick of it is recorded, four
  * times from the laying down and seven from the rising (OSRS 3276, 3138).
- *
- * UNVERIFIED (WG-16): in 2006 one that was nearly beaten ran away at times; ours never does. OSRS took it out on 24 August 2017, and
- * nothing says how often it was or when. A film of 2006-07 with such a fight would settle it.
  */
 export const ANIMATOR = 'rs:object/15621';
 const METALS = ['bronze', 'iron', 'steel', 'black', 'mithril', 'adamant', 'rune'] as const;
@@ -48,6 +48,12 @@ const LACKS_A_PIECE = 'You need a suitable platebody, legs and full helm of the 
 const STEP_BACK_CYCLES = 60;
 const SOUTH = 0;
 
+const CORNER = new Position(2849, 3534, 0);
+/** Long enough to cross the room; held up for longer, it turns round where it is. */
+const RUNS_FOR = 20;
+const NEARLY_BEATEN = 0.1;
+const RUNS_ONE_IN = 5;
+
 /** How long it goes on unbeaten: five minutes. */
 const LIVES_FOR = 500;
 
@@ -62,6 +68,9 @@ setAttackRule('warriors-guild-armour', (player, target) => {
     // UNVERIFIED (WG-56): the words, 2009scape's. A film of somebody trying it would settle them
     return owner && owner !== player ? "This isn't your armour to attack." : undefined;
 });
+/** Nearly beaten, running for the corner. */
+const running = new WeakSet<Npc>();
+setAttackRule('warriors-guild-armour-running', (_player, target) => (isNpc(target) && running.has(target) ? '' : undefined));
 setHuntRule('warriors-guild-armour', (npc, player) => !owners.has(npc) || owners.get(npc) === player);
 
 const KEPT = 'warriorsGuildArmourKept';
@@ -121,7 +130,7 @@ export const ownerDied: playerDeathActionHandler = ({ player }) => {
 /**
  * How far the player steps back.
  *
- * UNVERIFIED (WG-10): what decides it. Of four recorded two went two tiles and two went one, all from the same tile.
+ * UNVERIFIED (WG-10): what decides it. Of four recorded two went two tiles and two went one, all from the same tile; ours goes either way by chance.
  */
 const stepsBack = (player: Player, animator: LandscapeObject): void => {
     const to = new Position(animator.x, animator.y + 1 + randomBetween(1, 2), animator.level);
@@ -221,5 +230,46 @@ export const useAnimator: itemOnObjectActionHandler = async ({ player, item, obj
         await animate(player, object, metal);
     } finally {
         animating.delete(player);
+    }
+};
+
+/** Whether a suit left with so many of its hitpoints takes to its heels at this blow. */
+export const losesHeart = (left: number, of: number): boolean =>
+    left > 0 && left < of * NEARLY_BEATEN && randomBetween(1, RUNS_ONE_IN) === 1;
+
+/** To the corner, fighting nobody and not to be hit on the way; there it turns on its owner again. */
+const runsAway = async (armour: Npc, owner: Player): Promise<void> => {
+    running.add(armour);
+    const state = combatStateOf(armour);
+    state.laidLow = true;
+    callOffFight(armour, owner);
+    loseBlowsOnTheWay(armour);
+    armour.walkTo(CORNER);
+    try {
+        for (let tick = 0; tick < RUNS_FOR && !armour.position.equals(CORNER); tick++) {
+            await armour.tickQueue.requestTicks({ ticks: 1 });
+        }
+    } catch {
+        // Gone from the world
+        return;
+    }
+    running.delete(armour);
+    state.laidLow = false;
+    if (alive.get(owner) === armour) {
+        turnOn(armour, owner);
+    }
+};
+
+/**
+ * One that was nearly beaten ran away at times, until OSRS took it out on 24 August 2017.
+ *
+ * UNVERIFIED (WG-O12): below which hitpoints, how often, where to, and that it cannot be hit meanwhile, which are 2009scape's; and that
+ * it fights on from there, which is ours. A film of 2006-07 with such a fight would settle them.
+ */
+export const armourStruck: combatHitActionHandler = ({ target }) => {
+    const armour = target as Npc;
+    const owner = owners.get(armour);
+    if (owner && !running.has(armour) && losesHeart(hitpointsOf(armour), maxHitpointsOf(armour))) {
+        void runsAway(armour, owner);
     }
 };

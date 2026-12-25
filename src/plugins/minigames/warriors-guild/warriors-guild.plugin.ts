@@ -1,7 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { ACROSS_THE_BOOTH } from '@plugins/objects/bank/bank.plugin';
-import { ANIMATOR, ownerDied, useAnimator } from './animator';
+import { ANIMATED, ANIMATOR, armourStruck, ownerDied, useAnimator } from './animator';
 import { DUMMY_OBJECTS, POSTER, SEEN_FROM, hitDummy, logsInBeside, readPoster, seesDummies } from './dummies';
 import {
     ANIMATION_ROOM_DOORS,
@@ -99,6 +99,8 @@ export default {
         { type: 'npc_interaction', npcs: 'rs:gamfred', options: 'claim-shield', walkTo: true, handler: claimShield },
         { type: 'npc_init', npcs: SPEAKERS, handler: speaksUp },
         { type: 'item_on_object', objectIds: ANIMATOR, walkTo: true, scriptArriveDelay: true, handler: useAnimator },
+        // Behind the hook that has a struck NPC strike back
+        { type: 'combat_hit', npcs: ANIMATED, targets: 'npc', priority: -100, handler: armourStruck },
         { type: 'player_death', handler: ownerDied },
         { type: 'area_enter', areas: SEEN_FROM, handler: seesDummies },
         { type: 'player_init', handler: logsInBeside },
