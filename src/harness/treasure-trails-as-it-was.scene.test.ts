@@ -171,6 +171,8 @@ describe('treasure trails, as they were', () => {
         self().savedMetadata.treasureTrailPuzzle = slid(whole('troll'), 23);
         await walker.step();
         expect(await walker.talk('Captain Bleemadge')).toEqual(['Captain Bleemadge Please finish the puzzle for me!']);
+        // Away from the mountain's wolves: any blow shuts the box, and the pieces with it
+        await goTo(3222, 3218);
         await clicksItem(BLEEMADGES_PUZZLE, 'Open');
         await walker.step(2);
         expect(await screen()).toBe(PUZZLE_SCREEN);
@@ -178,6 +180,7 @@ describe('treasure trails, as they were', () => {
         await walker.step(2);
         expect(self().savedMetadata.treasureTrailPuzzle).toEqual(whole('troll'));
         await walker.closeScreen();
+        await beside('rs:captain_bleemadge');
         expect(await walker.talk('Captain Bleemadge')).toEqual([
             'Captain Bleemadge Well done!',
             'The pilot has given you another clue scroll!',
