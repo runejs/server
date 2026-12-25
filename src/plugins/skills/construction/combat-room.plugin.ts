@@ -16,6 +16,7 @@ import { isDying } from '@plugins/combat/core/combat-state';
 import { setFightGround } from '@plugins/combat/core/pvp-terms';
 import { isFree } from '@plugins/combat/core/squares';
 import { turnedOff } from '@plugins/minigames/duel-arena/rules';
+import type { LandscapeObject } from '@runejs/filestore';
 import { Glide, onObstacle, pDelay, tick, walkOver } from '../agility/obstacles';
 import { type Home, homeOf } from './home';
 import { type OwnedRoom, planeOf } from './owned-house';
@@ -197,21 +198,32 @@ const LIES_TICKS = 2;
 /** poh_balancebeam_middle, between its two ends. */
 const MIDDLE = 13142;
 
-/** Up on an end of the beam, and for one who is on it along to where they click. */
-const standOn: objectInteractionActionHandler = async ({ player, object }) => {
+/**
+ * For one who is on the beam along to where they click, however far; for one who is not, to an end of it and up. The middle has its answer at once, without a step
+ * (OSRS, rsprox 2773 ticks 6232 to 6247 and 4671).
+ */
+const standOn: objectInteractionActionHandler = ({ player, object, position }) => {
     const ring = ringOf(player, object);
     if (!ring) {
         return;
     }
-    const { home, room, tiles } = ring;
     if (fighters.get(player)?.kind === 'balance_beam') {
-        await alongBeam(player, home, object);
-        return;
+        return alongBeam(player, ring.home, object);
     }
     if (object.objectId === MIDDLE) {
         player.sendMessage('You should get on the balance beam at one end.');
         return;
     }
+    // The rail round it is in the way of a player who goes right up to it
+    player.interact({ target: { kind: 'object', object, position }, approachRange: 1, run: () => climbOn(player, object) });
+};
+
+const climbOn = async (player: Player, object: LandscapeObject): Promise<void> => {
+    const ring = ringOf(player, object);
+    if (!ring) {
+        return;
+    }
+    const { home, room, tiles } = ring;
     const why = refusal(player, ring.kind);
     if (why) {
         player.sendMessage(why);
@@ -235,10 +247,14 @@ const standOn: objectInteractionActionHandler = async ({ player, object }) => {
     }
 };
 
+/** Where each player on a beam is on their way to: a new click has them go there instead. */
+const bound = new WeakMap<Player, Tile>();
+
 /** A tile a tick, as far as nobody is in the way. */
-const alongBeam = async (player: Player, home: Home, { x, y }: Tile): Promise<void> => {
-    const [dx, dy] = [Math.sign(x - player.position.x), Math.sign(y - player.position.y)];
-    while (!isSame(player.position, { x, y }) && fighters.get(player)?.kind === 'balance_beam') {
+const alongBeam = async (player: Player, home: Home, to: Tile): Promise<void> => {
+    bound.set(player, to);
+    while (bound.get(player) === to && !isSame(player.position, to) && fighters.get(player)?.kind === 'balance_beam') {
+        const [dx, dy] = [Math.sign(to.x - player.position.x), Math.sign(to.y - player.position.y)];
         if (isTaken(home, { x: player.position.x + dx, y: player.position.y + dy })) {
             return;
         }
@@ -365,8 +381,7 @@ export default {
     hooks: [
         { type: 'object_interaction', objectIds: ROPES, options: 'climb-over', walkTo: true, handler: climbOver },
         { type: 'object_interaction', objectIds: BARRIER, options: 'walk-through', walkTo: true, handler: walkThrough },
-        // The rail round it is in the way of a player who goes right up to it
-        { type: 'object_interaction', objectIds: BEAM, options: 'stand-on', walkTo: true, approachRange: 1, handler: standOn },
+        { type: 'object_interaction', objectIds: BEAM, options: 'stand-on', walkTo: false, handler: standOn },
         { type: 'object_interaction', objectIds: BEAM, options: 'get-down', walkTo: false, handler: getDown },
         { type: 'object_interaction', objectIds: [...racks.keys()], options: 'search', walkTo: true, handler: search },
         // After the arena's own, which puts whoever dies in a house outside it
