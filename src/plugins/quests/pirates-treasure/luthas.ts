@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
+import { waitsThere } from '@plugins/quests/waits-there';
 import { COINS, CRATE_PAY, CRATE_SIZE, CrateRum, Employer, type HuntState, employ, stateOf, updateState, worksFor } from './stages';
 
 /**
@@ -107,9 +108,7 @@ export const talkToLuthas: npcInteractionActionHandler = async ({ player, npc })
         player.sendMessage('Luthas hands you 30 coins.');
         giveOrDrop(player, { itemId: gameId(COINS), amount: CRATE_PAY });
         updateState(player, paidFor(stateOf(player)));
-        try {
-            await player.delayManager.scriptDelay(AFTER_PAYMENT);
-        } catch {
+        if (!(await waitsThere(player, AFTER_PAYMENT))) {
             return;
         }
         await converse(

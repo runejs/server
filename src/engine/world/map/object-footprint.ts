@@ -1,6 +1,6 @@
+import { findObject } from '@engine/config/config-handler';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
-import { findObject } from '@engine/config/config-handler';
 
 /**
  * The tiles a map object occupies: its anchor is the south-west corner, and its width and height come from its

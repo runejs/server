@@ -290,11 +290,14 @@ export class Interaction {
             return;
         }
 
+        // An NPC that steps off its target does nothing else that turn, though one that walks up acts as it arrives: 42 of 43 and 664 of
+        // 1,092 first blows in OSRS's recordings, and Count Draynor on film (67aR5-_INcU, 28 November 2006, 1:16.2 and 1:16.8)
+        const stepsOff = current.target.kind === 'actor' && current.pursuit === 'direct' && this.standsOn(current.target.actor);
         this.reached = false;
         this.keepWalking(current);
         this.stopIfHeld(current);
         this.actor.walkingQueue.process();
-        if (this.current === current && this.withinReach()) {
+        if (this.current === current && !stepsOff && this.withinReach()) {
             this.arrive(current);
         }
     }
@@ -670,6 +673,17 @@ export class Interaction {
         return reachesObject((x, y) => pathfinding.tileFlags(x, y, level), position, object);
     }
 
+    /** Whether the actor's footprint, from a tile, lies on any of another's. */
+    private standsOn(other: Actor, from: Position = this.actor.position): boolean {
+        const { x, y } = other.position;
+        return (
+            from.x <= x + other.size - 1 &&
+            x <= from.x + this.actor.size - 1 &&
+            from.y <= y + other.size - 1 &&
+            y <= from.y + this.actor.size - 1
+        );
+    }
+
     /**
      * One tile straight at the target: the diagonal when both axes differ, else along whichever axis does, never
      * onto the target, and only where the step may be taken. Beside the target on a diagonal, the actor squares up
@@ -689,8 +703,6 @@ export class Interaction {
         const gapX = dx > 0 ? to.x - (from.x + size - 1) : dx < 0 ? from.x - (to.x + targetSize - 1) : 0;
         const gapY = dy > 0 ? to.y - (from.y + size - 1) : dy < 0 ? from.y - (to.y + targetSize - 1) : 0;
         const besideOnDiagonal = gapX === 1 && gapY === 1;
-        const onTop = (x: number, y: number): boolean =>
-            x <= to.x + targetSize - 1 && to.x <= x + size - 1 && y <= to.y + targetSize - 1 && to.y <= y + size - 1;
 
         const steps: [number, number][] = [];
         if (dx === 0 && dy === 0) {
@@ -711,7 +723,7 @@ export class Interaction {
         this.actor.walkingQueue.clear();
         for (const [stepX, stepY] of steps) {
             const step = new Position(from.x + stepX, from.y + stepY, from.level);
-            if ((onTop(step.x, step.y) && !onTop(from.x, from.y)) || !this.actor.pathfinding.canStep(from, step)) {
+            if ((this.standsOn(target, step) && !this.standsOn(target)) || !this.actor.pathfinding.canStep(from, step)) {
                 continue;
             }
             this.actor.walkingQueue.valid = true;

@@ -23,6 +23,8 @@ describe('a quest arena', () => {
     const TRISTRAM_AT = { x: 2759, y: 3497 };
     const TRISTRAM = 243;
     const BLACK_KNIGHT = 178;
+    /** What a fade is played in (fade.ts). */
+    const FADE = 120;
     const FIGHTER = { attack: 99, strength: 99, defence: 99, hitpoints: 99 };
 
     let scene: Scene;
@@ -168,7 +170,7 @@ describe('a quest arena', () => {
     });
 
     it('fades the view out to black and back in', () => {
-        expect(overlays).toContain(317);
+        expect(overlays).toContain(FADE);
         expect(overlays[overlays.length - 1]).toBeNull();
     });
 

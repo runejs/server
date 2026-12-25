@@ -17,7 +17,6 @@ const pick = <T>(choices: T[]): T => choices[randomBetween(0, choices.length - 1
 const talk =
     (opening: DialogueTree, conversation: (action: NpcInteractionAction) => DialogueTree) => async (action: NpcInteractionAction) => {
         const { player, npc } = action;
-        npc.face(player, false);
         await dialogue([player, { npc, key: 'npc' }], [...opening, ...conversation(action)]);
     };
 

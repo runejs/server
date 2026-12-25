@@ -20,6 +20,8 @@ const ELSEWHERE = { x: 3222, y: 3218 };
 const ALL = { attack: 99, strength: 99, defence: 99, ranged: 99, magic: 99, hitpoints: 99 };
 const ICE_BARRAGE = `widget:${(193 << 16) | 35}`;
 const MAGIC_TAB = 6;
+/** A lit bullseye lantern, which the Giant Mole's mud does not put out: nobody fights in her lair without a light. */
+const LANTERN = 4550;
 const RUNES = [560, 565, 555].map(itemId => ({ itemId, amount: 100 }));
 const REFUSALS = ["I'm already under attack.", 'Someone else is fighting that.'];
 
@@ -44,8 +46,8 @@ describe.each([
     beforeAll(async () => {
         scene = await Scene.create({ seed: 921, leaveOutNpcSpawns: [] });
         const settings = { autoRetaliateEnabled: false };
-        scene.placePlayer({ at, skills: ALL, inventory: RUNES, equipment: { main_hand: 4675 }, settings });
-        scene.placeSecondPlayer({ at: ELSEWHERE, skills: ALL, equipment: { main_hand: 1333 }, settings });
+        scene.placePlayer({ at, skills: ALL, inventory: [...RUNES, LANTERN], equipment: { main_hand: 4675 }, settings });
+        scene.placeSecondPlayer({ at: ELSEWHERE, skills: ALL, inventory: [LANTERN], equipment: { main_hand: 1333 }, settings });
         next = await scene.spawnNpc('rs:black_knight', { x: at.x + 2, y: at.y - 5 }, 'WEST', { respawn: false });
         const begun = await scene.begin();
         [player, second, time] = [begun.player, begun.second!, begun.time];

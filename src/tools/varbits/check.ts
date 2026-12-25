@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import {
+    findNpc,
     findObject,
     itemSpawns,
     npcDefinition,
@@ -18,13 +19,15 @@ import { ManualTickDriver } from '@engine/world/tick-driver';
 import { logger } from '@runejs/common';
 import type { ParentWidget } from '@runejs/filestore';
 import { filestore, loadServerConfiguration } from '@server/game/game-server';
-import { type Changing, type KnownVarbits, type QuestValues, type Variable, faults, trimmed, written } from './register';
+import { SQUARES } from '../dead-clicks/map';
+import { type Changing, type KnownVarbits, type Looks, type QuestValues, type Variable, faults, trimmed, written } from './register';
 
 /**
  * `npm run varbits:check [-- --trim]`, after `npm run build`: whether every varbit and varp that changes an object or NPC of the
  * cache is set by something here, or has its reason in known-varbits.json. Prints the others and exits 1. It asks each quest for
- * its variables at every stage its journal knows, so a quest built without setting all its own is found, and one whose
- * variable never changes. For the merge gate, not the unit tests: it loads the whole config and every plugin.
+ * its variables at every stage its journal knows, so a quest built without setting all its own is found, one whose variable
+ * never changes, and one that leaves a look of a thing unseen, or the thing itself out of the world. For the merge gate, not
+ * the unit tests: it loads the whole config, the whole map and every plugin.
  *
  * All of the cache's are looked at, on the map or not: a script can put any of them in the world.
  *
@@ -32,26 +35,41 @@ import { type Changing, type KnownVarbits, type QuestValues, type Variable, faul
  */
 const KNOWN_VARBITS = join('src', 'tools', 'varbits', 'known-varbits.json');
 
-const changingThings = (): Changing[] => {
+/** Every object on the map, by its number. */
+const objectsOnTheMap = (): Set<number> => {
+    const placed = new Set<number>();
+    for (let x = 0; x < SQUARES.x; x++) {
+        for (let y = 0; y < SQUARES.y; y++) {
+            for (const { objectId } of filestore.regionStore.getLandscapeFile(x, y)?.landscapeObjects ?? []) {
+                placed.add(objectId);
+            }
+        }
+    }
+    return placed;
+};
+
+const changingThings = (spawned: Set<number>): Changing[] => {
     const found = new Map<Variable, Changing>();
-    const add = (varbit: number, varp: number, thing: string): void => {
+    const placed = objectsOnTheMap();
+    const add = (varbit: number, varp: number, thing: string, looks: Omit<Looks, 'thing'>): void => {
         const variable: Variable = varbit >= 0 ? varbit : `varp ${varp}`;
         const whole = varbit >= 0 ? filestore.configStore.varbitStore.getVarbit(varbit)!.index : varp;
-        const one = found.get(variable) ?? { variable, varp: whole, things: [] };
+        const one = found.get(variable) ?? { variable, varp: whole, things: [], looks: [] };
         one.things.push(thing);
+        one.looks!.push({ thing, ...looks });
         found.set(variable, one);
     };
     // The 435's objects, and the mods'
     for (const id of [...filestore.configStore.objectStore.objectArchive.files.keys(), ...objectDefinitions.keys()].map(Number)) {
         const object = findObject(id);
         if (object?.configChangeDest) {
-            add(object.varbitId, object.configId, `object ${id}`);
+            add(object.varbitId, object.configId, `object ${id}`, { byValue: object.configChangeDest, stands: placed.has(id) });
         }
     }
     for (const id of npcDefinitions.keys()) {
         const npc = npcDefinition(id);
         if (npc?.childrenIds) {
-            add(npc.varbitId, npc.settingId, `NPC ${id}`);
+            add(npc.varbitId, npc.settingId, `NPC ${id}`, { byValue: npc.childrenIds, stands: spawned.has(id) });
         }
     }
     return [...found.values()];
@@ -97,6 +115,7 @@ const main = async (): Promise<number> => {
     if ((await loadServerConfiguration()) === null) {
         throw new Error('No usable server config.');
     }
+    const spawned = new Set(npcSpawns.map(({ npcKey }) => findNpc(npcKey).gameId));
     // Some plugins read the world as they load, so there is one: empty, and it never ticks
     npcSpawns.length = 0;
     itemSpawns.length = 0;
@@ -105,7 +124,7 @@ const main = async (): Promise<number> => {
         throw new Error(failures.join('\n'));
     }
 
-    const findings = { known, changing: changingThings(), quests: Object.values(questMap).map(valuesOf) };
+    const findings = { known, changing: changingThings(spawned), quests: Object.values(questMap).map(valuesOf) };
     if (process.argv.includes('--trim')) {
         const list = written(trimmed(findings));
         if (list !== written(known)) {

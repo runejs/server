@@ -55,7 +55,10 @@
             "magic": 0,
             "ranged": 0
         },
-        "animations": {},
+        "animations": {
+            "defend": 430,
+            "death": 836
+        },
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -91,7 +94,14 @@
                 "attack": 151,
                 "defend": 1266
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:tribal_mask:6337",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:broodoo_victim:2502": {
         "cache": {
@@ -148,7 +158,10 @@
             "magic": 0,
             "ranged": 0
         },
-        "animations": {},
+        "animations": {
+            "defend": 430,
+            "death": 836
+        },
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -184,7 +197,14 @@
                 "attack": 151,
                 "defend": 1266
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:tribal_mask:6339",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:unnamed_2504": {
         "cache": {

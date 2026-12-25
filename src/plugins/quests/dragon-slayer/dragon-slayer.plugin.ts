@@ -9,7 +9,7 @@ import { offerAtDuke } from '@plugins/quests/rune-mysteries/duke-horacio';
 import { heroesArmourRule } from './armour';
 import { talkToBentnozeForDragonSlayer } from './bentnoze';
 import { closeChest, openChest, searchChest } from './chests';
-import { climbDownRockOpening, climbRope, elvargDied, openLeftGate, openRightGate, openSecretWall } from './crandor';
+import { climbDownRockOpening, climbRope, elvargDying, openLeftGate, openRightGate, openSecretWall } from './crandor';
 import { joinPieces, studyMap } from './crandor-map';
 import { offersShield, shieldBranch } from './duke-horacio';
 import { MINE_CHEST, openMagicDoor } from './dwarven-mine';
@@ -103,6 +103,7 @@ export default {
                     rewardText: ['Ability to wear Rune', 'Platebody', '18,650 Strength XP', '18,650 Defence XP'],
                     itemId: gameId(RUNE_PLATEBODY),
                     modelZoom: 220,
+                    jingle: 'rs:quest_complete_1',
                 },
                 // stat_advance(strength, 186500) and stat_advance(defence, 186500)
                 giveRewards: (player: Player): void => {
@@ -155,7 +156,7 @@ export default {
         },
         { type: 'npc_death', npcs: WORMBRAIN, handler: wormbrainDied },
         { type: 'npc_death', npcs: [MAZE_RAT, MAZE_GHOST, MAZE_SKELETON, MAZE_ZOMBIE, MELZAR, MAZE_DEMON], handler: mazeCreatureDied },
-        { type: 'npc_death', npcs: ELVARG, handler: elvargDied },
+        { type: 'npc_dying', npcs: ELVARG, handler: elvargDying },
         // The map
         {
             type: 'item_interaction',

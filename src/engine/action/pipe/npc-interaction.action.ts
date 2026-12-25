@@ -58,15 +58,16 @@ export interface NpcInteractionAction {
 
 /**
  * Runs the hooks that answer in turn, one after another until one does not return {@link PASS}. Each is told whether
- * another stands behind it. If the last one passes too, none of them answers the click.
+ * another stands behind it. False if the last one passes too: none of them answers the click.
  */
-const answerInTurn = async (hooks: NpcInteractionActionHook[], action: NpcInteractionAction): Promise<void> => {
+const answerInTurn = async (hooks: NpcInteractionActionHook[], action: NpcInteractionAction): Promise<boolean> => {
     for (let i = 0; i < hooks.length; i++) {
         const answer = await hooks[i].handler?.({ ...action, fallback: i < hooks.length - 1 });
         if (answer !== PASS) {
-            return;
+            return true;
         }
     }
+    return false;
 };
 
 /**
@@ -145,7 +146,12 @@ const npcInteractionActionPipe = (
                 const inTurn = theRest.filter(plugin => plugin.mayPass);
                 const alongside = theRest.filter(plugin => !plugin.mayPass);
                 const answers = alongside.map(plugin => plugin.handler?.(action));
-                return settled(inTurn.length ? [...answers, answerInTurn(inTurn, action)] : answers);
+                const answered = async (): Promise<void> => {
+                    if (!(await answerInTurn(inTurn, action)) && alongside.length === 0) {
+                        unanswered();
+                    }
+                };
+                return settled(inTurn.length ? [...answers, answered()] : answers);
             },
         });
 

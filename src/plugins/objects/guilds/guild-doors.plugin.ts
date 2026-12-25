@@ -31,6 +31,12 @@ const CRAFTING_GUILD_DOOR = 'rs:object/2647';
 const COOKS_GUILD_DOOR = 'rs:object/2712';
 const FISHING_GUILD_DOOR = 'rs:object/2025';
 const CHAMPIONS_GUILD_DOOR = 'rs:object/1805';
+/**
+ * How the Champions' and the Magic Guild's great doors sound, as OSRS records them (3219 t1382 and t2754; 3275 t24783 and t26951,
+ * where the Magic Guild's leaves have other numbers). The Cooks' and the Fishing Guild's knock like any door (3213 t2935, 3131 t7037),
+ * and so do the others by their model; the Mining Guild's sound of today (3285 t28290) goes with the door it has been given since.
+ */
+const GREAT_DOOR_SOUND = 'rs:sound/bigdoor_open';
 const MINING_GUILD_DOOR = 'rs:object/2112';
 const MINING_GUILD_LADDER = 'rs:object/2113';
 const RANGING_GUILD_DOOR = 'rs:object/2514';
@@ -164,7 +170,7 @@ const championsGuild: objectInteractionActionHandler = async ({ player, object }
         return;
     }
     const entering = onDoorAxis(player, object);
-    await walkThroughDoor(player, object, POOR_DOOR_LEAF, entering);
+    await walkThroughDoor(player, object, POOR_DOOR_LEAF, entering, { sound: GREAT_DOOR_SOUND });
     if (entering) {
         await keeperSays(
             player,
@@ -267,7 +273,7 @@ const magicGuild: objectInteractionActionHandler = async ({ player, object }) =>
         }
         return;
     }
-    await walkThroughDoubleDoor(player, object, MAGIC_GUILD_DOORS, entering);
+    await walkThroughDoubleDoor(player, object, MAGIC_GUILD_DOORS, entering, GREAT_DOOR_SOUND);
 };
 
 const hook = (objectIds: ObjectRef, options: string, handler: objectInteractionActionHandler): ObjectInteractionActionHook => ({

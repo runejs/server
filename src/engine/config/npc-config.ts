@@ -225,6 +225,8 @@ export interface NpcCombatServerConfig {
     retaliates?: boolean;
     // How many ticks the death animation is given before the NPC is removed
     death_ticks?: number;
+    // How many ticks after the last blow it begins to fall: at once when unset. `death_ticks` count from the fall
+    falls_after?: number;
     // A ranged NPC's graphics: the one over its head as it shoots, and the one that flies
     projectile?: NpcProjectileRef;
     // Where its projectiles leave from: its south-west tile (2004scape's npc_coord, the default), its centre (the
@@ -303,6 +305,7 @@ export interface NpcCombatConfig {
     maxRange?: number;
     retaliates: boolean;
     deathTicks?: number;
+    fallsAfter?: number;
     projectile?: { launch?: number; travel?: number; profile?: ProjectileProfile };
     projectileOrigin: ProjectileOrigin;
     projectileDistance: ProjectileDistance;
@@ -569,6 +572,7 @@ export function translateNpcServerConfig(
                   maxRange: config.combat.max_range,
                   retaliates: config.combat.retaliates ?? true,
                   deathTicks: config.combat.death_ticks,
+                  fallsAfter: config.combat.falls_after,
                   projectile: resolveProjectile(config.combat.projectile, ref, npcKey ?? 'An NPC'),
                   projectileOrigin: config.combat.projectile_origin ?? 'south_west',
                   projectileDistance: config.combat.projectile_distance ?? 'edge',

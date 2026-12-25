@@ -10,8 +10,8 @@ import { LOBSTER_POT, MINE_MAP_PART, Oracle, SILK, UNFIRED_BOWL, WIZARDS_MIND_BO
  * a piece of the map to Crandor (chests.ts).
  */
 
-/** poordoor, the door's swung leaf. */
-const DOOR_LEAF = 1535;
+/** The door's swung leaf, of its own look; Lost City has a house's yellow one (1535). */
+export const MAGIC_DOOR_LEAF = 1532;
 
 /** The chest behind the door: oraclechestshut and oraclechestopen. */
 export const MINE_CHEST: MapChest = { shut: 2587, open: 2588, piece: MINE_MAP_PART };
@@ -39,5 +39,5 @@ export const openMagicDoor: objectInteractionActionHandler = async ({ player, ob
         player.sendMessage('A strange glow appears around the silk, unfired bowl,');
         player.sendMessage("lobster pot and wizard's mind bomb in your inventory.");
     }
-    await walkThroughDoor(player, object, DOOR_LEAF, fromInside);
+    await walkThroughDoor(player, object, MAGIC_DOOR_LEAF, fromInside);
 };

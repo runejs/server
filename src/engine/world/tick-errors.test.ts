@@ -1,6 +1,6 @@
 import { TickErrors } from './tick-errors';
 
-describe("the log of what goes wrong in a tick", () => {
+describe('the log of what goes wrong in a tick', () => {
     const fault = (words: string): Error => new Error(words);
     let lines: string[];
     let errors: TickErrors;
@@ -16,16 +16,17 @@ describe("the log of what goes wrong in a tick", () => {
         expect(lines[0]).toContain('tick-errors.test.ts');
     });
 
-    it('has ten minutes of a thousand NPCs failing every tick in eleven lines, with the count and a few of the names', () => {
+    it('has ten minutes of twenty NPCs failing every tick in eleven lines, with the count and a few of the names', () => {
         for (let tick = 0; tick < 1000; tick++) {
-            for (let npc = 0; npc < 1000; npc++) {
+            // An error's stack takes a fifth of a millisecond: with a thousand NPCs this was three minutes
+            for (let npc = 0; npc < 20; npc++) {
                 errors.report(`NPC ${npc}`, fault(`no target ${tick}`), tick);
             }
             errors.tickDone(tick + 1);
         }
         expect(lines).toHaveLength(11);
-        expect(lines[1]).toContain('99999 more times since tick 0');
-        expect(lines[1]).toContain('NPC 1; NPC 2; NPC 3; NPC 4; NPC 5; last NPC 999');
+        expect(lines[1]).toContain('1999 more times since tick 0');
+        expect(lines[1]).toContain('NPC 1; NPC 2; NPC 3; NPC 4; NPC 5; last NPC 19');
     });
 
     it('has another error in full at once, and the same one in full again once it has stopped for a minute', () => {

@@ -174,6 +174,17 @@ describe('Fight Arena', () => {
         expect(cameraOf(releaseBouncer(IN_THE_ARENA, BOUNCER_CAGE)).map(step => step.at)).toEqual([0, 0, 0, 3]);
     });
 
+    it('fetches the player from the cell in the ticks of the films of 2007 and 2013', () => {
+        const says = OUT_TO_FIGHT.steps.flatMap(step => ('say' in step && step.say ? [[step.at, step.say]] : []));
+        const heard = OUT_TO_FIGHT.steps.flatMap(step => ('sound' in step ? [step.at] : []));
+        expect(says).toEqual([
+            [9, 'Right you, move it.'],
+            [35, 'Get out there!'],
+        ]);
+        // The cell's door, and twenty ticks on the arena's
+        expect(heard).toEqual([15, 35]);
+    });
+
     it('waits for the player to walk to the gate before Jeremy comes out, and for the ogre to walk to its own', () => {
         const opens = (cutscene: Cutscene) => cutscene.steps.find(step => 'object' in step)!.at;
         const beside = jeremySetFree({ x: 2617, y: 3168, level: 0 }, true);

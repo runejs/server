@@ -54,6 +54,7 @@ export default {
                     rewardText: ['300 coins'],
                     itemId: gameId(FEATHER),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: ernestRewards,
             },

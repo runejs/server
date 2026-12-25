@@ -1,5 +1,8 @@
+import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
+import { IN_COMBAT_TICKS } from '@plugins/combat/core/combat-state';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
@@ -36,9 +39,39 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     );
 };
 
+/** When each guard was last struck. */
+const struckAt = new WeakMap<Npc, number>();
+
+/**
+ * "You will suffer for this!", over a guard's head as the blow that starts his fight lands, and never again in it:
+ * AYgahiNzRkw (18 February 2007) 3:18 and 4:29, aCLYSayRErw (29 November 2007) 4:58, and ySB0cdJs83U (19 April 2008) 4:21,
+ * where the fight goes on for half a minute after.
+ *
+ * UNVERIFIED (CW-108): the films show a blow that hurt each time, and no guard who had struck first; here any blow that finds
+ * him out of a fight has him say it. A film of a miss, or of a guard who struck first, would settle it.
+ */
+const shout: combatHitActionHandler = ({ source, target }) => {
+    if (!source) {
+        return;
+    }
+    const guard = target as Npc;
+    const now = guard.tickQueue.currentTick;
+    const last = struckAt.get(guard) ?? Number.NEGATIVE_INFINITY;
+    struckAt.set(guard, now);
+    if (now - last >= IN_COMBAT_TICKS) {
+        guard.say('You will suffer for this!');
+    }
+};
+
 export default {
     pluginId: 'rs:jail_guards',
     hooks: [
+        {
+            type: 'combat_hit',
+            targets: 'npc',
+            npcs: ['rs:jail_guard', 'rs:jail_guard:448', 'rs:jail_guard:449', 'rs:jail_guard:917'],
+            handler: shout,
+        },
         {
             type: 'npc_interaction',
             npcs: ['rs:jail_guard', 'rs:jail_guard:448', 'rs:jail_guard:449'],
