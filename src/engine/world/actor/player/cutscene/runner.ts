@@ -140,8 +140,8 @@ class CutsceneRun {
     private signalAbort!: () => void;
     /** On its way to black, or black; on its way back; darkened part of the way; or as ever. */
     private light: 'going' | 'coming' | 'dim' | 'plain' = 'plain';
-    /** Whether the client is still at it. */
-    private lightChanging = false;
+    /** While the client is still at it: settles when it is through. */
+    private lightChanging: Promise<void> | null = null;
     /** The light comes back over the first tick, unless its steps say otherwise. */
     private lightensAtFirst = false;
     // Whether the player has clicked a line away in the tick that is being played
@@ -234,9 +234,14 @@ class CutsceneRun {
 
     /**
      * Goes dark, and waits until what is behind the dark may change. That may be before it is black: the game moves the player two ticks
-     * into it and lets it run on, the new place seen dimly for a moment (RVpmQL_ZljY, 12 March 2013, 7:15).
+     * into it and lets it run on, the new place seen dimly for a moment (RVpmQL_ZljY, 12 March 2013, 7:15). When a step has it dark
+     * already, or on its way, only what is still to go is waited for.
      */
     private async goDark(): Promise<void> {
+        if (this.light === 'going') {
+            await Promise.race([this.lightChanging, this.aborted]);
+            return;
+        }
         this.fade('out');
         for (let tick = 0; tick < (this.cutscene.darkAfter ?? DARK_AFTER_TICKS) && !this.abortedBy; tick++) {
             await this.tick();
@@ -251,12 +256,12 @@ class CutsceneRun {
             return;
         }
         this.light = light;
-        this.lightChanging = true;
-        void (direction === 'out' ? darken(this.player) : lighten(this.player)).then(() => {
-            if (this.light !== light || !this.lightChanging) {
+        const changing = (direction === 'out' ? darken(this.player) : lighten(this.player)).then(() => {
+            // Not when a step has changed the light since
+            if (this.lightChanging !== changing) {
                 return;
             }
-            this.lightChanging = false;
+            this.lightChanging = null;
             if (light === 'coming') {
                 this.light = 'plain';
             } else {
@@ -264,11 +269,12 @@ class CutsceneRun {
                 setDarkness(this.player, 4);
             }
         });
+        this.lightChanging = changing;
     }
 
     private setDarkness(level: 0 | 1 | 2 | 3 | 4): void {
         this.lightensAtFirst = false;
-        this.lightChanging = false;
+        this.lightChanging = null;
         this.light = level === 0 ? 'plain' : level === 4 ? 'going' : 'dim';
         setDarkness(this.player, level);
     }
@@ -791,7 +797,7 @@ class CutsceneRun {
         } finally {
             // Whatever the quest's own part did, the player gets their light and their freedom back
             if (reason === null && (this.fades || this.cutscene.lightens)) {
-                this.light = 'coming';
+                this.lightChanging = null;
                 await Promise.race([lighten(player), this.aborted]);
             } else if (this.light !== 'plain') {
                 this.setDarkness(0);

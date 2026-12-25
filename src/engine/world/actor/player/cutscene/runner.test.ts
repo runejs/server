@@ -272,6 +272,25 @@ describe('playing cutscenes', () => {
         expect(covers).toEqual([TO_BLACK, BLACK, FROM_BLACK]);
     });
 
+    it('waits at its end only for what is still to go of a dark that a step began', async () => {
+        const { player, covers } = watcher();
+        const ending = {
+            ...threeTicks('ending'),
+            fade: true,
+            length: 6,
+            steps: [
+                { at: 1, fade: 'in' },
+                { at: 4, fade: 'out' },
+            ],
+        };
+        void playCutscene(player, Cutscene.parse(ending));
+        // Set at the fourth tick, dark again from the eighth, over at the tenth and black at the eleventh
+        await tick(10);
+        expect(covers.slice(-1)).toEqual([TO_BLACK]);
+        await tick();
+        expect(covers.slice(-2)).toEqual([BLACK, FROM_BLACK]);
+    });
+
     it('stays dark while a line waits, when the light is told to come after it', async () => {
         const { player, covers } = watcher();
         const dark = {
