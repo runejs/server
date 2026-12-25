@@ -6,8 +6,8 @@ import { takeItems } from '@plugins/travel/fare';
 
 /**
  * The Ranging Guild's Ticket Merchants: goods for the competition's tickets, each lot at one price, however many it holds. The
- * lots and prices are Lost City 289's ticket_merchant.rs2 and the OSRS wiki's (Ranging Guild Ticket Exchange, rev 15318747),
- * the same in both; the refusals are Lost City's. The 435's window (278) lists them with Value and Buy, where the older one
+ * lots and prices are Jagex's (manual, article 1983, 2 November 2006); Lost City 289's ticket_merchant.rs2 and the OSRS wiki
+ * have them too, but for the coif, at a hundred with both. The refusals are Lost City's. The 435's window (278) lists them with Value and Buy, where the older one
  * had a button for each.
  */
 const EXCHANGE = { widgetId: 278, containerId: 89 };
@@ -18,7 +18,7 @@ const LOTS: { item: string; amount: number; tickets: number }[] = [
     { item: 'rs:barb_bolttips', amount: 30, tickets: 140 },
     { item: 'rs:studded_body', amount: 1, tickets: 150 },
     { item: 'rs:rune_arrow', amount: 50, tickets: 2000 },
-    { item: 'rs:coif', amount: 1, tickets: 100 },
+    { item: 'rs:coif', amount: 1, tickets: 50 },
     { item: 'rs:green_d_hide_body', amount: 1, tickets: 2400 },
     { item: 'rs:adamant_javelin', amount: 20, tickets: 2000 },
 ];

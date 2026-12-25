@@ -18,7 +18,8 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
  * The Ranging Guild's archery competition: 200 coins for ten bronze arrows and ten shots at the targets, a ticket for every
- * ten points. As Lost City 377 has it (game_ranging/scripts/target.rs2 and competition_judge.rs2), whose varps and window the
+ * ten points, and half the points in experience (Jagex's manual, article 1983, 2 November 2006). Anybody's bronze arrows do,
+ * once the judge is paid (there, and the RuneScape wiki of 28 October 2006). As Lost City 377 has it (game_ranging/scripts/target.rs2 and competition_judge.rs2), whose varps and window the
  * 435 cache still has. The judge's words are the OSRS wiki's Transcript:Competition Judge (rev 15255762); those it lacks, for
  * a player out of arrows and for the better scores, are Lost City's, as are the moods.
  */
@@ -43,8 +44,8 @@ const JUDGE_REACH = 5;
 const BOW_ANIMATION = 426;
 const BOW_SOUND = 'rs:sound/arrowlaunch2';
 const LAUNCH_HEIGHT = 96;
-/** p_delay(2): the arrow's flight, before the target is shown. */
-const FLIGHT_TICKS = 3;
+/** RuneScript's p_delay(2): the arrow's flight, before the target is shown. */
+const FLIGHT = 2;
 const VIEW = 32;
 
 /** The target's window, and the line that says where the arrow struck. */
@@ -168,7 +169,12 @@ const fireAt: objectInteractionActionHandler = async ({ player, position }) => {
     const { score } = entryOf(player);
     const now: Entry = { count: count + 1, score: score + ring.points };
     player.savedMetadata[ENTRY] = now;
-    await player.delayManager.applyDelay(FLIGHT_TICKS);
+    try {
+        await player.delayManager.scriptDelay(FLIGHT);
+    } catch {
+        // Logged out meanwhile: the shot has counted
+        return;
+    }
 
     if (ring.points > 0) {
         player.skills.addExp('ranged', ring.points / 2);
