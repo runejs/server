@@ -38,6 +38,7 @@ const SCORE = 1;
 
 const post = (objectId: number, x: number, y: number, orientation: number, sound: number) => ({
     object: { objectId, x, y, level: 0, type: 10, orientation } satisfies LandscapeObject,
+    // UNVERIFIED (MT-64), heard in no recording and on no film: pinball_pillar1 to pinball_pillar5 by Jagex's name for the sound alone.
     sound: `rs:sound/pinball_pillar${sound}`,
 });
 /** From the west round by the north to the east. */
@@ -186,6 +187,7 @@ const knockedBack = async (stay: Stay, game: Game): Promise<void> => {
         const [tilt, flippa] = stay.cast;
         tilt.playAnimation(Seq.TILT_SWINGS);
         flippa.playAnimation(Seq.FLIPPA_SWINGS);
+        // UNVERIFIED (MT-64), heard in no recording and on no film: troll_pinball by Jagex's name for the sound alone.
         player.playSound('rs:sound/troll_pinball');
         player.playAnimation(Seq.FLIES_BACK);
         player.exactMove(START.copy(), FLIGHT_CYCLES, SOUTH);

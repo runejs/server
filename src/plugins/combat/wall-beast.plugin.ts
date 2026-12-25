@@ -36,6 +36,8 @@ const SPINY_HELMET = 'rs:spiny_helmet';
 
 const REPELLED = 'Your helmet repels the wall beast!';
 const FOILED = 1805;
+// UNVERIFIED (MT-64), heard in no recording and on no film: wall_beast_attack, wall_beast_foiled, wall_beast_swipe by Jagex's name for
+// the sound alone.
 const FOILED_SOUND = 895;
 const GONE = 1801;
 

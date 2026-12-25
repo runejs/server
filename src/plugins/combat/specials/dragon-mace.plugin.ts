@@ -5,6 +5,7 @@ import { queueHit, showBlock } from '../core/hits';
 import { playerMeleeRoll, resolveMelee } from '../core/rolls';
 import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
 
+// UNVERIFIED (MT-64), heard in no recording and on no film: shatter by Lost City 377 alone.
 /**
  * Shatter: for a quarter of the bar, a blow half again as hard.
  *

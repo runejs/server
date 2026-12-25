@@ -61,6 +61,7 @@ addRandomEvent({
 
 /** Of a farmer's tools, the two that are swung. */
 const FARMING_TOOLS = [
+    // UNVERIFIED (MT-64), heard in no recording and on no film: rake_breaks by Jagex's name for the sound alone.
     { tool: { whole: 'rs:rake', head: 'rs:rake_head' }, handle: 'rs:rake_handle', animation: 2273, sound: 'rs:sound/rake_breaks' },
     { tool: { whole: 'rs:spade', head: 'rs:spade_head' }, handle: 'rs:spade_handle', animation: 830 },
 ];

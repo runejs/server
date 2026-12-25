@@ -38,6 +38,7 @@ const SMALL_NET = 621;
 const COOK_ON_FIRE = 897;
 /** As at the game's other ranges (cooking.plugin.ts). */
 export const COOK_ON_RANGE = 896;
+// UNVERIFIED (MT-64), heard in no recording and on no film: tinderbox_strike, woodchop_4 by Lost City 377 alone.
 const CHOP = 'rs:sound/woodchop_4';
 const STRIKE = 'rs:sound/tinderbox_strike';
 const CAST = 'rs:sound/fishing_cast';

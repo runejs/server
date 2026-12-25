@@ -20,6 +20,7 @@ const HUMAN_CASTHEAL = 709;
 
 /** The monk's healing: two hitpoints and a fifth of the player's level, no higher than it (2004Scape's stat_heal). */
 const monkHeals = (player: Player, npc: Npc): void => {
+    // UNVERIFIED (MT-64), heard in no recording and on no film: heal by Lost City 377 alone.
     player.playSound('rs:sound/heal');
     player.playGraphics(HEAL_CASTING);
     npc.playAnimation(HUMAN_CASTHEAL);
