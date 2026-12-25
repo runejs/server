@@ -63,7 +63,8 @@ const lookingForAQuest = (player: Player): DialogueTree => [
             aereck => [Mood.happy, `If you need any help, my friend Father Urhney is an expert on ghosts.`],
             aereck => [
                 Mood.happy,
-                `I believe he is currently living as a hermit in Lumbridge swamp. He has a little shack in the far west of the swamps.`,
+                // 7_wYkNHq8rs (12 December 2006), 1:01, and 0gnD-YXAF3U (3 November 2007), 0:26; Old School's transcript has "the far west"
+                `I believe he is currently living as a hermit in Lumbridge swamp. He has a little shack in the south-west of the swamps.`,
             ],
             aereck => [
                 Mood.happy,
