@@ -36,7 +36,9 @@ import { FROM_ANYWHERE, JAD, LAST_WAVE, MONSTERS, STARTS, TOKKUL_FOR_ALL, monste
  * UNVERIFIED (TZ-15): that one who loses the connection within a wave, or whose server stops, begins that wave anew. In OSRS it is so
  * since 9 May 2013, and what became of the run before that is on no page we have. A film or a page of 2006 of it would settle it.
  *
- * UNVERIFIED (TZ-16): that what lies on the cave's floor, dropped or shot, is gone when its player goes, by whatever way. No film, page or
+ * What lies on the cave's floor is gone when its player goes: "any arrows or runes lost will not be refunded" (Jagex, 1991).
+ *
+ * UNVERIFIED (TZ-16): that it is so with what they dropped themselves, too, and with a logout between two waves. No film, page or
  * recording has it; one of 2005 to 2007 would settle it.
  *
  * What else it had not in 2006, by the OSRS wiki's dated changes: a wait before going in again (16 May 2013), the "Wave" lines
