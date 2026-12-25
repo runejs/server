@@ -158,7 +158,7 @@ describe('the dark', () => {
         await player.click(`item:${slot}`, 'Extinguish');
         expect(lines((await time.advance(2)).observations)).toEqual(['Extinguishing the candle would leave you without a light source.']);
         await player.click(`item:${slot}`, 'Drop');
-        expect(lines((await time.advance(2)).observations)).toEqual(['Dropping the candle would leave you without a light source.']);
+        expect(lines((await time.advance(2)).observations)).toEqual(['Dropping that would leave you without a light source.']);
         expect(self().inventory.has(gameId('rs:lit_candle'))).toBe(true);
     });
 
