@@ -31,10 +31,13 @@ describe('a goblin killed', () => {
     const self = () => scene.world.findPlayer(scene.username)!;
     const spawn = (x: number, y: number): Promise<Npc> =>
         scene.world.spawnNpc(GOBLIN, new Position(x, y, 0), 'WEST', 0, null, { respawn: false });
-    /** Strikes it dead in the coming tick, and tells how many ticks later it fell and was gone, with its bones. */
-    const killed = async (goblin: Npc) => {
+    /** Strikes it dead in the coming tick, with a nought behind that blow or not, and tells how many ticks later it fell and was gone, with its bones. */
+    const killed = async (goblin: Npc, noughtBehind = false) => {
         const { worldIndex } = goblin;
         dealDamage(goblin, { damage: hitpointsOf(goblin), source: self() });
+        if (noughtBehind) {
+            dealDamage(goblin, { damage: 0, source: self() });
+        }
         const seen: Observation[] = [];
         let gone = -1;
         let bones = -1;
@@ -68,6 +71,12 @@ describe('a goblin killed', () => {
         const goblin = await spawn(AT.x + 1, AT.y);
         await time.advance(4);
         expect(await killed(goblin)).toEqual({ falls: 1, gone: 2, bones: 2 });
+    }, 60_000);
+
+    it('falls in the very tick of the blow when another hit lands behind it', async () => {
+        const goblin = await spawn(AT.x + 1, AT.y);
+        await time.advance(4);
+        expect(await killed(goblin, true)).toEqual({ falls: 0, gone: 2, bones: 2 });
     }, 60_000);
 
     it('falls a tick later still when it was on its way', async () => {

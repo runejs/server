@@ -23,13 +23,29 @@ export const gapsBetween = (attacker: Actor, target: Actor, as = footprintOf(att
     };
 };
 
+/** The collision flag of a wall on that side of a tile which a step this way crosses. */
+const wallCrossed = (dx: number, dy: number): number => (dx < 0 ? 0x8 : dx > 0 ? 0x80 : dy < 0 ? 0x2 : 0x20);
+
 /**
- * Whether nothing stands between two tiles side by side. What fills the target's own tile does not: a door's support stands in the
- * doorway it blocks, and is struck from beside it (rsmod's reach looks at the attacker's tile alone). A wall stands there from the
- * target's side too.
+ * Whether nothing stands between two tiles side by side. What fills either tile does not: a door's support stands in the doorway it blocks, and is
+ * struck from beside it (rsmod's reach looks at the attacker's tile alone), and two on a house's balance beam, which fills every tile it lies on, strike each
+ * other (OSRS, rsprox 2530 and 2773). A wall on the side of either does.
  */
-const nothingBetween = (attacker: Actor, from: Position, to: Position): boolean =>
-    attacker.pathfinding.canMoveTo(from, to) || (!canStandAt(attacker.instance, to) && attacker.pathfinding.canMoveTo(to, from));
+const nothingBetween = (attacker: Actor, from: Position, to: Position): boolean => {
+    const { pathfinding, instance } = attacker;
+    if (pathfinding.canMoveTo(from, to)) {
+        return true;
+    }
+    if (canStandAt(instance, to)) {
+        return false;
+    }
+    return (
+        pathfinding.canMoveTo(to, from) ||
+        (!canStandAt(instance, from) &&
+            (pathfinding.tileFlags(to.x, to.y, to.level) & wallCrossed(to.x - from.x, to.y - from.y)) === 0 &&
+            (pathfinding.tileFlags(from.x, from.y, from.level) & wallCrossed(from.x - to.x, from.y - to.y)) === 0)
+    );
+};
 
 /**
  * Whether the attacker can hit the target with a weapon of the given range. Melee, range one, needs a tile

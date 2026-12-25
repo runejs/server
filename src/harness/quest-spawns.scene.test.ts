@@ -1,3 +1,4 @@
+import { findNpc } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { WorldInstance } from '@engine/world/instances';
@@ -14,7 +15,6 @@ import type { Lockstep } from './time';
  * command, given a configured NPC's game id, spawns one that can be fought.
  */
 const PLAYER = { x: 3222, y: 3218 };
-const GOBLIN_RESPAWN_TICKS = 25;
 
 const npcNamed = async (player: PlayerChannel, name: string) =>
     (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.name === name);
@@ -32,7 +32,7 @@ describe('a goblin a quest spawned, killed', () => {
         before = goblinCount();
         await player.click((await npcNamed(player, 'Goblin'))!.ref, 'Attack');
         await time.until({ observation: 'npc.animation', where: { animation: 313 }, maxTicks: 60 });
-        await time.advance(GOBLIN_RESPAWN_TICKS + 10);
+        await time.advance(findNpc('rs:goblin')!.respawnTime! + 10);
     }, 180_000);
 
     afterAll(async () => {

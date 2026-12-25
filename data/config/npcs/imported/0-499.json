@@ -2940,7 +2940,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 3
         },
@@ -2990,7 +2990,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 3
         },
@@ -3148,7 +3148,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 178,
+        "respawn_time": 180,
         "skills": {
             "hitpoints": 116,
             "attack": 105,
@@ -5795,7 +5795,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -6743,7 +6743,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 140,
+        "respawn_time": 120,
         "skills": {
             "hitpoints": 17,
             "attack": 24,
@@ -9962,7 +9962,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 29,
             "attack": 22,
@@ -11001,7 +11001,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 74,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 6,
             "attack": 2,
@@ -12429,7 +12429,8 @@
         "killable": true,
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 2
+            "hitpoints": 2,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -12449,15 +12450,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 1,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 1,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -12466,7 +12491,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-76): that she shoots her bow, from beside alone, is Lost City 377's (gnomes.rs2, its reach of one); the arrow is the recorded gnomes'. Nobody recorded her in a fight. A film of one would settle it."
     },
     "rs:gnome_woman:169": {
         "cache": {
@@ -12485,7 +12511,8 @@
         "killable": true,
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 2
+            "hitpoints": 2,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -12505,15 +12532,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 1,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 1,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -12522,7 +12573,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-76): that she shoots her bow, from beside alone, is Lost City 377's (gnomes.rs2, its reach of one); the arrow is the recorded gnomes'. Nobody recorded her in a fight. A film of one would settle it."
     },
     "rs:gnome_pilot": {
         "cache": {
@@ -12661,7 +12713,7 @@
             "colours": [[25238, 6674], [8741, 1569], [6798, 5921], [43072, 4550]]
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 8,
             "attack": 5,
@@ -22179,7 +22231,7 @@
             "scale_y": 64
         },
         "killable": true,
-        "respawn_time": 35,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 8,
             "attack": 5,
@@ -27364,7 +27416,7 @@
         "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orb of protection left out: Tree Gnome Village's, out of a chest there"
     },
     "rs:gnome_troop": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's, and twice the recorded 30. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],
@@ -27445,7 +27497,7 @@
         "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:480": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's, and twice the recorded 30. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],

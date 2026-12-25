@@ -6,6 +6,7 @@ import { random } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { STANDARD_LOOK, leaveByTeleport } from '@plugins/buttons/magic-teleports.plugin';
 import { Mood } from '@plugins/quests/mesanim';
 import { addRandomEvent } from './core/events';
 import { oneOf } from './core/rewards';
@@ -147,6 +148,8 @@ addRandomEvent(
                     keeper => [Mood.neutral, "Now, I'm sure I must have something to offer you for all your help..."],
                 ]),
             );
+            // His thanks are heard out, and a teleport of the player's own way sends them home (OSRS, rsprox 1875 ticks 12538 to 12541)
+            await stay.until(leaveByTeleport(player, STANDARD_LOOK));
             return things({ itemId: gameId(FLAX.item), amount: FLAX.amount });
         },
     }),

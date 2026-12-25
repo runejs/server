@@ -1,7 +1,9 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { createCombatActor } from './_testing';
-import { ANTIFIRE_TICKS, ANTI_DRAGON_SHIELD, breathe, dragonfireMaxHit } from './dragonfire';
+import { combatStateOf } from './combat-state';
+import { ANTIFIRE_TICKS, ANTI_DRAGON_SHIELD, boltIsDue, breathe, breathesFrom, dragonfireMaxHit } from './dragonfire';
 import { queueHit } from './hits';
 
 let praying = false;
@@ -64,5 +66,44 @@ describe('a breath beside the player', () => {
         const target = Object.assign(actor, { interfaceState: { closeAllSlots: jest.fn() }, getEquippedItem: () => null });
         breathe(npc as unknown as Npc, target as unknown as Player);
         expect(jest.mocked(queueHit).mock.lastCall![1]).toMatchObject({ source: npc, delay: 1 });
+    });
+});
+
+describe("Elvarg's bolt at a player two tiles off", () => {
+    // Her gate's first tile inside, and where the ruined wall stops her a tile short of it
+    const HERS = new Position(2849, 9636, 0);
+    const THEIRS = new Position(2847, 9636, 0);
+    const [her, them] = [createCombatActor('npc', 'rs:elvarg').actor, createCombatActor('player').actor];
+    /** Whether it is due in her turn's own tick, and in the one after. */
+    const due = (): boolean[] => {
+        const now = her.tickQueue.currentTick;
+        return [now, now - 1].map(turn => {
+            combatStateOf(her).nextAttackTick = turn;
+            return boltIsDue(her as unknown as Npc, them);
+        });
+    };
+
+    beforeEach(() => {
+        Object.assign(her, { position: HERS.copy(), size: 4 });
+        them.position = THEIRS.copy();
+        breathesFrom(her as unknown as Npc, false);
+    });
+
+    it('waits a tick for the step that may bring her beside them', () => {
+        expect(due()).toEqual([false, true]);
+    });
+
+    it('does not wait where she stood for the last one: no step brings her nearer', () => {
+        breathesFrom(her as unknown as Npc, true);
+        expect(due()).toEqual([true, true]);
+    });
+
+    it('waits again once she has come on, or has fought beside them', () => {
+        breathesFrom(her as unknown as Npc, true);
+        her.position = new Position(HERS.x, HERS.y - 1, 0);
+        expect(due()).toEqual([false, true]);
+        her.position = HERS.copy();
+        breathesFrom(her as unknown as Npc, false);
+        expect(due()).toEqual([false, true]);
     });
 });

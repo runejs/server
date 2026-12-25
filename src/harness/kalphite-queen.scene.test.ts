@@ -1,3 +1,4 @@
+import { findNpc } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
@@ -114,7 +115,8 @@ describe('the Queen brought down', () => {
         const first = drops.mock.calls.length;
         // And her second
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
-        await time.advance(70);
+        // Her second form's fall and lying, and her time
+        await time.advance(findNpc('rs:kalphite_queen')!.respawnTime! + 20);
         back = queen()?.key;
         dropped = { first, second: drops.mock.calls.length - first };
         drops.mockRestore();
@@ -124,9 +126,9 @@ describe('the Queen brought down', () => {
         await scene.destroy();
     });
 
-    it('stands three ticks more, dies, cracks open four ticks on and rises in her second form, whole', () => {
+    it('stands four ticks more, dies, cracks open four ticks on and rises in her second form, whole', () => {
         const died = seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1190)!.tick;
-        expect(died - seen.find(o => o.type === 'npc.hit' && o.hitpoints === 0)!.tick).toBe(3);
+        expect(died - seen.find(o => o.type === 'npc.hit' && o.hitpoints === 0)!.tick).toBe(4);
         expect(seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1187)!.tick).toBe(died + 4);
         expect(seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1181)!.tick).toBe(died + 4);
         expect(after).toEqual({ key: 'rs:kalphite_queen:1160', hitpoints: 255 });

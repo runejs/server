@@ -2,7 +2,7 @@
     "presets": {
         "rs:goblin_base_l2": {
             "killable": true,
-            "respawn_time": 25,
+            "respawn_time": 70,
             "combat": {
                 "type": "melee",
                 "attack_type": "crush",
