@@ -9,6 +9,8 @@ import { QUEST_ID as IMP_CATCHER, talkToGrayzag } from './imp-catcher/imp-catche
 import { talkToLeela } from './prince-ali-rescue/leela';
 import { talkToFatherLawrence } from './romeo-and-juliet/father-lawrence';
 import { talkToDraul, talkToPhillipa } from './romeo-and-juliet/juliets-house';
+import { talkToAereck } from './the-restless-ghost/aereck';
+import { QUEST_ID as RESTLESS_GHOST } from './the-restless-ghost/stages';
 import { talkToHarlow } from './vampire-slayer/harlow';
 
 /**
@@ -69,6 +71,8 @@ interface Line {
     talk: Talk;
     stage: number | 'complete';
     says: string;
+    /** What is said last, where that was the fault. */
+    ends?: string;
     carried?: string[];
 }
 
@@ -116,6 +120,15 @@ const PEOPLE: Record<string, Line[]> = {
         },
         { stage: 'complete' as const, says: 'grayzag: So you think finding those beads makes you clever, do you?' },
     ].map(line => ({ who: 'Wizard Grayzag', talk: talkToGrayzag, ...line })),
+    [RESTLESS_GHOST]: [
+        {
+            who: 'Father Aereck',
+            talk: talkToAereck,
+            stage: 'complete',
+            says: 'aereck: Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!',
+            ends: 'aereck: Sorry, I only had the one quest.',
+        },
+    ],
     [VAMPIRE_SLAYER]: [
         {
             who: 'Dr Harlow',
@@ -136,9 +149,15 @@ const PEOPLE: Record<string, Line[]> = {
 };
 
 describe.each(Object.entries(PEOPLE))('the people of %s', (quest, lines) => {
-    it.each(lines.map((line): [string, Line] => [described(line), line]))('%s', async (_what, { talk, stage, says, carried = [] }) => {
-        const said = await talkAt(talk, quest, stage, carried);
-        // Dr Harlow always asks for his drink first
-        expect(said.filter(line => line !== 'harlow: Buy me a drrink pleassh...')[0]).toBe(says);
-    });
+    it.each(lines.map((line): [string, Line] => [described(line), line]))(
+        '%s',
+        async (_what, { talk, stage, says, ends, carried = [] }) => {
+            const said = await talkAt(talk, quest, stage, carried);
+            // Dr Harlow always asks for his drink first
+            expect(said.filter(line => line !== 'harlow: Buy me a drrink pleassh...')[0]).toBe(says);
+            if (ends) {
+                expect(said.at(-1)).toBe(ends);
+            }
+        },
+    );
 });
