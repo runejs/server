@@ -40,12 +40,10 @@ import {
 } from './duel';
 import { type DuelRule, RULES, SLOT_BUTTONS, hasRule, mayWear, meansRefusal } from './rules';
 import { showBoard } from './scoreboard';
-import { CONFIRM_SCREEN, RULES_SCREEN, SIDE_PANEL, VICTORY_SCREEN } from './screens';
+import { AXE_OVERLAY, CONFIRM_SCREEN, RULES_SCREEN, SIDE_PANEL, VICTORY_SCREEN } from './screens';
 import { keepArrow, recover } from './stakes';
 
 const CHALLENGE = 'Challenge';
-/** The battle axe that shows where one may challenge (Jagex's manual, 1956). */
-const AXE_OVERLAY = 105;
 const SCOREBOARD = 'rs:object/3192';
 /** The trapdoors in the rings, and the flagged ways in to them. */
 const WAYS_OUT = ['rs:object/3203', 'rs:object/3108', 'rs:object/3111', 'rs:object/3112', 'rs:object/3113', 'rs:object/3114'];
