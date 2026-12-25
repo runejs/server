@@ -19747,7 +19747,8 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 151,
-                "defend": 1266
+                "defend": 1266,
+                "death": 512
             }
         },
         "drop_table": [
