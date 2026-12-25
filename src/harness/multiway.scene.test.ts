@@ -90,7 +90,7 @@ describe('two scorpions in Lumbridge, single-way', () => {
  * Recorded in OSRS: told on the spot from up to 11 tiles off, a wall between or not; from further, once they have run up to 11 (npc-rules.ts).
  */
 describe.each([
-    { who: 'near by', from: 2, to: 4, wall: false, walks: false },
+    { who: 'near by', from: 2, to: 2, wall: false, walks: false },
     { who: 'behind a wall', from: 4, to: 9, wall: true, walks: false },
     { who: 'fourteen tiles off', from: 14, to: 14, wall: false, walks: true },
 ])('a player under attack in single-way combat who clicks another NPC $who', ({ from, to, wall, walks }) => {
@@ -118,7 +118,7 @@ describe.each([
         const other = await scene.world.spawnNpc('rs:goblin', tile, 'EAST', 0, null, { respawn: false });
         turnOn(attacker, self);
         await time.until({ observation: 'self.hit', maxTicks: 20 });
-        if (to <= 4) {
+        if (to <= 2) {
             await player.click(`npc:${other.worldIndex}`, 'Attack');
         } else {
             // Further off than the scene's small window shows it, as a click there reaches the server

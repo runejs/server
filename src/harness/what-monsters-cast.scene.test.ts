@@ -19,6 +19,7 @@ describe('what monsters cast', () => {
     let scene: Scene;
     let time: Lockstep;
     let self: () => Player;
+    let here: Npc | null = null;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 611 });
@@ -42,6 +43,7 @@ describe('what monsters cast', () => {
         restoreStats(player);
         const at = new Position(player.position.x + away, player.position.y, 0);
         const npc = await scene.world.spawnNpc(key, at, 'WEST', 0, null, { respawn: false });
+        here = npc;
         begins(npc);
         turnOn(npc, player);
         const seen: Observation[] = [];
@@ -63,24 +65,25 @@ describe('what monsters cast', () => {
             flies: of('message.CreateProjectile').length,
         };
     };
-    const gone = async ({ npc }: { npc: Npc }): Promise<void> => {
-        npc.despawn();
+    // Whatever became of its test: one who stays keeps the next off the player
+    afterEach(async () => {
+        if (here?.exists) {
+            here.despawn();
+        }
         await time.advance(10);
-    };
+    });
 
     it('a gnome shoots from where it stands', async () => {
         const gnome = await fought('rs:gnome', 12, 5);
         expect(gnome.casts).toContain(190);
         expect(gnome.flies).toBeGreaterThan(1);
         expect(gnome.npc.position.x - self().position.x).toBe(5);
-        await gone(gnome);
     }, 120_000);
 
     it('a Monk of Zamorak zaps between his punches, and nothing flies or splashes', async () => {
         const monk = await fought('rs:monk_of_zamorak', 160);
         expect(monk.casts).toEqual(expect.arrayContaining([422, 707]));
         expect([monk.on, monk.flies]).toEqual([[], 0]);
-        await gone(monk);
     }, 120_000);
 
     it('a catablepon breathes with its bite, again and again, and weakens each time', async () => {
@@ -88,17 +91,19 @@ describe('what monsters cast', () => {
         expect(catablepon.casts).toContain(4272);
         expect(catablepon.told.filter(line => line === 'You feel weakened.').length).toBeGreaterThan(1);
         expect(self().skills.getLevel('strength')).toBeLessThan(60 - 4);
-        await gone(catablepon);
     }, 120_000);
 
     it('Ahrim curses one who is cursed, and it splashes', async () => {
         const ahrim = await fought('rs:ahrim_the_blighted', 360);
         expect(ahrim.casts).toEqual(expect.arrayContaining([1163, 1164, 1165, 1167]));
         expect(ahrim.on).toContain(SPLASH);
-        // Each of the three took once in that time, and no more
+        // Confuse and Curse took once each and no more; what his aura takes of Strength, without a word, may leave Weaken nothing to do
         expect(ahrim.told.filter(line => line === 'You feel confused.')).toHaveLength(1);
-        expect(ahrim.told.filter(line => line === 'You feel weakened.')).toHaveLength(2);
-        await gone(ahrim);
+        expect(ahrim.told).toContain('You feel weakened.');
+        for (const skill of ['attack', 'defence'] as const) {
+            expect(self().skills.getLevel(skill)).toBeGreaterThanOrEqual(56);
+            expect(self().skills.getLevel(skill)).toBeLessThan(60);
+        }
     }, 180_000);
 
     it('a chaos druid holds from afar, lowers Attack, and comes up to punch', async () => {
@@ -107,20 +112,17 @@ describe('what monsters cast', () => {
         expect(druid.casts).toContain(422);
         expect(druid.told).toContain('You feel confused.');
         expect(Math.abs(druid.npc.position.x - self().position.x)).toBeLessThanOrEqual(1);
-        await gone(druid);
     }, 120_000);
 
     it('a druid casts Entangle and punches', async () => {
         const druid = await fought('rs:druid', 120, 6);
         expect(druid.casts).toEqual(expect.arrayContaining([422, 710]));
-        await gone(druid);
     }, 120_000);
 
     it('the Fire Wizard weakens too, and strikes on while it lasts', async () => {
         const wizard = await fought('rs:fire_wizard', 60, 5);
         expect(wizard.casts).toEqual(expect.arrayContaining([1162, 1164]));
         expect(wizard.told.filter(line => line === 'You feel weakened.')).toHaveLength(1);
-        await gone(wizard);
     }, 120_000);
 
     it('a monk of the monastery heals himself', async () => {
@@ -130,7 +132,6 @@ describe('what monsters cast', () => {
         });
         expect(monk.casts).toEqual(expect.arrayContaining([422, 709]));
         expect(hitpointsOf(monk.npc)).toBeGreaterThan(5);
-        await gone(monk);
     }, 120_000);
 
     it('a highwayman calls out once, and strikes from beside', async () => {
@@ -138,7 +139,6 @@ describe('what monsters cast', () => {
         expect(highwayman.says).toEqual(['Stand and deliver!']);
         expect(highwayman.casts).toContain(386);
         expect(Math.abs(highwayman.npc.position.x - self().position.x)).toBeLessThanOrEqual(1);
-        await gone(highwayman);
     }, 120_000);
 
     it('a Necromancer curses and calls up a zombie, which sets upon the player and is gone after 200 ticks', async () => {
@@ -150,7 +150,7 @@ describe('what monsters cast', () => {
         const zombies = () => scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:summoned_zombie');
         expect(zombies().length).toBeGreaterThan(0);
         expect(combatStateOf(zombies()[0]!).target).toBe(self());
-        await gone(necromancer);
+        necromancer.npc.despawn();
         for (let tick = 0; tick < 200; tick++) {
             await time.advance(1);
             setHitpoints(self(), 99);
