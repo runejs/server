@@ -24,7 +24,7 @@ describe('a private copy that ends at its edge', () => {
     const self = (): Player => scene.world.findPlayer(scene.username)!;
     const standing = (): { x: number; y: number } => ({ x: self().position.x, y: self().position.y });
     const open = async (): Promise<Arena> => {
-        const arena = openArena(self(), { around: ON_THE_BRIDGE, cut: true, sealed: true });
+        const arena = openArena(self(), { around: ON_THE_BRIDGE, cut: 2, sealed: true });
         await time.advance(3);
         return arena;
     };

@@ -91,8 +91,8 @@ export const BossSchema = z
                 radiusChunks: z.int().min(0).max(2).default(1),
                 // More chunks on some sides
                 more: MoreChunks.optional(),
-                // The place ends at the arena's edge: nothing is seen beyond, where the game's own copy is known to end
-                cut: z.boolean().optional(),
+                // The place ends at the arena's edge and above so many floors: nothing is seen beyond, where the game's own copy is known to end
+                cut: z.int().min(1).max(4).optional(),
                 sealed: z.boolean().default(true),
                 // Held: the player cannot walk, teleport or log out of the arena until the fight is over
                 hold: z.boolean().default(true),

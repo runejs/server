@@ -11,7 +11,7 @@
         "arena": {
             "radiusChunks": 1,
             "more": { "north": 1 },
-            "cut": true,
+            "cut": 2,
             "sealed": false,
             "hold": false
         },

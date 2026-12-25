@@ -60,8 +60,11 @@ export interface ArenaOptions {
     radiusChunks?: number;
     /** More chunks on some sides than on others. */
     more?: MoreChunks;
-    /** The place ends at the copy's edge: the player sees nothing of the world beyond. Without it they see it lie there, empty. */
-    cut?: boolean;
+    /**
+     * The place ends at the copy's edge, and above so many floors of it: the player sees nothing of the world beyond. Without it they
+     * see it lie there, empty.
+     */
+    cut?: number;
     /** A sealed arena cannot be walked out of: a step past its edge puts the player back on the last tile inside. */
     sealed?: boolean;
     /**
@@ -102,7 +105,7 @@ class PrivateArena implements Arena {
             : chunksAround(around, options.radiusChunks ?? 1, options.more);
 
         if (!map && options.cut) {
-            this.instance.cutOut = cutOut(this.bounds);
+            this.instance.cutOut = cutOut(this.bounds, options.cut);
         }
         player.instance = this.instance;
         this.lastInside = new Position(around.x, around.y, around.level);

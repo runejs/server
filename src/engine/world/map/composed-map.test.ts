@@ -7,9 +7,12 @@ const EIGHT = [0, 1, 2, 3, 4, 5, 6, 7];
 const TURNS = [0, 1, 2, 3];
 
 describe('a place cut out of the world', () => {
-    it('is the world as it lies there, on every floor, and nothing beyond', () => {
-        const circle = cutOut({ x: 3216, y: 3360, w: 24, h: 32 });
-        for (const level of [0, 1, 2, 3]) {
+    it('is the world as it lies there, on the floors that were cut, and nothing beyond or above', () => {
+        const circle = cutOut({ x: 3216, y: 3360, w: 24, h: 32 }, 2);
+        for (const level of [2, 3]) {
+            expect(circle.pieceAt({ x: 3216, y: 3360, level })).toBeNull();
+        }
+        for (const level of [0, 1]) {
             expect(circle.pieceAt({ x: 3216, y: 3360, level })).toEqual({ from: { x: 3216, y: 3360, level }, turn: 0 });
             expect(circle.pieceAt({ x: 3232, y: 3384, level })).toEqual({ from: { x: 3232, y: 3384, level }, turn: 0 });
         }

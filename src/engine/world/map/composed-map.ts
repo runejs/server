@@ -33,12 +33,15 @@ export interface MapOfPieces {
 
 /**
  * The world's own map where it stands, and nothing of it beyond these tiles: a private copy of a place ends where it was cut out (OSRS, recordings
- * 1723 and 1843; films of 2006, w7uLKC_rYfc). Its walls and objects are the world's, so nothing is raised for it. A bridge may be in it: every
- * level comes along, unturned, and the client lowers a bridge by the level above it (Landscape.java, constructMapRegionObjects).
+ * 1723 and 1843; films of 2006, w7uLKC_rYfc). It has as many floors as were cut, from the ground up: what stands above them, a roof say, is not
+ * there. Its walls and objects are the world's, so nothing is raised for it. A bridge may be in it with its two lowest floors: they come unturned,
+ * and the client lowers a bridge by the level above it (Landscape.java, constructMapRegionObjects).
  */
-export const cutOut = (within: { x: number; y: number; w: number; h: number }): MapOfPieces => ({
+export const cutOut = (within: { x: number; y: number; w: number; h: number }, floors: number): MapOfPieces => ({
     pieceAt: ({ x, y, level }) =>
-        x >= within.x && y >= within.y && x < within.x + within.w && y < within.y + within.h ? { from: { x, y, level }, turn: 0 } : null,
+        level < floors && x >= within.x && y >= within.y && x < within.x + within.w && y < within.y + within.h
+            ? { from: { x, y, level }, turn: 0 }
+            : null,
 });
 
 const turnsOf = (turn: number): number => turn & 3;
