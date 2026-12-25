@@ -6261,15 +6261,9 @@
             "defend": 19,
             "death": 20
         },
-        "___unverified": "UNVERIFIED (MT-61): the wolf's sounds, as Lost City 289 has it. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
-            "attack_type": "stab",
-            "sounds": {
-                "attack": 909,
-                "defend": 912,
-                "death": 911
-            }
+            "attack_type": "stab"
         },
         "drop_table": [
             {

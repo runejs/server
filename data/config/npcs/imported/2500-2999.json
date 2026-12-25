@@ -6353,8 +6353,9 @@
                 "amountMax": 1,
                 "questRequirement": {
                     "questId": "rs:witchs_potion",
-                    "stage": 50
-                }
+                    "stages": [50, 75]
+                },
+                "unlessHeld": true
             },
             {
                 "itemKey": "rs:bones",
