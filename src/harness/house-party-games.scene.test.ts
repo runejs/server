@@ -96,7 +96,8 @@ describe("a house's party games", () => {
             await says(`You got it right! Your score: ${score}`, 2);
         }
         await says('You win!', 1);
-        await time.advance(4);
+        // pop2 as his box shuts
+        expect((await host.hears(() => time.advance(4))).map(({ id }) => id)).toContain(2215);
         expect(await npc('Jacky Jester')).toBeUndefined();
         expect(await host.see(Id.jester)).toHaveLength(1);
     }, 600_000);
@@ -198,7 +199,10 @@ describe("a house's party games", () => {
         expect(await host.chat()).toContain('You must wield a thrown weapon.');
         wear(HAND, 'rs:bronze_dart', 20);
         for (let shot = 1; shot <= 10; shot++) {
-            await shoot(Id.dartboard, 'Throw-at');
+            // dart, and then where it lands
+            const [thrown, lands] = await host.hears(() => shoot(Id.dartboard, 'Throw-at'));
+            expect(thrown).toEqual({ id: 2696, delay: 0 });
+            expect([943, 944]).toContain(lands.id);
             expect(await board(10)).toBe(`${shot}`);
             expect(await board(22)).toMatch(/^You (scored [123]|missed)$/);
         }
@@ -211,7 +215,8 @@ describe("a house's party games", () => {
         const before = host.self.skills.ranged.exp;
         let hits = 0;
         for (let shot = 1; shot <= 10; shot++) {
-            await shoot(Id.target, 'Shoot-at');
+            // arrowlaunch2
+            expect((await host.hears(() => shoot(Id.target, 'Shoot-at')))[0]).toEqual({ id: 2693, delay: 0 });
             const said = await board(22);
             expect(said).toMatch(/^You (scored (1|2|3|5|10)|missed)$/);
             hits += said === 'You missed' ? 0 : 1;

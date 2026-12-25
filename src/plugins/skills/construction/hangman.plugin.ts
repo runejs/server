@@ -30,8 +30,9 @@ const FIGURES = Array.from({ length: FORMS }, (_, form) => (form === 0 ? 'rs:han
 const BOARD = 393;
 const ALPHABET = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 const Child = { GUESS: 27, GUESSED: 28, WORD: 29, HOW: 31 } as const;
-/** poh_select, for the one who guesses */
-const GUESSED = 970;
+/** poh_select and poh_wrong: a guess is heard by who makes it, a letter put to others or refused by all about them. */
+const Sound = { SELECT: 970, WRONG: 990 };
+const HEARD = 5;
 
 interface Played {
     game: Hangman;
@@ -132,9 +133,12 @@ const guess = async (player: Player, home: Home, now: Played, letters: string[])
         return;
     }
     turns.goes(player);
-    player.playSound(GUESSED);
     if (!game.guess(letters)) {
         figure.changeType(FIGURES[game.form]);
+    }
+    // The word itself has its jingle alone
+    if (!game.won) {
+        player.playSound(Sound.SELECT);
     }
     now.answering = true;
     await schedule(1);
@@ -155,6 +159,9 @@ const guess = async (player: Player, home: Home, now: Played, letters: string[])
     }
 };
 
+const heard = ({ position, instance }: Player, sound: number): void =>
+    activeWorld.playLocationSound(position, instance.instanceId, sound, 1, HEARD);
+
 const click: buttonActionHandler = async ({ player, buttonId }) => {
     const home = homeOf(player);
     const now = home && played.get(home);
@@ -173,16 +180,16 @@ const click: buttonActionHandler = async ({ player, buttonId }) => {
         return;
     }
     const letter = ALPHABET[buttonId];
-    if (now.game.knows(letter)) {
-        return;
-    }
     if (!picked) {
-        await guess(player, home, now, [letter]);
-    } else if (picked.length === MOST_LETTERS) {
-        player.sendMessage('You can only guess five letters.');
-    } else if (!picked.includes(letter)) {
+        if (!now.game.knows(letter)) {
+            await guess(player, home, now, [letter]);
+        }
+    } else if (now.game.knows(letter) || picked.includes(letter) || picked.length === MOST_LETTERS) {
+        heard(player, Sound.WRONG);
+    } else {
         picked.push(letter);
         player.outgoingPackets.updateWidgetString(BOARD, Child.GUESSED, picked.join(''));
+        heard(player, Sound.SELECT);
     }
 };
 

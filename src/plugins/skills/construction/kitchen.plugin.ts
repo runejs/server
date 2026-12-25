@@ -73,15 +73,16 @@ const stocks = new Map<number, { stock: Stock; from: string }>([
     }),
 ]);
 
-/** poh_larder_examine; nothing is named for the shelves. */
-const LOOK_IN_LARDER = 3659;
+/** poh_larder_examine and pick, with each thing taken (OSRS, rsprox 75 ticks 21373 to 21379, 21 of them); nothing is named for the shelves. */
+const outOfLarder = (player: Player): void => {
+    player.playAnimation(3659);
+    player.playSound('rs:sound/pick');
+};
 
 const search: objectInteractionActionHandler = ({ player, object }) => {
     const { stock, from } = stocks.get(object.objectId)!;
-    if (from === 'larder') {
-        player.playAnimation(LOOK_IN_LARDER);
-    }
-    return takeFrom(player, stock, `You need at least one free inventory space to take from the ${from}.`);
+    const taken = from === 'larder' ? () => outOfLarder(player) : undefined;
+    return takeFrom(player, stock, `You need at least one free inventory space to take from the ${from}.`, undefined, taken);
 };
 
 /** What each barrel gives, in its own glass. */

@@ -80,8 +80,12 @@ describe("a house's study and bedroom", () => {
         // The teak eagle has no way home: the screen has it dark, and nothing comes of it
         await home.press(LECTERN.screen, LECTERN.house);
         expect(await home.screen()).toBe(LECTERN.screen);
-        await home.press(LECTERN.screen, LECTERN.sapphire);
-        await time.advance(14);
+        const heard = await home.hears(async () => {
+            await home.press(LECTERN.screen, LECTERN.sapphire);
+            await time.advance(14);
+        });
+        // wave_wand, a tablet each
+        expect(heard.filter(({ id }) => id === 228)).toHaveLength(2);
         expect(['rs:enchant_sapphire', 'rs:soft_clay', 'rs:cosmic_rune', 'rs:water_rune'].map(key => home.held(key))).toEqual([
             2, 0, 0, 100,
         ]);

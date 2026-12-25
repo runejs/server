@@ -230,8 +230,12 @@ describe("a house's combat room", () => {
         expect(spot(down.self)[1]).not.toBe(5);
         expect(down.held(PUGEL)).toBe(1);
         expect(isDying(down.self)).toBe(false);
-        await up.use(Id.ends[0], 'Get-down');
-        await time.advance(4);
+        const heard = await down.hears(async () => {
+            await up.use(Id.ends[0], 'Get-down');
+            await time.advance(4);
+        });
+        // jump, for the one beside the beam too
+        expect(heard.map(({ id }) => id)).toContain(2461);
         expect(spot(up.self)[1]).not.toBe(5);
         expect(up.self.equipment.items[HAND]).toBeNull();
     }, 900_000);

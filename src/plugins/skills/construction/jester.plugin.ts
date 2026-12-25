@@ -28,8 +28,9 @@ import { watchHouses } from './visits';
 const BOX = piecesOf('games_room', 'game').find(({ key }) => key === 'jester')!.objects[0];
 const OPEN_BOX = 13391;
 const JESTER = 'rs:jacky_jester';
-/** poh_jester_appear */
+/** poh_jester_appear, and pop2 as his box shuts, where he stood */
 const APPEARS = 952;
+const POPS = 2215;
 const HEARD = 5;
 /** poh_jester_elevate, for the box; jester_jumps_out, for him. */
 const ELEVATES = 3588;
@@ -90,9 +91,13 @@ const goes = async (home: Home, show: Show, last: string): Promise<void> => {
     show.jester?.say(last);
     show.jester?.playAnimation(BOW);
     await schedule(GOES_TICKS);
+    const stood = show.jester?.position;
     show.jester?.despawn();
     if (!shows.has(home)) {
         shutBox(home, show);
+        if (stood) {
+            activeWorld.playLocationSound(stood, home.instance.instanceId, POPS, 1, HEARD);
+        }
     }
 };
 
@@ -232,7 +237,7 @@ const copied: buttonActionHandler = async ({ player, buttonId }) => {
 export default {
     pluginId: 'rs:house_jester',
     hooks: [
-        { type: 'object_interaction', objectIds: [BOX, OPEN_BOX], options: 'activate', walkTo: true, handler: activate },
+        { type: 'object_interaction', objectIds: [BOX, `rs:object/${OPEN_BOX}`], options: 'activate', walkTo: true, handler: activate },
         { type: 'npc_interaction', npcs: JESTER, options: 'banish', walkTo: true, handler: banish },
         // Beside the emote itself, which has its own hook
         { type: 'button', widgetId: widgets.emotesTab, buttonIds: COMMON.map(({ button }) => button), handler: copied },

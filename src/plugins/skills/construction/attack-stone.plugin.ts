@@ -45,8 +45,8 @@ const PIECES = piecesOf('games_room', 'stone');
 const kindOf = new Map(PIECES.map(({ key, objects }) => [objects[0], KINDS[key]]));
 const keyOf = (id: number): string => (id === 3956 ? 'rs:combat_stone' : `rs:combat_stone:${id}`);
 const STONES = Object.values(KINDS).map(({ broken }) => keyOf(broken + 1));
-/** poh_setup_stone and poh_stone_shatter */
-const Sound = { SET_UP: 971, SHATTERS: 977 };
+/** poh_setup_stone and poh_stone_shatter; and poh_wrong, for a blow out of turn alone. */
+const Sound = { SET_UP: 971, SHATTERS: 977, WRONG: 990 };
 const HEARD = 5;
 const LIES_TICKS = 5;
 const FLIES = 2 / 104;
@@ -111,7 +111,11 @@ const setUp: objectInteractionActionHandler = async ({ player, object }) => {
 /** One blow a click. */
 const strikeOnce: npcInteractionActionHandler = ({ player, npc }) => {
     const game = games.get(homeOf(player)!);
-    if (game?.npc !== npc || game.stone.shattered || !game.turns.mayGo(player)) {
+    if (game?.npc !== npc || game.stone.shattered) {
+        return;
+    }
+    if (!game.turns.mayGo(player)) {
+        player.playSound(Sound.WRONG);
         return;
     }
     const strategy = playerStrategy(player);

@@ -56,6 +56,23 @@ export class AtHome {
         return this.self.inventory.amount(key);
     }
 
+    /** What the player is made to hear while `during` lasts, each sound by its number, with how many client cycles it waits. */
+    public async hears(during: () => Promise<unknown>): Promise<{ id: number; delay: number }[]> {
+        const { outgoingPackets } = this.self;
+        const heard: { id: number; delay: number }[] = [];
+        const own = jest.spyOn(outgoingPackets, 'playSound');
+        const placed = jest.spyOn(outgoingPackets, 'playSoundAtPosition');
+        try {
+            await during();
+            heard.push(...own.mock.calls.map(([id, , delay = 0]) => ({ id, delay })));
+            heard.push(...placed.mock.calls.map(([id, , , , , delay = 0]) => ({ id, delay })));
+        } finally {
+            own.mockRestore();
+            placed.mockRestore();
+        }
+        return heard;
+    }
+
     public async chat(): Promise<string[]> {
         return (await this.player.look(0)).chat.map(({ text }) => text);
     }

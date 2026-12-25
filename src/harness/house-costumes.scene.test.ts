@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import type { OwnedHouse } from '@plugins/skills/construction/owned-house';
+import { piecesOf } from '@plugins/skills/construction/rooms';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -98,5 +99,22 @@ describe("a house's costume room", () => {
         await home.press(Screen.widget, Screen.line);
         expect(home.held('rs:obsidian_cape')).toBe(0);
         expect(house().rooms[1].kept!.cape_rack).toEqual({ obsidian_cape: ['rs:obsidian_cape'] });
+    });
+
+    it('has a magic wardrobe that creaks as it is opened, and stands open a tick later', async () => {
+        await home.settle([{ kind: 'costume_room', ...ROOM, turn: 0, pieces: { magic_wardrobe: 'oak_wardrobe' } }]);
+        await home.standIn(ROOM, { x: 3, y: 5 });
+        const [shut] = piecesOf('costume_room', 'magic_wardrobe')[0].objects;
+        const moves = jest.spyOn(home.self, 'playAnimation');
+        const heard = await home.hears(async () => {
+            await home.use(shut, 'Open');
+            await home.until(async () => (await home.see(shut + 1)).length === 1);
+        });
+        // door_open, and human_openchest
+        expect(heard).toEqual([{ id: 62, delay: 15 }]);
+        expect(moves.mock.calls.map(([animation]) => animation)).toContain(536);
+        moves.mockRestore();
+        await home.use(shut + 1, 'Close');
+        await home.until(async () => (await home.see(shut)).length === 1);
     });
 });

@@ -9,6 +9,7 @@ import { schedule } from '@engine/world/task';
 import { ammunitionFor, projectileOf, spendAmmunition } from '@plugins/combat/core/ammunition';
 import { attackAnimationFor, selectedStyle } from '@plugins/combat/core/attack-styles';
 import { ARROW } from '@plugins/combat/core/projectiles';
+import { playFightSound, swingSoundOf } from '@plugins/combat/core/sounds';
 import { isRangedWeapon, isThrownWeapon, wieldedWeapon } from '@plugins/combat/core/weapons';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type Home, homeOf } from './home';
@@ -232,7 +233,9 @@ const lets = (player: Player, game: RangingGame): ((object: LandscapeObject, hit
         return null;
     }
     return (object, hits) => {
-        player.playAnimation(attackAnimationFor(player, selectedStyle(player).style));
+        const { style } = selectedStyle(player);
+        player.playAnimation(attackAnimationFor(player, style));
+        playFightSound([player], swingSoundOf(player, style));
         fly(player, object, projectileOf(ammunition).travel, KINDS[game], hits);
         spendAmmunition(player, ammunition);
     };
