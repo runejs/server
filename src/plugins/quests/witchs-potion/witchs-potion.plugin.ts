@@ -147,7 +147,7 @@ const brought = done(`I brought her an onion, a rat's tail, a piece of burnt mea
  * 9 October 2007 show it (CAPfy7F-sPk, 2:48, and 8oy3aAc0JvQ, 0:32).
  */
 const WITCHS_POTION_JOURNAL: QuestJournalHandler = {
-    0: journal(`I can start this quest by talking to ${red('Hetty')} in her house in ${red('Rimmington')}.`),
+    0: journal(`I can start this quest by talking to ${red('Hetty')} in her house in\n${red('Rimmington')}.`),
     [STARTED]: (player: Player) => {
         const item = (key: string, have: string, need: string) => (player.inventory.has(gameId(key)) ? done(have) : red(need));
         return journal(
