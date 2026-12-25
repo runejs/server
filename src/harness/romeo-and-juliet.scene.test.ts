@@ -19,8 +19,10 @@ describe('Romeo & Juliet', () => {
     const SEED = 83;
     const QUEST = 'rs:romeo_and_juliet';
     const QUEST_SCROLL = 277;
-    /** What the fade is played in (fade.ts). */
+    /** What the fade is played in, and its animations to black and back (fade.ts). */
     const FADE = 120;
+    const TO_BLACK = 1377;
+    const FROM_BLACK = 1378;
     const BESIDE_ROMEO = { x: 3211, y: 3422, level: 0 };
     const BESIDE_LAWRENCE = { x: 3254, y: 3477, level: 0 };
     const BESIDE_APOTHECARY = { x: 3195, y: 3406, level: 0 };
@@ -414,15 +416,27 @@ describe('Romeo & Juliet', () => {
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
         await goTo(BESIDE_ROMEO);
-        // What darkens the picture after each tick, and whether the quest's scroll is open
+        // Which way the light goes after each tick, and whether the quest's scroll is open
         const light: [number | null, boolean][] = [];
-        const { interfaceState } = server();
+        const { interfaceState, outgoingPackets } = server();
+        let fading: number | null = null;
+        const play = outgoingPackets.playWidgetAnimation.bind(outgoingPackets);
+        const animations = jest.spyOn(outgoingPackets, 'playWidgetAnimation').mockImplementation((widget, child, animation) => {
+            fading = widget === FADE ? animation : fading;
+            play(widget, child, animation);
+        });
         const watch = scene.world.tickComplete.subscribe(() =>
-            setImmediate(() => light.push([interfaceState.screenOverlayWidget, interfaceState.widgetOpen('screen', QUEST_SCROLL)])),
+            setImmediate(() =>
+                light.push([
+                    interfaceState.screenOverlayWidget === FADE ? fading : null,
+                    interfaceState.widgetOpen('screen', QUEST_SCROLL),
+                ]),
+            ),
         );
         const from = observed.length;
         const said = await talkTo('Romeo');
         watch.unsubscribe();
+        animations.mockRestore();
         expect(said).toContain("Romeo, it's all set.");
         expect(said).toContain("Hi Romeo...I'm Phillipa!");
         expect(said).toContain("Who's Juliet?");
@@ -440,12 +454,14 @@ describe('Romeo & Juliet', () => {
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
-        // The square is still dark when the scroll opens, and lightens behind it
+        // Dark for three ticks, and the scroll opens a tick after the square starts to come back
         const opened = light.findIndex(([, scroll]) => scroll);
-        expect(light.slice(opened - 2, opened + 1)).toEqual([
-            [317, false],
-            [FADE, false],
-            [FADE, true],
+        expect(light.slice(opened - 4, opened + 1)).toEqual([
+            [TO_BLACK, false],
+            [TO_BLACK, false],
+            [TO_BLACK, false],
+            [FROM_BLACK, false],
+            [FROM_BLACK, true],
         ]);
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
