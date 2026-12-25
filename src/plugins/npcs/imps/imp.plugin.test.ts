@@ -2,7 +2,7 @@ import type { CombatHitAction } from '@engine/action/pipe/combat-hit.action';
 import { random } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import { createCombatActor } from '@plugins/combat/core/_testing';
-import plugin from './imp.plugin';
+import plugin, { turnOf } from './imp.plugin';
 
 jest.mock('@engine/util/rng', () => ({ random: jest.fn() }));
 jest.mock('@engine/world', () => ({ activeWorld: { chunkManager: { getTile: () => ({ blocked: false }) } } }));
@@ -40,5 +40,28 @@ describe('an imp hit', () => {
         npc.skills.setLevel('hitpoints', 0);
         hit({ target: npc } as unknown as CombatHitAction);
         expect(npc.teleport).not.toHaveBeenCalled();
+    });
+});
+
+describe("an imp's timer", () => {
+    const turn = (roll: number) => {
+        (random as jest.Mock).mockReturnValue(roll);
+        const { actor } = createCombatActor('npc', 'rs:imp');
+        const playAnimation = jest.fn();
+        const teleport = jest.fn();
+        Object.assign(actor, {
+            instance: { playGraphic: jest.fn() },
+            pathfinding: { tileFlags: () => 0 },
+            interaction: { active: false },
+            resumeWandering: jest.fn(),
+            playAnimation,
+            teleport,
+        });
+        turnOf(actor as unknown as Npc);
+        return [teleport.mock.calls.length, ...playAnimation.mock.calls.map(([animation]) => animation)];
+    };
+
+    it('has it off one time in four, and laughing, strutting or scratching the others', () => {
+        expect([0.1, 0.3, 0.6, 0.9].map(turn)).toEqual([[1], [0, 4287], [0, 4288], [0, 4289]]);
     });
 });

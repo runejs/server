@@ -9,12 +9,19 @@ import { combatStateOf, hitpointsOf, inCombat } from '@plugins/combat/core/comba
 
 /**
  * Imps teleport, as 2004Scape's imp script has them (npc/scripts/imp.rs2, for Imp Catcher): on a timer, first 70
- * ticks after the imp appears and then every 50 to 200, an imp that has not fought in the last 8 ticks has an even
- * chance of vanishing in a puff of smoke and reappearing on a free tile within 20; and one hit that survives the hit
+ * ticks after the imp appears and then every 50 to 200, an imp that has not fought in the last 8 ticks may vanish
+ * in a puff of smoke and reappear on a free tile within 20; and one hit that survives the hit
  * has a one-in-ten chance of doing the same. Either way it drops whatever it was doing, and the timer does that
  * every time it fires, teleport or not (npc_setmode(null)).
+ *
+ * One time in four it teleports (Mod Ash, 9 October 2023); the other three it laughs, struts like a chicken or scratches itself, the
+ * three sequences Jagex made with the later Imp Catcher (qip_imp_catcher_laugh, _chicken, _scratch), which our cache has. Recorded in
+ * OSRS: 102 of them in 16,390 ticks of imps in view, each as often as the others, never less than 55 ticks after the last nor more than
+ * 197 (1108, 1150, 1846 and others), which is this timer three times in four.
  */
 const IMP = 'rs:imp';
+
+const ANTICS = [4287, 4288, 4289];
 
 /** The timer: 70 ticks after it appears (Mod Ash), then 50 to 200. */
 const FIRST_TIMER_TICKS = 70;
@@ -69,6 +76,20 @@ export const teleportImp = (npc: Npc): void => {
     letGo(npc);
 };
 
+/** The timer has come round: it is off, or up to one of its antics. In a fight it does neither. */
+export const turnOf = (npc: Npc): void => {
+    const does = Math.floor(random() * (ANTICS.length + 1));
+    if (does === 0 && !inCombat(npc)) {
+        teleportImp(npc);
+        return;
+    }
+    const antic = inCombat(npc) ? undefined : ANTICS[does - 1];
+    letGo(npc);
+    if (antic !== undefined) {
+        npc.playAnimation(antic);
+    }
+};
+
 const onTimer = async (npc: Npc): Promise<void> => {
     let wait = FIRST_TIMER_TICKS;
     while (npc.exists) {
@@ -81,11 +102,7 @@ const onTimer = async (npc: Npc): Promise<void> => {
         if (!npc.exists || combatStateOf(npc).dying) {
             return;
         }
-        if (random() < 0.5 && !inCombat(npc)) {
-            teleportImp(npc);
-        } else {
-            letGo(npc);
-        }
+        turnOf(npc);
         wait = between(TIMER_TICKS);
     }
 };
