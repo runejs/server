@@ -38,6 +38,9 @@ const BIG_DOOR = { open: 46, close: 45 };
 // UNVERIFIED (MT-42): shutting it is not recorded. A recording of it would settle the sound.
 const CREAKY_DOOR = { open: 56, close: 49 };
 
+/** nicedoor_open and nicedoor_close, as OSRS records the Goblin Village's double doors, both ways (3243 t3608, t3610). */
+const NICE_DOOR = { open: 81, close: 80 };
+
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
  * scripts give `loc_del` and `loc_add`, five minutes.
@@ -239,11 +242,13 @@ export const doors: DoorConfig[] = [
         closed: 12446,
         open: 12447,
         hinge: 'LEFT',
+        sounds: NICE_DOOR,
     },
     {
         closed: 12448,
         open: 12449,
         hinge: 'RIGHT',
+        sounds: NICE_DOOR,
     },
     {
         closed: 13001,

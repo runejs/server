@@ -34,7 +34,8 @@ const swampGate = async ({ player, object }: ObjectInteractionAction): Promise<v
         );
         return;
     }
-    await walkThroughDoubleDoor(player, object, GATE, entering, 'rs:sound/grate_open');
+    // As recorded (OSRS, 1638 t1005)
+    await walkThroughDoubleDoor(player, object, GATE, entering, 'rs:sound/iron_door_open');
     if (entering) {
         player.sendMessage('You walk into the gloomy atmosphere of Mort Myre.');
         return;
