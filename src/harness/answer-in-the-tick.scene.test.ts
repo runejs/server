@@ -212,6 +212,73 @@ describe('a click is answered in the tick', () => {
         q.me().inventory.clear();
     }, 300_000);
 
+    it('WR-20: a click on another thing shuts what is open in its own tick, and the old talk never goes on', async () => {
+        const LOGS_AT = { x: BESIDE.x + 4, y: BESIDE.y - 3 };
+        q.give({ 'rs:bronze_axe': 1 });
+        const TREE_AT = { x: BESIDE.x - 4, y: BESIDE.y - 3 };
+        const shopkeeper = await scene.world.spawnNpc('rs:betty', new Position(BESIDE.x, BESIDE.y - 5, 0), 'SOUTH', 0, null, {
+            respawn: false,
+        });
+        scene.world.globalInstance.spawnGameObject({ objectId: TREE, ...TREE_AT, level: 0, type: 10, orientation: 0 } as LandscapeObject);
+        const others: [string, () => Promise<unknown>][] = [
+            ['a tree', clickOn(`object:${TREE}@${TREE_AT.x},${TREE_AT.y}`, 'Chop down')],
+            ['a person', clickOn(`npc:${shopkeeper.worldIndex}`, 'Trade')],
+            [
+                'a floor item',
+                async () => {
+                    const { ref } = (await player.look(12)).groundItems.find(({ id }) => id === gameId('rs:logs'))!;
+                    await clickInView(player, time, ref, 'Take');
+                },
+            ],
+        ];
+        for (const [what, click] of others) {
+            const hans = await place('rs:hans', FAR);
+            if (what === 'a floor item') {
+                scene.world.globalInstance.spawnWorldItem(gameId('rs:logs'), new Position(LOGS_AT.x, LOGS_AT.y, 0), {
+                    owner: q.me(),
+                    expires: 300,
+                });
+            }
+            await q.goTo(BESIDE);
+            await clickInView(player, time, hans, 'Talk-to');
+            for (let tick = 0; tick < 10 && !(await somethingOpen()); tick++) {
+                await time.advance(1);
+            }
+            await time.advance(2);
+            expect([what, await somethingOpen()]).toEqual([what, true]);
+            const answer = await answerTo(click, async () => !(await somethingOpen()));
+            expect([what, answer]).toEqual([what, { steps: [0], at: 0 }]);
+            // On the way, and for a while after: nothing of the talk comes back, but the shop asked for is a window
+            for (let tick = 0; tick < 10; tick++) {
+                await time.advance(1);
+                const { chatbox, dialogue } = (await player.look(0)).interfaces;
+                expect([what, tick, chatbox ?? dialogue]).toEqual([what, tick, null]);
+            }
+            expect([what, await windowOpen()]).toEqual([what, what === 'a person']);
+            q.me().interfaceState.closeAllSlots();
+        }
+        scene.world.deregisterNpc(shopkeeper);
+        q.me().inventory.clear();
+    }, 600_000);
+
+    it('WR-21: the first thing is forgotten for the second, even where the way leads past it', async () => {
+        const banker = await place('rs:banker', FAR);
+        for (const second of [
+            () => player.walkTo(START.x + 3, START.y),
+            // Past the banker, from the south to the north of him
+            () => player.walkTo(FAR.x + 1, FAR.y + 1),
+        ]) {
+            await q.goTo(START);
+            await clickInView(player, time, banker, 'Bank');
+            await time.advance(2);
+            await second();
+            for (let tick = 0; tick < 15; tick++) {
+                await time.advance(1);
+                expect(await somethingOpen()).toBe(false);
+            }
+        }
+    }, 300_000);
+
     it('WR-10: a drop is heard in the tick of its click, and lets the gesture run on', async () => {
         await q.goTo(START);
         q.me().inventory.clear();
