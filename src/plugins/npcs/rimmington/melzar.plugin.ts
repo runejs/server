@@ -12,10 +12,12 @@ import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 
 /**
  * Melzar the Mad, as Lost City 377's melzar_the_mad.rs2 has him beside a player: one tick in five he shouts one of his lines,
- * whether he strikes on it or not, so that there is nearly always one over him while he fights (in some 20 of 25 stills two
- * seconds apart on a video of 28 February 2007, tmPf68hogzw); and 20 turns in 128 he conjures a cabbage onto the ground
- * somewhere near him, with a puff of smoke, and does nothing else for five ticks. His other turns (his kick, Weaken, Curse and
- * Fire Strike) are his combat config's.
+ * whether he strikes on it or not; and 20 turns in 128 he conjures a cabbage onto the ground somewhere near him, with a puff of smoke,
+ * and does nothing else for five ticks. His other turns (his kick, Weaken, Curse and Fire Strike) are his combat config's.
+ *
+ * UNVERIFIED (SQ-4): one tick in five. The client shows an NPC's words for 100 cycles, so he has some over him half the time; on a video
+ * of 28 February 2007 (tmPf68hogzw) he has in 21 of 29 stills two seconds apart, which one tick in three or four would fit better. A
+ * second film of the fight, or that one at ten stills a second, would settle it.
  */
 
 const MELZAR = 'rs:melzar_the_mad';

@@ -3,8 +3,8 @@ import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { callOffFight } from '../combat/core/call-off';
 import { combatStateOf, maxHitpointsOf, setHitpoints } from '../combat/core/combat-state';
-import { callOffRetreat } from '../combat/core/retreat';
 import { turnOn } from '../combat/core/turn-on';
 import { fightOf } from './boss-fight';
 
@@ -66,19 +66,9 @@ const box = (player: Player, message: string, held = false): Promise<boolean> =>
  * and the player is asked. It does not stir from its tile until it is finished or rises (OSRS recording 1843, t10167 to t10209).
  */
 export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
-    for (const actor of [npc, player]) {
-        const state = combatStateOf(actor);
-        if (state.target === npc || state.target === player) {
-            state.target = null;
-        }
-    }
     combatStateOf(npc).laidLow = true;
-    // The blow that brings it to nothing has it run from the player, or turn on them, before that is known: neither goes on
-    callOffRetreat(npc);
-    npc.interrupt('interaction');
-    npc.interaction.cancel();
+    callOffFight(npc, player);
     npc.haltRandomMovement();
-    npc.walkingQueue.clear();
     const state: Weakened = { player, boss: npc.key, step, asking: true };
     weakened.set(npc, state);
     void sink(npc, state);
