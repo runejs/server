@@ -1,7 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { isPerforming } from '@engine/world/actor/player/cutscene/runner';
 import { Position } from '@engine/world/position';
-import { isDying } from '@plugins/combat/core/combat-state';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -93,10 +93,16 @@ describe('The Khazard fights, cut short', () => {
         await scene?.destroy();
     });
 
-    // Each test stands by itself, whatever became of the one before
+    // Each test stands by itself, whatever became of the one before: a second creature let out in it and left with nobody to fight
+    // would roam the arena and go for the player in the next, as it does in the game
     beforeEach(async () => {
         if (!fighter.online) {
             await fighter.comesBack();
+        }
+        for (const left of [SCORPION, BOUNCER, OGRE].flatMap(all)) {
+            if (!left.respawns && combatStateOf(left).target !== fighter.player) {
+                left.despawn();
+            }
         }
     });
 
