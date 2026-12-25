@@ -5,7 +5,7 @@ import type { Item } from '@engine/world/items/item';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { SURROUNDING_CHUNK_RADIUS } from '@engine/world/map/chunk-manager';
 import { CollisionMap } from '@engine/world/map/collision-map';
-import type { ComposedMap } from '@engine/world/map/composed-map';
+import type { ComposedMap, MapOfPieces } from '@engine/world/map/composed-map';
 import { Occupancy } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
@@ -114,6 +114,9 @@ export class WorldInstance {
     private raised = false;
 
     public constructor(public readonly instanceId: string) {}
+
+    /** The world's map cut out for those in here, who see nothing beyond it; none for all of it. */
+    public cutOut: MapOfPieces | null = null;
 
     /** The map of its own this instance has, where it is not the world's. */
     public get map(): ComposedMap | null {

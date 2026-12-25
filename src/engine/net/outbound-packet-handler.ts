@@ -11,7 +11,7 @@ import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import type { WorldItem } from '@engine/world/items/world-item';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
-import { type ComposedMap, LEVELS, PIECE } from '@engine/world/map/composed-map';
+import { LEVELS, type MapOfPieces, PIECE } from '@engine/world/map/composed-map';
 import { Position } from '@engine/world/position';
 import { ByteBuffer, logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -45,8 +45,8 @@ export class OutboundPacketHandler {
     private socket: Socket;
     private updatingQueue: Buffer[];
     private packetQueue: Buffer[];
-    /** The composed map the client was sent last. */
-    private composedMapSent: ComposedMap | null = null;
+    /** The map of pieces the client was sent last; none when it has the world's own. */
+    private piecesSent: MapOfPieces | null = null;
 
     public constructor(player: Player) {
         this.updatingQueue = [];
@@ -812,22 +812,26 @@ export class OutboundPacketHandler {
      * Sends the part of a composed map around where the player stands. The client passes over a map around the piece it has one around already
      * (MovedStatics.method789), so another map there is sent a piece aside first: the game puts a house on other ground each time (OSRS, cap1102).
      */
-    public sendComposedMap(map: ComposedMap): void {
-        const { lastMapRegionUpdatePosition: last, position } = this.player;
-        const inPlace = last.chunkX === position.chunkX && last.chunkY === position.chunkY;
-        if (inPlace && this.composedMapSent !== map) {
+    public sendComposedMap(map: MapOfPieces): void {
+        if (this.piecesSent !== map && this.hasMapAroundHere()) {
             this.sendComposedMapAround(map, 1);
         }
-        this.composedMapSent = map;
+        this.piecesSent = map;
         this.sendComposedMapAround(map, 0);
-        this.player.lastMapRegionUpdatePosition = position;
+        this.player.lastMapRegionUpdatePosition = this.player.position;
+    }
+
+    /** Whether the client's map lies around the piece the player stands on: it passes over any other sent around that. */
+    private hasMapAroundHere(): boolean {
+        const { lastMapRegionUpdatePosition: last, position } = this.player;
+        return last.chunkX === position.chunkX && last.chunkY === position.chunkY;
     }
 
     /**
      * Sends a composed map piece by piece, around the piece so many west of the player's: the client copies them from its own cache and turns them. After
      * them come the keys of the map squares they are from, each once, in the order the client meets them.
      */
-    private sendComposedMapAround(map: ComposedMap, west: number): void {
+    private sendComposedMapAround(map: MapOfPieces, west: number): void {
         const { chunkLocalX, chunkLocalY, chunkX, chunkY, level } = this.player.position;
         const packet = new Packet(23, PacketType.DYNAMIC_LARGE);
         packet.put(chunkLocalY, 'short');
@@ -872,20 +876,31 @@ export class OutboundPacketHandler {
      * Sends the map around where the player stands now. From here on, and not from when it was asked for, the client counts
      * every tile from this map: it moves the objects and ground items it holds over to it, and drops its graphics,
      * projectiles and sounds. So only sending a map moves {@link Actor.lastMapRegionUpdatePosition}, here and in
-     * {@link sendComposedMap}; what is sent between a teleport and its map is counted from the map before.
+     * {@link sendComposedMap}; what is sent between a teleport and its map is counted from the map before. One who had a map of
+     * pieces here has the world's sent a piece aside first, for the same reason as there.
      */
     public updateCurrentMapChunk(): void {
+        if (this.piecesSent && this.hasMapAroundHere()) {
+            this.sendWorldMapAround(1);
+        }
+        this.piecesSent = null;
+        this.sendWorldMapAround(0);
         this.player.lastMapRegionUpdatePosition = this.player.position;
+    }
+
+    /** Sends the world's own map around the piece so many west of the player's. */
+    private sendWorldMapAround(west: number): void {
+        const { chunkLocalX, chunkLocalY, chunkX, chunkY, level } = this.player.position;
         const packet = new Packet(166, PacketType.DYNAMIC_LARGE);
-        packet.put(this.player.position.chunkLocalY, 'short');
-        packet.put(this.player.position.chunkX + 6, 'short', 'le');
-        packet.put(this.player.position.chunkLocalX, 'short');
-        packet.put(this.player.position.chunkY + 6, 'short', 'le');
-        packet.put(this.player.position.level);
+        packet.put(chunkLocalY, 'short');
+        packet.put(chunkX - west + PIECES_BEFORE, 'short', 'le');
+        packet.put(chunkLocalX + west * PIECE, 'short');
+        packet.put(chunkY + PIECES_BEFORE, 'short', 'le');
+        packet.put(level);
 
         const encryptionEnabled = serverConfig.encryptionEnabled === undefined ? true : serverConfig.encryptionEnabled;
 
-        for (const [mapX, mapY] of keyedMapSquares(this.player.position.chunkX + 6, this.player.position.chunkY + 6)) {
+        for (const [mapX, mapY] of keyedMapSquares(chunkX - west + PIECES_BEFORE, chunkY + PIECES_BEFORE)) {
             const xteaRegion = xteaRegions[`l${mapX}_${mapY}`];
             for (let seeds = 0; seeds < 4; seeds++) {
                 packet.put(encryptionEnabled ? (xteaRegion?.key[seeds] ?? 0) : 0, 'int');

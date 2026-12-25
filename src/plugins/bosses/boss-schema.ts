@@ -1,4 +1,5 @@
 import { SongKeySchema } from '@engine/config/song-registry';
+import { MoreChunks } from '@engine/world/actor/player/cutscene/schema';
 import { z } from 'zod';
 
 /**
@@ -88,6 +89,8 @@ export const BossSchema = z
         arena: z
             .object({
                 radiusChunks: z.int().min(0).max(2).default(1),
+                // More chunks on some sides: the player sees nothing beyond the arena's
+                more: MoreChunks.optional(),
                 sealed: z.boolean().default(true),
                 // Held: the player cannot walk, teleport or log out of the arena until the fight is over
                 hold: z.boolean().default(true),

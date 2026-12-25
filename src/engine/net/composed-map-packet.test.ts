@@ -15,12 +15,21 @@ describe('sending a composed map', () => {
     let player: { position: Position; lastMapRegionUpdatePosition: Position };
     let handler: OutboundPacketHandler;
     let centres: number[];
+    let worldCentres: number[];
 
     beforeEach(() => {
         player = { position: at, lastMapRegionUpdatePosition: new Position(2953, 3224, 0) };
         handler = new OutboundPacketHandler(player as unknown as Player);
         centres = [];
-        handler.queue = (packet: Packet) => void centres.push(Buffer.from(packet as unknown as Uint8Array).readUInt16BE(4));
+        worldCentres = [];
+        handler.queue = (packet: Packet) => {
+            const bytes = Buffer.from(packet as unknown as Uint8Array);
+            if (packet.packetId === 166) {
+                worldCentres.push(bytes.readUInt16LE(2));
+            } else {
+                centres.push(bytes.readUInt16BE(4));
+            }
+        };
     });
 
     it('sends it once, around the player', () => {
@@ -37,5 +46,15 @@ describe('sending a composed map', () => {
         centres = [];
         handler.sendComposedMap(compose());
         expect(centres).toEqual([(at.x >> 3) - 1, at.x >> 3]);
+    });
+
+    it('sends the world again on the spot of a map of pieces a piece aside first, and only then', () => {
+        handler.updateCurrentMapChunk();
+        handler.updateCurrentMapChunk();
+        expect(worldCentres).toEqual([at.x >> 3, at.x >> 3]);
+        worldCentres = [];
+        handler.sendComposedMap(compose());
+        handler.updateCurrentMapChunk();
+        expect(worldCentres).toEqual([(at.x >> 3) - 1, at.x >> 3]);
     });
 });

@@ -1,11 +1,9 @@
-import { type Area, areaContains } from '@engine/world/map/area';
+import { type Area, areaContains, chunksAround } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { type ActorStep, type Cutscene, PLAYER, type Step, type Tile } from './schema';
 
 /** How far a camera target may be from the middle of the stage: well inside the 104 tiles the client loads. */
 export const CAMERA_REACH = 32;
-
-const CHUNK = 8;
 
 /**
  * The tiles a private stage covers: whole chunks around its middle, as an arena opens them.
@@ -14,16 +12,8 @@ export const stageBounds = (cutscene: Cutscene): Area | null => {
     if (cutscene.stage === 'shared') {
         return null;
     }
-    const { around, radiusChunks = 1 } = cutscene.stage;
-    const chunkX = around.x >> 3;
-    const chunkY = around.y >> 3;
-    return {
-        x: (chunkX - radiusChunks) * CHUNK,
-        y: (chunkY - radiusChunks) * CHUNK,
-        w: (radiusChunks * 2 + 1) * CHUNK,
-        h: (radiusChunks * 2 + 1) * CHUNK,
-        level: around.level ?? 0,
-    };
+    const { around, radiusChunks = 1, more } = cutscene.stage;
+    return chunksAround(around, radiusChunks, more);
 };
 
 /**

@@ -739,9 +739,10 @@ export class Player extends Actor {
     public async update(): Promise<void> {
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
         if (regionSent) {
-            const { map } = this.instance;
-            if (map?.covers(this.position)) {
-                this.outgoingPackets.sendComposedMap(map);
+            const { map, cutOut } = this.instance;
+            const pieces = map?.covers(this.position) ? map : cutOut?.pieceAt(this.position) ? cutOut : null;
+            if (pieces) {
+                this.outgoingPackets.sendComposedMap(pieces);
             } else {
                 this.outgoingPackets.updateCurrentMapChunk();
             }

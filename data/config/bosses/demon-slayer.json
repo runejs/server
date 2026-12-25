@@ -10,6 +10,7 @@
         "strolls": 2,
         "arena": {
             "radiusChunks": 1,
+            "more": { "north": 1 },
             "sealed": false,
             "hold": false
         },

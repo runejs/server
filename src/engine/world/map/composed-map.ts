@@ -25,6 +25,21 @@ export interface MapPiece {
     turn: number;
 }
 
+/** A map as a client is sent it, piece by piece: what has none is black. */
+export interface MapOfPieces {
+    /** The piece of the game's map that lies under a tile of the world. */
+    pieceAt(tile: { x: number; y: number; level: number }): MapPiece | null;
+}
+
+/**
+ * The world's own map where it stands, and nothing of it beyond these tiles: a private copy of a place ends where it was cut out (OSRS, recordings
+ * 1723 and 1843; films of 2006, w7uLKC_rYfc). Its walls and objects are the world's, so nothing is raised for it.
+ */
+export const cutOut = (within: { x: number; y: number; w: number; h: number }): MapOfPieces => ({
+    pieceAt: ({ x, y, level }) =>
+        x >= within.x && y >= within.y && x < within.x + within.w && y < within.y + within.h ? { from: { x, y, level }, turn: 0 } : null,
+});
+
 const turnsOf = (turn: number): number => turn & 3;
 
 /** Where a tile of a piece, 0 to 7 each way, comes to lie once the piece is turned. */
@@ -83,7 +98,7 @@ const objectsOf = (x: number, y: number, level: number): LandscapeObject[] => {
 
 const keyOf = (objectId: number, { x, y, level }: { x: number; y: number; level: number }): string => `${objectId}@${x},${y},${level}`;
 
-export class ComposedMap {
+export class ComposedMap implements MapOfPieces {
     private readonly objects = new Map<string, LandscapeObject>();
 
     /**

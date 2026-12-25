@@ -403,6 +403,7 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
     const arena = openArena(player, {
         around,
         radiusChunks: definition.arena.radiusChunks,
+        more: definition.arena.more,
         sealed: definition.arena.sealed,
         keeper: definition.keeper,
         death: definition.death,

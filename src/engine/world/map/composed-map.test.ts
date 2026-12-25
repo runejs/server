@@ -1,10 +1,28 @@
-import { turnedObject, turnedTile } from './composed-map';
+import { cutOut, turnedObject, turnedTile } from './composed-map';
 
 jest.mock('@engine/world', () => ({ activeWorld: {} }));
 jest.mock('@engine/config/config-handler', () => ({ findObject: () => null }));
 
 const EIGHT = [0, 1, 2, 3, 4, 5, 6, 7];
 const TURNS = [0, 1, 2, 3];
+
+describe('a place cut out of the world', () => {
+    it('is the world as it lies there, on every floor, and nothing beyond', () => {
+        const circle = cutOut({ x: 3216, y: 3360, w: 24, h: 32 });
+        for (const level of [0, 1, 2, 3]) {
+            expect(circle.pieceAt({ x: 3216, y: 3360, level })).toEqual({ from: { x: 3216, y: 3360, level }, turn: 0 });
+            expect(circle.pieceAt({ x: 3232, y: 3384, level })).toEqual({ from: { x: 3232, y: 3384, level }, turn: 0 });
+        }
+        for (const [x, y] of [
+            [3208, 3360],
+            [3240, 3360],
+            [3216, 3352],
+            [3216, 3392],
+        ]) {
+            expect(circle.pieceAt({ x, y, level: 0 })).toBeNull();
+        }
+    });
+});
 
 describe('a piece of the map, turned', () => {
     it('keeps its sixty-four tiles, and is itself again after four quarters', () => {
