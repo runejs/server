@@ -1,3 +1,4 @@
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -9,10 +10,9 @@ import { wieldedWeapon } from './weapons';
 /**
  * The sounds of a fight, as the 2004scape scripts play them: a swing's sound goes to the swinger and, when the
  * target is a player, to them as well; an NPC's attack sound goes to the player it strikes; an NPC's block
- * sound goes to whoever struck it; an NPC's death is heard by everyone near it. A player struck cries out, or
+ * sound goes to whoever struck it; its death to whoever struck it down ({@link playDeathSound}). A player struck cries out, or
  * hears the blow on their shield or armour (hit-sounds.plugin.ts).
  */
-export const DEATH_SOUND_DISTANCE = 12;
 
 /**
  * Plays a sound to every player among the actors, once, after the client-cycle delay.
@@ -47,3 +47,35 @@ export const swingSoundOf = (player: Player, style: AttackStyle): number | undef
 };
 
 export const npcSoundsOf = (npc: Npc): { attack?: number; defend?: number; death?: number } => npcDetailsOf(npc)?.combat?.sounds ?? {};
+
+/** How many tiles off a death is heard that is no player's doing. */
+const NOBODYS_DEATH_HEARD = 10;
+/** The most the client's packet carries: four bits. */
+const FARTHEST_HEARD = 15;
+
+/**
+ * A monster's death, as it falls: heard by the player alone who struck the last blow, whoever has done it the most damage; and by everybody near where no
+ * player struck it, one monster killed by another. Of our kinds a gargoyle that cracks apart is always heard by everybody near, four tiles off (846 of 846; its
+ * config's `death_heard`).
+ *
+ * Recorded in OSRS (486 recordings with sounds): of 20,200 falls of monsters the recorder alone had struck and that have a sound, 19,599 were theirs alone and
+ * 601 placed on a tile, those of a few kinds; of falls others had struck, 5,428 in sight of a player's swing were not heard and 61 were, 57 of those
+ * a kind the 435 has not; with no player swinging 282 were placed, most of them ten tiles wide. With several fighters the last blow counts: 133 of 150 whose last
+ * blow was the recorder's and most of the damage another's.
+ *
+ * UNVERIFIED (MT-69): that it was so in 2006. Lost City 377 has every death heard twelve tiles off. A film with its sound, by somebody who stands by as another
+ * kills, would settle it.
+ */
+export const playDeathSound = (npc: Npc, struckBy: Actor | null): void => {
+    const sound = npcSoundsOf(npc).death;
+    if (sound === undefined) {
+        return;
+    }
+    const heard = npcDetailsOf(npc)?.combat?.deathHeard;
+    if (heard === undefined && struckBy && isPlayer(struckBy)) {
+        struckBy.playSound(sound);
+        return;
+    }
+    const tiles = heard ?? NOBODYS_DEATH_HEARD;
+    activeWorld.playLocationSound(npc.position, npc.instance.instanceId, sound, 1, tiles, Math.min(tiles, FARTHEST_HEARD));
+};

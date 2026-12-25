@@ -249,7 +249,11 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     // Read again rather than trusting `remaining`: a combat_hit hook may have healed the target
     if (hitpointsOf(target) === 0 && !state.dying && !(await spared(target, source))) {
         // The death runs for its own ticks; the hit that caused it has landed
-        die(target, topDamageDealer(state), { hitBehind: hitBehind() }).catch(error => logger.error('Error running a death', error));
+        const killer = topDamageDealer(state);
+        // Poison is nobody's blow: whoever gets the kill hears that
+        die(target, killer, { hitBehind: hitBehind(), struckBy: source ?? killer }).catch(error =>
+            logger.error('Error running a death', error),
+        );
     }
 };
 

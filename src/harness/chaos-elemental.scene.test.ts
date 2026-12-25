@@ -54,7 +54,7 @@ describe('the Chaos Elemental', () => {
 
     it('dies with its own sequence and sound, and is not back soon', () => {
         expect(died.some(o => o.type === 'npc.animation' && Number(o.animation) === 3147)).toBe(true);
-        expect(died.some(o => o.type === 'message.PlaySoundAtPosition' && o.soundId === 347)).toBe(true);
+        expect(died.some(o => o.type === 'message.PlaySound' && o.soundId === 347)).toBe(true);
         expect(backSoon).toBe(false);
     });
 });
