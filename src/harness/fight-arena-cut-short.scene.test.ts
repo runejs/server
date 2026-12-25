@@ -148,6 +148,8 @@ describe('The Khazard fights, cut short', () => {
             await wait(1);
         }
         expect(all(SCORPION)).toHaveLength(2);
+        // Room to roam for the second as for the first, or it stands before its shut cage once its player is gone, in the next one's way
+        expect(all(SCORPION).map(scorpion => scorpion.movementRadius)).toEqual([5, 5]);
         const [first, second] = all(SCORPION);
         for (const [scorpion, player] of [
             [first, fighter.player],
