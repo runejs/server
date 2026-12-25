@@ -19,6 +19,8 @@ const placeSongs = new WeakMap<Player, number | null>();
  * music update of 5 February 2008 (RuneScape wiki, "Music Player", 29 February 2008). None of 1,134 films of 2005 to 2007
  * read box by box has it, nor has Lost City 377.
  */
+// UNVERIFIED (MT-67): no source has a song for the old man's lost-and-found room, the shore south of Karamja (square 41_47) and
+// the hold of the Lady Lumbridge, so there too the last song goes on. A film or recording of one of them would settle it.
 const arrive = (player: Player, position: Position): void => {
     const songId = findSongIdAt(position);
     if (placeSongs.has(player) && placeSongs.get(player) === songId) {
