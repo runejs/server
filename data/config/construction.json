@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568, 2566, 2570, 2571 and 2572 (25 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, a throne room's lever and trapdoor, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2565, 2567, 2568, 2566, 2570, 2571 and 2572 (25 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, a throne room's lever and trapdoor, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -294,6 +294,36 @@
                 "rune_case": {
                     "set": "rune_cases",
                     "hotspots": [15386]
+                }
+            }
+        },
+        "games_room": {
+            "name": "Games room",
+            "level": 30,
+            "cost": 25000,
+            "button": 167,
+            "from": [1896, 5088],
+            "doors": [0, 2, 3],
+            "spots": {
+                "game": {
+                    "set": "party_games",
+                    "hotspots": [15342]
+                },
+                "storage": {
+                    "set": "prize_chests",
+                    "hotspots": [15343]
+                },
+                "stone": {
+                    "set": "attack_stones",
+                    "hotspots": [15344]
+                },
+                "balance": {
+                    "set": "magical_balances",
+                    "hotspots": [15345]
+                },
+                "ranging_game": {
+                    "set": "ranging_games",
+                    "hotspots": [15346]
                 }
             }
         },
@@ -4154,6 +4184,196 @@
                         "rs:steel_bar": 4
                     },
                     "objects": [13383]
+                }
+            ]
+        },
+        "attack_stones": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "clay_attack_stone",
+                    "icon": "rs:clay_attack_stone",
+                    "level": 39,
+                    "xp": 100,
+                    "materials": {
+                        "rs:soft_clay": 10
+                    },
+                    "objects": [13392]
+                },
+                {
+                    "key": "attack_stone",
+                    "icon": "rs:attack_stone",
+                    "level": 59,
+                    "xp": 200,
+                    "materials": {
+                        "rs:limestone_brick": 10
+                    },
+                    "objects": [13393]
+                },
+                {
+                    "key": "marble_attack_stone",
+                    "icon": "rs:marble_att_stone",
+                    "level": 79,
+                    "xp": 2000,
+                    "materials": {
+                        "rs:marble_block": 4
+                    },
+                    "objects": [13394]
+                }
+            ]
+        },
+        "magical_balances": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "magical_balance_1",
+                    "icon": "rs:magical_balance_1",
+                    "level": 37,
+                    "xp": 176,
+                    "materials": {
+                        "rs:air_rune": 500,
+                        "rs:water_rune": 500,
+                        "rs:earth_rune": 500,
+                        "rs:fire_rune": 500
+                    },
+                    "objects": [13395]
+                },
+                {
+                    "key": "magical_balance_2",
+                    "icon": "rs:magical_balance_2",
+                    "level": 57,
+                    "xp": 252,
+                    "materials": {
+                        "rs:air_rune": 1000,
+                        "rs:water_rune": 1000,
+                        "rs:earth_rune": 1000,
+                        "rs:fire_rune": 1000
+                    },
+                    "objects": [13396]
+                },
+                {
+                    "key": "magical_balance_3",
+                    "icon": "rs:magical_balance_3",
+                    "level": 77,
+                    "xp": 356,
+                    "materials": {
+                        "rs:air_rune": 2000,
+                        "rs:water_rune": 2000,
+                        "rs:earth_rune": 2000,
+                        "rs:fire_rune": 2000
+                    },
+                    "objects": [13397]
+                }
+            ]
+        },
+        "party_games": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "jester",
+                    "icon": "rs:jester",
+                    "level": 39,
+                    "xp": 360,
+                    "materials": {
+                        "rs:teak_plank": 4
+                    },
+                    "objects": [13390]
+                },
+                {
+                    "key": "treasure_hunt",
+                    "icon": "rs:treasure_hunt",
+                    "level": 49,
+                    "xp": 800,
+                    "materials": {
+                        "rs:teak_plank": 8,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13379]
+                },
+                {
+                    "key": "hangman",
+                    "icon": "rs:hangman_game",
+                    "level": 59,
+                    "xp": 1200,
+                    "materials": {
+                        "rs:teak_plank": 12,
+                        "rs:steel_bar": 6
+                    },
+                    "objects": [13404]
+                }
+            ]
+        },
+        "prize_chests": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_prize_chest",
+                    "icon": "rs:oak_prize_chest",
+                    "level": 34,
+                    "xp": 240,
+                    "materials": {
+                        "rs:oak_plank": 4
+                    },
+                    "objects": [13385]
+                },
+                {
+                    "key": "teak_prize_chest",
+                    "icon": "rs:teak_prize_chest",
+                    "level": 44,
+                    "xp": 660,
+                    "materials": {
+                        "rs:teak_plank": 4,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13387]
+                },
+                {
+                    "key": "mahogany_prize_chest",
+                    "icon": "rs:mahogany_chest:8167",
+                    "level": 54,
+                    "xp": 860,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13389]
+                }
+            ]
+        },
+        "ranging_games": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "hoop_and_stick",
+                    "icon": "rs:hoop_and_stick",
+                    "level": 30,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13398]
+                },
+                {
+                    "key": "dartboard",
+                    "icon": "rs:dartboard",
+                    "level": 54,
+                    "xp": 290,
+                    "materials": {
+                        "rs:teak_plank": 3,
+                        "rs:steel_bar": 1
+                    },
+                    "objects": [13400]
+                },
+                {
+                    "key": "archery_target",
+                    "icon": "rs:archery_target",
+                    "level": 81,
+                    "xp": 600,
+                    "materials": {
+                        "rs:teak_plank": 6,
+                        "rs:steel_bar": 3
+                    },
+                    "objects": [13402]
                 }
             ]
         }
