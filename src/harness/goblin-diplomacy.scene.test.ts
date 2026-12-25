@@ -73,8 +73,6 @@ describe('Goblin Diplomacy', () => {
     };
     /** Every place the client saw each NPC during a cutscene. */
     const staged = new Map<string, { x: number; y: number }[]>();
-    const seenAt = (key: string, at: { x: number; y: number }): boolean =>
-        (staged.get(key) ?? []).some(seen => seen.x === at.x && seen.y === at.y);
     /** Whether the quest's scroll was seen while the player was still on the cutscene's stage. */
     let scrollOverTheHut = false;
     /** Reads on through a talk and any cutscene it starts, closing the scroll at its end, until the player is free. */
@@ -314,10 +312,10 @@ describe('Goblin Diplomacy', () => {
         expect(server().lock.has('cutscene')).toBe(false);
         expect(stage()).toBe(4);
         expect(held('rs:orange_goblin_mail')).toBe(0);
-        // He is judged from beside the curtain, in full view, not from before Wartface; the world's now wears orange
+        // From before Wartface he goes to change, and is judged from the curtain on, where he strolls about; the world's now wears orange
         const places = (staged.get('npc:Grubfoot') ?? []).map(({ x, y }) => `${x},${y}`);
-        expect(places[places.length - 1]).toBe('2954,3511');
-        expect(seenAt('npc:Grubfoot', { x: 2957, y: 3511 })).toBe(true);
+        expect(places).toContain('2957,3511');
+        expect(places.lastIndexOf('2954,3511')).toBeGreaterThan(places.indexOf('2957,3511'));
         expect(await varbit(2378)).toBe(4);
         expect(await talkTo('Grubfoot')).toContain('Me not like this orange armour. Make me look like that thing.');
     }, 240_000);
