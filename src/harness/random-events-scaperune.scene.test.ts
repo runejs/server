@@ -162,12 +162,13 @@ describe('ScapeRune', () => {
             await uses(caught, `object:${POT}`);
             await until(() => held(raw) === 1, 8);
         };
-        const feeds = async (what: string, answer: string): Promise<void> => {
+        /** What he says to it, from its first page on. */
+        const feeds = async (what: string, answer: string): Promise<string> => {
             me().jumpTo(new Position(2525, 4777, 0));
             await time.advance(2);
             await uses(what, `npc:${bob.worldIndex}`);
             await talk.until(answer, 8);
-            await talk.through([]);
+            return (await talk.through([])).join(' ');
         };
 
         let side = await shown();
@@ -185,7 +186,8 @@ describe('ScapeRune', () => {
             side = await shown();
             await catches(side);
             await uncooks('rs:fishlike_thing', 'rs:raw_fishlike_thing');
-            await feeds('rs:raw_fishlike_thing', fish < 2 ? 'Now get me another one' : 'delicious...');
+            const said = await feeds('rs:raw_fishlike_thing', fish < 2 ? "that's delicious." : 'delicious...');
+            expect(said).toContain(fish < 2 ? 'Now get me another one, you no good human!' : 'catnap...');
         }
         await clickInView(player, time, `object:${PORTAL}`, 'Enter');
         await until(inTheWorld, 30);
