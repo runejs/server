@@ -21,9 +21,18 @@ const FACING = [2, 3, 0, 1] as const;
 const CHAIRS = [4073, 4075, 4079, 4081, 4083, 4085, 4087];
 /** chair_sit_ready_diningchairs_1 and so on. */
 const FIRST_BENCH = 4089;
+/** chair_sit_ready_throne_1 and so on. */
+const FIRST_THRONE = 4111;
+/** The audience's benches in a throne room are the last three of the dining room's. */
+const AUDIENCE = 4;
 const seats = new Map<number, number>([
     ...piecesOf('parlour', 'chair_1').map(({ objects }, place): [number, number] => [objects[0], CHAIRS[place]]),
     ...piecesOf('dining_room', 'bench_1').map(({ objects }, place): [number, number] => [objects[0], FIRST_BENCH + 2 * place]),
+    ...piecesOf('throne_room', 'throne').map(({ objects }, place): [number, number] => [objects[0], FIRST_THRONE + place]),
+    ...piecesOf('throne_room', 'seating_1').map(({ objects }, place): [number, number] => [
+        objects[0],
+        FIRST_BENCH + 2 * (AUDIENCE + place),
+    ]),
 ]);
 
 /**

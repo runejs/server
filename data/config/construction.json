@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568, 2570 and 2571 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568, 2570, 2571 and 2572 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, a throne room's lever and trapdoor, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -470,6 +470,33 @@
                 "focus": {
                     "set": "focuses",
                     "hotspots": [15409]
+                }
+            }
+        },
+        "throne_room": {
+            "name": "Throne room",
+            "level": 60,
+            "cost": 150000,
+            "button": 175,
+            "from": [1904, 5096],
+            "doors": [3],
+            "waiting": [15434, 15435, 15438],
+            "spots": {
+                "throne": {
+                    "set": "thrones",
+                    "hotspots": [15426]
+                },
+                "floor": {
+                    "set": "throne_floors",
+                    "hotspots": [15427, 15428, 15429, 15430, 15431, 15432]
+                },
+                "seating_1": {
+                    "set": "audience_benches",
+                    "hotspots": [15436]
+                },
+                "seating_2": {
+                    "set": "audience_benches",
+                    "hotspots": [15437]
                 }
             }
         }
@@ -3734,6 +3761,140 @@
                         "rs:gold_leaf:8784": 1
                     },
                     "objects": [13309]
+                }
+            ]
+        },
+        "thrones": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_throne",
+                    "icon": "rs:oak_throne",
+                    "level": 60,
+                    "xp": 800,
+                    "materials": {
+                        "rs:oak_plank": 5,
+                        "rs:marble_block": 1
+                    },
+                    "objects": [13665]
+                },
+                {
+                    "key": "teak_throne",
+                    "icon": "rs:teak_throne",
+                    "level": 67,
+                    "xp": 1450,
+                    "materials": {
+                        "rs:teak_plank": 5,
+                        "rs:marble_block": 2
+                    },
+                    "objects": [13666]
+                },
+                {
+                    "key": "mahogany_throne",
+                    "icon": "rs:mahogany_throne",
+                    "level": 74,
+                    "xp": 2200,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:marble_block": 3
+                    },
+                    "objects": [13667]
+                },
+                {
+                    "key": "gilded_throne",
+                    "icon": "rs:gilded_throne",
+                    "level": 81,
+                    "xp": 1700,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:marble_block": 2,
+                        "rs:gold_leaf:8784": 3
+                    },
+                    "objects": [13668]
+                },
+                {
+                    "key": "skeleton_throne",
+                    "icon": "rs:skeleton_throne",
+                    "level": 88,
+                    "xp": 7003,
+                    "materials": {
+                        "rs:magic_stone:8788": 5,
+                        "rs:marble_block": 4,
+                        "rs:bones": 5,
+                        "rs:skull": 2
+                    },
+                    "objects": [13669]
+                },
+                {
+                    "key": "crystal_throne",
+                    "icon": "rs:crystal_throne",
+                    "level": 95,
+                    "xp": 15000,
+                    "materials": {
+                        "rs:magic_stone:8788": 15
+                    },
+                    "objects": [13670]
+                },
+                {
+                    "key": "demonic_throne",
+                    "icon": "rs:demonic_throne",
+                    "level": 99,
+                    "xp": 25000,
+                    "materials": {
+                        "rs:magic_stone:8788": 25
+                    },
+                    "objects": [13671]
+                }
+            ]
+        },
+        "audience_benches": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "carved_teak_bench",
+                    "icon": "rs:carved_teak_bench",
+                    "level": 44,
+                    "xp": 360,
+                    "materials": {
+                        "rs:teak_plank": 4
+                    },
+                    "objects": [13694]
+                },
+                {
+                    "key": "mahogany_bench",
+                    "icon": "rs:mahogany_bench",
+                    "level": 52,
+                    "xp": 560,
+                    "materials": {
+                        "rs:mahogany_plank": 4
+                    },
+                    "objects": [13695]
+                },
+                {
+                    "key": "gilded_bench",
+                    "icon": "rs:gilded_bench",
+                    "level": 61,
+                    "xp": 1760,
+                    "materials": {
+                        "rs:mahogany_plank": 4,
+                        "rs:gold_leaf:8784": 4
+                    },
+                    "objects": [13696]
+                }
+            ]
+        },
+        "throne_floors": {
+            "way": "floor",
+            "pieces": [
+                {
+                    "key": "floor_decoration",
+                    "icon": "rs:floor_decoration",
+                    "level": 61,
+                    "xp": 700,
+                    "materials": {
+                        "rs:mahogany_plank": 5
+                    },
+                    "objects": [13689, 13686, 13687, 13688, 13684, 13685]
                 }
             ]
         },

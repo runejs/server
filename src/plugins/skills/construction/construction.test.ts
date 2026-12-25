@@ -35,10 +35,10 @@ describe("the rooms' data", () => {
                 .filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
             const [ways, places] = [true, false].map(way => built.filter(({ objectId }) => objectId in style.doors === way));
             const sorted = (all: number[]) => [...new Set(all)].sort((a, b) => a - b);
-            // A chapel's windows have a hotspot for each style
-            const elsewhere = Object.values(styles).flatMap(({ chapelWindow }) =>
-                chapelWindow === style.chapelWindow ? [] : chapelWindow,
-            );
+            // A chapel's windows and a throne room's floor have a hotspot for each style
+            const elsewhere = Object.values(styles)
+                .filter(other => other !== style)
+                .flatMap(({ chapelWindow, throneFloor }) => [chapelWindow, throneFloor]);
             const known = [...spots.flatMap(({ hotspots }) => hotspots), ...waiting].filter(id => !elsewhere.includes(id));
             expect(sorted(places.map(({ objectId }) => objectId))).toEqual(sorted(known));
             expect(sorted(ways.map(({ orientation }) => orientation))).toEqual(doors);
