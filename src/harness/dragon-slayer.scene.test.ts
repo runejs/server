@@ -505,12 +505,12 @@ describe('Dragon Slayer', () => {
         );
         expect(breathHits.every(hit => Number(hit.damage) <= 10)).toBe(true);
 
-        // The scroll some four ticks after she starts to fall, and the player outside in the same moment
+        // The scroll three ticks after the last blow, as on three films, and the player outside in the same moment
         const fell = seen.find(observation => observation.type === 'npc.animation' && observation.animation === DEATH)!.tick;
         const scroll = [...seen, ...(await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 6 })).observations].find(
             observation => observation.type === 'message.ShowScreenWidget',
         )!.tick;
-        expect(scroll - fell).toBe(4);
+        expect(scroll - fell).toBe(3);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(await screenText()).toEqual(
             expect.arrayContaining([
