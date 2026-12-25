@@ -1,8 +1,11 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { hasRoomForSuit, losesHeart, metalOf, suitOf, suitsKept } from './animator';
+import { SHOTS } from './catapult';
 import { isRightFor } from './dummies';
 import { isWarrior, strengthOfAPush } from './entrance';
+import { steadiness } from './kegs';
+import { worthOf, yardsFor } from './shot-put';
 import { earnKegTokens, earnTokens, kegTokens, payTokens, tokensEarned, writeKegsIn } from './tokens';
 
 const levels = (attack: number, strength: number, boosted = 0): Player =>
@@ -115,5 +118,42 @@ describe('the magical animators', () => {
             ({ savedMetadata: {}, inventory: { getOpenSlotCount: () => slots } }) as unknown as Player;
         expect(suitsKept(withRoom(3))).toEqual([]);
         expect([2, 3].map(slots => hasRoomForSuit(withRoom(slots)))).toEqual([false, true]);
+    });
+});
+
+describe("Gamfred's catapult", () => {
+    it('has a defence for each shot, as the poster on the wall says', () => {
+        expect(Object.fromEntries(SHOTS.map(({ name, by }) => [name, by]))).toEqual({
+            'spiky ball': 'stab',
+            'flung anvil': 'blunt',
+            'slashing blades': 'slash',
+            'magic missile': 'magic',
+        });
+    });
+});
+
+describe('the shot put', () => {
+    it.each([
+        // The two ends of the wiki's calculator: 99 Strength, rested, standing, dusted, the light one; and 50, spent, spinning, the heavy one
+        [99, 100, 30, true, 18, 216, 14],
+        [50, 5, 10, false, 22, 43, 1],
+    ])('Strength %d with %d percent of energy', (strength, energy, adds, dusted, weight, worth, yards) => {
+        expect(worthOf(strength, energy, adds, dusted, weight)).toBe(worth);
+        expect(yardsFor(worth)).toBe(yards);
+    });
+
+    it.each([
+        [57, 1],
+        [58, 2],
+        [109, 5],
+        [110, 6],
+        [189, 11],
+        [215, 13],
+    ])('worth %d goes %d yards', (worth, yards) => expect(yardsFor(worth)).toBe(yards));
+});
+
+describe("Jimmy's kegs", () => {
+    it('stay up the less, the more there are and the more tired one is', () => {
+        expect([steadiness(100, 1), steadiness(100, 5), steadiness(20, 5)]).toEqual([95, 75, -5]);
     });
 });

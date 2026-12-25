@@ -2,6 +2,19 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { ACROSS_THE_BOOTH } from '@plugins/objects/bank/bank.plugin';
 import { ANIMATED, ANIMATOR, armourStruck, ownerDied, useAnimator } from './animator';
+import {
+    DEFENCE_BUTTONS,
+    DEFENCE_POSTER,
+    SEES_CATAPULT,
+    SHIELD,
+    TARGET,
+    choosesDefence,
+    leavesTarget,
+    logsInUpstairs,
+    readDefencePoster,
+    seesCatapult,
+    shieldUp,
+} from './catapult';
 import { DUMMY_OBJECTS, POSTER, SEEN_FROM, hitDummy, logsInBeside, readPoster, seesDummies } from './dummies';
 import {
     ANIMATION_ROOM_DOORS,
@@ -16,6 +29,7 @@ import {
     pushHeavyDoor,
 } from './entrance';
 import { talkToJade } from './jade';
+import { KEG_OBJECTS, STORE_ROOM, diesUnderKegs, leavesStoreRoom, logsInBalancing, pickUpKeg } from './kegs';
 import {
     claimShield,
     talkToAjjat,
@@ -29,6 +43,7 @@ import {
     talkToSloane,
 } from './people';
 import { SPEAKERS, speaksUp } from './sayings';
+import { GROUND_ASHES, SHOT_PILES, dustHands, throwShot } from './shot-put';
 import { SHANOMIS, claimTokens } from './tokens';
 
 /**
@@ -106,5 +121,17 @@ export default {
         { type: 'player_init', handler: logsInBeside },
         { type: 'object_interaction', objectIds: DUMMY_OBJECTS, options: 'hit', walkTo: true, handler: hitDummy },
         { type: 'object_interaction', objectIds: POSTER, options: 'view', walkTo: true, handler: readPoster },
+        { type: 'object_interaction', objectIds: DEFENCE_POSTER, options: 'view', walkTo: true, handler: readDefencePoster },
+        { type: 'area_enter', areas: SEES_CATAPULT, handler: seesCatapult },
+        { type: 'area_leave', areas: TARGET, handler: leavesTarget },
+        { type: 'player_init', handler: logsInUpstairs },
+        { type: 'equipment_change', itemIds: SHIELD, eventType: 'equip', handler: shieldUp },
+        { type: 'button', ...DEFENCE_BUTTONS, handler: choosesDefence },
+        { type: 'object_interaction', objectIds: SHOT_PILES, options: 'throw', walkTo: true, handler: throwShot },
+        { type: 'item_interaction', itemIds: GROUND_ASHES, options: 'dust-hands', handler: dustHands },
+        { type: 'object_interaction', objectIds: KEG_OBJECTS, options: 'pick-up', walkTo: true, handler: pickUpKeg },
+        { type: 'area_leave', areas: STORE_ROOM, handler: leavesStoreRoom },
+        { type: 'player_death_rules', handler: diesUnderKegs },
+        { type: 'player_init', handler: logsInBalancing },
     ],
 } satisfies ContentPlugin;

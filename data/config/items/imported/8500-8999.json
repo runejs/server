@@ -8247,6 +8247,15 @@
     },
     "rs:defensive_shield": {
         "tradable": false,
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "off_hand",
+            "shield"
+        ],
+        "equipment_data": {
+            "equipment_slot": "off_hand"
+        },
         "cache": {
             "name": "Defensive shield",
             "value": 1,
@@ -8356,6 +8365,10 @@
     },
     "rs:one_barrel": {
         "tradable": false,
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat"
+        },
         "cache": {
             "name": "One barrel",
             "members": true,
@@ -8385,6 +8398,10 @@
     },
     "rs:two_barrels": {
         "tradable": false,
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat"
+        },
         "cache": {
             "name": "Two barrels",
             "members": true,
@@ -8414,6 +8431,10 @@
     },
     "rs:three_barrels": {
         "tradable": false,
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat"
+        },
         "cache": {
             "name": "Three barrels",
             "members": true,
@@ -8443,6 +8464,10 @@
     },
     "rs:four_barrels": {
         "tradable": false,
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat"
+        },
         "cache": {
             "name": "Four barrels",
             "members": true,
@@ -8472,6 +8497,10 @@
     },
     "rs:five_barrels": {
         "tradable": false,
+        "equipment_data": {
+            "equipment_slot": "head",
+            "equipment_type": "hat"
+        },
         "cache": {
             "name": "Five barrels",
             "members": true,

@@ -522,6 +522,12 @@
             "item": "rs:desert_goat_horn",
             "product": "rs:goat_horn_dust",
             "message": "You grind the goat's horn into dust."
+        },
+        {
+            "___source": "Jagex's manual, article 2626: ashes, a pestle and mortar. UNVERIFIED (WG-36): the message, made after the others here. A film or a recording of it would settle it.",
+            "item": "rs:ashes",
+            "product": "rs:ground_ashes",
+            "message": "You grind down the ashes."
         }
     ],
     "animations": {

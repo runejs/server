@@ -87,6 +87,13 @@ describe("the Warriors' Guild's ground floor", () => {
             ({ worldItems }) => worldItems,
         );
     const lying = (): Record<number, number> => Object.fromEntries(itemsLying().map(({ itemId, amount }) => [itemId, amount]));
+    const box = async (): Promise<string> => {
+        const { widgets } = await player.interfaces();
+        return [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])]
+            .map(({ text }) => text ?? '')
+            .join(' ')
+            .replace(/<br>|\s+/g, ' ');
+    };
     const layDown = async (metal: Metal): Promise<void> => {
         await q.goTo(BEFORE_IT);
         q.me().inventory.clear();
@@ -261,13 +268,11 @@ describe("the Warriors' Guild's ground floor", () => {
         q.give({ 'rs:steel_platebody': 1, 'rs:black_platebody_t': 1 });
         await q.uses('rs:steel_platebody', ANIMATOR);
         await time.advance(5);
-        const box = ((await player.interfaces()).widgets.chatbox ?? []).map(({ text }) => text ?? '').join(' ');
-        expect(box.replace(/\s+/g, ' ')).toContain('You need a suitable platebody, legs and full helm of the same type');
+        expect(await box()).toContain('You need a suitable platebody, legs and full helm of the same type');
         q.me().interfaceState.closeAllSlots();
         await q.uses('rs:black_platebody_t', ANIMATOR);
         await time.advance(5);
-        const words = ((await player.interfaces()).widgets.chatbox ?? []).map(({ text }) => text ?? '').join(' ');
-        expect(words.replace(/\s+/g, ' ')).toContain('Plain full plate armour in those machines only you may use');
+        expect(await box()).toContain('Plain full plate armour in those machines only you may use');
         expect([q.held('rs:steel_platebody'), q.held('rs:black_platebody_t'), armour()]).toEqual([1, 1, undefined]);
     }, 240_000);
 
