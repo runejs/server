@@ -21,11 +21,14 @@ describe('single-way combat', () => {
         return goblin.actor as unknown as Npc;
     };
     const [self, other] = [createCombatActor('player'), createCombatActor('player')];
+    const walk = { clear: jest.fn() };
+    Object.assign(self.actor, { walkingQueue: walk });
     const said = () => (self.actor.sendMessage as jest.Mock).mock.calls.flat();
 
     beforeEach(() => {
         self.actor.position = new Position(3200, 3200, 0);
         (self.actor.sendMessage as jest.Mock).mockClear();
+        walk.clear.mockClear();
         combatStateOf(self.actor).attackers.clear();
     });
 
@@ -39,6 +42,8 @@ describe('single-way combat', () => {
         rememberAttack(self.actor, goblinAt(3201));
         expect(brokenOff(self.actor as unknown as Player, goblin)).toBe(line !== null);
         expect(said()).toEqual(line ? [line] : []);
+        // The walk that came with the click goes no further once they are told
+        expect(walk.clear).toHaveBeenCalledTimes(line ? 1 : 0);
     });
 
     it('is over for a player whose monster somebody else has', () => {

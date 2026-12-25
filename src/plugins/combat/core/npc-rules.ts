@@ -34,6 +34,16 @@ export const isStruckBeside = (player: Player, npc: Npc, means: AttackMeans): bo
 const TOLD_WITHIN = 11;
 
 /**
+ * Told, and stopped where they stand: the click brought its walk with it. Recorded: 45 of 58 told from two tiles off or more stood still
+ * after, the rest were on their way or turned on their attacker; Lost City 377's engine drops the walk as it answers.
+ */
+const refused = (player: Player, line: string): true => {
+    player.sendMessage(line);
+    player.walkingQueue.clear();
+    return true;
+};
+
+/**
  * Single-way combat, the rule everywhere but the multi-way areas, judged where the NPC stands: whether somebody else has a fight with either
  * of the two, and the player is told so. Asked every tick of a fight, not only as it begins: the player who has struck one monster and is
  * then set upon by another is told so in the tick it strikes, and their fight is over (113 times recorded without a click, and Lost City
@@ -45,12 +55,10 @@ export const brokenOff = (player: Player, npc: Npc): boolean => {
     }
     if (underAttackBy(player).some(attacker => attacker !== npc)) {
         // With a full stop, the 2006 form (recorded 460 times; the "!" was 2004's)
-        player.sendMessage("I'm already under attack.");
-        return true;
+        return refused(player, "I'm already under attack.");
     }
     if (underAttackBy(npc).some(attacker => attacker !== player)) {
-        player.sendMessage('Someone else is fighting that.');
-        return true;
+        return refused(player, 'Someone else is fighting that.');
     }
     return false;
 };
