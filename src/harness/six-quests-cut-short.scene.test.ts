@@ -533,13 +533,14 @@ describe('six quests, cut short', () => {
     });
 
     describe("Black Knights' Fortress", () => {
+        const DOSSIER_BOX = 216;
         const reads = async () => {
             set(FORTRESS, 1);
             carry(['rs:dossier']);
             teleportRunes().forEach(rune => hero.player.giveItem(rune));
             await puts(hero.player, [2958, 3337, 2]);
             await picks('rs:dossier', 'Read');
-            await until('the box', () => hero.player.interfaceState.chatboxWidget?.widgetId === 216, 6);
+            await until('the box', () => hero.player.interfaceState.chatboxWidget?.widgetId === DOSSIER_BOX, 6);
         };
 
         it('leaves the dossier to one who walks off, teleports or shuts the window before it explodes', async () => {
@@ -550,7 +551,9 @@ describe('six quests, cut short', () => {
             await reads();
             await hero.teleports();
             await time.advance(6);
-            expect([held('rs:dossier'), await box()]).toEqual([1, '']);
+            // Varrock's square is Romeo's, who goes up to strangers: a box of his may be open, and no longer the dossier's
+            expect([held('rs:dossier'), hero.player.interfaceState.chatboxWidget?.widgetId === DOSSIER_BOX]).toEqual([1, false]);
+            hero.player.interfaceState.closeAllSlots();
             await reads();
             await hero.shutsTheWindow();
             await hero.comesBack();
