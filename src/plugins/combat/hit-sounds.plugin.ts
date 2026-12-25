@@ -1,6 +1,7 @@
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { streamOf } from '@engine/util/rng';
+import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 
 /**
@@ -19,12 +20,16 @@ const HIT_SOUND_DELAY = 20;
 // A stream of its own: which cry plays is cosmetic, and drawing it from the world's rolls would shift every fight after
 const pick = streamOf('player-hit-sounds');
 
+/** The player cries out, whatever hurt them. */
+export const cry = (player: Player): void => {
+    const sounds = player.appearance.gender === 1 ? FEMALE : MALE;
+    player.playSound(sounds[Math.floor(pick() * sounds.length)], 1, HIT_SOUND_DELAY);
+};
+
 const cryOut: combatHitActionHandler = ({ hit, target }) => {
-    if (!isPlayer(target) || hit.damage <= 0) {
-        return;
+    if (isPlayer(target) && hit.damage > 0) {
+        cry(target);
     }
-    const sounds = target.appearance.gender === 1 ? FEMALE : MALE;
-    target.playSound(sounds[Math.floor(pick() * sounds.length)], 1, HIT_SOUND_DELAY);
 };
 
 const plugin: ContentPlugin = {

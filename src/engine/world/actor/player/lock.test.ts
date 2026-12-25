@@ -103,4 +103,19 @@ describe('PlayerLock', () => {
         expect(cutscene.held).toBe(false);
         expect(lock.locked).toBe(false);
     });
+
+    it('keeps a player in a room, but lets them log out of it', () => {
+        const lock = new PlayerLock();
+        const room = lock.hold('room', { bounds: { x: 10, y: 10, w: 5, h: 5, level: 0 } });
+        expect(lock.mayStandOn(new Position(12, 12, 0))).toBe(true);
+        expect(lock.mayStandOn(new Position(15, 12, 0))).toBe(false);
+        expect(lock.mayStandOn(new Position(12, 12, 1))).toBe(false);
+        expect(lock.logoutRefusal()).toBeNull();
+        expect(lock.confined).toBe(true);
+        expect(lock.untouchable).toBe(false);
+        expect(lock.accepts(request(WALK))).toBe(true);
+        room.release();
+        expect(lock.confined).toBe(false);
+        expect(lock.mayStandOn(new Position(15, 12, 0))).toBe(true);
+    });
 });

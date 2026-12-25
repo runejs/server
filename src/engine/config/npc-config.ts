@@ -285,10 +285,11 @@ export interface NpcCombatServerConfig {
     loses_interest_beyond?: number;
     // Ticks to each hitpoint it heals; every NPC's 100 when unset
     regeneration_ticks?: number;
-    // The share of the usual combat experience it gives, 0 to 1: a quarter for the Abyss's creatures, for the
-    // random events' guardians and for Chronozon.
-    // UNVERIFIED (SV-6): the guardians' and Chronozon's quarter is Lost City 377's; the OSRS wiki has a fortieth for some and
-    // all of it for the watchman. A film of 2005-07 with the experience in view would settle it.
+    // The share of the usual combat experience it gives, 0 to 1: a quarter for the Abyss's creatures and for Chronozon, a
+    // sixteenth for the random events' guardians.
+    // UNVERIFIED (SV-6): the guardians' sixteenth is RuneHQ's alone (1 April 2006: "about 1/4 of a point xp per 1 HP damage you do,
+    // instead of the usual 4 xp"). Lost City 377 has a quarter for them, and for Chronozon, which is why he has one here; the OSRS
+    // wiki has a fortieth for some and all of it for the watchman. A film of 2005-07 with the experience in view would settle it.
     experience_share?: number;
 }
 

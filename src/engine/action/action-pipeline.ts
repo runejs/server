@@ -40,7 +40,8 @@ export type ActionType =
     | 'player_death_rules'
     | 'npc_death'
     | 'npc_dying'
-    | 'player_death';
+    | 'player_death'
+    | 'skill_turn';
 
 /**
  * The definition for the actual action pipe handler function. A pipe either hands back the hooks for the

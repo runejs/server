@@ -488,6 +488,16 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Has a widget's model turn by itself: how fast about its x and its y axis, in 2048ths of a circle for each client cycle. */
+    public turnWidgetModel(widgetId: number, childId: number, x: number, y: number): void {
+        const packet = new Packet(117);
+        packet.put(x, 'SHORT');
+        packet.put(y, 'SHORT', 'LITTLE_ENDIAN');
+        packet.put((widgetId << 16) | childId, 'INT', 'LITTLE_ENDIAN');
+
+        this.queue(packet);
+    }
+
     public updateWidgetModel1(widgetId: number, childId: number, modelId: number): void {
         const packet = new Packet(250);
         packet.put(modelId, 'SHORT', 'LITTLE_ENDIAN');

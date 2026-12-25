@@ -1,3 +1,4 @@
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random, randomBetween } from '@engine/util/rng';
@@ -116,7 +117,7 @@ const nextTick = async (chop: Chop): Promise<boolean> => {
 };
 
 /** Lost City's checks, before the first swing and again every tick: the level, room for the logs, an axe. Says why not. */
-const readyToSwing = (player: Player, treeData: Tree): Axe | null => {
+export const readyToSwing = (player: Player, treeData: Tree): Axe | null => {
     if (player.skills.getLevel('woodcutting') < treeData.level) {
         player.sendMessage(
             treeData.tool === 'machete'
@@ -174,7 +175,7 @@ const firstSwing = async (chop: Chop): Promise<boolean> => {
     const { player, treeData } = chop;
     for (;;) {
         const axe = readyToSwing(player, treeData);
-        if (!axe) {
+        if (!axe || skillTurnTaken(player, { work: 'woodcutting', object: chop.tree })) {
             return false;
         }
         const now = turnClock.tick;
