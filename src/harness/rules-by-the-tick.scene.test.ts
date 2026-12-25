@@ -168,18 +168,18 @@ describe('what comes in which tick', () => {
             await until(() => ticksOf(journal, 'line', 'You pick the').length + ticksOf(journal, 'line', 'been stunned').length > 0, 15);
             const step = lastOf(journal, 'step')!;
             const sinceStep = (ticks: number[]): number => ticks[0] - step;
-            const attempt = after(ticksOf(journal, 'line', 'You attempt to pick'));
+            const attempt = sinceStep(ticksOf(journal, 'line', 'You attempt to pick'));
             if (ticksOf(journal, 'line', 'been stunned').length > 0) {
                 caught.push([
                     attempt,
-                    after(ticksOf(journal, 'line', 'You fail to pick')),
-                    after(ticksOf(journal, 'line', 'been stunned')),
+                    sinceStep(ticksOf(journal, 'line', 'You fail to pick')),
+                    sinceStep(ticksOf(journal, 'line', 'been stunned')),
                     // In 262 recorded failures the hand is never seen to go out
                     ticksOf(journal, 'gesture', PICKS).length,
                 ]);
                 await time.advance(12);
             } else {
-                had.push([attempt, after(ticksOf(journal, 'line', 'You pick the')), after(ticksOf(journal, 'gesture', PICKS))]);
+                had.push([attempt, sinceStep(ticksOf(journal, 'line', 'You pick the')), sinceStep(ticksOf(journal, 'gesture', PICKS))]);
             }
         }
         man.despawn();
