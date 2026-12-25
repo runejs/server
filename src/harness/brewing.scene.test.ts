@@ -74,6 +74,7 @@ describe('brewing', () => {
         give({
             'rs:bucket_of_water': 2,
             'rs:barley_malt': 2,
+            'rs:the_stuff': 2,
             'rs:asgarnian_hops': 4,
             'rs:ale_yeast': 1,
             'rs:beer_glass': 2,
@@ -88,8 +89,15 @@ describe('brewing', () => {
         expect([held('rs:bucket_of_water'), held('rs:bucket')]).toEqual([0, 2]);
         await uses('rs:barley_malt', VAT.ref);
         await until(() => brewery().vat?.step === 'malt', 12);
+        // Once, and after the malt
+        await uses('rs:the_stuff', VAT.ref);
+        await until(() => brewery().vat?.hasStuff === true, 12);
+        await uses('rs:the_stuff', VAT.ref);
+        await time.advance(6);
+        expect(held('rs:the_stuff')).toBe(1);
         await uses('rs:asgarnian_hops', VAT.ref);
         await until(() => brewery().vat?.step === 'hops', 12);
+        expect(brewery().vat).toEqual({ step: 'hops', brew: 1, hasStuff: true });
         await uses('rs:ale_yeast', VAT.ref);
         await until(() => brewery().vat?.step === 'brewing', 12);
         expect([held('rs:barley_malt'), held('rs:asgarnian_hops'), held('rs:ale_yeast'), held('rs:pot')]).toEqual([0, 0, 0, 1]);

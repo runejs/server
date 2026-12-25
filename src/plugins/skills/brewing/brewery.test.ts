@@ -104,6 +104,18 @@ describe('a brew', () => {
         expect([ends.filter(end => end === 'bad').length, ends.filter(end => end === 'mature').length]).toEqual([16, 6]);
     });
 
+    it("is mature every second time with 'the stuff' in it", () => {
+        const ends = Array.from({ length: 128 }, (_, rolled) => {
+            const mine = farm();
+            breweryAt(mine, VAT).vat = { step: 'hops', brew: 0, hasStuff: true };
+            ferments(mine, VAT, NOON);
+            brewsOn(mine, NOON + 5000 * MINUTE, () => rolled / 128);
+            return breweryAt(mine, VAT).vat!;
+        });
+        expect(ends.filter(({ mature }) => mature)).toHaveLength(64);
+        expect(ends.filter(({ hasStuff }) => hasStuff)).toEqual([]);
+    });
+
     it('is lost when the valve is turned too soon, and drawn to the last pint when it is not', () => {
         const early = brewing(2);
         expect(runsOut(early, VAT)).toMatchObject({ holds: 'unfinished' });

@@ -5,8 +5,8 @@ import * as data from '../../../../data/config/brewing.json';
  * A player's fermenting vats and the barrels beside them, which work by the clock of their farm, whether they are there or not. Nothing here
  * knows of players or the client; it is given the time and the rolls.
  *
- * Water and malt, or four buckets of apple mush for cider, then what gives the ale its name, then yeast; then it brews (Jagex's manual, 1850,
- * 2 November 2006). What the varbits say of each step is the 435 cache's, read by Lost City 377's names (vat_barley, barrel_unfinished_ale...).
+ * Water and malt, or four buckets of apple mush for cider, then what gives the ale its name, then yeast; then it brews. 'The stuff', put in
+ * after the malt, gives "a 50% chance of brewing a mature ale", but not of cider (Jagex's manual, 1850, 2 November 2006). What the varbits say of each step is the 435 cache's, read by Lost City 377's names (vat_barley, barrel_unfinished_ale...).
  *
  * UNVERIFIED (MR-88): that it brews for three stages of 640 minutes, the first look for the first of them, and that 16 of 128 go bad and 6 are
  * mature: the OSRS wiki's. Jagex: "several days", and "completely random". A brew followed on film would settle it.
@@ -20,6 +20,8 @@ export interface Vat {
     /** Stages behind it since the yeast. */
     stages?: number;
     mature?: true;
+    /** 'The stuff' went in after the malt. */
+    hasStuff?: true;
     due?: number;
 }
 
@@ -47,6 +49,7 @@ const STAGES = 3;
 const ROLLS_OF = 128;
 const BAD = 16;
 const MATURE = 6;
+const MATURE_WITH_STUFF = ROLLS_OF / 2;
 
 export const breweryAt = (farm: Farm, vat: string): Brewery => {
     farm.breweries ??= {};
@@ -57,7 +60,7 @@ export const breweryAt = (farm: Farm, vat: string): Brewery => {
 /** The yeast is in. */
 export const ferments = (farm: Farm, vat: string, now: number): void => {
     const brewery = breweryAt(farm, vat);
-    brewery.vat = { step: 'brewing', brew: brewery.vat!.brew, stages: 0, due: stageEnds(farm, now, STAGE_MINUTES) };
+    brewery.vat = { ...brewery.vat!, step: 'brewing', stages: 0, due: stageEnds(farm, now, STAGE_MINUTES) };
 };
 
 const stagePasses = (farm: Farm, vat: Vat, at: number, roll: () => number): void => {
@@ -70,9 +73,10 @@ const stagePasses = (farm: Farm, vat: Vat, at: number, roll: () => number): void
     delete vat.stages;
     const rolled = Math.floor(roll() * ROLLS_OF);
     vat.step = rolled < BAD ? 'bad' : 'done';
-    if (rolled >= ROLLS_OF - MATURE) {
+    if (rolled >= ROLLS_OF - (vat.hasStuff ? MATURE_WITH_STUFF : MATURE)) {
         vat.mature = true;
     }
+    delete vat.hasStuff;
 };
 
 /** Lets time pass. The vats that changed. */

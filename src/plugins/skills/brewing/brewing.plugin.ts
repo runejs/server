@@ -43,6 +43,8 @@ const APPLES_CRUSHED = { id: 414, height: 0, delay: 0 };
 const WATER = 'rs:bucket_of_water';
 const MALT = 'rs:barley_malt';
 const YEAST = 'rs:ale_yeast';
+/** Honest Jimmy's, for those who have been at the Trouble Brewing. */
+const STUFF = 'rs:the_stuff';
 const MUSH = 'rs:apple_mush';
 const BUCKET = 'rs:bucket';
 const GLASS = 'rs:beer_glass';
@@ -107,7 +109,7 @@ const mainIngredients = brews.map(({ ingredient, amount, level, called }, brew):
             sound: isCider ? 'farming_fill' : 'farming_sprinkle',
             animation: isCider ? Seq.POURS : Seq.SPRINKLES,
             into: vat => (isCider ? vat === undefined : vat?.step === 'malt'),
-            makes: becomes({ step: 'hops', brew }),
+            makes: (player, object) => becomes({ ...breweryAt(farmOf(player), object).vat, step: 'hops', brew })(player, object),
             says: isCider
                 ? 'You add the apple mush to the vat.'
                 : `You add the ${findItem(ingredient)?.name.toLowerCase() ?? called} to the vat.`,
@@ -138,6 +140,17 @@ const ADDINGS = new Map<string, Adding>([
             into: vat => vat?.step === 'water',
             makes: becomes({ step: 'malt' }),
             says: 'You add the barley malt to the vat.',
+        },
+    ],
+    [
+        STUFF,
+        {
+            amount: 1,
+            sound: 'farming_sprinkle',
+            animation: Seq.SPRINKLES,
+            into: vat => vat?.step === 'malt' && !vat.hasStuff,
+            makes: becomes({ step: 'malt', hasStuff: true }),
+            says: 'You add the stuff to the vat.',
         },
     ],
     ...mainIngredients,
