@@ -1406,7 +1406,7 @@
             "colours": [[25238, 12698], [43072, 3660], [61, 2229], [11200, 2349]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 22,
             "attack": 17,
@@ -1774,7 +1774,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 80,
@@ -1948,7 +1948,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 80,
@@ -2122,7 +2122,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 80,
@@ -2208,7 +2208,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 80,
@@ -2294,7 +2294,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 80,
@@ -2468,7 +2468,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 80,
@@ -2554,7 +2554,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 80,
@@ -2728,7 +2728,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 60,
@@ -2846,7 +2846,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 60,
@@ -2964,7 +2964,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 60,
@@ -3082,7 +3082,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 60,
@@ -3200,7 +3200,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 60,
@@ -3318,7 +3318,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 60,
@@ -3472,7 +3472,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 120,
             "attack": 140,
@@ -3607,7 +3607,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 120,
             "attack": 140,
@@ -3720,7 +3720,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 120,
             "attack": 140,
@@ -3833,7 +3833,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 120,
             "attack": 140,
@@ -4038,7 +4038,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 140,
             "attack": 120,
@@ -4143,7 +4143,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 140,
             "attack": 120,
@@ -4249,7 +4249,7 @@
             "contrast": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 140,
             "attack": 120,
@@ -5996,7 +5996,7 @@
             "scale_y": 124
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -6155,7 +6155,7 @@
             "scale_y": 124
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -6314,7 +6314,7 @@
             "scale_y": 124
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -6473,7 +6473,7 @@
             "scale_y": 124
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -6702,7 +6702,7 @@
             "colours": [[8741, 5305], [25238, 40094], [6798, 5027], [8078, 40099], [43072, 4550]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 7,
             "attack": 1,
@@ -6924,7 +6924,7 @@
             "colours": [[8741, 322], [25238, 5532], [6798, 8099], [43072, 4550]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 7,
             "attack": 1,
@@ -7143,7 +7143,7 @@
             "ambient": 10
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 29,
             "attack": 22,
@@ -7334,7 +7334,7 @@
             "ambient": 10
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 29,
             "attack": 22,
@@ -7525,7 +7525,7 @@
             "ambient": 10
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 29,
             "attack": 22,
@@ -7716,7 +7716,7 @@
             "ambient": 10
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 29,
             "attack": 22,
@@ -7970,7 +7970,7 @@
             "ambient": 30
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 6,
             "attack": 1,
@@ -8029,7 +8029,7 @@
             "ambient": 30
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 10,
             "attack": 1,
@@ -8435,7 +8435,7 @@
         },
         "___unverified": "UNVERIFIED (MF-59): that they punch: they hold no weapon in the 435. A video of the jail would settle it.",
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 8,
             "attack": 5,
@@ -10127,7 +10127,7 @@
             "ambient": 5
         },
         "killable": true,
-        "respawn_time": 70,
+        "respawn_time": 140,
         "skills": {
             "hitpoints": 29,
             "attack": 15,
@@ -10326,7 +10326,7 @@
             "ambient": 5
         },
         "killable": true,
-        "respawn_time": 70,
+        "respawn_time": 140,
         "skills": {
             "hitpoints": 29,
             "attack": 15,
@@ -12237,7 +12237,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 15,
             "attack": 90,
@@ -12294,7 +12294,7 @@
             "scale_y": 165
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 220,
             "attack": 140,
@@ -13911,7 +13911,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 40,
             "attack": 38,
@@ -14084,7 +14084,7 @@
             "contrast": 30
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 25,
             "attack": 20,
@@ -14262,7 +14262,7 @@
             "contrast": 30
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 25,
             "attack": 20,
@@ -14440,7 +14440,7 @@
             "contrast": 30
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 25,
             "attack": 20,
@@ -15449,7 +15449,7 @@
             "scale_y": 123
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -15769,7 +15769,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -16089,7 +16089,7 @@
             "scale_y": 126
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -16409,7 +16409,7 @@
             "scale_y": 126
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -16729,7 +16729,7 @@
             "scale_y": 111
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -17049,7 +17049,7 @@
             "scale_y": 123
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 52,
             "attack": 49,
@@ -17368,7 +17368,7 @@
             "scale_y": 123
         },
         "killable": true,
-        "respawn_time": 37,
+        "respawn_time": 74,
         "skills": {
             "hitpoints": 50,
             "attack": 45,
@@ -17686,7 +17686,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 37,
+        "respawn_time": 74,
         "skills": {
             "hitpoints": 50,
             "attack": 45,
@@ -18004,7 +18004,7 @@
             "scale_y": 126
         },
         "killable": true,
-        "respawn_time": 37,
+        "respawn_time": 74,
         "skills": {
             "hitpoints": 50,
             "attack": 45,
@@ -18322,7 +18322,7 @@
             "scale_y": 126
         },
         "killable": true,
-        "respawn_time": 37,
+        "respawn_time": 74,
         "skills": {
             "hitpoints": 50,
             "attack": 45,
@@ -18640,7 +18640,7 @@
             "scale_y": 111
         },
         "killable": true,
-        "respawn_time": 37,
+        "respawn_time": 74,
         "skills": {
             "hitpoints": 50,
             "attack": 45,
@@ -18958,7 +18958,7 @@
             "scale_y": 123
         },
         "killable": true,
-        "respawn_time": 37,
+        "respawn_time": 74,
         "skills": {
             "hitpoints": 50,
             "attack": 45,
@@ -19285,7 +19285,7 @@
             "scale_y": 200
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 40,
             "attack": 60,
@@ -19925,7 +19925,7 @@
             "colours": [[8741, 6550], [25238, 7566], [8078, 7725], [6798, 6713], [7952, 13072], [7073, 5404]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 99,
             "attack": 99,
@@ -19968,7 +19968,7 @@
             }
         ],
         "drop_source": "tip.it's bestiary, October 2006, and the OSRS wiki of July 2019: bones only",
-        "___unverified": "UNVERIFIED (CB-25): his respawn time, 30 ticks as the other Fremennik fighters'. A recording of one killed would settle it"
+        "___unverified": "UNVERIFIED (CB-25): his respawn time, 60 ticks as the other Fremennik fighters'. A recording of one killed would settle it"
     },
     "rs:dagannoth_fledgeling": {
         "cache": {
@@ -19987,7 +19987,7 @@
             "contrast": 30
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 100,
             "attack": 50,
@@ -20032,7 +20032,7 @@
         "drop_source": "OSRS wiki \"Dagannoth fledgeling\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 70; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Brimstone key"
     },
     "rs:dagannoth_supreme": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 150 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 300 ticks, is twice the OSRS wiki's of today, which is a full world's (CB-77). A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Dagannoth Supreme",
             "models": [9941, 9943],
@@ -20049,7 +20049,7 @@
             "contrast": 30
         },
         "killable": true,
-        "respawn_time": 150,
+        "respawn_time": 300,
         "skills": {
             "hitpoints": 255,
             "attack": 255,
@@ -20590,7 +20590,7 @@
         "drop_source": "OSRS wiki \"Dagannoth Supreme\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 42 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Supreme"
     },
     "rs:dagannoth_prime": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 150 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 300 ticks, is twice the OSRS wiki's of today, which is a full world's (CB-77). A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Dagannoth Prime",
             "models": [9940, 9943, 9942],
@@ -20608,7 +20608,7 @@
             "contrast": 30
         },
         "killable": true,
-        "respawn_time": 150,
+        "respawn_time": 300,
         "skills": {
             "hitpoints": 255,
             "attack": 255,
@@ -21155,7 +21155,7 @@
         "drop_source": "OSRS wiki \"Dagannoth Prime\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 303; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 42 is OSRS's of today); its Dagannoth ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Potato cactus seed, Snape grass seed, Ensouled dagannoth head, Brimstone key, Pet Dagannoth Prime"
     },
     "rs:dagannoth_rex": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 150 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 300 ticks, is twice the OSRS wiki's of today, which is a full world's (CB-77). A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Dagannoth Rex",
             "models": [9941],
@@ -21174,7 +21174,7 @@
         },
         "block_walk": "none",
         "killable": true,
-        "respawn_time": 150,
+        "respawn_time": 300,
         "skills": {
             "hitpoints": 255,
             "attack": 255,
@@ -21671,7 +21671,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 120,
             "attack": 10,
@@ -22132,7 +22132,7 @@
             "scale_y": 250
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 180,
             "attack": 50,
@@ -22563,7 +22563,7 @@
             "turn_speed": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 180,
             "attack": 50,
@@ -22619,7 +22619,7 @@
             "scale_y": 69
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 85,
             "attack": 10,
@@ -22999,7 +22999,7 @@
             "scale_y": 69
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 95,
             "attack": 76,
@@ -23489,7 +23489,7 @@
             "contrast": 15
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 150,
             "attack": 100,
@@ -23871,7 +23871,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 150,
             "attack": 100,
@@ -23937,7 +23937,7 @@
             "contrast": 50
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 100,
             "attack": 10,
@@ -24046,7 +24046,7 @@
             "contrast": 50
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 100,
             "attack": 10,
@@ -24155,7 +24155,7 @@
             "contrast": 50
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 100,
             "attack": 10,

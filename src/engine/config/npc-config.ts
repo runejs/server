@@ -394,6 +394,7 @@ export interface NpcServerConfig {
     skills?: NpcSkills;
     killable?: boolean;
     // Ticks between the NPC's removal on death and its return
+    // How many ticks it is gone on an empty world; half of it on a full one (world/skill-util/respawn.ts)
     respawn_time?: number;
     combat?: NpcCombatServerConfig;
     offensive_stats?: {

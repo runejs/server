@@ -17,7 +17,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -73,7 +73,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -129,7 +129,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,

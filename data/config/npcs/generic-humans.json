@@ -2,7 +2,7 @@
     "presets": {
         "rs:human_male": {
             "killable": true,
-            "respawn_time": 25,
+            "respawn_time": 50,
             "combat": {
                 "type": "melee",
                 "attack_type": "crush",
