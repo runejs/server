@@ -52,7 +52,27 @@ describe('melee reach against a goblin', () => {
         expect(withinMeleeReach(attacker, goblin)).toBe(true);
 
         canMoveTo.mockReturnValue(false);
+        attacker.pathfinding.tileFlags = () => 0x80;
         expect(withinMeleeReach(attacker, goblin)).toBe(false);
+        jest.mocked(canStandAt).mockReturnValue(true);
+    });
+
+    it('should count a tile beside one when both are filled, as a balance beam fills them, unless a wall stands between', () => {
+        jest.mocked(canStandAt).mockReturnValue(false);
+        const { actor: attacker, canMoveTo } = actor(3199, 3200);
+        canMoveTo.mockReturnValue(false);
+        const flagsOf = (x: number, wall: number): void => {
+            attacker.pathfinding.tileFlags = tileX => 0x100 | (tileX === x ? wall : 0);
+        };
+        flagsOf(3200, 0);
+        expect(withinMeleeReach(attacker, goblin)).toBe(true);
+        // On the goblin's west side, on the attacker's east side, and one behind the goblin, which is in nobody's way
+        flagsOf(3200, 0x80);
+        expect(withinMeleeReach(attacker, goblin)).toBe(false);
+        flagsOf(3199, 0x8);
+        expect(withinMeleeReach(attacker, goblin)).toBe(false);
+        flagsOf(3200, 0x8);
+        expect(withinMeleeReach(attacker, goblin)).toBe(true);
         jest.mocked(canStandAt).mockReturnValue(true);
     });
 
