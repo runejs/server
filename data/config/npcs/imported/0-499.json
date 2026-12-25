@@ -25059,7 +25059,7 @@
             "max_range": 5,
             "undead": true,
             "sounds": {
-                "attack": 1745,
+                "attack": 775,
                 "defend": 779,
                 "death": 777
             }

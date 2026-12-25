@@ -357,9 +357,11 @@ describe("Black Knights' Fortress", () => {
         expect(server().position.level).toBe(2);
         await operate('Ladder', { x: 3025, y: 3513 }, 'Climb-down');
         expect(at()).toBe('3025,3514,1');
-        const { shouts } = await operate('Sturdy door', { x: 3025, y: 3511 }, 'Open');
+        const { result, seen } = await observing(() => operate('Sturdy door', { x: 3025, y: 3511 }, 'Open'));
         expect(at()).toBe('3025,3511,1');
-        expect(shouts).toContain('Die, intruder!');
+        expect(result.shouts).toContain('Die, intruder!');
+        // bigdoor_open here too: OSRS recording 469, t5949
+        expect(ofType(seen, 'message.PlaySound', 'soundId').map(shown => shown.id)).toContain(46);
     }, 240_000);
 
     it('bends to listen at the grill and overhears the witch’s plan', async () => {

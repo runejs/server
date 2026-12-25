@@ -6,6 +6,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Goblin Diplomacy played through the client, the 2006 rework: the generals ask for orange armour, three crates give
@@ -27,6 +28,7 @@ describe('Goblin Diplomacy', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -73,8 +75,6 @@ describe('Goblin Diplomacy', () => {
     };
     /** Every place the client saw each NPC during a cutscene. */
     const staged = new Map<string, { x: number; y: number }[]>();
-    const seenAt = (key: string, at: { x: number; y: number }): boolean =>
-        (staged.get(key) ?? []).some(seen => seen.x === at.x && seen.y === at.y);
     /** Whether the quest's scroll was seen while the player was still on the cutscene's stage. */
     let scrollOverTheHut = false;
     /** Reads on through a talk and any cutscene it starts, closing the scroll at its end, until the player is free. */
@@ -152,6 +152,7 @@ describe('Goblin Diplomacy', () => {
             ],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -306,6 +307,7 @@ describe('Goblin Diplomacy', () => {
 
     it('has Grubfoot try on the orange armour, which the generals do not like', async () => {
         await goTo(BY_THE_GENERALS);
+        heard.splice(0);
         const said = await talkTo('General Bentnoze', [NOT_FAT, 'I have some orange armour here.']);
         expect(said).toContain('Grubfoot!');
         expect(said).toContain('Grubfoot goes into the changing room...');
@@ -314,10 +316,12 @@ describe('Goblin Diplomacy', () => {
         expect(server().lock.has('cutscene')).toBe(false);
         expect(stage()).toBe(4);
         expect(held('rs:orange_goblin_mail')).toBe(0);
-        // He is judged from beside the curtain, in full view, not from before Wartface; the world's now wears orange
+        // He changes in silence: 4AmdpaX2yb0 (27 February 2013) 1:30 to 2:14
+        expect(heard).toEqual([]);
+        // From before Wartface he goes to change, and is judged from the curtain on, where he strolls about; the world's now wears orange
         const places = (staged.get('npc:Grubfoot') ?? []).map(({ x, y }) => `${x},${y}`);
-        expect(places[places.length - 1]).toBe('2954,3511');
-        expect(seenAt('npc:Grubfoot', { x: 2957, y: 3511 })).toBe(true);
+        expect(places).toContain('2957,3511');
+        expect(places.lastIndexOf('2954,3511')).toBeGreaterThan(places.indexOf('2957,3511'));
         expect(await varbit(2378)).toBe(4);
         expect(await talkTo('Grubfoot')).toContain('Me not like this orange armour. Make me look like that thing.');
     }, 240_000);

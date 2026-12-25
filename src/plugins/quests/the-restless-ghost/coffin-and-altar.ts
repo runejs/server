@@ -104,8 +104,8 @@ export const skullOnClosedCoffin: itemOnObjectActionHandler = ({ player }) => bo
 const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
 /**
- * The skull back in the coffin ends it: the skull is placed (RG_place_skull), the ghost's release plays (release.ts),
- * and the quest is complete, the coffin showing its head. A player whose cutscene is cut short, by logging out, keeps
+ * The skull back in the coffin ends it: the skull is placed (RG_place_skull) and seen there at once, as recorded in OSRS (by TSPS),
+ * the ghost's release plays (release.ts), and the quest is complete. A player whose cutscene is cut short, by logging out, keeps
  * the quest and the skull as they were.
  */
 export const skullOnOpenCoffin: itemOnObjectActionHandler = async ({ player }) => {
@@ -115,6 +115,7 @@ export const skullOnOpenCoffin: itemOnObjectActionHandler = async ({ player }) =
     }
     player.playSound(PLACE_SKULL_SOUND);
     player.sendMessage('You put the skull in the coffin.');
+    setVarbit(player, COFFIN_WITH_HEAD, 1);
     try {
         await player.delayManager.scriptDelay(0);
     } catch {
@@ -122,12 +123,15 @@ export const skullOnOpenCoffin: itemOnObjectActionHandler = async ({ player }) =
     }
     const laidToRest = (): void => {
         if (player.removeFirstItem(SKULL) !== -1) {
-            setVarbit(player, COFFIN_WITH_HEAD, 1);
             player.setQuestProgress(QUEST_ID, 'complete');
         }
     };
     // The scroll opens a tick after the first dark picture of the churchyard, before the light is back (QcLBljlGwOo, 6:37.5)
     await playCutscene(player, ghostReleased(player.position), { onPutBack: laidToRest });
+    if (stageOf(player) !== 'complete') {
+        // Cut short: the skull is in their pack, and not in the coffin
+        player.sendQuestVarps(QUEST_ID);
+    }
 };
 
 /**

@@ -33,11 +33,26 @@ const deathTicksFor = (actor: Actor): number => {
     return PLAYER_DEATH_TICKS;
 };
 
+/** How long after the last blow an NPC still stands before it falls. */
+const fallsAfter = (actor: Actor): number => (isNpc(actor) ? (npcDetailsOf(actor)?.combat?.fallsAfter ?? 0) : 0);
+
 const deathAnimationFor = (actor: Actor): number => {
     if (isNpc(actor)) {
         return npcDetailsOf(actor)?.combatAnimations?.death ?? PLAYER_DEATH_ANIMATION;
     }
     return PLAYER_DEATH_ANIMATION;
+};
+
+/** The fall itself: the death's animation, and an NPC's cry. */
+const fall = (actor: Actor): void => {
+    actor.playAnimation(deathAnimationFor(actor));
+    if (!isNpc(actor)) {
+        return;
+    }
+    const death = npcDetailsOf(actor)?.combat?.sounds?.death;
+    if (death !== undefined) {
+        activeWorld.playLocationSound(actor.position, actor.instance.instanceId, death, 1, DEATH_SOUND_DISTANCE);
+    }
 };
 
 /**
@@ -60,19 +75,22 @@ export const die = async (actor: Actor, killer: Actor | null): Promise<void> => 
     actor.interaction.cancel();
     actor.walkingQueue.clear();
     const ticks = deathTicksFor(actor);
-    // Held for the death; an actor leaving the world mid-death rejects the delay, which the wait below also sees
-    actor.delayManager.applyDelay(ticks).catch(() => undefined);
-    actor.playAnimation(deathAnimationFor(actor));
+    const stands = fallsAfter(actor);
+    // Held for the death; an actor leaving the world mid-death rejects the delay, which the waits below also see
+    actor.delayManager.applyDelay(stands + ticks).catch(() => undefined);
+    if (stands === 0) {
+        fall(actor);
+    }
     if (isNpc(actor)) {
-        const death = npcDetailsOf(actor)?.combat?.sounds?.death;
-        if (death !== undefined) {
-            activeWorld.playLocationSound(actor.position, actor.instance.instanceId, death, 1, DEATH_SOUND_DISTANCE);
-        }
         const dying: NpcDeathAction = { npc: actor, killer, damageLog: state.damageLog };
         await actor.actionPipeline.call('npc_dying', dying);
     }
 
     try {
+        if (stands > 0) {
+            await actor.tickQueue.requestTicks({ ticks: stands, type: QueueType.SOFT });
+            fall(actor);
+        }
         await actor.tickQueue.requestTicks({ ticks, type: QueueType.SOFT });
     } catch {
         // The actor left the world mid-death: nothing to finish
