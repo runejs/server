@@ -89,7 +89,8 @@ describe('a wearer of the ring of life', () => {
     it('dies all the same of a blow that takes the last at once', async () => {
         me().skills.setLevel('hitpoints', 20);
         blow(20);
-        const { observations } = await time.advance(4);
+        // The hit's own tick, and the three they stand
+        const { observations } = await time.advance(5);
         // human_death, and no cast
         const animations = observations.filter(({ type }) => type === 'self.animation').map(({ id }) => id);
         expect(animations).toContain(836);

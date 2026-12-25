@@ -18,7 +18,7 @@ describe('the kill command', () => {
         findPlayer.mockReset();
     });
 
-    it('should kill the player who typed it, with no name given', () => {
+    it('should kill the player who typed it, with no name given', async () => {
         const who = createCombatActor('player');
         const player = who.actor as unknown as Player;
 
@@ -26,6 +26,7 @@ describe('the kill command', () => {
 
         expect(hitpointsOf(player)).toBe(0);
         expect(combatStateOf(player).dying).toBe(true);
+        await who.advance(5);
         expect(who.actor.playAnimation).toHaveBeenCalledWith(836);
     });
 
