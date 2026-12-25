@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { drinks } from '@plugins/items/consumables/drinks.plugin';
 import { type Farm, hasten } from '@plugins/skills/farming/farm';
 import { Filestore } from '@runejs/filestore';
 import { CIDER, breweries, breweryAt, brews, brewsOn, draws, ferments, looksOfBarrel, looksOfVat, runsOut } from './brewery';
@@ -62,6 +63,13 @@ describe('the breweries', () => {
         expect(new Set(drained).size).toBe(3);
         expect(drained.filter(value => !lookAt(breweries[0].barrel, value)?.options?.includes('Drain'))).toEqual([]);
         expect(lookAt(breweries[0].barrel, looksOfBarrel(undefined))!.options?.filter(Boolean) ?? []).toEqual([]);
+    });
+
+    it('give drinks that can be drunk, every pint of a keg among them', () => {
+        expect(Object.keys(drinks).filter(key => !(gameId(key) > 0))).toEqual([]);
+        const pints = brews.flatMap(({ glass, keg }) => [...glass, ...keg.flatMap(key => [1, 2, 3, 4].map(left => `${key}${left}`))]);
+        expect(pints.filter(key => drinks[key]?.heal === undefined)).toEqual([]);
+        expect(drinks['rs:cider_1'].leaves).toBe('rs:calquat_keg');
     });
 
     it('are of real things, by the glass and by the keg', () => {

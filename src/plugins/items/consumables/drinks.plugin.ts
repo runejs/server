@@ -30,7 +30,8 @@ interface Drink extends Eating {
     sways?: boolean;
 }
 
-const { ___source: _source, ___unverified: _unverified, ...glasses } = data as unknown as Record<string, Drink>;
+// TypeScript's import of a JSON file adds a `default`, the whole of it
+const { ___source: _source, ___unverified: _unverified, default: _default, ...glasses } = data as unknown as Record<string, Drink>;
 
 /** Four pints, in a calquat's shell. */
 const KEG_HOLDS = 4;
@@ -49,7 +50,7 @@ const kegs: Record<string, Drink> = Object.fromEntries(
         ),
     ),
 );
-const drinks: Record<string, Drink> = { ...glasses, ...kegs };
+export const drinks: Record<string, Drink> = { ...glasses, ...kegs };
 const DRINK_SOUND = 'rs:sound/liquid';
 const FOOD_CLOCK = 'clock_food';
 
