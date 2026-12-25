@@ -40,7 +40,7 @@ describe("the rooms' data", () => {
 
     it.each(everyRoom)(
         '$look, $name: every hotspot of its map is a spot or a doorway, and the other way about',
-        ({ from, top, spots, doors, waiting, style }) => {
+        ({ from, top, spots, doors, waiting, below, style }) => {
             const built = [from, ...(top ? [top] : [])]
                 .flatMap(inRoom(style))
                 .filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
@@ -52,11 +52,12 @@ describe("the rooms' data", () => {
             const elsewhere = Object.values(styles)
                 .filter(other => other !== style)
                 .flatMap(({ chapelWindow, throneFloor }) => [chapelWindow, throneFloor]);
-            // The dungeon's stairs lead up alone: the map has no hotspot there for steps down
-            const stepsDown = top ? [] : spots.flatMap(({ key, hotspots: [, down] }) => (key === STAIRS ? [down] : []));
-            const known = [...spots.flatMap(({ hotspots }) => hotspots), ...waiting].filter(
-                id => ![...elsewhere, ...stepsDown].includes(id),
-            );
+            // The dungeon's stairs have one place or the other, by the style
+            const stairs = below ? (spots.find(({ key }) => key === STAIRS)?.hotspots ?? []) : [];
+            const stairsHere = stairs.filter(id => places.some(({ objectId }) => objectId === id));
+            expect(stairsHere).toHaveLength(stairs.length ? 1 : 0);
+            const notHere = [...elsewhere, ...stairs.filter(id => !stairsHere.includes(id))];
+            const known = [...spots.flatMap(({ hotspots }) => hotspots), ...waiting].filter(id => !notHere.includes(id));
             expect(sorted(places.map(({ objectId }) => objectId))).toEqual(sorted(known));
             expect(sorted(ways.map(({ orientation }) => orientation))).toEqual(doors);
         },

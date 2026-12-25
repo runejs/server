@@ -75,6 +75,8 @@ const ATTEMPTS: Record<Means, Attempt> = {
     },
 };
 const UNLOCK = 'rs:sound/unlock';
+/** The client's cycles before a dungeon door's lock is heard to give; a cage's is heard twice instead. */
+const LOCK_CLICKS = 5;
 /** From the hand going to the lock to how it ends. */
 const DOOR_TICKS = 1;
 const CAGE_TICKS = 4;
@@ -142,7 +144,7 @@ const unlock =
             return swingDoubleDoor(details);
         }
         if (await work(player, LOCKS[at.piece.key], means, DOOR_TICKS)) {
-            player.playSound(ATTEMPTS[means].sound);
+            player.playSound(ATTEMPTS[means].sound, 1, LOCK_CLICKS);
             player.playSound(UNLOCK);
             // Unless somebody else has had it open meanwhile
             if (at.home.spotAt(object) && at.home.standingOn(object)?.objectId === object.objectId) {
@@ -197,6 +199,7 @@ const cageDoor =
         }
         if (await work(player, LOCKS[piece.key], means, CAGE_TICKS, room.pieces.floor === 'tentacle_pool')) {
             player.playSound(UNLOCK);
+            player.playSound(UNLOCK);
             letOut(player, home, object, piece);
         }
     };
@@ -204,8 +207,9 @@ const cageDoor =
 const leaves = piecesOf('corridor', 'door_1').flatMap(({ objects }) => objects);
 /** Of each cage, the piece of it that is its door. */
 const cageDoors = piecesOf('oubliette', 'prison').map(({ objects: [, door] }) => door);
-const OPEN = 6;
-const on = (objectIds: number[], options: string, handler: objectInteractionActionHandler) => ({
+/** Each stands open as the object six after it. */
+const openLeaves = leaves.map(leaf => `rs:object/${leaf + 6}`);
+const on = (objectIds: (number | string)[], options: string, handler: objectInteractionActionHandler) => ({
     type: 'object_interaction' as const,
     objectIds,
     options,
@@ -219,11 +223,7 @@ export default {
         on(leaves, 'open', open),
         on(leaves, 'pick-lock', unlock('pick')),
         on(leaves, 'force', unlock('force')),
-        on(
-            leaves.map(leaf => leaf + OPEN),
-            'close',
-            swingDoubleDoor,
-        ),
+        on(openLeaves, 'close', swingDoubleDoor),
         on(cageDoors, 'open', cageDoor()),
         on(cageDoors, 'pick-lock', cageDoor('pick')),
         on(cageDoors, 'force', cageDoor('force')),

@@ -684,8 +684,8 @@
             "below": true,
             "spots": {
                 "stairs": {
-                    "set": "staircases",
-                    "hotspots": [15380, 15381],
+                    "set": "dungeon_staircases",
+                    "hotspots": [15380, 15390],
                     "instead": "rug"
                 },
                 "rug": {
@@ -5260,6 +5260,66 @@
                         "rs:magic_stone:8788": 1
                     },
                     "objects": [13291]
+                }
+            ]
+        },
+        "dungeon_staircases": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_staircase",
+                    "icon": "rs:oak_staircase",
+                    "level": 27,
+                    "xp": 680,
+                    "materials": {
+                        "rs:oak_plank": 10,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13497, 13497]
+                },
+                {
+                    "key": "teak_staircase",
+                    "icon": "rs:teak_staircase",
+                    "level": 48,
+                    "xp": 980,
+                    "materials": {
+                        "rs:teak_plank": 10,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13499, 13499]
+                },
+                {
+                    "key": "spiral_staircase",
+                    "icon": "rs:spiral_staircase",
+                    "level": 67,
+                    "xp": 1040,
+                    "materials": {
+                        "rs:teak_plank": 10,
+                        "rs:limestone_brick": 7
+                    },
+                    "objects": [13503, 13503]
+                },
+                {
+                    "key": "marble_staircase",
+                    "icon": "rs:marble_staircase:8257",
+                    "level": 82,
+                    "xp": 3200,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:marble_block": 5
+                    },
+                    "objects": [13501, 13501]
+                },
+                {
+                    "key": "marble_spiral",
+                    "icon": "rs:marble_spiral",
+                    "level": 97,
+                    "xp": 4400,
+                    "materials": {
+                        "rs:teak_plank": 10,
+                        "rs:marble_block": 7
+                    },
+                    "objects": [13505, 13505]
                 }
             ]
         }

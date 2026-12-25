@@ -1968,7 +1968,7 @@
             "aggression_radius": 1,
             "undead": true,
             "sounds": {
-                "attack": 776,
+                "attack": 775,
                 "defend": 779,
                 "death": 777
             },
@@ -2068,7 +2068,7 @@
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 469,
+                "attack": 468,
                 "defend": 472,
                 "death": 471
             },
@@ -2599,9 +2599,9 @@
             "aggression_radius": 3
         },
         "respawn_time": 101,
-        "drop_table": [],
         "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)",
-        "___unverified": "UNVERIFIED (MF-161): how it fights in a house, which nobody recorded: as its kind elsewhere. A film of it in a treasure room would settle it"
+        "___unverified": "UNVERIFIED (MF-161): how it fights in a house, which nobody recorded: as its kind elsewhere. A film of it in a treasure room would settle it",
+        "drop_table": []
     },
     "rs:dagannoth:3591": {
         "cache": {
@@ -2792,9 +2792,9 @@
             "attack_type": "crush",
             "demon": true,
             "sounds": {
-                "attack": 400,
-                "defend": 404,
-                "death": 403
+                "attack": 397,
+                "defend": 399,
+                "death": 398
             },
             "aggressive": true,
             "hunts_any_level": true,

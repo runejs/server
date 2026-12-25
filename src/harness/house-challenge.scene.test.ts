@@ -128,6 +128,7 @@ describe("a house's challenge mode", () => {
         expect(burnt).toBeGreaterThanOrEqual(4);
         expect(burnt).toBeLessThanOrEqual(18);
         const { y } = guest.self.position;
+        let heard: { id: number; delay: number }[] = [];
         await guest.use(Id.cageDoor, 'Open');
         await says(guest, 'The door is locked.');
         for (
@@ -136,10 +137,14 @@ describe("a house's challenge mode", () => {
             tries++
         ) {
             setHitpoints(guest.self, maxHitpointsOf(guest.self));
-            await guest.use(Id.cageDoor, 'Pick-lock');
-            await time.advance(6);
+            heard = await guest.hears(async () => {
+                await guest.use(Id.cageDoor, 'Pick-lock');
+                await time.advance(6);
+            });
         }
         await says(guest, 'You pick the lock and the door opens.');
+        // unlock twice, and gate_open
+        expect(heard.map(({ id }) => id).filter(id => [67, 2419].includes(id))).toEqual([2419, 2419, 67]);
         await time.advance(3);
         // Out of the cage nothing burns, and the door is shut behind them
         heal();
