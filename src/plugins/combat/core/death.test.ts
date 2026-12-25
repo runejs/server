@@ -19,7 +19,7 @@ describe('an NPC that dies', () => {
         npc.interaction.movedSince.mockImplementation(((tick: number) => walked && now - 1 >= tick) as () => boolean);
         void die(npc.actor, null, { atOnce });
         await flushPromises();
-        const [[, { fallsIn }]] = npc.actor.actionPipeline.call.mock.calls.filter(([event]) => event === 'npc_dying');
+        const [[, { fallsIn }]] = (npc.actor.actionPipeline.call as jest.Mock).mock.calls.filter(([event]) => event === 'npc_dying');
         let [falls, gone] = [-1, -1];
         for (let tick = 0; tick < 12 && gone < 0; tick++) {
             falls = falls < 0 && npc.actor.playAnimation.mock.calls.length > 0 ? tick : falls;
