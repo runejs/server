@@ -48,6 +48,7 @@ describe('falling off agility shortcuts', () => {
             messages: all('message.ReceiveChatboxMessage', o => String(o.message)),
             sounds: all('message.PlaySound', o => o.soundId),
             animations: all('self.animation', o => o.id),
+            hits: all('self.hit', o => o.damage),
             moves: all('self.moved', o => [(o.to as { x: number }).x, (o.to as { y: number }).y]),
             at: [self().position.x, self().position.y],
             lost: hitpoints - lowest,
@@ -77,6 +78,8 @@ describe('falling off agility shortcuts', () => {
         expect(line).toBeDefined();
         // With the second squeeze's sound, as recorded
         expect(stuck.sounds.filter(([, sound]) => sound === 2489).pop()![0]).toBe(line![0]);
+        // The hurt too (cap1437 t146)
+        expect(stuck.hits).toEqual([[line![0], 6]]);
         expect(stuck).toMatchObject({ at: out, lost: 6 });
         expect(stuck.xp).toBeCloseTo(10);
     });
@@ -93,7 +96,8 @@ describe('falling off agility shortcuts', () => {
         // The slide (739, stumble_loop) two ticks before the line
         expect(slid.animations).toContainEqual([line[0] - 2, 739]);
         expect(slid.sounds).toContainEqual([line[0] - 2, 2493]);
-        // Twice a twentieth of 99 and one
+        // Twice a twentieth of 99 and one, with the line (cap73 t2817)
+        expect(slid.hits.map(([tick]) => tick)).toEqual([line[0], line[0]]);
         expect(slid).toMatchObject({ at: [2795, 2979], lost: 10, xp: 0 });
     });
 
@@ -107,6 +111,8 @@ describe('falling off agility shortcuts', () => {
             const fell = await unlucky(from, id, at, 'Jump-from');
             self().skills.setLevel('agility', LEVEL);
             expect(fell.messages.map(([, text]) => text)).toContain('...You lose your footing and fall into the lava.');
+            // The hurt in the landing's own tick (WR-18, cap449 t365)
+            expect(fell.hits.map(([tick]) => tick)).toEqual([fell.moves.at(-1)![0]]);
             expect(fell.sounds.map(([, sound]) => sound)).toContain(2412);
             expect(fell).toMatchObject({ at: out, lost: 10, xp: 0 });
         },
@@ -122,6 +128,8 @@ describe('falling off agility shortcuts', () => {
             const fell = await unlucky(from, id, at, 'Walk-across');
             self().skills.setLevel('agility', LEVEL);
             expect(fell.messages.map(([, text]) => text)).toContain('...You lose your footing and fall into the lava.');
+            // The hurt in the landing's own tick (WR-18, cap449 t365)
+            expect(fell.hits.map(([tick]) => tick)).toEqual([fell.moves.at(-1)![0]]);
             expect(fell.sounds.map(([, sound]) => sound)).toContain(2412);
             expect(fell).toMatchObject({ at: out, lost: 10, xp: 0 });
             expect(canStandAt(self().instance, self().position)).toBe(true);

@@ -171,7 +171,8 @@ export const glide = async (
 
 /**
  * 2004Scape's `~agility_delay_fail`: the stumble, facing the fall, and two ticks later the player is down where
- * they fell, hurt, and told how.
+ * they fell, hurt, and told how: all in one tick, the hurt with the landing (recorded on the Wilderness course's stones, OSRS cap449
+ * t363 to t365).
  */
 export const stumbleAndFall = async (player: Player, face: Position, landing: Position, damage: number, message: string): Promise<void> => {
     player.playAnimation(STUMBLE);
@@ -179,7 +180,7 @@ export const stumbleAndFall = async (player: Player, face: Position, landing: Po
     player.face(face, false, false, false);
     await pDelay(1);
     player.teleport(landing);
-    dealDamage(player, { damage });
+    dealDamage(player, { damage, atOnce: true });
     player.playSound(player.appearance.gender === 0 ? Sound.HUMAN_HIT : Sound.FEMALE_HIT, 1, 20);
     player.sendMessage(message);
     await pDelay(0);
@@ -187,10 +188,11 @@ export const stumbleAndFall = async (player: Player, face: Position, landing: Po
 
 /**
  * Lost City 377's `~damage_self`: the hit, and a cry of pain for it, one of the player's gender's at random
- * (`~human_hit_sound`: human_hit2, 3 or 4; female_hit or female_hit2), 20 cycles on.
+ * (`~human_hit_sound`: human_hit2, 3 or 4; female_hit or female_hit2), 20 cycles on. In the script's own tick, with its line and the cry:
+ * so recorded in Taverley's pipe (OSRS cap1437 t146), on Cairn Isle's rocks (cap73 t2817) and under the arena's plank (cap1863 t1980).
  */
 export const hurt = (player: Player, damage: number): void => {
-    dealDamage(player, { damage });
+    dealDamage(player, { damage, atOnce: true });
     if (damage > 0) {
         const cries =
             player.appearance.gender === 0
