@@ -149,7 +149,7 @@ const OTHERWISE = new Map<string, string>([
     ['11719 11720', OWN_OPEN_FORM],
     ['15056 11617', 'as OSRS records it (cap1694 t4836)'],
     ['59 1535', 'as OSRS records it (cap465 t9419)'],
-    // UNVERIFIED (CQ-90): these six. A film before 2007 of any of them open, near enough to tell its colour, would settle that one
+    // UNVERIFIED (CQ-90): the colour of these five. A film before 2007 of any of them open, near enough to tell its colour, would settle that one
     ['1805 1535', `${NO_SUCH_COLOUR}; it looks like the jeweller's (59), whose leaf is recorded`],
     ['2025 1535', `${NO_SUCH_COLOUR}; it looks like the jeweller's (59), whose leaf is recorded`],
     ['2557 1541', NO_SUCH_COLOUR],
