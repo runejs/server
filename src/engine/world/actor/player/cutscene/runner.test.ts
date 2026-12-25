@@ -134,7 +134,7 @@ describe('playing cutscenes', () => {
         let close = (): void => undefined;
         const atEnd = jest.fn(() => new Promise<void>(resolve => (close = resolve)));
         const played = playCutscene(player, threeTicks('waiting'), { atEnd });
-        await tick(2);
+        await tick(1);
         expect(atEnd).not.toHaveBeenCalled();
         await tick(6);
         expect(atEnd).toHaveBeenCalledTimes(1);

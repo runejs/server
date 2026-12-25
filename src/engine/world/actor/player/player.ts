@@ -51,6 +51,7 @@ import {
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { Rights } from '@engine/world/actor/player/rights';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -957,11 +958,18 @@ export class Player extends Actor {
      * all 31 recorded), and in that of a script's last pause (a treasure dug up, on film: SInMQzx1K1I 6:41.5, Gk55SKrpRGE 19:00.5);
      * asked for by what was clicked itself, it comes the tick after ({@link goesOnFromPause}). One for a level-up, which is never on the
      * tick of its experience (34 at one tick, 93 at two), and comes a tick after a box is clicked away (cap1843 t7571): another
-     * level-up's too, which it never opens over (44 recorded, 36 of them one tick after; cap70 t3458, t3925).
+     * level-up's too, which it never opens over (44 recorded, 36 of them one tick after; cap70 t3458, t3925). So does a screen that
+     * is closed: a quest's scroll is gone, the game behind it seen, before the level-up opens (FVdWI8uTVH8, 25 May 2007, 5:41).
      */
     public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
         const busy = (): boolean => this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen();
         let ticks: number = wait;
+        // The turn in which something was last closed: a click between two turns is played in the coming one. The tick queue holds
+        // what is due while a screen is open, so it may come out of its wait in the very turn the screen is gone
+        let closedIn = -1;
+        const closings = this.interfaceState.closed.subscribe(() => {
+            closedIn = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
+        });
         try {
             if (wait === 0 && this.goesOnFromPause) {
                 // The rest of the script's step first
@@ -973,7 +981,7 @@ export class Player extends Actor {
             }
             for (;;) {
                 await this.tickQueue.requestTicks({ ticks });
-                if (!busy()) {
+                if (!busy() && (wait === 0 || closedIn !== this.tickQueue.currentTick)) {
                     break;
                 }
                 while (busy()) {
@@ -986,6 +994,8 @@ export class Player extends Actor {
             }
         } catch {
             return;
+        } finally {
+            closings.unsubscribe();
         }
         show();
     }

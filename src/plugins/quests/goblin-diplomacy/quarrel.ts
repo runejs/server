@@ -43,9 +43,10 @@ export const SHOUTS: Record<Colour, string[]> = {
 // different colours who stand still side by side, whichever looks round first. More starts on film would settle it.
 const NEXT_AFTER = 5;
 
-// UNVERIFIED (CQ-42): how often they shout: 14 times in the 83 ticks goblins are seen fighting in recording 3271, spread over
-// the swings and blows alike. A longer recording of a fight would settle it.
-const SHOUT_CHANCE = 1 / 6;
+// UNVERIFIED (CQ-42): how often they shout: 24 times from a pair in 68 seconds, some 113 ticks, on films of 8 January and 3 March
+// 2007 (1sCNG0Nn_pk, 0:20 to 1:08; BAYOHH9izpM, 2:34 to 2:54). OSRS recording 3271 has 14 in 83. Counted from stills, which do not
+// say whether a shout goes with a blow; a film of more stills a second would.
+const SHOUT_CHANCE = 1 / 10;
 
 // UNVERIFIED (CQ-43): that a player who attacks one of the two is refused, "Someone else is fighting that.", by the single-way
 // rule that counts any attacker. No film shows anybody try. One that does would settle it.
