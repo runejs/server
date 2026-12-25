@@ -192,7 +192,7 @@ export const handsOf = (scene: Scene, player: PlayerChannel, time: Lockstep, { u
                 const { menu } = await player.menuAt(x, y);
                 const buy = menu.find(({ option, target }) => option === 'Buy 1' && target.includes(item.name!));
                 if (buy) {
-                    await player.menuPick(x, y, buy.row);
+                    await player.menuPick(x, y, buy.option);
                     await time.advance(2);
                     self().interfaceState.closeAllSlots();
                     await time.advance(1);

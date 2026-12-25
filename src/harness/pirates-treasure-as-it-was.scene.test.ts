@@ -32,7 +32,11 @@ describe("Pirate's Treasure, as it was", () => {
     };
     const looksIntoTheCrate = async (): Promise<string[]> => {
         i.chat.splice(0);
-        await i.at('Crate', CRATE, 'Search', 3);
+        await i.at('Crate', CRATE, 'Search');
+        // From wherever one stands in the plantation
+        for (let tick = 0; tick < 15 && !i.chat.some(line => line.startsWith('The crate')); tick++) {
+            await time.advance(1);
+        }
         return i.chat.splice(0);
     };
 
