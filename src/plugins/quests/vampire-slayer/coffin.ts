@@ -14,8 +14,8 @@ import { COUNT, RISING_COUNT, underWay } from './stages';
  * Count Draynor's coffin in Draynor Manor's basement, and the stairs down to it. Opening it while the quest is under
  * way raises the Count, as recording 3275 (rune-js-research) shows it after the 2006 rework, tick for tick: the lid
  * lifts (11208, which plays its own 3113), the Count rises out of it (3154, the Count in his coffin, arising with
- * 3114; the coffin gone meanwhile), the coffin is back shut, and the Count steps out beside it (757, with 3115) as it
- * stands open, and fights. No camera moves and the player is not held. It all happens for the player alone: the
+ * 3114; the coffin gone meanwhile), the coffin stands open without him, and the Count steps out beside it (757, with 3115)
+ * and fights. No camera moves and the player is not held. It all happens for the player alone: the
  * coffin's forms and both Counts are in their personal instance. Otherwise the coffin just opens, for 2004scape's 10
  * ticks; inside there is only a pillow.
  */
@@ -35,12 +35,16 @@ const ARISE_ANIMATION = 3114;
 const STEP_OUT_ANIMATION = 3115;
 /**
  * The rising, from the tick the coffin is used (the tick after the player reaches it; the recording's lid lifts two
- * ticks after the arrival): each step's tick, and what the player sees then.
+ * ticks after the arrival): each step's tick, and what the player sees then. The Count lies there for the five ticks of
+ * his arising, and the open coffin is empty for two before he steps out, on films of 30 September and 28 November 2006
+ * (JmlR1NcDkGI, 2:57 to 3:04; 67aR5-_INcU, 1:10 to 1:17, ten stills a second). OSRS's recording has him rise at 5 and step
+ * out at 10; on a film of 10 September 2006 (tNKmQDNKR3Y, 0:14) he steps out at once.
  */
 const LID_LIFTS = 1;
-const COUNT_RISES = 5;
-const COUNT_STEPS_OUT = 10;
-const COUNT_ATTACKS = 11;
+const COUNT_RISES = 4;
+const COUNT_IS_GONE = 9;
+const COUNT_STEPS_OUT = 11;
+const COUNT_ATTACKS = 12;
 /**
  * The coffin is never seen shut while he rises, and stays open some 55 ticks from the lid's lifting, on videos of 10
  * September and 28 November 2006 (tNKmQDNKR3Y, 0:10 to 0:44; 67aR5-_INcU, 1:11 to 1:43). OSRS's recording shuts it for a
@@ -68,10 +72,11 @@ const riseFromTheCoffin = async (player: Player): Promise<void> => {
         showLocAs(player, COFFIN, null);
         risingCount = await activeWorld.spawnNpc(RISING_COUNT, RISING_AT, 'SOUTH', 0, instance, { respawn: false });
         risingCount.playAnimation(ARISE_ANIMATION);
-        await wait(COUNT_RISES, COUNT_STEPS_OUT);
+        await wait(COUNT_RISES, COUNT_IS_GONE);
         risingCount.despawn();
         risingCount = null;
-        showLocAs(player, COFFIN, OPEN_COFFIN, COFFIN_SHUTS - COUNT_STEPS_OUT);
+        showLocAs(player, COFFIN, OPEN_COFFIN, COFFIN_SHUTS - COUNT_IS_GONE);
+        await wait(COUNT_IS_GONE, COUNT_STEPS_OUT);
         const out = STEPS_OUT_TO.find(tile => !tile.equals(player.position)) ?? STEPS_OUT_TO[0];
         const count = await activeWorld.spawnNpc(COUNT, out, 'WEST', 0, instance, { respawn: false });
         count.playAnimation(STEP_OUT_ANIMATION);
