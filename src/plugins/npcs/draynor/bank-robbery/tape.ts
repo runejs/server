@@ -10,7 +10,9 @@ import { MARKET_GUARD, THIEF, marketFight } from './market-fight';
  * they differ they are followed: a watchman comes for him and not a pillory guard, with other words, and the lightning
  * takes 44 off him and not 40.
  */
-export const TAPE_LENGTH = 166;
+export const TAPE_LENGTH = 172;
+/** The orb has cracked and it is dark at once. The film of November stays dark for seven ticks, until the player is back by the guard. */
+const GOES_DARK = 165;
 
 const WOM = 'wise_old_man';
 const BANKERS = ['banker_1', 'banker_2', 'banker_3'] as const;
@@ -122,16 +124,20 @@ const cameras: Step[] = [
     camLookAt(158, tile(2130, 4906), 100, 1, 1),
 ];
 
-/** The dark lifts as the first words are said; at the end the orb cracks, and it is dark at once. */
+/**
+ * The dark starts to lift two ticks before the first words, and with them what is left of it goes at once: both films are still half
+ * dark in the still before the words, and light in the one that has them (VoyR9OWoUOU at 4.5 seconds, Er2y_i9yTYw at 60.3).
+ */
 const screen: Step[] = [
     { at: 0, actor: 'player', transform: NOBODY },
     { at: 0, darkness: 4 },
-    { at: 5, fade: 'in' },
+    { at: 6, fade: 'in' },
+    { at: 8, darkness: 0 },
     // Where the player is counts for the sounds that come from a tile
     teleport(16, 'player', tile(2134, 4910)),
     teleport(35, 'player', tile(2129, 4915)),
     { at: 162, overlay: CRACKED_ORB },
-    { at: 165, darkness: 4 },
+    { at: GOES_DARK, darkness: 4 },
 ];
 
 const market: Step[] = [
@@ -369,7 +375,7 @@ export const robberyTape = (random: () => number): Cutscene =>
             ...screen,
             ...cameras,
             ...market,
-            ...marketFight(random, { [THIEF]: tile(2120, 4916), [MARKET_GUARD]: tile(2120, 4915) }, TAPE_LENGTH),
+            ...marketFight(random, { [THIEF]: tile(2120, 4916), [MARKET_GUARD]: tile(2120, 4915) }, GOES_DARK + 1),
             ...customers,
             ...outside,
             ...behindTheCounter,

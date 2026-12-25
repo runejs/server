@@ -17,6 +17,8 @@ describe("the recording of Draynor's bank robbery", () => {
     const CAPTION = 'You close your eyes and watch the recording...';
     const STARTED = { x: 3088, y: 3248 };
     const CRACKED_ORB = 385;
+    const BLACK = 317;
+    const FADE = 120;
     const KEPT_TABS = [8, 9, 10, 13];
     const CAST = [
         OLD_MAN,
@@ -110,6 +112,7 @@ describe("the recording of Draynor's bank robbery", () => {
         const captions = new Set<string>();
         const overlays: Record<number, number | null> = {};
         let said = '';
+        let closed = 0;
         let begins = 0;
         let after = '';
         const during: Record<string, unknown> = {};
@@ -124,6 +127,7 @@ describe("the recording of Draynor's bank robbery", () => {
                 'Can I see the recording?',
                 `That's ok, show me the recording.`,
             ]);
+            closed = time.tick;
             await untilOnStage();
             begins = time.tick;
             for (let tick = 0; server().lock.has('cutscene') && tick < 185; tick++) {
@@ -210,6 +214,27 @@ describe("the recording of Draynor's bank robbery", () => {
             expect(during.camera).toBe(true);
             expect(overlays[20]).toBeNull();
             expect(overlays[164]).toBe(CRACKED_ORB);
+        });
+
+        it('is dark and light when the films are', () => {
+            const first = (cover: number | null, from: number) => {
+                for (let tick = from; tick in overlays; tick++) {
+                    if (overlays[tick] === cover) {
+                        return tick;
+                    }
+                }
+                return NaN;
+            };
+            const within = (found: number, wanted: number) => expect(Math.abs(found - wanted)).toBeLessThanOrEqual(1);
+            // Er2y_i9yTYw: the eyes close at 52.4 seconds, the light starts at 59.2, the words are there and the dark is gone at 60.3
+            within(closed - begins, -5);
+            const light = first(null, 0);
+            within(light, at('npc.chat', o => o.text === 'Hey! Get your hands off there!')[0]);
+            expect(light - first(FADE, 0)).toBe(2);
+            // Black at 159.2, though loading held that up; the light is back at 160.7
+            const dark = first(BLACK, light);
+            within(dark, 165);
+            expect(first(FADE, dark) - dark).toBe(7);
         });
 
         it('ends where the player stood, their own again', async () => {
