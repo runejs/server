@@ -4387,7 +4387,7 @@
             },
             "weapon_info": {
                 "style": "unarmed",
-                "attack_sound": "rs:sound/poh_pugel",
+                "attack_sound": 969,
                 "animations": {
                     "attack": {
                         "punch": 3595,

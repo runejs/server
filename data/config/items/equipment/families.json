@@ -2337,7 +2337,7 @@
                 },
                 "weapon_info": {
                     "style": "claws",
-                    "attack_sound": "rs:sound/boxing_glove",
+                    "attack_sound": 2513,
                     "animations": {
                         "attack": {
                             "slash": 3678,
