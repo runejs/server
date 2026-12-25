@@ -10,7 +10,7 @@
         "npc": "rs:candle_seller",
         "spawn_x": 3170,
         "spawn_y": 3176,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     }
 ]

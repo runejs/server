@@ -1,7 +1,17 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { ADDED_BY_2006, classifyId, exclusionOf, itemExclusionOf, itemMeant, itemRenamed, placedBy2006, wanderOf } from './classify';
+import {
+    ADDED_BY_2006,
+    STANDS_STILL,
+    classifyId,
+    exclusionOf,
+    itemExclusionOf,
+    itemMeant,
+    itemRenamed,
+    placedBy2006,
+    wanderOf,
+} from './classify';
 import { floorFlagsOf, parseNpcSection, parseSection } from './placements';
 
 describe("2004scape's NPC placements", () => {
@@ -203,5 +213,17 @@ describe('a placement the game moved by 2006', () => {
             north: oldMan.y + oldMan.wander!,
         };
         expect(reach.west <= 3553 && reach.east >= 3577 && reach.south <= 3275 && reach.north >= 3298).toBe(true);
+    });
+});
+
+describe('those who never take a step', () => {
+    it('have no range to stroll in, wherever the import has put them', () => {
+        const { ids } = JSON.parse(readFileSync('data/config/npc-registry.json', 'utf8')) as { ids: Record<string, number> };
+        const folder = 'data/config/npc-spawns/imported';
+        const theirs = readdirSync(folder)
+            .flatMap(file => JSON.parse(readFileSync(join(folder, file), 'utf8')) as { npc: string; movement_radius: number }[])
+            .filter(({ npc }) => STANDS_STILL.has(ids[npc]));
+        expect(theirs.length).toBeGreaterThan(200);
+        expect(theirs.filter(({ movement_radius }) => movement_radius > 0)).toEqual([]);
     });
 });

@@ -192,14 +192,14 @@
         "npc": "rs:gardener_gunnhild",
         "spawn_x": 2525,
         "spawn_y": 3850,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:miner_magnus",
         "spawn_x": 2526,
         "spawn_y": 3893,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -255,7 +255,7 @@
         "npc": "rs:lumberjack_leif",
         "spawn_x": 2550,
         "spawn_y": 3869,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -277,7 +277,7 @@
         "spawn_x": 2499,
         "spawn_y": 3857,
         "spawn_level": 1,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -285,7 +285,7 @@
         "spawn_x": 2501,
         "spawn_y": 3859,
         "spawn_level": 1,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -309,7 +309,7 @@
         "spawn_x": 2505,
         "spawn_y": 3856,
         "spawn_level": 1,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -317,7 +317,7 @@
         "spawn_x": 2505,
         "spawn_y": 3864,
         "spawn_level": 1,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     }
 ]

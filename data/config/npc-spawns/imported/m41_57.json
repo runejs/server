@@ -52,7 +52,7 @@
         "npc": "rs:sailor",
         "spawn_x": 2629,
         "spawn_y": 3693,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -178,7 +178,7 @@
         "npc": "rs:fisherman:1302",
         "spawn_x": 2641,
         "spawn_y": 3699,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -318,7 +318,7 @@
         "npc": "rs:guard:1296",
         "spawn_x": 2657,
         "spawn_y": 3663,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -381,7 +381,7 @@
         "npc": "rs:guard:1297",
         "spawn_x": 2660,
         "spawn_y": 3663,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -444,7 +444,7 @@
         "npc": "rs:longhall_bouncer",
         "spawn_x": 2667,
         "spawn_y": 3684,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
