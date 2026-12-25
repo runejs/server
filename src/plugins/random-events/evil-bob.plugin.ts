@@ -419,13 +419,5 @@ export default {
             handler: ({ player, item }) => uncooks(player, item.itemId),
         },
         { type: 'object_interaction', objectIds: 'rs:object/8987', options: 'enter', walkTo: true, handler: goesOut },
-        {
-            type: 'item_interaction',
-            itemIds: CAUGHT,
-            options: 'eat',
-            // Before the eating of everything else
-            priority: 20,
-            handler: ({ player }) => void catches(player, "It looks vile and smells even worse. You're not eating that!"),
-        },
     ],
 } satisfies ContentPlugin;
