@@ -1,5 +1,5 @@
-import { World } from './world';
 import { ManualTickDriver } from './tick-driver';
+import { World } from './world';
 
 /** One player's error in the tick is theirs alone, and whoever steps the world by hand still hears of it. */
 describe('a player whose turn or update fails', () => {
@@ -11,7 +11,14 @@ describe('a player whose turn or update fails', () => {
             }
             did.push(name);
         };
-        return { username, did, position: { x: 3200, y: 3200, level: 0 }, tick: step('tick'), update: step('update'), reset: step('reset') };
+        return {
+            username,
+            did,
+            position: { x: 3200, y: 3200, level: 0 },
+            tick: step('tick'),
+            update: step('update'),
+            reset: step('reset'),
+        };
     };
 
     it.each(['tick', 'update'] as const)('costs the others nothing (%s)', async fails => {

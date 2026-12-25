@@ -143,6 +143,25 @@ const beadsScene = (at: { x: number; y: number; level: number }): Cutscene =>
         end: 'stay',
     });
 
+/** For how many players he is at his table right now: there is one of him, and two may bring their beads together. */
+const watching = new WeakMap<Npc, number>();
+
+/** Keeps him at his table until what this returns is called, for everybody he is there for. */
+export const holdAtHisTable = (mizgog: Npc): (() => void) => {
+    watching.set(mizgog, (watching.get(mizgog) ?? 0) + 1);
+    mizgog.haltRandomMovement();
+    if (!mizgog.position.equals(BESIDE_TABLE)) {
+        mizgog.teleport(BESIDE_TABLE);
+    }
+    return () => {
+        const others = (watching.get(mizgog) ?? 1) - 1;
+        watching.set(mizgog, others);
+        if (others === 0) {
+            mizgog.resumeWandering();
+        }
+    };
+};
+
 /**
  * Plays the ending with the real Mizgog, who is alone in the video, held at his table for it. The beads are taken and
  * the quest is done once it is over, so a player who logs out during it still has them.
@@ -152,10 +171,7 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
     if (!table || beadsCarried(player) !== BEADS.length) {
         return;
     }
-    mizgog.haltRandomMovement();
-    if (!mizgog.position.equals(BESIDE_TABLE)) {
-        mizgog.teleport(BESIDE_TABLE);
-    }
+    const letGo = holdAtHisTable(mizgog);
     try {
         const outcome = await playCutscene(
             player,
@@ -175,7 +191,7 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
             return;
         }
     } finally {
-        mizgog.resumeWandering();
+        letGo();
     }
     BEADS.forEach(bead => player.removeFirstItem(gameId(bead)));
     player.sendMessage('The Wizard hands you an amulet.');

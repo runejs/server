@@ -1,5 +1,6 @@
 import { TickQueue, turnClock } from '@engine/world/actor/tick-queue';
 import { createMockActor, flushPromises } from '@engine/world/actor/utils/_testing';
+import { Subject } from 'rxjs';
 import { Player } from './player';
 
 /** A quest's scroll or a level-up, shown on the player's next turn with nothing else open. */
@@ -7,10 +8,15 @@ describe('what is shown once the player is free', () => {
     let queue: TickQueue;
     let modal: boolean;
     let chatbox: boolean;
+    let closed: Subject<unknown>;
     const show = jest.fn();
-    const ask = (wait: 0 | 1 = 0) =>
+    const ask = (wait: 0 | 1 = 0, goesOnFromPause = false) =>
         void Player.prototype.showWhenFree.call(
-            { tickQueue: queue, interfaceState: { hasModalOpen: () => modal, widgetOpen: () => chatbox } } as unknown as Player,
+            {
+                tickQueue: queue,
+                interfaceState: { hasModalOpen: () => modal, widgetOpen: () => chatbox, closed },
+                goesOnFromPause,
+            } as unknown as Player,
             show,
             { wait },
         );
@@ -28,6 +34,7 @@ describe('what is shown once the player is free', () => {
         show.mockClear();
         modal = false;
         chatbox = false;
+        closed = new Subject();
         queue = new TickQueue(createMockActor('player').actor);
         await turn(1);
     });
@@ -43,8 +50,43 @@ describe('what is shown once the player is free', () => {
         expect(show).toHaveBeenCalledTimes(1);
     });
 
-    it('comes the tick after, asked in the player’s own turn', async () => {
+    it('comes the tick after, asked by what was clicked in the player’s own turn', async () => {
         await turn(2, () => ask());
+        expect(show).not.toHaveBeenCalled();
+        await turn(3);
+        expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it('comes in the same tick, asked by a script that goes on from its pause, once that has done what it does there', async () => {
+        await turn(2, () => {
+            ask(0, true);
+            expect(show).not.toHaveBeenCalled();
+        });
+        expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it('waits for the box such a script leaves open', async () => {
+        await turn(2, () => {
+            ask(0, true);
+            chatbox = true;
+        });
+        await turn(3);
+        expect(show).not.toHaveBeenCalled();
+        chatbox = false;
+        await turn(4);
+        expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it("comes in the player's turn of the same tick, asked in another's before it", async () => {
+        turnClock.tick = 2;
+        turnClock.inProgress = true;
+        ask();
+        await turn(2);
+        expect(show).toHaveBeenCalledTimes(1);
+    });
+
+    it('comes the tick after a pause, when a level-up', async () => {
+        await turn(2, () => ask(1, true));
         expect(show).not.toHaveBeenCalled();
         await turn(3);
         expect(show).toHaveBeenCalledTimes(1);
@@ -77,7 +119,7 @@ describe('what is shown once the player is free', () => {
         const second = jest.fn();
         ask(1);
         void Player.prototype.showWhenFree.call(
-            { tickQueue: queue, interfaceState: { hasModalOpen: () => modal, widgetOpen: () => chatbox } } as unknown as Player,
+            { tickQueue: queue, interfaceState: { hasModalOpen: () => modal, widgetOpen: () => chatbox, closed } } as unknown as Player,
             second,
             { wait: 1 },
         );
@@ -91,6 +133,23 @@ describe('what is shown once the player is free', () => {
         expect(second).not.toHaveBeenCalled();
         await turn(6);
         expect(second).toHaveBeenCalledTimes(1);
+    });
+
+    it('comes a tick after the screen that held it back in the queue is closed, not in the same', async () => {
+        const { actor, hasModalOpenMock } = createMockActor('player');
+        hasModalOpenMock.mockImplementation(() => modal);
+        queue = new TickQueue(actor);
+        await turn(1);
+        ask(1);
+        modal = true;
+        await turn(2);
+        await turn(3);
+        modal = false;
+        closed.next({});
+        await turn(4);
+        expect(show).not.toHaveBeenCalled();
+        await turn(5);
+        expect(show).toHaveBeenCalledTimes(1);
     });
 
     it('waits again for a box that opens meanwhile', async () => {

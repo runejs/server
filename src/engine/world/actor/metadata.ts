@@ -1,4 +1,3 @@
-import type { ConstructedRegion } from '@engine/world/map/region';
 import type { CombatState } from '@plugins/combat/core/combat-state';
 import type { RegenerationState } from '@plugins/combat/core/regeneration';
 import type { Position } from '../position';
@@ -13,13 +12,6 @@ import type { Actor } from './actor';
  * @author jameskmonger
  */
 export type ActorMetadata = {
-    /**
-     * The custom constructed map region for this actor.
-     *
-     * TODO (jameskmonger) Should this live on Actor rather than on {@link Player}? I don't think NPCs can have a custom map.
-     */
-    customMap: ConstructedRegion;
-
     /**
      * The actor which the local actor is facing towards.
      */

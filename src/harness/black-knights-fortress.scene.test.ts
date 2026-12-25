@@ -13,6 +13,8 @@ import { clickInView } from './util/click-in-view';
 
 /** The fade's last cover, solid black. */
 const FULL_BLACK = 317;
+/** What the fade is played in (fade.ts). */
+const FADE = 120;
 
 /**
  * Black Knights' Fortress, as the 7 August 2006 rework has it, played through the client: Sir Amik turning away a
@@ -441,11 +443,11 @@ describe("Black Knights' Fortress", () => {
         expect(await cauldron()).toBe(0);
         const minimap = jest.spyOn(server().outgoingPackets, 'setMinimapState');
         const tabs = jest.spyOn(server().outgoingPackets, 'sendTabWidget');
-        const covers: { tick: number; black: boolean }[] = [];
+        const covers: { tick: number; widget: number }[] = [];
         const coverScreen = server().interfaceState.coverScreen.bind(server().interfaceState);
-        jest.spyOn(server().interfaceState, 'coverScreen').mockImplementation(widget => {
-            covers.push({ tick: scene.world.currentTick, black: widget === FULL_BLACK });
-            coverScreen(widget);
+        jest.spyOn(server().interfaceState, 'coverScreen').mockImplementation((widget, fill) => {
+            covers.push({ tick: scene.world.currentTick, widget });
+            return coverScreen(widget, fill);
         });
         const { result: lines, seen } = await observing(async () => {
             await useOn('rs:cabbage', 'Hole', { x: 3031, y: 3507 });
@@ -457,16 +459,18 @@ describe("Black Knights' Fortress", () => {
         });
         // Black between the throw and the scene, and again at the end; the minimap black and the tabs gone from the throw
         // to the end, not back for a moment in between: three videos of 2007
-        const blacks: number[] = [];
-        covers.forEach((cover, index) => {
-            const lasts = (covers[index + 1]?.tick ?? cover.tick) - cover.tick;
-            if (cover.black && covers[index - 1]?.black) {
-                blacks[blacks.length - 1] += lasts;
-            } else if (cover.black) {
-                blacks.push(lasts);
-            }
-        });
-        expect(blacks).toEqual([2, 1]);
+        const course = covers.map(({ tick, widget }) => [tick - covers[0].tick, widget]);
+        // The scene is there two ticks into the dark, which runs on over it; the light comes back eight ticks after it began to go
+        // (RVpmQL_ZljY, 12 March 2013, 7:13.6 to 7:18.6), and at the end as soon as the hole is there again (7:40.4)
+        expect(course.slice(0, 3)).toEqual([
+            [0, FADE],
+            [3, FULL_BLACK],
+            [8, FADE],
+        ]);
+        expect(course.slice(3).map(([tick, widget]) => [tick - course[3][0], widget])).toEqual([
+            [0, FADE],
+            [2, FADE],
+        ]);
         expect(minimap.mock.calls.map(([state]) => state)).toEqual([MinimapState.BLACK, MinimapState.BLACK, MinimapState.NORMAL]);
         const tabsBack = tabs.mock.calls.findIndex(([, widget]) => widget !== null);
         expect(tabsBack).toBe(2 * Object.values(tabIndex).length);
@@ -479,12 +483,15 @@ describe("Black Knights' Fortress", () => {
         // The films' sounds of 2013, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, BK_cauldron_bubbles
         const sounds = ofType(seen, 'message.PlaySound', 'soundId').map(shown => shown.id);
         expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 1415]);
-        // The Ruined Potion jingle (5), as the scene's camera takes over
+        // The Ruined Potion jingle (5), as the scene below is there, eight ticks after the throw; its camera two later, the witch's words sixteen
         const jingle = ofType(seen, 'message.PlayQuickSong', 'songId');
         expect(jingle.map(shown => shown.id)).toEqual([5]);
         // The area's music stops under it: the song "silence" (147), as recorded
         expect(ofType(seen, 'message.PlaySong', 'songId')).toContainEqual({ tick: jingle[0].tick, id: 147 });
-        expect(seen.some(o => o.type.startsWith('message.Cutscene') && o.tick === jingle[0].tick)).toBe(true);
+        const since = (tick: number | undefined) => (tick === undefined ? undefined : tick - jingle[0].tick);
+        expect(since(ofType(seen, 'self.animation').find(shown => shown.id === 4553)?.tick)).toBe(-8);
+        expect(since(seen.find(o => o.type.startsWith('message.Cutscene') && o.tick >= jingle[0].tick)?.tick)).toBe(2);
+        expect(since(seen.find(o => o.type === 'message.ShowChatboxWidget' && o.tick >= jingle[0].tick)?.tick)).toBe(16);
         // The witch cries and the captain panics
         const npcAnims = seen.filter(o => o.type === 'npc.animation').map(o => Number(o.animation));
         expect(npcAnims).toEqual(expect.arrayContaining([860, 2105]));

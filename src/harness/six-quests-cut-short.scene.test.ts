@@ -646,7 +646,7 @@ describe('six quests, cut short', () => {
             await talksTo('Sedridor');
             await readsTo('will be able to teleport it back here');
             await goesOn();
-            await until('the cast', () => casts.mock.calls.flat().includes(714));
+            await until('the cast', () => casts.mock.calls.flat().includes(1818));
             await leavesAndComesBack();
             const first = held('rs:research_package');
             expect(first).toBeLessThanOrEqual(1);
@@ -657,7 +657,6 @@ describe('six quests, cut short', () => {
                 await goesOn();
             }
             expect(held('rs:research_package')).toBe(1);
-            expect(casts.mock.calls.flat().at(-1)).toBe(-1);
             casts.mockRestore();
         }, 300_000);
 

@@ -11,6 +11,8 @@ import type { Lockstep } from './time';
 describe('the Wilderness level on screen', () => {
     const SURFACE = 381;
     const UNDERGROUND = 380;
+    /** What a fade is played in (fade.ts). */
+    const FADE = 120;
     /** North of Edgeville: the last row outside the Wilderness, and the first in it. */
     const OUTSIDE = { x: 3090, y: 3519 };
     const INSIDE = { x: 3090, y: 3520 };
@@ -89,7 +91,7 @@ describe('the Wilderness level on screen', () => {
         void fadeOut(self());
         await time.advance(6);
         await teleport(INSIDE);
-        expect(await shown()).toBe(317);
+        expect(await shown()).toBe(FADE);
         void fadeIn(self());
         await time.advance(5);
         expect(await shown()).toBe(SURFACE);

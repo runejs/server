@@ -3,11 +3,12 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
-import { type DialogueTree, Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, Emote, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { knowsOfRobbery } from '@plugins/npcs/draynor/bank-robbery/robbery-state';
 import { Mood } from '@plugins/quests/mesanim';
 import { bestAxe } from '@plugins/skills/woodcutting/axes';
 
@@ -16,8 +17,8 @@ import { bestAxe } from '@plugins/skills/woodcutting/axes';
  * Zanaris' dairy cow.
  *
  * The guard's lines, faces, sounds and ticks are OSRS capture 3202's; the lines it does not have are the OSRS wiki's
- * Transcript:Tree (Draynor guard). A player who has heard of the bank robbery gets a menu instead of "What's this all
- * about?": the guard by the bank tells of it, and he has no talk here yet.
+ * Transcript:Tree (Draynor guard). A player whom the guard by the bank has told of the robbery gets a menu instead of
+ * "What's this all about?".
  *
  * UNVERIFIED (OO-11): the faces of the lines the capture does not have; the face for seven of the eight cries at the axe,
  * all shown as the recorded one's; that each player's stew is their own guard's; and the tile the bowl falls on, which the
@@ -75,6 +76,49 @@ const leaveInPeace = (player: Player): boolean => {
     return true;
 };
 
+const BEFORE_THE_ROBBERY: DialogueTree = [
+    player => [Mood.quiz, `What's this all about?`],
+    guard => [
+        Mood.neutral,
+        `Hadn't you heard? You'd better go and talk to the other guard, the one by the bank door. He'll tell you all about it.`,
+    ],
+    guard => [Mood.neutral, `Go on, ask him what's wrong with the bank wall. He loves when people ask him that.`],
+    player => [Mood.neutral, `Ok, if you say so..`],
+];
+
+const AFTER_THE_ROBBERY: DialogueTree = [
+    options =>
+        titled('What would you like to say?', [
+            `This is about the bank robbery, right?`,
+            [
+                player => [Mood.neutral, `This is about the bank robbery, right?`],
+                guard => [Mood.neutral, `Yes, that's right. We're keeping the suspect under tight observation for the moment.`],
+                player => [Mood.confused, `Can't you just... I dunno... arrest him?`],
+                guard => [Mood.neutral, `I'm not meant to discuss the case. You know what confidentiality rules are like.`],
+                player => [Mood.neutral, `Fair enough.`],
+            ],
+            `You're not being very subtle up there.`,
+            [
+                player => [Mood.laugh, `You're not being very subtle up there.`],
+                guard => [Mood.angry, `I'd be doing a lot better if nits like you didn't come crowding around me all day!`],
+                player => [Mood.laugh, `But your legs are hanging down!`],
+                guard => [Mood.angry, `Go away!`],
+                player => [Mood.sad, `Please yourself!`],
+            ],
+            `Can I do anything to help?`,
+            [
+                player => [Mood.quiz, `Can I do anything to help?`],
+                guard => [
+                    Mood.quiz,
+                    `That's very kind of you. I'd rather like a nice bowl of stew, if you could fetch me one. I don't get many meal breaks.`,
+                ],
+                player => [Mood.confused, `You want a bowl of stew?`],
+                guard => [Mood.happy, `If you wouldn't mind...`],
+                player => [Mood.shifty, `I'll think about it!`],
+            ],
+        ]),
+];
+
 const talkToTree: objectInteractionActionHandler = async ({ player }) => {
     if (leaveInPeace(player)) {
         return;
@@ -86,13 +130,7 @@ const talkToTree: objectInteractionActionHandler = async ({ player }) => {
             guard => [Mood.angry, `Ssshhh! What do you want?`],
             player => [Mood.quiz, `Well, it's not every day you see a man up a tree.`],
             guard => [Mood.angry, `I'm trying to observe a suspect. Leave me alone!`],
-            player => [Mood.quiz, `What's this all about?`],
-            guard => [
-                Mood.neutral,
-                `Hadn't you heard? You'd better go and talk to the other guard, the one by the bank door. He'll tell you all about it.`,
-            ],
-            guard => [Mood.neutral, `Go on, ask him what's wrong with the bank wall. He loves when people ask him that.`],
-            player => [Mood.neutral, `Ok, if you say so..`],
+            ...(knowsOfRobbery(player) ? AFTER_THE_ROBBERY : BEFORE_THE_ROBBERY),
         ]);
         return;
     }

@@ -6,6 +6,7 @@ describe('the overlay on the game view', () => {
     const RUN_COUNT = 24;
     const LEVEL = 381;
     const BLACK = 317;
+    const FADE = 120;
     let sent: number[];
     let state: InterfaceState;
 
@@ -37,6 +38,19 @@ describe('the overlay on the game view', () => {
         state.coverScreen(BLACK);
         state.uncoverScreen();
         expect(sent).toEqual([LEVEL, BLACK, LEVEL]);
+    });
+
+    it('is filled before it is shown, and shown again when it is there already: its animation starts afresh', () => {
+        state.openScreenOverlayWidget(LEVEL);
+        const filled: number[][] = [];
+        const first = state.coverScreen(FADE, () => filled.push([...sent]));
+        const second = state.coverScreen(FADE, () => filled.push([...sent]));
+        expect(filled).toEqual([[LEVEL], [LEVEL, FADE]]);
+        expect(sent).toEqual([LEVEL, FADE, FADE]);
+        expect([state.isCoveredBy(first), state.isCoveredBy(second)]).toEqual([false, true]);
+        state.uncoverScreen();
+        expect(sent).toEqual([LEVEL, FADE, FADE, LEVEL]);
+        expect(state.isCoveredBy(second)).toBe(false);
     });
 
     it('does not break the black when the place changes under it', () => {
