@@ -1,3 +1,4 @@
+import { findNpc } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -149,7 +150,11 @@ describe('six quests, cut short', () => {
     describe('Prince Ali Rescue', () => {
         const KIT = ['rs:bronze_key', 'rs:wig', 'rs:pink_skirt', 'rs:paste'];
         const IN_THE_CELL: Tile = [3123, 3242];
-        const prince = (key = 'rs:prince_ali') => npcOf(key);
+        /** The prince where he stands, as himself or in Keli's clothes: the same NPC under another number. */
+        const prince = (key = 'rs:prince_ali') => {
+            const he = npcOf('rs:prince_ali');
+            return he?.id === findNpc(key).gameId ? he : undefined;
+        };
         const keli = () => npcOf('rs:lady_keli');
 
         it('leaves Keli and the rope to whoever walks off from the box, or teleports from it', async () => {
@@ -181,7 +186,7 @@ describe('six quests, cut short', () => {
             expect([!!prince('rs:prince_ali:921'), stage(PRINCE_ALI)]).toEqual([true, 100]);
             await hero.shutsTheWindow();
             await hero.untilGone();
-            await until('the prince himself', () => !!prince() && !prince('rs:prince_ali:921'), 210);
+            await until('the prince himself', () => !!prince(), 210);
             await hero.comesBack();
             expect([stage(PRINCE_ALI), ...KIT.map(key => held(key))]).toEqual([100, 0, 0, 0, 0]);
         }, 300_000);

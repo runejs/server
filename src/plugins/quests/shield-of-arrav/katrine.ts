@@ -4,7 +4,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Player } from '@engine/world/actor/player/player';
 import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
-import { takeItems } from '@plugins/travel/fare';
+import { takeExactly } from '@plugins/travel/fare';
 import { BlackArm, PHOENIX_CROSSBOW, carried, gangsOf, isPhoenix, setBlackArm } from './stages';
 
 /**
@@ -144,7 +144,7 @@ export const crossbowsYet = (player: Player): DialogueTree => {
             player => [Mood.happy, `Yes, I have.`],
             text => `You give the crossbows to Katrine.`,
             execute(() => {
-                takeItems(player, gameId(PHOENIX_CROSSBOW), CROSSBOWS_WANTED);
+                takeExactly(player, [PHOENIX_CROSSBOW, CROSSBOWS_WANTED]);
                 setBlackArm(player, BlackArm.joined);
             }),
             katrine => [Mood.neutral, `Ok. You can join our gang now. Feel free to enter any of the rooms of the ganghouse.`],

@@ -8,7 +8,9 @@ import { animationIds } from '@engine/world/config/animation-ids';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { TELEPORT_ANIMATION, TELEPORT_GRAPHIC, TELEPORT_GRAPHIC_HEIGHT, TELEPORT_SOUND } from '@plugins/objects/levers/lever-teleport';
 import { Mood } from '@plugins/quests/mesanim';
+import { waitsThere } from '@plugins/quests/waits-there';
 import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
+import { takeExactly } from '@plugins/travel/fare';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
 
 /**
@@ -161,7 +163,7 @@ const handOverTalisman = (player: Player): DialogueTree => {
     return [
         player => [Mood.neutral, `Ok, here you are.`],
         execute(() => {
-            player.removeFirstItem(TALISMAN);
+            takeExactly(player, [TALISMAN, 1]);
             player.setQuestProgress(QUEST_ID, Stage.givenTalisman);
         }),
         text => `You hand the Talisman to the wizard.`,
@@ -223,12 +225,10 @@ const retrievesPackage = async (player: Player, wizard: Npc): Promise<void> => {
     wizard.playAnimation(TELEPORT_ANIMATION);
     wizard.playGraphics({ id: TELEPORT_GRAPHIC, height: TELEPORT_GRAPHIC_HEIGHT });
     wizard.playSound(TELEPORT_SOUND);
-    try {
-        await player.delayManager.scriptDelay(RETRIEVING);
-    } catch {
+    const waited = await waitsThere(player, RETRIEVING);
+    wizard.playAnimation(animationIds.reset);
+    if (!waited) {
         return;
-    } finally {
-        wizard.playAnimation(animationIds.reset);
     }
     await dialogue(
         [player, { npc: wizard, key: 'wizard' }],

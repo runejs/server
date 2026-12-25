@@ -1,12 +1,12 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { Mood } from '@plugins/quests/mesanim';
-import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
-import { gameId } from '@engine/config/item-keys';
 import { type GoTo, converse } from '@plugins/quests/conversation';
+import { Mood } from '@plugins/quests/mesanim';
+import { coinsHeld, payCoins, takeExactly } from '@plugins/travel/fare';
 import { NEW_KEY_PRICE, lostTheKey, osmanCanMakeKey } from './recipes';
 import {
     BLONDE_WIG,
@@ -179,8 +179,7 @@ const itemsTalk = (player: Player): DialogueTree => {
         return [
             osman => [Mood.shifty, `Well done; we can make the key now.`],
             execute(() => {
-                takeItems(player, gameId(KEY_PRINT), 1);
-                takeItems(player, gameId(BRONZE_BAR), 1);
+                takeExactly(player, [KEY_PRINT, 1], [BRONZE_BAR, 1]);
                 setKeyStatus(player, KeyStatus.made);
             }),
             text => `Osman takes the key imprint and the bronze bar.`,

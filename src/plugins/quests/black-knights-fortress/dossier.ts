@@ -2,6 +2,7 @@ import type { itemInteractionActionHandler } from '@engine/action/pipe/item-inte
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Interruption } from '@engine/world/actor/interruption';
+import { isDying } from '@plugins/combat/core/combat-state';
 import { DOSSIER } from './stages';
 
 /**
@@ -35,6 +36,15 @@ const WALKING_AWAY: Interruption[] = ['movement', 'interaction'];
 
 export const readDossier: itemInteractionActionHandler = async ({ player }) => {
     let walkedAway = false;
+    const { x, y, level } = player.position;
+    /** Whether they still stand there to read it: neither walked off nor teleported, dead or out of the world. */
+    const reads = (): boolean =>
+        !walkedAway &&
+        player.inWorld &&
+        !isDying(player) &&
+        player.position.x === x &&
+        player.position.y === y &&
+        player.position.level === level;
     const watching = player.interrupted$.subscribe(reason => {
         if (WALKING_AWAY.includes(reason)) {
             walkedAway = true;
@@ -42,7 +52,7 @@ export const readDossier: itemInteractionActionHandler = async ({ player }) => {
     });
     try {
         await activeWorld.ticks(READS_AFTER);
-        if (walkedAway) {
+        if (!reads()) {
             return;
         }
         player.playAnimation(READING);
@@ -54,7 +64,7 @@ export const readDossier: itemInteractionActionHandler = async ({ player }) => {
         }
         await activeWorld.ticks(EXPLODES_AFTER - BOX_SHUTS_AFTER);
         const slot = player.inventory.findIndex(gameId(DOSSIER));
-        if (walkedAway || slot === -1) {
+        if (!reads() || slot === -1) {
             return;
         }
         player.removeItem(slot);
