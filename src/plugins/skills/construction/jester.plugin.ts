@@ -12,9 +12,9 @@ import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { emotes } from '@plugins/buttons/player-emotes.plugin';
-import { isFree } from '@plugins/combat/core/squares';
 import { Mood } from '@plugins/quests/mesanim';
 import type { LandscapeObject } from '@runejs/filestore';
+import { besideOf } from './beside';
 import { type Home, homeOf } from './home';
 import { endGame, offerPrize } from './prizes';
 import { piecesOf } from './rooms';
@@ -101,11 +101,6 @@ const goes = async (home: Home, show: Show, last: string): Promise<void> => {
     }
 };
 
-const besideBox = (player: Player, { x, y, level }: LandscapeObject): Position => {
-    const around = Array.from({ length: 16 }, (_, i) => new Position(x - 1 + (i % 4), y - 1 + Math.floor(i / 4), level));
-    return around.find(tile => isFree(player, tile)) ?? player.position.copy();
-};
-
 const perform = async (player: Player, home: Home, show: Show): Promise<void> => {
     const { box } = show;
     const { instance } = home;
@@ -131,7 +126,7 @@ const perform = async (player: Player, home: Home, show: Show): Promise<void> =>
     if (!(await at(When.PUFF))) {
         return;
     }
-    const stands = besideBox(player, box);
+    const stands = besideOf(player, home, box);
     instance.playGraphic(stands, BOX_OPENS.id, BOX_OPENS.height);
     if (!(await at(When.COMES))) {
         return;
@@ -220,7 +215,7 @@ const copied: buttonActionHandler = async ({ player, buttonId }) => {
     show.judged.add(player);
     if (emotes[buttonId].animationId !== show.emote) {
         player.sendMessage('You got it wrong.');
-        player.music.jingle('game_lose');
+        player.music.jingle('rs:game_lose');
         return;
     }
     const score = (show.scores.get(player) ?? 0) + 1;
@@ -228,7 +223,7 @@ const copied: buttonActionHandler = async ({ player, buttonId }) => {
     player.sendMessage(`You got it right! Your score: ${score}`);
     if (score === TO_WIN) {
         player.sendMessage('You win!');
-        player.music.jingle('game_win');
+        player.music.jingle('rs:game_win');
         endGame(home, 'jester', player);
         await goes(home, show, `${player.displayName} is the winner!`);
     }

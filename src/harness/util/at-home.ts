@@ -45,6 +45,8 @@ export class AtHome {
 
     /** Puts the player in the house they have, by its portal. */
     public async goHome(building = false): Promise<void> {
+        // As the way in by the portal does: whatever was open is shut
+        this.self.interfaceState.closeAllSlots();
         arriveHome(this.self, building);
         await this.time.advance(3);
     }
@@ -149,6 +151,7 @@ export class AtHome {
     /** Presses a button of House Options, behind the button of the options tab. */
     public async houseOption(button: number): Promise<void> {
         await this.player.openTab(HOUSE_OPTIONS.tab);
+        await this.time.advance(1);
         await this.player.click(`widget:${(HOUSE_OPTIONS.tabWidget << 16) | HOUSE_OPTIONS.opens}`);
         await this.until(async () => (await this.player.look(0)).interfaces.tabArea === HOUSE_OPTIONS.widget);
         await this.press(HOUSE_OPTIONS.widget, button);
@@ -156,8 +159,13 @@ export class AtHome {
 
     /** What stands in the house on a server's say, walls and windows too, which have no name for the client to tell. */
     public standing(id: number): number {
-        const placed = [...this.self.instance.chunkModifications.values()].flatMap(({ mods }) => [...mods.values()]);
-        return placed.flatMap(({ spawnedObjects }) => spawnedObjects).filter(({ objectId }) => objectId === id).length;
+        const { instance } = this.self;
+        const mods = [...instance.chunkModifications.values()].flatMap(chunk => [...chunk.mods.values()]);
+        const isIt = ({ objectId }: { objectId: number }): boolean => objectId === id;
+        const hidden = mods.flatMap(({ hiddenObjects }) => hiddenObjects).filter(isIt).length;
+        return (
+            mods.flatMap(({ spawnedObjects }) => spawnedObjects).filter(isIt).length + instance.map!.allObjects.filter(isIt).length - hidden
+        );
     }
 
     /** Chooses the picture at this place of a furniture menu, once it is up. */

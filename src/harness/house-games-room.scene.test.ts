@@ -118,12 +118,16 @@ describe("a house's games room", () => {
                 (one, other) => fits.filter(each => each.includes(other)).length - fits.filter(each => each.includes(one)).length,
             )[0];
             await openBoard(turn);
+            const jingles = jest.spyOn(turn.self.music, 'jingle');
             const heard = (await turn.hears(() => press(turn, best))).map(({ id }) => id);
             const now = await word(host);
             // The board is off the client as well
             expect((await channelOf(turn).look(0)).interfaces.chatbox).not.toBe(Id.board);
             // poh_select for every guess but the one that has the word, which has its jingle alone
             expect(heard.filter(id => id === 970)).toHaveLength(now.includes('_') ? 1 : 0);
+            // And that the client is told of it
+            expect(jingles.mock.results.map(({ value }) => value)).toEqual(now.includes('_') ? [] : [true]);
+            jingles.mockRestore();
             if (now === shown) {
                 wrong.add(best);
             }
@@ -211,6 +215,7 @@ describe("a house's games room", () => {
             const stood = who.self.position.copy();
             for (let shot = 1; shot <= 10; shot++) {
                 // Not while the last hoop is on it: it turns back into the bare one under the mouse
+                await host.until(() => host.standing(STICK) === 1);
                 await who.until(async () => (await who.see(STICK)).length === 1);
                 await who.use(STICK, 'Hoop');
                 const row = who === host ? 0 : 1;

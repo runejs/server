@@ -139,6 +139,7 @@ describe("a house's workshop", () => {
         const ARROWS = ['rs:iron_arrow', 'rs:bronze_arrow', 'rs:steel_arrow', 'rs:headless_arrow', 'rs:mithril_arrow'];
         await bySpot({ x: 5, y: 4 });
         give('rs:broken_arrow', 3);
+        await time.advance(1);
         const before = xp('fletching');
         for (let left = 2; left >= 0; left--) {
             // hammering_3
@@ -154,14 +155,15 @@ describe("a house's workshop", () => {
 
     it('mends Barrows armour for less than a smith asks, and only once it is paid', async () => {
         home.self.inventory.add({ itemId: WORN_HELM, amount: 1, data: { durability: 500 } });
+        await time.advance(1);
         await home.useOn(WORN_HELM, Bench.armour);
         await home.choose('Click here to continue');
         await home.choose('Yes, please');
-        await time.advance(2);
-        expect(await home.chat()).toContain("You can't afford that.");
+        await home.says("You can't afford that.");
         expect(home.held(WORN_HELM)).toBe(1);
         // 500 points of 60 coins, a quarter off at level 50
         home.self.giveItem({ itemId: gameId('rs:coins'), amount: 22_501 });
+        await time.advance(1);
         await home.useOn(WORN_HELM, Bench.armour);
         await home.choose('Click here to continue');
         await home.choose('Yes, please');

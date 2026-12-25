@@ -66,7 +66,10 @@ describe("a house's party games", () => {
         await time.advance(4);
         expect(await host.see(Id.openBox)).toHaveLength(1);
         await host.until(async () => (await npc('Jacky Jester')) !== undefined, 8);
-        const jester = (await npc('Jacky Jester'))!.index;
+        const { index: jester, at: his } = (await npc('Jacky Jester'))!;
+        // In the room with his box, and the player beside him
+        expect([his.x - GARDEN.x, his.y - GARDEN.y - 8].every(tile => tile >= 0 && tile < 8)).toBe(true);
+        await player.walkTo(his.x > GARDEN.x + 3 ? his.x - 1 : his.x + 1, Math.max(his.y, GARDEN.y + 10));
         await player.openTab(Tab.EMOTES);
         const buttonOf = (animation: number): number =>
             Number(Object.keys(emotes).find(button => emotes[Number(button)].animationId === animation));
@@ -88,6 +91,7 @@ describe("a house's party games", () => {
         };
         // His bow as he comes is not for copying
         await time.advance(8);
+        const jingles = jest.spyOn(host.self.music, 'jingle');
         const wrong = await next();
         await does(buttonOf(wrong) === 1 ? 2 : 1);
         await says('You got it wrong.', 2);
@@ -96,6 +100,9 @@ describe("a house's party games", () => {
             await says(`You got it right! Your score: ${score}`, 2);
         }
         await says('You win!', 1);
+        expect(jingles.mock.calls.map(([key]) => key)).toEqual(['rs:game_lose', 'rs:game_win']);
+        expect(jingles.mock.results.map(({ value }) => value)).toEqual([true, true]);
+        jingles.mockRestore();
         // pop2 as his box shuts
         expect((await host.hears(() => time.advance(4))).map(({ id }) => id)).toContain(2215);
         expect(await npc('Jacky Jester')).toBeUndefined();
