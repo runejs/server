@@ -97,12 +97,20 @@
     "rs:battle_mage_zamorak": {
         "as": "rs:battle_mage",
         "extends": "rs:battle_mage_base",
-        "combat": { "spell": "rs:flames_of_zamorak" }
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
+        "combat": {
+            "spell": "rs:flames_of_zamorak",
+            "sounds": { "defend": 516, "death": 512 }
+        }
     },
     "rs:battle_mage_saradomin": {
         "as": "rs:battle_mage:913",
         "extends": "rs:battle_mage_base",
-        "combat": { "spell": "rs:saradomin_strike" }
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
+        "combat": {
+            "spell": "rs:saradomin_strike",
+            "sounds": { "defend": 516, "death": 512 }
+        }
     },
     "rs:battle_mage_guthix": {
         "as": "rs:battle_mage:914",

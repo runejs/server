@@ -6231,11 +6231,17 @@
             "defend": 19,
             "death": 20
         },
+        "___unverified": "UNVERIFIED (MT-61): the wolf's sounds, as Lost City 289 has it. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "falls_after": 1,
             "___falls_after": "It rears to fall 0.8 seconds after the last blow, 0.12 into its death's sequence, and is gone 1.8 after it: Nhgp_fe9Ld4 (9 March 2013), 3:30.3 to 3:32.1. _YOX1OcqCvI (18 April 2007), 1:06.1, runs at twice its speed there and fits.",
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 909,
+                "defend": 912,
+                "death": 911
+            }
         },
         "drop_table": [
             {
@@ -9717,11 +9723,17 @@
             "defend": 285,
             "death": 287
         },
+        "___unverified": "UNVERIFIED (MT-61): its sounds are Kraka's and Pee Hat's, by Jagex's names; Lost City 377 gives it the death for its block. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 862,
+                "defend": 864,
+                "death": 863
+            }
         },
         "drop_table": [
             {
@@ -10712,7 +10724,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -11171,7 +11188,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -11630,7 +11652,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -12089,7 +12116,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -12548,7 +12580,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -12983,7 +13020,12 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -13424,7 +13466,12 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -14311,7 +14358,12 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -15198,7 +15250,12 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -15639,7 +15696,12 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -17060,7 +17122,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -17493,7 +17560,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -18364,7 +18436,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -19235,7 +19312,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -19668,7 +19750,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -21957,7 +22044,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -22038,7 +22130,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -22119,7 +22216,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -22200,7 +22302,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -22281,7 +22388,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 8
+            "aggression_radius": 8,
+            "sounds": {
+                "attack": 871,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -22383,7 +22495,12 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -25472,12 +25589,18 @@
             "defend": 1200,
             "death": 1201
         },
+        "___unverified": "UNVERIFIED (MT-61): its death is by the sound's name alone (beast_death); its attack and its block are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "aggressive": true,
             "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
-            "aggression_radius": 3
+            "aggression_radius": 3,
+            "sounds": {
+                "attack": 1262,
+                "defend": 1264,
+                "death": 1263
+            }
         },
         "drop_table": [
             {
@@ -29027,7 +29150,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 790
+                "attack": 790,
+                "defend": 789,
+                "death": 787
             }
         },
         "drop_table": [
@@ -29199,7 +29324,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 790
+                "attack": 790,
+                "defend": 789,
+                "death": 787
             }
         },
         "drop_table": [
@@ -29371,7 +29498,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 790
+                "attack": 790,
+                "defend": 789,
+                "death": 787
             }
         },
         "drop_table": [
@@ -29456,7 +29585,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 790
+                "attack": 790,
+                "defend": 789,
+                "death": 787
             }
         },
         "drop_table": [
@@ -29628,7 +29759,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 790
+                "attack": 790,
+                "defend": 789,
+                "death": 787
             }
         },
         "drop_table": [
@@ -36166,7 +36299,8 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 369,
-                "defend": 657
+                "defend": 657,
+                "death": 370
             }
         },
         "drop_table": [
@@ -36225,7 +36359,8 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 369,
-                "defend": 657
+                "defend": 657,
+                "death": 370
             }
         },
         "drop_table": [
@@ -36477,7 +36612,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 1615,
+                "attack": 1623,
                 "defend": 1622,
                 "death": 1621
             }
@@ -36843,7 +36978,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 1615,
+                "attack": 1623,
                 "defend": 1622,
                 "death": 1621
             }
@@ -37209,7 +37344,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 1615,
+                "attack": 1623,
                 "defend": 1622,
                 "death": 1621
             }
