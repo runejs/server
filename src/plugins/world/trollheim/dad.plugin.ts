@@ -240,7 +240,8 @@ const killed: npcDefeatActionHandler = ({ npc, killer }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:dad',
     hooks: [
-        { type: 'npc_interaction', npcs: DAD, options: 'talk-to', walkTo: true, handler: talk },
+        // Behind any quest that speaks through him, as Troll Stronghold will
+        { type: 'npc_interaction', npcs: DAD, options: 'talk-to', walkTo: true, mayPass: true, priority: -20, handler: talk },
         { type: 'npc_interaction', npcs: DAD, options: 'attack', walkTo: true, approachRange: CALLS_WITHIN, handler: attack },
         { type: 'npc_attack', npcs: DAD, handler: swing },
         // After whatever has him strike back at the same blow
