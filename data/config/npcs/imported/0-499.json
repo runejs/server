@@ -17533,13 +17533,9 @@
                 "death": 512
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ]
+        "___nothing": {
+            "drops": "nothing at all, no bones: the RuneScape wiki, 21 October 2006 (\"always drops none, other drops none\"), and Lost City 377"
+        }
     },
     "rs:lucien:273": {
         "cache": {
