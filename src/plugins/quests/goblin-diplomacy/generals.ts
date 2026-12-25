@@ -73,7 +73,7 @@ const quarrels = (goTo: GoTo<Label>): DialogueTree[] => [
         wartface => [Mood.goblin, `Human! What colour armour they wearing out there?`],
         player => [Mood.neutral, `Half of them are wearing red and half of them green.`],
         wartface => [Mood.goblin, `Shut up human! They wearing green armour really! Human lying because he scared of you!`],
-        bentnoze => [Mood.goblin, `Human scared of me not you? Then you think me bigger general!`],
+        bentnoze => [Mood.goblin, `Human scared of me not you! Then you think me bigger general!`],
         wartface => [Mood.goblin, `What? Me mean...`],
         wartface => [Mood.goblin, `Shut up! Me bigger general!`],
         goTo('topics'),
