@@ -490,7 +490,7 @@ class CutsceneRun {
 
     /**
      * Shows each line in the chatbox and waits for the player to click on. The cutscene's clock stands still until
-     * they have; closing the chatbox skips the rest of the lines.
+     * they have, but the light goes on changing; closing the chatbox skips the rest of the lines.
      */
     private async speak(lines: DialogueLine[]): Promise<void> {
         for (const line of lines) {
@@ -500,14 +500,26 @@ class CutsceneRun {
             // A line without continue is up as soon as it is shown, and the clock goes on
             const options = line.continue === false ? { held: true } : undefined;
             let shown: boolean;
+            let waiting = !options;
+            void this.fadeWhile(() => waiting);
             try {
                 shown = await Promise.race([dialogue(participants, [dialogueLine(line)], options), this.aborted.then(() => false)]);
             } catch {
                 shown = false;
+            } finally {
+                waiting = false;
             }
             if (!shown || this.abortedBy) {
                 return;
             }
+        }
+    }
+
+    /** Goes on with a fade under way, a step a tick, while the clock stands still. */
+    private async fadeWhile(waiting: () => boolean): Promise<void> {
+        while (this.fading && waiting() && !this.abortedBy) {
+            this.stepFade();
+            await this.tick();
         }
     }
 

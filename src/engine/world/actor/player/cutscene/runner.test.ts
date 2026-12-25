@@ -15,6 +15,13 @@ jest.mock('@engine/world', () => ({
     },
 }));
 
+/** The line in the chatbox, until the tests click it away. */
+let mockRead: ((shown: boolean) => void) | null = null;
+jest.mock('@engine/world/actor/dialogue', () => ({
+    ...jest.requireActual('@engine/world/actor/dialogue'),
+    dialogue: () => new Promise<boolean>(resolve => (mockRead = resolve)),
+}));
+
 const tick = async (count = 1): Promise<void> => {
     for (let i = 0; i < count; i++) {
         mockWaiting.splice(0).forEach(resolve => resolve());
@@ -115,12 +122,55 @@ describe('playing cutscenes', () => {
         const played = playCutscene(player, { ...threeTicks('dark'), lightens: true }, { onPutBack: failing }).catch(
             error => error.message,
         );
-        await tick(3);
+        await tick(4);
         expect(covers).toEqual([96]);
         await tick(4);
         expect(covers).toEqual([96, 98, 97, null]);
         await expect(played).resolves.toBe('no such reward');
         expect(player.lock.has('cutscene')).toBe(false);
+    });
+
+    it('goes on lightening while a line waits to be read, a step a tick and no faster after it', async () => {
+        const { player, covers } = watcher();
+        const lit = {
+            ...threeTicks('lit'),
+            steps: [
+                { at: 0, darkness: 4 },
+                { at: 0, fade: 'in' },
+                { at: 0, dialogue: [{ who: 'player', text: 'Oh, be quiet...' }] },
+            ],
+        };
+        const played = playCutscene(player, Cutscene.parse(lit));
+        await tick();
+        expect(covers).toEqual([317, 96]);
+        await tick();
+        expect(covers).toEqual([317, 96, 98]);
+        // Clicked away within the next tick
+        mockRead!(true);
+        await new Promise(resolve => setImmediate(resolve));
+        expect(covers).toEqual([317, 96, 98, 97]);
+        await tick(4);
+        expect(covers).toEqual([317, 96, 98, 97, null]);
+        await expect(played).resolves.toBe('finished');
+    });
+
+    it('stays dark while a line waits, when the light is told to come after it', async () => {
+        const { player, covers } = watcher();
+        const dark = {
+            ...threeTicks('dark'),
+            steps: [
+                { at: 0, darkness: 4 },
+                { at: 0, dialogue: [{ who: 'player', text: 'Oh, be quiet...' }] },
+                { at: 0, fade: 'in' },
+            ],
+        };
+        const played = playCutscene(player, Cutscene.parse(dark));
+        await tick(5);
+        expect(covers).toEqual([317]);
+        mockRead!(true);
+        await tick(5);
+        expect(covers).toEqual([317, 96, 98, 97, null]);
+        await expect(played).resolves.toBe('finished');
     });
 
     it('lets another start once the first is over', async () => {

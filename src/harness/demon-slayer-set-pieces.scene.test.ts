@@ -174,11 +174,17 @@ describe("Gypsy Aris's vision", () => {
         void playArisVision(owner).then(result => (outcome = result));
         const read: string[] = [];
         let lookedLikeWally = false;
+        const coversWhileReading: (number | null)[] = [];
         const chat = new Conversation(player, time);
         let previous = '';
         for (let tick = 0; tick < 80 && outcome === null; tick++) {
             lookedLikeWally ||= owner.savedMetadata.npcTransformation === WALLY;
             const shown = await chat.text();
+            // A slow reader of Aris's first line, over the well
+            while (coversWhileReading.length < 5 && shown.some(text => text.startsWith('Wally managed to arrive'))) {
+                coversWhileReading.push(owner.interfaceState.screenOverlayWidget);
+                await time.advance(1);
+            }
             read.push(...shown.filter(text => !read.includes(text)));
             const current = JSON.stringify(shown);
             if (current === previous && shown.includes('Click here to continue')) {
@@ -189,6 +195,7 @@ describe("Gypsy Aris's vision", () => {
             previous = current;
             await time.advance(1);
         }
+        seen.light = coversWhileReading;
         seen.vision = {
             outcome,
             wally: lookedLikeWally,
@@ -281,6 +288,13 @@ describe("Gypsy Aris's vision", () => {
         });
         expect(vision.back).toEqual(vision.start);
         expect(vision.tabsBack).toEqual(tabsBefore);
+    });
+
+    it('lights up on the well as Aris speaks, and stays so until she has been read', () => {
+        // As far as the fade had come when her line was first seen, and on to the full light
+        expect(seen.light).toHaveLength(5);
+        expect([96, 98, 97, null]).toEqual(expect.arrayContaining(seen.light as (number | null)[]));
+        expect((seen.light as (number | null)[]).slice(-2)).toEqual([null, null]);
     });
 
     it('stages the strike and the boast on the recorded tiles and ticks, the cry a box the game times', () => {
