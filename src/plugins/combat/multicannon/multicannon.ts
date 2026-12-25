@@ -10,6 +10,7 @@ import { projectileLockOn } from '@engine/world/actor/util';
 import { hasLineOfSight, hasLineOfWalk } from '@engine/world/map/line-of-sight';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
+import type { World } from '@engine/world/world';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onObstacle } from '@plugins/skills/agility/obstacles';
 import { takeItems } from '@plugins/travel/fare';
@@ -81,9 +82,20 @@ interface Cannon {
     facing: number | null;
 }
 
-/** Every cannon in the world, by its owner's name: they stand there with or without them. */
-const cannons = new Map<string, Cannon>();
-let keepingTime = false;
+/** Every cannon in a world, by its owner's name: they stand there with or without them. */
+interface Emplacements {
+    cannons: Map<string, Cannon>;
+    keepingTime: boolean;
+}
+const inWorlds = new WeakMap<World, Emplacements>();
+const emplacements = (): Emplacements => {
+    let here = inWorlds.get(activeWorld);
+    if (!here) {
+        here = { cannons: new Map(), keepingTime: false };
+        inWorlds.set(activeWorld, here);
+    }
+    return here;
+};
 
 const noted = (player: Player, key: string): number => Number(player.savedMetadata[key]) || 0;
 const note = (player: Player, key: string, amount: number): void => {
@@ -97,7 +109,7 @@ const note = (player: Player, key: string, amount: number): void => {
 export const partsOut = (player: Player): number => noted(player, PARTS_KEY);
 export const ballsIn = (player: Player): number => noted(player, BALLS_KEY);
 
-export const cannonOf = (player: Player): Cannon | undefined => cannons.get(player.username);
+export const cannonOf = (player: Player): Cannon | undefined => emplacements().cannons.get(player.username);
 
 const middleOf = ({ at }: Cannon): Position => new Position(at.x + 1, at.y + 1, at.level);
 
@@ -128,7 +140,7 @@ const stand = (cannon: Cannon, parts: number): void => {
 };
 
 const takeAway = (cannon: Cannon): void => {
-    cannons.delete(cannon.owner);
+    emplacements().cannons.delete(cannon.owner);
     cannon.facing = null;
     activeWorld.globalInstance.despawnGameObject(cannon.object);
 };
@@ -144,7 +156,7 @@ const hasRoom = (middle: Position): boolean => {
         const put = globalInstance.getInstancedChunk(at).mods.get(at.key)?.spawnedObjects ?? [];
         return canStandAt(globalInstance, at) && put.length === 0 && hasLineOfWalk(middle, at) && hasLineOfWalk(at, middle);
     };
-    const overAnother = [...cannons.values()].some(({ at }) => {
+    const overAnother = [...emplacements().cannons.values()].some(({ at }) => {
         const [x, y] = [at.x + 1 - middle.x, at.y + 1 - middle.y];
         return at.level === middle.level && Math.max(Math.abs(x), Math.abs(y)) < 3;
     });
@@ -207,7 +219,7 @@ export const setUp = async (player: Player): Promise<void> => {
     }
     const at = new Position(middle.x - 1, middle.y - 1, middle.level);
     const cannon: Cannon = { owner: player.username, at, parts: 0, object: objectOf(at, 1), goneAt: 0, facing: null };
-    cannons.set(player.username, cannon);
+    emplacements().cannons.set(player.username, cannon);
     player.face(middle);
     put(player, cannon, 1);
     void keepTime();
@@ -428,14 +440,15 @@ const turn = (cannon: Cannon, facing: number): void => {
 
 /** The cannons' own clock, for as long as one stands anywhere. */
 const keepTime = async (): Promise<void> => {
-    if (keepingTime) {
+    const here = emplacements();
+    if (here.keepingTime) {
         return;
     }
-    keepingTime = true;
+    here.keepingTime = true;
     try {
-        while (cannons.size > 0) {
+        while (here.cannons.size > 0) {
             await activeWorld.ticks(1);
-            for (const cannon of [...cannons.values()]) {
+            for (const cannon of [...here.cannons.values()]) {
                 if (activeWorld.currentTick >= cannon.goneAt) {
                     takeAway(cannon);
                     activeWorld.findPlayer(cannon.owner)?.sendMessage('Your cannon has decayed.');
@@ -445,6 +458,6 @@ const keepTime = async (): Promise<void> => {
             }
         }
     } finally {
-        keepingTime = false;
+        here.keepingTime = false;
     }
 };

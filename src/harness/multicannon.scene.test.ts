@@ -12,6 +12,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { placeBystander } from './util/bystander';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The dwarf multicannon (combat/multicannon), put together, loaded and fired by the clicks a player makes, on the open beach by Rellekka,
@@ -44,7 +45,7 @@ describe('the dwarf multicannon', () => {
         inventory: (number | { itemId: number; amount: number })[],
         questDone = true,
     ): Promise<void> => {
-        scene = await Scene.create({ seed: 377 });
+        scene = await Scene.create({ seed: 377, leaveOutNpcSpawns: [] });
         if (questDone) {
             // Stands in for the quest until the server has it
             questMap[QUEST] = new Quest({
@@ -84,9 +85,7 @@ describe('the dwarf multicannon', () => {
     const add = async (item: number, on: number, done: () => boolean): Promise<void> => {
         await clickItem(item, 'Use');
         await time.advance(1);
-        const object = await refOf(on);
-        const row = (await player.menuFor(object)).menu.find(({ option }) => option.startsWith('Use'))!;
-        await player.click(object, row.option);
+        await clickInView(player, time, await refOf(on), 'Use');
         await until(done);
     };
     const setUp = async (): Promise<void> => {
@@ -97,7 +96,7 @@ describe('the dwarf multicannon', () => {
         await add(FURNACE, 9, () => partsOut(self()) === 4);
     };
     const clickCannon = async (option: string): Promise<void> => {
-        await player.click(await refOf(CANNON), option);
+        await clickInView(player, time, await refOf(CANNON), option);
     };
     const beside = (dx: number, dy: number, key = 'rs:hill_giant'): Promise<Npc> =>
         scene.world.spawnNpc(
