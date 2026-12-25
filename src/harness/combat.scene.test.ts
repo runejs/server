@@ -292,8 +292,8 @@ describe('running behind a fence from a goblin', () => {
 });
 
 /**
- * Dying: a player with one hitpoint stands where a scorpion will find them. The death animation plays on the
- * tick the killing hit lands, "Oh dear, you are dead!" is said, and the player is back in Lumbridge with full
+ * Dying: a player with one hitpoint stands where a scorpion will find them. The death animation plays three ticks after
+ * the killing hit lands, "Oh dear, you are dead!" is said, and the player is back in Lumbridge with full
  * hitpoints and nothing lost.
  */
 describe('dying to a scorpion', () => {
@@ -325,11 +325,11 @@ describe('dying to a scorpion', () => {
         await scene.destroy();
     });
 
-    it('plays the death animation on the tick the killing hit lands', () => {
+    it('plays the death animation three ticks after the killing hit lands', () => {
         const death = died.find(observation => observation.type === 'self.animation' && observation.id === DEATH);
         const killingHit = died.filter(observation => observation.type === 'self.hit' && Number(observation.hitpoints) === 0).pop();
         expect(death).toBeDefined();
-        expect(killingHit?.tick).toBe(death!.tick);
+        expect(death!.tick - killingHit!.tick).toBe(3);
     });
 
     it('is told', async () => {

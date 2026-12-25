@@ -27,6 +27,7 @@ describe('an imp hit', () => {
         hit({ target: npc } as unknown as CombatHitAction);
         expect(npc.teleport).toHaveBeenCalledTimes(1);
         expect((npc.instance.playGraphic as jest.Mock).mock.calls.map(call => call[1])).toEqual([86, 86]);
+        expect((npc.playSound as jest.Mock).mock.calls).toEqual([['rs:sound/smokepuff2']]);
     });
 
     it('stays on the other nine', () => {

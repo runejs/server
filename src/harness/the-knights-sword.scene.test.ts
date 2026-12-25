@@ -166,8 +166,8 @@ describe("The Knight's Sword", () => {
             await time.advance(1);
         }
         expect(await searchable()).toBe(true);
-        // In silence: 0FDhKi2PoLk (12 March 2013) 6:26.8
-        expect(heard.map(({ id }) => id)).toEqual([]);
+        // cupboard_open: OSRS recording 3241, t1965
+        expect(heard.map(({ id }) => id)).toEqual([58]);
 
         // "Sir Vyvin will stop you if he is in the room": the RuneScape wiki, 1 November 2006
         // Two tiles serve the cupboard, and not both are in his sight from there: which was walked to hangs on where he was talked to

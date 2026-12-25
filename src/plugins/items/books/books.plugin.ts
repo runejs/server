@@ -9,6 +9,7 @@ import * as books from '../../../../data/config/books.json';
 import * as recipeBooks from '../../../../data/config/gnome-recipe-books.json';
 import * as securityBook from '../../../../data/config/security-book.json';
 import { BOOK_INTERFACE, NEXT_PAGE, PREVIOUS_PAGE, openBook, turnPage } from './book-reader';
+import { type IndexedBook, indexedBookHook, openIndexedBook } from './indexed-book';
 
 /** Books and papers to read that belong to no quest here, and the arrows of every book the reader shows. */
 const ABYSSAL_BOOK = 'rs:abyssal_book';
@@ -20,15 +21,12 @@ const readAbyssalBook: itemInteractionActionHandler = ({ player }) => openBook(p
 const readSecurityBook: itemInteractionActionHandler = ({ player }) => openBook(player, securityBook.title, securityBook.pages);
 
 /** Blurberry's cocktails and Gianne's dishes. */
-const RECIPE_BOOKS: Record<string, { title: string; pages: string[] }> = {
+const RECIPE_BOOKS: Record<string, IndexedBook> = {
     'rs:cocktail_guide': recipeBooks['rs:cocktail_guide'],
     'rs:gianne_s_cook_book': recipeBooks['rs:gianne_s_cook_book'],
 };
 
-const readRecipeBook: itemInteractionActionHandler = ({ player, itemDetails }) => {
-    const { title, pages } = RECIPE_BOOKS[itemDetails.key];
-    openBook(player, title, pages);
-};
+const readRecipeBook: itemInteractionActionHandler = ({ player, itemDetails }) => openIndexedBook(player, RECIPE_BOOKS[itemDetails.key]);
 
 /** The books of data/config/books.json, each with its source. */
 const readBook: itemInteractionActionHandler = ({ player, itemDetails }) => {
@@ -104,6 +102,7 @@ const plugin: ContentPlugin = {
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: MOONCLAN_MANUAL, options: 'read', handler: readMoonclanManual },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: SCRUMPLED_PAPER, options: 'read', handler: readRecipe },
         { type: 'widget_interaction', widgetIds: BOOK_INTERFACE, childIds: [PREVIOUS_PAGE, NEXT_PAGE], handler: turnPage },
+        indexedBookHook,
     ],
 };
 

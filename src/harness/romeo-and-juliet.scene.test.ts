@@ -76,16 +76,17 @@ describe('Romeo & Juliet', () => {
         await goTo({ x: npc.position.x, y: npc.position.y, level: npc.position.level });
     };
     /**
-     * Talks to an NPC in view and reads on through any cutscene the talk starts, until the player is free. The NPCs
-     * here wander: while one stands at the edge of the view, out of the mouse's reach, the player waits a moment.
+     * Clicks an NPC in view, by the first of its options that begins so. The NPCs here wander: while one stands at the edge of the
+     * view, out of the mouse's reach, the player waits a moment.
      */
-    const talkTo = async (name: string, choices: string[] = []): Promise<string> => {
+    const clickNpc = async (name: string, option: string): Promise<void> => {
         for (let tries = 0; ; tries++) {
             const npc = (await player.look(8)).entities.find(seen => seen.type === 'npc' && seen.name === name);
             const menu = npc ? await player.menuFor(npc.ref).catch(() => null) : null;
-            if (npc && menu?.menu.some(row => row.option === 'Talk-to')) {
-                await player.click(npc.ref, 'Talk-to');
-                break;
+            const row = menu?.menu.find(each => each.option.startsWith(option));
+            if (npc && row) {
+                await player.click(npc.ref, row.option);
+                return;
             }
             if (tries === 20) {
                 throw new Error(`${name} never came within the player's reach.`);
@@ -96,6 +97,10 @@ describe('Romeo & Juliet', () => {
             }
             await time.advance(2);
         }
+    };
+    /** Talks to an NPC and reads on through any cutscene the talk starts, until the player is free. */
+    const talkTo = async (name: string, choices: string[] = []): Promise<string> => {
+        await clickNpc(name, 'Talk-to');
         const said = [await talkThrough(player, time, choices, 200)];
         staged.clear();
         for (let round = 0; round < 200 && server().lock.has('cutscene'); round++) {
@@ -210,9 +215,7 @@ describe('Romeo & Juliet', () => {
         await player.openTab(3);
         await time.advance(1);
         await player.click(`item:${server().inventory.findIndex(id('rs:message'))}`, 'Use');
-        const romeo = (await player.look(8)).entities.find(each => each.type === 'npc' && each.name === 'Romeo')!;
-        const row = (await player.menuFor(romeo.ref)).menu.find(each => each.option.startsWith('Use'))!;
-        await player.click(romeo.ref, row.option);
+        await clickNpc('Romeo', 'Use');
         expect(await talkThrough(player, time, [], 30)).toContain("Why are you waving that around at me as if it's something important?");
         server().removeFirstItem('rs:message');
         await time.advance(1);

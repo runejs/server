@@ -13,8 +13,8 @@ const BEHIND_QUESTS = -20;
 const PASSES_TO_THE_BANK = 'rs:banker:953';
 /** The hooks that answer every option of theirs, whose NPCs are never talked to: fishing spots. */
 const NEVER_TALKED_TO = ['rs:fishing'];
-/** The hooks that say nothing and hand something back, whoever answers: an arena's keeper. */
-const NOT_TALK = ['rs:arenas'];
+/** The hooks that are no talk of an NPC's own: an arena's keeper hands something back, and one whose food is brought takes it. */
+const NOT_TALK = ['rs:arenas', 'rs:gnome_deliveries'];
 
 const isOrdinary = (file: string): boolean => relative(PLUGINS, file).split(sep)[0] !== 'quests';
 const talks = ({ options }: NpcInteractionActionHook): boolean =>

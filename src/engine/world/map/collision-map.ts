@@ -1,9 +1,9 @@
+import { findObject } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { WorldInstance } from '@engine/world/instances';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Chunk } from './chunk';
-import { findObject } from '@engine/config/config-handler';
 
 /**
  * A map of collision masks for a chunk within the game world.
