@@ -1,6 +1,6 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { ItemOnItemActionHook, itemOnItemActionHandler } from '@engine/action/pipe/item-on-item.action';
-import type { Player } from '@engine/world/actor/player/player';
+import { gameId } from '@engine/config/item-keys';
 import { BLUE_GOBLIN_MAIL, GOBLIN_MAIL, ORANGE_GOBLIN_MAIL } from './stages';
 
 /**
@@ -13,19 +13,15 @@ export const YELLOW_DYE = 'rs:yellow_dye';
 export const BLUE_DYE = 'rs:blue_dye';
 export const ORANGE_DYE = 'rs:orange_dye';
 
-/** Takes the two items used on each other and gives the product in their place. */
-const combine = (player: Player, usedSlot: number, usedWithSlot: number, product: string): void => {
-    player.removeItem(usedSlot);
-    player.removeItem(usedWithSlot);
-    player.giveItem(product);
-};
-
+/** The dyed mail lies where the plain one lay, whichever of the two was used on the other: wsmyzUKOY14 (2013), 2:48 and 2:51. */
 const dyeMail =
     (product: string, colour: string): itemOnItemActionHandler =>
-    ({ player, usedSlot, usedWithSlot }) => {
-        combine(player, usedSlot, usedWithSlot, product);
-        // The OSRS transcript's word; 2004scape and Lost City 377 say "goblin armour"
-        player.sendMessage(`You dye the goblin mail ${colour}.`);
+    ({ player, usedItem, usedSlot, usedWithSlot }) => {
+        const [mail, dye] = usedItem.itemId === gameId(GOBLIN_MAIL) ? [usedSlot, usedWithSlot] : [usedWithSlot, usedSlot];
+        player.removeItem(dye);
+        player.inventory.set(mail, { itemId: gameId(product), amount: 1 });
+        // A video of 25 May 2007 (FVdWI8uTVH8, 2:33), 2004scape and Lost City 377; OSRS says "goblin mail"
+        player.sendMessage(`You dye the goblin armour ${colour}.`);
     };
 
 const pair = (item1: string, item2: string, handler: itemOnItemActionHandler): ItemOnItemActionHook => ({

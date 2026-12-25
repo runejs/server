@@ -10,7 +10,7 @@ export const SKILL_CAPES: Record<string, { untrimmed: string; trimmed?: string }
     prayer: { untrimmed: 'rs:prayer_cape', trimmed: 'rs:prayer_cape_t' },
     magic: { untrimmed: 'rs:magic_cape', trimmed: 'rs:magic_cape_t' },
     runecrafting: { untrimmed: 'rs:runecrafting_cape', trimmed: 'rs:runecrafting_cape_t' },
-    constitution: { untrimmed: 'rs:hitpoints_cape', trimmed: 'rs:hitpoints_cape_t' },
+    hitpoints: { untrimmed: 'rs:hitpoints_cape', trimmed: 'rs:hitpoints_cape_t' },
     agility: { untrimmed: 'rs:agility_cape', trimmed: 'rs:agility_cape_t' },
     herblore: { untrimmed: 'rs:herblore_cape', trimmed: 'rs:herblore_cape_t' },
     thieving: { untrimmed: 'rs:thieving_cape', trimmed: 'rs:thieving_cape_t' },

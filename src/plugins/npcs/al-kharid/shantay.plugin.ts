@@ -6,6 +6,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { Mood } from '@plugins/quests/mesanim';
 
@@ -78,15 +79,18 @@ const buyPass = async (player: Player, npc: Npc, said = true): Promise<void> => 
     await dialogue([player], [item => [gameId(PASS), 'You purchase a Shantay Pass.']]);
 };
 
-// UNVERIFIED (MF-4): what he says before Port Sarim, here and in refuseBank, is OSRS's, from the wiki's transcript; Lost City
-// 377 words it differently. A 2005-07 video would settle it.
-/** Off to Port Sarim's prison, with his parting words (the OSRS transcript's; they are said on every way there but one). */
+/**
+ * Off to Port Sarim's prison, with his parting words, said on every way there but one: one box, as filmed on 22 December 2007
+ * (video musebDgKTpU) and in Lost City 377.
+ */
 const transport = async (player: Player, npc: Npc): Promise<void> => {
     const heard = await dialogue(
         [player, { npc, key: 'shantay' }],
         [
-            shantay => [Mood.neutral, 'You are to be transported to a maximum security prison in Port Sarim.'],
-            shantay => [Mood.neutral, "I hope you've learnt an important lesson from this."],
+            shantay => [
+                Mood.neutral,
+                "You are to be transported to a maximum security prison in Port Sarim. I hope you've learnt an important lesson from this.",
+            ],
         ],
     );
     if (!heard) {
@@ -114,6 +118,8 @@ const payFromBank = async (player: Player, npc: Npc): Promise<void> => {
 };
 
 /** "No thanks, you're not having my money.", asked whether to pay from the bank: straight to Port Sarim. */
+// UNVERIFIED (MF-4): "Very well, I grow tired of you…" is OSRS's, from the wiki's transcript; Lost City 377 repeats "You have a
+// choice…" here. A 2005-07 video of a player with the fine only in the bank would settle it.
 const refuseBank = async (player: Player, npc: Npc): Promise<void> => {
     const heard = await dialogue(
         [player, { npc, key: 'shantay' }],
@@ -391,14 +397,22 @@ const seeShop = async (player: Player, npc: Npc): Promise<void> => {
     openShop(player);
 };
 
-const talk: npcInteractionActionHandler = async ({ player, npc }) => {
-    // UNVERIFIED (MF-6): the scrumpled paper, and 1 talk in 100, are Lost City 377's own "guess based on osrs"; the OSRS
-    // wiki has 1/128, with the talk open ten ticks. Whether 2006 had it is not known
-    if (randomBetween(0, 99) === 0) {
-        player.sendMessage("Something drops out of Shantay's pocket onto the floor.");
-        player.sendMessage('It looks like a piece of paper.');
-        player.instance.spawnWorldItem({ itemId: gameId('rs:scrumpled_paper'), amount: 1 }, npc.position, { owner: player, expires: 300 });
+/** The odds of the paper, once a talk has been open this long (the OSRS wiki's 1/128; the ten ticks are RuneScape's). */
+const PAPER_ODDS = 128;
+const PAPER_TICKS = 10;
+
+/** A scrumpled paper falls from his pocket, now and then, while a talk with him stays open. */
+const dropPaperWhile = async (player: Player, npc: Npc, talking: () => boolean): Promise<void> => {
+    await schedule(PAPER_TICKS);
+    if (!talking() || randomBetween(1, PAPER_ODDS) !== 1) {
+        return;
     }
+    player.sendMessage("Something drops out of Shantay's pocket onto the floor.");
+    player.sendMessage('It looks like a piece of paper.');
+    player.instance.spawnWorldItem({ itemId: gameId('rs:scrumpled_paper'), amount: 1 }, npc.position, { owner: player, expires: 300 });
+};
+
+const converse = async (player: Player, npc: Npc): Promise<void> => {
     const first = progress(player) === undefined;
     if (first) {
         player.savedMetadata[KEY] = 'talked';
@@ -440,10 +454,20 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     }
 };
 
+const talk: npcInteractionActionHandler = async ({ player, npc }) => {
+    let talking = true;
+    void dropPaperWhile(player, npc, () => talking);
+    try {
+        await converse(player, npc);
+    } finally {
+        talking = false;
+    }
+};
+
 export default {
     pluginId: 'rs:shantay',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:shantay', options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: 'rs:shantay', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
         { type: 'npc_interaction', npcs: 'rs:shantay', options: 'trade', walkTo: true, handler: ({ player }) => openShop(player) },
         {
             type: 'npc_interaction',

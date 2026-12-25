@@ -2,6 +2,7 @@ import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
+import { reportUnhandled } from '@engine/action/unhandled';
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
@@ -87,7 +88,12 @@ const widgetActionPipe = (
     }
 
     if (matchingHooks.length === 0) {
-        player.outgoingPackets.chatboxMessage(`Unhandled widget option: ${widgetId}, ${childId}:${optionId}`);
+        reportUnhandled(player, {
+            kind: 'widget_option',
+            target: `${widgetId}:${childId}`,
+            name: `interface ${widgetId}`,
+            option: String(optionId),
+        });
         return null;
     }
 

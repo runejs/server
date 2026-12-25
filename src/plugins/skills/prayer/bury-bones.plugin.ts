@@ -1,4 +1,5 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { itemMap, widgets } from '@engine/config/config-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
@@ -12,6 +13,9 @@ import { schedule } from '@engine/world/task';
  * bone gone and the Prayer XP given; the next tick "You bury the bones.", the same words for every bone. One bury every
  * two ticks at most. Which tick the bone leaves the inventory (OSRS the click's, LC 377 the next) is a needs-source row.
  * Every item with a `prayerBuryXp` buries; its XP is the checklist's (PR-6).
+ *
+ * UNVERIFIED (CB-13): that tick is OSRS's, the click's own; Lost City 377 has the next. A 2005-07 video would settle
+ * it.
  */
 const BURY_TICKS = 2;
 const lastBury = new WeakMap<Player, number>();
@@ -40,7 +44,13 @@ const action: itemInteractionActionHandler = details => {
     player.playSound(soundIds.buryBones);
     player.skills.addExp(Skill.PRAYER, xp);
     // The next world tick: the click is handled before this tick's queue runs, so a queued tick would land in this one
-    void schedule(1).then(() => player.sendMessage('You bury the bones.'));
+    void schedule(1).then(() => {
+        if (player.hasLeft) {
+            return;
+        }
+        player.sendMessage('You bury the bones.');
+        skillTurnTaken(player, { work: 'burying' });
+    });
 };
 
 /** Every item that buries, by its `prayerBuryXp`. */

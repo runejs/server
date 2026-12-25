@@ -4,6 +4,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { closeSkillcapeSale, isMaster } from '@plugins/items/capes/skillcape-sale';
 import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { Mood } from '@plugins/quests/mesanim';
 
@@ -15,15 +16,17 @@ import { Mood } from '@plugins/quests/mesanim';
  * - The nurses and Jaraah (Transcript:A'abla 11236716, Jaraah 11236701 = heal.rs2, jaraah.rs2): a heal of a fifth of
  *   the player's hitpoints plus two (OSRS's rule; Lost City's fixed 12 is the same rule at 50), with the pickpocket
  *   animation (881), the heal sound and "You feel a little better.", by talk or by the Heal option; a player at full
- *   hitpoints "looks healthy". The nurses' "Hi. How can I help?" is the transcript's (Lost City: "...help you?";
- *   unsourced, marked).
+ *   hitpoints "looks healthy". The nurses' "Hi. How can I help?" is the transcript's (Lost City: "...help you?").
+ * - Surgeon General Tafani talks and heals as the nurses do (Transcript:Surgeon General Tafani 11236694), and sells the Skillcape
+ *   of Hitpoints to those with 99.
  * - Mubariz (Transcript:Mubariz 11236735): his stake answer is 2009scape's older text, "offer items as a stake" with no
  *   platinum or tax (platinum is not in the 435 cache), and his duels still go by a "Duel-with option" (NS-47).
- * - Fadli (Transcript:Fadli 11310143): 2009scape's four choices (the collection box is 2015's), "I should be winning
- *   duels in an arena! I'm the best warrior in Al Kharid!" (unsourced, marked), and his rotten fruit with no members'
+ * - Fadli (Transcript:Fadli 11310143): its choices but for the collection box, which is 2015's, "I should be winning
+ *   duels in an arena! I'm the best warrior in Al Kharid!", and his rotten fruit with no members'
  *   gate (NS-48). His Bank and Buy options are the bank's and fadli.plugin's.
  */
 const PICKPOCKET = 881;
+const TAFANI = 'rs:surgeon_general_tafani';
 
 const heal = async (player: Player, npc: Npc, key: string, before?: string): Promise<void> => {
     if (hitpointsOf(player) >= maxHitpointsOf(player)) {
@@ -37,18 +40,53 @@ const heal = async (player: Player, npc: Npc, key: string, before?: string): Pro
         }
     }
     npc.playAnimation(PICKPOCKET);
+    // UNVERIFIED (MT-64), heard in no recording and on no film: heal by Lost City 377 alone.
     player.playSound('rs:sound/heal');
     const most = maxHitpointsOf(player);
     setHitpoints(player, Math.min(most, hitpointsOf(player) + Math.floor(most / 5) + 2));
     player.sendMessage('You feel a little better.');
 };
 
+/** Word for word on film, 17 December 2007 (MuGEDk6uqBA, 0:44). UNVERIFIED (MR-36): the faces, which no recording has for her. */
+const sellCape = async (player: Player, npc: Npc): Promise<void> => {
+    let pays = false;
+    await dialogue(
+        [player, { npc, key: 'tafani' }],
+        [
+            player => [Mood.quiz, `Can I buy a Skillcape of Hitpoints from you?`],
+            tafani => [
+                Mood.neutral,
+                `Why, certainly my friend. However, owning such an item makes you part of an elite group and that privilege will cost you 99000 coins.`,
+            ],
+            options => [
+                `Sorry, that's much too pricey.`,
+                [
+                    player => [Mood.neutral, `Sorry, that's much too pricey.`],
+                    tafani => [Mood.neutral, `I'm sorry you feel that way. Still if you change your mind...`],
+                ],
+                `Sure, that's not too expensive for such a magnificent cape.`,
+                [player => [Mood.happy, `Sure, that's not too expensive for such a magnificent cape.`], execute(() => (pays = true))],
+            ],
+        ],
+    );
+    if (pays) {
+        await closeSkillcapeSale(player, npc, {
+            skill: 'hitpoints',
+            hood: 'rs:hitpoints_hood',
+            farewell: `Wear this cape in good health, my friend.`,
+        });
+    }
+};
+
 const nurse: npcInteractionActionHandler = async ({ player, npc }) => {
     let heals = false;
+    let wantsCape = false;
+    const sellsCape = npc.key === TAFANI && isMaster(player, 'hitpoints');
     await dialogue(
         [player, { npc, key: 'healer' }],
         [
             player => [Mood.neutral, `Hi!`],
+            // UNVERIFIED (NS-46): OSRS's words; Lost City has "...help you?". A 2006 screenshot of the nurse would settle it.
             healer => [Mood.neutral, `Hi. How can I help?`],
             options => [
                 `Can you heal me?`,
@@ -69,11 +107,15 @@ const nurse: npcInteractionActionHandler = async ({ player, npc }) => {
                     healer => [Mood.neutral, `I work here, so yes!`],
                     healer => [Mood.neutral, `You're silly!`],
                 ],
+                ...(sellsCape ? [`Can I buy a Skillcape of Hitpoints from you?`, [execute(() => (wantsCape = true))]] : []),
             ],
         ],
     );
     if (heals) {
         await heal(player, npc, 'healer', `Of course!`);
+    }
+    if (wantsCape) {
+        await sellCape(player, npc);
     }
 };
 
@@ -193,6 +235,8 @@ const fadli: npcInteractionActionHandler = async ({ player, npc }) => {
                         `You can store your stuff here if you want. You can dump anything you don't want to carry whilst you're fighting duels and then pick it up again on the way out.`,
                     ],
                     fadli => [Mood.neutral, `To be honest I'm wasted here.`],
+                    // UNVERIFIED (NS-48): in OSRS's later transcript, Lost City and 2009scape, not in OSRS's of 2020. A 2006-07
+                    // screenshot would settle it.
                     fadli => [Mood.neutral, `I should be winning duels in an arena! I'm the best warrior in Al Kharid!`],
                     player => [Mood.neutral, `Easy, tiger!`],
                 ],
@@ -202,9 +246,9 @@ const fadli: npcInteractionActionHandler = async ({ player, npc }) => {
                     fadli => [Mood.neutral, `Isn't it obvious?`],
                     fadli => [Mood.neutral, `This is the Duel Arena...duh!`],
                 ],
-                `I'd like to store some items, please.`,
+                `I'd like to access my bank, please.`,
                 [
-                    player => [Mood.neutral, `I'd like to store some items, please.`],
+                    player => [Mood.neutral, `I'd like to access my bank, please.`],
                     fadli => [Mood.neutral, `Sure.`],
                     execute(() => (next = 'bank')),
                 ],
@@ -234,10 +278,24 @@ const healOption: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:duel_arena_staff',
     hooks: [
-        { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen'], options: 'talk-to', walkTo: true, handler: nurse },
-        { type: 'npc_interaction', npcs: 'rs:jaraah', options: 'talk-to', walkTo: true, handler: jaraah },
-        { type: 'npc_interaction', npcs: ['rs:a_abla', 'rs:sabreen', 'rs:jaraah'], options: 'heal', walkTo: true, handler: healOption },
-        { type: 'npc_interaction', npcs: 'rs:mubariz', options: 'talk-to', walkTo: true, handler: mubariz },
-        { type: 'npc_interaction', npcs: 'rs:fadli', options: 'talk-to', walkTo: true, handler: fadli },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:a_abla', 'rs:sabreen', 'rs:surgeon_general_tafani'],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: nurse,
+        },
+        { type: 'npc_interaction', npcs: 'rs:jaraah', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: jaraah },
+        {
+            type: 'npc_interaction',
+            npcs: ['rs:a_abla', 'rs:sabreen', 'rs:jaraah', 'rs:surgeon_general_tafani'],
+            options: 'heal',
+            walkTo: true,
+            handler: healOption,
+        },
+        { type: 'npc_interaction', npcs: 'rs:mubariz', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: mubariz },
+        { type: 'npc_interaction', npcs: 'rs:fadli', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: fadli },
     ],
 };

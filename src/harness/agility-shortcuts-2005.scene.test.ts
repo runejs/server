@@ -1,3 +1,5 @@
+import { SeededRandomSource } from '@engine/util/rng';
+import * as obstacles from '@plugins/skills/agility/obstacles';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { shortcutUser } from './util/use-shortcut';
@@ -55,12 +57,46 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         expect(await shortcut([2872, 3671], 9303, [2871, 3671], 'Climb', [2869, 3671])).toBeCloseTo(8);
     });
 
-    it("crosses Brimhaven dungeon's stepping stones", async () => {
+    it("crosses Brimhaven dungeon's stepping stones, and back", async () => {
         expect(await shortcut([2649, 9562], 5110, [2649, 9561], 'Jump-from', [2647, 9557])).toBeCloseTo(7.5);
+        expect(await shortcut([2647, 9557], 5111, [2647, 9558], 'Jump-from', [2649, 9562])).toBeCloseTo(7.5);
+    });
+
+    it("walks Brimhaven Dungeon's log to the red dragons at 30, and back at any level", async () => {
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('agility', 30);
+        const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(true);
+        const said = jest.spyOn(me, 'sendMessage');
+        const stance = jest.spyOn(me, 'overrideStance');
+        try {
+            expect(await shortcut([2682, 9506], 5088, [2683, 9506], 'Walk-across', [2687, 9506])).toBeCloseTo(10);
+            const lines = said.mock.calls.map(([line]) => String(line));
+            expect(lines).toEqual(
+                expect.arrayContaining(['You walk carefully across the slippery log...', '...You make it safely to the other side.']),
+            );
+            // The log-balance gait on, and off again at the end
+            expect(stance.mock.calls).toEqual([[obstacles.LOG_BALANCE], [null]]);
+            expect(seen.sounds.filter(sound => sound === obstacles.Sound.LOG_BALANCE)).toHaveLength(2);
+
+            me.skills.setLevel('agility', 1);
+            expect(await shortcut([2687, 9506], 5090, [2686, 9506], 'Walk-across', [2682, 9506])).toBeCloseTo(10);
+
+            me.skills.setLevel('agility', 29);
+            said.mockClear();
+            expect(await shortcut([2682, 9506], 5088, [2683, 9506], 'Walk-across', [2682, 9506])).toBe(0);
+            expect(said).toHaveBeenCalledWith('You need an Agility level of 30 to cross the log.', true);
+            me.interfaceState.closeAllSlots();
+        } finally {
+            [footing, said, stance].forEach(spy => spy.mockRestore());
+            me.skills.setLevel('agility', 99);
+        }
     });
 
     it("walks East Ardougne's log", async () => {
-        expect(await shortcut([2598, 3336], 9328, [2599, 3336], 'Walk-across', [2602, 3336])).toBeCloseTo(4);
+        // This can be fallen off: the lowest roll keeps the player on their feet
+        const roll = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+        const paid = await shortcut([2598, 3336], 9328, [2599, 3336], 'Walk-across', [2602, 3336]).finally(() => roll.mockRestore());
+        expect(paid).toBeCloseTo(4);
         // log_balance with each tick's two tiles, as recorded
         expect(seen.sounds.filter(id => id === 2470)).toHaveLength(2);
     });
@@ -132,6 +168,25 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         }
     });
 
+    it.each([
+        ['the pair going west and east', 3803, [2885, 3683], [2886, 3683], [2884, 3683]],
+        ['its upper rock', 3804, [2885, 3684], [2886, 3684], [2884, 3684]],
+        ['the pair going north and south', 3803, [2888, 3661], [2888, 3662], [2888, 3660]],
+        ['its western rock', 3804, [2887, 3661], [2887, 3662], [2887, 3660]],
+    ] as [string, number, [number, number], [number, number], [number, number]][])(
+        "goes over Trollheim's very easy rocks, there and back: %s",
+        async (_, id, rock, one, other) => {
+            // The lowest roll keeps the player on their feet
+            const roll = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+            try {
+                expect(await shortcut(one, id, rock, 'Climb', other)).toBeCloseTo(1);
+                expect(await shortcut(other, id, rock, 'Climb', one)).toBeCloseTo(1);
+            } finally {
+                roll.mockRestore();
+            }
+        },
+    );
+
     it('slips on a slimy swamp stone as recorded: into the water, out the far side, 1 XP', async () => {
         const { self, put, use, where } = user;
         // At level 1 a slip comes four times in five; leapt until one does
@@ -163,7 +218,10 @@ describe('the 2005 and 2006 agility shortcuts', () => {
 
     it("climbs over Cairn Isle's rock slide", async () => {
         // XP as the slide ends (recorded; Lost City's 1)
-        expect(await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979])).toBeCloseTo(1);
+        // This can be fallen off: the lowest roll keeps the player on their feet
+        const roll = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+        const paid = await shortcut([2795, 2979], 2231, [2794, 2979], 'Climb', [2791, 2979]).finally(() => roll.mockRestore());
+        expect(paid).toBeCloseTo(1);
     });
 
     it("squeezes through the Salve's north railing", async () => {

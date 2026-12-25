@@ -1,7 +1,6 @@
 {
     "___animations": "Animations for dagger are starting points from data/EQUIPMENT.md, not watched on a player.",
     "rs:training_sword": {
-        "examine": "Basic training sword.",
         "tradable": false,
         "weight": 1.814,
         "equippable": true,

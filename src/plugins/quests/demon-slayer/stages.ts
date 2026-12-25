@@ -1,5 +1,5 @@
-import type { PlayerQuest, QuestVarps } from '@engine/config/quest-config';
 import { gameId } from '@engine/config/item-keys';
+import type { PlayerQuest, QuestVarps } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 
 /**
@@ -47,11 +47,8 @@ export const ROVIN_KEY = 'rs:silverlight_key:2400';
 export const PRYSIN_KEY = 'rs:silverlight_key:2401';
 export const BONES = ['rs:bones', 'rs:bones:2530'];
 export const COINS = 'rs:coins';
-export const BUCKET_OF_WATER = 'rs:bucket_of_water';
-export const BUCKET = 'rs:bucket';
-
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
+/** What holds the water for the drain, and what is left of it: a bucket or a jug (tip.it's guide of 3 September 2006). */
+export const DRAIN_WATER: Record<string, string> = { 'rs:bucket_of_water': 'rs:bucket', 'rs:jug_of_water': 'rs:jug' };
 
 export const stageOf = (player: Player): number | 'complete' => {
     const quest = player.getQuest(QUEST_ID);
@@ -84,16 +81,6 @@ export const owns = (player: Player, itemKey: string): boolean => player.invento
 /** Silverlight carried, worn or banked. */
 export const ownsSilverlight = (player: Player): boolean => owns(player, SILVERLIGHT) || player.isItemEquipped(SILVERLIGHT);
 
-/** Gives an item, or puts it on the ground under the player for them when the inventory is full. */
-export const giveOrDrop = (player: Player, itemKey: string): void => {
-    if (!player.giveItem(itemKey)) {
-        player.instance.spawnWorldItem({ itemId: gameId(itemKey), amount: 1 }, player.position.copy(), {
-            owner: player,
-            expires: DROPPED_TICKS,
-        });
-    }
-};
-
 /**
  * Prysin's key in the drain: varbit 2568 (varp 222, bits 21-22), which both the drain outside the palace kitchen
  * (multiloc 2843: 17424 with the key, 17423 without) and the sewer under it (multiloc 17431: 17430 mud, 17429 the
@@ -117,7 +104,40 @@ export const drainKeyOf = (quest: PlayerQuest, player: Player): number => {
     return quest.metadata.keyWashed === true ? DrainKey.inSewer : DrainKey.inDrain;
 };
 
+/**
+ * Delrith's summoning, which plays once (OSRS recording 1843, varp 222): varbit 2569 goes up as it ends, and the stone table
+ * (multiloc 17454) is broken for the player from then on, until he is banished; varbit 2572 counts the dark wizards the
+ * player has killed in the fight, who stay dead ("do not respawn in the instance", the OSRS wiki).
+ */
+export const SUMMONING_SEEN_VARBIT = 2569;
+export const WIZARDS_KILLED_VARBIT = 2572;
+
+export const summoningSeen = (quest: PlayerQuest): boolean => quest.metadata.summoningSeen === true;
+
+export const wizardsKilled = (quest: PlayerQuest): string[] =>
+    Array.isArray(quest.metadata.wizardsKilled) ? (quest.metadata.wizardsKilled as string[]) : [];
+
+export const setSummoningSeen = (player: Player, seen: boolean): void => {
+    const { metadata } = player.getQuest(QUEST_ID);
+    if (seen) {
+        metadata.summoningSeen = true;
+    } else {
+        delete metadata.summoningSeen;
+    }
+    player.sendQuestVarps(QUEST_ID);
+};
+
+export const wizardKilled = (player: Player, wizard: string): void => {
+    const quest = player.getQuest(QUEST_ID);
+    if (!wizardsKilled(quest).includes(wizard)) {
+        quest.metadata.wizardsKilled = [...wizardsKilled(quest), wizard];
+        player.sendQuestVarps(QUEST_ID);
+    }
+};
+
 export const demonSlayerVarps: QuestVarps = (quest, player) => [
     { varbit: DRAIN_KEY_VARBIT, value: drainKeyOf(quest, player) },
     { varbit: SWORD_CASE_VARBIT, value: reachedSilverlight(quest) ? 1 : 0 },
+    { varbit: SUMMONING_SEEN_VARBIT, value: summoningSeen(quest) ? 1 : 0 },
+    { varbit: WIZARDS_KILLED_VARBIT, value: wizardsKilled(quest).length },
 ];

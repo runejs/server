@@ -3,6 +3,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type LeverPull, pullLever } from './lever-teleport';
 
@@ -15,9 +16,11 @@ import { type LeverPull, pullLever } from './lever-teleport';
  */
 const IN_LEVER = 'rs:object/1814';
 const OUT_LEVER = 'rs:object/1815';
-// hauntedleverdown, shown for 7 ticks
-const LEVER_DOWN = { objectId: 161, ticks: 7 };
-const PULL = { animation: 2140, pulledDown: LEVER_DOWN, soundAt: 0, messageAt: 2, castAt: 3, arriveAt: 6 };
+// hauntedleverdown, for Lost City's 7 ticks
+// UNVERIFIED (CW-58): OSRS shows Edgeville's lever, not one of these two, down for four (19 pulls). A recording of one of these
+// would settle it.
+const LEVER_DOWN = { objectId: 161, ticks: standsFor(7) };
+export const PULL = { animation: 2140, pulledDown: LEVER_DOWN, soundAt: 0, messageAt: 2, castAt: 3, arriveAt: 6 };
 const WARNING_OFF = 'wildernessLeverWarningOff';
 
 const INTO_WILDERNESS: LeverPull = { ...PULL, destination: new Position(3154, 3924, 0), arrival: '...And teleport into the wilderness.' };

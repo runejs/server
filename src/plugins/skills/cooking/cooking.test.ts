@@ -20,12 +20,18 @@ describe('cooking', () => {
         expect(food('rs:cooked_meat')).toMatchObject({ cooked: 'rs:burnt_meat', experience: 0, fire: [1, 1] });
     });
 
+    it('gives 30 experience for a lava eel, as in October 2006 (tip.it, 1 November 2006)', () => {
+        expect(food('rs:raw_lava_eel')).toMatchObject({ level: 53, experience: 30 });
+    });
+
     it('cooks with the odds of the source: a range where it differs, the Lumbridge range, cooking gauntlets', () => {
         expect(cookingOdds(food('rs:raw_shrimp'), 'fire')).toEqual([128, 512]);
         expect(cookingOdds(food('rs:raw_shrimp'), 'range')).toEqual([128, 512]);
         expect(cookingOdds(food('rs:raw_shrimp'), 'range', { lumbridge: true })).toEqual([138, 532]);
         expect(cookingOdds(food('rs:raw_swordfish'), 'range')).toEqual([30, 310]);
         expect(cookingOdds(food('rs:raw_lobster'), 'fire', { gauntlets: true })).toEqual([55, 368]);
+        expect(cookingOdds(food('rs:raw_swordfish'), 'fire', { gauntlets: true })).toEqual([30, 310]);
+        expect(cookingOdds(food('rs:raw_monkfish'), 'fire', { gauntlets: true })).toEqual([24, 290]);
     });
 
     it('cooks on fires and ranges, the Lumbridge range among them', () => {
@@ -58,6 +64,12 @@ describe('cooking', () => {
             burnt: 'You accidentally burn the trout.',
         });
         expect(cookingLines(food('rs:raw_tuna'), 'fire', 'Tuna').cooked).toBe('You manage to cook a tuna.');
+        // On film, 18 July 2006; a burnt one has the common line
+        expect(cookingLines(food('rs:raw_lobster'), 'fire', 'Lobster')).toEqual({
+            cooking: null,
+            cooked: 'You roast a lobster.',
+            burnt: 'You accidentally burn the lobster.',
+        });
         expect(cookingLines(food('rs:raw_beef'), 'range', 'Cooked meat').cooked).toBe('You cook a piece of beef.');
         expect(cookingLines(food('rs:cooked_meat'), 'fire', 'Burnt meat').cooked).toBe('You deliberately burn the nicely cooked meat.');
         expect(cookingLines(food('rs:uncooked_berry_pie'), 'range', 'Redberry pie').cooked).toBe(

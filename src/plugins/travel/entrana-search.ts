@@ -5,13 +5,15 @@ import type { Player } from '@engine/world/actor/player/player';
 /**
  * What may not be brought to holy Entrana. The rule is the OSRS wiki's (Entrana, "Prohibited items"): nothing worn
  * or wielded that has an attack, defence or strength bonus, and no banner, but for the clothing it names; jewellery
- * and ammunition pass, darts do not (they are wielded). Lost City 377 lists item categories instead, but its categories are incomplete (no
- * halberd, whip or Barrows piece has a restricted one), and it lets every boot pass, where the wiki names the few
- * that do.
+ * and ammunition pass, darts do not (they are wielded). Lost City 377 lists item categories instead, but they are
+ * incomplete (no halberd, whip or Barrows piece has a restricted one), and it lets every boot pass, where the wiki
+ * names the few that do.
  */
 const PASSING_SLOTS: ReadonlySet<string> = new Set(['neck', 'ring', 'quiver']);
 
-/** Let through though they have bonuses: the wiki's list, as far as the 435 cache has the items. */
+// UNVERIFIED (CW-6): which clothing passes in spite of its bonuses is the OSRS wiki's list of today, as far as the 435
+// cache has the items. A list of 2006 of what the monks refuse would settle it.
+/** Let through though they have bonuses. */
 const ALLOWED = [
     // Wizard robes, trimmed and gold-trimmed too
     'rs:blue_wizard_hat',
@@ -65,9 +67,6 @@ const ALLOWED = [
     'rs:unholy_book',
     'rs:book_of_balance',
     'rs:magic_secateurs',
-    // Not on the wiki's page: 2009scape's additions
-    'rs:wizard_boots',
-    'rs:flowers',
 ];
 const ALLOWED_KEYS: ReadonlySet<string> = new Set(ALLOWED);
 

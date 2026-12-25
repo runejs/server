@@ -1,7 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
@@ -45,12 +46,22 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
     payCoins(player, PRICE);
-    giveOrDrop(player, 'rs:beer', player.position);
+    giveOrDrop(player, { itemId: gameId('rs:beer'), amount: 1 });
     await dialogue(participants, [bartender => [Mood.happy, `Cheers!`], player => [Mood.happy, `Cheers!`]]);
     player.sendMessage(`You buy a pint of beer.`);
 };
 
 export default {
     pluginId: 'rs:dancing_donkey_bartender',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:bartender:732', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:bartender:732',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

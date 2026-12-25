@@ -53,6 +53,11 @@ export interface ProjectileProfileConfig {
 /** Arrows and bolts from a bow or crossbow (player_ranged.rs2). */
 export const ARROW: ProjectileProfile = { startHeight: 40, endHeight: 36, delay: 41, slope: 15, length: 5, offset: 11, step: 5 };
 
+/**
+ * A crossbow's bolt: an arrow's flight, lower and flatter. Some 7,000 recorded in OSRS of players', and Karil's own the same.
+ */
+export const BOLT: ProjectileProfile = { ...ARROW, startHeight: 38, slope: 5 };
+
 /** Thrown weapons, and every NPC's ranged attack (player_ranged.rs2, npc_combat_ranged.rs2). */
 export const THROWN: ProjectileProfile = { startHeight: 40, endHeight: 36, delay: 32, slope: 15, length: 0, offset: 11, step: 5 };
 
@@ -65,6 +70,7 @@ export const DRAGONFIRE: ProjectileProfile = { ...SPELL, startHeight: 92 };
 /** The profiles a config may name by key. */
 export const NAMED_PROFILES: Record<string, ProjectileProfile> = {
     arrow: ARROW,
+    bolt: BOLT,
     thrown: THROWN,
     spell: SPELL,
     dragonfire: DRAGONFIRE,
@@ -74,6 +80,11 @@ export const NAMED_PROFILES: Record<string, ProjectileProfile> = {
 export type ProjectileOrigin = 'south_west' | 'centre' | 'centre_toward_target';
 
 export const PROJECTILE_ORIGINS: ProjectileOrigin[] = ['south_west', 'centre', 'centre_toward_target'];
+
+/** What an NPC's shot counts its flight from: the edge of the NPC nearest the target, or its south-west tile. */
+export type ProjectileDistance = 'edge' | 'south_west';
+
+export const PROJECTILE_DISTANCES: ProjectileDistance[] = ['edge', 'south_west'];
 
 const FIELDS: Array<[keyof ProjectileProfileConfig, number, number]> = [
     ['start_height', 0, 255],

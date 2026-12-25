@@ -1,9 +1,9 @@
+import { findObject } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { WorldInstance } from '@engine/world/instances';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Chunk } from './chunk';
-import { findObject } from '@engine/config/config-handler';
 
 /**
  * A map of collision masks for a chunk within the game world.
@@ -55,7 +55,10 @@ export class CollisionMap {
 
         if (objectDetails.solid) {
             if (objectType === 22) {
-                if (objectDetails.hasOptions) {
+                // On the floor, what can be clicked is in the way: said so by the cache (opcode 19), or having options, as the client
+                // has it (GameObjectDefinition.method605). Its third case, drawn as a whole object, is not told here: the config
+                // does not say when the cache denies it, as it does for most of those
+                if (objectDetails.hasOptions || objectDetails.options?.some(Boolean)) {
                     this.markBlocked(x, y, mark);
                 }
             } else if (objectType >= 9) {

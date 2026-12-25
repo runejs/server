@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -80,11 +81,88 @@ describe('fletching', () => {
         const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
         await player.click(`widget:${(305 << 16) | 9}`);
         await time.advance(4);
-        // Cutting logs is silent (OSRS sends no sound, nor does Lost City's cut_logs.rs2)
-        expect(sounds).not.toHaveBeenCalled();
+        // The knife's three strokes: OSRS sends none for them, as its cache has them on the movement itself
+        expect(sounds.mock.calls).toEqual([16, 35, 54].map(delay => [2605, 1, delay]));
         sounds.mockRestore();
         expect(count('rs:arrow_shaft')).toBe(15);
         expect(count('rs:logs')).toBe(0);
+    });
+
+    it("cuts at the recorded rhythm: the knife's animation at the choice, a cut two ticks on, then every three", async () => {
+        give([
+            ['rs:knife', 1],
+            ['rs:logs', 3],
+        ]);
+        await useOn('rs:knife', 'rs:logs');
+        const animations: number[] = [];
+        const cuts: number[] = [];
+        const heard: Observation[] = [];
+        const at = () => scene.world.currentTick;
+        const animation = jest.spyOn(self(), 'playAnimation');
+        const message = jest.spyOn(self(), 'sendMessage');
+        animation.mockImplementation(function (this: unknown, ...args) {
+            animations.push(at());
+            return (jest.requireActual('@engine/world/actor/player/player').Player.prototype.playAnimation as Function).apply(self(), args);
+        });
+        message.mockImplementation(text => {
+            if (text === 'You carefully cut the wood into a shortbow.') {
+                cuts.push(at());
+            }
+            return Promise.resolve(true);
+        });
+        // The tick the choice is played in: the one the chatbox closes in
+        let chosen = -1;
+        void self()
+            .interfaceState.widgetClosed('chatbox')
+            .then(() => {
+                chosen = at();
+            });
+        try {
+            // The shortbow's Make 5 in the four-choice chatbox, with three logs
+            await player.click(`widget:${(305 << 16) | 12}`);
+            for (let tick = 0; tick < 15 && count('rs:logs') > 0; tick++) {
+                heard.push(...(await time.advance(1)).observations.filter(each => each.type === 'message.PlaySound'));
+            }
+            await time.advance(3);
+        } finally {
+            animation.mockRestore();
+            message.mockRestore();
+        }
+        expect(count('rs:shortbow_u')).toBe(3);
+        // dialogue/cap1140 t16799: anim 16799, cuts 16801, 16804; nothing starts after the last
+        expect(animations.map(tick => tick - chosen)).toEqual([0, 2, 5]);
+        expect(cuts.map(tick => tick - chosen)).toEqual([2, 5, 8]);
+        // `fletch`, three strokes with each movement, where OSRS's cache hangs them on it
+        expect(heard.map(each => [Number(each.soundId), Number(each.delay)])).toEqual(
+            animations.flatMap(() => [16, 35, 54].map(delay => [2605, delay])),
+        );
+    });
+
+    it('says the level a bow needs beside the logs and the bow, and leaves the logs whole', async () => {
+        give([
+            ['rs:knife', 1],
+            ['rs:oak_logs', 2],
+        ]);
+        const { skills } = self();
+        const { level, exp } = skills.fletching;
+        Object.assign(skills.fletching, { level: 24, exp: skills.getExpForLevel(24) });
+        try {
+            await useOn('rs:knife', 'rs:oak_logs');
+            // Shortbow, longbow and stock (304): the longbow's Make 1
+            await player.click(`widget:${(304 << 16) | 12}`);
+            // The box with two items, for two lines
+            for (let tick = 0; tick < 5 && (await player.look(0)).interfaces.chatbox !== 102; tick++) {
+                await time.advance(1);
+            }
+            const lines = ((await player.interfaces()).widgets.chatbox ?? []).map(({ text }) => text ?? '').filter(Boolean);
+            // Listed by the interface's children, not from the top
+            expect(lines).toEqual(expect.arrayContaining(['You need a Fletching level of at least 25 to make', 'an oak longbow.']));
+            expect(count('rs:oak_logs')).toBe(2);
+        } finally {
+            Object.assign(skills.fletching, { level, exp });
+            await player.walkTo(3222, 3219);
+            await time.advance(3);
+        }
     });
 
     it('strings a shortbow', async () => {
@@ -92,7 +170,11 @@ describe('fletching', () => {
             ['rs:shortbow_u', 1],
             ['rs:bow_string', 1],
         ]);
+        const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
         await useOn('rs:bow_string', 'rs:shortbow_u');
+        // Neither the recordings nor Lost City have a sound for it
+        expect(sounds).not.toHaveBeenCalled();
+        sounds.mockRestore();
         expect(count('rs:shortbow')).toBe(1);
         expect(count('rs:bow_string')).toBe(0);
     });
@@ -268,5 +350,43 @@ describe('fletching', () => {
         }
         await useOn('rs:barb_bolttips', 'rs:bronze_bolt');
         expect(count('rs:barbed_bolts')).toBe(10);
+    });
+
+    it('puts a grapple tip on one mithril bolt at 59, and a rope on that', async () => {
+        const grapples = (id: number) => self().inventory.items.filter(item => item?.itemId === id).length;
+        const lines = jest.spyOn(self().outgoingPackets, 'chatboxMessage');
+        const sound = jest.spyOn(self().outgoingPackets, 'playSound');
+        const items: [string, number, boolean?][] = [
+            ['rs:mith_grapple_tip', 1],
+            ['rs:mithril_bolt', 10, true],
+            ['rs:rope', 1],
+        ];
+        try {
+            self().skills.setLevel('fletching', 58);
+            give(items);
+            await useOn('rs:mith_grapple_tip', 'rs:mithril_bolt');
+            await time.advance(2);
+            expect(count('rs:mithril_bolt')).toBe(10);
+            self().interfaceState.closeAllSlots();
+            self().skills.setLevel('fletching', 99);
+            await time.advance(2);
+            const before = xp();
+            await useOn('rs:mith_grapple_tip', 'rs:mithril_bolt');
+            await time.advance(2);
+            expect([grapples(9418), count('rs:mithril_bolt'), count('rs:mith_grapple_tip')]).toEqual([1, 9, 0]);
+            expect(xp() - before).toBeCloseTo(11);
+            await useOn('rs:rope', 'rs:mith_grapple');
+            await time.advance(2);
+            expect([grapples(9418), grapples(9419), count('rs:rope')]).toEqual([0, 1, 0]);
+            expect(xp() - before).toBeCloseTo(11);
+            expect(lines.mock.calls.map(([line]) => line)).toEqual([
+                'You add a grapple tip to a mithril bolt.',
+                'You attach a rope to the mithril grapple.',
+            ]);
+            expect(sound.mock.calls.filter(([id]) => id === 2605)).toHaveLength(2);
+        } finally {
+            lines.mockRestore();
+            sound.mockRestore();
+        }
     });
 });

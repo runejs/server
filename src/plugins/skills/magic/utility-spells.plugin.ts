@@ -2,15 +2,18 @@ import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { MagicOnItemAction } from '@engine/action/pipe/magic-on-item.action';
 import type { MagicOnObjectAction } from '@engine/action/pipe/magic-on-object.action';
 import type { MagicOnWorldItemAction } from '@engine/action/pipe/magic-on-world-item.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
-import { hasLineOfSight } from '@engine/world/map/line-of-sight';
-import { type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
-import * as data from '../../../../data/config/utility-spells.json';
+import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { pickupRefused, staysWithPlayer } from '@plugins/items/item-rules';
+import { isTrailItem } from '@plugins/minigames/treasure-trails/scrolls';
+import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
+import * as data from '../../../../data/config/utility-spells.json';
 
 /**
  * The standard spellbook's spells that are not for fighting: alchemy, enchanting jewellery, Superheat Item,
@@ -89,12 +92,16 @@ const pause = (player: Player, pDelay: number): void => {
 
 const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
 
+/** What the game says to a spell cast on an item it is not for, or undefined: the quests' things, a pet. */
+const refusalOf = (refusals: { items: string[]; line: string }[], itemId: number): string | undefined =>
+    refusals.find(({ items }) => items.some(key => gameId(key) === itemId))?.line;
+
 /** The runes a spell needs, counted with the one being spent on it (alchemy on the very runes it takes). */
 const enoughLeftWith = (player: Player, spell: UtilitySpell, itemId: number): boolean => {
-    const key = keyOf(itemId);
-    const needed = spell.runes[key];
-    if (needed !== undefined && player.inventory.amount(itemId) - needed < 1) {
-        player.sendMessage(`You do not have enough ${findItem(itemId)?.name.replace(/ rune$/, '')} Runes to cast this spell.`);
+    const rune = findItem(itemId);
+    const spent = runesSpent(player, asCast(spell)).get(itemId) ?? 0;
+    if (rune && spent > 0 && player.inventory.amount(itemId) - spent < 1) {
+        player.sendMessage(`You do not have enough ${rune.name.replace(/ rune$/, '')} Runes to cast this spell.`);
         return false;
     }
     return true;
@@ -112,6 +119,14 @@ const alchemy =
             player.sendMessage('Coins are already made of gold.');
             return;
         }
+        const refusal = refusalOf(data.refusals.alchemy, item.itemId);
+        if (refusal) {
+            player.sendMessage(refusal);
+            return;
+        }
+        if (staysWithPlayer(player, item.itemId)) {
+            return;
+        }
         const value = findItem(item.itemId)?.value ?? 0;
         const coins = Math.max(Math.floor((value * share) / 10), 1);
         cast(player, spell, look.animation, look.graphic, look.sound);
@@ -121,6 +136,8 @@ const alchemy =
             player.removeItem(itemSlot);
         }
         giveOrDrop(player, { itemId: gameId('rs:coins'), amount: coins });
+        // An event comes beside a spell that has been cast, and stops none
+        skillTurnTaken(player, { work: 'spells' });
         pause(player, pDelay);
     };
 
@@ -151,6 +168,7 @@ const enchant =
                 ? 'You successfully enchant the dragonstone amulet.'
                 : `You successfully enchant the ${name}.`,
         );
+        skillTurnTaken(player, { work: 'spells' });
         pause(player, 1);
     };
 
@@ -158,7 +176,12 @@ type SuperheatBar = { level: number; xp: number; ingredients: [string, number][]
 const superheatBars = show.superheat.bars as unknown as Record<string, SuperheatBar>;
 const smeltsTo = show.superheat.smeltsTo as Record<string, string>;
 
-/** Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP. */
+/**
+ * Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP.
+ *
+ * UNVERIFIED (QE-5): that it does nothing to blurite, which Lost City's list cannot have: its game of May 2006 had no blurite bar. A film of
+ * 2006-07 of the spell cast on the ore would settle it.
+ */
 const superheat =
     (spell: UtilitySpell) =>
     ({ player, item }: MagicOnItemAction): void => {
@@ -211,24 +234,42 @@ const superheat =
             }
         }
         player.giveItem(barKey);
+        skillTurnTaken(player, { work: 'spells' });
         pause(player, 1);
     };
 
-/** How far Telekinetic Grab reaches (2004Scape's approach range for an op on a ground item). */
+/**
+ * How far Telekinetic Grab reaches, with the item in sight (Lost City's approach to an op on a ground item): from farther the
+ * player walks nearer first.
+ */
 const TELEGRAB_RANGE = 10;
+
+/**
+ * How the grab is heard at the item, by everybody that near, in the tick of the cast: 16 of 16 recorded in OSRS (cap1108, cap1788 and
+ * cap91), with `telegrab_cast_and_fire` to the caster. Lost City 377 has `telegrab_all` instead, which no recording has.
+ */
+const GRAB_HEARD = { radius: 10, delay: 3 };
 
 /** Telekinetic Grab: the spell flies to the item and brings it back, if it is still there when it lands. */
 const telegrab =
     (spell: UtilitySpell) =>
     async ({ player, worldItem }: MagicOnWorldItemAction): Promise<void> => {
-        if (!canCast(player, asCast(spell))) {
+        if (!canCast(player, asCast(spell)) || skillTurnTaken(player, { work: 'spells' })) {
+            return;
+        }
+        if (displayTeaGuarded(player, worldItem.itemId)) {
+            return;
+        }
+        const refusal = refusalOf(data.refusals.telegrab, worldItem.itemId);
+        if (refusal) {
+            player.sendMessage(refusal);
+            return;
+        }
+        // Lost City 377's telegrab.rs2 has the same line for a second clue scroll as its pick-up
+        if (isTrailItem(worldItem.itemId) && pickupRefused(player, worldItem)) {
             return;
         }
         const to = worldItem.position;
-        if (!player.position.withinInteractionDistance(to, TELEGRAB_RANGE) || !hasLineOfSight(player.position, to, 1, 1, player.instance)) {
-            player.sendMessage("I can't reach that!");
-            return;
-        }
         const details = findItem(worldItem.itemId);
         if (player.inventory.isFull() && !(details?.stackable && player.inventory.has(worldItem.itemId))) {
             player.sendMessage("You don't have enough inventory space to hold that item.");
@@ -240,6 +281,8 @@ const telegrab =
         player.walkingQueue.clear();
         consumeRunes(player, asCast(spell));
         castLook(player, look.animation, look.graphic, look.sound);
+        const { radius, delay } = GRAB_HEARD;
+        activeWorld.playLocationSound(to, player.instance.instanceId, look.hitSound, 1, radius, radius, delay);
         // 2004Scape's coord_projectile(…, 35, 0, 48, 16, -2, 64, 10): leaves after 48 cycles, ten a tile in flight
         const distance = Math.max(Math.abs(to.x - player.position.x), Math.abs(to.y - player.position.y));
         const duration = 48 + (-2 + distance * 10);
@@ -259,22 +302,30 @@ const telegrab =
             );
             viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
         }
-        player.delayManager.applyDelay(3);
-        await activeWorld.ticks(3);
+        try {
+            await player.delayManager.scriptDelay(2);
+        } catch {
+            // Left the world: the item stays where it is
+            return;
+        }
         player.skills.addExp('magic', spell.experience);
         if (!worldItem.instance || worldItem.removed) {
             player.sendMessage("Too late - it's gone!");
+            pause(player, 1);
             return;
         }
-        worldItem.instance.despawnWorldItem(worldItem);
         const added = player.inventory.add({
             itemId: worldItem.itemId,
             amount: worldItem.amount,
             ...(worldItem.data ? { data: worldItem.data } : {}),
         });
+        // UNVERIFIED (MR-22): that it stays where it lies when the pack has filled while the spell flew. Lost City's engine would
+        // lose it; a recording of it would settle what the game did
         if (added) {
+            worldItem.instance.despawnWorldItem(worldItem);
             player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, added.slot, added.item);
         }
+        pause(player, 1);
     };
 
 /** Charging an orb: cast on the obelisk of its element, an unpowered orb in the pack. */
@@ -290,7 +341,10 @@ const chargeOrb =
         }
         if (spell.obelisk !== `rs:object/${object.objectId}`) {
             const element = spell.key.replace('rs:charge_', '').replace('_orb', '');
-            player.sendMessage(`This spell needs to be cast on an ${element} obelisk.`);
+            player.sendMessage(`This spell needs to be cast on ${/^[ae]/.test(element) ? 'an' : 'a'} ${element} obelisk.`);
+            return;
+        }
+        if (skillTurnTaken(player, { work: 'spells' })) {
             return;
         }
         const convert = spell.converts![0];
@@ -304,7 +358,12 @@ const chargeOrb =
 const bonesToBananas =
     (spell: UtilitySpell): buttonActionHandler =>
     ({ player }) => {
-        // Bones to Peaches is bought at the Mage Training Arena (not built): until then nothing, its 2006 line unknown
+        // A held player's click is dropped, as for the spells cast on something
+        if (player.delayManager.isDelayed()) {
+            return;
+        }
+        // Bones to Peaches is bought at the Mage Training Arena, which is not built.
+        // UNVERIFIED (MF-17): until it is bought nothing is said; no source has the refusal
         const unlock = (spell as UtilitySpell & { unlock?: string }).unlock;
         if (unlock && !player.savedMetadata[unlock]) {
             return;
@@ -316,6 +375,9 @@ const bonesToBananas =
         const slots = player.inventory.findAll(bones);
         if (slots.length === 0) {
             player.sendMessage("You aren't holding any bones!");
+            return;
+        }
+        if (skillTurnTaken(player, { work: 'spells' })) {
             return;
         }
         const convert = spell.converts![0];
@@ -413,12 +475,14 @@ export default {
             type: 'magic_on_world_item',
             widgetIds: [SPELLBOOK],
             buttonIds: [spells['rs:telegrab'].button],
+            approachRange: TELEGRAB_RANGE,
             handler: telegrab(spells['rs:telegrab']),
         },
         ...orbs.map(key => ({
             type: 'magic_on_object',
             widgetIds: [SPELLBOOK],
             buttonIds: [spells[key].button],
+            walkTo: true,
             handler: chargeOrb(spells[key]),
         })),
         {

@@ -8,6 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { Mood } from '@plugins/quests/mesanim';
+import { GHOST_APPEAR, GHOST_VANISH, GHOST_VANISH_CYCLES, ticksOf } from './animations';
 import { AMULET, QUEST_ID, SKULL, Stage, stageOf } from './stages';
 
 /**
@@ -15,12 +16,42 @@ import { AMULET, QUEST_ID, SKULL, Stage, stageOf } from './stages';
  * a player wearing the amulet of ghostspeak. Lines: the OSRS wiki's transcript of the 2006 rework.
  */
 export const GHOST = 'rs:restless_ghost';
-/** Where 2004scape adds it (0_50_49_49_58), beside the coffin, and for how long. */
-const GHOST_AT = new Position(3249, 3194, 0);
+/**
+ * How it rises, as OSRS recorded it (recordings 3171, r232, and 2392, r229, of another player opening the coffin):
+ * the whirlwind (spot anim 668) flies from the coffin, 3250,3192, to 3250,3195, set off at client cycle 28 and landing
+ * at 56, from a height of 40 (the byte the 435 also sends; 160 in world units) to the ground, angle 15, progress 32;
+ * two ticks later the ghost is there, 3250,3195, playing restless_ghost_appear. It is out for 100 ticks (2004scape's
+ * npc_add). The player who opened it hears RG_ghost_approach as the whirlwind sets off and bigghost_appear as the ghost
+ * is there (film of 25 February 2013, qEqaJ9uCjoA 4:16.2 and 4:17.4, again at 8:42.5 and 8:43.6); a watcher nothing, by
+ * the recordings.
+ */
+const GHOST_AT = new Position(3250, 3195, 0);
+const RISES_FROM = new Position(3250, 3192, 0);
+const RISING = { gfx: 668, startHeight: 40, endHeight: 0, delay: 28, duration: 56, slope: 15, offset: 32 };
+const RISING_TICKS = 2;
+const VIEW_SIDE = 15;
 const GHOST_TICKS = 100;
+const APPROACH_SOUND = 'rs:sound/rg_ghost_approach';
+const APPEAR_SOUND = 'rs:sound/bigghost_appear';
 
 const ghostNear = (at: Position): Npc | undefined =>
     activeWorld.findNpcsByKey(GHOST).find(npc => npc.exists && npc.position.withinInteractionDistance(at, 4));
+
+/** The ghost by its coffin, if it is out. */
+export const presentGhost = (): Npc | undefined => ghostNear(GHOST_AT);
+
+/** After its while out the ghost vanishes (restless_ghost_vanish) and is gone once the animation has run. */
+const vanishLater = async (ghost: Npc): Promise<void> => {
+    await schedule(GHOST_TICKS);
+    if (!ghost.exists) {
+        return;
+    }
+    ghost.playAnimation(GHOST_VANISH);
+    await schedule(ticksOf(GHOST_VANISH_CYCLES));
+    if (ghost.exists) {
+        ghost.despawn();
+    }
+};
 
 /**
  * The ghost comes out unless the quest is done (2004scape's check_restlessghost_spawn), or is there already, and goes
@@ -30,16 +61,34 @@ export const raiseGhost = async (player: Player): Promise<Npc | undefined> => {
     if (stageOf(player) === 'complete') {
         return undefined;
     }
-    const present = ghostNear(GHOST_AT);
+    const present = presentGhost();
     if (present) {
         return present;
     }
+    for (const viewer of activeWorld.findNearbyPlayers(RISES_FROM, VIEW_SIDE, player.instance.instanceId)) {
+        viewer.outgoingPackets.sendProjectile(
+            RISES_FROM,
+            GHOST_AT.x - RISES_FROM.x,
+            GHOST_AT.y - RISES_FROM.y,
+            RISING.gfx,
+            RISING.startHeight,
+            RISING.endHeight,
+            RISING.duration,
+            0,
+            RISING.delay,
+            RISING.slope,
+            RISING.offset,
+        );
+    }
+    player.playSound(APPROACH_SOUND);
+    await schedule(RISING_TICKS);
+    if (presentGhost()) {
+        return presentGhost();
+    }
     const ghost = await activeWorld.spawnNpc(GHOST, GHOST_AT, 'SOUTH', 0, null, { respawn: false });
-    void schedule(GHOST_TICKS).then(() => {
-        if (ghost.exists) {
-            ghost.despawn();
-        }
-    });
+    ghost.playAnimation(GHOST_APPEAR);
+    player.playSound(APPEAR_SOUND);
+    void vanishLater(ghost);
     return ghost;
 };
 
@@ -63,16 +112,22 @@ const dontSpeakGhost: DialogueTree = [
     player => [Mood.neutral, `Never mind.`],
 ];
 
-/** Without the amulet the ghost only says woo; the player's half of the talk is the transcript's. */
+/**
+ * Without the amulet the ghost only says woo; the player's half of the talk is the transcript's.
+ *
+ * UNVERIFIED (ST-9): that it is so before the quest too is Lost City 377's. The OSRS transcript has one "Wooooo! Ooooooh!" there, and the player think of
+ * Father Aereck. A film would settle it.
+ */
 const woo: DialogueTree = [
     player => [Mood.neutral, `Hello ghost, how are you?`],
     ghost => [Mood.neutral, `Wooo wooo wooooo!`],
     options => [
         `Sorry, I don't speak ghost.`,
         dontSpeakGhost,
-        `Ooh, THAT'S interesting.`,
+        // QX-ieoyDXh4 (15 October 2005, 9:11), Lost City 377
+        `Ooh... THAT'S interesting.`,
         [
-            player => [Mood.neutral, `Ooh, THAT'S interesting.`],
+            player => [Mood.neutral, `Ooh... THAT'S interesting.`],
             ghost => [Mood.neutral, `Woo wooo. Woooooooooooooooooo!`],
             options => [
                 `Did he really?`,

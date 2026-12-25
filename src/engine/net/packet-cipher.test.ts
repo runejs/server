@@ -56,7 +56,7 @@ describe('the cipher', () => {
         expect(Buffer.concat(written)).toHaveLength(1);
     });
 
-    it('has a client that reconnects read from the first packet, with its own cipher and nothing of the old queue', () => {
+    it('has a client that reconnects read from the first packet with its own cipher, and of the old queue only what lasts', () => {
         const old: Buffer[] = [];
         const written: Buffer[] = [];
         const socketTo = (to: Buffer[]) => ({ destroyed: false, write: (buffer: Buffer) => to.push(buffer) });
@@ -65,6 +65,7 @@ describe('the cipher', () => {
         handler.updateClientConfig(10, 1);
         handler.flushQueue();
         handler.updateClientConfig(11, 1);
+        handler.chatboxMessage('Too late now.');
 
         const AGAIN = [9, 8, 7, 6];
         player.outCipher = new Isaac(AGAIN);
@@ -74,8 +75,32 @@ describe('the cipher', () => {
 
         const bytes = Buffer.concat(written);
         const client = new Isaac(AGAIN);
-        expect([(bytes[0] - client.rand()) & 0xff, (bytes[4] - client.rand()) & 0xff]).toEqual([CONFIG, LOGOUT]);
-        expect(bytes).toHaveLength(5);
+        const opcodeAt = (index: number) => (bytes[index] - client.rand()) & 0xff;
+        expect([opcodeAt(0), opcodeAt(4), opcodeAt(8)]).toEqual([CONFIG, CONFIG, LOGOUT]);
+        expect(bytes).toHaveLength(9);
         expect(Buffer.concat(old)).toHaveLength(4);
+    });
+
+    it('keeps for a client that is gone what it is to find when it is back: a tab, a hint, and no sound, map or update', () => {
+        const written: Buffer[] = [];
+        const gone = { destroyed: true, write: () => undefined };
+        const player = { socket: gone, outCipher: new Isaac(SEED), metadata: {} };
+        const handler = new OutboundPacketHandler(player as any);
+        const TAB = 140;
+        const NO_HINT = 186;
+        handler.sendTabWidget(0, 92);
+        handler.playSound(62);
+        handler.queue(new Packet(92, PacketType.DYNAMIC_LARGE), true);
+        handler.hideHintIcon();
+        handler.flushQueue();
+
+        handler.attach({ destroyed: false, write: (buffer: Buffer) => written.push(buffer) } as any);
+        handler.flushQueue();
+        const bytes = Buffer.concat(written);
+        const client = new Isaac(SEED);
+        const opcodeAt = (index: number) => (bytes[index] - client.rand()) & 0xff;
+        // The tab: its opcode, a short and a byte
+        expect([opcodeAt(0), opcodeAt(4)]).toEqual([TAB, NO_HINT]);
+        expect(bytes).toHaveLength(4 + 7);
     });
 });

@@ -1,0 +1,170 @@
+[
+    {
+        "npc": "rs:fishing_spot:3848",
+        "spawn_x": 2310,
+        "spawn_y": 3697,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:3848",
+        "spawn_x": 2311,
+        "spawn_y": 3704,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:devin_mendelberg",
+        "spawn_x": 2313,
+        "spawn_y": 3686,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2316,
+        "spawn_y": 3685,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2316,
+        "spawn_y": 3687,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2317,
+        "spawn_y": 3689,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2320,
+        "spawn_y": 3689,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2321,
+        "spawn_y": 3679,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2321,
+        "spawn_y": 3685,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2321,
+        "spawn_y": 3687,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:george_laxmeister",
+        "spawn_x": 2323,
+        "spawn_y": 3684,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2325,
+        "spawn_y": 3671,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:3848",
+        "spawn_x": 2326,
+        "spawn_y": 3700,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:arnold_lydspor",
+        "spawn_x": 2330,
+        "spawn_y": 3691,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2331,
+        "spawn_y": 3666,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2331,
+        "spawn_y": 3671,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:skeleton_mage:3851",
+        "spawn_x": 2333,
+        "spawn_y": 3671,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:3848",
+        "spawn_x": 2343,
+        "spawn_y": 3702,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:franklin_caranos",
+        "spawn_x": 2344,
+        "spawn_y": 3667,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ramara_du_croissant",
+        "spawn_x": 2344,
+        "spawn_y": 3678,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3832",
+        "spawn_x": 2345,
+        "spawn_y": 3651,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:3848",
+        "spawn_x": 2349,
+        "spawn_y": 3702,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3833",
+        "spawn_x": 2353,
+        "spawn_y": 3683,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:herman_caranos",
+        "spawn_x": 2354,
+        "spawn_y": 3683,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -7,7 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { isBoundForCrandor, paysFareToKaramja, worksAtThePlantation } from '@plugins/quests/f2p-quest-states';
 import { coinsHeld, payCoins, takeItems } from './fare';
-import { type Gangplank, TO_ARDOUGNE, TO_KARAMJA, TO_PORT_SARIM, type Voyage, gangplankHooks, setSail } from './ship';
+import { type Gangplank, TO_ARDOUGNE, TO_BRIMHAVEN, TO_KARAMJA, TO_PORT_SARIM, type Voyage, gangplankHooks, setSail } from './ship';
 
 /**
  * The ship between Port Sarim and Musa Point on Karamja, as 2004Scape has it: Port Sarim's sailors take 30 coins for
@@ -31,22 +31,22 @@ const SHOCK = Emote.SHOCKED;
 const SHIFTY = Emote.SKEPTICAL;
 const BORED = Emote.VERY_SAD;
 
-const SAILORS = ['rs:captain_tobias', 'rs:seaman_lorris', 'rs:seaman_thresnor'];
+const PORT_SARIMS = ['rs:captain_tobias', 'rs:seaman_lorris', 'rs:seaman_thresnor'];
+/** At Ardougne, who says what the sailors say, of Brimhaven (Lost City 377's captain_barnaby.rs2). */
+const CAPTAIN_BARNABY = ['rs:captain_barnaby', 'rs:captain_barnaby:4974'];
+const SAILORS = [...PORT_SARIMS, ...CAPTAIN_BARNABY];
 const CUSTOMS_OFFICER = 'rs:customs_officer';
 
 /** Short of the fare, in the OSRS wiki's words (Lost City's add "actually"; the wiki ranks first). */
 const NOT_ENOUGH = "Oh dear, I don't seem to have enough money.";
 
 /** "Ok." or "Yes please.", then the fare, or not enough money. True when paid. */
-const payFare = async (player: Player, paid?: string): Promise<boolean> => {
+const payFare = async (player: Player): Promise<boolean> => {
     if (coinsHeld(player) < FARE) {
         await dialogue([player], [player => [SAD, NOT_ENOUGH]]);
         return false;
     }
     payCoins(player, FARE);
-    if (paid) {
-        player.sendMessage(paid);
-    }
     return true;
 };
 
@@ -56,23 +56,32 @@ const payFare = async (player: Player, paid?: string): Promise<boolean> => {
  */
 const officersVoyage = (officer: Npc): Voyage => (officer.position.x < 2815 ? TO_ARDOUGNE : TO_PORT_SARIM);
 
-/** The officer's boarding: one line, "You pay 30 coins and board the ship." (Lost City 377's $sail_msg, and the wiki). */
-const OFFICER_PAID = 'You pay 30 coins and board the ship.';
+/** Where a sailor's ship sails: Captain Barnaby's from Ardougne (west of x 2815) to Brimhaven. */
+const sailorsVoyage = (sailor: Npc): Voyage => (sailor.position.x < 2815 ? TO_BRIMHAVEN : TO_KARAMJA);
 
-const sail = (player: Player, voyage: Voyage): Promise<void> => setSail(player, voyage, 'and board the ship.');
+/**
+ * One line however it is paid, to a sailor or to the officer: videos of 15 May 2007 (SInMQzx1K1I, 1:29 and 3:25) and 18 November 2007
+ * (vR0OxHCkSeg, 0:51). Lost City 377 has the sailors' in two.
+ */
+const PAID = 'You pay 30 coins and board the ship.';
 
 /**
  * Pay-fare, the 435's third option on the sailors and the customs officer (OSRS's, since May 2006): no dialogue and
  * no search, the fare paid and the ship boarded at once, as an OSRS recording shows it (rune-js-research, rsprox
- * 1434). Short of the fare, the player says so in 2004Scape's words; no recording has that case. It is a reward of
- * Pirate's Treasure: before the quest is done, the option is the talk, so the customs officer searches for rum.
+ * 1434). It is a reward of Pirate's Treasure (the RuneScape wiki, 13 Dec 2007; OSRS too). Before it, one is told so and is
+ * talked to all the same: the officer from "Can I help you?", a sailor from the price.
  */
+// UNVERIFIED (CW-10): what it does before the quest is on films of 18 November 2007 (vR0OxHCkSeg, 0:48) and of the game of August
+// 2007 (Gk55SKrpRGE, 0:49 and 4:00), and on none before our cache. That a sailor's Pay-fare short of the fare is answered as his
+// talk is, that the officer does not search for rum (the recorded player carried none), and that Captain Barnaby's is as the
+// sailors' have no source. A 2006-07 video of each would settle it.
+const ONLY_AFTER = `You may only use the Pay-fare option after completing Pirate's Treasure.`;
 const payFareTo =
-    (voyage: (npc: Npc) => Voyage, talk: npcInteractionActionHandler, officer: boolean): npcInteractionActionHandler =>
-    async details => {
-        const { player, npc } = details;
+    (voyage: (npc: Npc) => Voyage, talk: (player: Player, npc: Npc) => Promise<void>, officer: boolean): npcInteractionActionHandler =>
+    async ({ player, npc }) => {
         if (!paysFareToKaramja(player)) {
-            await talk(details);
+            player.sendMessage(ONLY_AFTER);
+            await talk(player, npc);
             return;
         }
         if (coinsHeld(player) < FARE) {
@@ -85,10 +94,11 @@ const payFareTo =
             return;
         }
         payCoins(player, FARE);
-        await setSail(player, voyage(npc as Npc), OFFICER_PAID);
+        await setSail(player, voyage(npc), PAID);
     };
 
-const talkToSailor: npcInteractionActionHandler = async ({ player, npc }) => {
+/** What a sailor says of the trip, and "Yes please." or not. */
+const offerTrip = async (player: Player, npc: Npc, offer: DialogueTree): Promise<void> => {
     let going = false;
     const toCrandor: (string | DialogueTree)[] = isBoundForCrandor(player)
         ? [
@@ -102,8 +112,7 @@ const talkToSailor: npcInteractionActionHandler = async ({ player, npc }) => {
     const finished = await dialogue(
         [player, { npc, key: 'sailor' }],
         [
-            sailor => [QUIZ, 'Do you want to go on a trip to Karamja?'],
-            sailor => [NEUTRAL, 'The trip will cost you 30 coins.'],
+            ...offer,
             options => [
                 ...toCrandor,
                 'Yes please.',
@@ -113,10 +122,20 @@ const talkToSailor: npcInteractionActionHandler = async ({ player, npc }) => {
             ],
         ],
     );
-    if (finished && going && (await payFare(player, 'You pay the 30 coins...'))) {
-        await sail(player, TO_KARAMJA);
+    if (finished && going && (await payFare(player))) {
+        await setSail(player, sailorsVoyage(npc), PAID);
     }
 };
+
+const talkToSailor: npcInteractionActionHandler = ({ player, npc }) =>
+    offerTrip(player, npc, [
+        sailor => [QUIZ, `Do you want to go on a trip to ${sailorsVoyage(npc).place}?`],
+        sailor => [NEUTRAL, 'The trip will cost you 30 coins.'],
+    ]);
+
+/** A sailor's Pay-fare before Pirate's Treasure is done. */
+const sailorNamesPrice = (player: Player, npc: Npc): Promise<void> =>
+    offerTrip(player, npc, [sailor => [NEUTRAL, `The trip to ${sailorsVoyage(npc).place} will cost you 30 coins.`]]);
 
 /** What the customs officer's search comes to. */
 type Search = 'board' | 'rum' | 'refused' | null;
@@ -154,7 +173,7 @@ const boardingCharge = async (player: Player, officer: Npc, lines: DialogueTree)
     return finished && paying;
 };
 
-const talkToCustomsOfficer: npcInteractionActionHandler = async ({ player, npc: officer }) => {
+const officersTalk = async (player: Player, officer: Npc): Promise<void> => {
     let journey = false;
     const asked = await dialogue(
         [player, { npc: officer, key: 'officer' }],
@@ -203,6 +222,8 @@ const talkToCustomsOfficer: npcInteractionActionHandler = async ({ player, npc: 
                     [
                         player => [QUIZ, 'Why?'],
                         officer => [NEUTRAL, 'Because Asgarnia has banned the import of intoxicating\nspirits.'],
+                        // UNVERIFIED (SA-4): these two, Lost City 377's; OSRS's transcript comes back to all three. A video of
+                        // 2005-07 would settle it
                         options => [
                             'Search away, I have nothing to hide.',
                             searchAway,
@@ -231,9 +252,11 @@ const talkToCustomsOfficer: npcInteractionActionHandler = async ({ player, npc: 
     }
 
     if ((await boardingCharge(player, officer, charge)) && (await payFare(player))) {
-        await setSail(player, officersVoyage(officer), OFFICER_PAID);
+        await setSail(player, officersVoyage(officer), PAID);
     }
 };
+
+const talkToCustomsOfficer: npcInteractionActionHandler = ({ player, npc }) => officersTalk(player, npc);
 
 /** The ships' gangplanks, as Lost City 377's gangplank.rs2 moves the player over them (ship.ts). */
 const GANGPLANKS: Gangplank[] = [
@@ -253,21 +276,29 @@ const GANGPLANKS: Gangplank[] = [
 export default {
     pluginId: 'rs:karamja_ship',
     hooks: [
-        { type: 'npc_interaction', npcs: SAILORS, options: 'talk-to', walkTo: true, handler: talkToSailor },
-        { type: 'npc_interaction', npcs: CUSTOMS_OFFICER, options: 'talk-to', walkTo: true, handler: talkToCustomsOfficer },
+        { type: 'npc_interaction', npcs: SAILORS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToSailor },
+        {
+            type: 'npc_interaction',
+            npcs: CUSTOMS_OFFICER,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToCustomsOfficer,
+        },
         {
             type: 'npc_interaction',
             npcs: SAILORS,
             options: 'pay-fare',
             walkTo: true,
-            handler: payFareTo(() => TO_KARAMJA, talkToSailor, false),
+            handler: payFareTo(sailorsVoyage, sailorNamesPrice, false),
         },
         {
             type: 'npc_interaction',
             npcs: CUSTOMS_OFFICER,
             options: 'pay-fare',
             walkTo: true,
-            handler: payFareTo(officersVoyage, talkToCustomsOfficer, true),
+            handler: payFareTo(officersVoyage, officersTalk, true),
         },
         ...gangplankHooks(GANGPLANKS),
     ],

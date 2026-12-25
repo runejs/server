@@ -1,0 +1,334 @@
+[
+    {
+        "npc": "rs:tortured_soul",
+        "spawn_x": 3648,
+        "spawn_y": 3472,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tortured_soul",
+        "spawn_x": 3649,
+        "spawn_y": 3503,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_guard",
+        "spawn_x": 3652,
+        "spawn_y": 3484,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_guard",
+        "spawn_x": 3652,
+        "spawn_y": 3487,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_disciple",
+        "spawn_x": 3655,
+        "spawn_y": 3516,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2936",
+        "spawn_x": 3657,
+        "spawn_y": 3469,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3658,
+        "spawn_y": 3465,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_shopkeeper",
+        "spawn_x": 3658,
+        "spawn_y": 3477,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_guard",
+        "spawn_x": 3658,
+        "spawn_y": 3508,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gravingas",
+        "spawn_x": 3660,
+        "spawn_y": 3499,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:necrovarus",
+        "spawn_x": 3660,
+        "spawn_y": 3516,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3661,
+        "spawn_y": 3494,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3661,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_guard",
+        "spawn_x": 3661,
+        "spawn_y": 3508,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3662,
+        "spawn_y": 3463,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3662,
+        "spawn_y": 3502,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_disciple",
+        "spawn_x": 3662,
+        "spawn_y": 3516,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3665,
+        "spawn_y": 3493,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3668,
+        "spawn_y": 3474,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:robin",
+        "spawn_x": 3672,
+        "spawn_y": 3491,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3672,
+        "spawn_y": 3503,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3673,
+        "spawn_y": 3479,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2933",
+        "spawn_x": 3674,
+        "spawn_y": 3484,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3675,
+        "spawn_y": 3496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:velorina",
+        "spawn_x": 3678,
+        "spawn_y": 3510,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3679,
+        "spawn_y": 3474,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bill_teach",
+        "spawn_x": 3679,
+        "spawn_y": 3495,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_innkeeper",
+        "spawn_x": 3681,
+        "spawn_y": 3496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_villager",
+        "spawn_x": 3684,
+        "spawn_y": 3485,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_sailor",
+        "spawn_x": 3686,
+        "spawn_y": 3503,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_banker",
+        "spawn_x": 3687,
+        "spawn_y": 3464,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_banker",
+        "spawn_x": 3688,
+        "spawn_y": 3464,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1687",
+        "spawn_x": 3689,
+        "spawn_y": 3495,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_sailor",
+        "spawn_x": 3689,
+        "spawn_y": 3508,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_banker",
+        "spawn_x": 3690,
+        "spawn_y": 3464,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_sailor",
+        "spawn_x": 3690,
+        "spawn_y": 3514,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_banker",
+        "spawn_x": 3691,
+        "spawn_y": 3464,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_sailor",
+        "spawn_x": 3691,
+        "spawn_y": 3512,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_captain:1705",
+        "spawn_x": 3691,
+        "spawn_y": 3513,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_sailor",
+        "spawn_x": 3698,
+        "spawn_y": 3497,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember:4652",
+        "spawn_x": 3701,
+        "spawn_y": 3501,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trader_crewmember:4655",
+        "spawn_x": 3701,
+        "spawn_y": 3503,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_captain",
+        "spawn_x": 3703,
+        "spawn_y": 3487,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_sailor",
+        "spawn_x": 3704,
+        "spawn_y": 3496,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_disciple",
+        "spawn_x": 3653,
+        "spawn_y": 3518,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_sailor",
+        "spawn_x": 3694,
+        "spawn_y": 3518,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ghost_sailor",
+        "spawn_x": 3698,
+        "spawn_y": 3514,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

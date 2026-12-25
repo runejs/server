@@ -1,0 +1,177 @@
+[
+    {
+        "npc": "rs:bat",
+        "spawn_x": 2759,
+        "spawn_y": 4498,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 2761,
+        "spawn_y": 4495,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 2762,
+        "spawn_y": 4500,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2762,
+        "spawn_y": 4509,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2767,
+        "spawn_y": 4523,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2769,
+        "spawn_y": 4501,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2769,
+        "spawn_y": 4517,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2773,
+        "spawn_y": 4515,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2773,
+        "spawn_y": 4532,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 2782,
+        "spawn_y": 4491,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 2783,
+        "spawn_y": 4487,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2783,
+        "spawn_y": 4494,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2787,
+        "spawn_y": 4503,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:giant_bat",
+        "spawn_x": 2789,
+        "spawn_y": 4499,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2789,
+        "spawn_y": 4516,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bat",
+        "spawn_x": 2792,
+        "spawn_y": 4488,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2792,
+        "spawn_y": 4490,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2795,
+        "spawn_y": 4496,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2798,
+        "spawn_y": 4531,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2800,
+        "spawn_y": 4526,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2803,
+        "spawn_y": 4526,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2804,
+        "spawn_y": 4525,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2806,
+        "spawn_y": 4502,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2807,
+        "spawn_y": 4513,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:corpse",
+        "spawn_x": 2808,
+        "spawn_y": 4518,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

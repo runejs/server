@@ -1,0 +1,64 @@
+{
+    "___source": "Lost City 377's desert_heat.rs2 for what the heat does, line by line; the OSRS wiki's Desert heat for the 150 ticks and what each worn slot takes off them (Mod Ash) and its garments' pages for what they add, leaving out what their change logs say was added in March 2023. The thirst's lines and its damage a tick later are recorded (OSRS 101, 1757, 1768, 1858 and others), on the Agility Pyramid's upper floors too.",
+    "___unverified": "UNVERIFIED (MF-38): the edges of the desert and of the towns, and that Nardah, the Bedabin Camp and Sophanem were exempt in 2006. (MF-39): the garments' and boots' figures, the vial of water, and the line on leaving the desert. A 2006 video would settle them.",
+    "desert": [
+        { "place": "west, with the Bandit and Bedabin Camps", "x": 3136, "y": 2752, "w": 64, "h": 320 },
+        { "place": "west of the pass, and all south of it", "x": 3200, "y": 2752, "w": 95, "h": 384 },
+        { "place": "south of the pass", "x": 3295, "y": 2752, "w": 22, "h": 366 },
+        { "place": "east of the pass, to Uzer", "x": 3317, "y": 2752, "w": 203, "h": 384 }
+    ],
+    "towns": [
+        { "place": "Pollnivneach", "x": 3329, "y": 2944, "w": 49, "h": 62 },
+        { "place": "Desert Bandit Camp, up to its northern torches", "x": 3156, "y": 2964, "w": 34, "h": 28 },
+        { "place": "Nardah", "x": 3401, "y": 2886, "w": 52, "h": 56 },
+        { "place": "Sophanem", "x": 3264, "y": 2752, "w": 60, "h": 59 },
+        { "place": "Bedabin Camp", "x": 3156, "y": 3019, "w": 31, "h": 30 },
+        { "place": "Bedabin Camp", "x": 3155, "y": 3030, "w": 27, "h": 24 },
+        { "place": "Bedabin Camp", "x": 3154, "y": 3031, "w": 14, "h": 25 }
+    ],
+    "ticks": 150,
+    "armour": { "head": 10, "torso": 40, "legs": 30, "off_hand": 10, "hands": 10 },
+    "metalBoots": {
+        "ticks": 10,
+        "items": [
+            "rs:bronze_boots",
+            "rs:iron_boots",
+            "rs:steel_boots",
+            "rs:black_boots",
+            "rs:mithril_boots",
+            "rs:adamant_boots",
+            "rs:rune_boots",
+            "rs:fancy_boots",
+            "rs:fighting_boots"
+        ]
+    },
+    "notArmour": [
+        "rs:leather_vambraces",
+        "rs:green_d_hide_vamb",
+        "rs:blue_d_hide_vamb",
+        "rs:red_d_hide_vamb",
+        "rs:black_d_hide_vamb",
+        "rs:holy_book",
+        "rs:unholy_book",
+        "rs:book_of_balance"
+    ],
+    "alsoArmour": ["rs:elemental_shield", "rs:leather_chaps"],
+    "cooling": {
+        "rs:desert_shirt": 20,
+        "rs:desert_robe": 20,
+        "rs:desert_boots": 10,
+        "rs:desert_top": 10,
+        "rs:desert_top:6388": 10,
+        "rs:desert_robes": 20,
+        "rs:desert_legs": 20,
+        "rs:menap_headgear": 20,
+        "rs:menap_headgear:6400": 20
+    },
+    "evaporates": [
+        { "full": "rs:jug_of_water", "empty": "rs:jug", "vessel": "jug" },
+        { "full": "rs:bowl_of_water", "empty": "rs:bowl", "vessel": "bowl" },
+        { "full": "rs:bucket_of_water", "empty": "rs:bucket", "vessel": "bucket" },
+        { "full": "rs:vial:water", "empty": "rs:vial", "vessel": "vial" }
+    ],
+    "waterskins": ["rs:waterskin_0", "rs:waterskin_1", "rs:waterskin_2", "rs:waterskin_3", "rs:waterskin_4"]
+}

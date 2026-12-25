@@ -1,8 +1,17 @@
 import { findItem } from '@engine/config/config-handler';
-import { RING_NEST_CONTENTS, SEED_NEST_CONTENTS } from '@plugins/skills/woodcutting/birds-nest.constants';
+import { Position } from '@engine/world/position';
+import {
+    RING_NEST_CONTENTS,
+    SEARCHABLE_NESTS,
+    SEED_NEST_CONTENTS,
+    SEED_TAKEN,
+    WYSONS_NEST_CONTENTS,
+} from '@plugins/skills/woodcutting/birds-nest.constants';
+import { dropNest } from '@plugins/skills/woodcutting/woodcutting.plugin';
 import type { Observation, Until } from './clock';
 import { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { Conversation } from './util/conversation';
 
 /**
  * Searching bird's nests through the client: the nest is right-clicked in the inventory, "Search" is chosen, and
@@ -66,6 +75,7 @@ describe("bird's nests", () => {
     describe.each([
         ['a red egg', 'rs:birds_nest_red_egg', ['rs:birds_egg_red']],
         ['seeds', 'rs:birds_nest_seeds', SEED_NEST_CONTENTS.map(entry => entry.item)],
+        ["Wyson's seeds", 'rs:bird_nest', WYSONS_NEST_CONTENTS.map(entry => entry.item)],
         ['a ring', 'rs:birds_nest_ring', RING_NEST_CONTENTS.map(entry => entry.item)],
     ] as const)('a nest holding %s', (_, nestTag, possibleContents) => {
         let scene: Scene;
@@ -103,8 +113,10 @@ describe("bird's nests", () => {
             expect(gained.some(id => contents.includes(id))).toBe(true);
         });
 
-        it('says what was taken', () => {
-            expect(messages(searched.observations).some(text => /^You take an? .+ out of the nest\.$/.test(text))).toBe(true);
+        it('says which seed was taken, and nothing of an egg or a ring', () => {
+            const taken = messages(searched.observations).filter(text => text.startsWith('You take'));
+            const seed = possibleContents.find(tag => truth.player.inventory.some(item => item.itemId === gameId(tag)) && SEED_TAKEN[tag]);
+            expect(taken).toEqual(seed ? [`You take ${SEED_TAKEN[seed]} out of the bird's nest.`] : []);
         });
 
         it('really holds the empty nest and the contents', () => {
@@ -117,7 +129,7 @@ describe("bird's nests", () => {
 
     describe('a nest searched with no room for its contents', () => {
         let scene: Scene;
-        let outcome: Until;
+        let shown: string[];
         let truth: ReturnType<Scene['truth']>;
 
         beforeAll(async () => {
@@ -125,7 +137,7 @@ describe("bird's nests", () => {
             scene.placePlayer({ at: AT, inventory: [gameId('rs:birds_nest_ring'), ...new Array(27).fill(gameId('rs:logs'))] });
             const { player, time } = await scene.begin();
             await player.click('item:0', 'Search');
-            outcome = await time.until({ observation: 'message.ReceiveChatboxMessage', maxTicks: 4 });
+            shown = await new Conversation(player, time).until("Your inventory is too full to take anything out of the bird's nest.");
             truth = scene.truth();
         });
 
@@ -134,12 +146,43 @@ describe("bird's nests", () => {
         });
 
         it('is refused', () => {
-            expect(messages(outcome.observations)).toEqual(["You don't have enough inventory space to take what's in the nest."]);
+            expect(shown.join(' ')).toContain("Your inventory is too full to take anything out of the bird's nest.");
         });
 
         it('keeps the nest untouched', () => {
             expect(truth.player.inventory[0].itemId).toBe(gameId('rs:birds_nest_ring'));
-            expect(ofType(outcome.observations, 'inventory.gained')).toEqual([]);
+            expect(truth.player.inventory.some(item => item.itemId === gameId('rs:birds_nest_empty'))).toBe(false);
+        });
+    });
+
+    describe('a nest shaken out of a tree', () => {
+        let scene: Scene;
+
+        afterAll(async () => {
+            await scene.destroy();
+        });
+
+        it('lands on a tile beside the player, and is gone after 50 ticks', async () => {
+            scene = await Scene.create({ seed: SEED });
+            scene.placePlayer({ at: AT });
+            const { time } = await scene.begin();
+            const player = scene.world.findPlayer(scene.username)!;
+            const nests = () =>
+                [-1, 0, 1].flatMap(dx =>
+                    [-1, 0, 1].flatMap(dy =>
+                        player.instance
+                            .getTileModifications(new Position(AT.x + dx, AT.y + dy, 0))
+                            .mods.worldItems.map(item => [dx, dy, item.itemId]),
+                    ),
+                );
+            dropNest(player);
+            const [[dx, dy, itemId]] = nests();
+            expect(Math.max(Math.abs(dx), Math.abs(dy))).toBe(1);
+            expect(SEARCHABLE_NESTS.map(gameId)).toContain(itemId);
+            await time.advance(48);
+            expect(nests()).toHaveLength(1);
+            await time.advance(4);
+            expect(nests()).toEqual([]);
         });
     });
 });

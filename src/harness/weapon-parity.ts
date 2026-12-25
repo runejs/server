@@ -49,15 +49,18 @@ export const weaponCases: Array<[string, WeaponCase]> = [
     ['dragon 2h sword', { weapon: 7158, tab: 82, animation: 407, speed: 7, sound: 2503 }],
     ['rune halberd', { weapon: 3202, tab: 84, animation: 428, speed: 7, sound: 2562 }],
     ['rune pickaxe', { weapon: 1275, tab: 83, animation: 401, speed: 5, sound: 2498 }],
-    ['leaf-bladed spear', { weapon: 4158, tab: 87, animation: 2080, speed: 5, sound: 2562 }],
-    ['rune spear', { weapon: 1247, tab: 87, animation: 428, speed: 6, sound: 2562 }],
-    ['dragon spear', { weapon: 1249, tab: 87, animation: 381, speed: 6, sound: 2562 }],
+    // Recorded (OSRS 90, 26 stabs); 2080 is the Barrows spear's
+    ['leaf-bladed spear', { weapon: 4158, tab: 87, animation: 428, speed: 5, sound: 2562 }],
+    // Spears: five ticks from 9 May 2005 to 21 April 2021 (the OSRS wiki)
+    ['rune spear', { weapon: 1247, tab: 87, animation: 428, speed: 5, sound: 2562 }],
+    ['dragon spear', { weapon: 1249, tab: 87, animation: 381, speed: 5, sound: 2562 }],
     ['rune claws', { weapon: 3101, tab: 78, animation: 393, speed: 4, sound: 2548 }],
     ['abyssal whip', { weapon: 4151, tab: 93, animation: 1658, speed: 4, sound: 2720 }],
     ['fire battlestaff', { weapon: 1393, tab: 90, animation: 419, speed: 5, sound: 2560 }],
     ['shortbow', { weapon: 841, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 4, sound: 2693 }],
     ['longbow', { weapon: 839, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 6, sound: 2700 }],
-    ['ogre bow, ogre arrows', { weapon: 2883, ammunition: { itemId: 2866, amount: 50 }, tab: 77, animation: 426, speed: 7, sound: 2693 }],
+    // Eight ticks in Jagex's manual of 2 November 2006 (article 2010), as in OSRS
+    ['ogre bow, ogre arrows', { weapon: 2883, ammunition: { itemId: 2866, amount: 50 }, tab: 77, animation: 426, speed: 8, sound: 2693 }],
     ['Seercull, bronze arrows', { weapon: 6724, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 5, sound: 2693 }],
     ['crossbow', { weapon: 837, ammunition: { itemId: 877, amount: 50 }, tab: 79, animation: 427, speed: 6, sound: 2695 }],
     [

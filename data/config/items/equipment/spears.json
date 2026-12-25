@@ -135,7 +135,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 55,
                 "slash": 55,
                 "crush": 55,
@@ -291,7 +292,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 5,
                 "slash": 5,
                 "crush": 5,
@@ -330,7 +332,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "A bronze tipped spear.",
+                "examine": "A poisoned bronze tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -452,7 +454,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 8,
                 "slash": 8,
                 "crush": 8,
@@ -491,7 +494,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "An iron tipped spear.",
+                "examine": "A poisoned iron tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -609,7 +612,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 12,
                 "slash": 12,
                 "crush": 12,
@@ -648,7 +652,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "A steel tipped spear.",
+                "examine": "A poisoned steel tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -770,7 +774,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 17,
                 "slash": 17,
                 "crush": 17,
@@ -809,7 +814,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "A mithril tipped spear.",
+                "examine": "A poisoned mithril tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -931,7 +936,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 24,
                 "slash": 24,
                 "crush": 24,
@@ -970,7 +976,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "An adamantite tipped spear.",
+                "examine": "A poisoned adamantite tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4
@@ -1092,7 +1098,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 6,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 36,
                 "slash": 36,
                 "crush": 36,
@@ -1131,7 +1138,7 @@
         "variations": [
             {
                 "suffix": "p",
-                "examine": "A rune tipped spear.",
+                "examine": "A poisoned rune tipped spear.",
                 "metadata": {
                     "poison": {
                         "damage": 4

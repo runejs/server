@@ -1,6 +1,6 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import { activeWorld } from '@engine/world';
-import { type Player, playerOptions } from '@engine/world/actor/player/player';
+import type { Player } from '@engine/world/actor/player/player';
 import { World } from '@engine/world/world';
 import { logger } from '@runejs/common';
 
@@ -34,6 +34,7 @@ const playerInteractionPacket = (player: Player, packet: PacketData) => {
     }
 
     const actions = {
+        // Also what the client sends for "Accept challenge" on a challenge in the chatbox
         68: 0,
         211: 1,
         220: 2,
@@ -41,7 +42,7 @@ const playerInteractionPacket = (player: Player, packet: PacketData) => {
         96: 3,
     };
 
-    const playerOption = playerOptions.find(playerOption => playerOption.index === actions[packetId]);
+    const playerOption = player.playerOptionAt(actions[packetId]);
 
     if (!playerOption) {
         logger.error(`Invalid player option ${actions[packetId]}!`);

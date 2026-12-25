@@ -21,7 +21,6 @@ import {
     smithables,
 } from '@plugins/skills/smithing/forging-constants';
 import type { Smithable } from '@plugins/skills/smithing/forging-types';
-import { waitFromScript } from '@plugins/skills/smithing/script-wait';
 
 /** `human_smithing`, and the anvil_4 synth Lost City 377 plays with it (the 435's seqs carry no frame sounds). */
 export const HAMMER_ANIMATION = 898;
@@ -43,7 +42,7 @@ const SMITHBARS_VARP = 210;
 const MODIFIED_SMITH_VARP = 211;
 const DARTS_LEARNED_VARP = 261;
 
-const TOURIST_TRAP = 'rs:tourist_trap';
+const TOURIST_TRAP = 'rs:the_tourist_trap';
 const DEATH_PLATEAU = 'rs:death_plateau';
 
 const completed = (player: Player, questId: string): boolean => player.quests.some(quest => quest.questId === questId && quest.complete);
@@ -70,10 +69,7 @@ export const forge = async (player: Player, smithable: Smithable, amount: number
     swing(player);
     for (let forged = 0; forged < amount; forged++) {
         try {
-            // The first item's wait counts from the tick the link was played in
-            await (forged === 0
-                ? waitFromScript(player, FORGE_FIRST_TICKS)
-                : player.tickQueue.requestTicks({ ticks: FORGE_CYCLE_TICKS, type: QueueType.WEAK }));
+            await player.tickQueue.requestTicks({ ticks: forged === 0 ? FORGE_FIRST_TICKS : FORGE_CYCLE_TICKS, type: QueueType.WEAK });
         } catch {
             return;
         }
@@ -131,6 +127,9 @@ export const canForge = (player: Player, smithable: Smithable): boolean => {
     return true;
 };
 
+/** The label of the box that holds a lantern's frame: the oil lantern's of iron, the bullseye's of steel. */
+const LANTERN_LABEL = 171;
+
 /** Whether a product is on the screen for this player and bar. */
 const shown = (player: Player, product: string, metal: Metal): boolean =>
     smithable(product, metal) !== null && (product !== 'claws' || knowsClaws(player));
@@ -175,13 +174,14 @@ export const openForgingInterface: itemOnObjectActionHandler = ({ player, item, 
         );
         player.outgoingPackets.sendUpdateAllWidgetItems({ widgetId: ANVIL_WIDGET, containerId }, container);
     }
+    player.outgoingPackets.updateWidgetString(ANVIL_WIDGET, LANTERN_LABEL, metal === 'steel' ? 'Bullseye lantern' : 'Oil lantern frame');
     for (const { layerId, product } of screenLayers) {
         player.outgoingPackets.toggleWidgetVisibility(ANVIL_WIDGET, layerId, !shown(player, product, metal));
     }
 };
 
 /** Make, Make 5, Make 10 on an item box; the fifth column's are "Make set", "Make 5 sets", "Make 10 sets". */
-const amounts: Record<string, number> = {
+export const amounts: Record<string, number> = {
     make: 1,
     'make-set': 1,
     'make-5': 5,

@@ -3,6 +3,7 @@ import { relative } from 'path';
 import { findObject } from '@engine/config/config-handler';
 import type { Actor } from '@engine/world/actor/actor';
 import { Pathfinding } from '@engine/world/actor/pathfinding';
+import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import type { World } from '@engine/world/world';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -16,6 +17,8 @@ export interface PlacedObject {
 }
 
 const UNDERGROUND = 6400;
+/** The world as the map has it, whatever stand-ins do to the one they are in: a door that swings open stands in the way beside it. */
+const UNTOUCHED = new WorldInstance('walk');
 /** The eight ways to step, diagonals too: some places are joined by one alone. */
 const STEPS = [-1, 0, 1].flatMap(dx => [-1, 0, 1].map(dy => [dx, dy])).filter(([dx, dy]) => dx !== 0 || dy !== 0);
 const keyOf = (x: number, y: number, level: number): number => (level * 16384 + x) * 16384 + y;
@@ -119,12 +122,40 @@ export class Reach {
         return this.reached.has(keyOf(x, y, level));
     }
 
+    /** Goes on from these tiles too, and says whether that reached anything new. */
+    public goOnFrom(tiles: Tile[]): boolean {
+        return this.flood(tiles);
+    }
+
+    /** Takes an object out of the way, a door that has opened, and goes on through where it stood. */
+    public goOnThrough(placed: PlacedObject): boolean {
+        const { x, y, level } = placed.at;
+        this.world.chunkManager.getChunkForWorldPosition(new Position(x, y, level)).collisionMap.markGameObject(placed.object, false);
+        return this.flood(
+            [],
+            this.besides(placed).filter(tile => this.has(tile)),
+        );
+    }
+
     /** Whether a player can stand on or beside it. */
     public reaches(placed: PlacedObject): boolean {
         return this.besides(placed).some(tile => this.has(tile));
     }
 
-    private besides({ object, at }: PlacedObject): Tile[] {
+    /** Whether a player gets within so many tiles of it. */
+    public comesWithin({ x, y, level }: Tile, by: number): boolean {
+        for (let dx = -by; dx <= by; dx++) {
+            for (let dy = -by; dy <= by; dy++) {
+                if (this.has({ x: x + dx, y: y + dy, level })) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** The tiles around it, its own among them. */
+    public besides({ object, at }: PlacedObject): Tile[] {
         const { sizeX = 1, sizeY = 1 } = findObject(object.objectId)?.rendering ?? {};
         const turned = object.orientation % 2 === 1;
         const [width, length] = turned ? [sizeY || 1, sizeX || 1] : [sizeX || 1, sizeY || 1];
@@ -148,9 +179,10 @@ export class Reach {
         return !!map && (level === 0 || !!map.tileUnderlayIds[level][x & 63][y & 63] || !!map.tileOverlayIds[level][x & 63][y & 63]);
     }
 
-    private flood(from: Tile[]): boolean {
-        const pathfinding = new Pathfinding({ size: 1, stoppedByFlags: 0, instance: this.world.globalInstance } as unknown as Actor);
-        const queue: Tile[] = [];
+    /** Walks on from these tiles, and from any reached before whose surroundings have changed. */
+    private flood(from: Tile[], again: Tile[] = []): boolean {
+        const pathfinding = new Pathfinding({ size: 1, stoppedByFlags: 0, instance: UNTOUCHED } as unknown as Actor);
+        const queue: Tile[] = [...again];
         const visit = (tile: Tile): void => {
             const key = keyOf(tile.x, tile.y, tile.level);
             if (!this.reached.has(key) && this.isGround(tile)) {

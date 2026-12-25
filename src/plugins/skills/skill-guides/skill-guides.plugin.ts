@@ -10,6 +10,8 @@ const skillGuidePath = __dirname.replace(/dist/, 'src');
 const sidebarTextIds = [131, 108, 109, 112, 122, 125, 128, 143, 146, 149, 159, 162, 165];
 const sidebarIds = [129, 98, -1, 110, 113, 123, 126, 134, 144, 147, 150, 160, 163];
 let guides: SkillGuide[] = [];
+/** The rows the interface has: a level (from child 5), a line (from 45) and an icon each. */
+export const GUIDE_ROWS = 40;
 
 function loadGuide(player: Player, guideId: number, subGuideId: number = 0, refreshSidebar: boolean = true): void {
     const guide = guides.find(g => g.id === guideId);
@@ -47,16 +49,19 @@ function loadGuide(player: Player, guideId: number, subGuideId: number = 0, refr
 
     player.modifyWidget(widgets.skillGuide, { childId: 1, text: guide.name + ' - ' + subGuide.name });
 
-    const itemIds: number[] = subGuide.lines.map(g => g.item?.gameId || 0).concat(new Array(30 - subGuide.lines.length).fill(null));
+    // UNVERIFIED (SG-1): three tabs of ours have more lines than there are rows, and show the first 40. A picture of 2006 of
+    // Magic's, Hitpoints' or Construction's would show how Jagex fitted them.
+    const lines = subGuide.lines.slice(0, GUIDE_ROWS);
+    const itemIds = Array.from({ length: GUIDE_ROWS }, (_, row) => lines[row]?.item?.gameId ?? null);
     player.outgoingPackets.sendUpdateAllWidgetItemsById({ widgetId: widgets.skillGuide, containerId: 132 }, itemIds);
 
-    for (let i = 0; i < 30; i++) {
-        if (subGuide.lines.length <= i) {
+    for (let i = 0; i < GUIDE_ROWS; i++) {
+        if (lines.length <= i) {
             player.modifyWidget(widgets.skillGuide, { childId: 5 + i, text: '' });
             player.modifyWidget(widgets.skillGuide, { childId: 45 + i, text: '' });
         } else {
-            player.modifyWidget(widgets.skillGuide, { childId: 5 + i, text: subGuide.lines[i].level.toString() });
-            player.modifyWidget(widgets.skillGuide, { childId: 45 + i, text: subGuide.lines[i].text });
+            player.modifyWidget(widgets.skillGuide, { childId: 5 + i, text: lines[i].level.toString() });
+            player.modifyWidget(widgets.skillGuide, { childId: 45 + i, text: lines[i].text });
         }
     }
 
@@ -67,15 +72,16 @@ function loadGuide(player: Player, guideId: number, subGuideId: number = 0, refr
     player.metadata.activeSkillGuide = guideId;
 }
 
-export const guideHandler: buttonActionHandler = async details => {
-    const { player, buttonId } = details;
-
+/** Opens a skill's guide, by the guide's own number. */
+export const openSkillGuide = async (player: Player, guideId: number): Promise<void> => {
     if (!guides.length) {
         guides = await loadSkillGuideConfigurations(skillGuidePath);
     }
 
-    loadGuide(player, buttonId);
+    loadGuide(player, guideId);
 };
+
+export const guideHandler: buttonActionHandler = ({ player, buttonId }) => openSkillGuide(player, buttonId);
 
 export const subGuideHandler: widgetInteractionActionHandler = async details => {
     const { player, childId } = details;

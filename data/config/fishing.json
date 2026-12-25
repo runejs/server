@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_fishing (2004 behaviour carried over, ranked with 2004scape; OSRS recordings of the time are Leagues runs whose rates and speeds are boosted): levels, XP (whole XP), stat_random rates, messages, the cast and roll ticks, the big net's haul, and where each spot moves among (fishing_movement.enum). Animations by Jagex's names in its seq.pack (human_smallnet 621, human_largenet 620, human_fishing_casting 622, human_fish_onspot 623, human_lobster 619, human_harpoon 618). Spot ids by its npc categories, which are our 435 ids. Monkfish (2 May 2006, Swan Song), karambwanji and karambwan (Tai Bwo Wannai Trio, 2004) are not in Lost City: levels, XP and rates are the OSRS wiki's, the gates and their refusals ours, and their spots wait on the world's spawns (feat/world-spawns-377). Caskets and oysters open as Lost City's (rates from the OSRS wiki). Review fixes (fishing review F1-F5, F7): karambwan is fished at its own spots 1176-1178 ('Fish'), for 105 XP (2006; 50 from 10 Aug 2017), with the loaded vessel spent on every attempt (a failure: 'A Karambwan deftly snatches the Karambwanji from your vessel!'), reloaded by using raw karambwanji on the empty vessel (the automatic refill is 27 Oct 2016); the Mort Myre spots 1236-1238 are slimy eels (rod and bait, 28, 65 XP, the OSRS wiki's 10/80 chart, its pre-2024 'You catch a slimy swamp eel.'); the Lava Maze's lava locs 2630 and 14428 'Bait' as the lava eel spot (Lost City lavafish_loc.rs2); the Master Fisher's two lines (Lost City fishing_guild.rs2). Open with research: the vessel's load/missing lines and the Swamp Caves (review N6, N9, N11).",
+    "___source": "Lost City 377's skill_fishing (2004 behaviour carried over, ranked with 2004scape; OSRS recordings of the time are Leagues runs whose rates and speeds are boosted): levels, XP (whole XP), stat_random rates, messages, the cast and roll ticks, the big net's haul, and where each spot moves among (fishing_movement.enum). Animations by Jagex's names in its seq.pack (human_smallnet 621, human_largenet 620, human_fishing_casting 622, human_fish_onspot 623, human_lobster 619, human_harpoon 618). Spot ids by its npc categories, which are our 435 ids. Monkfish (2 May 2006, Swan Song), karambwanji and karambwan (Tai Bwo Wannai Trio, 2004) are not in Lost City: levels, XP, rates and quests are the OSRS wiki's, the karambwan's lines recorded (OSRS cap75, cap788), and their spots wait on the world's spawns (feat/world-spawns-377). Caskets and oysters open as Lost City's (rates from the OSRS wiki). Review fixes (fishing review F1-F5, F7): karambwan is fished at its own spots 1176-1178 ('Fish'), for 105 XP (2006; 50 from 10 Aug 2017), with the loaded vessel spent on every attempt (a failure: 'A Karambwan deftly snatches the Karambwanji from your vessel!'), reloaded by using raw karambwanji on the empty vessel (the automatic refill is 27 Oct 2016); the Mort Myre spots 1236-1238 are slimy eels (rod and bait, 28, 65 XP, the OSRS wiki's 10/80 chart, its pre-2024 'You catch a slimy swamp eel.'); the Lava Maze's lava locs 2630 and 14428 'Bait' as the lava eel spot (Lost City lavafish_loc.rs2); the Master Fisher's two lines (Lost City fishing_guild.rs2). Lumbridge Swamp's spots (4908, made for the update of 27 September 2006: 'new fishing spots in the river') net and bait as Draynor's; five at once and their eight tiles are recorded (OSRS cap1434, cap1718, cap3275). Open with research: the vessel's load line and the Swamp Caves (review N6, N9).",
     "nothingInteresting": "Nothing interesting happens.",
     "full": "You can't carry any more fish.",
     "move": {
@@ -76,14 +76,24 @@
             "xp": 100,
             "low": 4,
             "high": 48,
-            "message": "You catch a swordfish."
+            "message": "You catch a swordfish.",
+            "big": {
+                "item": "rs:big_swordfish",
+                "oneIn": 2500,
+                "message": "You catch an enormous swordfish!"
+            }
         },
         "rs:raw_shark": {
             "level": 76,
             "xp": 110,
             "low": 3,
             "high": 40,
-            "message": "You catch a shark!"
+            "message": "You catch a shark!",
+            "big": {
+                "item": "rs:big_shark",
+                "oneIn": 5000,
+                "message": "You catch an enormous shark!"
+            }
         },
         "rs:raw_lava_eel": {
             "level": 53,
@@ -100,6 +110,7 @@
             "message": "You catch a monkfish."
         },
         "rs:raw_karambwanji": {
+            "___source": "5 XP: Jagex's own table (Fishing - Members Table, article 1858 of the manual, 2 November 2006) and OSRS. The 10 of Tip.It and Salmoneus is the fan pages' alone.",
             "level": 5,
             "xp": 5,
             "low": 100,
@@ -111,7 +122,7 @@
             "xp": 105,
             "low": 5,
             "high": 160,
-            "message": "You catch a karambwan."
+            "message": "You catch a Karambwan!"
         },
         "rs:raw_slimy_eel": {
             "level": 28,
@@ -119,6 +130,21 @@
             "low": 10,
             "high": 80,
             "message": "You catch a slimy swamp eel."
+        },
+        "rs:raw_cave_eel": {
+            "___source": "Level 38 and 80 XP: Tip.It's fishing calculator (October 2006), Salmoneus's guide (3 November 2006) and the OSRS wiki. Tip.It's fishing guide and the RS wiki of 2006 have level 36, and give it a cooking level no other source has. The rates are the OSRS wiki's curve.",
+            "level": 38,
+            "xp": 80,
+            "low": 10,
+            "high": 80,
+            "message": "You catch a cave eel."
+        },
+        "rs:frog_spawn": {
+            "___unverified": "UNVERIFIED (FI-3): no line on a catch, as no source has it. A 2005-07 video of frog spawn being netted would settle it.",
+            "level": 33,
+            "xp": 75,
+            "low": 16,
+            "high": 96
         }
     },
     "tools": {
@@ -156,7 +182,7 @@
             "noBait": "You don't have any fishing bait left."
         },
         "rs:karambwan_vessel:3159": {
-            "missing": "You need a karambwan vessel to catch karambwan."
+            "missing": "You need a Karambwan vessel to fish here."
         }
     },
     "methods": {
@@ -221,7 +247,7 @@
         "river_bait": {
             "tool": "rs:fishing_rod",
             "level": 25,
-            "tooLow": "You need at least 25 Fishing to bait these fish.",
+            "tooLow": "You need at least level 25 Fishing to bait these fish.",
             "fish": ["rs:raw_pike"],
             "start": [
                 {
@@ -237,13 +263,16 @@
             ],
             "firstRoll": 4,
             "period": 5,
-            "animation": 623
+            "animation": 623,
+            "___recast": "After one try in five the line is cast again, a tick after the try, and the next try comes five ticks after the cast (Mod Ash, 28 October 2022). OSRS recordings 75 and 1768 show it at the rivers of Barbarian Village, Lumbridge and Shilo; no other way of fishing does it.",
+            "recastOneIn": 5
         },
         "cage": {
             "tool": "rs:lobster_pot",
             "level": 40,
             "tooLow": "You need at least 40 Fishing to catch Lobsters.",
-            "full": "You can't carry any more lobsters.",
+            "___source": "The full pack's capital L is on film: video RDx7HdaJkMo, 29 August 2006, at 1:45. Lost City 377 has a small one.",
+            "full": "You can't carry any more Lobsters.",
             "fish": ["rs:raw_lobster"],
             "start": [
                 {
@@ -289,11 +318,12 @@
                     "message": "You catch some boots."
                 },
                 {
+                    "___source": "1 XP: article 1858 of Jagex's manual (2 November 2006) and Tip.It. Lost City has a tenth.",
                     "item": "rs:seaweed",
                     "level": 16,
                     "low": 10,
                     "high": 10,
-                    "xp": 0.1,
+                    "xp": 1,
                     "message": "You catch some seaweed."
                 },
                 {
@@ -350,7 +380,12 @@
                     "low": 3,
                     "high": 40,
                     "xp": 100,
-                    "message": "You catch a bass."
+                    "message": "You catch a bass.",
+                    "big": {
+                        "item": "rs:big_bass",
+                        "oneIn": 1000,
+                        "message": "You catch an enormous bass!"
+                    }
                 }
             ],
             "start": [
@@ -404,6 +439,7 @@
             "animation": 623
         },
         "monkfish": {
+            "___unverified": "UNVERIFIED (MF-19, MF-20): the level's refusal is Lost City 377's sentence for the other nets, and 'You catch a monkfish.' its pattern. What a player without Swan Song is told is not known, so nothing is said.",
             "tool": "rs:small_fishing_net",
             "level": 62,
             "fish": ["rs:raw_monkfish"],
@@ -421,14 +457,16 @@
             "tooLow": "You need at least 62 Fishing to catch these fish.",
             "quest": {
                 "id": "rs:swan_song",
-                "stage": "started",
-                "refusal": "You can't fish here until you've helped the Piscatoris fishing colony."
+                "stage": "complete"
             }
         },
         "karambwanji": {
+            "___unverified": "UNVERIFIED (MF-20, MF-21): 'You catch some karambwanji.' is Lost City 377's pattern; OSRS says 'You catch 14 Karambwanji.', from when the catch grew in 2018. What a player without the quest is told is not known, so nothing is said.",
             "tool": "rs:small_fishing_net",
             "level": 1,
             "fish": ["rs:raw_shrimp", "rs:raw_karambwanji"],
+            "___says": "The shrimps of this spot alone (the OSRS wiki, Raw shrimps, its change log of November 2024).",
+            "says": { "rs:raw_shrimp": "You catch some shrimp." },
             "start": [
                 {
                     "at": 1,
@@ -442,19 +480,19 @@
             "animation": 621,
             "quest": {
                 "id": "rs:tai_bwo_wannai_trio",
-                "stage": "started",
-                "refusal": "You can't catch karambwanji yet."
+                "stage": "started"
             }
         },
         "karambwan": {
+            "___unverified": "UNVERIFIED (MF-19, MF-20, MF-22): the level's refusal is Lost City 377's sentence for the nets; a try every 5 ticks is its pace for a rod (the recordings are of Leagues, at a boosted 2). What a player without the quest is told is not known, so nothing is said.",
             "tool": "rs:karambwan_vessel:3159",
             "level": 65,
-            "tooLow": "You need at least 65 Fishing to catch karambwan.",
+            "tooLow": "You need at least 65 Fishing to catch these fish.",
             "fish": ["rs:raw_karambwan"],
             "start": [
                 {
                     "at": 1,
-                    "message": "You cast out your vessel...",
+                    "message": "You lower the Karambwan vessel.",
                     "animation": 1193
                 }
             ],
@@ -463,8 +501,7 @@
             "animation": 1193,
             "quest": {
                 "id": "rs:tai_bwo_wannai_trio",
-                "stage": "complete",
-                "refusal": "You need to finish Tai Bwo Wannai Trio before you can catch karambwan."
+                "stage": "complete"
             },
             "vessel": {
                 "loaded": "rs:karambwan_vessel:3159",
@@ -492,9 +529,145 @@
             "firstRoll": 4,
             "period": 5,
             "animation": 623
+        },
+        "swamp_cave_bait": {
+            "___source": "The slimy eel's 65 XP here as at Mort Myre: Tip.It's fishing guide, archived 12 October 2006, which names both places (OSRS gives 80 here).",
+            "___unverified": "UNVERIFIED (FI-2): the cast is the other bait spots'. A recording or 2005-07 video of these spots baited would settle it.",
+            "tool": "rs:fishing_rod",
+            "level": 28,
+            "tooLow": "You need at least 28 Fishing to bait these fish.",
+            "fish": ["rs:raw_slimy_eel", "rs:raw_cave_eel"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your line...",
+                    "animation": 622
+                },
+                {
+                    "at": 2,
+                    "message": "You attempt to catch a fish.",
+                    "sound": "rs:sound/fishing_cast"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 5,
+            "animation": 623
+        },
+        "swamp_cave_net": {
+            "tool": "rs:small_fishing_net",
+            "level": 33,
+            "tooLow": "You need at least 33 Fishing to catch these fish.",
+            "fish": ["rs:frog_spawn"],
+            "start": [
+                {
+                    "at": 1,
+                    "message": "You cast out your net...",
+                    "animation": 621,
+                    "sound": "rs:sound/net"
+                }
+            ],
+            "firstRoll": 4,
+            "period": 6,
+            "animation": 621
         }
     },
     "moves": {
+        "mort_myre_east": [
+            [3478, 3431, 0],
+            [3479, 3434, 0],
+            [3481, 3437, 0],
+            [3482, 3430, 0],
+            [3483, 3438, 0],
+            [3483, 3449, 0],
+            [3487, 3446, 0],
+            [3490, 3444, 0]
+        ],
+        "mort_myre_north": [
+            [3424, 3409, 0],
+            [3425, 3407, 0],
+            [3425, 3410, 0],
+            [3427, 3406, 0],
+            [3429, 3405, 0],
+            [3431, 3415, 0],
+            [3432, 3405, 0],
+            [3434, 3417, 0],
+            [3440, 3410, 0]
+        ],
+        "mort_myre_south": [
+            [3437, 3272, 0],
+            [3438, 3271, 0],
+            [3439, 3276, 0],
+            [3439, 3284, 0],
+            [3440, 3271, 0],
+            [3440, 3278, 0],
+            [3440, 3280, 0],
+            [3440, 3282, 0],
+            [3441, 3284, 0],
+            [3443, 3272, 0],
+            [3443, 3282, 0],
+            [3444, 3273, 0],
+            [3444, 3280, 0],
+            [3445, 3274, 0],
+            [3445, 3279, 0]
+        ],
+        "swamp_caves_west": [[3152, 9545, 0], [3153, 9545, 0], [3154, 9544, 0], [3156, 9542, 0]],
+        "swamp_caves_east": [[3245, 9570, 0], [3246, 9569, 0], [3247, 9572, 0], [3249, 9568, 0]],
+        "piscatoris": [
+            [2307, 3700, 0],
+            [2310, 3697, 0],
+            [2310, 3704, 0],
+            [2317, 3702, 0],
+            [2326, 3700, 0],
+            [2332, 3703, 0],
+            [2337, 3703, 0],
+            [2340, 3702, 0],
+            [2341, 3702, 0],
+            [2342, 3702, 0],
+            [2343, 3702, 0],
+            [2344, 3702, 0],
+            [2345, 3702, 0],
+            [2347, 3702, 0],
+            [2348, 3702, 0],
+            [2349, 3702, 0],
+            [2352, 3703, 0],
+            [2353, 3703, 0]
+        ],
+        "karambwanji_lake": [[2789, 3015, 0], [2791, 3019, 0], [2801, 3010, 0], [2807, 3021, 0], [2810, 3017, 0]],
+        "rellekka_net": [
+            [2633, 3687, 0],
+            [2633, 3688, 0],
+            [2633, 3689, 0],
+            [2633, 3690, 0],
+            [2633, 3691, 0],
+            [2633, 3692, 0],
+            [2633, 3693, 0]
+        ],
+        "rellekka_cage": [
+            [2639, 3693, 0],
+            [2639, 3694, 0],
+            [2639, 3695, 0],
+            [2640, 3700, 0],
+            [2641, 3700, 0],
+            [2642, 3693, 0],
+            [2642, 3694, 0],
+            [2642, 3695, 0],
+            [2642, 3696, 0],
+            [2642, 3697, 0],
+            [2642, 3698, 0],
+            [2642, 3699, 0]
+        ],
+        "rellekka_harpoon": [
+            [2640, 3709, 0],
+            [2640, 3710, 0],
+            [2641, 3708, 0],
+            [2643, 3708, 0],
+            [2644, 3708, 0],
+            [2646, 3708, 0],
+            [2647, 3711, 0],
+            [2648, 3708, 0],
+            [2648, 3711, 0]
+        ],
+        "wilderness_east": [[3346, 3830, 0], [3349, 3793, 0], [3350, 3817, 0], [3351, 3827, 0], [3359, 3802, 0]],
         "catherby": [
             [2836, 3431, 0],
             [2837, 3431, 0],
@@ -637,6 +810,16 @@
         ],
         "wilderness_camp": [[3054, 3706, 0], [3050, 3704, 0], [3045, 3702, 0]],
         "draynor_village": [[3086, 3227, 0], [3086, 3228, 0], [3085, 3230, 0], [3085, 3231, 0]],
+        "lumbridge_swamp": [
+            [3240, 3146, 0],
+            [3240, 3147, 0],
+            [3241, 3148, 0],
+            [3242, 3143, 0],
+            [3242, 3148, 0],
+            [3244, 3150, 0],
+            [3245, 3152, 0],
+            [3246, 3155, 0]
+        ],
         "barbarian_village": [[3110, 3434, 0], [3110, 3433, 0], [3110, 3432, 0], [3104, 3425, 0], [3104, 3424, 0]],
         "lumbridge_river": [
             [3239, 3241, 0],
@@ -672,6 +855,55 @@
     },
     "spots": [
         {
+            "___source": "Rellekka's net and bait: the RuneScape wiki (Rellekka, 28 November 2006), and 'any sea' in Tip.it's fishing guide of October 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "salt",
+            "npc": "rs:fishing_spot:1331",
+            "options": { "net": "small_net", "bait": "sea_bait" },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
+            },
+            "moves": "rellekka_net"
+        },
+        {
+            "___source": "Rellekka's lobsters, tuna and swordfish: Tip.it's fishing guide of October 2006, and the RuneScape wiki from May 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:1332",
+            "options": { "cage": "cage", "harpoon": "harpoon" },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "rellekka_cage"
+        },
+        {
+            "___source": "Rellekka's sharks and big net fish: Tip.it's fishing guide of October 2006, and the RuneScape wiki from May 2006.",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "net-harpoon",
+            "npc": "rs:fishing_spot:1333",
+            "options": { "net": "big_net", "harpoon": "shark" },
+            "items": { "rs:big_fishing_net": "big_net", "rs:harpoon": "shark" },
+            "moves": "rellekka_harpoon"
+        },
+        {
+            "___source": "'At level 35 to 38 in the Wilderness are some harpoon and cage fishing spots in the waters at the eastern edge' (the RuneScape wiki's Fishing, from 23 May 2006).",
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "cage-harpoon",
+            "npc": "rs:fishing_spot:3804",
+            "options": { "cage": "cage", "harpoon": "harpoon" },
+            "items": {
+                "rs:harpoon": "harpoon",
+                "rs:lobster_pot": "cage",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a big net."
+            },
+            "moves": "wilderness_east"
+        },
+        {
             "kind": "salt",
             "npc": "rs:fishing_spot:316",
             "options": {
@@ -681,7 +913,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "fishing_platform"
         },
@@ -695,7 +928,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "entrana2"
         },
@@ -709,7 +943,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "catherby"
         },
@@ -723,7 +958,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "musa_point"
         },
@@ -737,7 +973,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "rimmington"
         },
@@ -751,7 +988,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "wilderness_camp"
         },
@@ -765,9 +1003,25 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "draynor_village"
+        },
+        {
+            "kind": "salt",
+            "npc": "rs:fishing_spot:4908",
+            "options": {
+                "net": "small_net",
+                "bait": "sea_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "small_net",
+                "rs:fishing_rod": "sea_bait",
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
+            },
+            "moves": "lumbridge_swamp"
         },
         {
             "kind": "salt",
@@ -779,7 +1033,8 @@
             "items": {
                 "rs:small_fishing_net": "small_net",
                 "rs:fishing_rod": "sea_bait",
-                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net."
+                "rs:big_fishing_net": "The fish here aren't suitable for catching with a Big Net.",
+                "rs:fly_fishing_rod": null
             },
             "moves": "al_kharid"
         },
@@ -990,9 +1245,12 @@
             "items": {
                 "rs:oily_fishing_rod": "lava"
             },
+            "burns": true,
+            "reach": 1,
             "moves": "taverley_dungeon"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "monkfish",
             "npc": "rs:fishing_spot:3848",
             "options": {
@@ -1003,22 +1261,10 @@
                 "rs:small_fishing_net": "monkfish",
                 "rs:harpoon": "harpoon"
             },
-            "moves": ""
+            "moves": "piscatoris"
         },
         {
-            "kind": "monkfish",
-            "npc": "rs:fishing_spot:3849",
-            "options": {
-                "net": "monkfish",
-                "harpoon": "harpoon"
-            },
-            "items": {
-                "rs:small_fishing_net": "monkfish",
-                "rs:harpoon": "harpoon"
-            },
-            "moves": ""
-        },
-        {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "karambwanji",
             "npc": "rs:fishing_spot:1174",
             "options": {
@@ -1027,7 +1273,7 @@
             "items": {
                 "rs:small_fishing_net": "karambwanji"
             },
-            "moves": ""
+            "moves": "karambwanji_lake"
         },
         {
             "kind": "karambwanji",
@@ -1074,6 +1320,7 @@
             "moves": ""
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "mort_myre",
             "npc": "rs:fishing_spot:1236",
             "options": {
@@ -1082,9 +1329,10 @@
             "items": {
                 "rs:fishing_rod": "mort_myre_bait"
             },
-            "moves": ""
+            "moves": "mort_myre_east"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "mort_myre",
             "npc": "rs:fishing_spot:1237",
             "options": {
@@ -1093,9 +1341,10 @@
             "items": {
                 "rs:fishing_rod": "mort_myre_bait"
             },
-            "moves": ""
+            "moves": "mort_myre_north"
         },
         {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
             "kind": "mort_myre",
             "npc": "rs:fishing_spot:1238",
             "options": {
@@ -1104,14 +1353,40 @@
             "items": {
                 "rs:fishing_rod": "mort_myre_bait"
             },
-            "moves": ""
+            "moves": "mort_myre_south"
+        },
+        {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "swamp_cave",
+            "npc": "rs:fishing_spot:2067",
+            "options": {
+                "net": "swamp_cave_net",
+                "bait": "swamp_cave_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "swamp_cave_net",
+                "rs:fishing_rod": "swamp_cave_bait"
+            },
+            "moves": "swamp_caves_west"
+        },
+        {
+            "___unverified": "UNVERIFIED (MF-84): the tiles it moves among, OSRS's recordings'. A film of 2005-07 of these waters would settle them.",
+            "kind": "swamp_cave",
+            "npc": "rs:fishing_spot:2068",
+            "options": {
+                "net": "swamp_cave_net",
+                "bait": "swamp_cave_bait"
+            },
+            "items": {
+                "rs:small_fishing_net": "swamp_cave_net",
+                "rs:fishing_rod": "swamp_cave_bait"
+            },
+            "moves": "swamp_caves_east"
         }
     ],
     "casket": {
-        "sounds": {
-            "open": "rs:sound/lever",
-            "found": "rs:sound/found_gem"
-        },
+        "___sound": "chest_open alone, and a box with the find: OSRS recordings 1444, 1723, 1858, 1863 and 1102, nine caskets. Lost City 377 has lever and found_gem, by ear from videos.",
+        "sound": "rs:sound/chest_open",
         "outOf": 128,
         "rows": [
             {
@@ -1163,11 +1438,37 @@
         "empty": "rs:empty_oyster",
         "message": "You open the oyster shell."
     },
-    "lavaLocs": {
-        "objects": ["rs:object/2630", "rs:object/14428"],
-        "option": "bait",
-        "method": "lava"
+    "burnsInLava": {
+        "rs:small_fishing_net": "net",
+        "rs:big_fishing_net": "net",
+        "rs:harpoon": "harpoon",
+        "rs:fishing_rod": "rod",
+        "rs:fly_fishing_rod": "rod"
     },
+    "fixedSpots": [
+        {
+            "objects": ["rs:object/2630", "rs:object/14428"],
+            "options": {
+                "bait": "lava"
+            },
+            "items": {
+                "rs:oily_fishing_rod": "lava"
+            },
+            "burns": true,
+            "reach": 1
+        },
+        {
+            "objects": ["rs:object/2027"],
+            "options": {
+                "lure": "lure",
+                "bait": "river_bait"
+            },
+            "items": {
+                "rs:fishing_rod": "river_bait",
+                "rs:fly_fishing_rod": "lure"
+            }
+        }
+    ],
     "masterFisher": {
         "npc": "rs:master_fisher",
         "level": 68,

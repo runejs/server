@@ -17,7 +17,8 @@ describe('a staff of fire set to autocast Fire Wave', () => {
     const SPELL_LIST = 319;
     const FIRE_WAVE_IN_LIST = 15;
     const COMBAT_TAB = 0;
-    const WAVE_ANIMATION = 727;
+    // human_castwave_staff
+    const WAVE_ANIMATION = 1167;
     const FIRE_WAVE_CAST_GRAPHIC = 155;
     const FIRE_WAVE_SOUNDS = [162, 163, 227];
     const AIR_RUNE = 556;

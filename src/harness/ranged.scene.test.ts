@@ -1,4 +1,4 @@
-import { ARROW, flightCycles, flightTicks } from '@plugins/combat/core/projectiles';
+import { ARROW, playerShotTicks } from '@plugins/combat/core/projectiles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -11,6 +11,7 @@ import type { Lockstep } from './time';
  * arrow, as it is from a blade; a wooden fence is cover from both.
  */
 const SHORTBOW = 841;
+const GOBLIN_HIT = 472;
 const BRONZE_ARROW = 882;
 const SHOOT = 426;
 const BRONZE_ARROW_LAUNCH = 19;
@@ -77,7 +78,15 @@ describe('shooting a goblin with a shortbow', () => {
         const firstShot = Number(shots()[0].tick);
         const firstHit = of('npc.hit')[0];
         expect(firstHit).toBeDefined();
-        expect(Number(firstHit.tick)).toBe(firstShot + flightTicks(flightCycles(ARROW, DISTANCE)));
+        // The flight's whole ticks and OSRS's processing tick (plans/server/review/combat-hits.md HQ-5)
+        expect(Number(firstHit.tick)).toBe(firstShot + playerShotTicks(ARROW, DISTANCE));
+    });
+
+    // 1.2 seconds after 56 shots on two films of 2013, and the tick of the splat in OSRS's recordings
+    it('has the goblin cry out in the tick of each hitsplat, whatever the flight of the arrow', () => {
+        const cries = of('message.PlaySound').filter(observation => Number(observation.soundId) === GOBLIN_HIT);
+        expect(cries.map(({ tick }) => tick)).toEqual(of('npc.hit').map(({ tick }) => tick));
+        expect(cries.map(({ delay }) => Number(delay))).toEqual(cries.map(() => 0));
     });
 
     it('shoots at the bow speed', () => {
@@ -89,7 +98,8 @@ describe('shooting a goblin with a shortbow', () => {
 
     it('spends an arrow a shot, and drops most of them at the goblin', async () => {
         expect(arrowsLeft).toBe(ARROWS - shots().length);
-        const fallen = (await player.look(6)).groundItems.filter(item => item.id === BRONZE_ARROW);
+        // The goblin steps back when it is struck, so an arrow may lie further off than it stood
+        const fallen = (await player.look(10)).groundItems.filter(item => item.id === BRONZE_ARROW);
         expect(fallen.length).toBeGreaterThan(0);
     });
 

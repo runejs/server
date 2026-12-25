@@ -3,19 +3,64 @@
         "name": "Lundail's Arena-side Rune Shop.",
         "shop_sell_rate": 1.0,
         "shop_buy_rate": 0.6,
-        "rate_modifier": 0.03,
+        "rate_modifier": 0.001,
         "stock": [
-            { "itemKey": "rs:fire_rune", "amount": 200, "restock": 50 },
-            { "itemKey": "rs:water_rune", "amount": 200, "restock": 50 },
-            { "itemKey": "rs:air_rune", "amount": 200, "restock": 50 },
-            { "itemKey": "rs:earth_rune", "amount": 200, "restock": 50 },
-            { "itemKey": "rs:mind_rune", "amount": 140, "restock": 50 },
-            { "itemKey": "rs:body_rune", "amount": 140, "restock": 50 },
-            { "itemKey": "rs:nature_rune", "amount": 250, "restock": 300 },
-            { "itemKey": "rs:chaos_rune", "amount": 250, "restock": 100 },
-            { "itemKey": "rs:law_rune", "amount": 250, "restock": 300 },
-            { "itemKey": "rs:cosmic_rune", "amount": 20, "restock": 100 },
-            { "itemKey": "rs:death_rune", "amount": 250, "restock": 150 }
-        ]
+            {
+                "itemKey": "rs:fire_rune",
+                "amount": 200,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "amount": 200,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "amount": 200,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "amount": 200,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "amount": 140,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "amount": 140,
+                "restock": 50
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "amount": 250,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "amount": 250,
+                "restock": 10
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "amount": 250,
+                "restock": 30
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "amount": 20,
+                "restock": 100
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "amount": 250,
+                "restock": 15
+            }
+        ],
+        "___unverified": "UNVERIFIED (MF-65): the price step is the OSRS wiki's 0.1% of value a rune, where Lost City has 3%; Aubury's and Betty's dated prices of April 2007 have 0.1%. A dated price here at two stocks would settle it."
     }
 }

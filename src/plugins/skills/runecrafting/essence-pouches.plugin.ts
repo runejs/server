@@ -10,9 +10,10 @@ import { Skill } from '@engine/world/actor/skills';
  * medium 6 (Runecraft 25), large 9 (50), giant 12 (75) (OSRS wiki: Essence pouch). A pouch holds one kind of essence
  * at a time. Medium, large and giant pouches wear as they are filled, by 0 to 3 for each essence, and hold less as
  * they wear, taking on their degraded look, until they crumble: the thresholds are OSRS's own (its client scripts
- * 3670, 3671 and 3695, as Lost City 377's rcu_essence_pouches cites), the only ones known; whether 2006 wore them at
- * the same rate is not recorded. The lines are Lost City 377's; no recording has them. What a pouch holds and its wear
- * are kept with the player.
+ * 3670, 3671 and 3695, as Lost City 377's rcu_essence_pouches cites). By them a giant one first wears at its twelfth
+ * filling, give or take one or two, and the RuneScape wiki of 26 October 2006 has "after filling it twelve times" of
+ * a player's largest; of the others there is no number from then. The lines are OSRS's as its recordings have them (566, 1837,
+ * 1840, 1850), but for the ones marked. What a pouch holds and its wear are kept with the player.
  */
 
 interface Pouch {
@@ -103,10 +104,11 @@ const fill = ({ player, itemId, itemSlot }: ItemInteractionAction): void => {
         return;
     }
     if (player.skills.get(Skill.RUNECRAFTING).level < pouch.level) {
-        player.sendMessage(`You need level ${pouch.level} Runecraft to fill a ${pouch.size} pouch.`);
+        // What the player is told is not known (operator-rulings.md, RC-11): nothing is said
         return;
     }
     if (held.essence !== null && held.count > 0 && held.essence !== essence) {
+        // UNVERIFIED (RC-6): recorded for pure essence (OSRS 1840); "normal" is Lost City 377's. A recording would settle it
         player.sendMessage(`The pouch contains ${held.essence} essence, so you can fill it only with more ${held.essence} essence.`);
         return;
     }
@@ -126,6 +128,7 @@ const fill = ({ player, itemId, itemSlot }: ItemInteractionAction): void => {
         player.inventory.remove(itemSlot);
         Object.assign(held, { count: 0, essence: null, wear: 0 });
         refresh(player);
+        // UNVERIFIED (RC-8): Lost City 377's and 2009scape's, unsourced. A recording or a 2005-07 video would settle it
         player.sendMessage('Your pouch has decayed beyond any further use.');
         return;
     }
@@ -143,6 +146,7 @@ const fill = ({ player, itemId, itemSlot }: ItemInteractionAction): void => {
     held.essence = essence;
     refresh(player);
     if (held.count >= after) {
+        // UNVERIFIED (RC-2): Lost City 377's; 2009scape names a video (youtube wbYtRwODKTo) that nobody here has watched
         player.sendMessage('Your pouch is full.');
     }
 };
@@ -166,6 +170,7 @@ const empty = ({ player, itemId }: ItemInteractionAction): void => {
     refresh(player);
     if (held.count === 0) {
         held.essence = null;
+        // UNVERIFIED (RC-3): as RC-2, and the same video
         player.sendMessage('Your pouch has no essence left in it.');
     }
 };
@@ -178,7 +183,9 @@ const check = ({ player, itemId }: ItemInteractionAction): void => {
     }
     // Lost City 377's line; for a single essence it falls through to "many", so it reads "one" here, as its others do
     const one = held.count === 1;
-    player.sendMessage(`There ${one ? 'is' : 'are'} ${NUMBERS[held.count] ?? 'many'} ${held.essence} ${one ? 'essence' : 'essences'} in this pouch.`);
+    player.sendMessage(
+        `There ${one ? 'is' : 'are'} ${NUMBERS[held.count] ?? 'many'} ${held.essence} ${one ? 'essence' : 'essences'} in this pouch.`,
+    );
 };
 
 /**
@@ -186,7 +193,10 @@ const check = ({ player, itemId }: ItemInteractionAction): void => {
  * kept with the player is what counts, wherever the pouch is).
  */
 export const hasDegradedPouches = (player: Player): boolean =>
-    POUCHES.some(pouch => pouch.degraded !== undefined && capacityAt(pouch, heldIn(player, pouch).wear) < pouch.capacity[pouch.capacity.length - 1][1]);
+    POUCHES.some(
+        pouch =>
+            pouch.degraded !== undefined && capacityAt(pouch, heldIn(player, pouch).wear) < pouch.capacity[pouch.capacity.length - 1][1],
+    );
 
 /**
  * The Dark mage's repair: every pouch's wear is undone, and a degraded pouch becomes whole again, in the inventory or
@@ -207,6 +217,34 @@ export const repairPouches = (player: Player): void => {
         }
     }
     refresh(player);
+};
+
+const owns = (player: Player, { whole, degraded }: Pouch): boolean =>
+    [whole, degraded].some(key => key !== undefined && (player.inventory.has(key) || player.bank.has(key)));
+
+/** A pouch comes empty and unworn, whatever became of the last one. */
+const anew = (player: Player, pouch: Pouch): number => {
+    Object.assign(heldIn(player, pouch), { count: 0, essence: null, wear: 0 });
+    return gameId(pouch.whole);
+};
+
+const [SMALL, ...DROPPED] = POUCHES;
+
+export const hasSmallPouch = (player: Player): boolean => owns(player, SMALL);
+
+/**
+ * The small pouch, for a player who has none: the Mage of Zamorak's, and after that the Dark mage's, who "will replace it" (RuneScape wiki, 30 November
+ * 2006). Null for one who has theirs.
+ */
+export const anotherSmallPouch = (player: Player): number | null => (hasSmallPouch(player) ? null : anew(player, SMALL));
+
+/**
+ * The next pouch the Abyss's creatures may drop: "You can only get a pouch if you have all of the smaller pouches", so none for one who has lost the
+ * small one (RuneScape wiki, 26 October 2006), and "Medium to Giant are dropped" (27 June 2007). A worn or banked one counts. Null when there is none.
+ */
+export const nextPouch = (player: Player): number | null => {
+    const lacking = hasSmallPouch(player) && DROPPED.find(pouch => !owns(player, pouch));
+    return lacking ? anew(player, lacking) : null;
 };
 
 const ALL_POUCHES = POUCHES.flatMap(pouch => [pouch.whole, ...(pouch.degraded ? [pouch.degraded] : [])]);

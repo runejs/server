@@ -1,7 +1,9 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { dialogue } from '@engine/world/actor/dialogue';
-import type { LandscapeObject } from '@runejs/filestore';
+import { standsFor } from '@engine/world/script-length';
+import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
 import { showLocAs } from '@plugins/quests/personal-locs';
+import type { LandscapeObject } from '@runejs/filestore';
 import { GARLIC, carries } from './stages';
 
 /**
@@ -12,25 +14,23 @@ import { GARLIC, carries } from './stages';
 export const SHUT_CUPBOARD = 2612;
 export const OPEN_CUPBOARD = 2613;
 const CUPBOARD = { objectId: SHUT_CUPBOARD, x: 3096, y: 3269, level: 1, type: 10, orientation: 0 } as LandscapeObject;
-const OPEN_TICKS = 300;
+const OPEN_TICKS = standsFor(300);
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 /** cupboard_open and cupboard_close by their 435 ids, which are OSRS's (2004scape numbers its sounds otherwise). */
 const OPEN_SOUND = 'rs:sound/cupboard_open';
 const CLOSE_SOUND = 'rs:sound/cupboard_close';
 
-export const openCupboard: objectInteractionActionHandler = ({ player }) => {
-    player.playAnimation(OPEN_ANIMATION);
-    player.playSound(OPEN_SOUND);
+export const openCupboard: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You open the cupboard.');
-    showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS);
+    await afterTheGesture(player, { animation: OPEN_ANIMATION, sound: OPEN_SOUND }, () =>
+        showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS),
+    );
 };
 
-export const closeCupboard: objectInteractionActionHandler = ({ player }) => {
-    player.playAnimation(CLOSE_ANIMATION);
-    player.playSound(CLOSE_SOUND);
+export const closeCupboard: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You close the cupboard.');
-    showLocAs(player, CUPBOARD, SHUT_CUPBOARD);
+    await afterTheGesture(player, { animation: CLOSE_ANIMATION, sound: CLOSE_SOUND }, () => showLocAs(player, CUPBOARD, SHUT_CUPBOARD));
 };
 
 export const searchCupboard: objectInteractionActionHandler = ({ player }) => {

@@ -13,12 +13,16 @@ export interface Food {
     burnt?: string;
     /** An item given back with the result, as a cake's tin. */
     also?: string;
+    /** Not begun without room in the pack for that: it is said, and nothing cooks. */
+    needsRoom?: boolean;
     level?: number;
     experience?: number;
     fire?: CookingOdds;
     range?: CookingOdds;
     lumbridge?: CookingOdds;
     gauntlets?: CookingOdds;
+    /** What a range can make of it instead: sinew, of raw meat. */
+    orOnRange?: Food;
     messages?: {
         cooked?: string | null;
         burnt?: string | null;
@@ -92,9 +96,10 @@ export const cookingRefusal = (food: Food, source: CookingSource, level: number,
     if (!food.cooked) {
         return "You can't cook that.";
     }
-    if (level < (food.level ?? 1)) {
+    const needed = food.level ?? 1;
+    if (level < needed) {
         // Recorded: 'You need a Cooking level of 80 to cook a shark.' (r224_234/cap3270)
-        return `You need a Cooking level of ${food.level} to cook ${withArticle(cookedName.toLowerCase())}.`;
+        return `You need a Cooking level of ${needed} to cook ${withArticle(cookedName.toLowerCase())}.`;
     }
     return null;
 };

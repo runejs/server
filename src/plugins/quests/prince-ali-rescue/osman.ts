@@ -3,10 +3,9 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { Mood } from '@plugins/quests/mesanim';
-import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
-import { gameId } from '@engine/config/item-keys';
 import { type GoTo, converse } from '@plugins/quests/conversation';
+import { Mood } from '@plugins/quests/mesanim';
+import { coinsHeld, payCoins, takeExactly } from '@plugins/travel/fare';
 import { NEW_KEY_PRICE, lostTheKey, osmanCanMakeKey } from './recipes';
 import {
     BLONDE_WIG,
@@ -87,7 +86,7 @@ const instructionParts = (player: Player) => ({
         player => [Mood.neutral, `The chancellor trusts me. I have come for instructions.`],
         osman => [
             Mood.shifty,
-            `Our prince is captive by the Lady Keli. We just need to make the rescue. There are two things we need you to do.`,
+            `Our prince is captive by the Lady Keli. We just need\nto make the rescue. There are two things we need\nyou to do.`,
         ],
         options => [
             `What is the first thing I must do?`,
@@ -129,7 +128,7 @@ const instructionParts = (player: Player) => ({
         osman => [Mood.shifty, `We need the key, or we need a copy made. If you can get some soft clay then you can copy the key...`],
         osman => [
             Mood.shifty,
-            `...If you can convince Lady Keli to show it to you for a moment. She is very boastful. It should not be too hard.`,
+            `...If you can convince Lady Keli to show it to you\nfor a moment. She is very boastful.\nIt should not be too hard.`,
         ],
         osman => [Mood.shifty, `Bring the imprint to me, with a bar of bronze.`],
         options => [
@@ -179,8 +178,7 @@ const itemsTalk = (player: Player): DialogueTree => {
         return [
             osman => [Mood.shifty, `Well done; we can make the key now.`],
             execute(() => {
-                takeItems(player, gameId(KEY_PRINT), 1);
-                takeItems(player, gameId(BRONZE_BAR), 1);
+                takeExactly(player, [KEY_PRINT, 1], [BRONZE_BAR, 1]);
                 setKeyStatus(player, KeyStatus.made);
             }),
             text => `Osman takes the key imprint and the bronze bar.`,

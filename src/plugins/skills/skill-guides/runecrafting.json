@@ -262,11 +262,6 @@
                     "level": 95
                 },
                 {
-                    "item": "rs:law_rune",
-                    "text": "Members: 2 Law runes per essence",
-                    "level": 95
-                },
-                {
                     "item": "rs:mind_rune",
                     "text": "8 Mind runes per essence",
                     "level": 98
@@ -274,11 +269,6 @@
                 {
                     "item": "rs:air_rune",
                     "text": "10 Air runes per essence",
-                    "level": 99
-                },
-                {
-                    "item": "rs:death_rune",
-                    "text": "Members: 2 Death runes per essence",
                     "level": 99
                 }
             ]

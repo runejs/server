@@ -20,7 +20,14 @@ const setSlot = (player: Player, slot: number, itemId: number): void => {
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, slot, { itemId, amount: 1 });
 };
 
-/** Identify: the herb is named, at its level. */
+/**
+ * Identify: the herb is named, at its level.
+ *
+ * UNVERIFIED (QE-3): that nothing asks for Druidic Ritual but the level, which its reward gives. A mature Greenman's ale lends the same
+ * for a while. Lost City 377 has no check either, noting that early Old School, the game of 2007, had none; Jagex's manual of
+ * 2 November 2006 (article 1936) says the quest must be done. A film of 2006-07 of somebody at Herblore 1 with a herb and such an ale
+ * would settle it.
+ */
 const identify = ({ player, itemId, itemSlot }: ItemInteractionAction): void => {
     const herb = data.identify.find(each => gameId(each.herb) === itemId);
     if (!herb) {

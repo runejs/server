@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:equa_leaves",
+        "spawn_x": 2639,
+        "spawn_y": 2952,
+        "respawn": 100
+    },
+    {
+        "item": "rs:equa_leaves",
+        "spawn_x": 2648,
+        "spawn_y": 2963,
+        "respawn": 100
+    },
+    {
+        "item": "rs:equa_leaves",
+        "spawn_x": 2649,
+        "spawn_y": 2956,
+        "respawn": 100
+    }
+]

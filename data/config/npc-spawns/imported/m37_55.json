@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:tortoise",
+        "spawn_x": 2410,
+        "spawn_y": 3528,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tortoise:3819",
+        "spawn_x": 2416,
+        "spawn_y": 3527,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:trainer_nacklepen",
+        "spawn_x": 2421,
+        "spawn_y": 3525,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tortoise:3819",
+        "spawn_x": 2424,
+        "spawn_y": 3529,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

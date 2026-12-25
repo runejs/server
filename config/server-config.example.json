@@ -19,7 +19,9 @@
     "expRate": 1,
     "giveAchievements": true,
     "checkCredentials": true,
-    "tutorialEnabled": false,
+    "newPlayerStart": "tutorial",
+    "randomEvents": true,
+    "respawnsAsWith": 0,
     "adminDropsEnabled": true,
     "bypassTeleportRequirements": false
 }

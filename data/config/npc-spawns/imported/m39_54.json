@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:hudon",
+        "spawn_x": 2511,
+        "spawn_y": 3484,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:almera",
+        "spawn_x": 2522,
+        "spawn_y": 3498,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3",
+        "spawn_x": 2554,
+        "spawn_y": 3465,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:3",
+        "spawn_x": 2554,
+        "spawn_y": 3469,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

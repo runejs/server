@@ -1,10 +1,12 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
-import { type GoTo, converse } from '@plugins/quests/conversation';
 import { NEW_KEY_PRICE, hasDisguise, hasEscapeKit, lostTheKey } from './recipes';
 import {
     BLONDE_WIG,
@@ -15,7 +17,6 @@ import {
     ROPE,
     Stage,
     carries,
-    giveOrDrop,
     keyStatusOf,
     ownsKey,
     setKeyStatus,
@@ -26,7 +27,8 @@ import {
 /**
  * Leela, Osman's daughter and top spy, lurking near Draynor Village: 2004scape's leela.rs2. She hands over the key
  * Osman had made, checks the escape kit, and advises on the door guard. Her lines for the guard plans and for a player
- * who has tied Keli up are RuneScape Classic's (2004scape's notes say so), their moods guessed.
+ * who has tied Keli up are RuneScape Classic's (2004scape's notes say so), their moods guessed. With the guard drunk she
+ * has the OSRS wiki's lines from before the quest was rewritten in 2022 (Transcript:Prince Ali Rescue/Historical).
  */
 
 type Label = 'handKey' | 'help' | 'disguise' | 'needKey' | 'guards' | 'restEscape';
@@ -53,16 +55,20 @@ const help = (player: Player, npc: Npc, goTo: GoTo<Label>): DialogueTree => {
             player => [Mood.neutral, `Here, I have 15 coins.`],
             execute(() => {
                 payCoins(player, NEW_KEY_PRICE);
-                giveOrDrop(player, BRONZE_KEY, npc.position);
+                giveOrDrop(player, { itemId: gameId(BRONZE_KEY), amount: 1 });
             }),
             text => `Leela gives you another key.`,
         ];
     }
     if (stage === Stage.guardDrunk) {
+        // UNVERIFIED (ST-4): the OSRS transcript's, from before its rework of the quest; Lost City 377 has her say in one line that the guard is harmless
+        // now and Keli is to be tied up. A film would settle it.
         return [
+            leela => [Mood.quiz, `You're back. How are things going with that guard?`],
+            player => [Mood.happy, `He's been dealt with.`],
             leela => [
                 Mood.neutral,
-                `Great! The guard is now harmless. Now you just need to use the rope on Keli to remove her. Then you can go in and give everything to the prince.`,
+                `Great! I think that means we're ready. Go in and use some rope to tie Keli up. Once she's dealt with, use the key to free the Prince. Don't forget to give him his disguise so the guards outside don't spot him.`,
             ],
         ];
     }
@@ -161,11 +167,12 @@ const disguise = (player: Player, goTo: GoTo<Label>): DialogueTree => [
         ? leela => [Mood.neutral, `You have the skin paint, well done. I thought you would struggle to make that.`]
         : leela => [
               Mood.neutral,
-              `We still need something to colour the Prince's skin lighter. There's a witch close to here. She knows about many things. She may know some way to make the skin lighter.`,
+              `We still need something to colour the Prince's skin\nlighter. There's a witch close to here. She knows about\nmany things. She may know some way to make the\nskin lighter.`,
           ],
     ...(hasDisguise(player.inventory) ? [leela => [Mood.neutral, `You do have everything for the disguise.`]] : []),
     carries(player, ROPE)
-        ? leela => [Mood.shifty, `You have the rope I see, to tie up Keli. That will be the most dangerous part of the plan.`]
+        ? // UNVERIFIED (CQ-101): gfWdQJH2Pmc (15 January 2008), 4:38; Lost City 377 has "the rope"
+          leela => [Mood.shifty, `You have rope I see, to tie up Keli. That will be the most dangerous part of the plan.`]
         : leela => [
               Mood.shifty,
               `You will still need some rope to tie up Keli, of course. I heard that there was a good rope maker around here...`,
@@ -185,7 +192,7 @@ const parts = (player: Player, npc: Npc) => ({
         leela => [Mood.neutral, `My father sent this key for you. Be careful not to lose it.`],
         text => `Leela gives you a copy of the key to the prince's door.`,
         execute(() => {
-            giveOrDrop(player, BRONZE_KEY, npc.position);
+            giveOrDrop(player, { itemId: gameId(BRONZE_KEY), amount: 1 });
             setKeyStatus(player, KeyStatus.claimed);
         }),
         goTo('help'),

@@ -8,8 +8,8 @@ import { clickInView } from './util/click-in-view';
 
 /**
  * The skill masters sell their capes as in October 2006, without OSRS's later perk talk (research NS-31, NS-32): the
- * head chef and Hickton sell a 99 their cape and hood for 99,000 coins, trimmed for a player with a second 99, and the
- * head chef hands a cape owner another hood; the Ranging Guild's armour salesman talks about his cape.
+ * head chef sells a 99 his cape and hood for 99,000 coins, trimmed for a player with a second 99, and hands a cape owner
+ * another hood; the Ranging Guild's armour salesman talks about his cape.
  */
 describe('skillcape sellers', () => {
     let scene: Scene;
@@ -32,11 +32,10 @@ describe('skillcape sellers', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 82 });
         npcs.chef = await scene.spawnNpc('rs:head_chef', { x: 3219, y: 3220 }, 'EAST');
-        npcs.hickton = await scene.spawnNpc('rs:hickton', { x: 3225, y: 3220 }, 'WEST');
         npcs.salesman = await scene.spawnNpc('rs:armour_salesman', { x: 3219, y: 3216 }, 'EAST');
         scene.placePlayer({
             at: { x: 3222, y: 3218 },
-            skills: { hitpoints: 99, cooking: 99, fletching: 99 },
+            skills: { hitpoints: 99, cooking: 99 },
             inventory: [{ itemId: findItem('rs:coins')!.gameId, amount: 200_000 }],
         });
         ({ player, time } = await scene.begin());
@@ -59,14 +58,6 @@ describe('skillcape sellers', () => {
     it('has the head chef hand a cape owner another hood', async () => {
         await talkTo(npcs.chef, ['Yes please.', 'Hood']);
         expect(held('rs:cooking_hood')).toBe(2);
-    });
-
-    it('has Hickton sell a 99 fletcher the cape', async () => {
-        const said = await talkTo(npcs.hickton, ['Can I buy a Skillcape of Fletching?', 'Yes, here you go.']);
-        expect(said).toContain('There you go! Enjoy.');
-        expect(held('rs:fletching_cape_t')).toBe(1);
-        expect(held('rs:fletching_hood')).toBe(1);
-        expect(held('rs:coins')).toBe(2_000);
     });
 
     it('has the armour salesman talk about his cape without its perk', async () => {

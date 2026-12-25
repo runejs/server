@@ -116,24 +116,10 @@ export const BLACK_ARM_HALF = 'rs:broken_shield:765';
 export const CERTIFICATE = 'rs:certificate';
 export const COINS = 'rs:coins';
 
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
 export const carried = (player: Player, itemKey: string): number => player.inventory.amount(gameId(itemKey));
 
 /** Carried or banked, as 377's inv_total(inv) and inv_total(bank) together. */
 export const owns = (player: Player, itemKey: string): boolean => player.inventory.has(itemKey) || player.bank.has(itemKey);
-
-/** Gives an item, or puts it on the ground under the player for them when the inventory is full. */
-export const giveOrDrop = (player: Player, itemKey: string, amount = 1): void => {
-    const given = amount === 1 ? player.giveItem(itemKey) : player.giveItem({ itemId: gameId(itemKey), amount });
-    if (!given) {
-        player.instance.spawnWorldItem({ itemId: gameId(itemKey), amount }, player.position.copy(), {
-            owner: player,
-            expires: DROPPED_TICKS,
-        });
-    }
-};
 
 /** RuneScript's npc_find(coord, npc, distance, 0): the nearest living one of a kind within `distance` of the player. */
 export const npcNear = (player: Player, npcKey: string, distance: number): Npc | undefined => {
@@ -143,3 +129,15 @@ export const npcNear = (player: Player, npcKey: string, distance: number): Npc |
         .filter(npc => npc.exists && !isDying(npc) && npc.position.level === player.position.level && apart(npc) <= distance)
         .sort((a, b) => apart(a) - apart(b))[0];
 };
+
+/**
+ * The gangs' doors stand open from the message on: iWb7Oj_H8bs (19 November 2007) 1:58.0 to 1:59.7 and 4:45.9 to 4:47.8, three
+ * ticks each, where the player has the door's own tile to step onto first, and 2:46.0 to 2:47.2, two, where not.
+ *
+ * UNVERIFIED (CW-110): the film is a year after our cache. Lost City 377 opens the door as the player goes through it, two ticks
+ * after the message. A film of 2006 would settle it.
+ *
+ * All three sound alike, and not as other doors: XUJMpARk6BI (26 February 2013) 6:35.2, 13:19.6, 14:43.7; OSRS recording 1710 for the
+ * weapon store's (t101) and the Black Arms' (t226).
+ */
+export const GANG_DOOR = { opensAtOnce: true, sound: 'rs:sound/nicedoor_open' };

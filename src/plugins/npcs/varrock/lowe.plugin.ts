@@ -6,8 +6,8 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * Lowe of Lowe's Archery Emporium, Varrock. His talk is the OSRS wiki's Transcript:Lowe (rev 14383961), standard
  * dialogue: "Yes, please." opens his shop at once. Lost City 377's lowe.rs2 is 289's (a player line before the shop).
- * The moods are lowe.rs2's. Left out as later or not built: the transcript's Adventure Path voucher branches, and
- * lowe.rs2's medium clue (treasure trails are not built). Trade is the shops plugin's.
+ * The moods are lowe.rs2's. Left out as later: the transcript's Adventure Path voucher branches. What he says to a clue
+ * scroll is the treasure trails'. Trade is the shops plugin's.
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     let shop = false;
@@ -30,5 +30,5 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:lowe',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:lowe', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [{ type: 'npc_interaction', npcs: 'rs:lowe', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk }],
 };

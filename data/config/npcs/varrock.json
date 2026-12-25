@@ -88,7 +88,7 @@
             "max_range": 6,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -104,7 +104,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/jonny_the_beard.rs2\" [ai_queue3,jonny_the_beard]; members"
+        "drop_source": "2004scape \"drop tables/scripts/jonny_the_beard.rs2\" [ai_queue3,jonny_the_beard]; members; UNVERIFIED (MF-149): that he leaves the report to everybody, on the quest or not"
     },
     "rs:dr_harlow": {
         "cache": {
@@ -205,9 +205,6 @@
             "options": ["Talk-to", null, null, null, null],
             "colours": [[50467, 557], [25238, 59934], [8621, 10805], [5904, 30100], [4550, 4544], [4626, 49420]]
         }
-    },
-    "rs:varrock_shop_keeper": {
-        "as": "rs:shop_keeper"
     },
     "rs:varrock_shop_assistant": {
         "cache": {

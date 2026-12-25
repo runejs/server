@@ -2,13 +2,24 @@ import type { Actor } from '@engine/world/actor/actor';
 import { ambientOf } from '@engine/world/actor/ambient/runner';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
-import { combatStateOf, isDying, markInCombat } from './combat-state';
+import { combatStateOf, isDying, markInCombat, rememberAttack } from './combat-state';
+import { brokenOff } from './npc-rules';
 import type { AttackStrategy } from './strategy';
 
 /**
  * Whether the target may not be fought: a player watching a cutscene.
  */
 const untouchable = (target: Actor): boolean => isPlayer(target) && target.lock.untouchable;
+
+/** What content does as an actor sets out to attack another, before the first swing and from however far off. */
+export type FightStartListener = (attacker: Actor, target: Actor) => void;
+
+const startListeners = new Map<string, FightStartListener>();
+
+/** Sets the listener kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const onFightStart = (name: string, listener: FightStartListener): void => {
+    startListeners.set(name, listener);
+};
 
 /**
  * Makes the target the attacker's interaction and keeps swinging at it: every tick the attacker is within the
@@ -22,11 +33,18 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
     }
 
     let ended = false;
+    let hooks: (() => void)[] = [];
+    /** Takes the fight's listeners off both fighters: left on one who stays, they would keep the other for good. */
+    const letGo = (): void => {
+        hooks.forEach(off => off());
+        hooks = [];
+    };
     const end = (): void => {
         if (ended) {
             return;
         }
         ended = true;
+        letGo();
         if (state.target === target) {
             state.target = null;
         }
@@ -46,15 +64,14 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
         pursuit: strategy.pursuit ?? 'route',
         // The target left the world, or the level: the fight is over
         lost: end,
-        holds: strategy.holds
-            ? () => {
-                  if (strategy.holds?.(attacker, target)) {
-                      return true;
-                  }
-                  end();
-                  return false;
-              }
-            : undefined,
+        holds: () => {
+            const holds = strategy.holds?.(attacker, target) ?? true;
+            if (holds && !(isPlayer(attacker) && isNpc(target) && brokenOff(attacker, target))) {
+                return true;
+            }
+            end();
+            return false;
+        },
         run: () => {
             if (state.target !== target || isDying(target) || untouchable(target)) {
                 end();
@@ -68,13 +85,13 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             }
 
             const now = attacker.tickQueue.currentTick;
-            if (verdict === 'wait' || now < state.nextAttackTick) {
+            if (verdict === 'wait' || (now < state.nextAttackTick && !strategy.hastens?.(attacker))) {
                 return;
             }
             state.nextAttackTick = now + strategy.speed(attacker);
             markInCombat(attacker);
             // The target counts as attacked from the swing, hit or miss, which is what the single-way rules read
-            combatStateOf(target).attackers.set(attacker, target.tickQueue.currentTick);
+            rememberAttack(target, attacker);
             const outcome = strategy.perform(attacker, target);
             if (outcome instanceof Promise) {
                 return outcome.then(result => {
@@ -97,10 +114,27 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
     }
 
     state.target = target;
+    for (const listener of startListeners.values()) {
+        listener(attacker, target);
+    }
     // A background character drops what it was doing for the fight
     if (isNpc(attacker)) {
         ambientOf(attacker)?.pause();
     }
     // Whatever the attacker does next on their own initiative drops the interaction, and with it the fight
-    attacker.interrupted$.pipe(take(1)).subscribe(end);
+    const interruption = attacker.interrupted$.pipe(take(1)).subscribe(end);
+    hooks = [
+        () => interruption.unsubscribe(),
+        attacker.onLeave(letGo),
+        // The turn that would find the target gone may not come for hours, with nobody near the attacker
+        target.onLeave(() => {
+            letGo();
+            if (state.target === target) {
+                state.target = null;
+            }
+        }),
+    ];
+    if (ended) {
+        letGo();
+    }
 };

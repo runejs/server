@@ -13,7 +13,7 @@ import type { MusicHold } from '@engine/world/sound/player-music';
 import { setPhase } from '@plugins/combat/core/boss';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { SPELL, fireProjectile, flightTicks } from '@plugins/combat/core/projectiles';
+import { SPELL, fireProjectile, flightDistance, flightTicks } from '@plugins/combat/core/projectiles';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { findBoss } from './boss-registry';
 import type { BossDefinition, Hazard, Phase, Special } from './boss-schema';
@@ -102,6 +102,14 @@ class Fight implements BossFight {
         const phases = this.definition.phases;
         while (this.phase + 1 < phases.length && percent <= phases[this.phase + 1].from) {
             this.enter(this.phase + 1);
+        }
+    }
+
+    /** From the first phase: the boss turns on the player, unless it is one that strolls and waits to be struck. */
+    public begin(): void {
+        this.enter(0);
+        if (this.definition.strolls === undefined) {
+            turnOn(this.boss, this.player);
         }
     }
 
@@ -239,8 +247,7 @@ class Fight implements BossFight {
         // whole ticks, as an NPC's spell
         let landing = 0;
         if (special.projectile !== undefined) {
-            const distance = Math.max(Math.abs(target.position.x - boss.position.x), Math.abs(target.position.y - boss.position.y));
-            landing = fireProjectile(boss, target, special.projectile, distance, SPELL);
+            landing = fireProjectile(boss, target, special.projectile, flightDistance(boss, target), SPELL);
         }
         if (special.targetGraphic !== undefined) {
             target.playGraphics({ id: special.targetGraphic, delay: landing, height: 100 });
@@ -396,6 +403,8 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
     const arena = openArena(player, {
         around,
         radiusChunks: definition.arena.radiusChunks,
+        more: definition.arena.more,
+        cut: definition.arena.cut,
         sealed: definition.arena.sealed,
         keeper: definition.keeper,
         death: definition.death,
@@ -419,7 +428,9 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
         await options.before(arena);
     }
     const at = new Position(around.x + definition.spawn.dx, around.y + definition.spawn.dy, around.level);
-    const boss = await activeWorld.spawnNpc(definition.npc, at, 'WEST', 0, arena.instance, { respawn: false });
+    const boss = await activeWorld.spawnNpc(definition.npc, at, 'WEST', definition.strolls ?? 0, arena.instance, {
+        respawn: false,
+    });
     const fight = new Fight(id, definition, player, arena, boss, fade, hold, music);
     fights.set(boss.uuid, fight);
     if (closedEarly) {
@@ -429,7 +440,6 @@ export const startBossFight = async (player: Player, id: string, options: BossFi
     if (fade && !options.before) {
         await fadeIn(player);
     }
-    fight.enter(0);
-    turnOn(boss, player);
+    fight.begin();
     return fight;
 };

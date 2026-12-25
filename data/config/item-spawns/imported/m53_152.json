@@ -1,0 +1,15 @@
+[
+    {
+        "item": "rs:druid_pouch",
+        "spawn_x": 3443,
+        "spawn_y": 9741,
+        "respawn": 100
+    },
+    {
+        "item": "rs:druid_pouch",
+        "spawn_x": 3443,
+        "spawn_y": 9741,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

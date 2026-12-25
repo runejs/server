@@ -1,7 +1,7 @@
 import { ByteBuffer } from '@runejs/common';
 
 import { findItem, findNpc } from '@engine/config/config-handler';
-import { type EquipmentSlot, type ItemDetails, headShows } from '@engine/config/item-config';
+import { type EquipmentSlot, type ItemDetails, equipmentIndex, headShows } from '@engine/config/item-config';
 import { Packet, PacketType } from '@engine/net/packet';
 import { stringToLong } from '@engine/util/strings';
 import { activeWorld } from '@engine/world';
@@ -265,6 +265,8 @@ const appendBasicAppearanceItem = (buffer: ByteBuffer, player: Player, appearanc
     }
 };
 
+const BODY_SLOTS = 12;
+
 /**
  * A player's appearance as the update block carries it: gender, icons, what shows in each of the twelve body slots (an
  * item, the player's own kit, or nothing), colours, stance animations, name and combat level.
@@ -276,15 +278,21 @@ export const appearanceBlock = (player: Player): ByteBuffer => {
     appearanceData.put(player.skullIcon);
     appearanceData.put(player.headIcon); // Prayer Icon
 
-    if (player.savedMetadata.npcTransformation) {
+    if (player.unseen) {
+        // Nothing in any of the twelve slots: the client draws a body of no parts
+        for (let i = 0; i < BODY_SLOTS; i++) {
+            appearanceData.put(0);
+        }
+    } else if (player.savedMetadata.npcTransformation) {
         appearanceData.put(65535, 'SHORT');
         appearanceData.put(player.savedMetadata.npcTransformation, 'SHORT');
     } else {
         for (let i = 0; i < 4; i++) {
-            const item = equipment.items[i];
+            const itemId =
+                i === equipmentIndex('main_hand') && player.shownInHand !== null ? player.shownInHand : equipment.items[i]?.itemId;
 
-            if (item) {
-                appearanceData.put(0x200 + item.itemId, 'SHORT');
+            if (itemId !== undefined) {
+                appearanceData.put(0x200 + itemId, 'SHORT');
             } else {
                 appearanceData.put(0);
             }
@@ -299,7 +307,7 @@ export const appearanceBlock = (player: Player): ByteBuffer => {
             appearanceData.put(0x100 + player.appearance.torso, 'SHORT');
         }
 
-        const offHandItem = player.getEquippedItem('off_hand');
+        const offHandItem = player.shownInHand === null ? player.getEquippedItem('off_hand') : null;
         if (offHandItem) {
             appearanceData.put(0x200 + offHandItem.itemId, 'SHORT');
         } else {

@@ -7,9 +7,9 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { shiloIsOverrun } from '@plugins/travel/shilo-village';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -107,7 +107,7 @@ const kaleb = inPeace(async (player, npc) => {
     player.sendMessage(bought);
     payCoins(player, price);
     for (let k = 0; k < amount; k++) {
-        giveOrDrop(player, item, player.position);
+        giveOrDrop(player, { itemId: gameId(item), amount: 1 });
     }
 });
 
@@ -229,7 +229,7 @@ const seravel = inPeace(async (player, npc) => {
         return;
     }
     payCoins(player, SHIP_TICKET_PRICE);
-    giveOrDrop(player, SHIP_TICKET, player.position);
+    giveOrDrop(player, { itemId: gameId(SHIP_TICKET), amount: 1 });
     await dialogue(participants, [seravel => [Mood.neutral, `Great, nice doing business with you.`]]);
 });
 
@@ -339,13 +339,13 @@ const showYanni: itemOnNpcActionHandler = async ({ player, npc, item }) => {
 export default {
     pluginId: 'rs:shilo_village_people',
     hooks: [
-        { type: 'npc_interaction', npcs: KALEB, options: 'talk-to', walkTo: true, handler: kaleb },
+        { type: 'npc_interaction', npcs: KALEB, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: kaleb },
         { type: 'object_interaction', objectIds: 'rs:object/2268', options: 'climb-up', walkTo: true, handler: upToDormitory },
         { type: 'object_interaction', objectIds: 'rs:object/2269', options: 'climb-down', walkTo: true, handler: downFromDormitory },
-        { type: 'npc_interaction', npcs: YOHNUS, options: 'talk-to', walkTo: true, handler: yohnus },
+        { type: 'npc_interaction', npcs: YOHNUS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: yohnus },
         { type: 'object_interaction', objectIds: 'rs:object/2266', options: 'open', walkTo: true, handler: smithyDoor },
-        { type: 'npc_interaction', npcs: SERAVEL, options: 'talk-to', walkTo: true, handler: seravel },
-        { type: 'npc_interaction', npcs: YANNI, options: 'talk-to', walkTo: true, handler: yanni },
+        { type: 'npc_interaction', npcs: SERAVEL, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: seravel },
+        { type: 'npc_interaction', npcs: YANNI, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: yanni },
         { type: 'item_on_npc', npcs: YANNI, itemIds: Object.keys(ANTIQUES), walkTo: true, handler: showYanni },
     ],
 };

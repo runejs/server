@@ -34,6 +34,14 @@ export default {
     pluginId: 'rs:gem_trader',
     hooks: [
         { type: 'npc_interaction', npcs: 'rs:alkharid_gem_trader', options: 'trade', walkTo: true, handler: tradeAction },
-        { type: 'npc_interaction', npcs: 'rs:alkharid_gem_trader', options: 'talk-to', walkTo: true, handler: talkToAction },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:alkharid_gem_trader',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToAction,
+        },
     ],
 };

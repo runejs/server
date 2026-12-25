@@ -1,9 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findItem, findShop } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
@@ -11,7 +12,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * at once, and a player carrying a fishbowl of water (6668) or of water and seaweed (6669), which the 435 cache has, may
  * ask for a fish, buying a tiny net for 10 coins once the bowl has seaweed, or for fish food, getting an empty box.
  * Lost City 377's harry.rs2 (289's) has only the shop; its moods are kept for the greeting and the refusal, and the
- * fishbowl lines, which no script has, take the neutral face (needs-source). The aquarium itself is not here.
+ * fishbowl lines, which no script has, take the neutral face (needs-source). The aquarium is objects/aquarium.
  */
 const NET_PRICE = 10;
 
@@ -22,6 +23,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const bowl = has(player, 'rs:fishbowl:6669') ? 'seaweed' : has(player, 'rs:fishbowl:6668') ? 'water' : null;
     let next: 'shop' | 'net' | null = null;
 
+    // UNVERIFIED (NS-36): no source has a face for any of the fishbowl talk; it is all neutral. A recording would settle it.
     const fishForBowl = [
         player => [Mood.neutral, `Can I get a fish for this bowl?`],
         ...(bowl === 'seaweed'
@@ -52,7 +54,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             Mood.neutral,
             `I have some empty boxes though, they have the ingredients written on the back. I'm sure if you pick up a pestle and mortar you will be able to make your own.`,
         ],
-        execute(() => giveOrDrop(player, 'rs:an_empty_box', player.position)),
+        execute(() => giveOrDrop(player, { itemId: gameId('rs:an_empty_box'), amount: 1 })),
         harry => [Mood.neutral, `Here. I can hardly charge you for an empty box.`],
     ];
 
@@ -80,12 +82,12 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             return;
         }
         payCoins(player, NET_PRICE);
-        giveOrDrop(player, 'rs:tiny_net', player.position);
+        giveOrDrop(player, { itemId: gameId('rs:tiny_net'), amount: 1 });
         await dialogue(participants, [harry => [Mood.neutral, `Here you go!`]]);
     }
 };
 
 export default {
     pluginId: 'rs:harry',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:harry', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [{ type: 'npc_interaction', npcs: 'rs:harry', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk }],
 };

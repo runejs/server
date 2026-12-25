@@ -1,16 +1,4 @@
 {
-    "rs:ardougne_baker": {
-        "variations": [
-            {
-                "suffix": 0,
-                "as": "rs:baker"
-            },
-            {
-                "suffix": 1,
-                "as": "rs:baker"
-            }
-        ]
-    },
     "rs:knight": {
         "variations": [
             {

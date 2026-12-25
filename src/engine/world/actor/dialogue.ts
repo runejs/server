@@ -1,11 +1,11 @@
 import { findItem, findNpc, npcDefinition } from '@engine/config/config-handler';
-import { wrapText } from '@engine/util/strings';
+import { wrapDialogueText } from '@engine/util/dialogue-lines';
 import { Actor } from '@engine/world/actor/actor';
-import type { Npc } from '@engine/world/actor/npc';
+import type { MindingReach, Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
-import { isPlayer } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
-import type { ParentWidget, TextWidget } from '@runejs/filestore';
+import type { ParentWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
 import { take } from 'rxjs/operators';
@@ -32,6 +32,10 @@ export enum Emote {
     SINGLE_WORD = 'SINGLE_WORD',
     EVIL_STARE = 'EVIL_STARE',
     LAUGH_EVIL = 'LAUGH_EVIL',
+    /** Eyes shut: Jagex's chat_human_sleep. */
+    ASLEEP = 'ASLEEP',
+    /** The glow in a talking door, the only thing about it that moves: the Stronghold of Security's (OSRS, recorded). */
+    TALKING_DOOR = 'TALKING_DOOR',
     /** A head shown still: for a speaker whose head animation in 2006 no source gives. */
     NONE = 'NONE',
 }
@@ -46,10 +50,10 @@ enum EmoteAnimation {
     UNKOWN_CREATURE_2LINE = 559,
     UNKOWN_CREATURE_3LINE = 560,
     UNKOWN_CREATURE_4LINE = 561,
-    VERY_SAD1LINE = 562,
-    VERY_SAD2LINE = 563,
-    VERY_SAD3LINE = 564,
-    VERY_SAD4LINE = 565,
+    VERY_SAD_1LINE = 562,
+    VERY_SAD_2LINE = 563,
+    VERY_SAD_3LINE = 564,
+    VERY_SAD_4LINE = 565,
     SINGLE_WORD = 566,
     HAPPY_1LINE = 567,
     HAPPY_2LINE = 568,
@@ -94,6 +98,8 @@ enum EmoteAnimation {
     LAUGH_3LINE = 607,
     LAUGH_4LINE = 608,
     LAUGH_EVIL = 609,
+    ASLEEP = 3321,
+    TALKING_DOOR = 4281,
     NONE = -1,
     SAD_1LINE = 610,
     SAD_2LINE = 611,
@@ -109,7 +115,26 @@ enum EmoteAnimation {
     EASTER_BUNNY_4LINE = 1827,
 }
 
-const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.NONE];
+const nonLineEmotes = [
+    Emote.BLANK_STARE,
+    Emote.SINGLE_WORD,
+    Emote.EVIL_STARE,
+    Emote.LAUGH_EVIL,
+    Emote.ASLEEP,
+    Emote.TALKING_DOOR,
+    Emote.NONE,
+];
+
+/** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one, NONE's being none (-1). */
+export const emoteAnimation = (emote: Emote, lines: number): number => {
+    const key = nonLineEmotes.indexOf(emote) !== -1 ? emote : `${emote}_${lines}LINE`;
+    const animation = EmoteAnimation[key as keyof typeof EmoteAnimation];
+    if (animation === undefined) {
+        throw new Error(`No chathead animation for ${key}.`);
+    }
+    return animation;
+};
+
 const playerWidgetIds = [64, 65, 66, 67];
 const npcWidgetIds = [241, 242, 243, 244];
 const optionWidgetIds = [228, 230, 232, 234, 235];
@@ -126,34 +151,18 @@ const itemWidgets = [
     { widgetId: 253, lineChildren: [2, 1, 4] },
     { widgetId: 255, lineChildren: [2, 1, 4, 5] },
 ];
+/** The same with two items, one a little below the other: the second's model is `second`. */
+const twoItemWidgets = [
+    { widgetId: 101, lineChildren: [1], second: 3 },
+    { widgetId: 102, lineChildren: [2, 1], second: 4 },
+    { widgetId: 103, lineChildren: [2, 1, 4], second: 5 },
+    { widgetId: 104, lineChildren: [2, 1, 4, 5], second: 6 },
+];
+/** How large each of two items is drawn (Lost City 377's doubleobjbox calls: 200). */
+const twoItemDialogueZoom = 200;
 /** How large the item is drawn, in percent of its inventory size. */
 const itemDialogueZoom = 150;
-export const itemDialogueWidgetIds = itemWidgets.map(widget => widget.widgetId);
-
-/**
- * Wraps dialogue text into multiple lines.
- * @param text - The text to wrap.
- * @param type - 'ACTOR' if the widget has a chat-head or an item sprite on the left, 'TEXT' if the dialogue is text only
- */
-function wrapDialogueText(text: string, type: 'ACTOR' | 'TEXT'): string[] {
-    let widget: TextWidget;
-    let width = 0;
-
-    switch (type) {
-        case 'ACTOR':
-            widget = (filestore.widgetStore.decodeWidget(playerWidgetIds[0]) as ParentWidget).children[2] as TextWidget;
-            width = widget.width;
-            break;
-        case 'TEXT':
-            widget = filestore.widgetStore.decodeWidget(textWidgetIds[0]) as TextWidget;
-            width = widget.width;
-            break;
-        default:
-            throw new Error(`Unhandled widget type: ${type}`);
-    }
-
-    return wrapText(text, width, widget.fontId);
-}
+export const itemDialogueWidgetIds = [...itemWidgets, ...twoItemWidgets].map(widget => widget.widgetId);
 
 function parseDialogueFunctionArgs(func: Function): string[] | null {
     const str = func.toString();
@@ -203,7 +212,34 @@ interface NpcParticipant {
     key: string;
     // The name over the chathead; the NPC's cache name when absent.
     name?: string;
+    /**
+     * Whether the NPC, with each line it says, turns to the player and stands still ({@link Npc.minds}): while they are beside it,
+     * unless given. `any`: while they are in its sight (bankers, over their counters). `no`: it goes on with what it does, which is for
+     * the few the game has so (Lost City 377's ~chatnpcnoturn: the Digsite's workmen) and for scripts that move their NPC themselves.
+     */
+    minds?: MindingReach | 'no';
 }
+
+/** What a line of this participant's does to the NPC itself; nothing where only a head speaks, or a cutscene has them all in hand. */
+const minding = (player: Player, { npc, minds = 'beside' }: NpcParticipant): (() => void) | undefined =>
+    npc instanceof Actor && isNpc(npc) && minds !== 'no'
+        ? () => {
+              if (!player.lock.has('cutscene')) {
+                  npc.minds(player, minds);
+              }
+          }
+        : undefined;
+
+/** Whose head and name a line shows: an NPC that differs from player to player (by a varbit) as this player sees it. */
+const speakingAs = (player: Player, npc: Npc | number | string): number => {
+    if (typeof npc === 'number') {
+        return npc;
+    }
+    if (typeof npc === 'string') {
+        return findNpc(npc).gameId;
+    }
+    return (npc.childrenIds ? player.getMorphedNpcDetails(npc)?.gameId : undefined) ?? npc.id;
+};
 
 class DialogueFunction {
     constructor(
@@ -246,6 +282,8 @@ interface ActorDialogueAction extends DialogueAction {
 interface NpcDialogueAction extends ActorDialogueAction {
     npcId: number;
     name?: string;
+    /** Has the speaker mind the player as the line is shown. No NPC here: a conversation's tree is copied whole. */
+    turnsSpeaker?: () => void;
 }
 
 interface PlayerDialogueAction extends ActorDialogueAction {
@@ -259,7 +297,20 @@ interface TextDialogueAction extends DialogueAction {
 
 interface ItemDialogueAction extends DialogueAction {
     itemId: number;
+    /** A second item in the box, for `items => [first, second, text]`. */
+    secondItemId?: number;
     lines: string[];
+    look?: ItemBoxLook;
+}
+
+/**
+ * How an item box draws its item (RuneScript's ~objbox scale, x, y): the scale it is drawn at, and how far it is moved
+ * from where the box lays it. `item => [key, text, { scale: 250, y: 16 }]`. Of two items it is the first's.
+ */
+export interface ItemBoxLook {
+    scale?: number;
+    x?: number;
+    y?: number;
 }
 
 interface TitledTextDialogueAction extends DialogueAction {
@@ -399,7 +450,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
         } else if (dialogueType === 'item') {
             // Text beside a picture of an item, four lines to a box.
 
-            const [item, text]: [number | string, string] = dialogueAction();
+            const [item, text, look]: [number | string, string, ItemBoxLook?] = dialogueAction();
             const itemId = typeof item === 'number' ? item : findItem(item)?.gameId;
             if (itemId === undefined) {
                 logger.error(`Item dialogue names an unknown item: ${item}`);
@@ -408,7 +459,22 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
 
             const lines = wrapDialogueText(text, 'ACTOR');
             for (let start = 0; start < lines.length; start += 4) {
-                parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM' } as ItemDialogueAction);
+                parsedDialogueTree.push({ itemId, lines: lines.slice(start, start + 4), tag, type: 'ITEM', look } as ItemDialogueAction);
+            }
+        } else if (dialogueType === 'items') {
+            // Text beside a picture of two items, four lines to a box.
+
+            const [first, second, text, look]: [string, string, string, ItemBoxLook?] = dialogueAction();
+            const [itemId, secondItemId] = [first, second].map(key => findItem(key)?.gameId);
+            if (itemId === undefined || secondItemId === undefined) {
+                logger.error(`Item dialogue names an unknown item: ${first} or ${second}`);
+                continue;
+            }
+
+            const lines = wrapDialogueText(text, 'ACTOR');
+            for (let start = 0; start < lines.length; start += 4) {
+                const page = lines.slice(start, start + 4);
+                parsedDialogueTree.push({ itemId, secondItemId, lines: page, tag, type: 'ITEM', look } as ItemDialogueAction);
             }
         } else if (dialogueType === 'titled') {
             // Text-only dialogue (no option to continue).
@@ -430,8 +496,9 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             // Player or Npc dialogue.
 
             let dialogueDetails: [Emote, string];
-            let npc: Npc | number | string = -1;
+            let npc = -1;
             let npcName: string | undefined;
+            let turnsSpeaker: (() => void) | undefined;
 
             if (dialogueType !== 'player') {
                 const participant = npcParticipants.find(p => p.key === dialogueType) as NpcParticipant;
@@ -440,15 +507,9 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                     continue;
                 }
 
-                npc = participant.npc;
+                npc = speakingAs(player, participant.npc);
                 npcName = participant.name;
-                if (typeof npc !== 'number') {
-                    if (typeof npc === 'string') {
-                        npc = findNpc(npc).gameId;
-                    } else {
-                        npc = npc.id;
-                    }
-                }
+                turnsSpeaker = minding(player, participant);
 
                 dialogueDetails = dialogueAction(npc);
 
@@ -470,12 +531,12 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             // each with the head animation for its own number of lines. (It used to carry the rest into the next
             // entry, which put it on another speaker's page, or lost it when the next entry was a choice.)
             for (const lines of dialoguePages(wrapDialogueText(text, 'ACTOR'))) {
-                const animation =
-                    nonLineEmotes.indexOf(emote) !== -1 ? EmoteAnimation[emote] : EmoteAnimation[`${emote}_${lines.length}LINE`];
+                const animation = emoteAnimation(emote, lines.length);
                 if (dialogueType !== 'player') {
                     const npcDialogueAction: NpcDialogueAction = {
-                        npcId: npc as number,
+                        npcId: npc,
                         name: npcName,
+                        turnsSpeaker,
                         animation,
                         lines,
                         tag: tag || '',
@@ -582,11 +643,18 @@ async function runDialogueAction(
         if (tag === undefined || dialogueAction.tag === tag) {
             tag = undefined;
 
-            const { itemId, lines } = dialogueAction as ItemDialogueAction;
-            const widget = itemWidgets[lines.length - 1];
+            const { itemId, secondItemId, lines, look } = dialogueAction as ItemDialogueAction;
+            const two = twoItemWidgets[lines.length - 1];
+            const widget = secondItemId === undefined ? itemWidgets[lines.length - 1] : two;
             widgetId = widget.widgetId;
 
-            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, itemDialogueZoom);
+            const zoom = secondItemId === undefined ? itemDialogueZoom : twoItemDialogueZoom;
+            player.outgoingPackets.setItemOnWidget(widgetId, 0, itemId, look?.scale ?? zoom);
+            // Sent with every box: the client keeps an item's move for the next box on the same interface
+            player.outgoingPackets.moveWidgetChild(widgetId, 0, look?.x ?? 0, look?.y ?? 0);
+            if (secondItemId !== undefined) {
+                player.outgoingPackets.setItemOnWidget(widgetId, two.second, secondItemId, zoom);
+            }
             lines.forEach((line, index) => player.outgoingPackets.updateWidgetString(widgetId, widget.lineChildren[index], line));
         }
     } else if (dialogueAction.type === 'TITLED') {
@@ -681,6 +749,7 @@ async function runDialogueAction(
             if (dialogueAction.type === 'NPC') {
                 widgetId = npcWidgetIds[lines.length - 1];
                 player.outgoingPackets.setWidgetNpcHead(widgetId, 0, npcId);
+                (dialogueAction as NpcDialogueAction).turnsSpeaker?.();
 
                 const name = npcName ?? npcDefinition(npcId)?.name;
 
@@ -690,7 +759,7 @@ async function runDialogueAction(
             } else {
                 widgetId = playerWidgetIds[lines.length - 1];
                 player.outgoingPackets.setWidgetPlayerHead(widgetId, 0);
-                player.outgoingPackets.updateWidgetString(widgetId, 1, player.username);
+                player.outgoingPackets.updateWidgetString(widgetId, 1, player.displayName);
             }
             player.outgoingPackets.playWidgetAnimation(widgetId, 0, animation);
 
@@ -804,7 +873,7 @@ export async function dialogue(
  * chatboxes differ (303-306 offer Make 1/5/10/X, 309 Make 1/5/X/All, 307 Cook 1/5/X/All), so no list is kept here.
  */
 /** "All": as many as the materials allow, each skill's loop stopping when they run out (Lost City's ^max_32bit_int). */
-const MAKE_ALL = 2 ** 31 - 1;
+export const MAKE_ALL = 2 ** 31 - 1;
 
 const linkAmount = (widgetId: number, childId: number): number | 'X' | 'All' => {
     const child = (filestore.widgetStore.decodeWidget(widgetId) as ParentWidget).children[childId] as { hintText?: string };
@@ -875,7 +944,6 @@ const itemSelectionDialogues = {
 export interface SelectableItem {
     itemId: number;
     itemName: string;
-    offset?: number;
     zoom?: number;
 }
 
@@ -903,16 +971,11 @@ export async function itemSelectionDialogue(player: Player, type: 'COOKING' | 'M
     childIds.forEach((childId, index) => {
         const itemInfo = items[index];
 
-        if (itemInfo.offset === undefined) {
-            itemInfo.offset = -12;
-        }
-
         if (itemInfo.zoom === undefined) {
             itemInfo.zoom = 180;
         }
 
         player.outgoingPackets.setItemOnWidget(widgetId, childId, itemInfo.itemId, itemInfo.zoom);
-        player.outgoingPackets.moveWidgetChild(widgetId, childId, 0, itemInfo.offset);
         player.outgoingPackets.updateWidgetString(
             widgetId,
             itemSelectionDialogues[widgetId].text[index],

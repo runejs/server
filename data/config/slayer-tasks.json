@@ -1,10 +1,10 @@
 {
-    "___source": "Slayer is 2005, after 2004scape. The 2006 shape is the old RuneScape wiki's Slayer page of 11 Nov 2006 (research/wiki-slayer): five masters, of whom only Chaeldar (combat 70) and Duradel (combat 100, Slayer 50) ask a level, and Duradel's tasks all 150 to 199; Slayer experience per kill is the monster's hitpoints; a first enchanted gem is free. Which monsters each master assigns, the other amounts and the weights are the OSRS wiki's of late 2023 (before the 2024 cuts), the same weights as 2009scape's Master.java (whose amounts cite Jagex's knowledge base of January 2009), without tasks bought with points (2008 on) or monsters the 435 cache lacks: marked OSRS, as no 2006 source gives them. A task's npcs are the NPC keys it counts, resolved from the monsters' 435 names (the 2006 spelling 'Aberrant specter' among them). The Slayer levels that gate attacking a monster are rune-js-combat's data/config/slayer.json.",
-    "___tips": "A task's tip is what its master says when asked for one (the gem's 'Got any tips for me?'): 2009scape's Tasks.java (a community recreation of 2009), as no 2006 source quotes them.",
+    "___source": "The five masters of 2006 and their tasks. Which monsters each gives: tip.it's Slayer guide as last updated on 31 October 2006, and Jagex's knowledge base page 'Slayer - Masters' (12 October 2007, less what came out after our cache); a task both leave out is not given. What a master asks (combat 20, 40, 70, 100; Duradel Slayer 50): tip.it and the RuneScape wiki of 11 November 2006. UNVERIFIED (SL-1): the weights, each task's own combat level and its quest are the OSRS wiki's of late 2023, a draw Jagex made in September 2015; the 2006 draw ran down a list whose order and odds no source gives. The weights of tasks OSRS no longer has are set as low as that master's other low tasks. UNVERIFIED (SL-2): the amounts are the OSRS wiki's of late 2023, but Duradel's 150 to 199, which the 2006 wiki gives for all of his, and Chaeldar's iron dragons, wall beasts and zygomites, her page's on the RuneScape wiki of 31 December 2006, which bears her other amounts out; tip.it and that wiki speak of 200 iron and 216 steel dragons. Icefiends are Mazchna's, and cockatrices and hill giants not, by Jagex's own page of the masters' tasks (knowledge base article 2382, 12 July 2006, and the same in October 2007), where tip.it and OSRS say otherwise. A Jagex page or a guide of late 2006 with the amounts would settle SL-1 and SL-2. A task's npcs are the NPCs it counts: Lost City 377's groups and the OSRS wiki's lists where both have them; the blue baby dragons are 52, 4665 and 4666 by their colours in the cache. The Slayer level a monster needs is data/config/slayer.json's.",
+    "___tips": "A task's tip, the same from every master and from the gem: Lost City 377's, which the OSRS wiki's list (Transcript:Slayer task tips) has too but where Jagex reworded it later; that list's for the ten tasks Lost City lacks or words alone. UNVERIFIED (SL-6): that these were the words of 2006, above all the shades' and the ankou's. A video of a master giving the tip would settle one.",
     "masters": {
         "turael": {
             "npc": "rs:turael",
-            "where": "Burthorpe",
+            "where": "in Burthorpe",
             "assigns": [
                 {
                     "task": "banshees",
@@ -111,14 +111,6 @@
                     "weight": 7
                 },
                 {
-                    "task": "icefiends",
-                    "amount": [
-                        15,
-                        20
-                    ],
-                    "weight": 8
-                },
-                {
                     "task": "kalphite",
                     "amount": [
                         15,
@@ -202,8 +194,7 @@
         },
         "mazchna": {
             "npc": "rs:mazchna",
-            "where": "Canifis",
-            "quest": "Priest in Peril (to reach him)",
+            "where": "in Canifis",
             "assigns": [
                 {
                     "task": "banshees",
@@ -262,14 +253,6 @@
                     "weight": 8
                 },
                 {
-                    "task": "cockatrice",
-                    "amount": [
-                        40,
-                        70
-                    ],
-                    "weight": 8
-                },
-                {
                     "task": "crawling_hands",
                     "amount": [
                         40,
@@ -318,14 +301,6 @@
                     "weight": 7
                 },
                 {
-                    "task": "hill_giants",
-                    "amount": [
-                        40,
-                        70
-                    ],
-                    "weight": 7
-                },
-                {
                     "task": "hobgoblins",
                     "amount": [
                         40,
@@ -340,6 +315,14 @@
                         70
                     ],
                     "weight": 7
+                },
+                {
+                    "task": "icefiends",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 8
                 },
                 {
                     "task": "kalphite",
@@ -372,6 +355,14 @@
                         70
                     ],
                     "weight": 8
+                },
+                {
+                    "task": "moss_giants",
+                    "amount": [
+                        40,
+                        70
+                    ],
+                    "weight": 7
                 },
                 {
                     "task": "pyrefiends",
@@ -445,11 +436,12 @@
                     ],
                     "weight": 7
                 }
-            ]
+            ],
+            "combatLevel": 20
         },
         "vannaka": {
             "npc": "rs:vannaka",
-            "where": "Edgeville Dungeon",
+            "where": "under Edgeville",
             "assigns": [
                 {
                     "task": "aberrant_spectres",
@@ -458,14 +450,6 @@
                         120
                     ],
                     "weight": 8
-                },
-                {
-                    "task": "abyssal_demons",
-                    "amount": [
-                        60,
-                        120
-                    ],
-                    "weight": 5
                 },
                 {
                     "task": "ankou",
@@ -612,14 +596,6 @@
                     "weight": 7
                 },
                 {
-                    "task": "gargoyles",
-                    "amount": [
-                        60,
-                        120
-                    ],
-                    "weight": 5
-                },
-                {
                     "task": "ghouls",
                     "amount": [
                         10,
@@ -764,14 +740,6 @@
                     "weight": 7
                 },
                 {
-                    "task": "nechryael",
-                    "amount": [
-                        60,
-                        120
-                    ],
-                    "weight": 5
-                },
-                {
                     "task": "ogres",
                     "amount": [
                         60,
@@ -867,13 +835,13 @@
                     ],
                     "weight": 7
                 }
-            ]
+            ],
+            "combatLevel": 40
         },
         "chaeldar": {
             "npc": "rs:chaeldar",
-            "where": "Zanaris",
+            "where": "in Zanaris",
             "combatLevel": 70,
-            "quest": "Lost City (to reach her)",
             "assigns": [
                 {
                     "task": "aberrant_spectres",
@@ -940,6 +908,14 @@
                     "weight": 11
                 },
                 {
+                    "task": "cave_bugs",
+                    "amount": [
+                        10,
+                        20
+                    ],
+                    "weight": 5
+                },
+                {
                     "task": "cave_crawlers",
                     "amount": [
                         110,
@@ -970,6 +946,14 @@
                         170
                     ],
                     "weight": 6
+                },
+                {
+                    "task": "crawling_hands",
+                    "amount": [
+                        110,
+                        170
+                    ],
+                    "weight": 5
                 },
                 {
                     "task": "dagannoth",
@@ -1054,8 +1038,8 @@
                 {
                     "task": "iron_dragons",
                     "amount": [
-                        25,
-                        45
+                        10,
+                        40
                     ],
                     "weight": 12
                 },
@@ -1118,8 +1102,8 @@
                 {
                     "task": "mutated_zygomites",
                     "amount": [
-                        8,
-                        15
+                        10,
+                        20
                     ],
                     "weight": 7
                 },
@@ -1190,8 +1174,8 @@
                 {
                     "task": "wall_beasts",
                     "amount": [
-                        10,
-                        20
+                        20,
+                        40
                     ],
                     "weight": 6
                 }
@@ -1199,10 +1183,9 @@
         },
         "duradel": {
             "npc": "rs:duradel",
-            "where": "Shilo Village",
+            "where": "in Shilo Village",
             "combatLevel": 100,
             "slayerLevel": 50,
-            "quest": "Shilo Village (to reach him)",
             "assigns": [
                 {
                     "task": "aberrant_spectres",
@@ -1277,6 +1260,14 @@
                     "weight": 4
                 },
                 {
+                    "task": "cockatrice",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 4
+                },
+                {
                     "task": "dagannoth",
                     "amount": [
                         150,
@@ -1309,6 +1300,14 @@
                     "weight": 4
                 },
                 {
+                    "task": "fever_spiders",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 4
+                },
+                {
                     "task": "fire_giants",
                     "amount": [
                         150,
@@ -1333,6 +1332,14 @@
                     "weight": 9
                 },
                 {
+                    "task": "harpie_bug_swarms",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 4
+                },
+                {
                     "task": "hellhounds",
                     "amount": [
                         150,
@@ -1341,12 +1348,36 @@
                     "weight": 10
                 },
                 {
+                    "task": "infernal_mages",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 5
+                },
+                {
                     "task": "iron_dragons",
                     "amount": [
                         150,
                         199
                     ],
                     "weight": 5
+                },
+                {
+                    "task": "jellies",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 6
+                },
+                {
+                    "task": "jungle_horrors",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 4
                 },
                 {
                     "task": "kalphite",
@@ -1365,6 +1396,14 @@
                     "weight": 4
                 },
                 {
+                    "task": "mogres",
+                    "amount": [
+                        150,
+                        199
+                    ],
+                    "weight": 2
+                },
+                {
                     "task": "mutated_zygomites",
                     "amount": [
                         150,
@@ -1381,12 +1420,12 @@
                     "weight": 9
                 },
                 {
-                    "task": "skeletal_wyverns",
+                    "task": "pyrefiends",
                     "amount": [
                         150,
                         199
                     ],
-                    "weight": 7
+                    "weight": 4
                 },
                 {
                     "task": "steel_dragons",
@@ -1405,19 +1444,19 @@
                     "weight": 8
                 },
                 {
-                    "task": "trolls",
+                    "task": "turoth",
                     "amount": [
                         150,
                         199
                     ],
-                    "weight": 6
+                    "weight": 4
                 }
             ]
         }
     },
     "tasks": {
         "aberrant_spectres": {
-            "name": "aberrant spectres",
+            "name": "aberrant specters",
             "npcs": [
                 "rs:aberrant_specter",
                 "rs:aberrant_specter:1605",
@@ -1425,12 +1464,8 @@
                 "rs:aberrant_specter:1607"
             ],
             "combatLevel": 65,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Aberrant Spectres are fetid, vile ghosts. The very",
-                "smell of them will paralyse and harm you. A nose peg",
-                "will help ignore their stink."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Aberrant Specters are fetid, vile ghosts. The very smell of them will paralyse and harm you. A nosepeg will help ignore their stink."
         },
         "abyssal_demons": {
             "name": "abyssal demons",
@@ -1439,12 +1474,8 @@
                 "rs:abyssal_demon:4230"
             ],
             "combatLevel": 85,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Abyssal Demons are nasty creatures to fight. They",
-                "aren't really part of this realm, and are able to",
-                "move very quickly to trap their prey."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Abyssal Demons are nasty creatures to fight. They aren't really part of this realm, and are able to move very quickly to trap their prey."
         },
         "ankou": {
             "name": "ankou",
@@ -1454,11 +1485,7 @@
                 "rs:ankou:4383"
             ],
             "combatLevel": 40,
-            "tip": [
-                "Ankou are undead skeletal ghosts. They'll fight you",
-                "up close but make sure to take advantage out of their",
-                "limited defence."
-            ]
+            "tip": "Ankou are undead skeletal ghosts. Their blows can be powerful but they have limited defences, so killing them quickly is often the best way to protect yourself."
         },
         "banshees": {
             "name": "banshees",
@@ -1466,11 +1493,8 @@
                 "rs:banshee"
             ],
             "combatLevel": 20,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Banshees use a piercing scream to shock their enemies.",
-                "You'll need some earmuffs to protect yourself from them."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Banshees use a piercing scream to shock their enemies, you'll need some Earmuffs to protect yourself from them."
         },
         "basilisks": {
             "name": "basilisks",
@@ -1480,11 +1504,7 @@
                 "rs:basilisk:4228"
             ],
             "combatLevel": 40,
-            "tip": [
-                "Basilisks, like Cockatrice, have a gaze which will",
-                "paralyse and harm their prey. You'll need a Mirror",
-                "Shield to protect you."
-            ]
+            "tip": "Basilisks, like Cockatrice, have a gaze which will paralyse and harm their prey. You'll need a Mirror Shield to protect you."
         },
         "bats": {
             "name": "bats",
@@ -1492,14 +1512,11 @@
                 "rs:bat",
                 "rs:giant_bat",
                 "rs:giant_bat:1005",
-                "rs:giant_bat:2482"
+                "rs:giant_bat:2482",
+                "rs:death_wing"
             ],
             "combatLevel": 5,
-            "tip": [
-                "Bats are rarely found on the ground, so you'll have",
-                "to fight them while they're airborne, which won't be",
-                "easy for melee."
-            ]
+            "tip": "Bats are rarely found on the ground, so you'll have to fight them while they're airborne, which won't be easy with melee."
         },
         "bears": {
             "name": "bears",
@@ -1513,10 +1530,7 @@
                 "rs:grizzly_bear_cub:1197"
             ],
             "combatLevel": 13,
-            "tip": [
-                "Bears are tough creatures and fierce fighters, watch",
-                "out for their powerful claws."
-            ]
+            "tip": "Bears are tough creatures and fierce fighters, watch out for their powerful claws."
         },
         "birds": {
             "name": "birds",
@@ -1540,12 +1554,10 @@
                 "rs:seagull:2694",
                 "rs:seagull:2707",
                 "rs:seagull:2708",
-                "rs:terrorbird"
+                "rs:terrorbird",
+                "rs:undead_chicken"
             ],
-            "tip": [
-                "Birds aren't the most intelligent of creatures, but",
-                "watch out for their sharp stabbing beaks."
-            ]
+            "tip": "Birds aren't the most intelligent of creatures, but watch out for their sharp stabbing beaks."
         },
         "black_demons": {
             "name": "black demons",
@@ -1558,11 +1570,7 @@
                 "rs:black_demon:677"
             ],
             "combatLevel": 80,
-            "tip": [
-                "Black Demons are magic creatures that are weak",
-                "to magic attacks. They're a very strong",
-                "demon and very dangerous."
-            ]
+            "tip": "Black Demons are magic creatures so they are weak to magical attacks. They're a very strong demon and very dangerous."
         },
         "black_dragons": {
             "name": "black dragons",
@@ -1572,14 +1580,12 @@
                 "rs:black_dragon:4673",
                 "rs:black_dragon:4674",
                 "rs:black_dragon:4675",
-                "rs:black_dragon:4676"
+                "rs:black_dragon:4676",
+                "rs:king_black_dragon"
             ],
             "combatLevel": 80,
-            "quest": "Dragon Slayer",
-            "tip": [
-                "Black dragons are the strongest dragons;",
-                "watch out for their fiery breath."
-            ]
+            "quest": "rs:dragon_slayer",
+            "tip": "Black Dragons are the strongest dragons and very fierce, watch out for their fiery breath."
         },
         "bloodveld": {
             "name": "bloodveld",
@@ -1588,12 +1594,8 @@
                 "rs:bloodveld:1619"
             ],
             "combatLevel": 50,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Bloodvelds are strange demonic creatures, they use their",
-                "long rasping tongue to feed on just about",
-                "anything they can find."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Bloodveld are strange demonic creatures, they use their long rasping tongue to feed on just about anything they can find."
         },
         "blue_dragons": {
             "name": "blue dragons",
@@ -1602,14 +1604,14 @@
                 "rs:blue_dragon:4681",
                 "rs:blue_dragon:4682",
                 "rs:blue_dragon:4683",
-                "rs:blue_dragon:4684"
+                "rs:blue_dragon:4684",
+                "rs:baby_dragon:52",
+                "rs:baby_dragon:4665",
+                "rs:baby_dragon:4666"
             ],
             "combatLevel": 65,
-            "quest": "Dragon Slayer",
-            "tip": [
-                "Blue dragons aren't as strong as other dragons but they're",
-                "still very powerful, watch out for their fiery breath."
-            ]
+            "quest": "rs:dragon_slayer",
+            "tip": "Blue Dragons aren't as strong as other dragons but they're still very powerful, watch out for their fiery breath."
         },
         "bronze_dragons": {
             "name": "bronze dragons",
@@ -1617,12 +1619,8 @@
                 "rs:bronze_dragon"
             ],
             "combatLevel": 75,
-            "quest": "Dragon Slayer",
-            "tip": [
-                "Bronze Dragons are the weakest of the metallic",
-                "dragons, their bronze scales are far thicker than",
-                "normal bronze armour."
-            ]
+            "quest": "rs:dragon_slayer",
+            "tip": "Bronze Dragons are the weakest of the metallic dragons, their bronze scales are far thicker than normal bronze armour."
         },
         "catablepon": {
             "name": "catablepon",
@@ -1632,21 +1630,14 @@
                 "rs:catablepon:4399"
             ],
             "combatLevel": 35,
-            "tip": [
-                "Catablepon are mythical, cow like, magical creatures",
-                "Beware their weakening glare."
-            ]
+            "tip": "Catablepon are mythical, cow like, magical creatures. Beware their weakening glare."
         },
         "cave_bugs": {
             "name": "cave bugs",
             "npcs": [
                 "rs:cave_bug"
             ],
-            "tip": [
-                "Cave Bugs are like Cave Crawlers, except smaller and",
-                "easier to squish, though they still have a fondness",
-                "for plants."
-            ]
+            "tip": "Cave Bugs are like Cave Crawlers, except smaller and easier to squish, though they still have a fondness for plants."
         },
         "cave_crawlers": {
             "name": "cave crawlers",
@@ -1657,11 +1648,7 @@
                 "rs:cave_crawler:1603"
             ],
             "combatLevel": 10,
-            "tip": [
-                "Cave Crawlers are small and fast, often hiding in",
-                "ambush. Avoid their barbed tongue or you'll",
-                "get poisoned."
-            ]
+            "tip": "Cave Crawlers are small and fast, often hiding in ambush. Avoid their barbed tongue or you'll get poisoned."
         },
         "cave_horrors": {
             "name": "cave horrors",
@@ -1673,11 +1660,8 @@
                 "rs:cave_horror:4357"
             ],
             "combatLevel": 85,
-            "quest": "Cabin Fever",
-            "tip": [
-                "Cave Horrors can be found under Mos Le'Harmless. You",
-                "will need a Witchwood Icon to fight them effectively."
-            ]
+            "quest": "rs:cabin_fever",
+            "tip": "Cave Horrors can be found under Mos Le'Harmless. You will need a Witchwood Icon to fight them effectively."
         },
         "cave_slime": {
             "name": "cave slimes",
@@ -1685,11 +1669,7 @@
                 "rs:cave_slime"
             ],
             "combatLevel": 15,
-            "tip": [
-                "Cave Slimes are the lesser cousins of Jellies, though",
-                "don't be fooled they can still be dangerous as",
-                "they're often poisonous."
-            ]
+            "tip": "Cave Slimes are the lesser cousins of Jellies, though don't be fooled they can still be dangerous as they're often poisonous."
         },
         "cockatrice": {
             "name": "cockatrice",
@@ -1699,11 +1679,7 @@
                 "rs:cockatrice:4227"
             ],
             "combatLevel": 25,
-            "tip": [
-                "Cockatrice, like Basilisks, have a gaze which will",
-                "paralyse and harm their prey. You'll need a Mirror",
-                "Shield to protect you."
-            ]
+            "tip": "Cockatrice, like Basilisks, have a gaze which will paralyse and harm their prey. You'll need a Mirror Shield to protect you."
         },
         "cows": {
             "name": "cows",
@@ -1715,13 +1691,11 @@
                 "rs:cow:955",
                 "rs:cow_calf",
                 "rs:cow_calf:1768",
-                "rs:cow_calf:2310"
+                "rs:cow_calf:2310",
+                "rs:undead_cow"
             ],
             "combatLevel": 5,
-            "tip": [
-                "Cows are bigger than you, so they'll often hit fairly",
-                "hard but are usually fairly slow to react."
-            ]
+            "tip": "Cows are bigger than you, so they'll often hit fairly hard but are usually fairly slow to react."
         },
         "crawling_hands": {
             "name": "crawling hands",
@@ -1738,11 +1712,8 @@
                 "rs:crawling_hand:1657",
                 "rs:crawling_hand:4226"
             ],
-            "quest": "Priest in Peril",
-            "tip": [
-                "Crawling Hands are undead severed hands, fast and",
-                "dexterous they claw their victims."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Crawling Hands are undead severed hands, fast and dexterous they claw their victims."
         },
         "crocodiles": {
             "name": "crocodiles",
@@ -1750,11 +1721,7 @@
                 "rs:crocodile"
             ],
             "combatLevel": 50,
-            "tip": [
-                "Crocodiles are large reptiles which live near water.",
-                "You'll want to have a stabbing weapon handy for",
-                "puncturing their thick scaly hides."
-            ]
+            "tip": "Crocodiles are large reptiles which live near water. You'll want to have a stabbing weapon handy for puncturing their thick scaly hides."
         },
         "dagannoth": {
             "name": "dagannoth",
@@ -1773,15 +1740,15 @@
                 "rs:dagannoth:2456",
                 "rs:dagannoth:2887",
                 "rs:dagannoth:2888",
-                "rs:dagannoth:3591"
+                "rs:dagannoth:3591",
+                "rs:dagannoth_spawn",
+                "rs:dagannoth_supreme",
+                "rs:dagannoth_prime",
+                "rs:dagannoth_rex"
             ],
             "combatLevel": 75,
-            "quest": "Horror from the Deep",
-            "tip": [
-                "Dagannoth are large sea dwelling creatures which are",
-                "very aggressive. You'll often find them in caves",
-                "near sea water."
-            ]
+            "quest": "rs:horror_from_the_deep",
+            "tip": "Dagannoth are large sea dwelling creatures which are very aggressive. You'll often find them in caves near sea water."
         },
         "dark_beasts": {
             "name": "dark beasts",
@@ -1789,12 +1756,8 @@
                 "rs:dark_beast"
             ],
             "combatLevel": 90,
-            "quest": "Mourning's End Part II",
-            "tip": [
-                "Dark Beasts are large, dog-like predators.",
-                "Their massively muscled bodies protect",
-                "them from crushing weapons."
-            ]
+            "quest": "rs:mournings_ends_part_2",
+            "tip": "Dark Beasts are large, dog-like predators. Their massively muscled bodies protect them from crushing weapons."
         },
         "dogs": {
             "name": "dogs",
@@ -1803,13 +1766,11 @@
                 "rs:guard_dog:3582",
                 "rs:jackal",
                 "rs:wild_dog",
-                "rs:wild_dog:1594"
+                "rs:wild_dog:1594",
+                "rs:shadow_hound"
             ],
             "combatLevel": 15,
-            "tip": [
-                "Dogs are much like Wolves, they are",
-                "pack creatures which will hunt in groups."
-            ]
+            "tip": "Dogs are much like Wolves, they are pack creatures which will hunt in groups."
         },
         "dust_devils": {
             "name": "dust devils",
@@ -1817,12 +1778,8 @@
                 "rs:dust_devil"
             ],
             "combatLevel": 70,
-            "quest": "Desert Treasure",
-            "tip": [
-                "Dust Devils use clouds of dust, sand, ash and whatever",
-                "else they can inhale to blind and disorientate",
-                "their victims."
-            ]
+            "quest": "rs:desert_treasure",
+            "tip": "Dust Devils use clouds of dust, sand, ash, and whatever else they can inhale to blind and disorientate their victims."
         },
         "dwarves": {
             "name": "dwarves",
@@ -1847,13 +1804,17 @@
                 "rs:dwarf:3295",
                 "rs:dwarf:382",
                 "rs:dwarf:4316",
-                "rs:dwarf:582"
+                "rs:dwarf:582",
+                "rs:black_guard",
+                "rs:black_guard:2131",
+                "rs:black_guard:2132",
+                "rs:black_guard:2133",
+                "rs:black_guard_berserker",
+                "rs:black_guard_berserker:2135",
+                "rs:black_guard_berserker:2136"
             ],
             "combatLevel": 6,
-            "tip": [
-                "Dwarves are a small but tough race of miners, often",
-                "using pickaxes to pierce their opponents armour."
-            ]
+            "tip": "Dwarves are a small but tough race of miners, often using pickaxes to pierce their opponents armour."
         },
         "earth_warriors": {
             "name": "earth warriors",
@@ -1861,10 +1822,7 @@
                 "rs:earth_warrior"
             ],
             "combatLevel": 35,
-            "tip": [
-                "Earth Warriors are a kind of earth elemental,",
-                "grind them to dust with blunt weapons."
-            ]
+            "tip": "Earth Warriors are a kind of earth elemental, grind them to dust with blunt weapons."
         },
         "elves": {
             "name": "elves",
@@ -1883,11 +1841,8 @@
                 "rs:ysgawyn"
             ],
             "combatLevel": 70,
-            "quest": "Regicide",
-            "tip": [
-                "Elves are quick, agile, and vicious fighters which",
-                "often favour bows and polearms."
-            ]
+            "quest": "rs:regicide",
+            "tip": "Elves are quick, agile, and vicious fighters which often favour bows and polearms."
         },
         "fever_spiders": {
             "name": "fever spiders",
@@ -1895,12 +1850,8 @@
                 "rs:fever_spider"
             ],
             "combatLevel": 40,
-            "quest": "Rum Deal",
-            "tip": [
-                "Fever Spiders are giant spiders that carry the deadly",
-                "Spider Fever. If you don't want to catch it I suggest",
-                "you wear Slayer Gloves to fight them."
-            ]
+            "quest": "rs:rum_deal",
+            "tip": "Fever Spiders are giant spiders that carry the deadly Spider Fever. If you don't want to catch it I suggest you wear Slayer Gloves to fight them."
         },
         "fire_giants": {
             "name": "fire giants",
@@ -1913,11 +1864,7 @@
                 "rs:fire_giant:1586"
             ],
             "combatLevel": 65,
-            "tip": [
-                "Like other giants, Fire Giants often wield large weapons",
-                "learn to recognise what kind of weapon it is,",
-                "and act accordingly."
-            ]
+            "tip": "Like other giants, Fire Giants often wield large weapons, learn to recognise what kind of weapon it is and act accordingly."
         },
         "flesh_crawlers": {
             "name": "flesh crawlers",
@@ -1927,10 +1874,7 @@
                 "rs:flesh_crawler:4391"
             ],
             "combatLevel": 15,
-            "tip": [
-                "Flesh Crawlers are scavengers and will eat you - and",
-                "anyone else, given the chance."
-            ]
+            "tip": "Fleshcrawlers are scavengers and will eat you - and anyone else, given the chance."
         },
         "gargoyles": {
             "name": "gargoyles",
@@ -1939,12 +1883,8 @@
                 "rs:gargoyle:1611"
             ],
             "combatLevel": 80,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Gargoyles are winged creatures of stone. You'll need",
-                "to fight them to near death before breaking them apart",
-                "with a rock hammer."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Gargoyles are winged creatures of stone. You'll need to fight them to near death before breaking them apart with a Rock Hammer."
         },
         "ghosts": {
             "name": "ghosts",
@@ -1958,14 +1898,12 @@
                 "rs:ghost:4387",
                 "rs:ghost:4388",
                 "rs:ghost:491",
-                "rs:ghost:749"
+                "rs:ghost:749",
+                "rs:death_wing",
+                "rs:tortured_soul"
             ],
             "combatLevel": 13,
-            "tip": [
-                "Ghosts are undead so magic is your best bet against",
-                "them, there is even a spell specially for fighting",
-                "the undead."
-            ]
+            "tip": "Ghosts are undead so magic is your best bet against them, there is even a spell specially for fighting the undead."
         },
         "ghouls": {
             "name": "ghouls",
@@ -1973,12 +1911,8 @@
                 "rs:ghoul"
             ],
             "combatLevel": 25,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Ghouls aren't undead but they are stronger and",
-                "tougher than they look. However they're also very",
-                "cowardly and will run if they're losing a fight."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Ghouls aren't undead but they are stronger and tougher than they look. However they're also very cowardly and will run if they're losing a fight."
         },
         "goblins": {
             "name": "goblins",
@@ -2059,10 +1993,7 @@
                 "rs:goblin_with_helmet",
                 "rs:goblin_with_spear"
             ],
-            "tip": [
-                "Goblins are mostly just annoying, but they can be vicious.",
-                "Watch out for the spears they sometimes carry."
-            ]
+            "tip": "Goblins are mostly just annoying, but they can be vicious. Watch out for the spears they sometimes carry."
         },
         "greater_demons": {
             "name": "greater demons",
@@ -2074,11 +2005,7 @@
                 "rs:greater_demon:4701"
             ],
             "combatLevel": 75,
-            "tip": [
-                "Greater Demons are magic creatures so they are weak",
-                "to magical attacks. Though not the strongest demon,",
-                "they are still dangerous."
-            ]
+            "tip": "Greater Demons are magic creatures so they are weak to magical attacks. Though not the strongest demon, they are still dangerous."
         },
         "green_dragons": {
             "name": "green dragons",
@@ -2090,11 +2017,8 @@
                 "rs:green_dragon:4680"
             ],
             "combatLevel": 52,
-            "quest": "Dragon Slayer",
-            "tip": [
-                "Green Dragons are the weakest dragon but still very",
-                "powerful, watch out for their fiery breath."
-            ]
+            "quest": "rs:dragon_slayer",
+            "tip": "Green Dragons are the weakest dragon but still very powerful, watch out for their fiery breath."
         },
         "harpie_bug_swarms": {
             "name": "harpie bug swarms",
@@ -2102,11 +2026,7 @@
                 "rs:harpie_bug_swarm"
             ],
             "combatLevel": 45,
-            "tip": [
-                "Harpie Bug Swarms are pesky critters that are hard to",
-                "hit. You need a lit bug lantern to distract them with",
-                "its hypnotic light."
-            ]
+            "tip": "Harpie Bug Swarms are pesky critters that are hard to hit. You need a lit bug lantern to distract them with its hypnotic light."
         },
         "hellhounds": {
             "name": "hellhounds",
@@ -2115,10 +2035,7 @@
                 "rs:hellhound:3586"
             ],
             "combatLevel": 75,
-            "tip": [
-                "Hellhounds are a cross between Dogs and Demons, they",
-                "are dangerous with a fierce bite."
-            ]
+            "tip": "Hellhounds are a cross between Dogs and Demons, they are dangerous with a fierce bite."
         },
         "hill_giants": {
             "name": "hill giants",
@@ -2131,11 +2048,7 @@
                 "rs:hill_giant:4693"
             ],
             "combatLevel": 25,
-            "tip": [
-                "Hill Giants often wield large weapons, learn to",
-                "recognise what kind of weapon it is and",
-                "act accordingly."
-            ]
+            "tip": "Hill Giants often wield large weapons, learn to recognise what kind of weapon it is and act accordingly."
         },
         "hobgoblins": {
             "name": "hobgoblins",
@@ -2150,10 +2063,7 @@
                 "rs:hobgoblin:4898"
             ],
             "combatLevel": 20,
-            "tip": [
-                "Hobgoblins are sneaky underhanded creatures, they",
-                "often wield spears and some times carry javelins too."
-            ]
+            "tip": "Hobgoblins are sneaky underhanded creatures, they often wield spears and some times carry javelins too."
         },
         "ice_giants": {
             "name": "ice giants",
@@ -2165,11 +2075,7 @@
                 "rs:ice_giant:4687"
             ],
             "combatLevel": 50,
-            "tip": [
-                "Like other giants, Ice Giants often wield large",
-                "weapons, learn to recognise what kind of weapon it is",
-                "and act accordingly."
-            ]
+            "tip": "Like other giants, Ice Giants often wield large weapons, learn to recognise what kind of weapon it is and act accordingly."
         },
         "ice_warriors": {
             "name": "ice warriors",
@@ -2179,10 +2085,7 @@
                 "rs:ice_warrior:3073"
             ],
             "combatLevel": 45,
-            "tip": [
-                "Ice Warriors are a kind of ice elemental, shatter them",
-                "with blunt weapons or melt them with fire."
-            ]
+            "tip": "Ice Warriors are a kind of ice elemental, shatter them with blunt weapons or melt them with fire."
         },
         "icefiends": {
             "name": "icefiends",
@@ -2190,11 +2093,7 @@
                 "rs:icefiend"
             ],
             "combatLevel": 20,
-            "tip": [
-                "Icefiends are beings of ice and freezing rock, they're",
-                "quick and agile so you'll want to be careful when",
-                "getting close to them."
-            ]
+            "tip": "Icefiends are beings of ice and freezing rock, they're quick and agile so you'll want to be careful when getting close to them."
         },
         "infernal_mages": {
             "name": "infernal mages",
@@ -2206,11 +2105,8 @@
                 "rs:infernal_mage:1647"
             ],
             "combatLevel": 40,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Infernal Mages are dangerous spell users, beware of",
-                "their magic spells and go properly prepared"
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Infernal Mages are dangerous spell users, beware of their magic spells and go properly prepared."
         },
         "iron_dragons": {
             "name": "iron dragons",
@@ -2218,12 +2114,8 @@
                 "rs:iron_dragon"
             ],
             "combatLevel": 80,
-            "quest": "Dragon Slayer",
-            "tip": [
-                "Iron Dragons are some of the weaker metallic dragons,",
-                "their iron scales are far thicker than normal",
-                "iron armour."
-            ]
+            "quest": "rs:dragon_slayer",
+            "tip": "Iron Dragons are some of the weaker metallic dragons, their iron scales are far thicker than normal iron armour."
         },
         "jellies": {
             "name": "jellies",
@@ -2236,13 +2128,11 @@
                 "rs:jelly:1642"
             ],
             "combatLevel": 57,
-            "tip": [
-                "Jellies are nasty cube-like gelatinous creatures which",
-                "absorb everything they come across into themselves."
-            ]
+            "tip": "Jellies are nasty cube-like gelatinous creatures which absorb everything they come across into themselves."
         },
         "jungle_horrors": {
             "name": "jungle horrors",
+            "nowhere": true,
             "npcs": [
                 "rs:jungle_horror",
                 "rs:jungle_horror:4349",
@@ -2251,11 +2141,8 @@
                 "rs:jungle_horror:4352"
             ],
             "combatLevel": 65,
-            "quest": "Cabin Fever",
-            "tip": [
-                "Jungle Horrors can be found all over Mos Le'Harmless.",
-                "They are strong and aggressive, so watch out!"
-            ]
+            "quest": "rs:cabin_fever",
+            "tip": "Jungle Horrors can be found all over Mos Le'Harmless. They are strong and aggressive, so watch out!"
         },
         "kalphite": {
             "name": "kalphite",
@@ -2274,10 +2161,7 @@
                 "rs:kalphite_worker:1156"
             ],
             "combatLevel": 15,
-            "tip": [
-                "Kalphites are large insects which live in great hives",
-                "under the desert sands."
-            ]
+            "tip": "Kalphites are large insects which live in great hives under the desert sands."
         },
         "killerwatts": {
             "name": "killerwatts",
@@ -2286,13 +2170,8 @@
                 "rs:killerwatt:3202"
             ],
             "combatLevel": 50,
-            "quest": "Ernest the Chicken",
-            "tip": [
-                "Killerwatts store huge amounts of energy in their",
-                "bodies, which is released if they are touched. You'll",
-                "need to wear heavily insulated boots to counter this",
-                "shocking effect."
-            ]
+            "quest": "rs:ernest_the_chicken",
+            "tip": "Killerwatts store huge amounts of energy in their bodies, which is released if they are touched. You'll need to wear heavily insulated boots to counter this shocking effect."
         },
         "kurask": {
             "name": "kurask",
@@ -2302,11 +2181,7 @@
                 "rs:kurask:4229"
             ],
             "combatLevel": 65,
-            "tip": [
-                "Kurasks are large brutal creatures with very thick",
-                "hides. You'll need a Leaf-Tipped Spear Sword or",
-                "Battle-axe, Broad Arrows, or a Magic Dart to harm them."
-            ]
+            "tip": "Kurask are large brutal creatures with very thick hides. You'll need a Leaf-Tipped Spear, Broad Arrows, or a Magic Dart to harm them."
         },
         "lesser_demons": {
             "name": "lesser demons",
@@ -2319,11 +2194,7 @@
                 "rs:lesser_demon:752"
             ],
             "combatLevel": 60,
-            "tip": [
-                "Lesser Demons are magic creatures so they are weak to",
-                "magical attacks. Though they're relatively weak they",
-                "are still dangerous."
-            ]
+            "tip": "Lesser Demons are magic creatures so they are weak to magical attacks. Though they're relatively weak they are still dangerous."
         },
         "lizards": {
             "name": "lizards",
@@ -2335,11 +2206,7 @@
                 "rs:small_lizard",
                 "rs:small_lizard:2808"
             ],
-            "tip": [
-                "Lizards are large reptiles with tough skin. Those",
-                "found in the desert will need you to douse them with",
-                "freezing water to finish them off after a tough battle."
-            ]
+            "tip": "Lizards are large reptiles with tough skin. Those found in the desert will need you to douse them with freezing water to finish them off after a tough battle."
         },
         "minotaurs": {
             "name": "minotaurs",
@@ -2349,10 +2216,7 @@
                 "rs:minotaur:4406"
             ],
             "combatLevel": 7,
-            "tip": [
-                "Minotaurs are large manlike creatures but you'll",
-                "want to be careful of their horns."
-            ]
+            "tip": "Minotaurs are large manlike creatures but you'll want to be careful of their horns."
         },
         "mogres": {
             "name": "mogres",
@@ -2360,12 +2224,8 @@
                 "rs:mogre"
             ],
             "combatLevel": 30,
-            "quest": "Skippy and the Mogres",
-            "tip": [
-                "Mogres are a type of aquatic Ogre that is",
-                "often mistaken for a giant mudskipper. You have to force",
-                "them out of the water with a fishing explosive."
-            ]
+            "quest": "rs:skippy_and_the_mogres",
+            "tip": "Mogres are a type of aquatic Ogre that is often mistaken for a giant mudskipper. You have to force them out of the water with a fishing explosive."
         },
         "monkeys": {
             "name": "monkeys",
@@ -2410,10 +2270,7 @@
                 "rs:monkey_zombie:1466",
                 "rs:monkey_zombie:1467"
             ],
-            "tip": [
-                "Monkeys are tricky creatures, they are agile and",
-                "fairly fast. Learn to anticipate their movements."
-            ]
+            "tip": "Monkeys are tricky creatures, they are agile and fairly fast. Learn to anticipate their movements."
         },
         "moss_giants": {
             "name": "moss giants",
@@ -2427,11 +2284,7 @@
                 "rs:moss_giant:4706"
             ],
             "combatLevel": 40,
-            "tip": [
-                "Like other giants, Moss Giants often wield large",
-                "weapons, learn to recognise what kind of weapon it is",
-                "and act accordingly."
-            ]
+            "tip": "Like other giants, Moss Giants often wield large weapons, learn to recognise what kind of weapon it is and act accordingly."
         },
         "mutated_zygomites": {
             "name": "mutated zygomites",
@@ -2440,11 +2293,8 @@
                 "rs:zygomite:3347"
             ],
             "combatLevel": 60,
-            "quest": "Lost City",
-            "tip": [
-                "Mutated Zygomites are hard to destroy. They regenerate",
-                "quickly so you will need to finish them with fungicide."
-            ]
+            "quest": "rs:lost_city",
+            "tip": "Mutated Zygomites are hard to destroy. They regenerate quickly so you will need to finish them with fungicide."
         },
         "nechryael": {
             "name": "nechryael",
@@ -2452,11 +2302,8 @@
                 "rs:nechryael"
             ],
             "combatLevel": 85,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Nechryael are demons of decay which summon small",
-                "winged beings to help them fight their victims."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Nechryael are demons of decay which summon small winged beings to help them fight their victims."
         },
         "ogres": {
             "name": "ogres",
@@ -2467,10 +2314,7 @@
                 "rs:ogre:374"
             ],
             "combatLevel": 40,
-            "tip": [
-                "Ogres are brutal creatures, favouring large blunt",
-                "maces and clubs they often attack without warning."
-            ]
+            "tip": "Ogres are brutal creatures, favouring large blunt maces and clubs, they often attack without warning."
         },
         "otherworldly_beings": {
             "name": "otherworldly beings",
@@ -2478,7 +2322,8 @@
                 "rs:otherworldly_being"
             ],
             "combatLevel": 40,
-            "quest": "Lost City"
+            "quest": "rs:lost_city",
+            "tip": "Otherworldly Beings are ethereal beings making them weak to magical attack."
         },
         "pyrefiends": {
             "name": "pyrefiends",
@@ -2489,11 +2334,7 @@
                 "rs:pyrefiend:1636"
             ],
             "combatLevel": 25,
-            "tip": [
-                "Pyrefiends are beings of fire and molten rock,",
-                "they're quick and agile so you'll want to be careful",
-                "when getting close to them."
-            ]
+            "tip": "Pyrefiends are beings of fire and molten rock, they're quick and agile so you'll want to be careful when getting close to them."
         },
         "rockslugs": {
             "name": "rockslugs",
@@ -2502,11 +2343,7 @@
                 "rs:rockslug:1623"
             ],
             "combatLevel": 20,
-            "tip": [
-                "Rockslugs are strange stoney slugs. You'll need to",
-                "fight them to near death before finishing them off",
-                "with Salt."
-            ]
+            "tip": "Rockslugs are strange stoney slugs. You'll need to fight them to near death before finishing them off with Salt."
         },
         "scorpions": {
             "name": "scorpions",
@@ -2521,26 +2358,19 @@
                 "rs:scorpion:4403"
             ],
             "combatLevel": 7,
-            "tip": [
-                "Scorpions are almost always poisonous, their hard",
-                "carapace makes them resistant to crushing and",
-                "stabbing attacks."
-            ]
+            "tip": "Scorpions are almost always poisonous, their hard carapace makes them resistant to crushing and stabbing attacks."
         },
         "sea_snakes": {
             "name": "sea snakes",
+            "nowhere": true,
             "npcs": [
                 "rs:giant_sea_snake",
                 "rs:sea_snake_hatchling",
                 "rs:sea_snake_young"
             ],
             "combatLevel": 50,
-            "quest": "Royal Trouble",
-            "tip": [
-                "Sea Snakes are long and slithery with a venomous bite.",
-                "The larger ones are more poisonous, so keep an eye on",
-                "your health."
-            ]
+            "quest": "rs:royal_trouble",
+            "tip": "Sea Snakes are long and slithery with a venomous bite. The larger ones are more poisonous, so keep an eye on your health."
         },
         "shades": {
             "name": "shades",
@@ -2559,10 +2389,7 @@
                 "rs:shade:430"
             ],
             "combatLevel": 30,
-            "tip": [
-                "Shades are undead so magic is your best best against",
-                "them, you can find Shades at Mort'ton."
-            ]
+            "tip": "Shades are undead so magic is your best bet against them, you can find Shades at Mort'ton."
         },
         "shadow_warriors": {
             "name": "shadow warriors",
@@ -2570,11 +2397,8 @@
                 "rs:shadow_warrior"
             ],
             "combatLevel": 60,
-            "quest": "Legends' Quest",
-            "tip": [
-                "Shadow Warriors are dark and mysterious, they hide in",
-                "the shadows so be wary of ambushes."
-            ]
+            "quest": "rs:legends_quest",
+            "tip": "Shadow Warriors are dark and mysterious, they hide in the shadows so be wary of ambushes."
         },
         "skeletal_wyverns": {
             "name": "skeletal wyverns",
@@ -2585,13 +2409,8 @@
                 "rs:skeletal_wyvern:3071"
             ],
             "combatLevel": 70,
-            "quest": "Elemental Workshop I",
-            "tip": [
-                "Skeletal Wyverns are extremely dangerous and they are",
-                "hard to hit with arrows as they slip right through.",
-                "To stand a good chance of surviving you'll need some",
-                "elemental shielding from its icy breath."
-            ]
+            "quest": "rs:elemental_workshop_i",
+            "tip": "Skeletal Wyverns are extremely dangerous and they are hard to hit with arrows as they slip right through. To stand a good chance of surviving you'll need some elemental shielding from its icy breath."
         },
         "skeletons": {
             "name": "skeletons",
@@ -2619,13 +2438,12 @@
                 "rs:skeleton_mage:2717",
                 "rs:skeleton_mage:3844",
                 "rs:skeleton_mage:3850",
-                "rs:skeleton_mage:3851"
+                "rs:skeleton_mage:3851",
+                "rs:undead_one",
+                "rs:undead_one:503"
             ],
             "combatLevel": 15,
-            "tip": [
-                "Skeletons are undead so magic is your best bet against",
-                "them, there is even a spell specially for fighting the undead."
-            ]
+            "tip": "Skeletons are undead so magic is your best bet against them, there is even a spell specially for fighting the undead."
         },
         "spiders": {
             "name": "spiders",
@@ -2648,12 +2466,10 @@
                 "rs:spider:1221",
                 "rs:spider:1473",
                 "rs:spider:1474",
-                "rs:spider:4401"
+                "rs:spider:4401",
+                "rs:ice_spider"
             ],
-            "tip": [
-                "Spiders are often poisonous, and many varieties are",
-                "camouflaged too."
-            ]
+            "tip": "Spiders are often poisonous, and many varieties are camouflaged too."
         },
         "steel_dragons": {
             "name": "steel dragons",
@@ -2662,16 +2478,12 @@
                 "rs:steel_dragon:3590"
             ],
             "combatLevel": 85,
-            "quest": "Dragon Slayer",
-            "tip": [
-                "Steel dragons are dangerous and metallic, with steel",
-                "scales that are far thicker than normal steel armour. As",
-                "you are an accomplished slayer, I am sure you'll be",
-                "able to deal with them easily."
-            ]
+            "quest": "rs:dragon_slayer",
+            "tip": "Steel Dragons are dangerous metallic dragons, their steel scales are far thicker than normal steel armour."
         },
         "suqah": {
             "name": "suqah",
+            "nowhere": true,
             "npcs": [
                 "rs:suqah",
                 "rs:suqah:4528",
@@ -2682,7 +2494,8 @@
                 "rs:suqah:4533"
             ],
             "combatLevel": 85,
-            "quest": "Lunar Diplomacy"
+            "quest": "rs:lunar_diplomacy",
+            "tip": "Suqahs can only be found on the mystical Lunar Isle. They are capable of melee and magic attacks and often drop hide, teeth and herbs!"
         },
         "trolls": {
             "name": "trolls",
@@ -2724,11 +2537,7 @@
                 "rs:troll:3584"
             ],
             "combatLevel": 60,
-            "tip": [
-                "Trolls regenerate damage quickly but are still",
-                "vulnerable to poisons, they usually use crushing",
-                "weapons."
-            ]
+            "tip": "Trolls regenerate damage quickly but are still vulnerable to poisons, they usually use crushing weapons."
         },
         "turoth": {
             "name": "turoth",
@@ -2742,11 +2551,7 @@
                 "rs:turoth:1632"
             ],
             "combatLevel": 60,
-            "tip": [
-                "Turoth are large vicious creatures with thick hides.",
-                "You'll need a Leaf-Tipped Spear Sword or Battle-axe,",
-                "Broad Arrows, or a Magic Dart to harm them."
-            ]
+            "tip": "Turoth are large vicious creatures with thick hides. You'll need a Leaf-Tipped Spear, Broad Arrows, or a Magic Dart to harm them."
         },
         "vampires": {
             "name": "vampires",
@@ -2757,12 +2562,8 @@
                 "rs:vampire:1225"
             ],
             "combatLevel": 35,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Vampires are extremely powerful beings. They feed on",
-                "the blood of the living so watch out you don't",
-                "get bitten."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Vampires are extremely powerful beings. They feed on the blood of the living so watch out you don't get bitten."
         },
         "wall_beasts": {
             "name": "wall beasts",
@@ -2770,11 +2571,7 @@
                 "rs:wall_beast"
             ],
             "combatLevel": 30,
-            "tip": [
-                "Wall Beasts are really much larger creatures but",
-                "you'll only see their arms. You'll want something",
-                "sharp on your head to stop them grabbing you."
-            ]
+            "tip": "Wall Beasts are really much larger creatures but you'll only see their arms. You'll want something sharp on your head to stop them grabbing you."
         },
         "werewolves": {
             "name": "werewolves",
@@ -2793,11 +2590,8 @@
                 "rs:wolfwoman:1035"
             ],
             "combatLevel": 60,
-            "quest": "Priest in Peril",
-            "tip": [
-                "Werewolves are feral creatures, they are strong and",
-                "tough with sharp claws and teeth."
-            ]
+            "quest": "rs:priest_in_peril",
+            "tip": "Werewolves are feral creatures, they are strong and tough with sharp claws and teeth."
         },
         "wolves": {
             "name": "wolves",
@@ -2815,10 +2609,7 @@
                 "rs:wolf:4414"
             ],
             "combatLevel": 20,
-            "tip": [
-                "Wolves are pack animals, so you'll always find them",
-                "in groups. Watch out for their bite, it can be nasty."
-            ]
+            "tip": "Wolves are pack animals, so you'll always find them in groups. Watch out for their bite, it can be nasty."
         },
         "zombies": {
             "name": "zombies",
@@ -2843,14 +2634,12 @@
                 "rs:zombie:74",
                 "rs:zombie:75",
                 "rs:zombie:751",
-                "rs:zombie:76"
+                "rs:zombie:76",
+                "rs:undead_one:504",
+                "rs:undead_one:505"
             ],
             "combatLevel": 10,
-            "tip": [
-                "Zombies are undead so magic is your best bet against",
-                "them, there is even a spell specially for",
-                "fighting the undead."
-            ]
+            "tip": "Zombies are undead so magic is your best bet against them, there is even a spell specially for fighting the undead."
         },
         "rats": {
             "name": "rats",
@@ -2897,7 +2686,8 @@
                 "rs:rat:3018",
                 "rs:rat:4396",
                 "rs:rat:4415"
-            ]
+            ],
+            "tip": "Rats are your everyday pest, but they can get fairly big. Watch out for their sharp piercing teeth."
         }
     }
 }

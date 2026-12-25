@@ -1,8 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
@@ -24,7 +25,7 @@ const buy = async (player: Player, participants: Parameters<typeof dialogue>[0],
     }
     await dialogue(participants, [item => [SILK, `You buy some silk for ${price} gp.`]]);
     payCoins(player, price);
-    giveOrDrop(player, SILK, player.position);
+    giveOrDrop(player, { itemId: gameId(SILK), amount: 1 });
 };
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
@@ -71,5 +72,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:silk_trader',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:silk_trader', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:silk_trader', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
+    ],
 };

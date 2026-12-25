@@ -118,16 +118,17 @@ describe('casting Wind Strike at a goblin', () => {
 });
 
 /**
- * An NPC that casts: a young dark wizard sees a weak player, walks into range and casts Wind Strike from where
- * it stands, with the cast animation and either the impact or the splash landing on the player.
+ * An NPC that casts: a young dark wizard sees a weak player, walks into range and casts from where it stands, with
+ * the cast animation and either the impact or the splash landing on the player. The young ones cast Water Strike and
+ * Confuse, the bearded ones Earth Strike and Weaken (890 casts recorded in OSRS, and Lost City 377's dark_wizard.rs2).
  */
-describe('a dark wizard casting at a weak player', () => {
+describe.each([
+    { who: 'rs:dark_wizard:0', id: 174, casts: [711, 716], impacts: [95, 104] },
+    { who: 'rs:dark_wizard:1', id: 172, casts: [711, 717], impacts: [98, 107] },
+])('$who casting at a weak player', ({ who, id, casts, impacts }) => {
     const SEED = 26;
     const PLAYER = { x: 3222, y: 3218 };
     const WIZARD_TILE = { x: 3222, y: 3222 };
-    const DARK_WIZARD = 'rs:dark_wizard:0';
-    const DARK_WIZARD_ID = 174;
-    const IMPACT = 92;
     const SPLASH = 85;
 
     let scene: Scene;
@@ -136,20 +137,29 @@ describe('a dark wizard casting at a weak player', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: SEED });
         scene.placePlayer({ at: PLAYER, skills: { hitpoints: 30 }, settings: { autoRetaliateEnabled: false } });
-        await scene.spawnNpc(DARK_WIZARD, WIZARD_TILE);
+        await scene.spawnNpc(who, WIZARD_TILE);
         const { time } = await scene.begin();
-        observed = (await time.advance(20)).observations;
+        observed = [];
+        for (let tick = 0; tick < 60; tick++) {
+            const { skills } = scene.world.findPlayer(scene.username)!;
+            skills.setLevel('hitpoints', 30);
+            // Whoever is under a curse is not cursed again, and the first may have landed before this was watched
+            skills.setLevel('attack', 1);
+            skills.setLevel('strength', 1);
+            observed.push(...(await time.advance(1)).observations);
+        }
     }, 180_000);
 
     afterAll(async () => {
         await scene.destroy();
     });
 
-    it('casts at the player unprovoked, and the spell lands or splashes on them', () => {
-        const casts = observed.filter(o => o.type === 'npc.animation' && o.id === DARK_WIZARD_ID && o.animation === CAST);
-        expect(casts.length).toBeGreaterThan(0);
-        const arrivals = observed.filter(o => o.type === 'self.graphic' && (o.id === IMPACT || o.id === SPLASH));
-        expect(arrivals.length).toBeGreaterThan(0);
+    it('casts its strike and its curse at the player unprovoked, and they land or splash on them', () => {
+        const cast = observed.filter(o => o.type === 'npc.animation' && o.id === id).map(({ animation }) => Number(animation));
+        expect([...new Set(cast)].sort()).toEqual(casts);
+        const arrived = observed.filter(o => o.type === 'self.graphic' && Number(o.id) > 0).map(o => Number(o.id));
+        expect(arrived.some(graphic => impacts.includes(graphic))).toBe(true);
+        expect(arrived.every(graphic => [...impacts, SPLASH].includes(graphic))).toBe(true);
     });
 });
 
@@ -162,6 +172,8 @@ describe('a staff of air set to autocast Wind Strike', () => {
     const PLAYER = { x: 3222, y: 3218 };
     const GOBLIN_TILE = { x: 3222, y: 3222 };
     const STAFF_OF_AIR = 1381;
+    // human_caststrike_staff
+    const STAFF_CAST = 1162;
     const STAFF_TAB = 90;
     const SPELL_STYLE_BUTTON = 5;
     const SPELL_LIST = 319;
@@ -209,7 +221,7 @@ describe('a staff of air set to autocast Wind Strike', () => {
 
     it('keeps casting, five ticks apart, using only mind runes', async () => {
         const casts = fight
-            .filter(observation => observation.type === 'self.animation' && observation.id === CAST)
+            .filter(observation => observation.type === 'self.animation' && observation.id === STAFF_CAST)
             .map(o => Number(o.tick));
         expect(casts.length).toBeGreaterThanOrEqual(3);
         for (let i = 1; i < casts.length; i++) {

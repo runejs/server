@@ -23,6 +23,7 @@ const TrapSound = {
     ROOF_COLLAPSE: 1384,
     ROOF_COLLAPSE2: 1387,
     COLLAPSE_AVOID: 1379,
+    // UNVERIFIED (MT-64), heard in no recording and on no film: blade_hit, dart_fire_hit, roof_collapse2 by Lost City 377 alone.
     BLADE_HIT: 1376,
     LAND_FLAT: 2469,
     DART_HIT: 1382,
@@ -47,6 +48,9 @@ const objectAt = (player: Player, objectId: number, at: Position): LandscapeObje
     activeWorld.findObjectAtLocation(player, objectId, at).object;
 const directionOf = (dx: number, dy: number): number => (dy > 0 ? Glide.NORTH : dy < 0 ? Glide.SOUTH : dx > 0 ? Glide.EAST : Glide.WEST);
 
+// UNVERIFIED (CW-9): how likely each trap is to fail (every dodges below) is Lost City 377's, unsourced;
+// Lost City 289's chances differ (the rope swing 100/310 there, 225/285 here). OSRS has changed its own since, so only a
+// source of 2005-07 would settle it.
 /** Whether the player's Agility gets them past a trap: a level below which it always springs, then a roll. */
 const dodges = (player: Player, minimum: number, low: number, high: number): boolean => {
     if (player.skills.getLevel('agility') < minimum) {

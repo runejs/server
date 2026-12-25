@@ -56,10 +56,13 @@ export const readPack = (path: string): Map<string, number> =>
     );
 
 /** Every 2004scape `.npc` definition, by its id. */
-export const read2004scapeNpcs = (source: string): Map<number, Definition> => {
-    const ids = readPack(join(source, 'pack', 'npc.pack'));
+export const read2004scapeNpcs = (source: string): Map<number, Definition> => readDefinitions(source, 'npc');
+
+/** Every definition of a config type in a 2004scape-layout source (`.npc`, `.obj`...), by its id in the type's pack. */
+export const readDefinitions = (source: string, type: 'npc' | 'obj'): Map<number, Definition> => {
+    const ids = readPack(join(source, 'pack', `${type}.pack`));
     const definitions = new Map<number, Definition>();
-    for (const file of walk(join(source, 'scripts'), '.npc')) {
+    for (const file of walk(join(source, 'scripts'), `.${type}`)) {
         let current: Definition | null = null;
         for (const raw of readFileSync(file, 'utf8').split('\n')) {
             const line = raw.trim();
@@ -111,12 +114,23 @@ export const read2004scapeCasters = (source: string): Set<string> => {
  * NPCs the game renamed between 2004 and late 2006, the same id the same NPC: the 435 name, and 2004scape's. Their
  * models were remade too, so only a person's judgement says they are the same; the spawn import uses this list.
  */
-export const RENAMED: Record<string, string> = {
-    'hill giant': 'giant',
-    'grizzly bear': 'bear',
-    'black bear': 'bear',
-    'baby dragon': 'baby blue dragon',
+export const RENAMED: Record<string, readonly string[]> = {
+    'hill giant': ['giant'],
+    'grizzly bear': ['bear'],
+    'black bear': ['bear'],
+    'baby dragon': ['baby blue dragon', 'baby red dragon'],
+    // Quest characters named in full by 2006 (Lost City 377 has the short names at the same ids)
+    'captain lawgof': ['dwarf commander'],
+    'black knight captain': ['black knight'],
+    'doug deeping': ['digsite workman'],
+    'aluft gianne snr.': ['aluft gianne'],
+    'gypsy aris': ['gypsy'],
+    'surgeon general tafani': ['tafani'],
 };
+
+/** Whether `earlier` is a name RENAMED knows the NPC named `ours` (the 435's, lower case) went by. */
+export const wasNamed = (ours: string, earlier: string | null | undefined): boolean =>
+    !!earlier && (RENAMED[ours.trim().toLowerCase()] ?? []).includes(earlier.trim().toLowerCase());
 
 /**
  * The casters whose scripts are only a spell or a choice of spells, as read from them: the spell, its weight, and a
@@ -142,7 +156,10 @@ type CasterAttack =
               impact: string;
               impactHeight: number;
               // Its success sound, and its fail sound, by their OSRS names (the sound ids are OSRS's)
-              sound: string;
+              /** As it is cast, whether or not it hits. */
+              castSound?: string;
+              /** As it lands, when it hits. */
+              sound?: string;
               missSound?: string;
               maxHit?: number;
               // Tiles: not cast from nearer (Nezikchened casts only at a player more than one away)
@@ -206,7 +223,8 @@ const CASTER_ATTACKS: Record<string, CasterAttack[]> = {
                 profile: [43, 31, 51, 16, -5, 64, 10],
                 impact: 'nezik_flamestrike',
                 impactHeight: 0,
-                sound: 'earthstrike_cast_and_fire',
+                // 2004scape has it as the success sound, played at the cast: by its name it is the cast's
+                castSound: 'earthstrike_cast_and_fire',
                 missSound: 'spellfail',
                 maxHit: 18,
                 minRange: 2,
@@ -323,7 +341,7 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
         }
         const ours = (cache.name ?? '').toLowerCase();
         const theirs = (definition.props.name ?? '').toLowerCase();
-        if (theirs !== ours && RENAMED[ours] !== theirs) {
+        if (theirs !== ours && !wasNamed(ours, theirs)) {
             report.nameMismatch.push(`${key} (${cache.name} / 2004scape ${definition.props.name})`);
             return null;
         }
@@ -396,7 +414,8 @@ export const importNpcCombat = (paths: CombatImportSources, options: { write: bo
                         }),
                         impact: spot(own.impact),
                         impact_height: own.impactHeight,
-                        impact_sound: sound(own.sound, key),
+                        sound: own.castSound === undefined ? undefined : sound(own.castSound, key),
+                        impact_sound: own.sound === undefined ? undefined : sound(own.sound, key),
                         miss_sound: own.missSound === undefined ? undefined : sound(own.missSound, key),
                         max_hit: own.maxHit,
                         drains: own.drains,

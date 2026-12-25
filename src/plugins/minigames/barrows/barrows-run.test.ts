@@ -8,7 +8,9 @@ import {
     newRun,
     prayerDrain,
     rollChest,
+    rollDoorSpawn,
     rollDoors,
+    rollFace,
     rollPuzzle,
     runVarp,
 } from './barrows-run';
@@ -48,6 +50,25 @@ describe('a Barrows run', () => {
         }
     });
 
+    it('lets out nothing from most doors, and never a giant rat or a spider', () => {
+        const { outOf } = data.doorSpawns;
+        const counts: Record<string, number> = {};
+        for (let roll = 0; roll < outOf; roll++) {
+            const out = rollDoorSpawn(data, () => roll / outOf);
+            const key = out === null ? 'nothing' : out === 'brother' ? 'brother' : out.npc;
+            counts[key] = (counts[key] ?? 0) + 1;
+        }
+        // 109 recorded openings: nothing 62, a monster 41, a brother 6
+        expect(counts).toEqual({
+            nothing: 68,
+            brother: 12,
+            'rs:skeleton:2036': 17,
+            'rs:bloodworm': 14,
+            'rs:crypt_rat': 11,
+            'rs:skeleton:2037': 6,
+        });
+    });
+
     it('shows its ladder and closed doors in varp 452 as the cache reads them', () => {
         // Ladder 1 is bit 7; every connection but e (bit 14) closed
         const all = data.tunnel.connections.map(connection => connection.name);
@@ -71,6 +92,13 @@ describe('a Barrows run', () => {
     it('drains 8 prayer points and one more for each brother killed', () => {
         expect(prayerDrain(data, run())).toBe(8);
         expect(prayerDrain(data, run({ killed: ['ahrim', 'dharok', 'guthan'] }))).toBe(11);
+    });
+
+    it('haunts the player with the killed alone, red in the crypts and green in the tunnels', () => {
+        expect(rollFace(data, run(), false, () => 0)).toBeNull();
+        const two = run({ killed: ['verac', 'dharok'] });
+        expect(rollFace(data, two, false, () => 0)).toEqual({ child: 6, item: 'rs:unnamed_4771' });
+        expect(rollFace(data, two, true, () => 0.99)).toEqual({ child: 2, item: 'rs:unnamed_4764' });
     });
 
     it('starts with no brother killed, a tunnel crypt, and a ladder', () => {

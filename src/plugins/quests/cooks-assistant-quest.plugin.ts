@@ -1,10 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { PlayerQuest, QuestJournalHandler } from '@engine/config/quest-config';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { Emote, dialogue, execute, goto } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
-import { gameId } from '@engine/config/item-keys';
 
 const journalHandler: QuestJournalHandler = {
     0: `I can start this quest by speaking to the <col=800000>Cook</col> in the
@@ -62,41 +62,66 @@ const journalHandler: QuestJournalHandler = {
         `<col=ff0000>QUEST COMPLETE!</col>`,
 };
 
-function dialogueIngredientQuestions(): Function {
-    return (options, tag_INGREDIENT_QUESTIONS) => [
-        `Where do I find some flour?`,
-        [
-            player => [Emote.GENERIC, `Where do I find some flour?`],
+/**
+ * Where each ingredient is, as the OSRS wiki's transcript has it and 2009scape too: he answers a question at once, without
+ * the player saying it over, and sees whether they have a pot or a bucket. The way out of the menu reads otherwise once
+ * something has been asked.
+ */
+const ingredientAnswers = (player: Player): { flour: DialogueTree; milk: DialogueTree; eggs: DialogueTree } => {
+    const pot = player.inventory.has(gameId('rs:pot')) ? `you've got one on you already.` : `there should be one on the table in here.`;
+    const bucket = player.inventory.has(gameId('rs:bucket'))
+        ? `I do see you've got a bucket with you already luckily!`
+        : `The general store just north of the castle will sell you one for a couple of coins.`;
+    return {
+        flour: [
             cook => [
                 Emote.GENERIC,
-                `There is a Mill fairly close, go North and then West. Mill Lane Mill ` +
-                    `is just off the road to Draynor. I usually get my flour from there.`,
+                `There is a Mill fairly close, go North and then West. Mill Lane Mill is just off the road to Draynor. I usually get my flour from there.`,
             ],
-            cook => [Emote.HAPPY, `Talk to Millie, she'll help, she's a lovely girl and a fine Miller.`],
-            goto('tag_INGREDIENT_QUESTIONS'),
-        ],
-        `How about milk?`,
-        [
-            player => [Emote.GENERIC, `How about milk?`],
-            cook => [Emote.GENERIC, `There is a cattle field on the other side of the river, just across ` + `the road from Groats' Farm.`],
             cook => [
                 Emote.HAPPY,
-                `Talk to Gillie Groats, she look after the Dairy Cows - ` +
-                    `she'll tell you everything you need to know about milking cows!`,
+                `Talk to Millie, she'll help, she's a lovely girl and a fine Miller. Make sure you take a pot with you for the flour though, ${pot}`,
             ],
-            goto('tag_INGREDIENT_QUESTIONS'),
         ],
-        `And eggs? Where are they found?`,
-        [
-            player => [Emote.GENERIC, `And eggs? Where are they found?`],
-            cook => [Emote.GENERIC, `I normally get my eggs from the Groats' farm, on the other side of ` + `the river.`],
+        milk: [
+            cook => [Emote.GENERIC, `There is a cattle field on the other side of the river, just across the road from the Groats' Farm.`],
+            cook => [
+                Emote.HAPPY,
+                `Talk to Gillie Groats, she looks after the Dairy cows - she'll tell you everything you need to know about milking cows!`,
+            ],
+            cook => [Emote.GENERIC, `You'll need an empty bucket for the milk itself. ${bucket}`],
+        ],
+        eggs: [
+            cook => [Emote.GENERIC, `I normally get my eggs from the Groats' farm, on the other side of the river.`],
             cook => [Emote.GENERIC, `But any chicken should lay eggs.`],
-            goto('tag_INGREDIENT_QUESTIONS'),
         ],
-        `Actually, I know where to find this stuff.`,
+    };
+};
+
+const ingredientQuestions = (player: Player): Function => {
+    const { flour, milk, eggs } = ingredientAnswers(player);
+    const again = goto('tag_MORE_QUESTIONS');
+    const more: Function = (options, tag_MORE_QUESTIONS) => [
+        `Where do I find some flour?`,
+        [...flour, again],
+        `How about milk?`,
+        [...milk, again],
+        `And eggs? Where are they found?`,
+        [...eggs, again],
+        `I've got all the information I need. Thanks.`,
         [player => [Emote.GENERIC, `I've got all the information I need. Thanks.`]],
     ];
-}
+    return options => [
+        `Where do I find some flour?`,
+        [...flour, more],
+        `How about milk?`,
+        [...milk, more],
+        `And eggs? Where are they found?`,
+        [...eggs, more],
+        `Actually, I know where to find this stuff.`,
+        [player => [Emote.GENERIC, `Actually, I know where to find this stuff.`]],
+    ];
+};
 
 const startQuestAction: npcInteractionActionHandler = details => {
     const { player, npc } = details;
@@ -108,7 +133,8 @@ const startQuestAction: npcInteractionActionHandler = details => {
             options => [
                 `What's wrong?`,
                 [],
-                `You're a cook, why don't you bake me a cake?`,
+                // Asked otherwise than it is spoken: doMzNSoNalU (29 January 2007, 0:12), Z02cqg2L0nM (29 July 2007, 0:07), 2009scape
+                `Can you make me a cake?`,
                 [
                     player => [Emote.HAPPY, `You're a cook, why don't you bake me a cake?`],
                     cook => [Emote.SAD, `*sniff* Don't talk to me about cakes...`],
@@ -167,6 +193,7 @@ const startQuestAction: npcInteractionActionHandler = details => {
                     `them in time now. He'll sack me! What will I do? I have four children and a goat to ` +
                     `look after. Would you help me? Please?`,
             ],
+            // Both answers, the second with its capital, on doMzNSoNalU (29 January 2007) and Z02cqg2L0nM (29 July 2007), 0:19 of each
             options => [
                 `I'm always happy to help a cook in distress.`,
                 [
@@ -179,9 +206,9 @@ const startQuestAction: npcInteractionActionHandler = details => {
                         `Oh thank you, thank you. I need milk, an egg and flour. I'd be very grateful ` + `if you can get them for me.`,
                     ],
                     player => [Emote.GENERIC, `So where do I find these ingredients then?`],
-                    dialogueIngredientQuestions(),
+                    ingredientQuestions(player),
                 ],
-                `I can't right now, maybe later.`,
+                `I can't right now, Maybe later.`,
                 [
                     player => [Emote.GENERIC, `No, I don't feel like it. Maybe later.`],
                     cook => [Emote.ANGRY, `Fine. I always knew you Adventurer types were callous beasts. ` + `Go on your merry way!`],
@@ -191,19 +218,26 @@ const startQuestAction: npcInteractionActionHandler = details => {
     );
 };
 
-function youStillNeed(quest: PlayerQuest): DialogueTree {
-    return [
-        text =>
-            `You still need to get\n` +
-            `${!quest.metadata.givenMilk ? `A bucket of milk. ` : ``}${!quest.metadata.givenFlour ? `A pot of flour. ` : ``}${!quest.metadata.givenEgg ? `An egg.` : ``}`,
-        options => [
-            `I'll get right on it.`,
-            [player => [Emote.GENERIC, `I'll get right on it.`]],
-            `Can you remind me how to find these things again?`,
-            [player => [Emote.GENERIC, `So where do I find these ingredients then?`], dialogueIngredientQuestions()],
-        ],
+const comeBackLater =
+    (player: Player): Function =>
+    options => [
+        `I'll get right on it.`,
+        [player => [Emote.GENERIC, `I'll get right on it.`]],
+        `Can you remind me how to find these things again?`,
+        [player => [Emote.GENERIC, `So where do I find these ingredients then?`], ingredientQuestions(player)],
     ];
-}
+
+const INGREDIENTS = [
+    { itemId: gameId('rs:bucket_of_milk'), handing: `Here's a bucket of milk.`, attr: 'givenMilk', listed: `A bucket of milk.` },
+    { itemId: gameId('rs:pot_of_flour'), handing: `Here's a pot of flour.`, attr: 'givenFlour', listed: `A pot of flour.` },
+    { itemId: gameId('rs:egg'), handing: `Here's a fresh egg.`, attr: 'givenEgg', listed: `An egg.` },
+];
+
+/** What is missing once the player has handed in all they carry, which they do before he says so. */
+const youStillNeed = (player: Player, quest: PlayerQuest): DialogueTree => {
+    const missing = INGREDIENTS.filter(({ attr, itemId }) => !quest.metadata[attr] && !player.hasItemInInventory(itemId));
+    return [text => `You still need to get:\n${missing.map(({ listed }) => listed).join(' ')}`, comeBackLater(player)];
+};
 
 const handInIngredientsAction: npcInteractionActionHandler = async details => {
     const { player, npc } = details;
@@ -212,13 +246,7 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
 
     const quest = player.getQuest('rs:cooks_assistant');
 
-    const ingredients = [
-        { itemId: gameId('rs:bucket_of_milk'), text: `Here's a bucket of milk.`, attr: 'givenMilk' },
-        { itemId: gameId('rs:pot_of_flour'), text: `Here's a pot of flour.`, attr: 'givenFlour' },
-        { itemId: gameId('rs:egg'), text: `Here's a fresh egg.`, attr: 'givenEgg' },
-    ];
-
-    for (const ingredient of ingredients) {
+    for (const ingredient of INGREDIENTS) {
         if (quest.metadata[ingredient.attr]) {
             continue;
         }
@@ -228,7 +256,7 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
         }
 
         dialogueTree.push(
-            player => [Emote.GENERIC, ingredient.text],
+            player => [Emote.GENERIC, ingredient.handing],
             execute(() => {
                 const quest = player.getQuest('rs:cooks_assistant');
 
@@ -239,6 +267,7 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
         );
     }
 
+    const bringing = INGREDIENTS.some(({ attr, itemId }) => !quest.metadata[attr] && player.hasItemInInventory(itemId));
     let questComplete: boolean = false;
 
     dialogueTree.push(
@@ -271,16 +300,20 @@ const handInIngredientsAction: npcInteractionActionHandler = async details => {
                 Emote.SAD,
                 `Please get the ingredients quickly. I'm running out of time! ` + `The Duke will throw me into the streets!`,
             ],
-            ...youStillNeed(quest),
+            ...youStillNeed(player, quest),
         ],
-        (subtree, tag_SOME_INGREDIENTS) => [
-            cook => [
-                Emote.SAD,
-                `Thanks for the ingredients you have got so far, please get the rest quickly. ` +
-                    `I'm running out of time! The Duke will throw me into the streets!`,
-            ],
-            ...youStillNeed(quest),
-        ],
+        // UNVERIFIED (CQ-45): that he thanks only a player who has just brought something, and otherwise the menu comes at
+        // once: 2009scape's alone. A video of coming back with nothing new would settle it.
+        (subtree, tag_SOME_INGREDIENTS) =>
+            bringing
+                ? [
+                      cook => [
+                          Emote.SAD,
+                          `Thanks for the ingredients you have got so far, please get the rest quickly. I'm running out of time! The Duke will throw me into the streets!`,
+                      ],
+                      ...youStillNeed(player, quest),
+                  ]
+                : [comeBackLater(player)],
     );
 
     await dialogue([player, { npc, key: 'cook' }], dialogueTree);
@@ -333,12 +366,11 @@ export default {
             journalHandler,
             onComplete: {
                 questCompleteWidget: {
-                    // The 2006 scroll's wording is unrecorded; the reward itself is the OSRS wiki's (permission to use the range)
-                    rewardText: ['300 Cooking XP', "Access to the Cook's range"],
+                    // The use of the range, a reward too, is not on the scroll (a screenshot of early 2007)
+                    rewardText: ['300 Cooking XP'],
                     itemId: gameId('rs:cake:0'),
-                    modelZoom: 240,
-                    modelRotationX: 180,
-                    modelRotationY: 180,
+                    modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => player.skills.cooking.addExp(300),
             },

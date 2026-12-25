@@ -1,5 +1,6 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
+import { worldItemFor } from '@engine/world/items/world-item-for';
 import { Position } from '@engine/world/position';
 
 const pickupItemPacket = (player: Player, packet: PacketData) => {
@@ -8,25 +9,8 @@ const pickupItemPacket = (player: Player, packet: PacketData) => {
     const itemId = buffer.get('short', 'u');
     const x = buffer.get('short', 'u', 'le');
 
-    const level = player.position.level;
-    const worldItemPosition = new Position(x, y, level);
-
-    const worldMods = player.instance.getInstancedChunk(worldItemPosition);
-    const worldItems = worldMods?.mods?.get(worldItemPosition.key)?.worldItems || [];
-
-    let worldItem = worldItems.find(i => i.itemId === itemId) || null;
-
-    if (!worldItem) {
-        const personalMods = player.personalInstance.getInstancedChunk(worldItemPosition);
-        const personalItems = personalMods?.mods?.get(worldItemPosition.key)?.worldItems || [];
-        worldItem = personalItems.find(i => i.itemId === itemId) || null;
-    }
-
-    if (worldItem && !worldItem.removed) {
-        if (worldItem.owner && !worldItem.owner.equals(player)) {
-            return;
-        }
-
+    const worldItem = worldItemFor(player, new Position(x, y, player.position.level), itemId);
+    if (worldItem) {
         player.actionPipeline.call('spawned_item_interaction', player, worldItem, 'pick-up');
     }
 };

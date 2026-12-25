@@ -57,6 +57,10 @@ describe('the ship to Entrana', () => {
             'rs:rune_boots',
             'rs:gloves:7462',
             'rs:cannon_base',
+            // 2009scape alone lets these two through; the operator ruled that they are refused
+            'rs:wizard_boots',
+            'rs:flowers',
+            'rs:flowers:2476',
         ];
         expect(forbidden.filter(key => !refused(key))).toEqual([]);
     });

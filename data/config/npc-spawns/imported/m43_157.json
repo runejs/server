@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:unnamed_1811",
+        "spawn_x": 2786,
+        "spawn_y": 10081,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

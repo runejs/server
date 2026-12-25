@@ -4,7 +4,8 @@
             "songId": 363,
             "songName": "7th Realm",
             "musicTabButtonId": 299,
-            "regionIds": [10645, 10644]
+            "regionIds": [10645, 10644],
+            "___unverified": "UNVERIFIED (MT-66): the west of Brimhaven Dungeon, by Tip.it (1 November 2006) and the RuneScape wiki (5 January 2007) in words; Lost City 289 has Crystal Sword on square 41_149 and OSRS a later song. A film of 2006 with the game's own music would settle it."
         },
         {
             "songId": 177,
@@ -106,7 +107,7 @@
             "songId": 27,
             "songName": "Attack 4",
             "musicTabButtonId": 38,
-            "regionIds": [10289]
+            "regionIds": [10289, 10389]
         },
         {
             "songId": 28,
@@ -166,7 +167,8 @@
             "songId": 141,
             "songName": "Barbarianism",
             "musicTabButtonId": 253,
-            "regionIds": [12341, 12441]
+            "regionIds": [12341, 12441],
+            "___unverified": "UNVERIFIED (MT-66): square 48_153, the hill giants of Edgeville Dungeon, is Lost City 289's; 2004scape has Dark there and OSRS plays Forever. A film of 2006 with the game's own music would settle it."
         },
         {
             "songId": 345,
@@ -268,7 +270,7 @@
             "songId": 314,
             "songName": "Castlewars",
             "musicTabButtonId": 285,
-            "regionIds": [9520, 9620]
+            "regionIds": [9520]
         },
         {
             "songId": 481,
@@ -298,7 +300,7 @@
             "songId": 68,
             "songName": "Cavern",
             "musicTabButtonId": 51,
-            "regionIds": [10388, 10389, 12193]
+            "regionIds": [10388, 12193]
         },
         {
             "songId": 330,
@@ -646,7 +648,7 @@
             "songId": 106,
             "songName": "Expanse",
             "musicTabButtonId": 64,
-            "regionIds": [12852, 12605, 12952]
+            "regionIds": [12852, 12605]
         },
         {
             "songId": 41,
@@ -820,7 +822,7 @@
             "songId": 125,
             "songName": "Garden",
             "musicTabButtonId": 74,
-            "regionIds": [12853, 12953]
+            "regionIds": [12853, 12953, 12952]
         },
         {
             "songId": 22,
@@ -910,7 +912,8 @@
             "songId": 76,
             "songName": "Harmony",
             "musicTabButtonId": 82,
-            "regionIds": [12850, 7507]
+            "regionIds": [12850, 7507],
+            "___unverified": "UNVERIFIED (MT-34): square 29_83, which looks like a copy of a place for a quest's scenes, has no source for its song. A film or recording of that scene would settle it."
         },
         {
             "songId": 46,
@@ -934,7 +937,7 @@
             "songId": 612,
             "songName": "Head To Head",
             "musicTabButtonId": 421,
-            "regionIds": [0]
+            "regionIds": [7504]
         },
         {
             "songId": 190,
@@ -1192,13 +1195,14 @@
             "songId": 66,
             "songName": "Legion",
             "musicTabButtonId": 96,
-            "regionIds": [10039, 10295, 12089]
+            "regionIds": [10039, 10295, 12089, 10139]
         },
         {
             "songId": 631,
             "songName": "Life's A Beach!",
             "musicTabButtonId": 433,
-            "regionIds": [0]
+            "regionIds": [14639, 14894, 14895, 15151, 15407],
+            "___unverified": "UNVERIFIED (MT-33): Jagex's Music Guide of June 2007 has it in the 'Coastal area of Mos Le'Harmless', no more: here, the squares with a shore outside the town. A film or recording of the island's songs would settle it."
         },
         {
             "songId": 320,
@@ -1264,7 +1268,7 @@
             "songId": 13,
             "songName": "Mage Arena",
             "musicTabButtonId": 103,
-            "regionIds": [12348, 12349, 10057]
+            "regionIds": [12349, 10057]
         },
         {
             "songId": 185,
@@ -1354,7 +1358,8 @@
             "songId": 254,
             "songName": "Meridian",
             "musicTabButtonId": 234,
-            "regionIds": [8497, 8753, 9287]
+            "regionIds": [8497, 8753, 9287],
+            "___unverified": "UNVERIFIED (MT-34): square 36_71, which looks like a copy of a place for a quest's scenes, has no source for its song. A film or recording of that scene would settle it."
         },
         {
             "songId": 600,
@@ -1468,7 +1473,7 @@
             "songId": 646,
             "songName": "Night of The Vampyre",
             "musicTabButtonId": 454,
-            "regionIds": [0]
+            "regionIds": [14132, 14385, 14386, 14387]
         },
         {
             "songId": 127,
@@ -1612,7 +1617,7 @@
             "songId": 318,
             "songName": "Ready For Battle",
             "musicTabButtonId": 287,
-            "regionIds": [0]
+            "regionIds": [9620]
         },
         {
             "songId": 329,

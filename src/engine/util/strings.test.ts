@@ -1,4 +1,4 @@
-import { wrapText } from './strings';
+import { longToString, stringToLong, wrapText } from './strings';
 
 /** Every character 1 wide, so a line's width is its visible length. */
 jest.mock('@server/game/game-server', () => ({
@@ -19,6 +19,11 @@ const balanced = (line: string): boolean => {
 };
 
 describe('wrapText', () => {
+    it('keeps two spaces inside a line, and none at the start or the end of one', () => {
+        expect(wrapText('a voice.....  Ladies', 40)).toEqual(['a voice.....  Ladies']);
+        expect(wrapText('a voice.....  Ladies and', 15)).toEqual(['a voice.....', 'Ladies and']);
+    });
+
     it('breaks at spaces, every line narrower than the width (a line reaching it breaks)', () => {
         const lines = wrapText('the quick brown fox jumps over the lazy dog', 12);
         expect(lines.map(visible)).toEqual(['the quick', 'brown fox', 'jumps over', 'the lazy', 'dog']);
@@ -38,5 +43,13 @@ describe('wrapText', () => {
         expect(lines[0].startsWith('<col=800000>')).toBe(true);
         expect(lines[1].startsWith('<col=800000>')).toBe(true);
         expect(lines.map(visible).join(' ')).toBe('a long red phrase that wraps then plain');
+    });
+});
+
+describe('a name packed into a long', () => {
+    it('comes back whole, up to the twelve characters a name may have', () => {
+        for (const name of ['a', 'zezima', 'some_scammer', 'zzzzzzzzzzz', '999999999999']) {
+            expect(longToString(stringToLong(name))).toBe(name);
+        }
     });
 });

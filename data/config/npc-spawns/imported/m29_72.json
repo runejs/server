@@ -1,0 +1,720 @@
+[
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1859,
+        "spawn_y": 4659,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1859,
+        "spawn_y": 4664,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1860,
+        "spawn_y": 4612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2788",
+        "spawn_x": 1860,
+        "spawn_y": 4641,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1861,
+        "spawn_y": 4624,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1862,
+        "spawn_y": 4651,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1865,
+        "spawn_y": 4656,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1866,
+        "spawn_y": 4664,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1868,
+        "spawn_y": 4628,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1868,
+        "spawn_y": 4650,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1871,
+        "spawn_y": 4614,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1871,
+        "spawn_y": 4641,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1877,
+        "spawn_y": 4660,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1878,
+        "spawn_y": 4622,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1886,
+        "spawn_y": 4611,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1886,
+        "spawn_y": 4621,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1887,
+        "spawn_y": 4648,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1890,
+        "spawn_y": 4666,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1892,
+        "spawn_y": 4621,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1895,
+        "spawn_y": 4651,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1897,
+        "spawn_y": 4632,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1899,
+        "spawn_y": 4620,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1899,
+        "spawn_y": 4626,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1899,
+        "spawn_y": 4638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1900,
+        "spawn_y": 4666,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1905,
+        "spawn_y": 4614,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1906,
+        "spawn_y": 4612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1906,
+        "spawn_y": 4615,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1906,
+        "spawn_y": 4638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1906,
+        "spawn_y": 4664,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1907,
+        "spawn_y": 4616,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1908,
+        "spawn_y": 4612,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1908,
+        "spawn_y": 4615,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1909,
+        "spawn_y": 4614,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1909,
+        "spawn_y": 4626,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1910,
+        "spawn_y": 4657,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1911,
+        "spawn_y": 4621,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1912,
+        "spawn_y": 4638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1914,
+        "spawn_y": 4664,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1917,
+        "spawn_y": 4614,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1919,
+        "spawn_y": 4638,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1919,
+        "spawn_y": 4640,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1859,
+        "spawn_y": 4653,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1860,
+        "spawn_y": 4664,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1861,
+        "spawn_y": 4611,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1861,
+        "spawn_y": 4627,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1861,
+        "spawn_y": 4637,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1865,
+        "spawn_y": 4649,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1866,
+        "spawn_y": 4623,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1872,
+        "spawn_y": 4655,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1872,
+        "spawn_y": 4664,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1873,
+        "spawn_y": 4645,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1876,
+        "spawn_y": 4632,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1877,
+        "spawn_y": 4644,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1877,
+        "spawn_y": 4659,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1879,
+        "spawn_y": 4657,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1881,
+        "spawn_y": 4630,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1885,
+        "spawn_y": 4612,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1886,
+        "spawn_y": 4648,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1886,
+        "spawn_y": 4667,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1889,
+        "spawn_y": 4629,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1895,
+        "spawn_y": 4651,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1896,
+        "spawn_y": 4612,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1897,
+        "spawn_y": 4626,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1897,
+        "spawn_y": 4633,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1909,
+        "spawn_y": 4630,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1910,
+        "spawn_y": 4656,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1912,
+        "spawn_y": 4619,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1916,
+        "spawn_y": 4612,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1859,
+        "spawn_y": 4665,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1860,
+        "spawn_y": 4612,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1862,
+        "spawn_y": 4621,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1862,
+        "spawn_y": 4640,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1863,
+        "spawn_y": 4657,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1869,
+        "spawn_y": 4627,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1869,
+        "spawn_y": 4651,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1881,
+        "spawn_y": 4646,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1886,
+        "spawn_y": 4612,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1886,
+        "spawn_y": 4623,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1886,
+        "spawn_y": 4647,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1886,
+        "spawn_y": 4660,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1888,
+        "spawn_y": 4629,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1896,
+        "spawn_y": 4637,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1897,
+        "spawn_y": 4629,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1897,
+        "spawn_y": 4641,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1899,
+        "spawn_y": 4614,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1899,
+        "spawn_y": 4637,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1899,
+        "spawn_y": 4664,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1900,
+        "spawn_y": 4649,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1909,
+        "spawn_y": 4641,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1910,
+        "spawn_y": 4648,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1911,
+        "spawn_y": 4626,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1911,
+        "spawn_y": 4637,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1916,
+        "spawn_y": 4613,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:shadow",
+        "spawn_x": 1916,
+        "spawn_y": 4666,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

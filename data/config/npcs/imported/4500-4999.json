@@ -1008,7 +1008,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 50,
             "attack": 27,
@@ -1026,7 +1026,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -1038,7 +1039,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1093,7 +1094,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 50,
             "attack": 27,
@@ -1111,7 +1112,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -1123,7 +1125,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1992,7 +1994,7 @@
             "colours": [[57, 5652], [61, 5652], [25238, 12], [8741, 12], [7952, 0]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 22,
             "attack": 18,
@@ -2010,7 +2012,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 14,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 422,
@@ -2022,7 +2025,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2031,9 +2034,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:fortress_guard:4604": {
         "cache": {
@@ -2069,7 +2076,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 15,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 428,
@@ -2082,7 +2090,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2562,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2091,9 +2099,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:fortress_guard:4605": {
         "cache": {
@@ -2129,7 +2141,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 15,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 428,
@@ -2142,7 +2155,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2562,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2151,9 +2164,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:fortress_guard:4606": {
         "cache": {
@@ -2173,7 +2190,7 @@
             "colours": [[25238, 12], [8741, 12], [57, 5652], [7952, 54410], [61, 5652]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 22,
             "attack": 18,
@@ -2191,7 +2208,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 14,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 422,
@@ -2203,7 +2221,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2212,9 +2230,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:black_cat": {
         "cache": {
@@ -2928,9 +2950,24 @@
             "type": "magic",
             "attack_type": "magic",
             "aggressive": true,
-            "aggression_radius": 5,
+            "aggression_radius": 3,
             "attack_range": 7,
-            "spell": "rs:wind_strike"
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:water_strike",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 716,
+                    "spell": "rs:confuse",
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -3155,9 +3192,24 @@
             "type": "magic",
             "attack_type": "magic",
             "aggressive": true,
-            "aggression_radius": 5,
+            "aggression_radius": 3,
             "attack_range": 7,
-            "spell": "rs:wind_strike"
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:water_strike",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 716,
+                    "spell": "rs:confuse",
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -3384,7 +3436,22 @@
             "aggressive": true,
             "aggression_radius": 5,
             "attack_range": 7,
-            "spell": "rs:fire_strike"
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:earth_strike",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 717,
+                    "spell": "rs:weaken",
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -3611,7 +3678,22 @@
             "aggressive": true,
             "aggression_radius": 5,
             "attack_range": 7,
-            "spell": "rs:fire_strike"
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:earth_strike",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 717,
+                    "spell": "rs:weaken",
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -4052,9 +4134,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:red_dragon:4670": {
         "extends": "rs:red_dragon_base",
@@ -4200,9 +4286,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:red_dragon:4671": {
         "extends": "rs:red_dragon_base",
@@ -4348,9 +4438,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:red_dragon:4672": {
         "extends": "rs:red_dragon_base",
@@ -4496,9 +4590,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:red_dragon (same name and level): 2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_dragon:4673": {
         "extends": "rs:black_dragon_base",
@@ -4644,9 +4742,13 @@
                 "table": "rs:rare_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_dragon:4674": {
         "extends": "rs:black_dragon_base",
@@ -4792,9 +4894,13 @@
                 "table": "rs:rare_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_dragon:4675": {
         "extends": "rs:black_dragon_base",
@@ -4940,9 +5046,13 @@
                 "table": "rs:rare_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_dragon:4676": {
         "extends": "rs:black_dragon_base",
@@ -5088,9 +5198,13 @@
                 "table": "rs:rare_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:black_dragon (same name and level): 2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:green_dragon:4677": {
         "extends": "rs:green_dragon_base",
@@ -5236,9 +5350,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:green_dragon:4678": {
         "extends": "rs:green_dragon_base",
@@ -5384,9 +5502,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:green_dragon:4679": {
         "extends": "rs:green_dragon_base",
@@ -5532,9 +5654,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:green_dragon:4680": {
         "extends": "rs:green_dragon_base",
@@ -5680,9 +5806,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:green_dragon (same name and level): 2004scape \"drop tables/scripts/green_dragon.rs2\" [ai_queue3,green_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:blue_dragon:4681": {
         "extends": "rs:blue_dragon_base",
@@ -5828,9 +5958,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:blue_dragon:4682": {
         "extends": "rs:blue_dragon_base",
@@ -5976,9 +6110,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:blue_dragon:4683": {
         "extends": "rs:blue_dragon_base",
@@ -6124,9 +6262,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:blue_dragon:4684": {
         "extends": "rs:blue_dragon_base",
@@ -6272,9 +6414,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:blue_dragon (same name and level): 2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:ice_giant:4685": {
         "cache": {
@@ -6304,7 +6450,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4672,
@@ -6508,7 +6655,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4672,
@@ -6712,7 +6860,8 @@
         },
         "defensive_stats": {
             "slash": 3,
-            "crush": 2
+            "crush": 2,
+            "ranged": 0
         },
         "animations": {
             "attack": 4672,
@@ -6931,7 +7080,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7129,7 +7280,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7327,7 +7480,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7525,7 +7680,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7723,7 +7880,9 @@
             "attack": 18,
             "strength": 16
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4652,
             "defend": 4651,
@@ -7971,7 +8130,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -7982,7 +8141,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -8120,9 +8280,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128)"
     },
     "rs:greater_demon:4699": {
         "cache": {
@@ -8140,7 +8304,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -8151,7 +8315,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -8289,9 +8454,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128)"
     },
     "rs:greater_demon:4700": {
         "cache": {
@@ -8309,7 +8478,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -8320,7 +8489,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -8458,9 +8628,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128)"
     },
     "rs:greater_demon:4701": {
         "cache": {
@@ -8477,7 +8651,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -8488,7 +8662,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -8626,9 +8801,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:greater_demon (same name and level): 2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_demon:4702": {
         "cache": {
@@ -11719,6 +11898,7 @@
         }
     },
     "rs:giant_lobster:4893": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Giant Lobster",
             "models": [18495],
@@ -11731,7 +11911,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 50,
             "attack": 40,
@@ -11760,7 +11940,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 537,
                 "defend": 539,
@@ -11987,7 +12168,7 @@
             "ambient": 10
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 29,
             "attack": 22,
@@ -11997,7 +12178,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 164,
             "defend": 165,
@@ -12541,7 +12724,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -12597,7 +12782,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -12653,7 +12840,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -12703,7 +12892,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -12742,7 +12933,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 21,
             "attack": 20,
@@ -12760,16 +12951,22 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -12798,7 +12995,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 21,
             "attack": 20,
@@ -12816,16 +13013,22 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -12854,7 +13057,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 28,
             "attack": 31,
@@ -12872,16 +13075,22 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -12913,7 +13122,7 @@
             "scale_y": 100
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 21,
             "attack": 20,
@@ -12931,16 +13140,22 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -12972,7 +13187,7 @@
             "scale_y": 100
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 21,
             "attack": 20,
@@ -12990,16 +13205,22 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -13031,7 +13252,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 28,
             "attack": 31,
@@ -13049,16 +13270,22 @@
             "stab": 10,
             "slash": 10,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 10
         },
         "animations": {
-            "attack": 250,
-            "defend": 251,
+            "attack": 4936,
+            "defend": 3841,
             "death": 253
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -13100,7 +13327,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -13150,7 +13379,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -13268,6 +13499,8 @@
             "attack_type": "stab",
             "max_range": 8,
             "aggressive": true,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 710,
                 "defend": 713,
@@ -13279,14 +13512,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:giant_rat_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Giant rat bone left out: it drops only for Rag and Bone Man"
     },
     "rs:giant_rat:4942": {
         "cache": {
@@ -13328,7 +13556,53 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10295, 28723], [10291, 26673], [10287, 21553], [10283, 15405], [10279, 15405], [10275, 7335]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 22,
+            "strength": 23,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 710,
+                "defend": 713,
+                "death": 711
+            }
+        },
+        "drop_source": "tip.it's page of 12 October 2006: bones",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:giant_rat:4945": {
         "cache": {
@@ -13342,7 +13616,53 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10295, 5165], [10291, 59437], [10287, 45], [10283, 43], [10279, 43], [10275, 167]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 60,
+        "skills": {
+            "hitpoints": 25,
+            "attack": 22,
+            "strength": 23,
+            "defence": 22,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "aggressive": true,
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 710,
+                "defend": 713,
+                "death": 711
+            }
+        },
+        "drop_source": "tip.it's page of 12 October 2006: bones",
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ]
     },
     "rs:ignatius_vulcan": {
         "cache": {
@@ -14859,7 +15179,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 150
+            "magic": 150,
+            "ranged": 0
         },
         "animations": {
             "defend": 5026,
@@ -14901,7 +15222,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 3195,
                 "defend": 3194,
@@ -15071,7 +15393,7 @@
             "colours": [[5161, 8472], [926, 9123], [4550, 4645], [10353, 8472], [5652, 8472], [8741, 24]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15089,7 +15411,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15103,7 +15426,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15215,7 +15538,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15233,7 +15556,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15247,7 +15571,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15272,7 +15596,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15290,7 +15614,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15304,7 +15629,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15329,7 +15654,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15347,7 +15672,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15361,7 +15687,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15384,7 +15710,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15402,7 +15728,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15416,7 +15743,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15439,7 +15766,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15457,7 +15784,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15471,7 +15799,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15494,7 +15822,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15512,7 +15840,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15526,7 +15855,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15549,7 +15878,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15567,7 +15896,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15581,7 +15911,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15604,7 +15934,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15622,7 +15952,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15636,7 +15967,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15659,7 +15990,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15677,7 +16008,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15691,7 +16023,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15714,7 +16046,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15732,7 +16064,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15746,7 +16079,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -15769,7 +16102,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15787,7 +16120,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -15801,7 +16135,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }

@@ -11,11 +11,15 @@ import { shoot } from '../core/strategies/ranged';
  */
 const LAUNCH_GRAPHIC = 472;
 const TRAVEL_GRAPHIC = 473;
+// UNVERIFIED (MT-64), heard in no recording and on no film: soulshot by Jagex's name for the sound alone.
+/** Jagex's by name (`soulshot`) and 2009scape's. */
+const SOUND = 2546;
 
 const soulshot = async (attacker: Player, target: Actor): Promise<void> => {
     await shoot(attacker, target, {
         launchGraphic: LAUNCH_GRAPHIC,
         travelGraphic: TRAVEL_GRAPHIC,
+        sound: SOUND,
         onLanded: damage => {
             if (damage > 0) {
                 drainCurrentStat(target, 'magic', damage, 0);

@@ -11,12 +11,14 @@ import type { CacheRef } from '@engine/config/cache-refs';
 import { findItem, findNpc, findObject, itemSpawns, modScenery, npcSpawns, soundId } from '@engine/config/config-handler';
 import { NpcSpawn } from '@engine/config/npc-spawn-config';
 import { loadPlugins } from '@engine/plugins/loader';
+import { Social } from '@engine/social/social';
 import type { Task } from '@engine/task/task';
 import { TaskScheduler } from '@engine/task/task-scheduler';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
+import { playerExists } from '@engine/world/actor/player/player-data';
 import { turnClock } from '@engine/world/actor/tick-queue';
 import { ExamineCache } from '@engine/world/config/examine-data';
 import { parseScenerySpawns } from '@engine/world/config/scenery-spawns';
@@ -24,9 +26,9 @@ import { TravelLocations } from '@engine/world/config/travel-locations';
 import type { Direction } from '@engine/world/direction';
 import { WorldInstance } from '@engine/world/instances';
 import { ChunkManager } from '@engine/world/map/chunk-manager';
-import type { ConstructedRegion } from '@engine/world/map/region';
-import { getTemplateLocalX, getTemplateLocalY } from '@engine/world/map/region';
 import { Position } from '@engine/world/position';
+import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
+import { slowTicks } from '@engine/world/slow-ticks';
 import { schedule } from '@engine/world/task';
 import { IntervalTickDriver, type TickDriver } from '@engine/world/tick-driver';
 import { isPlayer } from './actor/util';
@@ -42,9 +44,9 @@ export interface QuadtreeKey {
  * Controls the game world and all entities within it.
  */
 /**
- * How long a killed NPC stays gone when its config does not say: fifteen seconds, the common low-level respawn.
+ * How long a killed NPC stays gone on an empty world when its config does not say: a minute, as Lost City's engine (NpcType.respawnrate).
  */
-const DEFAULT_NPC_RESPAWN_TICKS = 25;
+const DEFAULT_NPC_RESPAWN_TICKS = 100;
 
 /**
  * Resolves once every promise continuation queued so far has run: a macrotask turn, after which the microtask
@@ -87,6 +89,20 @@ const watchedBlocks = (players: { position: { x: number; y: number } }[]): Set<n
     return blocks;
 };
 
+/**
+ * The next free slot of a list after the one taken last, round and round, or -1 when it is full. A slot just freed is
+ * so the last to be taken again: a click on its way to who had it does not reach who has it next.
+ */
+const nextFreeSlot = (list: readonly unknown[], last: number): number => {
+    for (let step = 1; step <= list.length; step++) {
+        const slot = (last + step) % list.length;
+        if (!list[slot]) {
+            return slot;
+        }
+    }
+    return -1;
+};
+
 export class World {
     public static readonly MAX_PLAYERS = 1600;
     public static readonly MAX_NPCS = 30000;
@@ -94,9 +110,14 @@ export class World {
 
     public readonly playerList: Player[] = new Array(World.MAX_PLAYERS).fill(null);
     public readonly npcList: Npc[] = new Array(World.MAX_NPCS).fill(null);
+    private lastPlayerSlot = -1;
+    private lastNpcSlot = -1;
+    /** Those who joined the world since the tick's turns began, raised in the turn of a player or an NPC. */
+    private raisedThisTick: Npc[] = [];
     public readonly chunkManager: ChunkManager = new ChunkManager();
     public readonly examine: ExamineCache = new ExamineCache();
     public readonly scenerySpawns: LandscapeObject[];
+    public readonly social = new Social(playerExists);
     public readonly travelLocations: TravelLocations = new TravelLocations();
     public readonly playerTree: Quadtree<QuadtreeKey>;
     public readonly npcTree: Quadtree<QuadtreeKey>;
@@ -184,14 +205,8 @@ export class World {
 
         const objectChunk = this.chunkManager.getChunkForWorldPosition(objectPosition);
 
-        let customMap = false;
-        if (isPlayer(actor) && actor.metadata.customMap) {
-            customMap = true;
-            const templateMapObject = this.findCustomMapObject(actor, objectId, objectPosition);
-            if (templateMapObject) {
-                return { object: templateMapObject, cacheOriginal: true };
-            }
-        }
+        // An instance may have a map of its own there (a player's house)
+        const composed = isPlayer(actor) && actor.instance?.map?.covers(objectPosition) ? actor.instance.map : null;
 
         let cacheOriginal = true;
 
@@ -211,7 +226,9 @@ export class World {
             tileModifications = this.globalInstance.getTileModifications(objectPosition);
         }
 
-        let landscapeObject = customMap ? null : objectChunk.getFilestoreLandscapeObject(objectId, objectPosition);
+        let landscapeObject = composed
+            ? composed.objectAt(objectId, objectPosition)
+            : objectChunk.getFilestoreLandscapeObject(objectId, objectPosition);
         if (!landscapeObject) {
             const tileObjects = [...tileModifications.mods.spawnedObjects];
 
@@ -248,86 +265,6 @@ export class World {
             object: landscapeObject,
             cacheOriginal,
         };
-    }
-
-    /**
-     * Locates a map template object from the actor's active custom map (if applicable).
-     * @param actor The actor to find the object for.
-     * @param objectId The ID of the object to find.
-     * @param objectPosition The position of the copied object to find the template of.
-     */
-    public findCustomMapObject(actor: Actor, objectId: number, objectPosition: Position): LandscapeObject | null {
-        const map = (actor?.metadata?.customMap as ConstructedRegion) || null;
-
-        if (!map) {
-            return null;
-        }
-
-        const objectConfig = findObject(objectId);
-
-        if (!objectConfig) {
-            return null;
-        }
-
-        const objectChunk = this.chunkManager.getChunkForWorldPosition(objectPosition);
-        const mapChunk = activeWorld.chunkManager.getChunkForWorldPosition(map.renderPosition);
-
-        const chunkIndexX = objectChunk.position.x - (mapChunk.position.x - 2);
-        const chunkIndexY = objectChunk.position.y - (mapChunk.position.y - 2);
-
-        const objectTile = map.chunks[actor.position.level][chunkIndexX][chunkIndexY];
-
-        const tileX = objectTile.templatePosition.x;
-        const tileY = objectTile.templatePosition.y;
-        const tileOrientation = objectTile.orientation;
-
-        const objectLocalX = objectPosition.x - (objectChunk.position.x + 6) * 8;
-        const objectLocalY = objectPosition.y - (objectChunk.position.y + 6) * 8;
-
-        const mapTemplateWorldX = tileX;
-        const mapTemplateWorldY = tileY;
-        const mapTemplateChunk = activeWorld.chunkManager.getChunkForWorldPosition(
-            new Position(mapTemplateWorldX, mapTemplateWorldY, objectPosition.level),
-        );
-
-        const templateLocalX = getTemplateLocalX(
-            tileOrientation,
-            objectLocalX,
-            objectLocalY,
-            objectConfig?.rendering?.sizeX || 1,
-            objectConfig?.rendering?.sizeY || 1,
-        );
-        const templateLocalY = getTemplateLocalY(
-            tileOrientation,
-            objectLocalX,
-            objectLocalY,
-            objectConfig?.rendering?.sizeX || 1,
-            objectConfig?.rendering?.sizeY || 1,
-        );
-
-        const templateObjectPosition = new Position(
-            mapTemplateWorldX + templateLocalX,
-            mapTemplateWorldY + templateLocalY,
-            objectPosition.level,
-        );
-        const realObject = mapTemplateChunk.getFilestoreLandscapeObject(objectId, templateObjectPosition);
-
-        if (!realObject) {
-            return null;
-        }
-
-        realObject.x = objectPosition.x;
-        realObject.y = objectPosition.y;
-        realObject.level = objectPosition.level;
-
-        let rotation = realObject.orientation + objectTile.orientation;
-        if (rotation > 3) {
-            rotation -= 4;
-        }
-
-        realObject.orientation = rotation;
-
-        return realObject || null;
     }
 
     /**
@@ -389,7 +326,6 @@ export class World {
         const id = soundId(sound);
         // findNearbyPlayers takes a square's side: this many tiles each way is twice it and one
         this.findNearbyPlayers(position, distance * 2 + 1, instanceId).forEach(player => {
-            player.outgoingPackets.updateReferencePosition(position);
             player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays, radius, delay);
         });
     }
@@ -662,11 +598,14 @@ export class World {
             );
         };
 
+        slowTicks.start(this._currentTick);
+        slowTicks.stage('scheduled work');
         try {
             this.scheduler.tick();
         } catch (error) {
             failed('scheduled work', error);
         }
+        this.raisedThisTick = [];
 
         if (activePlayers.length !== 0) {
             // An NPC nobody is near, with nothing to do but wander, skips its turn: thousands of them across the map
@@ -693,20 +632,26 @@ export class World {
             // continuation a turn started (a roll that awaited a pipe) has queued its effect where the next pass
             // will see it, and so the sync reads update flags that are complete for the tick
             // While the turns are played, a queue request on an actor whose turn is still to come counts from this
-            // tick (TickQueue.startTickForRequest)
+            // tick; one made between ticks (input) counts from the coming one (TickQueue.startTickForRequest)
             turnClock.tick = this._currentTick;
             turnClock.inProgress = true;
             try {
+                slowTicks.stage(`turns of ${activeNpcs.length} NPCs`);
                 await forEach(activeNpcs, npc => npc.tick());
                 await settled();
+                slowTicks.stage(`turns of ${activePlayers.length} players`);
                 await forEach(activePlayers, player => player.tick());
                 await settled();
             } finally {
                 turnClock.inProgress = false;
             }
 
+            slowTicks.stage('updates to clients');
+            const raised = this.raisedThisTick;
+            this.raisedThisTick = [];
             await forEach(activePlayers, player => player.update());
-            await forEach([...activePlayers, ...activeNpcs], actor => actor.reset());
+            // With the NPCs raised during the turns: they have been seen too, and would play their first animation twice
+            await forEach([...activePlayers, ...activeNpcs, ...raised], actor => actor.reset());
             // A paused NPC something marked for an update anyway (a world event): cleared, so no one later sees it late
             await forEach(
                 pausedNpcs.filter(npc => npc.updateFlags.updateBlockRequired || npc.metadata.teleporting),
@@ -716,7 +661,9 @@ export class World {
 
         this._currentTick++;
         this.tickErrors.tickDone(this._currentTick);
+        slowTicks.stage('after the turns');
         this.tickComplete.next();
+        slowTicks.end(this._currentTick - 1);
         if (errors.length !== 0) {
             throw new TickFailed(errors[0]);
         }
@@ -744,9 +691,14 @@ export class World {
     /** The NPCs waiting out their respawn time, for respawnNow. */
     private readonly pendingRespawns = new Set<Npc>();
 
+    /**
+     * Brings the NPC back when its respawn time is up, sooner the more players are on. The tick it goes in is the first of that time, so
+     * that it is seen again one less after: recorded in OSRS's ordinary worlds, monsters are gone for 14, 24, 34, 44, 49 or 59 ticks (87
+     * kinds, hardly one otherwise), a full world's half of 30, 50, 70, 90, 100 and 120.
+     */
     public async scheduleNpcRespawn(npc: Npc): Promise<boolean> {
         this.pendingRespawns.add(npc);
-        await schedule(findNpc(npc.id)?.respawnTime ?? DEFAULT_NPC_RESPAWN_TICKS);
+        await schedule(respawnTicks(findNpc(npc.id)?.respawnTime ?? DEFAULT_NPC_RESPAWN_TICKS, playersOnline()));
         // Brought back early by respawnNow: not a second time
         if (!this.pendingRespawns.delete(npc)) {
             return false;
@@ -803,15 +755,17 @@ export class World {
             return false;
         }
 
-        const index = this.playerList.findIndex(p => p === null);
+        const index = nextFreeSlot(this.playerList, this.lastPlayerSlot);
 
         if (index === -1) {
             logger.warn('World full!');
             return false;
         }
 
+        this.lastPlayerSlot = index;
         player.worldIndex = index;
         this.playerList[index] = player;
+        player.enterMap(this.playerTree);
         return true;
     }
 
@@ -820,7 +774,11 @@ export class World {
      * @param player The player to remove from the world list.
      */
     public deregisterPlayer(player: Player): void {
-        delete this.playerList[player.worldIndex];
+        // Only their own slot: someone else may have it by now
+        if (this.playerList[player.worldIndex] === player) {
+            this.playerList[player.worldIndex] = null!;
+        }
+        player.leaveMap();
     }
 
     public npcExists(npc: Npc): boolean {
@@ -837,21 +795,28 @@ export class World {
             return false;
         }
 
-        const index = this.npcList.findIndex(n => n === null);
+        const index = nextFreeSlot(this.npcList, this.lastNpcSlot);
 
         if (index === -1) {
             logger.warn('NPC list full!');
             return false;
         }
 
+        this.lastNpcSlot = index;
         npc.worldIndex = index;
         this.npcList[index] = npc;
+        this.raisedThisTick.push(npc);
+        npc.enterMap(this.npcTree);
         await npc.init();
         return true;
     }
 
     public deregisterNpc(npc: Npc): void {
         npc.exists = false;
-        delete this.npcList[npc.worldIndex];
+        // Or nearby searches keep finding it: fifty such leftovers around a player hid every living NPC from them
+        npc.leaveMap();
+        if (this.npcList[npc.worldIndex] === npc) {
+            this.npcList[npc.worldIndex] = null!;
+        }
     }
 }

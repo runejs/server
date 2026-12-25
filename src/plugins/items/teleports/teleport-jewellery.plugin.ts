@@ -1,18 +1,15 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { activeWorld } from '@engine/world';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { animationIds } from '@engine/world/config/animation-ids';
-import { gfxIds } from '@engine/world/config/gfx-ids';
-import { soundIds } from '@engine/world/config/sound-ids';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
 import { wildernessLevel } from '@plugins/combat/core/areas';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
+import { isOnline, teleportAsSpell } from './spell-teleport';
 
 /**
  * Teleport jewellery rubbed from the inventory (435 objs have no worn options), as LC 377's enchanted_jewellry scripts
@@ -21,12 +18,16 @@ import { teleportBlocked } from '@plugins/combat/core/teleblock';
  * (30 for the glory, with its own words; 20 for the ring and the necklace, with the spell's); then the standard
  * teleport (sound 200, 714, 111 at height 92) lands three ticks on (recorded for the ring and the necklace). The glory
  * says its charges before it goes and loses one as the player lands; the ring and the necklace lose theirs and say so
- * as the player lands, in 377's capitalised words (their 2006 case and colour are a needs-source row, TJ-4).
+ * as the player lands. Their words are on film (TJ-4), and Lost City 377's: "Your Ring of Dueling has 2 uses left." (video
+ * 0PO_74rYNZI, 26 July 2006, at 2:41), "Your Ring of Dueling crumbles to dust." (dTLr_7HhgXw, 4 July 2006, at 0:28), and "Your
+ * Games Necklace has 3 uses left." (Um6gmCg91Do, 17 May 2006, at 0:01) and "7 uses" (yH6YaavzuMc, 26 November 2006, at 0:39).
+ * Small letters came after our cache: the ring's by 12 December 2006 (YkJQDvB14-U), the necklace's in late 2007.
+ * The ring's menu is on film too, with "Castle Wars Arena.", two ticks after the rub (video vGH1Nyp4IBU, 29 January 2007, at
+ * 0:24): 1.4 seconds, and Lost City's p_delay(1). OSRS opens it at once.
  */
-const MENU_TITLE = 'Where would you like to teleport to ?';
+const MENU_TITLE = 'Where would you like to teleport to?';
+const MENU_WAIT_TICKS = 2;
 const NOWHERE = 'Nowhere.';
-const TELEPORT_GRAPHIC_HEIGHT = 92;
-const ARRIVE_AT = 3;
 const GLORY_WILDERNESS_LIMIT = 30;
 
 interface Destination {
@@ -38,8 +39,10 @@ interface Destination {
 
 interface Jewel {
     rub: string;
-    /** Whether the menu waits a tick after the rub (377's p_delay(1) for the ring and the necklace). */
+    /** Whether the menu waits after the rub (377's p_delay(1) for the ring and the necklace). */
     menuWaits: boolean;
+    /** The menu's title, where it is spelt its own way. */
+    title?: string;
     destinations: Destination[];
     /** The player stands too deep in the Wilderness for this jewel, told so. */
     tooDeep: (player: Player) => boolean;
@@ -72,6 +75,8 @@ const uses = (n: number): string => `${n} ${n === 1 ? 'use' : 'uses'}`;
 const glory: Jewel = {
     rub: 'You rub the amulet...',
     menuWaits: false,
+    // Lost City's, for the glory alone
+    title: 'Where would you like to teleport to ?',
     destinations: [
         { option: 'Edgeville.', at: new Position(3087, 3496), spread: 0 },
         { option: 'Karamja.', at: new Position(2918, 3176), spread: 0 },
@@ -97,7 +102,7 @@ const ring: Jewel = {
     menuWaits: true,
     destinations: [
         { option: 'Al Kharid Duel Arena.', at: new Position(3315, 3235), spread: 2 },
-        { option: 'Castle Wars', at: new Position(2441, 3090), spread: 2 },
+        { option: 'Castle Wars Arena.', at: new Position(2441, 3090), spread: 2 },
     ],
     tooDeep: tooDeepInTheWilderness,
     charges: byCharges(RINGS),
@@ -118,8 +123,6 @@ const necklace: Jewel = {
 const JEWELS = [glory, ring, necklace];
 const jewelOf = (itemId: number): Jewel | undefined => JEWELS.find(jewel => jewel.charges.has(itemId));
 
-const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
-
 const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
     if (itemId === UNCHARGED_GLORY) {
         player.sendMessage('The amulet has lost its charge.');
@@ -131,13 +134,13 @@ const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) =
     }
     player.sendMessage(jewel.rub);
     if (jewel.menuWaits) {
-        await schedule(1);
+        await schedule(MENU_WAIT_TICKS);
         if (!isOnline(player)) return;
     }
 
     let chosen: Destination | 'nowhere' | undefined;
     const choices = jewel.destinations.flatMap(destination => [destination.option, [execute(() => (chosen = destination))]]);
-    await dialogue([player], [options => titled(MENU_TITLE, [...choices, NOWHERE, [execute(() => (chosen = 'nowhere'))]])]);
+    await dialogue([player], [options => titled(jewel.title ?? MENU_TITLE, [...choices, NOWHERE, [execute(() => (chosen = 'nowhere'))]])]);
     if (chosen === undefined || !isOnline(player)) {
         return;
     }
@@ -160,15 +163,7 @@ const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) =
 
     const charges = jewel.charges.get(itemId)!;
     if (jewel.before) player.sendMessage(jewel.before(charges));
-    player.playSound(soundIds.teleport);
-    player.playAnimation(animationIds.teleport);
-    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: TELEPORT_GRAPHIC_HEIGHT });
-    // Held until they land; counted in world ticks, as the choice is handled before its tick's queue runs
-    player.delayManager.applyDelay(ARRIVE_AT + 1).catch(() => undefined);
-    await schedule(ARRIVE_AT);
-    if (!isOnline(player)) return;
-    player.teleport(landing);
-    player.playAnimation(animationIds.reset);
+    if (!(await teleportAsSpell(player, landing))) return;
 
     const next = jewel.lessOne(charges);
     if (player.inventory.items[itemSlot]?.itemId === itemId) {

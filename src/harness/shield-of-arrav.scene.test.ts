@@ -6,6 +6,8 @@ import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+import { walkOnFoot } from './util/walk-on-foot';
 
 /**
  * Shield of Arrav played through two clients, as the quest means it: the first player takes the Phoenix Gang's route
@@ -34,12 +36,19 @@ describe('Shield of Arrav', () => {
     /** Outside the Phoenix Gang's door underground, beside Straven. */
     const BY_STRAVEN = { x: 3247, y: 9780, level: 0 };
     const HIDEOUT_DOOR = 'object:2397@3247,9779';
+    const OPEN_DOOR = 1532;
+    /** The gangs' doors: XUJMpARk6BI (26 February 2013) 6:35.2, 13:19.6, 14:43.7, and OSRS recording 1710. */
+    const NICEDOOR_OPEN = 81;
+    const HIDEOUT_LADDER_UP = 'object:2405@3244,9783';
+    const HIDEOUT_LADDER_DOWN = 'object:1754@3244,3383';
+    const HIDEOUT_LADDER_TOP = { x: 3244, y: 3382 };
     const BY_CHEST = { x: 3235, y: 9762, level: 0 };
     const BY_JONNY = { x: 3224, y: 3396, level: 0 };
     const BY_TRAMP = { x: 3209, y: 3390, level: 0 };
     const BY_KATRINE = { x: 3185, y: 3386, level: 0 };
     const BLACK_ARM_DOOR = 'object:2399@3185,3388';
     const BLACK_ARM_STAIRS = 'object:1722@3188,3389';
+    const BLACK_ARM_STAIRS_DOWN = 'object:1723@3188,3390';
     /** West of the cupboard, the side its doors open to (the cache's approach sides, turned with it). */
     const BY_CUPBOARD = { x: 3188, y: 3386, level: 1 };
     const CUPBOARD = { x: 3189, y: 3385 };
@@ -86,6 +95,8 @@ describe('Shield of Arrav', () => {
         useOn: (key: string, ref: string) => Promise<string[]>;
         clickAndHear: (ref: string, option: string, choices?: string[]) => Promise<string>;
         clickAndSee: (ref: string, option: string, ticks?: number) => Promise<string[]>;
+        /** The sounds of the last clickAndSee. */
+        sounds: number[];
         journal: () => Promise<{ text: string; clipped: string[] }>;
         questLineColour: () => Promise<string | undefined>;
     }
@@ -115,19 +126,38 @@ describe('Shield of Arrav', () => {
                 await time.advance(2);
             }
         };
+        /** Swings the camera round, as a player turns it, until the object's option is under the cursor: scenery in front may hide it. */
+        const objectInReach = async (ref: string, option: string) => {
+            for (let tries = 0; tries < 8; tries++) {
+                const menu = await channel()
+                    .menuFor(ref)
+                    .catch(() => null);
+                if (menu?.menu.some(row => row.option === option)) {
+                    return;
+                }
+                await channel().camera('left', 45);
+                await time.advance(1);
+            }
+        };
         /** Clicks, then plays through the conversation that follows. */
         const clickAndHear = async (ref: string, option: string, choices: string[] = []) => {
+            await objectInReach(ref, option);
             await channel().click(ref, option);
             const said = await talkThrough(channel(), time, choices, 300);
             await time.advance(1);
             return said;
         };
         /** Clicks, and gathers the chatbox's messages over the ticks that follow. */
+        const sounds: number[] = [];
         const clickAndSee = async (ref: string, option: string, ticks = 6) => {
+            sounds.length = 0;
+            await objectInReach(ref, option);
             await channel().click(ref, option);
             const said: string[] = [];
             for (let tick = 0; tick < ticks; tick++) {
-                said.push(...messages((await time.advanceAll(1))[client]));
+                const seen = (await time.advanceAll(1))[client];
+                said.push(...messages(seen));
+                sounds.push(...seen.filter(o => o.type === 'message.PlaySound').map(o => Number(o.soundId)));
             }
             return said;
         };
@@ -164,6 +194,7 @@ describe('Shield of Arrav', () => {
             },
             clickAndHear,
             clickAndSee,
+            sounds,
             journal: async () => {
                 server().interfaceState.closeAllSlots();
                 await time.advance(1);
@@ -240,7 +271,8 @@ describe('Shield of Arrav', () => {
     /** Attacks an NPC until it dies, and waits out its death. */
     const kill = async (who: Hand, name: string, key: string) => {
         const npc = (await who.channel.look(10)).entities.find(seen => seen.type === 'npc' && seen.name === name)!;
-        await who.channel.click(npc.ref, 'Attack');
+        // He walks about the store, and off the screen's edge
+        await clickInView(who.channel, time, npc.ref, 'Attack');
         for (
             let tick = 0;
             tick < 120 &&
@@ -350,6 +382,24 @@ describe('Shield of Arrav', () => {
         expect([first.stage(), first.held('rs:coins')]).toEqual([4, 80]);
     }, 180_000);
 
+    it('has Baraek look a fur over before he bids, and buy them one a tick', async () => {
+        const server = first.server();
+        [0, 1, 2].forEach(() => server.giveItem('rs:bear_fur'));
+        expect(await first.talkTo('Baraek', ['Would you like to buy my fur?'])).toContain('You hand Baraek your fur to look at.');
+        const bids = await talkThrough(first.channel, time, ['OK, here you go.'], 60);
+        expect(bids).toContain("It's not in the best condition. I guess I could give you 12 coins for each one.");
+        const counts: number[] = [];
+        for (let tick = 0; tick < 8 && first.held('rs:bear_fur') > 0; tick++) {
+            await time.advance(1);
+            counts.push(first.held('rs:bear_fur'));
+        }
+        expect(await talkThrough(first.channel, time, [], 20)).toContain('Thanks!');
+        expect(counts.every((left, at) => at === 0 || counts[at - 1] - left <= 1)).toBe(true);
+        expect([first.held('rs:bear_fur'), first.held('rs:coins')]).toEqual([0, 80 + 3 * 12]);
+        server.inventory.remove(server.inventory.findIndex(id('rs:coins')));
+        server.giveItem({ itemId: id('rs:coins'), amount: 80 });
+    }, 120_000);
+
     it('meets Straven at the locked door, who wants Jonny the Beard dead', async () => {
         await first.goTo(BY_STRAVEN);
         const said = await first.clickAndHear(HIDEOUT_DOOR, 'Open', ['I know who you are!', "I'd like to offer you my services."]);
@@ -357,6 +407,9 @@ describe('Shield of Arrav', () => {
         expect(said).toContain('The name of the contact is Jonny the Beard.');
         expect(first.stage()).toBe(8);
         expect(first.server().position.y).toBe(BY_STRAVEN.y);
+        // Up its ladder into the alley, not past Straven
+        await first.clickAndSee(HIDEOUT_LADDER_UP, 'Climb-up', 8);
+        expect(first.server().position).toMatchObject(HIDEOUT_LADDER_TOP);
     }, 180_000);
 
     it('kills Jonny the Beard for his report, keeps it over a relog, and joins the Phoenix Gang', async () => {
@@ -372,7 +425,9 @@ describe('Shield of Arrav', () => {
         expect(read.text).toContain('should take this');
         expect(read.clipped).toEqual([]);
 
-        await first.goTo(BY_STRAVEN);
+        await first.goTo({ ...HIDEOUT_LADDER_TOP, level: 0 });
+        await first.clickAndSee(HIDEOUT_LADDER_DOWN, 'Climb-down', 8);
+        expect(first.server().position.y).toBeGreaterThan(6400);
         const said = await first.talkTo('Straven');
         expect(said).toContain('I have the intelligence report!');
         expect(said).toContain('Straven hands you a key.');
@@ -397,6 +452,21 @@ describe('Shield of Arrav', () => {
         expect(said).toContain('You search the chest.');
         expect(said).toContain('You find half a shield, which you take.');
         expect(first.held('rs:broken_shield')).toBe(1);
+
+        // From beside the door's own tile it stands open from the message on, three ticks: iWb7Oj_H8bs, 1:58.0 to 1:59.7
+        await walkOnFoot(first.channel, time, { x: 3248, y: 9779 });
+        await first.channel.click(HIDEOUT_DOOR, 'Open');
+        const at = { said: -1, open: -1, shut: -1, heard: -1 };
+        for (let tick = 0; tick < 8; tick++) {
+            const seen = (await time.advanceAll(1))[0];
+            at.said = messages(seen).includes('The door automatically opens for you.') ? tick : at.said;
+            at.heard = seen.some(o => o.type === 'message.PlaySound' && Number(o.soundId) === NICEDOOR_OPEN) ? tick : at.heard;
+            at.open = seen.some(o => o.type === 'message.CreateObject' && Number(o.id) === OPEN_DOOR) ? tick : at.open;
+            at.shut = seen.some(o => o.type === 'message.CreateObject' && Number(o.id) === 2397) ? tick : at.shut;
+        }
+        expect(at.said).toBeGreaterThan(-1);
+        expect([at.heard - at.said, at.open - at.said, at.shut - at.said]).toEqual([0, 0, 3]);
+        expect(first.server().position.y).toBe(9780);
     }, 180_000);
 
     it('starts the second player with the tramp, and Katrine asks for two Phoenix crossbows', async () => {
@@ -417,7 +487,7 @@ describe('Shield of Arrav', () => {
         expect(second.stage()).toBe(200);
         expect((await second.journal()).text).toContain('to infiltrate the Phoenix Gang.');
 
-        expect(await second.clickAndSee(BLACK_ARM_DOOR, 'Open')).toContain('This door seems to be locked from the inside.');
+        expect(await second.clickAndSee(BLACK_ARM_DOOR, 'Open', 12)).toContain('This door seems to be locked from the inside.');
     }, 180_000);
 
     it('has the Phoenix trade the weapon-store key to the Black Arm, who steals the crossbows past the Weaponsmaster', async () => {
@@ -450,6 +520,11 @@ describe('Shield of Arrav', () => {
             await take(second, 'rs:phoenix_crossbow');
         }
         expect(second.held('rs:phoenix_crossbow')).toBe(2);
+
+        await second.goTo({ x: 3251, y: 3384, level: 0 });
+        expect(await second.clickAndSee(WEAPON_STORE_DOOR, 'Open', 8)).toContain('You slip out through the door.');
+        expect(second.sounds).toContain(NICEDOOR_OPEN);
+        expect(second.server().position.y).toBe(3386);
     }, 300_000);
 
     it('lets the Black Arm into the gang for the crossbows, and up to the cupboard with the other half', async () => {
@@ -458,9 +533,11 @@ describe('Shield of Arrav', () => {
         expect(said).toContain('You give the crossbows to Katrine.');
         expect([second.stage(), second.held('rs:phoenix_crossbow')]).toEqual([300, 0]);
 
-        expect(await second.clickAndSee(BLACK_ARM_DOOR, 'Open')).toContain(
+        // Katrine wanders, so the player may finish talking a few tiles from the door: time to walk there
+        expect(await second.clickAndSee(BLACK_ARM_DOOR, 'Open', 12)).toContain(
             'You hear heavy bolts being drawn back as the door is unlocked.',
         );
+        expect(second.sounds).toContain(NICEDOOR_OPEN);
         expect(second.server().position.y).toBe(3388);
         await second.clickAndSee(BLACK_ARM_STAIRS, 'Climb-up');
         expect(second.server().position.level).toBe(1);
@@ -481,6 +558,12 @@ describe('Shield of Arrav', () => {
             'You find half a shield, which you take.',
         );
         expect(second.held('rs:broken_shield:765')).toBe(1);
+
+        // Down the stairs, and out past the bolts
+        await second.clickAndSee(BLACK_ARM_STAIRS_DOWN, 'Climb-down', 12);
+        expect(second.server().position.level).toBe(0);
+        await second.clickAndSee(BLACK_ARM_DOOR, 'Open', 12);
+        expect(second.server().position.y).toBe(3387);
     }, 180_000);
 
     it('keeps each gang closed to the other’s member', async () => {

@@ -129,9 +129,9 @@ export interface WeaponInfo {
      */
     attack_range?: number;
     /**
-     * The group tag of the ammunition a ranged weapon fires from the quiver, e.g. `arrows`.
+     * What a ranged weapon fires from the quiver: the group tag of its ammunition, e.g. `arrows`, or several, or items by key.
      */
-    ammunition?: string;
+    ammunition?: string | string[];
     /**
      * The weapon's special attack: the energy it costs, in percent, and the key of the plugin that performs it.
      */
@@ -158,7 +158,7 @@ export interface ItemMetadata {
         replaced_by?: string;
         clock: string; // Name of timer to be used for cooldown
         skills?: {
-            [key in SkillName]: number | [number, number];
+            [key in SkillName]?: number | [number, number] | { base: number; percent: number };
         };
         energy?: number | [number, number];
         special: boolean;
@@ -187,6 +187,8 @@ export interface EquipmentData {
     defensiveBonuses?: DefensiveBonuses;
     skillBonuses?: SkillBonuses;
     weaponInfo?: WeaponInfo;
+    /** What it weighs while worn, in kilograms, where that is not what it weighs in the pack. */
+    wornWeight?: number;
 }
 
 export interface ItemPresetConfiguration {
@@ -209,6 +211,7 @@ export interface ItemConfiguration {
         requirements?: ItemRequirements;
         offensive_bonuses?: OffensiveBonuses;
         defensive_bonuses?: DefensiveBonuses;
+        worn_weight?: number;
         skill_bonuses?: SkillBonuses;
         weapon_info?: WeaponInfoConfig;
     };
@@ -306,6 +309,7 @@ export function translateItemConfig(key: string | undefined, config: ItemConfigu
                   defensiveBonuses: config.equipment_data?.defensive_bonuses || undefined,
                   skillBonuses: config.equipment_data?.skill_bonuses || undefined,
                   weaponInfo: config.equipment_data?.weapon_info || undefined,
+                  wornWeight: config.equipment_data?.worn_weight,
               }
             : undefined,
         metadata: config.metadata ? { ...config.metadata } : {},
@@ -478,15 +482,17 @@ export async function loadItemConfigurations(
     }
 
     const entries: ResolvedEntry[] = [];
+    const entryKeys = new Set<string>();
     const push = (key: string, details: any, cache: ItemCacheConfiguration | undefined): void => {
         if (!cache) {
             return;
         }
-        if (entries.some(entry => entry.key === key)) {
+        if (entryKeys.has(key)) {
             logger.warn(`Duplicate item key ${key} found - the item was not loaded.`);
             return;
         }
         entries.push({ key, details, cache });
+        entryKeys.add(key);
     };
 
     Object.entries(itemConfigurations).forEach(([key, itemConfig]) => {
@@ -524,7 +530,7 @@ export async function loadItemConfigurations(
         (from: string) =>
         (key: string): number => {
             const id = registry.idOf(key);
-            if (id === undefined || !entries.some(entry => entry.key === key)) {
+            if (id === undefined || !entryKeys.has(key)) {
                 throw new Error(`Item ${from} refers to ${key}, which is not a configured item.`);
             }
             return id;

@@ -39,12 +39,6 @@ export const prayerByKey = (key: string): Prayer | undefined => prayers.find(pra
 export const prayerByButton = (button: number): Prayer | undefined => prayers.find(prayer => prayer.button === button);
 
 /**
- * How often the drain timer runs, and how much of the drain effect each run adds: the game's timer is five ticks
- * and adds the effect five times over. It is a normal timer, so it waits behind a modal interface and a delay.
- */
-export const DRAIN_INTERVAL_TICKS = 5;
-
-/**
  * The drain resistance everyone has before their prayer bonus counts.
  */
 export const BASE_DRAIN_RESISTANCE = 60;
@@ -53,22 +47,25 @@ export const BASE_DRAIN_RESISTANCE = 60;
  * What a player is praying and how far the drain counter has run. Lives in the player's metadata; nothing
  * of it is saved, since logging out ends every prayer.
  *
- * The drain timer is identified by its run number. Turning the last prayer off clears the timer, and the next
- * activation starts a fresh one: a prayer flicked off and on again inside the five ticks never drains, as it
- * never did.
+ * The drain is identified by its run number: turning the last prayer off ends the run, and the next activation starts
+ * another. The counter stays as it was, so what a prayer has run up is paid for later, however long it is off.
  */
 export interface PrayerState {
     active: Set<string>;
+    // The tick each active prayer went on, which it does not pay for
+    since: Map<string, number>;
     drainCounter: number;
-    // Zero when no timer is running
+    // Zero when no drain is running
     drainRun: number;
+    // The first tick the player may protect themselves again, after an injury that keeps them from it
+    injuredUntil?: number;
 }
 
 let drainRuns = 0;
 
 export const prayerStateOf = (player: Player): PrayerState => {
     if (!player.metadata.prayers) {
-        player.metadata.prayers = { active: new Set(), drainCounter: 0, drainRun: 0 };
+        player.metadata.prayers = { active: new Set(), since: new Map(), drainCounter: 0, drainRun: 0 };
     }
     return player.metadata.prayers;
 };
@@ -124,6 +121,8 @@ const applyEffectTimers = (player: Player, prayer: Prayer): void => {
 
 /** `cancel_prayer`, `prayer_drain`, `prayer_recharge`, `prayer_boost` (plans/server/review/prayer.md PR-37, -41, -9, -11). */
 const CANCEL_SOUND = 2663;
+/** `prayer_off`: a prayer that will not go on (recorded, OSRS cap820; Lost City 377's every prayer). */
+const REFUSED_SOUND = 2673;
 const DRAINED_SOUND = 2672;
 const RECHARGE_SOUND = 2674;
 const BOOST_SOUND = 2671;
@@ -143,8 +142,8 @@ const excludes = (prayer: Prayer, other: Prayer): boolean =>
     other.key !== prayer.key && (other.group === prayer.group || (ALSO_EXCLUDES[prayer.group] ?? []).includes(other.group));
 
 /**
- * Turns a prayer off. Quiet: the tab and the head reflect it, nothing is said. The drain timer is cleared
- * with the last prayer; the counter keeps whatever it has run up. A prayer the player clicks off makes the cancel
+ * Turns a prayer off. Quiet: the tab and the head reflect it, nothing is said. The drain ends with the last prayer; the
+ * counter keeps whatever it has run up. A prayer the player clicks off makes the cancel
  * sound (`togglePrayer`); one another turns off, or the drain ends, does not.
  */
 export const deactivatePrayer = (player: Player, prayer: Prayer): void => {
@@ -170,38 +169,51 @@ export const deactivateAllPrayers = (player: Player): void => {
 };
 
 /**
- * The drain timer: every five ticks the counter gains five times the drain effect of everything active, and
- * every time it passes the resistance a point goes. At none left, every prayer ends. The run ends quietly when
- * it wakes to find it has been cleared.
+ * The drain: every tick the counter gains the drain effect of each active prayer, but for the ones that went on in that
+ * tick, and when it exceeds the resistance a point goes and the counter drops by the resistance (the OSRS wiki's Prayer).
+ * Recorded, not in steps of five ticks as 2004scape and Lost City 377 have it: Protect from Magic against a resistance of
+ * some 62 takes a point every 5 ticks and sometimes 6 (rsprox 83, 1,534 of them). Off and on again costs one tick's worth
+ * and loses nothing (rsprox 4059, 85 times: 6.6 ticks to a point over the break, 5.5 without one), so a prayer flicked on
+ * for one tick is free, and one held for longer is not.
+ *
+ * UNVERIFIED (CB-15): that it waits behind a modal interface and a delay is 2004scape's normal timer. A recording of a
+ * bank opened under a prayer would settle it.
  */
 const drain = async (player: Player, run: number): Promise<void> => {
     const state = prayerStateOf(player);
     while (state.drainRun === run) {
         try {
-            await player.tickQueue.requestTicks({ ticks: DRAIN_INTERVAL_TICKS });
+            await player.tickQueue.requestTicks({ ticks: 1 });
         } catch {
             return;
         }
         if (state.drainRun !== run) {
             return;
         }
-        const effect = activePrayers(player).reduce((sum, prayer) => sum + prayer.drain, 0);
-        state.drainCounter += effect * DRAIN_INTERVAL_TICKS;
+        const now = player.tickQueue.currentTick;
+        state.drainCounter += activePrayers(player)
+            .filter(prayer => (state.since.get(prayer.key) ?? 0) < now)
+            .reduce((sum, prayer) => sum + prayer.drain, 0);
         const resistance = drainResistance(player);
-        if (state.drainCounter < resistance) {
-            continue;
+        let lost = 0;
+        while (state.drainCounter > resistance) {
+            state.drainCounter -= resistance;
+            lost++;
         }
-        const lost = Math.floor(state.drainCounter / resistance);
-        state.drainCounter -= lost * resistance;
-        takePrayerPoints(player, lost);
+        if (lost > 0) {
+            takePrayerPoints(player, lost);
+        }
     }
 };
 
 /**
- * Takes prayer points, from the drain or from an effect such as Smite; at none left every prayer ends with the
- * game's message.
+ * Takes prayer points, from the drain or from an effect such as Smite. As the last one goes every prayer ends with the
+ * game's message; taking from none says nothing, unless a prayer is still on that something else drained the points of.
  */
 export const takePrayerPoints = (player: Player, points: number): void => {
+    if (player.skills.prayer.level < 1 && activePrayers(player).length === 0) {
+        return;
+    }
     const left = Math.max(0, player.skills.prayer.level - points);
     player.skills.setLevel(Skill.PRAYER, left);
     player.outgoingPackets.updateSkill(Skill.PRAYER, left, player.skills.prayer.exp);
@@ -213,31 +225,75 @@ export const takePrayerPoints = (player: Player, points: number): void => {
 };
 
 /**
- * Turns a prayer on, turning off whatever it excludes, and starts the drain timer if none is running.
+ * An injury that ends the player's protection prayers, and keeps them from any for some ticks. The words are recorded in OSRS: the
+ * first 152 times, each as a prayer was broken, the other, to one who tries, 32 times and without a sound. The first is on film too, on
+ * 17 June 2006 (YouTube, xxizkIGyjRY at 2:59).
+ */
+export const injure = (player: Player, ticks: number): void => {
+    prayerStateOf(player).injuredUntil = player.tickQueue.currentTick + ticks;
+    const broken = activePrayers(player).filter(({ protects }) => protects);
+    broken.forEach(prayer => deactivatePrayer(player, prayer));
+    if (broken.length > 0) {
+        player.sendMessage("You've been injured and can't use protection prayers!");
+    }
+};
+
+/** Content's refusal of any prayer where the player is, as the line that says so, or undefined to let them be (a duel). */
+export type PrayerRule = (player: Player) => string | undefined;
+
+const prayerRules = new Map<string, PrayerRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setPrayerRule = (name: string, rule: PrayerRule): void => {
+    prayerRules.set(name, rule);
+};
+
+/**
+ * Turns a prayer on, turning off whatever it excludes, and starts the drain if none is running.
  * Refuses without points, saying so only when the level would otherwise allow it, and refuses below the
  * level with a message box. The client lights the button on its own, so a refusal has to put it out again.
  */
 export const activatePrayer = (player: Player, prayer: Prayer): boolean => {
+    for (const rule of prayerRules.values()) {
+        const refusal = rule(player);
+        if (refusal !== undefined) {
+            player.sendMessage(refusal);
+            showPrayer(player, prayer, false);
+            return false;
+        }
+    }
     if (player.skills.prayer.level < 1) {
         if (player.skills.prayer.levelForExp >= prayer.level) {
+            // UNVERIFIED (MR-9): Lost City 377's line, in no recording or film we have read
             player.sendMessage('You need to recharge your prayer at an altar.');
         }
+        player.playSound(REFUSED_SOUND);
         showPrayer(player, prayer, false);
         return false;
     }
     if (player.skills.prayer.levelForExp < prayer.level) {
-        player.sendMessage(`You need a Prayer level of ${prayer.level} to use ${prayer.name}.`, true);
+        player.playSound(REFUSED_SOUND);
+        // UNVERIFIED (PY-1): the dark blue is Lost City 377's alone. A video of 2005-07 of the box would settle it
+        player.sendMessage(`You need a <col=000080>Prayer level of ${prayer.level} to use ${prayer.name}.</col>`, true);
         showPrayer(player, prayer, false);
         return false;
     }
 
     const state = prayerStateOf(player);
+    // A click is answered before the player's turn, in the tick about to be counted
+    if (prayer.protects && player.tickQueue.currentTick + 1 < (state.injuredUntil ?? 0)) {
+        player.sendMessage("You've been injured and can't use that prayer!");
+        showPrayer(player, prayer, false);
+        return false;
+    }
     for (const other of activePrayers(player)) {
         if (excludes(prayer, other)) {
             deactivatePrayer(player, other);
         }
     }
     state.active.add(prayer.key);
+    // A click is answered before the player's turn, so the tick it goes on in is the one about to be counted
+    state.since.set(prayer.key, player.tickQueue.currentTick + 1);
     player.playSound(prayer.sound);
     showPrayer(player, prayer, true);
     showHeadIcon(player);
@@ -265,6 +321,8 @@ export const togglePrayer = (player: Player, prayer: Prayer): void => {
 export const prayAtAltar = (player: Player, animation: number, amount = player.skills.prayer.levelForExp): void => {
     const current = player.skills.prayer.level;
     if (current >= amount) {
+        // On film with the small letter, 24 August 2005 (Rif_5-90nkI, at 0:07), and in Lost City 377. The capital came with the
+        // lines below getting theirs, by 17 December 2006 (HezTIk9ye1Q), after our cache
         player.sendMessage('You already have full prayer points.');
         return;
     }

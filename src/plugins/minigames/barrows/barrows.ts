@@ -1,10 +1,12 @@
 import { findItem, findObject } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { activeWorld } from '@engine/world';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { turnOn } from '../../combat/core/turn-on';
@@ -26,7 +28,9 @@ import {
     newRun,
     prayerDrain,
     rollChest,
+    rollDoorSpawn,
     rollDoors,
+    rollFace,
     rollPuzzle,
     runVarp,
 } from './barrows-run';
@@ -57,9 +61,6 @@ const CHEST_OPEN_SOUND = 'rs:sound/coffin_open';
 
 /** How far the camera shakes at random once the chest is looted (cap3275 31105: CAM_SHAKE type 0, random 5). */
 const LOOT_SHAKE_JITTER = 5;
-
-/** How long a tunnel door stands open after the player goes through (cap3275: opened 31027, shut again 31029). */
-const DOOR_OPEN_TICKS = 2;
 
 const tile = (at: Tile): Position => new Position(at.x, at.y, at.level);
 
@@ -137,6 +138,19 @@ const draining = new WeakSet<Player>();
 /** Players whose camera shakes since they looted the chest. */
 const shaken = new WeakSet<Player>();
 
+/** Shows a killed brother's face over the screen, which fades of itself (`barrows_chathead_fade`). */
+const haunt = (player: Player): void => {
+    const face = rollFace(data, runOf(player), inTunnels(player.position), random);
+    if (!face) {
+        return;
+    }
+    const { overlay, faces } = data;
+    player.outgoingPackets.setItemOnWidget(overlay, face.child, gameId(face.item), faces.zoom);
+    // The client starts an animation only where another was, and this one still stands at its unseen end
+    player.outgoingPackets.playWidgetAnimation(overlay, face.child, -1);
+    player.outgoingPackets.playWidgetAnimation(overlay, face.child, faces.animation);
+};
+
 /** The crypts and tunnels drain prayer while the player is down there; one timer however they move between them. */
 const drain = async (player: Player): Promise<void> => {
     if (draining.has(player)) {
@@ -150,7 +164,7 @@ const drain = async (player: Player): Promise<void> => {
                 return;
             }
             takePrayerPoints(player, prayerDrain(data, runOf(player)));
-            player.sendMessage(data.messages.prayerDrained);
+            haunt(player);
         }
     } finally {
         draining.delete(player);
@@ -165,10 +179,11 @@ export const wentUnderground = (player: Player): void => {
 };
 
 export const cameUp = (player: Player): void => {
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
     player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
-    // Stand-in: the looting's shake stops when the player comes up. The run shows no camera reset (cap3275 has the
-    // shake at 31105 and the teleport out at 31134, and no reset decoded), but a shake left on would never end
+    // The looting's shake stops when the player comes up, with a camera reset in the tick the minimap comes back: all 184
+    // shakes in five OSRS recordings end so. The 435 client needs that packet too (CutsceneExitMessageHandler): the map's
+    // rebuild clears just the cutscene camera (MovedStatics.java:3531), and the shake would follow them up
     if (shaken.delete(player)) {
         player.camera.reset();
     }
@@ -250,7 +265,13 @@ export const climbLadder = (player: Player): void => {
 
 // --- Deaths: a brother laid to rest, a tunnel monster counted ---
 
-export const npcDied = (npc: Npc, killer: Player): void => {
+/** Every kill counts, a brother's as a monster's, with its combat level (OSRS 1694: Dharok, 115, and the count one up, all in one tick). */
+const count = (run: BarrowsRun, npc: Npc): void => {
+    run.killCount++;
+    run.levelSum += npc.combatLevel ?? 0;
+};
+
+export const npcFell = (npc: Npc, killer: Player): void => {
     const run = runOf(killer);
     const brother = brotherOfNpc(npc.key);
     if (brother && risenOf(killer).get(brother) === npc) {
@@ -258,12 +279,14 @@ export const npcDied = (npc: Npc, killer: Player): void => {
         if (!run.killed.includes(brother)) {
             run.killed.push(brother);
         }
+        count(run, npc);
         showRun(killer);
         return;
     }
+    // UNVERIFIED (MR-3): that the tunnels' monsters better the chest, as OSRS has it; our cache keeps the sum of their
+    // levels (varbit 463), but the wiki of February 2007 says that only killing the brothers does
     if (!brother && inTunnels(npc.position)) {
-        run.killCount++;
-        run.levelSum += npc.combatLevel ?? 0;
+        count(run, npc);
         showRun(killer);
     }
 };
@@ -314,36 +337,26 @@ const monstersIn = (player: Player, room: number): number =>
 
 /** A door opened may bring out a tunnel monster or a brother not yet laid to rest. */
 const doorSpawn = async (player: Player, room: number): Promise<void> => {
-    const spawns = data.doorSpawns;
-    if (monstersIn(player, room) >= spawns.roomLimit) {
+    if (monstersIn(player, room) >= data.doorSpawns.roomLimit) {
         return;
     }
     const run = runOf(player);
-    let roll = Math.floor(random() * spawns.outOf);
-    if (roll < spawns.brother) {
+    const out = rollDoorSpawn(data, random);
+    if (out === 'brother') {
         const standing = BROTHERS.filter(brother => !run.killed.includes(brother) && !alive(risenOf(player).get(brother)));
         if (standing.length > 0) {
             const brother = standing[Math.floor(random() * standing.length)];
             const at = player.position;
             await raise(player, brother, { x: at.x, y: at.y, level: at.level }, data.messages.robbed);
         }
-        return;
-    }
-    roll -= spawns.brother;
-    for (const entry of spawns.npcs) {
-        if (roll < entry.weight) {
-            const npc = await activeWorld.spawnNpc(entry.npc, player.position.clone(), 'SOUTH', 2, player.personalInstance, {
-                respawn: false,
-            });
-            turnOn(npc, player);
-            return;
-        }
-        roll -= entry.weight;
+    } else if (out) {
+        const npc = await activeWorld.spawnNpc(out.npc, player.position.clone(), 'SOUTH', 2, player.personalInstance, { respawn: false });
+        turnOn(npc, player);
     }
 };
 
 /**
- * A tunnel door's two leaves swing open for {@link DOOR_OPEN_TICKS}, an invisible wall standing in each doorway. The
+ * A tunnel door's two leaves swing open for two ticks, an invisible wall standing in each doorway. The
  * doors of the first set (6716-6731) are right leaves and swing to the cache's inactive door 6713, those of the second
  * (6735-6750) left leaves and swing to 6732: OSRS's barrows_door_*_r and _l, which open to barrows_door_inactive_r and
  * _l (cap3275 31027: barrows_door_l_l 20711 and its partner 20692 swung to 20697 and 20678). A left leaf's partner
@@ -363,9 +376,9 @@ const swingDoors = (player: Player, door: LandscapeObject): void => {
     const openLeaf = (leftLeaf: boolean) => (leftLeaf ? data.tunnel.openLeaves.left : data.tunnel.openLeaves.right);
     // The left leaf turns back a quarter and the right on a quarter
     const turn = (leftLeaf: boolean) => (door.orientation + (leftLeaf ? 3 : 1)) & 3;
-    void swingDoor(player.instance, door, openLeaf(left), turn(left), DOOR_OPEN_TICKS);
+    void swingDoor(player.instance, door, openLeaf(left), turn(left));
     if (partner) {
-        void swingDoor(player.instance, partner, openLeaf(!left), turn(!left), DOOR_OPEN_TICKS);
+        void swingDoor(player.instance, partner, openLeaf(!left), turn(!left));
     }
 };
 
@@ -482,19 +495,16 @@ export const searchChest = (player: Player): void => {
             logger.warn(`[barrows] the chest named ${reward.item}, which is no item`);
             continue;
         }
-        const given = { itemId: item.gameId, amount: reward.amount };
-        if (!player.inventory.add(given)) {
-            player.instance.spawnWorldItem(given, player.position, { owner: player, expires: 300 });
-        }
+        giveOrDrop(player, { itemId: item.gameId, amount: reward.amount });
     }
     showRun(player);
     // Looted (cap3275 31105): the jingle, the camera shaking at random by 5 east-west, and the kill-count overlay
-    // closed. The collapse the 2006 guides speak of awaits a source (needs-source NS4: its message, damage, interval
-    // and sounds are recorded nowhere), so none is played.
+    // closed. The collapse has no message or damage: the RS wiki of December 2006 names only it and the shake, and no
+    // recording has either (NS-77).
     player.music.jingle(data.chest.jingle);
     player.camera.shake('x', LOOT_SHAKE_JITTER, 0, 0);
     shaken.add(player);
-    player.interfaceState.closeScreenOverlayWidget();
+    player.interfaceState.closeScreenOverlayWidget(data.overlay);
 };
 
 /** A player who logs in down there is shown the run and drained as before. */

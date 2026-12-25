@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-import { type MonsterRow, importOsrsCombat } from './npc-combat-osrs';
+import { type MonsterRow, importOsrsCombat, withRangedDefence } from './npc-combat-osrs';
 
 /**
  * The OSRS wiki combat import on a small world: matched by name and level, refused where the wiki is ambiguous or the
@@ -15,8 +15,8 @@ describe('npcs:combat-osrs', () => {
         npcsDir: join(dir, 'npcs'),
         npcRegistry: join(dir, 'npc-registry.json'),
     });
-    const npc = (name: string, level: number, stand: number, walk: number) => ({
-        cache: { name, combat_level: level, options: [null, 'Attack', null, null, null], animations: { stand, walk } },
+    const npc = (name: string, level: number, stand: number, walk: number, size?: number) => ({
+        cache: { name, size, combat_level: level, options: [null, 'Attack', null, null, null], animations: { stand, walk } },
     });
     const row = (name: string, level: number, extra: Partial<MonsterRow> = {}): MonsterRow => ({
         name,
@@ -50,16 +50,19 @@ describe('npcs:combat-osrs', () => {
         writeFileSync(join(dir, 'sounds.txt'), '2566\tunarmed_punch\n506\thuman_hit4\n505\thuman_death\n');
         writeFileSync(
             join(dir, 'npc-registry.json'),
-            JSON.stringify({ ids: { 'rs:troll': 1, 'rs:ice_troll': 10, 'rs:guard': 11, 'rs:man': 12, 'rs:archer': 13, 'rs:beast': 14 } }),
+            JSON.stringify({
+                ids: { 'rs:troll': 1, 'rs:ice_troll': 10, 'rs:guard': 11, 'rs:man': 12, 'rs:crossbowman': 13, 'rs:beast': 14 },
+            }),
         );
         writeFileSync(
             join(dir, 'npcs', 'imported', 'a.json'),
             JSON.stringify({
                 'rs:troll': npc('Troll', 40, 290, 291),
-                'rs:ice_troll': npc('Ice troll', 124, 290, 291),
+                // Two tiles wide, and so it looks two tiles about it
+                'rs:ice_troll': npc('Ice troll', 124, 290, 291, 2),
                 'rs:guard': npc('Guard', 21, 808, 819),
                 'rs:man': npc('Man', 24, 808, 819),
-                'rs:archer': npc('Archer', 42, 808, 819),
+                'rs:crossbowman': npc('Crossbowman', 42, 808, 819),
                 'rs:beast': npc('Beast', 50, 5000, 5001),
             }),
         );
@@ -70,7 +73,7 @@ describe('npcs:combat-osrs', () => {
         row('Guard', 21, { attack_style: ['Stab'], is_aggressive: 'No' }),
         row('Man', 24),
         row('Man', 24, { hitpoints: 7 }),
-        row('Archer', 42, { attack_style: ['Ranged'] }),
+        row('Crossbowman', 42, { attack_style: ['Ranged'] }),
         row('Beast', 50),
     ];
 
@@ -82,8 +85,17 @@ describe('npcs:combat-osrs', () => {
             skills: { hitpoints: 80, attack: 140, strength: 120, defence: 80 },
             offensive_stats: { speed: 4 },
             animations: { attack: 284, defend: 285, death: 287 },
-            combat: { type: 'melee', attack_type: 'crush', aggressive: true, aggression_radius: 1 },
+            combat: { type: 'melee', attack_type: 'crush', aggressive: true, aggression_radius: 2 },
         });
+    });
+
+    it('gives a row the one ranged defence its ids had before the wiki split it, and leaves one the table disagrees on', () => {
+        const table = '# a comment\nosrs_id\tname\tdranged\n5\tTroll\t200\n6\tTroll\t200\n7\tTroll\t0\n';
+        const ranged = (id: string[]) => withRangedDefence([row('Troll', 69, { id })], table)[0].range_defence_bonus;
+        expect(ranged(['5', '6'])).toBe(200);
+        expect(ranged(['7'])).toBe(0);
+        expect(ranged(['5', '7'])).toBeUndefined();
+        expect(ranged(['8'])).toBeUndefined();
     });
 
     it('lists a name and level that gave one fight to NPCs with different models', () => {
@@ -141,7 +153,7 @@ describe('npcs:combat-osrs', () => {
     it("leaves 2004scape's own NPCs, the ambiguous, the ranged and those it cannot show fighting", () => {
         const report = importOsrsCombat(paths(), monsters, { write: true, hand: false });
         expect(report.ambiguous).toEqual(['rs:man (Man 24)']);
-        expect(report.notMelee).toEqual(['rs:archer (Archer 42: ranged)']);
+        expect(report.notMelee).toEqual(['rs:crossbowman (Crossbowman 42: ranged)']);
         expect(report.noAnimations).toEqual(['rs:beast']);
         expect(written()['rs:troll'].combat).toBeUndefined();
         expect(written()['rs:beast'].combat).toBeUndefined();

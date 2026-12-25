@@ -1,0 +1,262 @@
+[
+    {
+        "npc": "rs:hobgoblin:2685",
+        "spawn_x": 2905,
+        "spawn_y": 3295,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2685",
+        "spawn_x": 2906,
+        "spawn_y": 3288,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2687",
+        "spawn_x": 2908,
+        "spawn_y": 3291,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2687",
+        "spawn_x": 2909,
+        "spawn_y": 3282,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2686",
+        "spawn_x": 2909,
+        "spawn_y": 3285,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2688",
+        "spawn_x": 2909,
+        "spawn_y": 3294,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2685",
+        "spawn_x": 2912,
+        "spawn_y": 3279,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2686",
+        "spawn_x": 2915,
+        "spawn_y": 3273,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:make_over_mage",
+        "spawn_x": 2916,
+        "spawn_y": 3323,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2687",
+        "spawn_x": 2917,
+        "spawn_y": 3269,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2917,
+        "spawn_y": 3289,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frog:2689",
+        "spawn_x": 2918,
+        "spawn_y": 3319,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin:2685",
+        "spawn_x": 2920,
+        "spawn_y": 3266,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow:1767",
+        "spawn_x": 2920,
+        "spawn_y": 3285,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow_calf:2310",
+        "spawn_x": 2920,
+        "spawn_y": 3288,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 2920,
+        "spawn_y": 3318,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 2920,
+        "spawn_y": 3320,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow:397",
+        "spawn_x": 2921,
+        "spawn_y": 3287,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2921,
+        "spawn_y": 3319,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 2922,
+        "spawn_y": 3320,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2923,
+        "spawn_y": 3325,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow:1767",
+        "spawn_x": 2924,
+        "spawn_y": 3277,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow:1767",
+        "spawn_x": 2924,
+        "spawn_y": 3288,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 2924,
+        "spawn_y": 3318,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 2924,
+        "spawn_y": 3325,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2925,
+        "spawn_y": 3282,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 2925,
+        "spawn_y": 3324,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2926,
+        "spawn_y": 3271,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2926,
+        "spawn_y": 3322,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow:1767",
+        "spawn_x": 2930,
+        "spawn_y": 3269,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:master_crafter:2732",
+        "spawn_x": 2931,
+        "spawn_y": 3280,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:master_crafter",
+        "spawn_x": 2932,
+        "spawn_y": 3287,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow:397",
+        "spawn_x": 2933,
+        "spawn_y": 3274,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow_calf:2310",
+        "spawn_x": 2933,
+        "spawn_y": 3276,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2936,
+        "spawn_y": 3274,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:master_crafter:2733",
+        "spawn_x": 2937,
+        "spawn_y": 3290,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tanner",
+        "spawn_x": 2934,
+        "spawn_y": 3284,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -5,21 +5,24 @@ import type { Look, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
+import { type Heard, listen } from './util/listen';
 
 /**
  * The guilds' doors, as 2004Scape's scripts have them: each keeper turns away a player short of the guild's
- * requirement, and a player who meets it walks through, the door swinging open for three ticks behind them. Each
+ * requirement, and a player who meets it walks through, the door swinging open for two ticks behind them. Each
  * answers the tick after the player's last step, as live OSRS's walk-through guild doors do (+1, rune-js-research's
  * ARRIVE-TIMING.md); the Mining Guild's ladder holds a player who may go down a second tick (p_arrivedelay).
  */
 describe('the guild doors', () => {
     type Tile = { x: number; y: number };
     const INVISIBLE_WALL = 83;
+    const BIG_DOOR_OPEN = 46;
 
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
     let chat: Conversation;
+    let heard: Heard[];
 
     const self = () => scene.world.findPlayer(scene.username)!;
     const isTile = (look: Look, tile: Tile): boolean => look.self.position.x === tile.x && look.self.position.y === tile.y;
@@ -38,7 +41,11 @@ describe('the guild doors', () => {
         shownBeside: number;
         look: Look;
         text: string;
+        /** The sounds played since the click. */
+        heard: number[];
     }
+
+    const sounds = (): number[] => heard.filter(each => !each.jingle).map(each => each.id);
 
     /**
      * Clicks the object and waits for `answer`, counting the ticks the player was shown on the tile they walked up to
@@ -49,6 +56,7 @@ describe('the guild doors', () => {
         if (!target) {
             throw new Error(`No object ${id} at ${at.x},${at.y} in view.`);
         }
+        heard.splice(0);
         await player.click(target.ref, option);
         const positions: string[] = [];
         for (let tick = 0; tick < 20; tick++) {
@@ -58,11 +66,11 @@ describe('the guild doors', () => {
             if (answer(look)) {
                 const walkedUpTo = positions.length && positions[positions.length - 1] !== here ? positions[positions.length - 1] : here;
                 const text = talking(look) ? (await chat.text()).join(' ') : '';
-                return { shownBeside: positions.filter(position => position === walkedUpTo).length, look, text };
+                return { shownBeside: positions.filter(position => position === walkedUpTo).length, look, text, heard: sounds() };
             }
             positions.push(here);
         }
-        return { shownBeside: -1, look: await player.look(12), text: '' };
+        return { shownBeside: -1, look: await player.look(12), text: '', heard: sounds() };
     };
 
     const wear = (key: string, slot: 'torso' | 'head'): void => {
@@ -93,6 +101,10 @@ describe('the guild doors', () => {
     let fishingIn: Used;
 
     const CHAMPIONS_DOOR = { x: 3191, y: 3363 };
+    const CHAMPIONS_INSIDE = { x: 3191, y: 3362 };
+    const BEFORE_THE_CHAMPIONS = { x: 3191, y: 3366 };
+    let championsIn: Used;
+    let championsOut: Used;
     let championsShort: Used;
 
     // The Mining Guild, under Falador: its door, and the ladder down to it
@@ -122,6 +134,7 @@ describe('the guild doors', () => {
         scene.placePlayer({ at: { x: 2933, y: 3292 } });
         ({ player, time } = await scene.begin());
         chat = new Conversation(player, time);
+        heard = listen(time);
         await time.advance(2);
         const skills = self().skills;
         skills.setLevel('crafting', 1);
@@ -164,8 +177,15 @@ describe('the guild doors', () => {
         skills.setLevel('fishing', 68);
         fishingIn = await use(2025, FISHING_DOOR, 'Open', look => isTile(look, FISHING_DOOR));
 
-        await standAt({ x: 3191, y: 3360 });
+        await standAt(BEFORE_THE_CHAMPIONS);
         championsShort = await use(1805, CHAMPIONS_DOOR, 'Open', talking);
+        await standAt(BEFORE_THE_CHAMPIONS);
+        const points = jest.spyOn(self(), 'getQuestPoints').mockReturnValue(32);
+        championsIn = await use(1805, CHAMPIONS_DOOR, 'Open', look => talking(look) && isTile(look, CHAMPIONS_INSIDE));
+        self().interfaceState.closeAllSlots();
+        await time.advance(4);
+        championsOut = await use(1805, CHAMPIONS_DOOR, 'Open', look => isTile(look, CHAMPIONS_DOOR));
+        points.mockRestore();
 
         await standAt({ x: 3046, y: 9759 });
         skills.setLevel('mining', 1);
@@ -227,7 +247,7 @@ describe('the guild doors', () => {
             expect(craftingIn.text).toContain('Welcome to the Guild of Master Craftsmen.');
         });
 
-        it('swings the door open behind them for three ticks, an invisible wall in the doorway, and shuts it', () => {
+        it('swings the door open behind them for two ticks, an invisible wall in the doorway, and shuts it', () => {
             // The wall and the swung leaf have no name, so the client lists neither: the server's tiles say what stands
             expect(craftingSwungOnServer).toEqual({ door: [2647], wall: [INVISIBLE_WALL], leaf: [[1532, 0]] });
             expect(objectAt(craftingSwung, 2647, CRAFTING_DOOR)).toBe(false);
@@ -270,6 +290,16 @@ describe('the guild doors', () => {
             expect(championsShort.shownBeside).toBe(1);
             expect(championsShort.text).toContain('You have not proved yourself worthy to enter here yet.');
             expect(championsShort.look.chat.map(line => line.text)).toContain("The door won't open - you need at least 32 Quest Points.");
+            expect(championsShort.look.self.position.y).toBeGreaterThanOrEqual(CHAMPIONS_DOOR.y);
+        });
+
+        it('lets one with 32 in, welcomed by the Guild master, and out again', () => {
+            expect(isTile(championsIn.look, CHAMPIONS_INSIDE)).toBe(true);
+            expect(championsIn.text).toContain('Greetings bold adventurer. Welcome to the guild of Champions.');
+            expect(isTile(championsOut.look, CHAMPIONS_DOOR)).toBe(true);
+            expect(championsIn.heard).toEqual([BIG_DOOR_OPEN]);
+            expect(championsOut.heard).toEqual([BIG_DOOR_OPEN]);
+            expect(championsShort.heard).toEqual([]);
         });
     });
 
@@ -290,6 +320,7 @@ describe('the guild doors', () => {
 
         it('lets a mage of 66 through the tick after they walk up, both leaves swinging open', () => {
             expect(magicIn.shownBeside).toBe(1);
+            expect(magicIn.heard).toEqual([BIG_DOOR_OPEN]);
             expect(magicSwungOnServer).toEqual([
                 [1523, 2585, 3087, 3],
                 [1522, 2585, 3088, 1],

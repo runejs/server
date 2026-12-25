@@ -7,6 +7,7 @@ import { Chunk } from '@engine/world/map/chunk';
 import { Subject } from 'rxjs';
 import { Position } from '../position';
 import type { Actor } from './actor';
+import { turnClock } from './tick-queue';
 
 /**
  * Controls an actor's movement.
@@ -27,6 +28,13 @@ export class WalkingQueue {
      * switched on. Null leaves it to the actor (players run when their run setting is on, NPCs walk).
      */
     public speed: 'walk' | 'run' | null = null;
+    /**
+     * Whether a player runs this walk though they are set to walk: they held Ctrl as they clicked (Jagex's Knowledge Base,
+     * 2 November 2006). Every click says it anew. It outlives {@link clear}, since an interaction lays out its own way to what
+     * was clicked, and is over the first turn that takes no step, or with less than a hundredth of the run energy left (Lost
+     * City 377's tempRun). The run setting, and its button, stay as they are.
+     */
+    public runsThisWalk = false;
 
     public constructor(private readonly actor: Actor) {
         this.queue = [];
@@ -57,6 +65,14 @@ export class WalkingQueue {
      */
     public forced = false;
 
+    /** Whether the actor takes two steps a turn: a script's say, or else a player's, by their run setting or for this walk. */
+    public runs(): boolean {
+        if (this.speed !== null) {
+            return this.speed === 'run';
+        }
+        return isPlayer(this.actor) && (this.actor.settings.runEnabled || this.runsThisWalk);
+    }
+
     /** Whether the step may be taken: any for a forced walk, the map's say for a scripted one, the game's otherwise. */
     private stepAllowed(from: Position, to: Position): boolean {
         if (this.forced) {
@@ -74,45 +90,50 @@ export class WalkingQueue {
     }
 
     /**
-     * Adds the steps from the end of the walk to a tile, a tile at a time, straight then diagonal as the client
-     * draws a waypoint. A step that cannot be taken ends the walk there: the actor walks up to it and stops, and
-     * later waypoints are ignored, since they lay beyond it. A forced walk takes every step (set `forced` first).
+     * Adds the steps from the end of the walk to a tile, a tile at a time, diagonal then straight as the client draws a
+     * waypoint. A diagonal that cannot be taken is stepped along x, or else along y, and the walk goes on from there, as the
+     * game's engine has it (Lost City 377, PathingEntity.takeStep): a player who runs as they click has their walk worked out
+     * from a tile they have left by the time it is here. With no step to take the walk ends there: the actor walks up to it and
+     * stops, and later waypoints are ignored, since they lay beyond it. A forced walk takes every step (set `forced` first).
      */
     public add(x: number, y: number, positionMetadata?: { [key: string]: any }): void {
         if (this.blocked) {
             return;
         }
 
-        let lastPosition = this.getLastPosition();
-
-        let diffX = x - lastPosition.x;
-        let diffY = y - lastPosition.y;
-
-        const stepsBetween = Math.max(Math.abs(diffX), Math.abs(diffY));
-
-        for (let i = 0; i < stepsBetween; i++) {
-            if (diffX !== 0) {
-                diffX += diffX < 0 ? 1 : -1;
-            }
-
-            if (diffY !== 0) {
-                diffY += diffY < 0 ? 1 : -1;
-            }
-
-            const newPosition = new Position(x - diffX, y - diffY, this.actor.position.level);
-
-            if (!this.forced && !this.actor.pathfinding.canMoveTo(lastPosition, newPosition)) {
+        let last = this.getLastPosition();
+        while (last.x !== x || last.y !== y) {
+            const next = this.stepToward(last, x, y);
+            if (!next) {
                 this.blocked = true;
                 return;
             }
-
-            lastPosition = newPosition;
-            newPosition.metadata = {
-                ...newPosition.metadata,
-                ...positionMetadata,
-            };
-            this.queue.push(newPosition);
+            next.metadata = { ...next.metadata, ...positionMetadata };
+            this.queue.push(next);
+            last = next;
         }
+    }
+
+    /** The next tile from one toward another, or null when none can be stepped onto. Each is nearer than the last, so a walk ends. */
+    private stepToward(from: Position, x: number, y: number): Position | null {
+        const dx = Math.sign(x - from.x);
+        const dy = Math.sign(y - from.y);
+        const { level } = this.actor.position;
+        const ways =
+            dx !== 0 && dy !== 0 && !this.forced
+                ? [
+                      [dx, dy],
+                      [dx, 0],
+                      [0, dy],
+                  ]
+                : [[dx, dy]];
+        for (const [stepX, stepY] of ways) {
+            const to = new Position(from.x + stepX, from.y + stepY, level);
+            if (this.forced || this.actor.pathfinding.canMoveTo(from, to)) {
+                return to;
+            }
+        }
+        return null;
     }
 
     public moveIfAble(xDiff: number, yDiff: number): boolean {
@@ -127,6 +148,46 @@ export class WalkingQueue {
         }
 
         return false;
+    }
+
+    /** The world tick of the last step taken, and of the last that a script took ({@link stepOnto}). */
+    private steppedOn: number | null = null;
+    private scriptSteppedOn: number | null = null;
+
+    /**
+     * A script's own step in the actor's turn, one tile, over whatever stands in the way: the game's `p_teleport` onto
+     * the next tile, which the client shows as a walk (a crop stepped onto as it is picked). It is taken at once, so the
+     * script may hold the actor from this tick on. Whether it was: not onto a tile further off, nor in a tick that has
+     * had a step already, since the client is told of one a tick, nor where an encounter keeps the player.
+     */
+    public stepOnto(to: Position): boolean {
+        return this.scriptedStep(to, 1);
+    }
+
+    /** The same onto a tile two off, which the client shows as a run whatever the actor's own pace (OSRS recording 3209, t11751). */
+    public runOnto(to: Position): boolean {
+        const own = this.speed;
+        this.speed = 'run';
+        const taken = this.scriptedStep(to, 2);
+        this.speed = own;
+        return taken;
+    }
+
+    private scriptedStep(to: Position, reach: 1 | 2): boolean {
+        const { x, y } = this.actor.position;
+        const distance = Math.max(Math.abs(to.x - x), Math.abs(to.y - y));
+        this.clear();
+        if (distance !== reach || !turnClock.inProgress || this.steppedOn === turnClock.tick) {
+            return false;
+        }
+        this._valid = true;
+        this.forced = true;
+        this.add(to.x, to.y);
+        this.takeStep();
+        this.clear();
+        const taken = this.actor.position.x === to.x && this.actor.position.y === to.y;
+        this.scriptSteppedOn = taken ? turnClock.tick : null;
+        return taken;
     }
 
     public resetDirections(): void {
@@ -163,11 +224,28 @@ export class WalkingQueue {
     }
 
     public process(): void {
-        if (this.queue.length === 0 || !this.valid || this.actor.delayManager.isDelayed() || this.actor.isFrozen()) {
-            this.resetDirections();
+        // A script's step was this turn's: its direction is still to be sent, and no other is taken
+        if (this.scriptSteppedOn === turnClock.tick && turnClock.inProgress) {
             return;
         }
+        if (
+            this.queue.length === 0 ||
+            !this.valid ||
+            this.actor.delayManager.isDelayed() ||
+            this.actor.delayManager.holdsFeet() ||
+            this.actor.isFrozen()
+        ) {
+            this.resetDirections();
+            if (this.queue.length === 0) {
+                this.runsThisWalk = false;
+            }
+            return;
+        }
+        this.takeStep();
+    }
 
+    /** The next step of the walk, and at a run the one after it. */
+    private takeStep(): void {
         const walkPosition = this.queue.shift();
         if (!walkPosition) {
             return;
@@ -197,6 +275,7 @@ export class WalkingQueue {
                 return;
             }
 
+            this.steppedOn = turnClock.tick;
             this.actor.lastMovementPosition = this.actor.position;
             this.actor.position = walkPosition;
             if (isPlayer(this.actor)) {
@@ -206,8 +285,7 @@ export class WalkingQueue {
             let runDir = -1;
 
             // Process running if enabled and more steps exist
-            const running = this.speed !== null ? this.speed === 'run' : isPlayer(this.actor) && this.actor.settings.runEnabled;
-            if (running && this.queue.length !== 0) {
+            if (this.runs() && this.queue.length !== 0) {
                 const runPosition = this.queue.shift();
                 if (runPosition && this.mayStepOnto(runPosition) && this.stepAllowed(walkPosition, runPosition)) {
                     const runDiffX = runPosition.x - walkPosition.x;
@@ -253,7 +331,6 @@ export class WalkingQueue {
 
                 if (mapDiffX < 16 || mapDiffX > 87 || mapDiffY < 16 || mapDiffY > 87) {
                     this.actor.updateFlags.mapRegionUpdateRequired = true;
-                    this.actor.lastMapRegionUpdatePosition = this.actor.position;
                 }
 
                 // Update chunk references
@@ -269,7 +346,10 @@ export class WalkingQueue {
             } else if (isNpc(this.actor)) {
                 // Handle NPC chunk updates
                 oldChunk.removeNpc(this.actor);
-                newChunk.addNpc(this.actor);
+                // The step may have been its last, onto something that killed it: gone, it would stay on the chunk for good
+                if (this.actor.inWorld) {
+                    newChunk.addNpc(this.actor);
+                }
             }
         }
     }

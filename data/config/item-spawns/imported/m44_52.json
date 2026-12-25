@@ -1,0 +1,45 @@
+[
+    {
+        "item": "rs:glassblowing_pipe",
+        "spawn_x": 2822,
+        "spawn_y": 3355,
+        "respawn": 100
+    },
+    {
+        "item": "rs:kebab",
+        "spawn_x": 2843,
+        "spawn_y": 3369,
+        "respawn": 100
+    },
+    {
+        "item": "rs:egg",
+        "spawn_x": 2851,
+        "spawn_y": 3372,
+        "respawn": 25
+    },
+    {
+        "item": "rs:egg",
+        "spawn_x": 2852,
+        "spawn_y": 3369,
+        "respawn": 25
+    },
+    {
+        "item": "rs:egg",
+        "spawn_x": 2853,
+        "spawn_y": 3370,
+        "respawn": 25
+    },
+    {
+        "item": "rs:fishing_rod",
+        "spawn_x": 2860,
+        "spawn_y": 3335,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bowl",
+        "spawn_x": 2816,
+        "spawn_y": 3351,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

@@ -1,5 +1,6 @@
 import type { ItemOnItemAction, ItemOnItemActionHook } from '@engine/action/pipe/item-on-item.action';
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
+import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
@@ -89,12 +90,13 @@ const battlestaff =
         player.skills.addExp('crafting', staff.xp);
     };
 
-/** A ball of wool on an unstrung amulet or symbol: always four XP. */
+/** A ball of wool on an unstrung amulet or symbol, or magic string where that is wanted: always four XP. */
+const stringFor = (piece: (typeof data.stringing)[number]): string => piece.with ?? 'rs:ball_of_wool';
 const stringIt =
     (piece: (typeof data.stringing)[number]) =>
     ({ player }: ItemOnItemAction): void => {
         player.removeFirstItem(gameId(piece.unstrung));
-        player.removeFirstItem(gameId('rs:ball_of_wool'));
+        player.removeFirstItem(gameId(stringFor(piece)));
         player.giveItem(piece.strung);
         player.skills.addExp('crafting', 4);
         player.sendMessage(`You put some string on your ${piece.name}.`);
@@ -106,6 +108,7 @@ const WATER = [
     ['rs:bucket_of_water', 'rs:bucket'],
     ['rs:jug_of_water', 'rs:jug'],
 ] as const;
+/** The second line comes two ticks after the first: on film, 27 January 2007 (YouTube, 48JsDRNXWAc at 4:01), as Lost City's. */
 const softenClay =
     (water: string, emptied: string) =>
     async ({ player }: ItemOnItemAction): Promise<void> => {
@@ -171,11 +174,16 @@ const onWheel = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
     });
 };
 
+type Pottery = (typeof data.pottery)[number];
+
+/** Ticks from one piece out of the oven to the next going in (recorded, OSRS cap1757 t8444/8445). */
+const NEXT_PIECE_TICKS = 1;
+
 /** An unfired piece in a pottery oven: it hardens, then comes out whole or cracked (2004Scape's stat_random(180, 800)). */
-const inOven = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
-    const piece = data.pottery.find(each => gameId(each.unfired) === item.itemId);
-    if (!piece) {
-        return;
+const fire = async (player: Player, piece: Pottery): Promise<boolean> => {
+    const unfired = gameId(piece.unfired);
+    if (!player.inventory.has(unfired)) {
+        return false;
     }
     const name = nameOf(piece.fired);
     player.sendMessage(`You put the ${name} in the oven.`);
@@ -186,15 +194,60 @@ const inOven = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
         player.sendMessage(`The ${name} hardens in the oven.`);
         await wait(player, 3);
     } catch {
-        return;
+        return false;
     }
-    player.removeFirstItem(item.itemId);
+    if (player.removeFirstItem(unfired) === -1) {
+        return false;
+    }
     if (statRandom(level(player), data.oven.low, data.oven.high)) {
         player.giveItem(piece.fired);
         player.skills.addExp('crafting', piece.fireXp);
-        player.sendMessage(`You remove the ${name} from the oven.`);
+        // On film: video 48JsDRNXWAc, 27 January 2007, at 6:18.
+        // UNVERIFIED (MF-75): the film is from after our cache, and Lost City 377 has 'the'. A film from before November 2006
+        // would settle it
+        player.sendMessage(`You remove a ${name} from the oven.`);
     } else {
         player.sendMessage(`The ${name} cracks in the oven.`);
+    }
+    return true;
+};
+
+const inOven = async ({ player, item }: ItemOnObjectAction): Promise<void> => {
+    const piece = data.pottery.find(each => gameId(each.unfired) === item.itemId);
+    if (piece) {
+        await fire(player, piece);
+    }
+};
+
+/**
+ * The oven's own "Fire": which piece and how many, then one after another (OSRS cap1757 t8435-8451).
+ *
+ * UNVERIFIED (CR-3): that 2006 asked with the potter's wheel's chatbox, "What would you like to make?"; OSRS's box of its
+ * own, "What would you like to fire in the oven?", is not in the 435 cache. A 2006 video of an oven clicked would settle it.
+ */
+const fireOption = async ({ player }: ObjectInteractionAction): Promise<void> => {
+    let chosen: { itemId: number; amount: number };
+    try {
+        chosen = await itemSelectionDialogue(
+            player,
+            'MAKING',
+            data.pottery.map(piece => ({ itemId: gameId(piece.unfired), itemName: nameOf(piece.fired) })),
+        );
+    } catch {
+        return;
+    }
+    const piece = data.pottery.find(each => gameId(each.unfired) === chosen.itemId)!;
+    for (let fired = 0; fired < chosen.amount; fired++) {
+        if (!(await fire(player, piece))) {
+            return;
+        }
+        if (fired + 1 < chosen.amount) {
+            try {
+                await wait(player, NEXT_PIECE_TICKS);
+            } catch {
+                return;
+            }
+        }
     }
 };
 
@@ -227,7 +280,7 @@ export default {
             piece =>
                 ({
                     type: 'item_on_item',
-                    items: [pair('rs:ball_of_wool', piece.unstrung)],
+                    items: [pair(stringFor(piece), piece.unstrung)],
                     handler: stringIt(piece),
                 }) as ItemOnItemActionHook,
         ),
@@ -240,6 +293,7 @@ export default {
                 ({ type: 'item_on_item', items: [pair('rs:clay', water)], handler: softenClay(water, emptied) }) as ItemOnItemActionHook,
         ),
         { type: 'item_on_object', objectIds: data.wheels, itemIds: ['rs:soft_clay', 'rs:clay'], walkTo: true, handler: onWheel },
+        { type: 'object_interaction', objectIds: data.ovens, options: ['fire'], walkTo: true, handler: fireOption },
         { type: 'item_on_object', objectIds: data.ovens, itemIds: data.pottery.map(piece => piece.unfired), walkTo: true, handler: inOven },
     ],
 } as ContentPlugin;

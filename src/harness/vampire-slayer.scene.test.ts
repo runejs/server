@@ -1,10 +1,12 @@
 import { findItem, findNpc } from '@engine/config/config-handler';
+import { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Vampire Slayer played through the client, the 2006 rework: Morgan, Dr Harlow sent for a beer and then given one for
@@ -17,7 +19,6 @@ describe('Vampire Slayer', () => {
     const SEED = 103;
     const QUEST = 'rs:vampire_slayer';
     const BY_MORGAN = { x: 3097, y: 3268, level: 0 };
-    const IN_THE_BLUE_MOON_INN = { x: 3221, y: 3396, level: 0 };
     const BY_THE_CUPBOARD = { x: 3097, y: 3270, level: 1 };
     const CUPBOARD_AT = { x: 3096, y: 3269 };
     const BY_THE_MANOR_STAIRS = { x: 3115, y: 3356, level: 0 };
@@ -30,6 +31,7 @@ describe('Vampire Slayer', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -51,6 +53,18 @@ describe('Vampire Slayer', () => {
     const goTo = async (to: { x: number; y: number; level: number }) => {
         server().teleport(new Position(to.x, to.y, to.level));
         await time.advance(3);
+    };
+    /**
+     * Next to where an NPC has wandered: Dr Harlow wanders the Blue Moon Inn, and from a fixed spot the camera may not
+     * have him in view.
+     */
+    const goToNpc = async (key: string) => {
+        const npc = scene.world.npcList.find(each => each?.key === key)!;
+        await goTo({ x: npc.position.x, y: npc.position.y, level: npc.position.level });
+    };
+    const talkToHarlow = async (choices: string[] = []): Promise<string> => {
+        await goToNpc('rs:dr_harlow');
+        return talkTo('Dr Harlow', choices);
     };
     const entity = async (type: 'npc' | 'object', name: string, option?: string) => {
         const found = (await player.look(8)).entities.find(
@@ -90,6 +104,7 @@ describe('Vampire Slayer', () => {
             equipment: { main_hand: RUNE_SCIMITAR },
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -107,26 +122,29 @@ describe('Vampire Slayer', () => {
     }, 180_000);
 
     it('has Dr Harlow ask for a beer, and send the player to buy one', async () => {
-        await goTo(IN_THE_BLUE_MOON_INN);
-        const said = await talkTo('Dr Harlow', ['Morgan needs your help!']);
+        const said = await talkToHarlow(['Morgan needs your help!']);
         expect(said).toContain('Buy me a drrink pleassh...');
         expect(said).toContain('Morgan you shhay..?');
         expect(said).toContain('Buy ush a drink anyway...');
         expect(stage()).toBe(2);
-        expect(await talkTo('Dr Harlow')).toContain("I'll just go and buy one.");
+        expect(await talkToHarlow()).toContain("I'll just go and buy one.");
         expect(stage()).toBe(2);
     }, 180_000);
 
     it('trades the beer for a stake and the way to kill a vampire', async () => {
         server().giveItem('rs:beer');
         await time.advance(1);
-        const said = await talkTo('Dr Harlow');
+        heard.splice(0);
+        const said = await talkToHarlow();
         expect(said).toContain('You give a beer to Dr Harlow.');
         expect(said).toContain('Dr Harlow appears to sober up slightly.');
+        expect(said).toContain("Well you're gonna to need a stake, otherwise he'll just regenerate.");
         expect(said).toContain('Dr Harlow hands you a stake.');
         expect(said).toContain('But remember, a vampire is still a dangerous foe!');
         expect(stage()).toBe(3);
         expect([held('rs:beer'), held('rs:stake')]).toEqual([0, 1]);
+        // JmlR1NcDkGI (30 September 2006) 1:01 to 1:18 has only the inn's own noises, which the client makes by itself
+        expect(heard).toEqual([]);
     }, 180_000);
 
     it('keeps the stage over a relog, with the 2009 journal for it', async () => {
@@ -135,6 +153,9 @@ describe('Vampire Slayer', () => {
         expect(stage()).toBe(3);
         const journal = await readJournal(player, time, 'Vampire Slayer');
         expect(journal.text).toContain('Dr Harlow gave me a stake to finish off the Vampire');
+        // What is still to be fetched, and nothing the player does not have
+        expect(journal.text).toMatch(/find some <?.*garlic.*in .*Morgan's.* house\..*I'll also need a .*hammer/);
+        expect(journal.text).not.toContain("I've got a hammer");
         expect(journal.text).toContain("that's living in the basement.");
         expect(journal.clipped).toEqual([]);
         server().interfaceState.closeAllSlots();
@@ -145,6 +166,8 @@ describe('Vampire Slayer', () => {
         await goTo(BY_THE_CUPBOARD);
         await player.click((await objectAt('Cupboard', CUPBOARD_AT, 'Open')).ref, 'Open');
         expect(await messagesUntil('You open the cupboard.', 10)).toContain('You open the cupboard.');
+        // It opens the tick after the hand goes to it
+        await time.advance(1);
         await player.click((await objectAt('Cupboard', CUPBOARD_AT, 'Search')).ref, 'Search');
         const said = await messagesUntil('The cupboard contains garlic. You take a clove.', 10);
         expect(said).toContain('The cupboard contains garlic. You take a clove.');
@@ -154,10 +177,26 @@ describe('Vampire Slayer', () => {
     it('walks down the manor’s stairs to the basement', async () => {
         await goTo(BY_THE_MANOR_STAIRS);
         await player.click((await objectAt('Stairs', STAIRS_AT, 'Walk-Down')).ref, 'Walk-Down');
-        for (let tick = 0; tick < 10 && server().position.y < 9000; tick++) {
-            await time.advance(1);
-        }
+        const said = await messagesUntil('You walk down the stairs...', 10);
+        await time.advance(1);
+        expect(said).toContain('You walk down the stairs...');
         expect([server().position.x, server().position.y]).toEqual([BASEMENT_LANDING.x, BASEMENT_LANDING.y]);
+    }, 120_000);
+
+    it('burns the feet of a player crossing the middle of the candles, not of one at their edge', async () => {
+        const overhead = jest.spyOn(Player.prototype, 'overhead');
+        const crossing = async (x: number, y: number) => {
+            await player.walkTo(x, y);
+            return messages((await time.advance(4)).observations).filter(line => line === 'The candles burn your feet!').length;
+        };
+        // 3077,9772 has candles too, the outer ones (11473)
+        expect(await crossing(3077, 9772)).toBe(0);
+        const hitpoints = server().skills.hitpoints.level;
+        expect(await crossing(3076, 9772)).toBe(1);
+        expect(overhead.mock.calls).toEqual([[expect.stringMatching(/^(Ow!|Eeek!|Oooch!|Gah!)$/)]]);
+        expect(server().skills.hitpoints.level).toBe(hitpoints);
+        expect(await crossing(3077, 9772)).toBe(0);
+        overhead.mockRestore();
     }, 120_000);
 
     /** What the player was told from the coffin's opening on: the garlic speaks as soon as the Count swings. */
@@ -168,20 +207,34 @@ describe('Vampire Slayer', () => {
         const counts: { id: number; animation: number | null }[] = [];
         // The step out is one frame of four client cycles, gone before the next look: it is read as it arrives
         const played: { id: number; animation: number }[] = [];
+        let lidHeard = false;
         await player.click((await objectAt('Coffin', COFFIN_AT, 'Open')).ref, 'Open');
-        for (let tick = 0; tick < 20 && !counts.some(seen => seen.id === npcId('rs:count_draynor')); tick++) {
+        let lidLifted = -1;
+        let shutAgain = -1;
+        // He steps out onto the player's own tile, then off it, and strikes
+        let offThePlayer = -1;
+        let struck = -1;
+        // Until the coffin has shut behind him, long into the fight, in which the player only stands there
+        for (let tick = 0; tick < 80 && shutAgain < 0; tick++) {
+            server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
             const { observations } = await time.advance(1);
             fightMessages.push(...messages(observations));
+            lidHeard ||= observations.some(({ type, soundId }) => type === 'message.PlaySound' && soundId === 54);
             played.push(
                 ...observations
                     .filter(observation => observation.type === 'npc.animation')
                     .map(observation => ({ id: observation.id as number, animation: observation.animation as number })),
             );
+            const out = scene.world.npcList.find(npc => npc?.key === 'rs:count_draynor');
+            offThePlayer = offThePlayer < 0 && out && !out.position.equals(server().position) ? tick : offThePlayer;
+            struck = struck < 0 && observations.some(({ type }) => type === 'self.hit') ? tick : struck;
             const seen = (await player.look(8)).entities;
             const coffin = seen.find(each => each.type === 'object' && each.at.x === COFFIN_AT.x && each.at.y === COFFIN_AT.y);
             const form = coffin?.id ?? null;
             if (coffinForms[coffinForms.length - 1] !== form) {
                 coffinForms.push(form);
+                lidLifted = form === 11208 ? tick : lidLifted;
+                shutAgain = form === 2614 && lidLifted >= 0 ? tick : shutAgain;
             }
             counts.push(
                 ...seen
@@ -189,14 +242,22 @@ describe('Vampire Slayer', () => {
                     .map(each => ({ id: each.id!, animation: each.animation ?? null })),
             );
         }
-        // The lid lifts, the coffin goes while he rises in it, comes back shut, and stands open as he steps out
-        expect(coffinForms).toEqual([2614, 11208, null, 2614, 2615]);
+        // The lid lifts, the coffin goes while he rises in it (his own model has one), stands open as he steps out, never
+        // shut in between, and shuts some 55 ticks after the lid lifted, as on two videos of 2006
+        expect(coffinForms).toEqual([2614, 11208, null, 2615, 2614]);
+        expect(shutAgain - lidLifted).toBe(55);
+        expect(lidHeard).toBe(true);
         expect(counts).toContainEqual({ id: npcId('rs:count_draynor:3154'), animation: 3114 });
         expect(counts.map(seen => seen.id)).toContain(npcId('rs:count_draynor'));
         expect(played).toContainEqual({ id: npcId('rs:count_draynor'), animation: 3115 });
         // He rose for this player alone
         const count = scene.world.npcList.find(npc => npc?.key === 'rs:count_draynor');
         expect(count?.instance.instanceId).toBe(server().personalInstance.instanceId);
+        // On the tile he always steps out to, where this player stood, and off it to fight
+        expect(count?.initialPosition).toMatchObject({ x: 3077, y: 9774 });
+        expect(count?.position.equals(server().position)).toBe(false);
+        // On film (67aR5-_INcU, 1:16.2 and 1:16.8) his blow comes the tick after that step
+        expect(struck - offThePlayer).toBe(1);
     }, 120_000);
 
     it('is weakened by the garlic and, with a stake but no hammer, regenerates at no hitpoints', async () => {
@@ -247,11 +308,12 @@ describe('Vampire Slayer', () => {
     it('has Morgan’s and Harlow’s lines for after, and the coffin holds only a pillow', async () => {
         await player.click((await objectAt('Coffin', COFFIN_AT, 'Open')).ref, 'Open');
         await time.advance(4);
+        // Still open after longer than the film's fourteen seconds
+        await time.advance(25);
         await player.click((await objectAt('Coffin', COFFIN_AT, 'Search')).ref, 'Search');
         expect(await talkThrough(player, time, [], 20)).toContain("There's only a pillow in here...");
         await goTo(BY_MORGAN);
         expect(await talkTo('Morgan')).toContain('You will always be a hero in our village!');
-        await goTo(IN_THE_BLUE_MOON_INN);
-        expect(await talkTo('Dr Harlow')).toContain("I think you've had enough.");
+        expect(await talkToHarlow()).toContain("I think you've had enough.");
     }, 180_000);
 });

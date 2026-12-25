@@ -51,12 +51,12 @@
                 "restock": 10
             },
             {
-                "itemKey": "rs:wizard_hat_(black)",
+                "itemKey": "rs:black_wizard_hat",
                 "amount": 1,
                 "restock": 100
             },
             {
-                "itemKey": "rs:wizard_hat_(blue)",
+                "itemKey": "rs:blue_wizard_hat",
                 "amount": 1,
                 "restock": 100
             }

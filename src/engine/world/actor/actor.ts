@@ -5,14 +5,16 @@ import { activeWorld } from '@engine/world';
 import { DelayManager } from '@engine/world/actor/delay-manager';
 import { Interaction, type InteractionRequest } from '@engine/world/actor/interaction';
 import type { Interruption } from '@engine/world/actor/interruption';
-import { RequestTickOptions, TickQueue } from '@engine/world/actor/tick-queue';
+import { RequestTickOptions, TickQueue, turnClock } from '@engine/world/actor/tick-queue';
 import { directionFromIndex } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
+import type { QuadtreeKey } from '@engine/world/world';
 import { logger } from '@runejs/common';
+import type Quadtree from 'quadtree-lib';
 import { type Observable, Subject } from 'rxjs';
 import type { ActorMetadata } from './metadata';
 import { Pathfinding } from './pathfinding';
@@ -37,7 +39,7 @@ export type ActorType = 'player' | 'npc';
  * Handles an entity within the game world.
  */
 /** Lets the promise work a queue's resolutions started run to its end: everything already queued, and its own. */
-const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
+export const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
 
 export abstract class Actor {
     public readonly type: ActorType;
@@ -49,6 +51,11 @@ export abstract class Actor {
     public readonly actionPipeline = new ActionPipeline(this);
     public readonly delayManager = new DelayManager(this);
     private frozenUntil = Number.NEGATIVE_INFINITY;
+
+    private readonly leaveListeners = new Set<() => void>();
+    private _hasLeft = false;
+    /** Takes off the listener that ends the facing of another actor when that one leaves. */
+    private stopFacing: (() => void) | null = null;
 
     private readonly interruptions = new Subject<Interruption>();
 
@@ -89,6 +96,8 @@ export abstract class Actor {
 
     private wandering = false;
     private _position: Position;
+    /** Where the world's searches have the actor, while it is in the world. */
+    private mapEntry: { map: Quadtree<QuadtreeKey>; key: QuadtreeKey } | null = null;
     private _lastMapRegionUpdatePosition: Position;
     private _worldIndex: number;
     private _walkDirection: number;
@@ -188,8 +197,6 @@ export abstract class Actor {
         });
     }
 
-    public walkTo(target: Actor): boolean;
-    public walkTo(position: Position): boolean;
     public walkTo(target: Actor | Position): boolean {
         const desiredPosition = target instanceof Position ? target : target.position;
 
@@ -213,6 +220,9 @@ export abstract class Actor {
         return true;
     }
 
+    /** Counts the times the actor was turned to another, so that a look's own end ends no later one. */
+    protected looks = 0;
+
     public face(
         face: Position | Actor | null,
         clearWalkingQueue: boolean = true,
@@ -228,12 +238,21 @@ export abstract class Actor {
         if (face instanceof Position) {
             this.updateFlags.facePosition = face;
         } else if (face instanceof Actor) {
+            this.stopFacing?.();
             this.updateFlags.faceActor = face;
             this.metadata.faceActor = face;
+            // Gone, they are not to be faced: the client knows them by a number that someone else gets
+            this.stopFacing = face.onLeave(() => this.clearFaceActor());
             this.metadata.faceActorClearedByWalking = clearedByWalking;
 
+            const look = ++this.looks;
             if (autoClear) {
-                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => this.clearFaceActor());
+                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => {
+                    // Not a later look, at somebody else or held on purpose
+                    if (this.looks === look) {
+                        this.clearFaceActor();
+                    }
+                });
             }
         }
 
@@ -248,6 +267,8 @@ export abstract class Actor {
             this.updateFlags.faceActor = 'CLEAR';
             this.metadata.faceActor = undefined;
         }
+        this.stopFacing?.();
+        this.stopFacing = null;
     }
 
     public playAnimation(animation: number | Animation | null): void {
@@ -303,7 +324,7 @@ export abstract class Actor {
     }
 
     public canMove(): boolean {
-        if (this.delayManager.isDelayed() || this.isFrozen()) {
+        if (this.delayManager.isDelayed() || this.delayManager.holdsFeet() || this.isFrozen()) {
             return false;
         }
         return true;
@@ -311,14 +332,27 @@ export abstract class Actor {
 
     /**
      * Holds the actor where they stand for the given ticks, as a binding spell does. They may still act and
-     * fight; only their feet are held.
+     * fight; only their feet are held. A player who tries to walk is told `line`, the binding spells' unless given.
+     * The walk they were on is over: they do not take it up again once free (Lost City 377, `p_walk(coord)` of
+     * whoever is held).
      */
-    public freeze(ticks: number): void {
+    public freeze(ticks: number, line: string = 'A magical force stops you from moving.'): void {
         this.frozenUntil = this.tickQueue.currentTick + ticks;
+        this.frozenLine = line;
+        this.walkingQueue.clear();
+        this.interaction.hold();
     }
 
+    /** What a player held by the last freeze is told when they try to walk. */
+    public frozenLine: string = '';
+
+    /**
+     * Whether a freeze holds the actor in this tick; asked between ticks, by a click, in the coming one, which the click is
+     * played in and the queue has not counted yet.
+     */
     public isFrozen(): boolean {
-        return this.tickQueue.currentTick < this.frozenUntil;
+        const tick = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
+        return tick < this.frozenUntil;
     }
 
     /**
@@ -547,9 +581,28 @@ export abstract class Actor {
      *
      * This will stop the processing of its action queue.
      */
+    /**
+     * Calls the listener once when the actor leaves the world: a player logs out, an NPC dies or is removed. Whoever
+     * keeps an actor longer than a moment lets go of it here, or it is never freed. Returns what takes the listener off.
+     */
+    public onLeave(listener: () => void): () => void {
+        this.leaveListeners.add(listener);
+        return () => this.leaveListeners.delete(listener);
+    }
+
+    /** Whether the actor has been in the world and left it. A player who comes back, or an NPC, is a new actor. */
+    public get hasLeft(): boolean {
+        return this._hasLeft;
+    }
+
     protected destroy() {
         this.vacate();
         this.active = false;
+        this._hasLeft = true;
+        for (const listener of [...this.leaveListeners]) {
+            listener();
+        }
+        this.leaveListeners.clear();
 
         this.tickQueue.destroy();
         this.delayManager.destroy();
@@ -571,7 +624,20 @@ export abstract class Actor {
         await queueSettled();
 
         // The turn's movement is the interaction's to take: it checks reach, steps, and checks again
+        this.actedIn = turnClock.tick;
         this.interaction.tick();
+    }
+
+    /** The world tick the actor's own doings (what was clicked) last had their turn in. */
+    private actedIn: number | null = null;
+
+    /**
+     * Whether what runs now is the actor's script gone on from its pause (`p_delay`): in the actor's turn, ahead of what was clicked.
+     * What such a script queues for no ticks on is still this tick's: the game goes on with a script first, plays the queue after it,
+     * and the click last (Lost City 377's engine, World.processPlayers). What a click queues is the next tick's.
+     */
+    protected get goesOnFromPause(): boolean {
+        return turnClock.inProgress && this.tickQueue.hadTurn && this.actedIn !== turnClock.tick;
     }
 
     /**
@@ -584,6 +650,24 @@ export abstract class Actor {
             ...options,
             ticks,
         });
+    }
+
+    /**
+     * Puts the actor where searches of the map find it, there to be moved along with its position. The world does it
+     * as it registers an actor: one only made, or waiting to come back to life, is near nobody.
+     */
+    public enterMap(map: Quadtree<QuadtreeKey>): void {
+        this.leaveMap();
+        this.mapEntry = { map, key: { x: this._position.x, y: this._position.y, actor: this } };
+        map.push(this.mapEntry.key);
+    }
+
+    /** Takes the actor out of the searches, for good: a later change of its position does not bring it back. */
+    public leaveMap(): void {
+        if (this.mapEntry) {
+            this.mapEntry.map.remove(this.mapEntry.key);
+            this.mapEntry = null;
+        }
     }
 
     public get position(): Position {
@@ -599,8 +683,12 @@ export abstract class Actor {
         this.vacate();
         this._position = value;
         this.occupy();
+        if (this.mapEntry) {
+            this.enterMap(this.mapEntry.map);
+        }
     }
 
+    /** Where the player stood when their client was last sent a map: what it counts tiles from, whatever has been asked for since. */
     public get lastMapRegionUpdatePosition(): Position {
         return this._lastMapRegionUpdatePosition;
     }

@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:brimstail",
+        "spawn_x": 2409,
+        "spawn_y": 9817,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

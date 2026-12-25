@@ -1,5 +1,6 @@
 {
     "rs:pineapple_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Pineapple sapling",
             "members": true,
@@ -20,6 +21,7 @@
         }
     },
     "rs:papaya_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Papaya sapling",
             "members": true,
@@ -40,6 +42,7 @@
         }
     },
     "rs:palm_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Palm sapling",
             "members": true,
@@ -60,6 +63,7 @@
         }
     },
     "rs:calquat_sapling": {
+        "tradable": true,
         "cache": {
             "name": "Calquat sapling",
             "members": true,
@@ -80,6 +84,17 @@
         }
     },
     "rs:strawberry": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": {
+                        "base": 1,
+                        "percent": 6
+                    }
+                }
+            }
+        },
         "cache": {
             "name": "Strawberry",
             "value": 17,
@@ -104,6 +119,7 @@
         }
     },
     "rs:old_man_s_message": {
+        "tradable": false,
         "cache": {
             "name": "Old man's message",
             "members": true,
@@ -124,6 +140,7 @@
         }
     },
     "rs:strange_book": {
+        "tradable": false,
         "cache": {
             "name": "Strange book",
             "inventory_options": [
@@ -150,6 +167,7 @@
         }
     },
     "rs:book_of_folklore": {
+        "tradable": false,
         "cache": {
             "name": "Book of folklore",
             "inventory_options": [
@@ -176,6 +194,7 @@
         }
     },
     "rs:medium_pouch:5511": {
+        "tradable": false,
         "cache": {
             "name": "Medium pouch",
             "value": 300,
@@ -214,6 +233,7 @@
         }
     },
     "rs:large_pouch:5513": {
+        "tradable": false,
         "cache": {
             "name": "Large pouch",
             "value": 600,
@@ -253,6 +273,7 @@
         }
     },
     "rs:giant_pouch:5515": {
+        "tradable": false,
         "cache": {
             "name": "Giant pouch",
             "value": 1200,
@@ -290,6 +311,7 @@
         }
     },
     "rs:scrying_orb": {
+        "tradable": false,
         "cache": {
             "name": "Scrying orb",
             "members": true,
@@ -301,6 +323,7 @@
         }
     },
     "rs:scrying_orb:5519": {
+        "tradable": false,
         "cache": {
             "name": "Scrying orb",
             "members": true,
@@ -312,6 +335,7 @@
         }
     },
     "rs:abyssal_book": {
+        "tradable": false,
         "cache": {
             "name": "Abyssal book",
             "value": 10,
@@ -833,6 +857,7 @@
         }
     },
     "rs:rogue_kit": {
+        "tradable": false,
         "cache": {
             "name": "Rogue kit",
             "value": 50,
@@ -856,6 +881,7 @@
         }
     },
     "rs:flash_powder": {
+        "tradable": false,
         "cache": {
             "name": "Flash powder",
             "stackable": true,
@@ -870,6 +896,7 @@
         }
     },
     "rs:stethoscope": {
+        "tradable": false,
         "cache": {
             "name": "Stethoscope",
             "value": 10,
@@ -897,6 +924,7 @@
         }
     },
     "rs:mystic_jewel": {
+        "tradable": false,
         "cache": {
             "name": "Mystic jewel",
             "members": true,
@@ -947,6 +975,7 @@
         }
     },
     "rs:gear": {
+        "tradable": false,
         "cache": {
             "name": "Gear",
             "members": true,
@@ -960,6 +989,7 @@
         }
     },
     "rs:gear:5563": {
+        "tradable": false,
         "cache": {
             "name": "Gear",
             "members": true,
@@ -971,6 +1001,7 @@
         }
     },
     "rs:gear:5564": {
+        "tradable": false,
         "cache": {
             "name": "Gear",
             "members": true,
@@ -982,6 +1013,7 @@
         }
     },
     "rs:gear:5565": {
+        "tradable": false,
         "cache": {
             "name": "Gear",
             "members": true,
@@ -993,6 +1025,7 @@
         }
     },
     "rs:gear:5566": {
+        "tradable": false,
         "cache": {
             "name": "Gear",
             "members": true,
@@ -1004,6 +1037,7 @@
         }
     },
     "rs:gear:5567": {
+        "tradable": false,
         "cache": {
             "name": "Gear",
             "members": true,
@@ -1015,6 +1049,7 @@
         }
     },
     "rs:tile:5568": {
+        "tradable": false,
         "cache": {
             "name": "Tile",
             "members": true,
@@ -1027,6 +1062,7 @@
         }
     },
     "rs:tiles": {
+        "tradable": false,
         "cache": {
             "name": "Tiles",
             "members": true,
@@ -1039,6 +1075,7 @@
         }
     },
     "rs:tiles:5570": {
+        "tradable": false,
         "cache": {
             "name": "Tiles",
             "members": true,
@@ -1051,6 +1088,7 @@
         }
     },
     "rs:tiles:5571": {
+        "tradable": false,
         "cache": {
             "name": "Tiles",
             "members": true,
@@ -1063,6 +1101,7 @@
         }
     },
     "rs:dial": {
+        "tradable": false,
         "cache": {
             "name": "Dial",
             "members": true,
@@ -1072,6 +1111,7 @@
         }
     },
     "rs:whoopsie:5573": {
+        "tradable": false,
         "cache": {
             "name": "Whoopsie",
             "value": 1,
@@ -1172,7 +1212,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -6,
-                "ranged": -3
+                "ranged": -2
             },
             "defensive_bonuses": {
                 "stab": 13,
@@ -1241,7 +1281,7 @@
             ],
             "noted": true
         },
-        "examine": "An initiate Temple Knight's Armour.",
+        "examine": "An Initiate Temple Knight's Armour.",
         "tradable": true,
         "weight": 8.618,
         "equippable": true,
@@ -1263,7 +1303,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -30,
-                "ranged": -15
+                "ranged": -10
             },
             "defensive_bonuses": {
                 "stab": 46,
@@ -1353,7 +1393,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -21,
-                "ranged": -11
+                "ranged": -7
             },
             "defensive_bonuses": {
                 "stab": 24,
@@ -1374,6 +1414,7 @@
         }
     },
     "rs:cupric_sulfate": {
+        "tradable": false,
         "cache": {
             "name": "Cupric sulfate",
             "members": true,
@@ -1393,6 +1434,7 @@
         }
     },
     "rs:acetic_acid": {
+        "tradable": false,
         "cache": {
             "name": "Acetic acid",
             "members": true,
@@ -1412,6 +1454,7 @@
         }
     },
     "rs:gypsum": {
+        "tradable": false,
         "cache": {
             "name": "Gypsum",
             "members": true,
@@ -1431,6 +1474,7 @@
         }
     },
     "rs:sodium_chloride": {
+        "tradable": false,
         "cache": {
             "name": "Sodium chloride",
             "members": true,
@@ -1450,6 +1494,7 @@
         }
     },
     "rs:nitrous_oxide": {
+        "tradable": false,
         "cache": {
             "name": "Nitrous oxide",
             "members": true,
@@ -1470,6 +1515,7 @@
         }
     },
     "rs:vial_of_liquid": {
+        "tradable": false,
         "cache": {
             "name": "Vial of liquid",
             "members": true,
@@ -1489,6 +1535,7 @@
         }
     },
     "rs:tin_ore_powder": {
+        "tradable": false,
         "cache": {
             "name": "Tin ore powder",
             "members": true,
@@ -1508,6 +1555,7 @@
         }
     },
     "rs:cupric_ore_powder": {
+        "tradable": false,
         "cache": {
             "name": "Cupric ore powder",
             "members": true,
@@ -1527,6 +1575,7 @@
         }
     },
     "rs:bronze_key:5585": {
+        "tradable": false,
         "cache": {
             "name": "Bronze key",
             "members": true,
@@ -1547,6 +1596,7 @@
         }
     },
     "rs:metal_spade": {
+        "tradable": false,
         "cache": {
             "name": "Metal spade",
             "members": true,
@@ -1561,6 +1611,7 @@
         }
     },
     "rs:metal_spade:5587": {
+        "tradable": false,
         "cache": {
             "name": "Metal spade",
             "members": true,
@@ -1575,6 +1626,7 @@
         }
     },
     "rs:alchemical_notes": {
+        "tradable": false,
         "cache": {
             "name": "Alchemical notes",
             "members": true,
@@ -1614,6 +1666,7 @@
         }
     },
     "rs:mixture": {
+        "tradable": false,
         "cache": {
             "name": "??? mixture",
             "members": true,
@@ -1633,6 +1686,7 @@
         }
     },
     "rs:mixture:5590": {
+        "tradable": false,
         "cache": {
             "name": "??? mixture",
             "members": true,
@@ -1652,6 +1706,7 @@
         }
     },
     "rs:mixture:5591": {
+        "tradable": false,
         "cache": {
             "name": "??? mixture",
             "members": true,
@@ -1671,6 +1726,7 @@
         }
     },
     "rs:tin": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 10,
@@ -1684,6 +1740,7 @@
         }
     },
     "rs:tin:5593": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 20,
@@ -1697,6 +1754,7 @@
         }
     },
     "rs:tin:5594": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 20,
@@ -1710,6 +1768,7 @@
         }
     },
     "rs:tin:5595": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 20,
@@ -1723,6 +1782,7 @@
         }
     },
     "rs:tin:5596": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 20,
@@ -1736,6 +1796,7 @@
         }
     },
     "rs:tin:5597": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 20,
@@ -1749,6 +1810,7 @@
         }
     },
     "rs:tin:5598": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 20,
@@ -1762,6 +1824,7 @@
         }
     },
     "rs:tin:5599": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 20,
@@ -1781,6 +1844,7 @@
         }
     },
     "rs:tin:5600": {
+        "tradable": false,
         "cache": {
             "name": "Tin",
             "value": 20,
@@ -1800,6 +1864,7 @@
         }
     },
     "rs:chisel:5601": {
+        "tradable": false,
         "cache": {
             "name": "Chisel",
             "members": true,
@@ -1814,6 +1879,7 @@
         }
     },
     "rs:bronze_wire:5602": {
+        "tradable": false,
         "cache": {
             "name": "Bronze wire",
             "value": 20,
@@ -1828,6 +1894,7 @@
         }
     },
     "rs:magnet:5604": {
+        "tradable": false,
         "cache": {
             "name": "Magnet",
             "value": 3,
@@ -1842,6 +1909,7 @@
         }
     },
     "rs:knife:5605": {
+        "tradable": false,
         "cache": {
             "name": "Knife",
             "value": 6,
@@ -1857,6 +1925,7 @@
         }
     },
     "rs:makeover_voucher": {
+        "tradable": false,
         "cache": {
             "name": "Makeover voucher",
             "value": 1,
@@ -2117,6 +2186,7 @@
         }
     },
     "rs:hourglass": {
+        "tradable": false,
         "cache": {
             "name": "Hourglass",
             "members": true,
@@ -2134,6 +2204,7 @@
         }
     },
     "rs:magic_carpet": {
+        "tradable": false,
         "cache": {
             "name": "Magic carpet",
             "members": true,
@@ -2161,6 +2232,7 @@
         }
     },
     "rs:bonemeal:5615": {
+        "tradable": false,
         "cache": {
             "name": "Bonemeal",
             "members": true,
@@ -3867,7 +3939,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 0
+                "ranged": 5
             },
             "defensive_bonuses": {
                 "stab": 0,
@@ -3879,7 +3951,7 @@
             "skill_bonuses": {
                 "strength": 0,
                 "prayer": 0,
-                "ranged_strength": 25,
+                "ranged_strength": 6,
                 "magic_damage": 0
             }
         },
@@ -4212,7 +4284,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": 0,
-                "ranged": 0
+                "ranged": 5
             },
             "defensive_bonuses": {
                 "stab": 0,
@@ -4224,7 +4296,7 @@
             "skill_bonuses": {
                 "strength": 0,
                 "prayer": 0,
-                "ranged_strength": 25,
+                "ranged_strength": 6,
                 "magic_damage": 0
             }
         },
@@ -7153,7 +7225,8 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 4,
+                "speed": 5,
+                "___speed": "From 9 May 2005 to 21 April 2021 (the OSRS wiki)",
                 "stab": 24,
                 "slash": 24,
                 "crush": 24,
@@ -7452,6 +7525,7 @@
         "___animations": "not yet watched"
     },
     "rs:woad_leaf:5738": {
+        "tradable": false,
         "cache": {
             "name": "Woad leaf",
             "value": 1,
@@ -9880,6 +9954,7 @@
         }
     },
     "rs:unfinished_potion:5936": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished potion",
             "members": true,
@@ -9934,6 +10009,7 @@
         }
     },
     "rs:unfinished_potion:5939": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished potion",
             "value": 14,
@@ -9989,6 +10065,7 @@
         }
     },
     "rs:unfinished_potion:5942": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished potion",
             "value": 14,
@@ -10128,6 +10205,7 @@
         }
     },
     "rs:unfinished_potion:5951": {
+        "tradable": false,
         "cache": {
             "name": "Unfinished potion",
             "value": 14,
@@ -10390,6 +10468,15 @@
         }
     },
     "rs:papaya_fruit": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": 8
+                },
+                "energy": 5
+            }
+        },
         "cache": {
             "name": "Papaya fruit",
             "value": 64,
@@ -10533,6 +10620,17 @@
         }
     },
     "rs:watermelon_slice": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": {
+                        "base": 1,
+                        "percent": 5
+                    }
+                }
+            }
+        },
         "cache": {
             "name": "Watermelon slice",
             "value": 16,
@@ -10578,6 +10676,17 @@
         }
     },
     "rs:cooked_sweetcorn": {
+        "extends": "rs:food",
+        "metadata": {
+            "consume_effects": {
+                "skills": {
+                    "hitpoints": {
+                        "base": 1,
+                        "percent": 10
+                    }
+                }
+            }
+        },
         "cache": {
             "name": "Cooked sweetcorn",
             "value": 9,

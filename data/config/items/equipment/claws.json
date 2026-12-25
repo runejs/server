@@ -684,6 +684,10 @@
                         "stab": 1067
                     },
                     "block": 424
+                },
+                "special_attack": {
+                    "energy": 25,
+                    "key": "rs:rune_claws"
                 }
             }
         },

@@ -23,7 +23,7 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 0
+                    "ranged": 3
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -73,7 +73,7 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 0
+                    "ranged": 4
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -85,7 +85,7 @@
                 "skill_bonuses": {
                     "strength": 0,
                     "prayer": 0,
-                    "ranged_strength": 2,
+                    "ranged_strength": 3,
                     "magic_damage": 0
                 },
                 "weapon_info": {
@@ -123,7 +123,7 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 0
+                    "ranged": 5
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -135,7 +135,7 @@
                 "skill_bonuses": {
                     "strength": 0,
                     "prayer": 0,
-                    "ranged_strength": 3,
+                    "ranged_strength": 4,
                     "magic_damage": 0
                 },
                 "weapon_info": {
@@ -173,7 +173,7 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 0
+                    "ranged": 8
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -185,7 +185,7 @@
                 "skill_bonuses": {
                     "strength": 0,
                     "prayer": 0,
-                    "ranged_strength": 9,
+                    "ranged_strength": 7,
                     "magic_damage": 0
                 },
                 "weapon_info": {
@@ -223,7 +223,7 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 0
+                    "ranged": 11
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -235,7 +235,7 @@
                 "skill_bonuses": {
                     "strength": 0,
                     "prayer": 0,
-                    "ranged_strength": 17,
+                    "ranged_strength": 10,
                     "magic_damage": 0
                 },
                 "weapon_info": {
@@ -273,7 +273,7 @@
                     "slash": 0,
                     "crush": 0,
                     "magic": 0,
-                    "ranged": 0
+                    "ranged": 15
                 },
                 "defensive_bonuses": {
                     "stab": 0,
@@ -285,7 +285,7 @@
                 "skill_bonuses": {
                     "strength": 0,
                     "prayer": 0,
-                    "ranged_strength": 26,
+                    "ranged_strength": 14,
                     "magic_damage": 0
                 },
                 "weapon_info": {
@@ -748,7 +748,7 @@
     },
     "rs:adamant_dart": {
         "extends": "rs:adamant_dart_base",
-        "examine": "A deadly throwing dart with an adamant tip.",
+        "examine": "A deadly throwing dart with an adamantite tip.",
         "tradable": true,
         "weight": 0,
         "metadata": {

@@ -2,7 +2,7 @@
     "presets": {
         "rs:goblin_base_l2": {
             "killable": true,
-            "respawn_time": 25,
+            "respawn_time": 70,
             "combat": {
                 "type": "melee",
                 "attack_type": "crush",
@@ -43,6 +43,85 @@
                     "amount": 1
                 }
             ]
+        },
+        "rs:goblin_base_l5": {
+            "extends": "rs:goblin_base_l2",
+            "skills": {
+                "hitpoints": 12,
+                "attack": 3,
+                "strength": 1,
+                "defence": 4
+            },
+            "offensive_stats": {
+                "speed": 6,
+                "attack": 12,
+                "strength": 12
+            },
+            "defensive_stats": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 0,
+                "ranged": 0
+            },
+            "combat": {
+                "attack_type": "stab"
+            },
+            "animations": {
+                "attack": 310
+            }
+        },
+        "rs:goblin_base_l13": {
+            "extends": "rs:goblin_base_l2",
+            "skills": {
+                "hitpoints": 16,
+                "attack": 12,
+                "strength": 13,
+                "defence": 7
+            },
+            "offensive_stats": {
+                "speed": 4,
+                "attack": 0,
+                "strength": 0
+            },
+            "defensive_stats": {
+                "stab": 4,
+                "slash": 6,
+                "crush": 8,
+                "magic": 4,
+                "ranged": 4
+            },
+            "animations": {
+                "attack": 309
+            }
+        },
+        "rs:goblin_base_guard": {
+            "extends": "rs:goblin_base_l2",
+            "respawn_time": 250,
+            "skills": {
+                "hitpoints": 43,
+                "attack": 32,
+                "strength": 37,
+                "defence": 37
+            },
+            "offensive_stats": {
+                "speed": 4,
+                "attack": 8,
+                "strength": 5
+            },
+            "defensive_stats": {
+                "stab": 4,
+                "slash": 6,
+                "crush": 6,
+                "magic": 0,
+                "ranged": 0
+            },
+            "combat": {
+                "attack_type": "stab"
+            },
+            "animations": {
+                "attack": 310
+            }
         }
     },
     "rs:goblin": {
@@ -162,12 +241,16 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin_with_spear": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -284,12 +367,16 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_armed] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_armed] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin_with_helmet": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l13",
         "metadata": {
             "level": 13
         },
@@ -406,12 +493,16 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_helmet] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_helmet] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin_green_with_sprear": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -552,12 +643,16 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin_red_with_sprear": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -698,12 +793,16 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_redarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_redarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin_red_with_shield": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -720,10 +819,141 @@
             "colours": [[14238, 9891]],
             "scale_x": 126,
             "scale_y": 126
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_scimitar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_spear",
+                "frequency": "9/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "3/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_javelin",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "34/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 16,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 24,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:goblin_mail",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grapes",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cape",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
+            }
+        ],
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin_green_with_shield": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_l5",
         "metadata": {
             "level": 5
         },
@@ -740,10 +970,141 @@
             "colours": [[14238, 9891], [2974, 25121]],
             "scale_x": 125,
             "scale_y": 125
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_axe",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_scimitar",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_spear",
+                "frequency": "9/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_arrow",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "3/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_javelin",
+                "frequency": "2/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "2/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "34/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 16,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "3/128",
+                "amount": 24,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:goblin_mail",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grapes",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cape",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
+            }
+        ],
+        "drop_source": "as rs:goblin_green_with_sprear (tip.it's level 5 goblin, October 2006): 2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_greenarmour] → [label,goblin_village_drop_table]; members; its easy clue scroll (1/128)"
     },
     "rs:goblin_guard": {
-        "extends": "rs:goblin_base_l2",
+        "extends": "rs:goblin_base_guard",
         "metadata": {
             "level": 42
         },
@@ -859,8 +1220,12 @@
                 "frequency": "18/128",
                 "amount": 5,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_guard] → [label,goblin_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/goblin.rs2\" [ai_queue3,goblin_guard] → [label,goblin_drop_table]; members; its easy clue scroll (1/128)"
     }
 }

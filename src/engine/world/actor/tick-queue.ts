@@ -265,20 +265,37 @@ export class TickQueue {
         } while (processedTasks > 0 && this.tasks.length > 0);
     }
 
-    /**
-     * Where a request starts counting. A request one actor makes on another during the world's turns, before that
-     * other has had its own turn this tick (an NPC hitting a player, since NPCs go first), counts from this tick,
-     * as the game's queue delays do: the queue's counter has not yet moved for it, so it starts one on. Anything
-     * else counts from the counter as it stands, input between ticks included.
-     */
     /** Whether everything queued may wait while nobody is near (RequestTickOptions.pausable), or nothing is. */
     public get onlyPausable(): boolean {
         return this.tasks.every(task => task.rejected || (typeof task.pausable === 'function' ? task.pausable() : task.pausable));
     }
 
+    /** Whether the queue has been played in the tick whose turns are being taken. */
+    public get hadTurn(): boolean {
+        return this.lastTurn === turnClock.tick;
+    }
+
+    /**
+     * Where a request starts counting: from the tick the script that makes it is played in, so a wait of N ends N
+     * ticks after that tick, as the game's queue delays do. Only a request made in this actor's own turn, or after
+     * it in the same tick, is played in a tick the queue's counter has already counted. Any other is played in a
+     * tick whose turn is still to come, and starts one on from the counter:
+     * - one actor's request on another during the world's turns, before that other's turn (an NPC hitting a player,
+     *   since NPCs go first);
+     * - input between ticks (a Make, Smelt or Make-X link clicked on a screen, an amount typed, an item used on an
+     *   item), which the game takes at the start of its cycle and plays in the coming tick: a script it starts has
+     *   its first wait counted from that tick. Recorded, from the tick the choice is played in (its animation):
+     *   leather's piece two ticks on (stats/cap1862 t4863→4865), the pottery wheel's (stats/cap1757 t8428→8430),
+     *   Fletching's cut (dialogue/cap1140 t16799→16801), a gem cut one tick on (r227/cap1875 t18→19).
+     * DelayManager.scriptDelay makes the same count for a p_delay.
+     *
+     * An NPC's own loops (its wandering, its search for a target, its recovery) start as it is put in the world, from no
+     * input at all: its first turn is the first of the wait, as Lost City's NPC timers count (`++timerClock >=
+     * timerInterval` from the first turn on).
+     */
     private startTickForRequest(): number {
-        const turnStillToCome = turnClock.inProgress && this.lastTurn !== turnClock.tick;
-        return turnStillToCome ? this.currentTick + 1 : this.currentTick;
+        const turnCounted = turnClock.inProgress ? this.hadTurn : this.lastTurn === null && !isPlayer(this.actor);
+        return turnCounted ? this.currentTick : this.currentTick + 1;
     }
 
     private shouldCompleteTask(task: TickTask): boolean {

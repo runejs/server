@@ -43,7 +43,23 @@ const talkToSalesman: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:ranging_guild_doorman_and_throwing_weapons',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:ranging_guild_doorman', options: 'talk-to', walkTo: true, handler: talkToDoorman },
-        { type: 'npc_interaction', npcs: 'rs:tribal_weapon_salesman', options: 'talk-to', walkTo: true, handler: talkToSalesman },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:ranging_guild_doorman',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToDoorman,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:tribal_weapon_salesman',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToSalesman,
+        },
     ],
 };

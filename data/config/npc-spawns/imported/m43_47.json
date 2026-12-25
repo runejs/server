@@ -1,0 +1,149 @@
+[
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2771,
+        "spawn_y": 3014,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2773,
+        "spawn_y": 3017,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2777,
+        "spawn_y": 3068,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2780,
+        "spawn_y": 3029,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2780,
+        "spawn_y": 3031,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2780,
+        "spawn_y": 3064,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2484",
+        "spawn_x": 2781,
+        "spawn_y": 3057,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2787,
+        "spawn_y": 3013,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2788,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2486",
+        "spawn_x": 2790,
+        "spawn_y": 3054,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2791,
+        "spawn_y": 3013,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1174",
+        "spawn_x": 2791,
+        "spawn_y": 3019,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobgoblin",
+        "spawn_x": 2794,
+        "spawn_y": 3013,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2519",
+        "spawn_x": 2794,
+        "spawn_y": 3065,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2525",
+        "spawn_x": 2799,
+        "spawn_y": 3047,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2488",
+        "spawn_x": 2800,
+        "spawn_y": 3057,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1174",
+        "spawn_x": 2801,
+        "spawn_y": 3010,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2801,
+        "spawn_y": 3067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2805,
+        "spawn_y": 3064,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1174",
+        "spawn_x": 2807,
+        "spawn_y": 3021,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2808,
+        "spawn_y": 3067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

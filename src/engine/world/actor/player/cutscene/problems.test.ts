@@ -74,6 +74,7 @@ describe('cutscene data', () => {
             { steps: [{ at: 0, camera: {} }] },
             { steps: [{ at: 0, camera: { moveTo: { x: 1, y: 1, height: 100 }, speed: { base: 2, scale: 256 } } }] },
             { steps: [{ at: 0, actor: 'knight', say: 'Hi', forced: true }] },
+            { steps: [{ at: 0, actor: 'knight', say: 'Hi', cutShort: true }] },
             { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, ticks: 2, duration: 60 } }] },
             { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, delay: 60, duration: 60 } }] },
             { steps: [{ at: 0, projectile: { from: 'knight', to: 'player', gfx: 1, slope: 256 } }] },
@@ -134,12 +135,15 @@ describe('cutscene data', () => {
     it('moves only the player exactly, and one way of moving at a time', () => {
         const cutscene = parse({
             steps: [
+                { at: 0, actor: 'knight', hidden: true },
+                { at: 0, actor: 'player', hidden: true },
                 { at: 0, actor: 'knight', exactMove: { to: { x: 2758, y: 3504 }, ticks: 1, direction: 'SOUTH' } },
                 { at: 1, actor: 'player', exactMove: { to: { x: 2758, y: 3495 }, ticks: 2, direction: 'NORTH' } },
             ],
         });
         expect(cutsceneProblems(cutscene)).toEqual([
-            'steps.0.exactMove: only the player can be moved exactly; an NPC walks, runs or teleports',
+            'steps.0.hidden: only the player can be hidden; an NPC enters late or despawns',
+            'steps.2.exactMove: only the player can be moved exactly; an NPC walks, runs or teleports',
         ]);
         const both = {
             at: 0,
@@ -164,6 +168,13 @@ describe('cutscene data', () => {
             'steps.2.ticks: 10 tiles take 5 ticks running, not 4',
             'steps.2: the run is still going when the cutscene ends on tick 12',
         ]);
+    });
+
+    it('lets a run that may be cut short outlast the cutscene', () => {
+        const away = { at: 9, actor: 'knight', run: [{ x: 2758, y: 3495 }] };
+        const ending = (step: object) => cutsceneProblems(parse({ steps: [step], length: 10 }));
+        expect(ending(away)).toEqual(['steps.0: the run is still going when the cutscene ends on tick 10']);
+        expect(ending({ ...away, cutShort: true })).toEqual([]);
     });
 
     it('keeps steps in order and on the stage, and the camera within reach', () => {
@@ -234,5 +245,20 @@ describe('cutscene data', () => {
         expect(cutsceneProblems(unnamed)).toEqual([
             'player.at.level: a shared-stage cutscene names the floor it plays on: give player.at a level',
         ]);
+    });
+
+    it('keeps the chatbox to a caption, sounds to the stage and bars to their length', () => {
+        const captioned = parse({ caption: 'You close your eyes.', steps: [{ at: 0, dialogue: [{ who: 'text', text: 'Wake up.' }] }] });
+        expect(cutsceneProblems(captioned)).toEqual([
+            "steps.0.dialogue: the chatbox shows the cutscene's caption all through, and a dialogue would take its place",
+        ]);
+        const far = parse({ steps: [{ at: 0, sound: { id: 1, from: { x: 2700, y: 3500 }, radius: 5 } }] });
+        expect(cutsceneProblems(far)[0]).toContain('steps.0.sound: 2700,3500 is off the stage');
+        const step = (more: object) => Cutscene.safeParse({ ...base, steps: [{ at: 0, ...more }] }).success;
+        expect(step({ sound: { id: 1, radius: 5 } })).toBe(false);
+        expect(step({ actor: 'knight', hit: { damage: 3, left: 4, of: 3 } })).toBe(false);
+        expect(Cutscene.safeParse({ ...base, hides: { tabs: { but: ['spellbook'] } }, steps: [{ at: 0, message: 'x' }] }).success).toBe(
+            false,
+        );
     });
 });

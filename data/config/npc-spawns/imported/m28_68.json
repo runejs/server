@@ -1,0 +1,458 @@
+[
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1797,
+        "spawn_y": 4377,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1799,
+        "spawn_y": 4371,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1799,
+        "spawn_y": 4376,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1801,
+        "spawn_y": 4372,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1801,
+        "spawn_y": 4391,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1803,
+        "spawn_y": 4372,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1803,
+        "spawn_y": 4393,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1804,
+        "spawn_y": 4392,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1808,
+        "spawn_y": 4393,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1831,
+        "spawn_y": 4360,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1835,
+        "spawn_y": 4360,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1838,
+        "spawn_y": 4359,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1844,
+        "spawn_y": 4360,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth_fledgeling",
+        "spawn_x": 1847,
+        "spawn_y": 4394,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1848,
+        "spawn_y": 4361,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth_fledgeling",
+        "spawn_x": 1848,
+        "spawn_y": 4390,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth_fledgeling",
+        "spawn_x": 1849,
+        "spawn_y": 4387,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth_fledgeling",
+        "spawn_x": 1849,
+        "spawn_y": 4394,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bardur",
+        "spawn_x": 1850,
+        "spawn_y": 4392,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth_fledgeling",
+        "spawn_x": 1851,
+        "spawn_y": 4390,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1852,
+        "spawn_y": 4360,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1854,
+        "spawn_y": 4359,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1796,
+        "spawn_y": 4383,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1803,
+        "spawn_y": 4365,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1805,
+        "spawn_y": 4370,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1810,
+        "spawn_y": 4363,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1812,
+        "spawn_y": 4392,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1814,
+        "spawn_y": 4404,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1814,
+        "spawn_y": 4407,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1817,
+        "spawn_y": 4362,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1817,
+        "spawn_y": 4367,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1817,
+        "spawn_y": 4404,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1820,
+        "spawn_y": 4389,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1820,
+        "spawn_y": 4392,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1820,
+        "spawn_y": 4403,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1822,
+        "spawn_y": 4394,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1823,
+        "spawn_y": 4386,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1825,
+        "spawn_y": 4388,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1839,
+        "spawn_y": 4371,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1841,
+        "spawn_y": 4370,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1845,
+        "spawn_y": 4370,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1846,
+        "spawn_y": 4373,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1848,
+        "spawn_y": 4379,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2887",
+        "spawn_x": 1848,
+        "spawn_y": 4382,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1850,
+        "spawn_y": 4382,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1799,
+        "spawn_y": 4403,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1801,
+        "spawn_y": 4408,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wallasalki:2884",
+        "spawn_x": 1804,
+        "spawn_y": 4403,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1826,
+        "spawn_y": 4376,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1829,
+        "spawn_y": 4407,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1830,
+        "spawn_y": 4378,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1835,
+        "spawn_y": 4396,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1836,
+        "spawn_y": 4403,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dagannoth:2888",
+        "spawn_x": 1838,
+        "spawn_y": 4379,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1841,
+        "spawn_y": 4399,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1842,
+        "spawn_y": 4405,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:boulder:2886",
+        "spawn_x": 1849,
+        "spawn_y": 4406,
+        "spawn_level": 3,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,183 @@
+{
+    "___source": "What the signs, boards, carts and footprints say. OSRS recordings (2024 to 2025) unless a row says otherwise; the screens they use are in the 435 cache too. signs.test.ts holds this list to the map: every placed sign is here or in `left`.",
+    "signposts": {
+        "___source": "Interface 135. Recordings 1318, 2346, 2347 and 3172.",
+        "object": 18493,
+        "at": [
+            {
+                "x": 3235,
+                "y": 3228,
+                "north": "Head north towards Fred's farm and the windmill.",
+                "east": "Cross the bridge and head east to Al Kharid or north to Varrock.",
+                "south": "South to the swamps of Lumbridge.",
+                "west": "West to the Lumbridge Castle and Draynor Village. Beware the goblins!"
+            },
+            {
+                "x": 3261,
+                "y": 3230,
+                "north": "North to farms and Varrock.",
+                "east": "East to Al Kharid - toll gate; bring some money.",
+                "south": "The River Lum lies to the south.",
+                "west": "West to Lumbridge."
+            },
+            {
+                "x": 3107,
+                "y": 3296,
+                "north": "North to Draynor Manor.",
+                "east": "East to Lumbridge.",
+                "south": "South to Draynor Village and the Wizards' Tower.",
+                "west": "West to Port Sarim, Falador and Rimmington."
+            },
+            {
+                "x": 2983,
+                "y": 3278,
+                "north": "North to the glorious White Knights' city of Falador.",
+                "east": "Follow the path east to Port Sarim and Draynor Village.",
+                "south": "Follow the path south to Rimmington.",
+                "west": "Follow the path west to the Crafting Guild."
+            },
+            {
+                "x": 3282,
+                "y": 3333,
+                "north": "North to Varrock mine and Varrock east gate.",
+                "east": "Follow the path east to the Dig Site (members only).",
+                "south": "South to large Mining area and Al Kharid.",
+                "west": "West to Champions' Guild and Varrock south gate."
+            },
+            {
+                "x": 3268,
+                "y": 3332,
+                "north": "Sheep lay this way.",
+                "east": "East to Al Kharid mine and follow the path north to Varrock east gate.",
+                "south": "South through farms to Al Kharid and Lumbridge.",
+                "west": "West to Champions' Guild and Varrock south gate."
+            }
+        ]
+    },
+    "chat": [
+        {
+            "objects": [970],
+            "option": "read",
+            "lines": ["It says:", "Witness the fate of those who serve Zamorak the master of evil..."],
+            "___source": "Varrock Palace. Lost City 377 (varrock_palace.rs2)"
+        },
+        {
+            "objects": [2366],
+            "option": "read",
+            "lines": ["This site is for training purposes only."],
+            "___source": "The Dig Site's signs: Lost City 377 (area_digsite.rs2)"
+        },
+        { "objects": [2367], "option": "read", "lines": ["Level 1 digs only."] },
+        { "objects": [2368], "option": "read", "lines": ["Level 2 digs only."] },
+        { "objects": [2369], "option": "read", "lines": ["Level 3 digs only."] },
+        { "objects": [2370], "option": "read", "lines": ["Private dig."] },
+        {
+            "objects": [2371],
+            "option": "read",
+            "lines": ["Digsite information and exam centre."],
+            "___source": "Recording 3231, and Lost City 377"
+        },
+        {
+            "objects": [6045],
+            "option": "search",
+            "lines": ["You search the cart but find nothing."],
+            "___source": "The Dwarven Mine's carts: recording 3241, twice"
+        }
+    ],
+    "boxes": [
+        {
+            "objects": [4642],
+            "option": "read",
+            "lines": ["No running with scissors!"],
+            "___source": "Burthorpe's Games Room: Lost City 377 (boardgames.rs2)"
+        },
+        {
+            "objects": [5127],
+            "option": "read",
+            "lines": [
+                "<col=ff0000>WARNING!</col>",
+                "This area contains very dangerous creatures!",
+                "Do not pass unless properly prepared!"
+            ],
+            "___source": "By the Slayer cave and the Slayer Tower: Lost City 377 (slayer_cave.rs2)"
+        },
+        {
+            "objects": [5164],
+            "option": "read",
+            "lines": [
+                "The signpost has a note pinned onto it. The note says:",
+                "'----Braindead Butler Wanted----",
+                "Gravedigging skills essential - Hunchback advantageous",
+                "See Dr Fenkenstrain at the castle NE of Canifis'"
+            ],
+            "___source": "OSRS wiki. Creature of Fenkenstrain, which it starts, is not built; after it the note is another (recording 365)"
+        },
+        {
+            "objects": [10090],
+            "option": "read",
+            "lines": ["Mudskipper Point.", "WARNING!", "BEWARE OF THE MUDSKIPPERS!"],
+            "___source": "Recording 464"
+        },
+        {
+            "objects": [18877, 18878, 18879, 18880, 18881, 18882, 18884, 18885, 18886, 18898, 18899, 18900],
+            "option": "look at",
+            "lines": ["This looks like some disturbed sand. Footsteps seem to be heading off towards the South."],
+            "___source": "The Tourist Trap's footprints, before the quest: OSRS wiki; 2009scape has the same"
+        },
+        {
+            "objects": [18877, 18878, 18879, 18880, 18881, 18882, 18884, 18885, 18886, 18898, 18899, 18900],
+            "option": "search",
+            "lines": [
+                "You search the footsteps more closely. You can see that there are five sets of footprints. One set of footprints seems lighter than the others. The four other footsteps were made by heavier people with boots."
+            ]
+        }
+    ],
+    "scrolls": [
+        {
+            "objects": [11755, 11756],
+            "option": "read",
+            "lines": [
+                "",
+                "If you're worried about someone stealing items from your",
+                "bank, why not protect yourself with a Bank PIN?",
+                "",
+                "A Bank PIN is a four-digit number. It's like a password that",
+                "protects your bank account. If you set one, you'll be asked to",
+                "enter it before you can take items out of the bank.",
+                "",
+                "If you're interested, speak to the bankers and ask about Bank",
+                "PINs.",
+                "",
+                "But remember, KEEP YOUR PIN SECRET!"
+            ],
+            "___source": "Falador's banks, both boards: recording 3237",
+            "___unverified": "UNVERIFIED (OO-12): that 11756 says this in 2006 too. Its examine speaks of passwords, and 2009scape gives it a text on them, unsourced. A picture of it from 2006 would settle it."
+        },
+        {
+            "objects": [15566],
+            "option": "read",
+            "lines": [
+                "",
+                "",
+                "",
+                "<col=800000>~-~-~ WARNING ~-~-~",
+                "<col=800000>Noxious gases vent into this cave.",
+                "<col=800000>Naked flames may cause an explosion!",
+                "<col=800000>Beware of vicious head-grabbing beasts!",
+                "<col=800000>Contact a Slayer Master for protective headgear."
+            ],
+            "___source": "By the hole to the Lumbridge Swamp Caves (13 June 2006): OSRS wiki",
+            "___unverified": "UNVERIFIED (OO-13): the screen. OSRS has one of its own, and none in the 435 cache holds this text. A picture of it from 2006 would settle it."
+        }
+    ],
+    "left": [
+        { "objects": [3742], "owner": "Death Plateau: the camera shows its trolls (Lost City 377, quest_death.rs2)" },
+        { "objects": [4066], "owner": "Shades of Mort'ton, by Jagex's name (mortton_signpost)" },
+        { "objects": [6849], "owner": "Zogre Flesh Eaters, by Jagex's name (zogre_signpost)" },
+        { "objects": [12750], "owner": "In Aid of the Myreque, by Jagex's name (burgh_inn_wall_plaque)" },
+        { "objects": [13873], "owner": "Temple Trekking, which it stands in" },
+        { "objects": [14001, 14002], "owner": "A Soul's Bane, by Jagex's name (soulbane_warning_sign)" },
+        { "objects": [16307], "owner": "Fairytale II: a sign in the lunar alphabet (OSRS wiki)" },
+        { "objects": [3295, 3296, 3297, 3298, 3299], "owner": "Underground Pass, by Jagex's names (stone_tablet1_upass to 5)" }
+    ]
+}

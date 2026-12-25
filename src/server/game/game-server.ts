@@ -1,11 +1,13 @@
 import { existsSync, readFileSync } from 'fs';
 import type { Server } from 'net';
+import { basename } from 'path';
 
 import { logger } from '@runejs/common';
 import { SocketServer, parseServerConfig } from '@runejs/common/net';
 import { Filestore } from '@runejs/filestore';
 
 import { buildCache, dataFileLimit, referenceTableCrcs } from '@engine/cache/build-cache';
+import '@engine/cache/whole-files';
 import {
     itemMap,
     songRegistry,
@@ -109,6 +111,8 @@ export async function setupConfig(configDir?: string): Promise<boolean> {
         registry: itemRegistry,
         maxDataFile: dataFileLimit(serverConfig.minimumClientVersion, serverConfig.minimumClientRelease),
         settings: `mods ${activeMods.map(mod => mod.namespace).join(', ') || '(none)'} and sequenceFormat '${serverConfig.sequenceFormat ?? '435'}'`,
+        // A remote mod's folder is its commit (mods/sources.ts)
+        mods: activeMods.map(mod => `${mod.namespace} ${mod.manifest.version} ${basename(mod.dir)}`),
         songs: songRegistry
             .added()
             .map(song => ({ key: song.key, archive: song.archive, id: song.id, name: song.name, midi: songRegistry.midi(song)! })),

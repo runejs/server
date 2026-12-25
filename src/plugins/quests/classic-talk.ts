@@ -14,6 +14,8 @@ export const classicTalkHooks = (
     npcs: string | string[],
     questId: string,
     handler: npcInteractionActionHandler,
+    /** Talked to from a distance too (an NPC behind bars): see NpcInteractionActionHook.approachRange. */
+    reach: Pick<NpcInteractionActionHook, 'approachRange'> = {},
 ): NpcInteractionActionHook[] => {
     const underWay = (progress: ReturnType<typeof questProgressOf>): boolean => progress !== 0 && progress !== 'complete';
     return [
@@ -22,6 +24,7 @@ export const classicTalkHooks = (
             npcs,
             options: 'talk-to',
             walkTo: true,
+            ...reach,
             priority: 10,
             mayPass: true,
             handler: action => (underWay(questProgressOf(action.player, questId)) ? handler(action) : PASS),
@@ -31,6 +34,7 @@ export const classicTalkHooks = (
             npcs,
             options: 'talk-to',
             walkTo: true,
+            ...reach,
             priority: -10,
             // In the turn order too, so it answers only when the hooks before it passed; it never passes itself
             mayPass: true,

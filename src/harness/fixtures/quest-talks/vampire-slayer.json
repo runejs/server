@@ -1,0 +1,79 @@
+{
+    "quest": "rs:vampire_slayer",
+    "people": [
+        {
+            "npc": "rs:morgan",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Please please help us, bold adventurer!",
+                            "player: What's the problem?",
+                            "npc: Our little village has been dreadfully ravaged by an evil vampire! He lives in the basement of the manor to the north, we need someone to get rid of him once and for all!",
+                            "MENU No, vampires are scary! | Ok, I'm up for an adventure. | Have you got any tips on killing the vampire?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1, 2, 3],
+                    "says": [
+                        [
+                            "npc: How are you doing with the quest?",
+                            "player: I'm still working on it.",
+                            "npc: Please hurry! Every day we live in fear that we will be the vampire's next victim!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        ["player: I have slain the foul creature!", "npc: Thank you, thank you! You will always be a hero in our village!"]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:dr_harlow",
+            "talks": [
+                {
+                    "stages": [0, "complete"],
+                    "says": [["npc: Buy me a drrink pleassh...", "player: I think you've had enough."]]
+                },
+                {
+                    "stages": [1],
+                    "says": [["npc: Buy me a drrink pleassh...", "MENU No, you've had enough. | Morgan needs your help!"]]
+                },
+                {
+                    "stages": [2, 3],
+                    "says": [["npc: Buy me a drrink pleassh...", "player: I'll just go and buy one."]]
+                },
+                {
+                    "stages": [2, 3],
+                    "carried": ["rs:beer"],
+                    "says": [
+                        [
+                            "npc: Buy me a drrink pleassh...",
+                            "player: Here you go.",
+                            "box: You give a beer to Dr Harlow.",
+                            "npc: Cheersh matey...",
+                            "player: So tell me how to kill vampires then.",
+                            "npc: Yesh Yesh vampires, I was very good at killing em once...",
+                            "box: Dr Harlow appears to sober up slightly.",
+                            "npc: Well you're gonna to need a stake, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I just happen to have one with me.",
+                            "box: Dr Harlow hands you a stake.",
+                            "npc: You'll need a hammer as well, to drive it in properly, your everyday general store hammer will do. One last thing... It's wise to carry garlic with you, vampires are somewhat weakened if they can smell garlic. Morgan",
+                            "npc: always liked garlic, you should try his house. But remember, a vampire is still a dangerous foe!",
+                            "player: Thank you very much!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3],
+                    "carried": ["rs:stake"],
+                    "says": [["npc: Buy me a drrink pleassh...", "MENU No, you've had enough. | Ok mate."]]
+                }
+            ]
+        }
+    ]
+}

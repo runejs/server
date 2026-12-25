@@ -1,9 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 
 /**
  * The Gnome Stronghold's children: green with a hat (159), blue (160) and green (161). Each says hello and gets one of
@@ -107,7 +108,7 @@ const BLUE = (player: Player): DialogueTree[] => [
         npc(Mood.happy, `Hello, would you like a worm?`),
         me(Mood.confused, `Erm... OK.`),
         item => ['rs:worm', `The gnome gives you a worm`],
-        execute(() => giveOrDrop(player, 'rs:king_worm', player.position)),
+        execute(() => giveOrDrop(player, { itemId: gameId('rs:king_worm'), amount: 1 })),
         me(Mood.happy, `Thanks.`),
         npc(Mood.neutral, `In the gnome village those who are needy receive what they need, and those who are able give what they can.`),
     ],
@@ -212,6 +213,8 @@ const hook = (npcs: string, handler: npcInteractionActionHandler) => ({
     type: 'npc_interaction',
     npcs,
     options: 'talk-to',
+    priority: -20,
+    mayPass: true,
     walkTo: true,
     handler,
 });

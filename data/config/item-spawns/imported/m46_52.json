@@ -1,0 +1,36 @@
+[
+    {
+        "item": "rs:bronze_arrow",
+        "amount": 2,
+        "spawn_x": 2944,
+        "spawn_y": 3332,
+        "respawn": 100
+    },
+    {
+        "item": "rs:spade",
+        "spawn_x": 2981,
+        "spawn_y": 3370,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_axe",
+        "spawn_x": 2970,
+        "spawn_y": 3376,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:chicken",
+        "spawn_x": 2971,
+        "spawn_y": 3382,
+        "spawn_level": 1,
+        "respawn": 200
+    },
+    {
+        "item": "rs:hammer",
+        "spawn_x": 2975,
+        "spawn_y": 3368,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

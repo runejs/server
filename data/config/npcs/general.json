@@ -119,7 +119,7 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 3
+            "aggression_radius": 2
         },
         "animations": {
             "attack": 246,
@@ -141,8 +141,9 @@
             },
             "options": [null, "Attack", null, null, null]
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 14; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its \"Book page 1\" left out: a quest page; left out, not in the 435 cache: Looting bag, Ensouled scorpion head, Larran's key, Slayer's enchantment"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     },
     "rs:poison_scorpion": {
         "killable": true,
@@ -195,7 +196,8 @@
             },
             "options": [null, "Attack", null, null, null]
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Poison Scorpion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Ensouled scorpion head"
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing, and the OSRS wiki only what came after 2006"
+        }
     }
 }

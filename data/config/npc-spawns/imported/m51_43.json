@@ -1,0 +1,458 @@
+[
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3272,
+        "spawn_y": 2802,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3273,
+        "spawn_y": 2802,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3273,
+        "spawn_y": 2805,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3274,
+        "spawn_y": 2798,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3274,
+        "spawn_y": 2799,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3274,
+        "spawn_y": 2802,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3274,
+        "spawn_y": 2804,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3275,
+        "spawn_y": 2795,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3275,
+        "spawn_y": 2796,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3275,
+        "spawn_y": 2798,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plagued_cow",
+        "spawn_x": 3275,
+        "spawn_y": 2803,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3277,
+        "spawn_y": 2752,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3277,
+        "spawn_y": 2753,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3277,
+        "spawn_y": 2756,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3277,
+        "spawn_y": 2757,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plagued_cow:2000",
+        "spawn_x": 3277,
+        "spawn_y": 2802,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3278,
+        "spawn_y": 2752,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3278,
+        "spawn_y": 2753,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3278,
+        "spawn_y": 2754,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plague_frog",
+        "spawn_x": 3278,
+        "spawn_y": 2755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:plagued_cow:1999",
+        "spawn_x": 3278,
+        "spawn_y": 2804,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1987",
+        "spawn_x": 3280,
+        "spawn_y": 2764,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1987",
+        "spawn_x": 3280,
+        "spawn_y": 2769,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1987",
+        "spawn_x": 3280,
+        "spawn_y": 2774,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1985",
+        "spawn_x": 3281,
+        "spawn_y": 2772,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1987",
+        "spawn_x": 3283,
+        "spawn_y": 2770,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:priest:1989",
+        "spawn_x": 3283,
+        "spawn_y": 2810,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:priest:1989",
+        "spawn_x": 3284,
+        "spawn_y": 2809,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:embalmer",
+        "spawn_x": 3287,
+        "spawn_y": 2755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2297",
+        "spawn_x": 3287,
+        "spawn_y": 2813,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2302",
+        "spawn_x": 3287,
+        "spawn_y": 2814,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:neferti_the_camel",
+        "spawn_x": 3289,
+        "spawn_y": 2754,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2013",
+        "spawn_x": 3289,
+        "spawn_y": 2783,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:1978",
+        "spawn_x": 3290,
+        "spawn_y": 2763,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:1979",
+        "spawn_x": 3292,
+        "spawn_y": 2762,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:1978",
+        "spawn_x": 3292,
+        "spawn_y": 2764,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:1979",
+        "spawn_x": 3296,
+        "spawn_y": 2796,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:1978",
+        "spawn_x": 3297,
+        "spawn_y": 2798,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:neite",
+        "spawn_x": 3298,
+        "spawn_y": 2757,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sphinx",
+        "spawn_x": 3300,
+        "spawn_y": 2784,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:1979",
+        "spawn_x": 3306,
+        "spawn_y": 2774,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:slave:1978",
+        "spawn_x": 3307,
+        "spawn_y": 2772,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3309,
+        "spawn_y": 2806,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:linen_worker",
+        "spawn_x": 3311,
+        "spawn_y": 2787,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3312,
+        "spawn_y": 2806,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:carpenter",
+        "spawn_x": 3313,
+        "spawn_y": 2771,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3314,
+        "spawn_y": 2752,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3314,
+        "spawn_y": 2806,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:siamun",
+        "spawn_x": 3315,
+        "spawn_y": 2786,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3315,
+        "spawn_y": 2805,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3316,
+        "spawn_y": 2780,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3316,
+        "spawn_y": 2795,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3317,
+        "spawn_y": 2752,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3317,
+        "spawn_y": 2762,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3317,
+        "spawn_y": 2763,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3317,
+        "spawn_y": 2779,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3317,
+        "spawn_y": 2794,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3318,
+        "spawn_y": 2761,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3318,
+        "spawn_y": 2778,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3318,
+        "spawn_y": 2781,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3318,
+        "spawn_y": 2794,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3318,
+        "spawn_y": 2795,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3319,
+        "spawn_y": 2760,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:locust",
+        "spawn_x": 3319,
+        "spawn_y": 2763,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1987",
+        "spawn_x": 3281,
+        "spawn_y": 2771,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

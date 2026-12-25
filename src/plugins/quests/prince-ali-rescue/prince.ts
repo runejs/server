@@ -1,14 +1,13 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findNpc } from '@engine/config/config-handler';
-import { gameId } from '@engine/config/item-keys';
+import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
-import { takeItems } from '@plugins/travel/fare';
+import { takeExactly } from '@plugins/travel/fare';
 import { DISGUISE, hasEscapeKit } from './recipes';
-import { BRONZE_KEY, DISGUISED_PRINCE, LADY_KELI, Stage, setStage, stageOf } from './stages';
+import { BRONZE_KEY, DISGUISED_PRINCE, LADY_KELI, PRINCE_ALI, Stage, setStage, stageOf } from './stages';
 
 /**
  * Prince Ali in Keli's cell: 2004scape's prince_ali.rs2. With Keli tied up, the player hands him the key and the
@@ -16,16 +15,35 @@ import { BRONZE_KEY, DISGUISED_PRINCE, LADY_KELI, Stage, setStage, stageOf } fro
  * cell as an NPC comes back after dying.
  */
 
+/** Lost City 377's npc_changetype(prince_ali_disguised, 100): how long he stays in disguise at most. */
+const DISGUISED_FOR = 100;
+
+/** Whose escape he is in the middle of, while he stands there in disguise. */
+const escapes = new WeakMap<Npc, Player>();
+
 const handOver = (player: Player, prince: Npc): void => {
-    takeItems(player, gameId(BRONZE_KEY), 1);
-    for (const item of DISGUISE) {
-        takeItems(player, gameId(item), 1);
-    }
+    takeExactly(player, [BRONZE_KEY, 1], ...DISGUISE.map((item): [string, number] => [item, 1]));
     setStage(player, Stage.saved);
     prince.transformInto(DISGUISED_PRINCE);
+    escapes.set(prince, player);
+    // Himself again for the next rescuer, should this one leave his thanks unanswered, or leave the world: in disguise nobody can
+    // talk to him
+    void activeWorld.ticks(DISGUISED_FOR).then(() => {
+        if (escapes.get(prince) === player) {
+            escapes.delete(prince);
+            if (prince.exists) {
+                prince.transformInto(PRINCE_ALI);
+            }
+        }
+    });
 };
 
-const gone = (prince: Npc): void => {
+/** Gone with his rescuer's last word, if he is still in the middle of that escape. */
+const gone = (player: Player, prince: Npc): void => {
+    if (escapes.get(prince) !== player) {
+        return;
+    }
+    escapes.delete(prince);
     if (prince.exists) {
         prince.kill(true);
     }
@@ -38,11 +56,13 @@ const rescue = (player: Player, prince: Npc): DialogueTree => [
     ...(hasEscapeKit(player.inventory)
         ? [
               player => [Mood.neutral, `Take this disguise, and this key.`],
-              text => `You hand over the disguise and key over to Prince Ali.`,
+              // UNVERIFIED (CQ-32): a video of 18 February 2007 (AYgahiNzRkw, 4:05); Lost City 377 has "You hand over the
+              // disguise and key over to Prince Ali." One of 2006 would settle it.
+              text => `You hand the disguise and the key to the prince.`,
               execute(() => handOver(player, prince)),
               disguised => [Mood.happy, `Thank you my friend, I must leave you now. My father will pay you well for this.`],
               player => [Mood.happy, `Go to Leela, she is close to here.`],
-              execute(() => gone(prince)),
+              execute(() => gone(player, prince)),
               text =>
                   `The prince has escaped, well done! You are now a friend of Al-Kharid and may pass through the Al-Kharid toll gate for free.`,
           ]
@@ -53,9 +73,7 @@ const talk = async (player: Player, prince: Npc, tree: DialogueTree): Promise<vo
     // The disguised prince speaks with Keli's face (2004scape's ~chatnpc_specific)
     await dialogue([player, { npc: prince, key: 'prince' }, { npc: LADY_KELI, key: 'disguised', name: 'Prince Ali' }], tree);
     // A player who walked off mid-escape does not leave him standing there disguised
-    if (prince.id === findNpc(DISGUISED_PRINCE).gameId) {
-        gone(prince);
-    }
+    gone(player, prince);
 };
 
 export const talkToPrince: npcInteractionActionHandler = async ({ player, npc }) => {

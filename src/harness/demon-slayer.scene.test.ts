@@ -1,4 +1,8 @@
 import { findItem } from '@engine/config/config-handler';
+import { Npc } from '@engine/world/actor/npc';
+import { Player } from '@engine/world/actor/player/player';
+import { turnClock } from '@engine/world/actor/tick-queue';
+import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { incantationOf } from '@plugins/quests/demon-slayer/set-pieces/api';
@@ -59,6 +63,51 @@ describe('Demon Slayer', () => {
             said.push(...messages((await time.advance(1)).observations));
         }
         return said;
+    };
+    /**
+     * What an NPC and the player's own ears get while something plays: each sound, and each animation and spot anim of
+     * the NPC and of the locs, with the world tick it came on.
+     */
+    const record = (npcKey: string) => {
+        const seen: Array<[string, number]> = [];
+        const note = (what: string) => seen.push([what, turnClock.tick]);
+        const playSound = Player.prototype.playSound;
+        const spies = [
+            jest.spyOn(Player.prototype, 'playSound').mockImplementation(function (this: Player, sound, plays = 1, delay = 0) {
+                note(String(sound).replace('rs:sound/', ''));
+                playSound.call(this, sound, plays, delay);
+            }),
+        ];
+        const npcAnimation = Npc.prototype.playAnimation;
+        const npcGraphics = Npc.prototype.playGraphics;
+        const locAnimation = WorldInstance.prototype.animateGameObject;
+        const more = [
+            jest.spyOn(Npc.prototype, 'playAnimation').mockImplementation(function (this: Npc, animation) {
+                if (this.key === npcKey) {
+                    note(`anim ${typeof animation === 'number' ? animation : animation?.id}`);
+                }
+                npcAnimation.call(this, animation);
+            }),
+            jest.spyOn(Npc.prototype, 'playGraphics').mockImplementation(function (this: Npc, graphics) {
+                if (this.key === npcKey) {
+                    note(`gfx ${typeof graphics === 'number' ? graphics : graphics.id}`);
+                }
+                npcGraphics.call(this, graphics);
+            }),
+            jest.spyOn(WorldInstance.prototype, 'animateGameObject').mockImplementation(function (this: WorldInstance, object, animation) {
+                note(`loc ${animation}`);
+                locAnimation.call(this, object, animation);
+            }),
+        ];
+        return {
+            seen,
+            /** The ticks of these, counted from the first of them. */
+            ticksOf: (...what: string[]): number[] => {
+                const ticks = what.map(each => seen.find(([name]) => name === each)?.[1] ?? Number.NaN);
+                return ticks.map(tick => tick - ticks[0]);
+            },
+            stop: () => [...spies, ...more].forEach(spy => spy.mockRestore()),
+        };
     };
     const goTo = async (at: { x: number; y: number; level: number }) => {
         server().teleport(new Position(at.x, at.y, at.level));
@@ -140,7 +189,7 @@ describe('Demon Slayer', () => {
                 const current = JSON.stringify(shown);
                 const settled = current === previous;
                 previous = current;
-                if (settled && shown.includes('Select an Option') && shown.includes(word)) {
+                if (settled && shown.includes('Select a word') && shown.includes(word)) {
                     await chat.click(word);
                     said = true;
                 } else if (settled && shown.includes('Click here to continue')) {
@@ -183,11 +232,23 @@ describe('Demon Slayer', () => {
 
     it('starts with Gypsy Aris: a coin, her vision of Wally, and the incantation', async () => {
         expect((await journal()).text).toContain("Varrock's main square");
+        const ball = record('rs:gypsy_aris');
+        const hums = jest.spyOn(scene.world, 'playLocationSound');
         const fortune = await talkTo('Gypsy Aris', [
             'Ok, here you go.',
             "Okay, where is he? I'll kill him for you!",
             'So how did Wally kill Delrith?',
         ]);
+        ball.stop();
+        // As recorded (1723, 1843) and filmed (DAi7yl-AZug): taken up, glowing and humming every tick she looks into it, put back
+        const did = ball.seen.map(([what]) => what);
+        expect(did.slice(0, 3)).toEqual(['anim 4614', 'gfx 779', 'ds_crystal_ball_start']);
+        expect(did.slice(-3)).toEqual(['anim 4615', 'gfx 781', 'ds_crystal_ball_end']);
+        const glowed = ball.seen.slice(3, -3);
+        expect(glowed.length).toBeGreaterThanOrEqual(3);
+        expect(glowed).toEqual(glowed.map((_, index) => ['gfx 780', glowed[0][1] + index]));
+        expect(hums.mock.calls.filter(([, , sound]) => sound === 'rs:sound/ds_crystal_ball_anim')).toHaveLength(glowed.length);
+        hums.mockRestore();
         expect(fortune).toContain('Cross my palm with silver');
         expect(fortune).toContain("It's Delrith! Delrith is coming!");
         expect(fortune).toContain('Ah, the overconfidence of the young!');
@@ -255,8 +316,11 @@ describe('Demon Slayer', () => {
         await inventoryOption('rs:bucket_of_water', 'Use');
         const drain = await objectAt('Drain', DRAIN_AT);
         const row = (await player.menuFor(drain.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        const pouring = record('');
         await player.click(drain.ref, row.option);
         const poured = await messagesOver(4);
+        pouring.stop();
+        expect(pouring.ticksOf('ds_drain', 'ds_key_fall')).toEqual([0, 0]);
         expect(poured).toContain('You pour the liquid down the drain.');
         expect(await talkThrough(player, time, [], 30)).toContain("I'd better go down and get it!");
         expect([held('rs:bucket_of_water'), held('rs:bucket')]).toEqual([0, 1]);
@@ -300,7 +364,15 @@ describe('Demon Slayer', () => {
 
         give('rs:bones', 18);
         await time.advance(1);
+        const spell = record('rs:traiborn');
         said = await talkTo('Traiborn');
+        // The chatbox is empty while the wardrobe rises, opens and sinks
+        said += await talkThrough(player, time, [], 30);
+        spell.stop();
+        expect(spell.ticksOf('ds_bone_spell', 'anim 4602', 'gfx 777')).toEqual([0, 0, 0]);
+        expect(spell.ticksOf('ds_cupboard_appear', 'anim 536', 'chest_open', 'loc 4600', 'ds_cupboard_dissappear')).toEqual([
+            0, 2, 2, 4, 4,
+        ]);
         expect(said).toContain('You give Traiborn 15 sets of bones.');
         expect(said).toContain("Hurrah! That's all 25 sets of bones.");
         expect(said).toContain('Wings of dark and colour too,');
@@ -312,9 +384,41 @@ describe('Demon Slayer', () => {
     it('has Sir Prysin take the three keys and hand over Silverlight', async () => {
         await goTo(BY_PRYSIN);
         expect((await journal()).text).toContain('all 3 keys');
-        expect(await talkTo('Sir Prysin')).toContain('Excellent! Now I can give you Silverlight.');
+        // Where the recording has them: he at his post, the player beside him (1843, t10046)
+        const prysin = scene.world.npcList.find((npc): npc is Npc => npc?.key === 'rs:sir_prysin')!;
+        prysin.haltRandomMovement();
+        prysin.teleport(new Position(3204, 3472, 0));
+        await goTo({ x: 3205, y: 3472, level: 0 });
+        const { npc: shown } = await npcInReach('Sir Prysin', 'Talk-to');
+        const sword = record('rs:sir_prysin');
+        const stood: string[] = [];
+        const advance = time.advance.bind(time);
+        const turns = jest.spyOn(time, 'advance').mockImplementation(async ticks => {
+            const advanced = await advance(ticks);
+            // As the client has been shown it: between ticks the server is already on to the next
+            const seen = (await player.look(5)).entities.find(entity => entity.type === 'npc' && entity.name === 'Sir Prysin');
+            stood.push(`${seen?.at.x},${seen?.at.y} ${server().position.x},${server().position.y}`);
+            return advanced;
+        });
+        const jump = jest.spyOn(server(), 'teleport');
+        await player.click(shown.ref, 'Talk-to');
+        expect(await talkThrough(player, time, [], 80)).toContain('Excellent! Now I can give you Silverlight.');
         // He opens the case and holds the sword out: the box comes after
         const handed = await talkThrough(player, time, [], 60);
+        sword.stop();
+        turns.mockRestore();
+        // Two ticks' walk, then he is before the case and the player, two tiles in a tick, behind him (t10049-10051)
+        const setOff = stood.findIndex(each => each.startsWith('3204,3471'));
+        expect(stood.slice(setOff - 1, setOff + 3)).toEqual([
+            '3204,3472 3205,3472',
+            '3204,3471 3205,3472',
+            '3204,3470 3205,3472',
+            '3204,3469 3204,3470',
+        ]);
+        expect(jump).not.toHaveBeenCalled();
+        jump.mockRestore();
+        // Recording 1843, t10053-10066
+        expect(sword.ticksOf('cupboard_open', 'anim 4597', 'casket_open', 'loc 4596', 'equip_silverlight')).toEqual([0, 0, 5, 5, 13]);
         expect(handed).toContain('Sir Prysin hands you a very shiny sword.');
         expect(handed).toContain('Now go kill that demon!');
         expect(stage()).toBe(29);
@@ -338,6 +442,19 @@ describe('Demon Slayer', () => {
         expect(summoning.join(' ')).toContain('Arise, O mighty Delrith!');
         expect(summoning.join(' ')).toContain('Not Silverlight! Delrith is not ready yet!');
 
+        // The fight begins in the tick of the last click; the box is off the screen a tick later
+        await time.advance(1);
+        // Out of the circle and in again: the fight as it was left, and no second summoning
+        expect(await player.look(0)).toMatchObject({ interfaces: { chatbox: null } });
+        await goTo(NORTH_OF_THE_CIRCLE);
+        expect(server().instance.instanceId).toBe(scene.world.globalInstance.instanceId);
+        await player.walkTo(3229, 3372);
+        for (let tick = 0; tick < 12 && !inFight('rs:delrith'); tick++) {
+            await time.advance(1);
+        }
+        expect(inFight('rs:delrith')).toBeDefined();
+        expect((await player.look(0)).interfaces.chatbox).toBeNull();
+
         for (const npc of scene.world.npcList) {
             if (npc && npc.key === 'rs:dark_wizard:4658' && npc.instanceId === server().instance.instanceId) {
                 npc.despawn();
@@ -351,9 +468,12 @@ describe('Demon Slayer', () => {
         await readThrough(() => quest().complete, said, 60);
         await time.advance(2);
         expect(said.join(' ')).toContain('Delrith is sucked into the vortex...');
-        expect((await player.look(1)).chat.map(line => line.text)).toContain(
-            'You scurry away from the enraged dark wizards having defeated the demon.',
-        );
+        // The words in the player's own chat, and the quest's end straight after the last (film of 25 December 2006)
+        const lines = (await player.look(1)).chat.map(line => line.text);
+        const last = lines.indexOf(`${incantationOf(server())[4]}!`);
+        expect(last).toBeGreaterThan(-1);
+        expect(lines).toContain('Congratulations! Quest complete!');
+        expect(lines.some(line => line.startsWith('You scurry away'))).toBe(false);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(server().getQuestPoints()).toBe(3);
         expect(server().instance.instanceId).toBe(scene.world.globalInstance.instanceId);

@@ -4,7 +4,7 @@ import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
-import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase } from './staircases';
+import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase, spiralLanding } from './staircases';
 
 /**
  * Staircases whose script waits the arrive delay itself, as 2004Scape's do for 1722 and 1723 (p_arrivedelay): a
@@ -16,6 +16,8 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/1722',
     'rs:object/1723',
     'rs:object/1733',
+    'rs:object/1736',
+    'rs:object/1737',
     'rs:object/1734',
     'rs:object/16173',
     'rs:object/2616',
@@ -24,6 +26,31 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/9584',
     'rs:object/11498',
     'rs:object/11499',
+    // Burthorpe Castle's and its games room's, two ticks as recorded (cap3252 t4165 and t4998)
+    'rs:object/4620',
+    'rs:object/4622',
+    'rs:object/4625',
+    'rs:object/4626',
+    // The Slayer Tower's, two ticks as recorded (cap4056 t2609, cap91 t15916, cap1858 t26539)
+    'rs:object/4493',
+    'rs:object/4494',
+    'rs:object/4495',
+    'rs:object/4496',
+    // The mayor of Nardah's, two ticks as recorded (cap1788)
+    'rs:object/10525',
+    'rs:object/10526',
+    // The Dark Wizards' Tower's and the Rogues' Castle's, two ticks as recorded (cap469, cap463)
+    'rs:object/11888',
+    'rs:object/11889',
+    'rs:object/11890',
+    'rs:object/14735',
+    'rs:object/14736',
+    'rs:object/14737',
+    // The Ectofuntus', two ticks as recorded (OSRS 377 t1114 to t1116 and t1272 to t1274, 1846 t6115 to t6117)
+    'rs:object/5262',
+    'rs:object/5263',
+    'rs:object/5280',
+    'rs:object/5281',
 ];
 
 /** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */
@@ -59,12 +86,13 @@ export const action: objectInteractionActionHandler = async ({ player, object, o
     const stairs = findStaircase(object.objectId, position);
     const name = (objectConfig.name || 'staircase').toLowerCase();
 
-    if (!stairs && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
+    const spiral = spiralLanding(object, 'up') ?? spiralLanding(object, 'down');
+    if (!stairs && !spiral && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
         logger.warn(`Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing.`);
-        player.sendMessage('These stairs do not lead anywhere yet.');
+        player.sendMessage('Nothing interesting happens.');
         return;
     }
-    if (!stairs) {
+    if (!stairs && !spiral) {
         logger.warn(
             `Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing; going straight up or down.`,
         );
@@ -73,6 +101,10 @@ export const action: objectInteractionActionHandler = async ({ player, object, o
     const landing = (way: Way): Position => {
         if (stairs) {
             return landingFor(stairs, player.position, way);
+        }
+        const landed = spiralLanding(object, way);
+        if (landed) {
+            return new Position(...landed);
         }
         const { x, y, level } = player.position;
         return new Position(x, y, level + (way === 'up' ? 1 : -1));

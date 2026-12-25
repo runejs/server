@@ -36,7 +36,14 @@ const VERAC = 'rs:verac_the_defiled';
 const GUTHAN = 'rs:guthan_the_infested';
 const TORAG = 'rs:torag_the_corrupted';
 const KARIL = 'rs:karil_the_tainted';
+const AHRIM = 'rs:ahrim_the_blighted';
 const isBrother = (actor: Actor | null, key: string): boolean => actor !== null && isNpc(actor) && actor.key === key;
+
+/** How much Strength Ahrim's own aura takes. */
+const AHRIM_TAKES = 5;
+
+/** Karil's tainted shot, his own or his set's: a fifth of the Agility they have. */
+const TAINT_PERCENT = 20;
 
 const procs = (): boolean => random() < PROC_CHANCE;
 
@@ -101,6 +108,10 @@ const verac: combatModifierActionHandler = action => {
 /**
  * A proc after a blow that did damage (an inference: the 2007 pages say only "a chance" of each), its graphic on
  * whoever it is played on.
+ *
+ * UNVERIFIED (MR-4): the three inferences here: only a blow that does damage has its effect, Guthan's set heals to the
+ * hitpoints level and no further, and Guthan heals through a prayer by a fresh roll. OSRS recordings of the sets, or a
+ * page of 2006 that says more than "a chance", would settle them.
  */
 export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target }) => {
     if (!source || hit.recoil) {
@@ -133,10 +144,9 @@ export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target 
         target.playGraphics({ id: TORAG_GRAPHIC, height: PROC_HEIGHT });
         return;
     }
-    // Karil's, and Karil himself: a player struck loses a fifth of their agility (the 2007 page; his graphic recorded on
-    // players at Barrows 20 times and more, research's BARROWS-SETS.md)
-    if (combatType === 'ranged' && (wearsSet(source, 'karil') || isBrother(source, KARIL)) && isPlayer(target) && procs()) {
-        drainCurrentStat(target, 'agility', 0, 20);
+    // Karil's: a player struck loses a fifth of their agility (the 2007 page)
+    if (combatType === 'ranged' && wearsSet(source, 'karil') && isPlayer(target) && procs()) {
+        drainCurrentStat(target, 'agility', 0, TAINT_PERCENT);
         target.playGraphics({ id: KARIL_GRAPHIC, height: PROC_HEIGHT });
         return;
     }
@@ -148,11 +158,37 @@ export const barrowsHitEffects: combatHitActionHandler = ({ hit, source, target 
     }
 };
 
+/**
+ * Ahrim and Karil themselves: a quarter of their blows that get through the player's defence lower a stat, in the tick they attack
+ * and whether a prayer stops the blow or not ("Ahrim, Verac and Karil's passive abilities can hit through prayer", Jagex's manual,
+ * article 1977, 11 December 2006). Recorded in OSRS 64 times: Ahrim's Fire Wave takes 5 Strength, his curses nothing more than
+ * theirs, and Karil's shot a fifth of the Agility the player has; with no prayer on, 23 of 80 blows that hurt had it and none of
+ * 61 that missed.
+ *
+ * UNVERIFIED (CB-49): that Ahrim himself took 5 in 2006. The manual says only that he "can lower your strength level", and the page
+ * of 2007 on his set, a tenth. A film of 2005-07 with the Strength of a player he strikes would settle it.
+ */
+export const brothersWeaken: combatModifierActionHandler = action => {
+    const { attacker, defender, combatType, spell } = action;
+    if (!isPlayer(defender)) {
+        return;
+    }
+    if (isBrother(attacker, KARIL) && combatType === 'ranged' && procs()) {
+        drainCurrentStat(defender, 'agility', 0, TAINT_PERCENT);
+        action.shows = { id: KARIL_GRAPHIC, delay: 0, height: PROC_HEIGHT };
+    } else if (isBrother(attacker, AHRIM) && spell === 'rs:fire_wave' && procs()) {
+        drainCurrentStat(defender, 'strength', AHRIM_TAKES, 0);
+        // In place of the wave's own impact, in all 30 recorded where the tick shows both
+        action.shows = { id: AHRIM_GRAPHIC, delay: 0, height: PROC_HEIGHT };
+    }
+};
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:barrows_sets',
     hooks: [
         { type: 'combat_modifier', stages: 'maxHit', combatTypes: 'melee', handler: dharok },
         { type: 'combat_modifier', stages: 'accuracy', combatTypes: 'melee', handler: verac },
+        { type: 'combat_modifier', stages: 'beatsDefence', combatTypes: ['ranged', 'magic'], handler: brothersWeaken },
         { type: 'combat_hit', handler: barrowsHitEffects },
     ],
 };

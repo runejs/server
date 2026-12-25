@@ -1,9 +1,10 @@
-import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
-import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
+import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
+import { nothingInteresting } from '@engine/action/nothing-interesting';
+import { itemKey, itemName } from '@engine/action/unhandled';
 import { settled } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -16,10 +17,12 @@ import type { Position } from '@engine/world/position';
 export interface ItemOnNpcActionHook extends ActionHook<ItemOnNpcAction, itemOnNpcActionHandler> {
     // A single npc key or a list of npc keys that this action applies to.
     npcs: string | string[];
-    // A single game item ID or a list of item IDs that this action applies to.
-    itemIds: ItemRef | ItemRef[];
+    // A single game item ID or a list of item IDs that this action applies to; any item when it names none.
+    itemIds?: ItemRef | ItemRef[];
     // Whether or not the player needs to walk to this NPC before performing the action.
     walkTo: boolean;
+    // From how many tiles away the item is used, with the NPC in sight; from beside it when absent.
+    approachRange?: number;
 }
 
 /**
@@ -78,14 +81,17 @@ const itemOnNpcActionPipe = (
     }
 
     if (matchingHooks.length === 0) {
-        player.sendMessage('Nothing interesting happens.');
-        reportUnhandled(player, {
-            kind: 'item_on_npc',
-            target: morphedNpc?.key || npc.key,
-            name: morphedNpc?.name || npc.name,
-            used: itemKey(item.itemId),
-            at: { x: position.x, y: position.y, level: position.level },
-        });
+        nothingInteresting(
+            player,
+            { kind: 'actor', actor: npc },
+            {
+                kind: 'item_on_npc',
+                target: morphedNpc?.key || npc.key,
+                name: morphedNpc?.name || npc.name,
+                used: itemKey(item.itemId),
+                at: { x: position.x, y: position.y, level: position.level },
+            },
+        );
         return null;
     }
 
@@ -96,6 +102,7 @@ const itemOnNpcActionPipe = (
             target: { kind: 'actor', actor: npc },
             // A moving entity is used the cycle the player reaches it, unlike scenery (2004scape's tryInteract)
             arriveDelay: false,
+            approachRange: walkToPlugins.find(plugin => plugin.approachRange !== undefined)?.approachRange,
             run: () =>
                 settled(
                     walkToPlugins.map(plugin =>

@@ -7,14 +7,17 @@ import { objectIds } from '@engine/world/config/object-ids';
 import { objectFootprint } from '@engine/world/map/object-footprint';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
+import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 import * as data from '../../../../data/config/firemaking.json';
 
-/** Lost City's 100 + random(100): how long a fire burns, in ticks. */
-const FIRE_MIN_TICKS = 100;
-const FIRE_MAX_TICKS = 199;
-/** Lost City's ashes stay 100 ticks. */
-const ASHES_TICKS = 100;
+/** Lost City's 100 + random(100): how long a fire burns, in ticks. Recorded (OSRS), 9,000 of them burn 99 to 198. */
+const FIRE_MIN_TICKS = standsFor(100);
+const FIRE_MAX_TICKS = standsFor(199);
+/** How long a fire's ashes lie: OSRS's (215 recorded, each gone 49 ticks after it came). */
+// UNVERIFIED (CW-59): Lost City 377 has 100. A film of 2006 with ashes from first to last would settle which it was then.
+export const ASHES_TICKS = 50;
 
 /** Whether an object can be used (2004Scape's LocType.active: it has an option). */
 const active = (object: LandscapeObject): boolean => {
@@ -95,16 +98,17 @@ export const stepOffTheLogs = (player: Player): void => {
 };
 
 /**
- * The fire on the logs' tile, 'The fire catches and the logs begin to burn.' and fire_lit; it burns 100 to 199 ticks
- * and leaves ashes for everyone for 100 (Lost City's firemaking_success; the line and sound a tick after the step, as
+ * The fire on the logs' tile, 'The fire catches and the logs begin to burn.' and fire_lit; it burns 99 to 198 ticks,
+ * and leaves ashes for everyone the tick after, as recorded (OSRS, 215 fires), for 50 (Lost City's firemaking_success; the line and sound a tick after the step, as
  * recorded).
  */
-export const lightFire = (player: Player, tile: Position): void => {
-    const fire: LandscapeObject = { objectId: objectIds.fire, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
+export const lightFire = (player: Player, tile: Position, fireId: number = objectIds.fire): void => {
+    const fire: LandscapeObject = { objectId: fireId, x: tile.x, y: tile.y, level: tile.level, type: 10, orientation: 1 };
     player.sendMessage('The fire catches and the logs begin to burn.');
     player.playSound('rs:sound/fire_lit');
     player.face(tile, false);
-    void player.instance.spawnTemporaryGameObject(fire, tile, randomBetween(FIRE_MIN_TICKS, FIRE_MAX_TICKS)).then(() => {
+    void player.instance.spawnTemporaryGameObject(fire, tile, randomBetween(FIRE_MIN_TICKS, FIRE_MAX_TICKS)).then(async () => {
+        await schedule(1);
         player.instance.spawnWorldItem({ itemId: gameId('rs:ashes'), amount: 1 }, tile, { expires: ASHES_TICKS });
     });
 };

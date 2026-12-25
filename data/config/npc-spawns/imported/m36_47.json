@@ -1,0 +1,114 @@
+[
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2332,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2332,
+        "spawn_y": 3063,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2333,
+        "spawn_y": 3060,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2334,
+        "spawn_y": 3065,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2335,
+        "spawn_y": 3067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2336,
+        "spawn_y": 3059,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2336,
+        "spawn_y": 3068,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2337,
+        "spawn_y": 3067,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2338,
+        "spawn_y": 3056,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2338,
+        "spawn_y": 3061,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2339,
+        "spawn_y": 3066,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2340,
+        "spawn_y": 3056,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2341,
+        "spawn_y": 3062,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2342,
+        "spawn_y": 3057,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:swamp_toad",
+        "spawn_x": 2342,
+        "spawn_y": 3062,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gruh",
+        "spawn_x": 2349,
+        "spawn_y": 3064,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

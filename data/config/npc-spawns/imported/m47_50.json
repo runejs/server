@@ -1,0 +1,269 @@
+[
+    {
+        "npc": "rs:woman",
+        "spawn_x": 3011,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:betty",
+        "spawn_x": 3012,
+        "spawn_y": 3259,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gerrant",
+        "spawn_x": 3013,
+        "spawn_y": 3225,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:grum",
+        "spawn_x": 3013,
+        "spawn_y": 3248,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wydin",
+        "spawn_x": 3014,
+        "spawn_y": 3204,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief",
+        "spawn_x": 3014,
+        "spawn_y": 3232,
+        "movement_radius": 7,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thief:2674",
+        "spawn_x": 3016,
+        "spawn_y": 3232,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:man",
+        "spawn_x": 3017,
+        "spawn_y": 3238,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:the_face",
+        "spawn_x": 3019,
+        "spawn_y": 3231,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bellemorde",
+        "spawn_x": 3019,
+        "spawn_y": 3233,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seaman_thresnor",
+        "spawn_x": 3026,
+        "spawn_y": 3217,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull",
+        "spawn_x": 3027,
+        "spawn_y": 3204,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull",
+        "spawn_x": 3028,
+        "spawn_y": 3202,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:captain_tobias",
+        "spawn_x": 3028,
+        "spawn_y": 3216,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seaman_lorris",
+        "spawn_x": 3028,
+        "spawn_y": 3221,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull",
+        "spawn_x": 3028,
+        "spawn_y": 3232,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull",
+        "spawn_x": 3028,
+        "spawn_y": 3235,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brian",
+        "spawn_x": 3028,
+        "spawn_y": 3250,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull:2694",
+        "spawn_x": 3029,
+        "spawn_y": 3203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull:2694",
+        "spawn_x": 3029,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull",
+        "spawn_x": 3030,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull",
+        "spawn_x": 3031,
+        "spawn_y": 3203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3801",
+        "spawn_x": 3041,
+        "spawn_y": 3202,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2392",
+        "spawn_x": 3044,
+        "spawn_y": 3204,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana",
+        "spawn_x": 3045,
+        "spawn_y": 3236,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rusty_anchor_bartender",
+        "spawn_x": 3045,
+        "spawn_y": 3257,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana:2728",
+        "spawn_x": 3046,
+        "spawn_y": 3234,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:klarense",
+        "spawn_x": 3047,
+        "spawn_y": 3204,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jack_seagull",
+        "spawn_x": 3047,
+        "spawn_y": 3256,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:longbow_ben",
+        "spawn_x": 3047,
+        "spawn_y": 3257,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull:2694",
+        "spawn_x": 3049,
+        "spawn_y": 3202,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monk_of_entrana:2729",
+        "spawn_x": 3049,
+        "spawn_y": 3235,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ahab",
+        "spawn_x": 3049,
+        "spawn_y": 3256,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:seagull",
+        "spawn_x": 3050,
+        "spawn_y": 3203,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:redbeard_frank",
+        "spawn_x": 3053,
+        "spawn_y": 3250,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tool_leprechaun",
+        "spawn_x": 3064,
+        "spawn_y": 3255,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cabin_boy_jenkins",
+        "spawn_x": 3046,
+        "spawn_y": 3207,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frizzy_skernip",
+        "spawn_x": 3061,
+        "spawn_y": 3256,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

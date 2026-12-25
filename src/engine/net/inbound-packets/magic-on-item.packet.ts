@@ -2,6 +2,7 @@ import { widgets } from '@engine/config/config-handler';
 import type { PacketData } from '@engine/net/inbound-packet-handler';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
+import { worldItemFor } from '@engine/world/items/world-item-for';
 import { Position } from '@engine/world/position';
 
 /**
@@ -51,7 +52,7 @@ const magicOnWorldItemPacket = (player: Player, packet: PacketData) => {
     const spell = intInOrder(packet, [2, 3, 0, 1]);
     const y = packet.buffer.get('short', 'u');
     const position = new Position(x, y, player.position.level);
-    const worldItem = player.instance.getTileModifications(position).mods.worldItems.find(item => item.itemId === itemId);
+    const worldItem = worldItemFor(player, position, itemId);
     if (!worldItem) {
         return;
     }
@@ -65,7 +66,7 @@ const magicOnWorldItemPacket = (player: Player, packet: PacketData) => {
 
 /**
  * A spell cast on a piece of scenery (the client's CastMagicOnObject, 10 bytes): the object, its y, the spell's
- * packed button as the client's first middle-endian int, its x. The client walks the player there first.
+ * packed button as the client's first middle-endian int, its x.
  */
 const magicOnObjectPacket = (player: Player, packet: PacketData) => {
     const objectId = packet.buffer.get('short', 'u');

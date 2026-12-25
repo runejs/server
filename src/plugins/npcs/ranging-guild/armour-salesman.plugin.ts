@@ -1,6 +1,6 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findShop } from '@engine/config/config-handler';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { shopFor } from '@plugins/items/capes/skillcape-shops';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
@@ -8,8 +8,7 @@ import { Mood } from '@plugins/quests/mesanim';
  * which Lost City 377's armour_salesman.rs2 (289's) matches line for line, menus that come round again and all; the
  * moods are the script's. His "Can you tell me about your cape?" (skillcapes came on 18 Oct 2006) is the transcript's
  * less its perk sentence ("The Cape of Ranging has been modified by Ava...", OSRS's, after 3 Dec 2015); no source of the
- * time has it, so it is marked and takes the neutral face (research NS-32). No source has him selling the cape. Trade is
- * the shops plugin's.
+ * time has it. He sells the cape in his shop (skillcape-shops.ts). Trade is the shops plugin's.
  */
 type Menu = 'main' | 'topics' | 'armours' | 'accessories' | null;
 
@@ -50,6 +49,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                         salesman => [Mood.happy, `Indeed, cast your eyes on my wares, adventurer.`],
                         execute(() => (shop = true)),
                     ],
+                    // UNVERIFIED (NS-32): his cape talk is the OSRS wiki's, less its 2015 perk sentence, and its face neutral. A 2006-07
+                    // screenshot or guide would settle it.
                     `Can you tell me about your cape?`,
                     [
                         player => [Mood.neutral, `Can you tell me about your cape?`],
@@ -163,11 +164,21 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         }
     }
     if (shop) {
-        findShop('rs:shop/ranging_guild_armourshop')?.open(player);
+        shopFor(player, 'rs:shop/ranging_guild_armourshop')?.open(player);
     }
 };
 
 export default {
     pluginId: 'rs:armour_salesman',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:armour_salesman', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:armour_salesman',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

@@ -11,7 +11,7 @@ import { keepOutOfTheCatalogue } from '../dead-clicks/answers';
 import { objectOptions } from '../dead-clicks/dead';
 import { loadWholeMap, objectsOn } from '../dead-clicks/map';
 import { Places, TIERS, type Tile } from '../dead-clicks/places';
-import { itemSources } from '../dead-clicks/report';
+import { MADE_BY, itemSources } from '../dead-clicks/report';
 import { Reach, landings } from '../dead-clicks/walk';
 import { walk } from '../npc-combat-import';
 import { type Examined, examinedItem, examinedNpcs, examinedObject, objectForms } from './examined';
@@ -107,6 +107,7 @@ const main = async (): Promise<void> => {
         drop: walk(dataPath('config', 'npcs'), '.json'),
         ground: walk(dataPath('config', 'item-spawns'), '.json'),
         content: walk(join('src', 'plugins'), '.ts').filter(file => !file.endsWith('.test.ts')),
+        made: MADE_BY.map(skill => join('data', 'config', `${skill}.json`)),
     });
     Object.keys(itemMap)
         .filter(key => itemMap[key].name)

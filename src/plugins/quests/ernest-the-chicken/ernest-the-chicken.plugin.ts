@@ -1,8 +1,10 @@
+import type { PlayerInitAction } from '@engine/action/pipe/player-init.action';
 import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { fishFoodOnFountain, poisonFishFood, poisonedFoodOnFountain, searchCompost, searchFountain, spadeOnCompost } from './grounds';
 import { ERNEST_JOURNAL } from './journal';
+import { ernestRewards, finishIfRestored } from './machine';
 import {
     climbDownToMaze,
     climbUpFromMaze,
@@ -14,7 +16,7 @@ import {
     searchBookcase,
 } from './manor';
 import { inspectLever, openMazeDoor, pullLever } from './maze';
-import { ernestRewards, talkToOddenstein } from './oddenstein';
+import { talkToOddenstein } from './oddenstein';
 import { CLOSET_KEY, FISH_FOOD, ODDENSTEIN, POISON, POISONED_FISH_FOOD, QUEST_ID, SPADE, VERONICA, ernestVarps } from './stages';
 import { talkToVeronica } from './veronica';
 
@@ -32,7 +34,7 @@ const DOOR_KEYS = [
     'rs:object/145',
 ];
 
-/** The feather on the scroll, at 2009scape's zoom (2004scape's 250). */
+/** The feather on the scroll. */
 const FEATHER = 'rs:feather';
 
 export default {
@@ -46,12 +48,20 @@ export default {
             journalHandler: ERNEST_JOURNAL,
             varps: ernestVarps,
             onComplete: {
-                questCompleteWidget: { rewardText: ['300 coins'], itemId: gameId(FEATHER), modelZoom: 230 },
+                questCompleteWidget: {
+                    // The scroll writes the quest's name with a capital "The"
+                    title: `You have completed the Ernest The Chicken Quest!`,
+                    rewardText: ['300 coins'],
+                    itemId: gameId(FEATHER),
+                    modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
+                },
                 giveRewards: ernestRewards,
             },
         }),
     ],
     hooks: [
+        { type: 'player_init', handler: ({ player }: PlayerInitAction) => void finishIfRestored(player) },
         ...classicTalkHooks(VERONICA, QUEST_ID, talkToVeronica),
         ...classicTalkHooks(ODDENSTEIN, QUEST_ID, talkToOddenstein),
         {

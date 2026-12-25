@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:pheasant",
+        "spawn_x": 2597,
+        "spawn_y": 4779,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant",
+        "spawn_x": 2598,
+        "spawn_y": 4774,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2460",
+        "spawn_x": 2598,
+        "spawn_y": 4777,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2462",
+        "spawn_x": 2599,
+        "spawn_y": 4772,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:freaky_forester",
+        "spawn_x": 2599,
+        "spawn_y": 4775,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2461",
+        "spawn_x": 2600,
+        "spawn_y": 4777,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2461",
+        "spawn_x": 2603,
+        "spawn_y": 4769,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2462",
+        "spawn_x": 2603,
+        "spawn_y": 4774,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant",
+        "spawn_x": 2605,
+        "spawn_y": 4777,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2460",
+        "spawn_x": 2606,
+        "spawn_y": 4778,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2461",
+        "spawn_x": 2607,
+        "spawn_y": 4775,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2460",
+        "spawn_x": 2608,
+        "spawn_y": 4772,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pheasant:2462",
+        "spawn_x": 2610,
+        "spawn_y": 4774,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

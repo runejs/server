@@ -22,8 +22,9 @@
         },
         "combat": {
             "sounds": {
+                "attack": 2549,
                 "defend": 1979,
-                "attack": 2549
+                "death": 512
             },
             "type": "melee",
             "attack_type": "stab"
@@ -199,9 +200,13 @@
                         "frequency": "2/128",
                         "amount": 30,
                         "group": "main"
+                    },
+                    {
+                        "maker": "rs:clue_scroll_medium",
+                        "frequency": "1/128"
                     }
                 ],
-                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
             },
             {
                 "suffix": 1,
@@ -397,9 +402,13 @@
                         "frequency": "2/128",
                         "amount": 30,
                         "group": "main"
+                    },
+                    {
+                        "maker": "rs:clue_scroll_medium",
+                        "frequency": "1/128"
                     }
                 ],
-                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
             },
             {
                 "suffix": 2,
@@ -555,9 +564,13 @@
                         "frequency": "2/128",
                         "amount": 30,
                         "group": "main"
+                    },
+                    {
+                        "maker": "rs:clue_scroll_medium",
+                        "frequency": "1/128"
                     }
                 ],
-                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key left out: there are no treasure trails; its medium clue scroll (1/128) left out: there are no treasure trails"
+                "drop_source": "2004scape \"drop tables/scripts/guard.rs2\" [ai_queue3,_guard]; members; a medium clue's key is the treasure trails' own; its medium clue scroll (1/128)"
             },
             {
                 "suffix": 3,
@@ -578,7 +591,35 @@
                     "attack": 99,
                     "defend": 100,
                     "death": 102
-                }
+                },
+                "respawn_time": 100,
+                "skills": { "hitpoints": 16, "attack": 8, "strength": 6, "defence": 9 },
+                "offensive_stats": { "speed": 4, "attack": 5, "strength": 7 },
+                "defensive_stats": { "stab": 3, "slash": 4, "crush": 4, "magic": 2, "ranged": 3 },
+                "combat": { "sounds": { "attack": 2497, "defend": 513, "death": 512 } },
+                "___unverified": "UNVERIFIED (MF-59): the drops are tip.it's word alone, with the dwarves' odds; OSRS has bones and nothing else. A second page of 2006 would settle it.",
+                "drop_table": [
+                    { "itemKey": "rs:bones", "frequency": "always", "amount": 1 },
+                    { "itemKey": "rs:bronze_pickaxe", "frequency": "13/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:bronze_med_helm", "frequency": "4/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:bronze_battleaxe", "frequency": "2/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:iron_battleaxe", "frequency": "1/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:bronze_bolt", "frequency": "7/128", "amount": 2, "amountMax": 12, "group": "main" },
+                    { "itemKey": "rs:chaos_rune", "frequency": "4/128", "amount": 2, "group": "main" },
+                    { "itemKey": "rs:nature_rune", "frequency": "4/128", "amount": 2, "group": "main" },
+                    { "itemKey": "rs:coins", "frequency": "20/128", "amount": 4, "group": "main" },
+                    { "itemKey": "rs:coins", "frequency": "15/128", "amount": 10, "group": "main" },
+                    { "itemKey": "rs:coins", "frequency": "2/128", "amount": 30, "group": "main" },
+                    { "itemKey": "rs:hammer", "frequency": "10/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:bronze_bar", "frequency": "7/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:iron_ore", "frequency": "4/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:tin_ore", "frequency": "3/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:copper_ore", "frequency": "3/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:iron_bar", "frequency": "3/128", "amount": 1, "group": "main" },
+                    { "itemKey": "rs:coal", "frequency": "2/128", "amount": 1, "group": "main" },
+                    { "table": "rs:gem_drop_table", "frequency": "1/128", "group": "main" }
+                ],
+                "drop_source": "the dwarves' list, whose coins are 4, 10 and 30 (tip.it, 12 October 2006: \"Gold: 4-30\" and the same items): 2004scape \"drop tables/scripts/dwarf.rs2\" [ai_queue3,dwarf_normal] → [label,dwarf_drop_table]; members"
             },
             {
                 "suffix": 4,

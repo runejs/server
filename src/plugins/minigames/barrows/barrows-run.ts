@@ -62,6 +62,7 @@ export interface BarrowsData {
     puzzle: { widget: number; sequence: number[]; answers: number[]; modelSets: number[] };
     overlay: number;
     prayerDrain: { base: number; perBrother: number; intervalTicks: number };
+    faces: { animation: number; zoom: number; brothers: Record<Brother, { child: number; inCrypt: string; inTunnel: string }> };
     doorSpawns: { outOf: number; brother: number; npcs: { npc: string; weight: number }[]; roomLimit: number };
     chest: {
         maxRolls: number;
@@ -91,7 +92,7 @@ export interface BarrowsRun {
     looted: boolean;
     /** The chest-room door's puzzle answered this run: the door opens freely until the doors change. */
     puzzleSolved: boolean;
-    /** Tunnel monsters killed this run, and the sum of their combat levels. */
+    /** Brothers and tunnel monsters killed this run, and the sum of their combat levels. */
     killCount: number;
     levelSum: number;
 }
@@ -193,6 +194,32 @@ export const killsVarp = (data: BarrowsData, run: BarrowsRun): number => {
 /** The prayer points the crypts and tunnels drain each time, by the brothers killed. */
 export const prayerDrain = (data: BarrowsData, run: BarrowsRun): number =>
     data.prayerDrain.base + data.prayerDrain.perBrother * run.killed.length;
+
+/** The face that haunts the player as their prayer is drained: one of the brothers killed, red in the crypts and green in the tunnels. */
+export const rollFace = (data: BarrowsData, run: BarrowsRun, inTunnel: boolean, random: Random): { child: number; item: string } | null => {
+    if (run.killed.length === 0) {
+        return null;
+    }
+    const { child, inCrypt, inTunnel: green } = data.faces.brothers[run.killed[Math.floor(random() * run.killed.length)]];
+    return { child, item: inTunnel ? green : inCrypt };
+};
+
+/** What a tunnel door lets out as it opens: a brother, a monster, or (most often) nothing. */
+export const rollDoorSpawn = (data: BarrowsData, random: Random): 'brother' | { npc: string } | null => {
+    const { outOf, brother, npcs } = data.doorSpawns;
+    let roll = Math.floor(random() * outOf);
+    if (roll < brother) {
+        return 'brother';
+    }
+    roll -= brother;
+    for (const { npc, weight } of npcs) {
+        if (roll < weight) {
+            return { npc };
+        }
+        roll -= weight;
+    }
+    return null;
+};
 
 export interface Reward {
     item: string;

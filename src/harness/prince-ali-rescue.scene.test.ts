@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Prince Ali Rescue played through the client: Hassan and Osman in Al Kharid, Ned's wig and rope, Aggie's yellow dye
@@ -32,6 +33,7 @@ describe('Prince Ali Rescue', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -138,6 +140,7 @@ describe('Prince Ali Rescue', () => {
             inventory: [{ itemId: id('rs:coins'), amount: STARTING_COINS }],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -193,7 +196,7 @@ describe('Prince Ali Rescue', () => {
             'Okay, make me some yellow dye please.',
         ]);
         // An item box's wrapped lines arrive out of order (talkThrough), so its opening words only; the dye held proves it
-        expect(said).toContain('takes a yellow bottle from nowhere and hands it to');
+        expect(said).toContain('Aggie produces a yellow bottle and hands it to');
         expect(held('rs:yellow_dye')).toBe(1);
         expect(await useOnItem('rs:yellow_dye', 'rs:wig:2421')).toContain('You dye the wig blonde.');
         expect([held('rs:wig'), held('rs:wig:2421'), held('rs:yellow_dye')]).toEqual([1, 0, 0]);
@@ -204,8 +207,15 @@ describe('Prince Ali Rescue', () => {
             give(key);
         }
         await time.advance(1);
+        const packs = new Set<string>();
+        const watch = scene.world.tickComplete.subscribe(() =>
+            packs.add([held('rs:bucket_of_water'), held('rs:pot_of_flour'), held('rs:paste')].join(' ')),
+        );
         said = await talkTo('Aggie', ['Could you think of a way to make skin paste?', 'Yes please. Mix me some skin paste.']);
-        expect(said).toContain('Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch.');
+        watch.unsubscribe();
+        // The water first, the rest as she hands over the paste: gfWdQJH2Pmc (15 January 2008), 6:00 to 6:06
+        expect([...packs]).toEqual(['1 1 0', '0 1 0', '0 0 1']);
+        expect(said).toContain('Tourniquet, Fenderbaum, Tottenham, Marshmallow, MarbleArch.');
         expect(said).toContain('That will make you look good at the Varrock dances.');
         expect([held('rs:paste'), held('rs:ashes'), held('rs:bucket_of_water'), held('rs:bucket')]).toEqual([1, 0, 0, 0]);
     }, 240_000);
@@ -219,8 +229,9 @@ describe('Prince Ali Rescue', () => {
             'What is your latest plan then?',
             'Can you be sure they will not try to get him out?',
             'Could I see the key please?',
-            'Could I touch the key for a moment?',
+            'Could I touch the key for a moment please?',
         ]);
+        expect(said).toContain('Ah, I see. You must have been very skillful.');
         expect(said).toContain('Keli shows you a small key on a strong looking chain.');
         expect(said).toContain('As you touch the key, you take an imprint of it.');
         expect([held('rs:key_print'), held('rs:soft_clay')]).toEqual([1, 0]);
@@ -242,7 +253,8 @@ describe('Prince Ali Rescue', () => {
         await goTo(BY_THESSALIA);
         const { npc } = await npcInReach('Thessalia', 'Trade');
         await player.click(npc.ref, 'Trade');
-        for (let tick = 0; tick < 6 && !(await player.look(0)).interfaces.screen; tick++) {
+        // She may stroll off as she is clicked: the player goes after her
+        for (let tick = 0; tick < 25 && !(await player.look(0)).interfaces.screen; tick++) {
             await time.advance(1);
         }
         const shop = ((await player.interfaces()).widgets.screen ?? [])
@@ -286,6 +298,14 @@ describe('Prince Ali Rescue', () => {
         expect([held('rs:beer'), stage()]).toEqual([0, 40]);
     }, 180_000);
 
+    it('hears from Leela that it is time to tie Keli up', async () => {
+        await goTo(BY_LEELA);
+        const said = await talkTo('Leela');
+        expect(said).toContain("You're back. How are things going with that guard?");
+        expect(said).toContain('Go in and use some rope to tie Keli up.');
+        expect(stage()).toBe(40);
+    }, 120_000);
+
     it('will not unlock the door under Keli’s nose, and ties her up', async () => {
         await goTo(OUTSIDE_THE_CELL);
         await player.click((await prisonDoor()).ref, 'Open');
@@ -309,13 +329,16 @@ describe('Prince Ali Rescue', () => {
         await use('rs:bronze_key');
         const door = await prisonDoor();
         const row = (await player.menuFor(door.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        heard.splice(0);
         await player.click(door.ref, row.option);
         expect(await messagesOver(4)).toContain('You unlock the door.');
         expect(at()).toBe(`${DOOR_AT.x},${DOOR_AT.y}`);
+        // iron_door_open: UHv5WzFKTsg (16 March 2013) 11:26.1, and out again at 11:55.0
+        expect(heard.map(({ id }) => id)).toContain(71);
 
         const said = await talkTo('Prince Ali');
         expect(said).toContain('Prince, I come to rescue you.');
-        expect(said).toContain('You hand over the disguise and key over to Prince Ali.');
+        expect(said).toContain('You hand the disguise and the key to the prince.');
         expect(said).toContain('Thank you my friend, I must leave you now.');
         expect(said).toContain('The prince has escaped, well done!');
         expect(stage()).toBe(100);
@@ -326,9 +349,11 @@ describe('Prince Ali Rescue', () => {
     }, 180_000);
 
     it('lets the player out of the cell, and Keli, back, calls her guards on them', async () => {
+        heard.splice(0);
         await player.click((await prisonDoor()).ref, 'Open');
         await time.advance(4);
         expect(at()).toBe(`${OUTSIDE_THE_CELL.x},${OUTSIDE_THE_CELL.y}`);
+        expect(heard.map(({ id }) => id)).toContain(71);
 
         for (let tick = 0; tick < 120 && !scene.world.npcList.some(npc => npc?.key === 'rs:lady_keli'); tick++) {
             await time.advance(1);
@@ -336,16 +361,14 @@ describe('Prince Ali Rescue', () => {
         await scene.world.spawnNpc('rs:jail_guard:917', new Position(3124, 3246, 0), 'SOUTH', 0, null, { respawn: false });
         const { npc } = await npcInReach('Lady Keli', 'Talk-to');
         await player.click(npc.ref, 'Talk-to');
-        const shouts: string[] = [];
-        for (let tick = 0; tick < 20 && !shouts.includes("Yes M'lady"); tick++) {
-            shouts.push(
-                ...(await time.advance(1)).observations
-                    .filter(observation => observation.type === 'npc.chat')
-                    .map(observation => String((observation as { text?: unknown }).text)),
-            );
+        let shouts: string[] = [];
+        for (let tick = 0; tick < 20 && shouts.length === 0; tick++) {
+            shouts = (await time.advance(1)).observations
+                .filter(observation => observation.type === 'npc.chat')
+                .map(observation => String((observation as { text?: unknown }).text));
         }
-        expect(shouts).toContain('You tricked me, and tied me up, Guards kill this stranger!!');
-        expect(shouts).toContain("Yes M'lady");
+        // In one tick: AYgahiNzRkw (18 February 2007) 4:36.0 and 4:39.2
+        expect(shouts).toEqual(expect.arrayContaining(['You tricked me, and tied me up, Guards kill this stranger!!', "Yes M'lady"]));
     }, 240_000);
 
     it('takes the 700 coins from Hassan and completes the quest', async () => {
@@ -353,6 +376,7 @@ describe('Prince Ali Rescue', () => {
         const coins = held('rs:coins');
         const said = await talkTo('Hassan');
         expect(said).toContain('I am authorised to pay you 700 coins.');
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('The chancellor pays you 700 coins.');
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(held('rs:coins') - coins).toBe(700);
         expect(server().getQuestPoints()).toBe(3);

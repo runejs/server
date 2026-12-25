@@ -4,7 +4,7 @@ import type { WorldInstance } from '@engine/world/instances';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 import { onObstacle, walkOver } from '../../skills/agility/obstacles';
-import { INVISIBLE_WALL } from './walk-through-door';
+import { DOOR_SWING_TICKS, INVISIBLE_WALL } from './walk-through-door';
 
 /**
  * Varrock's east gate, walked through rather than opened for good, as OSRS records it: going out a step through it the tick
@@ -18,7 +18,6 @@ const LEFT_OPEN = 2052;
 const RIGHT_OPEN = 2053;
 /** The gate stands on the west side of these tiles. */
 const GATE = { x: 3264, left: 3405, right: 3406 };
-const OPEN_TICKS = 2;
 
 const swing = async (instance: WorldInstance, { type, orientation }: LandscapeObject): Promise<void> => {
     const leaf = (objectId: number, x: number, y: number, turned: number): LandscapeObject => ({
@@ -37,7 +36,7 @@ const swing = async (instance: WorldInstance, { type, orientation }: LandscapeOb
     ];
     shut.forEach(object => instance.hideGameObject(object));
     open.forEach(object => instance.spawnGameObject(object));
-    await schedule(OPEN_TICKS);
+    await schedule(DOOR_SWING_TICKS);
     // The walls first: on the gate's own tiles, removing them after would remove the gate too
     open.forEach(object => instance.despawnGameObject(object));
     shut.forEach(object => instance.showGameObject(object));

@@ -6,6 +6,7 @@ import { Skill } from '@engine/world/actor/skills';
 import { serverConfig } from '@server/game/game-server';
 import type { ClientMusic, PlayerChannel } from './player';
 import { Scene } from './scene';
+import { describeNeeding } from './scene-needs';
 import type { Lockstep } from './time';
 
 /** Records the jingles the server sends a player, by id. */
@@ -44,6 +45,9 @@ describe('jingles', () => {
             act();
             await time.advance(3);
             heard[name] = sent.splice(0);
+            // The next level-up waits for this one's box to be read
+            actor.interfaceState.closeAllSlots();
+            await time.advance(1);
         };
 
         await step('attack 2', () => raiseTo(actor, Skill.ATTACK, 2));
@@ -87,7 +91,7 @@ describe('jingles', () => {
 describe('the death jingle', () => {
     // The castle's east passage, as the combat scene's death
     const START = { x: 3232, y: 3218 };
-    const SCORPION_TILE = { x: 3229, y: 3218 };
+    const SCORPION_TILE = { x: 3230, y: 3218 };
     let scene: Scene;
     let time: Lockstep;
     let sent: number[] = [];
@@ -116,7 +120,7 @@ describe('the death jingle', () => {
  * jingle plays over Lumbridge's song, and the song comes back when the jingle is over.
  */
 const musicClient = process.env.RUNEJS_MUSIC_CLIENT_DIR;
-(musicClient ? describe : describe.skip)('a level-up jingle in the client', () => {
+describeNeeding('RUNEJS_MUSIC_CLIENT_DIR')('a level-up jingle in the client', () => {
     const HARMONY = 76;
     const ADVANCE_ATTACK = 29;
     let clientDir: string | undefined;

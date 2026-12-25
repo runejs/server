@@ -1,57 +1,65 @@
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Actor } from '@engine/world/actor/actor';
-import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
+import { queueHit, showBlock } from '../core/hits';
 import { footprintOf } from '../core/reach';
-import { registerSpecialAttack } from '../core/specials';
+import { npcSoundsOf, playFightSound } from '../core/sounds';
+import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
 
 /**
- * Shove: for a quarter of the bar, no damage, but anything a tile wide is pushed a tile straight away from the
- * spear, if that tile is free, and stunned for three ticks; larger creatures shrug it off. Shove came after 2004,
- * so this follows the OSRS wiki.
+ * Shove: for a quarter of the bar, no damage, but anything a tile wide is pushed a tile straight away from the spear, if that tile is
+ * free, and stunned: "forces them back away from you and stuns them for a short time" (Jagex's manual, article 1950, 2 November 2006).
+ * Player and monster alike: neither walks, strikes nor eats for five ticks (the OSRS wiki; Lost City 377, p_delay(4)). Larger creatures
+ * shrug it off.
  *
- * The push is a step taken at once, in the attacker's turn, which the client sees as a walk. Only an NPC that has
- * not moved this tick is pushed: NPCs have had their turn, so the step stands, where a player's own turn may still
- * come this tick and overwrite it. A player is stunned where they stand.
+ * UNVERIFIED (CB-42): straight away. Lost City tries the tile aslant first (dragon_spear_push), where the RuneScape wiki of November
+ * 2007 only says "back a space". A film of a Shove on somebody straight beside the spear would settle it.
  */
-const ANIMATION = 1064;
-const GRAPHIC = 253;
+const SHOW: SpecialShow = { animation: 1064, graphic: 253, sound: 2544 };
 const STUN_GRAPHIC = 254;
-const GRAPHIC_HEIGHT = 100;
-export const SHOVE_STUN_TICKS = 3;
+const STUN_GRAPHIC_HEIGHT = 96;
+export const SHOVE_STUN_TICKS = 5;
+/** No hit lands for an NPC to cry at: Lost City 377 has it cry this many client cycles after the shove (pvm_dragon_spear.rs2). */
+const CRY_AFTER = 20;
 
 const shove = (attacker: Player, target: Actor): void => {
-    attacker.playAnimation(ANIMATION);
-    attacker.playGraphics({ id: GRAPHIC, delay: 0, height: GRAPHIC_HEIGHT });
+    showSpecial(attacker, target, SHOW);
+    if (isNpc(target)) {
+        playFightSound([attacker], npcSoundsOf(target).defend, CRY_AFTER);
+    }
     if (footprintOf(target) > 1) {
         attacker.sendMessage('That creature is too large to knock back!');
         return;
     }
-    target.playGraphics({ id: STUN_GRAPHIC, delay: 0, height: GRAPHIC_HEIGHT });
-    if (isNpc(target)) {
-        knockBack(target, attacker);
+    target.playGraphics({ id: STUN_GRAPHIC, delay: 0, height: STUN_GRAPHIC_HEIGHT });
+    const from = attacker.position;
+    if (!knockBack(target, from)) {
+        // One that has stepped already this tick goes in its next turn: the client is told of one step a tick
+        target.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT }).then(
+            () => knockBack(target, from),
+            () => undefined,
+        );
     }
-    target.freeze(SHOVE_STUN_TICKS);
+    void target.delayManager.scriptDelay(SHOVE_STUN_TICKS - 1);
+    // It turns on whoever shoved it, once it can: no damage and no splat, as a spell that splashes
+    queueHit(target, { source: attacker, damage: 0, kind: 'miss', splat: false, delay: SHOVE_STUN_TICKS });
+    showBlock(target);
 };
 
 /**
- * Steps the NPC a tile straight away from the attacker, if it has not moved this tick and the tile is free.
+ * Steps the target a tile straight away from where the spear was, if that tile is free. False if it could not be done this tick.
  */
-const knockBack = (target: Npc, attacker: Player): void => {
-    const away = new Position(
-        target.position.x + Math.sign(target.position.x - attacker.position.x),
-        target.position.y + Math.sign(target.position.y - attacker.position.y),
-        target.position.level,
-    );
-    if (target.walkDirection !== -1 || away.equals(target.position) || !target.pathfinding.canMoveTo(target.position, away)) {
-        return;
+const knockBack = (target: Actor, from: Position): boolean => {
+    const { x, y, level } = target.position;
+    const away = new Position(x + Math.sign(x - from.x), y + Math.sign(y - from.y), level);
+    if (away.equals(target.position) || !target.pathfinding.canMoveTo(target.position, away)) {
+        target.walkingQueue.clear();
+        return true;
     }
-    target.walkingQueue.clear();
-    target.walkingQueue.valid = true;
-    target.walkingQueue.add(away.x, away.y);
-    target.walkingQueue.process();
+    return target.walkingQueue.stepOnto(away);
 };
 
 registerSpecialAttack('rs:dragon_spear', shove);

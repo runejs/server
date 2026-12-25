@@ -198,6 +198,11 @@ cache group, the digest of each build to its version.
   builds here, read-only, with the host's mods, sequence format and client minimums (`dist/tools/host-build-check.js`),
   and refuses to deploy when a group's build is not recorded, printing the command that records it (the same check
   with `--write`).
+- That build is shipped in the image, as `.cache/build`. A server uses a cache it finds there only when everything it was
+  made from is the same (the builder's code, the source cache, the groups made from config and their versions, the mods
+  with their commits and files, the songs and the soundbank) and every file is as it was written; it says what differs and
+  builds its own otherwise (`src/engine/cache/build-stamp.ts`). The deploy checks this on the host, and builds there if
+  need be, before the running server stops (`deploy/host/swap.sh`).
 
 ## Sequences and the client
 
@@ -317,6 +322,10 @@ config names that is not fetched, or a checkout at another commit, stops the ser
 `deploy/host/deploy.sh` fetches the mods the host's own config loads, on the machine that deploys, and ships them in
 the image with `mods.lock.json`, so the host runs no git and needs no network for a mod (leave `modsCacheDir` unset on
 the host).
+
+**The engine moves on, and a remote mod does not see it.** Its hooks are compiled without a look at their types, so `npm run mods:typecheck`,
+after a build, checks every mod of `mods.lock.json` against the engine as it is now. Run it after a change to anything a mod may call;
+the merge gate does.
 
 **Updating is a decision, never automatic.** `npm run mods:update -- <namespace>` resolves the entry's `ref` to the
 commit it names now and rewrites its `commit`: in the server config when its map names the mod

@@ -5,19 +5,21 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import type { LandscapeObject } from '@runejs/filestore';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { BONES, BONES_NEEDED, Stage, TRAIBORN_KEY, bonesStillNeeded, giveOrDrop, handOverBones, owns, setStage, stageOf } from './stages';
+import type { LandscapeObject } from '@runejs/filestore';
+import { BONES, BONES_NEEDED, Stage, TRAIBORN_KEY, bonesStillNeeded, handOverBones, owns, setStage, stageOf } from './stages';
 
 /**
  * Wizard Traiborn on the first floor of the Wizards' Tower: his key, sealed away by a ritual that wants 25 bones.
  * 2004scape's traiborn.rs2 for the conversation and its moods; the rework's bone hand-over is the OSRS wiki
  * transcript's (all the bones carried in one go, "You give Traiborn X sets of bones", how many more he needs), which
- * capture 1843 shows for a full 25; the spell is 2009scape's TraibornDialogue: he chants with qip_ds_bones_wizard_anim
- * while his wardrobe of valuable stuff (17434, qip_ds_wizards_key_wardrobe_magic, rising with
- * qip_ds_wardrobe_appear) comes up out of the floor, he opens it (human_openchest), and it goes again. 2004scape's
+ * capture 1843 shows for a full 25. The spell is that capture's too (t9883-9897): he chants with
+ * qip_ds_bones_wizard_anim and the bones' magic on him, his wardrobe of valuable stuff (17434) comes up out of the
+ * floor, he opens it, and it sinks again as he hands over the key. 2004scape's
  * boxes about bones in a circle and arms waved went with the rework: capture 1843 has none.
  *
  * The OSRS "Talk about Demon Slayer." menu in front of it all is later (2004scape and 2009scape have the key as one
@@ -25,12 +27,23 @@ import { BONES, BONES_NEEDED, Stage, TRAIBORN_KEY, bonesStillNeeded, giveOrDrop,
  */
 const WARDROBE = 17434;
 const SPINACH_ROLL = 'rs:spinach_roll';
-/** 2009scape's tile and turn for it, beside him. */
-const WARDROBE_AT = { x: 3113, y: 3161, level: 1, orientation: 1 };
+/** Set cornerwise (shape 11) in his room's north-west, as recorded; the 435's room has that tile free. */
+const WARDROBE_AT = { x: 3111, y: 3163, level: 1, type: 11, orientation: 3 };
+const WARDROBE_SINKS = 4600;
 const SPELL_ANIMATION = 4602;
+/** qip_ds_bone_spotanim, on Traiborn as he chants. */
+const BONE_MAGIC = 777;
 const OPEN_ANIMATION = 536;
-/** How long the wardrobe stands, 2009scape's. */
-const WARDROBE_TICKS = 7;
+const SOUNDS = {
+    spell: 'rs:sound/ds_bone_spell',
+    appears: 'rs:sound/ds_cupboard_appear',
+    opens: 'rs:sound/chest_open',
+    sinks: 'rs:sound/ds_cupboard_dissappear',
+};
+/** Ticks from the wardrobe's rising: he opens it, it sinks (and he hands over the key), it is gone. */
+const OPENS_AT = 2;
+const SINKS_AT = 4;
+const GONE_AT = 14;
 
 type Label = 'menu' | 'thingummywut' | 'teachMe' | 'keyAsked' | 'lookingAfter' | 'knight' | 'spinach' | 'justTell' | 'keysAround' | 'beOff';
 
@@ -140,7 +153,7 @@ const parts = (player: Player): Parts<Label> => {
         ],
         spinach: goTo => [
             player => [Mood.happy, `Yes please.`],
-            execute(() => giveOrDrop(player, SPINACH_ROLL)),
+            execute(() => giveOrDrop(player, { itemId: gameId(SPINACH_ROLL), amount: 1 })),
             item => [
                 SPINACH_ROLL,
                 `Traiborn digs around in the pockets of his robes. After a few moments he triumphantly presents you with a spinach roll.`,
@@ -235,16 +248,20 @@ const takeBones = (player: Player, most: number): number => {
 
 const bonesCarried = (player: Player): number => BONES.reduce((sum, bones) => sum + player.inventory.amount(gameId(bones)), 0);
 
-/** The wardrobe out of the floor and open, and gone again: for the player alone, in their personal instance. */
+/** The wardrobe out of the floor, open and sinking again, for the player alone; it goes by itself once it has sunk. */
 const ritual = async (player: Player, npc: Npc): Promise<void> => {
-    const wardrobe = { objectId: WARDROBE, ...WARDROBE_AT, type: 10 } as LandscapeObject;
-    player.personalInstance.spawnGameObject(wardrobe);
+    const wardrobe = { objectId: WARDROBE, ...WARDROBE_AT } as LandscapeObject;
+    const instance = player.personalInstance;
+    instance.spawnGameObject(wardrobe);
+    player.playSound(SOUNDS.appears);
     npc.face(new Position(WARDROBE_AT.x, WARDROBE_AT.y, WARDROBE_AT.level));
+    await activeWorld.ticks(OPENS_AT);
     npc.playAnimation(OPEN_ANIMATION);
-    await activeWorld.ticks(WARDROBE_TICKS - 2);
-    npc.face(player);
-    await activeWorld.ticks(2);
-    player.personalInstance.despawnGameObject(wardrobe);
+    player.playSound(SOUNDS.opens);
+    await activeWorld.ticks(SINKS_AT - OPENS_AT);
+    instance.animateGameObject(wardrobe, WARDROBE_SINKS);
+    player.playSound(SOUNDS.sinks);
+    void activeWorld.ticks(GONE_AT - SINKS_AT).then(() => instance.despawnGameObject(wardrobe));
 };
 
 /** How the bone hunt goes: the bones carried handed in, how many more, and the key when they are all in. */
@@ -282,30 +299,30 @@ const findingBones = async (player: Player, npc: Npc): Promise<void> => {
         ]);
         return;
     }
-    let keyGiven = false;
-    const handOverKey = (): void => {
-        if (!keyGiven) {
-            keyGiven = true;
-            giveOrDrop(player, TRAIBORN_KEY);
-        }
-    };
-    await dialogue(participants, [
+    const handOverKey = evenIfTheyLeave(player, () => giveOrDrop(player, { itemId: gameId(TRAIBORN_KEY), amount: 1 }));
+    const chanted = await dialogue(participants, [
         text => given,
         traiborn => [Mood.happy, `Hurrah! That's all ${BONES_NEEDED} sets of bones.`],
-        execute(() => npc.playAnimation(SPELL_ANIMATION)),
+        execute(() => {
+            npc.playAnimation(SPELL_ANIMATION);
+            npc.playGraphics({ id: BONE_MAGIC, height: 0, delay: 0 });
+            player.playSound(SOUNDS.spell);
+        }),
         traiborn => [
             Mood.confused,
             `Wings of dark and colour too, Spreading in the morning dew; Locked away I have a key; Return it now, please, unto me.`,
         ],
-        execute(() => {
-            void ritual(player, npc);
-            handOverKey();
-        }),
-        item => [TRAIBORN_KEY, `Traiborn hands you a key.`],
-        player => [Mood.happy, `Thank you very much.`],
-        traiborn => [Mood.happy, `Not a problem for a friend of Sir What's-his-face.`],
     ]);
-    // All 25 are in: the key is the player's even if they walked off before he got it out
+    if (chanted) {
+        await ritual(player, npc);
+        handOverKey();
+        await dialogue(participants, [
+            item => [TRAIBORN_KEY, `Traiborn hands you a key.`],
+            player => [Mood.happy, `Thank you very much.`],
+            traiborn => [Mood.happy, `Not a problem for a friend of Sir What's-his-face.`],
+        ]);
+    }
+    // All 25 are in: the key is the player's even if they walked off, or left the world, before he got it out
     handOverKey();
 };
 

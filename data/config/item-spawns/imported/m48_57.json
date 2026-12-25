@@ -1,0 +1,104 @@
+[
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3097,
+        "spawn_y": 3695,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3099,
+        "spawn_y": 3684,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3099,
+        "spawn_y": 3688,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3100,
+        "spawn_y": 3697,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3101,
+        "spawn_y": 3702,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3103,
+        "spawn_y": 3688,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3105,
+        "spawn_y": 3679,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3105,
+        "spawn_y": 3694,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3109,
+        "spawn_y": 3691,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3109,
+        "spawn_y": 3697,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_bar",
+        "spawn_x": 3111,
+        "spawn_y": 3657,
+        "respawn": 500
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3112,
+        "spawn_y": 3682,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3112,
+        "spawn_y": 3686,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3112,
+        "spawn_y": 3695,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3114,
+        "spawn_y": 3690,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_bolt",
+        "spawn_x": 3116,
+        "spawn_y": 3701,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3117,
+        "spawn_y": 3696,
+        "respawn": 100
+    }
+]

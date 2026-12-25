@@ -61,5 +61,15 @@ const talkToAction: npcInteractionActionHandler = details => {
 
 export default {
     pluginId: 'rs:karim',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:alkharid_karim', options: 'talk-to', walkTo: true, handler: talkToAction }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:alkharid_karim',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToAction,
+        },
+    ],
 };

@@ -7,7 +7,7 @@ import { CITIZENS, citizenTalk } from './citizens';
 import { BARBARIANS, GNOMES, GNOME_WOMEN, MONKS, barbarianTalk, gnomeTalk, gnomeWomanTalk, monkTalk } from './common-kinds';
 
 /**
- * What the common people of 2006 say when spoken to: the towns' men and women, monks, barbarians and gnomes. Each is
+ * What the common people of 2006 say when spoken to: the towns' men and women, monks, barbarians, gnomes and gnome troops. Each is
  * heard last, after anything a quest (classic or dynamic) has to say through the same NPC, as classic-talk orders
  * them; an NPC with lines of its own elsewhere keeps them.
  */
@@ -17,7 +17,6 @@ const pick = <T>(choices: T[]): T => choices[randomBetween(0, choices.length - 1
 const talk =
     (opening: DialogueTree, conversation: (action: NpcInteractionAction) => DialogueTree) => async (action: NpcInteractionAction) => {
         const { player, npc } = action;
-        npc.face(player, false);
         await dialogue([player, { npc, key: 'npc' }], [...opening, ...conversation(action)]);
     };
 

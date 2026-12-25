@@ -1,4 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
+import { rollAlways } from '@engine/util/rng';
+import { SPELL, flightCycles, flightTicks } from '@plugins/combat/core/projectiles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -6,7 +8,7 @@ import type { Lockstep } from './time';
 
 /**
  * NPCs given their combat from 2004scape by `npm run npcs:combat-2004scape`: a hill giant, which had none and was
- * "You can't attack that.", now fights with its own swing, block and death, and leaves big bones; a lesser demon,
+ * "You can't attack this npc.", now fights with its own swing, block and death, and leaves big bones; a lesser demon,
  * aggressive within two tiles, comes for a player who stands near it.
  */
 const id = (key: string): number => findItem(key)!.gameId;
@@ -48,7 +50,7 @@ describe('a hill giant', () => {
     });
 
     it("is fought, swinging and blocking with the giant's own animations", () => {
-        expect(messages(fight)).not.toContain("You can't attack that.");
+        expect(messages(fight)).not.toContain("You can't attack this npc.");
         expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
         expect(npcAnimations(fight)).toEqual(expect.arrayContaining([GIANT_BLOCK]));
     });
@@ -187,7 +189,7 @@ describe("a goblin's later copy", () => {
     });
 
     it('is fought as the goblin it copies', () => {
-        expect(messages(fight)).not.toContain("You can't attack that.");
+        expect(messages(fight)).not.toContain("You can't attack this npc.");
         expect(fight.some(observation => observation.type === 'npc.hit' && Number(observation.damage) > 0)).toBe(true);
     });
 });
@@ -206,7 +208,6 @@ describe.each([
     ['a Defiler', 'rs:defiler', 3920, 99],
     // Not aggressive: the player strikes first, and it fights back
     ['a pyrefiend', 'rs:pyrefiend', 1582, 99, 'Pyrefiend'],
-    ['a fire wizard', 'rs:fire_wizard', 1162, 99, 'Fire Wizard'],
     // r231: a ranged blow from beside the player, nothing flying
     ['a dust devil', 'rs:dust_devil', 1557, 99, 'Dust devil'],
     // Section 3f: the death spawn and gorak set upon a player; the icefiend and the tortoise's riders are struck first
@@ -252,6 +253,48 @@ describe.each([
 });
 
 /**
+ * The Fire Wizard's Fire Strike (1162, max 4), struck first as it is not aggressive. Its spell lands or splashes by the
+ * dice, so they are fixed: each roll comes out just short of half-way, which picks it and not his Weaken. At Defence 1 the wizard's
+ * roll is then the higher, for 2 of its 4; at 99 the player's is.
+ */
+describe.each([
+    ['lands on a player with Defence 1, for 2', 1, 101, [2]],
+    ['splashes on a player with Defence 99, and shows no hit', 99, 85, []],
+])("a fire wizard's Fire Strike", (outcome, defence, graphic, hits) => {
+    const CAST = 1162;
+    let scene: Scene;
+    let castAt = -1;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 149 });
+        scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99 } });
+        await scene.spawnNpc('rs:fire_wizard', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
+        const { player, time } = await scene.begin();
+        rollAlways(0.49);
+        const wizard = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Fire Wizard')!;
+        await player.click(wizard.ref, 'Attack');
+        const cast = await time.until({ observation: 'npc.animation', where: { animation: CAST }, maxTicks: 20 });
+        castAt = Number(cast.observations.find(({ type, animation }) => type === 'npc.animation' && animation === CAST)?.tick ?? -1);
+        // One cast's flight, and not yet the next cast's
+        seen = [...cast.observations, ...(await time.advance(3)).observations];
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(outcome, () => {
+        expect(castAt).toBeGreaterThan(0);
+        expect(seen.filter(({ type, id }) => type === 'self.graphic' && (id === 101 || id === 85)).map(({ id }) => id)).toEqual([graphic]);
+        const landed = seen.filter(({ type }) => type === 'self.hit');
+        expect(landed.map(({ damage }) => damage)).toEqual(hits);
+        // An NPC's spell lands after its flight's whole ticks (2004scape's npc_spell_success)
+        expect(landed.map(({ tick }) => Number(tick) - castAt)).toEqual(hits.map(() => flightTicks(flightCycles(SPELL, 1))));
+    });
+});
+
+/**
  * An iron dragon, which in 2006 breathed from afar as well as up close (a Tip.It guide of 14 October 2006): it
  * breathes its own fire (4682 on its own rig, flying 54) at a player out of its reach.
  */
@@ -263,7 +306,8 @@ describe('an iron dragon', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 151 });
         scene.placePlayer({ at: AT, skills: { defence: 99, hitpoints: 99 } });
-        await scene.spawnNpc('rs:iron_dragon', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
+        // As far off as it looks
+        await scene.spawnNpc('rs:iron_dragon', { x: AT.x + 3, y: AT.y }, 'WEST', { respawn: false });
         const { time } = await scene.begin();
         seen = (await time.until({ observation: 'npc.animation', where: { animation: FAR_BREATH }, maxTicks: 60 })).observations;
     }, 240_000);

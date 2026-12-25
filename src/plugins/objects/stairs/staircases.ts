@@ -24,8 +24,10 @@ export interface Staircase {
 }
 
 export const STAIRCASE_IDS = [
-    1722, 1723, 1725, 1726, 1738, 1739, 1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536,
-    12537, 12538, 11724, 11725, 11729, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155,
+    1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 4620, 4622, 4625, 4626, 1743, 1744, 1738, 1739,
+    1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
+    5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155, 4493, 4494, 4495, 4496, 10525, 10526,
+    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281,
 ];
 
 /**
@@ -36,6 +38,16 @@ export const STAIRCASE_IDS = [
 export const STRAIGHT_UP_OR_DOWN_IDS = [1738, 1739, 1740];
 
 export const STAIRCASES: Staircase[] = [
+    // The Ectofuntus: up to its bone grinder, and round and down to the pool of ectoplasm. Recorded (OSRS 1846 t6117 and t6171,
+    // 377 t21, t57, t992 and t1009), but for the topmost flight, which is the Shortest Path data's, as are all of these
+    { id: 5280, at: [3666, 3518, 0], by: { dx: 0, dy: 5, dlevel: 1 }, where: 'the Ectofuntus - level 0' },
+    { id: 5281, at: [3666, 3520, 1], by: { dx: 0, dy: -5, dlevel: -1 }, where: 'the Ectofuntus - level 1' },
+    { id: 5263, at: [3689, 9887, 3], to: [3688, 9888, 2], where: 'the pool of slime - level 3' },
+    { id: 5262, at: [3689, 9887, 2], to: [3692, 9887, 3], where: 'the pool of slime - level 2' },
+    { id: 5263, at: [3672, 9887, 2], to: [3675, 9888, 1], where: 'the pool of slime - level 2' },
+    { id: 5262, at: [3672, 9887, 1], to: [3671, 9886, 2], where: 'the pool of slime - level 1' },
+    { id: 5263, at: [3684, 9887, 1], to: [3683, 9888, 0], where: 'the pool of slime - level 1' },
+    { id: 5262, at: [3684, 9887, 0], to: [3687, 9887, 1], where: 'the pool of slime - level 0' },
     { id: 1722, at: [2662, 3321, 0], to: [2665, 3321, 1], where: 'Ardougne House - level 0' },
     { id: 1722, at: [3259, 3446, 0], to: [3259, 3449, 1], where: 'Varrock Museum - level 0' },
     { id: 1722, at: [3099, 3266, 0], to: [3102, 3266, 1], where: 'Draynor Morgans house - level 0' },
@@ -186,9 +198,9 @@ export const STAIRCASES: Staircase[] = [
     { id: 9584, at: [3024, 3261, 1], to: [3025, 3261, 0], where: 'Port Sarim - level 1' },
     { id: 9584, at: [3026, 3248, 1], to: [3025, 3248, 0], where: 'Port Sarim - level 1' },
     // The manor's stairs to the vampire's crypt and back (2004Scape's cryptstairsdown and cryptstairsup), walked rather
-    // than climbed, and without a word
-    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement' },
-    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up' },
+    // than climbed. What they say is on a video uploaded 21 October 2006 (LfUTWKG5Ey4, 2:22 and 2:43)
+    { id: 2616, at: [3115, 3357, 0], to: [3077, 9771, 0], where: 'Draynor Manor - to the basement', line: 'You walk down the stairs...' },
+    { id: 2617, at: [3077, 9768, 0], to: [3115, 3356, 0], where: 'Draynor Manor - basement, up', line: 'You walk up the stairs...' },
     // Up out of the dungeons (Lost City 377's stairs.rs2)
     { id: 1734, at: [2569, 9522, 0], to: [2569, 3121, 0], where: 'Yanille dungeon, outside of town' },
     { id: 1734, at: [2603, 9478, 0], to: [2606, 3078, 0], where: 'Yanille town dungeon' },
@@ -198,6 +210,12 @@ export const STAIRCASES: Staircase[] = [
     { id: 1734, at: [3044, 10324, 0], to: [3045, 3927, 0], where: 'Wilderness dungeon' },
     // Out of the pit under Yanille's dungeon, where a slip on the ledge or the monkey bars lands
     { id: 2316, at: [2578, 9584, 0], to: [2567, 9524, 0], where: 'Yanille dungeon pit', line: 'You go up the stairs...' },
+    // Brimhaven Dungeon's two (Lost City 289's karam_dungeon.rs2, and OSRS's landings in the Shortest Path data); both of
+    // the second pair's are recorded (OSRS 90, 1104)
+    { id: 5094, at: [2648, 9592, 0], to: [2643, 9595, 2], where: 'Brimhaven Dungeon - north, up' },
+    { id: 5096, at: [2644, 9593, 2], to: [2649, 9591, 0], where: 'Brimhaven Dungeon - north, down' },
+    { id: 5097, at: [2635, 9514, 0], to: [2636, 9510, 2], where: 'Brimhaven Dungeon - south, up' },
+    { id: 5098, at: [2635, 9511, 2], to: [2636, 9517, 0], where: 'Brimhaven Dungeon - south, down' },
     // Falador's, from the 2006 rework, which no recording climbs: OSRS's landings (the Shortest Path data, by Jagex's names;
     // the recorded climbs of Falador's ladders are where it has them). A broad staircase keeps the player on their side.
     { id: 11724, at: [2968, 3347, 0], to: [2968, 3348, 1], where: 'Falador, the wall by the castle' },
@@ -259,6 +277,17 @@ export const STAIRCASES: Staircase[] = [
     // OSRS's landings (the Shortest Path data)
     { id: 7057, at: [3090, 3251, 0], to: [3093, 3251, 1], where: 'Draynor Village' },
     { id: 7056, at: [3091, 3251, 1], to: [3089, 3251, 0], where: 'Draynor Village' },
+    // Map squares 33_76 and 38_71 copy Draynor Village and the lighthouse: their landings are those, shifted across
+    { id: 7057, at: [2130, 4915, 0], to: [2133, 4915, 1], where: 'the copy of Draynor Village' },
+    { id: 7056, at: [2131, 4915, 1], to: [2129, 4915, 0], where: 'the copy of Draynor Village' },
+    { id: 4568, at: [2442, 4600, 0], to: [2441, 4601, 1], where: 'the copy of the lighthouse - level 0' },
+    { id: 4569, at: [2442, 4600, 1], to: [2441, 4601, 2], down: [2442, 4602, 0], where: 'the copy of the lighthouse - level 1' },
+    { id: 4570, at: [2442, 4601, 2], to: [2442, 4602, 1], where: 'the copy of the lighthouse - level 2' },
+    // Two houses in map square 44_79: no source names them; their stairs face as the Varrock Museum's and land as those do
+    { id: 1722, at: [2841, 5093, 0], to: [2841, 5096, 1], where: 'square 44_79, west - level 0' },
+    { id: 1723, at: [2841, 5094, 1], to: [2841, 5092, 0], where: 'square 44_79, west - level 1' },
+    { id: 1722, at: [2853, 5093, 0], to: [2853, 5096, 1], where: 'square 44_79, east - level 0' },
+    { id: 1723, at: [2853, 5094, 1], to: [2853, 5092, 0], where: 'square 44_79, east - level 1' },
     // UNVERIFIED (CW-31): the Black Knights' Fortress's spirals, beside the top as Port Sarim's of the same turn, and beside the
     // foot below it; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
     { id: 17143, at: [3010, 3515, 0], to: [3012, 3515, 1], where: "Black Knights' Fortress - level 0" },
@@ -267,4 +296,100 @@ export const STAIRCASES: Staircase[] = [
     { id: 17155, at: [3010, 3516, 3], to: [3010, 3515, 2], where: "Black Knights' Fortress - level 3, west" },
     { id: 17143, at: [3029, 3506, 2], to: [3028, 3507, 3], where: "Black Knights' Fortress - level 2, east" },
     { id: 17155, at: [3029, 3507, 3], to: [3028, 3507, 2], where: "Black Knights' Fortress - level 3, east" },
+    // The lighthouse's north of the Barbarian Outpost, a tick after the player gets there, as recorded (cap90 t4603); OSRS's
+    // landings (the Shortest Path data)
+    { id: 4568, at: [2506, 3640, 0], to: [2505, 3641, 1], where: 'the lighthouse - level 0' },
+    { id: 4569, at: [2506, 3640, 1], to: [2505, 3641, 2], down: [2506, 3642, 0], where: 'the lighthouse - level 1' },
+    { id: 4570, at: [2506, 3641, 2], to: [2506, 3642, 1], where: 'the lighthouse - level 2' },
+    // Burthorpe Castle's, up, and the games room's under it (Lost City 377, stairs.rs2; OSRS lands there too, cap3252 t4164 to
+    // t5016). The two between the castle and the games room land here or there (burthorpe.plugin.ts)
+    { id: 4626, at: [2897, 3566, 0], to: [2897, 3569, 1], where: 'Burthorpe Castle' },
+    // As recorded both ways (OSRS cap1788 t6633 and t6659)
+    { id: 10525, at: [3446, 2911, 0], to: [3449, 2911, 1], where: "Nardah, the mayor's house" },
+    { id: 10526, at: [3447, 2911, 1], to: [3445, 2911, 0], where: "Nardah, the mayor's house" },
+    { id: 4625, at: [2897, 3567, 1], to: [2897, 3565, 0], where: 'Burthorpe Castle' },
+    { id: 4620, at: [2207, 4935, 1], to: [2207, 4938, 0], where: 'Burthorpe games room' },
+    { id: 4622, at: [2207, 4935, 0], to: [2207, 4934, 1], where: 'Burthorpe games room' },
+    { id: 4620, at: [2212, 4942, 1], to: [2212, 4940, 0], where: 'Burthorpe games room' },
+    { id: 4622, at: [2212, 4941, 0], to: [2212, 4944, 1], where: 'Burthorpe games room' },
+    // West Ardougne's plague house and the Rehnisons' (Lost City 377, plaguehouse.rs2 and rehnisons.rs2; OSRS lands there too)
+    { id: 2522, at: [2536, 3268, 0], to: [2537, 9670, 0], where: 'West Ardougne plague house', line: 'You walk down the stairs...' },
+    { id: 2523, at: [2536, 9671, 0], to: [2536, 3271, 0], where: 'West Ardougne plague house', line: 'You walk up the stairs...' },
+    { id: 2539, at: [2527, 3332, 0], to: [2527, 3331, 1], where: 'the Rehnisons', line: 'You walk up the stairs.' },
+    { id: 2540, at: [2527, 3332, 1], to: [2527, 3331, 0], where: 'the Rehnisons', line: 'You walk down the stairs.' },
+    // Ardougne's, east and west (Lost City 377, stairs.rs2)
+    { id: 1736, at: [2662, 3291, 1], to: [2662, 3294, 0], where: 'Ardougne house' },
+    { id: 1736, at: [2647, 3302, 1], to: [2645, 3302, 0], where: 'Ardougne house' },
+    { id: 1736, at: [2648, 3295, 1], to: [2648, 3293, 0], where: 'Ardougne house' },
+    { id: 1736, at: [2530, 3317, 1], to: [2530, 3320, 0], where: 'West Ardougne house' },
+    { id: 1736, at: [2526, 3292, 1], to: [2526, 3290, 0], where: 'West Ardougne church' },
+    { id: 1736, at: [2516, 3425, 1], to: [2516, 3423, 0], where: 'Baxtorian Falls, the guide' },
+    { id: 1737, at: [2662, 3291, 0], to: [2661, 3291, 1], where: 'Ardougne house' },
+    { id: 1737, at: [2646, 3302, 0], to: [2648, 3301, 1], where: 'Ardougne house' },
+    { id: 1737, at: [2648, 3294, 0], to: [2649, 3296, 1], where: 'Ardougne house' },
+    { id: 1737, at: [2530, 3317, 0], to: [2529, 3317, 1], where: 'West Ardougne house' },
+    { id: 1737, at: [2526, 3291, 0], to: [2527, 3293, 1], where: 'West Ardougne church' },
+    { id: 1737, at: [2516, 3424, 0], to: [2517, 3426, 1], where: 'Baxtorian Falls, the guide' },
+    // The Slayer Tower's, as OSRS records them climbed (4493: cap4056 t2611; 4494: cap100; 4495: cap1142 t776; 4496: cap91
+    // t15918, and more of each: research/WAYS-2006.md). Lost City 377 has no landing for them
+    { id: 4493, at: [3434, 3537, 0], to: [3433, 3537, 1], where: 'Slayer Tower - ground floor' },
+    { id: 4494, at: [3434, 3537, 1], to: [3438, 3537, 0], where: 'Slayer Tower - first floor, down' },
+    { id: 4495, at: [3413, 3540, 1], to: [3417, 3540, 2], where: 'Slayer Tower - first floor, up' },
+    { id: 4496, at: [3415, 3540, 2], to: [3412, 3540, 1], where: 'Slayer Tower - top floor' },
+    // The Dark Wizards' Tower and the Rogues' Castle: up in the one, and up to and down from the first floor of the other, as OSRS
+    // records them (cap469; cap462, cap463 and cap464; research/WAYS-2006.md).
+    // UNVERIFIED (MR-38): the rest by the rule that spirals of this kind land by their turn alone, as three others recorded in
+    // full do. A recording of one climbed down would settle it.
+    { id: 11888, at: [2907, 3334, 0], to: [2908, 3336, 1], where: "Dark Wizards' Tower - ground floor" },
+    { id: 11889, at: [2907, 3334, 1], to: [2908, 3336, 2], down: [2909, 3335, 0], where: "Dark Wizards' Tower - first floor" },
+    { id: 11890, at: [2908, 3335, 2], to: [2909, 3335, 1], where: "Dark Wizards' Tower - top floor" },
+    { id: 14735, at: [3280, 3936, 0], to: [3282, 3936, 1], where: "Rogues' Castle - ground floor" },
+    { id: 14736, at: [3280, 3936, 1], to: [3282, 3936, 2], down: [3281, 3935, 0], where: "Rogues' Castle - first floor" },
+    { id: 14736, at: [3280, 3936, 2], to: [3282, 3936, 3], down: [3281, 3935, 1], where: "Rogues' Castle - second floor" },
+    { id: 14737, at: [3281, 3936, 3], to: [3281, 3935, 2], where: "Rogues' Castle - top floor" },
+    // Within Yanille's Agility Dungeon, to its deeper part and back (Lost City 377, stairs.rs2)
+    { id: 1728, at: [2620, 9497, 0], to: [2620, 9566, 0], where: 'Yanille dungeon - part a' },
+    { id: 1729, at: [2620, 9562, 0], to: [2621, 9496, 0], where: 'Yanille dungeon - part b' },
 ];
+
+type ByTurn = readonly (readonly [dx: number, dy: number])[];
+/**
+ * The Tree Gnome Stronghold's spirals, and Miscellania's: landing by the way each is turned (west, north, east, south), from its
+ * own tile (Lost City 377, stairs.rs2, loc_1742 and loc_1744).
+ */
+// UNVERIFIED (CW-36): Miscellania's middle floors (1743), which Lost City leaves out, land as the ones above and below them do.
+// A recording of one climb would settle it.
+const UP_BY_TURN: ByTurn = [
+    [2, 0],
+    [0, -1],
+    [-1, 1],
+    [1, 2],
+];
+const DOWN_BY_TURN: ByTurn = [
+    [0, -1],
+    [-1, 0],
+    [0, 1],
+    [1, 0],
+];
+/** The top stands a tile off the foot, by the turn too. */
+const TOP_FROM_FOOT: ByTurn = [
+    [1, 0],
+    [0, 0],
+    [0, 1],
+    [1, 1],
+];
+
+export const spiralLanding = (
+    { objectId, x, y, level, orientation }: { objectId: number; x: number; y: number; level: number; orientation: number },
+    way: 'up' | 'down',
+): [x: number, y: number, level: number] | null => {
+    const turn = orientation & 3;
+    if (way === 'up' && (objectId === 1742 || objectId === 1743)) {
+        return [x + UP_BY_TURN[turn][0], y + UP_BY_TURN[turn][1], level + 1];
+    }
+    if (way === 'down' && (objectId === 1744 || objectId === 1743)) {
+        const [fromX, fromY] = objectId === 1743 ? TOP_FROM_FOOT[turn] : [0, 0];
+        return [x + fromX + DOWN_BY_TURN[turn][0], y + fromY + DOWN_BY_TURN[turn][1], level - 1];
+    }
+    return null;
+};

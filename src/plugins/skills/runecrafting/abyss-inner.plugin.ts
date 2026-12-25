@@ -5,10 +5,10 @@ import { randomBetween } from '@engine/util/rng';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { Mood } from '@plugins/quests/mesanim';
-import { hasDegradedPouches, repairPouches } from '@plugins/skills/runecrafting/essence-pouches.plugin';
-import { altars } from '@plugins/skills/runecrafting/runecrafting-constants';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { Mood } from '@plugins/quests/mesanim';
+import { anotherSmallPouch, hasDegradedPouches, hasSmallPouch, repairPouches } from '@plugins/skills/runecrafting/essence-pouches.plugin';
+import { altars } from '@plugins/skills/runecrafting/runecrafting-constants';
 
 /**
  * The Abyss's inner ring (13 June 2005): a rift to every altar but the Astral, no talisman or tiara needed (OSRS wiki:
@@ -35,7 +35,7 @@ const RIFTS: Record<string, string> = {
     'rs:object/7140': 'mind',
     'rs:object/7141': 'blood',
 };
-const RIFT_QUESTS: Record<string, string> = { cosmic: 'rs:lost_city', law: 'rs:troll_stronghold', death: 'rs:mournings_end_part_ii' };
+const RIFT_QUESTS: Record<string, string> = { cosmic: 'rs:lost_city', law: 'rs:troll_stronghold', death: 'rs:mournings_ends_part_2' };
 const SHUT = ['blood', 'soul'];
 
 const exitThrough: objectInteractionActionHandler = ({ player, object }) => {
@@ -59,7 +59,7 @@ const exitThrough: objectInteractionActionHandler = ({ player, object }) => {
  * The Dark mage at the centre of the inner ring (OSRS wiki: Dark Mage (Abyss), 3039 4834), holding the rift open. His
  * lines are the RuneScape wiki's Transcript:Dark mage (revision 33701725, from before OSRS rewrote them); the pouch
  * repair's are Lost City 377's, which cites a video of it (youtube lVqdhR0n0CA at 1:02). He offers help when a pouch
- * is worn or the Abyssal book is lost, from the inventory and the bank alike.
+ * is worn, or the Abyssal book or the small pouch is lost, from the inventory and the bank alike.
  */
 const BOOK = 'rs:abyssal_book';
 
@@ -69,6 +69,7 @@ const ownsBook = (player: Player): boolean =>
 const talkToDarkMage: npcInteractionActionHandler = async ({ player, npc }) => {
     const degraded = hasDegradedPouches(player);
     const lostBook = !ownsBook(player);
+    const lostPouch = !hasSmallPouch(player);
 
     const okSorry: DialogueTree = [
         player => [Mood.sad, `Ok, sorry.`],
@@ -127,6 +128,17 @@ const talkToDarkMage: npcInteractionActionHandler = async ({ player, npc }) => {
         execute(() => giveOrDrop(player, { itemId: gameId(BOOK), amount: 1 })),
         mage => [Mood.neutral, `Here, take it, it is important to pool our research. Now leave me be, I must concentrate!`],
     ];
+    // UNVERIFIED (MR-91): the words; that he replaces it is the RuneScape wiki's (30 November 2006). A film of one who asks would settle them
+    const anotherPouch: DialogueTree = [
+        player => [Mood.neutral, `Can I have another small pouch? I seem to have misplaced the one I was given.`],
+        execute(() => {
+            const itemId = anotherSmallPouch(player);
+            if (itemId !== null) {
+                giveOrDrop(player, { itemId, amount: 1 });
+            }
+        }),
+        mage => [Mood.neutral, `Here, take it. Now leave me be, I must concentrate!`],
+    ];
     const repair: DialogueTree = [
         player => [Mood.quiz, `I think my essence pouches might be degrading... Can you restore them for me?`],
         execute(() => repairPouches(player)),
@@ -142,6 +154,7 @@ const talkToDarkMage: npcInteractionActionHandler = async ({ player, npc }) => {
         mage => [Mood.angry, `What? Oh... Very well. What did you want?`],
         options => [
             ...(lostBook ? [`Can I have another Abyssal book?`, anotherBook] : []),
+            ...(lostPouch ? [`Can I have another small pouch?`, anotherPouch] : []),
             ...(degraded ? [`Can you repair my pouches?`, repair] : []),
             `Actually, I can't think of anything right now...`,
             nothing,
@@ -149,7 +162,7 @@ const talkToDarkMage: npcInteractionActionHandler = async ({ player, npc }) => {
     ];
 
     const choices: (string | DialogueTree)[] = [`Why not?`, whyNot(), `What are you doing here?`, whatDoing()];
-    if (degraded || lostBook) {
+    if (degraded || lostBook || lostPouch) {
         choices.push(`I need your help with something...`, help);
     }
     choices.push(`Ok, Sorry.`, okSorry);
@@ -164,6 +177,14 @@ export default {
     pluginId: 'rs:abyss_inner',
     hooks: [
         { type: 'object_interaction', objectIds: Object.keys(RIFTS), options: 'exit-through', walkTo: true, handler: exitThrough },
-        { type: 'npc_interaction', npcs: 'rs:dark_mage:2262', options: 'talk-to', walkTo: true, handler: talkToDarkMage },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:dark_mage:2262',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToDarkMage,
+        },
     ],
 };

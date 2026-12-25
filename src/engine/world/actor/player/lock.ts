@@ -9,14 +9,25 @@ import type { Position } from '@engine/world/position';
  *   cutscene moves the player itself, so this is not a delay: a delay would stop scripted movement as well.
  * - `encounter`: leaving. The player fights, eats and uses interfaces as usual, but cannot step out of the
  *   encounter's bounds, be teleported out of them, or log out, until whatever holds them lets go.
+ * - `room`: leaving, but by logging out. The player is somewhere they stay until they have done what is wanted of them, over a
+ *   logout too, which is for whoever holds them to see to.
+ * - `death`: using or dropping what they carry, which falls or is kept as they stand. Their prayers they may still
+ *   change. Walking and the world are refused by the death's own delay.
  */
-export type HoldKind = 'cutscene' | 'encounter';
+export type HoldKind = 'cutscene' | 'encounter' | 'room' | 'death';
 
 export interface HoldOptions {
-    /** The tiles an encounter keeps the player on. Without bounds an encounter only refuses logging out. */
+    /** The tiles an encounter or a room keeps the player on. Without bounds an encounter only refuses logging out. */
     bounds?: Area;
     /** What the player is told when they try to leave or log out. */
     message?: string;
+    /** What they are told when they try to log out, when it is not that. */
+    logoutMessage?: string;
+    /**
+     * Whether a blow already on its way to the player, a missile in the air, comes to nothing while the hold is up. A
+     * spell's drain or freeze is applied as it is cast, not as it lands, so this does not stop it.
+     */
+    unhurt?: boolean;
 }
 
 /** Why a hold was broken rather than released by whoever put it up. */
@@ -26,6 +37,8 @@ export interface Hold {
     readonly kind: HoldKind;
     readonly bounds: Area | null;
     readonly message: string;
+    readonly logoutMessage: string;
+    readonly unhurt: boolean;
     readonly held: boolean;
     /** Lets go. Releasing a hold twice is harmless. */
     release(): void;
@@ -36,6 +49,8 @@ export interface Hold {
 const DEFAULT_MESSAGES: Record<HoldKind, string> = {
     cutscene: "You can't do that right now.",
     encounter: 'A magical force keeps you here.',
+    room: 'A magical force keeps you here.',
+    death: '',
 };
 
 /**
@@ -56,6 +71,12 @@ const CUTSCENE_ALLOWED: ReadonlySet<number> = new Set([
     // The client closing its interfaces (a close button): the dialogue it shows is over
     176,
 ]);
+
+/**
+ * Clicks on what the player carries or wears: an item's options, its drop, an item used on something, a spell cast on one. Lost City
+ * 377's engine takes none of them from a player its script holds (OpHeldHandler, OpHeldUHandler, OpHeldTHandler, InvButtonHandler).
+ */
+const ITEM_CLICKS: ReadonlySet<number> = new Set([38, 98, 228, 26, 147, 124, 240, 102, 163, 29, 40, 208, 24, 110, 172, 21]);
 
 /** The logout tab's "Click here to logout" button. */
 export const LOGOUT_BUTTON = 6;
@@ -95,6 +116,8 @@ export class PlayerLock {
             kind,
             bounds: options.bounds ?? null,
             message: options.message ?? DEFAULT_MESSAGES[kind],
+            logoutMessage: options.logoutMessage ?? options.message ?? DEFAULT_MESSAGES[kind],
+            unhurt: options.unhurt ?? false,
             get held() {
                 return held;
             },
@@ -142,10 +165,13 @@ export class PlayerLock {
     }
 
     /**
-     * Whether a packet from the client is played or dropped. Only a cutscene drops input; an encounter's limits are
-     * checked where the player would leave.
+     * Whether a packet from the client is played or dropped. A cutscene drops nearly all input and a death what is done with
+     * items; an encounter's limits are checked where the player would leave.
      */
     public accepts(request: InboundRequest): boolean {
+        if (this.has('death') && ITEM_CLICKS.has(request.opcode)) {
+            return false;
+        }
         if (!this.has('cutscene')) {
             return true;
         }
@@ -168,20 +194,21 @@ export class PlayerLock {
     public logoutRefusal(): string | null {
         const cutscene = this.first('cutscene');
         if (cutscene) {
-            // Unsourced: no such line in Lost City, where only a script's own p_preventlogout refuses a logout, with
-            // its own words (content-377 engine.rs2:252, login_logout/scripts/logout.rs2:14). What 2006 said is open.
+            // UNVERIFIED (CU-1): the words are ours. In Lost City only a script's own p_preventlogout refuses a logout, with
+            // its own words (content-377 engine.rs2:252, login_logout/scripts/logout.rs2:14). A video of 2005-07 with a
+            // logout tried in a cutscene would settle it
             return "You can't log out during a cutscene.";
         }
         const encounter = this.first('encounter');
-        return encounter ? encounter.message : null;
+        return encounter ? encounter.logoutMessage : null;
     }
 
     /**
-     * Whether the player may stand on a tile: false when an encounter's bounds leave it out.
+     * Whether the player may stand on a tile: false when an encounter's or a room's bounds leave it out.
      */
     public mayStandOn(position: Position): boolean {
         for (const hold of this.holds) {
-            if (hold.kind === 'encounter' && hold.bounds && !areaContains(hold.bounds, position)) {
+            if (hold.kind !== 'cutscene' && hold.bounds && !areaContains(hold.bounds, position)) {
                 return false;
             }
         }
@@ -189,10 +216,15 @@ export class PlayerLock {
     }
 
     /**
-     * The message for a refused step or teleport out of an encounter.
+     * The message for a refused step or teleport out of an encounter or a room.
      */
     public get leaveRefusal(): string {
-        return this.first('encounter')?.message ?? DEFAULT_MESSAGES.encounter;
+        return (this.first('encounter') ?? this.first('room'))?.message ?? DEFAULT_MESSAGES.encounter;
+    }
+
+    /** Whether the player is somewhere they may not leave. */
+    public get confined(): boolean {
+        return this.has('encounter') || this.has('room');
     }
 
     /**
@@ -200,6 +232,13 @@ export class PlayerLock {
      */
     public get untouchable(): boolean {
         return this.has('cutscene');
+    }
+
+    /**
+     * Whether a blow that lands now comes to nothing: only while a hold that asked for it is up.
+     */
+    public get unhurt(): boolean {
+        return [...this.holds].some(hold => hold.unhurt);
     }
 
     private first(kind: HoldKind): Hold | null {

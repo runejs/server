@@ -372,7 +372,7 @@
         }
     },
     "rs:dharoks_platebody": {
-        "examine": "Dharok the Wretched's platebody armour.",
+        "examine": "Dharok the Wretched's plate body armour.",
         "tradable": true,
         "weight": 9.979,
         "cache": {
@@ -524,7 +524,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -21,
-                "ranged": -11
+                "ranged": -7
             },
             "defensive_bonuses": {
                 "stab": 85,

@@ -4,14 +4,27 @@ import type { PlayerDefeatAction } from '@engine/action/pipe/player-defeat.actio
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import type { Graphic } from '@engine/world/actor/update-flags';
 import { DamageType } from '@engine/world/actor/update-flags';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
 import { blockAnimationFor } from './attack-styles';
-import { combatStateOf, hitpointsOf, markInCombat, maxHitpointsOf, setHitpoints, topDamageDealer } from './combat-state';
+import {
+    combatStateOf,
+    forgetDamage,
+    hitpointsOf,
+    isWhole,
+    markInCombat,
+    maxHitpointsOf,
+    rememberAttack,
+    setHitpoints,
+    topDamageDealer,
+} from './combat-state';
 import { die } from './death';
-import { npcDetailsOf } from './npc-details';
+import { departuresOf, isOutOfReach } from './departure';
+import { goesUnnoticed, npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
+import { npcSoundsOf, playFightSound } from './sounds';
 
 /**
  * A hit on its way to a target.
@@ -26,6 +39,8 @@ export interface PendingHit extends CombatHit {
     splat?: boolean;
     // Whether the accuracy roll succeeded: a success may still roll no damage, which is a zero, not a miss
     accurate?: boolean;
+    // What content has the target show in place of the blow's own impact (Ahrim's aura)
+    shows?: Graphic;
     // The poison severity the blow carries, when the weapon, ammunition or creature is venomous
     poison?: number;
 }
@@ -50,17 +65,33 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
  * Soft, not strong, though OSRS queues damage as strong. What strong adds there is already done: our queue closes a
  * player's modal interface when a soft task is requested, so a hit closes the bank at the attack, not when its
  * projectile lands (measured in the client). Strong here would also clear the player's weak tasks, which our skilling
- * loops are (woodcutting, mining, cooking and the rest), so every hit would stop them; and it would hold the damage
- * through a delay, which no recording shows. Content that a hit should break listens for `combat_hit` (the home
- * teleport). A ring of recoil's return blow is a hit like any other: the recordings show every hit that lands closing
- * the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1). That ours closes it at the attack
- * rather than the landing is that review's medium, still open.
+ * loops are (woodcutting, mining, cooking and the rest), so every hit would stop them. Content that a hit should break
+ * listens for `combat_hit` (the home teleport). A ring of recoil's return blow is a hit like any other: the recordings
+ * show every hit that lands closing the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1), and
+ * a shot closing it as it is made, never in flight or as it lands (21 of 21).
+ *
+ * A player who teleports leaves the blow behind (departure.ts).
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
+    const departures = departuresOf(target);
     target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT }).then(
-        () => land(target, hit).catch(error => logger.error('Error landing a hit', error)),
+        () => arrive(target, hit, departures).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );
+};
+
+/**
+ * Lands a hit that has come due, unless its target has teleported from under it; damage no one dealt waits for them.
+ */
+const arrive = async (target: Actor, hit: PendingHit, departures: number): Promise<void> => {
+    if (hit.source && departures !== departuresOf(target)) {
+        return;
+    }
+    if (!isOutOfReach(target)) {
+        await land(target, hit);
+    } else if (!hit.source) {
+        queueHit(target, { ...hit, delay: 1 });
+    }
 };
 
 export interface DamageOptions {
@@ -74,20 +105,35 @@ export interface DamageOptions {
     delay?: number;
     // A ring of recoil's return blow, which no ring recoils from in turn
     recoil?: boolean;
+    // Lands now and not on the target's queue: Lost City's ~damage_self, a script hurting its own player. A script that goes on after
+    // a wait does so behind that turn's queue, so a hit put on it would come a tick after the script's own lines
+    atOnce?: boolean;
 }
 
 /**
  * Deals damage that is no swing's, as a boss's special or a hazard does: it lands like any hit (the splat, the
  * `combat_hit` hooks, a defeat or a death), but no roll is made and no protection prayer turns it aside.
  */
-export const dealDamage = (target: Actor, { damage, source = null, kind = 'hit', delay = 0, recoil }: DamageOptions): void => {
-    queueHit(target, { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil });
+export const dealDamage = (
+    target: Actor,
+    { damage, source = null, kind = 'hit', delay = 0, recoil, atOnce = false }: DamageOptions,
+): void => {
+    const hit: PendingHit = { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil };
+    if (!atOnce) {
+        queueHit(target, hit);
+        return;
+    }
+    if (isPlayer(target)) {
+        target.interfaceState.closeAllSlots();
+    }
+    arrive(target, hit, departuresOf(target)).catch(error => logger.error('Error landing a hit', error));
 };
 
 /**
- * The target's block, shown the moment the swing is made rather than when the hit lands, unless the target is
- * already animating this tick: an attack animation outranks a block. `clientDelay` is in client cycles; the
- * game gives an NPC's block a 20-cycle delay behind a player's swing.
+ * The target's block, shown as the attack is made: at once for a blow, and `clientDelay` client cycles on for anything that
+ * flies, when it comes in. Recorded: 12,344 of 12,467 delayed blocks carry their projectile's own landing cycle, and an NPC
+ * struck hand to hand blocks undelayed in the tick of the swing, its hit a tick later. Not shown while the target is
+ * animating this tick already: an attack outranks a block.
  */
 export const showBlock = (target: Actor, clientDelay = 0): void => {
     if (target.updateFlags.animation !== null) {
@@ -100,14 +146,13 @@ export const showBlock = (target: Actor, clientDelay = 0): void => {
 };
 
 /**
- * Shows the splat and the health bar. The client draws two a tick on a player and one on an NPC; a hit that
- * finds no free slot keeps its damage and shows its splat on the next tick.
+ * Shows the splat and the health bar. The client draws two a tick on an actor; a hit that finds no free slot keeps its
+ * damage and shows its splat on the next tick.
  */
 const showSplat = (target: Actor, hit: PendingHit, remaining: number): void => {
     const type = splatType(hit.kind);
     const max = maxHitpointsOf(target);
-    const slot = target.updateFlags.addDamage(hit.damage, type, remaining, max);
-    if (slot === 'first' || (slot === 'second' && !isNpc(target))) {
+    if (target.updateFlags.addDamage(hit.damage, type, remaining, max) !== null) {
         return;
     }
     target.tickQueue.requestTicks({ ticks: 1, type: QueueType.SOFT }).then(
@@ -127,12 +172,47 @@ const blockAnimationOf = (target: Actor): number | undefined => {
 };
 
 /**
- * Lands a hit: takes the hitpoints, shows the splat, credits the source, plays the block unless the target
- * is animating already, tells content through `combat_hit`, and starts the death when nothing is left.
+ * An NPC cries out to the player who struck it in the tick the hit lands, by hand, bow, spell or special, on a zero too, and not
+ * where a spell splashed. Recorded in OSRS: 26,571 of 26,828 cries come with the splat and undelayed, 1,174 of 1,175 zeros have one
+ * (wt/music-tools/ear/crytick.py). On film: JmlR1NcDkGI (30 September 2006), 3:05.7 to 3:25.5, the Count 0.57 to 0.66 seconds after
+ * each swing of a battleaxe; 3eX72hQ7-PU and SJXpaIaoze0 (2013), 1.2 seconds after 56 shots of a bow, whatever the arrow's own flight.
+ */
+const cryOut = (target: Actor, { source, kind, recoil, splat, accurate }: PendingHit): void => {
+    // A spell that binds shows no splat either, but struck; a shove or a splash did not
+    const struck = splat !== false || accurate === true;
+    if (source && struck && isNpc(target) && kind !== 'poison' && !recoil) {
+        playFightSound([source], npcSoundsOf(target).defend);
+    }
+};
+
+/**
+ * How many hits have landed on each actor, and which of them left it nothing. Hits due in one tick land one behind the other before the
+ * first has been told to content, so that by the death it is known whether one landed behind the killing one (death.ts).
+ */
+const landings = new WeakMap<Actor, { landed: number; killing: number }>();
+
+/** Counts the hit in; whether another has landed behind the one that killed is asked once content has heard of it. */
+const countLanding = (target: Actor, kills: boolean): (() => boolean) => {
+    const count = landings.get(target) ?? { landed: 0, killing: 0 };
+    landings.set(target, count);
+    count.landed++;
+    if (kills) {
+        count.killing = count.landed;
+    }
+    return () => count.landed > count.killing;
+};
+
+/**
+ * Lands a hit: takes the hitpoints, shows the splat, has an NPC cry out, credits the source, tells content through
+ * `combat_hit`, and starts the death when nothing is left.
  */
 export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const state = combatStateOf(target);
     if (state.dying) {
+        return;
+    }
+    // Someone's blow at a player a hold keeps unhurt; a fall or a trap, which is no one's, still hurts them
+    if (hit.source && isPlayer(target) && target.lock.unhurt) {
         return;
     }
 
@@ -140,30 +220,36 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const before = hitpointsOf(target);
     const damage = Math.min(hit.damage, before);
     const remaining = before - damage;
+    const hitBehind = countLanding(target, before > 0 && remaining === 0);
     hit = { ...hit, damage };
+    if (state.damageLog.size + state.damageByAbsent.size !== 0 && isWhole(target)) {
+        // It has healed in full since the last blow, by whatever means: Lost City 377 clears the hero points then
+        forgetDamage(target);
+    }
     setHitpoints(target, remaining);
     if (hit.splat !== false) {
         showSplat(target, hit, remaining);
     }
+    cryOut(target, hit);
 
     if (hit.source) {
-        const now = target.tickQueue.currentTick;
-        state.attackers.set(hit.source, now);
-        state.damageLog.set(hit.source, (state.damageLog.get(hit.source) ?? 0) + hit.damage);
-        markInCombat(target);
+        rememberAttack(target, hit.source, hit.damage);
+        if (!goesUnnoticed(hit.source)) {
+            markInCombat(target);
+        }
         markInCombat(hit.source);
     }
 
     hit.landed?.();
 
-    const { source, delay: _delay, landed: _landed, splat: _splat, accurate: _accurate, poison: venom, ...struck } = hit;
-    const action: CombatHitAction = { hit: struck, source, target, poison: venom };
+    const { source, delay: _delay, landed: _landed, splat, accurate: _accurate, poison: venom, ...struck } = hit;
+    const action: CombatHitAction = { hit: splat === false ? { ...struck, unseen: true } : struck, source, target, poison: venom };
     await target.actionPipeline.call('combat_hit', action);
 
     // Read again rather than trusting `remaining`: a combat_hit hook may have healed the target
     if (hitpointsOf(target) === 0 && !state.dying && !(await spared(target, source))) {
         // The death runs for its own ticks; the hit that caused it has landed
-        die(target, topDamageDealer(state)).catch(error => logger.error('Error running a death', error));
+        die(target, topDamageDealer(state), { hitBehind: hitBehind() }).catch(error => logger.error('Error running a death', error));
     }
 };
 

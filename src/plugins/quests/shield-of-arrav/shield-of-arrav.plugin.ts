@@ -5,7 +5,7 @@ import { setPickupRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { talkToBaraek } from './baraek';
 import { openBlackArmDoor, openCupboard, searchCupboard, shutCupboard } from './black-arm-hideout';
-import { BOOK_INTERFACE, NEXT_PAGE, PREVIOUS_PAGE, checkBookcase, readBook, turnPage } from './book';
+import { checkBookcase, readBook } from './book';
 import { talkToCurator } from './curator';
 import { SHIELD_OF_ARRAV_JOURNAL } from './journal';
 import { talkToKatrine } from './katrine';
@@ -53,8 +53,15 @@ export default {
             points: 1,
             journalHandler: SHIELD_OF_ARRAV_JOURNAL,
             onComplete: {
-                // 377's scroll: coins at zoom 250, and its reward line
-                questCompleteWidget: { rewardText: ['600 Coins'], itemId: gameId(COINS), modelZoom: 250 },
+                // Coins, and 377's reward line
+                questCompleteWidget: {
+                    // The game's own slip: a screenshot of early 2007 reads "1 Quest Points"
+                    pointsText: `1 Quest Points`,
+                    rewardText: ['600 coins'],
+                    itemId: gameId(COINS),
+                    modelZoom: 260,
+                    jingle: 'rs:quest_complete_3',
+                },
                 giveRewards: payReward,
             },
         }),
@@ -80,7 +87,6 @@ export default {
         { type: 'item_on_npc', npcs: STRAVEN, itemIds: REPORT, walkTo: true, handler: reportOnStraven },
         { type: 'item_on_npc', npcs: KING_ROALD, itemIds: CERTIFICATE, walkTo: true, handler: certificateOnKingRoald },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: BOOK, options: 'read', handler: readBook },
-        { type: 'widget_interaction', widgetIds: BOOK_INTERFACE, childIds: [PREVIOUS_PAGE, NEXT_PAGE], handler: turnPage },
         {
             type: 'object_interaction',
             objectIds: 'rs:object/2402',

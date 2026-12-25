@@ -1,4 +1,5 @@
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -20,11 +21,12 @@ describe('fighting a goblin with a bronze dagger', () => {
     const PLAYER = { x: 3222, y: 3218 };
     const GOBLIN_TILE = { x: 3223, y: 3218 };
     /**
-     * Where seed 11 lands the killing blow; the rolls are the seed's, so any other tick is a change in the engine. The
+     * Where the goblin falls, a tick after the blow seed 11 kills it with; the rolls are the seed's, so any other tick is a change in the engine. The
      * world's wandering NPCs draw on the same rolls, so a change to how they wander moves it too: 2004Scape's wander
-     * (a one-in-eight chance a tick, round the spawn) moved it from tick 12
+     * (a one-in-eight chance a tick, round the spawn) moved it from tick 12 to 32, and taking the old hand-placed
+     * NPCs out of the world, for Lost City 377's (which a scene leaves out), to 40
      */
-    const DEATH_TICK = 32;
+    const DEATH_TICK = 41;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -290,8 +292,8 @@ describe('running behind a fence from a goblin', () => {
 });
 
 /**
- * Dying: a player with one hitpoint stands where a scorpion will find them. The death animation plays on the
- * tick the killing hit lands, "Oh dear, you are dead!" is said, and the player is back in Lumbridge with full
+ * Dying: a player with one hitpoint stands where a scorpion will find them. The death animation plays three ticks after
+ * the killing hit lands, "Oh dear, you are dead!" is said, and the player is back in Lumbridge with full
  * hitpoints and nothing lost.
  */
 describe('dying to a scorpion', () => {
@@ -299,7 +301,7 @@ describe('dying to a scorpion', () => {
     const DEATH = 836;
     // The castle's east passage: far enough from the respawn tile that the scorpion cannot see the player come back
     const START = { x: 3232, y: 3218 };
-    const SCORPION_TILE = { x: 3229, y: 3218 };
+    const SCORPION_TILE = { x: 3230, y: 3218 };
     const RESPAWN = { x: 3222, y: 3218, level: 0 };
 
     let scene: Scene;
@@ -310,10 +312,11 @@ describe('dying to a scorpion', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: SEED });
         scene.placePlayer({ at: START, skills: { hitpoints: 1 } });
-        await scene.spawnNpc('rs:scorpion', SCORPION_TILE);
         const begun = await scene.begin();
         player = begun.player;
         time = begun.time;
+        // Only now: it strikes in the first tick it sees the player, and could have killed them before the login was over
+        await scene.world.spawnNpc('rs:scorpion', new Position(SCORPION_TILE.x, SCORPION_TILE.y, 0), 'SOUTH');
         died = (await time.until({ observation: 'self.animation', where: { id: DEATH }, maxTicks: 60 })).observations;
         await time.advance(8);
     }, 180_000);
@@ -322,11 +325,11 @@ describe('dying to a scorpion', () => {
         await scene.destroy();
     });
 
-    it('plays the death animation on the tick the killing hit lands', () => {
+    it('plays the death animation three ticks after the killing hit lands', () => {
         const death = died.find(observation => observation.type === 'self.animation' && observation.id === DEATH);
         const killingHit = died.filter(observation => observation.type === 'self.hit' && Number(observation.hitpoints) === 0).pop();
         expect(death).toBeDefined();
-        expect(killingHit?.tick).toBe(death!.tick);
+        expect(death!.tick - killingHit!.tick).toBe(3);
     });
 
     it('is told', async () => {
@@ -363,7 +366,7 @@ describe('a scorpion that sees a weak player', () => {
     // 248, once written as its attack, holds its last frame: the death (npc-sequence-skeletons.ts)
     const SCORPION_ATTACK = 246;
     const START = { x: 3223, y: 3221 };
-    const SCORPION_TILE = { x: 3226, y: 3221 };
+    const SCORPION_TILE = { x: 3225, y: 3221 };
 
     let scene: Scene;
     let player: PlayerChannel;

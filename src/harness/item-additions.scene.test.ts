@@ -26,7 +26,7 @@ const styleTables = JSON.parse(readFileSync('data/config/combat-styles.json', 'u
  * keyed in a mod's namespace, apart from the game's rs: items. A logged-in client sees it at once;
  * an admin's examine names its key; it is given, wielded, banked and withdrawn as a note; a relog and a restart keep
  * it; the client's cache still matches the build all along; a live change to its special gives the wielder the new
- * combat tab; a client that cannot show it is turned away. An item added before keys had namespaces (the host's
+ * combat tab. A client that cannot show it is turned away at login, by its release (client-release.scene.test.ts). An item added before keys had namespaces (the host's
  * rs:hennings_whip) is renamed into a namespace while held and wielded, and a save that names its old key still loads it.
  */
 describe('a static item added live', () => {
@@ -35,6 +35,11 @@ describe('a static item added live', () => {
     const AT = { x: 2725, y: 3492 };
     const PURPLE = (51 << 10) | (6 << 7) | 30;
     const GOLD = (8 << 10) | (7 << 7) | 70;
+    /** The bank's buttons for how things come out of it. */
+    const AS_NOTE = 92;
+    const AS_ITEM = 93;
+    /** From one slot of the pack beside the bank to the next. */
+    const PACK_PITCH = 42;
     const WHIP = {
         namespace: 'harness',
         slug: 'harness_whip',
@@ -85,8 +90,19 @@ describe('a static item added live', () => {
         }
         return lines;
     };
-    const itemAction = (widget: { widgetId: number; containerId: number }, itemId: number, slot: number, option: string) =>
-        self().actionPipeline.call('item_interaction', self(), itemId, slot, widget.widgetId, widget.containerId, option);
+    /** Picks an option of the first item in the bank, or of one in the first row of the pack beside it. */
+    const choose = async ({ widgetId, containerId }: { widgetId: number; containerId: number }, option: string, packSlot = 0) => {
+        const { widgets: shown } = await player.interfaces();
+        const panel = Object.values(shown)
+            .flat()
+            .find(widget => widget?.id === (widgetId << 16) + containerId)!;
+        await player.menuPick(panel.x + packSlot * PACK_PITCH + 16, panel.y + 16, option);
+        await time.advance(2);
+    };
+    const bankButton = async (button: number) => {
+        await player.click(`widget:${(widgets.bank.screenWidget.widgetId << 16) | button}`);
+        await time.advance(1);
+    };
 
     describe('made while the player is logged in', () => {
         beforeAll(async () => {
@@ -170,8 +186,7 @@ describe('a static item added live', () => {
             }
             expect((await player.look()).interfaces.screen).toBe(widgets.bank.screenWidget.widgetId);
 
-            itemAction(widgets.bank.tabWidget, whip().gameId, self().inventory.findIndex(whip().gameId), 'deposit-1');
-            await time.advance(2);
+            await choose(widgets.bank.tabWidget, 'Deposit 1', self().inventory.findIndex(whip().gameId));
             expect(self().bank.amount(whip().gameId)).toBe(1);
             const drawn = Object.values((await player.interfaces()).widgets)
                 .flat()
@@ -180,18 +195,14 @@ describe('a static item added live', () => {
             expect(drawn.map(item => item.name)).toContain('Hennings whip');
 
             const note = findItem(`${KEY}:noted`)!;
-            // The bank's note button, as the client's click sets it; the withdrawal runs on the next tick.
-            self().settings.bankWithdrawNoteMode = 1;
-            itemAction(widgets.bank.screenWidget, whip().gameId, self().bank.findIndex(whip().gameId), 'withdraw-1');
-            await time.advance(2);
-            self().settings.bankWithdrawNoteMode = 0;
+            await bankButton(AS_NOTE);
+            await choose(widgets.bank.screenWidget, 'Withdraw 1');
+            await bankButton(AS_ITEM);
             expect(self().inventory.has(note.gameId)).toBe(true);
             expect((await player.look()).inventory.map(item => [item.id, item.name])).toEqual([[note.gameId, 'Hennings whip']]);
 
-            itemAction(widgets.bank.tabWidget, note.gameId, self().inventory.findIndex(note.gameId), 'deposit-1');
-            await time.advance(1);
-            itemAction(widgets.bank.screenWidget, whip().gameId, self().bank.findIndex(whip().gameId), 'withdraw-1');
-            await time.advance(2);
+            await choose(widgets.bank.tabWidget, 'Deposit 1', self().inventory.findIndex(note.gameId));
+            await choose(widgets.bank.screenWidget, 'Withdraw 1');
             expect(await names()).toEqual(['Hennings whip']);
             self().interfaceState.closeAllSlots();
             await time.advance(1);
@@ -335,36 +346,5 @@ describe('a static item added live', () => {
                 expect(await examine()).toEqual(["Henning's own whip. It hums with a faint purple glow.", `Item: ${NEW}`]);
             });
         });
-    });
-});
-
-const describeWithLegacy = process.env.RUNEJS_LEGACY_CLIENT_DIR ? describe : describe.skip;
-
-describeWithLegacy('a client that cannot show items added live', () => {
-    const clientDir = process.env.RUNEJS_CLIENT_DIR;
-    let scene: Scene;
-    let shown: string[] = [];
-
-    beforeAll(async () => {
-        process.env.RUNEJS_CLIENT_DIR = process.env.RUNEJS_LEGACY_CLIENT_DIR;
-        // The canon copy still holds the whip added above, as a restarted host's would.
-        scene = await Scene.create({ seed: 43 });
-        scene.placePlayer({ at: { x: 2725, y: 3492 } });
-        const { player, time } = await scene.begin();
-        for (let tick = 0; tick < 10 && !shown.some(line => line.includes('cannot show')); tick++) {
-            shown = (await player.look()).chat.map(line => line.text);
-            await time.advance(1);
-        }
-        await time.advance(12);
-    }, 180_000);
-
-    afterAll(async () => {
-        await scene.destroy();
-        process.env.RUNEJS_CLIENT_DIR = clientDir;
-    });
-
-    it('is told why and turned away as it logs in', () => {
-        expect(shown.join(' ')).toContain('items your client cannot show');
-        expect(scene.world.playerOnline(scene.username)).toBe(false);
     });
 });

@@ -1,8 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
-import { gameId } from '@engine/config/item-keys';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { BEER, QUEST_ID, STAKE, Stage, carries, stageOf } from './stages';
 
@@ -10,11 +11,12 @@ import { BEER, QUEST_ID, STAKE, Stage, carries, stageOf } from './stages';
  * Dr Harlow in the Blue Moon Inn: 2004scape's harlow.rs2, which recording 3275 matches line for line after the rework
  * (only the inn changed), with 2009scape's "Morgan needs your help!" as the recording has it. Each talk past Morgan's
  * asks for a beer again; a player who brings one hears about the stake, and gets one unless they carry one already.
+ *
+ * UNVERIFIED (ST-3): that one with a stake in the bank gets another is Lost City 377's too. The OSRS transcript has him say that they have "already got
+ * one stored somewhere", and give none. A film of either would settle it.
  */
 /** The player hands the beer over (Jagex's vampireslayer_give_beer), as the box shows it. */
 const GIVE_BEER_ANIMATION = 3116;
-/** How long a stake that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
 
 const declined: DialogueTree = [player => [Mood.quiz, `No, you've had enough.`]];
 
@@ -35,14 +37,7 @@ const morganNeedsHelp = (player: Player): DialogueTree => [
     ],
 ];
 
-/** The stake into the pack, or at Harlow's feet for the player when the pack is full (2009scape's). */
-const handOverStake = (player: Player, where: Position): void => {
-    if (!player.giveItem(STAKE)) {
-        player.instance.spawnWorldItem(gameId(STAKE), where.copy(), { owner: player, expires: DROPPED_TICKS });
-    }
-};
-
-const howToKill = (player: Player, where: Position): DialogueTree => {
+const howToKill = (player: Player): DialogueTree => {
     const hasStake = carries(player, STAKE);
     return [
         player => [Mood.happy, `Here you go.`],
@@ -63,11 +58,12 @@ const howToKill = (player: Player, where: Position): DialogueTree => {
                   ],
               ]
             : [
+                  // "gonna to", as he has it on a film of 30 September 2006 (JmlR1NcDkGI, 1:12)
                   harlow => [
                       Mood.quiz,
-                      `Well, you're going to need a stake, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I just happen to have one with me.`,
+                      `Well you're gonna to need a stake, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I just happen to have one with me.`,
                   ],
-                  execute(() => handOverStake(player, where)),
+                  execute(() => giveOrDrop(player, { itemId: gameId(STAKE), amount: 1 })),
                   item => [STAKE, `Dr Harlow hands you a stake.`],
               ]),
         execute(() => player.setQuestProgress(QUEST_ID, Stage.toldHowToKill)),
@@ -80,8 +76,8 @@ const howToKill = (player: Player, where: Position): DialogueTree => {
     ];
 };
 
-const buyMeABeer = (player: Player, where: Position): DialogueTree => {
-    const fetchOne: DialogueTree = carries(player, BEER) ? howToKill(player, where) : [player => [Mood.quiz, `I'll just go and buy one.`]];
+const buyMeABeer = (player: Player): DialogueTree => {
+    const fetchOne: DialogueTree = carries(player, BEER) ? howToKill(player) : [player => [Mood.quiz, `I'll just go and buy one.`]];
     if (!carries(player, STAKE)) {
         return fetchOne;
     }
@@ -95,7 +91,7 @@ export const talkToHarlow: npcInteractionActionHandler = async ({ player, npc })
     if (stage === Stage.started) {
         rest = morganNeedsHelp(player);
     } else if (stage === Stage.spokenToHarlow || stage === Stage.toldHowToKill) {
-        rest = buyMeABeer(player, npc.position);
+        rest = buyMeABeer(player);
     } else {
         rest = [player => [Mood.quiz, `I think you've had enough.`]];
     }

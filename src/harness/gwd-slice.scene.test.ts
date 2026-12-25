@@ -15,6 +15,7 @@ import { describeWithLockedMod, lockedMod } from './locked-mods';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The God Wars slice (the gwd mod mods.lock.json pins), on a server with the newer sequence format and the harness's
@@ -42,6 +43,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
     // started. Each player's packets are wrapped once (a relog brings new ones) and put back after all the tests, so
     // a test that fails part-way leaves nothing wrapped twice.
     let heard: number[] = [];
+    let placed: { id: number; radius?: number; delay?: number }[] = [];
     const unwrap: (() => void)[] = [];
     const wrapped = new WeakSet<object>();
     const listen = (): number[] => {
@@ -53,9 +55,10 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
                 heard.push(id);
                 playSound.call(packets, id, ...rest);
             };
-            packets.playSoundAtPosition = (id, ...rest) => {
+            packets.playSoundAtPosition = (id, x, y, plays, radius, delay) => {
                 heard.push(id);
-                playSoundAtPosition.call(packets, id, ...rest);
+                placed.push({ id, radius, delay });
+                playSoundAtPosition.call(packets, id, x, y, plays, radius, delay);
             };
             unwrap.push(() => {
                 packets.playSound = playSound;
@@ -63,6 +66,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             });
         }
         heard = [];
+        placed = [];
         return heard;
     };
     const npcOf = (key: string) => scene.world.npcList.find(npc => npc?.key === key && !isDying(npc));
@@ -72,6 +76,11 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             await time.advance(1);
         }
         return done();
+    };
+    /** His sergeants fight on once he is down: the player has to outlast them, and a death says so itself. */
+    const keepAlive = (): void => {
+        expect(isDying(me())).toBe(false);
+        me().skills.setLevel('hitpoints', 99);
     };
     const followers = (): Npc[] =>
         scene.world.npcList.filter((npc): npc is Npc => !!npc && !isDying(npc) && !!findNpc(npc.key)?.metadata?.bandos_follower);
@@ -201,6 +210,8 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             await time.advance(1);
         }
         expect(killCount()).toBeGreaterThanOrEqual(40);
+        // The last of them are still falling, and count for the player whether they are in the world by then or have been away
+        await time.advance(10);
     });
 
     it('keeps the kill count through a logout inside the dungeon, and shows it again on logging in', async () => {
@@ -337,6 +348,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
             soundOf('gwd:godwars_bandos_avatar_attack'),
             soundOf('gwd:godwars_bandos_magic_cast'),
             soundOf('gwd:godwars_axe_throw'),
+            soundOf('gwd:godwars_bandos_magic_impact'),
         ];
         // Kept standing until every one of their graphics has played and every sound been heard: which way Graardor
         // attacks is rolled (a smash one time in three), so how long that takes depends on the rolls, not the test
@@ -349,15 +361,25 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         }, 300);
         expect(allSeen).toBe(true);
         expect(heard).toEqual(expect.arrayContaining(sounds));
+        // Steelwill's cast and the axe are heard ten tiles around as they are made, and his impact where it lands, as it does
+        const at = (key: string) => placed.filter(sound => sound.id === soundOf(key));
+        for (const key of ['gwd:godwars_bandos_magic_cast', 'gwd:godwars_axe_throw']) {
+            expect(at(key).length).toBeGreaterThan(0);
+            expect(at(key).every(sound => sound.radius === 10 && sound.delay === 0)).toBe(true);
+        }
+        expect(at('gwd:godwars_bandos_magic_impact').length).toBeGreaterThan(0);
+        expect(at('gwd:godwars_bandos_magic_impact').every(sound => sound.radius === 10 && Number(sound.delay) >= 46)).toBe(true);
         // Graardor's rock flies as captured: from his south-west tile and one each way, from the ground to the ground,
-        // launched at cycle 31 and down at 60 and five a tile, at a slope from 8 to 23, 200 along its line
+        // launched at cycle 31 and down at 65 and five a tile from his nearest edge (70 beside him, 62 of 62), at a slope from
+        // 8 to 23, 200 along its line
         expect(rocks.length).toBeGreaterThan(0);
         for (const rock of rocks) {
             expect(rock.from).toEqual({ x: graardor.position.x + 1, y: graardor.position.y + 1 });
             expect(rock.heights).toEqual([0, 0]);
             expect(rock.delay).toBe(31);
-            const tiles = Math.max(Math.abs(rock.to.x - rock.from.x), Math.abs(rock.to.y - rock.from.y));
-            expect(rock.end).toBe(60 + 5 * tiles);
+            const { x, y } = graardor.position;
+            const beyond = (at: number, from: number) => Math.max(at - (from + graardor.size - 1), from - at, 0);
+            expect(rock.end).toBe(65 + 5 * Math.max(beyond(rock.to.x, x), beyond(rock.to.y, y)));
             expect(rock.slope).toBeGreaterThanOrEqual(8);
             expect(rock.slope).toBeLessThanOrEqual(23);
             expect(rock.offset).toBe(200);
@@ -366,24 +388,41 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         jest.restoreAllMocks();
         const dying = listen();
         void die(graardor, me());
-        // His death runs 8 ticks before he is gone (captured, 76 of 76), his 7020 played out
+        // He falls the tick after the blow, or the one after that when he was on his way (monster-falls.scene)
+        const falling = await time.until({
+            observation: 'npc.animation',
+            where: { index: graardor.worldIndex, animation: 7020 },
+            maxTicks: 3,
+        });
+        expect(falling.observations.some(o => o.type === 'npc.animation' && o.animation === 7020)).toBe(true);
+        // His death runs 8 ticks from its sequence before he is gone (captured, 76 of 76), his 7020 played out
         let gone = 0;
         while (graardor.exists && gone < 12) {
             await time.advance(1);
+            keepAlive();
             gone++;
         }
         expect(gone).toBe(8);
         const bones = findItem('rs:bones_big')!.gameId;
         // His death runs its ticks, then the big bones he always drops lie where he fell
-        let drop: { ref: string } | undefined;
+        let drop: { ref: string; at: { x: number; y: number } } | undefined;
         for (let tick = 0; tick < 15 && !drop; tick++) {
             await time.advance(1);
+            keepAlive();
             drop = (await player.look()).groundItems.find(item => item.id === bones);
         }
         expect(drop).toBeDefined();
         expect(dying).toContain(soundOf('gwd:godwars_bandos_avatar_death'));
-        await player.click(drop!.ref, 'Take');
-        expect(await until(() => me().inventory.has(bones), 20)).toBe(true);
+        // Where he fell is the dice's: up to the bones first, his sergeants standing about them
+        me().teleport(new Position(drop!.at.x, drop!.at.y, me().position.level));
+        await time.advance(1);
+        keepAlive();
+        await clickInView(player, time, drop!.ref, 'Take');
+        const taken = await until(() => {
+            keepAlive();
+            return me().inventory.has(bones);
+        }, 20);
+        expect(taken).toBe(true);
         expect(me().savedMetadata['gwd:general_graardor_kills']).toBe(1);
     });
 
@@ -396,12 +435,22 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         const back = await until(() => {
             me().skills.setLevel('hitpoints', 99);
             return npcOf('gwd:general_graardor') !== undefined;
-        }, 200);
+        }, findNpc('gwd:general_graardor')!.respawnTime! + 20);
         expect(back).toBe(true);
         // A sergeant dies with the goblins' death, 471
         expect(heard).toContain(471);
         expect(await until(() => npcOf('gwd:sergeant_steelwill') !== undefined, 3)).toBe(true);
         expect(scene.world.currentTick - diedAt).toBeLessThan(findNpc('gwd:sergeant_steelwill')!.respawnTime!);
+    });
+
+    it('takes the kill count off the screen as the player leaves the dungeon', async () => {
+        expect((await player.interfaces()).interfaces.walkable).toBe(KILL_COUNT_OVERLAY);
+        // One is still falling as they go: it counts for no one outside
+        void die(followers()[0], me());
+        me().teleport(new Position(3222, 3218, 0));
+        await time.advance(10);
+        expect((await player.interfaces()).interfaces.walkable ?? -1).toBe(-1);
+        expect(killCount()).toBe(0);
     });
 });
 

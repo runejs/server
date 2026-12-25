@@ -7,7 +7,17 @@ import { ItemContainer } from '@engine/world/items/item-container';
 import { loadConfigurationFiles } from '@runejs/common/fs';
 import type { Subscription } from 'rxjs';
 
-export type ShopStock = { itemKey: string; amount: number; restock?: number }[];
+/** A shop's row: the item, how many it has and how soon one comes back, and what is given along with each one bought, at no price. */
+export type ShopStock = { itemKey: string; amount: number; restock?: number; with?: string }[];
+
+/** What a shop deals in, if not coins: the item, and what its messages call one of them and more. */
+export interface ShopCurrency {
+    item: string;
+    one: string;
+    many: string;
+}
+
+const COINS: ShopCurrency = { item: 'rs:coins', one: 'coin', many: 'coins' };
 
 export class Shop {
     public readonly key: string;
@@ -31,6 +41,7 @@ export class Shop {
         sellRate: number,
         buyRate: number,
         modifier: number,
+        public readonly currency: ShopCurrency = COINS,
     ) {
         this.key = key;
         this.name = name;
@@ -72,6 +83,11 @@ export class Shop {
     /** How far each unit off the base stock moves the price, in thousandths of the value. */
     public get delta(): number {
         return Math.round(this.rateModifier * 1000);
+    }
+
+    /** A sum in the shop's currency, in words: '1 coin', '30 coins'. */
+    public inWords(sum: number): string {
+        return `${sum} ${sum === 1 ? this.currency.one : this.currency.many}`;
     }
 
     /** The shop's base count of an item, or -1 when it is not on its base list. */
@@ -152,15 +168,18 @@ export class Shop {
         return this.originalStock.some(stockedItem => stockedItem.itemKey === itemKey);
     }
 
-    public open(player: Player): void {
+    /** Opens the shop on the player's screen, under its own name or the one it goes by at the counter it is opened from. */
+    public open(player: Player, title: string = this.name): void {
         player.metadata.lastOpenedShopKey = this.key;
         player.metadata.shopCloseListener = player.interfaceState.closed.subscribe((whatClosed: WidgetClosedEvent) => {
             if (whatClosed && whatClosed.widget && whatClosed.widget.widgetId === widgets.shop.widgetId) {
                 this.removePlayerFromShop(player);
             }
         });
+        // A player may log out, or lose the connection, with the shop open
+        player.metadata.shopCloseListener.add(player.onLeave(() => this.removePlayerFromShop(player)));
 
-        player.outgoingPackets.updateWidgetString(widgets.shop.widgetId, widgets.shop.title, this.name);
+        player.outgoingPackets.updateWidgetString(widgets.shop.widgetId, widgets.shop.title, title);
         player.outgoingPackets.sendUpdateAllWidgetItems(widgets.shop, this.container);
         player.outgoingPackets.sendUpdateAllWidgetItems(widgets.shopPlayerInventory, player.inventory);
 
@@ -195,11 +214,17 @@ export class Shop {
 }
 
 export interface ShopConfiguration {
+    /** Another shop this one is a copy of, with a stock of its own: all it does not say itself is the other's, and its rows come after. */
+    extends?: string;
+    /** Items of the other shop's that this one does not have. */
+    without?: string[];
     name: string;
     general_store?: boolean;
     shop_sell_rate?: number;
     shop_buy_rate?: number;
     rate_modifier?: number;
+    /** Coins unless given. */
+    currency?: ShopCurrency;
     stock: ShopStock;
 }
 
@@ -220,19 +245,35 @@ export function shopFactory(key: string, config: ShopConfiguration): Shop {
         config.shop_sell_rate ?? 1.0,
         config.shop_buy_rate ?? 0.65,
         shopDelta(key, config),
+        config.currency,
     );
 }
+
+/** The shop's config with what it takes over from the one it extends. */
+export const completed = (key: string, configs: Record<string, ShopConfiguration>): ShopConfiguration => {
+    const { extends: base, without = [], ...own } = configs[key];
+    if (!base) {
+        return own;
+    }
+    if (!configs[base]) {
+        throw new Error(`The shop ${key} extends ${base}, which is not there.`);
+    }
+    const other = completed(base, configs);
+    const missing = without.find(item => !other.stock.some(({ itemKey }) => itemKey === item));
+    if (missing) {
+        throw new Error(`The shop ${key} leaves out ${missing}, which ${base} does not have.`);
+    }
+    return { ...other, ...own, stock: [...other.stock.filter(({ itemKey }) => !without.includes(itemKey)), ...own.stock] };
+};
 
 export async function loadShopConfigurations(path: string): Promise<{ [key: string]: Shop }> {
     const shops: { [key: string]: Shop } = {};
 
     const files = await loadConfigurationFiles<{ [key: string]: ShopConfiguration }>(path);
-    files.forEach(shopConfigs => {
-        const shopKeys = Object.keys(shopConfigs);
-        shopKeys.forEach(key => {
-            shops[key] = shopFactory(key, shopConfigs[key]);
-        });
-    });
+    const configs: Record<string, ShopConfiguration> = Object.assign({}, ...files);
+    for (const key of Object.keys(configs)) {
+        shops[key] = shopFactory(key, completed(key, configs));
+    }
 
     return shops;
 }

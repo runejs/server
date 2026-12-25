@@ -391,7 +391,9 @@
                 "magic_damage": 0
             },
             "weapon_info": {
-                "attack_range": 7
+                "attack_range": 7,
+                "___attack_sound": "The longbow's, unlike the other shortbows: 69 of 69 shots, OSRS 75 and 1156",
+                "attack_sound": 2700
             }
         },
         "metadata": {
@@ -1048,7 +1050,7 @@
                 }
             },
             "offensive_bonuses": {
-                "speed": 7,
+                "speed": 8,
                 "stab": 0,
                 "slash": 0,
                 "crush": 0,

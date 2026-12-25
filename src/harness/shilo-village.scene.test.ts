@@ -79,6 +79,7 @@ describe('a stay in Shilo Village', () => {
     it("takes a player in on Hajedy's cart, for a twentieth of their coins", async () => {
         const said = await talkTo(npcs.hajedy, ["Yes please, I'd like to go to Shilo Village."]);
         expect(said).toContain('It will cost 50 gold coins. Is that Ok?');
+        expect(said).toContain('You hand Hajedy 50 gold coins.');
         expect(at()).toBe('2834,2951,0');
         expect(coins()).toBe(950);
     });
@@ -162,6 +163,11 @@ describe('a stay in Shilo Village', () => {
         await arrive('2875,2952,0', 10);
         await use(2216, 'Search', [], 12);
         await arrive('2880,2952,0', 10);
+        expect((await player.look(0)).chat.slice(-3).map(({ text }) => text)).toEqual([
+            'You climb up onto the cart.',
+            'You nimbly jump from one side of the cart...',
+            '...to the other and climb down again.',
+        ]);
         await use(2216, 'Search', ['Yes, I am very nimble and agile!'], 30);
         await arrive('2876,2952,0', 10);
         await use(2259, 'Open', [], 12);
@@ -172,6 +178,27 @@ describe('a stay in Shilo Village', () => {
         await time.advance(5);
         const gates = (await player.look(12)).entities.filter(({ id }) => [2259, 2260, 2261, 2262].includes(id ?? -1));
         expect(gates).toHaveLength(4);
+    });
+
+    it('breaks the Karamjan rum of whoever climbs the cart, but not of one who thinks better of it', async () => {
+        const said = jest.spyOn(self(), 'sendMessage');
+        const broken = () => said.mock.calls.filter(([line]) => line === 'Your Karamjan rum gets broken and spilled.').length;
+        self().inventory.clear();
+        self().giveItem(gameId('rs:karamjan_rum'));
+        self().giveItem(gameId('rs:karamjan_rum'));
+        await go(2880, 2952);
+        await use(2216, 'Search', ['No, I am happy where I am thanks!'], 30);
+        expect([held('rs:karamjan_rum'), broken()]).toEqual([2, 0]);
+        await use(2216, 'Search', ['Yes, I am very nimble and agile!'], 30);
+        await arrive('2876,2952,0', 10);
+        // All of it, with one line
+        expect([held('rs:karamjan_rum'), broken()]).toEqual([0, 1]);
+        // And on the way out alike
+        self().giveItem(gameId('rs:karamjan_rum'));
+        await use(2216, 'Search', [], 12);
+        await arrive('2880,2952,0', 10);
+        expect([held('rs:karamjan_rum'), broken()]).toEqual([0, 2]);
+        said.mockRestore();
     });
 });
 

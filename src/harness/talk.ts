@@ -1,9 +1,44 @@
+import { WIDEST_JOURNAL_LINE } from '@plugins/quests/quest-journal.plugin';
 import type { Interfaces, PlayerChannel, WidgetView } from './player';
 import type { Lockstep } from './time';
 
 /** A visible line of the dialogue box or chatbox with exactly this text. */
 export const dialogueLine = (interfaces: Interfaces, text: string): WidgetView | undefined =>
     [...(interfaces.widgets.dialogue ?? []), ...(interfaces.widgets.chatbox ?? [])].find(widget => widget.visible && widget.text === text);
+
+/**
+ * Clicks a conversation on, picking `choices` where they are offered, only until it is `there`: the box then up is left there. A box that has
+ * just changed is clicked only once drawn again, one that is clicked not again until it is answered, and a choice but once: the player then
+ * says it, in a line that is not to be clicked.
+ */
+export const talkUntil = async (
+    player: PlayerChannel,
+    time: Lockstep,
+    there: (interfaces: Interfaces) => boolean,
+    choices: string[] = [],
+    maxTicks = 120,
+): Promise<void> => {
+    const wanted = [...choices];
+    for (let tick = 0, previous = ''; tick < maxTicks; tick++) {
+        const interfaces = await player.interfaces();
+        if (there(interfaces)) {
+            return;
+        }
+        const text = JSON.stringify(interfaces.widgets);
+        const choice = wanted.map(line => dialogueLine(interfaces, line)).find(Boolean);
+        const next = choice ?? dialogueLine(interfaces, 'Click here to continue');
+        const click = next && text === previous;
+        if (click) {
+            await player.click(next.ref);
+            if (choice) {
+                wanted.splice(wanted.indexOf(choice.text!), 1);
+            }
+        }
+        previous = click ? '' : text;
+        await time.advance(1);
+    }
+    throw new Error('The conversation never came that far.');
+};
 
 /**
  * Plays a conversation through as a player does: waits until the client has drawn each line, clicks the given options
@@ -18,9 +53,10 @@ export const talkThrough = async (player: PlayerChannel, time: Lockstep, choices
     for (let tick = 0; tick < maxTicks; tick++) {
         await time.advance(1);
         const interfaces = await player.interfaces();
-        const lines = [...(interfaces.widgets.dialogue ?? []), ...(interfaces.widgets.chatbox ?? [])].filter(
-            widget => widget.visible && widget.text,
-        );
+        // Top to bottom as they read: the cache numbers an item box's second line before its first
+        const lines = [...(interfaces.widgets.dialogue ?? []), ...(interfaces.widgets.chatbox ?? [])]
+            .filter(widget => widget.visible && widget.text)
+            .sort((one, other) => one.y - other.y || one.x - other.x);
         const current = JSON.stringify(lines.map(line => line.text));
         seen.push(...lines.map(line => line.text!).filter(text => !seen.includes(text)));
         if (current !== previous) {
@@ -45,7 +81,8 @@ export const talkThrough = async (player: PlayerChannel, time: Lockstep, choices
 
 /**
  * Opens a quest's journal as a player does, from its line in the quest tab, and returns its lines as the client holds
- * them, scrolled-off ones too, with those that do not fit their widget (the client clips a centred line at both ends).
+ * them, scrolled-off ones too, with those the client clips at both ends (a little wider than
+ * their widget still fits the scrolling layer).
  */
 export const readJournal = async (
     player: PlayerChannel,
@@ -71,6 +108,6 @@ export const readJournal = async (
     );
     return {
         text: lines.map(line => line.text).join(' '),
-        clipped: lines.filter(line => line.textWidth! > line.width).map(line => line.text!),
+        clipped: lines.filter(line => line.textWidth! > WIDEST_JOURNAL_LINE).map(line => line.text!),
     };
 };

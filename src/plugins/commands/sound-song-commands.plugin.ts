@@ -15,7 +15,7 @@ const songAction: commandActionHandler = details => {
     const { player, args } = details;
     const wanted = String(args.song).trim();
     if (/^\d+$/.test(wanted)) {
-        player.outgoingPackets.playSong(Number(wanted));
+        player.music.play(Number(wanted));
         return;
     }
     let song: Song | null;
@@ -44,7 +44,7 @@ const songAction: commandActionHandler = details => {
         player.music.jingle(song.key);
         return;
     }
-    player.outgoingPackets.playSong(song.id);
+    player.music.play(song.id);
     player.sendMessage(`Playing ${song.name} (${song.key}, song ${song.id}).`);
 };
 

@@ -9,6 +9,7 @@ import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { openBankInterface } from '@plugins/objects/bank/bank.plugin';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
@@ -108,9 +109,7 @@ const showPass = async (player: Player, guard: Npc): Promise<void> => {
         return;
     }
     if (!player.inventory.has(disclaimer)) {
-        if (!player.giveItem(disclaimer)) {
-            player.instance.spawnWorldItem({ itemId: disclaimer, amount: 1 }, player.position, { owner: player, expires: 300 });
-        }
+        giveOrDrop(player, { itemId: disclaimer, amount: 1 });
         await dialogue(participants, [
             guard => [Mood.neutral, "Here, have a disclaimer... It means that Shantay isn't responsible if you die in the desert."],
         ]);
@@ -172,7 +171,7 @@ const openCellDoor: objectInteractionActionHandler = async ({ player, object }) 
         return;
     }
     if (shantay) {
-        // UNVERIFIED (MF-3): both messages are OSRS's, from the wiki's transcript; Lost City 377 has neither
+        // Both messages as filmed on 22 December 2007 (video musebDgKTpU); Lost City 377 has neither
         player.sendMessage('This door is locked.');
         player.sendMessage('Shantay saunters over to talk with you.');
         await askForFine(player, shantay, 'If you want to be let out, you have to pay a fine of five gold. Do you want to pay now?');
@@ -208,7 +207,7 @@ const readDisclaimer: itemInteractionActionHandler = async ({ player }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:shantay_pass',
     hooks: [
-        { type: 'npc_interaction', npcs: GUARD, options: 'talk-to', walkTo: true, handler: talkToGuard },
+        { type: 'npc_interaction', npcs: GUARD, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToGuard },
         { type: 'object_interaction', objectIds: 'rs:object/4031', options: 'go-through', walkTo: true, handler: goThroughGate },
         { type: 'object_interaction', objectIds: 'rs:object/4031', options: 'look-at', walkTo: true, handler: lookAtGate },
         { type: 'object_interaction', objectIds: 'rs:object/2692', options: 'open', walkTo: true, handler: openCellDoor },

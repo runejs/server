@@ -1,0 +1,99 @@
+[
+    {
+        "item": "rs:knife",
+        "spawn_x": 3205,
+        "spawn_y": 3212,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 3205,
+        "spawn_y": 3227,
+        "respawn": 100
+    },
+    {
+        "item": "rs:mind_rune",
+        "spawn_x": 3206,
+        "spawn_y": 3208,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bowl",
+        "spawn_x": 3208,
+        "spawn_y": 3214,
+        "respawn": 100
+    },
+    {
+        "item": "rs:pot",
+        "spawn_x": 3209,
+        "spawn_y": 3214,
+        "respawn": 100
+    },
+    {
+        "item": "rs:jug",
+        "spawn_x": 3211,
+        "spawn_y": 3212,
+        "respawn": 100
+    },
+    {
+        "item": "rs:knife",
+        "spawn_x": 3224,
+        "spawn_y": 3202,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_dagger",
+        "spawn_x": 3248,
+        "spawn_y": 3245,
+        "respawn": 500
+    },
+    {
+        "item": "rs:bronze_dagger",
+        "spawn_x": 3213,
+        "spawn_y": 3216,
+        "spawn_level": 1,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3205,
+        "spawn_y": 3224,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3205,
+        "spawn_y": 3226,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3208,
+        "spawn_y": 3225,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 3209,
+        "spawn_y": 3224,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 3229,
+        "spawn_y": 3215,
+        "spawn_level": 2,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 3229,
+        "spawn_y": 3223,
+        "spawn_level": 2,
+        "respawn": 100
+    }
+]

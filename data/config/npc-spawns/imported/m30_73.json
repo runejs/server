@@ -1,0 +1,289 @@
+[
+    {
+        "npc": "rs:oxi",
+        "spawn_x": 1932,
+        "spawn_y": 4699,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fior",
+        "spawn_x": 1932,
+        "spawn_y": 4701,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1934,
+        "spawn_y": 4698,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3012",
+        "spawn_x": 1934,
+        "spawn_y": 4700,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3010",
+        "spawn_x": 1935,
+        "spawn_y": 4702,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3010",
+        "spawn_x": 1936,
+        "spawn_y": 4699,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:captain_tom",
+        "spawn_x": 1936,
+        "spawn_y": 4701,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1936,
+        "spawn_y": 4703,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3012",
+        "spawn_x": 1936,
+        "spawn_y": 4705,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:vaeringk",
+        "spawn_x": 1937,
+        "spawn_y": 4690,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:loki",
+        "spawn_x": 1937,
+        "spawn_y": 4701,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rauborn",
+        "spawn_x": 1938,
+        "spawn_y": 4689,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3012",
+        "spawn_x": 1938,
+        "spawn_y": 4700,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3010",
+        "spawn_x": 1938,
+        "spawn_y": 4702,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1938,
+        "spawn_y": 4704,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1941,
+        "spawn_y": 4700,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1942,
+        "spawn_y": 4689,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1945,
+        "spawn_y": 4686,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1945,
+        "spawn_y": 4692,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sagira",
+        "spawn_x": 1946,
+        "spawn_y": 4709,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1946,
+        "spawn_y": 4712,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:anleif",
+        "spawn_x": 1948,
+        "spawn_y": 4712,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1949,
+        "spawn_y": 4704,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3010",
+        "spawn_x": 1949,
+        "spawn_y": 4708,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3010",
+        "spawn_x": 1949,
+        "spawn_y": 4710,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3012",
+        "spawn_x": 1950,
+        "spawn_y": 4706,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1951,
+        "spawn_y": 4708,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3010",
+        "spawn_x": 1952,
+        "spawn_y": 4705,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3012",
+        "spawn_x": 1952,
+        "spawn_y": 4707,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3012",
+        "spawn_x": 1953,
+        "spawn_y": 4703,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1954,
+        "spawn_y": 4703,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1954,
+        "spawn_y": 4706,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1954,
+        "spawn_y": 4711,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3012",
+        "spawn_x": 1955,
+        "spawn_y": 4706,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3010",
+        "spawn_x": 1956,
+        "spawn_y": 4703,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1957,
+        "spawn_y": 4700,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1958,
+        "spawn_y": 4696,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3010",
+        "spawn_x": 1958,
+        "spawn_y": 4701,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3011",
+        "spawn_x": 1958,
+        "spawn_y": 4704,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat:3012",
+        "spawn_x": 1959,
+        "spawn_y": 4702,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 1962,
+        "spawn_y": 4702,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    }
+]

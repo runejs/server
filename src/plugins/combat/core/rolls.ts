@@ -3,6 +3,7 @@ import { randomBetween } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Graphic } from '@engine/world/actor/update-flags';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { selectedStyle, stanceBonus } from './attack-styles';
 import { effectiveLevel, maxHit, npcEffectiveLevel, product, roll } from './formulas';
@@ -21,7 +22,7 @@ const modifier = async (
     defender: Actor,
     throughDefence?: boolean,
     spell?: string,
-): Promise<{ apply: (value: number) => number; throughDefence?: boolean }> => {
+): Promise<{ apply: (value: number) => number; throughDefence?: boolean; stopped?: boolean; shows?: Graphic }> => {
     const action: CombatModifierAction = {
         stage,
         combatType,
@@ -36,7 +37,12 @@ const modifier = async (
     await attacker.actionPipeline.call('combat_modifier', action);
     const multiplier = product(action.multipliers);
     const bonus = action.bonuses.reduce((sum, add) => sum + add, 0);
-    return { apply: value => Math.max(0, Math.floor(value * multiplier) + bonus), throughDefence: action.throughDefence };
+    return {
+        apply: value => Math.max(0, Math.floor(value * multiplier) + bonus),
+        throughDefence: action.throughDefence,
+        stopped: action.stopped,
+        shows: action.shows,
+    };
 };
 
 /**
@@ -48,6 +54,11 @@ const MAGIC_STYLE_BONUS = 1;
  * The defender's roll against an attack of the given type: a player's defence under their stance, an NPC's
  * defence level and configured bonus. Against magic a player defends with seven parts magic to three parts
  * defence, and an NPC with its magic level, both against the magic defence bonus.
+ *
+ * UNVERIFIED (MT-62): that so low a magic level leaves so little of the magic defence: a mountain troll has 0 and +200, and 83 in a hundred
+ * spells of a level 99 mage without robes get by. Lost City 377 and OSRS reckon so. Jagex's manual calls the trolls "extremely resilient to
+ * Magic" (article 2659, 2 November 2006), and the RuneScape wiki has it "not easy" (31 December 2006). 54 kinds stand like that, trolls
+ * and animated armour among them. A film of 2006 of some thirty casts at a troll would settle it.
  */
 const defenceRoll = (defender: Actor, attackType: AttackType): number => {
     if (isPlayer(defender)) {
@@ -79,6 +90,16 @@ export const npcMagicRoll = (npc: Npc, maxHit: number): MeleeRoll => ({
 });
 
 /**
+ * Whether a spell cast now trains Defence as well: by a staff's defensive Spell style, or with the tab on any defensive one
+ * (Lost City 377's player_magic.rs2; the RuneScape wiki, 22 December 2007: Defence is trained by "autocasting with a staff
+ * with a defensive cast style").
+ */
+const castsDefensively = (player: Player): boolean => {
+    const { style } = selectedStyle(player);
+    return style.stance === 'defensive' || !!style.defensive;
+};
+
+/**
  * A player's spell: the magic level under prayer with the style bonus of one every spell has, against the
  * worn magic attack bonus; the maximum hit is the spell's own.
  */
@@ -86,7 +107,7 @@ export const playerMagicRoll = (player: Player, maxHit: number): MeleeRoll => ({
     attackRoll: roll(effectiveLevel(player.skills.magic.level, MAGIC_STYLE_BONUS), player.bonuses.offensive.magic ?? 0),
     maxHit,
     attackType: 'magic',
-    stance: selectedStyle(player).style.stance === 'defensive' ? 'defensive' : 'autocast',
+    stance: castsDefensively(player) ? 'defensive' : 'autocast',
 });
 
 export interface MeleeRoll {
@@ -184,7 +205,11 @@ export const resolveSwing = async (
 
     let damage = 0;
     // The game rolls both sides and compares, which is where the hit chance formula comes from
-    const accurate = options.guaranteed || through || randomBetween(0, accuracy) > randomBetween(0, defence);
+    const beats = options.guaranteed || through || randomBetween(0, accuracy) > randomBetween(0, defence);
+    const shows = beats
+        ? (await modifier('beatsDefence', combatType, swing.attackType, attacker, defender, through, options.spell)).shows
+        : undefined;
+    const accurate = beats && (!aimed.stopped || options.guaranteed === true || through);
     if (accurate) {
         damage = (await modifier('damage', combatType, swing.attackType, attacker, defender, through, options.spell)).apply(
             randomBetween(Math.min(swing.minHit ?? 0, max), max),
@@ -200,8 +225,9 @@ export const resolveSwing = async (
         stance: swing.stance,
         delay,
         accurate,
+        ...(shows && { shows }),
     };
 };
 
-export const resolveMelee = (attacker: Actor, defender: Actor, swing: MeleeRoll): Promise<PendingHit> =>
-    resolveSwing(attacker, defender, swing, 'melee');
+export const resolveMelee = (attacker: Actor, defender: Actor, swing: MeleeRoll, options?: SwingOptions): Promise<PendingHit> =>
+    resolveSwing(attacker, defender, swing, 'melee', 0, options);

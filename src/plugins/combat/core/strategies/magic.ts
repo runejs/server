@@ -4,17 +4,21 @@ import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { inMultiwayArea } from '../areas';
+import { castAnimationFor } from '../attack-styles';
 import { clearAutocast } from '../autocast';
-import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '../combat-state';
+import { bystanders } from '../bystanders';
+import { hitpointsOf, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
-import { queueHit } from '../hits';
-import { npcDetailsOf } from '../npc-details';
+import { FROZEN_BY_SPELL } from '../frozen';
+import { queueHit, showBlock } from '../hits';
 import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
-import { distanceToFootprint, withinReach } from '../reach';
+import { strikeFirst } from '../pvp-terms';
+import { distanceToFootprint, tilesOffTheTarget, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
-import { npcSoundsOf, playFightSound } from '../sounds';
+import { playFightSound } from '../sounds';
 import { spellbookOf } from '../spellbook';
 import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellCast, spellDamages, spellMaxHit } from '../spells';
 import type { AttackStrategy } from '../strategy';
@@ -62,16 +66,9 @@ const PLAYER_SPELL_EXTRA_TICKS = 1;
 /**
  * What else a burst or barrage strikes: NPCs that can fight, standing within a tile of the target.
  */
-const areaTargets = (caster: Player, target: Actor): Npc[] =>
-    activeWorld
-        .findNearbyNpcs(target.position, 3, caster.instance.instanceId)
-        .filter(
-            npc =>
-                npc !== target &&
-                !isDying(npc) &&
-                npcDetailsOf(npc)?.combat !== undefined &&
-                Math.max(Math.abs(npc.position.x - target.position.x), Math.abs(npc.position.y - target.position.y)) <= 1,
-        )
+const areaTargets = (caster: Player, target: Actor): Actor[] =>
+    bystanders(caster, target, target.position, 3, 'magic')
+        .filter(({ position }) => Math.max(Math.abs(position.x - target.position.x), Math.abs(position.y - target.position.y)) <= 1)
         .slice(0, MAX_AREA_TARGETS - 1);
 
 /**
@@ -92,23 +89,32 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
     const hit = await resolveSwing(caster, target, playerMagicRoll(caster, spellMaxHit(caster, spell)), 'magic', delay, {
         spell: spell.key,
     });
+    // An NPC blocks as the spell comes in, whether it lands or splashes (recorded)
+    if (isNpc(target)) {
+        showBlock(target, landingCycles);
+    }
+    const impactDelay = spell.graphics.impactDelay ?? landingCycles;
     if (!hit.accurate) {
         hit.splat = false;
-        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
-        playFightSound([caster, target], spell.sounds?.fail, landingCycles);
+        // 3,464 of the 3,468 splashes recorded on NPCs
+        target.playGraphics({ id: SPLASH_GRAPHIC, delay: impactDelay, height: IMPACT_HEIGHT });
+        playFightSound([caster, target], spell.sounds?.fail, impactDelay);
     } else {
-        target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
-        playFightSound([caster, target], spell.sounds?.hit, landingCycles);
-        if (isNpc(target)) {
-            playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
-        }
-        applySpellEffects(target, spell);
+        target.playGraphics({ id: spell.graphics.impact, delay: impactDelay, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
+        playFightSound([caster, target], spell.sounds?.hit, spell.sounds?.hitDelay ?? landingCycles);
+        applySpellEffects(caster, target, spell);
         if (spell.teleblock && isPlayer(target)) {
-            teleblock(target, caster);
+            // It takes as it lands, and follows a target who teleports, as a blow does not (the RuneScape wiki)
+            target.tickQueue.requestTicks({ ticks: delay, type: QueueType.SOFT }).then(
+                () => teleblock(target, caster),
+                () => undefined,
+            );
         }
         if (spell.freezeOnHit && !target.isFrozen() && !isImmuneToFreeze(target)) {
-            target.walkingQueue.clear();
             target.freeze(isNpc(target) ? spell.freezeOnHit + 1 : spell.freezeOnHit);
+            if (isPlayer(target)) {
+                hit.landed = () => void target.sendMessage(FROZEN_BY_SPELL);
+            }
         }
         hit.poison = spell.poison;
         if (spell.healOfDamage) {
@@ -126,7 +132,9 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
 };
 
 export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStrategy => ({
+    means: 'magic',
     reach: (attacker: Actor, target: Actor): boolean => withinReach(attacker, target, SPELL_RANGE),
+    approach: tilesOffTheTarget,
 
     speed: (): number => CAST_SPEED,
 
@@ -148,9 +156,9 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         consumeRunes(attacker, spell);
         attacker.skills.addExp(Skill.MAGIC, spell.experience);
 
-        attacker.playAnimation(spell.animation ?? CAST_ANIMATION);
+        attacker.playAnimation(castAnimationFor(attacker, spell.animation ?? CAST_ANIMATION));
         if (spell.graphics.cast !== undefined) {
-            attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: CAST_HEIGHT });
+            attacker.playGraphics({ id: spell.graphics.cast, delay: 0, height: spell.graphics.castHeight ?? CAST_HEIGHT });
         }
         playFightSound([attacker, target], spell.sounds?.cast);
         spellCast(attacker, spell, target);
@@ -159,6 +167,9 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         // with a roll of its own, for the one set of runes
         if (spell.area && inMultiwayArea(target.position)) {
             for (const other of areaTargets(attacker, target)) {
+                if (isPlayer(other)) {
+                    strikeFirst(attacker, other, 'magic');
+                }
                 await strike(attacker, other, spell);
             }
         }

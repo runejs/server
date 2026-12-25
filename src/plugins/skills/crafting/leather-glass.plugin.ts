@@ -6,7 +6,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { itemSelectionDialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
-import { objectIds } from '@engine/world/config/object-ids';
+import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import { take } from 'rxjs/operators';
 import * as data from '../../../../data/config/crafting.json';
 import { makeInBatches } from './batch';
@@ -49,6 +49,20 @@ const takeOne = (player: Player, itemId: number): void => {
     }
 };
 
+/**
+ * What a player with too little of the leather is told. Of dragon leather it is two lines, broken before the piece's name, as
+ * "You make a green Dragonhide Body." has its capitals: video 1vY_uGOq6qM, 3 December 2006, at 0:42 and 0:28. Only the body
+ * is on film; Lost City 377 has the same for the vambraces and chaps.
+ */
+export const tooLittleLeather = ({ name }: LeatherRow): string[] => {
+    const piece = name.indexOf('Dragonhide');
+    if (piece === -1) {
+        return [`You don't have enough leather to make ${name}.`];
+    }
+    const start = name.slice(0, piece).trimEnd();
+    return [`You don't have enough ${start.slice(start.lastIndexOf(' ') + 1)} Dragon Leather to make ${start}`, `${name.slice(piece)}.`];
+};
+
 /** Whether a piece of leather work can be made, saying why not (the level, the leather, the thread). */
 const canSew = (player: Player, row: LeatherRow): boolean => {
     if (level(player) < row.level) {
@@ -56,7 +70,9 @@ const canSew = (player: Player, row: LeatherRow): boolean => {
         return false;
     }
     if (player.inventory.amount(gameId(row.leather)) < row.count) {
-        player.sendMessage(`You don't have enough leather to make ${row.name}.`);
+        for (const line of tooLittleLeather(row)) {
+            player.sendMessage(line);
+        }
         return false;
     }
     return hasThread(player);
@@ -87,6 +103,8 @@ const sew = (player: Player, row: LeatherRow): boolean => {
 const sewMany = (player: Player, row: LeatherRow, amount: number): Promise<void> =>
     makeInBatches(player, amount, {
         ready: () => canSew(player, row),
+        // UNVERIFIED (MT-63): that sewing is silent. A sound named stitching (2592) is in the 435, whose sequences carry none, so the
+        // server would have had to send it; only OSRS's cache has it on this movement. A film with the game's own sound would settle it
         start: () => player.playAnimation(data.leather.animation),
         make: () => sew(player, row),
     });
@@ -271,7 +289,7 @@ export default {
         },
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: ['rs:soda_ash', 'rs:bucket_of_sand'],
             walkTo: true,
             handler: smeltGlass,

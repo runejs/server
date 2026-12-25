@@ -1,24 +1,41 @@
-import { readFileSync, writeFileSync } from 'fs';
+import { readFileSync, readdirSync, writeFileSync } from 'fs';
+import { join } from 'path';
 import { itemSpawns, npcSpawns } from '@engine/config/config-handler';
+import { childrenOf } from '@engine/interface/children';
 import { activateGameWorld } from '@engine/world';
 import { ManualTickDriver } from '@engine/world/tick-driver';
 import { logger } from '@runejs/common';
 import { filestore, loadServerConfiguration } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from './answers';
+import { type Child, deadButtons } from './buttons';
 import { itemOptions, npcOptions, objectOptions } from './dead';
-import { type Dead, KNOWN_DEAD, type KnownDead, extended, notKnown, trimmed, written } from './known';
+import { type Dead, KNOWN_DEAD, type Kind, type KnownDead, extended, notKnown, trimmed, written } from './known';
+import { MADE_BY, itemSources } from './report';
+import { type DeadOption, WAITING_ITEMS, WAITING_NPCS, type Waiting, isTalk, stillWaiting, withoutReason, writtenWaiting } from './waiting';
 
 /**
  * `npm run clicks:check [-- --trim | --add]`, after `npm run build`: whether every option on the map's objects, the spawned
  * NPCs and the items is answered by some hook, or is one known-dead.json has. Prints the ones that are new and exits 1.
  * For the merge gate, not the unit tests: it loads the whole config, every plugin and the whole map, about 1.3 GB.
  *
+ * The buttons of interfaces are looked at too (buttons.ts): none may be there that nothing answers, and no list excuses one.
+ *
  * --trim takes out of the list what is answered by now, after a merge that fixed some. It can add nothing, keeps an NPC
  * the list has that this checkout does not spawn (a branch's, before its merge) while nothing answers it, and writes the
  * file only when something goes.
  *
+ * An option on an item players can come by (a shop, a drop, the ground, a plugin that names it, a skill that makes it) must work or have its reason in
+ * waiting-items.json as well, and so must every option but Talk-to of an NPC that stands in the world, in waiting-npcs.json.
+ * --trim shortens those two and nothing adds to them: the reason is for a person to write.
+ *
  * --add puts the new ones in, for an NPC or item whose content comes later: say so in the merge. Then it exits 0.
  */
+
+/** The data's files under a folder, by their ending. */
+const files = (folder: string, ending: string): string[] =>
+    readdirSync(folder, { recursive: true, encoding: 'utf-8' })
+        .filter(file => file.endsWith(ending) && !file.endsWith('.test.ts'))
+        .map(file => join(folder, file));
 
 /** The whole world of map squares, far past the 435's last one, and how many objects it has: fewer, and the map did not load. */
 const SQUARES = { x: 128, y: 256 };
@@ -67,6 +84,20 @@ const deadOnes = (known: KnownDead): Dead[] => {
 
 let spawned: string[] = [];
 
+/** The reasons in one of the lists, without what works by now when trimming. */
+const reasonsOf = (file: string, dead: DeadOption[]): Waiting => {
+    const waiting: Waiting = JSON.parse(readFileSync(file, 'utf8'));
+    if (!process.argv.includes('--trim')) {
+        return waiting;
+    }
+    const now = new Set(dead.map(({ key, option }) => `${key} ${option}`));
+    const left = stillWaiting(waiting, entry => now.has(entry));
+    if (JSON.stringify(left) !== JSON.stringify(waiting)) {
+        writeFileSync(file, writtenWaiting(left));
+    }
+    return left;
+};
+
 const main = async (): Promise<number> => {
     const known: KnownDead = JSON.parse(readFileSync(KNOWN_DEAD, 'utf8'));
     logger.pinoLogger.level = 'silent';
@@ -106,18 +137,50 @@ const main = async (): Promise<number> => {
         console.log(`Dead clicks: ${gone - left} answered since the list was written, ${left} left.`);
     }
     const added = notKnown(dead, known);
+    const deadOf = (kind: Kind): DeadOption[] =>
+        dead.filter(each => each.kind === kind).map(({ id, option }) => ({ key: String(id), option }));
+    const deadItems = deadOf('items');
+    const deadNpcs = deadOf('npcs');
+    const waitingItems = reasonsOf(WAITING_ITEMS, deadItems);
+    const waitingNpcs = reasonsOf(WAITING_NPCS, deadNpcs);
+    const sources = itemSources({
+        shop: files(join('data', 'config', 'shops'), '.json'),
+        drop: files(join('data', 'config', 'npcs'), '.json'),
+        ground: files(join('data', 'config', 'item-spawns'), '.json'),
+        content: files(join('src', 'plugins'), '.ts'),
+        made: MADE_BY.map(skill => join('data', 'config', `${skill}.json`)),
+    });
+    const standing = new Set(spawned);
+    const itemsLeft = withoutReason(
+        deadItems.filter(({ key }) => sources(key).length),
+        waitingItems,
+    );
+    const npcsLeft = withoutReason(
+        deadNpcs.filter(({ key, option }) => standing.has(key) && !isTalk(option)),
+        waitingNpcs,
+    );
+    const unexplained = [...itemsLeft, ...npcsLeft];
     if (process.argv.includes('--add')) {
         list = extended(list, dead);
     }
     if (written(list) !== written(known)) {
         writeFileSync(KNOWN_DEAD, written(list));
     }
+    const tell = (what: string, left: string[]): void => {
+        if (left.length) {
+            console.log(`${what}:\n${left.map(line => `  ${line}`).join('\n')}`);
+        }
+    };
+    tell(`Items players can come by, with an option that does nothing and no reason in ${WAITING_ITEMS}`, itemsLeft);
+    tell(`NPCs in the world, with an option that does nothing and no reason in ${WAITING_NPCS}`, npcsLeft);
+    const buttons = deadButtons(widgetId => childrenOf<Child>(filestore.widgetStore.decodeWidget(widgetId) as unknown as Child));
+    tell('Buttons a player clicks for nothing, or that are answered and never sent', buttons);
     if (!added.length) {
         console.log('Dead clicks: no new ones.');
-        return 0;
+        return unexplained.length || buttons.length ? 1 : 0;
     }
     console.log(`Dead clicks: ${added.length} new, which nothing answers:\n${added.map(line => `  ${line}`).join('\n')}`);
-    return process.argv.includes('--add') ? 0 : 1;
+    return process.argv.includes('--add') && !unexplained.length && !buttons.length ? 0 : 1;
 };
 
 main().then(

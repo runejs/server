@@ -78,6 +78,11 @@ export interface WidgetClosedEvent {
     data?: number;
 }
 
+/** Something put over the game view, told from another by itself. */
+export interface ScreenCover {
+    readonly widgetId: number;
+}
+
 /**
  * Control's a Player's Game Interface state.
  */
@@ -86,13 +91,21 @@ export class InterfaceState {
     public readonly widgetSlots: { [key: string]: Widget | null };
     public readonly closed: Subject<WidgetClosedEvent> = new Subject<WidgetClosedEvent>();
     private readonly player: Player;
-    private _screenOverlayWidget: number | null;
+    /** What the place the player is in shows over the game view: a run's count, the Wilderness level. */
+    private placeOverlay: number | null;
+    /** What a scene draws over the game view, over the place's own: a cracked lens. */
+    private picture: number | null;
+    /** What lies over them all for a while: a fade, or darkness. */
+    private screenCover: ScreenCover | null;
     private _chatOverlayWidget: number | null;
     /**
      * Whether the client is showing a chat dialogue (a level-up box), which it keeps in a slot of its own that
      * closing all widgets leaves alone. It goes away only when the player continues it or the server clears it.
      */
     private chatDialogueShown = false;
+    /** Whether the client has the chat overlay now: it is kept off while a dialogue has the chat area. */
+    private chatOverlayShown = false;
+    private fillChatOverlay: (() => void) | null = null;
 
     public constructor(player: Player) {
         this.tabs = {
@@ -112,31 +125,109 @@ export class InterfaceState {
         };
 
         this.widgetSlots = {};
-        this._screenOverlayWidget = null;
+        this.placeOverlay = null;
+        this.picture = null;
+        this.screenCover = null;
         this._chatOverlayWidget = null;
         this.clearSlots();
 
         this.player = player;
     }
 
-    public openChatOverlayWidget(widgetId: number): void {
+    /**
+     * Keeps a widget in the chat area under any dialogue. `fill` sends what it says: the client loads the widget afresh,
+     * with the cache's own text, each time it gets it back from under a dialogue, so it is called after every showing.
+     */
+    public openChatOverlayWidget(widgetId: number, fill: (() => void) | null = null): void {
         this._chatOverlayWidget = widgetId;
-        this.player.outgoingPackets.showChatDialogue(widgetId);
+        this.fillChatOverlay = fill;
+        this.chatOverlayShown = false;
+        this.showChatOverlay();
     }
 
     public closeChatOverlayWidget(): void {
         this._chatOverlayWidget = null;
-        this.player.outgoingPackets.showChatDialogue(-1);
+        this.showChatOverlay();
     }
 
+    /**
+     * Takes a chat dialogue that waits for nothing off the client, a level-up message say, on the player's "Click here to
+     * continue"; what they were doing goes on.
+     */
+    public dismissChatDialogue(): void {
+        if (this.widgetSlots.chatbox?.multi) {
+            this.widgetSlots.chatbox = null;
+        }
+        this.clearChatDialogue();
+        this.showChatOverlay();
+    }
+
+    /**
+     * Has the chat overlay on the client when nothing else has the chat area, and off it otherwise. The client draws a
+     * dialogue over the overlay, but its rewritten mouse handling (0f74b6e9, 2021) gives the clicks to the overlay under
+     * it: with both up, "Click here to continue" does nothing.
+     */
+    private showChatOverlay(): void {
+        const wanted = this._chatOverlayWidget !== null && !this.widgetSlots.chatbox;
+        if (wanted === this.chatOverlayShown) {
+            return;
+        }
+        this.chatOverlayShown = wanted;
+        this.player.outgoingPackets.showChatDialogue(wanted ? this._chatOverlayWidget! : -1);
+        if (wanted) {
+            this.fillChatOverlay?.();
+        }
+    }
+
+    /** Shows a place's overlay over the game view. The client has room for one: under a cover it waits its turn. */
     public openScreenOverlayWidget(widgetId: number): void {
-        this._screenOverlayWidget = widgetId;
-        this.player.outgoingPackets.showScreenOverlayWidget(widgetId);
+        this.setOverlay(() => (this.placeOverlay = widgetId));
     }
 
-    public closeScreenOverlayWidget(): void {
-        this._screenOverlayWidget = null;
-        this.player.outgoingPackets.showScreenOverlayWidget(-1);
+    /** Takes a place's overlay away, if it is the one there: the place the player went to may have shown its own. */
+    public closeScreenOverlayWidget(widgetId: number): void {
+        if (this.placeOverlay === widgetId) {
+            this.setOverlay(() => (this.placeOverlay = null));
+        }
+    }
+
+    /** Draws a scene's picture over the game view, in the place's overlay's stead, or with null takes it away. */
+    public showPicture(widgetId: number | null): void {
+        this.setOverlay(() => (this.picture = widgetId));
+    }
+
+    /**
+     * Covers the game view and what else is over it, for a fade or darkness. `fill` puts into the widget what the cache's own lacks, and
+     * is called before it is shown: the client starts its animations from the beginning as it shows it, the one there already too.
+     */
+    public coverScreen(widgetId: number, fill?: () => void): ScreenCover {
+        const cover = { widgetId };
+        if (fill) {
+            this.screenCover = cover;
+            fill();
+            this.player.outgoingPackets.showScreenOverlayWidget(widgetId);
+        } else {
+            this.setOverlay(() => (this.screenCover = cover));
+        }
+        return cover;
+    }
+
+    /** Whether a cover is still the one over the game view. */
+    public isCoveredBy(cover: ScreenCover): boolean {
+        return this.screenCover === cover;
+    }
+
+    /** Takes the cover off, and the place's overlay is back. */
+    public uncoverScreen(): void {
+        this.setOverlay(() => (this.screenCover = null));
+    }
+
+    private setOverlay(change: () => void): void {
+        const before = this.screenOverlayWidget;
+        change();
+        if (this.screenOverlayWidget !== before) {
+            this.player.outgoingPackets.showScreenOverlayWidget(this.screenOverlayWidget ?? -1);
+        }
     }
 
     public async widgetClosed(slot: GameInterfaceSlot): Promise<WidgetClosedEvent> {
@@ -148,6 +239,10 @@ export class InterfaceState {
         );
     }
 
+    /**
+     * Has the server take a window for closed and tells whoever waits for that, with what was clicked. A dialogue goes from the client too; any
+     * other window stays on its screen until another takes its place: {@link closeAllSlots} takes that away as well.
+     */
     public closeWidget(slot: GameInterfaceSlot, widgetId?: number, data?: number): void {
         let widget: Widget | null = null;
 
@@ -170,6 +265,7 @@ export class InterfaceState {
         if (widget.slot === 'chatbox' && widget.multi) {
             this.clearChatDialogue();
         }
+        this.showChatOverlay();
         this.player.interrupt('interface');
     }
 
@@ -202,6 +298,7 @@ export class InterfaceState {
         if (!options.doNotRegister) {
             this.widgetSlots[widget.slot] = widget;
         }
+        this.showChatOverlay();
         this.showWidget(widget);
         this.player.interrupt('interface');
         return widget;
@@ -273,10 +370,23 @@ export class InterfaceState {
         return this.widgetOpen('full') || this.widgetOpen('screen');
     }
 
+    /** Whether anything is open, in any of the places an interface can have. */
+    public hasAnyOpen(): boolean {
+        return Object.values(this.widgetSlots).some(widget => widget !== null && widget !== undefined);
+    }
+
     public closeAllSlots(): void {
+        this.closedByClient();
+        this.player.outgoingPackets.closeActiveWidgets();
+    }
+
+    /**
+     * The client closed every interface itself and says so. It is not told to close them: it may have opened its own
+     * Report Abuse form meanwhile, which the answer would close.
+     */
+    public closedByClient(): void {
         const slots: GameInterfaceSlot[] = Object.keys(this.widgetSlots) as GameInterfaceSlot[];
         slots.forEach(slot => this.closeWidget(slot));
-        this.player.outgoingPackets.closeActiveWidgets();
     }
 
     private showWidget(widget: Widget): void {
@@ -307,18 +417,17 @@ export class InterfaceState {
                 packets.showChatboxWidget(widgetId);
             }
         } else if (slot === 'tabarea') {
+            if (!multi) {
+                // Over the side tabs alone, with no screen beside it
+                packets.showTabWidget(widgetId);
+                return;
+            }
             const screenWidget = this.getWidget('screen');
-
             if (!screenWidget) {
                 logger.error(`Tried to open tab widget ${widgetId} without a screen widget open`);
                 return;
             }
-
-            if (multi) {
-                packets.showScreenAndTabWidgets(screenWidget.widgetId, widgetId);
-            } else {
-                packets.showTabWidget(widgetId);
-            }
+            packets.showScreenAndTabWidgets(screenWidget.widgetId, widgetId);
         }
     }
 
@@ -354,6 +463,6 @@ export class InterfaceState {
     }
 
     public get screenOverlayWidget(): number | null {
-        return this._screenOverlayWidget;
+        return this.screenCover?.widgetId ?? this.picture ?? this.placeOverlay;
     }
 }

@@ -17,7 +17,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -35,7 +35,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -49,7 +50,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -72,7 +73,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -90,7 +91,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -104,7 +106,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -127,7 +129,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -145,7 +147,8 @@
             "stab": 17,
             "slash": 15,
             "crush": 19,
-            "magic": -3
+            "magic": -3,
+            "ranged": 19
         },
         "animations": {
             "attack": 422,
@@ -159,7 +162,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }

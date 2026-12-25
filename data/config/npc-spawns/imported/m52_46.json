@@ -1,0 +1,424 @@
+[
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3328,
+        "spawn_y": 2952,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3328,
+        "spawn_y": 2957,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3331,
+        "spawn_y": 2955,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3331,
+        "spawn_y": 2961,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3333,
+        "spawn_y": 2952,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_operator",
+        "spawn_x": 3334,
+        "spawn_y": 2949,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1899",
+        "spawn_x": 3334,
+        "spawn_y": 2956,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3338,
+        "spawn_y": 2946,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3338,
+        "spawn_y": 2950,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:aristarchus",
+        "spawn_x": 3338,
+        "spawn_y": 2961,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1891",
+        "spawn_x": 3342,
+        "spawn_y": 2954,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3342,
+        "spawn_y": 2958,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_camel",
+        "spawn_x": 3342,
+        "spawn_y": 2962,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_camel",
+        "spawn_x": 3343,
+        "spawn_y": 2964,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3344,
+        "spawn_y": 2950,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3346,
+        "spawn_y": 2945,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3346,
+        "spawn_y": 2954,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_hag",
+        "spawn_x": 3346,
+        "spawn_y": 2987,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3347,
+        "spawn_y": 2961,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1895",
+        "spawn_x": 3349,
+        "spawn_y": 2954,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_camel_man",
+        "spawn_x": 3350,
+        "spawn_y": 2967,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey:2301",
+        "spawn_x": 3350,
+        "spawn_y": 3000,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rug_merchant:2294",
+        "spawn_x": 3350,
+        "spawn_y": 3001,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3351,
+        "spawn_y": 2961,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1876",
+        "spawn_x": 3351,
+        "spawn_y": 2971,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1903",
+        "spawn_x": 3352,
+        "spawn_y": 2951,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:street_urchin",
+        "spawn_x": 3352,
+        "spawn_y": 2958,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_kebab_seller",
+        "spawn_x": 3352,
+        "spawn_y": 2974,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1877",
+        "spawn_x": 3353,
+        "spawn_y": 3002,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake:1875",
+        "spawn_x": 3354,
+        "spawn_y": 2952,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_snake_charmer",
+        "spawn_x": 3354,
+        "spawn_y": 2953,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1879",
+        "spawn_x": 3354,
+        "spawn_y": 3000,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1887",
+        "spawn_x": 3355,
+        "spawn_y": 2949,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1891",
+        "spawn_x": 3355,
+        "spawn_y": 2957,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:street_urchin",
+        "spawn_x": 3355,
+        "spawn_y": 2972,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1879",
+        "spawn_x": 3355,
+        "spawn_y": 2987,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1882",
+        "spawn_x": 3356,
+        "spawn_y": 2994,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1882",
+        "spawn_x": 3357,
+        "spawn_y": 3001,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1887",
+        "spawn_x": 3358,
+        "spawn_y": 2969,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1895",
+        "spawn_x": 3359,
+        "spawn_y": 2975,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:market_seller",
+        "spawn_x": 3359,
+        "spawn_y": 2987,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cowardly_bandit",
+        "spawn_x": 3359,
+        "spawn_y": 3000,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:drunken_ali",
+        "spawn_x": 3360,
+        "spawn_y": 2957,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1869",
+        "spawn_x": 3360,
+        "spawn_y": 2970,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1882",
+        "spawn_x": 3360,
+        "spawn_y": 2999,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_barman",
+        "spawn_x": 3361,
+        "spawn_y": 2955,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1895",
+        "spawn_x": 3361,
+        "spawn_y": 2967,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1891",
+        "spawn_x": 3361,
+        "spawn_y": 2969,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1879",
+        "spawn_x": 3361,
+        "spawn_y": 3003,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1887",
+        "spawn_x": 3362,
+        "spawn_y": 2975,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1879",
+        "spawn_x": 3362,
+        "spawn_y": 2988,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1891",
+        "spawn_x": 3363,
+        "spawn_y": 2963,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:street_urchin",
+        "spawn_x": 3364,
+        "spawn_y": 2980,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ali_the_dyer",
+        "spawn_x": 3364,
+        "spawn_y": 3001,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1895",
+        "spawn_x": 3365,
+        "spawn_y": 2991,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1895",
+        "spawn_x": 3367,
+        "spawn_y": 2983,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1882",
+        "spawn_x": 3367,
+        "spawn_y": 2997,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1879",
+        "spawn_x": 3371,
+        "spawn_y": 2984,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1891",
+        "spawn_x": 3367,
+        "spawn_y": 2991,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_1887",
+        "spawn_x": 3356,
+        "spawn_y": 2984,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,18 +1,23 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
-import { QueueType } from '@engine/world/actor/tick-queue';
-import { objectIds } from '@engine/world/config/object-ids';
+import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
 import { take } from 'rxjs/operators';
 import * as data from '../../../../data/config/crafting.json';
+import { makeInBatches } from './batch';
 
 /**
  * Gold jewellery at a furnace (data/config/crafting.json, from Lost City 377, on the 435's own screen 446): a gold bar
  * on a furnace opens the screen, a row of seven for each mould held (gold, then sapphire to onyx, each shown when its
- * gem is held), and a link makes X, ten, five or one, three ticks at the furnace each. A silver bar opens the silver
- * casting screen (438): symbols, sickle, lightning rod, tiara, silvthrill rod, demonic sigil and bolts, by mould.
+ * gem is held), and a link makes X, ten, five or one. A silver bar opens the silver casting screen (438): symbols, sickle,
+ * lightning rod, tiara, silvthrill rod, demonic sigil and bolts, by mould.
+ *
+ * Both go at the rhythm of Crafting's other batches: the furnace's animation and sound on the tick of the choice, again two
+ * ticks on, then every three (OSRS: gold cap1150 t17598 and twelve more, silver cap1846 t8851). A piece comes with each
+ * from the second on, as the wheel's and the needle's do. Lost City 377 has the first at three (`p_delay(2)`).
  */
 
 const screen = data.jewellery;
@@ -24,13 +29,21 @@ const level = (player: Player): number => player.skills.getLevel('crafting');
 const holds = (player: Player, key: string | null): boolean => key === null || player.inventory.has(gameId(key));
 const article = (name: string): string => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
 
-/** Fills the screen for what the player holds: a row's mould message hidden when it is held, each piece's model. */
+/**
+ * Fills the screen for what the player holds, as Lost City 377 does: a row or the word that its mould is missing, never both,
+ * and links only on the pieces whose gem is held. The client hides layers alone: a text or a picture told to hide stays.
+ */
 const openJewellery = ({ player }: ItemOnObjectAction): void => {
+    const hide = (child: number, hidden: boolean) => player.outgoingPackets.toggleWidgetVisibility(screen.screen, child, hidden);
     for (const row of screen.rows) {
         const mould = holds(player, row.mould);
-        player.outgoingPackets.toggleWidgetVisibility(screen.screen, row.mouldText, mould);
+        hide(row.mouldLayer, mould);
+        hide(row.layer, !mould);
         row.items.forEach((piece, index) => {
-            const shown = mould && holds(player, piece.gem) ? piece.product : row.placeholder;
+            const offered = mould && holds(player, piece.gem);
+            const shown = offered ? piece.product : row.placeholder;
+            // The four links of a piece lie in the layer before them
+            hide(row.links.first + index * row.links.step - 1, !offered);
             player.outgoingPackets.setItemOnWidget(screen.screen, row.models.first + index * row.models.step, gameId(shown), MODEL_ZOOM);
         });
     }
@@ -50,9 +63,17 @@ const askHowMany = (player: Player): Promise<number> =>
         player.outgoingPackets.showNumberInputDialogue();
     });
 
+const atFurnace = (player: Player): void => {
+    player.playAnimation(data.animations.oven);
+    player.playSound(data.sounds.furnace);
+};
+
+const canCast = (player: Player, row: Row, piece: Piece): boolean =>
+    holds(player, row.mould) && holds(player, piece.gem) && player.inventory.has(gameId('rs:gold_bar'));
+
 /** One piece: a gold bar and its gem into it, or false when the bar, the gem or the mould has run out. */
 const castOnce = (player: Player, row: Row, piece: Piece): boolean => {
-    if (!holds(player, row.mould) || !holds(player, piece.gem) || !player.inventory.has(gameId('rs:gold_bar'))) {
+    if (!canCast(player, row, piece)) {
         return false;
     }
     player.removeFirstItem(gameId('rs:gold_bar'));
@@ -89,46 +110,38 @@ const pickPiece = async ({ player, childId }: { player: Player; childId: number 
     } catch {
         return;
     }
-    for (let made = 0; made < amount; made++) {
-        player.playAnimation(data.animations.oven);
-        player.playSound(data.sounds.furnace);
-        try {
-            await player.tickQueue.requestTicks({ ticks: screen.ticks, type: QueueType.WEAK });
-        } catch {
-            return;
-        }
-        if (!castOnce(player, row, piece)) {
-            return;
-        }
-    }
+    await makeInBatches(player, amount, {
+        ready: () => canCast(player, row, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
+        start: () => atFurnace(player),
+        make: () => castOnce(player, row, piece),
+    });
 };
 
 const silver = data.silver;
-type SilverPiece = (typeof silver.items)[number];
+type SilverPiece = (typeof silver.items)[number] & { with?: string[] };
 
-/** A silver bar on a furnace: the silver casting screen (438), each piece's model and its mould line hidden when held. */
+/** Whether what a piece takes besides its silver bar is held: the silvthrill rod's mithril bar and sapphire. */
+const holdsRest = (player: Player, piece: SilverPiece): boolean => (piece.with ?? []).every(key => holds(player, key));
+
+/** A silver bar on a furnace: the silver casting screen (438), each piece in its place or the word that its mould is missing. */
 const openSilver = ({ player }: ItemOnObjectAction): void => {
-    silver.items.forEach((piece, index) => {
-        player.outgoingPackets.toggleWidgetVisibility(
-            silver.screen,
-            silver.mouldTexts.first + index * silver.mouldTexts.step,
-            holds(player, piece.mould),
-        );
-        player.outgoingPackets.setItemOnWidget(
-            silver.screen,
-            silver.models.first + index * silver.models.step,
-            gameId(piece.product),
-            MODEL_ZOOM,
-        );
-    });
+    for (const piece of silver.items) {
+        const mould = holds(player, piece.mould);
+        player.outgoingPackets.toggleWidgetVisibility(silver.screen, piece.layer, !mould);
+        player.outgoingPackets.toggleWidgetVisibility(silver.screen, piece.mouldLayer, mould);
+        player.outgoingPackets.setItemOnWidget(silver.screen, piece.model, gameId(piece.product), MODEL_ZOOM);
+    }
     player.interfaceState.openWidget(silver.screen, { slot: 'screen' });
 };
 
+const canCastSilver = (player: Player, piece: SilverPiece): boolean =>
+    holds(player, piece.mould) && player.inventory.has(gameId('rs:silver_bar')) && holdsRest(player, piece);
+
 const castSilver = (player: Player, piece: SilverPiece): boolean => {
-    if (!holds(player, piece.mould) || !player.inventory.has(gameId('rs:silver_bar'))) {
+    if (!canCastSilver(player, piece)) {
         return false;
     }
-    player.removeFirstItem(gameId('rs:silver_bar'));
+    ['rs:silver_bar', ...(piece.with ?? [])].forEach(key => player.removeFirstItem(gameId(key)));
     player.giveItem({ itemId: gameId(piece.product), amount: piece.count });
     player.skills.addExp('crafting', piece.xp);
     player.sendMessage(`You make ${article(piece.name)}.`);
@@ -136,12 +149,11 @@ const castSilver = (player: Player, piece: SilverPiece): boolean => {
 };
 
 const pickSilver = async ({ player, childId }: { player: Player; childId: number }): Promise<void> => {
-    const offset = childId - silver.links.first;
-    const piece = silver.items[Math.floor(offset / silver.links.step)];
-    const asked = silver.amounts[offset % silver.links.step];
-    if (!piece || asked === undefined) {
+    const piece: SilverPiece | undefined = silver.items.find(({ links }) => childId >= links && childId < links + silver.amounts.length);
+    if (!piece) {
         return;
     }
+    const asked = silver.amounts[childId - piece.links];
     player.interfaceState.closeAllSlots();
     if (!holds(player, piece.mould)) {
         void player.sendMessage('You require a mould to make that.', true);
@@ -151,30 +163,27 @@ const pickSilver = async ({ player, childId }: { player: Player; childId: number
         void player.sendMessage(`You need at least level ${piece.level} Crafting to make that.`, true);
         return;
     }
+    if (!holdsRest(player, piece)) {
+        // Silent: UNVERIFIED (CR-1), crafting.json
+        return;
+    }
     let amount: number;
     try {
         amount = asked === 'X' ? await askHowMany(player) : (asked as number);
     } catch {
         return;
     }
-    for (let made = 0; made < amount; made++) {
-        player.playAnimation(data.animations.oven);
-        player.playSound(data.sounds.furnace);
-        try {
-            await player.tickQueue.requestTicks({ ticks: silver.ticks, type: QueueType.WEAK });
-        } catch {
-            return;
-        }
-        if (!castSilver(player, piece)) {
-            return;
-        }
-    }
+    await makeInBatches(player, amount, {
+        ready: () => canCastSilver(player, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
+        start: () => atFurnace(player),
+        make: () => castSilver(player, piece),
+    });
 };
 
-const silverLinks = silver.items.flatMap((_, index) => [0, 1, 2, 3].map(offset => silver.links.first + index * silver.links.step + offset));
+const silverLinks = silver.items.flatMap(piece => silver.amounts.map((_, offset) => piece.links + offset));
 
 const links = screen.rows.flatMap(row =>
-    Array.from({ length: row.items.length * row.links.step }, (_, offset) => row.links.first + offset),
+    row.items.flatMap((_, index) => screen.amounts.map((_, offset) => row.links.first + index * row.links.step + offset)),
 );
 
 export default {
@@ -182,7 +191,7 @@ export default {
     hooks: [
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: 'rs:gold_bar',
             walkTo: true,
             handler: openJewellery,
@@ -190,7 +199,7 @@ export default {
         { type: 'widget_interaction', widgetIds: screen.screen, childIds: links, handler: pickPiece },
         {
             type: 'item_on_object',
-            objectIds: [objectIds.furnace, 'rs:object/11666'],
+            objectIds: furnacesToUse,
             itemIds: 'rs:silver_bar',
             walkTo: true,
             handler: openSilver,

@@ -37,7 +37,7 @@ describe("Doric's Quest", () => {
         await player.click(anvil.ref, row.option);
         return talkThrough(player, time, [
             'Sorry, would it be OK if I used your anvils?',
-            'Yes, I will get you materials.',
+            'Yes, I will get you the materials.',
             "Certainly, I'll be right back!",
         ]);
     };
@@ -52,10 +52,33 @@ describe("Doric's Quest", () => {
         await scene.destroy();
     });
 
+    it('says his whetstone is not to be used unasked, and what he says of it', async () => {
+        server().giveItem(id('rs:mithril_2h_sword'));
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click(`item:${server().inventory.findIndex(id('rs:mithril_2h_sword'))}`, 'Use');
+        await time.advance(1);
+        const whetstone = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === 10641)!;
+        const row = (await player.menuFor(whetstone.ref)).menu.find(each => each.option.startsWith('Use'))!;
+        await player.click(whetstone.ref, row.option);
+        expect(await talkThrough(player, time, [])).toContain('You should probably ask before using that.');
+
+        const doric = (await player.look(8)).entities.find(entity => entity.type === 'npc' && entity.name === 'Doric')!;
+        await player.click(doric.ref, 'Talk-to');
+        const said = await talkThrough(player, time, [
+            'I want to use your whetstone.',
+            'No, hitting rocks is for the boring people, sorry.',
+        ]);
+        expect(said).toContain('The whetstone is for more advanced smithing');
+        expect(server().getQuest(QUEST).progress).toBe(0);
+    }, 120_000);
+
     it('stops the player at his anvil, and starts the quest when they offer to help', async () => {
         const said = await useBarOnAnvil();
         expect(said).toContain('Hey, who said you could use that?');
         expect(said).toContain('Could you get me 6 clay, 4 copper ore, and 2 iron ore, please?');
+        expect(said).toContain('Take this pickaxe with you just in case you need it.');
+        expect(count('rs:bronze_pickaxe')).toBe(1);
         expect(server().getQuest(QUEST).progress).toBe(10);
     }, 120_000);
 
@@ -86,9 +109,12 @@ describe("Doric's Quest", () => {
         }
         await time.advance(1);
         const doric = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Doric')!;
+        const smith = scene.world.npcList.find(npc => npc?.key === 'rs:doric')!;
+        const [handsOver, takes] = [jest.spyOn(server(), 'playAnimation'), jest.spyOn(smith, 'playAnimation')];
         await player.click(doric.ref, 'Talk-to');
         const said = await talkThrough(player, time);
         await time.advance(2);
+        expect([handsOver.mock.calls, takes.mock.calls]).toEqual([[[3071]], [[3072]]]);
         expect(said).toContain('I have everything you need!');
         expect(said).toContain('You hand the clay, copper, and iron to Doric.');
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });

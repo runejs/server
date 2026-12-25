@@ -1,0 +1,142 @@
+[
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2694,
+        "spawn_y": 3724,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1322",
+        "spawn_x": 2694,
+        "spawn_y": 3752,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1322",
+        "spawn_x": 2697,
+        "spawn_y": 3755,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2700,
+        "spawn_y": 3718,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1322",
+        "spawn_x": 2700,
+        "spawn_y": 3758,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2701,
+        "spawn_y": 3728,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2702,
+        "spawn_y": 3720,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2703,
+        "spawn_y": 3716,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2704,
+        "spawn_y": 3727,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1322",
+        "spawn_x": 2704,
+        "spawn_y": 3760,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2705,
+        "spawn_y": 3725,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2708,
+        "spawn_y": 3719,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1322",
+        "spawn_x": 2708,
+        "spawn_y": 3760,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2711,
+        "spawn_y": 3715,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2712,
+        "spawn_y": 3719,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2712,
+        "spawn_y": 3725,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull:1322",
+        "spawn_x": 2714,
+        "spawn_y": 3760,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2715,
+        "spawn_y": 3729,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks",
+        "spawn_x": 2716,
+        "spawn_y": 3721,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rocks:1268",
+        "spawn_x": 2719,
+        "spawn_y": 3719,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    }
+]

@@ -1,5 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { type Metal, screenContainers, screenLayers, smithable, smithables } from './forging-constants';
+import type { Smithable } from './forging-types';
 import {
     ANVIL_SOUND,
     FORGE_CYCLE_TICKS,
@@ -9,8 +11,6 @@ import {
     forge,
     openForgingInterface,
 } from './forging.plugin';
-import { type Metal, screenContainers, screenLayers, smithable, smithables } from './forging-constants';
-import type { Smithable } from './forging-types';
 
 const NAMES: { [key: string]: string } = {
     'rs:bronze_bar': 'Bronze bar',
@@ -50,6 +50,7 @@ const createSmith = (items: string[], level = 99, quests: string[] = []) => {
             updateClientConfig: jest.fn(),
             sendUpdateAllWidgetItems: jest.fn(),
             toggleWidgetVisibility: jest.fn(),
+            updateWidgetString: jest.fn(),
         },
         interfaceState: { openWidget: jest.fn(), findWidget: jest.fn(), closeAllSlots: jest.fn() },
         hasItemInInventory: (itemId: number) => harness.carried().includes(itemId),
@@ -97,9 +98,14 @@ describe('the products', () => {
         expect(product('wire', 'bronze')).toMatchObject({ item: { itemId: gameId('rs:bronze_wire') }, level: 4 });
         expect(product('studs', 'steel')).toMatchObject({ item: { itemId: gameId('rs:steel_studs') }, level: 36, experience: 37.5 });
         expect(product('oilLanternFrame', 'iron')).toMatchObject({ level: 26, experience: 25 });
+        expect(product('oilLanternFrame', 'steel')).toMatchObject({ item: { itemId: gameId('rs:bullseye_lanterns') }, level: 49 });
         expect(product('grappleTip', 'mithril')).toMatchObject({ item: { itemId: gameId('rs:mith_grapple_tip') }, level: 59 });
         expect(smithable('wire', 'iron')).toBeNull();
         expect(smithable('studs', 'bronze')).toBeNull();
+    });
+
+    it('all have a name when made and when refused, so no screen closes in silence', () => {
+        expect([...smithables.values()].filter(each => !each.made || !each.levelFailure)).toEqual([]);
     });
 
     it('gives the bars times the bar experience', () => {
@@ -214,7 +220,9 @@ describe('a make link', () => {
         const smith = createSmith(bars(1, 'rs:bronze_bar'));
         expect(canForge(smith.player, product('dartTips', 'bronze'))).toBe(false);
         expect(smith.player.sendMessage).toHaveBeenCalledWith("You're not sure how to make darts yet.", true);
-        expect(canForge(createSmith(bars(1, 'rs:bronze_bar'), 99, ['rs:tourist_trap']).player, product('dartTips', 'bronze'))).toBe(true);
+        expect(canForge(createSmith(bars(1, 'rs:bronze_bar'), 99, ['rs:the_tourist_trap']).player, product('dartTips', 'bronze'))).toBe(
+            true,
+        );
     });
 
     it('names the bars and the product when there are too few bars', () => {
@@ -250,7 +258,7 @@ describe('forging iron arrowtips', () => {
         expect(smith.made('rs:iron_arrowtips')).toBe(0);
         await smith.advance(1);
         expect(smith.made('rs:iron_arrowtips')).toBe(15);
-        expect(smith.messages()).toEqual(['You hammer the iron and make fifteen arrowtips.']);
+        expect(smith.messages()).toEqual(['You hammer the iron and make fifteen arrow heads.']);
         expect(smith.player.skills.addExp).toHaveBeenCalledWith(expect.anything(), 25);
         // The swing starts again for the next
         expect(smith.player.playAnimation).toHaveBeenLastCalledWith({ id: HAMMER_ANIMATION, delay: 15 });

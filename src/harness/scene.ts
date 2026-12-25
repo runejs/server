@@ -1,3 +1,4 @@
+import { once } from 'events';
 import { mkdirSync } from 'fs';
 import { join, resolve } from 'path';
 import type { ModsConfig } from '@engine/mods/sources';
@@ -16,9 +17,13 @@ import { type PlayerPlacement, writePlacedSave } from './save';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
+import { tellWidgetFaults, watchWidgets } from './util/widget-faults';
+import { tellWindowFaults, watchWindows } from './util/window-faults';
 
 export interface SceneOptions {
     seed: number;
+    /** The clients' `dialogueKeys` setting; their default when left out. */
+    dialogueKeys?: boolean;
     /**
      * The hour of the game day the scene starts at, 0 to 24. Defaults to whatever the world's clock says.
      */
@@ -65,10 +70,15 @@ export interface SceneOptions {
      */
     clientRelease?: { id: number; downloadUrl?: string };
     /**
-     * Folders of data/config/npc-spawns the world leaves out: the 2004scape import's unless given (harness-world's
+     * Folders of data/config/npc-spawns the world leaves out: the world's spawn import's unless given (harness-world's
      * DEFAULT_LEFT_OUT_NPC_SPAWNS). [] spawns everything, as the server does.
      */
     leaveOutNpcSpawns?: string[];
+    /**
+     * Folders of data/config/item-spawns the world leaves out: the world's item import's unless given (harness-world's
+     * DEFAULT_LEFT_OUT_ITEM_SPAWNS). [] spawns everything, as the server does.
+     */
+    leaveOutItemSpawns?: string[];
     /**
      * A WAV file for the first player's client to play its music into: the client starts its real MIDI player on
      * Java's software synthesizer, headless, and records what it plays at the pace of the wall clock.
@@ -93,11 +103,14 @@ const SECOND_USERNAME = 'harness2';
  * deliberately generous: a cold client needs a few hundred steps just to check its cache against the update server.
  */
 const STARTUP_STEP_BUDGET = 3000;
+const STARTUP_STEPS_AT_ONCE = 50;
 const LOGIN_STEP_BUDGET = 600;
 const SETTLE_TICKS = 1;
 const LOGIN_SCREEN = 10;
 const REGION_LOADING = 25;
 const FIRST_SYNC_TICK_BUDGET = 5;
+/** Real time between the steps of a client that reconnects, for the login server to answer it. */
+const RECONNECT_STEP_MS = 20;
 
 interface ClientStatus {
     gameStatus: number;
@@ -142,6 +155,7 @@ export class Scene {
         const harness = await bootHarnessWorld({
             seed: options.seed,
             leaveOutNpcSpawns: options.leaveOutNpcSpawns,
+            leaveOutItemSpawns: options.leaveOutItemSpawns,
             dataDir: options.dataDir,
             builtCacheDir: options.builtCacheDir,
             modsDir: options.modsDir,
@@ -153,6 +167,8 @@ export class Scene {
         if (options.hour !== undefined) {
             worldClock.setHour(options.hour);
         }
+        watchWidgets();
+        watchWindows();
         return new Scene(harness, options);
     }
 
@@ -259,10 +275,20 @@ export class Scene {
         );
 
         this.client = await this.launchClient('client', HARNESS_USERNAME, cacheDir, this.options.musicRecording);
-        const links: ClientLink[] = [{ client: this.client, socket: () => this.serverPlayer(HARNESS_USERNAME)?.socket ?? null }];
+        const links: ClientLink[] = [
+            {
+                client: this.client,
+                socket: () => this.serverPlayer(HARNESS_USERNAME)?.socket ?? null,
+                windows: () => this.serverPlayer(HARNESS_USERNAME)?.interfaceState ?? null,
+            },
+        ];
         if (this.secondPlacement) {
             this.secondClient = await this.launchClient('client-2', SECOND_USERNAME, cacheDir);
-            links.push({ client: this.secondClient, socket: () => this.serverPlayer(SECOND_USERNAME)?.socket ?? null });
+            links.push({
+                client: this.secondClient,
+                socket: () => this.serverPlayer(SECOND_USERNAME)?.socket ?? null,
+                windows: () => this.serverPlayer(SECOND_USERNAME)?.interfaceState ?? null,
+            });
         }
         const time = new Lockstep(this.harness.world, this.harness.tickDriver!, links);
         this.lockstep = time;
@@ -293,6 +319,11 @@ export class Scene {
             throw new Error(`The harness player ${HARNESS_USERNAME} is not in the world.`);
         }
         player.logout();
+        await this.login(time);
+    }
+
+    /** Logs the first player in, once the server has them out: with the client that has been told so, or not yet. */
+    public async login(time: Lockstep): Promise<void> {
         await this.stepClientUntil(time, 0, status => status.gameStatus === LOGIN_SCREEN, 'returned to the login screen');
         await this.clientAt(0).call('login');
         await this.reachGame(time, 0);
@@ -311,6 +342,7 @@ export class Scene {
             music: musicRecording !== undefined,
             // RUNEJS_CLIENT_GPU=1 draws every scene's client with its GPU renderer, to compare it with the software one
             gpu: process.env.RUNEJS_CLIENT_GPU === '1',
+            dialogueKeys: this.options.dialogueKeys,
         });
         return ClientProcess.launch({
             configPath,
@@ -343,6 +375,7 @@ export class Scene {
         if (!this.harnessWorld) {
             return;
         }
+        await this.lockstep?.lookAtWindows();
         await this.client?.close();
         this.client = null;
         await this.secondClient?.close();
@@ -352,10 +385,73 @@ export class Scene {
         this.lockstep?.release();
         this.lockstep = null;
         this.harnessWorld = null;
+        tellWidgetFaults();
+        tellWindowFaults();
     }
 
     private serverPlayer(username: string = HARNESS_USERNAME): Player | null {
         return this.harness.world.findPlayer(username);
+    }
+
+    /**
+     * The first player's connection drops, the world goes on without it for as long as `meanwhile` has it, and their client reconnects by
+     * itself and takes the same character up again. Something has to keep the character in the world, or it is logged out.
+     */
+    public async dropConnection(time: Lockstep, meanwhile: (tick: (ticks: number) => Promise<void>) => Promise<void>): Promise<void> {
+        const character = this.serverPlayer()!;
+        const { socket } = character;
+        socket.destroy();
+        await once(socket, 'close');
+        if (!character.linkDead) {
+            throw new Error('Nothing keeps the player in the world without a connection.');
+        }
+        await meanwhile(ticks => this.harness.tickDriver!.advance(ticks));
+        // Until it is back there is only the dead connection's count of bytes, which the new one never reaches: none are waited for
+        const client = this.clientAt(0);
+        let inGame = false;
+        for (let step = 0; step < LOGIN_STEP_BUDGET && (character.linkDead || !inGame); step++) {
+            await new Promise(resolve => setTimeout(resolve, RECONNECT_STEP_MS));
+            ({ inGame } = await client.call<ClientStatus>('tick', { loops: 30, awaitBytes: 0, serverTick: time.tick }));
+        }
+        if (character.linkDead || !inGame) {
+            throw new Error(`The client did not reconnect within ${LOGIN_STEP_BUDGET} steps.`);
+        }
+    }
+
+    /** The second player's client is lost, `killed` or `frozen` (ClientProcess.lose), and the scene goes on without it. */
+    public loseSecondClient(time: Lockstep, how: 'killed' | 'frozen'): void {
+        if (!this.secondClient) {
+            throw new Error('This scene has no second client.');
+        }
+        this.secondClient.lose(how);
+        time.forget(this.secondClient);
+    }
+
+    /**
+     * The second player opens a new client in place of the one that was lost, and logs in with it: a new login, not the
+     * reconnection of a client that still knows them. The world goes on meanwhile, a tick to every client step.
+     */
+    public async openSecondClient(time: Lockstep): Promise<PlayerChannel> {
+        const cacheDir = ensureClientCache(this.harness.builtCacheDir, resolve('.harness', 'client-cache'));
+        const client = await this.launchClient('client-2', SECOND_USERNAME, cacheDir);
+        this.secondClient = client;
+        // A character still in the world after its client went has a dead connection, whose bytes nobody will read
+        const socket = () => {
+            const theirs = this.serverPlayer(SECOND_USERNAME)?.socket;
+            return theirs && !theirs.destroyed ? theirs : null;
+        };
+        time.follow({ client, socket, windows: () => this.serverPlayer(SECOND_USERNAME)?.interfaceState ?? null });
+        const index = this.client ? 1 : 0;
+        await this.reachLoginScreen(time, index);
+        await client.call('login');
+        for (let step = 0; step < LOGIN_STEP_BUDGET; step++) {
+            await time.advance(1);
+            if ((await client.call<ClientStatus>('status')).inGame) {
+                await time.advance(SETTLE_TICKS);
+                return new PlayerChannel(client);
+            }
+        }
+        throw new Error('The second player did not get into the game again.');
     }
 
     private clientAt(index: number): ClientProcess {
@@ -366,9 +462,16 @@ export class Scene {
         return client;
     }
 
+    /**
+     * A client that finds no server at its first try waits some 200 ms of real time before the next: the steps are not spent
+     * faster than that lets them be, or a quick machine is through its budget before the client has tried again.
+     */
     private async reachLoginScreen(time: Lockstep, index: number): Promise<void> {
         let status: ClientStatus | null = null;
         for (let i = 0; i < STARTUP_STEP_BUDGET; i++) {
+            if (i >= STARTUP_STEPS_AT_ONCE) {
+                await new Promise(resolve => setTimeout(resolve, 1));
+            }
             status = await time.clientStep(index);
             if (status.gameStatus === LOGIN_SCREEN) {
                 return;

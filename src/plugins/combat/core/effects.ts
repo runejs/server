@@ -1,10 +1,10 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
-import type { SkillName } from '@engine/world/actor/skills';
+import { Skill, type SkillName } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { protectsFrom } from '../prayer/prayers';
 import { npcDetailsOf } from './npc-details';
-import type { CombatSpell } from './spells';
+import type { CombatSpell, DrainOnHit } from './spells';
 
 /**
  * The effects of the curse and binding spells, as `player_magic.rs2` and `npc_combat_magic.rs2` have them: a
@@ -26,6 +26,9 @@ export const baseLevelOf = (actor: Actor, skill: SkillName): number => {
     return actor.skills.get(skill).level;
 };
 
+/**
+ * Whether a curse has already taken hold. A player may not cast another then; what a monster does is its own (NpcCurseHabit).
+ */
 export const isDrained = (actor: Actor, skill: SkillName): boolean => actor.skills.get(skill).level < baseLevelOf(actor, skill);
 
 /**
@@ -88,11 +91,28 @@ export const drainStat = (actor: Actor, skill: SkillName, constant: number, perc
 export const isImmuneToFreeze = (target: Actor): boolean =>
     !target.isFrozen() && target.tickQueue.currentTick < target.frozenUntilTick + FREEZE_IMMUNITY_TICKS;
 
+/** Content's refusal of one spell on one target, as the line that says so, or undefined to let it be (a duel's hold spells). */
+export type SpellRule = (caster: Player, target: Actor, spell: CombatSpell) => string | undefined;
+
+const spellRules = new Map<string, SpellRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setSpellRule = (name: string, rule: SpellRule): void => {
+    spellRules.set(name, rule);
+};
+
 /**
  * Whether the spell's effect could take on the target now, telling the caster why not: a stat already lowered,
  * a target already held or just released.
  */
 export const spellEffectAllowed = (caster: Player, target: Actor, spell: CombatSpell): boolean => {
+    for (const rule of spellRules.values()) {
+        const refusal = rule(caster, target, spell);
+        if (refusal !== undefined) {
+            caster.sendMessage(refusal);
+            return false;
+        }
+    }
     if (spell.freeze) {
         if (target.isFrozen()) {
             caster.sendMessage('Your target is already held by a magical force.');
@@ -114,26 +134,55 @@ export const spellEffectAllowed = (caster: Player, target: Actor, spell: CombatS
     return true;
 };
 
+const drainOnHit = (caster: Actor, target: Actor, { skill, constant, percent, when, monsters, line }: DrainOnHit): void => {
+    if (monsters === false && isNpc(caster)) {
+        return;
+    }
+    const current = target.skills.get(skill).level;
+    const base = baseLevelOf(target, skill);
+    if (when !== 'always' && (current < base || (when === 'at_base' && current > base))) {
+        return;
+    }
+    drainStat(target, skill, constant, percent);
+    if (line && isPlayer(target)) {
+        target.sendMessage(line);
+    }
+};
+
 /**
  * The spell has landed: the curse takes, the binding holds. An NPC is held a tick longer, as the game holds it;
  * a player protecting from magic is held half as long.
  */
-export const applySpellEffects = (target: Actor, spell: CombatSpell): void => {
-    if (spell.drain && !isDrained(target, spell.drain.skill)) {
-        drainStat(target, spell.drain.skill, spell.drain.constant, spell.drain.percent);
+export const applySpellEffects = (caster: Actor, target: Actor, spell: CombatSpell, stacks = false): void => {
+    if (spell.drain && (stacks || !isDrained(target, spell.drain.skill))) {
+        // The share is of the level as it stands: 37 to 35 by a catablepon, 112 to 106 by Ahrim (recorded)
+        drainCurrentStat(target, spell.drain.skill, spell.drain.constant, spell.drain.percent);
         if (isPlayer(target)) {
-            target.sendMessage('You feel weakened.');
+            target.sendMessage(spell.drain.line ?? 'You feel weakened.');
         }
     }
-    if (spell.drainOnHit && !isDrained(target, spell.drainOnHit.skill)) {
-        drainStat(target, spell.drainOnHit.skill, spell.drainOnHit.constant, spell.drainOnHit.percent);
+    if (spell.drainOnHit) {
+        drainOnHit(caster, target, spell.drainOnHit);
     }
     if (spell.freeze) {
-        target.walkingQueue.clear();
         if (isNpc(target)) {
             target.freeze(spell.freeze + 1);
         } else {
             target.freeze(isPlayer(target) && protectsFrom(target, 'magic') ? Math.floor(spell.freeze / 2) : spell.freeze);
         }
     }
+};
+
+/** Puts every stat but hitpoints back at its level, or only takes off what a potion lent it. */
+export const restoreStats = (player: Player, which: 'all' | 'boosted' = 'all'): void => {
+    player.skills.values.forEach((value, skillId) => {
+        if (!value || skillId === Skill.HITPOINTS) {
+            return;
+        }
+        const level = player.skills.getLevelForExp(value.exp);
+        if (which === 'all' ? value.level !== level : value.level > level) {
+            player.skills.setLevel(skillId, level);
+            player.outgoingPackets.updateSkill(skillId, level, value.exp);
+        }
+    });
 };

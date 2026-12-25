@@ -1,10 +1,11 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, goto } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { skinPasteOption } from '@plugins/quests/prince-ali-rescue/disguise';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
@@ -12,8 +13,8 @@ import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
 
 /**
  * Aggie the witch in Draynor, who makes the dyes: 2004scape's aggie.rs2, whose script 2009scape's AggieDialogue cuts
- * down (no way out of the dye menu, no choice before she makes one). 2009scape adds her dye-making: she turns to her
- * cauldron and plays aggie_dye_making (4352, in the 435 cache).
+ * down (no way out of the dye menu, no choice before she makes one). Her dye-making is as OSRS recordings 90 and 549 have it
+ * (stirTheCauldron).
  *
  * Only her dyes and small talk are here. Prince Ali Rescue's skin paste is that quest's: 2004scape offers
  * "Could you think of a way to make skin paste?" first in her menu while %princequest is between
@@ -21,7 +22,12 @@ import { BLUE_DYE, RED_DYE, YELLOW_DYE } from './dyes';
  */
 
 const CAULDRON = new Position(3085, 3258, 0);
+/** Where she stirs it from, whichever is nearest: the three tiles recorded. */
+const BY_THE_CAULDRON = [new Position(3086, 3259, 0), new Position(3086, 3258, 0), new Position(3085, 3259, 0)];
+/** aggie_dye_making, in the 435 cache. */
 const DYE_MAKING = 4352;
+/** Longer than she needs from anywhere in her house. */
+const WALK_TICKS = 8;
 const HUMAN_PICKPOCKET = 881;
 const PICK_SOUND = 'rs:sound/pick';
 const DYE_PRICE = 5;
@@ -35,6 +41,8 @@ interface Dye {
     short: string;
     handed: string;
     recipe: string;
+    /** Where she says to find them. */
+    found: string;
 }
 
 const DYES: Dye[] = [
@@ -46,6 +54,7 @@ const DYES: Dye[] = [
         short: 'berries',
         handed: 'berries',
         recipe: `3 lots of redberries and 5 coins to you.`,
+        found: `I pick mine from the woods south of Varrock. The food shop in Port Sarim sometimes has some as well.`,
     },
     {
         colour: 'yellow',
@@ -55,6 +64,7 @@ const DYES: Dye[] = [
         short: 'onions',
         handed: 'onions',
         recipe: `Yellow is a strange colour to get, comes from onion skins. I need 2 onions and 5 coins to make yellow dye.`,
+        found: `There are some onions growing on a farm to the East of here, next to the sheep field.`,
     },
     {
         colour: 'blue',
@@ -64,8 +74,55 @@ const DYES: Dye[] = [
         short: 'woad leaves',
         handed: 'woad leaves',
         recipe: `2 woad leaves and 5 coins to you.`,
+        found: `Woad leaves are fairly hard to find. My other customers tell me the chief gardener in Falador grows them.`,
     },
 ];
+
+const OTHER_COLOURS = `What other colours can you make?`;
+
+/** The ingredient as the player asks after it. */
+const gathered = (dye: Dye): string => (dye.colour === 'red' ? 'redberries' : dye.short);
+
+/**
+ * She goes up to her cauldron as the box opens, and stirs it: at once if she stands by it, else the tick after she is there
+ * (OSRS recordings 90, t5341 to 5342, and 549, t3355 to 3357 and t3360).
+ */
+const stirTheCauldron = async (npc: Npc): Promise<void> => {
+    const places = [...BY_THE_CAULDRON].sort((a, b) => npc.position.distanceBetween(a) - npc.position.distanceBetween(b));
+    const isThere = (): boolean => places.some(place => npc.position.equals(place));
+    if (!isThere()) {
+        npc.haltRandomMovement();
+        npc.face(null);
+        npc.walkingQueue.clear();
+        npc.pathfinding.walkTo(places[0], { pathingSearchRadius: WALK_TICKS });
+        try {
+            let inTheWay = false;
+            for (let tick = 0; tick < WALK_TICKS && !isThere(); tick++) {
+                const from = npc.position.copy();
+                await npc.tickQueue.requestTicks({ ticks: 1 });
+                // Somebody stands where she would step, as whoever asked her may: she goes round them, to whichever side is free
+                inTheWay ||= npc.position.equals(from);
+                const step = places.map(place => npc.pathfinding.naiveStep(npc.position, place)).find(step => step !== null);
+                if (inTheWay && !isThere() && step) {
+                    npc.walkingQueue.clear();
+                    npc.walkingQueue.valid = true;
+                    npc.walkingQueue.add(step.x, step.y);
+                }
+            }
+            await npc.tickQueue.requestTicks({ ticks: 1 });
+        } catch {
+            // She has left the world
+            return;
+        } finally {
+            npc.resumeWandering();
+        }
+    }
+    // Somebody may stand on all her ways to it: its corner will do, and from further off there is nothing to stir
+    if (npc.position.withinInteractionDistance(CAULDRON, 1)) {
+        npc.face(CAULDRON, false);
+        npc.playAnimation(DYE_MAKING);
+    }
+};
 
 /** 2004scape's @aggie_red_dye and the like: the ingredients and the coins are checked first, then she makes it. */
 const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
@@ -76,23 +133,37 @@ const makes = (player: Player, npc: Npc, dye: Dye): DialogueTree => {
         return [text => `You don't have enough coins to pay for the dye!`];
     }
     return [
-        player => [Mood.neutral, `Okay, make me some ${dye.colour} dye please.`],
+        // UNVERIFIED (CQ-101): other than the choice: gfWdQJH2Pmc (15 January 2008), 2:28, of the yellow; Lost City 377 has the choice's words
+        player => [Mood.neutral, `Ok make me some ${dye.colour} dye please.`],
         execute(() => {
             payCoins(player, DYE_PRICE);
             takeItems(player, gameId(dye.ingredient), dye.needed);
-            player.giveItem(dye.key);
-            npc.face(CAULDRON, false);
-            npc.playAnimation(DYE_MAKING);
+            // Woad leaves stack, so what she takes may leave no room
+            giveOrDrop(player, { itemId: gameId(dye.key), amount: 1 });
+            void stirTheCauldron(npc);
         }),
         item => [
             dye.key,
-            `You hand the ${dye.handed} and payment to Aggie. Aggie takes a ${dye.colour} bottle from nowhere and hands it to you.`,
+            // On film: a video of 7 October 2006 (CZ0g7pr1-9g, 1:30); Lost City 377 has "takes a red bottle from nowhere"
+            `You hand the ${dye.handed} and payment to Aggie. Aggie produces a ${dye.colour} bottle and hands it to you.`,
         ],
     ];
 };
 
+/** Asked for another colour, she lists them again. */
+const otherColours: DialogueTree = [
+    player => [Mood.quiz, OTHER_COLOURS],
+    aggie => [Mood.quiz, `Red, yellow and blue. Which one would you like?`],
+    goto('tag_DYE_MENU'),
+];
+
+/**
+ * What each dye takes, and what to do about it.
+ */
+// UNVERIFIED (CQ-32): the last two answers to a recipe are in a video of 7 October 2006 (CZ0g7pr1-9g, 1:25), which chooses
+// neither; what follows them is OSRS's transcript. Lost City 377 has only the first three.
 const dyeMenu = (player: Player, npc: Npc): DialogueTree => [
-    options => [
+    (options, tag_DYE_MENU) => [
         ...DYES.flatMap(dye => [
             `What do you need to make ${dye.colour} dye?`,
             [
@@ -114,6 +185,19 @@ const dyeMenu = (player: Player, npc: Npc): DialogueTree => [
                             `That's your choice, but I would think you have killed for less. I can see it in your eyes.`,
                         ],
                     ],
+                    `Where do I get ${gathered(dye)}?`,
+                    [
+                        player => [Mood.quiz, `Where do I get ${gathered(dye)}?`],
+                        aggie => [Mood.neutral, dye.found],
+                        options => [
+                            OTHER_COLOURS,
+                            otherColours,
+                            `Thanks`,
+                            [player => [Mood.happy, `Thanks.`], aggie => [Mood.happy, `You're welcome!`]],
+                        ],
+                    ],
+                    OTHER_COLOURS,
+                    otherColours,
                 ],
             ],
         ]),
@@ -161,9 +245,10 @@ const topics = (player: Player, npc: Npc): DialogueTree => [
         `What could you make for me?`,
         [
             player => [Mood.quiz, `What could you make for me?`],
+            // On film: CZ0g7pr1-9g, 7 October 2006, 1:13
             aggie => [
                 Mood.neutral,
-                `I mostly just make what I find pretty. I sometimes make dye for the women's clothes, brighten the place up. I can make red, yellow and blue dyes. Would you like some?`,
+                `I mostly just make what I find pretty. I sometimes make dye for the women's clothes to brighten the place up. I can make red, yellow and blue dyes. If you'd like some, just bring me the appropriate ingredients.`,
             ],
             ...dyeMenu(player, npc),
         ],

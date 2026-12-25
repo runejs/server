@@ -7,52 +7,52 @@
             "name": "Armour",
             "lines": [
                 {
-                    "item": "rs:bronze_medium_helm",
+                    "item": "rs:bronze_med_helm",
                     "text": "Bronze armour\\nwield any bronze equipment",
                     "level": 1
                 },
                 {
-                    "item": "rs:iron_medium_helm",
+                    "item": "rs:iron_med_helm",
                     "text": "Iron armour\\nwield any iron equipment",
                     "level": 1
                 },
                 {
-                    "item": "rs:steel_medium_helm",
+                    "item": "rs:steel_med_helm",
                     "text": "Steel armour\\nwield any steel equipment",
                     "level": 5
                 },
                 {
-                    "item": "rs:black_medium_helm",
+                    "item": "rs:black_med_helm",
                     "text": "Black armour\\nwield any black equipment",
                     "level": 10
                 },
                 {
-                    "item": "rs:white_medium_helm",
+                    "item": "rs:white_med_helm",
                     "text": "Members: white armour\\nwield any white equipment",
                     "level": 10
                 },
                 {
-                    "item": "rs:initiate_medium_helm",
+                    "item": "rs:initiate_sallet",
                     "text": "Members: Initiate armour\\n(after Recruitment Drive, with 10 Prayer)",
                     "level": 20
                 },
                 {
-                    "item": "rs:mithril_medium_helm",
+                    "item": "rs:mithril_med_helm",
                     "text": "Mithril armour\\nwield any mithril equipment",
                     "level": 20
                 },
                 {
-                    "item": "rs:adamant_medium_helm",
+                    "item": "rs:adamant_med_helm",
                     "text": "Adamant armour\\nwield any adamant equipment",
                     "level": 30
                 },
                 {
-                    "item": "rs:proselyte_medium_helm",
-                    "text": "Members: Proselyte armour\\n(after Slug Menance, with 20 Prayer)",
+                    "item": "rs:proselyte_sallet",
+                    "text": "Members: Proselyte armour\\n(after Slug Menace, with 20 Prayer)",
                     "level": 30
                 },
                 {
-                    "item": "rs:rune_medium_helm",
+                    "item": "rs:rune_med_helm",
                     "text": "Rune armour\\nwield any rune equipment",
                     "level": 40
                 },
@@ -72,22 +72,12 @@
                     "level": 50
                 },
                 {
-                    "item": "rs:helm_of_neitiznot",
-                    "text": "Members: Helm of neitiznot\\n(after Fremennik Isles)",
-                    "level": 55
-                },
-                {
-                    "item": "rs:Members: Dragon armour",
+                    "item": "rs:dragon_med_helm",
                     "text": "Dragon armour\\nwield any dragon equipment",
                     "level": 60
                 },
                 {
-                    "item": "rs:3rd_age_full_helmet",
-                    "text": "3rd Age armour\\nwield any 3rd Age equipment",
-                    "level": 65
-                },
-                {
-                    "item": "rs:torags_helmet",
+                    "item": "rs:torags_helm",
                     "text": "Barrows armour\\nwield any Barrows equipment",
                     "level": 70
                 }

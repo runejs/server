@@ -1,4 +1,5 @@
 import { SongKeySchema } from '@engine/config/song-registry';
+import { MoreChunks } from '@engine/world/actor/player/cutscene/schema';
 import { z } from 'zod';
 
 /**
@@ -88,11 +89,18 @@ export const BossSchema = z
         arena: z
             .object({
                 radiusChunks: z.int().min(0).max(2).default(1),
+                // More chunks on some sides
+                more: MoreChunks.optional(),
+                // The place ends at the arena's edge and above so many floors: nothing is seen beyond, where the game's own copy is known to end
+                cut: z.int().min(1).max(4).optional(),
                 sealed: z.boolean().default(true),
                 // Held: the player cannot walk, teleport or log out of the arena until the fight is over
                 hold: z.boolean().default(true),
             })
             .default({ radiusChunks: 1, sealed: true, hold: true }),
+        // A boss that leaves the player alone until struck, strolling no farther than this from where it appeared; none
+        // means it is set on the player as the fight starts
+        strolls: z.int().min(0).max(8).optional(),
         // What a held player is told when they try to leave
         holdMessage: z.string().max(80).optional(),
         phases: z.array(PhaseSchema).min(1),

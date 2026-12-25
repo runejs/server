@@ -23,14 +23,15 @@ export const action: itemOnObjectActionHandler = async details => {
     }
 
     player.playAnimation(FILL_ANIMATION);
-    player.playSound(FILL_SOUND);
     await player.delayManager.applyDelay(FILL_TICKS);
 
     if (player.removeFirstItem(gameId('rs:grain')) === -1) {
         return;
     }
-    player.sendMessage(`You put the grain in the hopper. You should now pull the lever nearby to operate`);
-    player.sendMessage(`the hopper.`);
+    // With the line, a tick after the animation: OSRS cap1098, t15534 to 15535
+    player.playSound(FILL_SOUND);
+    // On film: video doMzNSoNalU, 29 January 2007, at 2:50; Lost City the same. The lever's reminder is OSRS's
+    player.sendMessage(`You put the grain in the hopper.`);
     player.savedMetadata[MILL_GRAIN] = 1;
 };
 
@@ -39,7 +40,7 @@ export default {
     hooks: [
         {
             type: 'item_on_object',
-            objectIds: ['rs:object/2714', 'rs:object/2717'],
+            objectIds: ['rs:object/2714', 'rs:object/2715', 'rs:object/2716', 'rs:object/2717'],
             itemIds: [gameId('rs:grain')],
             walkTo: true,
             handler: action,

@@ -1,5 +1,5 @@
 {
-    "___source": "Lost City 377's skill_herblore (2004 behaviour carried over, ranked with 2004scape): identifying (the 435 cache's herbs are 'Herb' with Identify), the brews (unfinished and finished potions: ingredient, solvent, product, level, whole XP, message), grinding with a pestle and mortar, emptying vials. Review herblore F1, F2, F4: the chocolate bar and bat bones ground as Lost City has them (cakes.obj, bones.obj); a bird's nest ground to a crushed nest with OSRS's recorded line (24 Oct 2005, not in Lost City); the Saradomin brew (toadflax unfinished + crushed nest, 81, 180 XP, the OSRS wiki). Its mixing line follows the other secondaries' pattern: OSRS's own wording for it is not recorded (review herblore N4, with research).",
+    "___source": "Lost City 377's skill_herblore (2004 behaviour carried over, ranked with 2004scape): identifying (the 435 cache's herbs are 'Herb' with Identify), the brews (unfinished and finished potions: ingredient, solvent, product, level, whole XP, message), grinding with a pestle and mortar, emptying vials. Review herblore F1, F2, F4: the chocolate bar and bat bones ground as Lost City has them (cakes.obj, bones.obj); a bird's nest ground to a crushed nest with OSRS's recorded line (24 Oct 2005, not in Lost City); the Saradomin brew (toadflax unfinished + crushed nest, 81, 180 XP, the OSRS wiki). Its mixing line is recorded (OSRS, 'You mix the crushed bird nest into your potion.', review herblore N4).",
     "identify": [
         {
             "herb": "rs:grimy_guam",
@@ -317,6 +317,7 @@
             "message": "You mix the unicorn horn dust into your potion."
         },
         {
+            "___source": "106.3 XP: Jagex's own table (Herblore - The Potions, article 1941 of the manual, 2 November 2006), Lost City 377 and OSRS. The 107.5 of Tip.It and Salmoneus is the fan pages' alone.",
             "name": "3dose2antipoison",
             "ingredient": "rs:unicorn_horn_dust",
             "solvent": "rs:unfinished_potion:101",
@@ -344,12 +345,13 @@
             "message": "You mix the white berries into your potion."
         },
         {
+            "___source": "137.5 XP: Tip.It's herblore guide and calculator (October and November 2006), Salmoneus's (November 2006) and OSRS. Lost City has 127.5.",
             "name": "weapon_poison",
             "ingredient": "rs:dragon_scale_dust",
             "solvent": "rs:unfinished_potion:105",
             "product": "rs:weapon_poison",
             "level": 60,
-            "xp": 127.5,
+            "xp": 137.5,
             "message": "You mix the dragon scale dust into your potion."
         },
         {
@@ -476,7 +478,17 @@
             "product": "rs:saradomin_brew_3",
             "level": 81,
             "xp": 180,
-            "message": "You mix the crushed nest into your potion."
+            "message": "You mix the crushed bird nest into your potion."
+        },
+        {
+            "___source": "Combat potion (18 October 2006): the OSRS wiki's level and XP; the line recorded, OSRS cap1757 t20788.",
+            "name": "3dosecombat",
+            "ingredient": "rs:goat_horn_dust",
+            "solvent": "rs:unfinished_potion:97",
+            "product": "rs:combat_potion_3",
+            "level": 36,
+            "xp": 84.0,
+            "message": "You mix the ground desert goat horn into your potion."
         }
     ],
     "grind": [
@@ -504,6 +516,12 @@
             "item": "rs:birds_nest_empty",
             "product": "rs:crushed_nest",
             "message": "You grind the bird's nest down."
+        },
+        {
+            "___source": "Recorded, OSRS cap1757 t20785.",
+            "item": "rs:desert_goat_horn",
+            "product": "rs:goat_horn_dust",
+            "message": "You grind the goat's horn into dust."
         }
     ],
     "animations": {

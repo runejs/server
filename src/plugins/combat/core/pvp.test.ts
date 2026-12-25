@@ -2,7 +2,8 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { createCombatActor } from './_testing';
 import { combatStateOf } from './combat-state';
-import { canAttackPlayer, deservesSkull, pvpExperienceMultiplier } from './pvp';
+import { pvpExperienceMultiplier } from './pvp';
+import { type FightTerms, canAttackPlayer, deservesSkull, setFightGround } from './pvp-terms';
 
 jest.mock('./skull', () => ({ skull: jest.fn() }));
 
@@ -29,6 +30,32 @@ const pair = (at: Position) => {
     return { player: first.actor as unknown as Player, other: second.actor as unknown as Player, first: first.actor, second: second.actor };
 };
 
+describe('a place with its own terms for a fight', () => {
+    const terms = (answer: FightTerms | undefined): void =>
+        setFightGround('test', (_player, _other, means) => (means === 'melee' ? answer : undefined));
+
+    afterEach(() => terms(undefined));
+
+    it('allows one far from the Wilderness, between any levels, and gives no skull', () => {
+        const { player, other, first } = pair(LUMBRIDGE);
+        levelled(other, 40);
+        terms({ allowed: true });
+        expect(canAttackPlayer(player, other)).toBe(true);
+        expect(deservesSkull(player, other)).toBe(false);
+        expect(first.sendMessage).not.toHaveBeenCalled();
+    });
+
+    it('refuses one with its line, without it to a blow struck back unasked, and asks of the means', () => {
+        const { player, other, first } = pair(WILDERNESS);
+        terms({ refusal: 'Not here.' });
+        expect(canAttackPlayer(player, other, 'melee', true)).toBe(false);
+        expect(first.sendMessage).not.toHaveBeenCalled();
+        expect(canAttackPlayer(player, other)).toBe(false);
+        expect(first.sendMessage).toHaveBeenCalledWith('Not here.');
+        expect(canAttackPlayer(player, other, 'magic')).toBe(true);
+    });
+});
+
 describe('canAttackPlayer', () => {
     it('refuses outside the Wilderness', () => {
         const { player, other, first } = pair(LUMBRIDGE);
@@ -41,7 +68,7 @@ describe('canAttackPlayer', () => {
         levelled(other, 40);
         expect(canAttackPlayer(player, other)).toBe(false);
         expect(first.sendMessage).toHaveBeenCalledWith('Your level difference is too great!');
-        expect(first.sendMessage).toHaveBeenCalledWith('You need to move deeper into the wilderness.');
+        expect(first.sendMessage).toHaveBeenCalledWith('You need to move deeper into the Wilderness.');
     });
 
     it('allows equals in the Wilderness', () => {

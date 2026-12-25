@@ -9,6 +9,7 @@ import type { Burnable } from './types';
 
 /** human_createfire, with tinderbox_strike: each attempt at the logs. */
 const CREATE_FIRE = 733;
+// UNVERIFIED (MT-64), heard in no recording and on no film: tinderbox_strike by Lost City 377 alone.
 const TINDERBOX_STRIKE = 'rs:sound/tinderbox_strike';
 /** Lost City's stat_random(firemaking, 64, 512). */
 const ROLL_LOW = 64;
@@ -40,7 +41,7 @@ const tick = async (player: Player): Promise<boolean> => {
 
 /**
  * Lost City 377's light_logs: an attempt at logs on the ground, rolling until they catch, the logs are gone, or the
- * player does something else. On a catch the XP comes and the player steps off; a tick on the fire is lit (recorded).
+ * player does something else. On a catch the player steps off; a tick on the fire is lit and the XP comes (660 fires recorded).
  */
 export const attemptToLight = async (player: Player, log: WorldItem, burnable: Burnable): Promise<void> => {
     const tile = new Position(log.position.x, log.position.y, log.position.level);
@@ -60,14 +61,14 @@ export const attemptToLight = async (player: Player, log: WorldItem, burnable: B
             return;
         }
         nextRoll.set(player, activeWorld.currentTick + ROLL_EVERY_TICKS);
-        if (statRandom(player.skills.getLevel('firemaking'), ROLL_LOW, ROLL_HIGH)) {
+        if (burnable.colouredFire !== undefined || statRandom(player.skills.getLevel('firemaking'), ROLL_LOW, ROLL_HIGH)) {
             break;
         }
         strike(player);
     }
     player.instance.despawnWorldItem(log);
-    player.skills.addExp('firemaking', burnable.experienceGained);
     stepOffTheLogs(player);
     await activeWorld.ticks(1);
-    lightFire(player, tile);
+    player.skills.addExp('firemaking', burnable.experienceGained);
+    lightFire(player, tile, burnable.colouredFire);
 };

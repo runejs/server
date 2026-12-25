@@ -1,0 +1,86 @@
+[
+    {
+        "npc": "rs:wolf:1330",
+        "spawn_x": 2626,
+        "spawn_y": 3633,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf:1330",
+        "spawn_x": 2630,
+        "spawn_y": 3631,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf:1330",
+        "spawn_x": 2630,
+        "spawn_y": 3637,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf:1330",
+        "spawn_x": 2641,
+        "spawn_y": 3626,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf:1330",
+        "spawn_x": 2642,
+        "spawn_y": 3622,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf:1330",
+        "spawn_x": 2644,
+        "spawn_y": 3627,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2647,
+        "spawn_y": 3584,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:council_workman",
+        "spawn_x": 2655,
+        "spawn_y": 3592,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:town_guard",
+        "spawn_x": 2660,
+        "spawn_y": 3646,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:town_guard:1299",
+        "spawn_x": 2664,
+        "spawn_y": 3646,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2680,
+        "spawn_y": 3585,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2682,
+        "spawn_y": 3592,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    }
+]

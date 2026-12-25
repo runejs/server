@@ -43,13 +43,31 @@ export const journalEntryFor = (journal: QuestJournalHandler, progress: QuestKey
     return below.length > 0 ? journal[below[0]] : undefined;
 };
 
+/**
+ * The quest scroll's line under "Congratulations!": "You have completed the Imp Catcher Quest!", the name without a
+ * "The" of its own ("the Knight's Sword Quest"), as salmoneus.net's scroll screenshots of 2006-07 show every
+ * free-to-play quest's but Doric's Quest and Black Knights' Fortress, which give their own.
+ */
+export const questScrollTitle = (quest: Pick<Quest, 'name' | 'onComplete'>): string =>
+    quest.onComplete.questCompleteWidget?.title ?? `You have completed the ${quest.name.replace(/^The /, '')} Quest!`;
+
+/** The scroll's points line: "1 Quest Point", "3 Quest Points". */
+export const questScrollPoints = (quest: Pick<Quest, 'points' | 'onComplete'>): string =>
+    quest.onComplete.questCompleteWidget?.pointsText ?? `${quest.points} Quest Point${quest.points === 1 ? '' : 's'}`;
+
 export class Quest {
     public id: string;
-    public questTabId: number;
+    /**
+     * The quest's line in the quest tab (a child of widget 274), which its colour, journal and points go with. A
+     * miniquest has none: the 2006 tab listed quests alone, so nothing colours a line or opens a journal for it.
+     */
+    public questTabId?: number;
     public name: string;
+    /** The title on the journal's page, for a quest that is not called there as in the list. */
+    public journalTitle?: string;
     public points: number;
     public journalHandler: QuestJournalHandler;
-    public onComplete;
+    public onComplete: QuestCompletion;
     /**
      * What the quest's line in the quest tab says, for a quest that borrows the line of another (the cache's text
      * is that quest's name). Absent, the cache's text stands. The player re-sends it on login and whenever the
@@ -66,8 +84,9 @@ export class Quest {
 
     public constructor(options: {
         id: string;
-        questTabId: number;
+        questTabId?: number;
         name: string;
+        journalTitle?: string;
         points: number;
         journalHandler: QuestJournalHandler;
         onComplete: QuestCompletion;
@@ -78,6 +97,7 @@ export class Quest {
         this.questTabId = options.questTabId;
         this.questTabText = options.questTabText;
         this.name = options.name;
+        this.journalTitle = options.journalTitle;
         this.points = options.points;
         this.journalHandler = options.journalHandler;
         this.onComplete = options.onComplete;

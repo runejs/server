@@ -1,12 +1,12 @@
 import { journalEntryFor } from '@engine/world/actor/player/quest';
-import { gatheringJournal, PRINCE_ALI_RESCUE_JOURNAL } from './journal';
+import { PRINCE_ALI_RESCUE_JOURNAL, gatheringJournal } from './journal';
 import {
+    type Holdings,
     canMakeRope,
     canMakeWig,
     enoughBeerForJoe,
     hasDisguise,
     hasEscapeKit,
-    type Holdings,
     lostTheKey,
     osmanCanMakeKey,
     pasteIngredients,
@@ -27,8 +27,8 @@ describe('Prince Ali Rescue', () => {
         expect(pasteIngredients(holding({ ...base, 'rs:jug_of_water': 1 }))).toEqual([
             'rs:redberries',
             'rs:pot_of_flour',
-            'rs:jug_of_water',
             'rs:ashes',
+            'rs:jug_of_water',
         ]);
         expect(pasteIngredients(holding({ ...base, 'rs:jug_of_water': 1, 'rs:bucket_of_water': 1 }))).toContain('rs:bucket_of_water');
         expect(pasteIngredients(holding({ 'rs:ashes': 1, 'rs:pot_of_flour': 1, 'rs:bucket_of_water': 1 }))).toBeNull();
@@ -68,20 +68,20 @@ describe('Prince Ali Rescue', () => {
 
     it('writes the key’s journal line by the key’s status, and strikes the kit carried', () => {
         const carrying = (items: string[]) => (itemKey: string) => items.includes(itemKey);
-        // The 2006 screenshot's page: the kidnapping struck, plain steps without full stops, red only on Leela's
+        // The page as filmed in October 2008, under Hassan's and Osman's lines
         const none = gatheringJournal(KeyStatus.none, carrying([]));
-        expect(none).toContain('<str>Prince Ali has been kidnapped');
-        expect(none).toContain('Talk to <col=800000>Leela</col> near <col=800000>Draynor Village</col> for advice\n');
-        expect(none).toContain('Get a duplicate of the key that is imprisoning the prince\n');
-        expect(none).toContain("Get some rope to tie up the Princes' kidnapper\n");
-        expect(none).not.toContain('I started this quest by speaking to Hassan');
+        expect(none).toContain('<str>I started this quest by speaking to Hassan');
+        expect(none).toContain('<col=800000>Prince Ali</col> has been <col=800000>kidnapped</col>');
+        expect(none).toContain('Talk to <col=800000>Leela</col> near <col=800000>Draynor Village</col> for advice.\n');
+        expect(none).toContain('Get a <col=800000>duplicate</col> of the <col=800000>key</col>');
+        expect(none).toContain("Get some <col=800000>rope</col> to tie up the Princes' <col=800000>kidnapper</col>.\n");
         const made = gatheringJournal(KeyStatus.made, carrying(['rs:rope', 'rs:wig']));
-        expect(made).toContain('I have duplicated a key, I need to get it from <col=800000>Leela</col>');
+        expect(made).toContain('I have duplicated a key, I need to get it from <col=800000>Leela</col>.');
         expect(made).toContain('<str>I have some rope with me</str>');
-        expect(made).toContain('<str>I have a wig suitable for disguise with me</str>');
-        expect(made).not.toContain('Get a Wig');
+        expect(made).toContain('<str>I have a wig suitable for disguise with me.</str>');
+        expect(made).not.toContain('Get a <col=800000>Wig');
         expect(gatheringJournal(KeyStatus.claimed, carrying([]))).toContain(
-            '<str>I have duplicated a key, I need to get it from Leela</str>',
+            '<str>I have duplicated a key, I need to get it from Leela.</str>',
         );
     });
 

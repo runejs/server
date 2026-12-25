@@ -1,5 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { furnaceIds } from './furnaces';
+import { smeltingBars, widgetButtonIds, widgetItems } from './smelting-constants';
+import type { Bar, Smeltable } from './smelting-types';
 import {
     CANNONBALL_P_DELAYS,
     CANNONBALL_XP,
@@ -10,9 +13,8 @@ import {
     questAllows,
     smelt,
     smeltCannonballs,
+    smeltOre,
 } from './smelting.plugin';
-import { furnaceIds, smeltingBars, widgetButtonIds, widgetItems } from './smelting-constants';
-import type { Bar, Smeltable } from './smelting-types';
 
 jest.mock('@engine/config/config-handler', () => ({
     ...jest.requireActual('@engine/config/config-handler'),
@@ -128,7 +130,23 @@ describe('refusals', () => {
         expect(steel.player.sendMessage).toHaveBeenCalledWith('You need at least 1 Iron ore and 2 Coal to smelt a steel bar.', true);
     });
 
-    it('ends a batch that runs out of ore without a word', async () => {
+    it('says when a batch has run out of silver, a tick after the last bar, and not when it made all it was asked for', async () => {
+        const smelter = createSmelter(['rs:silver_ore'], 20);
+        void smelt(smelter.player, smeltable('rs:silver_bar'), 5);
+        await smelter.advance(20);
+        expect(smelter.messages()).toEqual([
+            'You place a lump of silver in the furnace.',
+            'You retrieve a bar of silver from the furnace.',
+            'You have run out of silver ore to smelt.',
+        ]);
+
+        const one = createSmelter(['rs:silver_ore'], 20);
+        void smelt(one.player, smeltable('rs:silver_bar'), 1);
+        await one.advance(20);
+        expect(one.messages().at(-1)).toBe('You retrieve a bar of silver from the furnace.');
+    });
+
+    it('ends a batch of a bar of two ores without a word', async () => {
         const smelter = createSmelter(ores(1, 'rs:copper_ore', 'rs:tin_ore'));
         void smelt(smelter.player, smeltable('rs:bronze_bar'), 5);
         await smelter.advance(20);
@@ -198,6 +216,44 @@ describe('gold', () => {
     });
 });
 
+describe('an ore used on a furnace', () => {
+    const use = (smelter: ReturnType<typeof createSmelter>, key: string) =>
+        void smeltOre({ player: smelter.player, item: { itemId: gameId(key), amount: 1 } } as unknown as Parameters<typeof smeltOre>[0]);
+
+    it('smelts one bar and no more', async () => {
+        const smelter = createSmelter(ores(2, 'rs:copper_ore', 'rs:tin_ore'), 1);
+        use(smelter, 'rs:tin_ore');
+        await smelter.advance(15);
+        expect([smelter.held('rs:bronze_bar'), smelter.held('rs:copper_ore')]).toEqual([1, 1]);
+    });
+
+    it('makes steel of iron with two coal at level 30, and iron without them', async () => {
+        const made = async (level: number, ...held: string[]) => {
+            const smelter = createSmelter(held, level);
+            use(smelter, 'rs:iron_ore');
+            await smelter.advance(6);
+            return [smelter.held('rs:steel_bar'), smelter.held('rs:iron_bar')];
+        };
+        expect(await made(30, 'rs:iron_ore', 'rs:coal', 'rs:coal')).toEqual([1, 0]);
+        expect(await made(29, 'rs:iron_ore', 'rs:coal', 'rs:coal')).toEqual([0, 1]);
+        expect(await made(30, 'rs:iron_ore', 'rs:coal')).toEqual([0, 1]);
+    });
+
+    it('takes coal to mean steel, and says what it lacks', async () => {
+        const smelter = createSmelter(['rs:coal', 'rs:coal']);
+        use(smelter, 'rs:coal');
+        expect(smelter.messages()).toEqual(['You need at least 1 Iron ore and 2 Coal to smelt a steel bar.']);
+    });
+
+    it("smelts the Family Crest's perfect gold, 22.5 experience even in the gauntlets", async () => {
+        const smelter = createSmelter(['rs:perfect_gold_ore'], 40, { hands: 'rs:goldsmith_gauntlet' });
+        use(smelter, 'rs:perfect_gold_ore');
+        await smelter.advance(6);
+        expect(smelter.held('rs:perfect_gold_bar')).toBe(1);
+        expect(smelter.player.skills.addExp).toHaveBeenCalledWith(expect.anything(), 22.5);
+    });
+});
+
 describe('the bars', () => {
     it('silver gives 13.7 experience', () => {
         expect(bar('rs:silver_bar').experience).toBe(13.7);
@@ -236,6 +292,18 @@ describe('a bar behind a quest', () => {
         const smelter = createSmelter([]);
         expect(questAllows(withQuests(smelter, []), GATED.bar)).toBe(false);
         expect(questAllows(withQuests(smelter, [{ questId: QUEST, complete: false }]), GATED.bar)).toBe(false);
+    });
+
+    it('is made of the ore used on a furnace, after the quest and not before', async () => {
+        for (const complete of [false, true]) {
+            const smelter = createSmelter(['rs:blurite_ore'], 8);
+            withQuests(smelter, [{ questId: QUEST, complete }]);
+            void smeltOre({ player: smelter.player, item: { itemId: gameId('rs:blurite_ore'), amount: 1 } } as Parameters<
+                typeof smeltOre
+            >[0]);
+            await smelter.advance(6);
+            expect([smelter.held('rs:blurite_ore'), smelter.held('rs:blurite_bar')]).toEqual(complete ? [0, 1] : [1, 0]);
+        }
     });
 
     it('is not smelted, the ore kept, until the quest is complete', async () => {

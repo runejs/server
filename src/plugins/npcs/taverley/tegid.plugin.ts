@@ -21,5 +21,7 @@ const talkToTegid: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:tegid',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:tegid', options: 'talk-to', walkTo: true, handler: talkToTegid }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:tegid', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToTegid },
+    ],
 };

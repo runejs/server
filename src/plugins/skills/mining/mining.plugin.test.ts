@@ -1,7 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
-import { turnClock } from '@engine/world/actor/tick-queue';
 import { createPlayerHarness } from '@engine/world/actor/player/utils/_testing';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
+import { showStage } from '@plugins/objects/staged-object';
 import type { LandscapeObject } from '@runejs/filestore';
 import * as chance from './chance';
 import { MINING_MESSAGES, MINING_SOUNDS, PROSPECT_MESSAGES } from './mining.constants';
@@ -9,6 +10,7 @@ import mining from './mining.plugin';
 import prospecting from './prospecting.plugin';
 import { CREST_MINE, ROCKS2 } from './rocks';
 
+jest.mock('@plugins/objects/staged-object', () => ({ showStage: jest.fn(), stageStillThere: () => true }));
 jest.mock('@engine/world', () => ({ activeWorld: undefined }));
 jest.mock('./chance', () => ({
     ...jest.requireActual('./chance'),
@@ -89,16 +91,6 @@ const createMiner = (setup: Setup = {}) => {
         giveItem: record('item'),
     });
 
-    /** The world's ticks, the player's turn in each in progress as the game plays it. */
-    const advance = async (ticks = 1, duringTick?: () => void): Promise<void> => {
-        for (let i = 0; i < ticks; i++) {
-            turnClock.tick++;
-            turnClock.inProgress = true;
-            await harness.advance(1, i === 0 ? duringTick : undefined);
-            turnClock.inProgress = false;
-        }
-    };
-
     const start = (objectId: number, option = 'mine', plugin: { hooks: unknown[] } = mining as { hooks: unknown[] }) => {
         const object = { objectId, x: 3222, y: 3219, level: 0, type: 10, orientation: 0 } as LandscapeObject;
         void handlerOf(plugin, objectId, option)({ player: harness.player, object, position: new Position(3222, 3219, 0) });
@@ -114,10 +106,10 @@ const createMiner = (setup: Setup = {}) => {
     /** The op runs in the player's turn, as an interaction does on arrival: that tick is tick 0. */
     const begin = async (objectId: number, option?: string, plugin?: { hooks: unknown[] }): Promise<void> => {
         startTick = turnClock.tick + 1;
-        await advance(1, () => start(objectId, option, plugin));
+        await harness.advance(1, () => start(objectId, option, plugin));
     };
 
-    return { ...harness, log, at, ticksOf, advance, begin };
+    return { ...harness, log, at, ticksOf, begin };
 };
 
 beforeEach(() => {
@@ -202,7 +194,7 @@ describe('the ore', () => {
         expect(miner.ticksOf('message', 'You manage to mine some copper.')).toEqual([7]);
         expect(miner.ticksOf('item', 'rs:copper_ore')).toEqual([7]);
         expect(miner.at('exp').map(entry => entry.value)).toEqual([17.5]);
-        expect(miner.at('empty').map(entry => entry.value)).toEqual([[450, 10]]);
+        expect(miner.at('empty').map(entry => entry.value)).toEqual([[450, 9]]);
         expect(miner.at('anim').at(-1)?.value).toBe(-1);
         expect(mocked.rollOre).toHaveBeenCalledTimes(1);
     });
@@ -212,7 +204,7 @@ describe('the ore', () => {
         const miner = createMiner({ inventory: [BRONZE] });
         await miner.begin(COPPER_2);
         await miner.advance(8);
-        expect(miner.at('empty').map(entry => entry.value)).toEqual([[ROCKS2, 10]]);
+        expect(miner.at('empty').map(entry => entry.value)).toEqual([[ROCKS2, 9]]);
     });
 
     it('is perfect gold in the Family Crest mine', async () => {
@@ -229,6 +221,29 @@ describe('the ore', () => {
         await miner.begin(2098);
         await miner.advance(8);
         expect(miner.at('item').map(entry => entry.value)).toEqual(['rs:gold_ore']);
+    });
+});
+
+describe('the quarry', () => {
+    it('gives the biggest piece that comes, with its own line and experience, and the rock is whole after nine ticks', async () => {
+        // Ten kilograms missed, five taken
+        mocked.rollOre.mockReturnValueOnce(false).mockReturnValueOnce(true);
+        const miner = createMiner({ level: 35, inventory: [BRONZE] });
+        await miner.begin(10946);
+        await miner.advance(8);
+        expect(miner.at('item').map(entry => entry.value)).toEqual(['rs:sandstone_5kg']);
+        expect(miner.at('exp').map(entry => entry.value)).toEqual([50]);
+        expect(miner.at('message').map(entry => entry.value)).toContain('You manage to quarry some sandstone.');
+        expect(jest.mocked(showStage).mock.calls.map(([, rock, next, ticks]) => [rock.objectId, next, ticks])).toEqual([[10946, 10944, 9]]);
+    });
+
+    it('takes a second piece from a limestone rock that has two left', async () => {
+        mocked.rollOre.mockReturnValue(true);
+        const miner = createMiner({ level: 10, inventory: [BRONZE] });
+        await miner.begin(4028);
+        await miner.advance(8);
+        expect(miner.at('item').map(entry => entry.value)).toEqual(['rs:limestone']);
+        expect(jest.mocked(showStage).mock.calls.map(([, rock, next, ticks]) => [rock.objectId, next, ticks])).toEqual([[4028, 4029, 19]]);
     });
 });
 
@@ -274,7 +289,7 @@ describe('the gem rock', () => {
         expect(miner.at('item').map(entry => entry.value)).toEqual(['rs:uncut_jade']);
         expect(miner.at('message').map(entry => entry.value)).toContain('You just mined a piece of Jade!');
         expect(miner.at('exp').map(entry => entry.value)).toEqual([65]);
-        expect(miner.at('empty').map(entry => entry.value)).toEqual([[ROCKS2, 200]]);
+        expect(miner.at('empty').map(entry => entry.value)).toEqual([[ROCKS2, 199]]);
         expect(mocked.rollForGem).not.toHaveBeenCalled();
     });
 });

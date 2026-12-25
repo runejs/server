@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:kathy_corkat:3831",
+        "spawn_x": 2357,
+        "spawn_y": 3640,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

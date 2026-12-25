@@ -67,6 +67,29 @@ export interface SkillDetail {
     readonly advancementWidgetId?: number;
 }
 
+/** What a level-up says of a skill with words of its own. */
+const LEVEL_UP_WORDS: Partial<Record<Skill, { chat?: string; box?: string; now: string }>> = {
+    [Skill.HITPOINTS]: { now: 'hitpoints are' },
+    [Skill.RANGED]: { chat: 'ranging', now: 'ranging level is' },
+    [Skill.RUNECRAFTING]: { chat: 'runecraft', box: 'runecraft', now: 'runecraft level is' },
+};
+
+/**
+ * What a player who gains a level is told: a line in the chat, and the two of the box. Lost City 377's levelup.dbrow, and on
+ * film for ranged (OnW0ZwXLze4, 10 June 2006, at 7:00; its chat line, where Lost City has "ranged", ztZe1OwCQqk, 4 August 2006,
+ * at 0:06), hitpoints (xb1PjNHJW8w, 2 January 2007, at 6:21) and runecrafting (KIuXgWDMYbk, 5 June 2006, at 0:22).
+ */
+export const levelUpLines = (skill: Skill, level: number): { chat: string; box: [string, string] } => {
+    const name = skillDetails[skill].name.toLowerCase();
+    const words = LEVEL_UP_WORDS[skill];
+    const advanced = (called: string): string =>
+        `Congratulations, you just advanced ${startsWithVowel(called) ? 'an' : 'a'} ${called} level.`;
+    return {
+        chat: advanced(words?.chat ?? name),
+        box: [advanced(words?.box ?? name), `Your ${words?.now ?? `${name} level is`} now ${level}.`],
+    };
+};
+
 export const skillDetails: SkillDetail[] = [
     { name: 'Attack', advancementWidgetId: 158 },
     { name: 'Defence', advancementWidgetId: 161 },
@@ -279,9 +302,18 @@ export class Skills extends SkillShortcuts {
         return this.getExpForLevel(level + 1) - exp;
     }
 
+    /**
+     * The level at which a skill stops gaining experience, for content that teaches skills only so far; none, and they go
+     * on to the game's own limit.
+     */
+    public experienceLimit?: number;
+
     public addExp(skill: number | SkillName, exp: number): void {
         const currentExp = this.get(skill).exp;
         const currentLevel = this.getLevelForExp(currentExp);
+        if (this.experienceLimit !== undefined && currentLevel >= this.experienceLimit) {
+            return;
+        }
         let finalExp = currentExp + exp * serverConfig.expRate;
         if (finalExp > Skills.MAXIMUM_EXPERIENCE) {
             finalExp = Skills.MAXIMUM_EXPERIENCE;
@@ -308,23 +340,12 @@ export class Skills extends SkillShortcuts {
                     return;
                 }
 
-                /**
-                 * Note: For skills like casting magic teleports, if the
-                 * level-up dialogue is shown too quickly, it interrupts the
-                 * task processing queue - the dialogue gets shown but the
-                 * teleport doesn't always finish.
-                 *
-                 * Queueing the level-up dialog 1 tick later will result in the
-                 * dialogue being shown after other events get processed on the
-                 * tick that the xp drop occurred.
-                 */
-                this.actor.tickQueue.requestTicks({ ticks: 1 }).then(
+                // Not on this tick, where it would interrupt what gave the experience (a teleport), nor while a quest's
+                // scroll or a conversation is open: opened under the scroll, it was closed with it, unseen
+                const player = this.actor;
+                void player.showWhenFree(
                     () => {
-                        const player = this.actor as Player;
-                        const skillName = achievementDetails.name.toLowerCase();
-                        // "an attack level", "an agility level" (LC 377's levelup.dbrow)
-                        const article = /^[aeiou]/.test(skillName) ? 'an' : 'a';
-                        player.sendMessage(`Congratulations, you just advanced ${article} ${skillName} level.`);
+                        player.sendMessage(levelUpLines(this.getSkillId(skill), finalLevel).chat);
                         // The skill's jingle, or its other one on a level that unlocks something
                         const jingle = jingleEvents.levelUp(Skill[this.getSkillId(skill)]?.toLowerCase() ?? '', finalLevel);
                         if (jingle) {
@@ -332,7 +353,7 @@ export class Skills extends SkillShortcuts {
                         }
                         this.showLevelUpDialogue(skill, finalLevel);
                     },
-                    () => undefined,
+                    { wait: 1 },
                 );
             }
         }
@@ -351,24 +372,17 @@ export class Skills extends SkillShortcuts {
             return;
         }
 
-        const skillName = achievementDetails.name.toLowerCase();
-
-        player.modifyWidget(widgetId, {
-            childId: 0,
-            text:
-                `<col=000080>Congratulations, you just advanced ${startsWithVowel(skillName) ? 'an' : 'a'} ` + `${skillName} level.</col>`,
-        });
-        player.modifyWidget(widgetId, {
-            childId: 1,
-            text: `Your ${skillName} level is now ${level}.`,
-        });
+        const [advanced, now] = levelUpLines(this.getSkillId(skill), level).box;
+        player.modifyWidget(widgetId, { childId: 0, text: `<col=000080>${advanced}</col>` });
+        player.modifyWidget(widgetId, { childId: 1, text: now });
 
         player.interfaceState.openWidget(widgetId, {
             slot: 'chatbox',
             multi: true,
         });
 
-        player.playGraphics({ id: gfxIds.levelUpFireworks, delay: 0, height: 125 });
+        // 124 high: OSRS recording 3275, every one of its fireworks, and Lost City 377's levelup
+        player.playGraphics({ id: gfxIds.levelUpFireworks, delay: 0, height: 124 });
         // @TODO sounds
     }
 

@@ -1,7 +1,10 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
+import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { findQuest } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -20,7 +23,9 @@ import { CLIMBING, Glide, Sound, onObstacle, pDelay, tick, walkOver, walkOverTo 
 
 const WEREWOLF = 'rs:werewolf';
 const BOSS = 'rs:agility_boss';
-const TRAINERS = ['rs:agility_trainer', 'rs:agility_trainer:1664'];
+/** The one by the ladder, who takes the stick. */
+const STICK_TRAINER = 'rs:agility_trainer:1664';
+const TRAINERS = ['rs:agility_trainer', STICK_TRAINER];
 const STICK = 'rs:stick';
 /** Animations and sounds, as recorded (the 435 cache's numbers, OSRS's names). */
 const Seq = { JUMP_STONES: 1604, JUMP_HURDLE: 1603, PIPE: 749, THROW_STICK: 1619, ZIPLINE_BITE: 1601, ZIPLINE_SLIDE: 1602 };
@@ -42,9 +47,14 @@ const near = (player: Player, keys: string[], reach: number): Npc | undefined =>
             npc.position.withinInteractionDistance(player.position, reach),
     );
 
-/** Only a werewolf goes down: Creature of Fenkenstrain completed and a ring of charos worn. */
+/**
+ * Only a werewolf goes down: Creature of Fenkenstrain completed and a ring of charos worn, the quest's reward. Both are asked
+ * once the quest is on the server: before that nobody could have either, and the guard takes everyone for one of his own.
+ */
+// UNVERIFIED (CW-22): open to all only because the quest is not built; in 2006 it was locked. Registering it settles it.
 const isWerewolf = (player: Player): boolean =>
-    questStageReached(questProgressOf(player, course.quest), 'complete') && player.isItemEquipped(gameId(course.ring));
+    !findQuest(course.quest) ||
+    (questStageReached(questProgressOf(player, course.quest), 'complete') && player.isItemEquipped(gameId(course.ring)));
 
 /**
  * Climb-down on the open trapdoor, as recorded (R1149, R366, R1858): the guard turns away anyone who is not a
@@ -79,7 +89,6 @@ const climbDown = async ({ player }: ObjectInteractionAction): Promise<void> => 
     }
     player.sendMessage('You climb down through the trapdoor...');
     player.teleport(at(course.down));
-    near(player, TRAINERS, 6)?.say("Don't forget to give me the stick when you're done!");
 };
 
 /**
@@ -207,7 +216,7 @@ const throwStick = (player: Player): void => {
             offset,
         );
     }
-    player.instance.spawnWorldItem({ itemId: gameId(STICK), amount: 1 }, landing, { owner: player, expires: 300 });
+    player.instance.spawnWorldItem({ itemId: gameId(STICK), amount: 1 }, landing, { owner: player, expires: 200 });
 };
 
 const hurdle = ({ player, position }: ObjectInteractionAction) => {
@@ -276,12 +285,14 @@ const deathslide = async ({ player }: ObjectInteractionAction): Promise<void> =>
         player.playSound(WolfSound.BITE);
         await pDelay(1);
         player.playAnimation(Seq.ZIPLINE_SLIDE);
-        player.playSound(WolfSound.SLIDE_START);
+        player.playSound(WolfSound.SLIDE_START, 1, 15);
         for (const y of SLIDE_STOPS) {
             player.exactMove(new Position(player.position.x, y, player.position.level), 30, Glide.SOUTH);
+            if (y === SLIDE_STOPS[SLIDE_STOPS.length - 1]) {
+                player.playSound(WolfSound.SLIDE_END);
+            }
             await tick();
         }
-        player.playSound(WolfSound.SLIDE_END);
         player.exactMove(new Position(player.position.x, SLIDE_END, player.position.level), 15, Glide.SOUTH);
         await tick();
         player.sendMessage('... and land safely on your feet.');
@@ -298,6 +309,29 @@ const trainer = ({ player }: NpcInteractionAction): void => {
         player.inventory.removeFirst(gameId(STICK));
         player.sendMessage('You give the stick to the werewolf.');
         player.skills.addExp('agility', course.xp.stick);
+    }
+};
+
+/**
+ * What the trainer by the ladder says over his head, one line every twelve ticks whatever the player does (R1858: t15928, t15940,
+ * t16012, t16024 and t16036, all on one count). The lines are the OSRS wiki's transcript of him; two of them are in the recording.
+ */
+// UNVERIFIED (CW-55): that each line is as likely as the others. Of the five recorded, four are the last and one the first. A
+// recording of somebody standing by him for some minutes would settle it.
+const REMINDERS = [
+    'Remember - no stick, no agility bonus!',
+    "Bring me the stick when you've finished the course!",
+    "Don't forget to give me the stick when you're done!",
+];
+const REMINDER_EVERY = 12;
+const remind: npcInitActionHandler = async ({ npc }) => {
+    try {
+        while (npc.exists) {
+            await npc.tickQueue.requestTicks({ ticks: REMINDER_EVERY, pausable: true });
+            npc.say(REMINDERS[randomBetween(0, REMINDERS.length - 1)]);
+        }
+    } catch {
+        // He has left the world
     }
 };
 
@@ -325,12 +359,13 @@ export default {
         hook(['rs:object/5132'], 'climb-down', climbDown),
         hook(['rs:object/5130'], 'climb-up', ladderUp),
         hook(['rs:object/5138'], 'jump-to', steppingStone, false),
-        { type: 'npc_interaction', npcs: WEREWOLF, options: 'talk-to', walkTo: true, handler: talkToGuard },
+        { type: 'npc_interaction', npcs: WEREWOLF, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToGuard },
         hook(['rs:object/5133', 'rs:object/5134', 'rs:object/5135'], 'jump', hurdle),
         hook(['rs:object/5152'], 'squeeze-through', pipe),
         hook(['rs:object/5136'], 'climb-up', skullSlope),
         hook(['rs:object/5139', 'rs:object/5140', 'rs:object/5141'], 'teeth-grip', deathslide),
         // The trainer by the ladder takes the stick (the others along the course have nothing to say but shouts)
-        { type: 'npc_interaction', npcs: 'rs:agility_trainer:1664', options: 'give-stick', walkTo: true, handler: trainer },
+        { type: 'npc_interaction', npcs: STICK_TRAINER, options: 'give-stick', walkTo: true, handler: trainer },
+        { type: 'npc_init', npcs: STICK_TRAINER, handler: remind },
     ],
 };

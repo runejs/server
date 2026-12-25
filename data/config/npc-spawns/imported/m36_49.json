@@ -1,0 +1,285 @@
+[
+    {
+        "npc": "rs:sheep",
+        "spawn_x": 2319,
+        "spawn_y": 3191,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2322,
+        "spawn_y": 3168,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ram:3673",
+        "spawn_x": 2322,
+        "spawn_y": 3189,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1765",
+        "spawn_x": 2322,
+        "spawn_y": 3192,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2323,
+        "spawn_y": 3172,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2323,
+        "spawn_y": 3175,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dalldav",
+        "spawn_x": 2324,
+        "spawn_y": 3164,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:oronwen",
+        "spawn_x": 2324,
+        "spawn_y": 3179,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sheep:1763",
+        "spawn_x": 2325,
+        "spawn_y": 3190,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2327,
+        "spawn_y": 3171,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elf_warrior:2359",
+        "spawn_x": 2329,
+        "spawn_y": 3170,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elf_warrior:2360",
+        "spawn_x": 2329,
+        "spawn_y": 3173,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mawrth",
+        "spawn_x": 2331,
+        "spawn_y": 3165,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:eudav",
+        "spawn_x": 2334,
+        "spawn_y": 3182,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:iona",
+        "spawn_x": 2335,
+        "spawn_y": 3169,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:arvel",
+        "spawn_x": 2335,
+        "spawn_y": 3177,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:goreu",
+        "spawn_x": 2337,
+        "spawn_y": 3159,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2339,
+        "spawn_y": 3169,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2340,
+        "spawn_y": 3161,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:eoin",
+        "spawn_x": 2340,
+        "spawn_y": 3173,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2342,
+        "spawn_y": 3181,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2345,
+        "spawn_y": 3165,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2345,
+        "spawn_y": 3168,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elf_warrior:2361",
+        "spawn_x": 2345,
+        "spawn_y": 3175,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2350,
+        "spawn_y": 3157,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:2354",
+        "spawn_x": 2352,
+        "spawn_y": 3166,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2375",
+        "spawn_x": 2352,
+        "spawn_y": 3171,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:arianwyn:2358",
+        "spawn_x": 2352,
+        "spawn_y": 3172,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:banker:2355",
+        "spawn_x": 2354,
+        "spawn_y": 3166,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2334,
+        "spawn_y": 3167,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elf_warrior:2362",
+        "spawn_x": 2336,
+        "spawn_y": 3167,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2336,
+        "spawn_y": 3169,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ysgawyn",
+        "spawn_x": 2337,
+        "spawn_y": 3166,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gethin",
+        "spawn_x": 2341,
+        "spawn_y": 3158,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kelyn",
+        "spawn_x": 2344,
+        "spawn_y": 3172,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2345,
+        "spawn_y": 3183,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2347,
+        "spawn_y": 3153,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2347,
+        "spawn_y": 3181,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:butterfly",
+        "spawn_x": 2349,
+        "spawn_y": 3151,
+        "spawn_level": 1,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    }
+]

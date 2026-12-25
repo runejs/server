@@ -1,4 +1,5 @@
-import { readFileSync } from 'fs';
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
 import { type Song, SongRegistry } from '@engine/config/song-registry';
 import { JingleEvents, JinglesFileSchema, namedGameJingles } from './jingles';
 
@@ -70,6 +71,18 @@ describe('jingles', () => {
         const game = JingleEvents.load(file, key => registry.find(key));
         const idOf = (key: string | null): number | undefined => (key ? registry.find(key)?.id : undefined);
 
+        it('knows every jingle the plugins play by a name spelled out: a wrong one is silent', () => {
+            const files = (dir: string): string[] =>
+                readdirSync(dir, { withFileTypes: true }).flatMap(entry =>
+                    entry.isDirectory() ? files(join(dir, entry.name)) : entry.name.endsWith('.ts') ? [join(dir, entry.name)] : [],
+                );
+            const played = files('src/plugins').flatMap(file =>
+                [...readFileSync(file, 'utf8').matchAll(/\.jingle\('([^']+)'\)/g)].map(([, key]) => `${file}: ${key}`),
+            );
+            expect(played.length).toBeGreaterThan(1);
+            expect(played.filter(line => !registry.find(line.split(': ')[1]))).toEqual([]);
+        });
+
         it("names every event's jingle, by the jingle id space's names", () => {
             expect(idOf('rs:advance_attack')).toBe(29);
             expect(idOf('rs:quest_complete_1')).toBe(152);
@@ -94,7 +107,11 @@ describe('jingles', () => {
             // Lost City 377's list, and cave horrors (58), which came after it; Lost City leaves dark beasts (90) out
             expect(idOf(game.levelUp('slayer', 85))).toBe(62);
             expect(idOf(game.levelUp('slayer', 58))).toBe(62);
-            expect(idOf(game.levelUp('slayer', 90))).toBe(61);
+            expect(idOf(game.levelUp('slayer', 90))).toBe(62);
+            expect(idOf(game.levelUp('slayer', 86))).toBe(61);
+            // Every level with an unlock box has the second jingle
+            const boxes = Object.keys(JSON.parse(readFileSync('data/config/level-unlocks.json', 'utf8')).slayer).map(Number);
+            expect(file.levelUp.slayer.unlockLevels).toEqual(boxes);
             // Lost City's barley (3); OSRS's scarecrow (23) over Lost City; nothing at 37, where OSRS plays the first too
             expect(idOf(game.levelUp('farming', 3))).toBe(11);
             expect(idOf(game.levelUp('farming', 23))).toBe(11);

@@ -4,6 +4,7 @@ import { soundIds } from '@engine/world/config/sound-ids';
 import { WNES, directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -33,11 +34,15 @@ const IRON_DOOR = { open: 71, close: 70 };
 // UNVERIFIED (CW-19): shutting them is not recorded. A recording of it would settle the sound.
 const BIG_DOOR = { open: 46, close: 45 };
 
+/** creakydoor_open, as OSRS records Port Phasmatys' kind of door (376 t5199), and its pair. */
+// UNVERIFIED (MT-42): shutting it is not recorded. A recording of it would settle the sound.
+const CREAKY_DOOR = { open: 56, close: 49 };
+
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
  * scripts give `loc_del` and `loc_add`, five minutes.
  */
-export const DOOR_RESET_TICKS = 500;
+export const DOOR_RESET_TICKS = standsFor(500);
 
 // @TODO move to yaml config
 /** Every door that swings, each hooked below or as a leaf of a double door (doors.test.ts holds the two to each other). */
@@ -100,8 +105,90 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // West Ardougne's houses and the Underground Pass (Lost City 377's loc_2997)
+        closed: 2997,
+        open: 2998,
+        hinge: 'RIGHT',
+    },
+    {
+        // The Fremennik houses' (viking_abode_door)
+        // UNVERIFIED (CW-35): their swing and sound, the ordinary door's, as no recording or script of theirs is known. A
+        // recording of one opening would settle it
+        closed: 4247,
+        open: 4248,
+        hinge: 'RIGHT',
+    },
+    {
+        // The barred double doors by the Barbarian Outpost and under the Heroes' Guild, and West Ardougne's double doors
+        closed: 1544,
+        open: 1545,
+        hinge: 'LEFT',
+        sounds: GRATE,
+    },
+    {
+        closed: 1542,
+        open: 1543,
+        hinge: 'RIGHT',
+        sounds: GRATE,
+    },
+    {
+        closed: 2546,
+        open: 2547,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 2548,
+        open: 2549,
+        hinge: 'RIGHT',
+    },
+    {
+        // Yanille's western houses', single and double
+        // UNVERIFIED (CW-39): their swing and sound, the ordinary door's, as no recording or script of theirs is known. A
+        // recording of one opening would settle it
+        closed: 17089,
+        open: 17090,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 17091,
+        open: 17092,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 17093,
+        open: 17094,
+        hinge: 'RIGHT',
+    },
+    {
+        // The doors of Lumbridge Castle's dining room, from the kitchen and from the hall: Recipe for Disaster's look-alikes of
+        // the ordinary doors that stood there before it (Lost City 289's map; hundred_lumbridge_door and its doubledoorl and r)
+        // UNVERIFIED (CW-34): that they opened as those did for a player who had not begun that quest. What a click did then is
+        // not known: a video of 2006 would settle it. Once the quest is built, they are its own
+        closed: 12348,
+        open: 1537,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 12349,
+        open: 1517,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 12350,
+        open: 1520,
+        hinge: 'RIGHT',
+    },
+    {
         // The Barbarian Village's huts, and its longhall by Jagex's names (fai_barbarian_large_doubledoor_l and r)
         closed: 11616,
+        open: 11617,
+        hinge: 'RIGHT',
+    },
+    {
+        // Father Urhney's hut in Lumbridge Swamp, from The Restless Ghost's rework (farming_shed_poordoor): it has no open form of its own,
+        // and OSRS's recordings have it open to the Barbarian Village's, with the ordinary door's sound (cap1694 t4836), and shut again
+        // to itself (cap364 t2804)
+        closed: 15056,
         open: 11617,
         hinge: 'RIGHT',
     },
@@ -138,6 +225,12 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The Exam Centre's by the Dig Site, open to anybody (OSRS cap1703 t877, cap3231 t4544)
+        closed: 17316,
+        open: 17317,
+        hinge: 'RIGHT',
+    },
+    {
         closed: 12444,
         open: 12445,
         hinge: 'RIGHT',
@@ -158,10 +251,35 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // Port Phasmatys' (ahoy_harbour_door), swung as OSRS 376 and 1846 have them. The one to Necrovarus' tomb is his quest's
+        closed: 5244,
+        open: 5245,
+        hinge: 'RIGHT',
+        sounds: CREAKY_DOOR,
+    },
+    {
         // Draynor Manor's panelled doors (the 2006 rework's; 2004Scape has none). As an OSRS recording has five of
         // them open (rune-js-research, MOVEMENT.md): the open leaf one tile across the edge, turned clockwise
         closed: 11470,
         open: 11471,
+        hinge: 'RIGHT',
+    },
+    {
+        // The trolls' stronghold's, and its cells', which are of iron: both open and the cells' shut as recorded (OSRS cap739 t3599, t4949)
+        closed: 3776,
+        open: 3777,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 3763,
+        open: 3764,
+        hinge: 'RIGHT',
+        sounds: IRON_DOOR,
+    },
+    {
+        // The Rogues' Den, between the way in and the lobby; swings as recorded (OSRS cap3247)
+        closed: 7259,
+        open: 7260,
         hinge: 'RIGHT',
     },
     {
@@ -240,6 +358,14 @@ export const doors: DoorConfig[] = [
     {
         closed: 4490,
         open: 4492,
+        hinge: 'RIGHT',
+        sounds: BIG_DOOR,
+    },
+    {
+        // The Slayer Tower's, to the gargoyles on the top floor: its open leaf stands as recorded (OSRS cap1142 t16)
+        // UNVERIFIED (MF-92): its sound, taken to be that of the tower's other doors. A recording of it opening would settle it.
+        closed: 5126,
+        open: 5128,
         hinge: 'RIGHT',
         sounds: BIG_DOOR,
     },
@@ -371,16 +497,36 @@ export default {
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
+                'rs:object/5126',
+                'rs:object/5128',
                 'rs:object/11470',
                 'rs:object/11471',
+                'rs:object/3776',
+                'rs:object/3777',
+                'rs:object/3763',
+                'rs:object/3764',
+                'rs:object/5244',
+                'rs:object/5245',
+                'rs:object/7259',
+                'rs:object/7260',
                 'rs:object/1512',
                 'rs:object/1515',
                 'rs:object/1513',
                 'rs:object/1514',
+                'rs:object/17316',
+                'rs:object/17317',
                 'rs:object/12444',
                 'rs:object/12445',
+                'rs:object/2997',
+                'rs:object/2998',
+                'rs:object/4247',
+                'rs:object/4248',
+                'rs:object/17089',
+                'rs:object/17090',
+                'rs:object/12348',
                 'rs:object/11616',
                 'rs:object/11617',
+                'rs:object/15056',
                 'rs:object/14749',
                 'rs:object/14750',
                 'rs:object/8695',

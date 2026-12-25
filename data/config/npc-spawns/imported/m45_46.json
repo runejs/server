@@ -1,0 +1,247 @@
+[
+    {
+        "npc": "rs:mosol_rei",
+        "spawn_x": 2883,
+        "spawn_y": 2951,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2883,
+        "spawn_y": 2996,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2884,
+        "spawn_y": 3005,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2887,
+        "spawn_y": 3006,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2888,
+        "spawn_y": 2946,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2888,
+        "spawn_y": 2998,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2890,
+        "spawn_y": 3007,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2891,
+        "spawn_y": 2994,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2892,
+        "spawn_y": 2946,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2892,
+        "spawn_y": 2997,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2892,
+        "spawn_y": 3000,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2893,
+        "spawn_y": 2948,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2894,
+        "spawn_y": 3006,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2896,
+        "spawn_y": 2945,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_spider",
+        "spawn_x": 2896,
+        "spawn_y": 3000,
+        "movement_radius": 10,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2903,
+        "spawn_y": 2945,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2918,
+        "spawn_y": 2963,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2918,
+        "spawn_y": 2987,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2921,
+        "spawn_y": 2959,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2923,
+        "spawn_y": 2985,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2924,
+        "spawn_y": 2979,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2925,
+        "spawn_y": 2956,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2927,
+        "spawn_y": 2976,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2928,
+        "spawn_y": 2974,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jogre",
+        "spawn_x": 2931,
+        "spawn_y": 2987,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2933,
+        "spawn_y": 2981,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:jungle_forester:402",
+        "spawn_x": 2935,
+        "spawn_y": 2945,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2935,
+        "spawn_y": 2973,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2936,
+        "spawn_y": 2986,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2937,
+        "spawn_y": 2978,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2937,
+        "spawn_y": 2993,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2938,
+        "spawn_y": 2995,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:snake",
+        "spawn_x": 2939,
+        "spawn_y": 2985,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2940,
+        "spawn_y": 2991,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tribesman",
+        "spawn_x": 2942,
+        "spawn_y": 2995,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -50,11 +50,11 @@ const nicePlace: DialogueTree = [
 const lookingForAQuest = (player: Player): DialogueTree => [
     player => [Mood.happy, `I'm looking for a quest.`],
     aereck => [Mood.happy, `That's lucky, I need someone to do a quest for me.`],
-    // The rework's "Start The Restless Ghost quest?" box is later OSRS; its two answers are ordinary options here
+    // The two answers as on 7_wYkNHq8rs (12 December 2006, 0:43); OSRS has "Okay", under a "Start The Restless Ghost quest?" of its own
     options => [
-        `Okay, let me help then.`,
+        `Ok, let me help then.`,
         [
-            player => [Mood.happy, `Okay, let me help then.`],
+            player => [Mood.happy, `Ok, let me help then.`],
             execute(() => player.setQuestProgress(QUEST_ID, Stage.started)),
             aereck => [
                 Mood.happy,
@@ -63,7 +63,8 @@ const lookingForAQuest = (player: Player): DialogueTree => [
             aereck => [Mood.happy, `If you need any help, my friend Father Urhney is an expert on ghosts.`],
             aereck => [
                 Mood.happy,
-                `I believe he is currently living as a hermit in Lumbridge swamp. He has a little shack in the far west of the swamps.`,
+                // 7_wYkNHq8rs (12 December 2006), 1:01, and 0gnD-YXAF3U (3 November 2007), 0:26; Old School's transcript has "the far west"
+                `I believe he is currently living as a hermit in Lumbridge swamp. He has a little shack in the south-west of the swamps.`,
             ],
             aereck => [
                 Mood.happy,
@@ -123,6 +124,7 @@ const underWay = (player: Player, stage: number): DialogueTree => {
         // The transcript has no lost-skull case: 2004scape's
         return [
             ...asked,
+            // UNVERIFIED (CQ-12): 2004scape's branch, from before the 2006 rework; no later source has one.
             player => [Mood.sad, `Well, I found the ghost's skull but then lost it.`],
             aereck => [Mood.neutral, `Don't worry, I'm sure you'll find it again.`],
         ];
@@ -138,8 +140,14 @@ export const talkToAereck: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);
     let tree: DialogueTree;
     if (stage === 'complete') {
-        // Recording 1858 (rune-js-research): his greeting once the ghost is gone
-        tree = [aereck => [Mood.happy, `Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!`]];
+        tree = [
+            // Recording 1858 (rune-js-research): his greeting once the ghost is gone
+            aereck => [Mood.happy, `Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!`],
+            // UNVERIFIED (ST-8): these two are the OSRS transcript's. In Lost City 377 he still welcomes one to the church, and gives the same
+            // answer to "I'm looking for a quest!". A film of him after the quest would settle it.
+            player => [Mood.happy, `I'm looking for a new quest.`],
+            aereck => [Mood.happy, `Sorry, I only had the one quest.`],
+        ];
     } else if (stage === Stage.notStarted) {
         tree = [
             aereck => [Mood.happy, `Welcome to the church of holy Saradomin.`],

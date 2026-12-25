@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:old_crone",
+        "spawn_x": 3461,
+        "spawn_y": 3558,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

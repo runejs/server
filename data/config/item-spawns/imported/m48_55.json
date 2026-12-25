@@ -1,0 +1,44 @@
+[
+    {
+        "item": "rs:coins",
+        "amount": 4,
+        "spawn_x": 3097,
+        "spawn_y": 3578,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 3098,
+        "spawn_y": 3564,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 3099,
+        "spawn_y": 3557,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 3,
+        "spawn_x": 3099,
+        "spawn_y": 3572,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 3103,
+        "spawn_y": 3548,
+        "respawn": 100
+    },
+    {
+        "item": "rs:coins",
+        "amount": 2,
+        "spawn_x": 3108,
+        "spawn_y": 3534,
+        "respawn": 100
+    }
+]

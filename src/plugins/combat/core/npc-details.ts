@@ -1,6 +1,8 @@
 import { findNpc } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
+import { isNpc } from '@engine/world/actor/util';
 
 /**
  * The server config for an NPC, or null for one the server only knows from the cache. `findNpc` throws for
@@ -13,3 +15,6 @@ export const npcDetailsOf = (npc: Npc): NpcDetails | null => {
         return null;
     }
 };
+
+/** Whether the actor is an NPC whose blows put nobody in combat (its combat config's `unnoticed`). */
+export const goesUnnoticed = (actor: Actor): boolean => isNpc(actor) && (npcDetailsOf(actor)?.combat?.unnoticed ?? false);

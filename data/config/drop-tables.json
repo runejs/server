@@ -95,7 +95,7 @@
             ]
         },
         "rs:gem_drop_table": {
-            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomjewel]; members; the ring of wealth is not worn (its gem table is not read); Legends' Quest is taken as not done (no mega-rare gems); a guess: dropped above ground (nature talisman, not chaos)",
+            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomjewel]; members; the ring of wealth is not worn (its gem table is not read); Legends' Quest is taken as not done (no mega-rare gems). By hand: the talisman is chaos below ground and nature above it (the script's coordz(coord) > 6400, where the killer stands; so the OSRS wiki, and Jagex's manual of 2 November 2006 names droppers of both that live so)",
             "drops": [
                 {
                     "itemKey": "rs:uncut_sapphire",
@@ -143,6 +143,14 @@
                     "itemKey": "rs:nature_talisman",
                     "frequency": "4/128",
                     "amount": 1,
+                    "ground": "above",
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:chaos_talisman",
+                    "frequency": "4/128",
+                    "amount": 1,
+                    "ground": "below",
                     "group": "main"
                 }
             ]
@@ -261,6 +269,302 @@
                     "table": "rs:mega_rare_drop_table",
                     "frequency": "15/128",
                     "group": "main"
+                }
+            ]
+        },
+        "rs:bones_and_big_bones": {
+            "source": "Two drops that fall together: OSRS wiki \"Bloodveld\"; Lost City 377 bloodveld.rs2",
+            "drops": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:bones_big",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ]
+        },
+        "rs:bones_and_three_big_bones": {
+            "source": "Two drops that fall together: Lost City 377 bloodveld.rs2 and the OSRS wiki: one bones, three big bones. The RuneScape wiki of 1 December 2006 has \"3 Bones + 3 Big bones\"",
+            "drops": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:bones_big",
+                    "frequency": "always",
+                    "amount": 3
+                }
+            ]
+        },
+        "rs:allotment_seed_drop_table": {
+            "source": "Lost City 377 shared_droptables.rs2 [proc,roll_general_seed_table] and the OSRS wiki \"Drop table\", the first of its kinds of seed: all a monster below combat level 49 can give. Without snape grass seeds (OSRS, 2019)",
+            "drops": [
+                {
+                    "itemKey": "rs:potato_seed",
+                    "frequency": "368/1000",
+                    "amount": 4,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:onion_seed",
+                    "frequency": "276/1000",
+                    "amount": 4,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:cabbage_seed",
+                    "frequency": "184/1000",
+                    "amount": 4,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:tomato_seed",
+                    "frequency": "92/1000",
+                    "amount": 3,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:sweetcorn_seed",
+                    "frequency": "46/1000",
+                    "amount": 3,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:strawberry_seed",
+                    "frequency": "23/1000",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:watermelon_seed",
+                    "frequency": "11/1000",
+                    "amount": 2,
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:allotment_seeds_and_waterskins": {
+            "source": "OSRS wiki \"Desert Lizard\", 19 May 2026: \"Any time a seed is dropped, 2 Waterskin(0) are also dropped\"",
+            "drops": [
+                {
+                    "table": "rs:allotment_seed_drop_table",
+                    "frequency": "always"
+                },
+                {
+                    "itemKey": "rs:waterskin_0",
+                    "frequency": "always",
+                    "amount": 2
+                }
+            ]
+        },
+        "rs:herb_and_fire_runes": {
+            "source": "OSRS wiki \"Desert Lizard\", 19 May 2026: \"Any time a herb is dropped, 42 fire runes are also dropped\"",
+            "drops": [
+                {
+                    "table": "rs:herb_drop_table",
+                    "frequency": "always"
+                },
+                {
+                    "itemKey": "rs:fire_rune",
+                    "frequency": "always",
+                    "amount": 42
+                }
+            ]
+        },
+        "rs:two_gem_drops": {
+            "source": "OSRS wiki \"Desert Lizard\", 19 May 2026: \"a 2/128 chance of rolling twice\"",
+            "drops": [
+                {
+                    "table": "rs:gem_drop_table",
+                    "frequency": "always"
+                },
+                {
+                    "table": "rs:gem_drop_table",
+                    "frequency": "always"
+                }
+            ]
+        },
+        "rs:hop_seed_drop_table": {
+            "source": "OSRS wiki \"Drop table\", July 2026: one of the kinds of seed of the general seed drop table",
+            "drops": [
+                {
+                    "itemKey": "rs:barley_seed",
+                    "frequency": "229/1000",
+                    "amount": 4,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:hammerstone_seed",
+                    "frequency": "228/1000",
+                    "amount": 3,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:asgarnian_seed",
+                    "frequency": "172/1000",
+                    "amount": 3,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:jute_seed",
+                    "frequency": "171/1000",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:yanillian_seed",
+                    "frequency": "114/1000",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:krandorian_seed",
+                    "frequency": "57/1000",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:wildblood_seed",
+                    "frequency": "29/1000",
+                    "amount": 1,
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:flower_seed_drop_table": {
+            "source": "OSRS wiki \"Drop table\", July 2026: one of the kinds of seed of the general seed drop table",
+            "drops": [
+                {
+                    "itemKey": "rs:marigold_seed",
+                    "frequency": "376/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:nasturtium_seed",
+                    "frequency": "249/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:rosemary_seed",
+                    "frequency": "161/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:woad_seed",
+                    "frequency": "119/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:limpwurt_seed",
+                    "frequency": "95/1000",
+                    "amount": 1,
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:bush_seed_drop_table": {
+            "source": "OSRS wiki \"Drop table\", July 2026: one of the kinds of seed of the general seed drop table",
+            "drops": [
+                {
+                    "itemKey": "rs:redberry_seed",
+                    "frequency": "400/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:cadavaberry_seed",
+                    "frequency": "280/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:dwellberry_seed",
+                    "frequency": "200/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:jangerberry_seed",
+                    "frequency": "80/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:whiteberry_seed",
+                    "frequency": "29/1000",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:poison_ivy_seed",
+                    "frequency": "11/1000",
+                    "amount": 1,
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:general_seed_drop_table_level_92": {
+            "source": "OSRS wiki \"Drop table\", July 2026: a roll below ten times the combat level, 920; below 485 allotments, 728 hops, 850 flowers, 947 bushes. Lost City 377 [proc,roll_general_seed_table] the same but for one seed fewer in the bounds",
+            "drops": [
+                {
+                    "table": "rs:allotment_seed_drop_table",
+                    "frequency": "485/920",
+                    "group": "main"
+                },
+                {
+                    "table": "rs:hop_seed_drop_table",
+                    "frequency": "243/920",
+                    "group": "main"
+                },
+                {
+                    "table": "rs:flower_seed_drop_table",
+                    "frequency": "122/920",
+                    "group": "main"
+                },
+                {
+                    "table": "rs:bush_seed_drop_table",
+                    "frequency": "70/920",
+                    "group": "main"
+                }
+            ]
+        },
+        "rs:tortoise_seeds_and_arrows": {
+            "source": "OSRS wiki \"Tortoise\": \"Upon rolling the general seed drop table, mithril arrows are always dropped\"",
+            "drops": [
+                {
+                    "table": "rs:general_seed_drop_table_level_92",
+                    "frequency": "always"
+                },
+                {
+                    "itemKey": "rs:mithril_arrow",
+                    "frequency": "always",
+                    "amount": 6,
+                    "amountMax": 11
+                }
+            ]
+        },
+        "rs:tortoise_herb_and_cabbages": {
+            "source": "OSRS wiki \"Tortoise\": \"a 10/128 chance of cabbage dropping with the herb drop table\"",
+            "drops": [
+                {
+                    "table": "rs:herb_drop_table",
+                    "frequency": "always"
+                },
+                {
+                    "itemKey": "rs:cabbage:noted",
+                    "frequency": "always",
+                    "amount": 20,
+                    "amountMax": 59
                 }
             ]
         }

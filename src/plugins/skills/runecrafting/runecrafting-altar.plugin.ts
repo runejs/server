@@ -4,9 +4,9 @@ import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
-import { QueueType } from '@engine/world/actor/tick-queue';
 /**
  * @Author NickNick
  */
@@ -63,7 +63,9 @@ async function finishEnterAltar(player: Player, item: Item, altar: RunecraftingA
     // OSRS sends both lines as one message with a line break; the 435's chatbox has none, so two lines
     player.playAnimation(HOLD_TALISMAN_ANIMATION);
     player.playSound(TELEPORT_SOUND);
-    player.sendMessage(`You hold the ${talisman.name} towards the mysterious ruins.`);
+    // The capital is on film for the Fire Talisman (video KIuXgWDMYbk, 5 June 2006, at 0:08) and the Nature Talisman
+    // (Z1WZC3jBdpA, 27 October 2006, at 0:23); the others follow them
+    player.sendMessage(`You hold the ${talisman.name.replace('talisman', 'Talisman')} towards the mysterious ruins.`);
     player.sendMessage(FORCE_MESSAGE);
     await player.tickQueue.requestTicks({ ticks: TALISMAN_TELEPORT_TICKS, type: QueueType.STRONG });
     player.teleport(anyOf(altar.entrances));
@@ -107,6 +109,8 @@ export default {
             itemIds: getEntityIds(talismans, 'id'),
             objectIds: getEntityIds(altars, 'entranceId'),
             walkTo: true,
+            // Held up two ticks after the last step, 20 of the 20 recorded (OSRS cap90 t10067, cap1636 t5181); Enter comes at one
+            scriptArriveDelay: true,
             handler: enterAltar,
         },
         {

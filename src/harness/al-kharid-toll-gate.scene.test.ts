@@ -96,8 +96,8 @@ describe('the Al-Kharid toll gate', () => {
         expect(through.shutGateDrawn).toBe(false);
     });
 
-    it('shuts the gate again three ticks on', async () => {
-        await time.advance(4);
+    it('shuts the gate again two ticks on', async () => {
+        await time.advance(2);
         const look = await player.look(4);
         expect(look.entities.filter(entity => entity.type === 'object' && (entity.id === LEFT_LEAF || entity.id === RIGHT_LEAF))).toEqual(
             [],
@@ -147,7 +147,7 @@ describe('the Al-Kharid toll gate, paid with Pay-toll', () => {
         await scene.destroy();
     });
 
-    it('takes the toll at the gate without a word, and lets the player through', async () => {
+    it('takes the toll at the gate without a talk, and lets the player through', async () => {
         scene = await Scene.create({ seed: 43 });
         await guards(scene);
         scene.placePlayer({ at: { x: 3266, y: 3227 }, inventory: [{ itemId: COINS, amount: 10 }] });
@@ -161,6 +161,27 @@ describe('the Al-Kharid toll gate, paid with Pay-toll', () => {
         }
         expect(`${me.position.x},${me.position.y}`).toBe('3268,3227');
         expect(me.inventory.amount(COINS)).toBe(0);
-        expect((await player.look(0)).chat.map(line => line.text)).toContain('You pay the guard.');
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('You quickly pay the 10 gold toll and go through the gates.');
+    }, 180_000);
+
+    it('takes nothing from a friend of Al-Kharid, whom the guards let through', async () => {
+        await scene.destroy();
+        scene = await Scene.create({ seed: 44 });
+        await guards(scene);
+        scene.placePlayer({
+            at: { x: 3266, y: 3227 },
+            inventory: [{ itemId: COINS, amount: 10 }],
+            quests: { 'rs:prince_ali_rescue': 'complete' },
+        });
+        const { player, time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        await time.advance(2);
+        const gate = (await player.look(4)).entities.find(entity => entity.type === 'object' && entity.id === LEFT_GATE)!;
+        await player.click(gate.ref, 'Pay-toll(10gp)');
+        for (let i = 0; i < 8 && me.position.x !== 3268; i++) {
+            await time.advance(1);
+        }
+        expect([me.position.x, me.inventory.amount(COINS)]).toEqual([3268, 10]);
+        expect((await player.look(0)).chat.map(line => line.text)).toContain('The guards let you through for free.');
     }, 180_000);
 });

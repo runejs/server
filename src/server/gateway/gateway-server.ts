@@ -139,7 +139,13 @@ export class GatewayServer extends SocketServer {
                         this.serverType = 'game_server';
                         this.resumePlayer(online, [clientKey1, clientKey2]);
                         return;
-                    } else if (activeWorld.playerOnline(username)) {
+                    }
+                    // A new login of someone whose character is still in the world after their client went: they get it back
+                    const welcome = online?.linkDead ? await online.makeWay() : undefined;
+                    if (this.clientSocket.destroyed) {
+                        return;
+                    }
+                    if (activeWorld.playerOnline(username)) {
                         // Player is already logged in!
                         // @TODO move to login server
                         buffer = new ByteBuffer(1);
@@ -149,14 +155,27 @@ export class GatewayServer extends SocketServer {
                         logger.info(`${username} has no account and is not invited: login refused.`);
                         buffer = new ByteBuffer(1);
                         buffer.put(LoginResponseCode.INVALID_CREDENTIALS);
+                    } else if (activeWorld.playerSlotsRemaining() === 0) {
+                        logger.warn(`The world is full: ${username} was turned away.`);
+                        buffer = new ByteBuffer(1);
+                        buffer.put(LoginResponseCode.WORLD_FULL);
                     } else {
                         this.serverType = 'game_server';
-                        await this.createPlayer([clientKey1, clientKey2], gameClientId, username, passwordHash, lowDetail ? 'low' : 'high');
+                        const player = await this.createPlayer(
+                            [clientKey1, clientKey2],
+                            gameClientId,
+                            username,
+                            passwordHash,
+                            lowDetail ? 'low' : 'high',
+                        );
+                        welcome?.(player);
                         return;
                     }
                 } catch (e) {
-                    this.gameServerConnection?.closeSocket();
+                    // Closed whether or not the player got as far as the world; one who did is logged out by it
                     logger.error(e);
+                    this.clientSocket.destroy();
+                    return;
                 }
             }
         }
@@ -198,7 +217,7 @@ export class GatewayServer extends SocketServer {
         username: string,
         passwordHash: string,
         detail: 'high' | 'low',
-    ): Promise<void> {
+    ): Promise<Player> {
         const [inCipher, outCipher] = this.ciphers(clientKeys);
 
         const player = new Player(this.clientSocket, inCipher, outCipher, gameClientId, username, passwordHash, detail === 'low');
@@ -219,7 +238,15 @@ export class GatewayServer extends SocketServer {
         outputBuffer.put(0, 'byte'); // membership status (for friends list count)
         this.clientSocket.write(outputBuffer);
 
-        await player.init();
+        try {
+            await player.init();
+        } catch (error) {
+            // Halfway in: logged out if they got that far, and in any case not left holding a slot and their name
+            player.logout();
+            activeWorld.deregisterPlayer(player);
+            throw error;
+        }
+        return player;
     }
 }
 

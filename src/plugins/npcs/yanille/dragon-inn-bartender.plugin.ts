@@ -1,8 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { extraChoices } from '@plugins/npcs/extra-choices';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
@@ -11,7 +13,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * (289's) has the two other drinks only and guesses why, and research NS-40 dates the beer to that quest (2009scape has
  * it too). Dragon Bitter 2, Greenman's Ale 10, each with its message; the cheap beer with its item box and "Have a super
  * day!". A drink a full inventory cannot hold lands at the player's feet. The moods are the script's; the cheap beer's
- * lines, which it lacks, take the neutral face (needs-source). Not here: Alfred Grimhand's Barcrawl (its quest).
+ * lines, which it lacks, take the neutral face (needs-source). Alfred Grimhand's Barcrawl adds a choice (extra-choices.ts).
  */
 interface Drink {
     item: string;
@@ -24,6 +26,7 @@ const CHEAP_BEER: Drink = { item: 'rs:beer', price: 2 };
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'bartender' }];
+    const extra = extraChoices(player, npc);
     let drink: Drink | null = null;
     await dialogue(participants, [
         bartender => [Mood.quiz, `What can I get you?`],
@@ -47,14 +50,18 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 bartender => [Mood.happy, `Ok, that'll be ten coins.`],
                 execute(() => (drink = GREENMANS_ALE)),
             ],
+            // UNVERIFIED (NS-40): the cheap beer is OSRS's and 2009scape's; a guide of Dec 2005 has two drinks, and the quest that
+            // needs it is from Jan 2006. A screenshot from after that would settle it, and its lines' faces, neutral here.
             `One cheap beer please!`,
             [
                 player => [Mood.neutral, `One cheap beer please!`],
                 bartender => [Mood.neutral, `That'll be 2 gold coins please!`],
                 execute(() => (drink = CHEAP_BEER)),
             ],
+            ...extra.options,
         ],
     ]);
+    await extra.follow();
     if (drink) {
         await serve(player, participants, drink);
     }
@@ -66,7 +73,7 @@ const serve = async (player: Player, participants: Parameters<typeof dialogue>[0
         return;
     }
     payCoins(player, drink.price);
-    giveOrDrop(player, drink.item, player.position);
+    giveOrDrop(player, { itemId: gameId(drink.item), amount: 1 });
     if (drink === CHEAP_BEER) {
         await dialogue(participants, [
             item => ['rs:beer', `You buy a pint of cheap beer.`],
@@ -79,5 +86,15 @@ const serve = async (player: Player, participants: Parameters<typeof dialogue>[0
 
 export default {
     pluginId: 'rs:dragon_inn_bartender',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:bartender:739', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:bartender:739',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

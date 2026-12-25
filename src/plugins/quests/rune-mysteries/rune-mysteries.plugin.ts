@@ -1,15 +1,15 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
-import type { Npc } from '@engine/world/actor/npc';
+import { type EssenceMineEntrance, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { packageOnAubury, talkToAubury, tradeWithAubury } from './aubury';
 import { talkToDuke } from './duke-horacio';
-import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { RUNE_MYSTERIES_JOURNAL } from './journal';
 import { notesOnSedridor, talkToSedridor } from './sedridor';
-import { talkToCromperty, talkToDistentor } from './wizards';
 import { QUEST_ID } from './stages';
+import { talkToCromperty, talkToDistentor } from './wizards';
 
 /**
  * The wizards' own Teleport option: the 435 cache gives one to Sedridor, Aubury, Wizard Distentor, Wizard Cromperty
@@ -18,13 +18,13 @@ import { QUEST_ID } from './stages';
  * essence_mine.rs2).
  */
 const teleportOption =
-    (exit: keyof typeof ESSENCE_MINE_EXITS): npcInteractionActionHandler =>
+    (from: EssenceMineEntrance): npcInteractionActionHandler =>
     async ({ player, npc }) => {
         if (!player.getQuest(QUEST_ID).complete) {
             player.sendMessage('You need to have completed the Rune Mysteries Quest to use this feature.');
             return;
         }
-        await teleportToEssenceMine(player, npc, ESSENCE_MINE_EXITS[exit]);
+        await teleportToEssenceMine(player, npc, from);
     };
 
 export default {
@@ -38,9 +38,10 @@ export default {
             journalHandler: RUNE_MYSTERIES_JOURNAL,
             onComplete: {
                 questCompleteWidget: {
-                    rewardText: ['Runecrafting skill', 'Air Talisman'],
+                    rewardText: ['Runecrafting skill', 'Air talisman'],
                     itemId: gameId('rs:air_talisman'),
-                    modelZoom: 250,
+                    modelZoom: 260,
+                    jingle: 'rs:quest_complete_3',
                 },
             },
         }),

@@ -1,5 +1,5 @@
 {
-    "___source": "Effects from 2004scape's consume_effects.dbrow ([stat, constant, percent]); magic, super restore, Saradomin brew and combat potions postdate it and come from the OSRS wiki. doses run from four to one; the last leaves a vial.",
+    "___source": "Effects from 2004scape's consume_effects.dbrow ([stat, constant, percent]); magic, super restore, Saradomin brew and combat potions postdate it and come from the OSRS wiki. doses run from four to one; the last leaves a vial. The fishing, agility and super energy potions, and the skills a super restore restores besides the combat ones, are Lost City 377's consume_effects.dbrow; its list ends before Slayer, Farming and Construction, but Jagex's manual gives the super restore all stats (article 1941, 20 July 2006), and OSRS all but Hitpoints.",
     "rs:attack_potion": {
         "doses": [2428, 121, 123, 125],
         "message": "You drink some of your attack potion.",
@@ -58,7 +58,7 @@
     "rs:super_restore": {
         "doses": [3024, 3026, 3028, 3030],
         "message": "You drink some of your super restore potion.",
-        "heal": [["attack", 8, 25], ["defence", 8, 25], ["strength", 8, 25], ["ranged", 8, 25], ["magic", 8, 25], ["prayer", 8, 25]]
+        "heal": [["attack", 8, 25], ["defence", 8, 25], ["strength", 8, 25], ["ranged", 8, 25], ["magic", 8, 25], ["prayer", 8, 25], ["herblore", 8, 25], ["thieving", 8, 25], ["crafting", 8, 25], ["runecrafting", 8, 25], ["mining", 8, 25], ["smithing", 8, 25], ["fishing", 8, 25], ["cooking", 8, 25], ["firemaking", 8, 25], ["woodcutting", 8, 25], ["fletching", 8, 25], ["agility", 8, 25], ["slayer", 8, 25], ["farming", 8, 25], ["construction", 8, 25]]
     },
     "rs:zamorak_brew": {
         "doses": [2450, 189, 191, 193],
@@ -88,9 +88,24 @@
         "message": "You drink some of your dragon potion.",
         "antifire": true
     },
+    "rs:fishing_potion": {
+        "doses": [2438, 151, 153, 155],
+        "message": "You drink some of your fishing potion.",
+        "boost": [["fishing", 3, 0]]
+    },
     "rs:energy_potion": {
         "doses": [3008, 3010, 3012, 3014],
         "message": "You drink some of your energy potion.",
         "energy": 10
+    },
+    "rs:agility_potion": {
+        "doses": [3032, 3034, 3036, 3038],
+        "message": "You drink some of your agility potion.",
+        "boost": [["agility", 3, 0]]
+    },
+    "rs:super_energy": {
+        "doses": [3016, 3018, 3020, 3022],
+        "message": "You drink some of your super energy potion.",
+        "energy": 20
     }
 }

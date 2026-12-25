@@ -1,0 +1,20 @@
+[
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2952,
+        "spawn_y": 2951,
+        "respawn": 100
+    },
+    {
+        "item": "rs:seaweed",
+        "spawn_x": 2960,
+        "spawn_y": 2959,
+        "respawn": 100
+    },
+    {
+        "item": "rs:premade_burb_sp",
+        "spawn_x": 2972,
+        "spawn_y": 2972,
+        "respawn": 100
+    }
+]

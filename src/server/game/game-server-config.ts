@@ -14,7 +14,23 @@ export interface GameServerConfig {
     expRate: number;
     giveAchievements: boolean;
     checkCredentials: boolean;
-    tutorialEnabled: boolean;
+    /**
+     * Where a brand-new character starts: on Tutorial Island, with nothing (`tutorial`), or as
+     * `data/config/new-player.json` says (`demo`, the dynamic quests' demo at Seers' Village: a temporary override).
+     * Unset: `tutorial`. Characters that exist already are never moved by it.
+     */
+    newPlayerStart?: 'tutorial' | 'demo';
+    /**
+     * Whether random events come by themselves (src/plugins/random-events). Unset: they do. An operator can bring one with
+     * `::randomevent` either way.
+     */
+    randomEvents?: boolean;
+    /**
+     * Monsters, rocks, trees, stalls and what else comes back sooner the more players are on (src/engine/world/skill-util/respawn.ts) do
+     * so as if at least this many were. At 2000 and beyond everything is back in half an empty world's time: for monsters that is what
+     * OSRS always has, for its rocks and trees twice as quick. Unset, or 0: by those who are on alone, as in 2006.
+     */
+    respawnsAsWith?: number;
     adminDropsEnabled: boolean;
     bypassTeleportRequirements?: boolean;
     playerSavePath?: string;
@@ -88,3 +104,7 @@ export interface GameServerConfig {
     /** Where players get the current client, named in the update message. */
     clientDownload?: string;
 }
+
+/** Whether a character made now starts on Tutorial Island. */
+export const startsOnTutorialIsland = ({ newPlayerStart = 'tutorial' }: Pick<GameServerConfig, 'newPlayerStart'>): boolean =>
+    newPlayerStart === 'tutorial';

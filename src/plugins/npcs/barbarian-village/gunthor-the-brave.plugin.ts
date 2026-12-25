@@ -1,8 +1,8 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
-import { Mood } from '@plugins/quests/mesanim';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * Gunthor the brave, Barbarian Village. His talk is the OSRS wiki's Transcript:Gunthor the brave (rev 14305728), one of
@@ -25,5 +25,15 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:gunthor_the_brave',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:gunthor_the_brave', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:gunthor_the_brave',
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talk,
+        },
+    ],
 };

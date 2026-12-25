@@ -3,7 +3,7 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { isPlayer } from '@engine/world/actor/util';
 import { fightOf } from '../../../bosses/boss-fight';
 import { askAgain, weaken } from '../../../bosses/weakened';
-import { delrithWeakened } from './delrith';
+import { WIZARD_KEYS, delrithWeakened, onWizardDeath } from './delrith';
 
 /**
  * Delrith in his own fight, brought to nothing, is spared and weakened rather than killed; his weakened form's Banish
@@ -28,6 +28,7 @@ export default {
     pluginId: 'rs:demon_slayer_set_pieces',
     hooks: [
         { type: 'npc_defeat', npcs: 'rs:delrith', handler: defeated },
+        { type: 'npc_death', npcs: WIZARD_KEYS, handler: onWizardDeath },
         { type: 'npc_interaction', npcs: 'rs:weakened_delrith', options: 'banish', walkTo: true, handler: banish },
     ],
 };

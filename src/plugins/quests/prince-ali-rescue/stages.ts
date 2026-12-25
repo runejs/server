@@ -72,9 +72,6 @@ export const YELLOW_DYE = 'rs:yellow_dye';
 export const BEER = 'rs:beer';
 export const COINS = 'rs:coins';
 
-/** How long an item that did not fit the inventory lies on the ground for its owner. */
-const DROPPED_TICKS = 300;
-
 export const stageOf = (player: Player): number | 'complete' => {
     const quest = player.getQuest(QUEST_ID);
     return quest.complete ? 'complete' : quest.progress;
@@ -98,14 +95,6 @@ export const carries = (player: Player, itemKey: string): boolean => player.inve
 
 /** 2004scape's `~obj_gettotal` for the key: carried or banked. */
 export const ownsKey = (player: Player): boolean => player.inventory.has(BRONZE_KEY) || player.bank.has(BRONZE_KEY);
-
-/** Gives an item, or puts it on the ground at `where` for the player when the inventory is full. */
-export const giveOrDrop = (player: Player, itemKey: string, where: Position, amount = 1): void => {
-    const given = amount === 1 ? player.giveItem(itemKey) : player.giveItem({ itemId: gameId(itemKey), amount });
-    if (!given) {
-        player.instance.spawnWorldItem({ itemId: gameId(itemKey), amount }, where.copy(), { owner: player, expires: DROPPED_TICKS });
-    }
-};
 
 /** RuneScript's distance: the most tiles apart on either axis. */
 export const tilesApart = (a: Position, b: Position): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));

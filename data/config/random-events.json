@@ -1,0 +1,104 @@
+{
+    "source": "Lost City 377 (May 2006), scripts/macro events, where nothing else is named. The landings: macro_event_fail_teleports_members (MR-42). The gifts of the old man, the highwayman, Cap'n Hand and the certers: the OSRS wiki's odds of 150, the same for all four, whose things are those tip.it (31 October 2006) and Zybez (14 August 2006) list (MR-41).",
+    "chance": {
+        "everyTicks": 500,
+        "oneIn": 24,
+        "oneInForWhoStays": 12
+    },
+    "landings": [
+        { "at": [3278, 3500, 1], "place": "The Jolly Boar Inn, upstairs" },
+        { "at": [3097, 3268, 1], "place": "Morgan's house in Draynor, upstairs" },
+        { "at": [2954, 3388, 2], "place": "The tower of Falador's general store" },
+        { "at": [3221, 3474, 3], "place": "Varrock Palace, the south-east tower" },
+        { "at": [3229, 3223, 1], "place": "Lumbridge Castle, the northern gate tower" },
+        { "at": [3097, 9567, 0], "place": "The Wizards' Tower's basement" },
+        { "at": [3287, 3190, 2], "place": "Zeke's scimitar shop, the top floor" },
+        { "at": [2964, 3213, 1], "place": "The north-eastern house of Rimmington, upstairs" },
+        { "at": [2519, 3426, 1], "place": "The Tourist Information Centre, upstairs" },
+        { "at": [2700, 3403, 2], "place": "The Sorcerer's Tower, by Thormac" },
+        { "at": [2536, 3076, 1], "place": "Yanille's south-western wall" },
+        { "at": [2434, 3346, 0], "place": "West of Ardougne, by the outpost" },
+        { "at": [2787, 3515, 0], "place": "Camelot, outside the topiary" },
+        { "at": [2616, 3292, 1], "place": "East Ardougne's general store, upstairs" },
+        { "at": [2898, 3423, 1], "place": "Taverley, by Sanfew" },
+        { "at": [2708, 3472, 1], "place": "Seers' Village, above the spinning wheel" },
+        { "at": [2663, 3111, 0], "place": "The second bridge to Hazelmere" },
+        { "at": [2651, 3163, 1], "place": "Port Khazard, above the anvil" },
+        { "at": [2772, 3235, 0], "place": "Brimhaven's northern dock" },
+        { "at": [2613, 3208, 1], "place": "Ardougne's monastery, the eastern tower" },
+        { "at": [3104, 3163, 2], "place": "The Wizards' Tower, by Mizgog" },
+        { "at": [3218, 9618, 0], "place": "Lumbridge Castle's cellar" },
+        { "at": [3263, 3424, 0], "place": "Varrock's eastern bank" }
+    ],
+    "gifts": {
+        "outOf": 150,
+        "gifts": [
+            { "item": "rs:coins", "amounts": [80, 160, 320, 480, 640], "weight": 50 },
+            { "item": "rs:uncut_sapphire", "weight": 32 },
+            { "item": "rs:kebab", "weight": 16 },
+            { "item": "rs:uncut_emerald", "weight": 16 },
+            { "item": "rs:spinach_roll", "weight": 14 },
+            { "item": "rs:uncut_ruby", "weight": 8 },
+            { "item": "rs:coins", "amounts": [240], "weight": 6 },
+            { "item": "rs:cosmic_talisman", "weight": 4 },
+            { "item": "rs:uncut_diamond", "weight": 2 },
+            { "item": "rs:half_of_a_key", "weight": 1 },
+            { "item": "rs:half_of_a_key:987", "weight": 1 }
+        ]
+    },
+    "maze": {
+        "ticksPerPercent": 5,
+        "rolls": 3,
+        "rewards": [
+            { "item": "rs:coins", "worth": 1 },
+            { "item": "rs:bronze_arrow", "worth": 1 },
+            { "item": "rs:feather", "worth": 2 },
+            { "item": "rs:iron_arrow", "worth": 3 },
+            { "item": "rs:chaos_rune", "worth": 9 },
+            { "item": "rs:steel_arrow", "worth": 12 },
+            { "item": "rs:death_rune", "worth": 18 },
+            { "item": "rs:silver_ore", "worth": 75, "noted": true },
+            { "item": "rs:mithril_ore", "worth": 162, "noted": true },
+            { "item": "rs:nature_rune", "worth": 180 }
+        ],
+        "chest": [
+            { "item": "rs:air_rune", "amount": 15 },
+            { "item": "rs:water_rune", "amount": 10 },
+            { "item": "rs:earth_rune", "amount": 10 },
+            { "item": "rs:fire_rune", "amount": 10 },
+            { "item": "rs:bronze_arrow", "amount": 20 },
+            { "item": "rs:bronze_bolt", "amount": 10 },
+            { "item": "rs:iron_arrow", "amount": 15 },
+            { "item": "rs:attack_potion_2", "amount": 1 },
+            { "item": "rs:strength_potion_2", "amount": 1 },
+            { "item": "rs:defence_potion_2", "amount": 1 }
+        ]
+    },
+    "prisonPete": {
+        "outOf": 5611,
+        "gifts": [
+            { "item": "rs:grimy_toadflax:noted", "least": 6, "most": 6, "weight": 1225 },
+            { "item": "rs:coins", "least": 500, "most": 500, "weight": 1194 },
+            { "item": "rs:grimy_snapdragon:noted", "least": 4, "most": 4, "weight": 792 },
+            { "item": "rs:uncut_diamond:noted", "least": 3, "most": 3, "weight": 631 },
+            { "item": "rs:uncut_ruby:noted", "least": 4, "most": 4, "weight": 580 },
+            { "item": "rs:chaos_rune", "least": 19, "most": 25, "weight": 569 },
+            { "item": "rs:law_rune", "least": 7, "most": 10, "weight": 555 },
+            { "item": "rs:ugthanki_kebab:1883", "least": 2, "most": 2, "weight": 65 }
+        ]
+    },
+    "pillory": {
+        "outOf": 120,
+        "gifts": [
+            { "item": "rs:uncut_sapphire", "weight": 32 },
+            { "item": "rs:coins", "amounts": [20, 40, 160, 320, 640], "weight": 50 },
+            { "item": "rs:uncut_emerald", "weight": 16 },
+            { "item": "rs:uncut_ruby", "weight": 8 },
+            { "item": "rs:coins", "amounts": [80], "weight": 6 },
+            { "item": "rs:cosmic_talisman", "weight": 4 },
+            { "item": "rs:uncut_diamond", "weight": 2 },
+            { "item": "rs:half_of_a_key", "weight": 1 },
+            { "item": "rs:half_of_a_key:987", "weight": 1 }
+        ]
+    }
+}

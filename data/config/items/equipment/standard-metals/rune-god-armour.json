@@ -37,7 +37,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -6,
-                "ranged": -3
+                "ranged": -2
             },
             "defensive_bonuses": {
                 "stab": 30,
@@ -48,7 +48,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -141,7 +141,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -219,7 +219,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -21,
-                "ranged": -11
+                "ranged": -7
             },
             "defensive_bonuses": {
                 "stab": 51,
@@ -230,7 +230,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -306,7 +306,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -21,
-                "ranged": -11
+                "ranged": -7
             },
             "defensive_bonuses": {
                 "stab": 51,
@@ -317,7 +317,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -379,7 +379,7 @@
     },
     "rs:guthix_platebody": {
         "extends": "rs:rune_god_armour_base",
-        "examine": "Rune platebody in the colours of Guthix.",
+        "examine": "Rune plate body in the colours of Guthix.",
         "weight": 9.979,
         "groups": [
             "equipment",
@@ -392,9 +392,6 @@
             "requirements": {
                 "skills": {
                     "defence": 40
-                },
-                "quests": {
-                    "rs:dragon_slayer": "complete"
                 }
             },
             "offensive_bonuses": {
@@ -402,7 +399,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -30,
-                "ranged": -15
+                "ranged": -10
             },
             "defensive_bonuses": {
                 "stab": 82,
@@ -413,7 +410,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -471,7 +468,7 @@
     },
     "rs:zamorak_full_helm": {
         "extends": "rs:rune_god_armour_base",
-        "examine": "Rune full helmet in the colours of Zamorak.",
+        "examine": "Rune full helm in the colours of Zamorak.",
         "weight": 2.721,
         "groups": [
             "equipment",
@@ -491,7 +488,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -6,
-                "ranged": -3
+                "ranged": -2
             },
             "defensive_bonuses": {
                 "stab": 30,
@@ -502,7 +499,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -595,7 +592,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -673,7 +670,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -21,
-                "ranged": -11
+                "ranged": -7
             },
             "defensive_bonuses": {
                 "stab": 51,
@@ -684,7 +681,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -760,7 +757,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -21,
-                "ranged": -11
+                "ranged": -7
             },
             "defensive_bonuses": {
                 "stab": 51,
@@ -771,7 +768,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -846,9 +843,6 @@
             "requirements": {
                 "skills": {
                     "defence": 40
-                },
-                "quests": {
-                    "rs:dragon_slayer": "complete"
                 }
             },
             "offensive_bonuses": {
@@ -856,7 +850,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -30,
-                "ranged": -15
+                "ranged": -10
             },
             "defensive_bonuses": {
                 "stab": 82,
@@ -867,7 +861,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -925,7 +919,7 @@
     },
     "rs:saradomin_full_helm": {
         "extends": "rs:rune_god_armour_base",
-        "examine": "Rune full helmet in the colours of Saradomin.",
+        "examine": "Rune full helm in the colours of Saradomin.",
         "weight": 2.721,
         "groups": [
             "equipment",
@@ -945,7 +939,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -6,
-                "ranged": -3
+                "ranged": -2
             },
             "defensive_bonuses": {
                 "stab": 30,
@@ -956,7 +950,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -1049,7 +1043,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -1127,7 +1121,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -21,
-                "ranged": -11
+                "ranged": -7
             },
             "defensive_bonuses": {
                 "stab": 51,
@@ -1138,7 +1132,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -1214,7 +1208,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -21,
-                "ranged": -11
+                "ranged": -7
             },
             "defensive_bonuses": {
                 "stab": 51,
@@ -1225,7 +1219,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }
@@ -1300,9 +1294,6 @@
             "requirements": {
                 "skills": {
                     "defence": 40
-                },
-                "quests": {
-                    "rs:dragon_slayer": "complete"
                 }
             },
             "offensive_bonuses": {
@@ -1310,7 +1301,7 @@
                 "slash": 0,
                 "crush": 0,
                 "magic": -30,
-                "ranged": -15
+                "ranged": -10
             },
             "defensive_bonuses": {
                 "stab": 82,
@@ -1321,7 +1312,7 @@
             },
             "skill_bonuses": {
                 "strength": 0,
-                "prayer": 1,
+                "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0
             }

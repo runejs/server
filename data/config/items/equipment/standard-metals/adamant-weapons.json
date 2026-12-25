@@ -620,7 +620,8 @@
                 "speed": 6,
                 "stab": -4,
                 "slash": -4,
-                "crush": 35,
+                "___unverified": "(CB-41): crush 33 is Jagex's manual's (November 2006) and the RuneScape wiki's of 28 December 2007; Lost City 377 and OSRS have 35. The equipment screen on a film before 2007 would settle it",
+                "crush": 33,
                 "magic": -4,
                 "ranged": 0
             },
@@ -632,7 +633,7 @@
                 "ranged": 0
             },
             "skill_bonuses": {
-                "strength": 39,
+                "strength": 31,
                 "prayer": 0,
                 "ranged_strength": 0,
                 "magic_damage": 0

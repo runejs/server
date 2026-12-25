@@ -1,0 +1,33 @@
+[
+    {
+        "item": "rs:bronze_arrow",
+        "spawn_x": 2957,
+        "spawn_y": 3205,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 2958,
+        "spawn_y": 3205,
+        "respawn": 100
+    },
+    {
+        "item": "rs:logs",
+        "spawn_x": 2959,
+        "spawn_y": 3205,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_pickaxe",
+        "spawn_x": 2963,
+        "spawn_y": 3216,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bronze_scimitar",
+        "spawn_x": 2965,
+        "spawn_y": 3211,
+        "spawn_level": 1,
+        "respawn": 100
+    }
+]

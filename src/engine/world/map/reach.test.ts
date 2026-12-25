@@ -1,5 +1,5 @@
 import type { LandscapeObject } from '@runejs/filestore';
-import { type TileFlags, reachesEntity, reachesObject } from './reach';
+import { type TileFlags, reachesEntity, reachesGroundItem, reachesObject } from './reach';
 
 // Sizes and the sides closed to approach, as the 435 cache has them
 const CONFIGS: Record<number, { sizeX: number; sizeY: number; face: number }> = {
@@ -125,5 +125,35 @@ describe('reaching an entity', () => {
         const fenced: TileFlags = (x, y) => (x === npc.x && y === npc.y ? WALL_EAST : 0);
         expect(reachesEntity(fenced, { x: 3201, y: 3200 }, 1, npc, 1)).toBe(false);
         expect(reachesEntity(fenced, { x: 3200, y: 3201 }, 1, npc, 1)).toBe(true);
+    });
+});
+
+describe('reaching an item on the ground', () => {
+    const WALL_WEST = 0x80;
+    const SOLID = 0x100;
+    const item = { x: 3200, y: 3200 };
+    const beside = { x: 3199, y: 3200 };
+    const itemOn =
+        (flags: number): TileFlags =>
+        (x, y) =>
+            x === item.x && y === item.y ? flags : 0;
+
+    it('takes it from its own tile', () => {
+        expect(reachesGroundItem(open, item, item, false)).toBe(true);
+    });
+
+    it('is not taken from beside it where it can be stood on', () => {
+        expect(reachesGroundItem(open, beside, item, false)).toBe(false);
+    });
+
+    it('is taken from beside it off a table, but not from a corner or through a wall', () => {
+        expect(reachesGroundItem(itemOn(SOLID), beside, item, false)).toBe(true);
+        expect(reachesGroundItem(itemOn(SOLID), { x: 3199, y: 3199 }, item, false)).toBe(false);
+        expect(reachesGroundItem(itemOn(SOLID | WALL_WEST), beside, item, false)).toBe(false);
+    });
+
+    it('is taken from beside it by a player who cannot take the step', () => {
+        expect(reachesGroundItem(open, beside, item, true)).toBe(true);
+        expect(reachesGroundItem(open, { x: 3198, y: 3200 }, item, true)).toBe(false);
     });
 });

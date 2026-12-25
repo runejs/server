@@ -1,22 +1,24 @@
 import type { ChildProcess } from 'child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import type { Server } from 'net';
 import { tmpdir } from 'os';
 import { join, resolve } from 'path';
 import type { ModsConfig } from '@engine/mods/sources';
 
-import { npcSpawns } from '@engine/config/config-handler';
+import { itemSpawns, npcSpawns } from '@engine/config/config-handler';
 import { loadPackets } from '@engine/net/inbound-packet-handler';
 import { seedRandom, unseedRandom } from '@engine/util/rng';
 import { activateGameWorld } from '@engine/world';
 import { IntervalTickDriver, ManualTickDriver, type TickDriver } from '@engine/world/tick-driver';
 import { World } from '@engine/world/world';
+import { logger } from '@runejs/common';
 import { startAdminServer } from '@server/admin/admin-server';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
 import { type LoginServerConfig, launchLoginServer } from '@server/login/login-server';
 import { launchUpdateServer } from '@server/update/update-server';
+import { listenForBrokenText } from '../broken-text';
 import { serverCacheDir } from '../client/client-cache';
-import { freePort } from '../util/ports';
+import { portOf } from '../util/ports';
 
 export interface HarnessWorldOptions {
     /**
@@ -70,13 +72,25 @@ export interface HarnessWorldOptions {
      * server does.
      */
     leaveOutNpcSpawns?: string[];
+    /**
+     * Folders of data/config/item-spawns whose ground items the world leaves out (DEFAULT_LEFT_OUT_ITEM_SPAWNS unless
+     * given). [] spawns everything, as the server does.
+     */
+    leaveOutItemSpawns?: string[];
 }
 
 /**
- * The spawns a scene leaves out unless it asks for them: those the 2004scape import wrote, thousands across the map,
- * which a scene of one mechanic would trip over (an aggressive goblin joining a duel, a man on the tile it clicks).
+ * The spawns a scene leaves out unless it asks for them: those the world's spawn import wrote (npm run npcs:spawns),
+ * thousands across the map, which a scene of one mechanic would trip over (an aggressive goblin joining a duel, a man
+ * on the tile it clicks).
  */
-export const DEFAULT_LEFT_OUT_NPC_SPAWNS = ['2004scape'];
+export const DEFAULT_LEFT_OUT_NPC_SPAWNS = ['imported'];
+
+/**
+ * The ground items a scene leaves out unless it asks for them: those the world's item import wrote (npm run
+ * items:spawns), a pile on many a tile a scene clicks or drops on.
+ */
+export const DEFAULT_LEFT_OUT_ITEM_SPAWNS = ['imported'];
 
 export interface HarnessWorld {
     readonly world: World;
@@ -111,21 +125,45 @@ export const dieWithParent = (child: ChildProcess): void => {
     child.once('exit', () => process.off('exit', kill));
 };
 
+/** The world's folder goes with it, unless RUNEJS_HARNESS_KEEP=1 asks for it to be left for inspection. */
+const removeWorkDir = (workDir: string): void => {
+    if (process.env.RUNEJS_HARNESS_KEEP !== '1') {
+        rmSync(workDir, { recursive: true, force: true, maxRetries: 3 });
+    }
+};
+
 /**
  * Boots a complete game server for one scene: the world in this process under a manual tick driver and a seeded
  * RNG, the gateway, login and update servers in this process too, each on a free port of its own.
  *
  * Nothing here reads or writes the checked-in configuration or the real player saves. Everything lives in a
- * temporary directory that `close()` leaves behind for inspection.
+ * temporary directory, which `close()` removes, as does a boot that fails (see {@link removeWorkDir}).
  */
 export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<HarnessWorld> => {
     const workDir = mkdtempSync(join(tmpdir(), 'runejs-harness-'));
+    try {
+        const world = await bootIn(workDir, options);
+        return {
+            ...world,
+            close: async () => {
+                try {
+                    await world.close();
+                } finally {
+                    removeWorkDir(workDir);
+                }
+            },
+        };
+    } catch (error) {
+        removeWorkDir(workDir);
+        throw error;
+    }
+};
+
+const bootIn = async (workDir: string, options: HarnessWorldOptions): Promise<HarnessWorld> => {
     const configDir = join(workDir, 'config');
     const saveDir = join(workDir, 'saves');
     mkdirSync(configDir);
     mkdirSync(saveDir);
-
-    const [gamePort, loginPort, updatePort] = await Promise.all([freePort(), freePort(), freePort()]);
 
     const baseConfig = JSON.parse(readFileSync(join(SERVER_ROOT, 'config', 'server-config.example.json'), 'utf8'));
     const builtCacheDir = resolve(options.builtCacheDir ?? join(SERVER_ROOT, '.harness', 'build'));
@@ -136,15 +174,18 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         builtCacheDir,
         dataDir: resolve(options.dataDir ?? join(SERVER_ROOT, 'data')),
         host: '127.0.0.1',
-        port: gamePort,
+        // Each server takes a port of its own as it opens (portOf)
+        port: 0,
         loginServerHost: '127.0.0.1',
-        loginServerPort: loginPort,
+        loginServerPort: 0,
         updateServerHost: '127.0.0.1',
-        updateServerPort: updatePort,
+        updateServerPort: 0,
         playerSavePath: saveDir,
         checkCredentials: true,
         showWelcome: false,
-        tutorialEnabled: false,
+        newPlayerStart: 'demo',
+        // A scene has the visitors it asks for (src/plugins/random-events), and no others
+        randomEvents: false,
         ...(options.modsDir ? { modsDir: resolve(options.modsDir) } : {}),
         ...(options.mods ? { mods: options.mods } : {}),
         ...(options.modsCacheDir ? { modsCacheDir: resolve(options.modsCacheDir) } : {}),
@@ -165,19 +206,22 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
     const leftOut = options.leaveOutNpcSpawns ?? DEFAULT_LEFT_OUT_NPC_SPAWNS;
     const kept = npcSpawns.filter(spawn => !leftOut.some(folder => spawn.source?.startsWith(`${folder}/`)));
     npcSpawns.splice(0, npcSpawns.length, ...kept);
+    const itemsLeftOut = options.leaveOutItemSpawns ?? DEFAULT_LEFT_OUT_ITEM_SPAWNS;
+    const itemsKept = itemSpawns.filter(spawn => !itemsLeftOut.some(folder => spawn.source?.startsWith(`${folder}/`)));
+    itemSpawns.splice(0, itemSpawns.length, ...itemsKept);
 
     // The login server reads the game's live config at each login: a scene may set minimumClientRelease after the build
     const loginServer = launchLoginServer({
         host: '127.0.0.1',
-        port: loginPort,
+        port: 0,
         config: () => serverConfig as unknown as LoginServerConfig,
     });
-    await new Promise<void>(resolvePromise =>
-        loginServer.listening ? resolvePromise() : loginServer.once('listening', () => resolvePromise()),
-    );
+    // The gateway reads where the other two are at each connection
+    serverConfig.loginServerPort = await portOf(loginServer);
     const stopLoginServer = () => new Promise<void>(resolvePromise => loginServer.close(() => resolvePromise()));
     // The update server is the server's own module, so it runs in this process against the cache just built.
     const { server: updateServer } = launchUpdateServer(configDir);
+    serverConfig.updateServerPort = await portOf(updateServer);
     const stopUpdateServer = () => new Promise<void>(resolvePromise => updateServer.close(() => resolvePromise()));
 
     let gateway: Server | null = null;
@@ -191,10 +235,17 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
         const failedTicks: unknown[] = [];
         const tickDriver: TickDriver = manual ?? new IntervalTickDriver(World.TICK_LENGTH, undefined, error => failedTicks.push(error));
         const world = await activateGameWorld(tickDriver);
-        gateway = openGatewayServer(serverConfig.host, serverConfig.port);
+        gateway = openGatewayServer(serverConfig.host, 0);
+        const gamePort = await portOf(gateway);
+        serverConfig.port = gamePort;
 
-        const adminPort = options.admin ? await freePort() : null;
-        const admin = adminPort !== null ? await startAdminServer(adminPort) : null;
+        const admin = options.admin ? await startAdminServer(0) : null;
+        const adminPort = admin && (await portOf(admin));
+        // The servers' own lines say port 0
+        logger.info(
+            `This world's ports: game ${gamePort}, login ${serverConfig.loginServerPort}, update ${serverConfig.updateServerPort}${adminPort ? `, admin ${adminPort}` : ''}.`,
+        );
+        const stopListening = listenForBrokenText(() => world.currentTick);
 
         return {
             world,
@@ -205,6 +256,7 @@ export const bootHarnessWorld = async (options: HarnessWorldOptions): Promise<Ha
             saveDir,
             builtCacheDir,
             close: async () => {
+                stopListening();
                 world.shutdown();
                 unseedRandom();
                 await Promise.all([

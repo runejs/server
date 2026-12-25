@@ -1,4 +1,5 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
 import { GENERALS, Stage, grubfootFor, stageOf } from './stages';
@@ -7,16 +8,33 @@ import { GENERALS, Stage, grubfootFor, stageOf } from './stages';
  * Grubfoot, who tries the armour on: 2009scape's GrubfootDialogue, its "kinda of sad" the OSRS "kind of sad". He
  * speaks with the head of the colour he wears, and General Bentnoze (4493, as in 2009scape) tells him to shut up.
  */
+
+/** After the quest, one of five picked at random (the OSRS wiki's transcript of him). */
+const AFTERWARDS: DialogueTree[] = [
+    [
+        grubfoot => [Mood.goblin, `Me lonely.`],
+        player => [Mood.neutral, `Why?`],
+        grubfoot => [
+            Mood.goblin,
+            `Other goblins in village follow either General Wartface or General Bentnoze. Me try to follow both but then me get left out of both groups.`,
+        ],
+    ],
+    [
+        grubfoot => [Mood.goblin, `Don't talk to me!`],
+        player => [Mood.neutral, `Why not?`],
+        grubfoot => [Mood.goblin, `Me not allowed to talk. Generals will tell me to shut up whenever I talk.`],
+    ],
+    [grubfoot => [Mood.goblin, `Grubfoot do this! Grubfoot do that! They always want different things and they never satisfied!`]],
+    [
+        grubfoot => [Mood.goblin, `Me wish generals wouldn't tell me to shut up.`],
+        grubfoot => [Mood.goblin, `Sometimes they tell me to shut up when me not even say anything!`],
+    ],
+    [grubfoot => [Mood.goblin, `Me wish me weren't so small. Other goblins all pick on me and make me do all hard work for generals.`]],
+];
+
 const lines = (stage: number | 'complete'): DialogueTree => {
     if (stage === 'complete') {
-        return [
-            grubfoot => [Mood.goblin, `Me lonely.`],
-            player => [Mood.neutral, `Why?`],
-            grubfoot => [
-                Mood.goblin,
-                `Other goblins in village follow either General Wartface or General Bentnoze. Me try to follow both but then me get left out of both groups.`,
-            ],
-        ];
+        return AFTERWARDS[randomBetween(0, AFTERWARDS.length - 1)];
     }
     if (stage === Stage.wantsBlue) {
         return [

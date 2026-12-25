@@ -3,16 +3,16 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 import { buildCache } from '@engine/cache/build-cache';
 import { Js5Store } from '@engine/cache/js5';
-import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
 import { encodeDynamicItem } from '@engine/config/dynamic-items';
-import { fromSavedItems, toSavedItems, type ItemIdentity } from '@engine/world/actor/player/saved-items';
+import { type EquipmentLimits, computeEquipmentLimits } from '@engine/config/equipment-limits';
+import { type ItemIdentity, fromSavedItems, toSavedItems } from '@engine/world/actor/player/saved-items';
 import { foldAdditions } from '../../tools/item-config/fold-edits';
 import { ConfigFolder } from '../../tools/item-config/sources';
+import { standaloneItemNumbers } from './dynamic-items';
 import { type AdditionRequest, type ItemAddition, ItemAdditions, additionKey, isModNamespace, prepareAddition } from './item-additions';
 import { type ItemDetails, loadItemConfigurations } from './item-config';
 import type { ItemEdit } from './item-edits';
 import { ItemRegistry, NATIVE_ITEM_COUNT } from './item-registry';
-import { standaloneItemNumbers } from './dynamic-items';
 import { liveItemProblems } from './live-item-checks';
 
 // Several tests load every item config, some of them more than once: seconds on a machine that is busy, past the
@@ -250,13 +250,14 @@ describe('an item added live', () => {
             /offensive.slash 5000 is outside/,
         );
         const best = limits.slots.main_hand;
-        const ceiling = Object.fromEntries(
-            Object.entries(best.ranges)
-                .filter(([name]) => name.startsWith('skill.'))
-                .map(([name, [, high]]) => [name.slice('skill.'.length), high]),
-        );
+        const highest = (group: string) =>
+            Object.fromEntries(
+                Object.entries(best.ranges)
+                    .filter(([name]) => name.startsWith(`${group}.`) && name !== 'offensive.speed')
+                    .map(([name, [, high]]) => [name.slice(group.length + 1), high]),
+            );
         const strong = await judge({
-            equipment_data: { skill_bonuses: ceiling, offensive_bonuses: { slash: best.ranges['offensive.slash'][1] } },
+            equipment_data: { skill_bonuses: highest('skill'), offensive_bonuses: highest('offensive') },
         });
         expect(strong.errors).toEqual([]);
         expect(strong.warnings.join()).toMatch(/above the best main_hand item/);

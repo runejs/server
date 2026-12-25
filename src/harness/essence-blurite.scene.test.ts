@@ -1,7 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
-import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
+import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -10,7 +10,7 @@ const id = (key: string) => findItem(key)!.gameId;
 const ESSENCE_ROCK = 2491;
 const PORTAL = 2492;
 const BLURITE_ROCK = 2110;
-const EMPTY_ROCK = 452;
+const EMPTY_ROCK = 10587;
 
 /**
  * The essence mine for Rune Mysteries: Aubury teleports the player in, the Rune Essence rock yields an unbound rune
@@ -25,7 +25,8 @@ describe('the essence mine', () => {
     const inMine = () => self().position.x >= 2880 && self().position.x < 2944 && self().position.y >= 4800 && self().position.y < 4864;
     const held = (key: string) => self().inventory.items.filter(item => item?.itemId === id(key)).length;
     const nearest = async (objectId: number) =>
-        (await player.look(15)).entities
+        // Wide enough from any of the mine's landing spots: the middle ones lie 17 tiles and more from the rocks
+        (await player.look(45)).entities
             .filter(entity => entity.type === 'object' && entity.id === objectId)
             .sort(
                 (a, b) =>
@@ -40,7 +41,7 @@ describe('the essence mine', () => {
         const aubury = await scene.spawnNpc('rs:aubury', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         ({ player, time } = await scene.begin());
         await time.advance(2);
-        void teleportToEssenceMine(self(), aubury, ESSENCE_MINE_EXITS.aubury);
+        void teleportToEssenceMine(self(), aubury, 'aubury');
         for (let tick = 0; tick < 8 && !inMine(); tick++) {
             await time.advance(1);
         }

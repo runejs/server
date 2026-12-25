@@ -24,13 +24,20 @@ export type QuestVarpValue = { varp: number; value: number } | { varbit: number;
 export type QuestVarps = (quest: PlayerQuest, player: Player) => QuestVarpValue[];
 
 export interface QuestCompletion {
-    questCompleteWidget: {
+    /** The scroll shown on completion, with its jingle. A quest without one (a miniquest) completes quietly. */
+    questCompleteWidget?: {
+        /** The line under "Congratulations!", for a quest whose scroll does not say the usual one (questScrollTitle). */
+        title?: string;
+        /** The points' line, for a scroll that does not say the usual one (questScrollPoints). */
+        pointsText?: string;
         rewardText?: string[];
         modelId?: number;
         itemId?: number;
         modelRotationX?: number;
         modelRotationY?: number;
         modelZoom?: number;
+        /** The jingle it opens with, each quest's own; without one, any of those of jingles.json. */
+        jingle?: string;
     };
     giveRewards?: ((player?: Player) => void) | ((player?: Player) => Promise<void>);
 }

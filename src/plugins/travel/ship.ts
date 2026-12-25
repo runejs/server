@@ -28,6 +28,7 @@ export const Route = {
     ENTRANA_TO_PORT_SARIM: 2,
     PORT_SARIM_TO_KARAMJA: 5,
     KARAMJA_TO_PORT_SARIM: 6,
+    ARDOUGNE_TO_BRIMHAVEN: 7,
     BRIMHAVEN_TO_ARDOUGNE: 8,
     CAIRN_ISLE_TO_PORT_KHAZARD: 10,
     CAIRN_ISLE_TO_PORT_SARIM: 13,
@@ -36,8 +37,14 @@ export const Route = {
 export interface Voyage {
     /** Where the ship arrives, as the arrival message names it. */
     place: string;
-    route: number;
-    /** The tile on the ship's deck the player arrives on. */
+    /** The ship's route on the {@link SHIP_JOURNEY}; none for a boat with a `journey` screen of its own. */
+    route?: number;
+    /** The interface shown at sea, if not the {@link SHIP_JOURNEY}, and the jingle played, if not the ships'. */
+    journey?: number;
+    jingle?: string;
+    /** The side tabs left open at sea, if not the friends and ignore lists alone. */
+    leftOpen?: ReadonlySet<number>;
+    /** The tile the player arrives on, on the ship's deck or ashore. */
     destination: Position;
     /** The script's p_delay at sea, if not the Karamja boats' recorded nine ticks (p_delay(8)). */
     delay?: number;
@@ -51,10 +58,13 @@ export interface Voyage {
  */
 const VOYAGE_DELAY = 8;
 
-/** Puts the side tabs away, or back as the player had them: their attack styles and their own spellbook. */
-const showTabs = (player: Player, shown: boolean): void => {
+/**
+ * Puts the side tabs away, or back as the player had them: their attack styles and their own spellbook. The tabs in
+ * `leftOpen` are left as they are; at sea, the friends and ignore lists.
+ */
+export const showTabs = (player: Player, shown: boolean, leftOpen: ReadonlySet<number> = TABS_LEFT_OPEN): void => {
     defaultPlayerTabWidgets().forEach((widgetId, tab) => {
-        if (TABS_LEFT_OPEN.has(tab)) {
+        if (leftOpen.has(tab)) {
             return;
         }
         if (!shown) {
@@ -71,27 +81,30 @@ const showTabs = (player: Player, shown: boolean): void => {
 
 /**
  * Sails the player: `boarding` is the message as they board, if there is one, after which they are at sea for p_delay(7)
- * and arrive at the voyage's destination, having been told what `befell` them on the way.
+ * and arrive at the voyage's destination, having been told what `befell` them on the way. Resolves to whether they arrived and
+ * read so.
  */
-export const setSail = async (player: Player, voyage: Voyage, boarding: string | null, befell: string[] = []): Promise<void> => {
-    player.outgoingPackets.updateClientConfig(JOURNEY_VARP, voyage.route);
-    player.interfaceState.openWidget(SHIP_JOURNEY, { slot: 'screen' });
-    player.music.jingle(SAILING_JINGLE);
-    showTabs(player, false);
+export const setSail = async (player: Player, voyage: Voyage, boarding: string | null, befell: string[] = []): Promise<boolean> => {
+    if (voyage.route !== undefined) {
+        player.outgoingPackets.updateClientConfig(JOURNEY_VARP, voyage.route);
+    }
+    player.interfaceState.openWidget(voyage.journey ?? SHIP_JOURNEY, { slot: 'screen' });
+    player.music.jingle(voyage.jingle ?? SAILING_JINGLE);
+    showTabs(player, false, voyage.leftOpen);
     if (boarding) {
         player.sendMessage(boarding);
     }
     try {
         await player.delayManager.scriptDelay(voyage.delay ?? VOYAGE_DELAY);
     } catch {
-        // The player left the world at sea; they log back in where they boarded
-        return;
+        // Taken out of the world at sea by a stop of the server, which waits for nobody: they log back in where they boarded
+        return false;
     }
     befell.forEach(message => player.sendMessage(message));
-    showTabs(player, true);
+    showTabs(player, true, voyage.leftOpen);
     player.interfaceState.closeAllSlots();
     player.teleport(voyage.destination);
-    await dialogue([player], [text => voyage.arrival ?? `The ship arrives at ${voyage.place}.`]);
+    return dialogue([player], [text => voyage.arrival ?? `The ship arrives at ${voyage.place}.`]);
 };
 
 /** Port Sarim's sailors' voyage, and the customs officer's back from Musa Point. */
@@ -100,6 +113,12 @@ export const TO_PORT_SARIM: Voyage = {
     place: 'Port Sarim',
     route: Route.KARAMJA_TO_PORT_SARIM,
     destination: new Position(3032, 3217, 1),
+};
+/** Captain Barnaby's voyage from Ardougne (Lost City 377's captain_barnaby.rs2: 1_43_50_23_34). */
+export const TO_BRIMHAVEN: Voyage = {
+    place: 'Brimhaven',
+    route: Route.ARDOUGNE_TO_BRIMHAVEN,
+    destination: new Position(2775, 3234, 1),
 };
 /** The customs officers' voyage from Brimhaven, to Ardougne (Lost City 377's customs_officer.rs2: 1_41_51_59_4). */
 export const TO_ARDOUGNE: Voyage = {

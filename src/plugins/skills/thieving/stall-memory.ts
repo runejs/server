@@ -82,16 +82,16 @@ export const stoleFromStallLately = (player: Player, ownerKey: string): boolean 
 };
 
 /**
- * The owner, talked to by a thief they remember: 'You're the one who stole something from me!', a tick on 'Guards
+ * The owner, talked to by a thief they remember: 'You're the one who stole something from me!' or words of their own, a tick on 'Guards
  * guards!', and the guards near the owner who see the thief and are not already on them attack. True when the owner
- * did so, and their talk ends there. `ownerKey` is the owner's key in the stall data when the NPC is a variant of it
- * (the Ardougne bakers, rs:ardougne_baker:0 and :1, are rs:baker there).
+ * did so, and their talk ends there. `ownerKey` is the owner's key in the stall data when the NPC has another.
  */
 export const stallOwnerCatchesThief = async (player: Player, owner: Npc, ownerKey: string = owner.key): Promise<boolean> => {
     if (!stoleFromStallLately(player, ownerKey)) {
         return false;
     }
-    const { lines, range, guards } = data.stallOwnerAlert;
+    const { range, guards, ownLines } = data.stallOwnerAlert;
+    const lines = (ownLines as Record<string, string[]>)[ownerKey] ?? data.stallOwnerAlert.lines;
     owner.say(lines[0]);
     // p_delay(1) from the owner's op: two ticks to the next line
     await player.delayManager.scriptDelay(1);

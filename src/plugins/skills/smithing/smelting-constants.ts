@@ -2,16 +2,14 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Bar, Smeltable } from '@plugins/skills/smithing/smelting-types';
 
-/**
- * Every loc the 435 cache gives a "Smelt" option: Furnace 2781, 4304, 4305, 6189, 11010, 11666, 12100, 12809, 18497,
- * the Lava forge 9390 and the Small furnace 14921.
- */
-export const furnaceIds: number[] = [2781, 4304, 4305, 6189, 9390, 11010, 11666, 12100, 12809, 14921, 18497];
-
 /*
  * Levels, ores and experience from the OSRS wiki's Smithing table (rev. 14 Mar 2023) and Lost City 377's
  * smelting.struct, which agree; the messages are Lost City's, and the OSRS captures (cap75, cap572, cap1104) say the
  * same where they have them.
+ *
+ * UNVERIFIED (MF-74): `outOfOre`, said when a batch outlasts the ore, is on film for silver (video WJ2gW6dx_vo, 10 April 2007,
+ * at 1:24) and gold (a6NobmSGBYw, 16 September 2007), after our time, and Lost City has no such line. The other bars say
+ * nothing, as no film shows them. A video of 2006 would settle it.
  */
 
 const BRONZE: Bar = {
@@ -29,8 +27,11 @@ const BRONZE: Bar = {
 };
 
 /**
- * Blurite was released on 31 Jul 2006 with The Knight's Sword's rework. Its level (8 by the 2006 skill guide, 13 by
- * the OSRS wiki) and every message of it await a source (review NS-SM-2), as does the refusal before the quest.
+ * Blurite was released on 31 Jul 2006 with The Knight's Sword's rework. Level 8 and 8 experience: Tip.It's guide and
+ * calculator and Salmoneus's, all of late 2006 (OSRS's 13 is later). Its lines await a source, so none is said.
+ *
+ * UNVERIFIED (MU-8): that the bar is of no use yet. Jagex's manual (article 2740) has bolts smithed of it at 8 and crossbow limbs at 13, once
+ * the quest is done; where they stand on the anvil's screen no source shows. A film of 2006-07 of somebody smithing blurite would settle it.
  */
 const BLURITE: Bar = {
     barId: gameId('rs:blurite_bar'),
@@ -58,9 +59,10 @@ const SILVER: Bar = {
     levelFailure: 'You need a Smithing level of 20 to smelt a silver bar.',
     processMessage: 'You place a lump of silver in the furnace.',
     productMessage: 'You retrieve a bar of silver from the furnace.',
+    outOfOre: 'You have run out of silver ore to smelt.',
 };
 
-const STEEL: Bar = {
+export const STEEL: Bar = {
     barId: gameId('rs:steel_bar'),
     requiredLevel: 30,
     experience: 17.5,
@@ -82,6 +84,14 @@ export const GOLD: Bar = {
     levelFailure: 'You need a Smithing level of 40 to smelt a gold bar.',
     processMessage: 'You place a lump of gold in the furnace.',
     productMessage: 'You retrieve a bar of gold from the furnace.',
+    outOfOre: 'You have run out of gold ore to smelt.',
+};
+
+/** The Family Crest's gold. No link on screen 311: only its ore used on a furnace smelts it (Lost City 377). */
+const PERFECT_GOLD: Bar = {
+    ...GOLD,
+    barId: gameId('rs:perfect_gold_bar'),
+    ingredients: [{ itemId: gameId('rs:perfect_gold_ore'), amount: 1 }],
 };
 
 const MITHRIL: Bar = {
@@ -125,6 +135,14 @@ const RUNITE: Bar = {
     processMessage: 'You place the runite and eight heaps of coal into the furnace.',
     productMessage: 'You retrieve a bar of runite.',
 };
+
+/** The bar an ore used on a furnace makes, but for iron that has coal to go with it (Lost City 377's `smeltsto`). */
+export const oreBars: Map<number, Bar> = new Map(
+    [BRONZE, BLURITE, IRON, SILVER, GOLD, PERFECT_GOLD, MITHRIL, ADAMANTITE, RUNITE]
+        .flatMap((bar): [number, Bar][] => bar.ingredients.map(({ itemId }) => [itemId, bar]))
+        .filter(([itemId]) => itemId !== gameId('rs:coal'))
+        .concat([[gameId('rs:coal'), STEEL]]),
+);
 
 /**
  * Screen 311's nine bars in its own order, each with its model child and its title, the last of its four links.

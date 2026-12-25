@@ -1,5 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
-import { Interaction, type InteractionRequest, settled } from '@engine/world/actor/interaction';
+import { Interaction, type InteractionRequest, type InteractionTarget, settled } from '@engine/world/actor/interaction';
 import { createActorHarness, flushPromises } from '@engine/world/actor/utils/_testing';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
@@ -67,6 +67,7 @@ function createInteractionHarness() {
     const face = jest.fn();
     const clearFaceActor = jest.fn();
     const sendMessage = jest.fn();
+    const isFrozen = jest.fn(() => false);
 
     const actor = Object.assign(harness.actor, {
         position: new Position(3200, 3200, 0),
@@ -75,6 +76,7 @@ function createInteractionHarness() {
         face,
         clearFaceActor,
         sendMessage,
+        isFrozen,
         active: true,
     }) as unknown as Actor & { position: Position };
     Object.assign(actor.walkingQueue, {
@@ -119,7 +121,22 @@ function createInteractionHarness() {
         return run;
     };
 
-    return { ...harness, actor, interaction, advance, start, walkTo, walkToReach, canMoveTo, face, clearFaceActor, sendMessage, steps };
+    return {
+        ...harness,
+        actor,
+        interaction,
+        advance,
+        start,
+        walkTo,
+        walkToReach,
+        tileFlags,
+        canMoveTo,
+        face,
+        clearFaceActor,
+        sendMessage,
+        isFrozen,
+        steps,
+    };
 }
 
 describe('an interaction', () => {
@@ -243,6 +260,71 @@ describe('an interaction', () => {
         });
     });
 
+    describe('with a ground item used from afar', () => {
+        const item = { position: new Position(3200, 3215, 0), removed: false } as WorldItem;
+
+        it('should walk within range and no farther, then act', async () => {
+            const run = harness.start({ target: { kind: 'item', item }, approachRange: 10, arriveDelay: false });
+            expect(run).not.toHaveBeenCalled();
+
+            await harness.advance(2);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.actor.position).toEqual(new Position(3200, 3205, 0));
+        });
+
+        it('should act at once from within range, in sight', async () => {
+            const near = { ...item, position: new Position(3200, 3204, 0) } as WorldItem;
+            const run = harness.start({ target: { kind: 'item', item: near }, approachRange: 10, arriveDelay: false });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+        });
+    });
+
+    describe('with a ground item to take', () => {
+        const at = new Position(3200, 3201, 0);
+        const item = { position: at, removed: false } as WorldItem;
+
+        it('should step onto its tile first, though it lies beside them', async () => {
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+            expect(run).not.toHaveBeenCalled();
+
+            await harness.advance(2);
+
+            expect(harness.actor.position).toEqual(at);
+            expect(run).toHaveBeenCalledTimes(1);
+        });
+
+        it('should take it from beside the table it lies on', async () => {
+            harness.tileFlags.mockImplementation((x, y) => (x === at.x && y === at.y ? 0x100 : 0));
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+
+            await harness.advance(1);
+
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+            expect(run).toHaveBeenCalledTimes(1);
+        });
+
+        it('should ask for the way as near to it as there is, for the table it may lie on', () => {
+            harness.start({ target: { kind: 'item', item: { ...item, position: new Position(3200, 3204, 0) } as WorldItem } });
+
+            expect(harness.walkToReach).toHaveBeenCalledWith(expect.any(Function), 16, { x: 3200, y: 3204, width: 1, length: 1 });
+        });
+
+        it('should take what lies beside them where they are frozen', async () => {
+            harness.isFrozen.mockReturnValue(true);
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.sendMessage).not.toHaveBeenCalled();
+        });
+    });
+
     describe('with a ground item that is picked up first', () => {
         it('should be dropped without acting', async () => {
             const item = { position: new Position(3200, 3204, 0), removed: false } as WorldItem;
@@ -355,6 +437,78 @@ describe('an interaction', () => {
 
             expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
+        });
+    });
+
+    describe('of a player held where they stand', () => {
+        const HELD = "You're frozen and can't move!";
+
+        beforeEach(() => {
+            harness.isFrozen.mockReturnValue(true);
+            Object.assign(harness.actor, { frozenLine: HELD });
+        });
+
+        const CANNOT = "I can't reach that!";
+
+        it('should keep a fight, saying why once a tick, and go on with it once free', async () => {
+            const other = { size: 1, position: new Position(3200, 3203, 0) } as Actor;
+            const lost = jest.fn();
+            const run = harness.start({ target: { kind: 'actor', actor: other }, repeat: true, lost });
+
+            await harness.advance(3);
+
+            expect(harness.sendMessage.mock.calls).toEqual([[HELD], [HELD], [HELD]]);
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+            expect(harness.interaction.active).toBe(true);
+            expect(lost).not.toHaveBeenCalled();
+
+            harness.isFrozen.mockReturnValue(false);
+            await harness.advance(5);
+            expect(run).toHaveBeenCalled();
+            expect(harness.sendMessage).toHaveBeenCalledTimes(3);
+        });
+
+        it.each([
+            ['an item', () => ({ kind: 'item' as const, item: { position: new Position(3200, 3206, 0), removed: false } as WorldItem })],
+            ['someone to talk to', () => ({ kind: 'actor' as const, actor: { size: 1, position: new Position(3200, 3206, 0) } as Actor })],
+        ])('should give up %s out of reach, saying why once, and not set off once free', async (_, target) => {
+            const lost = jest.fn();
+            const run = harness.start({ target: target(), lost });
+
+            await harness.advance(1);
+
+            expect(harness.sendMessage.mock.calls).toEqual([[HELD], [CANNOT]]);
+            expect(harness.interaction.active).toBe(false);
+            expect(lost).toHaveBeenCalledTimes(1);
+
+            harness.isFrozen.mockReturnValue(false);
+            await harness.advance(5);
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+            expect(run).not.toHaveBeenCalled();
+        });
+
+        it('should give up what they were walking to as they are held, without saying why', () => {
+            harness.start();
+            harness.interaction.hold();
+            expect(harness.interaction.active).toBe(false);
+            expect(harness.sendMessage.mock.calls).toEqual([[CANNOT]]);
+        });
+
+        it('should keep a fight they were walking to as they are held', () => {
+            const other = { size: 1, position: new Position(3200, 3206, 0) } as Actor;
+            harness.start({ target: { kind: 'actor', actor: other }, repeat: true });
+            harness.interaction.hold();
+            expect(harness.interaction.active).toBe(true);
+        });
+
+        it('should go on with someone already within reach', async () => {
+            const other = { size: 1, position: new Position(3200, 3201, 0) } as Actor;
+            const run = harness.start({ target: { kind: 'actor', actor: other } });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalled();
+            expect(harness.sendMessage).not.toHaveBeenCalled();
         });
     });
 
@@ -617,6 +771,27 @@ describe('an interaction', () => {
 
             const { x, y } = harness.actor.position;
             expect(Math.abs(x - 3200) + Math.abs(y - 3200)).toBe(1);
+        });
+
+        it('should act a turn after it stepped off the target, and at once when it walks up', async () => {
+            const beside = (actor: { position: Position }, target: InteractionTarget) =>
+                target.kind === 'actor' &&
+                Math.abs(actor.position.x - target.actor.position.x) + Math.abs(actor.position.y - target.actor.position.y) === 1;
+            const asInAFight = { pursuit: 'direct', repeat: true, arriveDelay: false, reach: beside } as const;
+            const under = { position: new Position(3200, 3200, 0), size: 1 } as Actor;
+            const run = harness.start({ ...asInAFight, target: { kind: 'actor', actor: under } });
+
+            await harness.advance(1);
+            expect(run).not.toHaveBeenCalled();
+            await harness.advance(1);
+            expect(run).toHaveBeenCalledTimes(1);
+
+            const { x, y } = harness.actor.position;
+            const twoOff = { position: new Position(x + 2, y, 0), size: 1 } as Actor;
+            const walkedUp = harness.start({ ...asInAFight, target: { kind: 'actor', actor: twoOff } });
+
+            await harness.advance(1);
+            expect(walkedUp).toHaveBeenCalledTimes(1);
         });
     });
 

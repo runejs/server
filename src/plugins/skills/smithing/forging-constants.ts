@@ -117,10 +117,13 @@ const levels = (bronze: number, iron: number, steel: number, mithril: number, ad
  * Levels, bars and amounts: Lost City 377's smithing.dbrow for the 2004 products, the OSRS wiki's
  * Template:Smithing/<bar> for those added since (bolts and limbs on 31 Jul 2006, the oil lantern frame, the grapple
  * tip), as the review's checklist (SM-20) has them. The messages are Lost City's `end_message` and
- * `levelfailmessage`; where the OSRS captures word a message otherwise (medium helm, arrowtips, kite shield, rune's
- * plateskirt and platebody) theirs is used, being the higher source, and the 2006 wording awaits a source (review
- * NS-SM-10). Products neither source words (bolts, limbs, the lantern frame, the grapple tip) send no message
- * until one is found.
+ * `levelfailmessage`; where the OSRS captures of 2024 word a message otherwise (medium helm, kite shield) theirs is used,
+ * being the higher source. OSRS reworded these lines by April 2026 ("fifteen arrowtips", "ten crossbow bolts"): where the
+ * 2024 captures have Lost City's words, those later ones are not used.
+ *
+ * UNVERIFIED (SM-3): what limbs and the lantern frame are called when made, and the level refusals of those, bolts and
+ * the grapple tip, are Lost City's pattern with the item's own name; a recording of one made or refused would settle it. So is the
+ * bullseye lantern's, and its place on the screen: the oil lantern frame's box, whose label the 435 has for that alone.
  */
 export const products: Record<string, Product> = {
     dagger: {
@@ -216,14 +219,7 @@ export const products: Record<string, Product> = {
         levels: levels(16, 31, 46, 66, 86, 99),
         bars: 3,
         amount: 1,
-        made: {
-            bronze: 'a plate skirt',
-            iron: 'a plate skirt',
-            steel: 'a plate skirt',
-            mithril: 'a plate skirt',
-            adamant: 'a plate skirt',
-            rune: 'a plateskirt',
-        },
+        made: 'a plate skirt',
         levelFailure: title => `${article(title)} Plateskirt`,
     },
     platebody: {
@@ -231,14 +227,7 @@ export const products: Record<string, Product> = {
         levels: levels(18, 33, 48, 68, 88, 99),
         bars: 5,
         amount: 1,
-        made: {
-            bronze: 'a plate body',
-            iron: 'a plate body',
-            steel: 'a plate body',
-            mithril: 'a plate body',
-            adamant: 'a plate body',
-            rune: 'a platebody',
-        },
+        made: 'a plate body',
         levelFailure: title => `${article(title)} Platebody`,
     },
     mediumHelm: {
@@ -310,7 +299,7 @@ export const products: Record<string, Product> = {
         levels: levels(5, 20, 35, 55, 75, 90),
         bars: 1,
         amount: 15,
-        made: 'fifteen arrowtips',
+        made: 'fifteen arrow heads',
         levelFailure: title => `${title} Arrowheads`,
     },
     knives: {
@@ -358,6 +347,17 @@ export const products: Record<string, Product> = {
         levels: levels(3, 18, 33, 53, 73, 88),
         bars: 1,
         amount: 10,
+        // Steel's and mithril's are recorded. UNVERIFIED (SM-2): the same words for the other metals, named as their nails
+        // are; a recording of one hammered would settle it
+        made: {
+            bronze: 'bronze crossbow bolts',
+            iron: 'iron crossbow bolts',
+            steel: 'steel crossbow bolts',
+            mithril: 'mithril crossbow bolts',
+            adamant: 'adamant crossbow bolts',
+            rune: 'rune crossbow bolts',
+        },
+        levelFailure: title => `${title} Bolts`,
     },
     limbs: {
         keys: {
@@ -371,18 +371,32 @@ export const products: Record<string, Product> = {
         levels: levels(6, 23, 36, 56, 76, 91),
         bars: 1,
         amount: 1,
+        made: {
+            bronze: 'bronze limbs',
+            iron: 'iron limbs',
+            steel: 'steel limbs',
+            mithril: 'mithril limbs',
+            adamant: 'adamantite limbs',
+            rune: 'runite limbs',
+        },
+        levelFailure: title => `${title} Limbs`,
     },
     oilLanternFrame: {
-        keys: { iron: 'rs:oil_lantern_frame' },
-        levels: { iron: 26 },
+        // Of steel it is a bullseye lantern's, at 49 (Jagex's Knowledge Base, article 1708; the RuneScape wiki, 27 August 2007)
+        keys: { iron: 'rs:oil_lantern_frame', steel: 'rs:bullseye_lanterns' },
+        levels: { iron: 26, steel: 49 },
         bars: 1,
         amount: 1,
+        made: { iron: 'an oil lantern frame', steel: 'a bullseye lantern' },
+        levelFailure: title => (title === metalDetails.steel.title ? 'a Bullseye Lantern' : 'an Oil Lantern Frame'),
     },
     grappleTip: {
         keys: { mithril: 'rs:mith_grapple_tip' },
         levels: { mithril: 59 },
         bars: 1,
         amount: 1,
+        made: 'a mithril grapple tip',
+        levelFailure: title => `a ${title} Grapple Tip`,
     },
 };
 

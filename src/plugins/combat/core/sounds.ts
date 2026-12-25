@@ -9,8 +9,8 @@ import { wieldedWeapon } from './weapons';
 /**
  * The sounds of a fight, as the 2004scape scripts play them: a swing's sound goes to the swinger and, when the
  * target is a player, to them as well; an NPC's attack sound goes to the player it strikes; an NPC's block
- * sound goes to whoever struck it; an NPC's death is heard by everyone near it. A player struck for damage cries out
- * (hit-sounds.plugin.ts, after LC 377's damage.rs2).
+ * sound goes to whoever struck it; an NPC's death is heard by everyone near it. A player struck cries out, or
+ * hears the blow on their shield or armour (hit-sounds.plugin.ts).
  */
 export const DEATH_SOUND_DISTANCE = 12;
 
@@ -31,6 +31,9 @@ export const playFightSound = (hearers: Actor[], sound: number | undefined, clie
 /**
  * The sound of a player's swing: the weapon's own when its config names one, else the style's own (the kick),
  * else the weapon style's sound for the attack type.
+ *
+ * UNVERIFIED (MT-64), heard in no recording and on no film: a sword's lunge (hacksword_stab), a two-handed sword's smash and lunge
+ * (2h_crush, 2h_stab) and a staff's bash (staff_hit); by Lost City 377 and Jagex's names for them.
  */
 export const swingSoundOf = (player: Player, style: AttackStyle): number | undefined => {
     const weaponSound = wieldedWeapon(player)?.equipmentData?.weaponInfo?.attack_sound;

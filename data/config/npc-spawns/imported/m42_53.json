@@ -1,0 +1,31 @@
+[
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2700,
+        "spawn_y": 3423,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unicorn",
+        "spawn_x": 2700,
+        "spawn_y": 3442,
+        "movement_radius": 17,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ignatius_vulcan",
+        "spawn_x": 2720,
+        "spawn_y": 3430,
+        "movement_radius": 4,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thormac",
+        "spawn_x": 2702,
+        "spawn_y": 3405,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

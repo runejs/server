@@ -365,7 +365,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -379,7 +380,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -411,7 +412,7 @@
             "scale_y": 140
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -429,7 +430,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -443,7 +445,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -452,9 +454,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3522": {
         "cache": {
@@ -476,7 +482,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -494,7 +500,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -508,7 +515,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -517,9 +524,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3523": {
         "cache": {
@@ -541,7 +552,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -559,7 +570,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -573,7 +585,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -582,9 +594,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3524": {
         "cache": {
@@ -606,7 +622,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -624,7 +640,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -638,7 +655,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -647,9 +664,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3525": {
         "cache": {
@@ -671,7 +692,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -689,7 +710,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -703,7 +725,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -712,9 +734,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3526": {
         "cache": {
@@ -822,7 +848,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -840,7 +866,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -852,7 +879,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -861,9 +888,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:vampyre_juvenile:3532": {
         "cache": {
@@ -883,7 +914,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -901,7 +932,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -913,7 +945,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -922,9 +954,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:vampyre_juvenile:3533": {
         "cache": {
@@ -944,7 +980,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -962,7 +998,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -974,7 +1011,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -983,9 +1020,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:held_vampyre_juvenile": {
         "cache": {
@@ -1075,7 +1116,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -1089,7 +1131,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1139,7 +1181,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -1153,7 +1196,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1898,9 +1941,9 @@
         "killable": true,
         "respawn_time": 140,
         "skills": {
-            "hitpoints": 24,
-            "attack": 17,
-            "strength": 17,
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
             "defence": 17
         },
         "offensive_stats": {
@@ -2065,9 +2108,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:guard_dog:3582": {
         "cache": {
@@ -2092,7 +2139,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -2117,7 +2166,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "as its twin rs:guard_dog (same name and level): 2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard_dog (same name and level): 2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key is the treasure trails' own"
     },
     "rs:hobgoblin:3583": {
         "cache": {
@@ -2161,7 +2210,8 @@
             "stab": 25,
             "slash": 25,
             "crush": 40,
-            "magic": 200
+            "magic": 200,
+            "ranged": 200
         },
         "animations": {
             "attack": 284,
@@ -2208,7 +2258,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 143,
@@ -2219,7 +2270,8 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 537,
                 "defend": 539,
@@ -2240,7 +2292,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 178,
+        "respawn_time": 180,
         "skills": {
             "hitpoints": 116,
             "attack": 105,
@@ -2250,7 +2302,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 158,
             "defend": 159,
@@ -2273,9 +2327,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/64"
             }
         ],
-        "drop_source": "as its twin rs:hellhound (same name and level): 2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:hellhound (same name and level): 2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64)"
     },
     "rs:ogre:3587": {
         "cache": {
@@ -2291,7 +2349,7 @@
             "colours": [[10318, 11714]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 60,
             "attack": 43,
@@ -2309,7 +2367,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -2320,7 +2379,7 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 448,
                 "defend": 451,
@@ -2470,14 +2529,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Ogre\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 53; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Looting bag, Ensouled ogre head, Ecumenical key, Long bone, Curved bone"
     },
     "rs:baby_red_dragon": {
         "cache": {
@@ -2511,7 +2565,8 @@
             "stab": 30,
             "slash": 50,
             "crush": 50,
-            "magic": 40
+            "magic": 40,
+            "ranged": 30
         },
         "animations": {
             "attack": 25,
@@ -2522,7 +2577,8 @@
             "type": "melee",
             "attack_type": "slash",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 405,
                 "defend": 407,
@@ -2544,7 +2600,308 @@
             "colours": [[10659, 26506], [22412, 10894]],
             "scale_x": 172,
             "scale_y": 172
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 90,
+            "attack": 70,
+            "strength": 70,
+            "defence": 70,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 25,
+            "slash": 25,
+            "crush": 5,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "defend": 1186,
+            "death": 1190
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1184,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 8
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 1185,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 8
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 5,
+            "sounds": {
+                "attack": 567,
+                "defend": 569,
+                "death": 568
+            },
+            "poison_severity": 20
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:steel_full_helm",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_scimitar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_chainbody",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_sq_shield",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_med_helm",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "1/128",
+                "amount": 30,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "8/128",
+                "amount": 60,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "5/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "3/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 1,
+                "amountMax": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/682.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/910.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/1170.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/1489.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/2730.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/5461.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/5461.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "29/128",
+                "amount": 40,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "40/128",
+                "amount": 120,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 200,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "1/128",
+                "amount": 450,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:waterskin_4",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/512",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_talisman",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1365.33",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/2048",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/4096",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/4096",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/65536",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/131072",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/174762.67",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not",
+        "respawn_time": 100
     },
     "rs:steel_dragon:3590": {
         "extends": "rs:steel_dragon_base",
@@ -2849,9 +3206,13 @@
                 "frequency": "1/10817.03",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/64"
             }
         ],
-        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 64 is OSRS's of today); left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
     },
     "rs:dagannoth:3591": {
         "cache": {
@@ -2868,6 +3229,7 @@
         }
     },
     "rs:tok_xil:3592": {
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 601 fifteen cycles late with each of 828 shots, 598 with 55 punches, 599 with 180 deaths, 600 as it is struck",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331, 12747],
@@ -2899,13 +3261,15 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 2629,
             "death": 2630
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 10,
@@ -2914,6 +3278,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2633,
+                    "sound_delay": 15,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 443,
@@ -2922,7 +3287,7 @@
                             "end_height": 31,
                             "delay": 32,
                             "slope": 16,
-                            "length": 0,
+                            "length": 8,
                             "offset": 32,
                             "step": 8
                         }
@@ -2934,13 +3299,19 @@
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 2628,
+                    "sound": 598,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 19
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            }
         }
     },
     "rs:demon:3593": {
@@ -3276,13 +3647,15 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3726,
             "death": 3727
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
@@ -3299,7 +3672,7 @@
                             "end_height": 16,
                             "delay": 30,
                             "slope": 12,
-                            "length": -10,
+                            "length": -5,
                             "offset": 75,
                             "step": 5
                         }
@@ -3311,7 +3684,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 790,
                 "defend": 789
@@ -3361,13 +3735,15 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3726,
             "death": 3727
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
@@ -3384,7 +3760,7 @@
                             "end_height": 16,
                             "delay": 30,
                             "slope": 12,
-                            "length": -10,
+                            "length": -5,
                             "offset": 75,
                             "step": 5
                         }
@@ -3396,7 +3772,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 790,
                 "defend": 789
@@ -3446,13 +3823,15 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3726,
             "death": 3727
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
@@ -3469,7 +3848,7 @@
                             "end_height": 16,
                             "delay": 30,
                             "slope": 12,
-                            "length": -10,
+                            "length": -5,
                             "offset": 75,
                             "step": 5
                         }
@@ -3481,7 +3860,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 3,
             "sounds": {
                 "attack": 790,
                 "defend": 789
@@ -3630,7 +4010,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -3643,7 +4024,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -4053,7 +4434,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 289,
             "defend": 290,
@@ -4063,7 +4446,8 @@
             "type": "melee",
             "attack_type": "stab",
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 369,
                 "defend": 657
@@ -4115,7 +4499,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 310,
             "defend": 312,
@@ -4338,7 +4724,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 289,
@@ -4349,9 +4736,15 @@
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 369,
-                "defend": 657
+                "attack": 876,
+                "defend": 878,
+                "death": 877
             }
+        },
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         }
     },
     "rs:angry_giant_rat:3662": {
@@ -4370,7 +4763,52 @@
             "scale_y": 64,
             "ambient": 30,
             "contrast": 30
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 38,
+            "strength": 41,
+            "defence": 38,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4933,
+            "defend": 4934,
+            "death": 4935
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 703,
+                "defend": 705,
+                "death": 704
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Angry giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Angry giant rat bone",
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:angry_goblin:3663": {
         "cache": {
@@ -4405,7 +4843,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 310,
@@ -4416,10 +4855,15 @@
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 469,
-                "defend": 472,
-                "death": 471
+                "attack": 462,
+                "defend": 464,
+                "death": 463
             }
+        },
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         }
     },
     "rs:angry_bear:3664": {
@@ -4436,7 +4880,47 @@
             "colours": [[0, 654], [10262, 4785], [10266, 5027], [10258, 3870], [49, 4672], [41, 4808]],
             "scale_x": 108,
             "scale_y": 108
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 50,
+            "attack": 38,
+            "strength": 41,
+            "defence": 38,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4925,
+            "defend": 4927,
+            "death": 4929
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 297,
+                "defend": 299,
+                "death": 298
+            }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
+        },
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:fear_reaper:3665": {
         "cache": {
@@ -4449,7 +4933,50 @@
                 "walk": 3809
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 57,
+            "attack": 45,
+            "strength": 48,
+            "defence": 45,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3812,
+            "defend": 3811,
+            "death": 3813
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 1778,
+                "defend": 1780,
+                "death": 1779
+            }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
+        },
+        "respawn_time": 50,
+        "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:confusion_beast:3666": {
         "cache": {
@@ -4464,6 +4991,43 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 110,
             "scale_y": 110
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 64,
+            "attack": 52,
+            "strength": 55,
+            "defence": 52,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3816,
+            "defend": 3820,
+            "death": 3821
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         }
     },
     "rs:hopeless_creature:3667": {
@@ -4477,6 +5041,48 @@
                 "walk": 3825
             },
             "options": [null, "Attack", null, null, null]
+        },
+        "killable": true,
+        "respawn_time": 50,
+        "skills": {
+            "hitpoints": 71,
+            "attack": 59,
+            "strength": 62,
+            "defence": 59,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3823,
+            "defend": 3826,
+            "death": 3827
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "slash",
+            "aggressive": true,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
+            "sounds": {
+                "attack": 492,
+                "defend": 494,
+                "death": 493
+            }
+        },
+        "___nothing": {
+            "drops": "the OSRS wiki lists nothing"
         }
     },
     "rs:hopeless_beast": {
@@ -4556,7 +5162,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 45,
+        "respawn_time": 90,
         "skills": {
             "hitpoints": 8,
             "attack": 1,
@@ -4574,7 +5180,8 @@
             "stab": -21,
             "slash": -21,
             "crush": -21,
-            "magic": -21
+            "magic": -21,
+            "ranged": -21
         },
         "animations": {
             "attack": 250,
@@ -4590,14 +5197,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:ram_skull",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ram\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ram\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ram skull left out: it drops only for Rag and Bone Man"
     },
     "rs:ram:3673": {
         "cache": {
@@ -4612,7 +5214,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 45,
+        "respawn_time": 90,
         "skills": {
             "hitpoints": 8,
             "attack": 1,
@@ -4630,30 +5232,32 @@
             "stab": -21,
             "slash": -21,
             "crush": -21,
-            "magic": -21
+            "magic": -21,
+            "ranged": -21
         },
         "animations": {
             "attack": 250,
             "defend": 251,
             "death": 253
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack and its block are by the sounds' names alone (ram_attack, ram_hit), as the goats'; the death is recorded with its animation. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:ram_skull",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ram\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Ram\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ram skull left out: it drops only for Rag and Bone Man"
     },
     "rs:bones:3674": {
         "cache": {
@@ -4678,7 +5282,51 @@
                 "walk": 2016
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 40,
+            "strength": 40,
+            "defence": 10,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2019,
+            "defend": 2020,
+            "death": 2021
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 890,
+                "defend": 892,
+                "death": 891
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Vulture\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 31; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Vulture wing left out: it drops only for Rag and Bone Man"
     },
     "rs:vulture:3676": {
         "cache": {
@@ -5959,7 +6607,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3880,
@@ -5974,6 +6623,8 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 646,
@@ -6030,7 +6681,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3880,
@@ -6045,6 +6697,8 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 646,
@@ -6101,7 +6755,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3880,
@@ -6116,6 +6771,8 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 646,
@@ -6172,7 +6829,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3880,
@@ -6187,6 +6845,8 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 3882,
+                    "sound": 847,
+                    "sound_radius": 10,
                     "attack_range": 8,
                     "projectile": {
                         "launch": 646,
@@ -6324,7 +6984,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3921,
@@ -6392,7 +7053,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3921,
@@ -6461,7 +7123,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3921,
@@ -6530,7 +7193,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3921,
@@ -6599,7 +7263,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3921,
@@ -6668,7 +7333,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3921,
@@ -7323,7 +7989,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 120,
             "attack": 30,
@@ -7341,7 +8007,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 3961
@@ -7363,7 +8030,7 @@
                             "end_height": 25,
                             "delay": 2,
                             "slope": 10,
-                            "length": 13,
+                            "length": 23,
                             "offset": 3,
                             "step": 5
                         }
@@ -7391,8 +8058,147 @@
                     "weight": 1,
                     "max_hit": 11
                 }
-            ]
-        }
+            ],
+            "sounds": {
+                "attack": 456,
+                "defend": 461,
+                "death": 460
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:boots",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:robe_top",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:robe_bottoms",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pineapple",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toad_crunchies",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:worm_batta",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blurberry_special",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swamp_toad",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mahogany_logs",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:teak_logs",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:teak_logs",
+                "frequency": "1/128",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_arrow",
+                "frequency": "10/128",
+                "amount": 6,
+                "amountMax": 11,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "10/128",
+                "amount": 12,
+                "amountMax": 23,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "10/128",
+                "amount": 10,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage_seed",
+                "frequency": "10/128",
+                "amount": 10,
+                "amountMax": 19,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage:noted",
+                "frequency": "10/128",
+                "amount": 20,
+                "amountMax": 59,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tortoise_shell",
+                "frequency": "8/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "table": "rs:tortoise_seeds_and_arrows",
+                "frequency": "10/128",
+                "group": "main"
+            },
+            {
+                "table": "rs:tortoise_herb_and_cabbages",
+                "frequency": "10/128",
+                "group": "main"
+            }
+        ],
+        "drop_source": "Items: tip.it's bestiary, 12 October 2006, Tortoise, level 92; rates: OSRS wiki \"Tortoise\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Bones: OSRS and the RuneScape wiki of 29 May 2007 (three of them, the three gnomes'); tip.it has big bones. The pink clothes are the boots, robe top and robe bottoms 626, 636 and 646. Left out: the perfect shell (2 in 128), which came on 20 March 2007, and the bone for Rag and Bone Man",
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MT-61): its sounds are by their names alone (gnome_tortoise_mounted_attack, _hit and _death): it is the one with riders. A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:captain_dalbur": {
         "cache": {
@@ -7499,7 +8305,8 @@
             "stab": -30,
             "slash": -30,
             "crush": -30,
-            "magic": -30
+            "magic": -30,
+            "ranged": -30
         },
         "animations": {
             "defend": 193,
@@ -7508,13 +8315,13 @@
         "combat": {
             "type": "ranged",
             "attack_type": "ranged",
-            "attack_range": 7,
+            "attack_range": 6,
             "attacks": [
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 190,
-                    "attack_range": 7,
+                    "attack_range": 6,
                     "projectile": {
                         "launch": 18,
                         "travel": 9,
@@ -7595,7 +8402,8 @@
             "stab": -30,
             "slash": -30,
             "crush": -30,
-            "magic": -30
+            "magic": -30,
+            "ranged": -30
         },
         "animations": {},
         "combat": {
@@ -7607,6 +8415,7 @@
                     "type": "magic",
                     "attack_type": "magic",
                     "animation": 3968,
+                    "sound": 171,
                     "attack_range": 8,
                     "projectile": {
                         "travel": 500,
@@ -7680,7 +8489,303 @@
             "contrast": 15,
             "turn_speed": 15,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 15,
+            "strength": 90,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3960,
+            "defend": 3961,
+            "death": 3962
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 457,
+                "defend": 459,
+                "death": 458
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "20/128",
+                "amount": 12,
+                "amountMax": 23,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "5/128",
+                "amount": 10,
+                "amountMax": 14,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/51.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/68.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/91",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/117",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/148.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/327.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/546.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/546.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage_seed",
+                "frequency": "10/128",
+                "amount": 10,
+                "amountMax": 19,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:potato_seed",
+                "frequency": "1/57",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:onion_seed",
+                "frequency": "1/76",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage_seed",
+                "frequency": "1/114",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tomato_seed",
+                "frequency": "1/228",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:sweetcorn_seed",
+                "frequency": "1/456",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/913",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/1910",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:barley_seed",
+                "frequency": "1/181",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammerstone_seed",
+                "frequency": "1/182",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:asgarnian_seed",
+                "frequency": "1/241",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jute_seed",
+                "frequency": "1/243",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:yanillian_seed",
+                "frequency": "1/365",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:krandorian_seed",
+                "frequency": "1/730",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/1434",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marigold_seed",
+                "frequency": "1/433",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nasturtium_seed",
+                "frequency": "1/655",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rosemary_seed",
+                "frequency": "1/1013",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:woad_seed",
+                "frequency": "1/1370",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/1716",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cabbage:noted",
+                "frequency": "20/128",
+                "amount": 20,
+                "amountMax": 59,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pineapple",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:worm_batta",
+                "frequency": "8/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tortoise_shell",
+                "frequency": "10/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mahogany_logs",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:teak_logs",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:teak_logs",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Tortoise#No riders\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 79; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Tortoise bone; left out, no item id on the wiki to match by: Swamp toad (item)"
     },
     "rs:unnamed_3820": {
         "cache": {
@@ -8849,7 +9954,8 @@
             "stab": 20,
             "slash": 40,
             "crush": 40,
-            "magic": 40
+            "magic": 40,
+            "ranged": 0
         },
         "animations": {
             "defend": 3990,
@@ -8881,7 +9987,7 @@
                             "end_height": 25,
                             "delay": 10,
                             "slope": 20,
-                            "length": 31,
+                            "length": 36,
                             "offset": 50,
                             "step": 5
                         }
@@ -8892,7 +9998,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 5,
             "sounds": {
                 "attack": 857,
                 "defend": 859,
@@ -8960,7 +10067,276 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 43150], [908, 43150], [25238, 43150], [12, 43150]]
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 10,
+            "strength": 10,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 100
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 15,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 425,
+            "death": 836
+        },
+        "combat": {
+            "type": "magic",
+            "attack_type": "magic",
+            "attack_range": 8,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 711,
+                    "spell": "rs:fire_strike",
+                    "attack_range": 8,
+                    "weight": 3,
+                    "max_hit": 11
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 718,
+                    "spell": "rs:vulnerability",
+                    "attack_range": 8,
+                    "weight": 1
+                }
+            ],
+            "undead": true,
+            "sounds": {
+                "defend": 779,
+                "death": 777
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:pink_skirt",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "12/128",
+                "amount": 7,
+                "amountMax": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "10/128",
+                "amount": 3,
+                "amountMax": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "12/128",
+                "amount": 2,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "11/128",
+                "amount": 1,
+                "amountMax": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_guam",
+                "frequency": "1/42.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_marrentill",
+                "frequency": "1/56.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_tarromin",
+                "frequency": "1/75.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_harralander",
+                "frequency": "1/97.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_ranarr",
+                "frequency": "1/124.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_irit",
+                "frequency": "1/170.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_avantoe",
+                "frequency": "1/227.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_kwuarm",
+                "frequency": "1/273.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_cadantine",
+                "frequency": "1/341.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_lantadyme",
+                "frequency": "1/455.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:grimy_dwarf_weed",
+                "frequency": "1/455.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_opal",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:pot_of_flour:noted",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "5/128",
+                "amount": 1,
+                "amountMax": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "33/128",
+                "amount": 25,
+                "amountMax": 54,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "6/128",
+                "amount": 2,
+                "amountMax": 4,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_sapphire",
+                "frequency": "1/102.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_emerald",
+                "frequency": "1/204.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_ruby",
+                "frequency": "1/409.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_talisman",
+                "frequency": "1/1092.27",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:uncut_diamond",
+                "frequency": "1/1638.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_javelin",
+                "frequency": "1/3276.8",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key:987",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:half_of_a_key",
+                "frequency": "1/3276.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_spear",
+                "frequency": "1/52428.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shield_left_half",
+                "frequency": "1/104857.6",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dragon_spear",
+                "frequency": "1/139810.13",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:champion_scroll:6806",
+                "frequency": "1/5000",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "OSRS wiki \"Skeleton Mage\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-23): one Vulnerability to three strikes. Recordings of it casting would settle it"
     },
     "rs:suspect": {
         "cache": {
@@ -9952,7 +11328,7 @@
             "colours": [[8741, 6689], [40237, 6806], [40117, 6682], [25238, 6682], [57, 6806], [6798, 7585]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 7,
             "attack": 1,
@@ -9970,7 +11346,8 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -9982,7 +11359,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -10506,13 +11883,15 @@
             "stab": 0,
             "slash": 0,
             "crush": 0,
-            "magic": 0
+            "magic": 0,
+            "ranged": 0
         },
         "animations": {
             "defend": 4038,
             "death": 4039
         },
         "combat": {
+            "projectile_origin": "centre",
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 8,
@@ -10529,7 +11908,7 @@
                             "end_height": 31,
                             "delay": 32,
                             "slope": 15,
-                            "length": -10,
+                            "length": 0,
                             "offset": 11,
                             "step": 5
                         }
@@ -10547,7 +11926,8 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 5
         },
         "drop_table": [
             {
@@ -10937,9 +12317,13 @@
                 "itemKey": "rs:heavy_box",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Sea Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 149; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone, Water sapphire"
+        "drop_source": "OSRS wiki \"Giant Sea Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 149; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone, Water sapphire"
     },
     "rs:hangman_game": {
         "cache": {

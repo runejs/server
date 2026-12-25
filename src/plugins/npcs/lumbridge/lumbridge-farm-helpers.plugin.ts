@@ -85,7 +85,7 @@ const gillieDialogue: npcInteractionActionHandler = async details =>
                 [
                     player => [Emote.WONDERING, `Who are you?`],
                     gillie => [Emote.GENERIC, `My name is Gillie Groats. My father is a farmer and I milk the cows for him.`],
-                    player => [Emote.WONDERING, `Do you have nay buckets of milk spare?`],
+                    player => [Emote.WONDERING, `Do you have any buckets of milk spare?`],
                     gillie => [
                         Emote.GENERIC,
                         `I'm afraid not. We need all of our milk to sell to market, ` +
@@ -106,7 +106,7 @@ const gillieDialogue: npcInteractionActionHandler = async details =>
                             `wandering around all over the place.`,
                     ],
                     gillie => [Emote.GENERIC, `There are a couple very near, in this field.`],
-                    gillie => [Emote.GENERIC, `Then just milk the cow and your bucket will fill with tasty, untritious milk.`],
+                    gillie => [Emote.GENERIC, `Then just milk the cow and your bucket will fill with tasty, nutritious milk.`],
                 ],
                 `I'm fine, thanks.`,
                 [player => [Emote.GENERIC, `I'm fine, thanks.`]],
@@ -121,6 +121,8 @@ export default {
             type: 'npc_interaction',
             npcs: 'rs:gillie_groats',
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: gillieDialogue,
         },
@@ -128,6 +130,8 @@ export default {
             type: 'npc_interaction',
             npcs: 'rs:millie_miller',
             options: 'talk-to',
+            priority: -20,
+            mayPass: true,
             walkTo: true,
             handler: millieDialogue,
         },

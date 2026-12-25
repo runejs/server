@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:bartender:732",
+        "spawn_x": 3268,
+        "spawn_y": 3393,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pox",
+        "spawn_x": 3268,
+        "spawn_y": 3399,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hooknosed_jack",
+        "spawn_x": 3268,
+        "spawn_y": 3400,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tea_seller",
+        "spawn_x": 3271,
+        "spawn_y": 3411,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3271,
+        "spawn_y": 3428,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3273,
+        "spawn_y": 3430,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3275,
+        "spawn_y": 3422,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:0",
+        "spawn_x": 3275,
+        "spawn_y": 3428,
+        "movement_radius": 2,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dimintheis",
+        "spawn_x": 3279,
+        "spawn_y": 3404,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fancy_dress_shop_owner",
+        "spawn_x": 3281,
+        "spawn_y": 3398,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3642",
+        "spawn_x": 3308,
+        "spawn_y": 3452,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_3638",
+        "spawn_x": 3309,
+        "spawn_y": 3453,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gnome_pilot",
+        "spawn_x": 3321,
+        "spawn_y": 3431,
+        "movement_radius": 1,
+        "face": "SOUTH"
+    }
+]

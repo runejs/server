@@ -77,6 +77,26 @@ describe('herblore', () => {
         expect(count(id('rs:unicorn_horn_dust'))).toBe(1);
     });
 
+    it('makes a combat potion of ground goat horn, in the recorded words (OSRS cap1757 t20785 to t20788)', async () => {
+        const { herblore } = self().skills;
+        const { level, exp } = herblore;
+        Object.assign(herblore, { level: 36, exp: self().skills.getExpForLevel(36) });
+        const before = xp();
+        try {
+            give(id('rs:pestle_and_mortar'), id('rs:desert_goat_horn'), id('rs:harralander'), id('rs:vial:water'));
+            await useOn(id('rs:pestle_and_mortar'), id('rs:desert_goat_horn'));
+            await useOn(id('rs:harralander'), id('rs:vial:water'));
+            await useOn(id('rs:goat_horn_dust'), id('rs:unfinished_potion:97'));
+            expect(count(id('rs:combat_potion_3'))).toBe(1);
+            expect(xp() - before).toBeCloseTo(84);
+            expect((await player.look(1)).chat.map(line => line.text)).toEqual(
+                expect.arrayContaining(["You grind the goat's horn into dust.", 'You mix the ground desert goat horn into your potion.']),
+            );
+        } finally {
+            Object.assign(herblore, { level, exp });
+        }
+    });
+
     it('combines two part-drunk attack potions, and empties a vial', async () => {
         // Two doses (123) and one dose (125): three doses and an empty vial
         give(123, 125);
@@ -103,6 +123,7 @@ describe('herblore', () => {
         const before = self().skills.herblore.exp;
         await useOn(gameId('rs:crushed_nest'), gameId('rs:unfinished_potion:3002'));
         expect(count(gameId('rs:saradomin_brew_3'))).toBe(1);
+        expect((await player.look(1)).chat.map(line => line.text)).toContain('You mix the crushed bird nest into your potion.');
         expect(self().skills.herblore.exp - before).toBeCloseTo(180);
     });
 });

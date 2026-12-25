@@ -11,7 +11,6 @@ const listener = (world: World, x: number, y: number) => {
         personalInstance: { instanceId: 'personal' },
         instance: { instanceId: 'global' },
         outgoingPackets: {
-            updateReferencePosition: () => undefined,
             playSoundAtPosition: (id: number) => heard.push(id),
         },
     } as unknown as Player;

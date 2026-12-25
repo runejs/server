@@ -6,6 +6,7 @@ import type { playerInitActionHandler } from '@engine/action/pipe/player-init.ac
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { hitpointsOf } from '../core/combat-state';
+import { npcDetailsOf } from '../core/npc-details';
 import { redeem, retribute, smite } from './overheads';
 import { PRAYER_WIDGET, deactivateAllPrayers, prayerByButton, prayerMultiplier, prayers, protectsFrom, togglePrayer } from './prayers';
 
@@ -47,22 +48,27 @@ const onHit: combatHitActionHandler = ({ hit, source, target }) => {
 };
 
 /**
- * The attack prayers scale the attacker's accuracy, and a protection prayer against an NPC's attack takes the
- * accuracy to nothing, which is how the game makes every such swing a miss.
+ * The attack prayers scale the attacker's accuracy, and a protection prayer against an NPC's attack stops it, but for the few
+ * NPCs that hit through it.
  */
-const accuracy: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers }) => {
+const accuracy: combatModifierActionHandler = action => {
+    const { attacker, defender, combatType, multipliers } = action;
     if (isPlayer(attacker)) {
         multipliers.push(prayerMultiplier(attacker, combatType === 'melee' ? 'attack' : combatType));
     }
-    if (isNpc(attacker) && isPlayer(defender) && protectsFrom(defender, combatType)) {
-        multipliers.push(0);
+    const pierces = isNpc(attacker) && npcDetailsOf(attacker)?.combat?.ignoresProtectionPrayers;
+    if (isNpc(attacker) && !pierces && isPlayer(defender) && protectsFrom(defender, combatType)) {
+        action.stopped = true;
     }
 };
 
 /**
- * A player's protection prayer against another player takes forty percent off the hit instead.
+ * A player's protection prayer against another player takes half off the hit instead: "50% Damage reduction from player" attacks, says
+ * Jagex's manual of each of the three (article 1696, 5 December 2006; 2167, 2 November 2006), as does the RuneScape wiki of 24 November.
+ *
+ * UNVERIFIED (CB-39): OSRS and Lost City 377 have 40%. Hits on film before 2007, on a praying player of known gear, would settle it.
  */
-const PROTECTION_AGAINST_PLAYERS = 0.6;
+const PROTECTION_AGAINST_PLAYERS = 0.5;
 
 const maxHit: combatModifierActionHandler = ({ attacker, defender, combatType, multipliers, throughDefence }) => {
     if (isPlayer(attacker) && combatType === 'melee') {

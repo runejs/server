@@ -1,7 +1,7 @@
 {
     "rs:chicken": {
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 3,
             "attack": 1,

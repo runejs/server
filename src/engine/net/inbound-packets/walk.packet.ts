@@ -1,5 +1,8 @@
 import type { PacketData } from '@engine/net/inbound-packet-handler';
-import type { Player } from '@engine/world/actor/player/player';
+import { LEAST_RUN_ENERGY, type Player } from '@engine/world/actor/player/player';
+
+/** The walk the client sends with a click on scenery, an item, an NPC or a player. */
+const WALK_TO_INTERACT = 89;
 
 const walkPacket = (player: Player, packet: PacketData) => {
     const { buffer, packetSize, packetId } = packet;
@@ -9,19 +12,27 @@ const walkPacket = (player: Player, packet: PacketData) => {
         size -= 14;
     }
 
-    // Held by a binding spell: the game says so on every attempt
+    // Held by a binding spell or the like: the game says so on every click on the ground. The walk the client sends along with
+    // a click on a thing is not one: what that is told is the interaction's to say
+    const withAThing = packetId === WALK_TO_INTERACT;
     if (player.isFrozen()) {
-        player.sendMessage('A magical force stops you from moving.');
+        if (!withAThing) {
+            player.sendMessage(player.frozenLine);
+        }
         return;
     }
-    // Check if player can move and isn't delayed
-    if (!player.canMove() || player.delayManager.isDelayed()) {
+    // Delayed, or their feet held by a stun. While a delay holds them no interaction begins, so nothing else would say it
+    const delayed = player.delayManager.isDelayed();
+    if (delayed || player.delayManager.holdsFeet()) {
+        if (delayed || !withAThing) {
+            player.walkTrigger?.();
+        }
         return;
     }
 
     const totalSteps = Math.floor((size - 5) / 2);
     const firstY = buffer.get('short', 'u', 'le');
-    const runSteps = buffer.get('byte') === 1;
+    const ctrlHeld = buffer.get('byte') === 1;
     const firstX = buffer.get('short', 'u', 'le');
 
     const walkingQueue = player.walkingQueue;
@@ -30,6 +41,7 @@ const walkPacket = (player: Player, packet: PacketData) => {
     player.interrupt('movement');
 
     walkingQueue.clear();
+    walkingQueue.runsThisWalk = ctrlHeld && player.runEnergy >= LEAST_RUN_ENERGY;
     walkingQueue.valid = true;
     walkingQueue.add(firstX, firstY);
 
@@ -52,7 +64,7 @@ export default [
         handler: walkPacket,
     },
     {
-        opcode: 89,
+        opcode: WALK_TO_INTERACT,
         size: -1,
         handler: walkPacket,
     },

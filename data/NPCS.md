@@ -20,6 +20,10 @@ Where an NPC stands is a separate file: `data/config/npc-spawns/<area>/<file>.js
 `movement_radius` is the NPC's wander range and, unless the combat block says otherwise, how far it will chase
 a target beyond that (two tiles more).
 
+Players must be able to get there. `npm run ways:check` walks the map from where they land, takes every door, ladder and ship
+that answers, and fails on an NPC that does something, or a rock or altar that gives something, where nobody can come. Open the
+way in with it, or give the reason with `--add "quest: <its name>"` (`src/tools/ways/known-unreached.json`).
+
 ```json
 {
     "presets": {
@@ -64,7 +68,7 @@ guards in `guards.json` are the worked example: one melee base, a crossbowman as
 | `offensive_stats.magic`, `magic_strength` | number | magic NPCs | Magic attack bonus; the strength is unused until magic damage bonuses exist |
 | `offensive_stats.ranged`, `ranged_strength` | number | ranged NPCs | Ranged attack and ranged strength bonuses |
 | `defensive_stats` | object | the player's hit roll | `stab`, `slash`, `crush`, `magic`, `ranged` defence bonuses, zeros included; may be negative |
-| `combat` | object | everything below | Absent means the NPC cannot be attacked at all ("You can't attack that.") |
+| `combat` | object | everything below | Absent means the NPC cannot be attacked at all ("You can't attack this npc.") |
 | `combat.type` | enum | attack strategy | `melee` (default), `ranged` or `magic` |
 | `combat.attack_type` | enum | the NPC's hit roll | Which of the player's defence bonuses it rolls against: `stab`, `slash`, `crush` (default), `ranged`, `magic`. 2004scape's `damagetype` |
 | `combat.aggressive` | boolean | hunting | Attacks players in range on its own; only players of no more than twice its combat level. 2004scape has it when a `huntmode` line is present |
@@ -80,7 +84,8 @@ guards in `guards.json` are the worked example: one melee base, a crossbowman as
 | `combat.poison_severity` | number | poison | A hit of more than nothing leaves this severity on the target; the poison scorpion's 15 |
 | `combat.sounds` | object | sounds | `{ "attack", "defend", "death" }` synth ids: the attack to the player struck, the block to whoever struck it, the death to everyone within twelve tiles |
 | `animations` | object | animations | `attack` (one id, or a list to pick from at random), `defend`, `death`. Required for anything with a combat block; without a death animation the player's 836 plays |
-| `drop_table` | list | death | `{ "itemKey", "frequency", "amount", "amountMax", "questRequirement" }`; `frequency` is `"always"` or a fraction `"1/128"`; `amountMax` makes a random amount; `questRequirement` gates a drop on `{ "questId", "stage" }` |
+| `drop_table` | list | death | `{ "itemKey", "frequency", "amount", "amountMax", "questRequirement" }`; `frequency` is `"always"` or a fraction `"1/128"`; `amountMax` makes a random amount; `questRequirement` gates a drop on `{ "questId", "stage" }`; `ground` (`"above"` or `"below"`) one on where the killer stands |
+| `___nothing` | object | – | `{ "drops": "<who says so>" }`: why it rightly leaves nothing. `npm run monsters:check` fails on a spawned monster that can be fought, drops nothing and gives no reason; one whose drops are still to come has its reason in `src/tools/hollow-monsters/known-dropless.json` |
 | `metadata.level` | number | nothing | The combat level, for the reader; the game shows the cache's |
 | `metadata.wikiId` | string | nothing | The wiki page name, `Giant_rat` for `https://oldschool.runescape.wiki/w/Giant_rat` |
 

@@ -59,8 +59,10 @@ describe('scenery that waits the arrive delay', () => {
             const { observations } = await time.advance(1);
             const look = await player.look(10);
             const here = `${look.self.position.x},${look.self.position.y}`;
+            // A crop is stepped onto as it is picked: it was used from the tile before
+            const usedFrom = here === `${at.x},${at.y}` ? positions[positions.length - 1] : here;
             while (next < effects.length && effects[next](observations, look)) {
-                counts.push(positions.filter(position => position === here).length);
+                counts.push(positions.filter(position => position === usedFrom).length);
                 next++;
             }
             positions.push(here);
@@ -75,13 +77,18 @@ describe('scenery that waits the arrive delay', () => {
 
         // Camelot's first floor: a bookcase in the throne room, and a wardrobe off the south-east tower
         [shownBeside.bookcase] = await walkUpAndUse({ x: 2759, y: 3514, level: 1 }, 380, { x: 2759, y: 3517 }, 'Search', [
-            said('You search the bookcase'),
+            said('You search the books'),
         ]);
-        [shownBeside.wardrobe] = await walkUpAndUse({ x: 2765, y: 3499, level: 1 }, 388, { x: 2765, y: 3496 }, 'Open', [
-            becomes([389, 390], { x: 2765, y: 3496 }),
-        ]);
+        [shownBeside.wardrobeHand, shownBeside.wardrobe] = await walkUpAndUse(
+            { x: 2765, y: 3499, level: 1 },
+            388,
+            { x: 2765, y: 3496 },
+            'Open',
+            [animates, becomes([389, 390], { x: 2765, y: 3496 })],
+        );
         // Camelot's top floor: the chest by the locked door
-        [shownBeside.chest] = await walkUpAndUse({ x: 2750, y: 3493, level: 2 }, 375, { x: 2748, y: 3495 }, 'Open', [
+        [shownBeside.chestHand, shownBeside.chest] = await walkUpAndUse({ x: 2750, y: 3493, level: 2 }, 375, { x: 2748, y: 3495 }, 'Open', [
+            animates,
             becomes([378], { x: 2748, y: 3495 }),
         ]);
         // Lumbridge's mill, the top floor: an empty hopper says so before the wait, the lever goes after it
@@ -105,12 +112,13 @@ describe('scenery that waits the arrive delay', () => {
         expect(shownBeside.bookcase).toBe(2);
     });
 
-    it('opens a wardrobe two ticks after the player walks up', () => {
-        expect(shownBeside.wardrobe).toBe(2);
+    // OSRS's recordings of cupboards: cap1710 t243, t245 and t246, cap3241 t1963, t1965 and t1966
+    it('puts the hand to a wardrobe two ticks after the player walks up, and opens it a tick later', () => {
+        expect([shownBeside.wardrobeHand, shownBeside.wardrobe]).toEqual([2, 3]);
     });
 
-    it('opens a chest two ticks after the player walks up', () => {
-        expect(shownBeside.chest).toBe(2);
+    it('puts the hand to a chest two ticks after the player walks up, and opens it a tick later', () => {
+        expect([shownBeside.chestHand, shownBeside.chest]).toEqual([2, 3]);
     });
 
     it('says an empty hopper is empty the tick after the player walks up, and pulls the lever a tick later', () => {

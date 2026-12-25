@@ -1,0 +1,626 @@
+{
+    "presets": {
+        "rs:citizen": {
+            "killable": true,
+            "respawn_time": 50,
+            "skills": {
+                "hitpoints": 7,
+                "attack": 1,
+                "strength": 1,
+                "defence": 1
+            },
+            "offensive_stats": {
+                "speed": 4
+            },
+            "defensive_stats": {
+                "stab": -21,
+                "slash": -21,
+                "crush": -21,
+                "magic": -21,
+                "ranged": -21
+            },
+            "animations": {
+                "attack": 422,
+                "defend": 425,
+                "death": 836
+            },
+            "combat": {
+                "type": "melee",
+                "attack_type": "crush",
+                "max_range": 7,
+                "sounds": {
+                    "attack": 2566,
+                    "defend": 513,
+                    "death": 512
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:iron_dagger",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bronze_med_helm",
+                    "frequency": "2/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bronze_bolt",
+                    "frequency": "22/128",
+                    "amount": 2,
+                    "amountMax": 12,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bronze_arrow",
+                    "frequency": "3/128",
+                    "amount": 7,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:earth_rune",
+                    "frequency": "2/128",
+                    "amount": 4,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:fire_rune",
+                    "frequency": "2/128",
+                    "amount": 6,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:mind_rune",
+                    "frequency": "2/128",
+                    "amount": 9,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:chaos_rune",
+                    "frequency": "1/128",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "table": "rs:herb_drop_table",
+                    "frequency": "23/128",
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "38/128",
+                    "amount": 3,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "9/128",
+                    "amount": 5,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "4/128",
+                    "amount": 15,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "1/128",
+                    "amount": 25,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:fishing_bait",
+                    "frequency": "5/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:copper_ore",
+                    "frequency": "2/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:earth_talisman",
+                    "frequency": "2/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:cabbage",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "maker": "rs:clue_scroll_easy",
+                    "frequency": "1/128"
+                }
+            ],
+            "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
+        },
+        "rs:cow_family": {
+            "killable": true,
+            "respawn_time": 90,
+            "skills": {
+                "hitpoints": 8,
+                "attack": 1,
+                "strength": 1,
+                "defence": 1
+            },
+            "offensive_stats": {
+                "speed": 4,
+                "attack": -15,
+                "strength": -15
+            },
+            "defensive_stats": {
+                "stab": -21,
+                "slash": -21,
+                "crush": -21,
+                "magic": -21,
+                "ranged": -21
+            },
+            "animations": {
+                "attack": 59,
+                "defend": 60,
+                "death": 62
+            },
+            "combat": {
+                "type": "melee",
+                "attack_type": "crush",
+                "max_range": 7,
+                "sounds": {
+                    "attack": 369,
+                    "defend": 371,
+                    "death": 370
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:raw_beef",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:cowhide",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ],
+            "drop_source": "2004scape \"drop tables/scripts/cow.rs2\" [ai_queue3,_cow]; members"
+        },
+        "rs:giant_rat_l3": {
+            "killable": true,
+            "respawn_time": 60,
+            "skills": {
+                "hitpoints": 5,
+                "attack": 2,
+                "strength": 3,
+                "defence": 2
+            },
+            "offensive_stats": {
+                "speed": 4
+            },
+            "defensive_stats": {},
+            "animations": {
+                "attack": 4933,
+                "defend": 4934,
+                "death": 4935
+            },
+            "combat": {
+                "type": "melee",
+                "attack_type": "stab",
+                "max_range": 8,
+                "aggressive": true,
+                "aggression_radius": 1,
+                "sounds": {
+                    "attack": 710,
+                    "defend": 713,
+                    "death": 711
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:raw_rat_meat",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ],
+            "drop_source": "2004scape \"drop tables/scripts/giant_rat.rs2\" [ai_queue3,giantrat1] → [label,rat_droptable]; members"
+        },
+        "rs:barbarian_villager": {
+            "killable": true,
+            "respawn_time": 50,
+            "skills": {
+                "hitpoints": 14,
+                "attack": 6,
+                "strength": 6,
+                "defence": 2
+            },
+            "offensive_stats": {
+                "speed": 4,
+                "attack": 9,
+                "strength": 15
+            },
+            "defensive_stats": {
+                "stab": 0,
+                "slash": 3,
+                "crush": 2,
+                "magic": -3,
+                "ranged": 2
+            },
+            "combat": {
+                "type": "melee",
+                "attack_type": "crush",
+                "max_range": 12,
+                "sounds": {
+                    "death": 512
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:bronze_axe",
+                    "frequency": "6/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:staff",
+                    "frequency": "4/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:iron_mace",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:chaos_rune",
+                    "frequency": "5/128",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bronze_arrow",
+                    "frequency": "3/128",
+                    "amount": 15,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:earth_rune",
+                    "frequency": "3/128",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:fire_rune",
+                    "frequency": "2/128",
+                    "amount": 5,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:mind_rune",
+                    "frequency": "2/128",
+                    "amount": 5,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:law_rune",
+                    "frequency": "1/128",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "42/128",
+                    "amount": 5,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "9/128",
+                    "amount": 8,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "5/128",
+                    "amount": 17,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "3/128",
+                    "amount": 27,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:tin_ore",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bear_fur",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:beer",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:cooked_meat",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:flier",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:ring_mould",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "maker": "rs:clue_scroll_easy",
+                    "frequency": "1/128"
+                }
+            ],
+            "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128)",
+            "animations": {
+                "death": 836
+            }
+        },
+        "rs:barbarian_villager_l10": {
+            "extends": "rs:barbarian_villager",
+            "skills": {
+                "hitpoints": 18,
+                "attack": 8,
+                "strength": 7,
+                "defence": 3
+            }
+        },
+        "rs:barbarian_villager_l17": {
+            "extends": "rs:barbarian_villager",
+            "skills": {
+                "hitpoints": 24,
+                "attack": 15,
+                "strength": 14,
+                "defence": 10
+            }
+        },
+        "rs:dwarf_l11": {
+            "killable": true,
+            "respawn_time": 100,
+            "skills": {
+                "hitpoints": 16,
+                "attack": 8,
+                "strength": 8,
+                "defence": 8
+            },
+            "offensive_stats": {
+                "speed": 4,
+                "attack": 5,
+                "strength": 7
+            },
+            "defensive_stats": {
+                "stab": 0,
+                "slash": 0,
+                "crush": 0,
+                "magic": 5,
+                "ranged": 10
+            },
+            "animations": {
+                "attack": 99,
+                "defend": 100,
+                "death": 102
+            },
+            "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
+            "combat": {
+                "type": "melee",
+                "attack_type": "stab",
+                "max_range": 15,
+                "sounds": {
+                    "attack": 2497,
+                    "defend": 419,
+                    "death": 418
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                },
+                {
+                    "itemKey": "rs:bronze_pickaxe",
+                    "frequency": "13/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bronze_med_helm",
+                    "frequency": "4/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bronze_battleaxe",
+                    "frequency": "2/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:iron_battleaxe",
+                    "frequency": "1/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bronze_bolt",
+                    "frequency": "7/128",
+                    "amount": 2,
+                    "amountMax": 12,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:chaos_rune",
+                    "frequency": "4/128",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:nature_rune",
+                    "frequency": "4/128",
+                    "amount": 2,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "20/128",
+                    "amount": 4,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "15/128",
+                    "amount": 10,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coins",
+                    "frequency": "2/128",
+                    "amount": 30,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:hammer",
+                    "frequency": "10/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:bronze_bar",
+                    "frequency": "7/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:iron_ore",
+                    "frequency": "4/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:tin_ore",
+                    "frequency": "3/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:copper_ore",
+                    "frequency": "3/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:iron_bar",
+                    "frequency": "3/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "itemKey": "rs:coal",
+                    "frequency": "2/128",
+                    "amount": 1,
+                    "group": "main"
+                },
+                {
+                    "table": "rs:gem_drop_table",
+                    "frequency": "1/128",
+                    "group": "main"
+                }
+            ],
+            "drop_source": "2004scape \"drop tables/scripts/dwarf.rs2\" [ai_queue3,dwarf_normal] → [label,dwarf_drop_table]; members"
+        },
+        "rs:white_knight_plumed": {
+            "killable": true,
+            "respawn_time": 100,
+            "skills": {
+                "hitpoints": 52,
+                "attack": 30,
+                "strength": 29,
+                "defence": 25
+            },
+            "offensive_stats": {
+                "speed": 7,
+                "attack": 30,
+                "strength": 31
+            },
+            "defensive_stats": {
+                "stab": 83,
+                "slash": 76,
+                "crush": 70,
+                "magic": -11,
+                "ranged": 74
+            },
+            "animations": {
+                "attack": 406,
+                "defend": 388,
+                "death": 836
+            },
+            "combat": {
+                "type": "melee",
+                "attack_type": "slash",
+                "sounds": {
+                    "attack": 2502,
+                    "death": 512,
+                    "defend": 23
+                }
+            },
+            "drop_table": [
+                {
+                    "itemKey": "rs:bones",
+                    "frequency": "always",
+                    "amount": 1
+                }
+            ]
+        }
+    }
+}

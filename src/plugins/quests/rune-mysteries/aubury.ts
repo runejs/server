@@ -1,22 +1,25 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findShop } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { shopFor } from '@plugins/items/capes/skillcape-shops';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { ESSENCE_MINE_EXITS, teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
+import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
 
 /**
- * Aubury, who runs Varrock's rune shop: 2004scape's aubury.rs2. His shop is 2004scape's `runeshop` (varrock.inv).
+ * Aubury, who runs Varrock's rune shop: 2004scape's aubury.rs2. His shop is 2004scape's `runeshop` (varrock.inv), and has the
+ * Skillcape of Runecrafting for a master (skillcape-shops.ts).
  */
 const PACKAGE = 'rs:research_package';
 const NOTES = 'rs:notes';
 export const RUNE_SHOP = 'rs:auburys_rune_shop';
 
 const openShop = (player: Player): void => {
-    findShop(RUNE_SHOP)?.open(player);
+    shopFor(player, RUNE_SHOP)?.open(player);
 };
 
 const noThanks: DialogueTree = [
@@ -51,7 +54,8 @@ const thePackage = (player: Player): DialogueTree => {
         }),
         aubury => [
             Mood.neutral,
-            `This... is incredible. Please, give me a few moments to quickly look over this, and then talk to me again.`,
+            // UNVERIFIED (CW-115): "this" twice, on film (khWXGF8spNs, 21 July 2007, 2:31); Lost City 377 has it once. A film of 2006 would settle it.
+            `This... this is incredible. Please, give me a few moments to quickly look over this, and then talk to me again.`,
         ],
     ];
 };
@@ -71,14 +75,15 @@ export const talkToAubury: npcInteractionActionHandler = async ({ player, npc })
             ],
             aubury => [
                 Mood.neutral,
-                `Combined with the information I had already already collated regarding the Rune Essence, I think we have finally unlocked the power to`,
+                // UNVERIFIED (CW-115): "already" once, on film (khWXGF8spNs, 21 July 2007, 2:45); Lost City 377 has it twice. A film of 2006 would settle it.
+                `Combined with the information I had already collated regarding the Rune Essence, I think we have finally unlocked the power to`,
             ],
             aubury => [
                 Mood.neutral,
                 `...no. I am getting ahead of myself. Please take this summary of my research back to the head wizard at the Wizards' Tower. I trust his judgement on whether to let you in on our little secret or not.`,
             ],
             execute(() => {
-                player.giveItem(NOTES);
+                giveOrDrop(player, { itemId: gameId(NOTES), amount: 1 });
                 player.setQuestProgress(QUEST_ID, Stage.receivedNotes);
             }),
             text => `Aubury gives you his research notes.`,
@@ -101,7 +106,7 @@ export const talkToAubury: npcInteractionActionHandler = async ({ player, npc })
                       Mood.neutral,
                       `Well, luckily I have duplicates. It's a good thing they are written in code, I would not want the wrong kind of person to get access to the information contained within.`,
                   ],
-                  execute(() => player.giveItem(NOTES)),
+                  execute(() => giveOrDrop(player, { itemId: gameId(NOTES), amount: 1 })),
               ];
     } else {
         const choices: (string | DialogueTree)[] = [`Yes please!`, [wantsShop], `Oh, it's a rune shop. No thank you, then.`, noThanks];
@@ -122,7 +127,7 @@ export const talkToAubury: npcInteractionActionHandler = async ({ player, npc })
         openShop(player);
     }
     if (teleport) {
-        await teleportToEssenceMine(player, npc, ESSENCE_MINE_EXITS.aubury);
+        await teleportToEssenceMine(player, npc, 'aubury');
     }
 };
 

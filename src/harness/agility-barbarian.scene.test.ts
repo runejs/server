@@ -1,9 +1,14 @@
+import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import * as obstacles from '@plugins/skills/agility/obstacles';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+
+const BARCRAWL = 'rs:alfred_grimhands_barcrawl';
 
 /**
  * The Barbarian Outpost agility course: the outpost's gate (Barcrawl), the pipe in (35), and a lap from the
@@ -13,6 +18,7 @@ describe('the Barbarian Outpost agility course', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let guard: Npc;
     const self = () => scene.world.findPlayer(scene.username)!;
     const xp = () => self().skills.agility.exp;
     const where = () => `${self().position.x},${self().position.y},${self().position.level}`;
@@ -49,6 +55,7 @@ describe('the Barbarian Outpost agility course', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 85 });
         scene.placePlayer({ at: { x: 2543, y: 3570 }, skills: { agility: 34, hitpoints: 99 } });
+        guard = await scene.spawnNpc('rs:barbarian_guard:384', { x: 2544, y: 3571 });
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 180_000);
@@ -57,28 +64,55 @@ describe('the Barbarian Outpost agility course', () => {
         await scene.destroy();
     });
 
-    it("keeps out of the outpost anyone who hasn't done the Barcrawl", async () => {
+    it('lets out anybody who is inside', async () => {
+        self().teleport(new Position(2547, 3570, 0));
+        await time.advance(4);
+        const gate = (await player.look(8)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
+        await clickInView(player, time, gate.ref, 'Open');
+        for (let tick = 0; tick < 8 && self().position.x !== 2545; tick++) {
+            await time.advance(1);
+        }
+        expect(where()).toBe('2545,3570,0');
+        await time.advance(4);
+    });
+
+    it("keeps out anybody who hasn't done the Barcrawl, and has the guard say so, who begins it", async () => {
+        self().teleport(new Position(2543, 3570, 0));
+        await time.advance(4);
         const gate = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
         await clickInView(player, time, gate.ref, 'Open');
-        await time.advance(6);
+        const said = await talkThrough(player, time, ['I want to come through this gate.', "Hmm, yep you've got me there."], 60);
+        expect(said).toContain('Oi, whaddya want?');
+        expect(said).toContain('Barbarians only.');
         // The gate closes its tile's east edge: a player refused stands on its tile at most
         expect(self().position.x).toBeLessThanOrEqual(2545);
     });
 
+    it('opens for anybody with no guard within five tiles', async () => {
+        guard.teleport(new Position(2535, 3560, 0));
+        await time.advance(2);
+        const gate = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2115)!;
+        await clickInView(player, time, gate.ref, 'Open');
+        for (let tick = 0; tick < 8 && self().position.x !== 2546; tick++) {
+            await time.advance(1);
+        }
+        expect(where()).toBe('2546,3570,0');
+        guard.teleport(new Position(2544, 3571, 0));
+        self().teleport(new Position(2543, 3570, 0));
+        await time.advance(4);
+    });
+
     it('lets a barcrawler through the gate', async () => {
-        const { PlayerQuest } = await import('@engine/config/quest-config');
-        const barcrawl = new PlayerQuest('rs:alfred_grimhands_barcrawl');
-        barcrawl.complete = true;
-        self().quests.push(barcrawl);
+        self().getQuest(BARCRAWL).complete = true;
         const play = jest.spyOn(self().outgoingPackets, 'playSound');
-        // The open leaf 1563 on the tile east of the gate: the world tick it is set and the tick it is taken away
+        // The left leaf, open, on the tile east of the gate: the world tick it is set and the tick it is taken away
         const leafAt = { x: 2546, y: 3570 };
         const leafTicks: { open?: number; shut?: number } = {};
         const packets = self().outgoingPackets;
         const originalSet = packets.setLocationObject.bind(packets);
         const originalRemove = packets.removeLocationObject.bind(packets);
         const set = jest.spyOn(packets, 'setLocationObject').mockImplementation((object, position, offset) => {
-            if (object.objectId === 1563 && position.x === leafAt.x && position.y === leafAt.y) {
+            if (object.objectId === 1562 && position.x === leafAt.x && position.y === leafAt.y) {
                 leafTicks.open ??= scene.world.currentTick;
             }
             originalSet(object, position, offset);
@@ -128,11 +162,19 @@ describe('the Barbarian Outpost agility course', () => {
     it('swings over the pit', async () => {
         // The camera sees only a few tiles south: walk up to the rope first
         await walkTo(2551, 3555);
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2282, { x: 2551, y: 3550 }, 'Swing-on', [2551, 3549])).toBeCloseTo(22);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 200, 280);
+        footing.mockRestore();
     });
 
     it('walks the log over the water', async () => {
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2294, { x: 2550, y: 3546 }, 'Walk-across', [2541, 3546])).toBeCloseTo(13.7);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 180, 260);
+        footing.mockRestore();
     });
 
     it('climbs the net up to the ledge', async () => {
@@ -140,7 +182,11 @@ describe('the Barbarian Outpost agility course', () => {
     });
 
     it('edges along the ledge', async () => {
+        const footing = jest.spyOn(obstacles, 'keepsFooting');
         expect(await obstacle(2302, { x: 2535, y: 3547 }, 'Walk-across', [2532, 3546, 1])).toBeCloseTo(22);
+        // Jagex's odds, by the OSRS wiki's chart
+        expect(footing).toHaveBeenCalledWith(self(), 200, 280);
+        footing.mockRestore();
     });
 
     it('climbs down the ladder and over the three crumbling walls, the last for the lap bonus', async () => {
@@ -174,9 +220,40 @@ describe('the Barbarian Outpost agility course', () => {
             }
             // Lost City's spotanim_map(watersplash, a tile south of the log, height 0, delay 3)
             expect(graphics()).toEqual([[2545, 3545, 68, 3]]);
+            // Out again and bitten, before anything else is asked of them
+            const swims: Observation[] = [];
+            for (let tick = 0; tick < 20 && self().lock.has('cutscene'); tick++) {
+                swims.push(...(await time.advance(1)).observations);
+            }
+            expect(self().lock.has('cutscene')).toBe(false);
+            // The client is told of its last tick in the next
+            swims.push(...(await time.advance(1)).observations);
+            expect(swims.filter(({ type }) => type === 'self.hit')).toHaveLength(1);
         } finally {
             footing.mockRestore();
             sent.mockRestore();
         }
+    });
+
+    it('falls off the ledge onto the spikes, hurt as they land', async () => {
+        self().teleport(new Position(2536, 3547, 1));
+        await time.advance(3);
+        self().skills.setLevel('hitpoints', 99);
+        const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(false);
+        /** The floor they are on and the hitpoints they have, tick by tick. */
+        const fall: [level: number, hitpoints: number][] = [];
+        try {
+            const ledge = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2302)!;
+            await clickInView(player, time, ledge.ref, 'Walk-across');
+            for (let tick = 0; tick < 20 && fall.at(-1)?.[0] !== 0; tick++) {
+                await time.advance(1);
+                fall.push([self().position.level, self().skills.getLevel('hitpoints')]);
+            }
+        } finally {
+            footing.mockRestore();
+        }
+        // As every recorded fall onto hard ground (WR-18): whole until they land, and a share of 99 and one gone in that very tick
+        expect(fall.at(-2)).toEqual([1, 99]);
+        expect(fall.at(-1)).toEqual([0, 99 - (Math.floor(99 * 0.15) + 1)]);
     });
 });

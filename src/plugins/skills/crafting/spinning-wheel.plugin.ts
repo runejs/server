@@ -1,17 +1,20 @@
 import { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { ContentPlugin } from '@engine/plugins/plugin.types';
 import { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
-import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
-import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { take } from 'rxjs/operators';
+import { makeInBatches } from './batch';
+
+/** Every spinning wheel in the 435 cache: the common one, Rellekka's and the elves'. */
+const WHEELS = ['rs:object/2644', 'rs:object/4309', 'rs:object/8748'];
 
 interface Spinnable {
     input: number | number[];
@@ -39,7 +42,7 @@ const bowString: Spinnable = {
     requiredLevel: 10,
 };
 const rootsCbowString: Spinnable = {
-    input: [gameId('rs:oak_roots'), gameId('rs:maple_roots'), gameId('rs:maple_roots'), gameId('rs:yew_roots')],
+    input: [gameId('rs:oak_roots'), gameId('rs:willow_roots'), gameId('rs:maple_roots'), gameId('rs:yew_roots')],
     output: gameId('rs:crossbow_string'),
     experience: 15,
     requiredLevel: 10,
@@ -64,7 +67,7 @@ const widgetButtonIds: Map<number, SpinnableButton> = new Map<number, SpinnableB
     [95, { shouldTakeInput: false, count: 1, spinnable: bowString }],
     [94, { shouldTakeInput: false, count: 5, spinnable: bowString }],
     [93, { shouldTakeInput: false, count: 10, spinnable: bowString }],
-    [91, { shouldTakeInput: true, count: 0, spinnable: bowString }],
+    [92, { shouldTakeInput: true, count: 0, spinnable: bowString }],
     [107, { shouldTakeInput: false, count: 1, spinnable: magicAmuletString }],
     [106, { shouldTakeInput: false, count: 5, spinnable: magicAmuletString }],
     [105, { shouldTakeInput: false, count: 10, spinnable: magicAmuletString }],
@@ -91,59 +94,55 @@ export const openSpinningInterface: objectInteractionActionHandler = details => 
     });
 };
 
-function processSpin(player: Player, spinnable: Spinnable): boolean {
-    const inputs = Array.isArray(spinnable.input) ? spinnable.input : [spinnable.input];
+/** The first of its inputs the player holds. */
+const inputHeld = (player: Player, { input }: Spinnable): number | undefined =>
+    [input].flat().find(each => player.hasItemInInventory(each));
 
-    // Use the first input the player actually holds
-    const currentItem = inputs.find(input => player.hasItemInInventory(input));
+const canSpin = (player: Player, spinnable: Spinnable): boolean => {
+    if (inputHeld(player, spinnable) !== undefined) {
+        return true;
+    }
+    // UNVERIFIED (CR-4): no source has this line, nor when it comes. The recording made as many as there was wool for, and ended
+    // in silence (r227/cap1718 t7528-7536). A 2006-07 video of a batch that outlasts the wool would settle it
+    const itemName = findItem([spinnable.input].flat()[0])?.name || '';
+    player.sendMessage(`You don't have any ${itemName.toLowerCase()}.`);
+    return false;
+};
 
-    if (currentItem === undefined) {
-        const itemName = findItem(inputs[0])?.name || '';
-        player.sendMessage(`You don't have any ${itemName.toLowerCase()}.`);
+/** The player's animation, the wheel's own turning and the sound, for every piece. */
+const turnWheel = (player: Player): void => {
+    player.playAnimation(animationIds.spinSpinningWheel);
+    const wheel = wheelOf.get(player);
+    if (wheel) {
+        player.instance.animateGameObject(wheel, WHEEL_TURNS);
+    }
+    player.playSound(soundIds.spinWool);
+};
+
+const spinOne = (player: Player, spinnable: Spinnable): boolean => {
+    const input = inputHeld(player, spinnable);
+    if (input === undefined || player.removeFirstItem(input) === -1) {
         return false;
     }
-
-    // Only award the output once the input has actually been consumed
-    if (player.removeFirstItem(currentItem) === -1) {
-        return false;
-    }
-
+    // UNVERIFIED (CW-117): that nothing is said of the piece. The wheel had no screen yet when it was "You spin the wool into a nice ball of
+    // wool." (eQEYx8hwA_I, 7 October 2005, 6:56; Lost City 377 has it too, of May 2006); with the screen, OSRS says nothing
+    // (r227/cap1718 t7454). A film of October 2006 to July 2007 of somebody spinning would settle it.
     player.giveItem(spinnable.output);
     player.skills.addExp(Skill.CRAFTING, spinnable.experience);
-
     return true;
-}
-async function spinProduct(player: Player, spinnable: Spinnable, count: number): Promise<void> {
-    // Early exit if count is 0
-    if (count <= 0) {
-        return;
-    }
+};
 
-    try {
-        for (let i = 0; i < count; i++) {
-            // Queue as WEAK task
-            await player.tickQueue.requestTicks({
-                ticks: i === 0 ? 0 : 3, // First action immediate, then 3 tick spacing
-                type: QueueType.WEAK,
-            });
-
-            // The player's animation, the wheel's own turning and the sound, each time
-            player.playAnimation(animationIds.spinSpinningWheel);
-            const wheel = wheelOf.get(player);
-            if (wheel) {
-                player.instance.animateGameObject(wheel, WHEEL_TURNS);
-            }
-            player.playSound(soundIds.spinWool);
-
-            // Process the spin
-            if (!processSpin(player, spinnable)) {
-                break;
-            }
-        }
-    } catch {
-        // Walking off or anything else just stops it, with nothing said (Lost City, OSRS)
-    }
-}
+/**
+ * Spins at the rhythm of Crafting's other batches (OSRS, r227/cap1718 t7454): the wheel turns as the choice is played, the
+ * first piece comes two ticks on with the next turn, then one every three. Lost City 377 has the piece at once, from before
+ * the screen. Walking off or anything else just stops it, with nothing said (Lost City, OSRS).
+ */
+const spinProduct = (player: Player, spinnable: Spinnable, count: number): Promise<void> =>
+    makeInBatches(player, count, {
+        ready: () => canSpin(player, spinnable) && !skillTurnTaken(player, { work: 'spinning' }),
+        start: () => turnWheel(player),
+        make: () => spinOne(player, spinnable),
+    });
 
 export const buttonClicked: buttonActionHandler = async details => {
     // Check if player might be spawning widget clientside
@@ -162,16 +161,12 @@ export const buttonClicked: buttonActionHandler = async details => {
 
     // Check crafting level requirement
     if (!details.player.skills.hasLevel(Skill.CRAFTING, product.spinnable.requiredLevel)) {
-        const outputName = findItem(product.spinnable.output)?.name || '';
-        details.player.sendMessage(
-            `You need a crafting level of ${product.spinnable.requiredLevel} to craft ${outputName.toLowerCase()}.`,
-            true,
-        );
+        // Lost City 377's spinning.rs2, and recorded in OSRS
+        details.player.sendMessage(`You need level ${product.spinnable.requiredLevel} Crafting to make that.`, true);
         return;
     }
 
     if (!product.shouldTakeInput) {
-        // Start spinning with predefined count using WEAK queue
         await spinProduct(details.player, product.spinnable, product.count);
     } else {
         // Handle "Make X" option
@@ -202,7 +197,7 @@ export default (<ContentPlugin>{
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: objectIds.spinningWheel,
+            objectIds: WHEELS,
             options: ['spin'],
             handler: openSpinningInterface,
             walkTo: true,

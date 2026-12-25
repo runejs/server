@@ -1,5 +1,6 @@
 import { findMusicTrack } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import { openHouse } from '@plugins/skills/construction/house';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -21,11 +22,37 @@ describe('songs placed by their unlock areas', () => {
         // Lost City 377's musicregion (May 2006)
         { place: 'the way to the Underground Pass', at: { x: 2400, y: 3290, level: 0 }, song: 'Underground Pass' },
         { place: 'the sea off the Piscatoris coast', at: { x: 2400, y: 3680, level: 0 }, song: 'Making Waves' },
+        // Jagex's Music Guide (article 2534, June 2007): "Beneath Castle Wars", and "east side of Morytania Swamp"
+        { place: 'beneath Castle Wars', at: { x: 2400, y: 9504, level: 0 }, song: 'Ready For Battle' },
+        { place: 'the swamp north-west of Barrows', at: { x: 3550, y: 3360, level: 0 }, song: 'Night of The Vampyre' },
+        { place: "the swamp's east shore", at: { x: 3585, y: 3255, level: 0 }, song: 'Night of The Vampyre' },
+        // Tip.it's list of songs, 1 November 2006: "Grab the Evil Twin random event"
+        { place: "the evil twin's room", at: { x: 1860, y: 5137, level: 0 }, song: 'Head To Head' },
+        // Lost City 289, 2004scape and OSRS alike
+        { place: "the barbarian outpost's lower floor", at: { x: 2548, y: 9951, level: 0 }, song: 'Legion' },
+        { place: "the Yanille dungeon's northern half", at: { x: 2598, y: 9556, level: 0 }, song: 'Attack 4' },
+        // Lost City 289 and 2004scape
+        { place: "the Phoenix Gang's hideout", at: { x: 3244, y: 9782, level: 0 }, song: 'Garden' },
+        // "Coastal area of Mos Le'Harmless" (2959): the squares with a shore outside the town (operator-rulings.md MT-33)
+        { place: "Mos Le'Harmless, north of the town", at: { x: 3680, y: 3030, level: 0 }, song: "Life's A Beach!" },
+    ];
+
+    /** A song everyone has from the start: the 435's music tab has it always green. */
+    const FREE = { place: 'Tutorial Island', at: { x: 3094, y: 3106, level: 0 }, song: 'Newbie Melody' };
+
+    /** The rest of that island: the town and the Trouble Brewing ground keep their own songs. */
+    const ISLAND = [
+        { place: 'the town', at: { x: 3680, y: 2980, level: 0 }, song: 'In The Brine' },
+        { place: 'east of the town', at: { x: 3740, y: 3000, level: 0 }, song: "Life's A Beach!" },
+        { place: 'the Trouble Brewing ground', at: { x: 3808, y: 2954, level: 0 }, song: 'Trouble Brewing' },
+        { place: 'its eastern edge', at: { x: 3842, y: 2954, level: 0 }, song: 'Trouble Brewing' },
+        { place: 'the eastern shore', at: { x: 3843, y: 3000, level: 0 }, song: "Life's A Beach!" },
     ];
 
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let atHome: string | undefined;
     const heard = new Map<string, { playing: string | undefined; unlocked: string[] }>();
     let chat: string[] = [];
 
@@ -34,7 +61,7 @@ describe('songs placed by their unlock areas', () => {
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         ({ player, time } = await scene.begin());
         const actor = scene.world.findPlayer(scene.username)!;
-        for (const { place, at } of PLACES) {
+        for (const { place, at } of [...PLACES, FREE, ...ISLAND]) {
             actor.teleport(new Position(at.x, at.y, at.level));
             await time.advance(2);
             const playing = actor.savedMetadata['currentSongIdPlaying'];
@@ -43,6 +70,9 @@ describe('songs placed by their unlock areas', () => {
                 unlocked: actor.musicTracks.map(id => findMusicTrack(id)?.songName ?? `#${id}`),
             });
         }
+        openHouse(actor);
+        await time.advance(4);
+        atHome = findMusicTrack(Number(actor.savedMetadata['currentSongIdPlaying']))?.songName;
         chat = (await player.look()).chat.map(line => line.text);
     });
 
@@ -55,7 +85,21 @@ describe('songs placed by their unlock areas', () => {
         expect(heard.get(place)?.unlocked).toContain(song);
     });
 
-    it.each(PLACES)('tells the client $song is unlocked', ({ song }) => {
-        expect(chat.some(text => text.includes('You have unlocked a new music track') && text.includes(song))).toBe(true);
+    it.each(ISLAND)("plays $song in $place, on Mos Le'Harmless", ({ place, song }) => {
+        expect(heard.get(place)?.playing).toBe(song);
+    });
+
+    it("plays Home Sweet Home in a player's own house", () => {
+        expect(atHome).toBe('Home Sweet Home');
+    });
+
+    it('plays a song that is free', () => {
+        expect(heard.get(FREE.place)?.playing).toBe(FREE.song);
+        expect(heard.get(FREE.place)?.unlocked).toContain(FREE.song);
+    });
+
+    // The chatbox tells of a new song only since February 2008
+    it('says nothing of the new songs', () => {
+        expect(chat.filter(text => /music/i.test(text))).toEqual([]);
     });
 });

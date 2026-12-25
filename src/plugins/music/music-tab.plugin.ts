@@ -1,7 +1,7 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { findMusicTrackByButtonId, findSongIdAt, widgets } from '@engine/config/config-handler';
 import { widgetScripts } from '@engine/world/config/widget';
-import { MusicPlayerMode, MusicTabButtonIds } from '@engine/world/sound/music';
+import { MusicPlayerLoopMode, MusicPlayerMode, MusicTabButtonIds } from '@engine/world/sound/music';
 import { logger } from '@runejs/common';
 
 export const handler: buttonActionHandler = details => {
@@ -23,6 +23,8 @@ export const handler: buttonActionHandler = details => {
         player.settings.musicPlayerMode = MusicPlayerMode.MANUAL;
     } else if (buttonId === MusicTabButtonIds.LOOP_BUTTON_ID) {
         player.settings.musicPlayerLoopMode ^= 1;
+        // Both lines on a film of 18 September 2006 (Mo6AcO4rg4A, 1:10)
+        player.sendMessage(`Music looping now ${player.settings.musicPlayerLoopMode === MusicPlayerLoopMode.ON ? 'enabled' : 'disabled'}.`);
     }
 
     const musicTrack = findMusicTrackByButtonId(buttonId);
@@ -33,7 +35,8 @@ export const handler: buttonActionHandler = details => {
         player.settings.musicPlayerMode = MusicPlayerMode.MANUAL;
         player.outgoingPackets.updateClientConfig(widgetScripts.musicPlayerAutoManual, 0);
     } else {
-        player.sendMessage("You haven't unlocked this piece of music yet!");
+        // Lost City 377's words, and 289's
+        player.sendMessage('You have not unlocked this piece of music yet!');
     }
 };
 

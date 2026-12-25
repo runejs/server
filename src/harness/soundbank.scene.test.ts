@@ -4,6 +4,7 @@ import { join, resolve } from 'path';
 import { Js5Store } from '@engine/cache/js5';
 import type { ClientMusic, PlayerChannel } from './player';
 import { Scene } from './scene';
+import { describeNeeding } from './scene-needs';
 import type { Lockstep } from './time';
 
 /**
@@ -16,7 +17,7 @@ import type { Lockstep } from './time';
  */
 const soundbankFile = process.env.RUNEJS_SOUNDBANK_FILE;
 const soundbankClient = process.env.RUNEJS_SOUNDBANK_CLIENT_DIR;
-const describeWithSoundbank = soundbankFile && soundbankClient ? describe : describe.skip;
+const describeWithSoundbank = describeNeeding('RUNEJS_SOUNDBANK_FILE', 'RUNEJS_SOUNDBANK_CLIENT_DIR');
 
 describeWithSoundbank('the game soundbank, from cache archive 13', () => {
     const KEEP = { x: 2758, y: 3402 };

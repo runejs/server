@@ -1,10 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
-import { takeItems } from '@plugins/travel/fare';
+import { takeExactly } from '@plugins/travel/fare';
 import { BlackArm, PHOENIX_CROSSBOW, carried, gangsOf, isPhoenix, setBlackArm } from './stages';
 
 /**
@@ -12,6 +11,9 @@ import { BlackArm, PHOENIX_CROSSBOW, carried, gangsOf, isPhoenix, setBlackArm } 
  * two Phoenix crossbows of a player the tramp sent, and lets them into the gang for them; a Phoenix she spits at. Her
  * lines for Heroes' Quest, which is not built, are left out.
  */
+// UNVERIFIED (CQ-34): Lost City 377's shorter lines. A video of 19 November 2007 (iWb7Oj_H8bs, 4:23) has longer ones, but
+// with it the curator hands out half certificates, which the 435 cache does not have: the quest was changed after it. A
+// video of 2006 would settle it.
 
 /** Katrine's price for joining. */
 export const CROSSBOWS_WANTED = 2;
@@ -141,7 +143,7 @@ export const crossbowsYet = (player: Player): DialogueTree => {
             player => [Mood.happy, `Yes, I have.`],
             text => `You give the crossbows to Katrine.`,
             execute(() => {
-                takeItems(player, gameId(PHOENIX_CROSSBOW), CROSSBOWS_WANTED);
+                takeExactly(player, [PHOENIX_CROSSBOW, CROSSBOWS_WANTED]);
                 setBlackArm(player, BlackArm.joined);
             }),
             katrine => [Mood.neutral, `Ok. You can join our gang now. Feel free to enter any of the rooms of the ganghouse.`],

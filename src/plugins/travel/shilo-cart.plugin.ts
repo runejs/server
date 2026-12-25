@@ -96,7 +96,8 @@ const offerRide = async (player: Player, npc: Npc, { name, to, lands, overrun }:
         return;
     }
     payCoins(player, amount);
-    await dialogue([player], [text => `You pay the fare and hand ${amount} gold coins to ${name}.`]);
+    // On film for Hajedy: video TwihE8LB6FE, 2 July 2006, at 0:47
+    await dialogue([player], [text => `You hand ${name} ${amount} gold coins.`]);
     player.teleport(lands);
     await dialogue([player], [text => `You feel tired from the journey, but at least\nyou didn't have to walk all that distance.`]);
 };
@@ -133,7 +134,15 @@ const board =
 export default {
     pluginId: 'rs:shilo_cart',
     hooks: CARTS.flatMap(cart => [
-        { type: 'npc_interaction', npcs: cart.driver, options: 'talk-to', walkTo: true, handler: talkTo(cart) },
+        {
+            type: 'npc_interaction',
+            npcs: cart.driver,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkTo(cart),
+        },
         { type: 'object_interaction', objectIds: cart.object, options: 'look-at', walkTo: true, handler: lookAt },
         { type: 'object_interaction', objectIds: cart.object, options: 'board', walkTo: true, handler: board(cart) },
     ]),

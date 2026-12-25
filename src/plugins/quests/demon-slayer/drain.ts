@@ -4,7 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
-import { BUCKET, BUCKET_OF_WATER, DrainKey, PRYSIN_KEY, QUEST_ID, drainKeyOf, huntingKeys, stageOf } from './stages';
+import { DRAIN_WATER, DrainKey, PRYSIN_KEY, QUEST_ID, drainKeyOf, huntingKeys, stageOf } from './stages';
 
 /**
  * Prysin's key, down the drain outside the palace kitchen (2843) and washed into the sewer below (17431): the OSRS
@@ -13,6 +13,9 @@ import { BUCKET, BUCKET_OF_WATER, DrainKey, PRYSIN_KEY, QUEST_ID, drainKeyOf, hu
  * 2004scape left a shared ground item in the sewer.
  */
 const POUR_ANIMATION = 827;
+/** The water going down, and the key's clink, both with the pour (OSRS recording 1723, t10678). */
+const DRAIN_SOUND = 'rs:sound/ds_drain';
+const KEY_FALLS_SOUND = 'rs:sound/ds_key_fall';
 
 const keyState = (player: Player): number => drainKeyOf(player.getQuest(QUEST_ID), player);
 
@@ -37,18 +40,21 @@ export const searchDrain: objectInteractionActionHandler = async ({ player }) =>
     );
 };
 
-export const pourIntoDrain: itemOnObjectActionHandler = async ({ player }) => {
-    const slot = player.inventory.findIndex(BUCKET_OF_WATER);
-    if (slot === -1) {
+export const pourIntoDrain: itemOnObjectActionHandler = async ({ player, item }) => {
+    const [, emptied] = Object.entries(DRAIN_WATER).find(([full]) => gameId(full) === item.itemId) ?? [];
+    const slot = player.inventory.findIndex(item.itemId);
+    if (!emptied || slot === -1) {
         return;
     }
-    // The bucket emptied where it lies
-    player.inventory.set(slot, { itemId: gameId(BUCKET), amount: 1 });
+    // Emptied where it lies
+    player.inventory.set(slot, { itemId: gameId(emptied), amount: 1 });
     player.playAnimation(POUR_ANIMATION);
     player.sendMessage('You pour the liquid down the drain.');
+    player.playSound(DRAIN_SOUND);
     if (!huntingKeys(stageOf(player)) || keyState(player) !== DrainKey.inDrain) {
         return;
     }
+    player.playSound(KEY_FALLS_SOUND);
     player.getQuest(QUEST_ID).metadata.keyWashed = true;
     player.sendQuestVarps(QUEST_ID);
     await dialogue(

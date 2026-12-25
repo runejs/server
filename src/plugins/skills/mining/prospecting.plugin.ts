@@ -8,7 +8,7 @@ import { emptyRockIds, rockFor, rockIds } from './rocks';
  * (`p_delay(0)`), the answer two ticks after that (`p_delay(1)`), the player held throughout. Prospect existed until
  * OSRS removed it on 15 March 2023 (the 2023 "Mining" page's changes).
  */
-const prospect: objectInteractionActionHandler = async ({ player, object, position }) => {
+export const prospect: objectInteractionActionHandler = async ({ player, object, position }) => {
     player.face(position);
     player.sendMessage(PROSPECT_MESSAGES.START);
     try {

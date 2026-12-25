@@ -1,9 +1,11 @@
 import { findItem } from '@engine/config/config-handler';
+import { dropOnDeath } from '@plugins/combat/core/death-drops';
 import { ArenaStage, arenaStageOf } from '@plugins/world/mage-arena/state';
 import type { Observation } from './clock';
 import type { Interfaces, PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * The gods' chamber, from 2004scape's scripts and a live OSRS recording: the sparkling pool only wets the boots of a
@@ -67,6 +69,11 @@ describe("the gods' chamber", () => {
         const target = (await player.look(12)).entities.find(
             entity => entity.type === type && entity.name === name && (x === undefined || (entity.at.x === x && entity.at.y === y)),
         )!;
+        if (type === 'npc') {
+            // He strolls about, and may stand beyond the edge of the picture
+            await clickInView(player, time, target.ref, option);
+            return;
+        }
         await player.click(target.ref, option);
     };
 
@@ -179,6 +186,26 @@ describe("the gods' chamber", () => {
         expect(said).toContain('Saradomin reclaims the cape as it touches the ground.');
         expect(slotOf('rs:saradomin_cape')).toBe(-1);
         expect((await player.look(3)).groundItems.some(item => item.id === id('rs:saradomin_cape'))).toBe(false);
+    });
+
+    it('is told of its god as well when the cape is lost in death, and not when it is kept', async () => {
+        const lines = async (things: string[]): Promise<string[]> => {
+            const { inventory, equipment } = self();
+            const held = [inventory.items.map(item => item && { ...item }), equipment.items.map(item => item && { ...item })];
+            inventory.clear();
+            equipment.clear();
+            things.forEach(key => inventory.add({ itemId: id(key), amount: 1 }));
+            dropOnDeath(self(), self().position.copy());
+            const told = messages((await time.advance(2)).observations);
+            [inventory, equipment].forEach((container, index) => {
+                container.clear();
+                held[index].forEach((item, slot) => item && container.set(slot, item));
+            });
+            return told;
+        };
+        const line = 'Guthix reclaims the cape as it touches the ground.';
+        expect(await lines(['rs:rune_platebody', 'rs:rune_platelegs', 'rs:rune_kiteshield', 'rs:guthix_cape'])).toContain(line);
+        expect(await lines(['rs:guthix_cape'])).not.toContain(line);
     });
 
     it("is carried back to the cave by the chamber's pool", async () => {

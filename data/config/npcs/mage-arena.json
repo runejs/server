@@ -97,12 +97,18 @@
     "rs:battle_mage_zamorak": {
         "as": "rs:battle_mage",
         "extends": "rs:battle_mage_base",
-        "combat": { "spell": "rs:flames_of_zamorak" }
+        "combat": {
+            "spell": "rs:flames_of_zamorak",
+            "sounds": { "defend": 513, "death": 512 }
+        }
     },
     "rs:battle_mage_saradomin": {
         "as": "rs:battle_mage:913",
         "extends": "rs:battle_mage_base",
-        "combat": { "spell": "rs:saradomin_strike" }
+        "combat": {
+            "spell": "rs:saradomin_strike",
+            "sounds": { "defend": 513, "death": 512 }
+        }
     },
     "rs:battle_mage_guthix": {
         "as": "rs:battle_mage:914",

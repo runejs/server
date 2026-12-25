@@ -88,6 +88,7 @@ const talkFor =
             const { yes, yesSaid, no } = stall.choices;
             tree.push(options => [
                 yes,
+                // UNVERIFIED (MT-1): no source has a face for the silver merchant's customer here; it is neutral. A recording would settle it.
                 [...(yesSaid ? [player => [Mood.neutral, yes]] : []), execute(() => (shop = true))],
                 no,
                 [player => [Mood.neutral, no]],
@@ -103,6 +104,8 @@ const hook = (npcs: string | string[], stall: Stall) => ({
     type: 'npc_interaction',
     npcs,
     options: 'talk-to',
+    priority: -20,
+    mayPass: true,
     walkTo: true,
     handler: talkFor(stall),
 });
@@ -110,7 +113,7 @@ const hook = (npcs: string | string[], stall: Stall) => ({
 export default {
     pluginId: 'rs:ardougne_market_stalls',
     hooks: [
-        hook(['rs:ardougne_baker:0', 'rs:ardougne_baker:1', 'rs:baker'], STALLS.baker),
+        hook('rs:baker', STALLS.baker),
         hook('rs:fur_trader', STALLS.fur),
         hook('rs:gem_merchant', STALLS.gem),
         hook('rs:silver_merchant', STALLS.silver),

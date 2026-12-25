@@ -4,8 +4,8 @@ import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { giveOrDrop } from '@plugins/quests/romeo-and-juliet/stages';
 import { coinsHeld, payCoins, takeItems } from './fare';
 import { shiloIsOverrun } from './shilo-village';
 import { Route, type Voyage, setSail } from './ship';
@@ -106,7 +106,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             return;
         }
         payCoins(player, price);
-        giveOrDrop(player, TICKET, player.position);
+        giveOrDrop(player, { itemId: gameId(TICKET), amount: 1 });
         await dialogue(participants, [
             shanks => [Mood.happy, `It's a good deal and no mistake. Here you go me old shipmate, here's your ticket.`],
             shanks => [Mood.happy, `Ok, now you have your ticket, do you want to sail anywhere?`],
@@ -124,5 +124,5 @@ const LOST_RUM = [`During the trip you lose your rum to a sailor in a game of di
 
 export default {
     pluginId: 'rs:cairn_ship',
-    hooks: [{ type: 'npc_interaction', npcs: SHANKS, options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [{ type: 'npc_interaction', npcs: SHANKS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk }],
 };

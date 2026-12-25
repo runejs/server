@@ -1,3 +1,4 @@
+import { rollAlways } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { Observation } from './clock';
@@ -17,6 +18,11 @@ const BRONZE_DART = 806;
 const BRONZE_DART_P = 812;
 const BRONZE_DAGGER = 1205;
 const BRONZE_DAGGER_P = 1221;
+const DRAGON_DAGGER = 1215;
+const DRAGON_DAGGER_P_PLUS_PLUS = 5698;
+const KARAMJAN_RUM = 431;
+const SILK = 950;
+const CLEANING_CLOTH = 3188;
 
 const messages = (observations: Observation[]): string[] =>
     observations
@@ -99,9 +105,87 @@ describe('weapon poison on part of a stack, with no room for the poisoned ones',
     });
 });
 
-describe('poisoned darts thrown at a black knight', () => {
+/** Jagex's manual (article 1946, 2 November 2006), and a film of January 2010 (xDL1yNg8by8) for the line and what is left. */
+describe('a cleaning cloth', () => {
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    const held = () => scene.truth().player.inventory.map(({ slot, itemId, amount }) => [slot, itemId, amount]);
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 194 });
+        scene.placePlayer({ at: PLAYER });
+        ({ player, time } = await scene.begin());
+    }, 180_000);
+    afterAll(() => scene.destroy());
+
+    /** Fills the pack, in order, and waits for the client to see it. */
+    const carry = async (...items: [itemId: number, amount: number][]) => {
+        const { inventory } = scene.world.findPlayer(scene.username)!;
+        inventory.clear();
+        items.forEach(([itemId, amount], slot) => inventory.set(slot, { itemId, amount }));
+        await time.advance(1);
+    };
+
+    it('is made of silk and rum, one at a time, and the rum lasts', async () => {
+        await carry([SILK, 1], [KARAMJAN_RUM, 1], [SILK, 1]);
+        expect(messages(await useOn(player, time, 1, 2))).toEqual(['You pour some of the Karamjan rum over the silk.']);
+        expect(held()).toEqual([
+            [0, SILK, 1],
+            [1, KARAMJAN_RUM, 1],
+            [2, CLEANING_CLOTH, 1],
+        ]);
+        await useOn(player, time, 0, 1);
+        expect(held()[0]).toEqual([0, CLEANING_CLOTH, 1]);
+    });
+
+    it('takes the poison off a dagger where it lies, of whatever strength, and stays', async () => {
+        await carry([CLEANING_CLOTH, 1], [BRONZE_DAGGER_P, 1], [DRAGON_DAGGER_P_PLUS_PLUS, 1]);
+        await useOn(player, time, 0, 1);
+        await useOn(player, time, 2, 0);
+        expect(held()).toEqual([
+            [0, CLEANING_CLOTH, 1],
+            [1, BRONZE_DAGGER, 1],
+            [2, DRAGON_DAGGER, 1],
+        ]);
+    });
+
+    it('cleans a whole stack, which joins those already clean', async () => {
+        await carry([CLEANING_CLOTH, 1], [BRONZE_DART_P, 12]);
+        await useOn(player, time, 0, 1);
+        expect(held()).toEqual([
+            [0, CLEANING_CLOTH, 1],
+            [1, BRONZE_DART, 12],
+        ]);
+        await carry([CLEANING_CLOTH, 1], [BRONZE_DART_P, 12], [BRONZE_DART, 3]);
+        await useOn(player, time, 0, 1);
+        expect(held()).toEqual([
+            [0, CLEANING_CLOTH, 1],
+            [2, BRONZE_DART, 15],
+        ]);
+    });
+
+    it('does nothing to a clean dagger', async () => {
+        await carry([CLEANING_CLOTH, 1], [BRONZE_DAGGER, 1]);
+        expect(messages(await useOn(player, time, 0, 1))).toEqual(['Nothing interesting happens.']);
+        expect(held()).toEqual([
+            [0, CLEANING_CLOTH, 1],
+            [1, BRONZE_DAGGER, 1],
+        ]);
+    });
+});
+
+/**
+ * Ranged poison takes one blow in eight, so the dice are fixed: every roll the same, low enough for the poison or not, and
+ * either way the archer's attack roll beats the knight's defence.
+ */
+describe.each([
+    ['poison it when the roll is under one in eight', 0.1, true],
+    ['do not when it is over', 0.2, false],
+])('poisoned darts thrown at a black knight', (outcome, roll, poisons) => {
     let scene: Scene;
     let knight: Npc;
+    let struck: boolean;
     let poisoned: boolean;
 
     beforeAll(async () => {
@@ -115,20 +199,19 @@ describe('poisoned darts thrown at a black knight', () => {
         knight = await scene.spawnNpc('rs:black_knight', { x: PLAYER.x + 3, y: PLAYER.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
         const target = (await player.look(4)).entities.find(entity => entity.type === 'npc' && entity.index === knight.worldIndex)!;
+        rollAlways(roll);
         await player.click(target.ref, 'Attack');
-        // Ranged poison takes one blow in eight that lands
-        poisoned = false;
-        for (let tick = 0; tick < 60 && !poisoned; tick++) {
-            await time.advance(1);
-            poisoned = combatStateOf(knight).poison > 0;
-        }
+        // The first dart that lands
+        struck = (await time.until({ observation: 'npc.hit', where: { index: knight.worldIndex }, maxTicks: 20 })).matched;
+        poisoned = combatStateOf(knight).poison > 0;
     }, 180_000);
 
     afterAll(async () => {
         await scene.destroy();
     });
 
-    it('poisons it', () => {
-        expect(poisoned).toBe(true);
+    it(outcome, () => {
+        expect(struck).toBe(true);
+        expect(poisoned).toBe(poisons);
     });
 });

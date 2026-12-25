@@ -1,0 +1,93 @@
+[
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 3107,
+        "spawn_y": 3158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 3110,
+        "spawn_y": 3158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 3111,
+        "spawn_y": 3166,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 3111,
+        "spawn_y": 3168,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2385",
+        "spawn_x": 3112,
+        "spawn_y": 3158,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 3107,
+        "spawn_y": 3157,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard:1263",
+        "spawn_x": 3108,
+        "spawn_y": 3161,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard",
+        "spawn_x": 3112,
+        "spawn_y": 3157,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:traiborn",
+        "spawn_x": 3112,
+        "spawn_y": 3162,
+        "spawn_level": 1,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard_mizgog",
+        "spawn_x": 3103,
+        "spawn_y": 3163,
+        "spawn_level": 2,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:lesser_demon",
+        "spawn_x": 3110,
+        "spawn_y": 3157,
+        "spawn_level": 2,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wizard_grayzag",
+        "spawn_x": 3110,
+        "spawn_y": 3161,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

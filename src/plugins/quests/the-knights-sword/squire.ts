@@ -1,14 +1,16 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { Mood } from '@plugins/quests/mesanim';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
+import { Mood } from '@plugins/quests/mesanim';
+import { takeItems } from '@plugins/travel/fare';
 import { BLURITE_SWORD, PORTRAIT, QUEST_ID, Stage, carries, setStage, stageOf } from './stages';
 
 /**
  * The squire in the courtyard of Falador's castle: 2004scape's squire.rs2 and quest_squire.rs2. He lost Sir Vyvin's
- * sword, starts the quest, tells of the portrait in Vyvin's cupboard, and takes the new sword. 2004scape's treasure
- * trail branch is left out: the server has no clue scrolls.
+ * sword, starts the quest, tells of the portrait in Vyvin's cupboard, and takes the new sword. What he says to a clue
+ * scroll is the treasure trails'.
  */
 
 type Label = 'start' | 'angry' | 'findSoon' | 'vagueArea' | 'kingdomSwords' | 'newSword' | 'thingIs';
@@ -140,17 +142,12 @@ const start = (player: Player): Parts<Label> => ({
     ],
 });
 
-/** @squire_status_report, at the blurite stage: the new sword banked, carried, worn, or still to be made. */
+/**
+ * @squire_status_report, at the blurite stage: the new sword carried, banked, worn, or still to be made. He takes every one that is in the pack,
+ * and one that is worn, banked or dropped stays the player's: tip.it (31 July 2006, "Getting a second sword") and the RuneScape wiki (21 August
+ * 2006). Lost City 377 has him take a single one, and first send the player to the bank for one that lies there.
+ */
 const swordReport = (player: Player): DialogueTree => {
-    if (player.bank.has(BLURITE_SWORD)) {
-        return [
-            player => [Mood.neutral, `I got a replacement sword made.`],
-            squire => [Mood.happy, `Thank you! Can I have it?`],
-            player => [Mood.neutral, `It's in my bank.`],
-            squire => [Mood.angry, `Well could you go and get it for me then please? Quickly?`],
-            player => [Mood.neutral, `Yeah, okay.`],
-        ];
-    }
     if (carries(player, BLURITE_SWORD)) {
         return [
             player => [Mood.happy, `I have retrieved your sword for you.`],
@@ -158,10 +155,19 @@ const swordReport = (player: Player): DialogueTree => {
             text => `You give the sword to the squire.`,
             execute(() => {
                 // Held still once the box is closed: the dialogue waited on the player
-                if (player.removeFirstItem(BLURITE_SWORD) !== -1) {
+                if (takeItems(player, gameId(BLURITE_SWORD), player.inventory.amount(BLURITE_SWORD)) > 0) {
                     player.setQuestProgress(QUEST_ID, 'complete');
                 }
             }),
+        ];
+    }
+    if (player.bank.has(BLURITE_SWORD)) {
+        return [
+            player => [Mood.neutral, `I got a replacement sword made.`],
+            squire => [Mood.happy, `Thank you! Can I have it?`],
+            player => [Mood.neutral, `It's in my bank.`],
+            squire => [Mood.angry, `Well could you go and get it for me then please? Quickly?`],
+            player => [Mood.neutral, `Yeah, okay.`],
         ];
     }
     if (player.isItemEquipped(BLURITE_SWORD)) {
@@ -185,13 +191,15 @@ const statusReport = (player: Player, stage: number): DialogueTree => {
     }
     if (stage === Stage.spokenThurgo) {
         return [
-            player => [Mood.happy, `I have found an Imcando dwarf but he needs a picture of the sword before he can make it.`],
+            // UNVERIFIED (CW-115): "I've" and "try and get", on film (8dheLKtf_5o, 21 June 2007, 0:41 to 0:43); Lost City 377 has "I have" and
+            // "try to get". A film of 2006 would settle it.
+            player => [Mood.happy, `I've found an Imcando dwarf but he needs a picture of the sword before he can make it.`],
             squire => [
                 Mood.confused,
                 `A picture eh? Hmmm.... The only one I can think of is in a small portrait of Sir Vyvin's father... Sir Vyvin keeps it in a cupboard in his room I think.`,
             ],
             execute(() => setStage(player, Stage.lookingPortrait)),
-            player => [Mood.neutral, `Ok, I'll try to get that then.`],
+            player => [Mood.neutral, `Ok, I'll try and get that then.`],
             squire => [Mood.confused, `Please don't let him catch you! He MUSTN'T know what happened!`],
         ];
     }
@@ -210,7 +218,8 @@ const statusReport = (player: Player, stage: number): DialogueTree => {
         return swordReport(player);
     }
     return [
-        player => [Mood.sad, `I'm looking for Imcando dwarves to help me.`],
+        // UNVERIFIED (CQ-96): 0FDhKi2PoLk (12 March 2013), 1:36; Lost City 377 has "I'm looking for Imcando dwarves to help me."
+        player => [Mood.sad, `I'm still looking for Imcando dwarves to help me...`],
         squire => [Mood.sad, `Please try and find them quickly... I am scared Sir Vyvin will find out!`],
     ];
 };

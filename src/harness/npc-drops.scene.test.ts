@@ -13,6 +13,8 @@ import type { Lockstep } from './time';
  * NPC 2004scape does not have (`npm run npcs:drops-osrs`: a Skeletal Wyvern). Everything that lands is something the
  * NPC's table can give (its own drops, or a shared table's it names, as the herb or gem table), and the kills give
  * more than the drops that always come. Before the imports these NPCs dropped their bones and nothing else.
+ * The bloodveld and those after it had no table at all until 23 December 2026: theirs are tip.it's items of October 2006 at
+ * OSRS's rates.
  */
 const AT = { x: 3222, y: 3218 };
 const KILLS = 10;
@@ -25,6 +27,12 @@ const SAMPLE = [
     'rs:goblin:1769',
     'rs:skeletal_wyvern',
     'rs:black_knight',
+    'rs:bloodveld',
+    'rs:desert_lizard',
+    'rs:dagannoth:2456',
+    'rs:soldier:1065',
+    'rs:giant_skeleton',
+    'rs:tortoise',
 ];
 
 /** The items a table can give, through the shared tables it names. */

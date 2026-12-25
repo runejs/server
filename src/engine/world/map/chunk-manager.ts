@@ -1,3 +1,4 @@
+import { readLandscapeFile, readMapFile } from '@engine/cache/map-square-files';
 import { logger } from '@runejs/common';
 import type { LandscapeFile, LandscapeObject, MapFile } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
@@ -101,7 +102,7 @@ export class ChunkManager {
         let landscapeFile: LandscapeFile | null = null;
 
         try {
-            mapFile = filestore.regionStore.getMapFile(mapRegionX, mapRegionY);
+            mapFile = readMapFile(filestore, mapRegionX, mapRegionY);
         } catch (error) {
             this.unloadableRegions.add(key);
             logger.error(`Error decoding map file ${mapRegionX},${mapRegionY}`);
@@ -114,7 +115,7 @@ export class ChunkManager {
             return;
         }
         try {
-            landscapeFile = filestore.regionStore.getLandscapeFile(mapRegionX, mapRegionY);
+            landscapeFile = readLandscapeFile(filestore, mapRegionX, mapRegionY);
         } catch (error) {
             logger.error(`Error decoding landscape file ${mapRegionX},${mapRegionY}`);
         }

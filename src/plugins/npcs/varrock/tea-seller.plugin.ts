@@ -1,8 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findShop } from '@engine/config/config-handler';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
+import { setPickupRule } from '@plugins/items/item-rules';
 import { Mood } from '@plugins/quests/mesanim';
 import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
+import { displayTeaGuarded } from './display-tea';
 
 /**
  * The Tea Seller of Ye olde Tea Shoppe, Varrock. His talk is the OSRS wiki's Transcript:Tea Seller (rev 14632119),
@@ -41,7 +43,11 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     }
 };
 
+setPickupRule('display-tea', (player, itemId) => (displayTeaGuarded(player, itemId) ? [] : undefined));
+
 export default {
     pluginId: 'rs:tea_seller',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:tea_seller', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:tea_seller', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
+    ],
 };

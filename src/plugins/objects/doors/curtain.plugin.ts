@@ -1,15 +1,20 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { WorldInstance } from '@engine/world/instances';
+import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
 
 /**
  * Curtains drawn open and shut where they hang, and left so for {@link CURTAIN_TICKS}: Lost City 377's loc_1528 and loc_1529
- * (misc_locs.rs2), without a sound or a word. The desert's tents have most of them, Varrock one.
+ * (misc_locs.rs2), without a sound or a word. The desert's tents have most of them, Varrock one. Rellekka's fur doors
+ * (viking_fur_door) are the same.
  */
-const SHUT = 1528;
-const OPEN = 1529;
-const CURTAIN_TICKS = 200;
+const PAIRS: [shut: number, open: number][] = [
+    [1528, 1529],
+    [4250, 4251],
+];
+const OTHER_WAY = new Map(PAIRS.flatMap(([shut, open]) => [[shut, open] as const, [open, shut] as const]));
+const CURTAIN_TICKS = standsFor(200);
 
 /** The curtains not as the map has them, by their tile and side. */
 const drawn = new Map<string, { original: LandscapeObject; now: LandscapeObject }>();
@@ -35,7 +40,7 @@ const draw: objectInteractionActionHandler = async ({ player, object, cacheOrigi
         drawBack(instance, key);
         return;
     }
-    const curtain = { original: object, now: { ...object, objectId: object.objectId === SHUT ? OPEN : SHUT } };
+    const curtain = { original: object, now: { ...object, objectId: OTHER_WAY.get(object.objectId)! } };
     drawn.set(key, curtain);
     instance.hideGameObject(object);
     instance.spawnGameObject(curtain.now);
@@ -50,7 +55,7 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: [`rs:object/${SHUT}`, `rs:object/${OPEN}`],
+            objectIds: [...OTHER_WAY.keys()].map(id => `rs:object/${id}`),
             options: ['open', 'close'],
             walkTo: true,
             handler: draw,

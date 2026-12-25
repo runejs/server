@@ -37,6 +37,8 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
 
+    // UNVERIFIED (MT-2): the sale's faces are 2009scape's, or neutral where it has none, and the asking line is its own. A
+    // 2006-07 screenshot or a recording would settle them.
     let buying = false;
     let hood = false;
     const buy: DialogueTree = [
@@ -103,5 +105,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 
 export default {
     pluginId: 'rs:head_chef',
-    hooks: [{ type: 'npc_interaction', npcs: 'rs:head_chef', options: 'talk-to', walkTo: true, handler: talk }],
+    hooks: [
+        { type: 'npc_interaction', npcs: 'rs:head_chef', options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
+    ],
 };

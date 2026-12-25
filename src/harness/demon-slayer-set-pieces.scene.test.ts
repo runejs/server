@@ -1,17 +1,20 @@
 import { tabIndex } from '@engine/interface/interface-state';
+import { getVarbitMorphIndex } from '@engine/util/varbits';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { directionData } from '@engine/world/direction';
+import { Position } from '@engine/world/position';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { incantationOf, playArisVision, startDelrithEncounter } from '@plugins/quests/demon-slayer/set-pieces/api';
-import { Position } from '@engine/world/position';
-import { combatStateOf } from '@plugins/combat/core/combat-state';
+import { SUMMONING_SEEN_VARBIT, WIZARDS_KILLED_VARBIT } from '@plugins/quests/demon-slayer/stages';
 import type { PlayerChannel } from './player';
-import { Conversation } from './util/conversation';
-import { type SentCamera, type SentShake, SentToPlayer } from './util/sent';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
+import { type SentCamera, type SentShake, SentToPlayer } from './util/sent';
 
 /**
  * Demon Slayer's set pieces through the client: Gypsy Aris's vision of Wally, with the player's own incantation in
@@ -26,6 +29,9 @@ import type { Lockstep } from './time';
  * summoning, the fight's start, the banishing and the end (cap1843 t10110-10227): tiles, camera, shakes, sounds,
  * objects, rocks, chat heads, the minimap and tabs, and the timing between them.
  */
+// What the first wizard's spells sound like as he casts them, by Jagex name
+const WATER_STRIKE_CAST = 211;
+const CONFUSE_CAST = 119;
 const SILVERLIGHT = 2402;
 const RUNE_SCIMITAR = 1333;
 const MITHRIL_PLATEBODY = 1121;
@@ -135,7 +141,7 @@ const sayWords = async (chat: Conversation, time: Lockstep, words: string[], rea
             const current = JSON.stringify(shown);
             const settled = current === previous;
             previous = current;
-            if (settled && shown.includes('Select an Option') && shown.includes(word)) {
+            if (settled && shown.includes('Select a word') && shown.includes(word)) {
                 await chat.click(word);
                 said = true;
             } else if (settled && shown.includes('Click here to continue')) {
@@ -171,11 +177,17 @@ describe("Gypsy Aris's vision", () => {
         void playArisVision(owner).then(result => (outcome = result));
         const read: string[] = [];
         let lookedLikeWally = false;
+        const coversWhileReading: (number | null)[] = [];
         const chat = new Conversation(player, time);
         let previous = '';
         for (let tick = 0; tick < 80 && outcome === null; tick++) {
             lookedLikeWally ||= owner.savedMetadata.npcTransformation === WALLY;
             const shown = await chat.text();
+            // A slow reader of Aris's first line, over the well
+            while (coversWhileReading.length < 5 && shown.some(text => text.startsWith('Wally managed to arrive'))) {
+                coversWhileReading.push(owner.interfaceState.screenOverlayWidget);
+                await time.advance(1);
+            }
             read.push(...shown.filter(text => !read.includes(text)));
             const current = JSON.stringify(shown);
             if (current === previous && shown.includes('Click here to continue')) {
@@ -186,6 +198,7 @@ describe("Gypsy Aris's vision", () => {
             previous = current;
             await time.advance(1);
         }
+        seen.light = coversWhileReading;
         seen.vision = {
             outcome,
             wally: lookedLikeWally,
@@ -235,11 +248,11 @@ describe("Gypsy Aris's vision", () => {
             ],
             sameCamera,
         );
-        // The sway's height (axis 1), faster with the question, stopped on the boast; the recording's yaw sway (axis 3)
-        // is left out until the client takes a yaw shake (aris-vision.ts), and nothing sends one
+        // The sway's height (axis 1), faster with the question, stopped on the boast; its yaw (axis 3) stilled with the
+        // cry, quick and small with the question, stopped on the boast (cap1723 t10414, 10417, 10425, 10436)
         seen.shakes = {
             height: inOrder(sent.shakes, [shake(1, 0, 10, 10), shake(1, 0, 10, 5), shake(1, 0, 0, 0)], sameShake),
-            yaw: sent.shakes.some(sent => sent.axis === 3),
+            yaw: inOrder(sent.shakes, [shake(3, 0, 90, 1), shake(3, 0, 0, 0), shake(3, 0, 2, 50), shake(3, 0, 0, 0)], sameShake),
         };
         seen.sounds = {
             rumbling: sent.sounds.filter(sound => sound.id === 1678).length,
@@ -280,6 +293,13 @@ describe("Gypsy Aris's vision", () => {
         expect(vision.tabsBack).toEqual(tabsBefore);
     });
 
+    it('lights up on the well as Aris speaks, and stays so until she has been read', () => {
+        // The light comes back while she is read, and has come before she is done
+        expect(seen.light).toHaveLength(5);
+        expect([120, null]).toEqual(expect.arrayContaining(seen.light as (number | null)[]));
+        expect((seen.light as (number | null)[]).slice(-2)).toEqual([null, null]);
+    });
+
     it('stages the strike and the boast on the recorded tiles and ticks, the cry a box the game times', () => {
         expect(seen.staging).toEqual({
             moves: true,
@@ -293,7 +313,7 @@ describe("Gypsy Aris's vision", () => {
 
     it('moves the camera as recorded, swaying it, and plays the rumbling, the sword, Silverlight and the jingle', () => {
         expect(seen.camera).toBe(true);
-        expect(seen.shakes).toEqual({ height: true, yaw: false });
+        expect(seen.shakes).toEqual({ height: true, yaw: true });
         expect(seen.sounds).toEqual({ rumbling: 4, sword: true, silverlight: true, jingle: true });
     });
 
@@ -332,7 +352,35 @@ describe('Delrith at the stone circle', () => {
 
         // The summoning, read through to the fight
         const read: string[] = [];
+        const delrithAt: string[] = [];
+        const unseen: boolean[] = [];
+        const watch = scene.world.tickComplete.subscribe(() => {
+            const risen = scene.world.npcList.find(
+                npc => npc?.key === 'rs:delrith' && npc.instanceId === owner().personalInstance.instanceId,
+            );
+            if (risen) {
+                delrithAt.push(`${risen.position.x},${risen.position.y}`);
+            }
+            unseen.push(owner().unseen);
+        });
+        await readThrough(chat, time, () => read.includes("I've got to get out of here..."), read, 120);
+        // A slow reader sees Denath run out of the picture, the clock held by his line
+        // The cutscene's actors are in the player's own instance, over the fight's
+        const denath = () =>
+            scene.world.npcList.find(npc => npc?.key === 'rs:denath:4663' && npc.instanceId === owner().personalInstance.instanceId);
+        const run: { x: number; y: number }[] = [];
+        for (let tick = 0; tick < 8; tick++) {
+            const { x, y } = denath()!.position;
+            run.push({ x, y });
+            await time.advance(1);
+        }
         await readThrough(chat, time, () => inFight('rs:delrith') !== undefined, read, 120);
+        watch.unsubscribe();
+        seen.delrithAt = delrithAt;
+        seen.unseen = [...new Set(unseen)];
+        seen.unseenAfter = owner().unseen;
+        // The client hears of the cutscene's actors leaving a tick later
+        await time.advance(1);
         const entities = (await player.look(10)).entities;
         seen.summoned = {
             denath: readIn(read, 'Arise, O mighty Delrith! Bring destruction to this soft, weak city!'),
@@ -342,6 +390,8 @@ describe('Delrith at the stone circle', () => {
             delrith: entities.some(entity => entity.name === 'Delrith'),
             wizards: entities.filter(entity => entity.name === 'Dark wizard').length,
             denathStands: entities.some(entity => entity.name === 'Denath'),
+            ranTo: run[run.length - 1],
+            ran: run.some(({ x }) => x > 3229 && x < 3239) && run.every(({ y }) => y === 3368),
         };
 
         // cap1843 t10110-10135: the player stands at 3225,3375 throughout and is never moved after
@@ -411,10 +461,12 @@ describe('Delrith at the stone circle', () => {
             ),
         };
 
-        // The fight: the summoning's wizards and Denath where they stood; only the first wizard is set on the player
+        // The fight: the summoning's wizards where they stood; only the first is set on the player, and Denath is gone
         const standing = (key: string) => {
             const npc = inFight(key);
-            return npc ? { x: npc.position.x, y: npc.position.y, onPlayer: combatStateOf(npc).target === owner() } : null;
+            return npc
+                ? { x: npc.position.x, y: npc.position.y, onPlayer: combatStateOf(npc).target === owner(), spawnFacing: npc.faceDirection }
+                : null;
         };
         seen.fight = {
             first: standing('rs:dark_wizard:4658'),
@@ -423,19 +475,45 @@ describe('Delrith at the stone circle', () => {
             denath: standing('rs:denath:4663'),
         };
 
-        // The fighting wizard is sent away (see above), and Delrith brought to nothing
+        const delrith = inFight('rs:delrith')!;
+        const from = { x: delrith.position.x, y: delrith.position.y };
+        // The first wizard casts in the very tick the picture is given back, and every fourth from then on (cap1843 t10135, t10139, t10143)
+        await time.advance(8);
+        const [, givenBack] = sent.minimap;
+        const cast = sent.sounds
+            .filter(({ id }) => id === WATER_STRIKE_CAST || id === CONFUSE_CAST)
+            .map(({ tick }) => tick - givenBack.tick);
+        seen.casts = cast.slice(0, 2);
+
+        // The fighting wizard is sent away (see above)
         for (const npc of scene.world.npcList) {
             if (npc && npc.key === 'rs:dark_wizard:4658' && npc.instanceId === owner().instance.instanceId) {
                 npc.despawn();
             }
         }
+        // Delrith, a player beside him, for as long as recorded: he strolls, and does not strike
+        owner().teleport(new Position(3226, 3368, 0), true, true);
+        const strikes = jest.spyOn(delrith, 'playAnimation');
+        let farthest = 0;
+        for (let tick = 0; tick < 23; tick++) {
+            await time.advance(1);
+            farthest = Math.max(farthest, Math.abs(delrith.position.x - from.x), Math.abs(delrith.position.y - from.y));
+        }
+        seen.delrith = { from, strikes: strikes.mock.calls.length, onPlayer: combatStateOf(delrith).target !== null, near: farthest <= 2 };
+        strikes.mockRestore();
+        // Delrith brought to nothing
         const words = incantationOf(owner());
         dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
-        await time.advance(3);
+        // Himself still as the blow lands, and weakened the tick after (cap1843 t10167, t10168)
+        const asItLands = Boolean(inFight('rs:delrith'));
+        await time.advance(1);
+        const theTickAfter = Boolean(inFight('rs:weakened_delrith'));
+        await time.advance(2);
         const weakened = inFight('rs:weakened_delrith');
         const askedAt = sent.textTick('Now what was that incantation again?');
         seen.weakened = {
             weakened: Boolean(weakened),
+            inTime: asItLands && theTickAfter,
             asked: (await chat.text()).includes('Now what was that incantation again?'),
             // The portal opens as he weakens, and the question is asked angrily (cap1843 t10168)
             portal: sent.sounds.some(sound => sound.id === 2985),
@@ -454,15 +532,34 @@ describe('Delrith at the stone circle', () => {
             risen: Boolean(risen),
             full: risen ? hitpointsOf(risen) === maxHitpointsOf(risen) : false,
         };
-        // The box read away
+        // Left unread, and then read away, he leaves the player beside him alone
+        const again = jest.spyOn(risen!, 'playAnimation');
+        await time.advance(12);
+        seen.unread = { strikes: again.mock.calls.length, onPlayer: combatStateOf(risen!).target !== null };
         await readThrough(chat, time, () => false, asked, 3);
+        await time.advance(12);
+        seen.read = { strikes: again.mock.calls.length, onPlayer: combatStateOf(risen!).target !== null };
+        again.mockRestore();
 
         // The right one: banished, the fight won, the player back in the shared world
         dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
         await time.advance(3);
         const said: string[] = [];
+        const askedFrom = sent.strings.length;
         await sayWords(chat, time, words, said);
         await readThrough(chat, time, () => outcome !== null, said, 60);
+        // Each word on its own, without "Click here to continue", and how long to what comes next
+        const strings = sent.strings.slice(askedFrom);
+        const spokenAt = words.map((word, place) => strings.find(({ text }) => text === `${word}${place === 4 ? '!' : '...'}`)!);
+        const nextAfter = (tick: number, text: string) => strings.find(each => each.tick > tick && each.text === text)!.tick - tick;
+        seen.aloud = [wrongOrder, words].flatMap(order => order.map((word, place) => `${word}${place === 4 ? '!' : '...'}`));
+        seen.words = {
+            held: spokenAt.every(line =>
+                strings.some(({ tick, widget, text }) => tick === line.tick && widget === line.widget && text === ''),
+            ),
+            gaps: spokenAt.slice(0, 4).map(({ tick }) => nextAfter(tick, 'Select a word')),
+            vortex: nextAfter(spokenAt[4].tick, 'Delrith is sucked into the vortex...'),
+        };
         // The message after the fight reaches the client a tick later
         await time.advance(2);
         const banished = sent.sounds.find(sound => sound.id === 2981);
@@ -472,9 +569,8 @@ describe('Delrith at the stone circle', () => {
             outcome,
             sucked: readIn(said, 'Delrith is sucked into the vortex...'),
             dimension: readIn(said, '...back into the dark dimension from which he came.'),
-            scurry: (await player.look(1)).chat.some(
-                line => line.text === 'You scurry away from the enraged dark wizards having defeated the demon.',
-            ),
+            // From the last word straight to the quest's end, as filmed: nothing about scurrying away
+            scurry: (await player.look(1)).chat.some(line => line.text.startsWith('You scurry away')),
             shared: owner().instance.instanceId === scene.world.globalInstance.instanceId,
             at: { x: owner().position.x, y: owner().position.y },
         };
@@ -501,9 +597,26 @@ describe('Delrith at the stone circle', () => {
         await scene?.destroy();
     });
 
-    it('summons Delrith: Denath and the wizards chant, the spell is cast, Denath turns, the wizards and Denath stay', () => {
+    it('summons Delrith: Denath and the wizards chant, the spell is cast, Denath runs off, the wizards stay', () => {
         expect(seen.failed).toBeUndefined();
-        expect(seen.summoned).toEqual({ denath: true, spell: true, fled: true, song: true, delrith: true, wizards: 3, denathStands: true });
+        expect(seen.summoned).toEqual({
+            ...{ denath: true, spell: true, fled: true, song: true, delrith: true, wizards: 3 },
+            // Out between the arches, as filmed (25 December 2006)
+            denathStands: false,
+            ran: true,
+            ranTo: { x: 3239, y: 3368 },
+        });
+    });
+
+    it('has Delrith step down off the table six ticks after he rises, over two ticks, and stay there', () => {
+        const at = seen.delrithAt as string[];
+        expect([at.indexOf('3227,3368'), at.indexOf('3227,3367')]).toEqual([6, 7]);
+        expect(new Set(at)).toEqual(new Set(['3227,3369', '3227,3368', '3227,3367']));
+    });
+
+    it('keeps the player out of the picture while Delrith is summoned, and no longer', () => {
+        expect(seen.unseen).toContain(true);
+        expect(seen.unseenAfter).toBe(false);
     });
 
     it('leaves the player where they watch from, moves the camera as recorded, and hides the minimap and tabs', () => {
@@ -558,21 +671,37 @@ describe('Delrith at the stone circle', () => {
         expect(heads.chorus).toBe(true);
     });
 
-    it("keeps the summoning's wizards and Denath where they stood, only the first wizard set on the player", () => {
+    it("keeps the summoning's wizards where they stood, only the first set on the player, and no Denath", () => {
         expect(seen.fight).toEqual({
-            first: { x: 3226, y: 3371, onPlayer: true },
-            second: { x: 3229, y: 3371, onPlayer: false },
-            third: { x: 3226, y: 3368, onPlayer: false },
-            denath: { x: 3229, y: 3368, onPlayer: false },
+            first: { x: 3226, y: 3371, onPlayer: true, spawnFacing: directionData.SOUTHEAST.index },
+            second: { x: 3229, y: 3371, onPlayer: false, spawnFacing: directionData.SOUTHWEST.index },
+            third: { x: 3226, y: 3368, onPlayer: false, spawnFacing: directionData.NORTHEAST.index },
+            denath: null,
         });
+        expect(seen.casts).toEqual([0, 4]);
+    });
+
+    it('leaves the player alone as Delrith until he is struck, where recorded', () => {
+        expect(seen.delrith).toEqual({ from: { x: 3227, y: 3367 }, strikes: 0, onPlayer: false, near: true });
+    });
+
+    it('says each word of the incantation without a click, the next menu three ticks on', () => {
+        expect(seen.words).toEqual({ held: true, gaps: [3, 3, 3, 3], vortex: 3 });
     });
 
     it('weakens Delrith brought to nothing with the portal opening, and asks for the incantation angrily', () => {
-        expect(seen.weakened).toEqual({ weakened: true, asked: true, portal: true, angry: true });
+        expect(seen.weakened).toEqual({ weakened: true, inTime: true, asked: true, portal: true, angry: true });
     });
 
     it('raises him at full hitpoints on a wrong incantation', () => {
         expect(seen.wrong).toEqual({ said: true, collapsed: true, risen: true, full: true });
+    });
+
+    it('has him leave the player alone after it, the box read or not, until he is struck (films of January and April 2007)', () => {
+        expect([seen.unread, seen.read]).toEqual([
+            { strikes: 0, onPlayer: false },
+            { strikes: 0, onPlayer: false },
+        ]);
     });
 
     it('banishes him on the right one: the fight is won and the player is on the circle in the shared world', () => {
@@ -580,7 +709,7 @@ describe('Delrith at the stone circle', () => {
             outcome: 'won',
             sucked: true,
             dimension: true,
-            scurry: true,
+            scurry: false,
             shared: true,
             at: { x: 3226, y: 3368 },
         });
@@ -594,8 +723,8 @@ describe('Delrith at the stone circle', () => {
             replaced: true,
             lastBox: true,
             pose: { at: { x: 3226, y: 3368 }, glint: true, sound: true },
-            // The incantation's words are said in the chatbox only
-            overheads: [],
+            // Each word over the player's head too, the wrong incantation's and then the right one's (films of 2006)
+            overheads: seen.aloud,
         });
     });
 });
@@ -625,13 +754,26 @@ describe('Weakened Delrith left too long', () => {
                 npc.despawn();
             }
         }
-        dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
-        await time.advance(3);
+        const brought = inFight('rs:delrith')!;
+        dealDamage(brought, { damage: 50, source: owner() });
+        await time.advance(1);
+        const { x, y } = brought.position;
+        const strayed: string[] = [];
+        const watchFor = async (ticks: number) => {
+            for (let tick = 0; tick < ticks; tick++) {
+                await time.advance(1);
+                if (brought.position.x !== x || brought.position.y !== y) {
+                    strayed.push(`${scene.world.currentTick}: ${brought.position.x - x},${brought.position.y - y}`);
+                }
+            }
+        };
+        await watchFor(2);
         const weakenedAt = scene.world.currentTick;
         seen.weakened = Boolean(inFight('rs:weakened_delrith'));
         // Unanswered: still weakened a tick short of the hundred, himself again after them
-        await time.advance(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
+        await watchFor(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
         seen.stillWeakened = Boolean(inFight('rs:weakened_delrith'));
+        seen.strayed = strayed;
         await time.advance(6);
         const risen = inFight('rs:delrith');
         seen.risen = {
@@ -645,8 +787,14 @@ describe('Weakened Delrith left too long', () => {
         await scene?.destroy();
     });
 
-    it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and fighting on", () => {
-        expect(seen).toEqual({ weakened: true, stillWeakened: true, risen: { risen: true, full: true, onPlayer: true } });
+    it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and waiting to be struck", () => {
+        // On the tile he sank down on all the while (cap1843 t10167 to t10209)
+        expect(seen).toEqual({
+            weakened: true,
+            stillWeakened: true,
+            strayed: [],
+            risen: { risen: true, full: true, onPlayer: false },
+        });
     });
 });
 
@@ -686,8 +834,17 @@ describe('the stone circle cut short', () => {
         let second: string | null = null;
         void startDelrithEncounter(owner()).then(result => (second = result));
         await readThrough(new Conversation(player, time), time, delrithInFight, [], 120);
+        // The first wizard falls before the player does
+        owner().skills.setLevel('hitpoints', 200);
+        const wizard = scene.world.npcList.find(
+            npc => npc?.key === 'rs:dark_wizard:4658' && npc.instanceId === owner().instance.instanceId,
+        )!;
+        dealDamage(wizard, { damage: 99, source: owner() });
+        for (let tick = 0; tick < 10 && wizard.exists; tick++) {
+            await time.advance(1);
+        }
         const { x, y, level } = owner().position;
-        dealDamage(owner(), { damage: 50 });
+        dealDamage(owner(), { damage: 200 });
         for (let tick = 0; tick < 30 && second === null; tick++) {
             await time.advance(1);
         }
@@ -706,7 +863,31 @@ describe('the stone circle cut short', () => {
             dropped: onTheTile.sort(),
             shared: owner().instance.instanceId === scene.world.globalInstance.instanceId,
         };
-    }, 600_000);
+
+        // Back at the circle after a new login: the fight, and no summoning before it
+        await scene.relog(time);
+        owner().teleport(new Position(3229, 3374, 0));
+        await time.advance(3);
+        void startDelrithEncounter(owner());
+        const said: string[] = [];
+        for (let tick = 0; tick < 6; tick++) {
+            const { observations } = await time.advance(1);
+            said.push(...observations.filter(o => o.type === 'npc.chat').map(o => String(o.text ?? o.message)));
+        }
+        const { interfaces } = await player.look(0);
+        const { configs } = owner().metadata;
+        seen.back = {
+            delrith: delrithInFight(),
+            box: interfaces.chatbox,
+            said,
+            others: scene.world.npcList
+                .filter(npc => npc && npc.key !== 'rs:delrith' && npc.instanceId === owner().instance.instanceId)
+                .map(npc => npc!.key)
+                .sort(),
+            table: getVarbitMorphIndex(SUMMONING_SEEN_VARBIT, configs),
+            killed: getVarbitMorphIndex(WIZARDS_KILLED_VARBIT, configs),
+        };
+    }, 900_000);
 
     afterAll(async () => {
         await scene?.destroy();
@@ -714,6 +895,17 @@ describe('the stone circle cut short', () => {
 
     it('settles as left when the player logs out during the summoning, leaving no Delrith behind', () => {
         expect(seen.loggedOut).toEqual({ outcome: 'left', delriths: 0 });
+    });
+
+    it('is not summoned a second time: the fight at once, the table broken, and the wizard killed not there', () => {
+        expect(seen.back).toEqual({
+            delrith: true,
+            box: null,
+            said: [],
+            others: ['rs:dark_wizard:4659', 'rs:dark_wizard:4660'],
+            table: 1,
+            killed: 1,
+        });
     });
 
     it('is an ordinary death: Lumbridge, three items kept, the rest on the tile of the death in the shared world', () => {

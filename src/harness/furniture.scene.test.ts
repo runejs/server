@@ -49,6 +49,22 @@ describe('furniture', () => {
         return chatOf((await time.advance(5)).observations);
     };
 
+    /** How many ticks after the hand goes to it the client sees it as `becomes`. */
+    const movesAfter = async (id: number, x: number, y: number, option: string, becomes: number[]): Promise<number | null> => {
+        const hand = jest.spyOn(scene.world.findPlayer(scene.username)!, 'playAnimation');
+        const target = (await objectAt(x, y)).find(e => e.id === id)!;
+        await player.click(target.ref, option);
+        let gesture: number | null = null;
+        let moved: number | null = null;
+        for (let tick = 0; tick < 8 && moved === null; tick++) {
+            await time.advance(1);
+            gesture ??= hand.mock.calls.length > 0 ? tick : null;
+            moved = (await objectAt(x, y)).some(e => becomes.includes(e.id!)) ? tick : null;
+        }
+        hand.mockRestore();
+        return gesture === null || moved === null ? null : moved - gesture;
+    };
+
     const results: Record<string, unknown> = {};
 
     beforeAll(async () => {
@@ -95,6 +111,10 @@ describe('furniture', () => {
         results.chestSearch = await use(378, 2748, 3495, 'Search');
         await use(378, 2748, 3495, 'Shut');
         results.chestShut = (await objectAt(2748, 3495)).map(e => e.id);
+        const chestMoves = [await movesAfter(375, 2748, 3495, 'Open', [378]), await movesAfter(378, 2748, 3495, 'Shut', [375])];
+        await standAt(2765, 3497, 1);
+        const wardrobeMoves = await movesAfter(388, 2765, 3496, 'Open', [389, 390]);
+        results.moves = [...chestMoves, wardrobeMoves];
     });
 
     afterAll(async () => {
@@ -104,7 +124,7 @@ describe('furniture', () => {
 
     it('finds nothing to read in a bookcase', () => {
         const chat = results.bookcase as string[];
-        expect(chat[0]).toBe('You search the bookcase...');
+        expect(chat[0]).toBe('You search the books...');
         expect(BOOKCASE_LINES).toContain(chat[1]);
     });
 
@@ -133,11 +153,143 @@ describe('furniture', () => {
         expect(results.chestShut).not.toContain(378);
     });
 
+    it('moves lids and doors a tick after the hand goes to them, as recorded', () => {
+        expect(results.moves).toEqual([1, 1, 1]);
+    });
+
     it('opens the spooky wardrobe, empty or with its skeleton, and closes it', () => {
         expect(results.wardrobeOpen).toEqual([]);
         const opened = results.wardrobeOpenedAs as number[];
         expect(opened.includes(389) || opened.includes(390)).toBe(true);
         expect(['The wardrobe is empty.', "Eek! There's a skeleton in there."]).toContain((results.wardrobeSearch as string[])[0]);
         expect(results.wardrobeAfterClose).toContain(388);
+    });
+});
+
+/**
+ * Furniture outside Camelot, in ids the old hand-typed lists had not: Draynor Village's crates and wardrobes, the
+ * haystack by its wheat field, and Edgeville's coffins. The lines, the animations and the sounds of the first three
+ * are recorded in OSRS (cap3202, cap1718) on these same objects.
+ */
+describe('furniture about F2P towns', () => {
+    const BEND = 827;
+    const SOUND = { wardrobeOpen: 96, wardrobeClose: 95, coffinOpen: 54, cupboardOpen: 58, cupboardClose: 57 };
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    let crate: Observation[];
+    let hay: { observations: Observation[]; ticks: number } | undefined;
+    let needles: number;
+    let wardrobe: { opened: Observation[]; searched: Observation[]; closed: Observation[] };
+    let coffin: Observation[];
+    const cupboards: { sounds: number[]; said: string[]; back: boolean }[] = [];
+
+    const chat = (observations: Observation[]) =>
+        observations.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String((o as { message?: unknown }).message));
+    const sounds = (observations: Observation[]) => observations.filter(o => o.type === 'message.PlaySound').map(o => Number(o.soundId));
+    const standAt = async (x: number, y: number) => {
+        scene.world.findPlayer(scene.username)!.teleport(new Position(x, y, 0));
+        await time.advance(3);
+    };
+    const click = async (ids: number[], option: string, ticks: number): Promise<Observation[]> => {
+        const { self, entities } = await player.look(6);
+        const away = (at: { x: number; y: number }) => Math.abs(at.x - self.position.x) + Math.abs(at.y - self.position.y);
+        const [nearest] = entities.filter(e => e.type === 'object' && ids.includes(e.id!)).sort((a, b) => away(a.at) - away(b.at));
+        await player.click(nearest.ref, option);
+        return (await time.advance(ticks)).observations;
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 300 });
+        // Where the recorded player stood, outside Aggie's house
+        scene.placePlayer({ at: { x: 3090, y: 3257 } });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+        crate = await click([16564, 16565], 'Search', 5);
+
+        await standAt(3085, 3257);
+        const opened = await click([5622], 'Open', 6);
+        const searched = await click([5623, 5624], 'Search', 5);
+        wardrobe = { opened, searched, closed: await click([5623, 5624], 'Close', 6) };
+
+        await standAt(3150, 3303);
+        // One search in ten finds a needle, and one in fifty pricks (haystack.test.ts): this is about one that finds nothing
+        for (let search = 0; search < 6 && !(hay && chat(hay.observations).includes('You find nothing of interest.')); search++) {
+            const self = scene.world.findPlayer(scene.username)!;
+            self.interfaceState.closeAllSlots();
+            self.inventory.clear();
+            await time.advance(1);
+            const target = (await player.look(4)).entities.find(e => e.type === 'object' && e.id === 300);
+            await player.click(target!.ref, 'Search');
+            const observations: Observation[] = [];
+            let ticks = -1;
+            for (let tick = 0; tick < 10; tick++) {
+                const seen = (await time.advance(1)).observations;
+                observations.push(...seen);
+                if (ticks >= 0) {
+                    ticks++;
+                } else if (chat(seen).includes('You search the haystack...')) {
+                    ticks = 0;
+                }
+                if (chat(seen).includes('You find nothing of interest.')) {
+                    break;
+                }
+            }
+            hay = { observations, ticks };
+        }
+        needles = scene.world.findPlayer(scene.username)!.inventory.items.filter(Boolean).length;
+
+        await standAt(3095, 3476);
+        coffin = await click([398], 'Open', 5);
+
+        // A cupboard in Brimhaven, and the Sorcerer's Tower's, which has a line of its own
+        for (const { at, from, closed, open, close } of [
+            { at: { x: 2766, y: 3196 }, from: { x: 2766, y: 3197 }, closed: 367, open: 370, close: 'Shut' },
+            { at: { x: 2698, y: 3404 }, from: { x: 2699, y: 3404 }, closed: 369, open: 372, close: 'Close' },
+        ]) {
+            await standAt(from.x, from.y);
+            const opened = await click([closed], 'Open', 6);
+            const searched = await click([open], 'Search', 5);
+            const shut = await click([open], close, 6);
+            const back = (await player.look(4)).entities.some(
+                e => e.type === 'object' && e.id === closed && e.at.x === at.x && e.at.y === at.y,
+            );
+            cupboards.push({ sounds: [...sounds(opened), ...sounds(shut)], said: chat(searched), back });
+        }
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it("finds nothing in Draynor's crates", () => {
+        expect(chat(crate)).toEqual(['You search the crate but find nothing.']);
+    });
+
+    it("opens, searches and closes Draynor's wardrobe, with its sounds", () => {
+        expect(sounds(wardrobe.opened)).toContain(SOUND.wardrobeOpen);
+        expect(['The wardrobe is empty.', "Eek! There's a skeleton in there."]).toContain(chat(wardrobe.searched)[0]);
+        expect(sounds(wardrobe.closed)).toContain(SOUND.wardrobeClose);
+    });
+
+    it('bends into the haystack and finds nothing of interest three ticks later', () => {
+        expect(hay!.observations.some(o => o.type === 'self.animation' && o.id === BEND)).toBe(true);
+        expect(chat(hay!.observations)).toEqual(['You search the haystack...', 'You find nothing of interest.']);
+        expect([hay!.ticks, needles]).toEqual([3, 0]);
+    });
+
+    it("creaks Edgeville's coffin open", () => {
+        expect(chat(coffin)).toEqual(['The coffin creaks open...']);
+        expect(sounds(coffin)).toContain(SOUND.coffinOpen);
+    });
+
+    it('opens, searches and shuts cupboards, three of which say it their own way', () => {
+        expect(cupboards.map(({ said }) => said)).toEqual([['The cupboard is empty.'], ['You search the cupboard but find nothing.']]);
+        for (const cupboard of cupboards) {
+            expect(cupboard.sounds).toEqual([SOUND.cupboardOpen, SOUND.cupboardClose]);
+            expect(cupboard.back).toBe(true);
+        }
     });
 });

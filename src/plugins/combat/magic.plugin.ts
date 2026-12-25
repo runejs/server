@@ -5,7 +5,8 @@ import { attackRefused } from './core/attack-rules';
 import { startCombat } from './core/combat-loop';
 import { npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc } from './core/npc-rules';
-import { canAttackPlayer, pvpStrategy } from './core/pvp';
+import { pvpStrategy } from './core/pvp';
+import { canAttackPlayer } from './core/pvp-terms';
 import { spellbookOf } from './core/spellbook';
 import { ANCIENT_SPELLBOOK_WIDGET, SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
 import { magic } from './core/strategies/magic';
@@ -20,8 +21,14 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
     if (!spell || (spell.book ?? 'standard') !== spellbookOf(player)) {
         return;
     }
-    // A spell for players alone is not cast on an NPC (what the game said to the attempt is not known)
-    if (spell.playersOnly || attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
+    // Tele Block: the client offers it on an NPC too (its click mask, 10, has both NPCs and players)
+    // UNVERIFIED (CB-38): the line. It is the RuneScape wiki's, written there in October 2021 of the game of that day. A film of the
+    // spell tried on a monster before 2007 would settle it.
+    if (spell.playersOnly) {
+        player.sendMessage("You can't use that against an NPC.");
+        return;
+    }
+    if (attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
         return;
     }
     if (spell.undeadOnly && !npcDetailsOf(npc)?.combat?.undead) {
@@ -32,7 +39,7 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
 };
 
 /**
- * A combat spell cast on another player: the Wilderness rules, then one cast under them.
+ * A combat spell cast on another player: the rules of where they stand, then one cast under them.
  */
 const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetId, buttonId }) => {
     const spell = spellByButton(buttonId, widgetId);
@@ -41,13 +48,14 @@ const castOnPlayer: magicOnPlayerActionHandler = ({ player, otherPlayer, widgetI
         (spell.book ?? 'standard') !== spellbookOf(player) ||
         attackRefused(player, otherPlayer, 'magic') ||
         !canCast(player, spell) ||
-        !canAttackPlayer(player, otherPlayer)
+        !canAttackPlayer(player, otherPlayer, 'magic')
     ) {
         return;
     }
-    // One already blocked takes no other block until theirs wears off, so none is cast (the game's words to the caster
-    // are not known)
+    // One already blocked takes no other block until theirs wears off, so none is cast (the words on film: 1A_AITzasxE,
+    // 7 October 2005, 3:46)
     if (spell.teleblock && isTeleblocked(otherPlayer)) {
+        player.sendMessage('That player is already being affected by this spell.');
         return;
     }
     startCombat(player, otherPlayer, pvpStrategy(player, otherPlayer, magic(spell)));

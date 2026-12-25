@@ -21,6 +21,7 @@ import type { MoveItemActionHook } from '@engine/action/pipe/move-item.action';
 import type { NpcAttackActionHook } from '@engine/action/pipe/npc-attack.action';
 import type { NpcDeathActionHook } from '@engine/action/pipe/npc-death.action';
 import type { NpcDefeatActionHook } from '@engine/action/pipe/npc-defeat.action';
+import type { NpcDyingActionHook } from '@engine/action/pipe/npc-dying.action';
 import type { NpcInitActionHook } from '@engine/action/pipe/npc-init.action';
 import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
@@ -31,6 +32,7 @@ import type { PlayerDefeatActionHook } from '@engine/action/pipe/player-defeat.a
 import type { PlayerInitActionHook } from '@engine/action/pipe/player-init.action';
 import type { PlayerInteractionActionHook } from '@engine/action/pipe/player-interaction.action';
 import type { RegionChangeActionHook } from '@engine/action/pipe/region-change.action';
+import type { SkillTurnActionHook } from '@engine/action/pipe/skill-turn.action';
 import type { SpawnedItemInteractionHook } from '@engine/action/pipe/spawned-item-interaction.action';
 import type { WidgetInteractionActionHook } from '@engine/action/pipe/widget-interaction.action';
 import type { Quest } from '@engine/world/actor/player/quest';
@@ -77,7 +79,9 @@ export type PluginHook =
     | HookOf<'npc_attack', NpcAttackActionHook>
     | HookOf<'player_defeat', PlayerDefeatActionHook>
     | HookOf<'player_death_rules', PlayerDeathRulesActionHook>
+    | HookOf<'skill_turn', SkillTurnActionHook>
     | HookOf<'npc_death', NpcDeathActionHook>
+    | HookOf<'npc_dying', NpcDyingActionHook>
     | HookOf<'player_death', PlayerDeathActionHook>;
 
 /**

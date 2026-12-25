@@ -2,11 +2,16 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Position } from '@engine/world/position';
 
+/** What a player's swing is made with, for the places that allow only some. */
+export type FightMeans = 'melee' | 'ranged' | 'magic';
+
 /**
  * How an attacker fights: melee with the wielded weapon, an NPC with its config, later a bow or a spell. The
  * loop decides when to swing; the strategy decides what a swing is.
  */
 export interface AttackStrategy {
+    /** What a player's swing is made with; an NPC's has none. */
+    means?: FightMeans;
     /**
      * Whether the attacker can hit the target from where they stand.
      */
@@ -34,6 +39,10 @@ export interface AttackStrategy {
      * Ticks between swings.
      */
     speed(attacker: Actor): number;
+    /**
+     * Whether the attacker strikes now though the timer is not up yet (the granite maul's special). Defaults to never.
+     */
+    hastens?(attacker: Actor): boolean;
     /**
      * One swing: the animation, the rolls, and the hits queued on the target. Returning `false` ends the fight,
      * as an archer's does with the quiver empty.

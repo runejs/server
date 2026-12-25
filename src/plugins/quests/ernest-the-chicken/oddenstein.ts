@@ -1,10 +1,11 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
-import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
-import { machineCutscene } from './cutscenes';
-import { COINS, OIL_CAN, PARTS, PRESSURE_GAUGE, QUEST_ID, RUBBER_TUBE, Stage, giveOrDrop, stageOf } from './stages';
+import { startTheMachine } from './machine';
+import { OIL_CAN, PARTS, PRESSURE_GAUGE, QUEST_ID, RUBBER_TUBE, Stage, stageOf } from './stages';
 
 /**
  * Professor Oddenstein on the manor's top floor: 2009scape's ProfessorOddensteinPlugin for his lines (his grammar
@@ -33,6 +34,29 @@ const greeting: DialogueTree = [oddenstein => [Mood.neutral, `Be careful in here
 
 const machineOrHouse: DialogueTree = [options => [`What does this machine do?`, whatDoesItDo, `Is this your house?`, isThisYourHouse]];
 
+/**
+ * After the quest his machine has a rift in it, and he answers for that: the OSRS wiki's Transcript:Professor Oddenstein,
+ * which like 2009scape has him wait for the question, without the greeting.
+ */
+// UNVERIFIED (CQ-35): the words, OSRS's alone; that they were there in 2006 follows from the rift, which the 435 cache has
+// and the killerwatts of 20 February 2006 came with. The faces have no source. A film of 2006 would settle both.
+const portalOrHouse: DialogueTree = [
+    options => [
+        `What does the portal machine do?`,
+        [
+            player => [Mood.quiz, `What does the portal machine do?`],
+            oddenstein => [
+                Mood.happy,
+                `Ah, an interesting question! I believe it should create a rift in the very fabric of space! Opening a portal to some, hitherto undiscovered plane that exists parallel to our own.`,
+            ],
+            player => [Mood.confused, `Huh?`],
+            oddenstein => [Mood.neutral, `It's a teleport machine.`],
+        ],
+        `Is this your house?`,
+        isThisYourHouse,
+    ],
+];
+
 const notSoEasy = (player: Player): DialogueTree => [
     oddenstein => [Mood.confused, `Umm... It's not so easy...`],
     oddenstein => [Mood.sad, `My machine is broken, and the house gremlins have run off with some vital bits.`],
@@ -53,7 +77,7 @@ const lookingForErnest = (player: Player): DialogueTree => [
     oddenstein => [Mood.happy, `Ah Ernest, top notch bloke. He's helping me with my experiments.`],
     player => [Mood.quiz, `So you know where he is then?`],
     oddenstein => [Mood.happy, `He's that chicken over there.`],
-    player => [Mood.confused, `Ernest is a chicken..? Are you sure..?`],
+    player => [Mood.confused, `Ernest is a chicken...? Are you sure?`],
     oddenstein => [Mood.happy, `Oh, he isn't normally a chicken, or at least he wasn't until he helped me test my pouletmorph machine.`],
     oddenstein => [
         Mood.happy,
@@ -107,32 +131,7 @@ const someParts = (carried: string[]): DialogueTree => {
     ];
 };
 
-/**
- * The parts handed over and the machine started (2009scape's lines; the OSRS transcript's "the rubber tube" is its
- * own). Only once the cutscene has played to its end are the parts gone and the quest complete; cut short, the player
- * keeps them and can hand them over again.
- */
-const handOver = async (player: Player): Promise<void> => {
-    player.sendMessage('You give a rubber tube, a pressure gauge,');
-    player.sendMessage('and a can of oil to the professor.');
-    const male = player.appearance.gender === 0;
-    if ((await playCutscene(player, machineCutscene(male))) !== 'finished') {
-        return;
-    }
-    if (stageOf(player) !== Stage.spokenToOddenstein || !PARTS.every(part => player.inventory.has(part))) {
-        return;
-    }
-    PARTS.forEach(part => player.removeFirstItem(part));
-    player.setQuestProgress(QUEST_ID, 'complete');
-};
-
-/** 2004scape's haunted_quest_complete and 2009scape's finish: 300 coins, and its line. */
-export const ernestRewards = (player: Player): void => {
-    player.sendMessage('Ernest hands you 300 coins.');
-    giveOrDrop(player, COINS, player.position, 300);
-};
-
-const askAboutParts = async (player: Player, talk: (tree: DialogueTree) => Promise<boolean>): Promise<void> => {
+const askAboutParts = async (player: Player, npc: Npc, talk: (tree: DialogueTree) => Promise<boolean>): Promise<void> => {
     const carried = PARTS.filter(part => player.inventory.has(part));
     const asked: DialogueTree = [oddenstein => [Mood.quiz, `Have you found anything yet?`]];
     if (carried.length === PARTS.length) {
@@ -142,7 +141,7 @@ const askAboutParts = async (player: Player, talk: (tree: DialogueTree) => Promi
             oddenstein => [Mood.happy, `Give 'em here then.`],
         ]);
         if (finished && PARTS.every(part => player.inventory.has(part))) {
-            await handOver(player);
+            await startTheMachine(player, npc);
         }
         return;
     }
@@ -164,7 +163,7 @@ export const talkToOddenstein: npcInteractionActionHandler = async ({ player, np
     const talk = (tree: DialogueTree) => dialogue([player, { npc, key: 'oddenstein' }], tree);
     const stage = stageOf(player);
     if (stage === 'complete') {
-        await talk(machineOrHouse);
+        await talk(portalOrHouse);
     } else if (stage === Stage.notStarted) {
         await talk([...greeting, ...machineOrHouse]);
     } else if (stage === Stage.started) {
@@ -180,6 +179,6 @@ export const talkToOddenstein: npcInteractionActionHandler = async ({ player, np
             ],
         ]);
     } else {
-        await askAboutParts(player, talk);
+        await askAboutParts(player, npc, talk);
     }
 };

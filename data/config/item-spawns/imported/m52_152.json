@@ -1,0 +1,86 @@
+[
+    {
+        "item": "rs:iron_pickaxe",
+        "spawn_x": 3348,
+        "spawn_y": 9754,
+        "respawn": 100
+    },
+    {
+        "item": "rs:arcenia_root",
+        "spawn_x": 3348,
+        "spawn_y": 9755,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_pickaxe",
+        "spawn_x": 3349,
+        "spawn_y": 9753,
+        "respawn": 100
+    },
+    {
+        "item": "rs:iron_pickaxe",
+        "spawn_x": 3351,
+        "spawn_y": 9752,
+        "respawn": 100
+    },
+    {
+        "item": "rs:arcenia_root",
+        "spawn_x": 3351,
+        "spawn_y": 9760,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bucket",
+        "spawn_x": 3356,
+        "spawn_y": 9755,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3365,
+        "spawn_y": 9750,
+        "respawn": 100
+    },
+    {
+        "item": "rs:arcenia_root",
+        "spawn_x": 3365,
+        "spawn_y": 9765,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3367,
+        "spawn_y": 9749,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3368,
+        "spawn_y": 9751,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3372,
+        "spawn_y": 9753,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3376,
+        "spawn_y": 9758,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3384,
+        "spawn_y": 9753,
+        "respawn": 100
+    },
+    {
+        "item": "rs:bones",
+        "spawn_x": 3385,
+        "spawn_y": 9749,
+        "respawn": 100
+    }
+]

@@ -1,0 +1,269 @@
+[
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2636,
+        "spawn_y": 9544,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2640,
+        "spawn_y": 9583,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2642,
+        "spawn_y": 9576,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2645,
+        "spawn_y": 9537,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2647,
+        "spawn_y": 9554,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2648,
+        "spawn_y": 9537,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2648,
+        "spawn_y": 9588,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2651,
+        "spawn_y": 9564,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2653,
+        "spawn_y": 9574,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2654,
+        "spawn_y": 9587,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2659,
+        "spawn_y": 9546,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2659,
+        "spawn_y": 9548,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2663,
+        "spawn_y": 9556,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2670,
+        "spawn_y": 9544,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2672,
+        "spawn_y": 9569,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2673,
+        "spawn_y": 9592,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2679,
+        "spawn_y": 9588,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2680,
+        "spawn_y": 9544,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2680,
+        "spawn_y": 9594,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2682,
+        "spawn_y": 9563,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:moss_giant",
+        "spawn_x": 2682,
+        "spawn_y": 9573,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 2628,
+        "spawn_y": 9543,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 2630,
+        "spawn_y": 9551,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2631,
+        "spawn_y": 9583,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog:1594",
+        "spawn_x": 2632,
+        "spawn_y": 9541,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 2632,
+        "spawn_y": 9585,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2634,
+        "spawn_y": 9555,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 2634,
+        "spawn_y": 9577,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 2635,
+        "spawn_y": 9557,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 2635,
+        "spawn_y": 9562,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog:1594",
+        "spawn_x": 2638,
+        "spawn_y": 9575,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog:1594",
+        "spawn_x": 2639,
+        "spawn_y": 9592,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 2640,
+        "spawn_y": 9566,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog:1594",
+        "spawn_x": 2641,
+        "spawn_y": 9559,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fire_giant",
+        "spawn_x": 2643,
+        "spawn_y": 9563,
+        "spawn_level": 2,
+        "movement_radius": 3,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wild_dog",
+        "spawn_x": 2644,
+        "spawn_y": 9567,
+        "spawn_level": 2,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

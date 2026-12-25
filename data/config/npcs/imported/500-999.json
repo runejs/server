@@ -57,7 +57,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 260,
             "defend": 261,
@@ -197,7 +199,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -265,7 +269,9 @@
             "attack": 4,
             "strength": 5
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -348,7 +354,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 299,
             "defend": 300,
@@ -367,11 +375,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -384,7 +387,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:nazastarool:508": {
         "cache": {
@@ -441,11 +444,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -458,7 +456,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:nazastarool:509": {
         "cache": {
@@ -488,7 +486,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 123,
             "defend": 124,
@@ -507,11 +507,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -524,7 +519,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:hajedy": {
         "cache": {
@@ -2004,7 +1999,8 @@
             "stab": 14,
             "slash": 18,
             "crush": 15,
-            "magic": -4
+            "magic": -4,
+            "ranged": 15
         },
         "animations": {
             "attack": 428,
@@ -2017,7 +2013,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2562,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2026,9 +2022,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:black_knight_captain": {
         "cache": {
@@ -2599,7 +2599,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2548,
-                "defend": 516,
+                "defend": 23,
                 "death": 512
             }
         },
@@ -2613,6 +2613,7 @@
         "drop_source": "OSRS wiki \"Weaponsmaster\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:straven": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Straven",
             "models": [215, 246, 292, 151, 176, 254, 181, 322],
@@ -2652,7 +2653,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2837,13 +2838,16 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 123,
             "defend": 124,
             "death": 126
         },
         "combat": {
+            "___falls": "As every monster: a tick after the blow, gone two later. Films of March 2013 (N1KQVyVwFyA, 7:54.9 to 7:57.9; _Vly6Ed2PlE, 9:08.9 to 9:11.9) have it gone five ticks after, but show the ghosts as remade after our cache: their death is ghost_update_normal_death (5534), 1.8 seconds long and lying four ticks in OSRS, where ours is ghost_death (126), over in 0.36.",
             "type": "melee",
             "attack_type": "crush",
             "max_range": 7,
@@ -3068,7 +3072,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 64,
             "defend": 65,
@@ -3085,10 +3091,17 @@
                 "attack": 397,
                 "defend": 399,
                 "death": 398
-            }
+            },
+            "experience_share": 0.25
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes, Looting bag; left out, no item id on the wiki to match by: Crest part (Johnathon)"
+        "drop_table": [
+            {
+                "itemKey": "rs:ashes",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Chronozon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 170; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; left out, no item id on the wiki to match by: Crest part (Johnathon); plain ashes, which its Vile ashes replaced on 16 June 2021"
     },
     "rs:johnathon": {
         "cache": {
@@ -3217,7 +3230,8 @@
         },
         "defensive_stats": {
             "slash": 1,
-            "crush": 1
+            "crush": 1,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -3299,7 +3313,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -3309,7 +3324,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "slash",
-            "attack_range": 19,
+            "attack_range": 1,
             "max_range": 21,
             "demon": true,
             "sounds": {
@@ -3486,7 +3501,8 @@
             "speed": 6,
             "attack": 19,
             "strength": 8,
-            "ranged": 8
+            "ranged": 0,
+            "ranged_strength": 8
         },
         "defensive_stats": {
             "stab": 18,
@@ -3500,16 +3516,23 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 10,
+            "projectile": {
+                "launch": 18,
+                "travel": 9,
+                "profile": "arrow"
+            },
             "max_range": 20,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2693,
+                "defend": 513,
                 "death": 512
-            }
+            },
+            "___unverified": "UNVERIFIED (CB-67): a ranged strength of 8, for up to 6, is Lost City 377's, as the archer's in the same clothes; the OSRS wiki says he hits up to 4, which 40 in Ranged cannot give with any arrow. A film or recording of one shooting would settle it."
         },
         "drop_table": [
             {
@@ -3703,7 +3726,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 16
+            "ranged": 0,
+            "ranged_strength": 16
         },
         "defensive_stats": {
             "magic": 6,
@@ -3714,17 +3738,24 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 18,
+                "travel": 9,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:iron_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2693,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -3765,7 +3796,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 22
+            "ranged": 0,
+            "ranged_strength": 22
         },
         "defensive_stats": {
             "magic": 24,
@@ -3776,17 +3808,24 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 20,
+                "travel": 11,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:steel_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2693,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -3827,7 +3866,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 31
+            "ranged": 0,
+            "ranged_strength": 31
         },
         "defensive_stats": {
             "magic": 20,
@@ -3838,17 +3878,24 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 21,
+                "travel": 12,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:mithril_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2693,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -3889,7 +3936,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 49
+            "ranged": 0,
+            "ranged_strength": 49
         },
         "defensive_stats": {
             "magic": 34,
@@ -3900,17 +3948,24 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 22,
+                "travel": 13,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:adamant_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2693,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -5101,7 +5156,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 309,
             "defend": 312,
@@ -5117,8 +5174,9 @@
                 "death": 471
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Wormbrain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Map part (Lozar)"
+        "___nothing": {
+            "drops": "the piece of the map alone (tip.it's bestiary, October 2006 (research/captures/tipit_2006)), which comes with Dragon Slayer"
+        }
     },
     "rs:oracle": {
         "cache": {
@@ -5183,7 +5241,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4933,
             "defend": 4934,
@@ -5206,8 +5266,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "RuneScape wiki \"Giant rat\", 26 November 2006, which names Melzar's Maze; Lost City 377 the same. The key is Dragon Slayer's (melzars-maze.ts)"
     },
     "rs:ghost:749": {
         "cache": {
@@ -5257,8 +5323,9 @@
                 "death": 438
             }
         },
-        "drop_table": [],
-        "drop_source": "OSRS wiki \"Ghost\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails"
+        "___nothing": {
+            "drops": "of itself nothing, as every ghost (Lost City 377): the key it holds in Melzar's Maze comes with Dragon Slayer"
+        }
     },
     "rs:skeleton:750": {
         "cache": {
@@ -5279,12 +5346,12 @@
             "ambient": 5
         },
         "killable": true,
-        "respawn_time": 70,
+        "respawn_time": 140,
         "skills": {
-            "hitpoints": 17,
-            "attack": 24,
-            "strength": 24,
-            "defence": 24
+            "hitpoints": 29,
+            "attack": 15,
+            "strength": 18,
+            "defence": 17
         },
         "offensive_stats": {
             "speed": 4,
@@ -5311,7 +5378,7 @@
             "aggression_radius": 1,
             "undead": true,
             "sounds": {
-                "attack": 776,
+                "attack": 2548,
                 "defend": 779,
                 "death": 777
             }
@@ -5451,9 +5518,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:zombie:751": {
         "cache": {
@@ -5656,7 +5727,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -5831,7 +5903,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "defend": 425,
             "death": 836
@@ -5873,7 +5947,7 @@
             "hunts_any_level": true,
             "sounds": {
                 "attack": 2565,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -5953,7 +6027,8 @@
         "defensive_stats": {
             "stab": 2,
             "slash": 1,
-            "crush": 3
+            "crush": 3,
+            "ranged": 0
         },
         "animations": {
             "attack": 422,
@@ -6550,20 +6625,22 @@
         "defensive_stats": {
             "stab": 16,
             "slash": 27,
-            "crush": 22
+            "crush": 22,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
             "defend": 398,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 7,
             "sounds": {
                 "attack": 2498,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             }
         },
@@ -6733,7 +6810,8 @@
         "defensive_stats": {
             "stab": 30,
             "slash": 39,
-            "crush": 30
+            "crush": 30,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -6746,7 +6824,7 @@
             "max_range": 3,
             "sounds": {
                 "attack": 2548,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6837,7 +6915,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 425,
@@ -6849,7 +6929,7 @@
             "max_range": 5,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6858,14 +6938,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:tanner": {
         "cache": {
@@ -7297,7 +7372,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 424,
@@ -7311,7 +7388,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7320,24 +7397,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_shirt",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_robe",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_boots",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Rowdy slave\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 10; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Rowdy slave\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 10; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Slave shirt left out: it drops for who carries none (rowdy-slave.plugin.ts); its Slave robe left out: it drops for who carries none (rowdy-slave.plugin.ts); its Slave boots left out: it drops for who carries none (rowdy-slave.plugin.ts)"
     },
     "rs:unnamed_828": {
         "cache": {
@@ -7416,13 +7478,14 @@
             "defend": 388,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 5,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 28,
                 "death": 512
             }
         },
@@ -7431,14 +7494,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:metal_key",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Mercenary Captain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Mercenary Captain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Metal key left out: it goes into the pack of who has none (mercenary-captain.plugin.ts)"
     },
     "rs:captain_siad": {
         "cache": {
@@ -7600,7 +7658,7 @@
             "max_range": 5,
             "sounds": {
                 "attack": 2548,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7657,7 +7715,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -7680,14 +7740,9 @@
                 "itemKey": "rs:bones_wolf",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:wolf_bone",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Desert Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Desert Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 27; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Wolf bone left out: it drops only for Rag and Bone Man"
     },
     "rs:ugthanki": {
         "cache": {
@@ -7715,7 +7770,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 49,
             "defend": 50,
@@ -7810,6 +7867,7 @@
             "defend": 388,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
@@ -7818,7 +7876,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 28,
                 "death": 512
             }
         },
@@ -8009,7 +8067,8 @@
         "defensive_stats": {
             "stab": 10,
             "slash": 21,
-            "crush": 16
+            "crush": 16,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -8171,14 +8230,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Ogre chieftain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 81; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Ogre chieftain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 81; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:og": {
         "cache": {
@@ -8251,20 +8305,22 @@
         "defensive_stats": {
             "stab": 15,
             "slash": 27,
-            "crush": 21
+            "crush": 21,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
             "defend": 360,
             "death": 361
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 22,
                 "death": 450
             }
         },
@@ -8416,14 +8472,9 @@
                 "itemKey": "rs:ogre_tooth",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gorad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Gorad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:ogre_guard": {
         "cache": {
@@ -8524,7 +8575,8 @@
         "defensive_stats": {
             "stab": 13,
             "slash": 24,
-            "crush": 19
+            "crush": 19,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
@@ -8816,20 +8868,22 @@
         "defensive_stats": {
             "stab": 13,
             "slash": 24,
-            "crush": 19
+            "crush": 19,
+            "ranged": 0
         },
         "animations": {
             "attack": 359,
             "defend": 360,
             "death": 361
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 3,
             "sounds": {
                 "attack": 2509,
-                "defend": 516,
+                "defend": 22,
                 "death": 450
             }
         },
@@ -8976,14 +9030,9 @@
                 "frequency": "1/7060.2",
                 "amount": 1,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:ogre_ribs",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Enclave guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
+        "drop_source": "OSRS wiki \"Enclave guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 83; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Ogre ribs left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Ensouled ogre head, Long bone, Curved bone"
     },
     "rs:ogre_shaman": {
         "cache": {
@@ -9009,7 +9058,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 359,
             "defend": 360,
@@ -9027,11 +9078,12 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "RuneScape wiki \"Ogre shaman\", 17 December 2007. UNVERIFIED (MF-153): that he left big bones before his rework of 5 December 2006 too, as every other ogre did"
     },
     "rs:watchtower_wizard": {
         "cache": {
@@ -9052,6 +9104,7 @@
         }
     },
     "rs:ogre_trader": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Ogre trader",
             "models": [2878, 2874],
@@ -9096,10 +9149,150 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "the ogre's own table (rs:ogre): tip.it, 12 October 2006, has the very same eleven seeds on the page of the level 53 ogre (243) and on theirs (97); how often is OSRS's of today for the ogre, UNVERIFIED (MF-152). They leave them killed: nothing is stolen from them (rune-js-research, BONES-ONLY-2006.md)"
     },
     "rs:ogre_merchant": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Ogre merchant",
             "models": [2878, 2874],
@@ -9144,10 +9337,150 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "the ogre's own table (rs:ogre): tip.it, 12 October 2006, has the very same eleven seeds on the page of the level 53 ogre (243) and on theirs (100, as level 60); how often is OSRS's of today for the ogre, UNVERIFIED (MF-152). They leave them killed: nothing is stolen from them (rune-js-research, BONES-ONLY-2006.md)"
     },
     "rs:ogre_trader:875": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Ogre trader",
             "models": [2878, 2874],
@@ -9192,10 +9525,150 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "the ogre's own table (rs:ogre): tip.it, 12 October 2006, has the very same eleven seeds on the page of the level 53 ogre (243) and on theirs (97); how often is OSRS's of today for the ogre, UNVERIFIED (MF-152). They leave them killed: nothing is stolen from them (rune-js-research, BONES-ONLY-2006.md)"
     },
     "rs:ogre_trader:876": {
+        "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Ogre trader",
             "models": [2878, 2874],
@@ -9240,8 +9713,147 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/51.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/53.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/56.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/76.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/83.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:wildblood_seed",
+                "frequency": "1/85.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/112.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/126.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/181",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/207.7",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/243.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/261.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:belladonna_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/392.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/543.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cactus_seed",
+                "frequency": "1/588.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/784.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/1412",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/1765.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/2353.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/3530.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/7060.2",
+                "amount": 1,
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "the ogre's own table (rs:ogre): tip.it, 12 October 2006, has the very same eleven seeds on the page of the level 53 ogre (243) and on theirs (97); how often is OSRS's of today for the ogre, UNVERIFIED (MF-152). They leave them killed: nothing is stolen from them (rune-js-research, BONES-ONLY-2006.md)"
     },
     "rs:tower_guard": {
         "cache": {
@@ -9276,20 +9888,22 @@
         "defensive_stats": {
             "stab": 23,
             "slash": 35,
-            "crush": 28
+            "crush": 28,
+            "ranged": 0
         },
         "animations": {
             "attack": 386,
             "defend": 388,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "max_range": 11,
             "sounds": {
                 "attack": 2549,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             }
         },
@@ -9455,7 +10069,8 @@
         "defensive_stats": {
             "stab": 39,
             "slash": 31,
-            "crush": 34
+            "crush": 34,
+            "ranged": 0
         },
         "animations": {
             "attack": 395,
@@ -9828,7 +10443,8 @@
         "defensive_stats": {
             "stab": 5,
             "slash": 6,
-            "crush": 8
+            "crush": 8,
+            "ranged": 0
         },
         "animations": {
             "attack": 390,
@@ -9841,7 +10457,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2548,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9903,7 +10519,8 @@
         "defensive_stats": {
             "stab": 5,
             "slash": 6,
-            "crush": 8
+            "crush": 8,
+            "ranged": 0
         },
         "animations": {
             "attack": 419,
@@ -9916,7 +10533,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9960,7 +10577,8 @@
         "defensive_stats": {
             "stab": 5,
             "slash": 6,
-            "crush": 8
+            "crush": 8,
+            "ranged": 0
         },
         "animations": {
             "attack": 414,
@@ -9973,7 +10591,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -10041,7 +10659,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 255,
             "defend": 256,
@@ -10082,7 +10702,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 143,
             "defend": 144,
@@ -10125,7 +10747,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 4925,
             "defend": 4927,
@@ -10166,7 +10790,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 75,
             "defend": 76,
@@ -10378,7 +11004,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 415,
@@ -10393,7 +11021,7 @@
             "aggression_radius": 3,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -10430,7 +11058,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 422,
             "defend": 415,
@@ -10445,7 +11075,7 @@
             "aggression_radius": 3,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -10479,7 +11109,9 @@
         "offensive_stats": {
             "speed": 4
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 191,
             "defend": 193,
@@ -10591,10 +11223,9 @@
             "max_range": 12,
             "aggressive": true,
             "aggression_radius": 5,
-            "hunts_any_level": true,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -10834,7 +11465,9 @@
             "attack": 7,
             "strength": 3
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 414,
             "defend": 415,
@@ -10846,7 +11479,7 @@
             "max_range": 40,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -10892,7 +11525,9 @@
             "attack": 7,
             "strength": 3
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 414,
             "defend": 415,
@@ -10904,7 +11539,7 @@
             "max_range": 5,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -10948,7 +11583,9 @@
             "attack": 8,
             "strength": 10
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 428,
             "defend": 431,
@@ -10960,7 +11597,7 @@
             "max_range": 40,
             "sounds": {
                 "attack": 2562,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -11034,7 +11671,9 @@
         "offensive_stats": {
             "speed": 5
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "defend": 65,
             "death": 67
@@ -11071,7 +11710,7 @@
                     },
                     "impact": 197,
                     "impact_height": 0,
-                    "impact_sound": 132,
+                    "sound": 132,
                     "miss_sound": 227,
                     "max_hit": 18
                 }
@@ -11116,20 +11755,23 @@
             "attack": 7,
             "strength": 3
         },
-        "defensive_stats": {},
+        "defensive_stats": {
+            "ranged": 0
+        },
         "animations": {
             "attack": 414,
             "defend": 415,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 40,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
-                "death": 512
+                "defend": 664,
+                "death": 663
             }
         },
         "drop_table": [
@@ -11184,7 +11826,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "attack_range": 10,
+            "attack_range": 1,
             "max_range": 15,
             "aggressive": true,
             "aggression_radius": 1,
@@ -11195,14 +11837,10 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:chunk_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"San Tojalon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
+        "drop_source": "OSRS wiki \"San Tojalon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Chunk of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:irvig_senay": {
         "cache": {
@@ -11258,14 +11896,10 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:hunk_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Irvig Senay\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 100; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
+        "drop_source": "OSRS wiki \"Irvig Senay\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 100; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Hunk of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:ranalph_devere": {
         "cache": {
@@ -11320,14 +11954,10 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:lump_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Ranalph Devere\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
+        "drop_source": "OSRS wiki \"Ranalph Devere\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Lump of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:boulder": {
         "cache": {
@@ -11511,7 +12141,8 @@
         "defensive_stats": {
             "stab": -100,
             "slash": -100,
-            "crush": -100
+            "crush": -100,
+            "ranged": -100
         },
         "animations": {
             "attack": 4933,
@@ -11533,10 +12164,17 @@
                 "itemKey": "rs:bones:2530",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "___unverified": "UNVERIFIED (MT-6): Lost City 377's raw rat meat; a guide of December 2005 says these rats drop runes. A video of a rat's drop on Tutorial Island would settle it.",
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
         ]
     },
     "rs:chicken:951": {
+        "___unverified": "UNVERIFIED (NS-62): the 2021 rows of a level 3 chicken disagree on its ranged defence (0 or -42); 0. Which OSRS chicken this one is would settle it.",
         "cache": {
             "name": "Chicken",
             "models": [2849],
@@ -11729,6 +12367,47 @@
             },
             "options": ["Talk-to", null, null, null, null],
             "render_priority": true
+        },
+        "skills": {
+            "hitpoints": 255,
+            "attack": 50,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 928
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_range": 1,
+            "projectile": {
+                "travel": 33,
+                "profile": {
+                    "start_height": 45,
+                    "end_height": 40,
+                    "delay": 51,
+                    "slope": 25,
+                    "length": 5,
+                    "offset": 11,
+                    "step": 5
+                }
+            },
+            "attacks": [{ "type": "ranged", "attack_range": 1, "max_hit": 1 }],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "attack": 2708
+            }
         }
     },
     "rs:mubariz": {
@@ -12158,6 +12837,9 @@
                 "defend": 539,
                 "death": 538
             }
+        },
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) and Lost City 377 have nothing"
         }
     },
     "rs:blessed_giant_rat": {
@@ -12199,6 +12881,8 @@
             "attack_type": "stab",
             "max_range": 8,
             "aggressive": true,
+            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
+            "aggression_radius": 2,
             "sounds": {
                 "attack": 710,
                 "defend": 713,
@@ -12212,12 +12896,12 @@
                 "amount": 1
             },
             {
-                "itemKey": "rs:giant_rat_bone",
+                "itemKey": "rs:raw_rat_meat",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Blessed giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 9; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "tip.it, 12 October 2006 (page 209, Underground Pass: rat meat for certain); OSRS has bones alone today"
     },
     "rs:slave": {
         "cache": {
@@ -12412,13 +13096,14 @@
             "defend": 388,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -12637,9 +13322,13 @@
                 "frequency": "1/349525.33",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Jerro\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Jerro)"
+        "drop_source": "OSRS wiki \"Sir Jerro\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, no item id on the wiki to match by: Paladin's badge (Sir Jerro)"
     },
     "rs:sir_carl": {
         "cache": {
@@ -12683,13 +13372,14 @@
             "defend": 388,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -12908,9 +13598,13 @@
                 "frequency": "1/349525.33",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Carl\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Carl)"
+        "drop_source": "OSRS wiki \"Sir Carl\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, no item id on the wiki to match by: Paladin's badge (Sir Carl)"
     },
     "rs:sir_harry": {
         "cache": {
@@ -12954,13 +13648,14 @@
             "defend": 388,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -13179,9 +13874,13 @@
                 "frequency": "1/349525.33",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Harry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Harry)"
+        "drop_source": "OSRS wiki \"Sir Harry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, no item id on the wiki to match by: Paladin's badge (Sir Harry)"
     },
     "rs:half_soulless": {
         "cache": {
@@ -13323,6 +14022,9 @@
                 "defend": 539,
                 "death": 538
             }
+        },
+        "___nothing": {
+            "drops": "Iban's blood alone (tip.it's bestiary, October 2006 (research/captures/tipit_2006)), which comes with Underground Pass"
         }
     },
     "rs:othainian": {
@@ -13351,7 +14053,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -13373,12 +14076,12 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:amulet_of_othanian",
+                "itemKey": "rs:ashes",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes"
+        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021; its Amulet of othanian left out: Underground Pass's, for who has found the doll"
     },
     "rs:doomion": {
         "cache": {
@@ -13406,7 +14109,8 @@
             "speed": 4
         },
         "defensive_stats": {
-            "magic": -10
+            "magic": -10,
+            "ranged": 0
         },
         "animations": {
             "attack": 64,
@@ -13428,11 +14132,11 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:amulet_of_doomion",
+                "itemKey": "rs:ashes",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Vile ashes"
+        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021; its Amulet of doomion left out: Underground Pass's, for who has found the doll"
     }
 }

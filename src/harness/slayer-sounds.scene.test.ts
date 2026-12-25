@@ -71,3 +71,32 @@ describe('a zygomite throwing its spores', () => {
         expect(seen.some(o => o.type === 'message.PlaySound' && Number(o.soundId) === 1965)).toBe(true);
     });
 });
+
+/** An aberrant specter's goo makes goo_hit (273) as it lands, by Jagex's name for it. */
+describe("an aberrant specter's goo", () => {
+    let scene: Scene;
+    let heard: number[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 431 });
+        scene.placePlayer({
+            at: AT,
+            skills: { defence: 1, magic: 1, hitpoints: 99, slayer: 99 },
+            settings: { autoRetaliateEnabled: false },
+        });
+        const specter = await scene.spawnNpc('rs:aberrant_specter', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
+        const { time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 2000);
+        turnOn(specter as Npc, me);
+        heard = (await time.advance(24)).observations.filter(o => o.type === 'message.PlaySound').map(o => Number(o.soundId));
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is heard as it lands', () => {
+        expect(heard).toContain(273);
+    });
+});

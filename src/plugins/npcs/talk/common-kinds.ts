@@ -4,8 +4,8 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
-import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * The common kinds of NPC that have a conversation of their own: monks, barbarians, gnomes and gnome women. Lines from
@@ -20,6 +20,7 @@ const HUMAN_CASTHEAL = 709;
 
 /** The monk's healing: two hitpoints and a fifth of the player's level, no higher than it (2004Scape's stat_heal). */
 const monkHeals = (player: Player, npc: Npc): void => {
+    // UNVERIFIED (MT-64), heard in no recording and on no film: heal by Lost City 377 alone.
     player.playSound('rs:sound/heal');
     player.playGraphics(HEAL_CASTING);
     npc.playAnimation(HUMAN_CASTHEAL);
@@ -141,6 +142,12 @@ export const gnomeWomanTalk = (player: Player): DialogueTree[] => [
 ];
 
 export const MONKS = ['rs:monk', 'rs:monk:281', 'rs:monk:651', 'rs:monk:803'];
-export const BARBARIANS = ['rs:barbarian'];
+/**
+ * Those of the Long Hall, and the men and women Barbarian Village got when it was rebuilt (3246 to 3263, `fai_barbarian_*`):
+ * the OSRS wiki's Transcript:Barbarian (rev 15430777) is one page for them all. 3254 is Hunding.
+ */
+const VILLAGE_BARBARIANS = Array.from({ length: 18 }, (_, i) => 3246 + i).filter(id => id !== 3254);
+export const BARBARIANS = ['rs:barbarian', ...VILLAGE_BARBARIANS.map(id => `rs:barbarian:${id}`)];
 export const GNOMES = ['rs:gnome', 'rs:gnome:67', 'rs:gnome:68'];
+/** The Stronghold's troops (479, and 480 the darker-skinned); the Battlefield's 2247/2248 offer no Talk-to. */
 export const GNOME_WOMEN = ['rs:gnome_woman', 'rs:gnome_woman:169'];

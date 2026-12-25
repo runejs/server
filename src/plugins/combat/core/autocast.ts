@@ -1,21 +1,18 @@
 import { setVarbit } from '@engine/util/varbits';
 import type { Player } from '@engine/world/actor/player/player';
-import { attackStyleTables, selectStyle, weaponStyleOf } from './attack-styles';
 import * as table from '../../../../data/config/combat-spells.json';
+import { attackStyleTables, selectStyle, selectedStyle, weaponStyleOf } from './attack-styles';
 import { type Spellbook, spellbookOf } from './spellbook';
 import { type CombatSpell, spellByKey } from './spells';
 import { wieldedWeapon } from './weapons';
 
 /**
- * The varbit the staff's combat tab reads to show a spell chosen for autocast.
+ * The varbit that says a staff casts defensively, Jagex's `autocast_defmode`. The staff tab's upper Spell button is lit
+ * when it is 1, the lower when it and the attack style (varp 43) together make 3.
  */
-export const AUTOCAST_VARBIT = 2668;
+export const DEFENSIVE_CASTING_VARBIT = 2668;
 
-/**
- * The staff tab's text that names the chosen spell.
- */
-export const STAFF_TAB_WIDGET = 90;
-export const STAFF_SPELL_TEXT = 11;
+const STAFF_TAB_WIDGET = 90;
 
 /**
  * A staff's spell list, as `data/config/combat-spells.json` writes it: the interface, its Cancel, and which spell
@@ -31,6 +28,13 @@ export interface AutocastList {
 }
 
 export const autocastLists: readonly AutocastList[] = (table as unknown as { autocastLists: AutocastList[] }).autocastLists;
+
+/** Where the staff tab shows the chosen spell on its lower Spell button, and how much further on the upper one's are. */
+export const staffTab = (
+    table as unknown as {
+        staffTab: { book: number; text: number; upperLayers: number; upperText: number; layers: Record<string, number> };
+    }
+).staffTab;
 
 const STANDARD_LIST = autocastLists.find(list => list.weapons === undefined)!;
 
@@ -66,28 +70,74 @@ export const isAutocasting = (player: Player): boolean => {
     return style?.stance === 'autocast' && autocastSpellOf(player) !== null;
 };
 
+/** Which of the staff tab's two Spell buttons opened the spell list the player has up. */
+const listOpenedDefensively = new WeakSet<Player>();
+
+/** Remembers the Spell style whose button opened the list, for the spell chosen there. */
+export const openedSpellList = (player: Player, defensive: boolean): void => {
+    if (defensive) {
+        listOpenedDefensively.add(player);
+    } else {
+        listOpenedDefensively.delete(player);
+    }
+};
+
+/** Tells the staff tab whether the selected style casts defensively: whenever a style is chosen or the tab is shown. */
+export const showDefensiveCasting = (player: Player): void => {
+    setVarbit(player, DEFENSIVE_CASTING_VARBIT, selectedStyle(player).style.defensive ? 1 : 0);
+};
+
 /**
- * Sets the staff to cast the spell: the tab shows it and its Spell style is selected.
+ * Shows the spell on the button it was chosen with, or takes it off again: its icon and hover text for the plain book's, and its
+ * name (Lost City 377's auto_cast.rs2). The client builds the tab anew whenever another stands in its place.
+ *
+ * UNVERIFIED (CB-30): that the other button keeps its book and the word "Spell", which is 2009scape's (WeaponInterface.java,
+ * selectAutoSpell). A film of the staff tab after 31 October 2006 with a spell chosen would settle it.
+ */
+const showOnButton = (player: Player, spell: CombatSpell, shown: boolean): void => {
+    const upper = player.savedMetadata.autocastDefensively === true;
+    const further = upper ? staffTab.upperLayers : 0;
+    const layer = staffTab.layers[spell.key];
+    if (layer !== undefined) {
+        player.outgoingPackets.toggleWidgetVisibility(STAFF_TAB_WIDGET, staffTab.book + further, shown);
+        player.outgoingPackets.toggleWidgetVisibility(STAFF_TAB_WIDGET, layer + further, !shown);
+    }
+    player.outgoingPackets.updateWidgetString(STAFF_TAB_WIDGET, upper ? staffTab.upperText : staffTab.text, shown ? spell.name : 'Spell');
+};
+
+/** Shows the spell the staff is set to on its tab, which has just been put up. */
+export const showAutocast = (player: Player): void => {
+    const spell = autocastSpellOf(player);
+    if (spell) {
+        showOnButton(player, spell, true);
+    }
+};
+
+/**
+ * Sets the staff to cast the spell, by the Spell style that opened the list. The tab shows it when it is put up again.
  */
 export const setAutocast = (player: Player, spell: CombatSpell): void => {
     player.savedMetadata.autocastSpell = spell.key;
     const weaponStyle = weaponStyleOf(player);
-    const index = attackStyleTables[weaponStyle].styles.findIndex(style => style.stance === 'autocast');
+    const defensive = listOpenedDefensively.has(player);
+    player.savedMetadata.autocastDefensively = defensive;
+    const index = attackStyleTables[weaponStyle].styles.findIndex(
+        style => style.stance === 'autocast' && (style.defensive ?? false) === defensive,
+    );
     if (index !== -1) {
         selectStyle(player, weaponStyle, index);
     }
-    setVarbit(player, AUTOCAST_VARBIT, 1);
-    player.outgoingPackets.updateWidgetString(STAFF_TAB_WIDGET, STAFF_SPELL_TEXT, spell.name);
+    showDefensiveCasting(player);
 };
 
 /**
  * Forgets the autocast spell, as putting the staff down or running out of runes does.
  */
 export const clearAutocast = (player: Player): void => {
-    if (player.savedMetadata.autocastSpell === undefined) {
-        return;
+    const spell = autocastSpellOf(player);
+    if (spell) {
+        showOnButton(player, spell, false);
     }
     delete player.savedMetadata.autocastSpell;
-    setVarbit(player, AUTOCAST_VARBIT, 0);
-    player.outgoingPackets.updateWidgetString(STAFF_TAB_WIDGET, STAFF_SPELL_TEXT, 'Spell');
+    delete player.savedMetadata.autocastDefensively;
 };

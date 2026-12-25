@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:gull:1324",
+        "spawn_x": 2635,
+        "spawn_y": 2635,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3799",
+        "spawn_x": 2648,
+        "spawn_y": 2665,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3797",
+        "spawn_x": 2649,
+        "spawn_y": 2659,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:void_knight:3786",
+        "spawn_x": 2654,
+        "spawn_y": 2663,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3791",
+        "spawn_x": 2656,
+        "spawn_y": 2658,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3802",
+        "spawn_x": 2658,
+        "spawn_y": 2647,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3798",
+        "spawn_x": 2658,
+        "spawn_y": 2652,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3790",
+        "spawn_x": 2658,
+        "spawn_y": 2668,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:void_knight:3787",
+        "spawn_x": 2659,
+        "spawn_y": 2665,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3800",
+        "spawn_x": 2659,
+        "spawn_y": 2676,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:void_knight:3788",
+        "spawn_x": 2662,
+        "spawn_y": 2649,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:void_knight:3789",
+        "spawn_x": 2662,
+        "spawn_y": 2653,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3793",
+        "spawn_x": 2662,
+        "spawn_y": 2661,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3794",
+        "spawn_x": 2666,
+        "spawn_y": 2651,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3792",
+        "spawn_x": 2667,
+        "spawn_y": 2654,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3796",
+        "spawn_x": 2667,
+        "spawn_y": 2660,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:squire:3795",
+        "spawn_x": 2668,
+        "spawn_y": 2651,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior:1318",
+        "spawn_x": 2685,
+        "spawn_y": 2685,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

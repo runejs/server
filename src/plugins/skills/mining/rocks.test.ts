@@ -1,6 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
+import { respawnTicks } from '@engine/world/skill-util/respawn';
+import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import { PICKAXES } from './pickaxes';
-import { CREST_MINE, ROCKS, ROCKS1, ROCKS2, type Rock, emptyRockIds, inCrestMine, respawnTicks, rockFor, rockIds } from './rocks';
+import { CREST_MINE, ROCKS, ROCKS1, ROCKS2, type Rock, emptyRockIds, inCrestMine, rockFor, rockIds } from './rocks';
 
 const rock = (oreName: string): Rock => ROCKS.find(candidate => candidate.oreName === oreName)!;
 
@@ -42,8 +44,8 @@ describe('the rocks (Lost City 377 mine.dbrow)', () => {
         expect(rockFor(second)?.objects.get(second)).toBe(ROCKS2);
     });
 
-    it('empties blurite and the gem rock to rocks2', () => {
-        expect(rockFor(2110)?.objects.get(2110)).toBe(ROCKS2);
+    it("empties blurite to its own stone's empty rock, and the gem rock to rocks2", () => {
+        expect(rockFor(2110)?.objects.get(2110)).toBe(10587);
         expect(rockFor(2111)?.objects.get(2111)).toBe(ROCKS2);
     });
 
@@ -69,19 +71,59 @@ describe('the rocks (Lost City 377 mine.dbrow)', () => {
     });
 });
 
-describe('respawn time (Lost City scale_by_playercount)', () => {
-    it('is the base on an empty world', () => {
-        expect(respawnTicks(2400, 0)).toBe(2400);
+describe('the quarry (OSRS)', () => {
+    it.each([
+        [
+            'sandstone',
+            35,
+            [
+                ['rs:sandstone_10kg', 60],
+                ['rs:sandstone_5kg', 50],
+                ['rs:sandstone_2kg', 40],
+                ['rs:sandstone_1kg', 30],
+            ],
+        ],
+        [
+            'granite',
+            45,
+            [
+                ['rs:granite:5kg', 75],
+                ['rs:granite:2kg', 60],
+                ['rs:granite', 50],
+            ],
+        ],
+        ['limestone', 10, [['rs:limestone', 26.5]]],
+    ])('%s: level %d, its pieces from the biggest', (name, level, pieces) => {
+        const found = rock(name);
+        expect(found.level).toBe(level);
+        expect([found, ...(found.smaller ?? [])].map(piece => [piece.ore, piece.experience])).toEqual(pieces);
     });
 
-    it('rounds down as players come', () => {
+    it('leaves limestone in three stages, none of them empty but the last', () => {
+        expect([...rock('limestone').objects]).toEqual([
+            [4027, 4028],
+            [4028, 4029],
+            [4029, 4030],
+        ]);
+        expect(emptyRockIds()).toEqual(expect.arrayContaining([4030, 10944, 10945]));
+        expect(rockIds().filter(id => emptyRockIds().includes(id))).toEqual([]);
+    });
+});
+
+describe('respawn time (Lost City scale_by_playercount)', () => {
+    it('is a tick under the base on an empty world, and with a player on it', () => {
+        expect(respawnTicks(2400, 0)).toBe(2399);
         expect(respawnTicks(10, 1)).toBe(9);
-        expect(respawnTicks(100, 1000)).toBe(75);
+    });
+
+    it('shortens as players come', () => {
+        expect(respawnTicks(10, 400)).toBe(8);
+        expect(respawnTicks(100, 1000)).toBe(74);
     });
 
     it('halves at 2000 players and goes no lower', () => {
-        expect(respawnTicks(800, 2000)).toBe(400);
-        expect(respawnTicks(800, 5000)).toBe(400);
+        expect(respawnTicks(800, 2000)).toBe(399);
+        expect(respawnTicks(800, 5000)).toBe(399);
     });
 });
 
@@ -109,4 +151,111 @@ describe('the pickaxes', () => {
     it("swing Jagex's human_mining_<metal>_pickaxe animations", () => {
         expect([...PICKAXES].reverse().map(pickaxe => pickaxe.animation)).toEqual([625, 626, 627, 629, 628, 624]);
     });
+});
+
+/** The vein colours of the cache's rocks, by the ore they show (recolour 24 of the rock models). */
+const VEINS: Record<number, string> = {
+    0: 'coal',
+    53: 'tin',
+    57: 'tin',
+    74: 'silver',
+    2576: 'iron',
+    3776: 'copper',
+    4645: 'copper',
+    6589: 'clay',
+    6705: 'clay',
+    7366: 'silver',
+    8128: 'gold',
+    8885: 'gold',
+    10508: 'coal',
+    21662: 'adamantite',
+    34099: 'runite',
+    39869: 'blurite',
+    43297: 'mithril',
+    55201: 'gems',
+};
+const VEIN = 24;
+/** The stone's own colour in the rock models that have one to recolour. */
+const STONES = [10299, 37];
+/** The three shapes, each modelled with a vein and, in some stones, without. */
+const SHAPES: Record<number, number> = { 3184: 0, 9528: 0, 3183: 1, 9526: 1, 3195: 2, 9527: 2 };
+
+/** Objects with a "Mine" option that stand on the map and are not mined for ore here, and why. */
+const NOT_ORE: Record<string, number[]> = {
+    "Lunar Isle's stalagmites and rock, for lunar ore: no source for them yet": [16679, 16680, 16684],
+    'Feldip Hills: plain rock for the Recipe for Disaster': [12564],
+    "Miscellania's coal, dug by the kingdom's workers": [4676],
+    "Castle Wars' collapsed tunnels": [4437],
+    'Tutorial Island': [3042, 3043],
+    "Heroes' Quest": [2634],
+    'The Tourist Trap': [2704],
+    Watchtower: [2816],
+    'Tears of Guthix': [6669, 6670, 6671],
+    'Between a Rock...': [5989, 5990, 5991],
+    'Darkness of Hallowvale': [17962],
+    'Mineral veins of no known ore': [
+        4977, 4978, 4979, 4980, 4981, 4982, 4983, 4985, 4986, 4987, 4988, 4989, 4990, 4991, 4992, 4993, 12942, 12943,
+    ],
+};
+
+describe("the cache's rocks", () => {
+    const { objectStore } = new Filestore('cache', { xteas: {} }).configStore;
+    const mineable = new Map<number, { vein?: number; stone?: number; shape?: number }>();
+    for (let id = 0; id < 19200; id++) {
+        try {
+            const object = objectStore.getObject(id);
+            if (!object?.options?.some(option => option?.toLowerCase() === 'mine')) {
+                continue;
+            }
+            const { recolorToFind, recolorToReplace, objectModels } = object.rendering ?? {};
+            const colour = (from: number) => recolorToReplace?.[recolorToFind?.indexOf(from) ?? -1];
+            mineable.set(id, {
+                vein: colour(VEIN),
+                stone: STONES.map(colour).find(found => found !== undefined),
+                shape: objectModels?.length === 1 ? SHAPES[objectModels[0]] : undefined,
+            });
+        } catch {
+            // No object by that id
+        }
+    }
+
+    it('give the ore their vein shows, and empty to the same stone and shape without a vein', () => {
+        const wrong: string[] = [];
+        for (const [id, { vein, stone, shape }] of mineable) {
+            const oreName = vein === undefined || vein === stone ? undefined : VEINS[vein];
+            if (!oreName || stone === undefined || shape === undefined) {
+                continue;
+            }
+            const found = rockFor(id);
+            const empty = mineable.get(found?.objects.get(id) ?? -1);
+            const emptied = empty?.stone === stone && empty.shape === shape && (empty.vein === undefined || empty.vein === stone);
+            if (found?.oreName !== oreName || !emptied) {
+                wrong.push(`${id} shows ${oreName}, is ${found?.oreName}, empties to ${found?.objects.get(id)}`);
+            }
+        }
+        expect(wrong).toEqual([]);
+    });
+
+    it('are all mined, or known to be empty or not ore, wherever one stands on the map', async () => {
+        const { regionStore } = new Filestore('cache', { xteas: await loadXteaRegionFiles('data/config/xteas') });
+        const standing = new Map<number, string>();
+        let squares = 0;
+        for (let x = 0; x < 256; x++) {
+            for (let y = 0; y < 256; y++) {
+                try {
+                    const objects = regionStore.getLandscapeFile(x, y)?.landscapeObjects ?? [];
+                    squares += objects.length ? 1 : 0;
+                    for (const object of objects) {
+                        standing.set(object.objectId, `${object.objectId} at ${object.x},${object.y},${object.level}`);
+                    }
+                } catch {
+                    // Not a square, or one we have no key for
+                }
+            }
+        }
+        expect(squares).toBeGreaterThan(600);
+        const known = new Set([...rockIds(), ...emptyRockIds(), ...Object.values(NOT_ORE).flat()]);
+        expect([...mineable.keys()].filter(id => standing.has(id) && !known.has(id)).map(id => standing.get(id))).toEqual([]);
+        expect([...Object.values(NOT_ORE).flat()].filter(id => !standing.has(id) || rockFor(id))).toEqual([]);
+    }, 120_000);
 });

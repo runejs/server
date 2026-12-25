@@ -1,0 +1,212 @@
+[
+    {
+        "npc": "rs:mountain_goat",
+        "spawn_x": 2832,
+        "spawn_y": 3597,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:soldier:1069",
+        "spawn_x": 2840,
+        "spawn_y": 3589,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1105",
+        "spawn_x": 2851,
+        "spawn_y": 3598,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll",
+        "spawn_x": 2852,
+        "spawn_y": 3591,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll",
+        "spawn_x": 2854,
+        "spawn_y": 3600,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rock",
+        "spawn_x": 2855,
+        "spawn_y": 3591,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_goat",
+        "spawn_x": 2856,
+        "spawn_y": 3610,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:stick",
+        "spawn_x": 2857,
+        "spawn_y": 3591,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1108",
+        "spawn_x": 2858,
+        "spawn_y": 3586,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1102",
+        "spawn_x": 2859,
+        "spawn_y": 3600,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:dung",
+        "spawn_x": 2862,
+        "spawn_y": 3588,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll",
+        "spawn_x": 2863,
+        "spawn_y": 3595,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1103",
+        "spawn_x": 2863,
+        "spawn_y": 3600,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:ash",
+        "spawn_x": 2864,
+        "spawn_y": 3588,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1107",
+        "spawn_x": 2864,
+        "spawn_y": 3595,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1108",
+        "spawn_x": 2865,
+        "spawn_y": 3595,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1109",
+        "spawn_x": 2866,
+        "spawn_y": 3595,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1110",
+        "spawn_x": 2867,
+        "spawn_y": 3595,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1104",
+        "spawn_x": 2867,
+        "spawn_y": 3600,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1111",
+        "spawn_x": 2868,
+        "spawn_y": 3595,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1112",
+        "spawn_x": 2869,
+        "spawn_y": 3595,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:thrower_troll:1105",
+        "spawn_x": 2870,
+        "spawn_y": 3600,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll",
+        "spawn_x": 2871,
+        "spawn_y": 3584,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1110",
+        "spawn_x": 2871,
+        "spawn_y": 3587,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1107",
+        "spawn_x": 2872,
+        "spawn_y": 3584,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pee_hat",
+        "spawn_x": 2872,
+        "spawn_y": 3598,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1112",
+        "spawn_x": 2873,
+        "spawn_y": 3590,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:kraka",
+        "spawn_x": 2875,
+        "spawn_y": 3598,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1111",
+        "spawn_x": 2876,
+        "spawn_y": 3586,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mountain_troll:1109",
+        "spawn_x": 2876,
+        "spawn_y": 3589,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

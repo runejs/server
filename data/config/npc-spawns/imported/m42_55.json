@@ -1,0 +1,244 @@
+[
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2706,
+        "spawn_y": 3580,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:315",
+        "spawn_x": 2714,
+        "spawn_y": 3532,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:315",
+        "spawn_x": 2714,
+        "spawn_y": 3533,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:315",
+        "spawn_x": 2716,
+        "spawn_y": 3530,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:wolf",
+        "spawn_x": 2717,
+        "spawn_y": 3569,
+        "movement_radius": 6,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:315",
+        "spawn_x": 2718,
+        "spawn_y": 3529,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2720,
+        "spawn_y": 3583,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2725,
+        "spawn_y": 3576,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2728,
+        "spawn_y": 3580,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2730,
+        "spawn_y": 3571,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:rat",
+        "spawn_x": 2730,
+        "spawn_y": 3574,
+        "movement_radius": 15,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:stanford",
+        "spawn_x": 2731,
+        "spawn_y": 3579,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cow",
+        "spawn_x": 2733,
+        "spawn_y": 3561,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:anna",
+        "spawn_x": 2734,
+        "spawn_y": 3575,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:louisa",
+        "spawn_x": 2734,
+        "spawn_y": 3581,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:highwayman",
+        "spawn_x": 2735,
+        "spawn_y": 3521,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2735,
+        "spawn_y": 3559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gossip",
+        "spawn_x": 2735,
+        "spawn_y": 3560,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2736,
+        "spawn_y": 3562,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:hobbes",
+        "spawn_x": 2736,
+        "spawn_y": 3575,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:chicken",
+        "spawn_x": 2738,
+        "spawn_y": 3560,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:812",
+        "spawn_x": 2739,
+        "spawn_y": 3577,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:david",
+        "spawn_x": 2739,
+        "spawn_y": 3581,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:guard:812",
+        "spawn_x": 2741,
+        "spawn_y": 3562,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gossip",
+        "spawn_x": 2742,
+        "spawn_y": 3555,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:frank",
+        "spawn_x": 2742,
+        "spawn_y": 3577,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:bob",
+        "spawn_x": 2748,
+        "spawn_y": 3559,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:highwayman",
+        "spawn_x": 2749,
+        "spawn_y": 3521,
+        "movement_radius": 12,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:pierre",
+        "spawn_x": 2750,
+        "spawn_y": 3576,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:sinclair_guard_dog",
+        "spawn_x": 2750,
+        "spawn_y": 3580,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:carol",
+        "spawn_x": 2734,
+        "spawn_y": 3581,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:mary",
+        "spawn_x": 2736,
+        "spawn_y": 3576,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:donovan_the_family_handyman",
+        "spawn_x": 2745,
+        "spawn_y": 3576,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:elizabeth",
+        "spawn_x": 2746,
+        "spawn_y": 3581,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,7 +1,9 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
 
@@ -33,7 +35,7 @@ const start = (player: Player): DialogueTree => [
             player => [Mood.happy, `Sure, no problem.`],
             execute(() => player.setQuestProgress(QUEST_ID, Stage.started)),
             duke => [Mood.happy, `Thank you very much, stranger. I am sure the head wizard will reward you for such an interesting find.`],
-            execute(() => player.giveItem(TALISMAN)),
+            execute(() => giveOrDrop(player, { itemId: gameId(TALISMAN), amount: 1 })),
             text => `The Duke hands you an @blu@air talisman.`,
         ],
         `Not right now.`,
@@ -50,7 +52,11 @@ const start = (player: Player): DialogueTree => [
 const onlyTask: DialogueTree = [
     duke => [
         Mood.neutral,
-        `The only task remotely approaching a quest is the delivery of that talisman I gave you to the head wizard of the Wizards' Tower, south-west of here. I suggest you deliver it to him as soon as possible. I have the oddest feeling that it is important...`,
+        `The only task remotely approaching a quest is the delivery of that talisman I gave you to the head wizard of the Wizards' Tower,`,
+    ],
+    duke => [
+        Mood.neutral,
+        `south-west of here. I suggest you deliver it to him as soon as possible. I have the oddest feeling that it is important...`,
     ],
 ];
 
@@ -59,9 +65,13 @@ const lostTalisman = (player: Player): DialogueTree => [
     player => [Mood.neutral, `No, I lost that talisman that you gave me.`],
     duke => [
         Mood.neutral,
-        `Ah, that would explain it. One of my servants found this outside, and it seemed too much of a coincidence that more than one strange object would appear on my land in such a short period of time. Please take this to the head wizard at the Wizards' Tower, south-west of here, and don't lose it this time.`,
+        `Ah, that would explain it. One of my servants found this outside, and it seemed too much of a coincidence that more than one strange`,
     ],
-    execute(() => player.giveItem(TALISMAN)),
+    duke => [
+        Mood.neutral,
+        `object would appear on my land in such a short period of time. Please take this to the head wizard at the Wizards' Tower, south-west of here, and don't lose it this time.`,
+    ],
+    execute(() => giveOrDrop(player, { itemId: gameId(TALISMAN), amount: 1 })),
     text => `The Duke hands you an @blu@air talisman.`,
 ];
 
@@ -84,12 +94,32 @@ const quests = (player: Player): DialogueTree => {
     return underWay(player);
 };
 
+/**
+ * Other quests' choices in his menu, ahead of his own (Dragon Slayer's shield, which 2004scape's duke_horacio.rs2 puts
+ * first): each quest gives its choice for the player, or none.
+ */
+/** A menu choice for the player, its text then what follows, or nothing. */
+export type DukeChoice = [] | [string, DialogueTree];
+
+const otherChoices = new Map<string, (player: Player) => DukeChoice>();
+
+/** Adds a quest's choice to the Duke's menu (once per quest). */
+export const offerAtDuke = (questId: string, choice: (player: Player) => DukeChoice): void => {
+    otherChoices.set(questId, choice);
+};
+
 export const talkToDuke: npcInteractionActionHandler = ({ player, npc }) => {
     dialogue(
         [player, { npc, key: 'duke' }],
         [
             duke => [Mood.neutral, `Greetings. Welcome to my castle.`],
-            options => [`Have you any quests for me?`, quests(player), `Where can I find money?`, money],
+            options => [
+                ...[...otherChoices.values()].flatMap(choice => choice(player)),
+                `Have you any quests for me?`,
+                quests(player),
+                `Where can I find money?`,
+                money,
+            ],
         ],
     );
 };

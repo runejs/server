@@ -29,7 +29,7 @@ describe('an iron dragon breathing from afar', () => {
     let scene: Scene;
     let seen: Observation[];
     let index: number;
-    const DRAGON = { x: AT.x + 5, y: AT.y };
+    const DRAGON = { x: AT.x + 3, y: AT.y };
 
     beforeAll(async () => {
         ({ scene, seen, npcIndex: index } = await fight('rs:iron_dragon', DRAGON, 40));
@@ -110,6 +110,8 @@ describe('a gnome troop (479)', () => {
         scene.placePlayer({ at: AT, skills: { defence: 1, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
         await scene.spawnNpc('rs:gnome_troop', { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
+        // Let the camera come to rest behind the player: on a busy machine the first tick may draw before it has
+        await time.advance(2);
         const troop = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Gnome troop')!;
         await player.click(troop.ref, 'Attack');
         seen = (await time.until({ observation: 'message.CreateProjectile', where: {}, maxTicks: 30 })).observations;

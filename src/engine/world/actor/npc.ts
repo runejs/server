@@ -9,7 +9,6 @@ import { directionData } from '@engine/world/direction';
 import type { WorldInstance } from '@engine/world/instances';
 import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import type { Position } from '@engine/world/position';
-import type { QuadtreeKey } from '@engine/world/world';
 import { v4 } from 'uuid';
 import { Actor } from './actor';
 import type { SkillName } from './skills';
@@ -19,6 +18,9 @@ import type { SkillName } from './skills';
  */
 /** 2004Scape's wanderMode: a one-in-eight chance a tick of setting off somewhere new. */
 const WANDER_CHANCE = 1 / 8;
+
+/** How often an NPC that is to wander off at once looks for a way that is open. */
+const WAYS_TRIED = 20;
 
 /** An NPC that has gone this many wandering ticks without a step, off its spawn, is put back on it (2004Scape). */
 export const WANDER_HOME_TICKS = 500;
@@ -32,6 +34,11 @@ export const npcSizeOf = (details: NpcDetails | null, id: number): number =>
  * the walk. Its ticks without a step still count towards going home.
  */
 const WANDER_WITNESS_DISTANCE = 24;
+
+/** How near a player must stay for an NPC to go on minding them: beside it, or anywhere in its sight. */
+export type MindingReach = 'beside' | 'any';
+/** Beyond this nobody sees either of the two any more. */
+const OUT_OF_SIGHT = 15;
 
 export class Npc extends Actor {
     public readonly uuid: string;
@@ -58,7 +65,6 @@ export class Npc extends Actor {
     private _name: string;
     private _combatLevel: number;
     private _movementRadius: number = 0;
-    private quadtreeKey: QuadtreeKey | null = null;
     private _exists: boolean = true;
     private npcSpawn: NpcSpawn;
     /**
@@ -163,6 +169,92 @@ export class Npc extends Actor {
         this._initialized = true;
     }
 
+    /** Whom the NPC minds ({@link minds}), and by which of its looks: none as long as it has still to turn to them. */
+    private minded: { player: Player; reach: MindingReach; look: number | null } | null = null;
+
+    /**
+     * Has the NPC mind a player: turn to them in its own next turn and stand still, till they are gone or no longer near. It is what
+     * the game does with every line an NPC says (Lost City 377's ~chatnpc: `npc_setmode(playerfaceclose)`, and `playerface` for
+     * `any`), and recorded so: turned a tick after a line said in the player's turn, in the same tick after one clicked on to; let go
+     * the tick after the player is more than a tile away, never by time or by the box that closes; and of two players the last one
+     * spoken to is minded. An NPC busy with an interaction of its own (a fight, a walk to someone) goes on with that.
+     *
+     * Only its wandering stops. A script that turns it ({@link face}) or sends it somewhere ({@link walkTo}, an interaction) ends it,
+     * though the player stays beside the NPC, until the NPC's next line.
+     */
+    public minds(player: Player, reach: MindingReach = 'beside'): void {
+        if (this.interaction.active) {
+            return;
+        }
+        this.wake();
+        this.minded = { player, reach, look: this.minded?.player === player && this.looksAtMinded() ? this.looks : null };
+    }
+
+    /** Whether it minds a player it speaks to, and so keeps still: what it does of itself, it leaves for as long. */
+    public get mindsSomebody(): boolean {
+        return this.minded !== null;
+    }
+
+    /** Whether it still looks at whom it minds of its own accord: no script has turned it since. */
+    private looksAtMinded(): boolean {
+        const { minded } = this;
+        return !!minded && minded.look === this.looks && this.metadata.faceActor === minded.player;
+    }
+
+    /** The NPC's turn as far as whom it minds goes: before its wandering, which waits for as long. */
+    private mind(): void {
+        const { minded } = this;
+        if (!minded) {
+            return;
+        }
+        const { player, reach, look } = minded;
+        if (this.interaction.active) {
+            this.mindsNobody();
+            return;
+        }
+        // One in the player's own instance is with them wherever they are; any other only in the same copy of the place
+        const together = this.instance === player.instance || this.instance === player.personalInstance;
+        const near = player.inWorld && together && player.position.level === this.position.level;
+        if (near && look === null) {
+            // Over a counter this look is all there is: the distance ends it in the next turn
+            super.face(player, false, false, false);
+            minded.look = this.looks;
+            return;
+        }
+        if (!near || this.tilesTo(player.position) > (reach === 'any' ? OUT_OF_SIGHT : 1)) {
+            this.mindsNobody();
+        }
+    }
+
+    /** Lets go of whom it minds, and looks at them no longer unless a script has it do so. */
+    private mindsNobody(): void {
+        if (this.looksAtMinded()) {
+            this.clearFaceActor();
+        }
+        this.minded = null;
+    }
+
+    public face(face: Position | Actor | null, clearWalkingQueue?: boolean, autoClear?: boolean, clearedByWalking?: boolean): void {
+        this.mindsNobody();
+        super.face(face, clearWalkingQueue, autoClear, clearedByWalking);
+    }
+
+    public walkTo(target: Actor | Position): boolean {
+        const goes = super.walkTo(target);
+        // Where there is no way it stays, and goes on minding
+        if (goes && this.walkingQueue.moving()) {
+            this.mindsNobody();
+        }
+        return goes;
+    }
+
+    /** Tiles from the nearest tile the NPC stands on: none on its own, one beside it, diagonally too. */
+    private tilesTo({ x, y }: Position): number {
+        const { size, position } = this;
+        const from = (low: number, at: number): number => Math.max(low - at, at - (low + size - 1), 0);
+        return Math.max(from(position.x, x), from(position.y, y));
+    }
+
     /** Where the NPC is wandering to, kept until it gets there or picks another (2004Scape's waypoint). */
     private wanderTo: Position | null = null;
     /** Wandering ticks without a step (2004Scape's wanderCounter), and where the NPC stood on the last one. */
@@ -195,6 +287,7 @@ export class Npc extends Actor {
             !this.scripted &&
             this.instanceId === activeWorld.globalInstance.instanceId &&
             !this.interaction.active &&
+            !this.minded &&
             !this.delayManager.isDelayed() &&
             this.tickQueue.onlyPausable
         );
@@ -216,6 +309,31 @@ export class Npc extends Actor {
         }
     }
 
+    /** Makes where it stands its home, and has it wander within so many tiles of there. */
+    public strollFromHere(radius: number): void {
+        this._initialPosition = this.position.clone();
+        this._movementRadius = radius;
+        this.initiateRandomMovement();
+    }
+
+    /** A random tile within the wander radius of the spawn; none when that is where it stands. */
+    private somewhereToWander(): Position | null {
+        const range = this.movementRadius;
+        const x = this.initialPosition.x + Math.round(random() * range * 2 - range);
+        const y = this.initialPosition.y + Math.round(random() * range * 2 - range);
+        return x !== this.position.x || y !== this.position.y ? this.initialPosition.copy().setX(x).setY(y) : null;
+    }
+
+    /** Has it wander off in its next turn, any way that is open, and not when the chance comes: one that is let out, or flees. */
+    public wanderOff(): void {
+        for (let tries = 0; tries < WAYS_TRIED; tries++) {
+            this.wanderTo = this.somewhereToWander();
+            if (this.wanderTo && this.pathfinding.naiveStep(this.position, this.wanderTo)) {
+                return;
+            }
+        }
+    }
+
     /**
      * A wandering tick, as 2004Scape's wanderMode has it: a one-in-eight chance, even mid-walk, of setting off for a
      * random tile within the wander radius of the spawn (not of where the NPC stands), then a naive step towards
@@ -223,7 +341,7 @@ export class Npc extends Actor {
      * somewhere other than its spawn, is put back on it.
      */
     public moveSomewhere(): void {
-        if (this.interaction.active) {
+        if (this.interaction.active || this.minded) {
             // Busy with something (a fight, a conversation): not wandering, and not idle either, as 2004Scape's
             // aiMode resets the wander counter every tick
             this.wanderIdleTicks = 0;
@@ -246,10 +364,7 @@ export class Npc extends Actor {
 
         if (activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, this.instance.instanceId).length !== 0) {
             if (random() < WANDER_CHANCE) {
-                const range = this.movementRadius;
-                const x = this.initialPosition.x + Math.round(random() * range * 2 - range);
-                const y = this.initialPosition.y + Math.round(random() * range * 2 - range);
-                this.wanderTo = x !== this.position.x || y !== this.position.y ? this.initialPosition.copy().setX(x).setY(y) : null;
+                this.wanderTo = this.somewhereToWander();
             }
             const step = this.wanderTo ? this.pathfinding.naiveStep(this.position, this.wanderTo) : null;
             if (step) {
@@ -280,11 +395,6 @@ export class Npc extends Actor {
 
         activeWorld.chunkManager.getChunkForWorldPosition(this.position).removeNpc(this);
         activeWorld.deregisterNpc(this);
-        if (this.quadtreeKey !== null) {
-            // Or nearby searches keep finding the corpse
-            activeWorld.npcTree.remove(this.quadtreeKey);
-            this.quadtreeKey = null;
-        }
 
         if (respawn && this.npcSpawn.respawns) {
             const npcDetails = findNpc(this.spawnedAsId);
@@ -308,6 +418,7 @@ export class Npc extends Actor {
     }
 
     public async tick(): Promise<void> {
+        this.mind();
         await super.tick();
 
         return new Promise<void>(resolve => {
@@ -340,11 +451,16 @@ export class Npc extends Actor {
         this._initialPosition = home.clone();
         this._movementRadius = movementRadius;
 
+        this.teleport(home.clone());
+    }
+
+    /** Moves the NPC there at once, on the map's chunks too: they would keep it where it was, and dead, for good. */
+    public teleport(newPosition: Position): void {
         const chunks = activeWorld.chunkManager;
         const from = chunks.getChunkForWorldPosition(this.position);
-        this.teleport(home.clone());
+        super.teleport(newPosition);
         const to = chunks.getChunkForWorldPosition(this.position);
-        if (from !== to) {
+        if (from !== to && this.inWorld) {
             from.removeNpc(this);
             to.addNpc(this);
         }
@@ -408,21 +524,6 @@ export class Npc extends Actor {
         return other.id === this.id && other.uuid === this.uuid;
     }
 
-    public set position(position: Position) {
-        super.position = position;
-
-        if (this.quadtreeKey !== null) {
-            activeWorld.npcTree.remove(this.quadtreeKey);
-        }
-
-        this.quadtreeKey = { x: position.x, y: position.y, actor: this };
-        activeWorld.npcTree.push(this.quadtreeKey);
-    }
-
-    public get position(): Position {
-        return super.position;
-    }
-
     /** Where the game first spawned the NPC and how far it wandered there, whatever homes it has had since. */
     public get original(): { position: Position; movementRadius: number } {
         return this.npcSpawn.original ?? { position: this.npcSpawn.spawnPosition, movementRadius: this.npcSpawn.movementRadius };
@@ -443,6 +544,11 @@ export class Npc extends Actor {
 
     public get movementRadius(): number {
         return this._movementRadius;
+    }
+
+    /** Lets the NPC wander this far from its home from now on, until it dies: it comes back as it was spawned. */
+    public set movementRadius(radius: number) {
+        this._movementRadius = radius;
     }
 
     /**

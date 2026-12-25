@@ -8,11 +8,20 @@ import type { Npc } from '@engine/world/actor/npc';
 import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
-import { IN_COMBAT_TICKS, combatStateOf, isDying, underAttackBy } from '../combat-state';
-import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
-import { applySpellEffects, drainStat, isDrained } from '../effects';
-import { queueHit, showBlock } from '../hits';
-import { chooseAttack, drainsAllowed, farthestReach, npcAttacksOf, usableAttacks } from '../npc-attacks';
+import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
+import {
+    BREATH_BACKS_OFF,
+    BREATH_CLOSES_IN,
+    boltIsDue,
+    breathe,
+    breatheFromAfar,
+    breathesByPlace,
+    breathesFrom,
+    breathesThisTurn,
+} from '../dragonfire';
+import { applySpellEffects, drainStat } from '../effects';
+import { type PendingHit, queueHit, showBlock } from '../hits';
+import { chooseAttack, drainsAllowed, farthestReach, findsLowered, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import {
     type ProjectileProfile,
@@ -35,25 +44,22 @@ const DEFAULT_NPC_SPEED = 4;
 const MAX_RANGE_BEYOND_WANDER = 2;
 
 /**
- * Client cycles between an NPC's arrow arriving and the player's block.
- */
-const BLOCK_DELAY = 20;
-
-/**
  * The height the launch graphic plays at over a shooting NPC.
  */
 const LAUNCH_HEIGHT = 96;
 
 /**
- * How often what an NPC shoots falls at its target's feet: about one in seven, as the game has it.
+ * How often what an NPC shoots falls at its target's feet: about one in seven, and less often the better the arrow (Mod Ash's figures, in
+ * Lost City 377's npc_drop_ammo).
  */
 const AMMUNITION_DROP_CHANCE = 0.14;
+const BETTER_AMMUNITION: Record<string, number> = { 'rs:steel_arrow': 0.12, 'rs:mithril_arrow': 0.1, 'rs:adamant_arrow': 0.08 };
 const SPENT_AMMUNITION_TICKS = 200;
 
 /**
  * The retaliation flinch: an NPC that is hit while idle swings back after half its attack rate.
  */
-export const retaliationDelay = (npc: Npc): number => Math.floor((npcDetailsOf(npc)?.offensiveStats?.speed || DEFAULT_NPC_SPEED) / 2);
+export const retaliationDelay = (npc: Npc): number => flinchTicks(npcDetailsOf(npc)?.offensiveStats?.speed || DEFAULT_NPC_SPEED);
 
 /**
  * The graphic over the NPC as it attacks, at its profile's height and delay: once a turn, however many its attack
@@ -66,21 +72,39 @@ const playLaunch = (npc: Npc, attack: NpcAttackConfig, profile: ProjectileProfil
 };
 
 /**
+ * A sound of an attack, for the player at one end of it or, given a radius, for everyone that near the tile it is made on.
+ */
+const playAttackSound = (at: Actor, hearer: Actor, sound: number | undefined, radius: number | undefined, clientDelay = 0): void => {
+    if (sound !== undefined && radius !== undefined) {
+        activeWorld.playLocationSound(at.position, at.instance.instanceId, sound, 1, radius, radius, clientDelay);
+    } else {
+        playFightSound([hearer], sound, clientDelay);
+    }
+};
+
+/**
  * The graphic and sound on the target as the attack lands, at the flight's end cycle: its impact on a hit, its miss
- * graphic and miss sound on a miss, when it has them.
+ * graphic and miss sound on a miss, when it has them. A hit's sound waits for the landing as a spell's does (recorded for
+ * Steelwill; Lost City 377's npc_spell_success, where 2004's had it at the cast).
  */
 const playLanding = (target: Actor, attack: NpcAttackConfig, accurate: boolean, landing: number, fallback?: number): void => {
-    if (!accurate) {
-        playFightSound([target], attack.missSound, landing);
-    }
+    playAttackSound(target, target, accurate ? attack.impactSound : attack.missSound, attack.impactSoundRadius, landing);
     const graphic = accurate ? attack.impact : (attack.missImpact ?? fallback);
     if (graphic !== undefined) {
         target.playGraphics({
             id: graphic,
             delay: landing,
-            height: accurate ? (attack.impactHeight ?? IMPACT_HEIGHT) : CAST_HEIGHT,
+            height: accurate ? (attack.impactHeight ?? IMPACT_HEIGHT) : graphic === SPLASH_GRAPHIC ? IMPACT_HEIGHT : CAST_HEIGHT,
         });
     }
+};
+
+/** Sends the blow off. What content has it show comes last, over the impact: an actor shows one graphic at a time. */
+const sendHit = (target: Actor, hit: PendingHit): void => {
+    if (hit.shows) {
+        target.playGraphics(hit.shows);
+    }
+    queueHit(target, hit);
 };
 
 /** How a ranged attack's shot flies: its profile, or a thrown weapon's. */
@@ -114,14 +138,14 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
     const ammunition = attack.ammunition ? findItem(attack.ammunition) : null;
     if (ammunition) {
         hit.landed = () => {
-            if (random() < AMMUNITION_DROP_CHANCE) {
+            if (random() < (BETTER_AMMUNITION[ammunition.key] ?? AMMUNITION_DROP_CHANCE)) {
                 npc.instance.spawnWorldItem({ itemId: ammunition.gameId, amount: 1 }, struck, { expires: SPENT_AMMUNITION_TICKS });
             }
         };
     }
     playLanding(target, attack, hit.accurate === true, landing);
-    queueHit(target, hit);
-    showBlock(target, delay * 30 + BLOCK_DELAY);
+    sendHit(target, hit);
+    showBlock(target, landing);
 };
 
 /**
@@ -133,7 +157,8 @@ const IMPACT_HEIGHT = 124;
 /**
  * An NPC's spell, the one its config names: the cast graphic over it, the projectile, and the hit queued
  * for the flight with the impact on the target, or the splash and no splat when the roll fails. A curse or a
- * binding takes at once on a successful roll, and is not cast at all while the target is still under one.
+ * binding takes at once on a successful roll. One whose stat is lowered already is cursed again or not by the NPC's habit.
+ * Whether it lands or not, the target blocks as it comes in (recorded of Ahrim, his curses too).
  */
 const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
     const spell = attack.spell ? spellByKey(attack.spell) : undefined;
@@ -145,6 +170,12 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             if (!drainsAllowed(attack, target)) {
                 return;
             }
+            if (attack.atOnce) {
+                const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit ?? 0), attack), 'magic', 0);
+                hit.splat = hit.damage > 0;
+                sendHit(target, hit);
+                return;
+            }
             const distance = flightDistance(npc, target);
             const profile = attack.projectile?.profile ?? SPELL;
             const landing = flightCycles(profile, distance);
@@ -154,29 +185,30 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             }
             const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit ?? 0), attack), 'magic', delay);
             playLanding(target, attack, hit.accurate === true, landing, SPLASH_GRAPHIC);
-            // As 2004scape's npc_spell_success: its sound at once
-            if (hit.accurate) {
-                playFightSound([target], attack.impactSound);
+            if (hit.accurate && attack.freeze) {
+                target.freeze(attack.freeze);
             }
-            if (hit.accurate && attack.drains) {
+            if (hit.accurate && attack.drains && (attack.whenLowered === 'stacks' || !findsLowered(attack, target))) {
                 // npc_stat_change_effect: one message however many stats it lowers
                 for (const drain of attack.drains) {
                     drainStat(target, drain.skill, drain.constant, drain.percent);
                 }
                 if (isPlayer(target)) {
-                    target.sendMessage('You feel weakened.');
+                    target.sendMessage(attack.drains.find(({ line }) => line)?.line ?? 'You feel weakened.');
                 }
             }
             if (!hit.accurate || attack.maxHit === undefined) {
                 hit.splat = false;
             }
-            queueHit(target, hit);
+            sendHit(target, hit);
+            showBlock(target, landing);
         }
         return;
     }
-    if ((spell.freeze && target.isFrozen()) || (spell.drain && isDrained(target, spell.drain.skill))) {
+    if ((spell.freeze && target.isFrozen()) || !drainsAllowed(attack, target)) {
         return;
     }
+    const wasted = attack.whenLowered === 'splashes' && findsLowered(attack, target);
     const distance = flightDistance(npc, target);
     // The impact shows as the projectile lands; an NPC's spell hits in the flight's whole ticks (npc_spell_success)
     const profile = attack.projectile?.profile ?? spellProfile(spell.key);
@@ -194,19 +226,26 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     playFightSound([target], spell.sounds?.cast);
 
     // An attack's own max hit over its spell's (the Bandos spiritual mage's Earth Wave hits up to 17, not 15)
-    const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay);
+    const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay, {
+        spell: spell.key,
+    });
+    if (wasted) {
+        hit.accurate = false;
+    }
     playFightSound([target], hit.accurate ? spell.sounds?.hit : spell.sounds?.fail, landingCycles);
     if (!hit.accurate) {
         hit.splat = false;
-        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: CAST_HEIGHT });
+        // As high as a hit's impact: 5,372 recorded on a player, of every caster but two dragons of 2017
+        target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: IMPACT_HEIGHT });
     } else {
         target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
-        applySpellEffects(target, spell);
+        applySpellEffects(npc, target, spell, attack.whenLowered === 'stacks');
         if (spell.maxHit === undefined) {
             hit.splat = false;
         }
     }
-    queueHit(target, hit);
+    sendHit(target, hit);
+    showBlock(target, landingCycles);
 };
 
 /**
@@ -252,9 +291,13 @@ export const areaTargets = (npc: Npc, target: Actor, attack: NpcAttackConfig): A
 export const npcStrategy = (npc: Npc): AttackStrategy => {
     const details = npcDetailsOf(npc);
     const attacks = npcAttacksOf(npc);
+    // One that casts from afar and then comes up to its target: until it does, it only casts
+    const closesIn = details?.combat?.closesIn;
+    const casts = attacks.filter(({ attackRange }) => attackRange > 1);
+    let walksUp = false;
     // How far it reaches this target: with the attacks content allows against it, asked each time, so a player who puts
     // on or takes off what a rule looks at changes the fight at once
-    const rangeAgainst = (target: Actor): number => farthestReach(usableAttacks(npc, target, attacks));
+    const rangeAgainst = (target: Actor): number => (walksUp ? 1 : farthestReach(usableAttacks(npc, target, attacks)));
     // How far from its spawn an NPC will pursue: its wander radius and a little, as the game defaults it
     const maxRange = details?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
     const speed = details?.offensiveStats?.speed || DEFAULT_NPC_SPEED;
@@ -263,20 +306,25 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
     if (breathRange !== undefined) {
         combatStateOf(npc).breathMode = 'range';
     }
-    const keepingDistance = (): boolean => breathRange !== undefined && combatStateOf(npc).breathMode === 'range';
+    const keepingDistance = (target: Actor): boolean =>
+        breathRange !== undefined && (combatStateOf(npc).breathMode === 'range' || boltIsDue(npc, target));
     const attackAnimations = details?.combatAnimations?.attack;
     const animations = Array.isArray(attackAnimations) ? attackAnimations : attackAnimations !== undefined ? [attackAnimations] : [];
 
     return {
         reach: (attacker: Actor, target: Actor): boolean =>
-            withinMeleeReach(attacker, target, keepingDistance() ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target)),
+            withinMeleeReach(attacker, target, keepingDistance(target) ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target)),
 
         approach: (attacker: Actor, target: Actor): Position[] =>
-            rangeAgainst(target) === 1 && !keepingDistance() ? meleeApproachTiles(attacker, target) : [],
+            rangeAgainst(target) === 1 && !keepingDistance(target) ? meleeApproachTiles(attacker, target) : [],
 
         pursuit: 'direct',
 
-        holds: (_attacker: Actor, target: Actor): boolean => {
+        holds: (attacker: Actor, target: Actor): boolean => {
+            const interest = details?.combat?.losesInterestBeyond;
+            if (interest !== undefined && distanceToFootprint(target, attacker) > interest) {
+                return false;
+            }
             // The target has led the NPC too far from home: it lets go and goes back to what it was doing, asked
             // every tick whether it can get at the target or not, so one held off behind a fence gives up too. One
             // that shoots keeps a target as far as its max range and its attack range together, as the game does.
@@ -286,8 +334,8 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             const reachFromHome = leash?.range ?? maxRange;
             const dx = Math.abs(target.position.x - home.x);
             const dy = Math.abs(target.position.y - home.y);
-            // A dragon keeping its distance reaches as far as its breath
-            const reach = keepingDistance() ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target);
+            // A dragon keeping its distance reaches as far as its breath, and Elvarg wherever she is
+            const reach = keepingDistance(target) || breathesByPlace(npc) ? (breathRange ?? rangeAgainst(target)) : rangeAgainst(target);
             if (reach > 1) {
                 return Math.max(dx, dy) <= reachFromHome + reach;
             }
@@ -309,6 +357,15 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 if (underAttackBy(attacker).some(other => other !== target && other.type === 'player')) {
                     return 'wait';
                 }
+            }
+            if (keepsTruce(npc, target)) {
+                return 'wait';
+            }
+            // Rolled when its turn has come, which it keeps: it strikes as soon as it is there
+            const ready = npc.tickQueue.currentTick >= combatStateOf(npc).nextAttackTick;
+            if (closesIn?.instead && !walksUp && ready && random() < closesIn.instead) {
+                walksUp = true;
+                return withinMeleeReach(npc, target) ? 'attack' : 'wait';
             }
             return 'attack';
         },
@@ -334,14 +391,17 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 return;
             }
             // Of the ways it attacks, one that reaches: the reach check that let this turn through found one
-            const attack = chooseAttack(npc, target, attacks) ?? attacks[0];
+            const attack = chooseAttack(npc, target, closesIn && !walksUp ? casts : attacks) ?? attacks[0];
+            if (closesIn && !walksUp) {
+                walksUp = random() < closesIn.after;
+            }
             if (attack.say) {
                 npc.say(attack.say);
             }
             if (attack.type === 'magic') {
                 attacker.playAnimation(attack.animation ?? (animations.length > 0 ? animations[0] : CAST_ANIMATION));
                 // A cast's sounds are its spell's; an attack may name its own as well (Steelwill's cast, as captured)
-                playFightSound([target], attack.sound);
+                playAttackSound(npc, target, attack.sound, attack.soundRadius, attack.soundDelay);
                 playLaunch(npc, attack, attack.projectile?.profile ?? SPELL, CAST_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => castSpell(npc, each, attack)));
                 return;
@@ -350,6 +410,10 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             // off again, and breathes on some of its turns instead of biting
             if (breathRange !== undefined && isPlayer(target)) {
                 const state = combatStateOf(npc);
+                if (breathesByPlace(npc)) {
+                    state.breathMode = withinMeleeReach(npc, target) ? 'melee' : 'range';
+                    breathesFrom(npc, state.breathMode === 'range');
+                }
                 if (state.breathMode === 'range') {
                     breatheFromAfar(npc, target);
                     if (random() < BREATH_CLOSES_IN) {
@@ -357,7 +421,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                     }
                     return;
                 }
-                if (random() < BREATH_BACKS_OFF) {
+                if (!breathesByPlace(npc) && random() < BREATH_BACKS_OFF) {
                     state.breathMode = 'range';
                 }
             }
@@ -370,7 +434,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             } else if (animations.length > 0) {
                 attacker.playAnimation(animations[randomBetween(0, animations.length - 1)]);
             }
-            playFightSound([target], attack.sound ?? npcSoundsOf(npc).attack);
+            playAttackSound(npc, target, attack.sound ?? npcSoundsOf(npc).attack, attack.soundRadius, attack.soundDelay);
             if (attack.type === 'ranged') {
                 playLaunch(npc, attack, rangedProfileOf(attack), LAUNCH_HEIGHT);
                 await Promise.all(areaTargets(npc, target, attack).map(each => shoot(npc, each, attack)));
@@ -378,13 +442,17 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             }
             const hit = await resolveMelee(attacker, target, npcMeleeRoll(npc, attack.attackType));
             hit.poison = details?.combat?.poisonSeverity;
-            queueHit(target, hit);
+            sendHit(target, hit);
             showBlock(target);
+            if (attack.along && random() < attack.along.chance) {
+                attacker.playAnimation(attack.along.animation ?? CAST_ANIMATION);
+                await castSpell(npc, target, attack.along);
+            }
         },
 
         ended: (): void => {
-            // Back to whatever the NPC was doing (wandering, or walking home), unless it is running
-            if (!isRetreating(npc)) {
+            // Back to whatever the NPC was doing (wandering, or walking home), unless it is running or can do nothing
+            if (!isRetreating(npc) && !combatStateOf(npc).laidLow) {
                 npc.resumeWandering();
             }
         },

@@ -62,14 +62,14 @@ export const FALLBACKS: Record<Exclude<Field, 'maxHit'>, string> = {
     blockSound: 'silent',
     deathSound: 'silent',
     drops: 'nothing',
-    respawn: '25 ticks',
+    respawn: '100 ticks',
     examine: 'says nothing',
 };
 
 export interface Value {
     /** As it is in the game now; undefined where nobody says and the fallback stands in. */
     is?: string;
-    /** `own`, `<the base NPC>'s`, `preset <key>`, `attacks` for one each attack has for itself, or `worked out`. */
+    /** `own`, `<the base NPC>'s`, `preset <key>`, `attacks` for one each attack has for itself, `worked out`, or why it has none. */
     from?: string;
 }
 
@@ -79,7 +79,7 @@ export interface Monster {
     name: string;
     level: number;
     stand?: number;
-    /** False for one that offers Attack with no combat config: "You can't attack that." */
+    /** False for one that offers Attack with no combat config: "You can't attack this npc." */
     fights: boolean;
     values: Partial<Record<Field, Value>>;
     /** The combat level its stats make, by the players' formula. */
@@ -109,7 +109,8 @@ const hardestHit = ({ skills = {}, offensiveStats = {}, combat }: NpcDetails): {
     return hits.reduce((best, each) => (each.hit > best.hit ? each : best), { hit: 0, needs: 'strength' });
 };
 
-export const monsterOf = (key: string, origins: Origins, examine: string | null): Monster | null => {
+/** @param examineOf what examining an NPC of an id says: asked for the form that offers the fight, the one a player clicks. */
+export const monsterOf = (key: string, origins: Origins, examineOf: (id: number) => string | null): Monster | null => {
     const npc = definedNpc(key);
     if (!npc) {
         return null;
@@ -147,13 +148,23 @@ export const monsterOf = (key: string, origins: Origins, examine: string | null)
     if (!values.attackAnimation!.is && everyAttack(attack => attack.animation)) {
         values.attackAnimation = { is: attacks.map(attack => attack.animation).join('/'), from: 'attacks' };
     }
-    if (!values.attackSound!.is && everyAttack(attack => attack.sound)) {
-        values.attackSound = { is: attacks.map(attack => attack.sound).join('/'), from: 'attacks' };
+    // The god spells are silent as they are cast, and heard as they strike
+    const spellSound = (key: string) => spellByKey(key)?.sounds?.cast ?? spellByKey(key)?.sounds?.hit;
+    const soundOf = (attack: (typeof attacks)[number]) => attack.sound ?? (attack.spell ? spellSound(attack.spell) : undefined);
+    if (!values.attackSound!.is && everyAttack(soundOf)) {
+        values.attackSound = { is: attacks.map(soundOf).join('/'), from: 'attacks' };
     }
     const { hit, needs } = hardestHit(details);
     const known = attacks.some(attack => attack.maxHit !== undefined || attack.spell) || skills[needs] !== undefined;
     values.maxHit = known ? { is: String(hit), from: 'worked out' } : {};
+    const examine = examineOf(shown.gameId);
     values.examine = examine ? { is: examine, from: 'own' } : {};
+    for (const field of FIELDS) {
+        const reason = origins.nothing(key, field);
+        if (reason && values[field] && values[field]!.is === undefined) {
+            values[field] = { is: 'none', from: reason };
+        }
+    }
 
     const level = (skill: string, start = 1): number => skills[skill] ?? start;
     return {

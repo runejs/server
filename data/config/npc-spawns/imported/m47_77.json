@@ -1,0 +1,26 @@
+[
+    {
+        "npc": "rs:emerald_benedict",
+        "spawn_x": 3042,
+        "spawn_y": 4972,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:martin_thwait",
+        "spawn_x": 3048,
+        "spawn_y": 4975,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:brian_o_richard",
+        "spawn_x": 3049,
+        "spawn_y": 4977,
+        "spawn_level": 1,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

@@ -1,0 +1,9 @@
+[
+    {
+        "npc": "rs:piglet:2320",
+        "spawn_x": 3019,
+        "spawn_y": 3019,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

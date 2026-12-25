@@ -182,7 +182,7 @@
             "items": ["rs:veracs_helm", "rs:veracs_brassard", "rs:veracs_plateskirt", "rs:veracs_flail"]
         }
     },
-    "brothersNotes": "Mounds, sarcophagi, stairs and their tiles [435]; crypt landings, surface tiles and spawn tiles from the OSRS run, except Karil's and Dharok's spawns (assumed: beside the sarcophagus; Dharok's run spawn was the landing tile itself). Mound dig boxes assumed, around RuneLite's mound points.",
+    "brothersNotes": "Mounds, sarcophagi, stairs and their tiles [435]; crypt landings, surface tiles and spawn tiles from the OSRS run, except Karil's and Dharok's spawns (assumed: beside the sarcophagus; Dharok's run spawn was the landing tile itself). Mound dig boxes assumed, around RuneLite's mound points. UNVERIFIED (MR-5): those two spawns and the boxes.",
     "tunnel": {
         "rooms": [
             {
@@ -388,8 +388,7 @@
         "puzzleLocked": "The door is locked with a strange puzzle.",
         "puzzleSolved": "You hear the doors' locking mechanism grind open.",
         "puzzleWrong": "You got the puzzle wrong! You can hear the catacombs moving around you.",
-        "prayerDrained": "<col=ff3045>Your prayers have been drained!</col>",
-        "notes": "All [OSRS] (the run and the wiki) but puzzleWrong, which no source records (assumed). prayerDrained's red is the run's (cap3275 30604); no 2006 source has its colour."
+        "notes": "All [OSRS] (the run and the wiki) but puzzleWrong, which no source records. UNVERIFIED (MR-5): a film or recording of a wrong answer would settle it."
     },
     "puzzle": {
         "widget": 25,
@@ -403,43 +402,44 @@
         "base": 8,
         "perBrother": 1,
         "intervalTicks": 30,
-        "notes": "8 + brothers killed [2006 and OSRS]; every 30 ticks as measured in the OSRS run; the 2006 guides say 'every 15 seconds' and 'ten seconds or so'. To be measured again: the run's 'Your prayers have been drained!' messages are 58-65 ticks apart (cap3275 30604, 30662, 30727, 30791, 30855), and its decode has no prayer stat lines to tell whether each message is one drain."
+        "notes": "8 + brothers killed [2006 and OSRS], every 30 ticks: the drains recorded back to back in cap3275 and cap3276 are exactly 30 apart. The RS wiki of August 2007 says 'every 10 seconds'. Silent: OSRS added its 'Your prayers have been drained!' on 24 September 2025."
+    },
+    "faces": {
+        "animation": 2085,
+        "zoom": 100,
+        "brothers": {
+            "ahrim": { "child": 1, "inCrypt": "rs:unnamed_4761", "inTunnel": "rs:unnamed_4762" },
+            "dharok": { "child": 2, "inCrypt": "rs:unnamed_4763", "inTunnel": "rs:unnamed_4764" },
+            "guthan": { "child": 3, "inCrypt": "rs:unnamed_4765", "inTunnel": "rs:unnamed_4766" },
+            "karil": { "child": 4, "inCrypt": "rs:unnamed_4767", "inTunnel": "rs:unnamed_4768" },
+            "torag": { "child": 5, "inCrypt": "rs:unnamed_4769", "inTunnel": "rs:unnamed_4770" },
+            "verac": { "child": 6, "inCrypt": "rs:unnamed_4771", "inTunnel": "rs:unnamed_4772" }
+        },
+        "notes": "With each drain the face of one brother killed, any of them, fades in and out over the screen, each at his own place on the overlay: red in the crypts, green in the tunnels, none before the first is killed [2006: Jagex's manual, article 1977; films 7lHtqHj1pLI of 7 March 2006 at 4:50 and 5:09, ILU2EqIPirE of 17 September 2006 at 6:57 and 7:16. OSRS: 133 of 133 faces in five recordings, client script 894 with the slots in this order, a green face at level 0]. The items are Jagex's barrows_interface_<brother> and their _green ones, the animation his barrows_chathead_fade (2.4 seconds, unseen at its end), the zoom the interface's own."
     },
     "doorSpawns": {
         "outOf": 128,
         "brother": 12,
         "npcs": [
             {
+                "npc": "rs:skeleton:2036",
+                "weight": 17
+            },
+            {
                 "npc": "rs:bloodworm",
-                "weight": 28
+                "weight": 14
             },
             {
                 "npc": "rs:crypt_rat",
-                "weight": 25
-            },
-            {
-                "npc": "rs:giant_crypt_rat",
-                "weight": 5
-            },
-            {
-                "npc": "rs:crypt_spider",
-                "weight": 5
-            },
-            {
-                "npc": "rs:giant_crypt_spider",
-                "weight": 6
-            },
-            {
-                "npc": "rs:skeleton:2036",
-                "weight": 24
+                "weight": 11
             },
             {
                 "npc": "rs:skeleton:2037",
-                "weight": 23
+                "weight": 6
             }
         ],
         "roomLimit": 11,
-        "notes": "A door opened may bring out a monster or a brother not yet killed [2006]; the brother's 12 of 128 and the limit [OSRS]. The kinds are the 2007 wikia page's (bloodworms, skeletons, crypt rats, crypt spiders, giant crypt rats, giant crypt spiders) and the OSRS runs'. No source gives the monsters' weights (unsourced): the 116 are split by how often each kind was seen in two OSRS runs (NPC_ADD counts in cap3275 and agility/cap3276: bloodworms 286, crypt rats 250, giant crypt rats 46, crypt spiders 52, giant crypt spiders 59, skeletons 482), which counts a monster again each time it comes into view. OSRS's three giant crypt rats and four skeletons are one giant crypt rat (2033) and two skeletons (2036, 2037) in the 435 cache."
+        "notes": "UNVERIFIED (NS-73): the odds are from 109 door openings recorded in OSRS event worlds (r227 86 and 1885, r234 3275 and 3276, r237 1134): nothing 62 times, a monster 41 (48 of 128), a brother 6, which fits the OSRS wiki's 12 of 128. The monsters' 48 are split as the 43 that came out: unarmed skeleton (2036) 15, bloodworm 13, crypt rat 10, armed skeleton (2037) 5; never a giant rat or a spider, which only stand in the tunnels. The rest of the 128 is an empty doorway. Door openings recorded in an ordinary world, or a 2005-07 video of a run, would settle it. The room limit is OSRS's."
     },
     "chest": {
         "maxRolls": 7,
@@ -501,6 +501,6 @@
             }
         ],
         "jingle": "rs:jingle_77",
-        "notes": "Rolls 1 + brothers killed, each a Barrows item of a killed brother at 1/(450 - 58N), never twice, else the table by reward potential (levels killed, at most 1000, + 2 per brother) [OSRS, from the 2007 code; 2006: 'one reward per brother', the same items and about these amounts]. Into the inventory, the floor when full [2006]. Looted: the jingle, the camera shaking at random by 5 and the kill-count overlay closed [OSRS, cap3275 31105]. The tunnels' collapse after looting [2006 guides] is not played: no source records its message, damage, interval or sounds (needs-source NS4)."
+        "notes": "Rolls 1 + brothers killed, each a Barrows item of a killed brother at 1/(450 - 58N), never twice, else the table by reward potential (levels killed, at most 1000, + 2 per brother) [OSRS, from the 2007 code; 2006: 'one reward per brother', the same items and about these amounts]. Into the inventory, the floor when full [2006]. Looted: the jingle, the camera shaking at random by 5 and the kill-count overlay closed [OSRS, cap3275 31105]. The tunnels' collapse after looting [2006 guides] has no message or damage here: the 2006 guides name only the collapse and the shake, and no recording has either (NS-77)."
     }
 }

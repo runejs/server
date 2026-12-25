@@ -136,7 +136,8 @@ describe.each([
         scene = await Scene.create({ seed: 151 });
         scene.placePlayer({
             at: PLAYER,
-            skills: { magic: 99, attack: 60, hitpoints: 99, defence: 99 },
+            // Magic Dart takes 55 Slayer too
+            skills: { magic: 99, attack: 60, hitpoints: 99, defence: 99, slayer: 55 },
             equipment: { main_hand: spell.staff },
             inventory: [...RUNES, spell.wrongStaff],
             settings: { autoRetaliateEnabled: false },

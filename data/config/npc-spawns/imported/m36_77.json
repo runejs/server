@@ -1,0 +1,10 @@
+[
+    {
+        "npc": "rs:arzinian_being_of_bordanzan",
+        "spawn_x": 2367,
+        "spawn_y": 4960,
+        "spawn_level": 3,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

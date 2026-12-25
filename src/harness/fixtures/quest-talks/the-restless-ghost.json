@@ -1,0 +1,147 @@
+{
+    "quest": "rs:the_restless_ghost",
+    "people": [
+        {
+            "npc": "rs:father_aereck",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Welcome to the church of holy Saradomin.",
+                            "MENU Who's Saradomin? | Nice place you've got here. | I'm looking for a quest!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Have you got rid of the ghost yet?",
+                            "player: I can't find Father Urhney at the moment.",
+                            "npc: Well, you can get to the swamp he lives in by going south through the cemetery.",
+                            "npc: You'll have to go right into the far western depths of the swamp, near the coastline. That is where his house is."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: Have you got rid of the ghost yet?",
+                            "player: I had a talk with Father Urhney. He has given me this funny amulet to talk to the ghost with.",
+                            "npc: I always wondered what that amulet was... Well, I hope it's useful. Tell me when you get rid of the ghost!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "npc: Have you got rid of the ghost yet?",
+                            "player: I've found out that the ghost's corpse has lost its skull. If I can find the skull, the ghost should leave.",
+                            "npc: That WOULD explain it.",
+                            "npc: Hmmmmm. Well, I haven't seen any skulls.",
+                            "player: Yes, I think a warlock has stolen it.",
+                            "npc: I hate warlocks.",
+                            "npc: Ah well, good luck!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "npc: Have you got rid of the ghost yet?",
+                            "player: Well, I found the ghost's skull but then lost it.",
+                            "npc: Don't worry, I'm sure you'll find it again."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!",
+                            "player: I'm looking for a new quest.",
+                            "npc: Sorry, I only had the one quest."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:father_urhney",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["npc: Go away! I'm meditating!", "MENU Well, that's friendly. | I've come to repossess your house."]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Go away! I'm meditating!",
+                            "MENU Well, that's friendly. | Father Aereck sent me to talk to you. | I've come to repossess your house."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, "complete"],
+                    "says": [
+                        [
+                            "npc: Go away! I'm meditating!",
+                            "MENU Well, that's friendly. | I've lost the Amulet of Ghostspeak. | I've come to repossess your house."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, "complete"],
+                    "carried": ["rs:ghostspeak_amulet"],
+                    "says": [["npc: Go away! I'm meditating!", "MENU Well, that's friendly. | I've come to repossess your house."]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:restless_ghost",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, "complete"],
+                    "says": [
+                        [
+                            "player: Hello ghost, how are you?",
+                            "npc: Wooo wooo wooooo!",
+                            "MENU Sorry, I don't speak ghost. | Ooh... THAT'S interesting. | Any hints where I can find some treasure?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [0, 1, 2, "complete"],
+                    "worn": ["rs:ghostspeak_amulet"],
+                    "says": [
+                        [
+                            "player: Hello ghost, how are you?",
+                            "npc: Not very good actually.",
+                            "player: What's the problem then?",
+                            "npc: Did you just understand what I said???",
+                            "MENU Yep, now tell me what the problem is. | No, you sound like you're speaking nonsense to me. | Wow, this amulet works!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3, 4],
+                    "worn": ["rs:ghostspeak_amulet"],
+                    "says": [
+                        [
+                            "player: Hello ghost, how are you?",
+                            "npc: How are you doing finding my skull?",
+                            "player: Sorry, I can't find it at the moment.",
+                            "npc: Ah well. Keep on looking.",
+                            "npc: I'm pretty sure it's somewhere in the tower south-west from here. There's a lot of levels to the tower, though. I suppose it might take a little while to find."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,5 +1,7 @@
-import { findItem } from '@engine/config/config-handler';
+import { findItem, findQuest } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
+import { questMap } from '@engine/plugins/loader';
+import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -7,6 +9,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 
+const FENKENSTRAIN = 'rs:creature_of_fenkenstrain';
 const id = (key: string) => findItem(key)!.gameId;
 
 /**
@@ -58,7 +61,7 @@ describe('the Werewolf agility course', () => {
         scene.placePlayer({
             at: { x: 3543, y: 3464 },
             skills: { agility: 60, hitpoints: 99 },
-            quests: { 'rs:creature_of_fenkenstrain': 'complete' },
+            quests: { [FENKENSTRAIN]: 'complete' },
             equipment: { head: id('rs:bronze_med_helm') },
         });
         ({ player, time } = await scene.begin());
@@ -67,6 +70,7 @@ describe('the Werewolf agility course', () => {
     }, 180_000);
 
     afterAll(async () => {
+        delete questMap[FENKENSTRAIN];
         await scene.destroy();
     });
 
@@ -85,7 +89,25 @@ describe('the Werewolf agility course', () => {
         expect(await object(5132, 3543, 3462)).toBeDefined();
     });
 
-    it("turns a human away on Climb-down, in the guard's words", async () => {
+    it('lets anyone down while Creature of Fenkenstrain is not on the server, and up again', async () => {
+        expect(findQuest(FENKENSTRAIN)).toBeNull();
+        const done = self().quests;
+        self().quests = done.filter(({ questId }) => questId !== FENKENSTRAIN);
+        await clickInView(player, time, await object(5132, 3543, 3462), 'Climb-down');
+        await chat.until('Good luck down there, my friend.');
+        await time.advance(1);
+        await chat.click('Click here to continue');
+        await time.advance(3);
+        expect(where()).toBe('3549,9865,0');
+        const ladder = (await player.look(6)).entities.find(e => e.type === 'object' && e.name === 'Ladder')!;
+        await clickInView(player, time, ladder.ref, 'Climb-up');
+        await time.advance(5);
+        expect(where()).toBe('3543,3461,0');
+        self().quests = done;
+    });
+
+    it("turns a human away on Climb-down, in the guard's words, once the quest is on the server", async () => {
+        questMap[FENKENSTRAIN] = { id: FENKENSTRAIN } as Quest;
         await clickInView(player, time, await object(5132, 3543, 3462), 'Climb-down');
         await chat.until("You can't go down there, human.");
         await time.advance(1);
@@ -189,6 +211,24 @@ describe('the Werewolf agility course', () => {
         self().equipment.remove(equipmentIndex('head'));
         expect(await cross([3529, 9911], 5139, [3528, 9911], 'Teeth-grip', [3529, 9873])).toBeCloseTo(200);
     });
+
+    it('hears the trainer by the ladder on every twelfth tick, of the stick and the bonus', async () => {
+        await put(3533, 9865);
+        const trainer = scene.world.npcList.find(npc => npc?.key === 'rs:agility_trainer:1664')!;
+        const said: { tick: number; line: string }[] = [];
+        const say = jest.spyOn(trainer, 'say').mockImplementation(line => void said.push({ tick: scene.world.currentTick, line }));
+        await time.advance(12 * 20 + 1);
+        say.mockRestore();
+        expect(said).toHaveLength(20);
+        expect(new Set(said.slice(1).map(({ tick }, i) => tick - said[i].tick))).toEqual(new Set([12]));
+        expect(new Set(said.map(({ line }) => line))).toEqual(
+            new Set([
+                'Remember - no stick, no agility bonus!',
+                "Bring me the stick when you've finished the course!",
+                "Don't forget to give me the stick when you're done!",
+            ]),
+        );
+    }, 60_000);
 
     it("hands an Agility Trainer the stick for the lap's 190", async () => {
         self().giveItem({ itemId: id('rs:stick'), amount: 1 });

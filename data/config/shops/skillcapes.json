@@ -1,0 +1,134 @@
+{
+    "rs:shop/magicguildshop2:cape": {
+        "___source": "on film with its hood, for 99000 coins, 24 March and 4 July 2007 (SofE4ylLApU, 6:18; 8X6eK8xAJ3o, 2:29); its own stock, one that is back the next tick: the OSRS wiki's store page",
+        "extends": "rs:shop/magicguildshop2",
+        "stock": [
+            {
+                "itemKey": "rs:magic_cape",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:magic_hood"
+            }
+        ]
+    },
+    "rs:shop/magicguildshop2:cape_t": {
+        "___source": "on film with its hood, for 99000 coins, 24 March and 4 July 2007 (SofE4ylLApU, 6:18; 8X6eK8xAJ3o, 2:29); its own stock, one that is back the next tick: the OSRS wiki's store page",
+        "extends": "rs:shop/magicguildshop2",
+        "stock": [
+            {
+                "itemKey": "rs:magic_cape_t",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:magic_hood"
+            }
+        ]
+    },
+    "rs:auburys_rune_shop:cape": {
+        "___source": "the OSRS wiki's store page: a stock of its own, with one cape that is back the next tick",
+        "___unverified": "UNVERIFIED (MR-35): that he sells the cape in his shop is OSRS's. A film of the shop open to a master, from 2006-07, would settle it.",
+        "extends": "rs:auburys_rune_shop",
+        "stock": [
+            {
+                "itemKey": "rs:runecrafting_cape",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:runecrafting_hood"
+            }
+        ]
+    },
+    "rs:auburys_rune_shop:cape_t": {
+        "___source": "the OSRS wiki's store page: a stock of its own, with one cape that is back the next tick",
+        "___unverified": "UNVERIFIED (MR-35): that he sells the cape in his shop is OSRS's. A film of the shop open to a master, from 2006-07, would settle it.",
+        "extends": "rs:auburys_rune_shop",
+        "stock": [
+            {
+                "itemKey": "rs:runecrafting_cape_t",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:runecrafting_hood"
+            }
+        ]
+    },
+    "rs:shop/ranging_guild_armourshop:cape": {
+        "___source": "the OSRS wiki's store page: a stock of its own, with one cape that is back the next tick",
+        "___unverified": "UNVERIFIED (MR-35): that he sells the cape in his shop is OSRS's. A film of the shop open to a master, from 2006-07, would settle it.",
+        "extends": "rs:shop/ranging_guild_armourshop",
+        "stock": [
+            {
+                "itemKey": "rs:ranged_cape",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:ranged_hood"
+            }
+        ]
+    },
+    "rs:shop/ranging_guild_armourshop:cape_t": {
+        "___source": "the OSRS wiki's store page: a stock of its own, with one cape that is back the next tick",
+        "___unverified": "UNVERIFIED (MR-35): that he sells the cape in his shop is OSRS's. A film of the shop open to a master, from 2006-07, would settle it.",
+        "extends": "rs:shop/ranging_guild_armourshop",
+        "stock": [
+            {
+                "itemKey": "rs:ranged_cape_t",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:ranged_hood"
+            }
+        ]
+    },
+    "rs:shop/archeryshop2:cape": {
+        "___source": "on film with its hood, for 99000 coins, 24 October and 19 December 2006 (f1wFxagH05w, 1:05; ZDLGOcjsHlE, 0:38), last in a row without the studded chaps of the ordinary shop; its own stock, one that is back the next tick: the OSRS wiki's store page",
+        "extends": "rs:shop/archeryshop2",
+        "without": [
+            "rs:studded_chaps"
+        ],
+        "stock": [
+            {
+                "itemKey": "rs:fletching_cape",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:fletching_hood"
+            }
+        ]
+    },
+    "rs:shop/archeryshop2:cape_t": {
+        "___source": "on film with its hood, for 99000 coins, 24 October and 19 December 2006 (f1wFxagH05w, 1:05; ZDLGOcjsHlE, 0:38), last in a row without the studded chaps of the ordinary shop; its own stock, one that is back the next tick: the OSRS wiki's store page",
+        "extends": "rs:shop/archeryshop2",
+        "without": [
+            "rs:studded_chaps"
+        ],
+        "stock": [
+            {
+                "itemKey": "rs:fletching_cape_t",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:fletching_hood"
+            }
+        ]
+    },
+    "rs:shop/roguesden_shop:cape": {
+        "___source": "the OSRS wiki's store page: a stock of its own, with one cape that is back the next tick; Jagex's message at level 99 sends the master thief to his shop (PPf_ETztQ_Q, 17 January 2007)",
+        "___unverified": "UNVERIFIED (MF-42): that he sells the cape in his shop is OSRS's. A film of the shop open to a master, from 2006-07, would settle it.",
+        "extends": "rs:shop/roguesden_shop",
+        "stock": [
+            {
+                "itemKey": "rs:thieving_cape",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:thieving_hood"
+            }
+        ]
+    },
+    "rs:shop/roguesden_shop:cape_t": {
+        "___source": "the OSRS wiki's store page: a stock of its own, with one cape that is back the next tick; Jagex's message at level 99 sends the master thief to his shop (PPf_ETztQ_Q, 17 January 2007)",
+        "___unverified": "UNVERIFIED (MF-42): that he sells the cape in his shop is OSRS's. A film of the shop open to a master, from 2006-07, would settle it.",
+        "extends": "rs:shop/roguesden_shop",
+        "stock": [
+            {
+                "itemKey": "rs:thieving_cape_t",
+                "amount": 1,
+                "restock": 1,
+                "with": "rs:thieving_hood"
+            }
+        ]
+    }
+}

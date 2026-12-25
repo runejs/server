@@ -31,13 +31,48 @@ export interface ActionHook<A = any, H = any> {
      * The hook may hand the action on: if its handler returns (or resolves to) {@link PASS}, the next matching hook
      * answers instead, in the pipeline's order (quest-gated first, then by descending `priority`). A spade's dig at
      * one quest's spot, say, passes every other dig to whoever digs elsewhere. For NPC clicks, see that pipe's own
-     * note: there hooks that may pass answer in turn while the rest run alongside.
+     * note: there hooks that may pass answer in turn while the rest run alongside. For objects, and items used on them,
+     * see {@link runHooks}.
      */
     mayPass?: boolean;
+    /**
+     * [optional] For clicks on NPCs and scenery: the hook is asked before every other, those gated on a quest among them, and
+     * the rest get the click, as if it were not there, only if it answers {@link PASS}. For something that can befall any
+     * NPC or crate whatever else it does: it passes at once (not by a promise) when the click is none of its business.
+     */
+    first?: boolean;
 }
 
 /** What a handler of a hook declared `mayPass` returns to let the next matching hook answer the action instead. */
 export const PASS = 'pass' as const;
+
+/** Asks the hooks marked `first`, in their order: what the one that took the action answered, or {@link PASS} if none did. */
+export const askFirst = <A>(hooks: ActionHook<A, (action: A) => unknown>[], action: A): unknown => {
+    for (const hook of hooks) {
+        const answer = hook.handler?.(action);
+        if (answer !== PASS) {
+            return answer;
+        }
+    }
+    return PASS;
+};
+
+/**
+ * Runs the hooks that answer a click on scenery once the player has got there. They run side by side, as they always
+ * have, but for one that may pass: those after it, in the pipeline's order, run only if it answers {@link PASS}.
+ */
+export const runHooks = <A>(hooks: ActionHook<A, (action: A) => unknown>[], action: A): unknown[] => {
+    const first = hooks.findIndex(hook => hook.mayPass);
+    if (first === -1) {
+        return hooks.map(hook => hook.handler?.(action));
+    }
+    const rest = async (): Promise<void> => {
+        if ((await hooks[first].handler?.(action)) === PASS) {
+            await Promise.all(runHooks(hooks.slice(first + 1), action));
+        }
+    };
+    return [...hooks.slice(0, first).map(hook => hook.handler?.(action)), rest()];
+};
 
 /**
  * Fetches the list of all discovered action hooks of the specified type.

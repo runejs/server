@@ -1,0 +1,107 @@
+[
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3371,
+        "spawn_y": 9301,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3371,
+        "spawn_y": 9303,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3371,
+        "spawn_y": 9305,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3371,
+        "spawn_y": 9307,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3371,
+        "spawn_y": 9309,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:genie:3022",
+        "spawn_x": 3371,
+        "spawn_y": 9320,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3373,
+        "spawn_y": 9301,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3373,
+        "spawn_y": 9303,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3373,
+        "spawn_y": 9306,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3373,
+        "spawn_y": 9308,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3375,
+        "spawn_y": 9301,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3375,
+        "spawn_y": 9303,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3375,
+        "spawn_y": 9305,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3375,
+        "spawn_y": 9307,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:desert_snake",
+        "spawn_x": 3375,
+        "spawn_y": 9309,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

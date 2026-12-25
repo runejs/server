@@ -1,9 +1,7 @@
 import { PlayerQuest } from '@engine/config/quest-config';
-import { cutsceneProblems, stageBounds } from '@engine/world/actor/player/cutscene/problems';
 import { Position } from '@engine/world/position';
-import { machineCutscene } from './cutscenes';
 import { acrossDoor } from './maze';
-import { DOORS, type Lever, doorOpens, ernestVarps, leversDown } from './stages';
+import { DOORS, type Lever, Stage, doorOpens, ernestVarps, leversDown } from './stages';
 
 /** The doors a set of levers opens, by 2004scape's names. */
 const openWith = (...down: Lever[]): string[] => DOORS.filter(door => doorOpens(door.id, leversDown(...down))).map(door => door.name);
@@ -80,6 +78,17 @@ describe('Ernest the Chicken', () => {
         expect(room).toBe('9');
     });
 
+    it('sends its stage as varp 32, 3 once it is done, when the chicken of multi-NPC 3290 is gone', () => {
+        const quest = new PlayerQuest('rs:ernest_the_chicken');
+        const sent = () => ernestVarps(quest, null as never).find(value => 'varp' in value && value.varp === 32)?.value;
+        expect(sent()).toBe(0);
+        quest.progress = Stage.spokenToOddenstein;
+        expect(sent()).toBe(2);
+        quest.progress = 'complete';
+        quest.complete = true;
+        expect(sent()).toBe(3);
+    });
+
     it('shows the levers in varp 33’s bits 1-6 and the doors they open in varp 668’s bits 0-8', () => {
         const quest = new PlayerQuest('rs:ernest_the_chicken');
         expect(ernestVarps(quest, undefined as never).every(value => value.value === 0)).toBe(true);
@@ -104,11 +113,5 @@ describe('Ernest the Chicken', () => {
         const southFacing = { x: 3108, y: 9758, level: 0, orientation: 3 };
         expect(acrossDoor(southFacing, new Position(3108, 9757, 0))).toEqual(new Position(3108, 9759, 0));
         expect(acrossDoor(southFacing, new Position(3108, 9759, 0))).toEqual(new Position(3108, 9757, 0));
-    });
-
-    it.each([true, false])('has a machine cutscene with no problems (male: %s), in Oddenstein’s room', male => {
-        const cutscene = machineCutscene(male);
-        expect(cutsceneProblems(cutscene)).toEqual([]);
-        expect(stageBounds(cutscene)).toMatchObject({ level: 2 });
     });
 });

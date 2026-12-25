@@ -1,19 +1,20 @@
 import type { ButtonActionHook, buttonActionHandler } from '@engine/action/pipe/button.action';
 import type { ItemOnObjectActionHook, itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionActionHook, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { questMap } from '@engine/plugins/loader';
-import { random } from '@engine/util/rng';
 import { colors } from '@engine/util/colors';
+import { random } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
-import { GOLD, IRON, furnaceIds, widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
+import { furnaceIds, furnacesToUse } from '@plugins/skills/smithing/furnaces';
+import { GOLD, IRON, STEEL, oreBars, widgetButtonIds, widgetItems } from '@plugins/skills/smithing/smelting-constants';
 import { take } from 'rxjs/operators';
-import { waitFromScript } from './script-wait';
 import type { Bar, Smeltable } from './smelting-types';
 
 /**
@@ -100,7 +101,8 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
     const { bar } = smeltable;
 
     if (!questAllows(player, bar)) {
-        // Awaiting a source (review NS-SM-2): the wording of this refusal is our own
+        // UNVERIFIED (CQ-14): that the quest is needed is the 435's own skill guide's; the words are ours. A video or a guide of
+        // 2006-07 with the refusal would settle them
         void player.sendMessage(`You need to complete ${questMap[bar.quest!]?.name ?? 'a quest'} to smelt blurite bars.`, true);
         return;
     }
@@ -114,11 +116,16 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
         }
 
         if (!hasMaterials(player, bar)) {
-            // A batch that runs out of ore stops without a word, and a one-ore bar's refusal awaits a source
-            // (Lost City has none; review SM-8)
+            // A one-ore bar's refusal awaits a source (Lost City has none; review SM-8)
             if (smelted === 0 && bar.processFailure) {
                 void player.sendMessage(bar.processFailure, true);
+            } else if (smelted > 0 && bar.outOfOre) {
+                player.sendMessage(bar.outOfOre);
             }
+            return;
+        }
+
+        if (skillTurnTaken(player, { work: 'smelting' })) {
             return;
         }
 
@@ -129,10 +136,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
         }
 
         try {
-            // The first bar's wait counts from the tick the link was played in
-            await (smelted === 0
-                ? waitFromScript(player, SMELT_PRODUCT_TICKS)
-                : player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.WEAK }));
+            await player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.WEAK });
         } catch {
             return;
         }
@@ -240,6 +244,9 @@ export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) =>
     if (!player.hasItemInInventory(gameId('rs:steel_bar'))) {
         return;
     }
+    if (skillTurnTaken(player, { work: 'cannonballs' })) {
+        return;
+    }
 
     player.sendMessage('You heat the steel bar into a liquid state.');
     player.playAnimation(animationIds.smelting);
@@ -257,6 +264,23 @@ export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) =>
     }
     player.giveItem({ itemId: gameId('rs:cannonball'), amount: 4 });
     player.skills.addExp(Skill.SMITHING, CANNONBALL_XP);
+};
+
+/**
+ * An ore used on a furnace smelts one bar; coal, or iron with the coal and the level for it, makes steel.
+ *
+ * UNVERIFIED (SM-1): Lost City 377's `smelt_ore`, which is 2004's. Whether 2006 opened screen 311 here instead is unknown; a
+ * 2005-07 video of an ore used on a furnace would settle it. Blurite, which that game had no bar of, goes as the others do (QE-5).
+ */
+export const smeltOre: itemOnObjectActionHandler = async ({ player, item }) => {
+    const steel =
+        item.itemId === IRON.ingredients[0].itemId &&
+        hasMaterials(player, STEEL) &&
+        player.skills.hasLevel(Skill.SMITHING, STEEL.requiredLevel);
+    const bar = steel ? STEEL : oreBars.get(item.itemId);
+    if (bar) {
+        await smelt(player, { takesInput: false, count: 1, bar }, 1);
+    }
 };
 
 /** Elemental ore on any other furnace (Lost City 377's furnace use). */
@@ -282,14 +306,23 @@ export default {
         } as ButtonActionHook,
         {
             type: 'item_on_object',
-            objectIds: furnaceIds,
+            objectIds: furnacesToUse,
+            itemIds: [...oreBars.keys()],
+            walkTo: true,
+            // Lost City 377's smelt_ore; the other things a furnace is used for wait nothing there
+            scriptArriveDelay: true,
+            handler: smeltOre,
+        } as ItemOnObjectActionHook,
+        {
+            type: 'item_on_object',
+            objectIds: furnacesToUse,
             itemIds: 'rs:steel_bar',
             walkTo: true,
             handler: smeltCannonballs,
         } as ItemOnObjectActionHook,
         {
             type: 'item_on_object',
-            objectIds: furnaceIds,
+            objectIds: furnacesToUse,
             itemIds: 'rs:elemental_ore',
             walkTo: true,
             handler: elementalOre,

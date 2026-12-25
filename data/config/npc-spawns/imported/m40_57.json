@@ -1,0 +1,23 @@
+[
+    {
+        "npc": "rs:warrior:1318",
+        "spawn_x": 2619,
+        "spawn_y": 3671,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:unnamed_2435",
+        "spawn_x": 2621,
+        "spawn_y": 3683,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:warrior:1318",
+        "spawn_x": 2622,
+        "spawn_y": 3654,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    }
+]

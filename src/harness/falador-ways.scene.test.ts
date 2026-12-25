@@ -1,4 +1,3 @@
-import { findObject } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
@@ -8,6 +7,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { ObjectUser } from './util/object-user';
 
 /**
  * Falador's doors, gates, staircases and ladders, and those of the farms south of it, which the 2006 rework numbered anew:
@@ -25,6 +25,7 @@ describe("Falador's ways", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let user: ObjectUser;
     const self = () => scene.world.findPlayer(scene.username)!;
     const where = () => [self().position.x, self().position.y, self().position.level];
     const name = ({ objectId, x, y, level }: LandscapeObject) => `${objectId} at ${x},${y},${level}`;
@@ -47,11 +48,11 @@ describe("Falador's ways", () => {
         return [...found.values()];
     };
     const use = async (id: number, at: Position, option: string, ticks: number) => {
-        const { object, cacheOriginal } = scene.world.findObjectAtLocation(self(), id, at);
+        const { object } = scene.world.findObjectAtLocation(self(), id, at);
         if (!object) {
             throw new Error(`no ${id} at ${at.x},${at.y},${at.level}`);
         }
-        await self().actionPipeline.call('object_interaction', self(), object, findObject(id), at, option, cacheOriginal);
+        await user.use(object, option);
         await time.advance(ticks);
     };
     const near = (id: number, at: LandscapeObject) => {
@@ -72,6 +73,7 @@ describe("Falador's ways", () => {
         scene = await Scene.create({ seed: 74 });
         scene.placePlayer({ at: { x: 2958, y: 3388 } });
         ({ player, time } = await scene.begin());
+        user = new ObjectUser(scene, player, time);
         await time.advance(2);
     }, 180_000);
 
@@ -209,5 +211,9 @@ describe("Falador's ways", () => {
         const down = await watch(8);
         expect(down('self.animation', o => o.id).map(([, id]) => id)).toContain(828);
         expect(where()).toEqual([2954, 3390, 0]);
+    });
+
+    it('was offered every one of these options by the client, at the mouse', () => {
+        expect(user.neverClicked).toEqual([]);
     });
 });

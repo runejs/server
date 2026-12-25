@@ -1,0 +1,128 @@
+[
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2509,
+        "spawn_y": 4550,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2513,
+        "spawn_y": 4553,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1176",
+        "spawn_x": 2515,
+        "spawn_y": 4591,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2516,
+        "spawn_y": 4552,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2518,
+        "spawn_y": 4545,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2522,
+        "spawn_y": 4556,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tamayu:1169",
+        "spawn_x": 2523,
+        "spawn_y": 4567,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2524,
+        "spawn_y": 4552,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:the_shaikahan:1173",
+        "spawn_x": 2524,
+        "spawn_y": 4567,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:monkey",
+        "spawn_x": 2525,
+        "spawn_y": 4549,
+        "movement_radius": 11,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tiadeche",
+        "spawn_x": 2528,
+        "spawn_y": 4589,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:fishing_spot:1177",
+        "spawn_x": 2528,
+        "spawn_y": 4591,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:albatross",
+        "spawn_x": 2530,
+        "spawn_y": 4578,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:the_shaikahan:1173",
+        "spawn_x": 2540,
+        "spawn_y": 4566,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:tamayu:1170",
+        "spawn_x": 2541,
+        "spawn_y": 4565,
+        "movement_radius": 0,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:cormorant",
+        "spawn_x": 2547,
+        "spawn_y": 4580,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:albatross",
+        "spawn_x": 2550,
+        "spawn_y": 4577,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
+        "npc": "rs:gull",
+        "spawn_x": 2553,
+        "spawn_y": 4576,
+        "movement_radius": 8,
+        "face": "SOUTH"
+    }
+]
