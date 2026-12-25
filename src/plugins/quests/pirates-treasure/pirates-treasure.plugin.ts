@@ -1,15 +1,20 @@
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Quest } from '@engine/world/actor/player/quest';
+import { setPickupRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { digWithSpade, openCasket } from './dig';
 import { openBackRoomDoor, searchBackRoomCrate, talkToWydin } from './food-store';
+import { HANGING_APRON, takeHangingApron } from './hanging-apron';
 import { keyOnChest, openChest, readMessage } from './hectors-chest';
 import { PIRATES_TREASURE_JOURNAL } from './journal';
 import { talkToLuthas } from './luthas';
 import { fillCrate, itemOnCrate, pickBanana, searchBareTree, searchCrate } from './plantation';
 import { casketOnFrank, rumOnFrank, talkToFrank } from './redbeard-frank';
 import { BANANA, CASKET, CHEST_KEY, KARAMJAN_RUM, LUTHAS, PIRATE_MESSAGE, QUEST_ID, REDBEARD_FRANK, SPADE, WYDIN } from './stages';
+
+// It is not picked up as other things are
+setPickupRule('hanging-apron', (_player, itemId) => (itemId === gameId(HANGING_APRON) ? [] : undefined));
 
 export default {
     pluginId: 'rs:pirates_treasure_quest',
@@ -52,6 +57,8 @@ export default {
             handler: pickBanana,
         },
         { type: 'object_interaction', objectIds: 'rs:object/2078', options: 'search', walkTo: true, handler: searchBareTree },
+        // The apron on its hook in Gerrant's shop
+        { type: 'spawned_item_interaction', itemIds: HANGING_APRON, options: 'pick-up', walkTo: true, handler: takeHangingApron },
         // Wydin's back room and the crate in it
         { type: 'object_interaction', objectIds: 'rs:object/2069', options: 'open', walkTo: true, handler: openBackRoomDoor },
         { type: 'object_interaction', objectIds: 'rs:object/2071', options: 'search', walkTo: true, handler: searchBackRoomCrate },

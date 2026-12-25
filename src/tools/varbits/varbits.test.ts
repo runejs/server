@@ -8,6 +8,7 @@ const list = (sections: Partial<KnownVarbits> = {}): KnownVarbits => ({
     wrong: {},
     quests: {},
     others: {},
+    unseen: {},
     ...sections,
 });
 const thing = (variable: number | string, varp: number, ...things: string[]): Changing => ({ variable, varp, things });
@@ -62,6 +63,31 @@ describe('the variables objects and NPCs change by', () => {
         // 2379 changes nothing in the cache
         expect(found({ changing: [drain], quests })).toEqual(['Demon Slayer sends varbit 2568 as 0 at every stage']);
         expect(found({ changing: [drain], quests, known: list({ byDeed: { 'Demon Slayer': [2568] } }) })).toEqual([]);
+    });
+
+    it('show each look at some stage of their quest, and stand somewhere', () => {
+        const chicken = { thing: 'NPC 3290', byValue: [288, 288, 288], stands: true };
+        const ernest = { thing: 'NPC 3289', byValue: [-1, -1, -1, 287], stands: true };
+        const changing = [{ ...thing('varp 32', 32, 'NPC 3290', 'NPC 3289'), looks: [chicken, ernest] }];
+        const quests = [quest('Ernest the Chicken', [['varp 32', [0, 1, 2]]])];
+        const unseen = ['Ernest the Chicken never shows NPC 3289 as 287 (varp 32 at 3)'];
+        expect(found({ changing, quests })).toEqual(unseen);
+        expect(found({ changing, quests, known: list({ byDeed: { 'Ernest the Chicken': ['varp 32'] } }) })).toEqual([]);
+        expect(found({ changing, quests, known: list({ unseen: { 'A film has none': ['NPC 3289 as 287'] } }) })).toEqual([]);
+        expect(found({ changing, quests: [quest('Ernest the Chicken', [['varp 32', [0, 3]]])] })).toEqual([]);
+        // Another's quest: not here, so nothing of it is asked
+        expect(found({ changing, known: list({ quests: { 'Ernest the Chicken': ['varp 32'] } }) })).toEqual([]);
+    });
+
+    it('stand nowhere only with a reason, which goes once it is not needed', () => {
+        const changing = [
+            { ...thing('varp 32', 32, 'NPC 3289'), looks: [{ thing: 'NPC 3289', byValue: [-1, -1, -1, 287], stands: false }] },
+        ];
+        const quests = [quest('Ernest the Chicken', [['varp 32', [0, 3]]])];
+        const known = list({ unseen: { 'Ernest is spawned for his player': ['NPC 3289'] } });
+        expect(found({ changing, quests })).toEqual(['Ernest the Chicken changes NPC 3289, which stands nowhere']);
+        expect(found({ changing, quests, known })).toEqual([]);
+        expect(found({ known })).toEqual(['NPC 3289 is listed as never seen, and nothing here says so any more']);
     });
 
     it('are all in the cache, if the list has them', () => {

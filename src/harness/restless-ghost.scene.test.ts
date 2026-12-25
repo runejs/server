@@ -258,6 +258,7 @@ describe('The Restless Ghost', () => {
             view: string;
             complete: boolean;
             light: [number | null, boolean];
+            skull: number;
         }> = [];
         for (let tick = 0; tick < 40; tick++) {
             const { observations } = await time.advance(1);
@@ -271,6 +272,7 @@ describe('The Restless Ghost', () => {
                 view: camera?.active ? `${x},${y},${heightAboveFloor}` : 'own',
                 complete: server().getQuest(QUEST).complete,
                 light: [server().interfaceState.screenOverlayWidget, server().interfaceState.widgetOpen('screen', QUEST_SCROLL)],
+                skull: await varbit(2129),
             });
         }
         const on = (of: (observation: Observation) => boolean): number[] =>
@@ -278,6 +280,8 @@ describe('The Restless Ghost', () => {
         const placed = on(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'You put the skull in the coffin.')[0];
         expect(placed).toBeGreaterThanOrEqual(0);
         expect(sounds(seen[placed].observations)).toContain(RG_PLACE_SKULL);
+        // It is seen in the coffin from then on
+        expect(seen.slice(placed).every(({ skull }) => skull === 1)).toBe(true);
         const says = (text: string) => on(o => o.type === 'npc.chat' && o.id === GHOST_ID && o.text === text)[0];
         const thanks = says('Release! Thank you');
         const inside = seen.findIndex(each => each.view === '3252,3193,350');

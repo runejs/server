@@ -68,7 +68,8 @@ describe('Dragon Slayer', () => {
     const RUNE_SCIMITAR = 1333;
     const RED_KEY = 1543;
     const BREATH = 84;
-    const DEATH = 92;
+    /** Her own, not every dragon's */
+    const DEATH = 4642;
 
     let scene: Scene;
     let player: PlayerChannel;
