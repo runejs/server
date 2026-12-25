@@ -115,18 +115,6 @@ describe('smithing, as the review has it', () => {
         expect((await player.look(0)).interfaces.chatbox).toBe(SMELTING);
     };
 
-    /** An ore on the furnace. */
-    const useOre = async (key: string) => {
-        await player.openTab(3);
-        await time.advance(1);
-        forget();
-        await player.click(`item:${self().inventory.findIndex(gameId(key))}`, 'Use');
-        await time.advance(1);
-        const ref = `object:${FURNACE}@${FURNACE_AT.x},${FURNACE_AT.y}`;
-        const row = (await player.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
-        await player.click(ref, row.option);
-    };
-
     const useOnAnvil = async (key: string) => {
         await player.openTab(3);
         await time.advance(1);
@@ -221,6 +209,16 @@ describe('smithing, as the review has it', () => {
         });
 
         it('smelts one bar of an ore used on it, perfect gold with it', async () => {
+            const useOre = async (key: string) => {
+                await player.openTab(3);
+                await time.advance(1);
+                forget();
+                await player.click(`item:${self().inventory.findIndex(gameId(key))}`, 'Use');
+                await time.advance(1);
+                const ref = `object:${FURNACE}@${FURNACE_AT.x},${FURNACE_AT.y}`;
+                const row = (await player.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
+                await player.click(ref, row.option);
+            };
             give(1, 'rs:copper_ore', 'rs:copper_ore', 'rs:tin_ore', 'rs:tin_ore');
             await useOre('rs:tin_ore');
             await time.advance(12);
@@ -237,9 +235,12 @@ describe('smithing, as the review has it', () => {
         });
 
         it("smelts blurite for nobody before The Knight's Sword is done, and for whoever has done it", async () => {
+            // Blurite's "Smelt 1"
+            const smeltOne = `widget:${(SMELTING << 16) | 20}`;
             give(8, 'rs:blurite_ore');
-            await useOre('rs:blurite_ore');
-            await time.advance(8);
+            await openSmelting();
+            await player.click(smeltOne);
+            await time.advance(2);
             expect(await chatboxText()).toContain("You need to complete The Knight's Sword to smelt blurite bars.");
             expect([held('rs:blurite_ore'), held('rs:blurite_bar')]).toEqual([1, 0]);
 
@@ -248,7 +249,8 @@ describe('smithing, as the review has it', () => {
             give(8, 'rs:blurite_ore');
             await time.advance(1);
             const before = xp();
-            await useOre('rs:blurite_ore');
+            await openSmelting();
+            await player.click(smeltOne);
             await runUntil(() => held('rs:blurite_bar') === 1, 12);
             expect([held('rs:blurite_ore'), held('rs:blurite_bar')]).toEqual([0, 1]);
             expect(xp() - before).toBeCloseTo(8);

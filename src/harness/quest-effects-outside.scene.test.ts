@@ -77,7 +77,12 @@ describe('what quests open in the world outside them', () => {
         async (wizard, at) => {
             await q.goTo(at);
             await clickInView(player, time, `npc:${q.near(wizard).worldIndex}`, 'Teleport');
-            expect(await q.told(8)).toEqual(['You need to have completed the Rune Mysteries Quest to use this feature.']);
+            // They wander, some of them behind a table or a wall to be walked round
+            const said: string[] = [];
+            for (let tick = 0; tick < 25 && !said.length; tick++) {
+                said.push(...(await q.told(1)));
+            }
+            expect(said).toEqual(['You need to have completed the Rune Mysteries Quest to use this feature.']);
             expect(q.me().position.distanceBetween(q.near(wizard).position)).toBeLessThan(8);
         },
         120_000,
