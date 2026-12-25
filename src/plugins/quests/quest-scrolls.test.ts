@@ -101,6 +101,7 @@ const JINGLES: { [jingle: string]: string[] } = {
     ],
     'rs:quest_complete_2': [
         'rs:goblin_diplomacy',
+        'rs:lost_city',
         'rs:pirates_treasure',
         'rs:priest_in_peril',
         'rs:prince_ali_rescue',

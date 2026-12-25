@@ -40,6 +40,7 @@ export default {
                     rewardText: ['Access to Zanaris'],
                     itemId: gameId(DRAMEN_STAFF),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_2',
                 },
             },
         }),
