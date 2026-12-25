@@ -99,6 +99,10 @@ describe('farming as it was', () => {
         await later(21);
         expect(patch(HERBS.object).stage).toBe(crops.get('guam')!.stages);
 
+        // They are picked by hand, and yet not without a spade: so it is in OSRS, by its wiki and a recording
+        await clickInView(player, time, HERBS.ref, 'Pick');
+        expect(said((await time.advance(6)).observations)).toContain('You need a spade to do that.');
+        q.give({ 'rs:spade': 1 });
         const grown = experience();
         await clickInView(player, time, HERBS.ref, 'Pick');
         const lines = await saidUntil(() => patch(HERBS.object).crop === undefined, 200);
