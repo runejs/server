@@ -72,15 +72,16 @@ function loadGuide(player: Player, guideId: number, subGuideId: number = 0, refr
     player.metadata.activeSkillGuide = guideId;
 }
 
-export const guideHandler: buttonActionHandler = async details => {
-    const { player, buttonId } = details;
-
+/** Opens a skill's guide, by the guide's own number. */
+export const openSkillGuide = async (player: Player, guideId: number): Promise<void> => {
     if (!guides.length) {
         guides = await loadSkillGuideConfigurations(skillGuidePath);
     }
 
-    loadGuide(player, buttonId);
+    loadGuide(player, guideId);
 };
+
+export const guideHandler: buttonActionHandler = ({ player, buttonId }) => openSkillGuide(player, buttonId);
 
 export const subGuideHandler: widgetInteractionActionHandler = async details => {
     const { player, childId } = details;

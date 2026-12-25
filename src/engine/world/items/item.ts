@@ -72,18 +72,14 @@ export const getItemOptions = (itemId: number, widget: { widgetId: number; conta
         return itemInventoryOptions(itemId);
     }
 
-    return optionsWidget.options;
+    // One that shows its items' own options (a puzzle box's pieces, as the pack) has the client fill in what it names none for itself
+    const own = optionsWidget.isInventory ? itemInventoryOptions(itemId) : [];
+    return optionsWidget.options.map((option, index) => option ?? own[index]);
 };
 
 export const getItemOption = (itemId: number, optionNumber: number, widget: { widgetId: number; containerId: number }): string => {
-    const optionIndex = optionNumber - 1;
-    const options = getItemOptions(itemId, widget);
-    let option = 'option-' + optionNumber;
-    if (options && options.length >= optionNumber) {
-        if (options[optionIndex] !== null && options[optionIndex].toLowerCase() !== 'hidden') {
-            option = options[optionIndex].toLowerCase();
-        }
-    }
+    const named = getItemOptions(itemId, widget)[optionNumber - 1]?.toLowerCase();
+    let option = named === undefined || named === 'hidden' ? 'option-' + optionNumber : named;
 
     option = option.replace(/ /g, '-');
     if (['wield', 'wear', 'equip'].find(s => s === option)) {

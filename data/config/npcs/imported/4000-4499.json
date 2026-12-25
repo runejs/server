@@ -6195,7 +6195,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -6250,7 +6250,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6329,7 +6329,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6408,7 +6408,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6486,7 +6486,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6579,7 +6579,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8573,7 +8573,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -8628,7 +8628,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -8683,7 +8683,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -8738,7 +8738,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -11642,6 +11642,45 @@
             "options": ["Talk-to", "Attack", null, null, null],
             "colours": [[25238, 8], [61, 8], [5772, 8], [8720, 8], [10004, 8], [908, 8]],
             "render_priority": true
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 250,
+            "attack": 50,
+            "strength": 1,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 422,
+            "defend": 424,
+            "death": 836
+        },
+        "combat": {
+            "type": "melee",
+            "attacks": [
+                {
+                    "type": "melee",
+                    "max_hit": 2
+                }
+            ],
+            "max_range": 52,
+            "retaliates": false,
+            "ignores_single_way": true,
+            "experience_share": 0.0625
         }
     },
     "rs:litara": {
@@ -18343,7 +18382,7 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -18665,7 +18704,7 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -18987,7 +19026,7 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -19309,7 +19348,7 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -19631,7 +19670,7 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -19953,7 +19992,7 @@
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {

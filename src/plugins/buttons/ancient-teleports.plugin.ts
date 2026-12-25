@@ -1,4 +1,5 @@
 import type { ButtonAction } from '@engine/action/pipe/button.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
@@ -10,7 +11,7 @@ import { spellbookOf } from '@plugins/combat/core/spellbook';
 import { ANCIENT_SPELLBOOK_WIDGET, type CombatSpell, canCast, consumeRunes } from '@plugins/combat/core/spells';
 import { landByTeleport } from '@plugins/items/teleports/crossing';
 import { serverConfig } from '@server/game/game-server';
-import { type TeleportLook, keptFromTeleporting, leaveByTeleport } from './magic-teleports.plugin';
+import { type TeleportLook, keptFromTeleporting, leaveByTeleport, teleportTurn } from './magic-teleports.plugin';
 
 /**
  * The Ancient Magicks' eight teleports (18 April 2005). The levels, the runes and their numbers are the 435 spellbook's own
@@ -97,7 +98,7 @@ const cast = async ({ player, buttonId }: ButtonAction): Promise<void> => {
     }
     if (!serverConfig.bypassTeleportRequirements) {
         const asCast = { key: `teleport:${spell.name}`, level: spell.level, runes: spell.runes } as CombatSpell;
-        if (!canCast(player, asCast)) {
+        if (!canCast(player, asCast) || skillTurnTaken(player, { work: 'spells', teleport: teleportTurn(player, asCast) })) {
             return;
         }
         consumeRunes(player, asCast);

@@ -1,10 +1,13 @@
+import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { findShop } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Appearance } from '@engine/world/actor/player/player-data';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type PickerScreen, inARow, openPicker, pickerHooks } from '@plugins/npcs/makeover/picker';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
@@ -126,6 +129,38 @@ const dress = (player: Player, npc: Npc, catalogue: Catalogue) => async (picked:
     }
 };
 
+/**
+ * What she gives for a token of the frogs' (random-events/frogs.plugin.ts): a frog's mask, or the clothes of the prince or the princess,
+ * as the player is a man or a woman (tip.it, 31 October 2006). The words are the OSRS wiki's from before 2024.
+ *
+ * UNVERIFIED (MR-66): the words for 2006. A film of a token exchanged would settle them.
+ */
+const TOKEN = 'rs:frog_token';
+
+const exchanges = (player: Player, costume: string[]): void => {
+    if (player.removeFirstItem(gameId(TOKEN)) !== -1) {
+        costume.forEach(piece => giveOrDrop(player, { itemId: gameId(piece), amount: 1 }));
+    }
+};
+
+const tokenChoices = (player: Player): DialogueTree => {
+    const [title, outfit] =
+        player.appearance.gender === 1
+            ? ['princess', ['rs:princess_blouse', 'rs:princess_skirt']]
+            : ['prince', ['rs:prince_tunic', 'rs:prince_leggings']];
+    const choice = (words: string, costume: string[]): [string, DialogueTree] => [
+        words,
+        [player => [Mood.happy, words], execute(() => exchanges(player, costume)), thessalia => [Mood.happy, 'There you go!']],
+    ];
+    return [
+        player => [Mood.neutral, 'I have a frog token.'],
+        thessalia => [Mood.happy, `That entitles you to a free costume! Do you want a frog mask or a ${title} outfit?`],
+        options => [...choice('A frog mask, please!', ['rs:frog_mask']), ...choice(`A frog ${title} outfit, please!`, outfit as string[])],
+    ];
+};
+
+const takesToken: itemOnNpcActionHandler = ({ player, npc }) => void dialogue([player, { npc, key: 'thessalia' }], tokenChoices(player));
+
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     let wants: 'shop' | Catalogue | null = null;
     const woman = player.appearance.gender === 1;
@@ -186,6 +221,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                     ],
                 ],
                 ...noThanks,
+                ...(player.inventory.has(gameId(TOKEN)) ? ['I have a frog token...', tokenChoices(player)] : []),
             ],
         ],
     );
@@ -206,6 +242,7 @@ export default {
     pluginId: 'rs:thessalia',
     hooks: [
         { type: 'npc_interaction', npcs: THESSALIA, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
+        { type: 'item_on_npc', npcs: THESSALIA, itemIds: TOKEN, walkTo: true, handler: takesToken },
         ...Object.values(CATALOGUES).flatMap(({ screen }) => pickerHooks(screen)),
     ],
 };

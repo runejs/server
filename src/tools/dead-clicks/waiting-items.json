@@ -18,7 +18,6 @@
         "rs:short_green_guy:9510 empty",
         "rs:wizard_blizzard:9508 empty"
     ],
-    "Farming's containers, with Farming": ["rs:basket fill", "rs:compost empty", "rs:empty_sack fill"],
     "Castle Wars, which is not built": ["rs:barricade set-up"],
     "Chompy birds and the quests of the ogres, which are not built": [
         "rs:balloon_toad release",

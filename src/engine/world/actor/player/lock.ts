@@ -9,13 +9,15 @@ import type { Position } from '@engine/world/position';
  *   cutscene moves the player itself, so this is not a delay: a delay would stop scripted movement as well.
  * - `encounter`: leaving. The player fights, eats and uses interfaces as usual, but cannot step out of the
  *   encounter's bounds, be teleported out of them, or log out, until whatever holds them lets go.
+ * - `room`: leaving, but by logging out. The player is somewhere they stay until they have done what is wanted of them, over a
+ *   logout too, which is for whoever holds them to see to.
  * - `death`: using or dropping what they carry, which falls or is kept as they stand. Their prayers they may still
  *   change. Walking and the world are refused by the death's own delay.
  */
-export type HoldKind = 'cutscene' | 'encounter' | 'death';
+export type HoldKind = 'cutscene' | 'encounter' | 'room' | 'death';
 
 export interface HoldOptions {
-    /** The tiles an encounter keeps the player on. Without bounds an encounter only refuses logging out. */
+    /** The tiles an encounter or a room keeps the player on. Without bounds an encounter only refuses logging out. */
     bounds?: Area;
     /** What the player is told when they try to leave or log out. */
     message?: string;
@@ -47,6 +49,7 @@ export interface Hold {
 const DEFAULT_MESSAGES: Record<HoldKind, string> = {
     cutscene: "You can't do that right now.",
     encounter: 'A magical force keeps you here.',
+    room: 'A magical force keeps you here.',
     death: '',
 };
 
@@ -201,11 +204,11 @@ export class PlayerLock {
     }
 
     /**
-     * Whether the player may stand on a tile: false when an encounter's bounds leave it out.
+     * Whether the player may stand on a tile: false when an encounter's or a room's bounds leave it out.
      */
     public mayStandOn(position: Position): boolean {
         for (const hold of this.holds) {
-            if (hold.kind === 'encounter' && hold.bounds && !areaContains(hold.bounds, position)) {
+            if (hold.kind !== 'cutscene' && hold.bounds && !areaContains(hold.bounds, position)) {
                 return false;
             }
         }
@@ -213,10 +216,15 @@ export class PlayerLock {
     }
 
     /**
-     * The message for a refused step or teleport out of an encounter.
+     * The message for a refused step or teleport out of an encounter or a room.
      */
     public get leaveRefusal(): string {
-        return this.first('encounter')?.message ?? DEFAULT_MESSAGES.encounter;
+        return (this.first('encounter') ?? this.first('room'))?.message ?? DEFAULT_MESSAGES.encounter;
+    }
+
+    /** Whether the player is somewhere they may not leave. */
+    public get confined(): boolean {
+        return this.has('encounter') || this.has('room');
     }
 
     /**

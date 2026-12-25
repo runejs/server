@@ -122,5 +122,23 @@
         "in": "src/plugins/minigames/rogues-maze/brian.plugin.ts",
         "from": [[3056, 4990, 1]],
         "at": [[3056, 4992, 1]]
+    },
+    "The rooms of the random events, each a copy of this ground or shared, until the player has done what is wanted there": {
+        "in": "src/plugins/random-events",
+        "at": [
+            [1925, 5043, 0],
+            [3163, 4820, 0],
+            [2528, 4772, 0],
+            [1860, 5137, 0],
+            [2598, 4774, 0],
+            [2464, 4774, 0],
+            [1928, 5002, 0],
+            [2338, 4747, 0],
+            [2891, 4597, 0],
+            [2008, 4764, 0],
+            [1972, 5046, 0],
+            [2089, 4429, 0],
+            [1952, 4764, 1]
+        ]
     }
 }

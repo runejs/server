@@ -106,6 +106,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2307, 1562],
         [2308, 1563],
     ],
+    'random-events/evil-twin.plugin.ts': [[14982, 14983]],
     'travel/al-kharid-toll-gate.plugin.ts': [
         [2882, 1562],
         [2883, 1563],

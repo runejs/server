@@ -90,12 +90,13 @@ const battlestaff =
         player.skills.addExp('crafting', staff.xp);
     };
 
-/** A ball of wool on an unstrung amulet or symbol: always four XP. */
+/** A ball of wool on an unstrung amulet or symbol, or magic string where that is wanted: always four XP. */
+const stringFor = (piece: (typeof data.stringing)[number]): string => piece.with ?? 'rs:ball_of_wool';
 const stringIt =
     (piece: (typeof data.stringing)[number]) =>
     ({ player }: ItemOnItemAction): void => {
         player.removeFirstItem(gameId(piece.unstrung));
-        player.removeFirstItem(gameId('rs:ball_of_wool'));
+        player.removeFirstItem(gameId(stringFor(piece)));
         player.giveItem(piece.strung);
         player.skills.addExp('crafting', 4);
         player.sendMessage(`You put some string on your ${piece.name}.`);
@@ -279,7 +280,7 @@ export default {
             piece =>
                 ({
                     type: 'item_on_item',
-                    items: [pair('rs:ball_of_wool', piece.unstrung)],
+                    items: [pair(stringFor(piece), piece.unstrung)],
                     handler: stringIt(piece),
                 }) as ItemOnItemActionHook,
         ),

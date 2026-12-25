@@ -1,4 +1,5 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { gameId } from '@engine/config/item-keys';
 import { random } from '@engine/util/rng';
 import { Position } from '@engine/world/position';
@@ -69,6 +70,10 @@ export const action: objectInteractionActionHandler = async ({ player, objectCon
     if (player.inventory.isFull()) {
         player.sendMessage(crop.noRoom);
         stepOnto();
+        return;
+    }
+
+    if (objectConfig.name === 'Flax' && skillTurnTaken(player, { work: 'flax', object })) {
         return;
     }
 
