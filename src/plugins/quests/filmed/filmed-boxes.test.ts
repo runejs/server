@@ -1,11 +1,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { wrapDialogueText } from '@engine/world/actor/dialogue-lines';
+import { wrapDialogueText } from '@engine/util/dialogue-lines';
 import ts from 'typescript';
 import { FIGHT_ARENA } from './fight-arena';
 import { GOBLIN_DIPLOMACY } from './goblin-diplomacy';
 import { LOST_CITY } from './lost-city';
 import { PIRATES_TREASURE } from './pirates-treasure';
+import { PRIEST_IN_PERIL } from './priest-in-peril';
 import { ROMEO_AND_JULIET } from './romeo-and-juliet';
 import { THE_KNIGHTS_SWORD } from './the-knights-sword';
 
@@ -17,6 +18,21 @@ jest.mock('@server/game/game-server', () => {
 
 const PLUGINS = join(__dirname, '..', '..');
 
+/** A piece of text as it is written: pieces in one colour or another, `${blue('...')} ${redVoice('...')}`, put together. */
+const textOf = (node: ts.Node): string | null => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+        return node.text;
+    }
+    if (!ts.isTemplateExpression(node)) {
+        return null;
+    }
+    const pieces = node.templateSpans.map(({ expression, literal }) => {
+        const coloured = ts.isCallExpression(expression) && expression.arguments.length === 1 ? textOf(expression.arguments[0]) : null;
+        return coloured === null ? null : coloured + literal.text;
+    });
+    return pieces.includes(null) ? null : node.head.text + pieces.join('');
+};
+
 /** Every piece of text in these folders of the plugins, as it is written there, by its words alone. */
 const writtenIn = (folders: string[]): Map<string, string[]> => {
     const written = new Map<string, string[]>();
@@ -24,9 +40,10 @@ const writtenIn = (folders: string[]): Map<string, string[]> => {
         const files = readdirSync(join(PLUGINS, folder), { recursive: true, encoding: 'utf-8' });
         for (const file of files.filter(name => name.endsWith('.ts') && !name.endsWith('.test.ts'))) {
             const read = (node: ts.Node): void => {
-                if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
-                    const words = node.text.replace(/\n/g, ' ');
-                    written.set(words, [...(written.get(words) ?? []), node.text]);
+                const text = textOf(node);
+                if (text !== null) {
+                    const words = text.replace(/\n/g, ' ');
+                    written.set(words, [...(written.get(words) ?? []), text]);
                 }
                 ts.forEachChild(node, read);
             };
@@ -43,6 +60,7 @@ describe.each([
     ['Goblin Diplomacy', GOBLIN_DIPLOMACY, ['quests/goblin-diplomacy']],
     ['Fight Arena', FIGHT_ARENA, ['quests/fight-arena']],
     ['Lost City', LOST_CITY, ['quests/lost-city', 'npcs/entrana', 'travel']],
+    ['Priest in Peril', PRIEST_IN_PERIL, ['quests/priest-in-peril', 'quests/shield-of-arrav']],
 ] as const)('%s, as filmed', (_, boxes, folders) => {
     const written = writtenIn([...folders]);
 

@@ -1,4 +1,5 @@
 import { findItem, findNpc, npcDefinition } from '@engine/config/config-handler';
+import { wrapDialogueText } from '@engine/util/dialogue-lines';
 import { Actor } from '@engine/world/actor/actor';
 import type { MindingReach, Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
@@ -8,7 +9,6 @@ import type { ParentWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
 import _ from 'lodash';
 import { take } from 'rxjs/operators';
-import { wrapDialogueText } from './dialogue-lines';
 
 export enum Emote {
     POMPOUS = 'POMPOUS',
