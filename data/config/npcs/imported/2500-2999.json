@@ -4400,6 +4400,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2622,
+            "death": 2620
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2621,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 291,
+                "defend": 296,
+                "death": 295
+            }
         }
     },
     "rs:tz_kih:2628": {
@@ -4415,6 +4462,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2622,
+            "death": 2620
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2621,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 291,
+                "defend": 296,
+                "death": 295
+            }
         }
     },
     "rs:tz_kek": {
@@ -4430,6 +4524,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 40,
+            "strength": 60,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tz_kek:2630": {
@@ -4448,6 +4589,53 @@
             "scale_y": 160,
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 40,
+            "strength": 60,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tok_xil": {
@@ -4525,7 +4713,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:tok_xil:2632": {
@@ -4604,7 +4798,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:wise_old_man:2633": {
@@ -10236,6 +10436,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2622,
+            "death": 2620
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2621,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 291,
+                "defend": 296,
+                "death": 295
+            }
         }
     },
     "rs:tz_kih:2735": {
@@ -10251,6 +10498,53 @@
             "options": [null, "Attack", null, null, null],
             "ambient": 60,
             "contrast": 60
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2622,
+            "death": 2620
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "stab",
+                    "animation": 2621,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 291,
+                "defend": 296,
+                "death": 295
+            }
         }
     },
     "rs:tz_kek:2736": {
@@ -10269,6 +10563,53 @@
             "scale_y": 160,
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 40,
+            "strength": 60,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tz_kek:2737": {
@@ -10287,6 +10628,53 @@
             "scale_y": 160,
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 20,
+            "attack": 40,
+            "strength": 60,
+            "defence": 30,
+            "ranged": 60,
+            "magic": 30
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 7
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tz_kek:2738": {
@@ -10304,6 +10692,53 @@
             "scale_y": 80,
             "ambient": 40,
             "contrast": 40
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 10,
+            "attack": 20,
+            "strength": 30,
+            "defence": 15,
+            "ranged": 30,
+            "magic": 15
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2626,
+            "death": 2627
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2625,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 4
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 595,
+                "defend": 597,
+                "death": 596
+            }
         }
     },
     "rs:tok_xil:2739": {
@@ -10381,7 +10816,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:tok_xil:2740": {
@@ -10460,7 +10901,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:yt_mejkot": {
@@ -10478,6 +10925,54 @@
             "scale_y": 140,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 160,
+            "strength": 240,
+            "defence": 120,
+            "ranged": 240,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2635,
+            "death": 2638
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2637,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 25
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 608,
+                "defend": 610,
+                "death": 609
+            },
+            "death_ticks": 4
         }
     },
     "rs:yt_mejkot:2742": {
@@ -10496,6 +10991,54 @@
             "scale_y": 140,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 160,
+            "strength": 240,
+            "defence": 120,
+            "ranged": 240,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "defend": 2635,
+            "death": 2638
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2637,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 25
+                }
+            ],
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 608,
+                "defend": 610,
+                "death": 609
+            },
+            "death_ticks": 4
         }
     },
     "rs:ket_zek": {
@@ -10576,7 +11119,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 598,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:ket_zek:2744": {
@@ -10658,7 +11207,13 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 598,
+                "defend": 600,
+                "death": 599
+            },
+            "death_ticks": 4
         }
     },
     "rs:tztok_jad": {
@@ -10701,68 +11256,42 @@
             "death": 2654
         },
         "combat": {
+            "___source": "How and when he attacks is minigames/tzhaar/jad.plugin.ts",
+            "___attack_range": "The OSRS wiki's Fight Cave page: raised to 15 in October 2005",
             "projectile_origin": "centre",
             "type": "magic",
             "attack_type": "magic",
-            "attack_range": 10,
+            "attack_range": 15,
             "attacks": [
                 {
                     "type": "magic",
                     "attack_type": "magic",
-                    "animation": 2656,
-                    "sound": 159,
-                    "attack_range": 10,
-                    "projectile": {
-                        "launch": 447,
-                        "travel": 448,
-                        "profile": {
-                            "start_height": 128,
-                            "end_height": 31,
-                            "delay": 92,
-                            "slope": 16,
-                            "length": 16,
-                            "offset": 32,
-                            "step": 8,
-                            "launch_height": 512
-                        }
-                    },
-                    "impact": 157,
-                    "impact_height": 0,
+                    "attack_range": 15,
                     "weight": 1,
                     "max_hit": 95
                 },
                 {
                     "type": "ranged",
                     "attack_type": "ranged",
-                    "animation": 2652,
-                    "attack_range": 10,
-                    "projectile": {
-                        "profile": {
-                            "start_height": 0,
-                            "end_height": 0,
-                            "delay": 150,
-                            "slope": 0,
-                            "length": 0,
-                            "offset": 0,
-                            "step": 0
-                        }
-                    },
-                    "impact": 451,
-                    "impact_height": 92,
+                    "attack_range": 15,
                     "weight": 1,
                     "max_hit": 97
                 },
                 {
                     "type": "melee",
                     "attack_type": "stab",
-                    "animation": 2655,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 97
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "death_ticks": 6,
+            "sounds": {
+                "defend": 410,
+                "death": 409
+            }
         },
         "drop_table": [],
         "drop_source": "OSRS wiki \"TzTok-Jad\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 702; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: TzRek-Jad"
@@ -10783,6 +11312,52 @@
             "scale_y": 35,
             "ambient": 30,
             "contrast": 30
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 140,
+            "strength": 100,
+            "defence": 60,
+            "ranged": 120,
+            "magic": 120
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 100,
+            "ranged": 100
+        },
+        "animations": {
+            "defend": 2635,
+            "death": 2638
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "attack_range": 1,
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "animation": 2637,
+                    "attack_range": 1,
+                    "weight": 1,
+                    "max_hit": 14
+                }
+            ],
+            "sounds": {
+                "attack": 608,
+                "defend": 610,
+                "death": 609
+            },
+            "death_ticks": 4
         }
     },
     "rs:solus_dellagar": {
