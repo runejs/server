@@ -5,11 +5,14 @@ import { random, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { putOut } from '@plugins/items/light-sources';
+import { lightChanged } from '@plugins/world/darkness/darkness';
 
 /**
  * The Giant Mole digs: "At half health, the Giant Mole starts digging around the cavern to escape" (the RuneScape wiki, May
@@ -20,7 +23,11 @@ import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf } from '@plugins/co
  * UNVERIFIED (NS-64): the chance, the twelve places, the timing and which graphic shows when are 2009scape's; the sequences,
  * graphics and sounds are hers by Jagex's names. A 2006-07 video of a fight would settle them.
  *
- * Not here: the mud on a player's screen and the light it puts out, as the server has no light sources yet.
+ * As she goes down she may throw mud: over the screen of whoever is near, and it puts out their bare flames ("be aware that the mole can
+ * put out your light": Jagex's Knowledge Base, article 2749). On film (_mZcjlupZI4, 12 September 2006, 1:55 and 2:56) the mud on the
+ * screen (226) is gone after two ticks, and each candle goes out with a line of its own.
+ *
+ * UNVERIFIED (CW-86): how often, how near and the clods' flight are 2009scape's; the same film would settle them.
  */
 const MOLE = 'rs:giant_mole';
 const DIG_CHANCE = 0.24;
@@ -45,9 +52,20 @@ const OUT_OF_SIGHT = 15;
 const DIG_DOWN = { animation: 3314, graphic: 572, sound: 1641 };
 const DIG_UP = { animation: 3315, graphic: 573, sound: 1644 };
 const DUST = 571;
+const MUD_AT = 1;
 const MOVES_AT = 3;
 const UP_AT = 4;
 const HEARD_WITHIN = 10;
+const MUD_CHANCE = 0.5;
+const MUD_WITHIN = 3;
+const MUD_ON_SCREEN = 226;
+const MUD_TICKS = 2;
+const CLOD = 570;
+const CLOD_FLIGHT = { startHeight: 0, endHeight: 5, delay: 45, duration: 70, slope: 5, offset: 11 };
+/** How far a clod flies, each way, and the most of them. */
+const CLOD_REACH = 4;
+const MOST_CLODS = 3;
+const VIEW_SIDE = 31;
 
 /** Moles under way: neither fighting nor to be attacked. */
 const digging = new WeakSet<Npc>();
@@ -66,6 +84,31 @@ const show = (npc: Npc, { animation, graphic, sound }: typeof DIG_DOWN, hole: Po
         }
     }
     activeWorld.playLocationSound(hole, npc.instance.instanceId, sound, 1, HEARD_WITHIN);
+};
+
+const muddy = async (player: Player): Promise<void> => {
+    for (const { called } of putOut(player, ({ open }) => open)) {
+        player.sendMessage(`Your ${called} seems to have been extinguished by the mud.`);
+    }
+    lightChanged(player);
+    player.interfaceState.coverScreen(MUD_ON_SCREEN);
+    await schedule(MUD_TICKS);
+    player.interfaceState.uncoverScreen();
+};
+
+const throwMud = (npc: Npc, hole: Position): void => {
+    const { instanceId } = npc.instance;
+    for (const player of activeWorld.findNearbyPlayers(besideMiddle(npc, 0, 0), MUD_WITHIN * 2 + 1, instanceId)) {
+        void muddy(player);
+    }
+    const viewers = activeWorld.findNearbyPlayers(hole, VIEW_SIDE, instanceId);
+    const { startHeight, endHeight, delay, duration, slope, offset } = CLOD_FLIGHT;
+    for (let clods = randomBetween(1, MOST_CLODS); clods > 0; clods--) {
+        const [dx, dy] = [randomBetween(-CLOD_REACH, CLOD_REACH), randomBetween(-CLOD_REACH, CLOD_REACH)];
+        for (const viewer of viewers) {
+            viewer.outgoingPackets.sendProjectile(hole, dx, dy, CLOD, startHeight, endHeight, duration, 0, delay, slope, offset);
+        }
+    }
 };
 
 /** Ends her fight and that of everyone fighting her. */
@@ -90,8 +133,13 @@ const dig = async (npc: Npc): Promise<void> => {
             [-1, 0],
         ][randomBetween(0, 3)];
         npc.face(besideMiddle(npc, dx * 4, dy * 4), false);
-        show(npc, DIG_DOWN, besideMiddle(npc, dx, dy));
-        await schedule(MOVES_AT);
+        const hole = besideMiddle(npc, dx, dy);
+        show(npc, DIG_DOWN, hole);
+        await schedule(MUD_AT);
+        if (npc.exists && random() < MUD_CHANCE) {
+            throwMud(npc, hole);
+        }
+        await schedule(MOVES_AT - MUD_AT);
         if (!npc.exists || isDying(npc)) return;
         const away = PLACES.filter(place => distance(place, npc.position) > OUT_OF_SIGHT);
         npc.teleport(away[randomBetween(0, away.length - 1)].copy());

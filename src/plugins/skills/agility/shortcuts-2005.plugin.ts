@@ -3,6 +3,8 @@ import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
+import { putOut } from '@plugins/items/light-sources';
+import { lightChanged } from '@plugins/world/darkness/darkness';
 import {
     CLIMBING,
     Glide,
@@ -208,10 +210,10 @@ const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
  * fall (764) and stumble_loop; off the stone sideways into the water the next tick (a tile, the splash, the swimming gait,
  * pool_plop); out on the far side two
  * ticks later; "You scramble out of the muddy water." and 1 XP two ticks after that. A slip also puts out the
- * player's light (Mod Ash): we have no lit lights to put out.
+ * player's light (Mod Ash).
  */
 const SWAMP_SWIM = scriptedStance(765, 765, 765);
-/** The open water beside each stone: south of the recorded one, east of the other, whose west is rock. */
+/** The open water beside each stone: south of the recorded one, east of the other (from 3221, 9556 to 3221, 9552), whose west is rock. */
 const SWAMP_WATER: Record<number, [dx: number, dy: number]> = { 5948: [0, -1], 5949: [1, 0] };
 const swampStone = async ({ player, object, position }: ObjectInteractionAction) => {
     // From the tile two before the stone on the player's side of it, along the line they come from
@@ -243,6 +245,8 @@ const swampStone = async ({ player, object, position }: ObjectInteractionAction)
             player.instance.playGraphic(water, WATERSPLASH, 0, 1);
             player.overrideStance(SWAMP_SWIM);
             player.playSound(Sound.POOL_PLOP);
+            putOut(player, ({ doused }) => doused);
+            lightChanged(player);
             await pDelay(1);
             await walkOver(player, 2 * dx - sideX, 2 * dy - sideY, 'run');
             player.overrideStance(null);
