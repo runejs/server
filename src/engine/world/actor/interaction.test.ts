@@ -129,6 +129,7 @@ function createInteractionHarness() {
         start,
         walkTo,
         walkToReach,
+        tileFlags,
         canMoveTo,
         face,
         clearFaceActor,
