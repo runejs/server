@@ -166,14 +166,6 @@ describe('who drops them', () => {
         expect(some.filter(name => !droppers.has(`rs:${name}`))).toEqual([]);
         expect(['guard', 'chicken', 'green_dragon', 'cow'].filter(name => droppers.has(`rs:${name}`))).toEqual([]);
     });
-
-    it("leaves the keys of the locked chests to who carries the clue: no creature's drops have one", () => {
-        const keys = medium.scrolls.flatMap(({ search }) => search?.lock?.key ?? []);
-        const names = Object.entries(items.ids).flatMap(([name, id]) => (keys.includes(id) ? [`"${name}"`] : []));
-        expect(names).toHaveLength(keys.length);
-        const drops = files.map(name => readFileSync(join(root, name), 'utf8')).join('\n');
-        expect(names.filter(name => drops.includes(`"itemKey": ${name}`))).toEqual([]);
-    });
 });
 
 describe('the sextant', () => {

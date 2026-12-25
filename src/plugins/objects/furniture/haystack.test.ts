@@ -34,12 +34,12 @@ describe('searching a haystack', () => {
         jest.restoreAllMocks();
     });
 
-    it('pricks on a 0 or a 1: a sad word, 1 damage and the recorded sound', async () => {
+    it('pricks on a 0 or a 1: a sad word, and 1 damage, which cries as any hit does', async () => {
         for (const roll of [0, 1]) {
             const { player, lines, hurt, given } = await search(roll);
             expect(lines).toEqual([['SAD', "Ow! There's something sharp in there!"]]);
             expect([hurt, given]).toEqual([[1], 0]);
-            expect(player.playSound.mock.calls).toEqual([['rs:sound/human_hit_3', 1, 20]]);
+            expect(player.playSound).not.toHaveBeenCalled();
         }
     });
 
