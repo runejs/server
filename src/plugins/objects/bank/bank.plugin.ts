@@ -294,7 +294,8 @@ export const btnAction: buttonActionHandler = details => {
 const bankerTalk = async (player: Player, banker: { npc: Npc | string; key: 'banker' }): Promise<'bank' | 'pin' | null> => {
     let choice: 'bank' | 'pin' | null = null;
     await dialogue(
-        [player, banker],
+        // Over the counter: they look at the player from where they stand (Lost City 377's ~chatnpcrange)
+        [player, { ...banker, minds: 'any' }],
         [
             banker => [Mood.quiz, `Good day, how may I help you?`],
             options => [

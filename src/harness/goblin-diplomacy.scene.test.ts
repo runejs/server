@@ -73,7 +73,7 @@ describe('Goblin Diplomacy', () => {
             await time.advance(2);
         }
     };
-    /** Every place the client saw each NPC during a cutscene. */
+    /** Every place an NPC of a cutscene's stood in, tick by tick, and where the client saw each. */
     const staged = new Map<string, { x: number; y: number }[]>();
     /** Whether the quest's scroll was seen while the player was still on the cutscene's stage. */
     let scrollOverTheHut = false;
@@ -163,6 +163,17 @@ describe('Goblin Diplomacy', () => {
         });
         ({ player, time } = await scene.begin());
         heard = listen(time);
+        scene.world.tickComplete.subscribe(() => {
+            if (!server()?.lock.has('cutscene')) {
+                return;
+            }
+            for (const npc of scene.world.npcList) {
+                if (npc && npc.instance === server().instance) {
+                    const { x, y } = npc.position;
+                    staged.set(`npc:${npc.name}`, [...(staged.get(`npc:${npc.name}`) ?? []), { x, y }]);
+                }
+            }
+        });
     }, 240_000);
 
     afterAll(async () => {
@@ -300,14 +311,18 @@ describe('Goblin Diplomacy', () => {
         ]);
         expect(said).toContain("I can make red, yellow and blue dyes. If you'd like some, just bring me the appropriate ingredients.");
         expect(said).toContain('Aggie produces a yellow bottle and hands it to you.');
+        // With the player on her way to the cauldron: she goes round them
+        aggie.teleport(new Position(3087, 3260, 0));
+        await goTo({ x: 3086, y: 3259, level: 0 });
         said = await useOnNpc('rs:woad_leaf', 'Aggie');
         expect(said).toContain('Aggie produces a blue bottle and hands it to you.');
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:blue_dye')]).toEqual([1, 1, 1]);
         // Each stirred from beside the cauldron, wherever she had wandered to
         await time.advance(8);
         expect(stirs).toHaveLength(3);
+        // The three tiles recorded, or its other corner when the player stands on all her ways to them
         for (const stir of stirs) {
-            expect(['4352 at 3086,3259', '4352 at 3086,3258', '4352 at 3085,3259']).toContain(stir);
+            expect(['4352 at 3086,3259', '4352 at 3086,3258', '4352 at 3085,3259', '4352 at 3084,3259']).toContain(stir);
         }
         expect([held('rs:redberries'), held('rs:onion'), held('rs:woad_leaf'), held('rs:coins')]).toEqual([0, 0, 0, 15]);
     }, 180_000);
