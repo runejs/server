@@ -161,6 +161,32 @@ describe('farming', () => {
         expect(patch(object).weeds).toBe(0);
     }, 300_000);
 
+    it("is a gout tuber planted in a herb patch, and its goutweed picked with a spade at one's side", async () => {
+        const { object, ref } = HERB;
+        give({ 'rs:gout_tuber': 1, 'rs:seed_dibber': 1 });
+        weeded(object);
+        const before = me().skills.farming.exp;
+        await uses('rs:gout_tuber', ref);
+        const planting = await until(() => patch(object).crop === 'goutweed', 20);
+        expect(said(planting).concat(said((await time.advance(1)).observations))).toContain('You plant a gout tuber in the herb patch.');
+        expect(held('rs:gout_tuber')).toBe(0);
+        expect(me().skills.farming.exp - before).toBeCloseTo(105, 0);
+        expect(await called(ref)).toContain('Goutweed');
+
+        Object.assign(patch(object), { stage: 4 });
+        await later(0);
+        await clickInView(player, time, ref, 'Pick');
+        expect(said((await time.advance(6)).observations)).toContain('You need a spade to do that.');
+        expect(held('rs:goutweed')).toBe(0);
+        give({ 'rs:spade': 1 });
+        const grown = me().skills.farming.exp;
+        await clickInView(player, time, ref, 'Pick');
+        await until(() => patch(object).crop === undefined, 160);
+        // Three at the least, for one that was not treated
+        expect(held('rs:goutweed')).toBeGreaterThanOrEqual(3);
+        expect(me().skills.farming.exp - grown).toBeCloseTo(held('rs:goutweed') * 45, 0);
+    }, 300_000);
+
     it('asks before it digs out what lives', async () => {
         const { object, ref } = FLOWER;
         give({ 'rs:limpwurt_seed': 1, 'rs:seed_dibber': 1, 'rs:spade': 1 });
