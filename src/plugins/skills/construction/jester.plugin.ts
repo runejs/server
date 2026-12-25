@@ -171,7 +171,8 @@ const activate: objectInteractionActionHandler = async ({ player, object }) => {
         packAway(home);
         return;
     }
-    await perform(player, home, show);
+    // For as long as he stays; the click is done
+    void perform(player, home, show);
 };
 
 const enough = async (player: Player, home: Home, show: Show): Promise<void> => {
@@ -205,9 +206,9 @@ const copied: buttonActionHandler = async ({ player, buttonId }) => {
     if (!home || !show?.jester || show.emote === undefined || show.judged.has(player)) {
         return;
     }
-    const { position, level } = { position: show.jester.position, level: show.jester.position.level };
-    const { x, y } = player.position;
-    const near = player.position.level === level && Math.abs(x - position.x) <= NEAR && Math.abs(y - position.y) <= NEAR;
+    const { position } = show.jester;
+    const { x, y, level } = player.position;
+    const near = level === position.level && Math.abs(x - position.x) <= NEAR && Math.abs(y - position.y) <= NEAR;
     if (!near || !hasLineOfSight(player.position, position, 1, 1, player.instance)) {
         return;
     }
