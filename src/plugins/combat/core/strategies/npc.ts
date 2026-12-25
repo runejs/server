@@ -9,7 +9,16 @@ import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
-import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, boltIsDue, breathe, breatheFromAfar, breathesByPlace, breathesThisTurn } from '../dragonfire';
+import {
+    BREATH_BACKS_OFF,
+    BREATH_CLOSES_IN,
+    boltIsDue,
+    breathe,
+    breatheFromAfar,
+    breathesByPlace,
+    breathesFrom,
+    breathesThisTurn,
+} from '../dragonfire';
 import { applySpellEffects, drainStat } from '../effects';
 import { type PendingHit, queueHit, showBlock } from '../hits';
 import { chooseAttack, drainsAllowed, farthestReach, findsLowered, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
@@ -403,6 +412,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 const state = combatStateOf(npc);
                 if (breathesByPlace(npc)) {
                     state.breathMode = withinMeleeReach(npc, target) ? 'melee' : 'range';
+                    breathesFrom(npc, state.breathMode === 'range');
                 }
                 if (state.breathMode === 'range') {
                     breatheFromAfar(npc, target);
