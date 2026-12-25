@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
+import type { Player } from '@engine/world/actor/player/player';
 import type { PlayerSave } from '@engine/world/actor/player/player-data';
 import { saveDirectory } from '@engine/world/actor/player/player-data';
 import { Position } from '@engine/world/position';
@@ -8,13 +9,13 @@ import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { filestore } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
-import { type PlayerPlacement, Scene } from './scene';
+import { Scene } from './scene';
 import type { Lockstep } from './time';
 
 /**
  * What the world shows a player in the middle of each quest that changes it, looked at in the client: as the quest comes to that stage, and
- * just the same after a logout, a death and a restart of the server (plans/server/review/quest-states.md). How a player gets there is each
- * quest's own scene's.
+ * just the same after a logout, a death and a restart of the server; and what somebody at other stages sees who stands beside them, which is
+ * their own (plans/server/review/quest-states.md). How a player gets there is each quest's own scene's.
  */
 interface Shown {
     what: string;
@@ -32,7 +33,7 @@ const LOOKS: Shown[] = [
     { what: "Prysin's key in the drain", from: [3225, 3494], object: 'object:2843@3225,3495', varbit: 2568 },
     { what: "Prysin's key in the sewer", from: [3225, 9896], object: 'object:17431@3225,9897', varbit: 2568 },
     { what: "Silverlight's case", from: [3204, 3471], object: 'object:17428@3204,3469', varbit: 2567 },
-    { what: 'the stone table', from: [3229, 3378], object: 'object:17454@3227,3369', varbit: 2569 },
+    { what: 'the stone table', from: [3229, 3379], object: 'object:17454@3227,3369', varbit: 2569 },
     { what: "the altar's skull", from: [3120, 9567], object: 'object:2146@3120,9566', varbit: 2130 },
     { what: "the altar's skeleton", from: [3120, 9567], object: 'object:15060@3120,9569', varbit: 2128 },
     { what: 'lever A', from: [3108, 9747], object: 'object:146@3108,9745', varbit: 1788 },
@@ -96,46 +97,65 @@ const MIDWAY: { when: string; quests: QuestAt[]; looks: Record<string, string> }
     },
 ];
 const HOME = { x: 3222, y: 3218, level: 0 };
+const STURDY = { hitpoints: 99, defence: 99 };
+const WORLD = { seed: 2234, leaveOutNpcSpawns: [] };
 
-describe.each(MIDWAY)('the world in the middle of the quests, $when', ({ quests, looks }) => {
+describe.each(MIDWAY)('the world in the middle of the quests, $when', ({ when, quests, looks }) => {
+    /** Where the player beside them is in the quests. */
+    const another = MIDWAY.find(each => each.when !== when)!;
     let scene: Scene;
     let player: PlayerChannel;
+    let second: PlayerChannel;
     let time: Lockstep;
     let before: Record<string, string>;
     let midway: Record<string, string>;
 
     const server = () => scene.world.findPlayer(scene.username)!;
-    const valueIn = async (varbit: number): Promise<number> => {
+    const beside = () => scene.world.findPlayer(scene.secondUsername);
+    const valueIn = async (varbit: number, viewer: PlayerChannel): Promise<number> => {
         const { index } = filestore.configStore.varbitStore.getVarbit(varbit)!;
-        return getVarbitMorphIndex(varbit, { [index]: (await player.varp(index)).value });
+        return getVarbitMorphIndex(varbit, { [index]: (await viewer.varp(index)).value });
     };
-    /** Goes from one to the next, and says what the client has there. */
-    const looksAround = async (): Promise<Record<string, string>> => {
-        const seen: Record<string, string> = {};
-        for (const { what, from, object, npc, varbit } of LOOKS) {
-            server().interfaceState.closeAllSlots();
-            server().teleport(new Position(...from));
+    /** What a player's client has there. */
+    const shownTo = async (viewer: PlayerChannel, { object, npc, varbit }: Shown): Promise<string> => {
+        const { entities } = await viewer.look(10);
+        const found = entities.find(({ ref, type, name }) => (object ? ref === object : type === 'npc' && npc!.test(name ?? '')));
+        const value = varbit === undefined ? '' : `, ${await valueIn(varbit, viewer)}`;
+        return `${found?.name ?? 'nothing'}${value}`;
+    };
+    /** Goes from one to the next, with whoever is beside them, and says what each has there. */
+    const lookAround = async (viewers: PlayerChannel[]): Promise<Record<string, string>[]> => {
+        const seen: Record<string, string>[] = viewers.map(() => ({}));
+        for (const look of LOOKS) {
+            for (const each of [server(), beside()]) {
+                each?.interfaceState.closeAllSlots();
+                each?.teleport(new Position(...look.from));
+            }
             await time.advance(4);
-            const { entities } = await player.look(10);
-            const found = entities.find(({ ref, type, name }) => (object ? ref === object : type === 'npc' && npc!.test(name ?? '')));
-            const value = varbit === undefined ? '' : `, ${await valueIn(varbit)}`;
-            seen[what] = `${found?.name ?? 'nothing'}${value}`;
+            for (const [index, viewer] of viewers.entries()) {
+                seen[index][look.what] = await shownTo(viewer, look);
+            }
         }
         return seen;
     };
-    const starts = async (placement: PlayerPlacement): Promise<void> => {
-        scene = await Scene.create({ seed: 2234, leaveOutNpcSpawns: [] });
-        scene.placePlayer(placement);
-        ({ player, time } = await scene.begin());
+    const looksAround = async (): Promise<Record<string, string>> => (await lookAround([player]))[0];
+    const comesTo = (someone: Player, stages: QuestAt[]): void => {
+        for (const { id, progress, metadata } of stages) {
+            Object.assign(someone.getQuest(id).metadata, metadata);
+            someone.setQuestProgress(id, progress);
+        }
     };
 
     beforeAll(async () => {
-        await starts({ at: HOME, skills: { hitpoints: 99, defence: 99 } });
+        scene = await Scene.create(WORLD);
+        scene.placePlayer({ at: HOME, skills: STURDY });
+        scene.placeSecondPlayer({ at: { ...HOME, x: HOME.x + 1 }, skills: STURDY });
+        const begun = await scene.begin();
+        ({ player, time } = begun);
+        second = begun.second!;
         before = await looksAround();
-        for (const { id, progress, metadata } of quests) {
-            Object.assign(server().getQuest(id).metadata, metadata);
-            server().setQuestProgress(id, progress);
-        }
+        comesTo(server(), quests);
+        comesTo(beside()!, another.quests);
         await time.advance(2);
         midway = await looksAround();
     }, 600_000);
@@ -152,6 +172,19 @@ describe.each(MIDWAY)('the world in the middle of the quests, $when', ({ quests,
         expect(others.filter(what => changed.includes(what))).toEqual([]);
         expect(changed.length).toBeGreaterThan(3);
     });
+
+    it("is each player's own, side by side", async () => {
+        try {
+            const [theirs, others] = await lookAround([player, second]);
+            expect(theirs).toEqual(midway);
+            expect(others).toMatchObject(another.looks);
+        } finally {
+            // They are alone from here on
+            beside()?.logout();
+            scene.loseSecondClient(time, 'killed');
+            await time.advance(1);
+        }
+    }, 300_000);
 
     it('is the same after a logout', async () => {
         await scene.relog(time);
@@ -171,7 +204,9 @@ describe.each(MIDWAY)('the world in the middle of the quests, $when', ({ quests,
         await time.advance(2);
         const save = JSON.parse(readFileSync(join(saveDirectory(), `${scene.username}.json`), 'utf8')) as PlayerSave;
         await scene.destroy();
-        await starts({ save });
+        scene = await Scene.create(WORLD);
+        scene.placePlayer({ save });
+        ({ player, time } = await scene.begin());
         await time.advance(2);
         expect(await looksAround()).toEqual(midway);
     }, 600_000);
