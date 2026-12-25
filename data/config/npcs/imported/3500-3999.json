@@ -5188,9 +5188,15 @@
             "defend": 251,
             "death": 253
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack and its block are by the sounds' names alone (ram_attack, ram_hit), as the goats'; the death is recorded with its animation. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -8000,7 +8006,12 @@
                     "weight": 1,
                     "max_hit": 11
                 }
-            ]
+            ],
+            "sounds": {
+                "attack": 456,
+                "defend": 461,
+                "death": 460
+            }
         },
         "drop_table": [
             {
@@ -8135,7 +8146,7 @@
             }
         ],
         "drop_source": "Items: tip.it's bestiary, 12 October 2006, Tortoise, level 92; rates: OSRS wiki \"Tortoise\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Bones: OSRS and the RuneScape wiki of 29 May 2007 (three of them, the three gnomes'); tip.it has big bones. The pink clothes are the boots, robe top and robe bottoms 626, 636 and 646. Left out: the perfect shell (2 in 128), which came on 20 March 2007, and the bone for Rag and Bone Man",
-        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MT-61): its sounds are by their names alone (gnome_tortoise_mounted_attack, _hit and _death): it is the one with riders. A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:captain_dalbur": {
         "cache": {

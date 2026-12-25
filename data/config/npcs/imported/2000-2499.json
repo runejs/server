@@ -4656,11 +4656,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -4949,11 +4952,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -5240,11 +5246,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -5531,11 +5540,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -5823,11 +5835,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -6109,11 +6124,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -6395,11 +6413,14 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block is by the sound's name alone (dwarf_hit); its attack and its death are recorded. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2497
+                "attack": 417,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -17048,7 +17069,12 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 4
+            "aggression_radius": 4,
+            "sounds": {
+                "attack": 1623,
+                "defend": 1622,
+                "death": 1621
+            }
         },
         "drop_table": [
             {
