@@ -76,6 +76,11 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         }
         return done();
     };
+    /** His sergeants fight on once he is down: the player has to outlast them, and a death says so itself. */
+    const keepAlive = (): void => {
+        expect(isDying(me())).toBe(false);
+        me().skills.setLevel('hitpoints', 99);
+    };
     const followers = (): Npc[] =>
         scene.world.npcList.filter((npc): npc is Npc => !!npc && !isDying(npc) && !!findNpc(npc.key)?.metadata?.bandos_follower);
 
@@ -393,6 +398,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         let gone = 0;
         while (graardor.exists && gone < 12) {
             await time.advance(1);
+            keepAlive();
             gone++;
         }
         expect(gone).toBe(8);
@@ -401,12 +407,17 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         let drop: { ref: string } | undefined;
         for (let tick = 0; tick < 15 && !drop; tick++) {
             await time.advance(1);
+            keepAlive();
             drop = (await player.look()).groundItems.find(item => item.id === bones);
         }
         expect(drop).toBeDefined();
         expect(dying).toContain(soundOf('gwd:godwars_bandos_avatar_death'));
         await player.click(drop!.ref, 'Take');
-        expect(await until(() => me().inventory.has(bones), 20)).toBe(true);
+        const taken = await until(() => {
+            keepAlive();
+            return me().inventory.has(bones);
+        }, 20);
+        expect(taken).toBe(true);
         expect(me().savedMetadata['gwd:general_graardor_kills']).toBe(1);
     });
 
