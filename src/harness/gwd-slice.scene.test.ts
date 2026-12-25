@@ -405,7 +405,7 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         expect(gone).toBe(8);
         const bones = findItem('rs:bones_big')!.gameId;
         // His death runs its ticks, then the big bones he always drops lie where he fell
-        let drop: { ref: string } | undefined;
+        let drop: { ref: string; at: { x: number; y: number } } | undefined;
         for (let tick = 0; tick < 15 && !drop; tick++) {
             await time.advance(1);
             keepAlive();
@@ -413,6 +413,10 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         }
         expect(drop).toBeDefined();
         expect(dying).toContain(soundOf('gwd:godwars_bandos_avatar_death'));
+        // Where he fell is the dice's: up to the bones first, his sergeants standing about them
+        me().teleport(new Position(drop!.at.x, drop!.at.y, me().position.level));
+        await time.advance(1);
+        keepAlive();
         await clickInView(player, time, drop!.ref, 'Take');
         const taken = await until(() => {
             keepAlive();
