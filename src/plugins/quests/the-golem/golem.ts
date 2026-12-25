@@ -199,8 +199,9 @@ export const hardClayOnGolem: itemOnNpcActionHandler = ({ player }) => {
     }
 };
 
-/** As recorded: the eleventh tick after (3333 t1251 to 1262). */
+/** The eleventh tick after it opened, but no sooner than the second after his last words: 3333 t1251 to 1262, 1788 t4392 to 4404. */
 const HEAD_STAYS_OPEN = 11;
+const AFTER_HIS_WORDS = 2;
 
 const headShuts = (player: Player): void => {
     if (!isHeadOpen(player) || !activeWorld.playerOnline(player)) {
@@ -220,10 +221,9 @@ export const implementOnGolem: itemOnNpcActionHandler = async ({ player }) => {
     }
     player.sendMessage("You insert the key and the golem's skull hinges open.");
     setHeadOpen(player, true);
-    await schedule(HEAD_STAYS_OPEN);
-    // Not while he is being spoken to
-    while (activeWorld.playerOnline(player) && player.interfaceState.widgetOpen('chatbox')) {
+    for (let open = 0, silent = 0; activeWorld.playerOnline(player) && (open < HEAD_STAYS_OPEN || silent < AFTER_HIS_WORDS); open++) {
         await schedule(1);
+        silent = player.interfaceState.widgetOpen('chatbox') ? 0 : silent + 1;
     }
     headShuts(player);
 };

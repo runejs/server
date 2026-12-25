@@ -443,8 +443,8 @@ describe('The Golem', () => {
         async () => {
             const experience = () => (['crafting', 'thieving'] as const).map(skill => walker.me.skills.get(skill).exp);
             const before = experience();
-            await onGolem('rs:strange_implement');
             journal.splice(0);
+            await onGolem('rs:strange_implement');
             expect(await onGolem('rs:golem_program')).toEqual([
                 'Clay golem New instructions... Updating program...',
                 'Clay golem Task complete!',
@@ -454,8 +454,9 @@ describe('The Golem', () => {
             expect(ticksOf(journal, 'sound', Sound.program)).toHaveLength(1);
             const [done] = ticksOf(journal, 'jingle', COMPLETE_JINGLE);
             const [shuts] = ticksOf(journal, 'line', "The golem's skull shuts automatically.");
-            // Two ticks on in both recordings, and the scroll goes with it
-            expect(shuts - done).toBe(2);
+            const [opens] = ticksOf(journal, 'line', 'hinges open');
+            // Two ticks on in both recordings, or later if he was quick, and the scroll goes with it
+            expect(shuts).toBe(Math.max(opens + 11, done + 2));
             expect(await walker.screen()).toEqual([]);
             expect(await seen()).toMatchObject({ stage: 10, head: 0 });
             expect(walker.count('rs:golem_program')).toBe(0);
