@@ -210,7 +210,8 @@ export class Lockstep implements Clock {
         if (!watch) {
             watch = new WindowWatch(() =>
                 link.client.call<Look>('look', { radius: 0 }).then(
-                    ({ interfaces }) => clientWindows(interfaces),
+                    // A client that is not in the game shows none, and tells of none
+                    ({ interfaces }: Partial<Look>) => (interfaces ? clientWindows(interfaces) : null),
                     () => null,
                 ),
             );
