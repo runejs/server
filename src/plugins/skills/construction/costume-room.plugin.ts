@@ -4,6 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { schedule } from '@engine/world/task';
 import { withBankPin } from '@plugins/objects/bank/bank-pin-screens';
 import { type Home, homeOf, ownHomeOf } from './home';
 import { type Line, type Listing, STORES, isKept, move, storeOf } from './keeping';
@@ -113,20 +114,30 @@ const shut = Object.keys(STORES)
 const wardrobes = piecesOf(COSTUME_ROOM, 'magic_wardrobe').map(({ objects }) => objects[0]);
 const racks = piecesOf(COSTUME_ROOM, 'cape_rack').map(({ objects }) => objects[0]);
 
-/** human_openchest and human_closechest, and human_openbigcupboard for the wardrobes: as the chests and wardrobes elsewhere. */
+/** human_openchest and human_closechest; a wardrobe is reached into the same, with door_open, and stands open a tick later (OSRS, rsprox 1694 tick 4878). */
 const Doors = {
     chest: { open: 536, close: 535, opens: 'rs:sound/chest_open', closes: 'rs:sound/chest_close' },
-    wardrobe: { open: 545, close: 535, opens: 'rs:sound/wardrobe_open', closes: 'rs:sound/wardrobe_close' },
+    wardrobe: { open: 536, close: 535, opens: 'rs:sound/door_open', closes: 'rs:sound/wardrobe_close' },
 };
 const doorsOf = (closed: number) => (wardrobes.includes(closed) ? Doors.wardrobe : Doors.chest);
 
-// UNVERIFIED (MF-133): that these sound and move as the game's other chests and wardrobes. A recording of each opened would settle it.
-const open: objectInteractionActionHandler = ({ player, object }) => {
+const WARDROBE_CREAKS = 15;
+
+// UNVERIFIED (MF-133): that the chests sound and move as the game's others, and how a wardrobe is shut. A recording of each would settle it.
+const open: objectInteractionActionHandler = async ({ player, object }) => {
     const home = homeOf(player);
-    if (home) {
-        const doors = doorsOf(object.objectId);
-        player.playAnimation(doors.open);
-        player.playSound(doors.opens);
+    if (!home || player.delayManager.isDelayed()) {
+        return;
+    }
+    const doors = doorsOf(object.objectId);
+    const isWardrobe = doors === Doors.wardrobe;
+    player.playAnimation(doors.open);
+    player.playSound(doors.opens, 1, isWardrobe ? WARDROBE_CREAKS : 0);
+    if (isWardrobe) {
+        await schedule(1);
+    }
+    // Unless somebody else has opened it meanwhile, or it was taken out
+    if (home.spotAt(object) && home.standingOn(object)?.objectId === object.objectId) {
         home.swap(object, object.objectId + 1);
     }
 };

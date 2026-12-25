@@ -69,7 +69,7 @@ const MARKS: [eagle: number, demon: number][] = [
 const lecterns = new Map(piecesOf('study', 'lectern').map(({ objects }, place) => [objects[0], MARKS[place]]));
 const SOFT_CLAY = 'rs:soft_clay';
 /** poh_create_magic_tablet, and the same with a staff in the hand. */
-const Create = { bare: 4067, withStaff: 4068 };
+const Create = { bare: 4067, withStaff: 4068, sound: 'rs:sound/wave_wand' };
 
 /** The lectern each player has open. */
 const studying = new WeakMap<Player, [eagle: number, demon: number]>();
@@ -118,6 +118,7 @@ const makeTablets: buttonActionHandler = async ({ player, buttonId }) => {
         }
         const wielded = findItem(player.equipment.items[3]?.itemId ?? -1)?.name ?? '';
         player.playAnimation(/staff/i.test(wielded) ? Create.withStaff : Create.bare);
+        player.playSound(Create.sound);
         consumeRunes(player, cast);
         player.removeFirstItem(gameId(SOFT_CLAY));
         giveOrDrop(player, { itemId: gameId(tablet.item), amount: 1 });

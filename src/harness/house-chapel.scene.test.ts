@@ -77,7 +77,11 @@ describe("a house's chapel", () => {
 
     it('has bones offered for the more the better its altar, and with its burners lit', async () => {
         const before = prayer();
+        const moves = jest.spyOn(home.self, 'playAnimation');
         await home.useOn(BONES, Altar.guthix, 3);
+        // human_bone_sacrifice
+        expect(moves.mock.calls.map(([animation]) => animation)).toContain(3705);
+        moves.mockRestore();
         await time.advance(6);
         // Two offered by now, one after the other; a step ends it
         await home.standIn(CHAPEL, { x: 3, y: 3 });
@@ -86,8 +90,12 @@ describe("a house's chapel", () => {
         expect(prayer() - before).toBeCloseTo(offered * BIG_BONES_XP * 1.5);
         expect(await home.chat()).toContain('The gods accept your offering.');
 
-        await home.use(Burner.cold, 'Light');
-        await home.until(async () => (await home.see(Burner.lit)).length === 1);
+        const heard = await home.hears(async () => {
+            await home.use(Burner.cold, 'Light');
+            await home.until(async () => (await home.see(Burner.lit)).length === 1);
+        });
+        // fire_crackling_med
+        expect(heard).toEqual([{ id: 2066, delay: 0 }]);
         await home.use(Burner.cold, 'Light');
         await home.until(async () => (await home.see(Burner.lit)).length === 2);
         expect(home.held('rs:marrentill')).toBe(0);
