@@ -116,6 +116,8 @@ export const ActorStep = z
          * appearance's NPC form) until the cutscene ends: Aris's vision plays the player as Wally.
          */
         transform: ConfigKey.optional(),
+        /** The player only: out of the picture where they stand (true), or back in it. They are back when the cutscene ends. */
+        hidden: z.boolean().optional(),
         /** Put the actor on a tile at once. */
         teleport: Tile.optional(),
         /**
@@ -144,6 +146,7 @@ export const ActorStep = z
                 step.gfx,
                 step.say,
                 step.transform,
+                step.hidden,
                 step.teleport,
                 step.exactMove,
                 step.strolls,

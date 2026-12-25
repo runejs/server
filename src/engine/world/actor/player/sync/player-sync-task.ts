@@ -265,6 +265,8 @@ const appendBasicAppearanceItem = (buffer: ByteBuffer, player: Player, appearanc
     }
 };
 
+const BODY_SLOTS = 12;
+
 /**
  * A player's appearance as the update block carries it: gender, icons, what shows in each of the twelve body slots (an
  * item, the player's own kit, or nothing), colours, stance animations, name and combat level.
@@ -276,7 +278,12 @@ export const appearanceBlock = (player: Player): ByteBuffer => {
     appearanceData.put(player.skullIcon);
     appearanceData.put(player.headIcon); // Prayer Icon
 
-    if (player.savedMetadata.npcTransformation) {
+    if (player.unseen) {
+        // Nothing in any of the twelve slots: the client draws a body of no parts
+        for (let i = 0; i < BODY_SLOTS; i++) {
+            appearanceData.put(0);
+        }
+    } else if (player.savedMetadata.npcTransformation) {
         appearanceData.put(65535, 'SHORT');
         appearanceData.put(player.savedMetadata.npcTransformation, 'SHORT');
     } else {

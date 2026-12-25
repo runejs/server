@@ -373,6 +373,9 @@ class CutsceneRun {
                 (actor as Npc).transformInto(step.transform);
             }
         }
+        if (step.hidden !== undefined && actor === this.player) {
+            this.player.setUnseen(step.hidden);
+        }
         if (step.strolls && actor !== this.player) {
             (actor as Npc).strollFromHere(step.strolls);
         }
@@ -661,8 +664,11 @@ class CutsceneRun {
         }
     }
 
-    /** Gives the player back the look they had before a `transform` step. */
+    /** Gives the player back the look they had before a `transform` or a `hidden` step. */
     private restoreLook(): void {
+        if (this.player.unseen) {
+            this.player.setUnseen(false);
+        }
         if (this.ownLook) {
             this.player.transformInto(this.ownLook.npc ?? null);
             this.ownLook = null;

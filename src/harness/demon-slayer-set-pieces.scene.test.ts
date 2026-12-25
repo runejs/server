@@ -349,18 +349,33 @@ describe('Delrith at the stone circle', () => {
 
         // The summoning, read through to the fight
         const read: string[] = [];
+        const delrithAt: string[] = [];
+        const unseen: boolean[] = [];
+        const watch = scene.world.tickComplete.subscribe(() => {
+            const risen = scene.world.npcList.find(
+                npc => npc?.key === 'rs:delrith' && npc.instanceId === owner().personalInstance.instanceId,
+            );
+            if (risen) {
+                delrithAt.push(`${risen.position.x},${risen.position.y}`);
+            }
+            unseen.push(owner().unseen);
+        });
         await readThrough(chat, time, () => read.includes("I've got to get out of here..."), read, 120);
         // A slow reader sees Denath run out of the picture, the clock held by his line
         // The cutscene's actors are in the player's own instance, over the fight's
         const denath = () =>
             scene.world.npcList.find(npc => npc?.key === 'rs:denath:4663' && npc.instanceId === owner().personalInstance.instanceId);
         const run: { x: number; y: number }[] = [];
-        for (let tick = 0; tick < 6; tick++) {
+        for (let tick = 0; tick < 8; tick++) {
             const { x, y } = denath()!.position;
             run.push({ x, y });
             await time.advance(1);
         }
         await readThrough(chat, time, () => inFight('rs:delrith') !== undefined, read, 120);
+        watch.unsubscribe();
+        seen.delrithAt = delrithAt;
+        seen.unseen = [...new Set(unseen)];
+        seen.unseenAfter = owner().unseen;
         // The client hears of the cutscene's actors leaving a tick later
         await time.advance(1);
         const entities = (await player.look(10)).entities;
@@ -373,7 +388,7 @@ describe('Delrith at the stone circle', () => {
             wizards: entities.filter(entity => entity.name === 'Dark wizard').length,
             denathStands: entities.some(entity => entity.name === 'Denath'),
             ranTo: run[run.length - 1],
-            ran: run.some(({ x }) => x > 3229 && x < 3237) && run.every(({ y }) => y === 3368),
+            ran: run.some(({ x }) => x > 3229 && x < 3239) && run.every(({ y }) => y === 3368),
         };
 
         // cap1843 t10110-10135: the player stands at 3225,3375 throughout and is never moved after
@@ -573,8 +588,19 @@ describe('Delrith at the stone circle', () => {
             // Out between the arches, as filmed (25 December 2006)
             denathStands: false,
             ran: true,
-            ranTo: { x: 3237, y: 3368 },
+            ranTo: { x: 3239, y: 3368 },
         });
+    });
+
+    it('has Delrith step down off the table six ticks after he rises, over two ticks, and stay there', () => {
+        const at = seen.delrithAt as string[];
+        expect([at.indexOf('3227,3368'), at.indexOf('3227,3367')]).toEqual([6, 7]);
+        expect(new Set(at)).toEqual(new Set(['3227,3369', '3227,3368', '3227,3367']));
+    });
+
+    it('keeps the player out of the picture while Delrith is summoned, and no longer', () => {
+        expect(seen.unseen).toContain(true);
+        expect(seen.unseenAfter).toBe(false);
     });
 
     it('leaves the player where they watch from, moves the camera as recorded, and hides the minimap and tabs', () => {
