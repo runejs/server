@@ -35,11 +35,7 @@
                             "player: So do I get to go to the Duke's Party?",
                             "npc: I'm afraid not, only the big cheeses get to dine with the Duke.",
                             "player: Well, maybe one day I'll be important enough to sit on the Duke's table.",
-                            "npc: Maybe, but I won't be holding my breath.",
-                            "player: I haven't got any of them yet, I'm still looking.",
-                            "npc: Please get the ingredients quickly. I'm running out of time! The Duke will throw me into the streets!",
-                            "box: You still need to get:",
-                            "MENU I'll get right on it. | Can you remind me how to find these things again?"
+                            "npc: Maybe, but I won't be holding my breath."
                         ]
                     ]
                 },

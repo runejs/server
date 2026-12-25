@@ -36,6 +36,8 @@ const MENUS = [228, 230, 232, 234, 235];
 /** Ticks without anything new after which a talk counts as over. */
 const SILENCE = 12;
 const LONGEST_TALK = 250;
+/** Ticks without a box before the next talk is begun. */
+const SETTLED = 3;
 
 const read = (quest: string): QuestTalks => JSON.parse(readFileSync(join(__dirname, '../fixtures/quest-talks', `${quest}.json`), 'utf8'));
 
@@ -105,7 +107,8 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
         beforeAll(async () => {
             scene = await Scene.create({ seed });
             scene.removeNpcsInView(PLAYER);
-            scene.placePlayer({ at: PLAYER });
+            // Too strong for the jail guards, who fall upon somebody weaker before they have said a word
+            scene.placePlayer({ at: PLAYER, skills: { attack: 60, strength: 60, defence: 60, hitpoints: 60 } });
             ({ player, time } = await scene.begin());
         }, 240_000);
 
@@ -183,8 +186,17 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
             return { boxes, beside };
         };
 
+        /** Shuts what the talk before has left behind: a level gained by its reward is told of only after it. */
+        const settle = async () => {
+            for (let quiet = 0; quiet < SETTLED; ) {
+                server().interfaceState.closeAllSlots();
+                await time.advance(1);
+                quiet = boxOf(await player.interfaces()) ? 0 : quiet + 1;
+            }
+        };
+
         const talkTo = async (person: string, talk: Talk, says: string[][]) => {
-            server().interfaceState.closeAllSlots();
+            await settle();
             server().teleport(new Position(PLAYER.x, PLAYER.y, 0));
             server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
             setKit(talk);
