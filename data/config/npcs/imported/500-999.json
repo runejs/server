@@ -11790,7 +11790,9 @@
                 "death": 777
             }
         },
-        "drop_table": [],
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
         "drop_source": "OSRS wiki \"San Tojalon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Chunk of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:irvig_senay": {
@@ -11847,7 +11849,9 @@
                 "death": 777
             }
         },
-        "drop_table": [],
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
         "drop_source": "OSRS wiki \"Irvig Senay\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 100; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Hunk of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:ranalph_devere": {
@@ -11903,7 +11907,9 @@
                 "death": 777
             }
         },
-        "drop_table": [],
+        "___nothing": {
+            "drops": "A crystal alone, in October 2006 (tip.it's bestiary: nothing else, no bones), and only for who is on Legends' Quest, into the pack (Lost City 377); it comes with that quest"
+        },
         "drop_source": "OSRS wiki \"Ranalph Devere\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Lump of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:boulder": {
