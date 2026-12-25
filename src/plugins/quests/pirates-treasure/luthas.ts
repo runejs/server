@@ -47,6 +47,13 @@ const parts = (player: Player): Parts<Label> => ({
         player => [Mood.shifty, ANNOYING_CUSTOMS],
         luthas => [Mood.neutral, `Well I know her pretty well. She doesn't cause me any trouble any more.`],
         luthas => [Mood.neutral, `She doesn't even search my export crates any more. She knows they only contain bananas.`],
+        // UNVERIFIED (CQ-96): Gk55SKrpRGE (25 February 2013), 3:47 to 3:50; Lost City 377 ends before it. UNVERIFIED (CQ-98): the
+        // player's face, as at the question before; under that fringe the film does not tell which it is
+        player => [Mood.shifty, `Really? How interesting. Whereabouts do you send those to?`],
+        luthas => [
+            Mood.neutral,
+            `There is a little shop over in Port Sarim that buys them up by the crate. I believe it is run by a man called Wydin.`,
+        ],
     ],
     whatToDo: (): DialogueTree => [
         player => [Mood.quiz, `What did I have to do again?`],

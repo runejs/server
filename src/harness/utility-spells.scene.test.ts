@@ -42,9 +42,11 @@ describe('the spells that are not for fighting', () => {
 
     /** Picks the spell on the magic tab and, given an item, casts it on that item. */
     const castOn = async (button: number, itemKey?: string) => {
+        const spell = `widget:${(SPELLBOOK << 16) | button}`;
         await player.openTab(MAGIC_TAB);
         await time.advance(1);
-        await player.click(`widget:${(SPELLBOOK << 16) | button}`);
+        await player.scroll(spell);
+        await player.click(spell);
         await time.advance(1);
         if (itemKey) {
             await player.openTab(INVENTORY_TAB);
@@ -145,7 +147,12 @@ describe('the spells that are not for fighting', () => {
             let free = -1;
             for (let tick = 0; tick < 10; tick++) {
                 const { observations } = await time.advance(1);
-                if (observations.some(o => o.type === 'self.animation' && o.id === CAST_TELEGRAB)) cast = tick;
+                if (observations.some(o => o.type === 'self.animation' && o.id === CAST_TELEGRAB)) {
+                    cast = tick;
+                    const heard = observations.filter(o => o.type.startsWith('message.PlaySound')).map(o => Number(o.soundId));
+                    // telegrab_cast_and_fire, and telegrab_hit at the item
+                    expect(heard).toEqual(expect.arrayContaining([3006, 3007]));
+                }
                 if (fetched < 0 && count('rs:bronze_dagger') === 1) fetched = tick;
                 if (cast >= 0 && free < 0 && !self().delayManager.isDelayed()) free = tick;
             }
@@ -275,11 +282,7 @@ describe('the spells that are not for fighting', () => {
         const graphic = jest.spyOn(self(), 'playGraphics');
         const sound = jest.spyOn(self().outgoingPackets, 'playSound');
         try {
-            // Lvl-6 (549) sits below the spellbook's fold, which the harness client cannot scroll to: the cast goes to
-            // the server as the packet hands it on
-            const slot = self().inventory.findIndex(gameId('rs:onyx_amulet:6581'));
-            self().actionPipeline.call('magic_on_item', self(), self().inventory.items[slot]!, slot, SPELLBOOK, 549);
-            await time.advance(2);
+            await castOn(549, 'rs:onyx_amulet:6581');
             expect(count('rs:amulet_of_fury')).toBe(1);
             // human_enchantamuletlvl3, enchant_amulet2_lvl6 at 92, enchant_onyx_amulet
             expect(animation).toHaveBeenCalledWith(721);
@@ -310,6 +313,7 @@ describe('the spells that are not for fighting', () => {
         give({ 'rs:air_rune': 10, 'rs:cosmic_rune': 5, 'rs:opal_bolt': 15 });
         await player.openTab(MAGIC_TAB);
         await time.advance(1);
+        await player.scroll(`widget:${(SPELLBOOK << 16) | 595}`);
         await player.click(`widget:${(SPELLBOOK << 16) | 595}`);
         for (let tick = 0; tick < 6 && (await player.look(0)).interfaces.screen !== 432; tick++) {
             await time.advance(1);

@@ -354,10 +354,12 @@
         "refused": "You really, really do not want to eat that."
     },
     "rs:fishlike_thing": {
-        "refused": "It looks vile and smells even worse. You're not eating that!"
+        "refused": "It looks vile and smells even worse. You're not eating that!",
+        "boxed": true
     },
     "rs:fishlike_thing:6206": {
-        "refused": "It looks vile and smells even worse. You're not eating that!"
+        "refused": "It looks vile and smells even worse. You're not eating that!",
+        "boxed": true
     },
     "rs:equa_toad_s_legs": {
         "first": "You eat the equa toad's legs. They're a bit chewy.",

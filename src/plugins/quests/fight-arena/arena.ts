@@ -173,8 +173,9 @@ export const approach =
 
 const announce = (player: Player, words: string): Promise<boolean> => dialogue([player], [text => words]);
 
-const SCORPION_FIGHT = `From above you hear a voice..... 'Ladies and gentlemen! Let today's first fight between the outsider and everyone's favourite scorpion commence.'`;
-const BOUNCER_FIGHT = `From above you hear a voice..... 'Ladies and gentlemen! Today's second round of battle is between the outsider and Bouncer.'`;
+/** Two spaces before what the voice says, in both: Oltfw1gvWjQ (March 2013), 8:27 and 9:33. */
+const SCORPION_FIGHT = `From above you hear a voice.....  'Ladies and gentlemen! Let today's first fight between the outsider and everyone's favourite scorpion commence.'`;
+const BOUNCER_FIGHT = `From above you hear a voice.....  'Ladies and gentlemen! Today's second round of battle is between the outsider and Bouncer.'`;
 
 /** The announcer's call to the first fight, from above. */
 export const announceScorpionFight = (player: Player): Promise<boolean> => announce(player, SCORPION_FIGHT);

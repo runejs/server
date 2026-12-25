@@ -215,6 +215,11 @@ describe('Priest in Peril', () => {
                 each => each.type === 'message.SetVarpValue' && each.index === VARP,
             ),
         ).toEqual([1, 3]);
+        // The wolf's attack and hit, and its death for everybody near: SkUOcFQUtMo (3 March 2013), 4:48.19 to 5:41.75
+        const heard = fight
+            .filter(({ type }) => type === 'message.PlaySound' || type === 'message.PlaySoundAtPosition')
+            .map(({ soundId }) => Number(soundId));
+        expect(heard).toEqual(expect.arrayContaining([909, 912, 911]));
         // Nothing is said of it
         const falls = fight.findIndex(each => each.type === 'npc.animation' && each.id === GUARDIAN && each.animation === GUARDIAN_FALLS);
         expect(messages(fight.slice(falls))).toEqual([]);
@@ -251,8 +256,9 @@ describe('Priest in Peril', () => {
         await use(CELL_DOOR, 'Open');
         await hear('The door is securely locked shut.');
         await use(CELL_DOOR, 'Talk-through');
-        const briefly = await said(["You're right, we don't."]);
-        expect(briefly).toContain('the entire land is in grave peril!');
+        const briefly = await said(["You're right, we don't.", 'No.']);
+        expect(briefly).toMatch(/the entire land is in grave peril![\s\S]*Will you aid me and all of Misthalin/);
+        expect(briefly).toContain('Then leave me to my fate villain');
         expect(stage()).toBe(4);
         await use(CELL_DOOR, 'Talk-through');
         const tale = await said(['Tell me anyway.', 'Yes.']);
@@ -359,6 +365,9 @@ describe('Priest in Peril', () => {
         await useOnThing(MURKY_WATER, COFFIN);
         expect(await said()).toContain("I think I'd better check with the priest first.");
         await walk({ x: 3414, y: 3489 });
+        await use(CELL_DOOR, 'Talk-through');
+        expect(await said()).toContain('Almost certainly adventurer, but not from inside here. You must first open my cell door!');
+        expect([held(MURKY_WATER), held(IRON_KEY)]).toEqual([1, 1]);
         const putThere = jest.spyOn(server(), 'jumpTo');
         await useOnThing(IRON_KEY, CELL_DOOR);
         await hear('You unlock the cell door.');

@@ -19,7 +19,7 @@ const BIN_HOLDS = 30;
 
 /**
  * Whatever grain the player had in the hopper becomes flour waiting in the bin below, all on the tick the lever is pulled:
- * animation, both sounds and the line (OSRS cap1098, t15538; Lost City the same). An empty hopper says so at once, before the
+ * animation, sounds and the line (OSRS cap1098, t15538; Lost City the same). An empty hopper says so at once, before the
  * arrive delay, as 2004Scape's script does; the lever is pulled after it.
  */
 export const action: objectInteractionActionHandler = async details => {
@@ -46,7 +46,10 @@ export const action: objectInteractionActionHandler = async details => {
     }
     // On film: video doMzNSoNalU, 29 January 2007, at 2:49; Lost City the same
     player.sendMessage(`You operate the hopper. The grain slides down the chute.`);
+    // The lever is sent a second time after the millstones, and is heard twice as loud: OSRS's recording (rev 240), and
+    // lBk4UFWyPFU (25 February 2013) 2:52.96, where it stands at 2.01 times the film's other sounds
     player.playSound(MILLSTONES_SOUND);
+    player.playSound(OPERATE_SOUND);
     player.savedMetadata[MILL_FLOUR] = flour + grain;
     player.savedMetadata[MILL_GRAIN] = 0;
     player.outgoingPackets.updateClientConfig(FLOUR_BIN_CONFIG, 1);

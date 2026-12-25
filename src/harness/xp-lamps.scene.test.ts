@@ -95,10 +95,20 @@ describe('the experience lamps', () => {
         await player.openTab(INVENTORY_TAB);
         await advance(2);
 
-        await useLamp(0, ['attack'], 'genie');
+        await useLamp(0, ['herblore', 'runecrafting', 'attack'], 'genie');
         await useLamp(3, ['mining', 'cooking'], 'recipeForDisaster');
         await useLamp(1, ['fishing'], 'oneSmallFavour');
         await useLamp(2, ['hitpoints', 'fishing'], 'twoCats');
+        for (const [quest, skill] of [
+            ['rs:rune_mysteries', 'runecrafting'],
+            ['rs:druidic_ritual', 'herblore'],
+        ] as const) {
+            owner().inventory.clear();
+            owner().giveItem(findItem('rs:lamp')!.gameId);
+            owner().setQuestProgress(quest, 'complete');
+            await advance(3);
+            await useLamp(0, [skill], quest);
+        }
     }, 300_000);
 
     afterAll(async () => {
@@ -110,6 +120,17 @@ describe('the experience lamps', () => {
         expect((seen.genie as { sounds: number[] }).sounds).toContain(FOUND_GEM);
         expect((seen.genie as { chatbox: string }).chatbox).toContain('Your wish has been granted!');
         expect((seen.genie as { chatbox: string }).chatbox).toContain('You have been awarded 210 Attack experience!');
+    });
+
+    it("the genie's lamp keeps Herblore and Runecraft for those who have done their quests", () => {
+        const used = seen.genie as { picks: { said: string[]; varp: number }[] };
+        expect(used.picks.slice(0, 2)).toEqual([
+            { skill: 'herblore', said: ['You need to complete the Druidic Ritual quest to choose that option.'], varp: 0 },
+            { skill: 'runecrafting', said: ['You need to complete the Rune Mysteries quest to choose that option.'], varp: 0 },
+        ]);
+        // Runecraft from level 1, Herblore from the 3 that its quest gives
+        expect(seen['rs:rune_mysteries']).toMatchObject({ gained: 10, left: 0 });
+        expect(seen['rs:druidic_ritual']).toMatchObject({ gained: 30, left: 0 });
     });
 
     it("Recipe for Disaster's lamp refuses a skill below 50, then gives 20,000 to one above", () => {

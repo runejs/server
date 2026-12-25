@@ -1,0 +1,52 @@
+{
+    "quest": "rs:dorics_quest",
+    "people": [
+        {
+            "npc": "rs:doric",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello traveller, what brings you to my humble smithy?",
+                            "MENU I wanted to use your anvils. | I want to use your whetstone. | Mind your own business, shortstuff! | I was just checking out the landscape. | What do you make here?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "npc: Have you got my materials yet, traveller?",
+                            "player: Sorry, I don't have them all yet.",
+                            "npc: Not to worry, stick at it. Remember, I need 6 clay, 4 copper ore, and 2 iron ore.",
+                            "MENU Where can I find those? | Certainly, I'll be right back!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "carried": ["rs:clay*6", "rs:copper_ore*4", "rs:iron_ore*2"],
+                    "says": [
+                        [
+                            "npc: Have you got my materials yet, traveller?",
+                            "player: I have everything you need!",
+                            "npc: Many thanks! Pass them here, please. I can spare you some coins for your trouble, and please use my anvils any time you want.",
+                            "box: You hand the clay, copper, and iron to Doric."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Hello traveller, how is your metalworking coming along?",
+                            "player: Not too bad, thanks Doric.",
+                            "npc: Good, the love of metal is a thing close to my heart."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

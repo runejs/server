@@ -202,7 +202,7 @@ addRandomEvent(
             setVarbit(player, BARRIERS_GONE, 0);
             return givesPresent;
         },
-        arrives: () => undefined,
+        backInSilence: true,
     }),
 );
 

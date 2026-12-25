@@ -11,6 +11,7 @@ import { Scene } from './scene';
  */
 const AT = { x: 3222, y: 3218 };
 const PUNCH = 422;
+const GOBLIN_HIT = 472;
 
 const of = (seen: Observation[], type: string) => seen.filter(o => o.type === type);
 
@@ -38,6 +39,14 @@ describe('a goblin struck first', () => {
         const swing = of(seen, 'self.animation').find(o => o.id === PUNCH)!.tick;
         const splat = of(seen, 'npc.hit').find(o => o.index === goblinIndex)!.tick;
         expect(splat - swing).toBe(1);
+    });
+
+    // JmlR1NcDkGI (30 September 2006), 3:05.7 to 3:25.5, and 26,571 of 26,828 recorded
+    it('cries out in the tick of each hitsplat, and in no other', () => {
+        const cries = of(seen, 'message.PlaySound').filter(o => Number(o.soundId) === GOBLIN_HIT);
+        const splats = of(seen, 'npc.hit').filter(o => o.index === goblinIndex);
+        expect(cries.map(o => o.tick)).toEqual(splats.map(o => o.tick));
+        expect(cries.map(o => Number(o.delay))).toEqual(splats.map(() => 0));
     });
 
     it('swings back two ticks after its first hitsplat', () => {

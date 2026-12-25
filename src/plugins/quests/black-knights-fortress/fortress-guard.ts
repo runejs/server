@@ -115,7 +115,8 @@ export const openMeetingDoor: objectInteractionActionHandler = async ({ player, 
         [
             guard => [
                 Mood.neutral,
-                `I wouldn't go in there if I were you. Those Black Knights are in an important meeting. They said they'd kill anyone who went in there!`,
+                // 6RNx7Sbut8A 4:55 and cbJE-AjhON4 5:23, both 28 February 2007; a full stop by 2013 (RVpmQL_ZljY, 6:44)
+                `I wouldn't go in there if I were you. Those Black Knights are in an important meeting; They said they'd kill anyone who went in there!`,
             ],
             options => [
                 // 6RNx7Sbut8A (28 February 2007) 4:56; "Okay" only by 23 November 2007 (vNPISjaWfvQ, 2:05)

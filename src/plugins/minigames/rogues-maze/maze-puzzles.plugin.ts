@@ -12,6 +12,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { FACES } from './maze-map';
 import { Seq, catchOut } from './maze-traps';
 
+// UNVERIFIED (MT-64), heard in no recording and on no film: rogue_gear_select, rogue_magic_door by Jagex's name for the sound alone.
 /**
  * The maze's two puzzle doors (Jagex's Knowledge Base, article 1985). The knobs: "When you click it, every knob connected to that one
  * will turn in the opposite direction. To get the door open, use your wits to get all the knobs to point up." The mosaic: "A piece is

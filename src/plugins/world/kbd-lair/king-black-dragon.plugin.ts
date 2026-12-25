@@ -54,6 +54,7 @@ const BREATHS: Record<Kind, Breath> = {
     fiery: { animation: 81, travel: 393, sound: 585, unprotected: "You're horribly burnt by the dragon's fiery breath!" },
     toxic: { animation: 83, travel: 394, sound: 587, unprotected: "You're badly scalded by the dragon's toxic breath!" },
     icy: { animation: 82, travel: 395, sound: 586, unprotected: "You're chilled to the bone by the dragon's icy breath!" },
+    // UNVERIFIED (MT-64), heard in no recording and on no film: lightningbreath by Lost City 377 alone.
     shocking: { animation: 84, travel: 396, sound: 584, unprotected: "You're zapped by the dragon's shocking breath!" },
 };
 /** Fire from afar comes from the middle head alone (Lost City). */

@@ -239,6 +239,10 @@ export class InterfaceState {
         );
     }
 
+    /**
+     * Has the server take a window for closed and tells whoever waits for that, with what was clicked. A dialogue goes from the client too; any
+     * other window stays on its screen until another takes its place: {@link closeAllSlots} takes that away as well.
+     */
     public closeWidget(slot: GameInterfaceSlot, widgetId?: number, data?: number): void {
         let widget: Widget | null = null;
 

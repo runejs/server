@@ -42,7 +42,8 @@ describe('the farming data', () => {
     };
     const patchFor = (kind: string): string => [...places.values()].find(place => place.kind === kind)!.object;
     /** How the cache calls the crops of a kind, where it does not call them by their own names. */
-    const NAMES: Record<string, RegExp> = { herb: /herbs/i };
+    // Herbs look alike until they are picked, but for goutweed
+    const NAMES: Record<string, RegExp> = { herb: /herbs/i, goutweed: /goutweed/i };
 
     it('has the varbit each patch hangs on, and no two on one', () => {
         for (const { object, varbit } of places.values()) {
@@ -78,7 +79,7 @@ describe('the farming data', () => {
 
     it.each([...crops])('has every look of %s right', (name, crop) => {
         const object = patchFor(crop.kind);
-        const wanted = NAMES[crop.kind] ?? new RegExp(name.slice(0, 5), 'i');
+        const wanted = NAMES[name] ?? NAMES[crop.kind] ?? new RegExp(name.slice(0, 5), 'i');
         const shown = (patch: object) => looks(object, looksOf({ weeds: 0, stage: 0, crop: name, ...patch }))!;
         for (let stage = 0; stage <= crop.stages; stage++) {
             const { name: called, options } = shown({ stage });

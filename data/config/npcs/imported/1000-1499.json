@@ -6045,7 +6045,24 @@
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:weaken",
+                    "animation": 717,
+                    "weight": 1
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 3
+                }
+            ]
         },
         "drop_table": [
             {
@@ -6066,7 +6083,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag",
+        "___unverified": "UNVERIFIED (CB-70): how often he casts Weaken: four of 18 recorded turns (OSRS), and that he does not cast it on one it holds already, as the dark wizards do not. A longer recording would settle it."
     },
     "rs:monk_of_zamorak:1045": {
         "cache": {
@@ -6185,11 +6203,34 @@
             "attack_range": 1,
             "attacks": [
                 {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "animation": 707,
+                    "projectile": {
+                        "launch": 82,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 100
+                        }
+                    },
+                    "sound": 224,
+                    "at_once": true,
+                    "weight": 1,
+                    "max_hit": 8
+                },
+                {
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 422,
                     "attack_range": 1,
-                    "weight": 1,
+                    "weight": 3,
                     "max_hit": 3
                 }
             ],
@@ -6220,7 +6261,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monk of Zamorak (Paterdomus)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 30; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its quest item left out: it drops only at that quest's stage"
+        "drop_source": "OSRS wiki \"Monk of Zamorak (Paterdomus)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 30; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its quest item left out: it drops only at that quest's stage",
+        "___unverified": "UNVERIFIED (CB-70): the most his zap takes, 8, is that of the monks of level 22 (recorded); of his own one hit is recorded, a 6. That he zaps one turn in four is recorded."
     },
     "rs:temple_guardian": {
         "cache": {
@@ -6261,11 +6303,16 @@
             "defend": 19,
             "death": 20
         },
+        "___source": "Its levels and 45 hitpoints: Lost City 377, and the hitpoints OSRS's too. tip.it (12 October 2006) and the RuneScape wiki (16 October 2006) say 30, but _YOX1OcqCvI (18 April 2007), 0:49 to 1:06, has 46 come off it before it falls, and three tenths of its bar left after 31. The wolf's sounds: Lost City 289, and all three heard on SkUOcFQUtMo (3 March 2013), 4:48.19 to 5:41.75, at the film's own loudness. Jagex remade them between October 2006 and that game, under the same numbers.",
         "combat": {
-            "falls_after": 1,
-            "___falls_after": "It rears to fall 0.8 seconds after the last blow, 0.12 into its death's sequence, and is gone 1.8 after it: Nhgp_fe9Ld4 (9 March 2013), 3:30.3 to 3:32.1. _YOX1OcqCvI (18 April 2007), 1:06.1, runs at twice its speed there and fits.",
+            "___falls": "As every monster: it rears to fall 0.8 seconds after the last blow, 0.12 into its death's sequence, and is gone 1.8 after it: Nhgp_fe9Ld4 (9 March 2013), 3:30.3 to 3:32.1. _YOX1OcqCvI (18 April 2007), 1:06.1, runs at twice its speed there and fits.",
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 909,
+                "defend": 912,
+                "death": 911
+            }
         },
         "drop_table": [
             {
@@ -7559,36 +7606,33 @@
         "killable": true,
         "respawn_time": 50,
         "skills": {
-            "hitpoints": 50,
-            "attack": 20,
-            "strength": 20,
-            "defence": 20,
-            "ranged": 40
+            "hitpoints": 40,
+            "attack": 30,
+            "strength": 30,
+            "defence": 30
         },
         "offensive_stats": {
             "speed": 6,
-            "attack": 19,
-            "strength": 8,
-            "ranged": 8
+            "attack": 18,
+            "strength": 16
         },
         "defensive_stats": {
-            "stab": 18,
-            "slash": 23,
-            "crush": 27,
-            "magic": 10,
-            "ranged": 19
+            "stab": 36,
+            "slash": 48,
+            "crush": 50,
+            "magic": -4,
+            "ranged": 38
         },
         "animations": {
-            "attack": 426,
-            "defend": 425,
+            "attack": 401,
+            "defend": 404,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 10,
-            "max_range": 20,
+            "max_range": 5,
             "sounds": {
                 "attack": 2567,
                 "defend": 22,
@@ -7756,36 +7800,33 @@
         "killable": true,
         "respawn_time": 50,
         "skills": {
-            "hitpoints": 50,
-            "attack": 20,
-            "strength": 20,
-            "defence": 20,
-            "ranged": 40
+            "hitpoints": 40,
+            "attack": 30,
+            "strength": 30,
+            "defence": 30
         },
         "offensive_stats": {
             "speed": 6,
-            "attack": 19,
-            "strength": 8,
-            "ranged": 8
+            "attack": 18,
+            "strength": 16
         },
         "defensive_stats": {
-            "stab": 18,
-            "slash": 23,
-            "crush": 27,
-            "magic": 10,
-            "ranged": 19
+            "stab": 36,
+            "slash": 48,
+            "crush": 50,
+            "magic": -4,
+            "ranged": 38
         },
         "animations": {
-            "attack": 426,
-            "defend": 425,
+            "attack": 401,
+            "defend": 404,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 10,
-            "max_range": 20,
+            "max_range": 5,
             "sounds": {
                 "attack": 2567,
                 "defend": 28,
@@ -20498,9 +20539,9 @@
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 861,
-                "defend": 868,
-                "death": 866
+                "attack": 862,
+                "defend": 864,
+                "death": 863
             }
         },
         "drop_table": [
@@ -20558,7 +20599,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -20992,9 +21038,11 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "aggressive": true,
-            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
-            "aggression_radius": 2
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -21866,9 +21914,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "aggressive": true,
-            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
-            "aggression_radius": 2,
             "sounds": {
                 "attack": 861,
                 "defend": 868,

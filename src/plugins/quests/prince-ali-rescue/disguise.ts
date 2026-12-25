@@ -46,7 +46,8 @@ const askAboutPaste = (player: Player): DialogueTree => [
                       execute(() => handWater(player)),
                       text =>
                           `You hand the ash, flour, water and redberries to Aggie.\nAggie tips the ingredients into a cauldron\nand mutters some words.`,
-                      aggie => [Mood.confused, `Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch.`],
+                      // UNVERIFIED (CQ-101): gfWdQJH2Pmc, 6:04; Lost City 377 has "Marblearch"
+                      aggie => [Mood.confused, `Tourniquet, Fenderbaum, Tottenham, Marshmallow, MarbleArch.`],
                       execute(() => mixPaste(player)),
                       text => `Aggie hands you the skin paste.`,
                       aggie => [Mood.happy, `There you go dearie, your skin potion. That will make you look good at the Varrock dances.`],

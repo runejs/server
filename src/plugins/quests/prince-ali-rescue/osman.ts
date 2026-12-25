@@ -86,7 +86,7 @@ const instructionParts = (player: Player) => ({
         player => [Mood.neutral, `The chancellor trusts me. I have come for instructions.`],
         osman => [
             Mood.shifty,
-            `Our prince is captive by the Lady Keli. We just need to make the rescue. There are two things we need you to do.`,
+            `Our prince is captive by the Lady Keli. We just need\nto make the rescue. There are two things we need\nyou to do.`,
         ],
         options => [
             `What is the first thing I must do?`,
@@ -128,7 +128,7 @@ const instructionParts = (player: Player) => ({
         osman => [Mood.shifty, `We need the key, or we need a copy made. If you can get some soft clay then you can copy the key...`],
         osman => [
             Mood.shifty,
-            `...If you can convince Lady Keli to show it to you for a moment. She is very boastful. It should not be too hard.`,
+            `...If you can convince Lady Keli to show it to you\nfor a moment. She is very boastful.\nIt should not be too hard.`,
         ],
         osman => [Mood.shifty, `Bring the imprint to me, with a bar of bronze.`],
         options => [

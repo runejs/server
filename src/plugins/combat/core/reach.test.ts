@@ -2,7 +2,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
-import { meleeApproachTiles, withinMeleeReach } from './reach';
+import { meleeApproachTiles, tilesOffTheTarget, withinMeleeReach } from './reach';
 
 jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: jest.fn(() => true) }));
 jest.mock('@engine/world/map/standing', () => ({ canStandAt: jest.fn(() => true) }));
@@ -139,5 +139,24 @@ describe('sight from afar', () => {
             [guard.position.key, goblin.position.key],
             [goblin.position.key, guard.position.key],
         ]);
+    });
+});
+
+describe('the tiles to shoot from', () => {
+    const goblin = actor(3200, 3200).actor;
+
+    it('are those beside a target the attacker stands on', () => {
+        const tiles = tilesOffTheTarget(actor(3200, 3200).actor, goblin).map(({ x, y }) => [x, y]);
+        expect(tiles.sort()).toEqual([
+            [3199, 3200],
+            [3200, 3199],
+            [3200, 3201],
+            [3201, 3200],
+        ]);
+    });
+
+    it('are none for whoever stands off it', () => {
+        expect(tilesOffTheTarget(actor(3201, 3200).actor, goblin)).toEqual([]);
+        expect(tilesOffTheTarget(actor(3205, 3203).actor, goblin)).toEqual([]);
     });
 });

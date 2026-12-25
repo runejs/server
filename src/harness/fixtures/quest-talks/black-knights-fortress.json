@@ -1,0 +1,79 @@
+{
+    "quest": "rs:black_knights_fortress",
+    "people": [
+        {
+            "npc": "rs:sir_amik_varze",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: I am the leader of the White Knights of Falador. Why do you seek my audience?",
+                            "MENU I seek a quest! | I don't, I'm just looking around."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: How's the mission going?",
+                            "player: I haven't managed to find what the secret weapon is yet...",
+                            "npc: Well, keep at it! Falador's future is at stake!",
+                            "npc: Here's the dossier on the case."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: How's the mission going?",
+                            "player: I've found out what the Black Knight's secret weapon is. It's a potion of invincibility.",
+                            "npc: A potion of invincibility? That is grave news indeed. If you can sabotage it somehow, you will be very well paid.",
+                            "player: So when I finish this mission for you can I be a white knight? Can I wear your armour too?",
+                            "npc: I am afraid I cannot authorise you to become a white knight unless under a situation of dire circumstance. Assisting us on a freelance basis will be well worth your time however and you will have my personal gratitude.",
+                            "player: I can't buy stuff with personal gratitude though...",
+                            "npc: There is of course also the financial recompense as I said.",
+                            "player: Ok! I'll get on to sabotaging that potion."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "player: I have ruined the Black Knights' invincibility potion. That should put a stop to your problem and an end to their little schemes.",
+                            "npc: Yes, we have just received a message from the Black Knights saying they withdraw their demands, which would seem to confirm your story.",
+                            "player: Now I believe there was some talk of a cash reward...",
+                            "npc: Absolutely right. Please accept this reward.",
+                            "box: Sir Amik hands you 2500 coins."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["player: Hello Sir Amik.", "npc: Hello, friend!"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:fortress_guard",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, "complete"],
+                    "says": [
+                        [
+                            "npc: Get lost. This is private property.",
+                            "player: Yes, but I work here!",
+                            "npc: Well, this is the guards' entrance. I might be new here but I can tell you're not a guard.",
+                            "player: How can you tell?",
+                            "npc: You're not even wearing proper guards uniform!",
+                            "MENU Oh pleeeaaase let me in! | So what is this uniform?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

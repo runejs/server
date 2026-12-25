@@ -197,7 +197,15 @@ describe("a member's random event", () => {
             await player.click(`widget:${(PILLORY << 16) | (6 + (right ? fits : (fits + 1) % 3))}`);
             await time.advance(2);
         };
+        /** How many locks the client shows along the top, and how many bolts. */
+        const alongTheTop = async (): Promise<number[]> => {
+            const { screen = [] } = (await player.interfaces()).widgets;
+            const seen = (from: number): number =>
+                screen.filter(({ id, visible }) => visible && id >= ((PILLORY << 16) | from) && id < ((PILLORY << 16) | (from + 6))).length;
+            return [seen(9), seen(15)];
+        };
         await opens();
+        expect(await alongTheTop()).toEqual([3, 3]);
         await tries(true);
         await tries(false);
         expect(me().interfaceState.widgetOpen('screen', PILLORY)).toBe(false);
@@ -207,6 +215,8 @@ describe("a member's random event", () => {
         expect(me().position.equals(cage)).toBe(true);
         pelted.push(...lines((await time.advance(26)).observations));
         await opens();
+        // One more for the wrong key (Jagex's article, 6 December 2006)
+        expect(await alongTheTop()).toEqual([4, 4]);
         const said = jest.spyOn(me(), 'sendMessage');
         for (let lock = 0; lock < 4; lock++) {
             await tries(true);

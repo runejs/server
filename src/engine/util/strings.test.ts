@@ -19,6 +19,11 @@ const balanced = (line: string): boolean => {
 };
 
 describe('wrapText', () => {
+    it('keeps two spaces inside a line, and none at the start or the end of one', () => {
+        expect(wrapText('a voice.....  Ladies', 40)).toEqual(['a voice.....  Ladies']);
+        expect(wrapText('a voice.....  Ladies and', 15)).toEqual(['a voice.....', 'Ladies and']);
+    });
+
     it('breaks at spaces, every line narrower than the width (a line reaching it breaks)', () => {
         const lines = wrapText('the quick brown fox jumps over the lazy dog', 12);
         expect(lines.map(visible)).toEqual(['the quick', 'brown fox', 'jumps over', 'the lazy', 'dog']);

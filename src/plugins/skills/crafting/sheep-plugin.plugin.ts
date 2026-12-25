@@ -17,6 +17,8 @@ const SHORN: Record<string, string> = {
 const WOOLLY_SHEEP = Object.keys(SHORN);
 const SHORN_SHEEP = Object.values(SHORN);
 
+/** Client cycles into the movement that the shears are heard: 29 of 29 recorded in OSRS (cap1718 and cap96). */
+const SHEARS_HEARD_AFTER = 10;
 /**
  * From the shears to the wool, the sheep bald on the same tick: two ticks in all 53 of recordings 69, 1718 and 3276, and
  * Lost City 377's two p_delay(0). It bleats a tick later, and its rhythm starts anew.
@@ -78,7 +80,7 @@ export const shearAction: itemOnNpcActionHandler = async ({ player, npc }) => {
         return;
     }
     player.playAnimation(animationIds.shearSheep);
-    player.playSound(soundIds.shearSheep);
+    player.playSound(soundIds.shearSheep, 1, SHEARS_HEARD_AFTER);
     if (random() < ESCAPE_CHANCE) {
         player.sendMessage('The sheep manages to get away from you!');
         npc.forceMovement(player.faceDirection, ESCAPE_STEPS);

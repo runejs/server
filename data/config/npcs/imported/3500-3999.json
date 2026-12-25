@@ -3229,6 +3229,7 @@
         }
     },
     "rs:tok_xil:3592": {
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 601 fifteen cycles late with each of 828 shots, 598 with 55 punches, 599 with 180 deaths, 600 as it is struck",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331, 12747],
@@ -3277,6 +3278,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2633,
+                    "sound_delay": 15,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 443,
@@ -3297,13 +3299,19 @@
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 2628,
+                    "sound": 598,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 19
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            }
         }
     },
     "rs:demon:3593": {

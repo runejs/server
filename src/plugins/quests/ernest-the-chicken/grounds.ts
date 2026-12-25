@@ -30,13 +30,16 @@ const DIGGING = 2;
 /**
  * The compost heap: dug through with a spade, carried (2009scape's Search) or used on it (2004scape's), for the
  * closet key; a player who has the key already finds nothing.
+ *
+ * UNVERIFIED (ST-14): nor does one who has finished the quest: Lost City 377's. OSRS's transcript has the key found and not when. A film of the
+ * heap dug afterwards would settle it.
  */
 const dig = async (player: Player): Promise<void> => {
     player.playAnimation(DIG_ANIMATION);
     player.playSound(DIG_SOUND);
     player.sendMessage('You dig through the compost...');
     await pDelay(player, DIGGING);
-    if (player.inventory.has(CLOSET_KEY)) {
+    if (player.inventory.has(CLOSET_KEY) || stageOf(player) === 'complete') {
         player.sendMessage('... but you find nothing of interest.');
         return;
     }
@@ -122,6 +125,9 @@ export const poisonedFoodOnFountain: itemOnObjectActionHandler = async ({ player
 /**
  * Plain fish food feeds them (the OSRS wiki's transcript, its lines only; that the food is used up is a guess from
  * its "pour"). Once they are dead it does nothing, as any food but the poisoned in Lost City 377.
+ *
+ * UNVERIFIED (ST-15): anything else used on the fountain does nothing either, by Lost City 377; in OSRS's transcript "Something in the water
+ * bites you." A film of it would settle it.
  */
 export const fishFoodOnFountain: itemOnObjectActionHandler = async ({ player }) => {
     if (fountainPoisoned(player)) {

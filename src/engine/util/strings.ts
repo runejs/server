@@ -124,7 +124,8 @@ export function wrapText(text: string, maxWidth: number, font?: number | string)
                 rendered = false;
                 break;
             case ' ':
-                if (currentLine[currentLine.length - 1] === ' ' || currentWidth === 0) {
+                // None begins a line. Inside one two stay two, as the game draws them (Oltfw1gvWjQ, March 2013, 8:27)
+                if (currentWidth === 0) {
                     hidden = true;
                     rendered = false;
                 }

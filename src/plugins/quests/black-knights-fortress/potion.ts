@@ -61,7 +61,8 @@ const thePlan: DialogueTree = [
         Mood.neutral,
         `Now remember Greldo, only a Draynor Manor cabbage will do! Don't get lazy and bring any old cabbage, THAT would ENTIRELY wreck the potion!`,
     ],
-    greldo => [Mood.goblin, `Yeth, Mithreth.`],
+    // UNVERIFIED (CQ-101): RVpmQL_ZljY (12 March 2013), 5:44; Old School's transcript has "Mithreth"
+    greldo => [Mood.goblin, `Yeth, Mithtreth.`],
 ];
 
 /** After the cabbage: the transcript gives these no moods, so they are the words'. */

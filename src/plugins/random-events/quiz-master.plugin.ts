@@ -151,6 +151,8 @@ addRandomEvent(
         // In the chair, and nowhere else
         bounds: { x: CHAIR.x, y: CHAIR.y, w: 1, h: 1, level: 1 },
         cast: [{ npc: QUIZ_MASTER, at: new Position(1952, 4768, 1), face: 'SOUTH' }],
+        // OSRS, rsprox 86 tick 5588, 579 tick 20113 and 1858 tick 20061
+        backInSilence: true,
         plays: async stay => {
             const { player } = stay;
             // It ends with the stay

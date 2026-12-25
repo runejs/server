@@ -7,7 +7,7 @@ import { QUEST_ID } from './stages';
  *
  * UNVERIFIED (CQ-85): the second line's words, which Lost City itself marks as unconfirmed. A film of somebody refused would settle it.
  */
-const DRAGON_WEAPONS = new Set([
+export const DRAGON_WEAPONS = new Set([
     'rs:dragon_dagger',
     'rs:dragon_dagger:p',
     'rs:dragon_dagger:p+',
