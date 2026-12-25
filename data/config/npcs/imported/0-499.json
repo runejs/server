@@ -4615,7 +4615,11 @@
             "max_range": 7,
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": {}
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -6143,7 +6147,7 @@
             "sounds": {
                 "attack": 369,
                 "defend": 657,
-                "death": 512
+                "death": 370
             }
         },
         "drop_table": [
@@ -8179,7 +8183,7 @@
             "aggressive": true,
             "aggression_radius": 2,
             "sounds": {
-                "attack": 448,
+                "attack": 449,
                 "defend": 451,
                 "death": 450
             }
@@ -8956,14 +8960,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -9121,6 +9126,7 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
@@ -9128,9 +9134,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "attack": 2567,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -9313,14 +9319,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 15,
             "sounds": {
-                "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "attack": 2567,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -10726,7 +10733,7 @@
             "sounds": {
                 "attack": 369,
                 "defend": 657,
-                "death": 512
+                "death": 370
             }
         },
         "drop_table": [

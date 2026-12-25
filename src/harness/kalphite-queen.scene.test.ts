@@ -33,7 +33,7 @@ describe('the Queen fighting one player, with another beside them', () => {
         )!;
         for (const player of [me, other]) player.skills.setLevel('hitpoints', 3000);
         turnOn(queen(), me);
-        seen = (await time.advance(60)).observations;
+        seen = (await time.advance(150)).observations;
         targetLost = 3000 - me.skills.hitpoints.level;
         besideLost = 3000 - other.skills.hitpoints.level;
     }, 300_000);
@@ -46,6 +46,19 @@ describe('the Queen fighting one player, with another beside them', () => {
         const shot = (gfx: number) => seen.some(o => o.type === 'message.CreateProjectile' && Number(o.gfxId) === gfx);
         expect(shot(288)).toBe(true);
         expect(shot(280)).toBe(true);
+    });
+
+    it('is heard with her claws (574) and with her jaws (563)', () => {
+        const heardWith = (animation: number) =>
+            seen
+                .filter(o => o.type === 'npc.animation' && Number(o.animation) === animation)
+                .map(blow =>
+                    [574, 563].filter(id => seen.some(o => o.tick === blow.tick && o.type === 'message.PlaySound' && o.soundId === id)),
+                );
+        expect(heardWith(1185).length).toBeGreaterThan(0);
+        expect(heardWith(1185).every(ids => ids.join() === '574')).toBe(true);
+        expect(heardWith(1184).length).toBeGreaterThan(0);
+        expect(heardWith(1184).every(ids => ids.join() === '563')).toBe(true);
     });
 
     it('strikes the player beside her target too', () => {
