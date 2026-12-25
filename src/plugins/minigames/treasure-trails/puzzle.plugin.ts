@@ -99,13 +99,8 @@ const plugin: ContentPlugin = {
     pluginId: 'rs:puzzle_boxes',
     hooks: [
         { type: 'item_interaction', itemIds: [...puzzles.keys()], widgets: widgets.inventory, options: 'open', handler: open },
-        {
-            type: 'item_interaction',
-            itemIds: Object.values(FIRST_PIECE).flatMap(first => Array.from({ length: PLACES - 1 }, (_, piece) => first + piece)),
-            widgets: PIECES,
-            options: 'move',
-            handler: slide,
-        },
+        // Whatever lies there is a piece
+        { type: 'item_interaction', widgets: PIECES, options: 'move', handler: slide },
     ],
 };
 

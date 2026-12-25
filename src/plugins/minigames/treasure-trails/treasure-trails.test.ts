@@ -64,7 +64,7 @@ describe('the scrolls', () => {
 
     it('have coordinates that are those of their spots, by the sextant', () => {
         const written = [...medium.scrolls, ...hard.scrolls].filter(({ sextant }) => sextant);
-        expect(written).toHaveLength(64);
+        expect(written).toHaveLength(65);
         const shown = ({ dig }: Scroll) => coordinatesOf(dig!).map(part => part.replace(',', '').replace(/\b(\d)\b/g, '0$1'));
         expect(written.filter(scroll => shown(scroll).join() !== scroll.text!.join()).map(({ scroll }) => scroll)).toEqual([]);
     });
