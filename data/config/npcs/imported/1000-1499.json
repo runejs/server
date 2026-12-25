@@ -20552,7 +20552,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -20986,9 +20991,11 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "aggressive": true,
-            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
-            "aggression_radius": 2
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -21860,9 +21867,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "aggressive": true,
-            "___unverified": "UNVERIFIED (CB-47): how far it looks. As far as it is wide, the rule for a monster that fights hand to hand (plans/server/review/aggression-radius.md); neither a recording nor Lost City 377 has this one",
-            "aggression_radius": 2,
             "sounds": {
                 "attack": 861,
                 "defend": 868,
