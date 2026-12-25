@@ -4,6 +4,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { understood } from './ghostspeak';
 
 /**
  * Port Phasmatys' ghost shopkeeper, who makes sense to a player wearing a ghostspeak amulet alone, trading or talking (the
@@ -11,23 +12,9 @@ import { Mood } from '@plugins/quests/mesanim';
  *
  * UNVERIFIED (MF-61): his mood. A recording of him would settle it.
  */
-const AMULET = 'rs:ghostspeak_amulet';
-
 const openShop = (player: Player): void => {
     findShop('rs:shop/ahoy_generalshop')?.open(player);
 };
-
-const understood =
-    (then: (action: NpcInteractionAction) => void | Promise<void>) =>
-    async (action: NpcInteractionAction): Promise<void> => {
-        const { player, npc } = action;
-        if (!player.isItemEquipped(AMULET)) {
-            await dialogue([player, { npc, key: 'ghost' }], [ghost => [Mood.neutral, `Woooo wooo wooooo woooo`]]);
-            player.sendMessage('You cannot understand the ghost.');
-            return;
-        }
-        await then(action);
-    };
 
 const canIHelp = async ({ player, npc }: NpcInteractionAction): Promise<void> => {
     let opens = false;
