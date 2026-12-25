@@ -11,7 +11,7 @@ import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { bars } from '@plugins/skills/smithing/forging-constants';
-import { DORICS_QUEST_JOURNAL } from './journal';
+import { DORICS_QUEST_JOURNAL, MATERIALS } from './journal';
 
 /**
  * Doric's Quest as reworked on 16 January 2006, when Doric became a maker of pickaxes (2004scape still has the older
@@ -33,12 +33,6 @@ const SHARPENED = 'rs:mithril_2h_sword';
 const HIS_PICKAXE = 'rs:bronze_pickaxe';
 /** How close Doric has to be to catch someone at his anvil (2004scape: npc_find within 5). */
 const WATCHING_DISTANCE = 5;
-
-const MATERIALS: [string, number][] = [
-    ['rs:clay', 6],
-    ['rs:copper_ore', 4],
-    ['rs:iron_ore', 2],
-];
 
 const hasMaterials = (player: Player): boolean =>
     MATERIALS.every(([key, amount]) => player.inventory.findAll(gameId(key)).length >= amount);
