@@ -74,7 +74,7 @@ const letGo = (dad: Npc, player: Player): void => {
 const watch = async (dad: Npc, player: Player): Promise<void> => {
     while (challengers.get(dad) === player) {
         await schedule(1);
-        if (challengers.get(dad) === player && (!player.active || !dad.exists || isDying(player) || !inArena(player))) {
+        if (challengers.get(dad) === player && (!activeWorld.playerOnline(player) || !dad.exists || isDying(player) || !inArena(player))) {
             letGo(dad, player);
         }
     }

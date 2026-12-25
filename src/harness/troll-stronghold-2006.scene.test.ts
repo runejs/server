@@ -249,7 +249,7 @@ describe('the trolls, as they were in 2006', () => {
         expect(Math.max(...(await losses(400)))).toBeGreaterThan(35);
         pray('protect_from_melee');
         await losses(4);
-        const guarded = [];
+        const guarded: number[] = [];
         for (let round = 0; round < 6; round++) {
             self().skills.setLevel('prayer', 99);
             guarded.push(...(await losses(10)));
