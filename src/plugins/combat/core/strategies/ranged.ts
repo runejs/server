@@ -7,7 +7,7 @@ import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
 import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison';
 import { ARROW, BOLT, type ProjectileProfile, THROWN, fireProjectile, flightCycles, playerShotTicks } from '../projectiles';
-import { distanceToFootprint, withinReach } from '../reach';
+import { distanceToFootprint, tilesOffTheTarget, withinReach } from '../reach';
 import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
 import { playFightSound, swingSoundOf } from '../sounds';
 import { takeSpecial } from '../specials';
@@ -98,6 +98,7 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
 export const ranged: AttackStrategy = {
     means: 'ranged',
     reach: (attacker: Actor, target: Actor): boolean => isPlayer(attacker) && withinReach(attacker, target, attackRangeOf(attacker)),
+    approach: tilesOffTheTarget,
 
     speed: (attacker: Actor): number => {
         if (!isPlayer(attacker)) {

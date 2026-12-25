@@ -16,7 +16,7 @@ import { FROZEN_BY_SPELL } from '../frozen';
 import { queueHit, showBlock } from '../hits';
 import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
 import { strikeFirst } from '../pvp-terms';
-import { distanceToFootprint, withinReach } from '../reach';
+import { distanceToFootprint, tilesOffTheTarget, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
 import { playFightSound } from '../sounds';
 import { spellbookOf } from '../spellbook';
@@ -134,6 +134,7 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
 export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStrategy => ({
     means: 'magic',
     reach: (attacker: Actor, target: Actor): boolean => withinReach(attacker, target, SPELL_RANGE),
+    approach: tilesOffTheTarget,
 
     speed: (): number => CAST_SPEED,
 
