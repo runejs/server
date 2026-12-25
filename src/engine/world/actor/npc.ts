@@ -214,6 +214,13 @@ export class Npc extends Actor {
         }
     }
 
+    /** Makes where it stands its home, and has it wander within so many tiles of there. */
+    public strollFromHere(radius: number): void {
+        this._initialPosition = this.position.clone();
+        this._movementRadius = radius;
+        this.initiateRandomMovement();
+    }
+
     /**
      * A wandering tick, as 2004Scape's wanderMode has it: a one-in-eight chance, even mid-walk, of setting off for a
      * random tile within the wander radius of the spawn (not of where the NPC stands), then a naive step towards

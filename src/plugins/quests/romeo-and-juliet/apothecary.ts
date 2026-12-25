@@ -103,25 +103,51 @@ const lawrenceSentMe = (player: Player): DialogueTree => [
 ];
 
 /**
- * The Apothecary mixes the potion (OSRS transcript: "The apothercary mixes the potion, creating a burst of smoke"):
- * human_apothecary_create_potion, the 435 cache's sequence of this update, with a vial in his hand. The smoke is not
- * played: no source names its spot animation, and the 435 cache has none made for it.
+ * The Apothecary mixes the potion in a burst of smoke, on film (QSFUImmUpKs, 7 June 2007, 3:52): human_apothecary_create_potion, the 435
+ * cache's sequence of this update, with a vial in his hand. The smoke and the ticks are a recording's (OSRS, revision 240), as the
+ * TSPS project wrote them down (docs/f2p-varrock-parity.md).
  */
 const CREATE_POTION_ANIMATION = 3283;
+/** Without a sound: aY_iTO5mqSo (26 February 2013) 10:58.4, a film with the game's own; OSRS has smokepuff with it. */
+const SMOKEPUFF_LARGE = { id: 188, height: 64, delay: 0 };
+const MIXES_AFTER_TICKS = 1;
+const MIXES_FOR_TICKS = 2;
 
-const makesThePotion = (player: Player, npc: Npc): DialogueTree => [
-    apothecary => [Mood.happy, `Well done. You have the berries.`],
-    item => [CADAVA_BERRIES, `You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.`],
-    execute(() => npc.playAnimation(CREATE_POTION_ANIMATION)),
-    apothecary => [Mood.neutral, `Phew! Here is what you need.`],
-    // The one for the other in a single step, as Lost City 377's apothecary.rs2: a player who walks off keeps the berries
-    execute(() => {
-        if (player.removeFirstItem(CADAVA_BERRIES) !== -1) {
-            giveOrDrop(player, { itemId: gameId(CADAVA_POTION), amount: 1 });
-        }
-    }),
-    item => [CADAVA_POTION, `The Apothecary gives you a Cadava potion.`],
-];
+const makesThePotion = async (player: Player, npc: Npc): Promise<void> => {
+    const apothecary = { npc, key: 'apothecary' };
+    const handedOver = await dialogue(
+        [player, apothecary],
+        [
+            apothecary => [Mood.happy, `Well done. You have the berries.`],
+            item => [CADAVA_BERRIES, `You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.`],
+        ],
+    );
+    if (!handedOver) {
+        return;
+    }
+    try {
+        await player.delayManager.scriptDelay(MIXES_AFTER_TICKS);
+        npc.playAnimation(CREATE_POTION_ANIMATION);
+        npc.playGraphics(SMOKEPUFF_LARGE);
+        await player.delayManager.scriptDelay(MIXES_FOR_TICKS);
+    } catch {
+        // They have left, with their berries
+        return;
+    }
+    await dialogue(
+        [player, apothecary],
+        [
+            apothecary => [Mood.neutral, `Phew! Here is what you need.`],
+            // The one for the other in a single step, as Lost City 377's apothecary.rs2: a player who walks off keeps the berries
+            execute(() => {
+                if (player.removeFirstItem(CADAVA_BERRIES) !== -1) {
+                    giveOrDrop(player, { itemId: gameId(CADAVA_POTION), amount: 1 });
+                }
+            }),
+            item => [CADAVA_POTION, `The Apothecary gives you a Cadava potion.`],
+        ],
+    );
+};
 
 export const talkToApothecary: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);
@@ -129,9 +155,11 @@ export const talkToApothecary: npcInteractionActionHandler = ({ player, npc }) =
     if (stage === Stage.spokenFather) {
         tree = lawrenceSentMe(player);
     } else if (stage === Stage.spokenApothecary && !carriesOrBanks(player, CADAVA_POTION)) {
-        tree = carries(player, CADAVA_BERRIES)
-            ? makesThePotion(player, npc)
-            : [apothecary => [Mood.neutral, `Keep searching for those Cadava berries. They're needed for the potion.`]];
+        if (carries(player, CADAVA_BERRIES)) {
+            void makesThePotion(player, npc);
+            return;
+        }
+        tree = [apothecary => [Mood.neutral, `Keep searching for those Cadava berries. They're needed for the potion.`]];
     } else {
         tree = brewsPotions(player);
     }

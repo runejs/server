@@ -5,7 +5,8 @@ import { Scene } from './scene';
  * Walking under a big NPC. Melee never reaches from inside the target (rsmod's `reached`, shape -2, is exclusive), so
  * an NPC whose footprint covers its target's tile steps off first: one tile in a random cardinal direction, again
  * while it still covers it (2004Scape's `Npc.pathToTarget` with rsmod's `find_naive_path`, `cardinal_destination`).
- * Only then does it swing, from beside. A player stands still under a hill giant, which turns on them.
+ * Only then does it swing, from beside, and not in the tick of that step: in OSRS's recordings 42 of 43 such first blows
+ * come later, 34 of them on the next tick. A player stands still under a hill giant, which turns on them.
  */
 describe('a player standing under a hill giant', () => {
     /** The giant's south-west tile; it stands on this and the three north and east of it. */
@@ -54,6 +55,11 @@ describe('a player standing under a hill giant', () => {
             expect(entry.over).toBe(false);
             expect(entry.beside).toBe(true);
         }
+    });
+
+    it('swings the tick after it has stepped off, not with the step', () => {
+        const swing = trail.findIndex(entry => entry.swing);
+        expect(swing - trail.findIndex(entry => entry.beside)).toBe(1);
     });
 
     it('steps off one tile at a time, straight, never diagonally', () => {

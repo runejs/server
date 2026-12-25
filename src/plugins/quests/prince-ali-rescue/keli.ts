@@ -6,9 +6,9 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { type GoTo, converse } from '@plugins/quests/conversation';
 import { JAIL_GUARD, KEY_PRINT, ROPE, SOFT_CLAY, Stage, carries, nearestNpc, setStage, stageOf } from './stages';
 
 /**
@@ -241,10 +241,12 @@ const parts = (player: Player) => ({
     ],
 });
 
-/** Keli, tricked, calls her guards: the nearest jail guard answers and attacks the player. */
-const callTheGuards = async (player: Player, keli: Npc): Promise<void> => {
+/**
+ * Keli, tricked, calls her guards: the nearest jail guard answers in the same breath (AYgahiNzRkw, 18 February 2007, 4:36.0 and
+ * 4:39.2; Lost City 377 has him wait a p_delay(1)) and attacks the player.
+ */
+const callTheGuards = (player: Player, keli: Npc): void => {
     keli.say(`You tricked me, and tied me up, Guards kill this stranger!!`);
-    await player.delayManager.scriptDelay(1);
     const guard = nearestNpc(player, activeWorld.findNpcsByKey(JAIL_GUARD, player.instance.instanceId), GUARD_CALL_DISTANCE);
     if (guard) {
         guard.say(`Yes M'lady`);
@@ -255,7 +257,7 @@ const callTheGuards = async (player: Player, keli: Npc): Promise<void> => {
 export const talkToKeli: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = stageOf(player);
     if (stage === 'complete' || stage >= Stage.tiedKeli) {
-        await callTheGuards(player, npc);
+        callTheGuards(player, npc);
         return;
     }
     await converse([player, { npc, key: 'keli' }], parts(player), 'start');

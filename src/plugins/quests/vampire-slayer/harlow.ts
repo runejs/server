@@ -55,9 +55,10 @@ const howToKill = (player: Player): DialogueTree => {
                   ],
               ]
             : [
+                  // "gonna to", as he has it on a film of 30 September 2006 (JmlR1NcDkGI, 1:12)
                   harlow => [
                       Mood.quiz,
-                      `Well, you're going to need a stake, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I just happen to have one with me.`,
+                      `Well you're gonna to need a stake, otherwise he'll just regenerate. Yes, you must have a stake to finish it off... I just happen to have one with me.`,
                   ],
                   execute(() => giveOrDrop(player, { itemId: gameId(STAKE), amount: 1 })),
                   item => [STAKE, `Dr Harlow hands you a stake.`],

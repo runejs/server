@@ -6,7 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { takeItems } from '@plugins/travel/fare';
+import { takeExactly } from '@plugins/travel/fare';
 import { Phoenix, REPORT, WEAPON_STORE_KEY, carried, gangsOf, isBlackArm, isPhoenix, owns, setPhoenix } from './stages';
 
 /**
@@ -101,8 +101,8 @@ export const mission = (player: Player): DialogueTree => {
         player => [Mood.neutral, `Nice to meet you.`],
         straven => [Mood.neutral, `Take this key.`],
         execute(() => {
+            takeExactly(player, [REPORT, 1]);
             setPhoenix(player, Phoenix.joined);
-            takeItems(player, gameId(REPORT), 1);
             giveOrDrop(player, { itemId: gameId(WEAPON_STORE_KEY), amount: 1 });
         }),
         item => [WEAPON_STORE_KEY, `Straven hands you a key.`],

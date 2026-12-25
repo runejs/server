@@ -137,7 +137,10 @@ const stillThePotion = (player: Player): DialogueTree => [
     juliet => [Mood.neutral, `Fair luck to you, the end is close.`],
 ];
 
-const handsOverThePotion: DialogueTree = [
+/** The south balcony, where she drinks it. */
+const onTheBalcony = ({ position: { x, y } }: Npc): boolean => x >= 3155 && x <= 3161 && (y === 3425 || y === 3426);
+
+const handsOverThePotion = (npc: Npc): DialogueTree => [
     player => [
         Mood.neutral,
         `Hi Juliet! I have an interesting proposition for you...suggested by Father Lawrence. It may be the only way you'll be able to escape from this house and be with Romeo.`,
@@ -159,10 +162,16 @@ const handsOverThePotion: DialogueTree = [
         Mood.neutral,
         `Please go to Romeo and make sure he understands. Although I love his gormless, lovelorn soppy ways, he can be a bit dense sometimes and I don't want to wake up in that crypt on my own.`,
     ],
-    juliet => [
-        Mood.neutral,
-        `Before I swig this potion down, let me stand on the balcony so that I might see the sun one last time before I am committed to the crypt.`,
-    ],
+    // Not when she stands there already: three films of 2007 (wOOq9nJ4ih4, vvkgo0mo5xA, AJU5eVg5Zls) against one of her indoors
+    // (1grrZMIsT88, 3:39)
+    ...(onTheBalcony(npc)
+        ? []
+        : ([
+              juliet => [
+                  Mood.neutral,
+                  `Before I swig this potion down, let me stand on the balcony so that I might see the sun one last time before I am committed to the crypt.`,
+              ],
+          ] satisfies DialogueTree)),
 ];
 
 /** The balcony cutscene, then the potion is gone and Juliet in the crypt; cut short, the player keeps the potion. */
@@ -193,7 +202,7 @@ export const talkToJuliet: npcInteractionActionHandler = async ({ player, npc })
     } else if (stage === Stage.spokenApothecary) {
         if (!carries(player, CADAVA_POTION)) {
             await talk(stillThePotion(player));
-        } else if ((await talk(handsOverThePotion)) && carries(player, CADAVA_POTION)) {
+        } else if ((await talk(handsOverThePotion(npc))) && carries(player, CADAVA_POTION)) {
             await drinksThePotion(player);
         }
     } else if (stage === Stage.julietCrypt) {

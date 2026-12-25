@@ -1,6 +1,7 @@
 import type { CacheRef } from '@engine/config/cache-refs';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
@@ -36,6 +37,16 @@ const ONTO_DOOR_TICKS = 2;
 export const stepThrough = (player: Player, to: Position): void => {
     if (!player.position.equals(to) && !player.walkingQueue.stepOnto(to)) {
         player.jumpTo(to);
+    }
+};
+
+/**
+ * Waits for the player's turn in the tick coming, for a door asked for between two ticks (a box answered, a button clicked): the
+ * game plays that click in the coming tick, and only in their turn can the player take the step.
+ */
+const onTheirTurn = async (player: Player): Promise<void> => {
+    if (!turnClock.inProgress) {
+        await player.delayManager.applyDelay(1);
     }
 };
 
@@ -87,6 +98,7 @@ export const swingDoor = async (
     door: LandscapeObject,
     leafId: number,
     leafOrientation = (door.orientation + 1) & 3,
+    ticks = DOOR_SWING_TICKS,
 ): Promise<void> => {
     const [dx, dy] = doorOpenOffset(door);
     const wall = { ...door, objectId: INVISIBLE_WALL };
@@ -94,7 +106,7 @@ export const swingDoor = async (
     instance.hideGameObject(door);
     instance.spawnGameObject(wall);
     instance.spawnGameObject(leaf);
-    await schedule(DOOR_SWING_TICKS);
+    await schedule(ticks);
     instance.despawnGameObject(leaf);
     // The wall first: on the door's tile and slot, removing it after would remove the door too
     instance.despawnGameObject(wall);
@@ -108,6 +120,8 @@ export const swingDoor = async (
 export interface WalkThroughOptions {
     mirrored?: boolean;
     sound?: CacheRef;
+    /** Open from the click on, for a tick longer, where the player has the door's own tile to step onto first. */
+    opensAtOnce?: boolean;
 }
 
 /**
@@ -121,13 +135,20 @@ export const walkThroughDoor = async (
     door: LandscapeObject,
     leafId: number,
     entering: boolean,
-    { mirrored = false, sound = soundIds.openDoor }: WalkThroughOptions = {},
+    { mirrored = false, sound = soundIds.openDoor, opensAtOnce = false }: WalkThroughOptions = {},
 ): Promise<void> => {
     const doorTile = new Position(door.x, door.y, door.level);
+    const leafOrientation = (door.orientation + (mirrored ? 3 : 1)) & 3;
     let destination = doorTile;
+    let open = false;
+    await onTheirTurn(player);
     player.playSound(sound);
     if (entering) {
         if (!player.position.equals(doorTile)) {
+            if (opensAtOnce) {
+                open = true;
+                void swingDoor(player.instance, door, leafId, leafOrientation, DOOR_SWING_TICKS + 1);
+            }
             stepThrough(player, doorTile);
             await player.delayManager.applyDelay(ONTO_DOOR_TICKS);
         }
@@ -135,7 +156,9 @@ export const walkThroughDoor = async (
         destination = new Position(door.x + dx, door.y + dy, door.level);
     }
     stepThrough(player, destination);
-    void swingDoor(player.instance, door, leafId, (door.orientation + (mirrored ? 3 : 1)) & 3);
+    if (!open) {
+        void swingDoor(player.instance, door, leafId, leafOrientation);
+    }
 };
 
 /** A double door's two leaves: the closed left and right doors' object numbers, and the open leaf each swings to. */
@@ -165,6 +188,7 @@ export const walkThroughDoubleDoor = async (
     const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
     const doorway = new Position(door.x, door.y, door.level);
 
+    await onTheirTurn(player);
     player.playSound(sound);
     let destination = doorway;
     if (entering) {

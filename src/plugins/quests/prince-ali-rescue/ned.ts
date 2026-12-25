@@ -6,7 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { type GoTo, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
-import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
+import { coinsHeld, payCoins, takeExactly, takeItems } from '@plugins/travel/fare';
 import { ROPE_PRICE, ROPE_WOOL, WIG_WOOL, canMakeRope, canMakeWig } from './recipes';
 import { BALL_OF_WOOL, PLAIN_WIG, ROPE, Stage, stageBetween } from './stages';
 
@@ -148,7 +148,7 @@ const parts = (player: Player) => ({
         ...(canMakeWig(player.inventory)
             ? [
                   execute(() => {
-                      takeItems(player, gameId(BALL_OF_WOOL), WIG_WOOL);
+                      takeExactly(player, [BALL_OF_WOOL, WIG_WOOL]);
                       player.giveItem(PLAIN_WIG);
                   }),
                   ned => [Mood.happy, `Here you go, how's that for a quick effort? Not bad I think!`],

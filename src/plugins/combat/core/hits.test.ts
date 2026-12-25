@@ -3,6 +3,7 @@ import { flushPromises, playTick } from '@engine/world/actor/utils/_testing';
 import { createCombatActor } from './_testing';
 import { combatStateOf, hitpointsOf, inCombat } from './combat-state';
 import { type PendingHit, land, queueHit, showBlock } from './hits';
+import { HITPOINTS_REGENERATION_TICKS, restartHitpointsRegeneration } from './regeneration';
 
 jest.mock('@engine/world', () => ({ activeWorld: { findPlayer: () => null } }));
 jest.mock('@engine/config/config-handler', () => ({
@@ -216,6 +217,14 @@ describe('a hit on a goblin', () => {
             );
             expect(goblin.actor.kill).toHaveBeenCalledWith(true);
         });
+    });
+
+    it.each([-1, 0, 1])('should kill it though it heals a hitpoint about then (%i ticks off)', async off => {
+        restartHitpointsRegeneration(goblin.actor);
+        await goblin.advance(HITPOINTS_REGENERATION_TICKS - 1 + off);
+        queueHit(goblin.actor, hit({ damage: 5 }));
+        await goblin.advance(2);
+        expect([hitpointsOf(goblin.actor), combatStateOf(goblin.actor).dying]).toEqual([0, true]);
     });
 
     describe('whose kill it is', () => {

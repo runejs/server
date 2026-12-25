@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import { drainStat } from '@plugins/combat/core/effects';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { type BarId, hasSigned, offersBarcrawl, sign, underWay } from './stages';
@@ -46,11 +47,13 @@ const ASKING = "I'm doing Alfred Grimhand's Barcrawl.";
  * The ten drinks, each from its barkeeper's script in Lost City 377 (the `*_barcrawl` label); the OSRS transcript has the same
  * lines. On a film of all ten (yrKOp0Jhbs4, 26 September 2007) the player stands still as they drink, the hits are the ordinary red
  * ones, and the Rising Sun sways the screen for eight ticks and lets go of it with the hit, as here.
+ * How far apart the messages come is as on two films of Old School's first months, the game of August 2007 (xM03zMoYlAs, 26 May 2013,
+ * and hE2dmiDaoK4, 13 June 2013), at every bar and to the tick, and so are the barmaid's words at the Rising Sun. On the second the
+ * Heart Stopper hits for 8 (9:54), the Fire Toad Blast (12:03) and the Hand of Death (4:21) for 1 each: a quarter and a twentieth of some
+ * 32 to 35 hitpoints.
  */
-// UNVERIFIED (CQ-60): how far apart the messages come, what each drink lowers and hurts, and that none makes a sound: that film has no
-// chatbox and music over it. 2009scape has other numbers. A film with the chatbox and its own sound would settle it.
-// UNVERIFIED (CQ-61): "The barmaid giggles." and "The barmaid signs your card." are from before Kaylee and Tina came, on 20 February
-// 2006; OSRS has "Tina giggles and signs your card." The film does not show the words. One with the chatbox would settle it.
+// UNVERIFIED (CQ-60): which skills each drink lowers and by how much, and that none makes a sound: the films show no skills and have music
+// over them. A film with the skills open as one drinks, or with its own sound, would settle it.
 export const DRINKS: Record<BarId, Drink> = {
     // area_varrock/bartender.rs2 @bluemoon_barcrawl
     blueMoon: {
@@ -77,7 +80,8 @@ export const DRINKS: Record<BarId, Drink> = {
             { say: 'Blearrgh!' },
         ],
     },
-    // area_gnome/blurberry.rs2 @blurberry_barcrawl
+    // area_gnome/blurberry.rs2 @blurberry_barcrawl, but for its "Danks bery mush...": on film the hit comes and nothing is said after it
+    // (hE2dmiDaoK4, 12:03 to 12:08)
     blurberry: {
         bar: 'blurberry',
         asking: ['neutral', ASKING],
@@ -99,7 +103,6 @@ export const DRINKS: Record<BarId, Drink> = {
             { mes: 'Blurberry signs your card.' },
             { delay: 2 },
             { damage: 5 },
-            { chat: ['confused', 'Danks bery mush...'] },
         ],
     },
     // area_brimhaven/bartender.rs2 @deadman_barcrawl
@@ -311,8 +314,9 @@ const runStep = async (player: Player, drink: Drink, step: Step): Promise<void> 
     } else if ('damage' in step) {
         const hitpoints = player.skills.getLevel('hitpoints');
         if (hitpoints > 0) {
-            player.interfaceState.closeAllSlots();
-            dealDamage(player, { damage: drinkDamage(hitpoints, step.damage) });
+            // In the very still the card is signed in, at the Rising Sun and the Flying Horse (hE2dmiDaoK4, 13 June 2013, 4:18.7 and
+            // 9:54.4), and three ticks after it at Blurberry's (12:02.5)
+            dealDamage(player, { damage: drinkDamage(hitpoints, step.damage), atOnce: true });
         }
     } else if ('say' in step) {
         player.forceChat(step.say);
@@ -351,6 +355,8 @@ export const orderBarcrawlDrink = async (player: Player, npc: Npc, bar: BarId): 
     }
     player.interfaceState.closeAllSlots();
     payCoins(player, drink.price);
+    // It is paid for: a player who leaves the world with the drink half down has the card signed all the same
+    const signed = evenIfTheyLeave(player, () => sign(player, bar));
     try {
         for (const step of drink.drinking) {
             await runStep(player, drink, step);
@@ -360,6 +366,8 @@ export const orderBarcrawlDrink = async (player: Player, npc: Npc, bar: BarId): 
         if (error !== 'Actor destroyed') {
             throw error;
         }
+    } finally {
+        signed();
     }
 };
 

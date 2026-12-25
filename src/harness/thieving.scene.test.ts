@@ -7,6 +7,7 @@ import { npcSoundsOf } from '@plugins/combat/core/sounds';
 import { standDown } from '@plugins/combat/core/turn-on';
 import { stallOwnerCatchesThief, stoleFromStallLately } from '@plugins/skills/thieving/stall-memory';
 import * as thieving from '@plugins/skills/thieving/thieving';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -119,9 +120,12 @@ describe('thieving', () => {
         const caught = async (): Promise<number> => {
             said.length = 0;
             await clickNpc(man, 'Pickpocket');
+            let last: Observation[] = [];
             for (let tick = 0; tick < 12 && !said.some(({ line }) => line === "You've been stunned!"); tick++) {
-                await time.advance(1);
+                last = (await time.advance(1)).observations;
             }
+            // The hit comes with the line, in 267 of 267 recorded catches
+            expect(last.filter(({ type }) => type === 'self.hit')).toHaveLength(1);
             return said.find(({ line }) => line === "You've been stunned!")!.tick;
         };
         try {
