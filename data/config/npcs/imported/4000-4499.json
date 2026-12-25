@@ -1323,8 +1323,9 @@
         }
     },
     "rs:combat_stone:4097": {
-        "___unverified": "UNVERIFIED (MF-159): its Defence, which nobody has written; blows of nought are recorded on it (OSRS, rsprox 2761). Its hitpoints are ours and never run out: the damage by style breaks it (attack-stone.ts). A recording of a player of known Attack hitting one many times would settle it.",
+        "___unverified": "UNVERIFIED (MF-159): its Defence, and that no kind of blow meets more of it than another, which nobody has written; blows of nought are recorded on it (OSRS, rsprox 2761). Its hitpoints are ours and never run out: the damage by style breaks it (attack-stone.ts). A recording of a player of known Attack hitting one many times would settle it.",
         "skills": {"hitpoints": 1000, "attack": 1, "strength": 1, "defence": 1},
+        "defensive_stats": {"stab": 0, "slash": 0, "crush": 0, "magic": 0, "ranged": 0},
         "combat": {"retaliates": false, "experience_share": 0},
         "cache": {
             "name": "Combat stone",
@@ -1910,8 +1911,9 @@
         }
     },
     "rs:combat_stone:4162": {
-        "___unverified": "UNVERIFIED (MF-159): its Defence, which nobody has written; blows of nought are recorded on it (OSRS, rsprox 2761). Its hitpoints are ours and never run out: the damage by style breaks it (attack-stone.ts). A recording of a player of known Attack hitting one many times would settle it.",
+        "___unverified": "UNVERIFIED (MF-159): its Defence, and that no kind of blow meets more of it than another, which nobody has written; blows of nought are recorded on it (OSRS, rsprox 2761). Its hitpoints are ours and never run out: the damage by style breaks it (attack-stone.ts). A recording of a player of known Attack hitting one many times would settle it.",
         "skills": {"hitpoints": 1000, "attack": 1, "strength": 1, "defence": 1},
+        "defensive_stats": {"stab": 0, "slash": 0, "crush": 0, "magic": 0, "ranged": 0},
         "combat": {"retaliates": false, "experience_share": 0},
         "cache": {
             "name": "Combat stone",
