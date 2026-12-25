@@ -96,7 +96,7 @@ const LINES: { [stage: number]: (player: Player) => DialogueTree } = {
         player => [Mood.sad, `B-but Drezel TOLD me to...!`],
         king => [
             Mood.angry,
-            `No, you absolute cretin! Obviously some\nfiend has done something to Drezel and\ntricked your feeble intellect into helping\nthem kill that guard dog!`,
+            `No, you absolute cretin! Obviously some fiend has done something to Drezel and tricked your feeble intellect into helping them kill that guard dog!`,
         ],
         execute(() => setStage(player, Stage.returnToDrezel)),
         king => [

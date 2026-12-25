@@ -101,7 +101,7 @@ const DOG_DEAD: DialogueTree = [
     text => `${blue("HAHAHAHAHA! Really? Hey, that's great!")} ${redVoice('Yeah thanks a lot buddy!\nHAHAHAHAHAHA')}`,
     player => [Mood.quiz, `What's so funny?`],
     text =>
-        `${blue("HAHAHAHA nothing buddy!\nWe're just so grateful to you! HAHAHA")}\n${redVoice('Yeah, maybe you should go tell the King\nwhat a great job you did buddy! HAHAHA')}`,
+        `${blue("HAHAHAHA nothing buddy! We're just so grateful to you!\nHAHAHA")} ${redVoice('Yeah, maybe you should go tell the King what a great job\nyou did buddy! HAHAHA')}`,
 ];
 
 export const knockAtTempleDoors: objectInteractionActionHandler = async ({ player, object }) => {

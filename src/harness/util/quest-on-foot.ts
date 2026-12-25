@@ -114,13 +114,16 @@ export const questOnFoot = (
         }
         throw new Error(`${npc} is never in view from ${at()}.`);
     };
-    const clickNpc = async (name: string, option: string, key?: string) => {
+    /** Clicks an NPC of this name; with `which`, only one of this key, or the one of this world index. */
+    const clickNpc = async (name: string, option: string, which?: string | number) => {
         for (let tries = 0; tries < 24; tries++) {
             const npc = (await play().player.look(12)).entities.find(
                 seen =>
                     seen.type === 'npc' &&
                     seen.name === name &&
-                    (!key || play().scene.world.npcList.some(each => each?.worldIndex === seen.index && each.key === key)),
+                    (which === undefined ||
+                        which === seen.index ||
+                        play().scene.world.npcList.some(each => each?.worldIndex === seen.index && each.key === which)),
             );
             const menu = npc
                 ? await play()
@@ -172,7 +175,7 @@ export const questOnFoot = (
         for (let tick = 0; tick < 400 && prey.exists; tick++) {
             // Not once it is falling: that click would be played after it is gone, and close whatever its death has opened
             if (tick % 20 === 0 && !isDying(prey)) {
-                await clickNpc(name, 'Attack', key).catch(() => undefined);
+                await clickNpc(name, 'Attack', prey.worldIndex).catch(() => undefined);
             }
             seen.push(...(await play().time.advance(1)).observations);
         }

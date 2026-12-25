@@ -225,7 +225,7 @@ describe('Priest in Peril', () => {
         await use(TEMPLE_DOOR, 'Open');
         await hear('This door is securely locked from inside.');
         await use(TEMPLE_DOOR, 'Knock-at');
-        expect(await said()).toContain('what a great job you did buddy! HAHAHA');
+        expect(await said()).toContain('Yeah, maybe you should go tell the King what a great job');
         expect(await journal()).toContain('and claim my');
     }, 600_000);
 
@@ -554,7 +554,7 @@ describe('Priest in Peril', () => {
                 // 11
                 'You climb down through the trapdoor...',
                 // 15 to 17
-                'You hear a voice from inside. You again? What do you want now?',
+                'You hear a voice from inside.You again? What do you want now?',
                 'I killed that dog for you.',
                 "HAHAHAHAHA! Really? Hey, that's great! Yeah thanks a lot buddy!",
                 "What's so funny?",
