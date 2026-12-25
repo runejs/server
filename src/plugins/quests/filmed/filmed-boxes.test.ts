@@ -4,6 +4,7 @@ import { wrapDialogueText } from '@engine/world/actor/dialogue-lines';
 import ts from 'typescript';
 import { FIGHT_ARENA } from './fight-arena';
 import { GOBLIN_DIPLOMACY } from './goblin-diplomacy';
+import { LOST_CITY } from './lost-city';
 import { PIRATES_TREASURE } from './pirates-treasure';
 import { ROMEO_AND_JULIET } from './romeo-and-juliet';
 import { THE_KNIGHTS_SWORD } from './the-knights-sword';
@@ -41,6 +42,7 @@ describe.each([
     ["The Knight's Sword", THE_KNIGHTS_SWORD, ['quests/the-knights-sword', 'npcs/varrock']],
     ['Goblin Diplomacy', GOBLIN_DIPLOMACY, ['quests/goblin-diplomacy']],
     ['Fight Arena', FIGHT_ARENA, ['quests/fight-arena']],
+    ['Lost City', LOST_CITY, ['quests/lost-city', 'npcs/entrana', 'travel']],
 ] as const)('%s, as filmed', (_, boxes, folders) => {
     const written = writtenIn([...folders]);
 
