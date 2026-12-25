@@ -25,6 +25,8 @@ export interface PlayerDeathRules {
     dropIn?: WorldInstance;
     // What the chatbox says of it, when a place has its own words for a death there
     says?: string;
+    // Whether the killer hears one of the game's lines on the loser; content that has its own says false. They do unless said
+    tellKiller?: boolean;
 }
 
 /**

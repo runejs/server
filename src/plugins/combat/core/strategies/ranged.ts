@@ -99,6 +99,7 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
  * with the reason said; the last dart is thrown, and then it ends. An armed special is the shot instead.
  */
 export const ranged: AttackStrategy = {
+    means: 'ranged',
     reach: (attacker: Actor, target: Actor): boolean => isPlayer(attacker) && withinReach(attacker, target, attackRangeOf(attacker)),
 
     speed: (attacker: Actor): number => {

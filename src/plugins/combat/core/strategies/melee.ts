@@ -16,6 +16,7 @@ import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedO
  * range of two reaches over a fence, as the game's does.
  */
 export const melee: AttackStrategy = {
+    means: 'melee',
     reach: (attacker: Actor, target: Actor): boolean =>
         withinMeleeReach(attacker, target, isPlayer(attacker) ? attackRangeOf(attacker) : DEFAULT_ATTACK_RANGE),
 
