@@ -72,6 +72,13 @@ export class AtHome {
         return heard;
     }
 
+    /** What the box in the chatbox says, line after line. */
+    public async box(): Promise<string> {
+        const { widgets } = await this.player.interfaces();
+        const lines = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].filter(({ visible, text }) => visible && text);
+        return lines.map(({ text }) => text).join(' ');
+    }
+
     public async chat(): Promise<string[]> {
         return (await this.player.look(0)).chat.map(({ text }) => text);
     }
