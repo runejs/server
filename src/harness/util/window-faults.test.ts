@@ -1,13 +1,16 @@
 import { InterfaceState } from '@engine/interface/interface-state';
-import { WindowWatch, type Windows, compareWindows, tellWindowFaults, watchWindows, windowFaults } from './window-faults';
+import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
+import { WindowWatch, type Windows, asTheWorldsTick, compareWindows, tellWindowFaults, watchWindows, windowFaults } from './window-faults';
 
-jest.mock('@engine/config/config-handler', () => ({ widgets: { reportAbuse: 314, welcomeScreen: 378 } }));
+jest.mock('@server/game/game-server', () => ({ serverConfig: {} }));
+jest.mock('@engine/config/config-handler', () => ({ widgets: { reportAbuse: 314, welcomeScreen: 378 }, xteaRegions: {} }));
+jest.mock('@engine/world', () => ({ activeWorld: {} }));
 
 const NONE: Windows = { fullscreen: null, screen: null, tabarea: null, chatbox: null, dialogue: null, overlay: null };
 
 /** A player's windows with a client that shows what it is given to show. */
 const player = () => {
-    const outgoingPackets = new Proxy({}, { get: () => () => undefined });
+    const outgoingPackets = Object.assign(Object.create(OutboundPacketHandler.prototype), { queue: () => undefined });
     const state = new InterfaceState({ outgoingPackets, interrupt: () => undefined } as never);
     let shown: Windows | null = NONE;
     const asked = jest.fn(async () => shown);
@@ -63,6 +66,25 @@ describe('the windows the server has open, held against those the client shows',
         state.openWidget(300, { slot: 'screen' });
         await ticks(5);
         expect(windowFaults()).toEqual({ left: [], lost: ['300 in screen'] });
+    });
+
+    it('names a box that stood till the scene cleared the screen by hand, but not one the server itself took away a tick later', async () => {
+        const { state, shows, ticks } = player();
+        for (const byHand of [false, true]) {
+            state.openWidget(94, { slot: 'chatbox' });
+            shows({ chatbox: 94 });
+            await ticks(4);
+            state.closeWidget('chatbox');
+            await ticks(1);
+            if (byHand) {
+                state.closeAllSlots();
+            } else {
+                await asTheWorldsTick(async () => state.closeAllSlots());
+            }
+            shows({});
+            await ticks(3);
+            expect(windowFaults().left).toEqual(byHand ? ['94 in chatbox'] : []);
+        }
     });
 
     it("asks the client nothing while the server's windows stay as they are", async () => {

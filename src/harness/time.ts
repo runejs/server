@@ -6,7 +6,7 @@ import type { ClientProcess } from './client/client-process';
 
 import { type Advance, type Clock, type Observation, type Until, type UntilOptions, advanceUntil } from './clock';
 import type { Look } from './player';
-import { WindowWatch, clientWindows } from './util/window-faults';
+import { WindowWatch, asTheWorldsTick, clientWindows } from './util/window-faults';
 
 export type { Advance, Observation, Until, UntilOptions } from './clock';
 
@@ -135,7 +135,7 @@ export class Lockstep implements Clock {
             const { bytesSent } = await link.client.call<{ bytesSent: number }>('status', {});
             await this.awaitServerReceived(link, bytesSent);
         }
-        await this.tickDriver.advance(1);
+        await asTheWorldsTick(() => this.tickDriver.advance(1));
         this.lastObservations = [];
         const observations: Observation[] = [];
         const first = this.links[0];
@@ -189,7 +189,7 @@ export class Lockstep implements Clock {
             const { bytesSent } = await link.client.call<{ bytesSent: number }>('status', {});
             await this.awaitServerReceived(link, bytesSent);
         }
-        await this.tickDriver.advance(1);
+        await asTheWorldsTick(() => this.tickDriver.advance(1));
         this.lastObservations = [];
         for (let index = 0; index < this.links.length; index++) {
             const result = await this.clientStep(index);
