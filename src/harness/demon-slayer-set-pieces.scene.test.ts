@@ -742,13 +742,26 @@ describe('Weakened Delrith left too long', () => {
                 npc.despawn();
             }
         }
-        dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
-        await time.advance(3);
+        const brought = inFight('rs:delrith')!;
+        dealDamage(brought, { damage: 50, source: owner() });
+        await time.advance(1);
+        const { x, y } = brought.position;
+        const strayed: string[] = [];
+        const watchFor = async (ticks: number) => {
+            for (let tick = 0; tick < ticks; tick++) {
+                await time.advance(1);
+                if (brought.position.x !== x || brought.position.y !== y) {
+                    strayed.push(`${scene.world.currentTick}: ${brought.position.x - x},${brought.position.y - y}`);
+                }
+            }
+        };
+        await watchFor(2);
         const weakenedAt = scene.world.currentTick;
         seen.weakened = Boolean(inFight('rs:weakened_delrith'));
         // Unanswered: still weakened a tick short of the hundred, himself again after them
-        await time.advance(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
+        await watchFor(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
         seen.stillWeakened = Boolean(inFight('rs:weakened_delrith'));
+        seen.strayed = strayed;
         await time.advance(6);
         const risen = inFight('rs:delrith');
         seen.risen = {
@@ -763,7 +776,13 @@ describe('Weakened Delrith left too long', () => {
     });
 
     it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and waiting to be struck", () => {
-        expect(seen).toEqual({ weakened: true, stillWeakened: true, risen: { risen: true, full: true, onPlayer: false } });
+        // On the tile he sank down on all the while (cap1843 t10167 to t10209)
+        expect(seen).toEqual({
+            weakened: true,
+            stillWeakened: true,
+            strayed: [],
+            risen: { risen: true, full: true, onPlayer: false },
+        });
     });
 });
 
