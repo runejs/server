@@ -394,9 +394,8 @@ export const talkToRomeo: npcInteractionActionHandler = async ({ player, npc }) 
         if (!(await talk(toTheCrypt)) || stageOf(player) !== Stage.julietCrypt) {
             return;
         }
-        if ((await playCutscene(player, CRYPT_CUTSCENE)) === 'finished' && stageOf(player) === Stage.julietCrypt) {
-            player.setQuestProgress(QUEST_ID, 'complete');
-        }
+        // The scroll opens before the light is back (QSFUImmUpKs, 7 June 2007, 6:31)
+        await playCutscene(player, CRYPT_CUTSCENE, { onPutBack: () => player.setQuestProgress(QUEST_ID, 'complete') });
     }
 };
 

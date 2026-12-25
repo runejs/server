@@ -298,7 +298,7 @@ describe('Prince Ali Rescue', () => {
     it('will not unlock the door under Keli’s nose, and ties her up', async () => {
         await goTo(OUTSIDE_THE_CELL);
         await player.click((await prisonDoor()).ref, 'Open');
-        expect(await messagesOver(4)).toContain('The gate is locked.');
+        expect(await messagesOver(4)).toContain('The door is locked.');
         await use('rs:bronze_key');
         const door = await prisonDoor();
         const row = (await player.menuFor(door.ref)).menu.find(each => each.option.startsWith('Use'))!;
@@ -345,16 +345,14 @@ describe('Prince Ali Rescue', () => {
         await scene.world.spawnNpc('rs:jail_guard:917', new Position(3124, 3246, 0), 'SOUTH', 0, null, { respawn: false });
         const { npc } = await npcInReach('Lady Keli', 'Talk-to');
         await player.click(npc.ref, 'Talk-to');
-        const shouts: string[] = [];
-        for (let tick = 0; tick < 20 && !shouts.includes("Yes M'lady"); tick++) {
-            shouts.push(
-                ...(await time.advance(1)).observations
-                    .filter(observation => observation.type === 'npc.chat')
-                    .map(observation => String((observation as { text?: unknown }).text)),
-            );
+        let shouts: string[] = [];
+        for (let tick = 0; tick < 20 && shouts.length === 0; tick++) {
+            shouts = (await time.advance(1)).observations
+                .filter(observation => observation.type === 'npc.chat')
+                .map(observation => String((observation as { text?: unknown }).text));
         }
-        expect(shouts).toContain('You tricked me, and tied me up, Guards kill this stranger!!');
-        expect(shouts).toContain("Yes M'lady");
+        // In one tick: AYgahiNzRkw (18 February 2007) 4:36.0 and 4:39.2
+        expect(shouts).toEqual(expect.arrayContaining(['You tricked me, and tied me up, Guards kill this stranger!!', "Yes M'lady"]));
     }, 240_000);
 
     it('takes the 700 coins from Hassan and completes the quest', async () => {

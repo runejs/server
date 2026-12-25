@@ -1,8 +1,10 @@
 import type { CombatHitAction } from '@engine/action/pipe/combat-hit.action';
 import { random } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
+import { flushPromises } from '@engine/world/actor/utils/_testing';
+import { Position } from '@engine/world/position';
 import { createCombatActor } from '@plugins/combat/core/_testing';
-import plugin, { turnOf } from './imp.plugin';
+import plugin, { takeATurn } from './imp.plugin';
 
 jest.mock('@engine/util/rng', () => ({ random: jest.fn() }));
 jest.mock('@engine/world', () => ({ activeWorld: { chunkManager: { getTile: () => ({ blocked: false }) } } }));
@@ -43,25 +45,61 @@ describe('an imp hit', () => {
     });
 });
 
+/** The timer of an imp left alone: one time in four the smoke, else one of the three antics recorded. */
 describe("an imp's timer", () => {
-    const turn = (roll: number) => {
-        (random as jest.Mock).mockReturnValue(roll);
+    const imp = () => {
         const { actor } = createCombatActor('npc', 'rs:imp');
-        const playAnimation = jest.fn();
-        const teleport = jest.fn();
-        Object.assign(actor, {
-            instance: { playGraphic: jest.fn() },
-            pathfinding: { tileFlags: () => 0 },
-            interaction: { active: false },
-            resumeWandering: jest.fn(),
-            playAnimation,
-            teleport,
-        });
-        turnOf(actor as unknown as Npc);
-        return [teleport.mock.calls.length, ...playAnimation.mock.calls.map(([animation]) => animation)];
+        Object.assign(actor, { instance: { playGraphic: jest.fn() }, pathfinding: { tileFlags: () => 0 } });
+        return actor as unknown as Npc & { teleport: jest.Mock; playAnimation: jest.Mock; resumeWandering: jest.Mock };
+    };
+    const rolls = (...values: number[]) => {
+        (random as jest.Mock).mockReset().mockReturnValue(0);
+        values.forEach(value => (random as jest.Mock).mockReturnValueOnce(value));
     };
 
-    it('has it off one time in four, and laughing, strutting or scratching the others', () => {
-        expect([0.1, 0.3, 0.6, 0.9].map(turn)).toEqual([[1], [0, 4287], [0, 4288], [0, 4289]]);
+    it('sends it off below a quarter', () => {
+        rolls(0.24);
+        const npc = imp();
+        takeATurn(npc);
+        expect(npc.teleport).toHaveBeenCalledTimes(1);
+        expect(npc.playAnimation).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['laughs', 0, 4287],
+        ['flaps like a chicken', 0.5, 4288],
+        ['scratches itself', 0.99, 4289],
+    ])('else it %s, and goes on wandering', (_what, roll, animation) => {
+        rolls(0.25, roll);
+        const npc = imp();
+        takeATurn(npc);
+        expect(npc.teleport).not.toHaveBeenCalled();
+        expect(npc.playAnimation.mock.calls).toEqual([[animation]]);
+        expect(npc.resumeWandering).toHaveBeenCalled();
+    });
+
+    describe('over a death', () => {
+        const appear = plugin.hooks.find(hook => hook.type === 'npc_init')!.handler as (action: { npc: Npc }) => void;
+        const SPAWN = new Position(3200, 3200, 0);
+        const spawned = () => {
+            const { actor, advance, tickQueue } = createCombatActor('npc', 'rs:imp');
+            Object.assign(actor, { instance: { playGraphic: jest.fn() }, original: { position: SPAWN, movementRadius: 5 } });
+            const npc = actor as unknown as Npc & { playAnimation: jest.Mock };
+            appear({ npc });
+            return { npc, advance, dies: () => tickQueue.destroy() };
+        };
+
+        it('goes on where it was, and does not start at seventy again', async () => {
+            rolls(0.9, 0, 0);
+            const first = spawned();
+            await first.advance(69);
+            expect(first.npc.playAnimation).not.toHaveBeenCalled();
+            first.dies();
+            await flushPromises();
+            rolls(0.9, 0, 0);
+            const again = spawned();
+            await again.advance(5);
+            expect(again.npc.playAnimation).toHaveBeenCalledTimes(1);
+        });
     });
 });

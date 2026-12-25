@@ -135,12 +135,15 @@ describe('cutscene data', () => {
     it('moves only the player exactly, and one way of moving at a time', () => {
         const cutscene = parse({
             steps: [
+                { at: 0, actor: 'knight', hidden: true },
+                { at: 0, actor: 'player', hidden: true },
                 { at: 0, actor: 'knight', exactMove: { to: { x: 2758, y: 3504 }, ticks: 1, direction: 'SOUTH' } },
                 { at: 1, actor: 'player', exactMove: { to: { x: 2758, y: 3495 }, ticks: 2, direction: 'NORTH' } },
             ],
         });
         expect(cutsceneProblems(cutscene)).toEqual([
-            'steps.0.exactMove: only the player can be moved exactly; an NPC walks, runs or teleports',
+            'steps.0.hidden: only the player can be hidden; an NPC enters late or despawns',
+            'steps.2.exactMove: only the player can be moved exactly; an NPC walks, runs or teleports',
         ]);
         const both = {
             at: 0,

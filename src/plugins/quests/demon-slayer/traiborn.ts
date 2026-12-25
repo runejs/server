@@ -6,6 +6,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
@@ -298,13 +299,7 @@ const findingBones = async (player: Player, npc: Npc): Promise<void> => {
         ]);
         return;
     }
-    let keyGiven = false;
-    const handOverKey = (): void => {
-        if (!keyGiven) {
-            keyGiven = true;
-            giveOrDrop(player, { itemId: gameId(TRAIBORN_KEY), amount: 1 });
-        }
-    };
+    const handOverKey = evenIfTheyLeave(player, () => giveOrDrop(player, { itemId: gameId(TRAIBORN_KEY), amount: 1 }));
     const chanted = await dialogue(participants, [
         text => given,
         traiborn => [Mood.happy, `Hurrah! That's all ${BONES_NEEDED} sets of bones.`],
@@ -327,7 +322,7 @@ const findingBones = async (player: Player, npc: Npc): Promise<void> => {
             traiborn => [Mood.happy, `Not a problem for a friend of Sir What's-his-face.`],
         ]);
     }
-    // All 25 are in: the key is the player's even if they walked off before he got it out
+    // All 25 are in: the key is the player's even if they walked off, or left the world, before he got it out
     handOverKey();
 };
 

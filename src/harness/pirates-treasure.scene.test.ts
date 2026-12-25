@@ -7,6 +7,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Pirate's Treasure played through the client: Redbeard Frank asks for Karamja rum; on Karamja Zambo's shop sells it
@@ -45,11 +46,12 @@ describe("Pirate's Treasure", () => {
     const BY_THE_STATUE = { x: 2999, y: 3383, level: 0 };
     const STARTING_COINS = 100;
     const RUNE_SCIMITAR = 1333;
-    const PIRATE_MESSAGE_SCROLL = 220;
+    const PIRATE_MESSAGE_SCROLL = 222;
 
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -170,6 +172,7 @@ describe("Pirate's Treasure", () => {
             inventory: [{ itemId: id('rs:coins'), amount: STARTING_COINS }, id('rs:spade')],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -246,7 +249,7 @@ describe("Pirate's Treasure", () => {
         expect(await talkThrough(player, time, [], 30)).toContain('You stash the rum in the crate.');
         expect(held('rs:karamjan_rum')).toBe(0);
         await player.click((await objectAt('Crate', CRATE_AT, 'Fill')).ref, 'Fill');
-        expect(await talkThrough(player, time, [], 30)).toContain('You pack all your bananas into the crate.');
+        expect(await talkThrough(player, time, [], 30)).toContain('You fill the crate with bananas.');
         expect(held('rs:banana')).toBe(0);
         await player.click((await objectAt('Crate', CRATE_AT, 'Search')).ref, 'Search');
         const seen = await messagesUntil('There is also some rum stashed in here too.', 15);
@@ -319,11 +322,11 @@ describe("Pirate's Treasure", () => {
 
     it('finds the rum in the crate in the back room', async () => {
         await player.click((await objectAt('Crate', BACK_ROOM_CRATE_AT, 'Search')).ref, 'Search');
-        expect(await messagesUntil('You find your bottle of rum amongst the bananas.', 15)).toEqual(
-            expect.arrayContaining(['There are a lot of bananas in the crate.', 'You find your bottle of rum amongst the bananas.']),
+        expect(await messagesUntil('You find your bottle of rum in amongst the bananas.', 15)).toEqual(
+            expect.arrayContaining(['There are a lot of bananas in the crate.', 'You find your bottle of rum in amongst the bananas.']),
         );
         // The menu under its own heading, as 2004scape's p_choice2_header gives it
-        expect(await talkThrough(player, time, ['No'], 20)).toContain('Do you want to take a banana?');
+        expect(await talkThrough(player, time, ['No.'], 20)).toContain('Do you want to take a banana?');
         expect(held('rs:karamjan_rum')).toBe(1);
         expect(held('rs:banana')).toBe(0);
         expect(quest().metadata.crateRum).toBe(0);
@@ -365,14 +368,23 @@ describe("Pirate's Treasure", () => {
         expect(await messagesUntil('The chest is locked.', 10)).toContain('The chest is locked.');
         await useOnObject('rs:chest_key', 'Chest', CHEST_AT);
         const said = await messagesUntil('You take the message from the chest.', 20);
-        expect(said).toEqual(expect.arrayContaining(["All that's in the chest is a message...", 'You take the message from the chest.']));
+        expect(said).toEqual(
+            expect.arrayContaining([
+                'You unlock the chest.',
+                "All that's in the chest is a message...",
+                'You take the message from the chest.',
+            ]),
+        );
         expect([held('rs:chest_key'), held('rs:pirate_message')]).toEqual([0, 1]);
         await itemOption('rs:pirate_message', 'Read');
         for (let tick = 0; tick < 6 && (await player.look(0)).interfaces.screen !== PIRATE_MESSAGE_SCROLL; tick++) {
             await time.advance(1);
         }
         expect(await screenText()).toEqual(
-            expect.arrayContaining(['Visit the city of the White Knights, in the park', 'Saradomin points to the X which marks the spot.']),
+            expect.arrayContaining([
+                'Visit the city of the White Knights. In the park,',
+                'Saradomin points to the X which marks the spot.',
+            ]),
         );
         expect(stage()).toBe(3);
         expect((await journal()).text).toContain(
@@ -387,18 +399,24 @@ describe("Pirate's Treasure", () => {
         await itemOption('rs:spade', 'Dig');
         let gardener: { ref: string } | undefined;
         const seen: Observation[] = [];
+        const at = { shout: -1, blow: -1 };
         for (let tick = 0; tick < 10 && !(gardener && seen.some(observation => observation.type === 'self.hit')); tick++) {
-            seen.push(...(await time.advance(1)).observations);
+            const now = (await time.advance(1)).observations;
+            seen.push(...now);
+            at.shout = at.shout < 0 && now.some(observation => observation.type === 'npc.chat') ? tick : at.shout;
+            at.blow = at.blow < 0 && now.some(observation => observation.type === 'self.hit') ? tick : at.blow;
             gardener = (await player.look(8)).entities.find(each => each.type === 'npc' && each.id === npcId('rs:gardener'));
         }
         expect(gardener).toBeDefined();
         expect(seen.filter(observation => observation.type === 'npc.chat').map(observation => observation.text)).toContain(
             'First moles, now this! Take this, vandal!',
         );
-        // He swings at the player
+        // He swings at the player as he shouts, from the south: SInMQzx1K1I (15 May 2007) 6:29.4
+        expect(at.blow).toBe(at.shout);
         expect(seen.some(observation => observation.type === 'self.hit')).toBe(true);
         const spawned = scene.world.npcList.find(npc => npc?.key === 'rs:gardener' && npc.instance === server().personalInstance);
         expect(spawned).toBeDefined();
+        expect(spawned!.position.y).toBe(BY_THE_STATUE.y - 1);
         // The arrow over him, on two videos of 2007, until he dies
         expect(arrowOver.mock.calls).toEqual([[spawned]]);
         expect(seen.filter(observation => observation.type === 'message.SetHintIcon')).toHaveLength(1);
@@ -427,11 +445,14 @@ describe("Pirate's Treasure", () => {
     it('digs up a little chest of treasure once the gardener is beaten, and the quest is done', async () => {
         // The fight can carry the player off the spot (the gardener wanders or flees): back to it, as a player would
         await goTo(BY_THE_STATUE);
+        heard.splice(0);
         await itemOption('rs:spade', 'Dig');
         // The 22 May 2006 rework: a chest of treasure, Hector's casket
         const said = await messagesUntil('and find a little chest of treasure.', 10);
         expect(said).toEqual(expect.arrayContaining(['You dig a hole in the ground...', 'and find a little chest of treasure.']));
         await time.until({ observation: 'message.ShowScreenWidget', maxTicks: 4 });
+        // digspade, and quest_complete_2 with the scroll: Gk55SKrpRGE (25 February 2013), 18:57.65 and 19:01.3
+        expect(heard.map(({ id }) => id)).toEqual([1470, 153]);
         expect(quest()).toMatchObject({ progress: 'complete', complete: true });
         expect(await screenText()).toEqual(
             expect.arrayContaining(["You have completed the Pirate's Treasure Quest!", "One-Eyed Hector's Treasure", 'Chest']),
@@ -451,9 +472,12 @@ describe("Pirate's Treasure", () => {
     }, 180_000);
 
     it("opens Hector's casket for the treasure, and Frank wants no share", async () => {
+        heard.splice(0);
         await itemOption('rs:casket:7956', 'Open');
         // In the chat, not in a box, on two videos of 2007
         expect(await messagesOver(2)).toContain("You open the casket, and find One-Eyed Hector's treasure.");
+        // casket_open: that film, 19:05.2
+        expect(heard.map(({ id }) => id)).toEqual([50]);
         expect(server().interfaceState.chatboxWidget).toBeFalsy();
         expect([held('rs:casket:7956'), held('rs:coins'), held('rs:gold_ring'), held('rs:emerald')]).toEqual([
             0,
