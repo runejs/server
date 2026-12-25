@@ -15,6 +15,7 @@ import {
     planeOf,
     roomAt,
 } from './owned-house';
+import { roofOver } from './roofs';
 import { NOTHING, type Spot, hasDoorway, mapCornerOf, opposite, spotOf } from './rooms';
 import { DUNGEON_DOORWAY, WINDOW_SPACE, inStyle, styles } from './styles';
 
@@ -122,6 +123,10 @@ export class Home {
                 from: inStyle(style, mapCornerOf(kindOf(room), leadsDown(house, room))),
                 turn: room.turn,
             };
+            const roof = roofOver(house, room);
+            if (roof) {
+                pieces[planeOf(room) + 1][MIDDLE + room.x][MIDDLE + room.y] = { from: inStyle(style, roof.from), turn: roof.turn };
+            }
         }
         const map = new ComposedMap(PLOT, pieces);
         this.instance.composeMap(map);

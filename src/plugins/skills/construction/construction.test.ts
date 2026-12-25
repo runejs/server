@@ -13,6 +13,7 @@ import {
     turnsThatMeet,
     widestAt,
 } from './owned-house';
+import { roofOver } from './roofs';
 import { NOTHING, type Piece, hasDoorway, looksOf, piecesOf, rooms } from './rooms';
 import { DUNGEON_DOORWAY, type Style, inStyle, styles } from './styles';
 
@@ -22,7 +23,7 @@ jest.mock('@engine/world/map/composed-map', () => ({ ComposedMap: jest.fn(), LEV
 describe("the rooms' data", () => {
     const store = new Filestore('cache', { xteas: {} });
     const objectOf = (id: number) => store.configStore.objectStore.getObject(id)!;
-    let placed: { objectId: number; x: number; y: number; level: number; orientation: number }[];
+    let placed: { objectId: number; type: number; x: number; y: number; level: number; orientation: number }[];
     const SQUARES = [
         { x: 29, y: 79 },
         { x: 30, y: 79 },
@@ -66,8 +67,14 @@ describe("the rooms' data", () => {
     it.each(Object.values(styles))(
         '$name: its walls are those of its rooms in the map, and its doors open',
         ({ wall, window, doors, ...style }) => {
-            const parlour = inRoom({ wall, window, doors, ...style })(rooms.get('parlour')!.from).map(({ objectId }) => objectId);
-            expect(parlour).toContain(wall);
+            const parlour = inRoom({ wall, window, doors, ...style })(rooms.get('parlour')!.from);
+            const paint = (id: number) => {
+                const { contrast, ambient } = objectOf(id).rendering!;
+                return [objectOf(id).solid, contrast, ambient];
+            };
+            expect(parlour.filter(({ type }) => type === 0).map(({ objectId }) => paint(objectId))).toContainEqual(paint(wall));
+            // One that shares its light has none when it is put up after the map has loaded: black
+            expect(objectOf(wall).rendering!.nonFlatShading).toBe(false);
             for (const leaf of Object.values(doors)) {
                 expect(objectOf(leaf).options?.[0]).toBe('Open');
             }
@@ -103,6 +110,24 @@ describe("the rooms' data", () => {
         });
         for (const key of [piece.icon, ...Object.keys(piece.materials)]) {
             expect([key, gameId(key) > 0]).toEqual([key, true]);
+        }
+    });
+});
+
+describe('the roofs', () => {
+    it('are in the map for every style: slopes on every tile, or a parapet round a flat one', async () => {
+        const store = new Filestore('cache', { xteas: await loadXteaRegionFiles('data/config/xteas') });
+        const FLAT = [styles.whitewashed_stone, styles.fancy_stone];
+        for (const style of Object.values(styles)) {
+            for (const x of [1864, 1880, 1896]) {
+                const at = inStyle(style, { x, y: 5072 });
+                const there = store.regionStore
+                    .getLandscapeFile(at.x >> 6, at.y >> 6)!
+                    .landscapeObjects.filter(
+                        object => object.x >> 3 === at.x >> 3 && object.y >> 3 === at.y >> 3 && object.level === at.level,
+                    );
+                expect(there).toHaveLength(FLAT.includes(style) ? 28 : 64);
+            }
         }
     });
 });
@@ -290,6 +315,30 @@ describe('what stands in a house', () => {
         const room: OwnedRoom = { kind: 'corridor', x: 0, y: 1, level: -1, turn: 0, pieces: { trap_1: 'man_trap' } };
         const trap = { objectId: 15324, orientation: 0 };
         expect([true, false].map(building => standsFor(trap, house(room), room, building))).toEqual([13357, 13362]);
+    });
+
+    it('has a roof on every top room but the garden, by the roofs beside it', () => {
+        const [TWO, THREE, FOUR] = [1864, 1880, 1896].map(x => ({ x, y: 5072 }));
+        const roofs = (...rooms: OwnedRoom[]) => rooms.map(room => roofOver(house(...rooms), room));
+        const row = [parlour(1, 1), parlour(2, 1), parlour(3, 1)];
+        expect(roofs(...row)).toEqual(row.map(() => ({ from: TWO, turn: 1 })));
+        expect(roofs(parlour(0, 1), parlour(0, 2))).toEqual([0, 0].map(turn => ({ from: TWO, turn })));
+        // A corner, and three and four together
+        expect(roofs(parlour(1, 1), parlour(1, 2), parlour(2, 1))[0]).toEqual({ from: THREE, turn: 0 });
+        const cross = [parlour(2, 2), parlour(1, 2), parlour(2, 3), parlour(3, 2), parlour(2, 1)];
+        expect(roofs(...cross)[0]).toEqual({ from: FOUR, turn: 0 });
+        expect([4, 1, 2, 3].map(without => roofs(...cross.filter((_, at) => at !== without))[0])).toEqual(
+            [3, 0, 1, 2].map(turn => ({ from: THREE, turn })),
+        );
+        expect(roofOver(house(), garden)).toBeUndefined();
+    });
+
+    it('has the roof of an upper room above it, and none where that stands, nor over the dungeon', () => {
+        const [below, above] = [parlour(0, 1), { ...parlour(0, 1), level: 1 }];
+        const dungeon: OwnedRoom = { kind: 'corridor', x: 0, y: 2, level: -1, turn: 0, pieces: {} };
+        const beside = parlour(1, 1);
+        const all = house(below, above, beside, dungeon);
+        expect([below, above, beside, dungeon].map(room => roofOver(all, room)?.turn)).toEqual([undefined, 0, 0, undefined]);
     });
 
     it('counts its ways out', () => {
