@@ -43,7 +43,7 @@ describe('a client that comes back to a character it lost', () => {
     const itemsSeen = async (): Promise<number[]> => (await player.look(WITHIN)).groundItems.map(({ id }) => id);
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 83 });
+        scene = await Scene.create({ seed: 83, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: START });
         scene.placeSecondPlayer({ at: { x: FALADOR.x + 2, y: FALADOR.y } });
         ({ player, time } = await scene.begin());
