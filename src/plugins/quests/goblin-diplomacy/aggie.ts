@@ -117,8 +117,11 @@ const stirTheCauldron = async (npc: Npc): Promise<void> => {
             npc.resumeWandering();
         }
     }
-    npc.face(CAULDRON, false);
-    npc.playAnimation(DYE_MAKING);
+    // Somebody may stand on all her ways to it: its corner will do, and from further off there is nothing to stir
+    if (npc.position.withinInteractionDistance(CAULDRON, 1)) {
+        npc.face(CAULDRON, false);
+        npc.playAnimation(DYE_MAKING);
+    }
 };
 
 /** 2004scape's @aggie_red_dye and the like: the ingredients and the coins are checked first, then she makes it. */
