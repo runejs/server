@@ -211,7 +211,7 @@ describe("a house's combat room", () => {
         ]);
         // Along it, from either end, until they stand side by side
         const apart = (): number => spot(guest.self)[0] - spot(host.self)[0];
-        // A blow from two tiles off: nobody recorded one. It strikes nothing, and brings nobody off the beam
+        // A blow with two tiles between them: nobody recorded one. It strikes nothing, and brings nobody off the beam
         const whole = hitpointsOf(guest.self);
         await attack(player, GUEST);
         await time.advance(6);
