@@ -6,6 +6,7 @@ import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 
@@ -24,6 +25,7 @@ describe('a goblin killed', () => {
 
     let scene: Scene;
     let time: Lockstep;
+    let player: PlayerChannel;
     let look: () => Promise<number[]>;
 
     const self = () => scene.world.findPlayer(scene.username)!;
@@ -54,8 +56,8 @@ describe('a goblin killed', () => {
         scene = await Scene.create({ seed: 313 });
         scene.placePlayer({ at: AT, skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } });
         const begun = await scene.begin();
-        ({ time } = begun);
-        look = async () => (await begun.player.look(12)).groundItems.map(({ id }) => id);
+        ({ time, player } = begun);
+        look = async () => (await player.look(12)).groundItems.map(({ id }) => id);
     }, 240_000);
 
     afterAll(async () => {
@@ -90,15 +92,17 @@ describe('a goblin killed', () => {
 
     it('is seen again a tick before its time is up', async () => {
         const at = new Position(AT.x + 3, AT.y, 0);
-        const hands = () => scene.world.npcList.filter(npc => npc?.key === HAND && npc.position.equals(at)).length;
+        // On the player's screen, as the recordings have it: the world has it back at the end of the tick before
+        const hands = async () =>
+            (await player.look(8)).entities.filter(({ type, name }) => type === 'npc' && name === 'Crawling Hand').length;
         const hand = await scene.world.spawnNpc(HAND, at, 'WEST', 0);
         await time.advance(3);
-        expect(hands()).toBe(1);
+        expect(await hands()).toBe(1);
         dealDamage(hand, { damage: hitpointsOf(hand), source: self() });
         const ticksUntil = async (number: number): Promise<number> => {
             for (let tick = 1; tick <= 40; tick++) {
                 await time.advance(1);
-                if (hands() === number) {
+                if ((await hands()) === number) {
                     return tick;
                 }
             }
