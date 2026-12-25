@@ -1,0 +1,926 @@
+{
+    "quest": "rs:goblin_diplomacy",
+    "people": [
+        {
+            "npc": "rs:general_bentnoze:4493",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Do you want me to pick an armour colour for you?"
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Do you want me to pick an armour colour for you?"
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Do you want me to pick an armour colour for you?"
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Do you want me to pick an armour colour for you?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get orange armour?"
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get orange armour?"
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get orange armour?"
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get orange armour?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "carried": ["rs:orange_goblin_mail"],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some orange armour here."
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some orange armour here."
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some orange armour here."
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some orange armour here."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get blue armour?"
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get blue armour?"
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get blue armour?"
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get blue armour?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "carried": ["rs:blue_goblin_mail"],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some blue armour here."
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some blue armour here."
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some blue armour here."
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some blue armour here."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get brown armour?"
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get brown armour?"
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get brown armour?"
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get brown armour?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "carried": ["rs:goblin_mail"],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some brown armour here."
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some brown armour here."
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some brown armour here."
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some brown armour here."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Me tell Mudknuckles make worm stew for dinner.",
+                            "npc: Me not like worm stew! Tell him make beetle pie!",
+                            "npc: Beetle pie give you wind! You smell bad enough already!"
+                        ],
+                        ["npc: Now you've solved our argument, we gotta think of something else to do.", "npc: Yep, we bored now."],
+                        [
+                            "npc: Our soldiers need better weapons. We give them all warhammers!",
+                            "npc: No no give them battleaxes!",
+                            "npc: Axes stupid! They things you cut wood with!",
+                            "npc: But hammers things you put nails in wood with! At least axes sharp!",
+                            "npc: You not need sharp when you have strong goblin swinging big lump of iron!",
+                            "player: Do you want me to...",
+                            "npc: Shut up human, we sort this one out ourselves!"
+                        ],
+                        [
+                            "npc: Shut up Grubfoot!",
+                            "npc: But me not say anything!",
+                            "npc: Shut up Grubfoot!",
+                            "npc: Shut up Wartface!",
+                            "npc: Shut up Bentnoze!",
+                            "npc: Shut up generals!",
+                            "npc: Shut up Grubfoot!",
+                            "npc: Shut up Grubfoot!",
+                            "player: Shut up goblins!"
+                        ],
+                        [
+                            "npc: What we do now Wartface?",
+                            "npc: Me dunno... maybe we change armour colour again.",
+                            "npc: Human, what colour you think best?",
+                            "player: What about brown?",
+                            "npc: Yeah brown is nice.",
+                            "npc: Thanks human."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:general_wartface:4494",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Do you want me to pick an armour colour for you?"
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Do you want me to pick an armour colour for you?"
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Do you want me to pick an armour colour for you?"
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Do you want me to pick an armour colour for you?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get orange armour?"
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get orange armour?"
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get orange armour?"
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get orange armour?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "carried": ["rs:orange_goblin_mail"],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some orange armour here."
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some orange armour here."
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some orange armour here."
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some orange armour here."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get blue armour?"
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get blue armour?"
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get blue armour?"
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get blue armour?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "carried": ["rs:blue_goblin_mail"],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some blue armour here."
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some blue armour here."
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some blue armour here."
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some blue armour here."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get brown armour?"
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get brown armour?"
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get brown armour?"
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | Where am I meant to get brown armour?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "carried": ["rs:goblin_mail"],
+                    "says": [
+                        [
+                            "npc: All goblins should wear red armour!",
+                            "npc: Not red! Red armour make you look fat.",
+                            "npc: Everything make YOU look fat!",
+                            "npc: Shut up!",
+                            "npc: Fatty!",
+                            "npc: SHUT UP!",
+                            "npc: Even this human think you look fat! Don't you, human?",
+                            "player: Um...",
+                            "MENU Yes, he looks fat. | No, he doesn't look fat."
+                        ],
+                        [
+                            "npc: Green armour best.",
+                            "npc: No no red every time.",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some brown armour here."
+                        ],
+                        [
+                            "npc: I tell all goblins in village to wear green armour now!",
+                            "npc: They not listen to you! I already tell them wear red armour!",
+                            "npc: They listen to me not you! They know me bigger general!",
+                            "npc: Me bigger general! They listen to me!",
+                            "npc: Human! What colour armour they wearing out there?",
+                            "player: Half of them are wearing red and half of them green.",
+                            "npc: Shut up human! They wearing green armour really! Human lying because he scared of you!",
+                            "npc: Human scared of me not you! Then you think me bigger general!",
+                            "npc: What? Me mean...",
+                            "npc: Shut up! Me bigger general!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some brown armour here."
+                        ],
+                        [
+                            "npc: Red armour best.",
+                            "npc: No it has to be green!",
+                            "npc: Go away human, we busy.",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some brown armour here."
+                        ],
+                        [
+                            "npc: We should wear green armour!",
+                            "npc: Green armour? Are you stupid?",
+                            "npc: You stupid! Only stupid goblins think red armour better!",
+                            "npc: No they don't! Me think red armour better!",
+                            "npc: That because you stupid!",
+                            "npc: Me not stupid!",
+                            "npc: Then why you not like green armour?",
+                            "npc: Because red armour better!",
+                            "npc: Only stupid goblins think that! You stupid!",
+                            "MENU Why are you arguing about the colour of your armour? | Wouldn't you prefer peace? | I have some brown armour here."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Me tell Mudknuckles make worm stew for dinner.",
+                            "npc: Me not like worm stew! Tell him make beetle pie!",
+                            "npc: Beetle pie give you wind! You smell bad enough already!"
+                        ],
+                        ["npc: Now you've solved our argument, we gotta think of something else to do.", "npc: Yep, we bored now."],
+                        [
+                            "npc: Our soldiers need better weapons. We give them all warhammers!",
+                            "npc: No no give them battleaxes!",
+                            "npc: Axes stupid! They things you cut wood with!",
+                            "npc: But hammers things you put nails in wood with! At least axes sharp!",
+                            "npc: You not need sharp when you have strong goblin swinging big lump of iron!",
+                            "player: Do you want me to...",
+                            "npc: Shut up human, we sort this one out ourselves!"
+                        ],
+                        [
+                            "npc: Shut up Grubfoot!",
+                            "npc: But me not say anything!",
+                            "npc: Shut up Grubfoot!",
+                            "npc: Shut up Wartface!",
+                            "npc: Shut up Bentnoze!",
+                            "npc: Shut up generals!",
+                            "npc: Shut up Grubfoot!",
+                            "npc: Shut up Grubfoot!",
+                            "player: Shut up goblins!"
+                        ],
+                        [
+                            "npc: What we do now Wartface?",
+                            "npc: Me dunno... maybe we change armour colour again.",
+                            "npc: Human, what colour you think best?",
+                            "player: What about brown?",
+                            "npc: Yeah brown is nice.",
+                            "npc: Thanks human."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:grubfoot",
+            "talks": [
+                {
+                    "stages": [0, 3],
+                    "says": [
+                        [
+                            "npc: Grubfoot wear red armour! Grubfoot wear green armour!",
+                            "npc: Why they not make up their minds?",
+                            "npc: Shut up Grubfoot!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "npc: Me not like this orange armour. Make me look like that thing.",
+                            "player: Look like what thing?",
+                            "npc: That fruit thing. The one that orange. What it called?",
+                            "player: An orange?",
+                            "npc: That right. This armour make me look same colour as orange-fruit.",
+                            "npc: Shut up Grubfoot!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "says": [
+                        [
+                            "npc: Me not like this blue colour.",
+                            "player: Why not?",
+                            "npc: Me not know. It just make me feel...",
+                            "player: Makes you feel blue?",
+                            "npc: Makes me feel kind of sad.",
+                            "npc: Shut up Grubfoot!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Don't talk to me!",
+                            "player: Why not?",
+                            "npc: Me not allowed to talk. Generals will tell me to shut up whenever I talk.",
+                            "npc: Shut up Grubfoot!"
+                        ],
+                        [
+                            "npc: Grubfoot do this! Grubfoot do that! They always want different things and they never satisfied!",
+                            "npc: Shut up Grubfoot!"
+                        ],
+                        [
+                            "npc: Me lonely.",
+                            "player: Why?",
+                            "npc: Other goblins in village follow either General Wartface or General Bentnoze. Me try to follow both but then me get left out of both groups.",
+                            "npc: Shut up Grubfoot!"
+                        ],
+                        [
+                            "npc: Me wish generals wouldn't tell me to shut up.",
+                            "npc: Sometimes they tell me to shut up when me not even say anything!",
+                            "npc: Shut up Grubfoot!"
+                        ],
+                        [
+                            "npc: Me wish me weren't so small. Other goblins all pick on me and make me do all hard work for generals.",
+                            "npc: Shut up Grubfoot!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:aggie",
+            "talks": [
+                {
+                    "stages": [0, 3, 4, 5, "complete"],
+                    "says": [
+                        [
+                            "npc: What can I help you with?",
+                            "MENU What could you make for me? | Cool, do you turn people into frogs? | You mad old witch, you can't help me. | Can you make dyes for me please?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}
