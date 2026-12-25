@@ -129,3 +129,12 @@ export const npcNear = (player: Player, npcKey: string, distance: number): Npc |
         .filter(npc => npc.exists && !isDying(npc) && npc.position.level === player.position.level && apart(npc) <= distance)
         .sort((a, b) => apart(a) - apart(b))[0];
 };
+
+/**
+ * The gangs' doors stand open from the message on: iWb7Oj_H8bs (19 November 2007) 1:58.0 to 1:59.7 and 4:45.9 to 4:47.8, three
+ * ticks each, where the player has the door's own tile to step onto first, and 2:46.0 to 2:47.2, two, where not.
+ *
+ * UNVERIFIED (CW-110): the film is a year after our cache. Lost City 377 opens the door as the player goes through it, two ticks
+ * after the message. A film of 2006 would settle it.
+ */
+export const GANG_DOOR = { opensAtOnce: true };

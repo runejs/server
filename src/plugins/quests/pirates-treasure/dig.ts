@@ -22,8 +22,8 @@ import { CASKET, COINS, EMERALD, GARDENER, GOLD_RING, QUEST_ID, Stage, stageOf, 
 
 export const DIG_SPOT = { x: 2999, y: 3383, level: 0 };
 const DIG_ANIMATION = 830;
-/** p_delay(4) between the hole and the treasure. */
-const DIGGING = 4;
+/** Four ticks between the hole and the treasure: SInMQzx1K1I (15 May 2007) 6:39.0 and 6:41.5. Lost City 377's p_delay(4) is five. */
+const DIGGING = 3;
 /** How far the Gardener follows before he gives up and goes. */
 // UNVERIFIED (CQ-40): 2009scape's alone. A video of someone running from him would settle it.
 const GARDENER_LEASH = 16;
@@ -77,7 +77,8 @@ const gardenerComes = async (player: Player): Promise<void> => {
     player.playAnimation(DIG_ANIMATION);
     updateState(player, { gardenerCame: true });
     const { x, y, level } = player.position;
-    const gardener = await activeWorld.spawnNpc(GARDENER, new Position(x, y + 1, level), 'SOUTH', 0, player.personalInstance, {
+    // South of the player: SInMQzx1K1I (15 May 2007) 6:29.4, his shout and his first blow together
+    const gardener = await activeWorld.spawnNpc(GARDENER, new Position(x, y - 1, level), 'NORTH', 0, player.personalInstance, {
         respawn: false,
     });
     gardeners.set(player, gardener);

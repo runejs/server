@@ -31,14 +31,15 @@ import {
  * and the listening; Jagex's names (gamevals) for the rework's animations, spot animations and sounds.
  */
 
-/** The player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
-// All three, and the two ticks, are in a recording of the fortress (469, OSRS revision 233), as the TSPS project read it
-// (docs/f2p-falador-parity.md).
+/**
+ * The player bends to listen (dttd_bend_to_listen_at_door), two ticks on stays bent as the first voice is heard, and stands up
+ * again after the last: OSRS recording 469 (revision 233), as TSPS reads it; bent and up again on film, 1Z7QAs_ydIY (1 August
+ * 2007) 4:50.4 to 4:55.
+ */
 const BENDING_TO_LISTEN = 4195;
 const BENT_LISTENING = 4552;
-const BENDS_FOR = 2;
-/** And stands up again when it is all heard (dttd_standing_after_listen_at_door). */
 const STANDING_UP = 4197;
+const BENDS_FOR = 2;
 
 const voices = (player: Player) => [
     player,

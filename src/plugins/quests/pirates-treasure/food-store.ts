@@ -39,9 +39,13 @@ const OPEN_DOOR_LEAF = 2070;
 /** How far from his door Wydin still minds it (npc_find, 10). */
 const WYDIN_WATCHES = 10;
 const PICK = 'rs:sound/pick2';
-/** p_delay(3) searching the crate, and p_delay(1) after finding the rum. */
+/**
+ * Searching the crate, p_delay(3), and as long again after finding the rum: SInMQzx1K1I (15 May 2007) 4:27.8, 4:30.3 and 4:32.7.
+ *
+ * UNVERIFIED (CW-109): Lost City 377 has p_delay(1) after the rum. A film of 2006 would settle it.
+ */
 const SEARCHING = 3;
-const FOUND_RUM = 1;
+const FOUND_RUM = 3;
 
 type Label = 'shop' | 'no' | 'recommend' | 'tryOne' | 'notForMe' | 'job';
 
@@ -175,7 +179,7 @@ export const searchBackRoomCrate: objectInteractionActionHandler = async ({ play
     try {
         await player.delayManager.scriptDelay(SEARCHING);
         if (stateOf(player).crateRum === CrateRum.shipped) {
-            player.sendMessage('You find your bottle of rum amongst the bananas.');
+            player.sendMessage('You find your bottle of rum in amongst the bananas.');
             player.playAnimation(PICKUP_TABLE);
             updateState(player, { crateRum: CrateRum.none });
             giveOrDrop(player, { itemId: gameId(KARAMJAN_RUM), amount: 1 });
@@ -186,7 +190,7 @@ export const searchBackRoomCrate: objectInteractionActionHandler = async ({ play
         return;
     }
     let takes = false;
-    await dialogue([player], [options => titled(`Do you want to take a banana?`, [`Yes.`, [execute(() => (takes = true))], `No`, []])]);
+    await dialogue([player], [options => titled(`Do you want to take a banana?`, [`Yes.`, [execute(() => (takes = true))], `No.`, []])]);
     if (takes) {
         player.sendMessage('You take a banana.');
         player.playAnimation(PICKUP_TABLE);

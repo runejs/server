@@ -122,7 +122,9 @@ export const fillCrate: objectInteractionActionHandler = ({ player }) => {
         player.sendMessage('Nothing interesting happens.');
         return;
     }
-    packBananas(player, CRATE_SIZE, 'You pack all your bananas into the crate.');
+    // Full, it says so (SInMQzx1K1I, 15 May 2007, 2:54); short of that, OSRS's transcript
+    const filled = stateOf(player).crateBananas + carried(player, BANANA) >= CRATE_SIZE;
+    packBananas(player, CRATE_SIZE, filled ? 'You fill the crate with bananas.' : 'You pack all your bananas into the crate.');
 };
 
 /** How long a picked tree takes to grow its bananas back (2004scape's loc_change, 500). */

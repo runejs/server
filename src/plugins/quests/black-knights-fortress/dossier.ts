@@ -1,35 +1,34 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
-import { dialogue } from '@engine/world/actor/dialogue';
 import type { Interruption } from '@engine/world/actor/interruption';
 import { DOSSIER } from './stages';
 
 /**
- * Reading Sir Amik's dossier (9589): the player reads it, it counts down and explodes in their hands, and they blow on them to cool
- * them down; the dossier is gone (the OSRS wiki's Dossier page, released with the rework on 7 August 2006). The animations are Jagex's
- * reading_dossier (4549, which shows the held dossier 9590 in the player's hand by itself) and exploding_dossier (4551), the explosion
- * dossier_explosion_spotanim (770). The countdown and its ticks are a recording's (OSRS, revision 240), as the TSPS project wrote them down
- * (docs/f2p-falador-parity.md, BlackKnightsFortress.Quest.js at d9d9433).
+ * Reading Sir Amik's dossier (9589): the player reads it, it explodes in their hands, and they blow on them to cool
+ * them down; the dossier is gone (the OSRS wiki's Dossier page, released with the rework on 7 August 2006). The
+ * animations are Jagex's reading_dossier (4549, which shows the held dossier 9590 in the player's hand by itself) and
+ * exploding_dossier (4551), the explosion dossier_explosion_spotanim (770).
+ *
+ * All of it is on film, BWtNP4NQMhs (17 July 2007): the box with the reading, no "Click here to continue" in it, 3:16.8; the box
+ * gone 3:20.7; the explosion and the burnt hands 3:21.65. OSRS counts down in the box instead, and explodes at the same tick.
  *
  * The Dossier page: "If the dialogue begins, from reading the dossier, clicking away to move will cancel the paper's
  * destruction." A player who walks off before the explosion keeps it. No sound is known for any of it.
  */
 const READING = 4549;
 const EXPLOSION = 770;
-const COOLING_HANDS = 4551;
+const BURNT_HANDS = 4551;
 
-// UNVERIFIED (CQ-39): that it counted down so in 2006. A film of the dossier read would settle it.
-/** What the box counts to, and the tick from the reading's beginning at which it does. */
-const COUNTDOWN: [number: number, at: number][] = [
-    [3, 0],
-    [2, 4],
-    [1, 6],
-];
-const EXPLODES_AT = 8;
-const BOX_GOES_AT = 9;
+// UNVERIFIED (CQ-39): the wait from the click to the reading, 2009scape's alone; and that the box goes at 6 rather than 7, the film
+// being between them. A recording of the dossier read would settle both.
+const READS_AFTER = 1;
+const BOX_SHUTS_AFTER = 6;
+const EXPLODES_AFTER = 8;
 
-const selfDestructIn = (number: number): string => `Infiltrate fortress...\nsabotage secret weapon...\nself destruct in ${number}...`;
+/** The cache's box of two lines with nothing to click. */
+const BOX = 216;
+const SELF_DESTRUCT = ['Infiltrate fortress... sabotage secret weapon... self', 'destruct in 3...2...ARG!'];
 
 /** What takes the player away from the dossier: walking, or clicking something to walk to. */
 const WALKING_AWAY: Interruption[] = ['movement', 'interaction'];
@@ -41,34 +40,27 @@ export const readDossier: itemInteractionActionHandler = async ({ player }) => {
             walkedAway = true;
         }
     });
-    let now = 0;
-    /** Waits until that tick of the reading: whether the player is still at it, with the dossier. */
-    const until = async (tick: number): Promise<boolean> => {
-        if (tick > now) {
-            await activeWorld.ticks(tick - now);
-            now = tick;
-        }
-        return !walkedAway && player.inventory.has(gameId(DOSSIER));
-    };
     try {
-        player.playAnimation(READING);
-        for (const [number, at] of COUNTDOWN) {
-            if (!(await until(at))) {
-                return;
-            }
-            void dialogue([player], [text => selfDestructIn(number)], { held: true });
-        }
-        if (!(await until(EXPLODES_AT))) {
+        await activeWorld.ticks(READS_AFTER);
+        if (walkedAway) {
             return;
         }
-        player.removeFirstItem(DOSSIER);
-        player.playAnimation(COOLING_HANDS);
-        player.playGraphics({ id: EXPLOSION, height: 0, delay: 0 });
-        await activeWorld.ticks(BOX_GOES_AT - EXPLODES_AT);
-    } finally {
-        watching.unsubscribe();
-        if (player.interfaceState.chatboxWidget) {
+        player.playAnimation(READING);
+        SELF_DESTRUCT.forEach((text, childId) => player.modifyWidget(BOX, { childId, text }));
+        player.interfaceState.openWidget(BOX, { slot: 'chatbox' });
+        await activeWorld.ticks(BOX_SHUTS_AFTER);
+        if (player.interfaceState.chatboxWidget?.widgetId === BOX) {
             player.interfaceState.closeWidget('chatbox');
         }
+        await activeWorld.ticks(EXPLODES_AFTER - BOX_SHUTS_AFTER);
+        const slot = player.inventory.findIndex(gameId(DOSSIER));
+        if (walkedAway || slot === -1) {
+            return;
+        }
+        player.removeItem(slot);
+        player.playGraphics({ id: EXPLOSION, height: 0 });
+        player.playAnimation(BURNT_HANDS);
+    } finally {
+        watching.unsubscribe();
     }
 };
