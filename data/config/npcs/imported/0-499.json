@@ -17569,7 +17569,6 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[3627, 41], [3738, 24]]
         },
-        "___unverified": "UNVERIFIED (CB-63): how it sounds as it is hit and as it dies: every scorpion's, 539 and 538. Its own attack is another beast's, 718 rock_crab_attack, heard three times on a film of the arena (Oltfw1gvWjQ, 17 March 2013, 8:40.0 to 8:46.6), where nothing is heard of the rest. A film with the game's sound of one hit or dying would settle it.",
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -17600,7 +17599,7 @@
             "aggression_radius": 2,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 718,
+                "attack": 537,
                 "defend": 539,
                 "death": 538
             }

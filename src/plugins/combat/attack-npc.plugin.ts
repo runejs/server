@@ -1,6 +1,7 @@
 import type { combatHitActionHandler } from '@engine/action/pipe/combat-hit.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
 import { attackRefused } from './core/attack-rules';
@@ -12,13 +13,34 @@ import { mayAttackNpc, wieldsRequiredWeapon } from './core/npc-rules';
 import { playerStrategy } from './core/strategies/player';
 import { isWalkingOn } from './core/walking-on';
 
+const lacksWeapon = (player: Player, npc: Actor): boolean => {
+    const requirement = isNpc(npc) ? npcDetailsOf(npc)?.combat?.attackRequires : undefined;
+    return !!requirement && !wieldsRequiredWeapon(player, requirement);
+};
+
 /**
- * The Attack option on an NPC: the player fights it with whatever they wield.
+ * The Attack option on an NPC: the player fights it with whatever they wield. One that only a certain weapon can touch they go up to first,
+ * and are told of it there: Delrith clicked from eight tiles off, and "I'd better wield Silverlight first." as they stand beside him (OSRS
+ * recording 1843, t10139 to t10143).
  */
 const attack: npcInteractionActionHandler = ({ player, npc }) => {
-    if (!attackRefused(player, npc, isAutocasting(player) ? 'magic' : 'other') && mayAttackNpc(player, npc)) {
-        startCombat(player, npc, playerStrategy(player));
+    const start = (): void => {
+        if (!attackRefused(player, npc, isAutocasting(player) ? 'magic' : 'other') && mayAttackNpc(player, npc)) {
+            startCombat(player, npc, playerStrategy(player));
+        }
+    };
+    if (!lacksWeapon(player, npc)) {
+        start();
+        return;
     }
+    const { reach, approach } = playerStrategy(player);
+    player.interact({
+        target: { kind: 'actor', actor: npc },
+        arriveDelay: false,
+        reach: actor => reach(actor, npc),
+        approach: actor => approach?.(actor, npc) ?? [],
+        run: start,
+    });
 };
 
 /**
@@ -33,8 +55,7 @@ const retaliate: combatHitActionHandler = ({ source, target }) => {
         return;
     }
     // A creature that only one weapon can touch is not fought back without it
-    const requirement = isNpc(source) ? npcDetailsOf(source)?.combat?.attackRequires : undefined;
-    if (requirement && !wieldsRequiredWeapon(player, requirement)) {
+    if (lacksWeapon(player, source)) {
         return;
     }
     if (attackRefused(player, source, isAutocasting(player) ? 'magic' : 'other', true)) {
