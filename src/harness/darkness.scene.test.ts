@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { MinimapState } from '@engine/net/outbound-packet-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { combatStateOf, hitpointsOf } from '@plugins/combat/core/combat-state';
@@ -155,13 +156,21 @@ describe('the dark', () => {
     });
 
     it('has gas explode at a bare flame, and not at a lantern', async () => {
+        const minimap = jest.spyOn(self().outgoingPackets, 'setMinimapState');
         const seen = [...(await goTo(...GAS)), ...(await time.advance(12)).observations];
-        expect(lines(seen)).toContain('Your candle flares brightly!');
+        // 4cX7sdvHg7k (11 August 2007), 2:46.4 to 2:50.6: six ticks, the burst with the line, the hit a tick after it
+        const explodes = tickOf(seen, 'The swamp gas explodes!');
+        expect(explodes - tickOf(seen, 'Your candle flares brightly!')).toBe(6);
         expect(heard(seen, 1583)).toBe(true);
-        expect(hurts(seen).map(({ damage }) => damage)).toContain(15);
+        const burst = seen.find(({ type, id }) => type === 'self.graphic' && id === 157)!;
+        const hit = hurts(seen).find(({ damage }) => damage === 15)!;
+        expect(Number(hit.tick) - Number(burst.tick)).toBe(1);
         expect(await overlay()).toBe(DARK.full);
+        expect(minimap.mock.calls).toEqual([[MinimapState.BLACK]]);
         carry('rs:candle_lantern:4531');
         await goTo(3169, 3175);
+        expect(minimap.mock.calls).toEqual([[MinimapState.BLACK], [MinimapState.NORMAL]]);
+        minimap.mockRestore();
         const safe = [...(await goTo(...GAS)), ...(await time.advance(12)).observations];
         expect(lines(safe).filter(line => /flares/.test(line))).toEqual([]);
         expect(self().inventory.has(gameId('rs:candle_lantern:4531'))).toBe(true);

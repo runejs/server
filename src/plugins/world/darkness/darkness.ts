@@ -1,4 +1,5 @@
 import { findObject } from '@engine/config/config-handler';
+import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
@@ -17,9 +18,13 @@ import * as data from '../../../../data/config/dark-places.json';
  * there is light or they are out (the OSRS wiki's Darkness and Light sources). Teleports and every way out work in the dark, a
  * tinderbox lights what was put out, and near the rope out of the swamp's caves one finds the way without being asked.
  *
- * UNVERIFIED (CW-78): the ticks, which the wiki has of today's game (9 seconds and 9 more; 2009scape has 2 and 12 ticks), that the
- * swarm is heard once, and how hard gas hits, for which the wiki has both a quarter of the hitpoints level and 12. A film before
- * 2007 of somebody without a light, or with a candle at the gas, would settle them.
+ * 4cX7sdvHg7k (11 August 2007) shows a candle at the gas: "flares brightly", six ticks, "The swamp gas explodes!" with a burst on
+ * the player, dark at once, the hit a tick later; the minimap is black for as long as there is no light. There the insects are heard
+ * twelve ticks or more after the light goes out.
+ *
+ * UNVERIFIED (CW-78): the insects' ticks, which the wiki has of today's game (9 seconds and 9 more), that the swarm is heard once,
+ * which burst it is (firewave_impact is orange and as long as the film's), and how hard gas hits, for which the wiki has both a
+ * quarter of the hitpoints level and 12. A film of the bites, or of somebody healthy at the gas, would settle them.
  */
 interface Place {
     name: string;
@@ -36,7 +41,10 @@ const PITCH_DARK = 3;
 const HEARD_AT = 15;
 export const BITTEN_AT = 30;
 const BITE = 1;
-const FLARES_FOR = 7;
+const FLARES_FOR = 6;
+/** firewave_impact, about waist high. */
+const BURST = { id: 157, height: 92 };
+const HIT_AFTER = 1;
 const GAS_HURTS = 0.25;
 const Sound = { SWARM: 'rs:sound/insect_swarm', BITES: 'rs:sound/insect_bites', EXPLODES: 'rs:sound/lantern_explodes' } as const;
 
@@ -66,6 +74,10 @@ const show = (player: Player, stay: Stay): void => {
     const overlay = OVERLAYS[darknessFor(player)];
     if (overlay === stay.overlay) {
         return;
+    }
+    const pitchDark = OVERLAYS[PITCH_DARK];
+    if (overlay === pitchDark || stay.overlay === pitchDark) {
+        player.outgoingPackets.setMinimapState(overlay === pitchDark ? MinimapState.BLACK : MinimapState.NORMAL);
     }
     if (overlay === null) {
         player.interfaceState.closeScreenOverlayWidget(stay.overlay!);
@@ -136,8 +148,11 @@ const gas = (player: Player, place: Place, stay: Stay): void => {
     }
     stay.inGas = 0;
     putOut(player, ({ open }) => open);
+    player.sendMessage('The swamp gas explodes!');
     player.playSound(Sound.EXPLODES);
-    dealDamage(player, { damage: Math.min(hitpointsOf(player), Math.floor(maxHitpointsOf(player) * GAS_HURTS)) });
+    player.playGraphics(BURST);
+    const damage = Math.min(hitpointsOf(player), Math.floor(maxHitpointsOf(player) * GAS_HURTS));
+    dealDamage(player, { damage, delay: HIT_AFTER });
     show(player, stay);
 };
 
