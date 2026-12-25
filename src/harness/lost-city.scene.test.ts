@@ -376,6 +376,7 @@ describe('Lost City', () => {
         expect(held('rs:diamond')).toBe(0);
         await time.advance(3);
         await walk({ x: 2478, y: 4443 });
+        await walk({ x: 2484, y: 4450 });
         await clickNpc('Jukat', 'Trade');
         await until(() => server().interfaceState.getWidget('screen')?.widgetId === SHOP);
         const shop = await screen();
