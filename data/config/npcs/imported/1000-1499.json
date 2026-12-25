@@ -6850,8 +6850,8 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -7557,7 +7557,7 @@
             "attack_range": 10,
             "max_range": 20,
             "sounds": {
-                "attack": 2566,
+                "attack": 2567,
                 "defend": 516,
                 "death": 512
             }
@@ -7622,7 +7622,7 @@
             "attack_range": 10,
             "max_range": 20,
             "sounds": {
-                "attack": 2566,
+                "attack": 2567,
                 "defend": 516,
                 "death": 512
             }
@@ -8524,8 +8524,8 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -8743,8 +8743,8 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
