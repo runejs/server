@@ -3,12 +3,15 @@ import { questMap } from '@engine/plugins/loader';
 import type { Npc } from '@engine/world/actor/npc';
 import { Quest } from '@engine/world/actor/player/quest';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
+import { die } from '@plugins/combat/core/death';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { QUEST, STANDS_TICKS, ballsIn, cannonOf, partsOut } from '@plugins/combat/multicannon/multicannon';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { placeBystander } from './util/bystander';
 
 /**
  * The dwarf multicannon (combat/multicannon), put together, loaded and fired by the clicks a player makes, on the open beach by Rellekka,
@@ -23,6 +26,8 @@ const [CANNON, ON_ITS_BASE] = [6, 7];
 /** Its line in the quest tab. */
 const QUEST_LINE = 56;
 const TURN_SOUND = 2877;
+/** Where only two may fight. */
+const COURTYARD = { x: 3222, y: 3218 };
 const FIRE_SOUND = 1667;
 
 describe('the dwarf multicannon', () => {
@@ -52,7 +57,7 @@ describe('the dwarf multicannon', () => {
             });
         }
         const skills = { attack: 99, strength: 99, ranged: 1, hitpoints: 99, defence: 99 };
-        const quests = questDone ? { [QUEST]: 'complete' as const } : {};
+        const quests: Record<string, 'complete'> = questDone ? { [QUEST]: 'complete' } : {};
         scene.placePlayer({ at: where, skills, inventory, quests, settings: { autoRetaliateEnabled: false } });
         ({ player, time } = await scene.begin());
         // Whoever lives here would be shot at too
@@ -211,6 +216,91 @@ describe('the dwarf multicannon', () => {
         expect(PARTS.map(held)).toEqual([1, 1, 1, 1]);
         expect([partsOut(self()), ballsIn(self())]).toEqual([0, 10]);
         expect(STANDS_TICKS).toBe(2500);
+    }, 400_000);
+
+    /** The balls a cannon at work spends in so many rounds on a goblin who does not die. */
+    const spentOn = async (goblin: Npc, rounds: number): Promise<number> => {
+        const before = ballsIn(self());
+        for (let tick = 0; tick < rounds * 8; tick++) {
+            goblin.skills.setLevel('hitpoints', 5000);
+            await time.advance(1);
+        }
+        return before - ballsIn(self());
+    };
+    /** The same, of one who stands so many tiles from its middle and does not stir. */
+    const shotsAt = async (dx: number, dy: number, rounds: number): Promise<number> => {
+        const goblin = await beside(dx, dy, 'rs:goblin');
+        goblin.freeze(1000);
+        const spent = await spentOn(goblin, rounds);
+        goblin.despawn();
+        await time.advance(1);
+        return spent;
+    };
+
+    it('shoots once a round at what stands in a square, twice where two meet, never between them, and at nobody without its owner', async () => {
+        await begin(BEACH, [...PARTS, { itemId: BALL, amount: 30 }]);
+        await setUp();
+        await add(BALL, CANNON, () => ballsIn(self()) === 30);
+        await clickCannon('Fire');
+        await time.advance(1);
+        expect([await shotsAt(0, 4, 3), await shotsAt(1, 3, 3), await shotsAt(2, 4, 3)]).toEqual([3, 6, 0]);
+
+        // Dead, they lose it and may claim it (Jagex's manual)
+        const goblin = await beside(0, 4, 'rs:goblin');
+        goblin.freeze(1000);
+        goblin.skills.setLevel('hitpoints', 5000);
+        void die(self(), null);
+        await time.advance(1);
+        const left = ballsIn(self());
+        await time.advance(12);
+        expect([cannonOf(self()), partsOut(self()), ballsIn(self())]).toEqual([undefined, 4, left]);
+        expect((await player.look(8)).entities.filter(({ type, id }) => type === 'object' && id === CANNON)).toEqual([]);
+    }, 400_000);
+
+    it('holds its fire, and says why, at a monster somebody else is fighting where only two may', async () => {
+        await begin(COURTYARD, [...PARTS, { itemId: BALL, amount: 30 }]);
+        await setUp();
+        await add(BALL, CANNON, () => ballsIn(self()) === 30);
+        const goblin = await scene.world.spawnNpc(
+            'rs:goblin',
+            self()
+                .position.copy()
+                .setX(COURTYARD.x)
+                .setY(COURTYARD.y + 4),
+            'SOUTH',
+            0,
+            null,
+            { respawn: false },
+        );
+        goblin.freeze(1000);
+        const { player: other, leave } = await placeBystander(scene.world, 'other', goblin.position.copy().setX(COURTYARD.x + 1));
+        await clickCannon('Fire');
+        for (let tick = 0; tick < 24; tick++) {
+            goblin.skills.setLevel('hitpoints', 5000);
+            dealDamage(goblin, { damage: 1, source: other });
+            await time.advance(1);
+        }
+        expect([ballsIn(self()), await said()]).toEqual([30, expect.arrayContaining(['Someone else is fighting that.'])]);
+        leave();
+        await time.advance(12);
+        expect(await spentOn(goblin, 2)).toBeGreaterThan(0);
+    }, 400_000);
+
+    it('is broken, sooner or later, by the King Black Dragon it shoots at, and its owner may claim it', async () => {
+        await begin(BEACH, [...PARTS, { itemId: BALL, amount: 30 }]);
+        await setUp();
+        await add(BALL, CANNON, () => ballsIn(self()) === 30);
+        const dragon = await beside(0, 5, 'rs:king_black_dragon');
+        dragon.freeze(1000);
+        await clickCannon('Fire');
+        for (let tick = 0; tick < 240 && cannonOf(self()); tick++) {
+            dragon.skills.setLevel('hitpoints', 5000);
+            self().skills.setLevel('hitpoints', 99);
+            await time.advance(1);
+        }
+        await time.advance(1);
+        expect(await said()).toContain('Your cannon has been destroyed!');
+        expect([cannonOf(self()), partsOut(self())]).toEqual([undefined, 4]);
     }, 400_000);
 
     it('may not be set up in the Slayer Tower, nor against a wall', async () => {

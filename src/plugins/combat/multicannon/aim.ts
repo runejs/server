@@ -1,7 +1,8 @@
 /**
  * How the dwarf multicannon turns and aims: an eighth of a turn a tick, clockwise from north, and in each direction at what stands in
- * three squares of growing size. The squares are Lost City 377's (cannon_fire.rs2). 472 shots recorded in OSRS (eight captures) turn so
- * without exception, and of the 422 whose direction is known 350 went where the squares have it, and the other 72 a tile outside them.
+ * three squares of growing size. The squares are Lost City 377's (cannon_fire.rs2), and a monster stands in one by its south-west tile, whatever its size. Of 535
+ * shots recorded in OSRS (16 captures) the direction of 485 is known: all 105 at monsters of one tile and all 199 at monsters of two went so, as did 180 of the 181
+ * at monsters whose size the 435 does not tell.
  */
 export interface Tile {
     x: number;
