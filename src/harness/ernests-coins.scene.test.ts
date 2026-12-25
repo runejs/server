@@ -19,7 +19,7 @@ describe('Ernest’s coins', () => {
     const held = (key: string) => server().inventory.amount(id(key));
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 300 });
+        scene = await Scene.create({ seed: 300, leaveOutNpcSpawns: [] });
         scene.placePlayer({
             at: { x: 3110, y: 3364, level: 2 },
             quests: { [QUEST]: 2 },
