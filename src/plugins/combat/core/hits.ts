@@ -104,14 +104,28 @@ export interface DamageOptions {
     delay?: number;
     // A ring of recoil's return blow, which no ring recoils from in turn
     recoil?: boolean;
+    // Lands now and not on the target's queue: Lost City's ~damage_self, a script hurting its own player. A script that goes on after
+    // a wait does so behind that turn's queue, so a hit put on it would come a tick after the script's own lines
+    atOnce?: boolean;
 }
 
 /**
  * Deals damage that is no swing's, as a boss's special or a hazard does: it lands like any hit (the splat, the
  * `combat_hit` hooks, a defeat or a death), but no roll is made and no protection prayer turns it aside.
  */
-export const dealDamage = (target: Actor, { damage, source = null, kind = 'hit', delay = 0, recoil }: DamageOptions): void => {
-    queueHit(target, { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil });
+export const dealDamage = (
+    target: Actor,
+    { damage, source = null, kind = 'hit', delay = 0, recoil, atOnce = false }: DamageOptions,
+): void => {
+    const hit: PendingHit = { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil };
+    if (!atOnce) {
+        queueHit(target, hit);
+        return;
+    }
+    if (isPlayer(target)) {
+        target.interfaceState.closeAllSlots();
+    }
+    arrive(target, hit, departuresOf(target)).catch(error => logger.error('Error landing a hit', error));
 };
 
 /**
