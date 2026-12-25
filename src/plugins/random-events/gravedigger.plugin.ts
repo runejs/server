@@ -322,9 +322,9 @@ export default {
         { type: 'item_interaction', itemIds: COFFINS, options: 'check', handler: checksCoffin },
         // The stone's own "Click here to continue"
         {
-            type: 'button',
-            widgetId: STONE_WINDOW,
-            buttonIds: [2],
+            type: 'widget_interaction',
+            widgetIds: STONE_WINDOW,
+            childIds: 2,
             handler: ({ player }) => player.interfaceState.closeAllSlots(),
         },
     ],

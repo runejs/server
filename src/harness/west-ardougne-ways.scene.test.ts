@@ -4,6 +4,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { ObjectUser } from './util/object-user';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
 
 /**
@@ -26,13 +27,11 @@ describe("West Ardougne's ways", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let user: ObjectUser;
     const self = () => scene.world.findPlayer(scene.username)!;
     const tile = ([x, y, level = 0]: Tile) => new Position(x, y, level);
     const use = async (object: LandscapeObject, option: string, ticks = 12) => {
-        const at = new Position(object.x, object.y, object.level);
-        const { cacheOriginal } = scene.world.findObjectAtLocation(self(), object.objectId, at);
-        const objectConfig = config.findObject(object.objectId);
-        await self().actionPipeline.call('object_interaction', self(), object, objectConfig, at, option, cacheOriginal);
+        await user.use(object, option);
         await time.advance(ticks);
     };
     /** Uses the way from this tile, and says where that leaves the player. */
@@ -54,6 +53,7 @@ describe("West Ardougne's ways", () => {
         scene = await Scene.create({ seed: 80 });
         scene.placePlayer({ at: { x: 2561, y: 3300 } });
         ({ player, time } = await scene.begin());
+        user = new ObjectUser(scene, player, time);
         await time.advance(2);
     }, 180_000);
 
@@ -133,7 +133,7 @@ describe("West Ardougne's ways", () => {
     it("climbs the plague house's and the Rehnisons' stairs, and back again", async () => {
         const stairs = placedIn(TOWN, [2522, 2539, 2540]);
         expect(stairs).toHaveLength(3);
-        expect(await thereAndBack(scene, time, stairs)).toEqual([]);
+        expect(await thereAndBack(scene, player, time, stairs)).toEqual([]);
     }, 200_000);
 
     it('goes down each manhole, and up again by the pipe or by the mud pile', async () => {
@@ -148,8 +148,10 @@ describe("West Ardougne's ways", () => {
             await use({ ...manhole, objectId: 2544 }, 'climb-down');
             expect(self().position).toMatchObject({ x: 2514, y: 9739 });
             const [out] = placedIn(sewer, [i ? 2533 : 2542]);
-            // The mud pile is the length of the sewer away
-            await use(out, i ? 'climb' : 'climb-up', i ? 35 : 12);
+            // The mud pile is the length of the sewer away: walked to before it can be seen
+            await player.walkTo(out.x, out.y);
+            await time.advance(i ? 35 : 2);
+            await use(out, i ? 'climb' : 'climb-up');
             expect(self().position).toMatchObject(i ? { x: 2566, y: 3331 } : { x: 2529, y: 3304 });
             self().teleport(new Position(manhole.x + 1, manhole.y, 0));
             await time.advance(1);
@@ -157,5 +159,9 @@ describe("West Ardougne's ways", () => {
             expect(scene.world.findObjectAtLocation(self(), 2543, at).cacheOriginal).toBe(true);
             expect(scene.world.findObjectAtLocation(self(), 2544, at).object).toBeNull();
         }
+    });
+
+    it('was offered every one of these options by the client, at the mouse', () => {
+        expect(user.neverClicked).toEqual([]);
     });
 });

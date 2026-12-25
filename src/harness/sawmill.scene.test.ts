@@ -84,7 +84,7 @@ describe('the Varrock sawmill', () => {
         await screenUp();
         await player.click(button(102));
         await time.advance(1);
-        self().numericInputEvent.next(4);
+        await player.say('4');
         await time.advance(2);
         expect([count('rs:plank'), count('rs:logs'), count('rs:coins')]).toEqual([4, 2, 1600]);
     });

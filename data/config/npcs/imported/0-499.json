@@ -2365,7 +2365,8 @@
             "speed": 6,
             "attack": 19,
             "strength": 8,
-            "ranged": 8
+            "ranged": 19,
+            "ranged_strength": 8
         },
         "defensive_stats": {
             "stab": 18,
@@ -2381,9 +2382,14 @@
         },
         "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 10,
+            "projectile": {
+                "launch": 18,
+                "travel": 9,
+                "profile": "arrow"
+            },
             "max_range": 12,
             "sounds": {
                 "attack": 2693,
