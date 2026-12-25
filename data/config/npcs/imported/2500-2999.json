@@ -4758,6 +4758,7 @@
         }
     },
     "rs:tok_xil": {
+        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331],
@@ -4826,6 +4827,7 @@
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 2628,
+                    "sound": 598,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -4841,6 +4843,7 @@
         }
     },
     "rs:tok_xil:2632": {
+        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331],
@@ -4910,6 +4913,7 @@
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 2628,
+                    "sound": 598,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -10951,6 +10955,7 @@
         }
     },
     "rs:tok_xil:2739": {
+        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331],
@@ -11019,6 +11024,7 @@
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 2628,
+                    "sound": 598,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -11034,6 +11040,7 @@
         }
     },
     "rs:tok_xil:2740": {
+        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331],
@@ -11103,6 +11110,7 @@
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 2628,
+                    "sound": 598,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 13
@@ -11247,6 +11255,7 @@
         }
     },
     "rs:ket_zek": {
+        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (it has none of its own: Tok-Xil's magmaquiris_attack 598, _hit 600 and _death 599, which its successor in the Inferno has in every recorded blow); no recording and no film with the game's sound has this one.",
         "cache": {
             "name": "Ket-Zek",
             "models": [9324, 9323, 9322, 9321],
@@ -11333,6 +11342,7 @@
         }
     },
     "rs:ket_zek:2744": {
+        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (it has none of its own: Tok-Xil's magmaquiris_attack 598, _hit 600 and _death 599, which its successor in the Inferno has in every recorded blow); no recording and no film with the game's sound has this one.",
         "cache": {
             "name": "Ket-Zek",
             "models": [9324, 9323, 9322, 9321],

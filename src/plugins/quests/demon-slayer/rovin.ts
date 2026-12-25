@@ -167,7 +167,8 @@ const parts = (player: Player): Parts<Label> => ({
         rovin => [Mood.neutral, `Okay, I'll give you the key, just so that it's you that kills the demon and not Sir Prysin!`],
         ...(player.inventory.hasSpace()
             ? [execute(() => player.giveItem(ROVIN_KEY)), item => [ROVIN_KEY, `Captain Rovin hands you a key.`]]
-            : [rovin => [Mood.neutral, `Talk to me again when you have free inventory space.`]]),
+            : // UNVERIFIED (MR-94): 2009scape's words alone. A film would settle it.
+              [rovin => [Mood.neutral, `Talk to me again when you have free inventory space.`]]),
     ],
 });
 
