@@ -1,7 +1,7 @@
 import type { AreaLeaveAction } from '@engine/action/pipe/area-leave.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/config-handler';
-import { fadeOut, setDarkness } from '@engine/interface/fade';
+import { fadeOut, lighten } from '@engine/interface/fade';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
@@ -157,7 +157,8 @@ const throwOut = async (player: Player): Promise<void> => {
         player.stopAnimation();
         mesbox(player, 'You slowly wake up in an unknown place.');
     } finally {
-        setDarkness(player, 0);
+        // In the tick of the words, as recorded (1723, tick 8705)
+        void lighten(player);
         lock.release();
     }
 };

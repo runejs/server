@@ -17,7 +17,7 @@ const Seq = { FIRE_AND_CLIMB: 4455, WALL_JUMP_DOWN: 2586, WALL_LAND: 2588 } as c
 const GRAPPLE_SPOT = { id: 760, height: 92, delay: 0 } as const;
 
 /** On the wall top, from the light's coming back until the player may go on. */
-const LANDING_TICKS = 1;
+const LANDING_TICKS = 2;
 
 /** A wall climbed by grapple: the tile it is fired from, and where the player is put on top. */
 interface WallClimb {
@@ -51,7 +51,8 @@ const WALLS: { needs: GrappleLevels; climbs: WallClimb[] }[] = [
 /**
  * Up a wall, as recorded (Falador #349, Yanille #358): three ticks after reaching the spot, the fire-and-climb
  * (4455; 30 cycles on when clicked from the spot itself) with the grapple's spot anim and crossbow_grappling; eight
- * ticks later the view fades out, the player is put on the wall top two ticks on, and the light starts to come back one after.
+ * ticks later the view fades out, the player is put on the wall top two ticks on, and the light starts to come back in
+ * the same tick (all six recorded climbs, #358 at tick 3989 for one).
  */
 const climbWall =
     (needs: GrappleLevels, climb: WallClimb) =>
@@ -67,7 +68,7 @@ const climbWall =
             player.playGraphics({ ...GRAPPLE_SPOT });
             player.playSound(GRAPPLING_SOUND);
             await activeWorld.ticks(8);
-            await hideInTheDark(player, () => {
+            await hideInTheDark(player, 0, () => {
                 player.playAnimation(-1);
                 player.teleport(new Position(climb.top[0], climb.top[1], 1));
                 untieGrapple(player);

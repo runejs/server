@@ -105,7 +105,7 @@ describe('the fade', () => {
     });
 
     it('hides a change two ticks into it, runs on over it, and starts to come back a tick later', async () => {
-        const hidden = hideInTheDark(player, () => sent.push('changed'));
+        const hidden = hideInTheDark(player, 1, () => sent.push('changed'));
         await tick(2);
         expect(sent).toEqual([...TO_BLACK, 'changed']);
         await tick();
@@ -115,9 +115,17 @@ describe('the fade', () => {
         expect(sent).toEqual([...TO_BLACK, 'changed', ...FROM_BLACK, NOTHING]);
     });
 
+    it('may come back in the tick of the change, from black', async () => {
+        void hideInTheDark(player, 0, () => sent.push('changed'));
+        await tick(2);
+        expect(sent).toEqual([...TO_BLACK, 'changed', ...FROM_BLACK]);
+        await tick(3);
+        expect(sent).toEqual([...TO_BLACK, 'changed', ...FROM_BLACK, NOTHING]);
+    });
+
     it('changes nothing for a player who has left', async () => {
         const change = jest.fn();
-        const hidden = hideInTheDark(player, change);
+        const hidden = hideInTheDark(player, 1, change);
         mockOnline = false;
         await tick(5);
         await expect(hidden).resolves.toBe(false);

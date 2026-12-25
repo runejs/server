@@ -43,7 +43,8 @@ const PORT_RADIUS = 30;
 const SAILING_JINGLE = 'rs:sailing_journey_short';
 // UNVERIFIED (NS-3): that a fade stands for the voyage is OSRS's. The 2007 wiki has a map with a moving ship for "all
 // nautical travel", but the 435 cache's ship map has no charter ports. A 2006-07 video of a charter would settle it.
-/** How long the voyage goes on once the light starts to come back over the other port. */
+/** From landing at the other port until the light starts to come back over it (recording 1441, tick 32224), and until the voyage is over. */
+const DARK_TICKS = 1;
 const LANDING_TICKS = 2;
 const COINS = 'rs:coins';
 const RING_OF_CHAROS_A = 'rs:ring_of_charos_a';
@@ -125,7 +126,7 @@ const sail = async (player: Player, to: Port, fare: number): Promise<void> => {
     player.music.jingle(SAILING_JINGLE);
     // The fare is paid: whoever leaves the world on the way has landed when they come back
     const lands = evenIfTheyLeave(player, () => player.teleport(to.dock));
-    const landed = await hideInTheDark(player, () => {
+    const landed = await hideInTheDark(player, DARK_TICKS, () => {
         player.sendMessage(`You pay ${fare.toLocaleString('en-US')} coins and sail to ${to.name}.`);
         lands();
     });

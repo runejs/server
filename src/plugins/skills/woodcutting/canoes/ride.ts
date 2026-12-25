@@ -60,6 +60,7 @@ const drift = async ({ instance }: Arena, { npc: id, from, enters, steps, leaves
 export const ride = async (player: Player, { seat, ticks, scenery }: Ride, type: CanoeType, landing: Position): Promise<boolean> => {
     const hold = player.lock.hold('cutscene');
     let backToTabs: (() => void) | undefined;
+    let landed = false;
     try {
         void darken(player);
         await schedule(Ticks.SET_OFF);
@@ -89,10 +90,16 @@ export const ride = async (player: Player, { seat, ticks, scenery }: Ride, type:
         player.camera.reset();
         player.teleport(landing);
         await schedule(1);
+        landed = true;
         return true;
     } finally {
         setVarbit(player, RIDE_VARBIT, 0);
-        setDarkness(player, 0);
+        if (landed) {
+            // The landing is seen half lit first (7nkqivu7CmY, 0:57, and l3pv7PYFCrk, both of 2007; recording 1710, tick 6887)
+            void lighten(player);
+        } else {
+            setDarkness(player, 0);
+        }
         player.outgoingPackets.setMinimapState(MinimapState.NORMAL);
         backToTabs?.();
         hold.release();
