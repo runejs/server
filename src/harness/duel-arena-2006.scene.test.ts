@@ -2,7 +2,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { combatStateOf, hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
-import { canAttackPlayer } from '@plugins/combat/core/pvp';
+import { canAttackPlayer } from '@plugins/combat/core/pvp-terms';
 import { isFree } from '@plugins/combat/core/squares';
 import { GROUNDS, HOSPITAL, PLAIN_RINGS, inChallengeArea } from '@plugins/minigames/duel-arena/arenas';
 import type { PlayerChannel } from './player';
