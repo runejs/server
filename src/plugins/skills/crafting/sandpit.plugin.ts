@@ -27,5 +27,15 @@ const fillWithSand = ({ player }: ItemOnObjectAction): void => {
 
 export default {
     pluginId: 'rs:sandpit',
-    hooks: [{ type: 'item_on_object', objectIds: Object.keys(data.sandpits), itemIds: 'rs:bucket', walkTo: true, handler: fillWithSand }],
+    hooks: [
+        {
+            type: 'item_on_object',
+            objectIds: Object.keys(data.sandpits),
+            itemIds: 'rs:bucket',
+            walkTo: true,
+            // Two ticks after the last step, both recorded (OSRS cap75 t20491, cap1098 t16719); water comes at one
+            scriptArriveDelay: true,
+            handler: fillWithSand,
+        },
+    ],
 } as ContentPlugin;

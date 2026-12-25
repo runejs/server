@@ -39,6 +39,21 @@
         "from": [[2984, 3387, 0], [2989, 3378, 0], [2999, 3375, 0]],
         "at": [[1752, 5237, 0]]
     },
+    "The Lumbridge Swamp caves, down the hole once it has a rope": {
+        "in": "src/plugins/world/darkness/swamp-caves.plugin.ts",
+        "from": [[3169, 3173, 0]],
+        "at": [[3167, 9573, 0]]
+    },
+    "The southern stepping stone in the Lumbridge Swamp caves, leapt from the water's edge": {
+        "in": "src/plugins/skills/agility/shortcuts-2005.plugin.ts",
+        "from": [[3221, 9556, 0]],
+        "at": [[3221, 9552, 0]]
+    },
+    "The dark stairs in the Temple of Ikov's dungeon": {
+        "in": "src/plugins/world/darkness/ikov-dark-stairs.plugin.ts",
+        "from": [[2649, 9804, 0]],
+        "at": [[2641, 9764, 0], [2641, 9741, 0]]
+    },
     "The Barrows' crypts, dug into from the mounds": {
         "in": "data/config/barrows.json",
         "from": [[3563, 3291, 0], [3573, 3295, 0], [3578, 3282, 0], [3564, 3276, 0], [3552, 3280, 0], [3558, 3295, 0]],
@@ -73,5 +88,10 @@
         "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
         "from": [[2580, 9512, 0]],
         "at": [[2578, 9580, 0]]
+    },
+    "The Rogues' Den's maze, once Brian has given his jewel": {
+        "in": "src/plugins/minigames/rogues-maze/brian.plugin.ts",
+        "from": [[3056, 4990, 1]],
+        "at": [[3056, 4992, 1]]
     }
 }

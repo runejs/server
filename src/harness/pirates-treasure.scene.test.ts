@@ -302,6 +302,20 @@ describe("Pirate's Treasure", () => {
 
     it('is hired by Wydin, and let into his back room only in the white apron', async () => {
         await goTo(IN_WYDINS_STORE);
+        // At the door: a word of regret, or the job there and then, on film (vR0OxHCkSeg, 18 November 2007, 2:55 to 2:57)
+        const atTheDoor = async (choice: string): Promise<string> => {
+            await player.click((await objectAt('Door', BACK_ROOM_DOOR_AT, 'Open')).ref, 'Open');
+            return talkThrough(player, time, [choice], 60);
+        };
+        expect(await atTheDoor("Sorry, I didn't realise.")).toContain('Only employees of the grocery store can go in.');
+        expect(quest().metadata.employed).toBe(0);
+        const hired = await atTheDoor('Well, can I get a job here?');
+        expect(hired).toContain('Have you got your own white apron?');
+        expect(hired).toContain("Wow - you are well prepared! You're hired.");
+        expect(quest().metadata.employed).toBe(2);
+
+        // Or by a talk with him
+        quest().metadata.employed = 0;
         const said = await talkTo('Wydin', ['Can I get a job here?']);
         expect(said).toContain('Have you got your own white apron?');
         expect(said).toContain("Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please.");

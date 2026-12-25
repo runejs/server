@@ -751,7 +751,8 @@ export class OutboundPacketHandler {
     public showPlayerHintIcon(player: Player): void {
         const packet = new Packet(186);
         packet.put(10, 'BYTE');
-        packet.put(player.worldIndex, 'SHORT');
+        // The client counts players from one, as the player updates name them
+        packet.put(player.worldIndex + 1, 'SHORT');
 
         // Packet requires a length of 6, so send some extra junk
         packet.put(0);

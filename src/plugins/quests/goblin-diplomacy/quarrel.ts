@@ -52,7 +52,8 @@ const SHOUT_CHANCE = 1 / 10;
 // rule that counts any attacker. No film shows anybody try. One that does would settle it.
 
 interface Village {
-    goblins: Set<Npc>;
+    /** The armed goblins, each with where it was when it last looked round. */
+    goblins: Map<Npc, Position>;
     fighting: [Npc, Npc] | null;
     /** The tick the last quarrel ended. */
     quietSince: number;
@@ -63,7 +64,7 @@ const villages = new WeakMap<WorldInstance, Village>();
 const villageOf = (npc: Npc): Village => {
     let village = villages.get(npc.instance);
     if (!village) {
-        village = { goblins: new Set(), fighting: null, quietSince: Number.NEGATIVE_INFINITY };
+        village = { goblins: new Map(), fighting: null, quietSince: Number.NEGATIVE_INFINITY };
         villages.set(npc.instance, village);
     }
     return village;
@@ -78,8 +79,12 @@ export const rivalOf = (npc: Npc): Npc | null => {
 /** On neighbouring tiles, not diagonally. */
 export const sideBySide = (a: Position, b: Position): boolean => a.level === b.level && Math.abs(a.x - b.x) + Math.abs(a.y - b.y) === 1;
 
-/** Standing with nothing to do: not fighting anyone, talking or walking. */
-const atEase = (goblin: Npc): boolean =>
+/**
+ * Standing with nothing to do: not fighting anyone, talking or walking. One that wanders has no steps left to take between two
+ * ticks, so it stands still only if it is where it last looked round.
+ */
+const atEase = (goblin: Npc, lastSeenAt: Position | undefined): boolean =>
+    !!lastSeenAt?.equals(goblin.position) &&
     goblin.exists &&
     !isDying(goblin) &&
     !goblin.interaction.active &&
@@ -114,24 +119,27 @@ const quarrel = async (village: Village, one: Npc, other: Npc): Promise<void> =>
 /** Looks round every tick while anybody is near enough for the goblin to be awake, and starts on a rival beside it. */
 const lookRound = async (goblin: Npc): Promise<void> => {
     const village = villageOf(goblin);
-    village.goblins.add(goblin);
+    const { goblins } = village;
+    goblins.set(goblin, goblin.position.copy());
     try {
         while (goblin.exists) {
             await goblin.tickQueue.requestTicks({ ticks: 1, pausable: true });
-            if (village.fighting || goblin.tickQueue.currentTick - village.quietSince < NEXT_AFTER || !atEase(goblin)) {
+            const wasAt = goblins.get(goblin);
+            goblins.set(goblin, goblin.position.copy());
+            if (village.fighting || goblin.tickQueue.currentTick - village.quietSince < NEXT_AFTER || !atEase(goblin, wasAt)) {
                 continue;
             }
-            const rival = [...village.goblins].find(
-                other => colourOf(other) !== colourOf(goblin) && sideBySide(goblin.position, other.position) && atEase(other),
+            const rival = [...goblins].find(
+                ([other, at]) => colourOf(other) !== colourOf(goblin) && sideBySide(goblin.position, other.position) && atEase(other, at),
             );
             if (rival) {
-                void quarrel(village, goblin, rival);
+                void quarrel(village, goblin, rival[0]);
             }
         }
     } catch {
         // It has left the world, and its queue with it
     } finally {
-        village.goblins.delete(goblin);
+        goblins.delete(goblin);
     }
 };
 

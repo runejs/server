@@ -93,7 +93,7 @@ const ground: FightGround = (player, other, means) => {
         return undefined;
     }
     if (!duel || duel !== theirs || opponentOf(duel, player) !== other) {
-        // UNVERIFIED (DA-4): the rule is Jagex's (1956), the words Lost City 377's
+        // The rule is Jagex's (1956); the words are on two films, both of 25 July 2007 (YlnPnlfgMQ4 at 3:55, nRiXrgWEJ40 at 2:45)
         return { refusal: 'You can only attack your opponent!' };
     }
     if (duel.stage !== 'fight') {
@@ -140,7 +140,9 @@ setEquipRule(NAME, (player, item) => {
     return weapon && hasRule(duel.rules, 'funWeapons') && !FUN_WEAPONS.test(item.key) ? [ONLY_FUN] : undefined;
 });
 
-// UNVERIFIED (DA-8): that arrows shot in a duel go back to the archer at its end is Lost City 377's (duel_arena_finish.rs2)
+// No arrow shot in a duel lies on the ground: nine shots in the archer's own film of 29 October 2006 (oA4wjmOPcpY, 0:09 to 0:26).
+// UNVERIFIED (DA-8): that they go back to the archer at its end is Lost City 377's (duel_arena_finish.rs2). A film of 2006 with the
+// quiver opened before and after a duel would settle it
 setSpentAmmunitionRule(NAME, (player, arrow) => {
     if (!duelInRing(player)) {
         return false;

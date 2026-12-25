@@ -6,7 +6,7 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { objectFootprint } from '@engine/world/map/object-footprint';
-import { reachesEntity, reachesObject } from '@engine/world/map/reach';
+import { reachesEntity, reachesGroundItem, reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
 import { slowTicks } from '@engine/world/slow-ticks';
 import { logger } from '@runejs/common';
@@ -411,6 +411,9 @@ export class Interaction {
         if (target.kind === 'item' && current.approachRange !== undefined) {
             return this.seesTile(target.item.position, this.actor.position, current.approachRange);
         }
+        if (target.kind === 'item' && distance === 1) {
+            return this.reachesItem(target.item);
+        }
         if (target.kind === 'actor' && distance === 1) {
             return this.reachesActor(target.actor);
         }
@@ -427,6 +430,16 @@ export class Interaction {
             return false;
         }
         return reachesEntity((x, y) => pathfinding.tileFlags(x, y, position.level), position, this.actor.size, other.position, other.size);
+    }
+
+    /** Whether the actor stands where they take an item off the ground, or off the table it lies on. */
+    private reachesItem({ position: at }: WorldItem): boolean {
+        const { position, pathfinding, delayManager } = this.actor;
+        if (position.level !== at.level) {
+            return false;
+        }
+        const held = this.actor.isFrozen() || delayManager.holdsFeet();
+        return reachesGroundItem((x, y) => pathfinding.tileFlags(x, y, position.level), position, at, held);
     }
 
     /** Whether another can be used from a tile across what does not block sight, or from right beside them. */
@@ -655,6 +668,12 @@ export class Interaction {
                 // Out of reach altogether: as near to it as the actor can get, and "I can't reach that!" there
                 { x: footprint.x, y: footprint.y, width: footprint.width, length: footprint.height },
             );
+            return;
+        }
+        if (target.kind === 'item' && current.distance === 1) {
+            // Onto its tile; to the nearest one beside it where it lies on a table
+            const { x, y } = destination;
+            this.actor.pathfinding.walkToReach((toX, toY) => toX === x && toY === y, searchRadius, { x, y, width: 1, length: 1 });
             return;
         }
         this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius });

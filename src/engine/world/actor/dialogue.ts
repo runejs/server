@@ -1,9 +1,9 @@
 import { findItem, findNpc, npcDefinition } from '@engine/config/config-handler';
 import { wrapText } from '@engine/util/strings';
 import { Actor } from '@engine/world/actor/actor';
-import type { Npc } from '@engine/world/actor/npc';
+import type { MindingReach, Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
-import { isPlayer } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
 import type { ParentWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
@@ -34,6 +34,8 @@ export enum Emote {
     LAUGH_EVIL = 'LAUGH_EVIL',
     /** Eyes shut: Jagex's chat_human_sleep. */
     ASLEEP = 'ASLEEP',
+    /** The glow in a talking door, the only thing about it that moves: the Stronghold of Security's (OSRS, recorded). */
+    TALKING_DOOR = 'TALKING_DOOR',
     /** A head shown still: for a speaker whose head animation in 2006 no source gives. */
     NONE = 'NONE',
 }
@@ -97,6 +99,7 @@ enum EmoteAnimation {
     LAUGH_4LINE = 608,
     LAUGH_EVIL = 609,
     ASLEEP = 3321,
+    TALKING_DOOR = 4281,
     NONE = -1,
     SAD_1LINE = 610,
     SAD_2LINE = 611,
@@ -112,7 +115,15 @@ enum EmoteAnimation {
     EASTER_BUNNY_4LINE = 1827,
 }
 
-const nonLineEmotes = [Emote.BLANK_STARE, Emote.SINGLE_WORD, Emote.EVIL_STARE, Emote.LAUGH_EVIL, Emote.ASLEEP, Emote.NONE];
+const nonLineEmotes = [
+    Emote.BLANK_STARE,
+    Emote.SINGLE_WORD,
+    Emote.EVIL_STARE,
+    Emote.LAUGH_EVIL,
+    Emote.ASLEEP,
+    Emote.TALKING_DOOR,
+    Emote.NONE,
+];
 
 /** The chathead animation for a mood said over a page of so many lines (1-4); every mood has one, NONE's being none (-1). */
 export const emoteAnimation = (emote: Emote, lines: number): number => {
@@ -219,7 +230,34 @@ interface NpcParticipant {
     key: string;
     // The name over the chathead; the NPC's cache name when absent.
     name?: string;
+    /**
+     * Whether the NPC, with each line it says, turns to the player and stands still ({@link Npc.minds}): while they are beside it,
+     * unless given. `any`: while they are in its sight (bankers, over their counters). `no`: it goes on with what it does, which is for
+     * the few the game has so (Lost City 377's ~chatnpcnoturn: the Digsite's workmen) and for scripts that move their NPC themselves.
+     */
+    minds?: MindingReach | 'no';
 }
+
+/** What a line of this participant's does to the NPC itself; nothing where only a head speaks, or a cutscene has them all in hand. */
+const minding = (player: Player, { npc, minds = 'beside' }: NpcParticipant): (() => void) | undefined =>
+    npc instanceof Actor && isNpc(npc) && minds !== 'no'
+        ? () => {
+              if (!player.lock.has('cutscene')) {
+                  npc.minds(player, minds);
+              }
+          }
+        : undefined;
+
+/** Whose head and name a line shows: an NPC that differs from player to player (by a varbit) as this player sees it. */
+const speakingAs = (player: Player, npc: Npc | number | string): number => {
+    if (typeof npc === 'number') {
+        return npc;
+    }
+    if (typeof npc === 'string') {
+        return findNpc(npc).gameId;
+    }
+    return (npc.childrenIds ? player.getMorphedNpcDetails(npc)?.gameId : undefined) ?? npc.id;
+};
 
 class DialogueFunction {
     constructor(
@@ -262,6 +300,8 @@ interface ActorDialogueAction extends DialogueAction {
 interface NpcDialogueAction extends ActorDialogueAction {
     npcId: number;
     name?: string;
+    /** Has the speaker mind the player as the line is shown. No NPC here: a conversation's tree is copied whole. */
+    turnsSpeaker?: () => void;
 }
 
 interface PlayerDialogueAction extends ActorDialogueAction {
@@ -474,8 +514,9 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             // Player or Npc dialogue.
 
             let dialogueDetails: [Emote, string];
-            let npc: Npc | number | string = -1;
+            let npc = -1;
             let npcName: string | undefined;
+            let turnsSpeaker: (() => void) | undefined;
 
             if (dialogueType !== 'player') {
                 const participant = npcParticipants.find(p => p.key === dialogueType) as NpcParticipant;
@@ -484,15 +525,9 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                     continue;
                 }
 
-                npc = participant.npc;
+                npc = speakingAs(player, participant.npc);
                 npcName = participant.name;
-                if (typeof npc !== 'number') {
-                    if (typeof npc === 'string') {
-                        npc = findNpc(npc).gameId;
-                    } else {
-                        npc = npc.id;
-                    }
-                }
+                turnsSpeaker = minding(player, participant);
 
                 dialogueDetails = dialogueAction(npc);
 
@@ -517,8 +552,9 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                 const animation = emoteAnimation(emote, lines.length);
                 if (dialogueType !== 'player') {
                     const npcDialogueAction: NpcDialogueAction = {
-                        npcId: npc as number,
+                        npcId: npc,
                         name: npcName,
+                        turnsSpeaker,
                         animation,
                         lines,
                         tag: tag || '',
@@ -731,6 +767,7 @@ async function runDialogueAction(
             if (dialogueAction.type === 'NPC') {
                 widgetId = npcWidgetIds[lines.length - 1];
                 player.outgoingPackets.setWidgetNpcHead(widgetId, 0, npcId);
+                (dialogueAction as NpcDialogueAction).turnsSpeaker?.();
 
                 const name = npcName ?? npcDefinition(npcId)?.name;
 

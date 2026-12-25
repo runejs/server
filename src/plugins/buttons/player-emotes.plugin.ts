@@ -92,7 +92,7 @@ export const emotes: { [key: number]: Emote } = {
     27: { animationId: 1129, name: 'LEAN', unlockable: true },
     28: { animationId: 1128, name: 'GLASS WALL', unlockable: true },
     32: { animationId: 4276, name: 'IDEA', unlockable: true, graphicId: 712 },
-    30: { animationId: 4278, name: 'STAMP', unlockable: true },
+    30: { animationId: 4278, name: 'STAMP', unlockable: true, graphicId: 713 },
     31: { animationId: 4280, name: 'FLAP', unlockable: true },
     29: { animationId: 4275, name: 'FACEPALM', unlockable: true },
     33: { animationId: 3544, name: 'ZOMBIE WALK', unlockable: true },

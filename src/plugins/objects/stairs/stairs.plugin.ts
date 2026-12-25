@@ -46,6 +46,11 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/14735',
     'rs:object/14736',
     'rs:object/14737',
+    // The Ectofuntus', two ticks as recorded (OSRS 377 t1114 to t1116 and t1272 to t1274, 1846 t6115 to t6117)
+    'rs:object/5262',
+    'rs:object/5263',
+    'rs:object/5280',
+    'rs:object/5281',
 ];
 
 /** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */

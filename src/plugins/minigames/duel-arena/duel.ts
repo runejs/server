@@ -408,7 +408,7 @@ const fight = async (duel: Duel): Promise<void> => {
         if (duel.stage !== 'countdown') {
             return;
         }
-        duel.sides.forEach(({ player }) => player.forceChat(word));
+        duel.sides.forEach(({ player }) => player.overhead(word));
     }
     duel.stage = 'fight';
     await schedule(LIMIT_TICKS);

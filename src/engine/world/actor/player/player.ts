@@ -115,15 +115,18 @@ export const playerOptions: PlayerOption[] = [
 
 /**
  * Offers another option on players, from content (a plugin's "Trade with"): players logging in from then on are shown
- * it in its place in the menu. A place already taken keeps what it has, but options that are only there when shown may
- * share one: they are never shown together.
+ * it in its place in the menu. Options that are only there when shown may share a place, as they are never shown together; two others
+ * that want the same one are a fault of the content's: the plugin that asks second does not load, which stops a release (varbits:check).
  */
 export const registerPlayerOption = (option: PlayerOption): void => {
-    const inTheWay = ({ index, onlyWhenShown }: PlayerOption): boolean =>
-        index === option.index && !(onlyWhenShown && option.onlyWhenShown);
-    if (!playerOptions.some(existing => inTheWay(existing) || existing.option === option.option)) {
-        playerOptions.push(option);
+    if (playerOptions.some(existing => existing.option === option.option)) {
+        return;
     }
+    const inTheWay = playerOptions.find(({ index, onlyWhenShown }) => index === option.index && !(onlyWhenShown && option.onlyWhenShown));
+    if (inTheWay) {
+        throw new Error(`"${option.option}" and "${inTheWay.option}" want the same place (${option.index}) among the options on a player.`);
+    }
+    playerOptions.push(option);
 };
 
 /** How a character starts on Tutorial Island: in the RuneScape Guide's house (Lost City 377's start_tutorial), bare. */
@@ -1322,13 +1325,13 @@ export class Player extends Actor {
         this.updateFlags.appearanceUpdateRequired = true;
     }
 
-    /** Gives the player an option on other players that is not there from login, or takes it away. */
     /** The option in a place of the menu: the one shown there, or else the first that ever is, which has its own answer elsewhere. */
     public playerOptionAt(index: number): PlayerOption | undefined {
         const here = playerOptions.filter(option => option.index === index);
         return here.find(({ option }) => this.shownPlayerOptions.has(option)) ?? here[0];
     }
 
+    /** Gives the player an option on other players that is not there from login, or takes it away. */
     public showPlayerOption(option: string, shown: boolean): void {
         const playerOption = playerOptions.find(({ option: name }) => name === option);
         if (!playerOption) {
