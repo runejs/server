@@ -21,7 +21,8 @@ describe('Talk-to with no conversation', () => {
     const talkTo = async (npc: Npc): Promise<string[]> => {
         const seen = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.index === npc.worldIndex)!;
         await clickInView(player, time, seen.ref, 'Talk-to');
-        await time.advance(4);
+        // The way there, for the farthest of them, and the tick after the last step
+        await time.advance(8);
         return (await player.look()).chat.map(line => line.text);
     };
 
