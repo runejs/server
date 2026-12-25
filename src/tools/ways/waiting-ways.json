@@ -84,17 +84,7 @@
     "Spirits of the Elid, which is not built": ["10416 climb-down"],
     "Tai Bwo Wannai Trio, which is not built": ["779 open"],
     "Tears of Guthix, which is not built": ["6659 enter"],
-    "Temple of Ikov, which is not built": [
-        "89 open",
-        "90 open",
-        "94 open",
-        "95 open",
-        "98 climb-down",
-        "99 open",
-        "102 open",
-        "1586 push",
-        "6278 open"
-    ],
+    "Temple of Ikov, which is not built": ["89 open", "90 open", "94 open", "95 open", "99 open", "102 open", "1586 push", "6278 open"],
     "The Champions' Challenge, which waits for the end of the freeze": ["10558 open"],
     "The Eyes of Glouphrie, which is not built": ["17269 walk-across", "17282 operate"],
     "The Feud, which is not built": ["6238 open", "6240 open", "6242 climb-up", "6244 climb-up", "6261 climb-up"],
