@@ -18,8 +18,9 @@ describe('a click that nothing answers', () => {
     /** A rock whose Search nobody has written. */
     const ROCK = { id: 4883, x: 2964, y: 3379 };
     const PERSON = { x: 2967, y: 3379 };
-    const DROPPED = { x: 2970, y: 3379 };
-    const OTHER = { x: 2970, y: 3375 };
+    // The client can point at a player no more than three tiles off
+    const DROPPED = { x: 2968, y: 3377 };
+    const OTHER = { x: 2968, y: 3375 };
     const WALLED_ROCK = { id: 4883, x: 2965, y: 3384 };
     const WALLED_PERSON = { x: 2970, y: 3384 };
     const TREE = 1276;
