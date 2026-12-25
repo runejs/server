@@ -79,7 +79,7 @@ describe('the dungeon under a house', () => {
         await home.use(Id.trapdoor.shut, 'Open');
         await time.advance(2);
         await home.use(Id.trapdoor.open, 'Go-down');
-        await home.until(async () => (await home.chat()).join(' ').includes('Do you want to build an oubliette below the throne room?'));
+        await home.until(async () => (await home.box()).includes('Do you want to build an oubliette below the throne room?'));
         await home.choose('Click here to continue');
         await home.choose('Yes');
         await time.advance(5);
@@ -102,7 +102,7 @@ describe('the dungeon under a house', () => {
     it('has nothing put in the cage before there is a cage, and then through its bars, and out again', async () => {
         await home.use(Id.floor, 'Build');
         await take(Screen.pieces, 132, 6);
-        await home.until(async () => (await home.chat()).includes('You must build a cage before you build that.'));
+        await home.until(async () => (await home.box()).includes('You must build a cage before you build that.'));
         await home.choose('Click here to continue');
         await home.use(Id.cage.place, 'Build');
         await take(Screen.pieces, 132, 0);

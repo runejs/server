@@ -188,6 +188,22 @@ describe("a house's challenge mode", () => {
         expect(await guest.see(Id.openDoor)).toHaveLength(1);
         await guest.use(Id.openDoor, 'Close');
         await guest.until(async () => (await guest.see(Id.door)).length === 1);
+        let heard: { id: number; delay: number }[] = [];
+        for (let tries = 0; tries < 8 && !(await guest.see(Id.openDoor)).length; tries++) {
+            heal();
+            heard = await guest.hears(async () => {
+                await guest.use(Id.door, 'Pick-lock');
+                await time.advance(4);
+            });
+        }
+        // pick_lock a little after unlock and nicedoor_open, in the order they are sent
+        expect(heard.filter(({ id }) => [81, 2407, 2419].includes(id))).toEqual([
+            { id: 2407, delay: 5 },
+            { id: 2419, delay: 0 },
+            { id: 81, delay: 0 },
+        ]);
+        await guest.use(Id.openDoor, 'Close');
+        await guest.until(async () => (await guest.see(Id.door)).length === 1);
         await host.use(Id.door, 'Open');
         await host.until(async () => (await host.see(Id.openDoor)).length === 1);
     }, 600_000);
