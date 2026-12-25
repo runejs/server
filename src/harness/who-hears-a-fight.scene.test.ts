@@ -45,7 +45,7 @@ describe('who hears a fight', () => {
         return { standsBy: only(standsBy), fights: only(fights), third: only(thirdHears) };
     };
     const monster = async (key: string, x: number): Promise<Npc> => {
-        const npc = (await scene.spawnNpc(key, { x, y: AT.y }, 'SOUTH', { respawn: false })) as Npc;
+        const npc = (await scene.world.spawnNpc(key, new Position(x, AT.y), 'SOUTH', 0, null, { respawn: false })) as Npc;
         await time.advance(1);
         return npc;
     };
