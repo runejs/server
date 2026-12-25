@@ -12,7 +12,7 @@ import type { Lockstep } from './time';
 
 /**
  * Romeo & Juliet played through the client, the 2006 rework: Romeo, Juliet's message, Romeo reading it, Father
- * Lawrence's plan, a relog, the Apothecary's potion from imp-dropped berries, Juliet drinking it on her balcony (the
+ * Lawrence's plan, a relog, the Apothecary's potion from cadava berries, Juliet drinking it on her balcony (the
  * first cutscene), and Romeo meeting Phillipa in the crypt (the second), after which the quest is complete.
  */
 describe('Romeo & Juliet', () => {
@@ -282,7 +282,7 @@ describe('Romeo & Juliet', () => {
 
     it('has the Apothecary make the potion from cadava berries', async () => {
         await goTo(BESIDE_APOTHECARY);
-        expect(await talkTo('Apothecary')).toContain('I have all that, but I need some Cadava berries.');
+        expect(await talkTo('Apothecary', ['Ok, thanks.'])).toContain('I have all that, but I need some Cadava berries.');
         expect(stage()).toBe(50);
         server().giveItem(id('rs:cadava_berries'));
         await time.advance(1);

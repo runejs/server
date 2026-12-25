@@ -119,9 +119,10 @@ const woo: DialogueTree = [
     options => [
         `Sorry, I don't speak ghost.`,
         dontSpeakGhost,
-        `Ooh, THAT'S interesting.`,
+        // QX-ieoyDXh4 (15 October 2005, 9:11), Lost City 377
+        `Ooh... THAT'S interesting.`,
         [
-            player => [Mood.neutral, `Ooh, THAT'S interesting.`],
+            player => [Mood.neutral, `Ooh... THAT'S interesting.`],
             ghost => [Mood.neutral, `Woo wooo. Woooooooooooooooooo!`],
             options => [
                 `Did he really?`,

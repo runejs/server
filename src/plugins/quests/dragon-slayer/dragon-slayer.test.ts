@@ -3,7 +3,6 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { flushPromises } from '@engine/world/actor/utils/_testing';
 import { Position } from '@engine/world/position';
-import { schedule } from '@engine/world/task';
 import { createCombatActor } from '@plugins/combat/core/_testing';
 import { rememberAttack } from '@plugins/combat/core/combat-state';
 import { ANSWERS } from '@plugins/npcs/barbarian-village/oracle-wisdom';
@@ -164,8 +163,10 @@ describe('Dragon Slayer', () => {
             rememberAttack(npc, killer, 75);
             // A miss, or an arrow still in the air
             rememberAttack(npc, other);
+            const waits = jest.spyOn(killer.tickQueue, 'requestTicks').mockResolvedValue(undefined);
             await dies(npc, killer);
-            expect(jest.mocked(schedule)).toHaveBeenCalledWith(3);
+            // In the slayer's own turn, so that the scroll is seen before a skeleton outside strikes
+            expect(waits).toHaveBeenCalledWith({ ticks: 3 });
             expect(killer.setQuestProgress).toHaveBeenCalledWith('rs:dragon_slayer', 'complete');
         });
 
