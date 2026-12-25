@@ -63,7 +63,8 @@ const TO_A_PLAYER = { ...TO_A_GNOME, endHeight: 40 };
 const PASS_RANGE = 10;
 const PUTS_DOWN = 827;
 
-registerPlayerOption({ option: PASS, index: 2, placement: 'TOP', onlyWhenShown: true });
+// The first place, which it shares with the Duel Arena's "Challenge"; the third is "Follow"'s
+registerPlayerOption({ option: PASS, index: 0, placement: 'TOP', onlyWhenShown: true });
 
 const onPitch = new Set<Player>();
 const holds = new WeakMap<Player, Hold>();

@@ -15,6 +15,8 @@ import { standBeside } from './util/stand-beside';
  */
 describe('gnome cooking', () => {
     const COOKER = 'object:17131@2447,3510';
+    /** Walked up to, it is used two ticks after the last step (item-on-object-arrivals.scene). */
+    const BAKES_IN = 8;
     const CABINET = 'object:17132@2449,3512';
     const INVENTORY_TAB = 3;
     const BOOK = 27;
@@ -60,7 +62,7 @@ describe('gnome cooking', () => {
     const halfBake = async ({ mould, raw, half, burnt, empties }: Record<'mould' | 'raw' | 'half' | 'burnt' | 'empties', string>) => {
         for (let tries = 0; tries < 20; tries++) {
             await useOn('rs:gianne_dough', item(mould), 1);
-            await useOn(raw, COOKER, 6);
+            await useOn(raw, COOKER, BAKES_IN);
             if (held(half) > 0) {
                 return;
             }
@@ -161,7 +163,7 @@ describe('gnome cooking', () => {
             await prepare('rs:half_baked_crunchy', CRUNCHIES, 91, 'The Toad Crunchies alone can be made: the others are black.'),
         ).toContain('This toad crunchy needs baking and garnishing with equa leaves.');
         expect([held('rs:half_made_crunchy:9581'), held('rs:toads_legs'), held('rs:gnome_spice')]).toEqual([1, 0, 1]);
-        await useOn('rs:half_made_crunchy:9581', COOKER, 6);
+        await useOn('rs:half_made_crunchy:9581', COOKER, BAKES_IN);
         expect(said()).toContain('You bake the crunchies.');
         expect(held('rs:crunchy_tray')).toBe(1);
         await useOn('rs:equa_leaves', item('rs:unfinished_crunchy:9582'), 2);
@@ -173,7 +175,7 @@ describe('gnome cooking', () => {
         expect(await talk()).toContain('Aluft gives you two bars of chocolate, some chocolate dust, and some dough.');
         await halfBake(TRAY);
         await prepare('rs:half_baked_crunchy', CRUNCHIES, 114, 'The Choc Chip Crunchies can be made.');
-        await useOn('rs:half_made_crunchy', COOKER, 6);
+        await useOn('rs:half_made_crunchy', COOKER, BAKES_IN);
         await useOn('rs:chocolate_dust', item('rs:unfinished_crunchy:9578'), 2);
 
         expect(await talk()).toContain(
@@ -184,13 +186,13 @@ describe('gnome cooking', () => {
         expect(await prepare('rs:half_baked_batta', BATTAS, 102, 'The Toad Batta can be made.')).toContain(
             'This toad batta just requires baking to complete.',
         );
-        await useOn('rs:half_made_batta:9482', COOKER, 6);
+        await useOn('rs:half_made_batta:9482', COOKER, BAKES_IN);
         expect([held('rs:toad_batta'), held('rs:batta_tin'), xp() - before]).toEqual([1, 1, 152]);
 
         expect(await talk()).toContain(`Let's see if you can make a cheese and tomato batta next.`);
         await halfBake(TIN);
         await prepare('rs:half_baked_batta', BATTAS, 135, 'The Cheese and Tomato Batta can be made.');
-        await useOn('rs:half_made_batta:9483', COOKER, 6);
+        await useOn('rs:half_made_batta:9483', COOKER, BAKES_IN);
         await useOn('rs:equa_leaves', item('rs:unfinished_batta:9484'), 2);
         const over = await talk();
         expect(over).toContain(`You give Aluft the batta. He sniffs it then takes a bite...`);
@@ -220,7 +222,7 @@ describe('gnome cooking', () => {
         await halfBake(BOWL);
         expect(said()).toContain('You use the mould to shape the dough into a rough bowl.');
         await prepare('rs:half_baked_bowl', BOWLS, 122, 'The Chocolate Bomb can be made.');
-        await useOn('rs:half_made_bowl:9563', COOKER, 6);
+        await useOn('rs:half_made_bowl:9563', COOKER, BAKES_IN);
         expect(pack()).toEqual(ids('rs:unfinished_bowl:9564', 'rs:gnomebowl_mould'));
         self().giveItem(gameId('rs:pot_of_cream'));
         self().giveItem(gameId('rs:chocolate_dust'));
@@ -237,7 +239,7 @@ describe('gnome cooking', () => {
 
     it('bakes nothing a second time without room for the mould', async () => {
         await carry('rs:half_made_batta:9482', ...new Array<string>(27).fill('rs:logs'));
-        await useOn('rs:half_made_batta:9482', COOKER, 6);
+        await useOn('rs:half_made_batta:9482', COOKER, BAKES_IN);
         expect(said()).toEqual(["You don't have enough inventory space."]);
         expect(held('rs:half_made_batta:9482')).toBe(1);
     }, 120_000);
