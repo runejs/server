@@ -10,6 +10,7 @@
         "37_55": ["object 1281"],
         "37_56": ["object 1281"],
         "37_75 round the nature altar": ["object 1281"],
+        "38_69 Zanaris": ["rs:fairy"],
         "40_51 Ardougne Zoo and its walls": ["rs:archer","rs:monkey","rs:wolf"],
         "40_53": ["rs:duck","rs:duck:45"],
         "40_54": ["object 1308"],
@@ -228,6 +229,7 @@
         "46_150 Port Sarim's rat pits": ["rs:rat"]
     },
     "quest: Recipe for Disaster": {
+        "38_68 the Evil Chicken's lair": ["object 11946","object 11947","object 11948","object 11949","object 11950","object 11951","object 11952","object 11953","object 11954","object 11955","object 11956","object 11963","object 11964","rs:baby_black_dragon","rs:black_dragon"],
         "46_148 the mogres' sea bed": ["rs:crab:3421","rs:crab:3424","rs:mudskipper","rs:mudskipper:3423"],
         "47_85": ["rs:big_snake"],
         "48_154 Evil Dave's cellar": ["rs:giant_rat","rs:Giant_rat"]

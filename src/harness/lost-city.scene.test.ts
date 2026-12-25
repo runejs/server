@@ -9,8 +9,8 @@ import { walkOnFoot } from './util/walk-on-foot';
 /**
  * Lost City played through the client, every leg of it walked but the teleport out of Entrana's dungeon: from Lumbridge to the
  * adventurers in the swamp, Shamus's tree and Shamus, the monks' ship to Entrana, the cave monk's ladder, the Dramen tree and its
- * spirit, two branches and two staffs, a relog, the shed in the swamp without the staff and with it, Zanaris and the scroll, and home
- * by the ring.
+ * spirit, two branches and two staffs, a relog, the shed in the swamp without the staff and with it, Zanaris and the scroll, its
+ * market for a diamond, its mill, and home by the ring.
  */
 describe('Lost City', () => {
     const QUEST_REWARD_INTERFACE = 277;
@@ -60,6 +60,8 @@ describe('Lost City', () => {
     const OUTSIDE_THE_SHED = { x: 3201, y: 3169 };
     const SHED_DOOR: Thing = { id: 2406, at: { x: 3202, y: 3169 } };
     const RING: Thing = { id: 12094, at: { x: 2452, y: 4473 } };
+    const MARKET_DOOR: Thing = { id: 12047, at: { x: 2469, y: 4437 } };
+    const MILL_LADDER = { x: 2403, y: 4458 };
     const BRANCH = 'rs:dramen_branch';
     const STAFF = 'rs:dramen_staff';
     const SPIRIT = 'rs:tree_spirit:655';
@@ -249,8 +251,50 @@ describe('Lost City', () => {
         expect(await journal()).toContain('QUEST COMPLETE!');
     }, 600_000);
 
+    it('has a market behind two magic doors, whose keepers take a diamond', async () => {
+        await walk({ x: 2452, y: 4463 }, { x: 2453, y: 4453 }, { x: 2463, y: 4443 });
+        expect(await talkTo('Gate Keeper')).toContain("I've taken over the family business instead.");
+        await walkOnFoot(player, time, { x: 2469, y: 4438 });
+        await use(MARKET_DOOR, 'Open');
+        const poor = await said(['Okay...']);
+        expect(poor).toContain('...but...');
+        expect(poor).toContain('No tax, no entry.');
+        expect(at()).toEqual([2469, 4438, 0]);
+        server().giveItem('rs:diamond');
+        await time.advance(1);
+        await use(MARKET_DOOR, 'Open');
+        await said(['Okay...']);
+        await until(() => server().position.x >= 2470);
+        expect(held('rs:diamond')).toBe(0);
+        await time.advance(3);
+        await walk({ x: 2478, y: 4443 });
+        expect((await player.look(14)).entities.some(seen => seen.name === 'Jukat')).toBe(true);
+        // Out again for nothing
+        await walkOnFoot(player, time, { x: 2470, y: 4437 });
+        await use(MARKET_DOOR, 'Open');
+        await until(() => server().position.x <= 2469);
+        await time.advance(3);
+    }, 600_000);
+
+    it('has a mill with a ladder up to its hopper, and down again', async () => {
+        await walk(
+            { x: 2463, y: 4443 },
+            { x: 2453, y: 4453 },
+            { x: 2437, y: 4454 },
+            { x: 2427, y: 4456 },
+            { x: 2417, y: 4452 },
+            { x: 2410, y: 4447 },
+        );
+        await walkOnFoot(player, time, { x: 2403, y: 4457 });
+        await use({ id: 12112, at: MILL_LADDER }, 'Climb-up');
+        await until(() => server().position.level === 1);
+        await time.advance(1);
+        await use({ id: 12113, at: MILL_LADDER }, 'Climb-down');
+        await until(() => server().position.level === 0);
+    }, 600_000);
+
     it('leads home by the ring, and back again by the shed', async () => {
-        await walk({ x: 2452, y: 4466 });
+        await walk({ x: 2410, y: 4452 }, { x: 2430, y: 4456 }, { x: 2450, y: 4456 }, { x: 2452, y: 4466 });
         await use(RING, 'Use');
         await until(() => server().position.x > 3000);
         expect(at()).toEqual([OUTSIDE_THE_SHED.x, OUTSIDE_THE_SHED.y, 0]);
