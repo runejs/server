@@ -1,5 +1,5 @@
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
-import { watchWidgets, widgetFaults } from './widget-faults';
+import { tellWidgetFaults, watchWidgets, widgetFaults } from './widget-faults';
 
 jest.mock('@server/game/game-server', () => {
     const { Filestore } = jest.requireActual('@runejs/filestore');
@@ -49,5 +49,43 @@ describe('what an interface’s child is told, held against the 435’s own inte
             'updateWidgetString for 275:200, which is not there',
             'sendUpdateAllWidgetItems for 149:1, which is not there',
         ]);
+    });
+
+    describe("at a scene's end", () => {
+        const { RUNEJS_WIDGET_FAULTS: before } = process.env;
+        const written = jest.spyOn(process.stdout, 'write');
+
+        beforeEach(() => {
+            delete process.env.RUNEJS_WIDGET_FAULTS;
+            written.mockImplementation(() => true);
+        });
+
+        afterAll(() => {
+            written.mockRestore();
+            if (before !== undefined) {
+                process.env.RUNEJS_WIDGET_FAULTS = before;
+            }
+        });
+
+        it('are written on one line, and fail nothing', () => {
+            packets.toggleWidgetVisibility(446, 67, true);
+            packets.setItemOnWidget(438, 150, 1, 100);
+            tellWidgetFaults();
+            expect(written.mock.calls).toEqual([
+                ['WIDGET FAULT: toggleWidgetVisibility for 446:67, of type 4; setItemOnWidget for 438:150, of type 4\n'],
+            ]);
+        });
+
+        it('fail the scene when that is asked for', () => {
+            process.env.RUNEJS_WIDGET_FAULTS = 'red';
+            packets.toggleWidgetVisibility(446, 67, true);
+            expect(tellWidgetFaults).toThrow('toggleWidgetVisibility for 446:67, of type 4');
+        });
+
+        it('say nothing where there are none', () => {
+            process.env.RUNEJS_WIDGET_FAULTS = 'red';
+            tellWidgetFaults();
+            expect(written).not.toHaveBeenCalled();
+        });
     });
 });

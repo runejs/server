@@ -72,3 +72,19 @@ export const watchWidgets = (): void => {
 
 /** What was sent to a child that can make nothing of it, each once. */
 export const widgetFaults = (): string[] => [...faults];
+
+/** Set to `red`, it has a scene fail for its faults. */
+const HOW_LOUD = 'RUNEJS_WIDGET_FAULTS';
+
+/** At a scene's end: its faults on one line of its log, "WIDGET FAULT: ...", to be looked for over all scenes; or a red scene, if asked for. */
+export const tellWidgetFaults = (): void => {
+    if (!faults.size) {
+        return;
+    }
+    if (process.env[HOW_LOUD] === 'red') {
+        throw new Error(
+            `The server told children of interfaces what they cannot do, and the client leaves them as they were:\n${widgetFaults().join('\n')}`,
+        );
+    }
+    process.stdout.write(`WIDGET FAULT: ${widgetFaults().join('; ')}\n`);
+};

@@ -17,7 +17,7 @@ import { type PlayerPlacement, writePlacedSave } from './save';
 import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
-import { watchWidgets, widgetFaults } from './util/widget-faults';
+import { tellWidgetFaults, watchWidgets } from './util/widget-faults';
 
 export interface SceneOptions {
     seed: number;
@@ -372,12 +372,7 @@ export class Scene {
         this.lockstep?.release();
         this.lockstep = null;
         this.harnessWorld = null;
-        const faults = widgetFaults();
-        if (faults.length) {
-            throw new Error(
-                `The server told children of interfaces what they cannot do, and the client leaves them as they were:\n${faults.join('\n')}`,
-            );
-        }
+        tellWidgetFaults();
     }
 
     private serverPlayer(username: string = HARNESS_USERNAME): Player | null {
