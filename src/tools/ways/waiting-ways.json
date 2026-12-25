@@ -70,6 +70,7 @@
     "Merlin's Crystal, which is not built": ["69 cross"],
     "Mountain Daughter, which is not built": ["5842 push", "5847 climb-over"],
     "Mourning's End, which is not built": ["8783 open", "8810 open", "8811 open"],
+    "My Arm's Big Adventure, which came in December 2006": ["18834 climb-up"],
     "Nature Spirit, which is not built": ["3516 enter", "5002 walk-here", "5005 climb down", "5005 climb up"],
     "Not traced: a trapdoor Jagex named for the Temple of Ikov, at four places far from it": ["100 open"],
     "Observatory Quest, which is not built": ["2187 climb-down"],
@@ -135,7 +136,6 @@
     "Tree Gnome Village, which is not built": ["2184 open", "2185 climb-over"],
     "Tribal Totem, which is not built": ["2706 open"],
     "Troll Romance, which is not built": ["5007 enter", "5008 enter"],
-    "Troll Stronghold, which is not built": ["3762 open", "3771 enter"],
     "Underground Pass, which is not built": ["3213 enter"],
     "Watchtower, which is not built": [
         "2804 enter",
