@@ -186,6 +186,23 @@ const cryOut = (target: Actor, { source, kind, recoil, splat, accurate }: Pendin
 };
 
 /**
+ * How many hits have landed on each actor, and which of them left it nothing. Hits due in one tick land one behind the other before the
+ * first has been told to content, so that by the death it is known whether one landed behind the killing one (death.ts).
+ */
+const landings = new WeakMap<Actor, { landed: number; killing: number }>();
+
+/** Counts the hit in; whether another has landed behind the one that killed is asked once content has heard of it. */
+const countLanding = (target: Actor, kills: boolean): (() => boolean) => {
+    const count = landings.get(target) ?? { landed: 0, killing: 0 };
+    landings.set(target, count);
+    count.landed++;
+    if (kills) {
+        count.killing = count.landed;
+    }
+    return () => count.landed > count.killing;
+};
+
+/**
  * Lands a hit: takes the hitpoints, shows the splat, has an NPC cry out, credits the source, tells content through
  * `combat_hit`, and starts the death when nothing is left.
  */
@@ -203,6 +220,7 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     const before = hitpointsOf(target);
     const damage = Math.min(hit.damage, before);
     const remaining = before - damage;
+    const hitBehind = countLanding(target, before > 0 && remaining === 0);
     hit = { ...hit, damage };
     if (state.damageLog.size + state.damageByAbsent.size !== 0 && isWhole(target)) {
         // It has healed in full since the last blow, by whatever means: Lost City 377 clears the hero points then
@@ -231,7 +249,7 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     // Read again rather than trusting `remaining`: a combat_hit hook may have healed the target
     if (hitpointsOf(target) === 0 && !state.dying && !(await spared(target, source))) {
         // The death runs for its own ticks; the hit that caused it has landed
-        die(target, topDamageDealer(state)).catch(error => logger.error('Error running a death', error));
+        die(target, topDamageDealer(state), { hitBehind: hitBehind() }).catch(error => logger.error('Error running a death', error));
     }
 };
 
