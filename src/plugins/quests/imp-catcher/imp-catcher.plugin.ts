@@ -53,7 +53,8 @@ const giveMeAQuest = (player: Player): DialogueTree => [
             ],
             mizgog => [Mood.sad, `But they stole my four magical beads. There was a red one, a yellow one, a black one, and a white one.`],
             mizgog => [Mood.sad, `These imps have now spread out all over the kingdom. Could you get my beads back for me?`],
-            // The rework's "Start the Imp Catcher quest?" box is later OSRS; its two answers are ordinary options here
+            // The second answer is on IPV_8q3bxwQ (23 October 2007, 0:24).
+            // UNVERIFIED (ST-13): "I'll try." as a choice is OSRS's transcript's; Lost City 377 has the player say it unasked. A film would settle it.
             options => [
                 `I'll try.`,
                 [
@@ -282,17 +283,35 @@ const talkToMizgog: npcInteractionActionHandler = async ({ player, npc }) => {
     );
 };
 
-/** Grayzag, the rework's line (in 435 he can no longer be attacked: his only option is Talk-to). */
-const talkToGrayzag: npcInteractionActionHandler = ({ player, npc }) => {
-    dialogue(
-        [player, { npc, key: 'grayzag' }],
-        [
+/**
+ * Grayzag, by how far the player is with Mizgog's beads (in 435 he can no longer be attacked: his only option is Talk-to).
+ *
+ * UNVERIFIED (ST-7): the words are the OSRS transcript's alone, and the moods before and after the quest fitted to them; Lost City 377 has none for him. A
+ * film of him talked to would settle it.
+ */
+export const talkToGrayzag: npcInteractionActionHandler = ({ player, npc }) => {
+    const quest = player.getQuest(QUEST_ID);
+    let tree: DialogueTree;
+    if (quest.complete) {
+        tree = [
+            grayzag => [Mood.angry, `So you think finding those beads makes you clever, do you?`],
+            player => [Mood.happy, `Well yes, actually.`],
+            grayzag => [
+                Mood.angry,
+                `Well you'd better just watch your back, because when you least expect it I'll be there. You shouldn't go sticking your nose into other people's affairs, meddler.`,
+            ],
+        ];
+    } else if (quest.progress === 0) {
+        tree = [grayzag => [Mood.angry, `Not now, I'm trying to concentrate on a very difficult spell!`]];
+    } else {
+        tree = [
             grayzag => [
                 Mood.laugh,
                 `You're a fool, ${player.displayName}. Do you really think you'll find four imps out of thousands? Good luck. Ha!`,
             ],
-        ],
-    );
+        ];
+    }
+    dialogue([player, { npc, key: 'grayzag' }], tree);
 };
 
 /**

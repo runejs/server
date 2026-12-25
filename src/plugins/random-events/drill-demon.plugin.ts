@@ -100,6 +100,8 @@ addRandomEvent(
         lands: new Position(3163, 4820, 0),
         bounds: { x: 3159, y: 4817, w: 10, h: 5, level: 0 },
         cast: [{ npc: DAMIEN, at: new Position(3163, 4818, 0), face: 'NORTH' }],
+        // OSRS, rsprox 1134 tick 16131, 1846 tick 2103 and 1852 tick 5112
+        backInSilence: true,
         plays: async stay => {
             const { player } = stay;
             await says(stay, 'Move yourself private! Follow my orders and you may, just may, leave here in a fit state for my corps!');

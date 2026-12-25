@@ -1,0 +1,522 @@
+{
+    "quest": "rs:romeo_and_juliet",
+    "people": [
+        {
+            "npc": "rs:romeo",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Blub! Blub...where is my Juliet? Have you seen her?",
+                            "MENU Yes, I have seen her actually! | No sorry, I haven't seen her. | Perhaps I could help to find her for you?"
+                        ],
+                        [
+                            "npc: Juliet, Juliet, wherefore art thou Juliet? Have you seen my Juliet?",
+                            "MENU Yes, I have seen her actually! | No sorry, I haven't seen her. | Perhaps I could help to find her for you?"
+                        ],
+                        [
+                            "npc: Looking for a blonde girl, goes by the name of Juliet..quite pretty...haven't seen her have you?",
+                            "MENU Yes, I have seen her actually! | No sorry, I haven't seen her. | Perhaps I could help to find her for you?"
+                        ],
+                        [
+                            "npc: Oh woe is me that I cannot find my Juliet! You haven't seen Juliet have you?",
+                            "MENU Yes, I have seen her actually! | No sorry, I haven't seen her. | Perhaps I could help to find her for you?"
+                        ],
+                        [
+                            "npc: Sadness surrounds me now that Juliet's father forbids us to meet. Have you seen my Juliet?",
+                            "MENU Yes, I have seen her actually! | No sorry, I haven't seen her. | Perhaps I could help to find her for you?"
+                        ],
+                        [
+                            "npc: What is to become of me and my darling Juliet, I cannot find her anywhere, have you seen her?",
+                            "MENU Yes, I have seen her actually! | No sorry, I haven't seen her. | Perhaps I could help to find her for you?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "player: Hello again, remember me?",
+                            "npc: Of course, yes....how are.. you....ermmm...",
+                            "player: You haven't got a clue who I am do you?",
+                            "npc: Not a clue my friend, but you seem to have a friendly face...a little blood stained, and perhaps in need of a wash, but friendly none the less.",
+                            "player: You asked me to look for Juliet for you!",
+                            "npc: Ah yes, Juliet...my sweet darling...what news?",
+                            "player: Nothing so far, but I need to ask a few questions?",
+                            "MENU Where can I find Juliet? | Is there anything else you can tell me about Juliet? | Ok, thanks."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [20],
+                    "says": [
+                        [
+                            "player: Romeo...great news...I've been in touch with Juliet!",
+                            "npc: Oh great! That is great news! Well done...well done...what a total success!",
+                            "player: Yes, and she gave me a message to give you...",
+                            "npc: Ohhh great! A message....wow!",
+                            "player: Yes!",
+                            "npc: A message...oh, I can't wait to read what my dear Juliet has to say....",
+                            "player: I know...it's exciting isn't it...?",
+                            "npc: Yes...yes...",
+                            "npc: ...",
+                            "npc: You've lost the message haven't you?",
+                            "player: Yep, haven't got a clue where it is."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [30],
+                    "says": [
+                        [
+                            "player: Hey again Romeo!",
+                            "MENU How are you? | Where can I find Father Lawrence? | Have you heard anything from Juliet? | Ok, thanks."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [40],
+                    "says": [
+                        [
+                            "player: Hello again Romeo!",
+                            "npc: Ooh did you manage to survive one of Lather Fawrences sermons? I bet not, you were ages! I bet you snoozed on the welcome mat just as soon as you heard his voice!",
+                            "player: Did not!",
+                            "npc: Oh, come on, come on, what did he say?",
+                            "MENU He wants me to go to the Apothecary! | He seems keen for you to marry Juliet. | Ok, thanks."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "says": [
+                        [
+                            "player: Hi Romeo!",
+                            "npc: Oh hello, have you seen Lather Fawrence?",
+                            "player: Yes, he's given me details of a potion which should help resolve this situation. The Apothecary is helping me prepare it.",
+                            "npc: Ooooh, it all sounds horribly complicated?",
+                            "npc: All I can say is I'll be glad when Juliet's finally in that crypt!",
+                            "player: Spoken like a true lover!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [60],
+                    "says": [
+                        [
+                            "player: Romeo, it's all set. Juliet has drunk the potion and has been taken down into the Crypt...now you just need to pop along and collect her.",
+                            "npc: Ah right, the potion! Great...",
+                            "npc: What potion would that be then?",
+                            "player: The Cadava potion...you know, the one which will make her appear dead! She's in the crypt, pop along and claim your true love.",
+                            "npc: But I'm scared...will you come with me?",
+                            "player: Oh , ok...come on! I think I saw the entrance when I visited there last..."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: I heard Juliet had died. Terrible business.",
+                            "npc: Her cousin and I are getting on well though. Thanks for your help."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:juliet",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Romeo, Romeo, wherefore art thou Romeo? Bold adventurer, have you seen Romeo on your travels? Skinny guy, a bit wishy washy, head full of poetry.",
+                            "MENU Yes I've met him. | No, I think I'd have remembered if I'd met him. | I guess I could look for him for you."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "player: Juliet, I come from Romeo. He begs me to tell you that he cares still.",
+                            "npc: Oh how my heart soars to hear this news! Please take this message to him with great haste.",
+                            "player: Well, I hope it's good news...he was quite upset when I left him.",
+                            "npc: He's quite often upset...the poor sensitive soul. But I don't think he's going to take this news very well, however, all is not lost.",
+                            "npc: Everything is explained in the letter, would you be so kind and deliver it to him please?",
+                            "player: Certainly, I'll do so straight away.",
+                            "npc: Many thanks! Oh, I'm so very grateful. You may be our only hope.",
+                            "box: Juliet gives you a message."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [20],
+                    "says": [
+                        [
+                            "player: Hello Juliet!",
+                            "npc: Hello there...have you delivered the message to Romeo yet? What news do you have from my loved one?",
+                            "player: Hmmm, that's the thing about messages....they're so easy to misplace...",
+                            "npc: How could you lose that message? It was incredibly important...and it took me an age to write! I used joined up writing and everything!",
+                            "npc: Please, take this new message to him, and please don't lose it.",
+                            "box: Juliet gives you another message."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [30],
+                    "says": [
+                        [
+                            "player: Hi Juliet, I have passed your message on to Romeo...he's scared half out of his wits at the news that your father wants to kill him.",
+                            "npc: Yes, unfortunately my father is quite the hunter, you may have seen some the animal head trophies on the wall. And it would be so awful to see Romeo's head up there with them!",
+                            "player: I know what you mean...",
+                            "player: ...his hair colour will clash terribly with the rest of the decoration.",
+                            "npc: That's not what I was suggesting at all...",
+                            "player: I know, I know...I was just kidding.",
+                            "player: Anyway, don't worry because I'm on the case. I'm going to get some help from Father Lawrence.",
+                            "npc: Oh yes, I'm sure that Father Lawrence will come up with a solution. I hope you find him soon."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [40],
+                    "says": [
+                        [
+                            "player: Hi Juliet, I've found Father Lawrence and he has a cunning plan. But for it to work, I need to seek the Apothecary!",
+                            "npc: Oh good! I knew Father Lawrence would come up with something. However, I don't know where the apothecary is...I hope you find him soon. My father's temper gets no better."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "says": [
+                        [
+                            "player: Hi Juliet!",
+                            "npc: Hi {player}, how close am I to being with my true love Romeo?",
+                            "player: Sorry, I still have to get a special potion for you.",
+                            "npc: Oh, I hope it isn't a love potion because you would be wasting your time. My love for Romeo grows stronger every minute...",
+                            "player: That must be because you're not with him...",
+                            "npc: Oh no! I long to be close to my true love Romeo!",
+                            "player: Well, ok then...I'll set about getting this potion as quickly as I can!",
+                            "npc: Fair luck to you, the end is close."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "carried": ["rs:cadava_potion"],
+                    "says": [
+                        [
+                            "player: Hi Juliet! I have an interesting proposition for you...suggested by Father Lawrence. It may be the only way you'll be able to escape from this house and be with Romeo.",
+                            "npc: Go on....",
+                            "player: I have a Cadava potion here, suggested by Father Lawrence. If you drink it, it will make you appear dead!",
+                            "npc: Yes...",
+                            "player: And when you appear dead...your still and lifeless corpse will be removed to the crypt!",
+                            "npc: Oooooh, a cold dark creepy crypt...",
+                            "npc: ...sounds just peachy!",
+                            "player: Then...Romeo can steal into the crypt and rescue you just as you wake up!",
+                            "npc: ...and this is the great idea for getting me out of here?",
+                            "player: To be fair, I can't take all the credit...in fact...it was all Father Lawrence's suggestion...",
+                            "npc: Ok...if this is the best we can do...hand over the potion!",
+                            "box: You pass the suspicious potion to Juliet.",
+                            "npc: Wonderful! I just hope Romeo can remember to get me from the crypt.",
+                            "npc: Please go to Romeo and make sure he understands. Although I love his gormless, lovelorn soppy ways, he can be a bit dense sometimes and I don't want to wake up in that crypt on my own.",
+                            "npc: Before I swig this potion down, let me stand on the balcony so that I might see the sun one last time before I am committed to the crypt."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [60],
+                    "says": [["npc: Quickly! Go and tell Romeo the plan!", "player: I'm on my way!"]]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: I sat in that cold crypt for ages waiting for Romeo.",
+                            "npc: That useless fool never showed up.",
+                            "npc: And all I got was indigestion. I am done with men like him.",
+                            "npc: Now go away before I call my father!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:father_lawrence",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello adventurer, do you seek a quest?",
+                            "MENU I am always looking for a quest. | No, I prefer just to kill things. | Can you recommend a good bar?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10, 20, 60, "complete"],
+                    "says": [
+                        [
+                            "npc: Oh to be a father in the times of whiskey.",
+                            "npc: I sing and I drink and I wake up in gutters.",
+                            "npc: To err is human, to forgive, quite difficult.",
+                            "npc: I need a think I drink."
+                        ],
+                        [
+                            "npc: Oh to be a father in the times of whiskey.",
+                            "npc: I sing and I drink and I wake up in gutters.",
+                            "npc: Top of the morning to you."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [30],
+                    "says": [
+                        [
+                            "npc: \"...and let Saradomin light the way for you... \" Urgh!",
+                            "npc: Can't you see that I'm in the middle of a Sermon?!",
+                            "player: But Romeo sent me!",
+                            "npc: But I'm busy delivering a sermon to my congregation!",
+                            "npc: Zzzzzzzzz",
+                            "player: Yes, well, it certainly seems like you have a captive audience!",
+                            "npc: Ok, ok...what do you want so I can get rid of you and continue with my sermon?",
+                            "player: Romeo sent me. He says you may be able to help.",
+                            "npc: Ah Romeo, yes. A fine lad, but a little bit confused.",
+                            "player: Yes, very confused....Anyway, Romeo wishes to be married to Juliet! She must be rescued from her father's control!",
+                            "npc: I agree, and I think I have an idea! A potion to make her appear dead...",
+                            "player: Dead! Sounds a bit creepy to me...but please, continue.",
+                            "npc: The potion will only make Juliet 'appear' dead...then she'll be taken to the crypt...",
+                            "player: Crypt! Again...very creepy! You must have some strange hobbies.",
+                            "npc: Then Romeo can collect her from the crypt! Go to the Apothecary, tell him I sent you and that you'll need a 'Cadava' potion.",
+                            "player: Apart from the strong overtones of death, this is turning out to be a real love story."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [40],
+                    "says": [["npc: Ah, have you found the Apothecary yet? Remember, Cadava potion, for Juliet."]]
+                },
+                {
+                    "stages": [50],
+                    "says": [
+                        [
+                            "npc: Did you find the Apothecary?",
+                            "player: Yes I did. He's told me I must find some Cadava berries.",
+                            "npc: Well, good luck with that...they're quite tricky to find.",
+                            "player: Any clues where I can start to look?",
+                            "npc: I heard some kids saying they saw some the other day. They were visiting the mining place to the south east of Varrock.",
+                            "player: Ok, that's as good a place to start looking as any."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:apothecary",
+            "talks": [
+                {
+                    "stages": [0, 10, 20, 30, 60, "complete"],
+                    "says": [
+                        [
+                            "npc: I am the Apothecary.",
+                            "npc: I have potions to brew. Do you need anything specific?",
+                            "MENU Can you make a strength potion? | Do you know a potion to make hair fall out? | Have you got any good potions to give away? | Can you make a potion that makes it seem like I'm dead?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [40],
+                    "says": [
+                        [
+                            "player: Apothecary. Father Lawrence sent me.",
+                            "player: I need a Cadava potion to help Romeo and Juliet.",
+                            "npc: Cadava potion. It's pretty nasty. And hard to make.",
+                            "npc: Wing of rat, tail of frog. Ear of snake and horn of dog.",
+                            "npc: I have all that, but I need some Cadava berries.",
+                            "npc: You will have to find them while I get the rest ready.",
+                            "npc: Bring them here when you have them. But be careful. They are nasty.",
+                            "MENU What do these berries look like? | Where can I get these berries? | How are these berries dangerous? | Ok, thanks."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [40],
+                    "carried": ["rs:cadava_berries"],
+                    "says": [
+                        [
+                            "player: Apothecary. Father Lawrence sent me.",
+                            "player: I need a Cadava potion to help Romeo and Juliet.",
+                            "npc: Cadava potion. It's pretty nasty. And hard to make.",
+                            "npc: Wing of rat, tail of frog. Ear of snake and horn of dog.",
+                            "npc: I have all that, but I need some Cadava berries.",
+                            "npc: You will have to find them while I get the rest ready.",
+                            "npc: Bring them here when you have them. But be careful. They are nasty.",
+                            "player: Conveniently, I have some here.",
+                            "box: You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.",
+                            "npc: Phew! Here is what you need.",
+                            "box: The Apothecary gives you a Cadava potion."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "says": [["npc: Keep searching for those Cadava berries. They're needed for the potion."]]
+                },
+                {
+                    "stages": [50],
+                    "carried": ["rs:cadava_berries"],
+                    "says": [
+                        [
+                            "npc: Well done. You have the berries.",
+                            "box: You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.",
+                            "npc: Phew! Here is what you need.",
+                            "box: The Apothecary gives you a Cadava potion."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "carried": ["rs:cadava_potion"],
+                    "says": [
+                        [
+                            "npc: I am the Apothecary.",
+                            "npc: I have potions to brew. Do you need anything specific?",
+                            "MENU Can you make a strength potion? | Do you know a potion to make hair fall out? | Have you got any good potions to give away? | Can you make a potion that makes it seem like I'm dead?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:draul_leptoc",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: What are you doing in my house...why the impertinence...the sheer cheek...how dare you violate my personal lodgings....",
+                            "player: I..I was just looking around....",
+                            "npc: Well get out! Get out....this is my house....and don't go near my daughter Juliet...she's grounded in her room to keep her away from that good for nothing Romeo.",
+                            "player: Yes....sir...."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "npc: What are you doing here? Snooping around...",
+                            "MENU I've come to see Juliet on Romeo's behalf. | I've just come to have a chat with Juliet. | Oh...just looking around... | Ok, thanks."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [20],
+                    "says": [
+                        [
+                            "npc: What are you doing in my house? Up to no good I shouldn't wonder!",
+                            "player: Just a small chore for Juliet, you do have a lovely daughter in her sir.",
+                            "npc: Oh...why, thank you...I've always tried to my best...",
+                            "npc: ...Hang on! Enough of that smiley talk. I have a daughter and I know what she's like. Don't even think of carrying on anything behind my back, I have the eyes of a hawk, nothing gets past me!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [30, 40],
+                    "says": [
+                        [
+                            "npc: Do you live here? If so, how's about a couple of hundred gold towards the rent eh? Pay your share I say...you don't want to be like that freeloading Romeo!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "says": [
+                        [
+                            "npc: Hey , what are you doing here?",
+                            "player: Nothing much sir...I promise...I'm just an innocent friend of Juliet's...doing her a few favours...as a friend.",
+                            "npc: Well, just make sure there's no funny business going on that's all I can say. Do you know why?",
+                            "player: I think I can guess sir...",
+                            "npc: There's no need to guess! You can see it in my hawk like eyes, in my cat like ears and my dog like nose...",
+                            "player: Are you saying that you look like an animal sir?",
+                            "npc: NO! Not look like an animal! I have the keen 'SENSES' of an animal and I don't miss a thing. Don't even think about trying anything!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [60],
+                    "says": [
+                        [
+                            "npc: My poor Juliet....she's dead...dead! I shouldn't have been so hard on her...she was my lovely daughter. Booo hoooo hooooo!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["npc: I suppose you're quite pleased with yourself now..."]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:phillipa",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Hello, who are you?",
+                            "npc: Hi, I'm Phillipa, Juliet's cousin. I like to keep an eye on her, make sure that dashing young Romeo doesn't just steal her away under our plain old noses!",
+                            "npc: He'd do it, you know - he's ever so dashing, and cavalier, in a wet blanket sort of way.",
+                            "player: Romeo? Where would I find him then?",
+                            "npc: Well, that's a good question! Who knows where his head's at most of the time? In the clouds, most likely!",
+                            "npc: But he's probably chasing the ladies who frequent Varrock market. He does like a bit of kiss chase, so I've heard!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Hi, I'm Phillipa, Juliet's cousin. I like to keep an eye on her, make sure that dashing young Romeo doesn't just steal her away under our plain old noses!",
+                            "npc: He'd do it, you know - he's ever so dashing, and cavalier, in a wet blanket sort of way."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [20, 30, 40, 50],
+                    "says": [
+                        [
+                            "npc: Oh, hello. Juliet has told me what you're doing for her and Romeo, and I have to say I'm very grateful to you. Juliet deserves a bit of happiness in her life.",
+                            "npc: And I'm sure Romeo is just the sort of jester to make her laugh out loud - hysterically you might say.",
+                            "npc: He always brings a tear to my eyes - tears of happiness at his foolish antics!",
+                            "player: Oh, thanks. I like to do my cupid bit."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [60],
+                    "says": [
+                        [
+                            "npc: Oh, hello again! How was I - do you think I was convincing?",
+                            "player: Oh, yes, totally!",
+                            "npc: Ohhh good! I do hope Juliet will be pleased as well! That dashing young Romeo must be beside himself with excitement! Have you told him the good news yet?",
+                            "player: Not yet, but soon!",
+                            "npc: Good, good - you lucky thing, I can't wait to see the look on his face!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Hello, I seem to be getting on really well with that dashing lovely dovely, Romeo. Pity about poor Juliet - she missed out there I reckon!"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

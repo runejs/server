@@ -176,7 +176,12 @@ type SuperheatBar = { level: number; xp: number; ingredients: [string, number][]
 const superheatBars = show.superheat.bars as unknown as Record<string, SuperheatBar>;
 const smeltsTo = show.superheat.smeltsTo as Record<string, string>;
 
-/** Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP. */
+/**
+ * Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP.
+ *
+ * UNVERIFIED (QE-5): that it does nothing to blurite, which Lost City's list cannot have: its game of May 2006 had no blurite bar. A film of
+ * 2006-07 of the spell cast on the ore would settle it.
+ */
 const superheat =
     (spell: UtilitySpell) =>
     ({ player, item }: MagicOnItemAction): void => {
@@ -239,6 +244,12 @@ const superheat =
  */
 const TELEGRAB_RANGE = 10;
 
+/**
+ * How the grab is heard at the item, by everybody that near, in the tick of the cast: 16 of 16 recorded in OSRS (cap1108, cap1788 and
+ * cap91), with `telegrab_cast_and_fire` to the caster. Lost City 377 has `telegrab_all` instead, which no recording has.
+ */
+const GRAB_HEARD = { radius: 10, delay: 3 };
+
 /** Telekinetic Grab: the spell flies to the item and brings it back, if it is still there when it lands. */
 const telegrab =
     (spell: UtilitySpell) =>
@@ -270,6 +281,8 @@ const telegrab =
         player.walkingQueue.clear();
         consumeRunes(player, asCast(spell));
         castLook(player, look.animation, look.graphic, look.sound);
+        const { radius, delay } = GRAB_HEARD;
+        activeWorld.playLocationSound(to, player.instance.instanceId, look.hitSound, 1, radius, radius, delay);
         // 2004Scape's coord_projectile(…, 35, 0, 48, 16, -2, 64, 10): leaves after 48 cycles, ten a tile in flight
         const distance = Math.max(Math.abs(to.x - player.position.x), Math.abs(to.y - player.position.y));
         const duration = 48 + (-2 + distance * 10);

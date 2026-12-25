@@ -57,6 +57,11 @@ describe.each([
             each.skills.setLevel('hitpoints', 5000);
         }
         her = npcOf(boss);
+        // Where the client shows her: the mole roams her lair, and how far she has gone by the first click is the dice's
+        if (!also.length) {
+            her.movementRadius = 0;
+            her.teleport(new Position(at.x + 2, at.y));
+        }
     }, 300_000);
 
     afterAll(async () => {

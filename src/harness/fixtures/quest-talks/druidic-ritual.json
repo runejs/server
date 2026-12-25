@@ -1,0 +1,105 @@
+{
+    "quest": "rs:druidic_ritual",
+    "people": [
+        {
+            "npc": "rs:kaqemeex",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: What brings you to our holy monument?",
+                            "MENU Who are you? | I'm in search of a quest. | Did you build this?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1, 2],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again, adventurer. You will need to speak to my fellow druid Sanfew in the village south of here to continue in your quest.",
+                            "player: Ok, thanks."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: I have word from Sanfew that you have been very helpful in assisting him with his preparations for the purification ritual. As promised I will now teach you the ancient arts of Herblore."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again. How is the Herblore going?",
+                            "MENU Very well, thank you. | I need more practice at it. | Can you explain the fundamentals again? | What must I do to wear a Herblore skillcape?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:sanfew",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: What can I do for you young 'un?",
+                            "MENU I've heard you druids might be able to teach me herblore. | Actually, I don't need to speak to you."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: What can I do for you young 'un?",
+                            "MENU I've been sent to help purify the Varrock stone circle. | Actually, I don't need to speak to you."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: Did you bring me the required ingredients for the potion?",
+                            "player: No, not yet...",
+                            "npc: Well let me know when you do young 'un.",
+                            "MENU What was I meant to be doing again? | I'll get on with it."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "carried": ["rs:enchanted_beef", "rs:enchanted_rat", "rs:enchanted_bear", "rs:enchanted_chicken"],
+                    "says": [
+                        [
+                            "npc: Did you bring me the required ingredients for the potion?",
+                            "player: Yes, I have all four now!",
+                            "npc: Well hand 'em over then lad!",
+                            "npc: Thank you so much adventurer! These meats will allow our potion to honour Guthix to be completed, and bring one step closer to reclaiming our stone circle!",
+                            "npc: Now go and talk to Kaqemeex and he will introduce you to the wonderful world of herblore and potion making!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3, "complete"],
+                    "says": [
+                        [
+                            "npc: What can I do for you young 'un?",
+                            "MENU Have you any more work for me, to help reclaim the circle? | Actually, I don't need to speak to you."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

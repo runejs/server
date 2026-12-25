@@ -16,6 +16,9 @@ export const isOnline = (player: Player): boolean => activeWorld.findPlayer(play
 /**
  * The standard spells' teleport (sound 200, 714, 111 at height 92, landing three ticks on), as teleport items work it too: recorded for the
  * ring of dueling, the games necklace and the skull sceptre. False when the player is gone before they land.
+ *
+ * UNVERIFIED (MT-65): that the caster alone hears a teleport (Lost City 377). OSRS sends it to everybody within five tiles; a film
+ * on which somebody else teleports close by, with the game's own sound, would settle it.
  */
 export const teleportAsSpell = async (player: Player, landing: Position): Promise<boolean> => {
     player.playSound(soundIds.teleport);

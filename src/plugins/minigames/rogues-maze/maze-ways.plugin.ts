@@ -38,6 +38,7 @@ const OPEN_SAFE = 7238;
 const Moves = { CONTORT: 2240, PICK_LOCK: 3692, GRILL_LIFTS: 2216 };
 const HAND_OVER_HAND = { first: 1117, middle: 1118, last: 1120, fall: 1119 };
 const THE_OTHER_WAY = { first: 1121, middle: 1122, last: 1124, fall: 1123 };
+// UNVERIFIED (MT-64), heard in no recording and on no film: rogue_safe_open, rogue_squeeze by Jagex's name for the sound alone.
 const HandSound = { GRAB: 'rs:sound/handholds_grab_to_second', LOOP: 'rs:sound/handholds_loop', OFF: 'rs:sound/handholds_off' };
 
 const COST = { bars: 5, log: 4, hold: 1, lock: 10 };

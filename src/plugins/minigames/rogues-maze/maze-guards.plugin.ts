@@ -63,6 +63,7 @@ const throwPowder = async ({ player, npc }: ItemOnNpcAction): Promise<void> => {
     const distance = flightDistance(player, npc);
     player.face(npc);
     player.playAnimation(Moves.THROW);
+    // UNVERIFIED (MT-64), heard in no recording and on no film: flashpowder, rogue_spinblades_2 by Jagex's name for the sound alone.
     player.playSound('rs:sound/flashpowder');
     fireProjectile(player, npc, POWDER_FLIES, distance, THROWN);
     await activeWorld.ticks(playerShotTicks(THROWN, distance));

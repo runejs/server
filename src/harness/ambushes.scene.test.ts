@@ -96,10 +96,10 @@ describe.each([
             expect(heard(seen)).toContain(885);
             seen.push(...(await time.advance(3)).observations);
             const shown = seen.filter(({ type, index }) => type === 'npc.animation' && index === vampire.worldIndex);
-            expect(shown.slice(0, 2).map(({ animation, tick }) => [animation, tick])).toEqual([
-                [1265, landed],
-                [1264, landed + 1],
-            ]);
+            expect(shown.slice(0, 2).map(({ tick }) => tick)).toEqual([landed, landed + 1]);
+            expect(shown[0].animation).toBe(1265);
+            // Its claws, or one time in six its bite (vampires.plugin.ts)
+            expect([1264, 1263]).toContain(shown[1].animation);
             expect(npc.interaction.active).toBe(true);
             self().teleport(new Position(AWAY.x, AWAY.y, 0));
             await time.advance(2);

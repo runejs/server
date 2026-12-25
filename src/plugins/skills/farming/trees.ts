@@ -211,6 +211,7 @@ export const picksFruit = async (player: Player, object: string): Promise<void> 
         if (!(await goesOn(player, 2)) || !patch.fruit) {
             return;
         }
+        // UNVERIFIED (MT-64), heard in no recording and on no film: pick_cactus by Jagex's name for the sound alone.
         player.playSound(crop.kind === 'cactus' ? 'rs:sound/pick_cactus' : 'rs:sound/farming_pick');
         player.giveItem(gameId(crop.produce!));
         if (crop.kind === 'fruit tree') {

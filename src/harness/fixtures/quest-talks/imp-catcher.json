@@ -1,0 +1,74 @@
+{
+    "quest": "rs:imp_catcher",
+    "people": [
+        {
+            "npc": "rs:wizard_mizgog",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["npc: Hello there.", "MENU Give me a quest! | Most of your friends are pretty quiet aren't they?"]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: So how are you doing finding my beads?",
+                            "player: I've not found any yet.",
+                            "npc: Well get on with it. I've lost a white bead, a red bead, a black bead, and a yellow bead. Go kill some imps!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "carried": ["rs:red_bead", "rs:yellow_bead", "rs:black_bead", "rs:white_bead"],
+                    "says": [
+                        [
+                            "npc: So how are you doing finding my beads?",
+                            "player: I've got all four beads. It was hard work I can tell you.",
+                            "npc: Give them here and I'll check that they really are MY beads, before I give you your reward. You'll like it, it's an amulet of accuracy.",
+                            "box: You give four coloured beads to Wizard Mizgog."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "carried": ["rs:red_bead"],
+                    "says": [
+                        [
+                            "npc: So how are you doing finding my beads?",
+                            "player: I have found some of your beads.",
+                            "npc: Come back when you have them all. The colour of the four beads that I need are red, yellow, black, and white. Go chase some imps!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["npc: Hello there.", "MENU Got any more quests? | Most of your friends are pretty quiet aren't they?"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:wizard_grayzag",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["npc: Not now, I'm trying to concentrate on a very difficult spell!"]]
+                },
+                {
+                    "stages": [1],
+                    "says": [["npc: You're a fool, {player}. Do you really think you'll find four imps out of thousands? Good luck. Ha!"]]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: So you think finding those beads makes you clever, do you?",
+                            "player: Well yes, actually.",
+                            "npc: Well you'd better just watch your back, because when you least expect it I'll be there. You shouldn't go sticking your nose into other people's affairs, meddler."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

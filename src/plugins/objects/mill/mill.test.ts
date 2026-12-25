@@ -93,7 +93,7 @@ describe('the mill', () => {
         });
 
         it('is heard, and the millstones with it', () => {
-            expect((harness.player.playSound as jest.Mock).mock.calls.slice(-2)).toEqual([[2400], [2579]]);
+            expect((harness.player.playSound as jest.Mock).mock.calls.slice(-3)).toEqual([[2400], [2579], [2400]]);
         });
 
         it('turns the grain into flour waiting in the bin', () => {

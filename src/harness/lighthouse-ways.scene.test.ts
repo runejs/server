@@ -147,6 +147,6 @@ describe('the ways to the lighthouse', () => {
     it('climbs its staircase, and back again from where each lands', async () => {
         const stairs = placedIn(LIGHTHOUSE, [4568, 4569, 4570]);
         expect(stairs).toHaveLength(3);
-        expect(await thereAndBack(scene, time, stairs)).toEqual([]);
+        expect(await thereAndBack(scene, player, time, stairs)).toEqual([]);
     }, 200_000);
 });

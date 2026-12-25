@@ -90,7 +90,7 @@ const office = addRoom({
         return recompense(stay.owed);
     },
     // They arrive as by the teleport they began with
-    arrives: () => undefined,
+    backInSilence: true,
 });
 
 addRandomEvent({

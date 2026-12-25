@@ -167,6 +167,20 @@ describe('slayer', () => {
         expect(noQuest).not.toContain('banshees');
     });
 
+    it.each([
+        ['rs:dragon_slayer', ['black_dragons', 'blue_dragons', 'bronze_dragons', 'green_dragons', 'iron_dragons', 'steel_dragons']],
+        ['rs:ernest_the_chicken', ['killerwatts']],
+        ['rs:lost_city', ['mutated_zygomites', 'otherworldly_beings']],
+    ])('keeps for those who have done %s: %s', (behind, tasks) => {
+        const given = (questDone: (quest?: string) => boolean) =>
+            slayerMasterIds().flatMap(id =>
+                eligibleAssignments(slayerMaster(id)!, { combatLevel: 126, slayerLevel: 99, questDone }).map(({ task }) => task),
+            );
+        const without = given(quest => quest !== behind);
+        const kept = given(() => true).filter(task => !without.includes(task));
+        expect([...new Set(kept)].sort()).toEqual(tasks);
+    });
+
     it('has Turael replace only a task he never sets himself', () => {
         expect(['aberrant_spectres', 'goblins', 'banshees'].map(turaelReplaces)).toEqual([true, false, false]);
     });

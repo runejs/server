@@ -3,6 +3,7 @@ import { KeyStatus, Stage, keyStatusOf, setKeyStatus, setStage, stageOf } from '
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 import { type Hands, handsOf } from './util/hands';
 
 /**
@@ -85,6 +86,52 @@ describe('Prince Ali Rescue, as it was', () => {
         ]);
         expect(said).toContain('Keli shows you a small key on a strong looking chain.');
         expect(said).not.toContain('Could I touch the key');
+    }, 180_000);
+
+    it('Keli says how long she has used a sword as often as she is asked, and offers the same four things each time', async () => {
+        const TRAINED = 'You must have trained a lot for this work.';
+        const chat = new Conversation(player, time);
+        /** Reads on to the next menu, and picks this from it: what was said on the way, and what it offered. A box is clicked once it stands still. */
+        const picks = async (choice: string): Promise<{ said: string; offered: string[] }> => {
+            const said = new Set<string>();
+            for (let tick = 0, last = ''; tick < 60; tick++) {
+                const shown = await chat.text();
+                const settled = shown.join('|') === last;
+                last = shown.join('|');
+                const isMenu = shown.includes('Select an Option');
+                if (settled && isMenu) {
+                    await chat.click(choice);
+                    return { said: [...said].join(' '), offered: shown };
+                }
+                if (!isMenu) {
+                    said.add(shown.join(' '));
+                }
+                if (settled && shown.includes('Click here to continue')) {
+                    await chat.click('Click here to continue');
+                    last = '';
+                } else {
+                    await time.advance(1);
+                }
+            }
+            throw new Error(`"${choice}" is never offered; the chatbox shows ${JSON.stringify(await chat.text())}`);
+        };
+        const SWORD = 'I stabbed three people before I was 6 years old.';
+        // aCLYSayRErw (29 November 2007), 3:51
+        const four = [
+            'Select an Option',
+            'What is your latest plan then?',
+            TRAINED,
+            'I think Katrine is still tougher.',
+            'I should not disturb someone as tough as you.',
+        ];
+        await i.starts('Lady Keli', 'Talk-to');
+        await picks('No I have never really heard of you.');
+        await picks(TRAINED);
+        const first = await picks(TRAINED);
+        expect(first).toEqual({ said: expect.stringContaining(SWORD), offered: four });
+        const again = await picks('I should not disturb someone as tough as you.');
+        expect(again).toEqual({ said: expect.stringContaining(SWORD), offered: four });
+        expect(await i.hearOut()).toContain('When you get a little tougher, maybe I will give you a job.');
     }, 180_000);
 
     it('11, 12: Joe tells of the bar he goes to, and is not drunk of a single beer', async () => {

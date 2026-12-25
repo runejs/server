@@ -51,6 +51,7 @@ const DAGGER = 'rs:bronze_dagger';
 
 const SMELT_ANIMATION = 899;
 const PROSPECT = 'rs:sound/prospect';
+// UNVERIFIED (MT-64), heard in no recording and on no film: mine_quick by Lost City 377 alone.
 const SWING = 'rs:sound/mine_quick';
 const ORE_COMES = 'rs:sound/mine';
 const FURNACE_ROARS = 'rs:sound/furnace';

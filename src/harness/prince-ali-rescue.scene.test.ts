@@ -215,7 +215,7 @@ describe('Prince Ali Rescue', () => {
         watch.unsubscribe();
         // The water first, the rest as she hands over the paste: gfWdQJH2Pmc (15 January 2008), 6:00 to 6:06
         expect([...packs]).toEqual(['1 1 0', '0 1 0', '0 0 1']);
-        expect(said).toContain('Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch.');
+        expect(said).toContain('Tourniquet, Fenderbaum, Tottenham, Marshmallow, MarbleArch.');
         expect(said).toContain('That will make you look good at the Varrock dances.');
         expect([held('rs:paste'), held('rs:ashes'), held('rs:bucket_of_water'), held('rs:bucket')]).toEqual([1, 0, 0, 0]);
     }, 240_000);
@@ -229,8 +229,9 @@ describe('Prince Ali Rescue', () => {
             'What is your latest plan then?',
             'Can you be sure they will not try to get him out?',
             'Could I see the key please?',
-            'Could I touch the key for a moment?',
+            'Could I touch the key for a moment please?',
         ]);
+        expect(said).toContain('Ah, I see. You must have been very skillful.');
         expect(said).toContain('Keli shows you a small key on a strong looking chain.');
         expect(said).toContain('As you touch the key, you take an imprint of it.');
         expect([held('rs:key_print'), held('rs:soft_clay')]).toEqual([1, 0]);

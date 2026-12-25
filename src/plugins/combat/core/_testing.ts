@@ -13,7 +13,13 @@ import { Position } from '@engine/world/position';
  */
 export function createCombatActor(type: ActorType = 'player', key = 'rs:goblin') {
     const harness = createActorHarness(type);
-    const interaction = { active: false, request: null as InteractionRequest | null, cancel: jest.fn(), start: jest.fn() };
+    const interaction = {
+        active: false,
+        request: null as InteractionRequest | null,
+        cancel: jest.fn(),
+        start: jest.fn(),
+        movedSince: jest.fn(() => false),
+    };
     interaction.cancel.mockImplementation(() => {
         interaction.active = false;
     });

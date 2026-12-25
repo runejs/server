@@ -27,6 +27,7 @@ addRandomEvent({
             npcs: ZOMBIES,
             comes: ({ npc }) => {
                 risesInFlames(npc, 'Brainsssss...');
+                // UNVERIFIED (MT-64), heard in no recording and on no film: zombie_moan by Lost City 377 alone.
                 player.playSound('rs:sound/zombie_moan');
             },
             after: RISES_TICKS,

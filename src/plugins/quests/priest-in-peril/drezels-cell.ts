@@ -41,6 +41,13 @@ const POUR = 'rs:sound/holy_water_pour';
 
 type Label = 'start' | 'tellMe' | 'noTime' | 'yes' | 'no';
 
+/** Whether he told the river's tale or not: GBVtthRFDoQ (5 March 2013), 4:22 to 4:25, has him ask it after "You're right, we don't." too. */
+// UNVERIFIED (CQ-101): that he did so in 2006: Lost City 377 ends the talk there.
+const willYouAidMe = (goTo: GoTo<Label>): DialogueTree => [
+    drezel => [Mood.quiz, `So what do you say adventurer? Will you aid me and all of Misthalin in foiling this Zamorakian plot?`],
+    options => [`Yes.`, [goTo('yes')], `No.`, [goTo('no')]],
+];
+
 const firstMeeting = (player: Player) => ({
     start: (goTo: GoTo<Label>): DialogueTree => [
         player => [Mood.neutral, `Hello.`],
@@ -58,7 +65,7 @@ const firstMeeting = (player: Player) => ({
         ],
         drezel => [
             Mood.happy,
-            `me up here, Misthalin would be doomed! If they should manage to desecrate the holy river Salve, we would be defenceless against Morytania!`,
+            `me up here, Misthalin would be doomed! If they should manage to desecrate the holy river Salve we would be defenceless against Morytania!`,
         ],
         player => [Mood.neutral, `How is a river a good defence then?`],
         drezel => [Mood.happy, `Well, it is a long tale, and I am not sure we have time!`],
@@ -120,7 +127,7 @@ const firstMeeting = (player: Player) => ({
         ],
         drezel => [
             Mood.neutral,
-            `In memory of this brave sacrifice my ancestors build this temple so that the land would always be free of the evil creatures`,
+            `In memory of this brave sacrifice my ancestors built this temple so that the land would always be free of the evil creatures`,
         ],
         drezel => [
             Mood.neutral,
@@ -128,7 +135,7 @@ const firstMeeting = (player: Player) => ({
         ],
         drezel => [
             Mood.neutral,
-            `They also built a statue on the river source so that all who might try and cross into Misthalin from Morytania would know that these lands are protected`,
+            `They also built a statue on the river mouth so that all who might try and cross into Misthalin from Morytania would know that these lands are protected`,
         ],
         drezel => [
             Mood.neutral,
@@ -136,11 +143,11 @@ const firstMeeting = (player: Player) => ({
         ],
         player => [
             Mood.quiz,
-            `Ok. I can see how the river protects the border, but I can't see how anything could affect that from this temple.`,
+            `Ok, I can see how the river protects the border, but I can't see how anything could affect that from this temple.`,
         ],
         drezel => [
             Mood.neutral,
-            `Well, as much as it saddens me to say so adventurer, Lord Saradomin's prescence has not been felt on the land for many years now, and even`,
+            `Well, as much as it saddens me to say so adventurer, Lord Saradomin's presence has not been felt on the land for many years now, and even`,
         ],
         drezel => [
             Mood.neutral,
@@ -148,19 +155,18 @@ const firstMeeting = (player: Player) => ({
         ],
         drezel => [
             Mood.neutral,
-            `I fear that should those Zamorakians somehow pollute the Salve and desecrate his blessings, his power might not be able to stop`,
+            `I fear that should those Zamorakians somehow pollute the Salve and desecrate his blessing, his power might not be able to stop`,
         ],
         drezel => [Mood.neutral, `the army of evil that lurks to the east, longing for the opportunity to invade and destroy us all!`],
-        drezel => [Mood.quiz, `So what do you say adventurer? Will you aid me and all of Misthalin in foiling this Zamorakian plot?`],
-        options => [`Yes.`, [goTo('yes')], `No.`, [goTo('no')]],
+        ...willYouAidMe(goTo),
     ],
-    // UNVERIFIED (CQ-73): that he leaves it at that, for the player to begin again: Lost City's. A film of this choice would settle it.
-    noTime: (): DialogueTree => [
+    noTime: (goTo: GoTo<Label>): DialogueTree => [
         player => [Mood.neutral, `You're right, we don't. It doesn't matter anyway.`],
         drezel => [
             Mood.neutral,
             `Well, let's just say if we cannot undo whatever damage has been done here, the entire land is in grave peril!`,
         ],
+        ...willYouAidMe(goTo),
     ],
     yes: (): DialogueTree => [
         player => [Mood.neutral, `Yes, of course. Any threat to Misthalin must be neutralised immediately. So what can I do to help?`],
@@ -220,36 +226,48 @@ const firstMeeting = (player: Player) => ({
 
 const EXCELLENT_TRY_IT = `Excellent work adventurer! Quickly, try it on the door, and see if it will free me!`;
 
+const BLESS_THIS_WATER = `I have some water from the Salve. It seems to have been desecrated though. Do you think you could bless it for me?`;
+
+/**
+ * He is asked of the water before he hears of any key: GBVtthRFDoQ (5 March 2013), 7:26 to 7:31, with murky water and the iron key in the
+ * pack.
+ */
+// UNVERIFIED (CQ-94): that he was asked so in 2006. Lost City 377 has no such words, and only this one film shows them.
 const lookingForTheKey = (player: Player): DialogueTree => [
     drezel => [Mood.neutral, `How goes it adventurer? Any luck in finding the key to the cell or a way of stopping the vampire yet?`],
-    ...(player.inventory.has(IRON_KEY)
+    ...(player.inventory.has(MURKY_WATER)
         ? [
-              player => [Mood.neutral, `I have this key I took from one of the monuments underground.`],
-              drezel => [Mood.happy, EXCELLENT_TRY_IT],
+              player => [Mood.neutral, BLESS_THIS_WATER],
+              drezel => [Mood.neutral, `Almost certainly adventurer, but not from inside here. You must first open my cell door!`],
           ]
-        : player.inventory.has(GOLDEN_KEY)
+        : player.inventory.has(IRON_KEY)
           ? [
-                player => [Mood.neutral, `I have this key I took from one of those Zamorakian monks!`],
+                player => [Mood.neutral, `I have this key I took from one of the monuments underground.`],
                 drezel => [Mood.happy, EXCELLENT_TRY_IT],
             ]
-          : [
-                player => [Mood.neutral, `No, not yet...`],
-                drezel => [
-                    Mood.happy,
-                    `Well don't give up adventurer! That key MUST be around here somewhere! I know none of those Zamorakians ever got very far from this building!`,
-                ],
-                player => [Mood.neutral, `How do you know that?`],
-                drezel => [
-                    Mood.happy,
-                    `I could hear them laughing about some gullible fool that they tricked into killing the guard dog at the monument.`,
-                ],
-                player => [Mood.neutral, `Oh.`],
-                drezel => [
-                    Mood.happy,
-                    `Honestly, what kind of idiot would go around killing things just because a stranger told them to? What kind of oafish, numb-skulled, dim-witted,`,
-                ],
-                player => [Mood.neutral, `Okay, OKAY, I get the picture!`],
-            ]),
+          : player.inventory.has(GOLDEN_KEY)
+            ? [
+                  player => [Mood.neutral, `I have this key I took from one of those Zamorakian monks!`],
+                  drezel => [Mood.happy, EXCELLENT_TRY_IT],
+              ]
+            : [
+                  player => [Mood.neutral, `No, not yet...`],
+                  drezel => [
+                      Mood.happy,
+                      `Well don't give up adventurer! That key MUST be around here somewhere! I know none of those Zamorakians ever got very far from this building!`,
+                  ],
+                  player => [Mood.neutral, `How do you know that?`],
+                  drezel => [
+                      Mood.happy,
+                      `I could hear them laughing about some gullible fool that they tricked into killing the guard dog at the monument.`,
+                  ],
+                  player => [Mood.neutral, `Oh.`],
+                  drezel => [
+                      Mood.happy,
+                      `Honestly, what kind of idiot would go around killing things just because a stranger told them to? What kind of oafish, numb-skulled, dim-witted,`,
+                  ],
+                  player => [Mood.neutral, `Okay, OKAY, I get the picture!`],
+              ]),
 ];
 
 const swapBucket = (player: Player, from: string, to: string): void => {
@@ -260,10 +278,7 @@ const swapBucket = (player: Player, from: string, to: string): void => {
 };
 
 const blessWater = (player: Player): DialogueTree => [
-    player => [
-        Mood.neutral,
-        `I have some water from the Salve. It seems to have been desecrated though. Do you think you could bless it for me?`,
-    ],
+    player => [Mood.neutral, BLESS_THIS_WATER],
     drezel => [Mood.neutral, `Yes, good thinking adventurer! Give it to me, I will bless it!`],
     execute(() => {
         if (player.inventory.has(MURKY_WATER)) {
@@ -293,7 +308,8 @@ const cellUnlocked = (player: Player): DialogueTree => [
                 player => [Mood.neutral, `Do you have any ideas about dealing with the vampire?`],
                 drezel => [
                     Mood.neutral,
-                    `Well, the water of the Salve should still have enough power to work against the vampyre despite what those Zamorakians might have done to it...`,
+                    // UNVERIFIED (CQ-101): Tdac7gIa-kA (6 March 2013), 7:06; Lost City 377 has "vampyre"
+                    `Well, the water of the Salve should still have enough power to work against the vampire despite what those Zamorakians might have done to it...`,
                 ],
                 drezel => [Mood.neutral, `Maybe you should try and get hold of some from somewhere?`],
             ]),

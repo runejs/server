@@ -1,0 +1,106 @@
+import { gameId } from '@engine/config/item-keys';
+import { startRegeneration } from '@plugins/combat/core/regeneration';
+import { HEROES_ARMOUR, REFUSAL as ONLY_FOR_HEROES } from '@plugins/quests/dragon-slayer/armour';
+import { DRAGON_WEAPONS, REFUSAL as ONLY_FROM_ZANARIS } from '@plugins/quests/lost-city/dragon-weapons';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+import { quester } from './util/quester';
+
+/**
+ * What quests keep shut in the world outside them, for a player who has done none, and open to one who has, where no scene of the
+ * quest's own or of the place holds it: the armour and weapons of Dragon Slayer and Lost City (Jagex's manual of 2 November 2006,
+ * articles 1745, 1827 and 1972), the five wizards' way to the essence mine (1770, 1866), and Herblore (1936).
+ */
+describe('what quests open in the world outside them', () => {
+    const WIZARDS: [npc: string, at: { x: number; y: number }][] = [
+        ['rs:aubury', { x: 3253, y: 3401 }],
+        ['rs:sedridor', { x: 3104, y: 9571 }],
+        ['rs:wizard_distentor', { x: 2594, y: 3088 }],
+        ['rs:wizard_cromperty', { x: 2683, y: 3324 }],
+        ['rs:brimstail', { x: 2409, y: 9816 }],
+    ];
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+    let q: ReturnType<typeof quester>;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 1936, leaveOutNpcSpawns: [] });
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { attack: 99, defence: 99, ranged: 99 } });
+        ({ player, time } = await scene.begin());
+        q = quester(scene, player, time);
+        await time.advance(2);
+    }, 300_000);
+
+    beforeEach(() => {
+        q.me().inventory.clear();
+    });
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    describe.each([
+        ['Dragon Slayer', 'rs:dragon_slayer', 'Wear', [...HEROES_ARMOUR], ONLY_FOR_HEROES],
+        ['Lost City', 'rs:lost_city', 'Wield', [...DRAGON_WEAPONS], ONLY_FROM_ZANARIS],
+    ] as const)('%s', (_name, quest, option, kinds, refusal) => {
+        /** Clicks it on, and gives what is said and whether it is worn. */
+        const putsOn = async (key: string): Promise<[string[], boolean]> => {
+            q.me().inventory.clear();
+            q.give({ [key]: 1 });
+            await time.advance(1);
+            await q.clicksItem(key, option);
+            const said = await q.told(3);
+            return [said, q.me().isItemEquipped(gameId(key))];
+        };
+
+        it(`lets nobody ${option.toLowerCase()} its arms before it`, async () => {
+            for (const key of kinds) {
+                expect([key, ...(await putsOn(key))]).toEqual([key, refusal, false]);
+            }
+        }, 240_000);
+
+        it('and everybody after it', async () => {
+            q.me().setQuestProgress(quest, 'complete');
+            await time.advance(3);
+            q.me().interfaceState.closeAllSlots();
+            await time.advance(1);
+            for (const key of kinds) {
+                expect([key, ...(await putsOn(key))]).toEqual([key, [], true]);
+            }
+        }, 240_000);
+    });
+
+    it.each(WIZARDS)(
+        'Rune Mysteries: %s teleports nobody to the essence mine before it',
+        async (wizard, at) => {
+            await q.goTo(at);
+            await clickInView(player, time, `npc:${q.near(wizard).worldIndex}`, 'Teleport');
+            // They wander, some of them behind a table or a wall to be walked round
+            const said: string[] = [];
+            for (let tick = 0; tick < 25 && !said.length; tick++) {
+                said.push(...(await q.told(1)));
+            }
+            expect(said).toEqual(['You need to have completed the Rune Mysteries Quest to use this feature.']);
+            expect(q.me().position.distanceBetween(q.near(wizard).position)).toBeLessThan(8);
+        },
+        120_000,
+    );
+
+    it("Druidic Ritual: a herb is not cleaned before it, but with a mature Greenman's ale", async () => {
+        q.give({ 'rs:grimy_guam': 1, 'rs:greenman_s_ale_m': 1 });
+        await time.advance(1);
+        await q.clicksItem('rs:grimy_guam', 'Identify');
+        expect(await q.told(3)).toEqual(['You cannot identify this herb.', 'You need a higher Herblore level.']);
+        // What is lent goes by one a minute, counted from the login: here from the pint on
+        startRegeneration(q.me());
+        await q.clicksItem('rs:greenman_s_ale_m', 'Drink');
+        await time.advance(4);
+        expect(q.me().skills.getLevel('herblore')).toBe(3);
+        await q.clicksItem('rs:grimy_guam', 'Identify');
+        await time.advance(3);
+        expect([q.held('rs:grimy_guam'), q.held('rs:guam_leaf')]).toEqual([0, 1]);
+    }, 120_000);
+});

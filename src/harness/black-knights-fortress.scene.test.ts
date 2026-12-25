@@ -10,6 +10,7 @@ import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { leadsTo } from './util/leads-to';
 
 /** The fade's last cover, solid black. */
 const FULL_BLACK = 317;
@@ -35,6 +36,8 @@ describe("Black Knights' Fortress", () => {
     /** Sir Amik's room upstairs in Falador's castle. */
     const BY_AMIK = { x: 2958, y: 3337, level: 2 };
     /** South of the guards' entrance, outside the fortress. */
+    /** How many tiles about the player are looked over for a way to somebody. */
+    const ON_THIS_SIDE = 1500;
     const OUTSIDE_ENTRANCE = { x: 3016, y: 3511, level: 0 };
     /** West of the entrance's own tile: from here the door is stepped to first, and is heard two ticks before it opens. */
     const BESIDE_ENTRANCE = { x: 3015, y: 3514, level: 0 };
@@ -127,19 +130,31 @@ describe("Black Knights' Fortress", () => {
         server().teleport(new Position(to.x, to.y, to.level));
         await time.advance(3);
     };
-    /** An NPC in view and in the mouse's reach: they wander, so the player waits for one to come into it. */
+    /**
+     * An NPC in view, in the mouse's reach and on this side of the walls, the nearest of its name: they wander, so the player waits for one
+     * to come. Six guards share a name, and some of them are behind the door.
+     */
     const npcInReach = async (name: string, option: string) => {
         for (let tries = 0; ; tries++) {
-            const npc = (await player.look(10)).entities.find(seen => seen.type === 'npc' && seen.name === name);
-            const menu = npc ? await player.menuFor(npc.ref).catch(() => null) : null;
-            const row = menu?.menu.find(each => each.option.startsWith(option));
-            if (npc && row) {
-                return { npc, row };
+            const { x, y, level } = server().position;
+            const away = ({ at }: { at: { x: number; y: number } }) => Math.hypot(at.x - x, at.y - y);
+            const here = (await player.look(10)).entities
+                .filter(seen => seen.type === 'npc' && seen.name === name)
+                .filter(({ at }) => leadsTo(server().instance, [x, y], [at.x, at.y], level, ON_THIS_SIDE))
+                .sort((a, b) => away(a) - away(b));
+            let shown = false;
+            for (const npc of here) {
+                const menu = await player.menuFor(npc.ref).catch(() => null);
+                const row = menu?.menu.find(each => each.option.startsWith(option));
+                if (row) {
+                    return { npc, row };
+                }
+                shown ||= !!menu;
             }
             if (tries === 20) {
                 throw new Error(`${name} never came within the player's reach for ${option}.`);
             }
-            if (npc && !menu) {
+            if (here.length && !shown) {
                 await player.camera('left', 20);
             }
             await time.advance(2);
@@ -383,7 +398,7 @@ describe("Black Knights' Fortress", () => {
         expect(lines).toContain("It's taken me FIVE YEARS, but it's almost ready.");
         expect(lines).toContain('grown by my cousin Helda who lives in Draynor Manor.');
         expect(lines).toContain('THAT would ENTIRELY wreck the potion!');
-        expect(lines).toContain('Yeth, Mithreth.');
+        expect(lines).toContain('Yeth, Mithtreth.');
         expect(stage()).toBe(2);
         expect((await operate('Grill', { x: 3026, y: 3507 }, 'Listen-at', 3)).messages).toContain("I can't hear much right now.");
     }, 180_000);

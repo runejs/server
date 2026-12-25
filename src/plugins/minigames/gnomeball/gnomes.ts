@@ -32,6 +32,7 @@ const AROUND = 34;
 
 const Seq = { catches: 200, throws: 201, knockedOver: 203, dodges: 204, getsUp: 206, misses: 207, getsUpAgain: 209, tackles: 210 };
 const PlayerSeq = { tackles: 778, isTackled: 779, misses: 780 };
+// UNVERIFIED (MT-64), heard in no recording and on no film: gnomeball_tackled_miss by Jagex's name for the sound alone.
 const Sound = { gnomeTackled: 1571, gnomeDodges: 1572, gnomeMisses: 1573, playerTackled: 1574 };
 
 /** The ticks nobody else may tackle a gnome somebody is at. */

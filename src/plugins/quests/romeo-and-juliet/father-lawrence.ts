@@ -1,4 +1,5 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { random } from '@engine/util/rng';
 import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -43,7 +44,7 @@ const sayOverhead = async (player: Player, parts: string[]): Promise<void> => {
 };
 
 const interrupting: DialogueTree = [
-    lawrence => [Mood.neutral, `"...and let Saradomin light the way for you... " Urgh!`],
+    lawrence => [Mood.neutral, `"...and let Saradomin light the way for you... "\nUrgh!`],
     lawrence => [Mood.neutral, `Can't you see that I'm in the middle of a Sermon?!`],
     player => [Mood.neutral, `But Romeo sent me!`],
     lawrence => [Mood.neutral, `But I'm busy delivering a sermon to my congregation!`],
@@ -123,28 +124,58 @@ const didYouFindTheApothecary = (player: Player): DialogueTree => [
           ] as DialogueTree)),
 ];
 
+/** To one who has not begun the quest. These words and the next are Lost City 377's, and the OSRS transcript has the same. */
+const DO_YOU_SEEK_A_QUEST: DialogueTree = [
+    lawrence => [Mood.neutral, `Hello adventurer, do you seek a quest?`],
+    options => [
+        `I am always looking for a quest.`,
+        [
+            player => [Mood.happy, `I am always looking for a quest.`],
+            lawrence => [Mood.neutral, `Well, I see poor Romeo wandering around the square. I think he may need help.`],
+            lawrence => [Mood.sad, `I was helping him and Juliet to meet,\nbut it became impossible.`],
+            lawrence => [Mood.happy, `I am sure he can use some help.`],
+        ],
+        `No, I prefer just to kill things.`,
+        [
+            player => [Mood.happy, `No, I prefer just to kill things.`],
+            lawrence => [Mood.happy, `That's a fine career in these lands.\nThere is more that needs killing every day.`],
+        ],
+        `Can you recommend a good bar?`,
+        [
+            player => [Mood.neutral, `Can you recommend a good bar?`],
+            lawrence => [Mood.angry, `Drinking will be the death of you.`],
+            lawrence => [Mood.neutral, `But the Blue Moon in the city is cheap enough.`],
+            lawrence => [Mood.happy, `And providing you buy one drink an hour they let you stay all night.`],
+        ],
+    ],
+];
+
+/** While he is not needed: until Romeo has the message, and from Juliet's drinking the potion on. */
+const inTheTimesOfWhiskey = (): DialogueTree => [
+    lawrence => [Mood.happy, `Oh to be a father in the times of whiskey.`],
+    lawrence => [Mood.happy, `I sing and I drink and I wake up in gutters.`],
+    ...((random() < 0.5
+        ? [lawrence => [Mood.happy, `Top of the morning to you.`]]
+        : [
+              lawrence => [Mood.sad, `To err is human, to forgive, quite difficult.`],
+              lawrence => [Mood.sad, `I need a think I drink.`],
+          ]) as DialogueTree),
+];
+
 export const talkToFatherLawrence: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);
     let tree: DialogueTree;
-    if (stage === 'complete') {
-        tree = [
-            player => [Mood.neutral, `Hi again!`],
-            lawrence => [Mood.happy, `I sing and I drink and I wake up in gutters.`],
-            lawrence => [Mood.happy, `Top of the morning to you.`],
-        ];
+    if (stage === Stage.notStarted) {
+        tree = DO_YOU_SEEK_A_QUEST;
     } else if (stage === Stage.passedMessage) {
         void sermon(player, npc);
         return;
     } else if (stage === Stage.spokenFather) {
         tree = [lawrence => [Mood.quiz, `Ah, have you found the Apothecary yet? Remember, Cadava potion, for Juliet.`]];
-    } else if (stage >= Stage.spokenApothecary) {
+    } else if (stage === Stage.spokenApothecary) {
         tree = didYouFindTheApothecary(player);
     } else {
-        tree = [
-            lawrence => [Mood.happy, `Oh to be a father in the times of whiskey.`],
-            lawrence => [Mood.happy, `I sing and I drink and I wake up in gutters.`],
-            lawrence => [Mood.happy, `Top of the morning to you.`],
-        ];
+        tree = inTheTimesOfWhiskey();
     }
     dialogue([player, { npc, key: 'lawrence' }], tree);
 };

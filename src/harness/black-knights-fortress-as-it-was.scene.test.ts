@@ -91,7 +91,7 @@ describe("Black Knights' Fortress, as it was", () => {
         await i.put(BY_THE_MEETING);
         await i.at('Door', DOOR_TO_THE_MEETING, 'Open');
         const said = await i.hearOut(["Ok, I won't."]);
-        expect(said).toContain("I wouldn't go in there if I were you. Those Black Knights are in an important meeting.");
+        expect(said).toContain("I wouldn't go in there if I were you. Those Black Knights are in an important meeting;");
         expect(said).toContain("They said they'd kill anyone who went in there!");
         expect(said).toContain("I don't care. I'm going in anyway.");
         expect((await player.look(0)).self.position.x).toBeLessThan(DOOR_TO_THE_MEETING.x);

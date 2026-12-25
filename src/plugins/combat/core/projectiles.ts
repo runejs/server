@@ -19,6 +19,9 @@ const VIEW_DISTANCE = 15;
  */
 export const CYCLES_PER_TICK = 30;
 
+/** The three that hold: Lost City 377's, and 116 of 143 recorded, set out at cycle 75 and there at 46 and ten a tile. */
+const HOLDING: ProjectileProfile = { ...SPELL, startHeight: 45, endHeight: 0, delay: 75, length: -29 };
+
 /**
  * Spells whose projectile flies otherwise, as their magic.dbtable rows have it: the other curses and Iban Blast leave
  * lower, the binding spells come down to the ground, Crumble Undead flies low and slow. The Ancient Magicks (2005, not in
@@ -34,9 +37,9 @@ const SPELL_PROFILES: Record<string, ProjectileProfile> = {
     'rs:stun': { ...SPELL, startHeight: 36 },
     'rs:vulnerability': { ...SPELL, startHeight: 36 },
     'rs:iban_blast': { ...SPELL, startHeight: 36 },
-    'rs:bind': { ...SPELL, startHeight: 45, endHeight: 0 },
-    'rs:snare': { ...SPELL, startHeight: 45, endHeight: 0 },
-    'rs:entangle': { ...SPELL, startHeight: 45, endHeight: 0 },
+    'rs:bind': HOLDING,
+    'rs:snare': HOLDING,
+    'rs:entangle': HOLDING,
     'rs:crumble_undead': { startHeight: 31, endHeight: 31, delay: 46, slope: 16, length: 0, offset: 64, step: 5 },
     ...Object.fromEntries(
         ['ice_rush', 'ice_burst', 'ice_barrage', 'blood_rush', 'blood_blitz', 'shadow_rush', 'shadow_blitz'].map(spell => [

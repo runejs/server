@@ -418,6 +418,7 @@
     },
     "rs:elvarg": {
         "extends": "rs:dragon_base",
+        "___source": "Her 80 hitpoints: tip.it (8 November 2006) and OSRS; Lost City 377 has 120. Counted on zmYEl97Smxs (21 July 2006), 1:46 to 3:44: 52 off her and 0.35 of her bar left, and later 0.25 left and just 20 more to her death.",
         "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
@@ -428,8 +429,6 @@
         },
         "combat": {
             "death_ticks": 3,
-            "falls_after": 1,
-            "___falls_after": "She rears 1.1 to 1.2 seconds after the last blow on films of 16 September and 5 December 2006 (FZZRg4PFBj8, 0:42.9 to 0:44.0; VPxaojkZOF4, 5:29.2 to 5:30.4), and her own death, 4642, does so 0.48 seconds in: it begins a tick after the blow.",
             "max_range": 7,
             "dragonfire": {
                 "chance": 0.25,

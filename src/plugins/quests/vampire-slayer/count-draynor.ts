@@ -178,7 +178,7 @@ const driveStakeIn = async (count: Npc, player: Player): Promise<void> => {
     }
     STAKE_MESSAGES.staked.forEach(message => player.sendMessage(message));
     player.playAnimation(STAKE_ANIMATION);
-    void die(count, player);
+    void die(count, player, { atOnce: true });
     // The stake is gone, so the quest is done though they leave the world before the scroll
     const complete = evenIfTheyLeave(player, () => {
         if (stageOf(player) !== 'complete') {

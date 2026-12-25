@@ -83,6 +83,7 @@ export const landingFor = (player: Player): Position | null => {
 const LIES_TICKS = 200;
 /** Lost City's coord_projectile(…, 35, 0, 14, 16, -2, 64, 10): it leaves after 14 cycles, and takes ten a tile. */
 const HEADS_FLIGHT: Flight = { from: 35, to: 0, delay: 14, slope: 16, length: -2, offset: 64, step: 10 };
+// UNVERIFIED (MT-64), heard in no recording and on no film: attach_handle, lost_pickaxe by Lost City 377 alone.
 const LOST_SOUND = 'rs:sound/lost_pickaxe';
 
 /** How a thing flies from the player to a tile, by a projectile's numbers. */

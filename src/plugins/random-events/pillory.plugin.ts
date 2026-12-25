@@ -20,9 +20,10 @@ import { type Stay, roomEvent, stayIn, things } from './core/rooms';
  * The tramp's throws, the sounds, the words and the ticks at the end are recorded in OSRS (559, 1108 and 1840); the window and its four
  * shapes, locks and keys, are the cache's. The rewards are the RuneScape wiki's (9 April 2007), with the OSRS wiki's odds.
  *
+ * Whoever passes may pelt the prisoner as well (items/rotten-tomatoes.plugin.ts).
+ *
  * UNVERIFIED (MR-73): what the guard says as he comes, which is OSRS's; and what one is told who comes to the lock too soon. That a
- * wrong key has the keys swing faster (RuneHQ, 28 May 2006), and that other players may pelt the prisoner with the tomatoes sold by the
- * cages, are not built. A film of any would settle it.
+ * wrong key has the keys swing faster (RuneHQ, 28 May 2006) is not built. A film of any would settle it.
  */
 const KEY = 'pillory';
 const GUARD = 'rs:pillory_guard';
@@ -46,6 +47,8 @@ const BUTTONS = [6, 7, 8];
 const LOCKS = [9, 10, 11, 12, 13, 14];
 const BOLTS = [15, 16, 17, 18, 19, 20];
 const OPEN_VARP = 531;
+/** Off the screen, for a lock there is not: the client hides whole layers only, and these are models. */
+const AWAY = 1000;
 const Seq = { BOLT_SHUT: 4135, BOLT_OPEN: 4134, THROWS: 385 };
 /** The four shapes: the lock for each, and its key. */
 const SHAPES = [0, 1, 2, 3].map(shape => ({ lock: 9753 + shape, key: 9749 + shape }));
@@ -90,7 +93,7 @@ const showsLock = (player: Player, lock: Lock): void => {
     BOLTS.forEach((bolt, place) => {
         client.playWidgetAnimation(WINDOW, bolt, place < lock.opened ? Seq.BOLT_OPEN : Seq.BOLT_SHUT);
         for (const child of [bolt, LOCKS[place]]) {
-            player.modifyWidget(WINDOW, { childId: child, hidden: place >= lock.locks });
+            client.moveWidgetChild(WINDOW, child, 0, place < lock.locks ? 0 : AWAY);
         }
     });
 };

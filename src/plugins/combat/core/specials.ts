@@ -1,9 +1,8 @@
 import type { ItemDetails } from '@engine/config/item-config';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
-import { isNpc } from '@engine/world/actor/util';
 import { attackStyleTables, weaponStyleOf } from './attack-styles';
-import { npcSoundsOf, playFightSound } from './sounds';
+import { playFightSound } from './sounds';
 import { wieldedWeapon } from './weapons';
 
 /**
@@ -47,8 +46,8 @@ export interface SpecialShow {
 const GRAPHIC_HEIGHT = 96;
 
 /**
- * Shows a special: its animation and graphic, its sound to the attacker and to a player it strikes, and to the attacker the cry of
- * an NPC, at once as with a plain blow. Recorded in OSRS: 63 of 63 of the dragon dagger's, 42 of 42 of the battleaxe's and 20 of 20
+ * Shows a special: its animation and graphic, and its sound to the attacker and to a player it strikes. An NPC cries out as the hit
+ * lands, as from any blow (hits.ts). Recorded in OSRS: 63 of 63 of the dragon dagger's, 42 of 42 of the battleaxe's and 20 of 20
  * of the halberd's have theirs, in the tick of the animation; the others' are Lost City 377's (specwep.rs2, specs/).
  */
 export const showSpecial = (attacker: Player, target: Actor | null, show: SpecialShow): void => {
@@ -60,9 +59,6 @@ export const showSpecial = (attacker: Player, target: Actor | null, show: Specia
         return;
     }
     playFightSound([target], show.targetHears ?? show.sound);
-    if (isNpc(target)) {
-        playFightSound([attacker], npcSoundsOf(target).defend);
-    }
 };
 
 const handlers = new Map<string, SpecialAttackHandler>();

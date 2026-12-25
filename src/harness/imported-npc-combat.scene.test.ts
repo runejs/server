@@ -254,8 +254,8 @@ describe.each([
 
 /**
  * The Fire Wizard's Fire Strike (1162, max 4), struck first as it is not aggressive. Its spell lands or splashes by the
- * dice, so they are fixed: each roll comes out half-way. At Defence 1 the wizard's roll is then the higher, for 2 of its 4;
- * at 99 the player's is.
+ * dice, so they are fixed: each roll comes out just short of half-way, which picks it and not his Weaken. At Defence 1 the wizard's
+ * roll is then the higher, for 2 of its 4; at 99 the player's is.
  */
 describe.each([
     ['lands on a player with Defence 1, for 2', 1, 101, [2]],
@@ -271,7 +271,7 @@ describe.each([
         scene.placePlayer({ at: AT, skills: { defence, hitpoints: 99 } });
         await scene.spawnNpc('rs:fire_wizard', { x: AT.x + 1, y: AT.y }, 'WEST', { respawn: false });
         const { player, time } = await scene.begin();
-        rollAlways(0.5);
+        rollAlways(0.49);
         const wizard = (await player.look(3)).entities.find(entity => entity.type === 'npc' && entity.name === 'Fire Wizard')!;
         await player.click(wizard.ref, 'Attack');
         const cast = await time.until({ observation: 'npc.animation', where: { animation: CAST }, maxTicks: 20 });

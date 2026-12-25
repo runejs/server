@@ -346,7 +346,7 @@ describe('Goblin Diplomacy', () => {
     it('has Grubfoot try on the orange armour, which the generals do not like', async () => {
         await goTo(BY_THE_GENERALS);
         heard.splice(0);
-        const said = await talkTo('General Bentnoze', [NOT_FAT, 'I have some orange armour here.']);
+        const said = await talkTo('General Bentnoze', [NOT_FAT, 'I have some orange armour here']);
         expect(said).toContain('Grubfoot!');
         expect(said).toContain('Grubfoot goes into the changing room...');
         expect(said).toContain('...And emerges wearing orange armour.');
@@ -376,7 +376,7 @@ describe('Goblin Diplomacy', () => {
 
     it('settles the argument with the plain brown armour, and completes the quest', async () => {
         const craftingBefore = server().skills.crafting.exp;
-        const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here.']);
+        const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here']);
         expect(said).toMatch(/your crafting level is now/i);
         // The scroll stands over the hut, the player still on its stage, until it is closed
         expect(scrollOverTheHut).toBe(true);

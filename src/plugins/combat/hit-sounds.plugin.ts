@@ -6,6 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { blockSoundsOf } from './block-sounds';
 
+// UNVERIFIED (MT-64), heard in no recording and on no film: female_hit2 by Lost City 377 alone.
 /**
  * A player who takes damage cries out (LC 377 player/scripts/damage.rs2, `~human_hit_sound`): a man one of
  * `human_hit2`, `human_hit3`, `human_hit4`, a woman `female_hit` or `female_hit2`, at random, twenty client cycles on.

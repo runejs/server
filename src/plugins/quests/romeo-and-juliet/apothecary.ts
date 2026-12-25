@@ -34,6 +34,7 @@ const strengthPotion = (player: Player): DialogueTree => {
             player => [Mood.neutral, `Ok, I'll look out for them.`],
         ];
     }
+    // UNVERIFIED (MR-94): "Certainly, just hand over the ingredients and 5 coins.", here and below, and the message about the 5 gold coins, are 2009scape's alone. A film would settle it.
     if (player.hasCoins(STRENGTH_POTION_FEE) === -1) {
         // 2009scape ends the talk here with a game message
         return [
@@ -63,7 +64,9 @@ const strengthPotion = (player: Player): DialogueTree => {
 };
 
 const brewsPotions = (player: Player): DialogueTree => [
-    apothecary => [Mood.neutral, `I am the Apothecary. I brew potions. Do you need anything specific?`],
+    // Two boxes, as Lost City 377 has them and aY_iTO5mqSo (26 February 2013), 11:11
+    apothecary => [Mood.neutral, `I am the Apothecary.`],
+    apothecary => [Mood.neutral, `I have potions to brew. Do you need anything specific?`],
     options => [
         `Can you make a strength potion?`,
         strengthPotion(player),
@@ -79,6 +82,7 @@ const brewsPotions = (player: Player): DialogueTree => [
         ],
         `Can you make a potion that makes it seem like I'm dead?`,
         [
+            // UNVERIFIED (MR-94): this question and his two answers are 2009scape's words alone. A film would settle it.
             player => [Mood.neutral, `Can you make a potion that makes it seem like I'm dead?`],
             apothecary => [
                 Mood.neutral,
@@ -92,10 +96,8 @@ const brewsPotions = (player: Player): DialogueTree => [
 
 /**
  * What he is asked about the berries: the menu is on three films (LoKzbkkwbfM, 30 July 2007, 8:19; VjKTYp7oDaY, 12 November 2007, 0:56;
- * 2ITKaS_a2Qg, 26 November 2007, 2:01).
- *
- * UNVERIFIED (CQ-93): his three answers, and that the menu comes back after each. They are the OSRS wiki's transcript alone; on the films
- * nobody asks. A film before 2008 of somebody who does would settle them.
+ * 2ITKaS_a2Qg, 26 November 2007, 2:01), his three answers and the menu that comes back after each on aY_iTO5mqSo (26 February 2013), 7:04 to
+ * 7:26.
  */
 const aboutTheBerries: DialogueTree = [
     (options, tag_BERRY_QUESTIONS) => [
@@ -126,7 +128,7 @@ const aboutTheBerries: DialogueTree = [
             player => [Mood.quiz, `How are these berries dangerous?`],
             apothecary => [
                 Mood.neutral,
-                `Hmm, they're generally okay, but if handled improperly they can be a bit nasty. And I certainly wouldn't advise drinking the potion!`,
+                `Hmm, they're generally Ok, but if handled improperly they can be a bit nasty. And I certainly wouldn't advise drinking the potion!`,
             ],
             goto('tag_BERRY_QUESTIONS'),
         ],
@@ -135,17 +137,28 @@ const aboutTheBerries: DialogueTree = [
     ],
 ];
 
+/** Asked for the potion, he sends them for the berries; the quest goes on from there. */
 const lawrenceSentMe = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Apothecary. Father Lawrence sent me.`],
     player => [Mood.neutral, `I need a Cadava potion to help Romeo and Juliet.`],
     apothecary => [Mood.neutral, `Cadava potion. It's pretty nasty. And hard to make.`],
-    apothecary => [Mood.neutral, `Wing of rat, tail of frog. Ear of snake and horn of dog.`],
+    apothecary => [Mood.neutral, `Wing of rat, tail of frog.\nEar of snake and horn of dog.`],
     apothecary => [Mood.neutral, `I have all that, but I need some Cadava berries.`],
     apothecary => [Mood.neutral, `You will have to find them while I get the rest ready.`],
     apothecary => [Mood.neutral, `Bring them here when you have them. But be careful. They are nasty.`],
     execute(() => player.setQuestProgress(QUEST_ID, Stage.spokenApothecary)),
-    ...aboutTheBerries,
 ];
+
+/**
+ * UNVERIFIED (ST-2): one who has the berries already gives them at once, as Old School's transcript has it; Lost City 377 ends the talk
+ * at "Bring them here when you have them." A film of somebody who comes with berries would settle it.
+ */
+const hasThemAlready = (player: Player): DialogueTree => [
+    ...lawrenceSentMe(player),
+    player => [Mood.neutral, `Conveniently, I have some here.`],
+];
+
+const broughtTheBerries: DialogueTree = [apothecary => [Mood.happy, `Well done. You have the berries.`]];
 
 /**
  * The Apothecary mixes the potion in a burst of smoke, on film (QSFUImmUpKs, 7 June 2007, 3:52): human_apothecary_create_potion, the 435
@@ -159,14 +172,11 @@ const SMOKEPUFF_LARGE = { id: 188, height: 64, delay: 0 };
 const MIXES_AFTER_TICKS = 1;
 const MIXES_FOR_TICKS = 2;
 
-const makesThePotion = async (player: Player, npc: Npc): Promise<void> => {
+const makesThePotion = async (player: Player, npc: Npc, before: DialogueTree): Promise<void> => {
     const apothecary = { npc, key: 'apothecary' };
     const handedOver = await dialogue(
         [player, apothecary],
-        [
-            apothecary => [Mood.happy, `Well done. You have the berries.`],
-            item => [CADAVA_BERRIES, `You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.`],
-        ],
+        [...before, item => [CADAVA_BERRIES, `You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.`]],
     );
     if (!handedOver) {
         return;
@@ -199,14 +209,20 @@ export const talkToApothecary: npcInteractionActionHandler = ({ player, npc }) =
     const stage = stageOf(player);
     let tree: DialogueTree;
     if (stage === Stage.spokenFather) {
-        tree = lawrenceSentMe(player);
+        if (carries(player, CADAVA_BERRIES)) {
+            void makesThePotion(player, npc, hasThemAlready(player));
+            return;
+        }
+        tree = [...lawrenceSentMe(player), ...aboutTheBerries];
     } else if (stage === Stage.spokenApothecary && !carriesOrBanks(player, CADAVA_POTION)) {
         if (carries(player, CADAVA_BERRIES)) {
-            void makesThePotion(player, npc);
+            void makesThePotion(player, npc, broughtTheBerries);
             return;
         }
         tree = [apothecary => [Mood.neutral, `Keep searching for those Cadava berries. They're needed for the potion.`]];
     } else {
+        // UNVERIFIED (ST-1): to one who has the potion, or has given it to Juliet, he says no more than this in Lost City 377. Old School's
+        // transcript has "Thank you for the Cadava potion." and "I gave Juliet the Cadava potion.", under a menu of today's. A film would settle it.
         tree = brewsPotions(player);
     }
     dialogue([player, { npc, key: 'apothecary' }], tree);

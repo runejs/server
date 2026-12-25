@@ -1,0 +1,67 @@
+{
+    "quest": "rs:cooks_assistant",
+    "people": [
+        {
+            "npc": "rs:lumbridge_castle_cook",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        ["npc: What am I to do?", "MENU What's wrong? | Can you make me a cake? | You don't look very happy. | Nice hat!"]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "says": [
+                        [
+                            "npc: How are you getting on with finding the ingredients?",
+                            "player: I haven't got any of them yet, I'm still looking.",
+                            "npc: Please get the ingredients quickly. I'm running out of time! The Duke will throw me into the streets!",
+                            "box: You still need to get: A bucket of milk. A pot of flour. An egg.",
+                            "MENU I'll get right on it. | Can you remind me how to find these things again?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "carried": ["rs:egg", "rs:bucket_of_milk", "rs:pot_of_flour"],
+                    "says": [
+                        [
+                            "npc: How are you getting on with finding the ingredients?",
+                            "player: Here's a bucket of milk.",
+                            "player: Here's a pot of flour.",
+                            "player: Here's a fresh egg.",
+                            "npc: You've brought me everything I need! I am saved! Thank you!",
+                            "player: So do I get to go to the Duke's Party?",
+                            "npc: I'm afraid not, only the big cheeses get to dine with the Duke.",
+                            "player: Well, maybe one day I'll be important enough to sit on the Duke's table.",
+                            "npc: Maybe, but I won't be holding my breath."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [50],
+                    "carried": ["rs:egg"],
+                    "says": [
+                        [
+                            "npc: How are you getting on with finding the ingredients?",
+                            "player: Here's a fresh egg.",
+                            "npc: Thanks for the ingredients you have got so far, please get the rest quickly. I'm running out of time! The Duke will throw me into the streets!",
+                            "box: You still need to get: A bucket of milk. A pot of flour.",
+                            "MENU I'll get right on it. | Can you remind me how to find these things again?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: How is the adventuring going, my friend?",
+                            "MENU I am getting strong and mighty. | I keep on dying. | Can I use your range?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

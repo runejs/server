@@ -108,7 +108,8 @@ const incredible = (player: Player): DialogueTree => [
     ],
     wizard => [
         Mood.neutral,
-        `and if my suspicions are correct. I will let you into the knowledge of one of the greatest secrets this world has ever known! A secret so powerful that it destroyed the`,
+        // khWXGF8spNs (21 July 2007), 1:22, and gJPNBdiyTCA (18 May 2008), 2:49; Lost City 377 has a full stop
+        `and if my suspicions are correct, I will let you into the knowledge of one of the greatest secrets this world has ever known! A secret so powerful that it destroyed the`,
     ],
     wizard => [
         Mood.neutral,
@@ -277,7 +278,7 @@ const packageDelivered = (player: Player): DialogueTree => [
 const theSecret: DialogueTree = [
     wizard => [
         Mood.neutral,
-        `Well, before you hand them over to me, as you have been nothing but truthful with me to this point, and I admire that in an adventurer, I will let you into the secret of our research.`,
+        `Well, before you hand them over to me, as you\nhave been nothing but truthful with me to this point,\nand I admire that in an adventurer, I will let you\ninto the secret of our research.`,
     ],
     wizard => [
         Mood.neutral,
@@ -307,7 +308,7 @@ const theSecret: DialogueTree = [
     ],
     wizard => [
         Mood.neutral,
-        `teleportation spell that he had never come across before. To his shock, when cast it took him to a strange rock he had never encountered before... yet that felt strangely familiar...`,
+        `teleportation spell that he had never come across\nbefore. To his shock, when cast it took him to a\nstrange rock he had never encountered before...\nyet that felt strangely familiar...`,
     ],
     wizard => [
         Mood.neutral,
@@ -328,11 +329,11 @@ const theSecret: DialogueTree = [
     ],
     wizard => [
         Mood.neutral,
-        `And this is not all! By finding other talismans similar to this one, you will eventually be able to craft every rune that is available on this world! Just`,
+        `And this is not all! By finding other talismans similar\nto this one, you will eventually be able to craft every\nrune that is available on this world! Just`,
     ],
     wizard => [
         Mood.neutral,
-        `as our ancestors did! I cannot stress enough what a find this is! Now, due to the risks involved of letting this mighty power fall into the wrong hands`,
+        `as our ancestors did! I cannot stress enough what a\nfind this is! Now, due to the risks involved of letting\nthis mighty power fall into the wrong hands`,
     ],
     wizard => [
         Mood.neutral,

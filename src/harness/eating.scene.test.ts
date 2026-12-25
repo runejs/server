@@ -195,7 +195,9 @@ describe('foods once uneatable', () => {
                 continue;
             }
             const { said } = await eat(key);
-            if (said.length === 0 || said.some(line => line === NOTHING || /consum|clock|special/.test(line))) {
+            // Evil Bob's fish are refused in a box (random-events-every-click.scene reads it)
+            const inABox = !!kitchen.cook.interfaceState.getWidget('chatbox');
+            if ((said.length === 0 && !inABox) || said.some(line => line === NOTHING || /consum|clock|special/.test(line))) {
                 silent.push(`${key}: ${said.join(' / ')}`);
             }
             await kitchen.wait(1);
