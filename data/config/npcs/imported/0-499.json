@@ -4478,7 +4478,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -4559,7 +4560,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -4640,7 +4642,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
