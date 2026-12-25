@@ -1,8 +1,5 @@
-import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import type { ObjectInteractionAction, objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
-import { randomBetween } from '@engine/util/rng';
-import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
@@ -51,11 +48,6 @@ const DRAWERS = { closed: 3816, open: 3817 };
 const OPEN_DRAWERS = { animation: 536, sound: 'rs:sound/cupboard_open' };
 const SHUT_DRAWERS = { animation: 535, sound: 'rs:sound/cupboard_close' };
 const DRAWERS_STAY_OPEN = standsFor(300);
-
-const GUARDS = [1142, 1143, 1144, 1145, 1146, 1147, 1148, 1149, 1150].map(id => `rs:guard:${id}`);
-const SNORE = 'rs:sound/troll_snore';
-const SNORES_EVERY = [8, 16] as const;
-const HEARD_WITHIN = 4;
 
 /**
  * "To gain access to the Troll Stronghold you must start the Troll Stronghold quest" (Jagex's Knowledge Base, article 2659, as of
@@ -129,17 +121,6 @@ const searchDrawers: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage("You don't find anything.");
 };
 
-const snore: npcInitActionHandler = ({ npc }) => {
-    const sleep = async (): Promise<void> => {
-        while (npc.exists) {
-            await npc.tickQueue.requestTicks({ ticks: randomBetween(...SNORES_EVERY), pausable: true });
-            activeWorld.playLocationSound(npc.position, npc.instance.instanceId, SNORE, 1, HEARD_WITHIN);
-        }
-    };
-    // Gone from the world: it sleeps no more
-    sleep().catch(() => undefined);
-};
-
 const hook = (ids: number[], options: string, handler: objectInteractionActionHandler, scriptArriveDelay = false): PluginHook => ({
     type: 'object_interaction',
     objectIds: ids.map(id => `rs:object/${id}`),
@@ -164,7 +145,6 @@ const plugin: ContentPlugin = {
         hook([DRAWERS.closed], 'open', openDrawers, true),
         hook([DRAWERS.open], 'close', shutDrawers, true),
         hook([DRAWERS.open], 'search', searchDrawers, true),
-        { type: 'npc_init', npcs: GUARDS, handler: snore },
     ],
 };
 
