@@ -1,6 +1,6 @@
+import { questProgressOf } from '@engine/action/hook/hook-filters';
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { widgets } from '@engine/config/config-handler';
-import { questProgressOf } from '@engine/action/hook/hook-filters';
 import { questMap } from '@engine/plugins/loader';
 import { textWidth, wrapText } from '@engine/util/strings';
 import { type Quest, journalEntryFor } from '@engine/world/actor/player/quest';
@@ -43,7 +43,7 @@ export const handler: buttonActionHandler = async ({ player, buttonId }) => {
         lines = ['Invalid Quest Stage'];
     }
 
-    player.modifyWidget(widgets.questJournal, { childId: 2, text: '@dre@' + quest.name });
+    player.modifyWidget(widgets.questJournal, { childId: 2, text: '@dre@' + (quest.journalTitle ?? quest.name) });
 
     for (let i = 0; i <= 100; i++) {
         if (i === 0) {
