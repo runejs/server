@@ -24,7 +24,7 @@ describe("The Knight's Sword", () => {
     const BY_THURGO = { x: 3000, y: 3143, level: 0 };
     const CUPBOARD = { x: 2984, y: 3336 };
     const BY_CUPBOARD = { x: 2984, y: 3335, level: 2 };
-    const ACROSS_THE_BEDROOM = { x: 2982, y: 3332, level: 2 };
+    const ACROSS_THE_BEDROOM = { x: 2981, y: 3335, level: 2 };
     /** Out by the stairs, the other side of the wall. */
     const AWAY_FROM_CUPBOARD = { x: 2979, y: 3338, level: 2 };
     const BLURITE_ROCK = { x: 3059, y: 9564 };
