@@ -22,6 +22,8 @@ import { type Crop, type Kind, charges, clear, cropOn, isGrown, patchOf, places 
  * Their words are the OSRS wiki's transcripts of Kragen (rev 15033305), Fayeth (15255750) and Taria (14784511), the RuneScape wiki's where OSRS
  * has none or has a newer thing in them: which allotment, the four farming areas, where fruit trees grow, the spirit trees' gnomes.
  *
+ * His calm face as he takes his charge is recorded in OSRS, four times.
+ *
  * UNVERIFIED (MR-85): that they are the words of 2006; how the charges are said that no transcript has; the moods; that a charge is taken as things
  * and not as bank notes; and that a tree is chopped down for one whose health has been checked. A film of a gardener paid would settle most.
  */
@@ -145,7 +147,7 @@ const talkOf = (player: Player, npc: Npc): Page => {
                     player => [Mood.happy, `Okay, it's a deal.`],
                     execute(() => pays(object, items)),
                     gardener => [
-                        Mood.happy,
+                        Mood.neutral,
                         `That'll do nicely, ${titleOf(player)}. Leave it with me - I'll make sure that patch grows for you.`,
                     ],
                 ],

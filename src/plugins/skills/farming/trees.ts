@@ -53,7 +53,7 @@ const setSlot = (player: Player, slot: number, key: string): void => {
 export const fillsPot = async (player: Player, object: string): Promise<void> => {
     const { crop, scarecrow, weeds } = patchOf(farmOf(player), object);
     if (crop || scarecrow) {
-        player.sendMessage('You can only fill a plant pot from an empty farming patch.');
+        player.sendMessage('You can only fill a plantpot from an empty farming patch.');
     } else if (weeds > 0) {
         player.sendMessage('This patch needs weeding first.');
     } else if (hasTool(player, TROWEL)) {
@@ -102,6 +102,12 @@ const watersPot = (used: ItemOnItemAction): void => {
 
 /** What is used on what, in the pack. */
 export const POTTING = [
+    {
+        items: [...SEEDS.keys()].map(item1 => ({ item1, item2: POT })),
+        handler: ({ player }: ItemOnItemAction): void => {
+            player.sendMessage('You should fill this plantpot with soil from an empty patch first.');
+        },
+    },
     { items: [...SEEDS.keys()].map(item1 => ({ item1, item2: POT_OF_SOIL })), handler: sowsInPot },
     { items: [...SOWN.keys()].flatMap(item1 => CANS.map(item2 => ({ item1, item2 }))), handler: watersPot },
 ];
@@ -216,6 +222,10 @@ export const picksFruit = async (player: Player, object: string): Promise<void> 
         patch.fruit--;
         growsAgain(farm, object, Date.now());
         shows(player, object);
+        if (patch.fruit > 0 && !player.inventory.hasSpace()) {
+            player.sendMessage('You have run out of inventory space.');
+            return;
+        }
         if (patch.fruit > 0 && !(await goesOn(player, 1))) {
             return;
         }

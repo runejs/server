@@ -93,16 +93,16 @@ type Talk = Parameters<typeof dialogue>[1];
 
 const asksForHelp = (child: 'laddie' | 'lassie'): Talk => [
     arnav => [
-        Mood.happy,
+        Mood.neutral,
         `Ah, hello there, ${child}! Did ye know that your little farmin' patch there is the exact spot where I once buried an old treasure chest of mine.`,
     ],
     arnav => [
-        Mood.happy,
+        Mood.neutral,
         `Problem is, these old hands o'mine aren't as useful as they used t'be, and the lock on that chest is a little bit too fiddly for ol' Cap'n Arnav. Could you help me out?`,
     ],
-    player => [Mood.happy, `Yes, I'll help you unlock your chest.`],
+    player => [Mood.neutral, `Yes, I'll help you unlock your chest.`],
     arnav => [
-        Mood.happy,
+        Mood.neutral,
         `There are three columns. What you need to do for me is to match up each picture with the word underneath the column, and then unlock the chest. Well - good luck to you, matey.`,
     ],
 ];
@@ -154,7 +154,7 @@ const thanks = async (visit: Visit): Promise<void> => {
     await tells(
         player,
         npc,
-        Mood.happy,
+        Mood.neutral,
         "Ah, well done matey, that's the right combination. Here, have a little somethin' for helpin' me out.",
     );
 };

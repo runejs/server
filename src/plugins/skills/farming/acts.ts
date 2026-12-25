@@ -35,7 +35,7 @@ import { CANS } from './shed';
  * or a seed was used on it.
  *
  * The swings, their sounds and ticks, and the lines for planting, treating, harvesting, digging out and looking at a patch are recorded in
- * OSRS (1108, 1846, 1858, 2855 and 3282). Experience for compost: tip.it, 31 October 2006.
+ * OSRS (1108, 1846, 1858, 2855 and 3282, and those TSPS read). Experience for compost: tip.it, 31 October 2006.
  *
  * UNVERIFIED (MR-78): the lines that refuse something, those for an ill and a dead crop, the question before a living one is dug up, the four
  * experience a weed gives, and how long the cure takes: OSRS's, or ours where it has none. A film of anyone farming in 2006 would settle them.
@@ -311,16 +311,17 @@ export const digsOut = async (player: Player, object: string, roots: (crop: Crop
     if (turnTaken(player, 'rs:spade')) {
         return;
     }
-    player.sendMessage('You start digging the farming patch...');
+    const { stump, scarecrow } = patch;
+    const stumpCalled = cropOn(patch)?.kind === 'fruit tree' ? 'fruit tree stump' : 'tree stump';
+    player.sendMessage(stump ? `You start digging up the ${stumpCalled}.` : 'You start digging the farming patch...');
     swings(player, Seq.DIGS, 'digspade');
     if (!(await goesOn(player, 3))) {
         return;
     }
     swings(player, Seq.DIGS, 'digspade');
-    if (!(await goesOn(player, 2))) {
+    if (!(await goesOn(player, stump ? 1 : 2))) {
         return;
     }
-    const { stump, scarecrow } = patch;
     const crop = cropOn(patch);
     clear(farm, object, Date.now());
     shows(player, object);
@@ -330,7 +331,7 @@ export const digsOut = async (player: Player, object: string, roots: (crop: Crop
     if (stump && crop) {
         roots(crop);
     }
-    player.sendMessage('You have successfully cleared this patch for new crops.');
+    player.sendMessage(stump ? `You dig up the ${stumpCalled}.` : 'You have successfully cleared this patch for new crops.');
 };
 
 /** "Make and place a scarecrow", by the skill's own guide. */
@@ -383,10 +384,14 @@ const picksAll = async (player: Player, object: string, crop: Crop): Promise<voi
         player.sendMessage("You don't have enough inventory space to do that.");
         return;
     }
-    swings(player, Seq.PICKS_FLOWER, 'farming_pick');
+    const isBelladonna = crop.kind === 'belladonna';
+    swings(player, isBelladonna ? Seq.PICKS_HERB : Seq.PICKS_FLOWER, 'farming_pick');
     if ((await takes(player, 3)) && isGrown(patchOf(farmOf(player), object))) {
         for (let picked = 0; picked < crop.amount!; picked++) {
             player.giveItem(gameId(crop.produce!));
+        }
+        if (isBelladonna) {
+            player.sendMessage('You pick some Deadly Nightshade.');
         }
         player.skills.addExp('farming', crop.harvesting!);
         emptied(player, object);
@@ -418,7 +423,11 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
         player.sendMessage("You don't have enough inventory space to do that.");
         return;
     }
-    player.sendMessage(`You begin to harvest the ${called(object)}.`);
+    // Mushrooms are picked, with a line for each
+    const isPicked = crop.picks !== undefined;
+    if (!isPicked) {
+        player.sendMessage(`You begin to harvest the ${called(object)}.`);
+    }
     const [animation, sound] = SWINGS[crop.kind] ?? [Seq.DIGS, 'digspade'];
     const patch = patchOf(farm, object);
     while (patch.lives) {
@@ -441,6 +450,9 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
         if (!sound) {
             player.playSound('rs:sound/pick');
         }
+        if (isPicked) {
+            player.sendMessage('You pick a Bittercap mushroom.');
+        }
         player.skills.addExp('farming', crop.harvesting!);
         if (takesALife(player, crop)) {
             patch.lives--;
@@ -448,7 +460,13 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
         }
         if (patch.lives === 0) {
             emptied(player, object);
-            player.sendMessage(`The ${called(object)} is now empty.`);
+            if (!isPicked) {
+                player.sendMessage(`The ${called(object)} is now empty.`);
+            }
+            return;
+        }
+        if (!player.inventory.hasSpace()) {
+            player.sendMessage('You have run out of inventory space.');
             return;
         }
         if (!(await goesOn(player, 2))) {
@@ -484,5 +502,9 @@ export const inspects = (player: Player, object: string): void => {
     const patch = patchOf(farmOf(player), object);
     const soil = patch.compost ? `The soil has been treated with ${patch.compost}.` : 'The soil has not been treated.';
     // One line in the recordings: more than the chatbox of 2006 is wide
-    player.sendMessage([`This is ${aOrAn(called(object))}. ${soil}`, growthOf(patch)]);
+    player.sendMessage([
+        `This is ${aOrAn(called(object))}. ${soil}`,
+        growthOf(patch),
+        ...(patch.paid ? ['A nearby gardener is looking after this patch for you.'] : []),
+    ]);
 };

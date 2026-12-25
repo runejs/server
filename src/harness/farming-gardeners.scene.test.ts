@@ -89,6 +89,8 @@ describe("a farmer's helpers", () => {
         expect(await talksTo('Elstan', [...asks, "Okay, it's a deal."])).toContain("I'll make sure that patch grows for you.");
         expect([held('rs:compost'), patch(FALADOR_FARM.allotment).paid]).toEqual([0, true]);
         expect(await talksTo('Elstan', asks)).toContain("I'm already looking after that patch for you.");
+        await clickInView(player, time, 'object:8550@3050,3307', 'Inspect');
+        await until(saying('A nearby gardener is looking after this patch for you.'), 15);
     }, 300_000);
 
     it('are the same gardener with a rake to sell, and advice', async () => {

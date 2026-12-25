@@ -101,8 +101,10 @@ describe('farming trees', () => {
         expect(held('rs:oak_logs')).toBeGreaterThanOrEqual(1);
         await time.advance(1);
         await uses('rs:spade', ref);
-        await until(() => patch(object).crop === undefined, 16);
-        await time.advance(1);
+        const digging = await until(() => patch(object).crop === undefined, 16);
+        digging.push(...(await time.advance(1)).observations);
+        const said = digging.filter(o => o.type === 'message.ReceiveChatboxMessage').map(o => String(o.message));
+        expect(said).toEqual(expect.arrayContaining(['You start digging up the tree stump.', 'You dig up the tree stump.']));
         expect(held('rs:oak_roots')).toBe(4);
     }, 600_000);
 
