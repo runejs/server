@@ -129,6 +129,27 @@ describe('Romeo & Juliet', () => {
         await scene.destroy();
     });
 
+    it('is gone up to by Romeo, who begins the talk himself, and only once', async () => {
+        const approaches = (from: number): number =>
+            observedSince(from).filter(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'Romeo approaches you...').length;
+        const start = observed.length;
+        for (let tries = 0; tries < 60 && approaches(start) === 0; tries++) {
+            await goToNpc('rs:romeo');
+            await time.advance(10);
+        }
+        expect(approaches(start)).toBe(1);
+        // One of his openings, all of which ask after her
+        expect(JSON.stringify((await player.interfaces()).widgets)).toMatch(/Juliet/);
+        expect(stage()).toBe(0);
+        server().interfaceState.closeAllSlots();
+        const after = observed.length;
+        for (let tries = 0; tries < 15; tries++) {
+            await goToNpc('rs:romeo');
+            await time.advance(10);
+        }
+        expect(approaches(after)).toBe(0);
+    }, 240_000);
+
     it('hears Romeo out, and may still turn him down', async () => {
         const said = await talkTo('Romeo', [
             "No sorry, I haven't seen her.",

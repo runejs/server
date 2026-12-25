@@ -708,7 +708,12 @@ class CutsceneRun {
         player.walkingQueue.clear();
         player.stopAnimation();
         player.clearFaceActor();
-        if (player.interfaceState.chatboxWidget) {
+        // A line cut off in the middle goes from the client's screen too, which closing it here alone does not see to. One that stood to
+        // the end without a click stays up until what follows takes its place, as filmed (QcLBljlGwOo, 6:37)
+        const lineStands = player.interfaceState.chatboxWidget !== null;
+        if (lineStands && reason !== null) {
+            player.interfaceState.closeAllSlots();
+        } else if (lineStands) {
             player.interfaceState.closeWidget('chatbox');
         }
 
@@ -767,6 +772,9 @@ class CutsceneRun {
                 await this.fadeFully('in');
             } else if (this.darkness !== 0) {
                 setDarkness(player, 0);
+            }
+            if (lineStands && !player.interfaceState.hasAnyOpen()) {
+                player.interfaceState.closeAllSlots();
             }
             this.hold.release();
         }
