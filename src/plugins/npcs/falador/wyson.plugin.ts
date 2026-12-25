@@ -8,7 +8,8 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 /**
  * Wyson, the head gardener of Falador's park, who sells woad leaves: the OSRS wiki's Transcript:Wyson the gardener (rev
  * 15255921), standard dialogue. It has him since the Giant Mole came (7 March 2006), which Lost City 377's
- * wyson_the_gardener.rs2, 289's, has not; the moods of the lines they share and what he sells for what are its. Not built: the mole, so nothing to trade for his birds' nests, and his treasure trail lines.
+ * wyson_the_gardener.rs2, 289's, has not; the moods of the lines they share and what he sells for what are its. Not
+ * built: the mole, so nothing to trade for his birds' nests, and his treasure trail lines.
  */
 const WOAD = 'rs:woad_leaf';
 const FAIR = { coins: 15, leaves: 1 };
