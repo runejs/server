@@ -160,7 +160,8 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
         { at: 0, minimap: 'black' },
         { at: 0, tabs: 'hidden' },
         { at: 0, jingle: ROMEO_FALLS_IN_LOVE },
-        // A line on the first tick holds the clock, and the fade with it, in the dark
+        // The first two lines are spoken in the dark
+        { at: 0, darkness: 4 },
         {
             at: 0,
             dialogue: [
@@ -168,6 +169,7 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
                 { who: 'player', emote: Mood.neutral, text: `Oh, be quiet...` },
             ],
         },
+        { at: 0, fade: 'in' },
         { at: 4, camera: BY_THE_STAIRS },
         { at: 6, dialogue: [{ who: 'player', emote: Mood.neutral, text: `We're here. Look, Juliet is over there!` }] },
         { at: LOOK, camera: { ...OVER_THE_CRYPT, speed: SWING } },

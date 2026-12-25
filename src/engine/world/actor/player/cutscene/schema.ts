@@ -116,6 +116,8 @@ export const ActorStep = z
          * appearance's NPC form) until the cutscene ends: Aris's vision plays the player as Wally.
          */
         transform: ConfigKey.optional(),
+        /** The player only: out of the picture where they stand (true), or back in it. They are back when the cutscene ends. */
+        hidden: z.boolean().optional(),
         /** Put the actor on a tile at once. */
         teleport: Tile.optional(),
         /**
@@ -144,6 +146,7 @@ export const ActorStep = z
                 step.gfx,
                 step.say,
                 step.transform,
+                step.hidden,
                 step.teleport,
                 step.exactMove,
                 step.strolls,
@@ -340,6 +343,11 @@ export const Cutscene = z.strictObject({
     actors: z.record(Name, ActorDeclaration).optional(),
     /** Fade to black on the way in and out. On when absent; a cutscene that moves the player hides the move. */
     fade: z.boolean().optional(),
+    /**
+     * The player's own place comes back out of the dark afterwards, a step lighter each tick, though the cutscene never went dark
+     * before it. With `fade` it does so anyway.
+     */
+    lightens: z.boolean().optional(),
     steps: z.array(Step).min(1).max(400),
     /** How many ticks the cutscene runs; one past its last step when absent. */
     length: z.int().min(1).max(MAX_CUTSCENE_TICKS).optional(),

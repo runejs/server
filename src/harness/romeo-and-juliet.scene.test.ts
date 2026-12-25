@@ -18,6 +18,7 @@ import type { Lockstep } from './time';
 describe('Romeo & Juliet', () => {
     const SEED = 83;
     const QUEST = 'rs:romeo_and_juliet';
+    const QUEST_SCROLL = 277;
     const BESIDE_ROMEO = { x: 3211, y: 3422, level: 0 };
     const BESIDE_LAWRENCE = { x: 3254, y: 3477, level: 0 };
     const BESIDE_APOTHECARY = { x: 3195, y: 3406, level: 0 };
@@ -383,7 +384,14 @@ describe('Romeo & Juliet', () => {
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
         await goTo(BESIDE_ROMEO);
         const from = observed.length;
+        // What darkens the picture after each tick, and whether the quest's scroll is open
+        const light: [number | null, boolean][] = [];
+        const { interfaceState } = server();
+        const watch = scene.world.tickComplete.subscribe(() =>
+            setImmediate(() => light.push([interfaceState.screenOverlayWidget, interfaceState.widgetOpen('screen', QUEST_SCROLL)])),
+        );
         const said = await talkTo('Romeo');
+        watch.unsubscribe();
         expect(said).toContain("Romeo, it's all set.");
         expect(said).toContain("Hi Romeo...I'm Phillipa!");
         expect(said).toContain("Who's Juliet?");
@@ -401,6 +409,13 @@ describe('Romeo & Juliet', () => {
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
+        // The square is still dark when the scroll opens, and lightens behind it
+        const opened = light.findIndex(([, scroll]) => scroll);
+        expect(light.slice(opened - 2, opened + 1)).toEqual([
+            [317, false],
+            [96, false],
+            [98, true],
+        ]);
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
     }, 240_000);
