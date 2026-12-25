@@ -11,6 +11,13 @@ const CONTAINERS: Record<string, { name: string; leaves: string }> = {
     'rs:jug_of_water': { name: 'jug', leaves: 'rs:jug' },
     'rs:bowl_of_water': { name: 'bowl', leaves: 'rs:bowl' },
     'rs:vial:water': { name: 'vial', leaves: 'rs:vial' },
+    // A house's three kinds of cup, with milk and without
+    'rs:cup_of_tea:7730': { name: 'cup', leaves: 'rs:empty_cup:7728' },
+    'rs:cup_of_tea:7731': { name: 'cup', leaves: 'rs:empty_cup:7728' },
+    'rs:cup_of_tea:7733': { name: 'cup', leaves: 'rs:porcelain_cup:7732' },
+    'rs:cup_of_tea:7734': { name: 'cup', leaves: 'rs:porcelain_cup:7732' },
+    'rs:cup_of_tea:7736': { name: 'cup', leaves: 'rs:porcelain_cup:7735' },
+    'rs:cup_of_tea:7737': { name: 'cup', leaves: 'rs:porcelain_cup:7735' },
 };
 
 export const handler: itemInteractionActionHandler = details => {
@@ -31,7 +38,7 @@ export const handler: itemInteractionActionHandler = details => {
 
     inventory.remove(itemSlot);
     player.playSound(soundIds.emptyBucket);
-    // Recorded for a bucket in OSRS. UNVERIFIED (WA-4): the same words for a jug, a bowl and a vial of water; a
+    // Recorded for a bucket in OSRS. UNVERIFIED (WA-4): the same words for a jug, a bowl and a vial of water, and for a cup of tea; a
     // recording or 2005-07 video of one emptied would settle it
     player.sendMessage(`You empty the contents of the ${container.name} on the floor.`);
     player.giveItem(gameId(container.leaves));

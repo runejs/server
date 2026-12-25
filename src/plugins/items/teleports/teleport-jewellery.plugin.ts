@@ -1,5 +1,6 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
-import { findItem, widgets } from '@engine/config/config-handler';
+import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
@@ -56,7 +57,7 @@ interface Jewel {
     after?: (chargesLeft: number) => string;
 }
 
-const ids = (keys: string[]) => keys.map(key => findItem(key)!.gameId);
+const ids = (keys: string[]) => keys.map(key => gameId(key));
 const byCharges = (keys: string[]): Map<number, number> => new Map(ids(keys).map((id, index) => [id, keys.length - index]));
 
 const GLORIES = [
@@ -65,7 +66,7 @@ const GLORIES = [
     'rs:amulet_of_glory:charged_2',
     'rs:amulet_of_glory:charged_1',
 ];
-const UNCHARGED_GLORY = findItem('rs:amulet_of_glory')!.gameId;
+const UNCHARGED_GLORY = gameId('rs:amulet_of_glory');
 const RINGS = [8, 7, 6, 5, 4, 3, 2, 1].map(n => `rs:ring_of_dueling_${n}`);
 const NECKLACES = [8, 7, 6, 5, 4, 3, 2, 1].map(n => `rs:games_necklace_${n}`);
 
@@ -93,7 +94,7 @@ const glory: Jewel = {
     },
     charges: byCharges(GLORIES),
     // The uncharged amulet is what a glory's last charge leaves
-    lessOne: charges => (charges > 1 ? findItem(GLORIES[GLORIES.length - charges + 1])!.gameId : UNCHARGED_GLORY),
+    lessOne: charges => (charges > 1 ? gameId(GLORIES[GLORIES.length - charges + 1]) : UNCHARGED_GLORY),
     before: charges => (charges > 1 ? `Your amulet has ${GLORY_CHARGES_LEFT[charges - 1]} left.` : "You use your amulet's last charge."),
 };
 
@@ -106,7 +107,7 @@ const ring: Jewel = {
     ],
     tooDeep: tooDeepInTheWilderness,
     charges: byCharges(RINGS),
-    lessOne: charges => (charges > 1 ? findItem(RINGS[RINGS.length - charges + 1])!.gameId : undefined),
+    lessOne: charges => (charges > 1 ? gameId(RINGS[RINGS.length - charges + 1]) : undefined),
     after: charges => (charges > 1 ? `Your Ring of Dueling has ${uses(charges - 1)} left.` : 'Your Ring of Dueling crumbles to dust.'),
 };
 
@@ -116,7 +117,7 @@ const necklace: Jewel = {
     destinations: [{ option: 'Burthorpe Games Rooms.', at: new Position(2207, 4940), spread: 2 }],
     tooDeep: tooDeepInTheWilderness,
     charges: byCharges(NECKLACES),
-    lessOne: charges => (charges > 1 ? findItem(NECKLACES[NECKLACES.length - charges + 1])!.gameId : undefined),
+    lessOne: charges => (charges > 1 ? gameId(NECKLACES[NECKLACES.length - charges + 1]) : undefined),
     after: charges => (charges > 1 ? `Your Games Necklace has ${uses(charges - 1)} left.` : 'Your Games Necklace crumbles to dust.'),
 };
 

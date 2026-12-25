@@ -1,6 +1,6 @@
 import type { ItemInteractionAction } from '@engine/action/pipe/item-interaction.action';
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
-import { PASS, type npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
@@ -21,6 +21,7 @@ import { type Home, homeOf, ownHomeOf } from './home';
 import { type HiredServant, kindOf } from './owned-house';
 import { piecesOf } from './rooms';
 import { MATERIALS, SERVANTS, type Servant, TRIPS_A_WAGE, forWhom, servantOf, servantsRoom } from './servants';
+import { talkInTheGuild } from './servants-guild.plugin';
 import { showHired } from './servants-guild.plugin';
 import { arrivalIn, watchHouses } from './visits';
 
@@ -372,10 +373,11 @@ const attend = async (player: Player, home: Home, npc: Npc, opening: string): Pr
         }
     }
 };
-const talk: npcInteractionActionHandler = ({ player, npc }) => {
+const talk: npcInteractionActionHandler = action => {
+    const { player, npc } = action;
     const home = homeOf(player);
     if (!home) {
-        return PASS;
+        return talkInTheGuild(action);
     }
     if (ownHomeOf(player) !== home || inside.get(home) !== npc) {
         return;

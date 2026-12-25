@@ -247,6 +247,16 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
 
 const spots = [...rooms.values()].flatMap(room => room.spots);
 
+/** The looks of the pieces that another is made out of. */
+const upgradable = [
+    ...new Set(
+        spots.flatMap(({ pieces }) => {
+            const bases = new Set(pieces.map(({ upgradeOf }) => upgradeOf));
+            return pieces.filter(({ key }) => bases.has(key)).map(({ objects: [look] }) => look);
+        }),
+    ),
+];
+
 export default {
     pluginId: 'rs:house_furniture',
     hooks: [
@@ -266,14 +276,7 @@ export default {
         },
         {
             type: 'object_interaction',
-            objectIds: [
-                ...new Set(
-                    spots.flatMap(({ pieces }) => {
-                        const bases = new Set(pieces.map(({ upgradeOf }) => upgradeOf));
-                        return pieces.filter(({ key }) => bases.has(key)).map(({ objects }) => objects[0]);
-                    }),
-                ),
-            ],
+            objectIds: upgradable,
             options: 'upgrade',
             walkTo: true,
             handler: upgrade,

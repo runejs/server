@@ -29,15 +29,15 @@ const EXPERIENCE = 5;
 
 interface Destination {
     label: string;
-    cast: CombatSpell;
-    experience: number;
+    /** What the spell asks for, and its experience: read once it is wanted, as it needs the server's config. */
+    spell: () => { cast: CombatSpell; experience: number };
     landing: () => Position;
     /** The quest that keeps the spell from the player keeps the portal from them. */
     locked: (player: Player) => boolean;
 }
 const bySpell = (label: string, spell: Teleports): Destination => ({
     label,
-    ...teleportForTablet(spell),
+    spell: () => teleportForTablet(spell),
     landing: () => landingOf(spell),
     locked: player => teleportQuestLocked(player, spell),
 });
@@ -49,7 +49,7 @@ const DESTINATIONS: Record<string, Destination> = {
     camelot: bySpell('Camelot Portal', Teleports.Camelot),
     ardougne: bySpell('Ardougne Portal', Teleports.Ardougne),
     watchtower: bySpell('Yanille Portal', Teleports.Watchtower),
-    kharyrll: { label: 'Kharyll Portal', ...KHARYRLL, locked: () => false },
+    kharyrll: { label: 'Kharyll Portal', spell: () => KHARYRLL, landing: KHARYRLL.landing, locked: () => false },
 };
 const FIRST_PAGE = 3;
 const PORTALS = ['portal_1', 'portal_2', 'portal_3'];
@@ -95,7 +95,8 @@ const direct: objectInteractionActionHandler = async ({ player, object }) => {
     if (!place) {
         return;
     }
-    const { cast, experience, locked } = DESTINATIONS[place];
+    const { spell, locked } = DESTINATIONS[place];
+    const { cast, experience } = spell();
     if (player.skills.magic.level < cast.level) {
         player.sendMessage('Your Magic level is not high enough for this spell.');
         return;

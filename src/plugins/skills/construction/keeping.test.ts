@@ -5,6 +5,11 @@ import { type Line, STORES, isKept, move, storeOf } from './keeping';
 import { type OwnedRoom, keepsAnything } from './owned-house';
 import { piecesOf } from './rooms';
 
+// Every one of these is an item of its own in the pack, none in a stack
+jest.mock('@engine/config/config-handler', () => ({
+    findItem: (itemId: number) => ({ gameId: itemId, stackable: false, bankNoteId: null }),
+}));
+
 describe('what a costume room keeps', () => {
     let pack: ItemContainer;
     let player: Player;

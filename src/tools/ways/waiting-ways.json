@@ -26,7 +26,14 @@
     "Cabin Fever, which is not built": ["11209 cross"],
     "Castle Wars, which waits for the end of the freeze": ["4387 enter", "4388 enter", "4408 enter"],
     "Clock Tower, which is not built": ["33 pull", "34 pull", "37 open"],
-    "A player's own house, which the walk has not bought": ["15477 enter", "15478 enter", "15479 enter", "15480 enter", "15481 enter", "15482 enter"],
+    "A player's own house, which the walk has not bought": [
+        "15477 enter",
+        "15478 enter",
+        "15479 enter",
+        "15480 enter",
+        "15481 enter",
+        "15482 enter"
+    ],
     "Creature of Fenkenstrain, which is not built": ["5167 push", "5183 open", "5184 open", "5185 open", "5186 open"],
     "Darkness of Hallowvale, which is not built": ["12944 push", "12945 board", "18411 climb-over"],
     "Death Plateau, which is not built": ["3743 open", "3745 open", "3746 open", "3747 open"],

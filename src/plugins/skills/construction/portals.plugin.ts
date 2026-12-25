@@ -113,7 +113,7 @@ const lock: objectInteractionActionHandler = ({ player }) => {
     player.sendMessage(`Your house is now ${home.house.locked ? 'locked' : 'unlocked'}.`);
 };
 
-const EXIT_PORTAL = 13405;
+const EXIT_PORTAL = 'rs:object/13405';
 
 export default {
     pluginId: 'rs:house_portals',

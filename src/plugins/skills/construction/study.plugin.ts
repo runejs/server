@@ -33,24 +33,28 @@ interface Tablet {
     /** How far along the eagle's or the demon's row a lectern must be; every one has those without. */
     eagle?: number;
     demon?: number;
-    spell: { cast: CombatSpell; experience: number; unlock?: string };
+    key?: string;
+    /** Read once it is wanted, as it needs the server's config. */
+    spell: () => { cast: CombatSpell; experience: number; unlock?: string };
 }
+/** One that is no teleport, by its key. */
+const casts = (key: string): Pick<Tablet, 'key' | 'spell'> => ({ key, spell: () => spellForTablet(key) });
 const TABLETS: Tablet[] = [
-    { button: 2, item: 'rs:ardougne_teleport', eagle: 2, spell: teleportForTablet(Teleports.Ardougne) },
-    { button: 3, item: 'rs:bones_to_bananas', demon: 1, spell: spellForTablet('rs:bones_to_bananas') },
-    { button: 4, item: 'rs:bones_to_peaches:8015', demon: 3, spell: spellForTablet('rs:bones_to_peaches') },
-    { button: 5, item: 'rs:camelot_teleport', eagle: 2, spell: teleportForTablet(Teleports.Camelot) },
-    { button: 6, item: 'rs:enchant_diamond', demon: 2, spell: spellForTablet('rs:enchant_level4') },
-    { button: 7, item: 'rs:enchant_dragonstn', demon: 3, spell: spellForTablet('rs:enchant_level5') },
-    { button: 8, item: 'rs:enchant_emerald', demon: 1, spell: spellForTablet('rs:enchant_level2') },
-    { button: 9, item: 'rs:enchant_onyx', demon: 3, spell: spellForTablet('rs:enchant_level6') },
-    { button: 10, item: 'rs:enchant_ruby', demon: 2, spell: spellForTablet('rs:enchant_level3') },
-    { button: 11, item: 'rs:enchant_sapphire', spell: spellForTablet('rs:enchant_level1') },
-    { button: 12, item: 'rs:falador_teleport', eagle: 1, spell: teleportForTablet(Teleports.Falador) },
-    { button: 13, item: 'rs:lumbridge_teleport', eagle: 1, spell: teleportForTablet(Teleports.Lumbridge) },
-    { button: 14, item: 'rs:teleport_to_house', eagle: 3, spell: teleportForTablet(Teleports.House) },
-    { button: 15, item: 'rs:varrock_teleport', spell: teleportForTablet(Teleports.Varrock) },
-    { button: 16, item: 'rs:watchtower_t_port', eagle: 3, spell: teleportForTablet(Teleports.Watchtower) },
+    { button: 2, item: 'rs:ardougne_teleport', eagle: 2, spell: () => teleportForTablet(Teleports.Ardougne) },
+    { button: 3, item: 'rs:bones_to_bananas', demon: 1, ...casts('rs:bones_to_bananas') },
+    { button: 4, item: 'rs:bones_to_peaches:8015', demon: 3, ...casts('rs:bones_to_peaches') },
+    { button: 5, item: 'rs:camelot_teleport', eagle: 2, spell: () => teleportForTablet(Teleports.Camelot) },
+    { button: 6, item: 'rs:enchant_diamond', demon: 2, ...casts('rs:enchant_level4') },
+    { button: 7, item: 'rs:enchant_dragonstn', demon: 3, ...casts('rs:enchant_level5') },
+    { button: 8, item: 'rs:enchant_emerald', demon: 1, ...casts('rs:enchant_level2') },
+    { button: 9, item: 'rs:enchant_onyx', demon: 3, ...casts('rs:enchant_level6') },
+    { button: 10, item: 'rs:enchant_ruby', demon: 2, ...casts('rs:enchant_level3') },
+    { button: 11, item: 'rs:enchant_sapphire', ...casts('rs:enchant_level1') },
+    { button: 12, item: 'rs:falador_teleport', eagle: 1, spell: () => teleportForTablet(Teleports.Falador) },
+    { button: 13, item: 'rs:lumbridge_teleport', eagle: 1, spell: () => teleportForTablet(Teleports.Lumbridge) },
+    { button: 14, item: 'rs:teleport_to_house', eagle: 3, spell: () => teleportForTablet(Teleports.House) },
+    { button: 15, item: 'rs:varrock_teleport', spell: () => teleportForTablet(Teleports.Varrock) },
+    { button: 16, item: 'rs:watchtower_t_port', eagle: 3, spell: () => teleportForTablet(Teleports.Watchtower) },
 ];
 /** Each lectern's eagle and demon: oak, eagle, demon, teak eagle, teak demon, mahogany eagle, mahogany demon. */
 const MARKS: [eagle: number, demon: number][] = [
@@ -97,7 +101,7 @@ const makeTablets: buttonActionHandler = async ({ player, buttonId }) => {
     if (marks[0] < (tablet.eagle ?? 0) || marks[1] < (tablet.demon ?? 0)) {
         return;
     }
-    const { cast, experience, unlock } = tablet.spell;
+    const { cast, experience, unlock } = tablet.spell();
     if (unlock && !player.savedMetadata[unlock]) {
         return;
     }
@@ -128,9 +132,7 @@ const makeTablets: buttonActionHandler = async ({ player, buttonId }) => {
 };
 
 /** The spells in clay that are not teleports (those: teleport-tablets.plugin.ts), broken where one stands. */
-const inClay = new Map(
-    TABLETS.filter(({ spell }) => spell.cast.key.startsWith('rs:')).map(({ item, spell }) => [gameId(item), spell.cast.key]),
-);
+const inClay = new Map(TABLETS.flatMap(({ item, key }) => (key ? [[gameId(item), key] as const] : [])));
 /** poh_tablet_break, together with the spell's own sound; the look is the spell's (the OSRS wiki's Bones to peaches (tablet)). */
 const BREAK_SOUND = 'rs:sound/poh_tablet_break';
 const breakTablet: itemInteractionActionHandler = ({ player, itemId }) => {

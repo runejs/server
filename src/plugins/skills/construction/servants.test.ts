@@ -5,6 +5,12 @@ import { Filestore } from '@runejs/filestore';
 import type { OwnedRoom } from './owned-house';
 import { MATERIALS, SERVANTS, forWhom, servantsRoom } from './servants';
 
+jest.mock('@engine/config/config-handler', () => ({
+    findNpc: (key: string) => ({
+        gameId: (jest.requireActual('../../../../data/config/npc-registry.json').ids as Record<string, number>)[key],
+    }),
+}));
+
 describe('the servants', () => {
     const bedroom = (x: number, bed?: string): OwnedRoom => ({ kind: 'bedroom', x, y: 1, level: 0, turn: 0, pieces: bed ? { bed } : {} });
 

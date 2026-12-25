@@ -65,7 +65,8 @@ const nearestTile = ({ objectId, x, y, level, orientation }: LandscapeObject, to
     return new Position(within(to.x, x, width), within(to.y, y, depth), level);
 };
 
-const bones = Object.values(itemMap).filter(({ metadata }) => metadata?.prayerBuryXp);
+/** None before the server's config is loaded, as where a test reads the plugins alone. */
+const bones = Object.values(itemMap ?? {}).filter(({ metadata }) => metadata?.prayerBuryXp);
 
 const offer: itemOnObjectActionHandler = async ({ player, object, item }) => {
     const home = homeOf(player);

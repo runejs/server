@@ -63,7 +63,8 @@ const hire = (player: Player, { key, level, wages, says }: Servant): DialogueTre
     ];
 };
 
-const talk: npcInteractionActionHandler = async ({ player, npc }) => {
+/** A servant looking for a master, in the guild; one in a house speaks by servant.plugin.ts, whose hook asks here for the rest. */
+export const talkInTheGuild: npcInteractionActionHandler = async ({ player, npc }) => {
     const shown = player.getMorphedNpcDetails(npc)?.key ?? npc.key;
     const one = SERVANTS.find(({ npc: key }) => key === shown);
     if (!one || homeOf(player)) {
@@ -140,15 +141,6 @@ export default {
     pluginId: 'rs:servants_guild',
     hooks: [
         { type: 'player_init', handler: ({ player }: PlayerInitAction) => showHired(player) },
-        {
-            type: 'npc_interaction',
-            npcs: SERVANTS.map(({ npc }) => npc),
-            options: 'talk-to',
-            priority: -20,
-            mayPass: true,
-            walkTo: true,
-            handler: talk,
-        },
         {
             type: 'npc_interaction',
             npcs: 'rs:chief_servant',
