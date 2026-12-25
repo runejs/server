@@ -20,8 +20,8 @@ const presets: NpcPresetConfiguration = Object.assign(
 const all: Record<string, NpcServerConfig> = Object.assign({}, ...files);
 const configOf = (key: string): NpcServerConfig => resolveNpcExtends(all[key], presets);
 
-/** human_bow and human_crossbow. */
-const SHOOTING: unknown[] = [426, 427];
+/** human_bow, human_crossbow and the gnomes' midget_attackbow. */
+const SHOOTING: unknown[] = [426, 427, 190];
 
 it('shoots, whoever draws a bow or a crossbow', () => {
     const byHand = Object.keys(all)
