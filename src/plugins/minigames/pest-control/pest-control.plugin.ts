@@ -3,16 +3,18 @@ import type { npcDyingActionHandler } from '@engine/action/pipe/npc-dying.action
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerDeathRulesActionHandler } from '@engine/action/pipe/player-death-rules.action';
+import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { schedule } from '@engine/world/task';
 import { Mood } from '@plugins/quests/mesanim';
-import { CREATURE_NPCS, PORTALS } from './data';
+import { CREATURE_NPCS, PORTALS, at, inBox, island, lander } from './data';
 import { GATE_IDS, REPAIRABLE_IDS } from './defences';
-import { REPAIR_POINTS, SQUIRE, gameOf, gameWith, isPest } from './game';
+import { REPAIR_POINTS, SQUIRE, fellInAGame, gameOf, gameWith, isPest } from './game';
 import { board, climbOut } from './lander';
 import { RECRUITER, explain, recruit } from './recruiter';
 import { climbTower } from './towers';
@@ -44,11 +46,30 @@ const deathRules: playerDeathRulesActionHandler = ({ player, rules }) => {
     if (game) {
         rules.dropItems = false;
         rules.respawnAt = game.landingTile();
+    } else if (fellInAGame(player)) {
+        rules.dropItems = false;
+        rules.respawnAt = at(lander.outside);
     }
 };
 
-const swingGate: objectInteractionActionHandler = ({ player, object }) => {
-    gameOf(player)?.defences.swing(object);
+/** One who was in a game when the server stopped is saved on the island, where no boat lands without one: back to the Outpost with them. */
+const onLogin: playerInitActionHandler = ({ player }) => {
+    if (inBox(player.position, island)) {
+        void schedule(1).then(() => {
+            if (!player.hasLeft && !gameOf(player) && inBox(player.position, island)) {
+                player.teleport(at(lander.outside));
+            }
+        });
+    }
+};
+
+/**
+ * Heard by who opens it alone (recorded, OSRS). UNVERIFIED (MT-64): that shutting it sounds as every gate's does; nobody recorded does.
+ */
+const swingGate: objectInteractionActionHandler = ({ player, object, option }) => {
+    if (gameOf(player)?.defences.swing(object)) {
+        player.playSound(option === 'open' ? 'rs:sound/gate_open' : 'rs:sound/gate_close');
+    }
 };
 
 /**
@@ -140,6 +161,7 @@ const plugin: ContentPlugin = {
         { type: 'combat_hit', sources: 'player', targets: 'npc', handler: struck },
         { type: 'npc_dying', npcs: [...CREATURE_NPCS, ...PORTALS.map(({ npc }) => npc), ...KNIGHTS], handler: dying },
         { type: 'player_death_rules', handler: deathRules },
+        { type: 'player_init', handler: onLogin },
         { type: 'npc_init', npcs: RECRUITER, handler: recruit },
         { type: 'npc_interaction', npcs: RECRUITER, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: explain },
         { type: 'npc_interaction', npcs: SQUIRE, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToSquire },

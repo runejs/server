@@ -36,15 +36,18 @@ const BEAT = 4;
 const ANYWHERE = 64;
 
 const RAVAGER_ATTACK = 3915;
-const SHIFTER_TELEPORT = { animation: 3904, graphic: 654 };
-const SPINNER_REPAIR = { animation: 3911, graphic: 658 };
+/** Recorded (OSRS, 249 leaps): the graphic where it was and where it comes out, the sound where it was; gone 1 to 15 tiles, half of them four or fewer. */
+const SHIFTER_TELEPORT = { animation: 3904, graphic: 654, sound: 'rs:sound/quick_teleport' } as const;
+const SPINNER_REPAIR = { animation: 3911, graphic: 658, sound: 'rs:sound/spinner_spin' } as const;
+/** How far either is heard (recorded, OSRS). */
+const HEARD_FROM = 5;
 /** The burst of the weakest splatter, and one on for each strength. */
 const FIRST_BURST = 649;
 const SPLATTER_BURSTS = 3888;
 
 /**
  * UNVERIFIED (PC-10): what a spinner gives a portal back, 13, which is recorded for one of 200 hitpoints in OSRS (once; 17 and 18 for those
- * of 250), what a burst does, 5 to 24, the OSRS wiki's, and how far a shifter gets in one leap. Films of 2006 would settle them.
+ * of 250), and what a burst does, 5 to 24, the OSRS wiki's. Films of 2006 would settle them.
  */
 const SPINNER_HEALS = 13;
 const BURST_DAMAGE = [5, 24];
@@ -65,6 +68,9 @@ export const nextCreature = (): { kind: CreatureKind; strength: number; npc: str
     const looks = [npcs[strength]].flat();
     return { kind, strength, npc: looks[randomBetween(0, looks.length - 1)] };
 };
+
+const isHeard = ({ position, instance }: Npc, sound: `rs:sound/${string}`): void =>
+    activeWorld.playLocationSound(position, instance.instanceId, sound, 1, HEARD_FROM, HEARD_FROM);
 
 const fights = (creature: Creature, target: Actor): void => {
     const { npc } = creature;
@@ -152,7 +158,9 @@ const leaps = (creature: Creature, field: Battlefield, tick: number): void => {
         return;
     }
     npc.instance.playGraphic(npc.position.copy(), SHIFTER_TELEPORT.graphic);
+    isHeard(npc, SHIFTER_TELEPORT.sound);
     npc.teleport(nearer[randomBetween(0, nearer.length - 1)]);
+    npc.instance.playGraphic(npc.position.copy(), SHIFTER_TELEPORT.graphic);
     npc.playAnimation(SHIFTER_TELEPORT.animation);
     creature.ready = tick + BEAT;
 };
@@ -172,6 +180,7 @@ const mendsPortal = (creature: Creature, tick: number): void => {
     npc.face(new Position(middle.x, middle.y), false);
     npc.playAnimation(SPINNER_REPAIR.animation);
     npc.playGraphics({ id: SPINNER_REPAIR.graphic, delay: 0, height: 0 });
+    isHeard(npc, SPINNER_REPAIR.sound);
     setHitpoints(portal.npc, Math.min(maxHitpointsOf(portal.npc), hitpointsOf(portal.npc) + SPINNER_HEALS));
     creature.ready = tick + BEAT;
 };

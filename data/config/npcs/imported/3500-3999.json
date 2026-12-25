@@ -6271,7 +6271,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 809,
+                "defend": 811,
+                "death": 810
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6316,7 +6321,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 809,
+                "defend": 811,
+                "death": 810
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6361,7 +6371,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 809,
+                "defend": 811,
+                "death": 810
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6406,7 +6421,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 809,
+                "defend": 811,
+                "death": 810
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6451,7 +6471,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 809,
+                "defend": 811,
+                "death": 810
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6495,7 +6520,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6539,7 +6569,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6584,7 +6619,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6629,7 +6669,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6674,7 +6719,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6719,7 +6769,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6764,7 +6819,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6809,7 +6869,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6854,7 +6919,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6899,7 +6969,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "stab"
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 766,
+                "defend": 768,
+                "death": 767
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6943,7 +7018,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 714,
+                "defend": 716,
+                "death": 715
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -6988,7 +7068,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 714,
+                "defend": 716,
+                "death": 715
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7033,7 +7118,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 714,
+                "defend": 716,
+                "death": 715
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7078,7 +7168,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 714,
+                "defend": 716,
+                "death": 715
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7123,7 +7218,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 714,
+                "defend": 716,
+                "death": 715
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7167,7 +7267,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 805,
+                "defend": 807,
+                "death": 806
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7212,7 +7317,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 805,
+                "defend": 807,
+                "death": 806
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7257,7 +7367,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 805,
+                "defend": 807,
+                "death": 806
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7302,7 +7417,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 805,
+                "defend": 807,
+                "death": 806
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7347,7 +7467,12 @@
         },
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 805,
+                "defend": 807,
+                "death": 806
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7420,7 +7545,11 @@
                     "weight": 1,
                     "max_hit": 6
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7493,7 +7622,11 @@
                     "weight": 1,
                     "max_hit": 6
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7566,7 +7699,11 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7639,7 +7776,11 @@
                     "weight": 1,
                     "max_hit": 8
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7712,7 +7853,11 @@
                     "weight": 1,
                     "max_hit": 9
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7785,7 +7930,11 @@
                     "weight": 1,
                     "max_hit": 9
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7858,7 +8007,11 @@
                     "weight": 1,
                     "max_hit": 11
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -7931,7 +8084,11 @@
                     "weight": 1,
                     "max_hit": 11
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8003,7 +8160,11 @@
                     "weight": 1,
                     "max_hit": 12
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8075,7 +8236,11 @@
                     "weight": 1,
                     "max_hit": 12
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 848,
+                "death": 846
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8141,9 +8306,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 6
+                    "max_hit": 6,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8209,9 +8380,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 6
+                    "max_hit": 6,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8278,9 +8455,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 8
+                    "max_hit": 8,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8347,9 +8530,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 8
+                    "max_hit": 8,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8416,9 +8605,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 9
+                    "max_hit": 9,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8485,9 +8680,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 9
+                    "max_hit": 9,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8554,9 +8755,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 11
+                    "max_hit": 11,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8623,9 +8830,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 11
+                    "max_hit": 11,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8692,9 +8905,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 13
+                    "max_hit": 13,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8761,9 +8980,15 @@
                     "impact": 657,
                     "impact_height": 92,
                     "weight": 1,
-                    "max_hit": 13
+                    "max_hit": 13,
+                    "sound": 392,
+                    "sound_radius": 5
                 }
-            ]
+            ],
+            "sounds": {
+                "defend": 394,
+                "death": 393
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8811,7 +9036,12 @@
             "aggressive": true,
             "aggression_radius": 5,
             "hunts_any_level": true,
-            "ignores_tolerance": true
+            "ignores_tolerance": true,
+            "sounds": {
+                "attack": 323,
+                "defend": 326,
+                "death": 325
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8860,7 +9090,12 @@
             "aggressive": true,
             "aggression_radius": 5,
             "hunts_any_level": true,
-            "ignores_tolerance": true
+            "ignores_tolerance": true,
+            "sounds": {
+                "attack": 323,
+                "defend": 326,
+                "death": 325
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8909,7 +9144,12 @@
             "aggressive": true,
             "aggression_radius": 5,
             "hunts_any_level": true,
-            "ignores_tolerance": true
+            "ignores_tolerance": true,
+            "sounds": {
+                "attack": 323,
+                "defend": 326,
+                "death": 325
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -8958,7 +9198,12 @@
             "aggressive": true,
             "aggression_radius": 5,
             "hunts_any_level": true,
-            "ignores_tolerance": true
+            "ignores_tolerance": true,
+            "sounds": {
+                "attack": 323,
+                "defend": 326,
+                "death": 325
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -9007,7 +9252,12 @@
             "aggressive": true,
             "aggression_radius": 5,
             "hunts_any_level": true,
-            "ignores_tolerance": true
+            "ignores_tolerance": true,
+            "sounds": {
+                "attack": 323,
+                "defend": 326,
+                "death": 325
+            }
         },
         "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
@@ -9051,7 +9301,11 @@
         },
         "combat": {
             "type": "melee",
-            "retaliates": false
+            "retaliates": false,
+            "sounds": {
+                "defend": 1727,
+                "death": 1729
+            }
         },
         "___unverified": "UNVERIFIED (PC-8): its defences, and what each portal is weak to, are the OSRS wiki's of today. A page of 2006 would settle them."
     },
@@ -9096,7 +9350,11 @@
         },
         "combat": {
             "type": "melee",
-            "retaliates": false
+            "retaliates": false,
+            "sounds": {
+                "defend": 1727,
+                "death": 1729
+            }
         },
         "___unverified": "UNVERIFIED (PC-8): its defences, and what each portal is weak to, are the OSRS wiki's of today. A page of 2006 would settle them."
     },
@@ -9141,7 +9399,11 @@
         },
         "combat": {
             "type": "melee",
-            "retaliates": false
+            "retaliates": false,
+            "sounds": {
+                "defend": 1727,
+                "death": 1729
+            }
         },
         "___unverified": "UNVERIFIED (PC-8): its defences, and what each portal is weak to, are the OSRS wiki's of today. A page of 2006 would settle them."
     },
@@ -9186,7 +9448,11 @@
         },
         "combat": {
             "type": "melee",
-            "retaliates": false
+            "retaliates": false,
+            "sounds": {
+                "defend": 1727,
+                "death": 1729
+            }
         },
         "___unverified": "UNVERIFIED (PC-8): its defences, and what each portal is weak to, are the OSRS wiki's of today. A page of 2006 would settle them."
     },

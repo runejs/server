@@ -83,6 +83,10 @@ export type Ending = 'portals' | 'ritual' | 'lost' | 'deserted';
 
 const games = new Map<Player, PestControlGame>();
 export const gameOf = (player: Player): PestControlGame | undefined => games.get(player);
+/** Those who were falling as their game ended: what a death costs is asked when it is over, and theirs was in the game. */
+const fellAtTheEnd = new WeakSet<Player>();
+/** Whether a death now over began in a game that has ended since. Asked once. */
+export const fellInAGame = (player: Player): boolean => fellAtTheEnd.delete(player);
 /** The games being played, for the hooks that hear of an NPC. */
 const running = new Set<PestControlGame>();
 export const gameWith = (npc: Npc): PestControlGame | undefined => [...running].find(game => game.instance === npc.instance);
@@ -285,6 +289,9 @@ export class PestControlGame {
         }
         this.players.delete(player);
         games.delete(player);
+        if (isDying(player)) {
+            fellAtTheEnd.add(player);
+        }
         record.offLogout();
         player.interfaceState.closeScreenOverlayWidget(STATUS);
         player.interaction.cancel();
@@ -304,12 +311,15 @@ export class PestControlGame {
         running.delete(this);
         for (const [player, { damage }] of [...this.players]) {
             this.leave(player);
-            if (isDying(player) || ending === 'deserted') {
+            if (ending === 'deserted') {
                 continue;
             }
-            setHitpoints(player, maxHitpointsOf(player));
-            setSpecialEnergy(player, FULL_SPECIAL_ENERGY);
-            player.setRunEnergy(FULL_RUN_ENERGY);
+            // One who is falling is made whole by their death's end; what they did for the game counts all the same
+            if (!isDying(player)) {
+                setHitpoints(player, maxHitpointsOf(player));
+                setSpecialEnergy(player, FULL_SPECIAL_ENERGY);
+                player.setRunEnergy(FULL_RUN_ENERGY);
+            }
             player.music.jingle(ending === 'lost' ? LOST_JINGLE : WON_JINGLE);
             const said = this.outcomeFor(player, ending, damage);
             if (said.length > 0) {
