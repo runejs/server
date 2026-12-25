@@ -99,6 +99,7 @@ describe("a house's chapel", () => {
         const lit = prayer();
         const left = home.held(BONES);
         await home.useOn(BONES, Altar.guthix, 2);
+        await home.until(() => home.held(BONES) < left);
         await home.standIn(CHAPEL, { x: 3, y: 3 });
         const more = left - home.held(BONES);
         expect(more).toBeGreaterThanOrEqual(1);

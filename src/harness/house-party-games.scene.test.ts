@@ -82,9 +82,9 @@ describe("a house's party games", () => {
             for (let tick = 0; tick < 30; tick++) {
                 const { observations } = await time.advance(1);
                 const [seen] = observations.filter(({ type, index }) => type === 'npc.animation' && index === jester);
-                const animation = Number(seen?.animation ?? -1);
-                if (buttonOf(animation) >= 1) {
-                    return animation;
+                // Not by the button alone: the skillcape's has no movement of its own, -1
+                if (seen && buttonOf(Number(seen.animation)) >= 1) {
+                    return Number(seen.animation);
                 }
             }
             throw new Error('He does nothing');
