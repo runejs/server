@@ -120,6 +120,8 @@ describe.each([
         await time.until({ observation: 'self.hit', maxTicks: 20 });
         if (to <= 2) {
             await player.click(`npc:${other.worldIndex}`, 'Attack');
+            // The client sends it after the server's tick: read in the next, from which the ticks are counted
+            await time.advance(1);
         } else {
             // Further off than the scene's small window shows it, as a click there reaches the server
             void self.actionPipeline.call('npc_interaction', self, other, other.position, 'attack');
