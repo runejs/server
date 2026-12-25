@@ -28,6 +28,7 @@ export default {
                     rewardText: ["One-Eyed Hector's Treasure", 'Chest'],
                     itemId: gameId(CASKET),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_2',
                 },
             },
         }),
