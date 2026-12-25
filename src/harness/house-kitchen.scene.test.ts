@@ -79,15 +79,15 @@ describe("a house's kitchen", () => {
     it('fills a glass at the barrel', async () => {
         // tap_fill
         expect(await home.hears(() => home.useOn('rs:beer_glass:7742', 13569))).toEqual([{ id: 2609, delay: 0 }]);
-        expect(await home.chat()).toContain('You fill the glass with cider.');
+        await home.says('You fill the glass with cider.');
         expect(home.held('rs:cider:7752')).toBe(1);
     });
 
     it('has benches to sit on', async () => {
         await home.use(13301, 'Sit-on');
-        await time.advance(8);
         const seats = await home.see(13301);
-        expect(seats.map(({ at: { x, y } }) => `${x},${y}`)).toContain(`${home.self.position.x},${home.self.position.y}`);
+        await home.until(() => seats.some(({ at }) => at.x === home.self.position.x && at.y === home.self.position.y));
+        await time.advance(1);
         const { x, y } = home.self.position;
         await player.walkTo(x - 1, y - 1);
         await time.advance(4);

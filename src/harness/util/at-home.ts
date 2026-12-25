@@ -11,6 +11,9 @@ import { type PictureMenu, pickPicture } from './pick-picture';
 /** The south-west tile of the garden a house begins with; the rooms lie around it, eight tiles each. */
 export const GARDEN = { x: 6448, y: 6448 };
 
+const PATIENCE = 25;
+const HOUSE_OPTIONS = { tab: 11, tabWidget: 261, opens: 5, widget: 398 };
+
 /**
  * A scene in a house of the player's own, with rooms furnished beforehand: what the client sees there, and what a player does with it. Building it is
  * player-house.scene.test.ts's.
@@ -105,8 +108,8 @@ export class AtHome {
         await this.time.advance(ticks);
     }
 
-    /** Clicks this line of the chatbox once it is offered. */
-    public async choose(option: string, ticks = 8): Promise<void> {
+    /** Clicks this line of the chatbox once it is offered: long enough for a walk through a room. */
+    public async choose(option: string, ticks = PATIENCE): Promise<void> {
         for (let tick = 0; tick < ticks; tick++) {
             await this.time.advance(1);
             const { widgets } = await this.player.interfaces();
@@ -117,17 +120,43 @@ export class AtHome {
                 return;
             }
         }
-        throw new Error(`Nobody offers "${option}"`);
+        throw new Error(`Nobody offers "${option}": ${await this.report()}`);
     }
 
-    public async until(done: () => boolean | Promise<boolean>, ticks = 20): Promise<void> {
+    public async until(done: () => boolean | Promise<boolean>, ticks = PATIENCE): Promise<void> {
         for (let tick = 0; tick < ticks; tick++) {
             if (await done()) {
                 return;
             }
             await this.time.advance(1);
         }
-        throw new Error('It did not come to that');
+        throw new Error(`It did not come to that: ${await this.report()}`);
+    }
+
+    /** Waits until this is said, in the chat or in a box. */
+    public async says(line: string, ticks = PATIENCE): Promise<void> {
+        await this.until(async () => (await this.chat()).includes(line) || (await this.box()).includes(line), ticks);
+    }
+
+    /** How things stand, for a scene that waits in vain. */
+    private async report(): Promise<string> {
+        const { x, y, level } = this.self.position;
+        const { interfaces } = await this.player.look(0);
+        return JSON.stringify({ at: [x, y, level], interfaces, box: await this.box(), chat: (await this.chat()).slice(-4) });
+    }
+
+    /** Presses a button of House Options, behind the button of the options tab. */
+    public async houseOption(button: number): Promise<void> {
+        await this.player.openTab(HOUSE_OPTIONS.tab);
+        await this.player.click(`widget:${(HOUSE_OPTIONS.tabWidget << 16) | HOUSE_OPTIONS.opens}`);
+        await this.until(async () => (await this.player.look(0)).interfaces.tabArea === HOUSE_OPTIONS.widget);
+        await this.press(HOUSE_OPTIONS.widget, button);
+    }
+
+    /** What stands in the house on a server's say, walls and windows too, which have no name for the client to tell. */
+    public standing(id: number): number {
+        const placed = [...this.self.instance.chunkModifications.values()].flatMap(({ mods }) => [...mods.values()]);
+        return placed.flatMap(({ spawnedObjects }) => spawnedObjects).filter(({ objectId }) => objectId === id).length;
     }
 
     /** Chooses the picture at this place of a furniture menu, once it is up. */

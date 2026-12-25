@@ -81,8 +81,8 @@ describe('a house moved and redecorated', () => {
         await home.choose('Go to your house');
         await home.until(() => home.self.position.x > 6000);
         await time.advance(3);
-        expect((await home.see(Whitewashed.window)).length).toBeGreaterThan(0);
-        expect((await home.see(Whitewashed.wall)).length).toBeGreaterThan(0);
+        expect(home.standing(Whitewashed.window)).toBeGreaterThan(0);
+        expect(home.standing(Whitewashed.wall)).toBeGreaterThan(0);
         expect(await home.see(13584)).toHaveLength(1);
         const leaves = (await home.see(...Whitewashed.doors)).filter(({ at }) => at.y === GARDEN.y + 8);
         expect(leaves).toHaveLength(2);

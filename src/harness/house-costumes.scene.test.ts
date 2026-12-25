@@ -32,6 +32,13 @@ describe("a house's costume room", () => {
         await time.advance(1);
     };
 
+    /** Down the list, and there. */
+    const pressInitiate = async (): Promise<void> => {
+        const child = Screen.line + 2 * INITIATE;
+        await player.scroll(`widget:${(Screen.widget << 16) | child}`);
+        await home.press(Screen.widget, child);
+    };
+
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1912 });
         scene.placePlayer({
@@ -58,7 +65,7 @@ describe("a house's costume room", () => {
         await search();
         expect((await widget(Screen.title))?.text).toBe('Armour case');
         expect((await widget(Screen.shade + 2 * INITIATE))?.visible).toBe(true);
-        await home.press(Screen.widget, Screen.line + 2 * INITIATE);
+        await pressInitiate();
         expect(held()).toEqual([0, 0, 0]);
         expect(house().rooms[1].kept).toEqual({ armour_case: { initiate: ROBES } });
         expect((await widget(Screen.shade + 2 * INITIATE))?.visible ?? false).toBe(false);
@@ -71,7 +78,7 @@ describe("a house's costume room", () => {
         await home.until(async () => (await home.see(Case.shut)).length === 1);
         await home.use(Case.shut, 'Remove');
         await time.advance(3);
-        expect(await home.chat()).toContain('You need to take everything out of it first.');
+        await home.says('You need to take everything out of it first.');
         expect(house().rooms[1].pieces.armour_case).toBe('oak_armour_case');
     });
 
@@ -79,7 +86,7 @@ describe("a house's costume room", () => {
         await home.use(Case.shut, 'Open');
         await home.until(async () => (await home.see(Case.open)).length === 1);
         await search();
-        await home.press(Screen.widget, Screen.line + 2 * INITIATE);
+        await pressInitiate();
         expect(held()).toEqual([1, 1, 1]);
         await player.walkTo(GARDEN.x + 3, GARDEN.y + 13);
         await time.advance(2);

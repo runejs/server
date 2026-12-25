@@ -140,10 +140,7 @@ describe("a house's study and bedroom", () => {
         await home.press(200, 89);
         expect(home.self.appearance.feetColor).toBe(2);
         await home.use(13169, 'Read');
-        await time.advance(4);
-        const { widgets } = await player.interfaces();
-        const said = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].map(({ text }) => text ?? '').join(' ');
-        expect(said).toMatch(/It's .*Rune/);
+        await home.until(async () => /It's .*Rune/.test(await home.box()));
     });
 
     it('has a fountain, hedges, fences and flowers in the formal garden', async () => {

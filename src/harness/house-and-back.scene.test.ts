@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
+import { giveHouse } from '@plugins/skills/construction/owned-house';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -40,6 +41,7 @@ describe('a player back from their house', () => {
     });
 
     it('has the scenery answer again', async () => {
+        giveHouse(self());
         await player.click('item:0', 'Break');
         await time.advance(8);
         expect(self().position.x).toBeGreaterThan(6400);
