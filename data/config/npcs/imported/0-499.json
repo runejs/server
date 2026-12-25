@@ -25481,14 +25481,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:orbs_of_protection",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orbs of protection left out: Tree Gnome Village's, taken from his satchel by who is after them"
     },
     "rs:khazard_commander": {
         "cache": {
@@ -25542,14 +25537,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:orb_of_protection",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orb of protection left out: Tree Gnome Village's, out of a chest there"
     },
     "rs:gnome_troop": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",

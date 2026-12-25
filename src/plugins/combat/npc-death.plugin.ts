@@ -8,10 +8,8 @@ import { random, randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
+import { LOOT_LIES_TICKS } from './core/drop-for';
 import { npcDetailsOf } from './core/npc-details';
-
-/** How long a drop lies there: Lost City's ^lootdrop_duration, and OSRS's (458 recorded). What a player drops lies 300. */
-const DROP_EXPIRY_TICKS = 200;
 
 /**
  * The chance of a drop as written in the table: `always`, or a fraction such as `1/128`.
@@ -113,7 +111,7 @@ const dropLoot: npcDeathActionHandler = ({ npc, killer }) => {
         }
         const least = drop.amount ?? 1;
         const amount = randomBetween(least, Math.max(least, drop.amountMax ?? least));
-        npc.instance.spawnWorldItem({ itemId: item.gameId, amount }, where, { owner: killer, expires: DROP_EXPIRY_TICKS });
+        npc.instance.spawnWorldItem({ itemId: item.gameId, amount }, where, { owner: killer, expires: LOOT_LIES_TICKS });
     }
 };
 

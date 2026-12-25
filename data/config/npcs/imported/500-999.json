@@ -375,11 +375,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -392,7 +387,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:nazastarool:508": {
         "cache": {
@@ -449,11 +444,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -466,7 +456,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 68; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:nazastarool:509": {
         "cache": {
@@ -517,11 +507,6 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:rashiliyia_corpse",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:champion_scroll:6806",
                 "frequency": "1/5000",
                 "amount": 1,
@@ -534,7 +519,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished"
+        "drop_source": "OSRS wiki \"Nazastarool\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 93; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, no item id on the wiki to match by: Zombie bone#Unpolished; its Rashiliyia corpse left out: Shilo Village's, upon the dolmen"
     },
     "rs:hajedy": {
         "cache": {
@@ -7356,24 +7341,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_shirt",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_robe",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:slave_boots",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Rowdy slave\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 10; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Rowdy slave\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 10; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Slave shirt left out: it drops for who carries none (rowdy-slave.plugin.ts); its Slave robe left out: it drops for who carries none (rowdy-slave.plugin.ts); its Slave boots left out: it drops for who carries none (rowdy-slave.plugin.ts)"
     },
     "rs:unnamed_828": {
         "cache": {
@@ -7467,14 +7437,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:metal_key",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Mercenary Captain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Mercenary Captain\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Metal key left out: it goes into the pack of who has none (mercenary-captain.plugin.ts)"
     },
     "rs:captain_siad": {
         "cache": {
@@ -11254,14 +11219,8 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:chunk_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"San Tojalon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"San Tojalon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 106; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Chunk of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:irvig_senay": {
         "cache": {
@@ -11317,14 +11276,8 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:hunk_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Irvig Senay\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 100; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Irvig Senay\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 100; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Hunk of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:ranalph_devere": {
         "cache": {
@@ -11379,14 +11332,8 @@
                 "death": 777
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:lump_of_crystal",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Ranalph Devere\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_table": [],
+        "drop_source": "OSRS wiki \"Ranalph Devere\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 92; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Lump of crystal left out: Legends' Quest's, handed over by the beaten knight"
     },
     "rs:boulder": {
         "cache": {
@@ -13447,14 +13394,9 @@
                 "itemKey": "rs:ashes",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:amulet_of_othanian",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
+        "drop_source": "OSRS wiki \"Othainian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021; its Amulet of othanian left out: Underground Pass's, for who has found the doll"
     },
     "rs:doomion": {
         "cache": {
@@ -13508,13 +13450,8 @@
                 "itemKey": "rs:ashes",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:amulet_of_doomion",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021"
+        "drop_source": "OSRS wiki \"Doomion\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 91; the herb, gem and rare drop tables flattened into one main roll at their overall rates; plain ashes, which its Vile ashes replaced on 16 June 2021; its Amulet of doomion left out: Underground Pass's, for who has found the doll"
     }
 }
