@@ -78,6 +78,7 @@ describe('the sound of a death', () => {
         const [most, last] = [createCombatActor('player'), createCombatActor(struckBy === 'npc' ? 'npc' : 'player')];
         const sounds = [most, last].map(({ actor }) => Object.assign(actor, { playSound: jest.fn() }).playSound);
         const npc = createCombatActor('npc');
+        Object.assign(npc.actor, { instance: { instanceId: 'global' } });
         void die(npc.actor, struckBy === 'nobody' ? null : most.actor, {
             atOnce: true,
             ...(struckBy === 'player' || struckBy === 'npc' ? { struckBy: last.actor } : {}),

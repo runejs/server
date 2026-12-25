@@ -28,6 +28,8 @@ jest.mock('@engine/config/config-handler', () => ({
     ...jest.requireActual('@engine/config/config-handler'),
     findNpc: (key: string) => mockDetails.get(key) ?? null,
 }));
+// Ahrim's spells are heard by everybody near
+jest.mock('@engine/world', () => ({ ...jest.requireActual('@engine/world'), activeWorld: { playLocationSound: jest.fn() } }));
 // Open ground
 jest.mock('@engine/world/map/line-of-sight', () => ({
     ...jest.requireActual('@engine/world/map/line-of-sight'),
