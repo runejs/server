@@ -15,7 +15,8 @@ import { CABINET_KEY, STATUETTE, Stage, Trail, carries, setStage, stageOf, state
 const THIEVING_LEVEL = 25;
 /** human_pickpocket. */
 const PICKS_POCKET = 881;
-const PICK_SOUND = 'rs:sound/pick';
+/** In the client's cycles, as recorded (3333 t932, 1788 t4215). */
+const PICK_SOUND = { name: 'rs:sound/pick', delay: 10 };
 
 /** Taken from its case and not in the temple yet, but neither carried nor in the bank. */
 const isLost = (player: Player): boolean =>
@@ -78,7 +79,7 @@ export const pickCuratorsPocket: npcInteractionActionHandler = async ({ player }
         player.sendMessage("You attempt to pick the curator's pocket, but he doesn't have anything of note.");
         return;
     }
-    player.playSound(PICK_SOUND);
+    player.playSound(PICK_SOUND.name, 1, PICK_SOUND.delay);
     giveOrDrop(player, { itemId: gameId(CABINET_KEY), amount: 1 });
     // As on the film of 2007 (TvalMDEfVFE, 2:46); the recordings have "You pick the curator's pocket and steal a key."
     await dialogue([player], [item => [CABINET_KEY, `You steal a tiny key.`]]);
