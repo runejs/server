@@ -1,6 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { turnOn } from '@plugins/combat/core/turn-on';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -19,6 +20,7 @@ describe('an NPC spoken to', () => {
     const WORKMAN = 'rs:digsite_workman';
     /** One the map knows without a name: whom a player sees there is told by a varbit of theirs. */
     const RELDO = 'rs:unnamed_647';
+    const COW = 'rs:cow';
     /** Open grass east of Lumbridge's castle. */
     const HERE = new Position(3238, 3226, 0);
     const WANDERS = 4;
@@ -168,6 +170,30 @@ describe('an NPC spoken to', () => {
         expect(facing(hassan)).toBe(two());
         hassan.despawn();
         one().interfaceState.closeAllSlots();
+    }, 240_000);
+
+    it('counts from the nearest tile of a large one, and lets go when it gets into a fight', async () => {
+        const cow = await spawn(COW, 0);
+        expect(cow.size).toBe(2);
+        const minds = async (dx: number): Promise<void> => {
+            await beside(one(), cow, dx);
+            cow.minds(one());
+            await time.advance(1);
+            expect(facing(cow)).toBe(one());
+            await time.advance(3);
+        };
+        // Two tiles from where it stands, one from its other side
+        await minds(cow.size);
+        expect(facing(cow)).toBe(one());
+        await minds(cow.size + 1);
+        expect(facing(cow)).toBeNull();
+
+        await minds(cow.size);
+        await beside(two(), cow, -2);
+        expect(turnOn(cow, two())).toBe(true);
+        await time.advance(2);
+        expect(facing(cow)).toBe(two());
+        cow.despawn();
     }, 240_000);
 
     it('turns to whoever got its last line, and stays with them when the first goes', async () => {
