@@ -36,7 +36,7 @@ describe('Shield of Arrav', () => {
     /** Outside the Phoenix Gang's door underground, beside Straven. */
     const BY_STRAVEN = { x: 3247, y: 9780, level: 0 };
     const HIDEOUT_DOOR = 'object:2397@3247,9779';
-    const OPEN_DOOR = 1535;
+    const OPEN_DOOR = 1532;
     /** The gangs' doors: XUJMpARk6BI (26 February 2013) 6:35.2, 13:19.6, 14:43.7, and OSRS recording 1710. */
     const NICEDOOR_OPEN = 81;
     const HIDEOUT_LADDER_UP = 'object:2405@3244,9783';

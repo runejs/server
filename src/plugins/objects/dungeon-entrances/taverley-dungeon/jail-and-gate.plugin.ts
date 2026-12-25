@@ -20,8 +20,8 @@ const LOCKS: { lock: ObjectRef; key: string }[] = [
     { lock: 'rs:object/2631', key: 'rs:jail_key' },
     { lock: 'rs:object/2623', key: 'rs:dusty_key' },
 ];
-/** Lost City's ctratgatea, the leaf that both swing to. */
-const OPEN_LEAF = 37;
+/** The leaf that both swing to: Lost City's ctratgatea (37) but without its Open, as no leaf OSRS records at such a door can be clicked. */
+const OPEN_LEAF = 1541;
 const UNLOCKS = 'rs:sound/iron_door_open';
 
 const nameOf = (lock: LandscapeObject): string => (findObject(lock.objectId)?.name ?? 'door').toLowerCase();

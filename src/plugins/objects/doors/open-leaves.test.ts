@@ -1,0 +1,214 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { Filestore } from '@runejs/filestore';
+import { lockedDoors } from '../../../../data/config/thieving.json';
+import { doors } from './door.plugin';
+import { gates } from './gate.plugin';
+
+type Leaf = [door: number, open: number];
+
+/**
+ * Every door that is walked through, by the file that swings it, with the leaf it swings to. A file missing here fails below, and so
+ * does a number its folder no longer has.
+ */
+const WALKED_THROUGH: Record<string, Leaf[]> = {
+    'minigames/gnomeball/gnomeball.plugin.ts': [[2394, 2395]],
+    'minigames/rogues-maze/maze-ways.plugin.ts': [
+        [7246, 7247],
+        [7222, 7223],
+    ],
+    'minigames/tai-bwo-cleanup/grove.plugin.ts': [
+        [9038, 9040],
+        [9039, 9041],
+    ],
+    'npcs/al-kharid/shantay-pass.plugin.ts': [[2692, 1541]],
+    'npcs/shilo-village/village.plugin.ts': [[2266, 1532]],
+    'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
+    'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
+    'objects/doors/whistle-door.plugin.ts': [[22, 11445]],
+    'objects/doors/zanaris-shed-door.plugin.ts': [[2406, 10363]],
+    'objects/dungeon-entrances/taverley-dungeon/jail-and-gate.plugin.ts': [
+        [2631, 1541],
+        [2623, 1541],
+    ],
+    'objects/guilds/guild-doors.plugin.ts': [
+        [2647, 1532],
+        [2712, 1532],
+        [2025, 1535],
+        [1805, 1535],
+        [2112, 1532],
+        [2514, 1532],
+        [1600, 1522],
+        [1601, 1523],
+    ],
+    'quests/black-knights-fortress/fortress-guard.ts': [
+        [2337, 2340],
+        [2338, 2340],
+    ],
+    'quests/black-knights-fortress/fortress.ts': [
+        [2339, 2340],
+        [2341, 17142],
+    ],
+    'quests/dragon-slayer/crandor.ts': [
+        [2606, 1588],
+        [2607, 1563],
+        [2608, 1562],
+    ],
+    'quests/dragon-slayer/dwarven-mine.ts': [[2586, 1532]],
+    'quests/dragon-slayer/melzars-maze.ts': [
+        [2595, 1532],
+        [2596, 9464],
+        [2597, 9465],
+        [2598, 9466],
+        [2599, 9467],
+        [2600, 9468],
+        [2601, 9469],
+        [2602, 1532],
+    ],
+    'quests/druidic-ritual/prison-doors.ts': [
+        [2144, 1546],
+        [2143, 1541],
+    ],
+    'quests/ernest-the-chicken/manor.ts': [
+        [134, 11446],
+        [135, 11447],
+        [136, 11448],
+        [131, 11445],
+    ],
+    'quests/fight-arena/arena.ts': [[82, 1532]],
+    'quests/fight-arena/khazard-guards.ts': [[81, 1532]],
+    'quests/pirates-treasure/food-store.ts': [[2069, 2070]],
+    'quests/prince-ali-rescue/jail-door.ts': [[2881, 1541]],
+    'quests/shield-of-arrav/black-arm-hideout.ts': [[2399, 1532]],
+    'quests/shield-of-arrav/phoenix-hideout.ts': [
+        [2397, 1532],
+        [2398, 1532],
+    ],
+    'skills/agility/barbarian-outpost.plugin.ts': [
+        [2115, 1562],
+        [2116, 1563],
+    ],
+    'skills/agility/wilderness.plugin.ts': [
+        [2309, 1541],
+        [2307, 1562],
+        [2308, 1563],
+    ],
+    'travel/al-kharid-toll-gate.plugin.ts': [
+        [2882, 1562],
+        [2883, 1563],
+    ],
+    'tutorial-island/tutorial-island.plugin.ts': [3014, 3017, 3018, 3019, 3024, 3025, 3026].map((door): Leaf => [door, 1532]),
+    'world/gu-tanoth/gu-tanoth.plugin.ts': [
+        [2786, 1562],
+        [2787, 1563],
+        [2788, 1562],
+        [2789, 1563],
+    ],
+    'world/mort-myre/mort-myre.plugin.ts': [
+        [3506, 1562],
+        [3507, 1563],
+    ],
+    'world/trollheim/trollheim.plugin.ts': [
+        [3782, 3784],
+        [3783, 3784],
+        [3785, 3784],
+        [3786, 3784],
+    ],
+    'world/west-ardougne/west-ardougne.plugin.ts': [
+        [2535, 2536],
+        [2537, 2538],
+        [2528, 2529],
+        [2036, 2037],
+        [2034, 2035],
+        [2039, 2040],
+        [2041, 2042],
+    ],
+};
+
+/** Files that swing doors checked elsewhere. */
+const NOT_LISTED: Record<string, string> = {
+    'minigames/barrows/barrows.ts': 'its doors have no look of their own in the cache: they take one from the player',
+    'objects/doors/door.plugin.ts': 'its table is checked as it is',
+    'objects/doors/double-door.plugin.ts': "it swings the leaves of door.plugin's table",
+    'objects/doors/slayer-tower-doors.plugin.ts': "it swings the leaves of door.plugin's table",
+    'objects/doors/walk-through-door.ts': 'it is the walking through',
+    'skills/thieving/locked-doors.plugin.ts': "its doors are thieving.json's, checked as they are",
+};
+
+const OWN_OPEN_FORM = "Jagex made it an open form with a model of its own, which has the door's Close";
+const NO_SUCH_COLOUR = 'the cache has no open leaf of its colour';
+
+/** Doors whose open leaf looks otherwise, each with why. */
+const OTHERWISE = new Map<string, string>([
+    ['11621 11625', OWN_OPEN_FORM],
+    ['11620 11624', OWN_OPEN_FORM],
+    ['1508 1511', OWN_OPEN_FORM],
+    ['1506 1507', OWN_OPEN_FORM],
+    ['11470 11471', OWN_OPEN_FORM],
+    ['11717 11718', OWN_OPEN_FORM],
+    ['11719 11720', OWN_OPEN_FORM],
+    ['15056 11617', 'as OSRS records it (cap1694 t4836)'],
+    ['59 1535', 'as OSRS records it (cap465 t9419)'],
+    // UNVERIFIED (CQ-90): the colour of these five. A film before 2007 of any of them open, near enough to tell its colour, would settle that one
+    ['1805 1535', `${NO_SUCH_COLOUR}; it looks like the jeweller's (59), whose leaf is recorded`],
+    ['2025 1535', `${NO_SUCH_COLOUR}; it looks like the jeweller's (59), whose leaf is recorded`],
+    ['2557 1541', NO_SUCH_COLOUR],
+    ['2607 1563', `${NO_SUCH_COLOUR}; hung on the outer post, as on zmYEl97Smxs (21 July 2006), 1:42`],
+    ['2608 1562', `${NO_SUCH_COLOUR}; hung on the outer post, as its other leaf on zmYEl97Smxs`],
+    ['3783 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
+    ['3786 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
+]);
+
+const PLUGINS = 'src/plugins';
+const sourcesIn = (folder: string): string[] =>
+    readdirSync(join(PLUGINS, folder), { withFileTypes: true }).flatMap(entry => {
+        const path = join(folder, entry.name);
+        return entry.isDirectory() ? sourcesIn(path) : path.endsWith('.ts') && !path.endsWith('.test.ts') ? [path] : [];
+    });
+const read = (file: string): string => readFileSync(join(PLUGINS, file), 'utf8');
+
+describe('an open door', () => {
+    const { objectStore } = new Filestore('cache', { xteas: {} }).configStore;
+    const look = (id: number) => {
+        const { objectModels, objectModelTypes, recolorToFind, recolorToReplace, rotated } = objectStore.getObject(id)!.rendering!;
+        const models = objectModels!.map((model, i) => `${objectModelTypes?.[i]}: ${model}`).sort();
+        return { models, recolorToFind, recolorToReplace, mirrored: rotated };
+    };
+    const alike = ([door, open]: Leaf): boolean => JSON.stringify(look(open)) === JSON.stringify(look(door));
+
+    const all: Leaf[] = [
+        ...doors.map(({ closed, open }): Leaf => [closed, open]),
+        ...gates.flatMap(({ main, mainOpen, secondary, secondaryOpen }): Leaf[] => [
+            [main, mainOpen],
+            [secondary, secondaryOpen],
+        ]),
+        ...lockedDoors.doors.map(({ object, leaf }): Leaf => [object, leaf]),
+        ...Object.values(WALKED_THROUGH).flat(),
+    ];
+
+    it('looks like the door that was shut, but for those named', () => {
+        expect(all.filter(pair => !alike(pair)).map(pair => pair.join(' '))).toEqual(
+            all.map(pair => pair.join(' ')).filter(pair => OTHERWISE.has(pair)),
+        );
+    });
+
+    it('cannot be clicked where it is walked through', () => {
+        const leaves = [...Object.values(WALKED_THROUGH).flat(), ...lockedDoors.doors.map(({ object, leaf }): Leaf => [object, leaf])];
+        expect(leaves.filter(([, open]) => objectStore.getObject(open)!.options?.some(Boolean))).toEqual([]);
+    });
+
+    it('is not excused where nothing has to be', () => {
+        const pairs = new Set(all.map(pair => pair.join(' ')));
+        expect([...OTHERWISE.keys()].filter(pair => !pairs.has(pair))).toEqual([]);
+    });
+
+    it('is on the list, whichever file swings it', () => {
+        const swinging = sourcesIn('.').filter(file => /\b(walkThroughDoor|walkThroughDoubleDoor|swingDoor)\(/.test(read(file)));
+        expect(swinging.sort()).toEqual([...Object.keys(WALKED_THROUGH), ...Object.keys(NOT_LISTED)].sort());
+    });
+
+    it.each(Object.entries(WALKED_THROUGH))('is listed as %s has it', (file, leaves) => {
+        const folder = sourcesIn(dirname(file)).map(read).join('\n');
+        expect(leaves.flat().filter(id => !new RegExp(`\\b${id}\\b`).test(folder))).toEqual([]);
+    });
+});

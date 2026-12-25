@@ -79,8 +79,8 @@ import {
  * the RuneScape Wiki's page of 18 Nov 2006 (plans: server/review/tutorial-island.md). A character made while
  * `newPlayerStart` is `tutorial` starts here with nothing (player.ts), and is in the tutorial until they leave.
  */
-/** The leaf the door swings open to (newbie_door1's next_loc_stage). */
-const DOOR_LEAF = 1535;
+/** The leaf the doors swing open to, of their own look; Lost City hangs another (newbie_door1's next_loc_stage). */
+const DOOR_LEAF = 1532;
 
 const designCharacter = async (player: Player): Promise<void> => {
     player.interfaceState.openWidget(widgets.characterDesign, { slot: 'screen' });
