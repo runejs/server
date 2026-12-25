@@ -1,7 +1,7 @@
 import type { Player } from '@engine/world/actor/player/player';
 import * as itemRegistry from '../../../../data/config/item-registry.json';
 import * as npcRegistry from '../../../../data/config/npc-registry.json';
-import * as spawns from '../../../../data/config/npc-spawns/gnome-restaurant/deliveries.json';
+import spawns from '../../../../data/config/npc-spawns/gnome-restaurant/deliveries.json';
 import { CUSTOMERS, ordering } from './customers';
 import { MENU, menuFor } from './menu';
 import {
@@ -44,7 +44,7 @@ describe("the gnomes' deliveries", () => {
         const all = [...CUSTOMERS.easy, ...CUSTOMERS.hard];
         expect(new Set(all.map(({ npc }) => npc)).size).toBe(40);
         expect(all.filter(({ npc, hint, thanks }) => !npcs.has(npc) || !hint || !thanks)).toEqual([]);
-        expect([...spawns].map(({ npc }) => npc).filter(npc => !npcs.has(npc))).toEqual([]);
+        expect(spawns.map(({ npc }) => npc).filter(npc => !npcs.has(npc))).toEqual([]);
         expect(ordering('hard').some(({ noWayYet }) => noWayYet)).toBe(false);
     });
 
