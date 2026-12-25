@@ -192,8 +192,8 @@ export const cabbageScene = (): Cutscene =>
         steps: [
             { at: 0, minimap: 'black' },
             { at: 0, tabs: 'hidden' },
-            // Black for six ticks (RVpmQL_ZljY, 7:15.2 to 7:18.6)
-            { at: 0, darkness: 4 },
+            // Still on its way to black, and then black for six ticks in all (RVpmQL_ZljY, 7:15.2 to 7:18.6)
+            { at: 0, fade: 'out' },
             { at: 0, actor: 'player', face: 'witch' },
             { at: 0, song: SILENCE },
             { at: 0, jingle: RUINED_POTION },

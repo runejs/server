@@ -62,8 +62,8 @@ A player can watch only one cutscene at a time: starting a second while one play
 3. The stage is set. A private stage opens: the player is moved into the copy, onto the stage's `around` tile.
    Then the player is put on `player.at` and turned to `player.face`, when given, and every actor without an
    `enters` tick (or with `enters: 0`) is spawned on its tile, facing its `face`.
-4. The clock starts at tick 0. If the cutscene fades, the screen lightens back over the first 4 ticks of the clock,
-   one darkness level a tick, while the steps play.
+4. The clock starts at tick 0. If the cutscene fades, the screen starts to lighten on tick 0 and is light on
+   tick 3, while the steps play.
 
 The fade hides the player's move onto the stage.
 
@@ -77,8 +77,7 @@ Each tick of the clock, in this order:
    the player has clicked through its lines: the clock stands still meanwhile, and nothing on stage moves on to
    the next tick's steps until the dialogue is done.
 3. Walks whose time is up are settled (see [Actor steps](#actor-steps)).
-4. A fade under way goes one darkness level further.
-5. The cutscene waits for the next world tick.
+4. The cutscene waits for the next world tick.
 
 The cutscene runs for `length` ticks: ticks 0 to `length - 1`. Without `length` it is one past the last step's
 `at`. No cutscene runs longer than 200 ticks of its clock (two minutes, not counting time a dialogue holds it).
@@ -106,7 +105,7 @@ When the last tick has played:
    | `"stay"`           | Where the cutscene left them, in the shared world.                                             |
    | `{ "at": Tile }`   | On that tile (its `level` defaults to the stage's floor).                                      |
 
-6. If the cutscene fades, or has `lightens`, the screen lightens over 4 ticks; then the player is free. Code that plays it is told in
+6. If the cutscene fades, or has `lightens`, the screen lightens over 3 ticks; then the player is free. Code that plays it is told in
    `onPutBack` before that, when it was not cut short: a quest completed there has its scroll open a tick later, in the dusk, as filmed.
 
 ### Cut short
@@ -147,7 +146,7 @@ A cutscene is one JSON object. Every object in the format is strict: a field not
 | `player` | `{ at?: Tile, face?: Direction }`       | no       |                         | Where the player stands when it starts, and which way they face. `at` is required on a shared stage. Without `at` on a private stage the player stands on `around`. |
 | `actors` | object of name to actor                 | no       | none                    | The NPCs on stage, by the name steps use: see [Actors](#actors). |
 | `fade`   | boolean                                 | no       | `true`                  | Fade to black on the way in and out. |
-| `darkAfter` | 2 to 4                              | no       | 4                       | How many ticks the screen takes to go black, on the way in and out: the stage is set, and the player back, as they are over. |
+| `darkAfter` | 2 to 4                              | no       | 4                       | How many ticks the screen has to go black, on the way in and out: the stage is set, and the player back, as they are over. The fade itself takes 1.6 seconds, so at 2 the new place is seen dimly for a moment before it is black. A cutscene that is to stay dark from its beginning says so on tick 0, with `fade: "out"`, which lets it run on, or `darkness: 4`, black at once; otherwise the light comes back from there. |
 | `lightens` | boolean                               | no       | `false`                 | The player's own place comes back out of the dark at the end, though the cutscene did not go dark before it. With `fade` it does so anyway. |
 | `steps`  | array of steps                          | yes      |                         | 1 to 400 steps, in order of `at`: see [Steps](#steps). |
 | `length` | integer                                 | no       | last step's `at` + 1    | 1 to 200: how many ticks the cutscene runs. Every step's `at` must be below it. |
@@ -313,13 +312,14 @@ when the cutscene ends.
 
 ### Fade and darkness
 
-The game view can be darkened in 4 levels: 0 is none, 1 to 3 the fade's steps from lightest, 4 black.
+A fade is the game's own (`engine/interface/fade.ts`): an animation the client plays by itself, evenly from clear to black or back in
+1.6 seconds, within the third tick.
 
-- `fade: "out"` darkens the view one level a tick, from the end of this tick, until it is black; `fade: "in"`
-  lightens it one level a tick until it is clear. A `fade` step replaces a fade under way, including the opening
-  fade-in. The light goes on changing while a line waits to be read; lines spoken in the dark need `darkness` 4 before them and
-  a `fade` after them.
-- `darkness: n` (0 to 4) sets the level at once and stops a fade under way.
+- `fade: "out"` starts to darken the view, which stays black afterwards; `fade: "in"` starts to lighten it. A `fade` step replaces a
+  fade under way, from the beginning of its own, and the opening fade-in. The light goes on changing while a line waits to be read;
+  lines spoken in the dark need `darkness` 4 before them and a `fade` after them.
+- `darkness: n` darkens the view at once and stops a fade under way: 0 is none, 1 to 3 ever darker, 4 black. A `fade`
+  after 1 to 3 does not go on from there: it starts from clear, or from black.
 
 Darkness left at the end is cleared: by the closing fade-in, or at once when the cutscene does not fade or was cut
 short.

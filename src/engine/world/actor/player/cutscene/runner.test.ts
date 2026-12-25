@@ -5,12 +5,12 @@ import { Position } from '@engine/world/position';
 import { isPerforming, playCutscene, playCutscenes } from './runner';
 import { Cutscene } from './schema';
 
-/** The world's clock, moved by the tests: each `ticks` waits for the next `tick()`. */
-const mockWaiting: (() => void)[] = [];
+/** The world's clock, moved by the tests: each `ticks` waits for so many a `tick()`. */
+const mockWaiting: { ticks: number; resolve: () => void }[] = [];
 const mockSpawnNpc = jest.fn();
 jest.mock('@engine/world', () => ({
     activeWorld: {
-        ticks: () => new Promise<void>(resolve => mockWaiting.push(resolve)),
+        ticks: (ticks: number) => new Promise<void>(resolve => mockWaiting.push({ ticks, resolve })),
         spawnNpc: (...args: unknown[]) => mockSpawnNpc(...args),
     },
 }));
@@ -24,7 +24,14 @@ jest.mock('@engine/world/actor/dialogue', () => ({
 
 const tick = async (count = 1): Promise<void> => {
     for (let i = 0; i < count; i++) {
-        mockWaiting.splice(0).forEach(resolve => resolve());
+        for (const waiting of mockWaiting.splice(0)) {
+            waiting.ticks--;
+            if (waiting.ticks <= 0) {
+                waiting.resolve();
+            } else {
+                mockWaiting.push(waiting);
+            }
+        }
         // All that follows from the tick runs before the next
         await new Promise(resolve => setImmediate(resolve));
     }
@@ -46,6 +53,34 @@ const threeTicks = (id: string): Cutscene =>
         end: 'stay',
     });
 
+/** The pane of solid black, and the fade's animations to it and back from it (fade.ts). */
+const BLACK = 317;
+const TO_BLACK = 1377;
+const FROM_BLACK = 1378;
+
+/** The cover over the game view as InterfaceState keeps it, noting each one sent: a fade by its animation, and null as it is taken off. */
+const viewCover = (covers: (number | null)[]) => {
+    let cover: { widgetId: number } | null = null;
+    return {
+        coverScreen: (widgetId: number, fill?: () => void) => {
+            if (fill) {
+                fill();
+            } else if (cover?.widgetId !== widgetId) {
+                covers.push(widgetId);
+            }
+            cover = { widgetId };
+            return cover;
+        },
+        isCoveredBy: (other: unknown) => cover === other,
+        uncoverScreen: () => {
+            if (cover) {
+                covers.push(null);
+            }
+            cover = null;
+        },
+    };
+};
+
 const watcher = () => {
     const setMinimapState = jest.fn();
     const playSound = jest.fn();
@@ -62,10 +97,13 @@ const watcher = () => {
         interfaceState: {
             closeAllSlots: jest.fn(),
             chatboxWidget: null,
-            coverScreen: (widget: number) => covers.push(widget),
-            uncoverScreen: () => covers.push(null),
+            ...viewCover(covers),
         },
-        outgoingPackets: { setMinimapState },
+        outgoingPackets: {
+            setMinimapState,
+            setItemOnWidget: jest.fn(),
+            playWidgetAnimation: (_widget: number, _child: number, animation: number) => covers.push(animation),
+        },
         camera: { reset: jest.fn() },
         playSound,
         jumpTo: jest.fn(),
@@ -140,14 +178,14 @@ describe('playing cutscenes', () => {
             error => error.message,
         );
         await tick(4);
-        expect(covers).toEqual([96]);
+        expect(covers).toEqual([FROM_BLACK]);
         await tick(4);
-        expect(covers).toEqual([96, 98, 97, null]);
+        expect(covers).toEqual([FROM_BLACK, null]);
         await expect(played).resolves.toBe('no such reward');
         expect(player.lock.has('cutscene')).toBe(false);
     });
 
-    it('goes on lightening while a line waits to be read, a step a tick and no faster after it', async () => {
+    it('goes on lightening while a line waits to be read, and is light three ticks after it began', async () => {
         const { player, covers } = watcher();
         const lit = {
             ...threeTicks('lit'),
@@ -159,15 +197,14 @@ describe('playing cutscenes', () => {
         };
         const played = playCutscene(player, Cutscene.parse(lit));
         await tick();
-        expect(covers).toEqual([317, 96]);
+        expect(covers).toEqual([BLACK, FROM_BLACK]);
         await tick();
-        expect(covers).toEqual([317, 96, 98]);
-        // Clicked away within the next tick
+        expect(covers).toEqual([BLACK, FROM_BLACK]);
+        await tick();
+        expect(covers).toEqual([BLACK, FROM_BLACK, null]);
         mockRead!(true);
-        await new Promise(resolve => setImmediate(resolve));
-        expect(covers).toEqual([317, 96, 98, 97]);
         await tick(4);
-        expect(covers).toEqual([317, 96, 98, 97, null]);
+        expect(covers).toEqual([BLACK, FROM_BLACK, null]);
         await expect(played).resolves.toBe('finished');
     });
 
@@ -183,18 +220,56 @@ describe('playing cutscenes', () => {
         expect(over).toHaveBeenCalledWith('finished');
     });
 
-    it('goes dark in as many ticks as it says, black on the last of them', async () => {
+    it('goes dark for as many ticks as it says, black from the third on', async () => {
         const { player, covers } = watcher();
         void playCutscene(player, Cutscene.parse({ ...threeTicks('quick'), fade: true, darkAfter: 3 }));
         await tick(2);
-        expect(covers).toEqual([97, 96, 317]);
+        expect(covers).toEqual([TO_BLACK]);
         await tick();
         // The stage is set, and it lightens at once
-        expect(covers).toEqual([97, 96, 317, 96]);
+        expect(covers).toEqual([TO_BLACK, BLACK, FROM_BLACK]);
         const slow = watcher();
         void playCutscene(slow.player, Cutscene.parse({ ...threeTicks('slow'), fade: true }));
         await tick(3);
-        expect(slow.covers).toEqual([97, 98, 96, 317]);
+        expect(slow.covers).toEqual([TO_BLACK, BLACK]);
+        await tick();
+        expect(slow.covers).toEqual([TO_BLACK, BLACK, FROM_BLACK]);
+    });
+
+    it('may change what is behind the dark before it is black, and neither cuts to black nor turns black in the light', async () => {
+        const { player, covers } = watcher();
+        void playCutscene(player, Cutscene.parse({ ...threeTicks('early'), fade: true, darkAfter: 2 }));
+        await tick(2);
+        // The stage is set, and it lightens at once
+        expect(covers).toEqual([TO_BLACK, FROM_BLACK]);
+        await tick(2);
+        expect(covers).toEqual([TO_BLACK, FROM_BLACK]);
+        await tick();
+        expect(covers.slice(0, 3)).toEqual([TO_BLACK, FROM_BLACK, null]);
+        // The dark of its own end is lifted as evenly, and nothing comes down after it
+        await tick(20);
+        expect(covers).toEqual([TO_BLACK, FROM_BLACK, null, TO_BLACK, FROM_BLACK, null]);
+    });
+
+    it('goes on to black behind the new place when its first step keeps the light away', async () => {
+        const { player, covers } = watcher();
+        const kept = {
+            ...threeTicks('kept'),
+            fade: true,
+            darkAfter: 2,
+            length: 8,
+            steps: [
+                { at: 0, fade: 'out' },
+                { at: 5, fade: 'in' },
+            ],
+        };
+        void playCutscene(player, Cutscene.parse(kept));
+        await tick(2);
+        expect(covers).toEqual([TO_BLACK]);
+        await tick();
+        expect(covers).toEqual([TO_BLACK, BLACK]);
+        await tick(4);
+        expect(covers).toEqual([TO_BLACK, BLACK, FROM_BLACK]);
     });
 
     it('stays dark while a line waits, when the light is told to come after it', async () => {
@@ -209,10 +284,10 @@ describe('playing cutscenes', () => {
         };
         const played = playCutscene(player, Cutscene.parse(dark));
         await tick(5);
-        expect(covers).toEqual([317]);
+        expect(covers).toEqual([BLACK]);
         mockRead!(true);
         await tick(5);
-        expect(covers).toEqual([317, 96, 98, 97, null]);
+        expect(covers).toEqual([BLACK, FROM_BLACK, null]);
         await expect(played).resolves.toBe('finished');
     });
 

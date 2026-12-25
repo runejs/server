@@ -291,9 +291,9 @@ describe("Gypsy Aris's vision", () => {
     });
 
     it('lights up on the well as Aris speaks, and stays so until she has been read', () => {
-        // As far as the fade had come when her line was first seen, and on to the full light
+        // The light comes back while she is read, and has come before she is done
         expect(seen.light).toHaveLength(5);
-        expect([96, 98, 97, null]).toEqual(expect.arrayContaining(seen.light as (number | null)[]));
+        expect([120, null]).toEqual(expect.arrayContaining(seen.light as (number | null)[]));
         expect((seen.light as (number | null)[]).slice(-2)).toEqual([null, null]);
     });
 

@@ -1,5 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
-import { setDarkness } from '@engine/interface/fade';
+import { darken, lighten, setDarkness } from '@engine/interface/fade';
 import { tabIndex } from '@engine/interface/interface-state';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { activeWorld } from '@engine/world';
@@ -60,13 +60,8 @@ const performing = new WeakSet<Npc>();
 /** Whether an NPC of the world is playing a part in somebody's cutscene, and not to be called into another. */
 export const isPerforming = (npc: Npc): boolean => performing.has(npc);
 
-// The fade's darkness levels, lightest to black, one a tick
-const DARKNESS_STEPS = 4;
-/** The next level on the way to black in so many ticks: fewer than the levels leave out the ones between. */
-const darkerThan = (level: number, ticks: number): number => {
-    const levels = Array.from({ length: ticks }, (_, tick) => Math.round(1 + (tick * (DARKNESS_STEPS - 1)) / (ticks - 1)));
-    return levels.find(each => each > level) ?? DARKNESS_STEPS;
-};
+/** How long the screen stays going dark before what is behind it changes, when the cutscene does not say. */
+const DARK_AFTER_TICKS = 4;
 // How long a walk may run over its distance when it has no budget of its own
 const WALK_GRACE_TICKS = 2;
 // How long a cutscene's song plays on after it ends, for a fight that follows it to take the music over seamlessly
@@ -143,10 +138,14 @@ class CutsceneRun {
     private abortedBy: Abort | null = null;
     private readonly aborted: Promise<void>;
     private signalAbort!: () => void;
-    private darkness = 0;
+    /** On its way to black, or black; on its way back; darkened part of the way; or as ever. */
+    private light: 'going' | 'coming' | 'dim' | 'plain' = 'plain';
+    /** Whether the client is still at it. */
+    private lightChanging = false;
+    /** The light comes back over the first tick, unless its steps say otherwise. */
+    private lightensAtFirst = false;
     // Whether the player has clicked a line away in the tick that is being played
     private clickedOn = false;
-    private fading: 'in' | 'out' | null = null;
     // The player's own NPC look before a `transform` step gave them another, put back when the cutscene is over
     private ownLook: { npc: number | undefined } | null = null;
     // The music a `song` step took, given back when the cutscene is over
@@ -175,14 +174,12 @@ class CutsceneRun {
         try {
             this.stopPlayer();
             if (this.fades) {
-                await this.fadeFully('out');
+                await this.goDark();
             }
             if (!this.abortedBy) {
                 await this.setStage();
             }
-            if (this.fades) {
-                this.fading = 'in';
-            }
+            this.lightensAtFirst = this.fades;
             if (!this.abortedBy) {
                 await this.playSteps();
             }
@@ -190,7 +187,7 @@ class CutsceneRun {
                 await Promise.race([this.options.atEnd(), this.aborted]);
             }
             if (!this.abortedBy && this.fades) {
-                await this.fadeFully('out');
+                await this.goDark();
             }
             return this.abortedBy ? 'aborted' : 'finished';
         } finally {
@@ -235,30 +232,51 @@ class CutsceneRun {
         player.interfaceState.closeAllSlots();
     }
 
-    private async fadeFully(direction: 'in' | 'out'): Promise<void> {
-        this.fading = direction;
-        const ticks = direction === 'out' ? (this.cutscene.darkAfter ?? DARKNESS_STEPS) : DARKNESS_STEPS;
-        for (let step = 0; step < ticks && !this.abortedBy; step++) {
-            this.stepFade();
-            if (direction === 'in' && this.darkness === 0) {
-                // Light again: nothing more to wait for
-                break;
-            }
+    /**
+     * Goes dark, and waits until what is behind the dark may change. That may be before it is black: the game moves the player two ticks
+     * into it and lets it run on, the new place seen dimly for a moment (RVpmQL_ZljY, 12 March 2013, 7:15).
+     */
+    private async goDark(): Promise<void> {
+        this.fade('out');
+        for (let tick = 0; tick < (this.cutscene.darkAfter ?? DARK_AFTER_TICKS) && !this.abortedBy; tick++) {
             await this.tick();
         }
-        this.fading = null;
     }
 
-    private stepFade(): void {
-        if (this.fading === 'out' && this.darkness < DARKNESS_STEPS) {
-            this.darkness = darkerThan(this.darkness, this.cutscene.darkAfter ?? DARKNESS_STEPS);
-        } else if (this.fading === 'in' && this.darkness > 0) {
-            this.darkness--;
-        } else {
-            this.fading = null;
+    /** Starts the client darkening or lightening the view, which it then does by itself. */
+    private fade(direction: 'in' | 'out'): void {
+        this.lightensAtFirst = false;
+        const light = direction === 'out' ? 'going' : 'coming';
+        if (this.light === light || (direction === 'in' && this.light === 'plain')) {
             return;
         }
-        setDarkness(this.player, this.darkness as 0 | 1 | 2 | 3 | 4);
+        this.light = light;
+        this.lightChanging = true;
+        void (direction === 'out' ? darken(this.player) : lighten(this.player)).then(() => {
+            if (this.light !== light || !this.lightChanging) {
+                return;
+            }
+            this.lightChanging = false;
+            if (light === 'coming') {
+                this.light = 'plain';
+            } else {
+                // For as long as the cutscene keeps it so: the client's own would let go after a while
+                setDarkness(this.player, 4);
+            }
+        });
+    }
+
+    private setDarkness(level: 0 | 1 | 2 | 3 | 4): void {
+        this.lightensAtFirst = false;
+        this.lightChanging = false;
+        this.light = level === 0 ? 'plain' : level === 4 ? 'going' : 'dim';
+        setDarkness(this.player, level);
+    }
+
+    private lightenAtFirst(): void {
+        if (this.lightensAtFirst) {
+            this.fade('in');
+        }
     }
 
     private async setStage(): Promise<void> {
@@ -327,13 +345,11 @@ class CutsceneRun {
                 await this.playStep(step);
             }
             this.settleWalks(clock);
-            if (clock === length - 1 && this.clickedOn && !this.fading) {
+            if (clock === length - 1 && this.clickedOn && !this.lightChanging && !this.lightensAtFirst) {
                 // What follows its last word follows in the tick of the click
                 return;
             }
-            if (this.fading) {
-                this.stepFade();
-            }
+            this.lightenAtFirst();
             await this.tick();
         }
     }
@@ -479,11 +495,9 @@ class CutsceneRun {
             const { axis, jitter, amplitude, frequency } = step.shake;
             player.camera.shake(axis, jitter, amplitude, frequency);
         } else if ('fade' in step) {
-            this.fading = step.fade;
+            this.fade(step.fade);
         } else if ('darkness' in step) {
-            this.fading = null;
-            this.darkness = step.darkness;
-            setDarkness(player, step.darkness as 0 | 1 | 2 | 3 | 4);
+            this.setDarkness(step.darkness as 0 | 1 | 2 | 3 | 4);
         } else if ('dialogue' in step) {
             await this.speak(step.dialogue);
         } else if ('object' in step) {
@@ -528,27 +542,18 @@ class CutsceneRun {
             // A line without continue is up as soon as it is shown, and the clock goes on
             const options = line.continue === false ? { held: true } : undefined;
             let shown: boolean;
-            let waiting = !options;
-            void this.fadeWhile(() => waiting);
+            if (!options) {
+                this.lightenAtFirst();
+            }
             try {
                 shown = await Promise.race([dialogue(participants, [dialogueLine(line)], options), this.aborted.then(() => false)]);
             } catch {
                 shown = false;
-            } finally {
-                waiting = false;
             }
             if (!shown || this.abortedBy) {
                 return;
             }
             this.clickedOn = !options;
-        }
-    }
-
-    /** Goes on with a fade under way, a step a tick, while the clock stands still. */
-    private async fadeWhile(waiting: () => boolean): Promise<void> {
-        while (this.fading && waiting() && !this.abortedBy) {
-            this.stepFade();
-            await this.tick();
         }
     }
 
@@ -786,10 +791,10 @@ class CutsceneRun {
         } finally {
             // Whatever the quest's own part did, the player gets their light and their freedom back
             if (reason === null && (this.fades || this.cutscene.lightens)) {
-                this.darkness = DARKNESS_STEPS;
-                await this.fadeFully('in');
-            } else if (this.darkness !== 0) {
-                setDarkness(player, 0);
+                this.light = 'coming';
+                await Promise.race([lighten(player), this.aborted]);
+            } else if (this.light !== 'plain') {
+                this.setDarkness(0);
             }
             if (lineStands && !player.interfaceState.hasAnyOpen()) {
                 player.interfaceState.closeAllSlots();

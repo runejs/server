@@ -19,6 +19,8 @@ describe('Romeo & Juliet', () => {
     const SEED = 83;
     const QUEST = 'rs:romeo_and_juliet';
     const QUEST_SCROLL = 277;
+    /** What the fade is played in (fade.ts). */
+    const FADE = 120;
     const BESIDE_ROMEO = { x: 3211, y: 3422, level: 0 };
     const BESIDE_LAWRENCE = { x: 3254, y: 3477, level: 0 };
     const BESIDE_APOTHECARY = { x: 3195, y: 3406, level: 0 };
@@ -439,8 +441,8 @@ describe('Romeo & Juliet', () => {
         const opened = light.findIndex(([, scroll]) => scroll);
         expect(light.slice(opened - 2, opened + 1)).toEqual([
             [317, false],
-            [96, false],
-            [98, true],
+            [FADE, false],
+            [FADE, true],
         ]);
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
