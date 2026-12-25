@@ -45,7 +45,7 @@ export const inTalk =
 
 /** One who has left, or has nothing of his before them any more, does not keep him. */
 const talks = (romeo: Npc): boolean =>
-    [...(talksWith.get(romeo) ?? [])].some(player => player.active && player.interfaceState.chatboxWidget !== null);
+    [...(talksWith.get(romeo) ?? [])].some(player => player.inWorld && player.interfaceState.chatboxWidget !== null);
 
 /** The talk he begins himself. */
 const speak = inTalk(talkToRomeo);
