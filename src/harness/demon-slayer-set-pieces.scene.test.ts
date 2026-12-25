@@ -743,22 +743,25 @@ describe('Weakened Delrith left too long', () => {
             }
         }
         const brought = inFight('rs:delrith')!;
-        const down = brought.position.copy();
         dealDamage(brought, { damage: 50, source: owner() });
-        const tiles = new Set<boolean>();
-        for (let tick = 0; tick < 3; tick++) {
-            await time.advance(1);
-            tiles.add(brought.position.equals(down));
-        }
+        await time.advance(1);
+        const { x, y } = brought.position;
+        const strayed: string[] = [];
+        const watchFor = async (ticks: number) => {
+            for (let tick = 0; tick < ticks; tick++) {
+                await time.advance(1);
+                if (brought.position.x !== x || brought.position.y !== y) {
+                    strayed.push(`${scene.world.currentTick}: ${brought.position.x - x},${brought.position.y - y}`);
+                }
+            }
+        };
+        await watchFor(2);
         const weakenedAt = scene.world.currentTick;
         seen.weakened = Boolean(inFight('rs:weakened_delrith'));
         // Unanswered: still weakened a tick short of the hundred, himself again after them
-        while (scene.world.currentTick < weakenedAt + 96) {
-            await time.advance(1);
-            tiles.add(brought.position.equals(down));
-        }
+        await watchFor(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
         seen.stillWeakened = Boolean(inFight('rs:weakened_delrith'));
-        seen.whereHeFell = !tiles.has(false);
+        seen.strayed = strayed;
         await time.advance(6);
         const risen = inFight('rs:delrith');
         seen.risen = {
@@ -773,11 +776,11 @@ describe('Weakened Delrith left too long', () => {
     });
 
     it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and waiting to be struck", () => {
-        // On the tile he was brought down on all the while (cap1843 t10167 to t10209)
+        // On the tile he sank down on all the while (cap1843 t10167 to t10209)
         expect(seen).toEqual({
             weakened: true,
             stillWeakened: true,
-            whereHeFell: true,
+            strayed: [],
             risen: { risen: true, full: true, onPlayer: false },
         });
     });
