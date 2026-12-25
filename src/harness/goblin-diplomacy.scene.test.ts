@@ -6,6 +6,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Goblin Diplomacy played through the client, the 2006 rework: the generals ask for orange armour, three crates give
@@ -27,6 +28,7 @@ describe('Goblin Diplomacy', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -77,22 +79,32 @@ describe('Goblin Diplomacy', () => {
     let scrollOverTheHut = false;
     /** Reads on through a talk and any cutscene it starts, closing the scroll at its end, until the player is free. */
     const readOn = async (choices: string[] = []): Promise<string> => {
+        // Where the client has everybody, tick by tick, as long as the cutscene lasts
+        const advance = time.advance.bind(time);
+        const watched = jest.spyOn(time, 'advance').mockImplementation(async ticks => {
+            const step = await advance(ticks);
+            if (server().lock.has('cutscene')) {
+                for (const seen of (await player.look(12)).entities.filter(each => each.type === 'npc')) {
+                    staged.set(`npc:${seen.name}`, [...(staged.get(`npc:${seen.name}`) ?? []), { x: seen.at.x, y: seen.at.y }]);
+                }
+            }
+            return step;
+        });
         const said = [await talkThrough(player, time, choices, 200)];
         for (let round = 0; round < 200 && server().lock.has('cutscene'); round++) {
             said.push(await talkThrough(player, time, [], 4));
             if (server().interfaceState.hasModalOpen()) {
                 scrollOverTheHut = server().getQuest(QUEST).complete;
-                server().interfaceState.closeAllSlots();
+                // Read for a moment, then closed; the level-up it held back is read in the village
                 await time.advance(3);
-            }
-            // Over meanwhile: what is in view now is the village again, with its own Grubfoot
-            if (!server().lock.has('cutscene')) {
-                break;
-            }
-            for (const seen of (await player.look(12)).entities.filter(each => each.type === 'npc')) {
-                staged.set(`npc:${seen.name}`, [...(staged.get(`npc:${seen.name}`) ?? []), { x: seen.at.x, y: seen.at.y }]);
+                expect(server().lock.has('cutscene')).toBe(true);
+                server().interfaceState.closeAllSlots();
+                await time.advance(1);
+                expect(server().lock.has('cutscene')).toBe(false);
+                said.push(await talkThrough(player, time, [], 20));
             }
         }
+        watched.mockRestore();
         await time.advance(2);
         return said.join(' ');
     };
@@ -150,6 +162,7 @@ describe('Goblin Diplomacy', () => {
             ],
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -159,45 +172,53 @@ describe('Goblin Diplomacy', () => {
     /** One of their five quarrels asks the player something first. */
     const NOT_FAT = "No, he doesn't look fat.";
 
-    it('argues with the generals over the goblin new century and a colour, and may still say no', async () => {
+    it('hears why the generals argue, and may take a side, which helps nobody', async () => {
         expect((await journal()).text).toContain('I can start this quest by speaking to Generals Wartface and Bentnoze');
+        // Each answer leads back to the choice, and the last is walked away from
         const said = await talkTo('General Wartface', [
             NOT_FAT,
             'Why are you arguing about the colour of your armour?',
-            'What is the goblin new century?',
+            "Wouldn't you prefer peace?",
             'Do you want me to pick an armour colour for you?',
-            'You should wear red.',
-            'You should wear green.',
-            'What about a different colour?',
-            "Actually, I think I'll leave you to it.",
+            'You should wear red',
+            'You should wear green',
         ]);
-        expect(said).toContain('Thorobshuun tribe colour is red!');
-        expect(said).toContain('Me bet Big High War God would pick red armour.');
+        expect(said).toContain('Problem is they want different change to us.');
+        expect(said).toContain('But green too much like skin. Nearly make you look naked!');
+        expect(said).toContain('Yes as long as you pick green.');
         expect(said).toContain('Go away human. You not helping.');
-        expect(said).toContain('That prove you a filthy human-lover!');
-        expect(said).toContain('Human! You bring us armour in new colour!');
+        expect(said).toContain('Go away human. You not know anything.');
+        // Three choices in each menu, and no way out among them, as on film
+        expect(said).not.toContain("I'll leave you to it.");
         expect(stage()).toBe(0);
+        server().interfaceState.closeAllSlots();
+        await time.advance(2);
     }, 180_000);
 
-    it('starts when the player takes it on, and hears where the armour and the dye come from', async () => {
+    it('is sent for orange armour once it names a different colour, and asks where to find that and the dye', async () => {
         const said = await talkTo('General Bentnoze', [
             NOT_FAT,
             'Do you want me to pick an armour colour for you?',
             'What about a different colour?',
-            'I can do that.',
+        ]);
+        expect(said).toContain('What about a different colour? Not green or red?');
+        expect(said).toContain('That would mean me wrong... but at least Wartface not right!');
+        expect(said).toContain('Me dunno what that look like. Have to see armour before we decide.');
+        expect(said).toContain('Yep bring us orange armour.');
+        expect(stage()).toBe(3);
+        const armour = await talkTo('General Bentnoze', [
+            NOT_FAT,
+            'Where am I meant to get orange armour?',
             'But where do I get goblin armour?',
         ]);
-        expect(said).toContain('That would mean me wrong... but at least Wartface not right!');
-        expect(said).toContain('Yep, bring us orange armour.');
-        expect(said).toContain('...and then you dye it orange!');
-        expect(said).toContain("It in crates somewhere. Can't remember which crates now.");
+        expect(armour).toContain('...And then you dye it orange!');
+        expect(armour).toContain("It in crates somewhere. Can't remember which crates now.");
         // The talk is over with that answer; the dye takes another
-        const again = await talkTo('General Bentnoze', [NOT_FAT, 'Where am I meant to get orange armour?', 'But where do I get dye?']);
-        expect(again).toContain('Say he steal it from old witch in Draynor Village.');
-        expect(again).toContain('Maybe you can get more dye from her?');
-        expect(stage()).toBe(3);
+        const dye = await talkTo('General Bentnoze', [NOT_FAT, 'Where am I meant to get orange armour?', 'But where do I get dye?']);
+        expect(dye).toContain('Say he steal it from old witch in Draynor Village.');
+        expect(dye).toContain('Maybe you can get more dye from her?');
         expect(await varbit(2378)).toBe(3);
-    }, 180_000);
+    }, 240_000);
 
     it('meets Grubfoot, still in brown, who cannot please both generals', async () => {
         const said = await talkTo('Grubfoot');
@@ -304,6 +325,7 @@ describe('Goblin Diplomacy', () => {
 
     it('has Grubfoot try on the orange armour, which the generals do not like', async () => {
         await goTo(BY_THE_GENERALS);
+        heard.splice(0);
         const said = await talkTo('General Bentnoze', [NOT_FAT, 'I have some orange armour here.']);
         expect(said).toContain('Grubfoot!');
         expect(said).toContain('Grubfoot goes into the changing room...');
@@ -312,6 +334,8 @@ describe('Goblin Diplomacy', () => {
         expect(server().lock.has('cutscene')).toBe(false);
         expect(stage()).toBe(4);
         expect(held('rs:orange_goblin_mail')).toBe(0);
+        // He changes in silence: 4AmdpaX2yb0 (27 February 2013) 1:30 to 2:14
+        expect(heard).toEqual([]);
         // From before Wartface he goes to change, and is judged from the curtain on, where he strolls about; the world's now wears orange
         const places = (staged.get('npc:Grubfoot') ?? []).map(({ x, y }) => `${x},${y}`);
         expect(places).toContain('2957,3511');
@@ -333,6 +357,7 @@ describe('Goblin Diplomacy', () => {
     it('settles the argument with the plain brown armour, and completes the quest', async () => {
         const craftingBefore = server().skills.crafting.exp;
         const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here.']);
+        expect(said).toMatch(/your crafting level is now/i);
         // The scroll stands over the hut, the player still on its stage, until it is closed
         expect(scrollOverTheHut).toBe(true);
         expect(server().lock.has('cutscene')).toBe(false);
@@ -348,7 +373,8 @@ describe('Goblin Diplomacy', () => {
         server().interfaceState.closeAllSlots();
         await time.advance(1);
         const read = await readJournal(player, time, 'Goblin Diplomacy');
-        expect(read.text).toContain("That's goblins for you I guess.");
+        expect(read.text).toContain("it turned out they liked the original colour the most. That's goblins for you I guess.");
+        expect(read.text).toContain('The goblins gave me a gold bar and I also earned 200 Crafting XP and 5 quest points!');
         expect(read.clipped).toEqual([]);
         // The whole story is longer than the page: QUEST COMPLETE!, below it, scrolls into view
         const last = ((await player.interfaces()).widgets.screen ?? []).find(widget => widget.text === 'QUEST COMPLETE!');

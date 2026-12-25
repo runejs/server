@@ -1,11 +1,9 @@
-import { type Area, areaContains } from '@engine/world/map/area';
+import { type Area, areaContains, chunksAround } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { type ActorStep, type Cutscene, PLAYER, type Step, type Tile } from './schema';
 
 /** How far a camera target may be from the middle of the stage: well inside the 104 tiles the client loads. */
 export const CAMERA_REACH = 32;
-
-const CHUNK = 8;
 
 /**
  * The tiles a private stage covers: whole chunks around its middle, as an arena opens them.
@@ -14,16 +12,8 @@ export const stageBounds = (cutscene: Cutscene): Area | null => {
     if (cutscene.stage === 'shared') {
         return null;
     }
-    const { around, radiusChunks = 1 } = cutscene.stage;
-    const chunkX = around.x >> 3;
-    const chunkY = around.y >> 3;
-    return {
-        x: (chunkX - radiusChunks) * CHUNK,
-        y: (chunkY - radiusChunks) * CHUNK,
-        w: (radiusChunks * 2 + 1) * CHUNK,
-        h: (radiusChunks * 2 + 1) * CHUNK,
-        level: around.level ?? 0,
-    };
+    const { around, radiusChunks = 1, more } = cutscene.stage;
+    return chunksAround(around, radiusChunks, more);
 };
 
 /**
@@ -130,6 +120,9 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
             }
         }
         if ('dialogue' in step) {
+            if (cutscene.caption !== undefined) {
+                problem(`${where}.dialogue`, "the chatbox shows the cutscene's caption all through, and a dialogue would take its place");
+            }
             step.dialogue.forEach((line, lineIndex) => {
                 if (line.continue === false && lineIndex !== step.dialogue.length - 1) {
                     problem(
@@ -145,6 +138,9 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
                     problem(`${where}.dialogue.${lineIndex}`, why);
                 }
             });
+        }
+        if ('sound' in step && step.sound.from) {
+            onStage(`${where}.sound`, step.sound.from);
         }
         if ('object' in step) {
             const change = step.object;

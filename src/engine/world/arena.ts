@@ -1,16 +1,18 @@
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { WorldInstance } from '@engine/world/instances';
-import { type Area, areaContains } from '@engine/world/map/area';
+import { type Area, type MoreChunks, areaContains, chunksAround } from '@engine/world/map/area';
+import { cutOut } from '@engine/world/map/composed-map';
 import { Position } from '@engine/world/position';
 import type { Subscription } from 'rxjs';
 import { v4 } from 'uuid';
 
 /**
  * A private copy of a place, for one player: the same tiles, objects and collision as the world, in a world instance
- * of its own. Nobody outside sees the player, and the player sees nobody outside: no other players, none of the
+ * of its own. Or a place that is nowhere in the world: an instance with a map of its own (`instance`), which others may share. Nobody outside sees the player, and the player sees nobody outside: no other players, none of the
  * shared NPCs, none of the shared world's changes to objects. NPCs spawned into `instance` are there for the
- * player alone, and fight, walk and chase on the real collision, since the copy stands where the place does.
+ * player alone, and fight, walk and chase on the real collision, since the copy stands where the place does. Beyond its
+ * chunks the world lies empty, or there is nothing (`cut`).
  *
  * It closes, putting the player back in the shared world, on `close()` (back where they were when it opened), on
  * any teleport it did not make (the player arrives where the teleport takes them), on death (the respawn's
@@ -52,10 +54,19 @@ export interface ArenaOptions {
     around: Position;
     /** Where the player stands as it opens. */
     entrance?: Position;
-    /** Where the player comes back from it, but for a teleport out: where they stood when it opened, unless said. */
+    /** An instance that has a map of its own ({@link WorldInstance.composeMap}): the arena is that map, and not a copy of the world. */
+    instance?: WorldInstance;
+    /** Where the player comes out, by `close()`, a death or a logout: where they stood when it opened, unless said. */
     returnTo?: Position;
     /** How many chunks (8 tiles) the copy reaches past the middle one, each way. 1 makes a 24-tile square. */
     radiusChunks?: number;
+    /** More chunks on some sides than on others. */
+    more?: MoreChunks;
+    /**
+     * The place ends at the copy's edge, and above so many floors of it: the player sees nothing of the world beyond. Without it they
+     * see it lie there, empty.
+     */
+    cut?: number;
     /** A sealed arena cannot be walked out of: a step past its edge puts the player back on the last tile inside. */
     sealed?: boolean;
     /**
@@ -85,22 +96,19 @@ class PrivateArena implements Arena {
         private readonly player: Player,
         options: ArenaOptions,
     ) {
-        const radius = options.radiusChunks ?? 1;
         const around = options.around;
-        this.start = options.returnTo?.copy() ?? player.position.copy();
+        this.start = (options.returnTo ?? player.position).copy();
         this.keeper = options.keeper ?? null;
         this.death = options.death ?? 'free';
-        this.instance = new WorldInstance(`arena:${player.username}:${v4()}`);
-        const chunkX = around.x >> 3;
-        const chunkY = around.y >> 3;
-        this.bounds = {
-            x: (chunkX - radius) * CHUNK,
-            y: (chunkY - radius) * CHUNK,
-            w: (radius * 2 + 1) * CHUNK,
-            h: (radius * 2 + 1) * CHUNK,
-            level: around.level,
-        };
+        this.instance = options.instance ?? new WorldInstance(`arena:${player.username}:${v4()}`);
+        const map = this.instance.map;
+        this.bounds = map
+            ? { x: map.at.x, y: map.at.y, w: map.width * CHUNK, h: map.depth * CHUNK }
+            : chunksAround(around, options.radiusChunks ?? 1, options.more);
 
+        if (!map && options.cut) {
+            this.instance.cutOut = cutOut(this.bounds, options.cut);
+        }
         player.instance = this.instance;
         this.lastInside = options.entrance?.copy() ?? new Position(around.x, around.y, around.level);
         player.teleport(this.lastInside.copy());

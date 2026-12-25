@@ -35,21 +35,25 @@ const QUEST_COMPLETE_1 = 152;
 export const arisVision = (incantation: string[]): Cutscene =>
     Cutscene.parse({
         id: 'demon_slayer_aris_vision',
-        stage: { around: { x: 3227, y: 3369 }, radiusChunks: 1 },
+        // The recording's copy, tile for tile: x 3216 to 3239, y 3360 to 3391, the ground and one floor above it
+        stage: { around: { x: 3227, y: 3369 }, radiusChunks: 1, more: { north: 1 }, cut: 2 },
         player: { at: ARRIVAL },
         steps: [
             // t10409-10414: the minimap and tabs gone, the player is Wally, the camera on the circle and swaying. The light comes up
             // as Aris speaks, on the well beyond the circle, which stands there until she has been read (KcQD8oBqIE8, 7J-eNJ66auE)
             { at: 0, minimap: 'black' },
             { at: 0, tabs: 'hidden' },
-            { at: 0, actor: 'player', transform: WALLY },
-            { at: 0, song: 'rs:song_196' },
-            { at: 0, camera: { moveTo: { x: 3227, y: 3369, height: 300 }, lookAt: { x: 3229, y: 3367, height: 250 } } },
-            { at: 0, shake: { axis: 'height', jitter: 0, amplitude: 10, frequency: 10 } },
-            { at: 0, shake: { axis: 'yaw', jitter: 0, amplitude: 90, frequency: 1 } },
-            { at: 0, sound: { id: RUMBLING } },
+            // t10413: there, and a tick more in the dark
+            { at: 0, darkness: 4 },
+            { at: 1, fade: 'in' },
+            { at: 1, actor: 'player', transform: WALLY },
+            { at: 1, song: 'rs:song_196' },
+            { at: 1, camera: { moveTo: { x: 3227, y: 3369, height: 300 }, lookAt: { x: 3229, y: 3367, height: 250 } } },
+            { at: 1, shake: { axis: 'height', jitter: 0, amplitude: 10, frequency: 10 } },
+            { at: 1, shake: { axis: 'yaw', jitter: 0, amplitude: 90, frequency: 1 } },
+            { at: 1, sound: { id: RUMBLING } },
             {
-                at: 0,
+                at: 1,
                 dialogue: [
                     {
                         who: 'npc',
@@ -60,42 +64,42 @@ export const arisVision = (incantation: string[]): Cutscene =>
             },
             // t10417: Wally south of the circle, the camera sinking onto the table and its yaw sway stilled; his cry is a
             // box the game times, without continue
-            { at: 0, shake: { axis: 'yaw', jitter: 0, amplitude: 0, frequency: 0 } },
-            { at: 0, actor: 'player', teleport: CHARGE },
-            { at: 0, camera: { lookAt: { x: 3227, y: 3367, height: 200 }, speed: { base: 2, scale: 10 } } },
-            { at: 0, camera: { lookAt: { x: 3227, y: 3367, height: 100 }, speed: { base: 1, scale: 10 } } },
-            { at: 0, sound: { id: RUMBLING } },
-            { at: 0, dialogue: [{ who: 'npc', npc: WALLY, emote: 'ANGRY', text: 'Die, foul demon!', continue: false }] },
+            { at: 1, shake: { axis: 'yaw', jitter: 0, amplitude: 0, frequency: 0 } },
+            { at: 1, actor: 'player', teleport: CHARGE },
+            { at: 1, camera: { lookAt: { x: 3227, y: 3367, height: 200 }, speed: { base: 2, scale: 10 } } },
+            { at: 1, camera: { lookAt: { x: 3227, y: 3367, height: 100 }, speed: { base: 1, scale: 10 } } },
+            { at: 1, sound: { id: RUMBLING } },
+            { at: 1, dialogue: [{ who: 'npc', npc: WALLY, emote: 'ANGRY', text: 'Die, foul demon!', continue: false }] },
             // t10418-10419: he runs to the table, and strikes four ticks after his cry (t10421)
-            { at: 1, actor: 'player', run: [{ x: 3226, y: 3365 }, STRIKE], ticks: 2 },
-            { at: 4, actor: 'player', anim: WALLY_STRIKE },
-            { at: 4, sound: { id: DS_WALLY_SWORD, delay: 10 } },
+            { at: 2, actor: 'player', run: [{ x: 3226, y: 3365 }, STRIKE], ticks: 2 },
+            { at: 5, actor: 'player', anim: WALLY_STRIKE },
+            { at: 5, sound: { id: DS_WALLY_SWORD, delay: 10 } },
             // t10425: eight ticks after the cry, the camera down to the table and swaying faster
-            { at: 8, camera: { moveTo: { x: 3227, y: 3369, height: 100 }, speed: { base: 2, scale: 10 } } },
-            { at: 8, shake: { axis: 'height', jitter: 0, amplitude: 10, frequency: 5 } },
-            { at: 8, shake: { axis: 'yaw', jitter: 0, amplitude: 2, frequency: 50 } },
-            { at: 8, sound: { id: RUMBLING } },
+            { at: 9, camera: { moveTo: { x: 3227, y: 3369, height: 100 }, speed: { base: 2, scale: 10 } } },
+            { at: 9, shake: { axis: 'height', jitter: 0, amplitude: 10, frequency: 5 } },
+            { at: 9, shake: { axis: 'yaw', jitter: 0, amplitude: 2, frequency: 50 } },
+            { at: 9, sound: { id: RUMBLING } },
             {
-                at: 8,
+                at: 9,
                 dialogue: [
                     { who: 'npc', npc: WALLY, emote: 'POMPOUS', text: 'Now, what was that incantation again?' },
                     { who: 'npc', npc: WALLY, emote: 'ANGRY', text: `${spoken(incantation)}!` },
                 ],
             },
             // t10432: dark for four ticks
-            { at: 8, fade: 'out' },
+            { at: 9, fade: 'out' },
             // t10436: light again at once on the boast: the sway stopped, Silverlight raised with its glint and sound,
             // the quest's jingle over the song
-            { at: 12, darkness: 0 },
-            { at: 12, shake: { axis: 'height', jitter: 0, amplitude: 0, frequency: 0 } },
-            { at: 12, shake: { axis: 'yaw', jitter: 0, amplitude: 0, frequency: 0 } },
-            { at: 12, sound: { id: RUMBLING } },
-            { at: 12, camera: { moveTo: { x: 3225, y: 3363, height: 500 }, lookAt: { x: 3227, y: 3367, height: 200 } } },
-            { at: 12, actor: 'player', anim: RECEIVING_SILVERLIGHT, gfx: { id: SWORD_GLINT, height: 0 } },
-            { at: 12, sound: { id: EQUIP_SILVERLIGHT } },
-            { at: 12, jingle: QUEST_COMPLETE_1 },
+            { at: 13, darkness: 0 },
+            { at: 13, shake: { axis: 'height', jitter: 0, amplitude: 0, frequency: 0 } },
+            { at: 13, shake: { axis: 'yaw', jitter: 0, amplitude: 0, frequency: 0 } },
+            { at: 13, sound: { id: RUMBLING } },
+            { at: 13, camera: { moveTo: { x: 3225, y: 3363, height: 500 }, lookAt: { x: 3227, y: 3367, height: 200 } } },
+            { at: 13, actor: 'player', anim: RECEIVING_SILVERLIGHT, gfx: { id: SWORD_GLINT, height: 0 } },
+            { at: 13, sound: { id: EQUIP_SILVERLIGHT } },
+            { at: 13, jingle: QUEST_COMPLETE_1 },
             {
-                at: 12,
+                at: 13,
                 dialogue: [
                     { who: 'npc', npc: WALLY, emote: 'HAPPY', text: 'I am the greatest demon slayer EVER!' },
                     {
@@ -107,7 +111,7 @@ export const arisVision = (incantation: string[]): Cutscene =>
                 ],
             },
         ],
-        length: 13,
+        length: 14,
     });
 
 /** Plays the vision for the player, with their incantation (made now if it was not yet). */
