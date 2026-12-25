@@ -395,11 +395,13 @@ describe('Priest in Peril', () => {
         }
         expect(verses.size).toBe(7);
         const [, keys] = [...verses].find(([verse]) => verse.includes('key that unlocks'))!;
-        const hitpoints = server().skills.getLevel('hitpoints');
+        // The hit itself: a point of the player's own healing may come in the same moment
+        const hits = jest.spyOn(server().updateFlags, 'addDamage');
         await use(keys, 'Take-from');
         await hear('A holy power prevents you stealing from the monument!');
         await time.advance(2);
-        expect(server().skills.getLevel('hitpoints')).toBe(hitpoints - 2);
+        expect(hits.mock.calls.map(([damage]) => damage)).toEqual([2]);
+        hits.mockRestore();
         await useOnThing(GOLDEN_KEY, keys);
         await hear('You swap the Golden key for the Iron key.');
         expect([held(GOLDEN_KEY), held(IRON_KEY)]).toEqual([0, 1]);
