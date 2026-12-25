@@ -241,6 +241,65 @@ describe('crafting', () => {
         expect(count('rs:gold_bar')).toBe(1);
     });
 
+    /** Whether the client shows this text of the open screen: in no layer that is hidden. Its lines end in a written "\\n". */
+    const shown = async (text: string) => {
+        const { screen = [] } = (await player.interfaces()).widgets;
+        return screen.some(widget => widget.visible && widget.text?.replace(/(\\n|\s)+/g, ' ').includes(text));
+    };
+    const openAtFurnace = async (bar: string, screen: number) => {
+        self().teleport(new Position(3227, 3254, 0));
+        await time.advance(4);
+        await useOnObject(bar, 11666, 3226, 3256);
+        for (let tick = 0; tick < 10 && (await player.look(0)).interfaces.screen !== screen; tick++) {
+            await time.advance(1);
+        }
+    };
+
+    it('tells of the moulds that are missing, and of no other', async () => {
+        give('rs:ring_mould', 'rs:gold_bar');
+        await openAtFurnace('rs:gold_bar', 446);
+        expect(await shown('You need a ring mould')).toBe(false);
+        expect(await shown('You need a necklace mould')).toBe(true);
+        expect(await shown('You need an amulet mould')).toBe(true);
+        give('rs:rod_clay_mould', 'rs:silver_bar');
+        await time.advance(1);
+        await openAtFurnace('rs:silver_bar', 438);
+        expect(await shown('Rod mould')).toBe(false);
+        for (const mould of [
+            'a Holy Symbol mould',
+            'Unholy Symbol mould',
+            'sickle mould',
+            'lightning rod mould',
+            'Tiara Mould',
+            'demonic sigil mould',
+            'bolt mould',
+        ]) {
+            expect([mould, await shown(mould)]).toEqual([mould, true]);
+        }
+    });
+
+    it.each([
+        ['demonic sigils', 'rs:demonic_sigil_mould', 'rs:demonic_sigil', 158, 1],
+        ['silver bolts', 'rs:bolt_mould', 'rs:silver_bolts_unf', 169, 10],
+    ])('casts as many %s as its links say: X, ten, five and one', async (_, mould, product, link, each) => {
+        for (const [offset, made] of [
+            [0, 2],
+            [1, 10],
+            [2, 5],
+            [3, 1],
+        ]) {
+            give(mould, ...Array.from({ length: 12 }, () => 'rs:silver_bar'));
+            await openAtFurnace('rs:silver_bar', 438);
+            await player.click(`widget:${(438 << 16) | (link + offset)}`);
+            if (offset === 0) {
+                await time.advance(1);
+                await player.say('2');
+            }
+            await time.advance(made * 3 + 5);
+            expect([offset, self().inventory.amount(gameId(product))]).toEqual([offset, made * each]);
+        }
+    });
+
     it('studs a leather body', async () => {
         give('rs:steel_studs', 'rs:leather_body');
         await useOn('rs:steel_studs', 'rs:leather_body');
@@ -272,7 +331,7 @@ describe('crafting', () => {
                 await time.advance(1);
             }
             // The sixth of the silver casting screen, Make 1
-            await player.click(`widget:${(438 << 16) | 149}`);
+            await player.click(`widget:${(438 << 16) | 150}`);
             await time.advance(6);
             expect(count('rs:silvthrill_rod:7637')).toBe(rest.length ? 1 : 0);
             expect(count('rs:silver_bar')).toBe(rest.length ? 0 : 1);
@@ -537,6 +596,14 @@ describe('crafting', () => {
             await time.advance(1);
         }
         expect(await screen()).toBe(459);
-        self().interfaceState.closeAllSlots();
+        // The bow string's Make X
+        give('rs:flax', 'rs:flax', 'rs:flax');
+        self().interfaceState.openWidget(459, { slot: 'screen' });
+        await time.advance(1);
+        await player.click(`widget:${(459 << 16) | 92}`);
+        await time.advance(1);
+        await player.say('2');
+        await time.advance(10);
+        expect([count('rs:bow_string'), count('rs:flax')]).toEqual([2, 1]);
     });
 });
