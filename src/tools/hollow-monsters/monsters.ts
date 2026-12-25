@@ -62,7 +62,7 @@ export const FALLBACKS: Record<Exclude<Field, 'maxHit'>, string> = {
     blockSound: 'silent',
     deathSound: 'silent',
     drops: 'nothing',
-    respawn: '25 ticks',
+    respawn: '100 ticks',
     examine: 'says nothing',
 };
 

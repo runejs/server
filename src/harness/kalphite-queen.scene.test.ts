@@ -1,3 +1,4 @@
+import { findNpc } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
@@ -114,7 +115,8 @@ describe('the Queen brought down', () => {
         const first = drops.mock.calls.length;
         // And her second
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
-        await time.advance(70);
+        // Her second form's fall and lying, and her time
+        await time.advance(findNpc('rs:kalphite_queen')!.respawnTime! + 20);
         back = queen()?.key;
         dropped = { first, second: drops.mock.calls.length - first };
         drops.mockRestore();

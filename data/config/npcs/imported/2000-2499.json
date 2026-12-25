@@ -297,7 +297,7 @@
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054]]
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 90,
             "attack": 90,
@@ -356,7 +356,7 @@
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054], [7273, 4416]]
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 90,
             "attack": 90,
@@ -415,7 +415,7 @@
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054], [7273, 4416]]
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 90,
             "attack": 90,
@@ -474,7 +474,7 @@
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054], [7273, 4416]]
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 90,
             "attack": 90,
@@ -534,7 +534,7 @@
             "colours": [[10304, 6439], [7269, 6466], [10353, 4416], [0, 7054], [5231, 5598]]
         },
         "killable": true,
-        "respawn_time": 10,
+        "respawn_time": 20,
         "skills": {
             "hitpoints": 90,
             "attack": 90,
@@ -1100,7 +1100,7 @@
             "colours": [[4940, 9899], [2756, 8099], [2749, 7070], [1837, 5012], [3980, 22404]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 45,
             "attack": 80,
@@ -1166,7 +1166,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 35,
             "attack": 70,
@@ -1226,7 +1226,7 @@
             "colours": [[10295, 32809], [10291, 21553], [10287, 21545], [10283, 21549], [10279, 21541], [10275, 21541]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 70,
             "attack": 80,
@@ -1285,7 +1285,7 @@
             "colours": [[7591, 12574]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 45,
@@ -1344,7 +1344,7 @@
             "colours": [[10258, 17930], [8128, 13074], [127, 16846]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 65,
@@ -1457,8 +1457,8 @@
             }
         ],
         "drop_source": "OSRS wiki \"Skeleton (Barrows)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 77; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
-        "respawn_time": 25,
-        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
+        "respawn_time": 100,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it"
     },
     "rs:skeleton:2037": {
         "cache": {
@@ -1527,8 +1527,8 @@
             }
         ],
         "drop_source": "OSRS wiki \"Skeleton (Barrows)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 77; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
-        "respawn_time": 25,
-        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
+        "respawn_time": 100,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it"
     },
     "rs:grish": {
         "cache": {
@@ -1628,7 +1628,7 @@
             "scale_y": 135
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -1703,7 +1703,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -1778,7 +1778,7 @@
             "scale_y": 130
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -1853,7 +1853,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -1928,7 +1928,7 @@
             "scale_y": 125
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2003,7 +2003,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2077,7 +2077,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2158,7 +2158,7 @@
             "scale_y": 130
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2233,7 +2233,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2308,7 +2308,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2383,7 +2383,7 @@
             "scale_y": 125
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2457,7 +2457,7 @@
             "scale_x": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2531,7 +2531,7 @@
             "scale_x": 120
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2611,7 +2611,7 @@
             "scale_y": 130
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 71,
             "attack": 20,
@@ -2888,7 +2888,7 @@
             "colours": [[10894, 8976], [14990, 12942]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 10,
             "attack": 10,
@@ -2982,7 +2982,7 @@
             "colours": [[10894, 8976], [14990, 12467], [12942, 12463]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 10,
             "attack": 10,
@@ -3076,7 +3076,7 @@
             "colours": [[10894, 12480], [14990, 12467], [12942, 12463], [8976, 12484]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 10,
             "attack": 10,
@@ -3170,7 +3170,7 @@
             "colours": [[10894, 12480], [14990, 12467], [12942, 12463], [8976, 12484], [8609, 12488]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 10,
             "attack": 10,
@@ -3264,7 +3264,7 @@
             "colours": [[10894, 8976], [14990, 12942]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 26,
             "attack": 25,
@@ -3364,7 +3364,7 @@
             "colours": [[10894, 8976], [14990, 12942]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 26,
             "attack": 22,
@@ -3542,7 +3542,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man",
-        "respawn_time": 50,
+        "respawn_time": 100,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is the other miners'. A recording of one killed would settle it"
     },
     "rs:cave_goblin_miner:2076": {
@@ -3637,7 +3637,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man",
-        "respawn_time": 50,
+        "respawn_time": 100,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is the other miners'. A recording of one killed would settle it"
     },
     "rs:cave_goblin_miner:2077": {
@@ -3732,7 +3732,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man",
-        "respawn_time": 50,
+        "respawn_time": 100,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is the other miners'. A recording of one killed would settle it"
     },
     "rs:cave_goblin_miner:2078": {
@@ -3827,7 +3827,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Cave goblin miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Cave goblin skull left out: it drops only for Rag and Bone Man",
-        "respawn_time": 50,
+        "respawn_time": 100,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is the other miners'. A recording of one killed would settle it"
     },
     "rs:unnamed_2079": {
@@ -4638,7 +4638,7 @@
             "colours": [[61, 12], [57, 12], [37, 12], [7054, 28]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 40,
             "attack": 40,
@@ -4938,7 +4938,7 @@
             "scale_y": 130
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 40,
             "attack": 40,
@@ -5236,7 +5236,7 @@
             "colours": [[61, 12], [57, 12], [37, 12], [5784, 9529]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 40,
             "attack": 40,
@@ -5534,7 +5534,7 @@
             "colours": [[61, 12], [57, 12], [37, 12], [7054, 28]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 40,
             "attack": 40,
@@ -5833,7 +5833,7 @@
             "scale_y": 132
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 50,
             "attack": 60,
@@ -6126,7 +6126,7 @@
             "scale_y": 130
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 50,
             "attack": 60,
@@ -6419,7 +6419,7 @@
             "scale_y": 135
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 50,
             "attack": 60,
@@ -8201,7 +8201,7 @@
             "colours": [[25238, 12698], [43072, 3660], [61, 2229], [11200, 2349]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 22,
             "attack": 17,
@@ -8491,7 +8491,7 @@
         "drop_source": "OSRS wiki \"Khazard trooper\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 19; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:2247": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 30 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is twice the OSRS wiki's of today, which is a full world's (CB-77). A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],
@@ -8505,7 +8505,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 3,
             "attack": 1,
@@ -8575,7 +8575,7 @@
         "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:2248": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 30 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is twice the OSRS wiki's of today, which is a full world's (CB-77). A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],
@@ -8590,7 +8590,7 @@
             "colours": [[4550, 5916], [4541, 5916], [4541, 5916], [4537, 5916]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 3,
             "attack": 1,
@@ -8674,7 +8674,7 @@
             "colours": [[22422, 6942]]
         },
         "killable": true,
-        "respawn_time": 60,
+        "respawn_time": 120,
         "skills": {
             "hitpoints": 3,
             "attack": 1,
@@ -8847,7 +8847,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 60,
+        "respawn_time": 120,
         "skills": {
             "hitpoints": 3,
             "attack": 1,
@@ -9040,7 +9040,7 @@
             "colours": [[4626, 24], [6798, 6854], [55198, 35026], [43072, 4550]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 57,
             "attack": 54,
@@ -9293,7 +9293,7 @@
         }
     },
     "rs:abyssal_leech": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 10 ticks, is twice the OSRS wiki's of today, which is a full world's (CB-77). A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Abyssal leech",
             "models": [7461],
@@ -9306,7 +9306,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 10,
             "attack": 95,
@@ -9464,7 +9464,7 @@
         "drop_source": "OSRS wiki \"Abyssal leech\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 41; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 256 is OSRS's of today); its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_guardian": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 10 ticks, is twice the OSRS wiki's of today, which is a full world's (CB-77). A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Abyssal guardian",
             "models": [7462],
@@ -9477,7 +9477,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 50,
             "attack": 30,
@@ -9647,7 +9647,7 @@
         "drop_source": "OSRS wiki \"Abyssal guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 59; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 256 is OSRS's of today); its pouches left out: they drop by a rule and a rate of their own (abyss-pouch-drops.plugin.ts)"
     },
     "rs:abyssal_walker": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 5 ticks, is the OSRS wiki's of today. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 10 ticks, is twice the OSRS wiki's of today, which is a full world's (CB-77). A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Abyssal walker",
             "models": [7464],
@@ -9660,7 +9660,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 95,
             "attack": 5,
@@ -9966,7 +9966,7 @@
             "scale_y": 125
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -10126,7 +10126,7 @@
             "scale_y": 125
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -10286,7 +10286,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -10446,7 +10446,7 @@
             "scale_y": 130
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -10606,7 +10606,7 @@
             "scale_y": 123
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -10766,7 +10766,7 @@
             "scale_y": 122
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -10926,7 +10926,7 @@
             "scale_y": 128
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -11086,7 +11086,7 @@
             "scale_y": 124
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 5
         },
@@ -11783,7 +11783,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 3,
             "attack": 1,
@@ -11861,7 +11861,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 3,
             "attack": 1,
@@ -11939,7 +11939,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 3,
             "attack": 1,
@@ -13037,7 +13037,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 105,
             "attack": 95,
@@ -13344,7 +13344,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 105,
             "attack": 95,
@@ -13652,7 +13652,7 @@
             "scale_y": 120
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 105,
             "attack": 10,
@@ -13983,7 +13983,7 @@
             "scale_y": 125
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 105,
             "attack": 10,
@@ -14827,8 +14827,8 @@
             }
         ],
         "drop_source": "OSRS wiki \"Mourner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 108; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); its Bloody mourner top left out: Mourning's End Part I's; its Mourner letter left out: Mourning's End Part I's",
-        "respawn_time": 25,
-        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 25 ticks, the server's own default. A recording of one killed would settle it"
+        "respawn_time": 100,
+        "___unverified": "UNVERIFIED (CB-28): no source has its respawn time; 100 ticks, Lost City's engine's for one that names none. A recording of one killed would settle it"
     },
     "rs:mourner:2374": {
         "cache": {
@@ -15985,7 +15985,7 @@
             "scale_y": 250
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 180,
             "attack": 50,
@@ -16416,7 +16416,7 @@
             "turn_speed": 0
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 180,
             "attack": 50,
@@ -16670,7 +16670,7 @@
             "scale_y": 69
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 95,
             "attack": 76,
@@ -17159,7 +17159,7 @@
             "scale_y": 69
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 85,
             "attack": 10,
@@ -17538,7 +17538,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 120,
             "attack": 1,
@@ -18022,7 +18022,7 @@
             "scale_y": 30
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 5,
             "attack": 3,
@@ -18078,7 +18078,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 5,
             "attack": 3,
@@ -18134,7 +18134,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 5,
             "attack": 3,
@@ -18190,7 +18190,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 5,
+        "respawn_time": 10,
         "skills": {
             "hitpoints": 5,
             "attack": 3,
@@ -19198,7 +19198,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 50,
             "attack": 35,
