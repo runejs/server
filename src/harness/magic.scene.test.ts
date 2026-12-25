@@ -141,7 +141,11 @@ describe.each([
         const { time } = await scene.begin();
         observed = [];
         for (let tick = 0; tick < 60; tick++) {
-            scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 30);
+            const { skills } = scene.world.findPlayer(scene.username)!;
+            skills.setLevel('hitpoints', 30);
+            // Whoever is under a curse is not cursed again, and the first may have landed before this was watched
+            skills.setLevel('attack', 1);
+            skills.setLevel('strength', 1);
             observed.push(...(await time.advance(1)).observations);
         }
     }, 180_000);

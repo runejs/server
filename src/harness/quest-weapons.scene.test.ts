@@ -134,7 +134,7 @@ describe.each([
 ])('attacking Delrith %s', (_name, placement, refusal) => {
     let scene: Scene;
     /** Seen from there, and too far to be struck. */
-    const AWAY = 7;
+    const AWAY = 5;
     let delrith: Npc;
     let seen: Observation[];
     let told: number;
@@ -162,7 +162,7 @@ describe.each([
         if (refusal) {
             expect(messages(seen)).toContain(refusal);
             expect(target).toBeNull();
-            // Run up to him first: six tiles, two a tick from the tick of the click
+            // Run up to him first, two tiles a tick from the tick of the click
             expect({ told, beside }).toEqual({ told: Math.ceil((AWAY - 1) / 2), beside: 1 });
         } else {
             expect(target).toBe('rs:delrith');
