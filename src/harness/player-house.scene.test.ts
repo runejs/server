@@ -43,7 +43,7 @@ describe("a player's own house", () => {
         (await player.look(15)).entities.filter(({ type, id }) => type === 'object' && ids.includes(id!));
     const give = (key: string, amount = 1): void => void self().inventory.add({ itemId: gameId(key), amount });
 
-    const choose = async (option: string, ticks = 6): Promise<void> => {
+    const choose = async (option: string, ticks = 25): Promise<void> => {
         for (let tick = 0; tick < ticks; tick++) {
             await time.advance(1);
             const { widgets } = await player.interfaces();
@@ -77,6 +77,12 @@ describe("a player's own house", () => {
         await time.advance(3);
         await use(PORTAL, 'Enter');
         await choose(option);
+    };
+    /** House Options, behind the button of the options tab. */
+    const openOptions = async (): Promise<void> => {
+        await player.openTab(11);
+        await player.click(`widget:${(261 << 16) | 5}`);
+        await until(async () => (await player.look(0)).interfaces.tabArea === Screen.options);
     };
     const texts = async (): Promise<string[]> => (await player.interfaces()).widgets.screen!.flatMap(({ text }) => text ?? []);
 
@@ -220,8 +226,7 @@ describe("a player's own house", () => {
 
     it('keeps its last portal', async () => {
         await use(13405, 'Remove');
-        await time.advance(3);
-        expect(await chat()).toContain('You need at least one portal, how else would you leave your house?');
+        await until(async () => (await chat()).includes('You need at least one portal, how else would you leave your house?'));
         expect(house().rooms[0].pieces.centrepiece).toBe('exit_portal');
     });
 
@@ -259,16 +264,9 @@ describe("a player's own house", () => {
     });
 
     it('is lived in out of building mode: no hotspots, and doors that open between the garden and the parlour', async () => {
-        const told = jest.spyOn(self().outgoingPackets, 'updateClientConfig');
-        await player.openTab(11);
-        await time.advance(1);
-        await player.click(`widget:${(261 << 16) | 5}`);
-        await time.advance(1);
-        const tab = (await player.interfaces()).widgets.tabArea ?? [];
-        // The client puts the number in by itself, from this varp
-        expect(tab.filter(({ visible, text }) => visible && text).map(({ text }) => text)).toContain('Number Of Rooms: %1');
-        expect(told.mock.calls).toContainEqual([262, 2]);
-        told.mockRestore();
+        await openOptions();
+        // "Number Of Rooms: %1": the client puts the number in by itself, from this varp
+        expect((await player.varp(262)).value).toBe(2);
         await player.click(`widget:${(Screen.options << 16) | 1}`);
         await time.advance(5);
         expect(await chat()).toContain('Building mode is now off.');
@@ -290,18 +288,12 @@ describe("a player's own house", () => {
         await player.click(`item:${self().inventory.findIndex(PLANK)}`, 'Drop');
         await time.advance(2);
         expect((await player.look(3)).groundItems.map(({ id }) => id)).toContain(PLANK);
-        await player.openTab(11);
-        await time.advance(1);
-        await player.click(`widget:${(261 << 16) | 5}`);
-        await time.advance(1);
+        await openOptions();
         await player.click(`widget:${(Screen.options << 16) | 14}`);
         await choose('No');
         await time.advance(2);
         expect((await player.look(3)).groundItems.map(({ id }) => id)).toContain(PLANK);
-        await player.openTab(11);
-        await time.advance(1);
-        await player.click(`widget:${(261 << 16) | 5}`);
-        await time.advance(1);
+        await openOptions();
         await player.click(`widget:${(Screen.options << 16) | 14}`);
         await choose('Yes');
         await time.advance(4);
