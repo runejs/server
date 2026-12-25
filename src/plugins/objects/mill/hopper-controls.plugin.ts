@@ -18,6 +18,8 @@ const OPERATE_TICKS = 1;
  * The client config the flour bin's model reads: 1 shows flour in it, 0 shows it empty.
  */
 export const FLOUR_BIN_CONFIG = 695;
+/** What the bin holds, and the lines at its brim: Lost City 377's windmills.rs2, which lists them as OSRS's. */
+const BIN_HOLDS = 30;
 
 /**
  * Whatever grain the player had in the hopper becomes flour waiting in the bin below. An empty hopper says so at
@@ -41,12 +43,20 @@ export const action: objectInteractionActionHandler = async details => {
     if (grain < 1) {
         return;
     }
+    const flour = player.savedMetadata[MILL_FLOUR] || 0;
+    if (flour >= BIN_HOLDS) {
+        player.sendMessage('The flour bin downstairs is full, I should empty it first.');
+        return;
+    }
     // On film: video doMzNSoNalU, 29 January 2007, at 2:49; Lost City the same
     player.sendMessage(`You operate the hopper. The grain slides down the chute.`);
     player.playSound(MILLSTONES_SOUND);
-    player.savedMetadata[MILL_FLOUR] = (player.savedMetadata[MILL_FLOUR] || 0) + grain;
+    player.savedMetadata[MILL_FLOUR] = flour + grain;
     player.savedMetadata[MILL_GRAIN] = 0;
     player.outgoingPackets.updateClientConfig(FLOUR_BIN_CONFIG, 1);
+    if (flour + grain >= BIN_HOLDS) {
+        player.sendMessage('The flour bin downstairs is now full.');
+    }
 };
 
 export default {

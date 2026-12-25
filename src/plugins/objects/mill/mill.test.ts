@@ -97,6 +97,29 @@ describe('the mill', () => {
         });
     });
 
+    describe('the lever with the bin nearly full', () => {
+        const withFlour = async (flour: number) => {
+            harness.player.savedMetadata[MILL_FLOUR] = flour;
+            useGrainOnHopper();
+            await harness.advance(1);
+            operate();
+            await harness.advance(1);
+        };
+
+        it('says so at thirty', async () => {
+            await withFlour(29);
+            expect(harness.player.savedMetadata[MILL_FLOUR]).toBe(30);
+            expect(harness.player.sendMessage).toHaveBeenLastCalledWith('The flour bin downstairs is now full.');
+        });
+
+        it('takes no more, and keeps the grain in the hopper', async () => {
+            await withFlour(30);
+            expect(harness.player.savedMetadata[MILL_FLOUR]).toBe(30);
+            expect(harness.player.savedMetadata[MILL_GRAIN]).toBe(1);
+            expect(harness.player.sendMessage).toHaveBeenLastCalledWith('The flour bin downstairs is full, I should empty it first.');
+        });
+    });
+
     describe('the lever with an empty hopper', () => {
         beforeEach(async () => {
             operate();

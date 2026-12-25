@@ -201,8 +201,10 @@ describe('Goblin Diplomacy', () => {
     }, 120_000);
 
     it('finds a goblin mail in the crate behind the generals’ hut, once', async () => {
+        const heard = jest.spyOn(server(), 'playSound');
         expect(await searchCrate({ x: 2959, y: 3514 })).toContain('You find some goblin mail in the crate.');
         expect(held('rs:goblin_mail')).toBe(1);
+        expect(heard).toHaveBeenCalledWith('rs:sound/pick');
         await player.click((await object('Crate', { x: 2959, y: 3514 })).ref, 'Search');
         expect(await talkThrough(player, time, [], 30)).toContain('You search the crate, but but find nothing of interest.');
         expect(held('rs:goblin_mail')).toBe(1);
@@ -245,6 +247,13 @@ describe('Goblin Diplomacy', () => {
 
     it('has Aggie make red and yellow dye from a talk, and blue from woad leaves handed to her', async () => {
         await goTo(BY_AGGIE);
+        const aggie = scene.world.npcList.find(npc => npc?.key === 'rs:aggie')!;
+        const stirs: string[] = [];
+        const play = aggie.playAnimation.bind(aggie);
+        jest.spyOn(aggie, 'playAnimation').mockImplementation(animation => {
+            stirs.push(`${animation} at ${aggie.position.x},${aggie.position.y}`);
+            play(animation);
+        });
         // Round her menu and back to it: where the leaves grow, then another colour
         let said = await talkTo('Aggie', [
             'Can you make dyes for me please?',
@@ -263,11 +272,17 @@ describe('Goblin Diplomacy', () => {
             'What do you need to make yellow dye?',
             'Okay, make me some yellow dye please.',
         ]);
-        expect(said).toContain('I can make red, yellow and blue dyes. Would you like some?');
+        expect(said).toContain("I can make red, yellow and blue dyes. If you'd like some, just bring me the appropriate ingredients.");
         expect(said).toContain('Aggie produces a yellow bottle and hands it to you.');
         said = await useOnNpc('rs:woad_leaf', 'Aggie');
         expect(said).toContain('Aggie produces a blue bottle and hands it to you.');
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:blue_dye')]).toEqual([1, 1, 1]);
+        // Each stirred from beside the cauldron, wherever she had wandered to
+        await time.advance(8);
+        expect(stirs).toHaveLength(3);
+        for (const stir of stirs) {
+            expect(['4352 at 3086,3259', '4352 at 3086,3258', '4352 at 3085,3259']).toContain(stir);
+        }
         expect([held('rs:redberries'), held('rs:onion'), held('rs:woad_leaf'), held('rs:coins')]).toEqual([0, 0, 0, 15]);
     }, 180_000);
 
