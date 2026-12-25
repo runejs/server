@@ -179,10 +179,10 @@
             },
             "wildernessLayer": 31,
             "travel": {
-                "lumbridge": [32, 11],
-                "championsGuild": [33, 13],
-                "barbarianVillage": [34, 15],
-                "edgeville": [39, 38],
+                "lumbridge": [32],
+                "championsGuild": [33],
+                "barbarianVillage": [34],
+                "edgeville": [39],
                 "wilderness": [35]
             }
         }
