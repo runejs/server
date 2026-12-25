@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -80,8 +81,8 @@ describe('fletching', () => {
         const sounds = jest.spyOn(self().outgoingPackets, 'playSound');
         await player.click(`widget:${(305 << 16) | 9}`);
         await time.advance(4);
-        // Cutting logs is silent (OSRS sends no sound, nor does Lost City's cut_logs.rs2)
-        expect(sounds).not.toHaveBeenCalled();
+        // The knife's three strokes: OSRS sends none for them, as its cache has them on the movement itself
+        expect(sounds.mock.calls).toEqual([16, 35, 54].map(delay => [2605, 1, delay]));
         sounds.mockRestore();
         expect(count('rs:arrow_shaft')).toBe(15);
         expect(count('rs:logs')).toBe(0);
@@ -95,6 +96,7 @@ describe('fletching', () => {
         await useOn('rs:knife', 'rs:logs');
         const animations: number[] = [];
         const cuts: number[] = [];
+        const heard: Observation[] = [];
         const at = () => scene.world.currentTick;
         const animation = jest.spyOn(self(), 'playAnimation');
         const message = jest.spyOn(self(), 'sendMessage');
@@ -119,7 +121,7 @@ describe('fletching', () => {
             // The shortbow's Make 5 in the four-choice chatbox, with three logs
             await player.click(`widget:${(305 << 16) | 12}`);
             for (let tick = 0; tick < 15 && count('rs:logs') > 0; tick++) {
-                await time.advance(1);
+                heard.push(...(await time.advance(1)).observations.filter(each => each.type === 'message.PlaySound'));
             }
             await time.advance(3);
         } finally {
@@ -130,6 +132,10 @@ describe('fletching', () => {
         // dialogue/cap1140 t16799: anim 16799, cuts 16801, 16804; nothing starts after the last
         expect(animations.map(tick => tick - chosen)).toEqual([0, 2, 5]);
         expect(cuts.map(tick => tick - chosen)).toEqual([2, 5, 8]);
+        // `fletch`, three strokes with each movement, where OSRS's cache hangs them on it
+        expect(heard.map(each => [Number(each.soundId), Number(each.delay)])).toEqual(
+            animations.flatMap(() => [16, 35, 54].map(delay => [2605, delay])),
+        );
     });
 
     it('says the level a bow needs beside the logs and the bow, and leaves the logs whole', async () => {

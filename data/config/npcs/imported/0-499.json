@@ -4478,7 +4478,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -4559,7 +4560,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -4640,7 +4642,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -26544,7 +26547,6 @@
             "max_range": 12,
             "aggressive": true,
             "aggression_radius": 5,
-            "hunts_any_level": true,
             "sounds": {
                 "attack": 2508,
                 "defend": 513,
@@ -26610,7 +26612,6 @@
             "max_range": 12,
             "aggressive": true,
             "aggression_radius": 5,
-            "hunts_any_level": true,
             "sounds": {
                 "attack": 2508,
                 "defend": 513,
@@ -26674,7 +26675,6 @@
             "max_range": 12,
             "aggressive": true,
             "aggression_radius": 5,
-            "hunts_any_level": true,
             "sounds": {
                 "attack": 2508,
                 "defend": 513,

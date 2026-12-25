@@ -24,6 +24,7 @@ import type { Smithable } from '@plugins/skills/smithing/forging-types';
 
 /** `human_smithing`, and the anvil_4 synth Lost City 377 plays with it (the 435's seqs carry no frame sounds). */
 export const HAMMER_ANIMATION = 898;
+// UNVERIFIED (MT-64), heard in no recording and on no film: anvil_4 by Lost City 377 alone.
 export const ANVIL_SOUND = 2721;
 
 /**

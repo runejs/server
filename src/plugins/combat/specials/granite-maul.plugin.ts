@@ -9,6 +9,7 @@ import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/sp
  * Quick Smash: for half the bar an ordinary blow, made at once, "even if they just attacked" (the RuneScape wiki, 1 January 2007; "an
  * extra attack taken instantly", Jagex's manual, article 1950, 2 November 2006). The next swing comes a whole swing after it.
  */
+// UNVERIFIED (MT-64), heard in no recording and on no film: cleave, quicksmash by Lost City 377 alone.
 /** A player it strikes hears the longsword's `cleave` (Lost City 377, pvp_granite_maul.rs2). */
 const SHOW: SpecialShow = { animation: 1667, graphic: 340, sound: 2715, targetHears: 2529 };
 

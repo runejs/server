@@ -14,6 +14,8 @@ import type { Lockstep } from './time';
  */
 const AT = { x: 3222, y: 3218 };
 const SPLASH = 85;
+/** human_block_1 for a blow of nothing on a bare body; human_hit2 to _4 for one that hurts. */
+const PLAYER_CRIES = [511, 514, 515, 516];
 
 describe('what monsters cast', () => {
     let scene: Scene;
@@ -63,6 +65,10 @@ describe('what monsters cast', () => {
                 .filter(({ index }) => index === npc.worldIndex)
                 .map(({ text }) => String(text)),
             flies: of('message.CreateProjectile').length,
+            splats: of('self.hit').map(({ tick }) => tick),
+            cries: of('message.PlaySound')
+                .filter(({ soundId }) => PLAYER_CRIES.includes(Number(soundId)))
+                .map(({ tick, delay }) => ({ tick, delay: Number(delay) })),
         };
     };
     // Whatever became of its test: one who stays keeps the next off the player
@@ -84,6 +90,8 @@ describe('what monsters cast', () => {
         const monk = await fought('rs:monk_of_zamorak', 160);
         expect(monk.casts).toEqual(expect.arrayContaining([422, 707]));
         expect([monk.on, monk.flies]).toEqual([[], 0]);
+        // The zap is struck and shown in the tick it is made, and cried at in it too; one that takes nothing is neither seen nor heard
+        expect(monk.cries).toEqual(monk.splats.map(tick => ({ tick, delay: 20 })));
     }, 120_000);
 
     it('a catablepon breathes with its bite, again and again, and weakens each time', async () => {
@@ -91,6 +99,8 @@ describe('what monsters cast', () => {
         expect(catablepon.casts).toContain(4272);
         expect(catablepon.told.filter(line => line === 'You feel weakened.').length).toBeGreaterThan(1);
         expect(self().skills.getLevel('strength')).toBeLessThan(60 - 4);
+        // One cry a turn, the bite's, and none for the breath: 15 of 15 recorded (OSRS cap75, cap1723)
+        expect(catablepon.cries).toEqual(catablepon.splats.map(tick => ({ tick, delay: 20 })));
     }, 120_000);
 
     it('Ahrim curses one who is cursed, and it splashes', async () => {

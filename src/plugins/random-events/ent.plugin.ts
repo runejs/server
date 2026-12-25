@@ -59,6 +59,7 @@ const STANDS_TICKS = 60;
 const ROLLS_UNTIL_IT_BREAKS = 7;
 const STRIKES = 335;
 const STRIKE_SOUND = 'rs:sound/staff_stab';
+// UNVERIFIED (MT-64), heard in no recording and on no film: anothercry by Lost City 377 alone.
 const WAKES_SOUND = 'rs:sound/anothercry';
 
 const treeOf = new Map([...ENTS].map(([tree, ent]) => [ent, treeFor(tree)!]));

@@ -55,6 +55,7 @@ const MOSQUITOES = ['rs:large_mosquito', 'rs:mosquito_swarm', 'rs:mosquito_swarm
 const KEPT_OFF = 10;
 const repel: itemOnNpcActionHandler = ({ player, npc }) => {
     player.face(npc);
+    // UNVERIFIED (MT-64), heard in no recording and on no film: TBCU_repellant by Jagex's name for the sound alone.
     player.playSound('rs:sound/tbcu_repellant');
     for (const skill of ['attack', 'strength', 'defence'] as const) {
         npc.skills.setLevel(skill, Math.max(1, Math.floor(npc.skills.getLevel(skill) / 2)));
