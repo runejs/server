@@ -175,7 +175,9 @@ describe('a client that comes back to a character it lost', () => {
         const truth = scene.truth().player;
         expect(inventory.map(({ slot, id, amount }) => ({ slot, itemId: id, amount }))).toEqual(truth.inventory);
         expect(inventory.length).toBe(before.inventory.length - 2);
-        for (const [name, { level, exp }] of Object.entries(truth.skills)) {
+        // The harness reads no Construction from the client
+        const { construction, ...readable } = truth.skills;
+        for (const [name, { level, exp }] of Object.entries(readable)) {
             expect([name, skills[name].level, skills[name].xp]).toEqual([name, level, Math.floor(exp)]);
         }
         expect(skills.attack.baseLevel).toBeGreaterThan(before.skills.attack.baseLevel);
