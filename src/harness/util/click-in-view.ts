@@ -45,8 +45,7 @@ const HEADINGS = 6;
 
 /**
  * Clicks an option on something thin over a tile, by going over that part of the view with the mouse until the client offers it: the rope
- * of a swing six tiles long, which hangs over the middle of them, or the rim of an arch about a door. Pointing at such an object by its
- * own tile never finds it. The option may be the whole line of the menu, where something else there has the same option.
+ * of a swing six tiles long, which hangs over the middle of them, where pointing at the object by its own tile never finds it.
  */
 export const clickThin = async (
     player: PlayerChannel,
@@ -62,7 +61,7 @@ export const clickThin = async (
                 for (let up = 0; up <= ABOVE; up += STEP_UP) {
                     const at = [below.screen.x + dx, below.screen.y - up] as const;
                     const offered = await player.menuAt(...at).catch(() => null);
-                    if (offered?.menu.some(row => row.option === option || row.text === option)) {
+                    if (offered?.menu.some(row => row.option === option)) {
                         await player.menuPick(...at, option);
                         return;
                     }
