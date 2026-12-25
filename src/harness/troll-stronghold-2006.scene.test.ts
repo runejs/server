@@ -4,7 +4,7 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
-import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf, setHitpoints, underAttackBy } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { activatePrayer, deactivateAllPrayers, prayerByKey } from '@plugins/combat/prayer/prayers';
@@ -135,14 +135,26 @@ describe('the trolls, as they were in 2006', () => {
             await goOn();
             await time.advance(1);
             expect(combatStateOf(dad()).target).toBe(self());
-            await click('Attack');
-            let struckAt = false;
-            for (let tick = 0; tick < 15 && !struckAt; tick++) {
+            // A click made while his trunk has the player in the air is lost, so they click again; one made on their feet is not
+            const lost: string[] = [];
+            for (let clicks = 0; clicks < 10 && combatStateOf(self()).target !== dad(); clicks++) {
+                self().skills.setLevel('hitpoints', STURDY);
+                const inTheAir = self().delayManager.isDelayed();
+                await click('Attack');
+                await time.advance(2);
+                if (combatStateOf(self()).target !== dad()) {
+                    lost.push(inTheAir || self().delayManager.isDelayed() ? 'in the air' : `on their feet, told ${said.join(' | ')}`);
+                }
+            }
+            expect(lost.filter(why => why !== 'in the air')).toEqual([]);
+            expect(combatStateOf(self()).target).toBe(dad());
+            let struck = false;
+            for (let tick = 0; tick < 20 && !struck; tick++) {
                 self().skills.setLevel('hitpoints', STURDY);
                 await time.advance(1);
-                struckAt = combatStateOf(self()).target === dad();
+                struck = underAttackBy(dad()).includes(self());
             }
-            expect(struckAt).toBe(true);
+            expect(struck).toBe(true);
             const flights: number[] = [];
             const moves = jest.spyOn(self(), 'playAnimation');
             for (let tick = 0; tick < 200 && flights.length < 3; tick++) {
@@ -196,8 +208,8 @@ describe('the trolls, as they were in 2006', () => {
         });
 
         it('7: leaves the other gate to whoever beat him', async () => {
-            await goTo([2917, 3627, 0]);
-            await foot.use(3786, [2917, 3628], 'Open');
+            await goTo([2917, 3628, 0]);
+            await foot.use(3786, [2917, 3629], 'Open');
             expect(foot.where()[1]).toBe(3629);
         });
     });
