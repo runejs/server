@@ -366,6 +366,8 @@ describe("Black Knights' Fortress", () => {
         const bent = ofType(seen, 'self.animation').find(shown => shown.id === 4552)!;
         expect([bending, bent].every(Boolean)).toBe(true);
         expect(bent.tick - bending.tick).toBe(2);
+        // Up again once he has heard it all (1Z7QAs_ydIY, 1 August 2007, 4:55)
+        expect(ofType(seen, 'self.animation').some(shown => shown.id === 4197 && shown.tick > bent.tick)).toBe(true);
         expect(lines).toContain("So... how's the secret weapon coming along?");
         expect(lines).toContain("It's taken me FIVE YEARS, but it's almost ready.");
         expect(lines).toContain('grown by my cousin Helda who lives in Draynor Manor.');

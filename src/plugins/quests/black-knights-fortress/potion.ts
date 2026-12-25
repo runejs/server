@@ -31,11 +31,14 @@ import {
  * and the listening; Jagex's names (gamevals) for the rework's animations, spot animations and sounds.
  */
 
-/** The player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
-// UNVERIFIED (CQ-39): both animations' use here and the two ticks between them are 2009scape's alone. A video or a recording of
-// someone listening at the grill would settle them.
+/**
+ * The player bends to listen (dttd_bend_to_listen_at_door), two ticks on stays bent as the first voice is heard, and stands up
+ * again after the last: OSRS recording 469 (revision 233), as TSPS reads it; bent and up again on film, 1Z7QAs_ydIY (1 August
+ * 2007) 4:50.4 to 4:55.
+ */
 const BENDING_TO_LISTEN = 4195;
 const BENT_LISTENING = 4552;
+const STANDING_UP = 4197;
 const BENDS_FOR = 2;
 
 const voices = (player: Player) => [
@@ -92,6 +95,9 @@ export const listenAtGrill: objectInteractionActionHandler = async ({ player }) 
     await player.delayManager.applyDelay(BENDS_FOR);
     player.playAnimation(BENT_LISTENING);
     const heard = await dialogue(voices(player), spoilt ? ruined : thePlan);
+    if (heard) {
+        player.playAnimation(STANDING_UP);
+    }
     if (heard && stageOf(player) === Stage.started) {
         setStage(player, Stage.heardPlan);
     }

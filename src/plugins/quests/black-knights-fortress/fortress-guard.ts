@@ -121,8 +121,9 @@ export const openMeetingDoor: objectInteractionActionHandler = async ({ player, 
                 `I wouldn't go in there if I were you. Those Black Knights are in an important meeting. They said they'd kill anyone who went in there!`,
             ],
             options => [
-                `Okay, I won't.`,
-                [player => [Mood.neutral, `Okay, I won't.`], guard => [Mood.neutral, `Wise move.`]],
+                // 6RNx7Sbut8A (28 February 2007) 4:56; "Okay" only by 23 November 2007 (vNPISjaWfvQ, 2:05)
+                `Ok, I won't.`,
+                [player => [Mood.neutral, `Ok, I won't.`], guard => [Mood.neutral, `Wise move.`]],
                 `I don't care. I'm going in anyway.`,
                 [player => [Mood.neutral, `I don't care. I'm going in anyway.`], execute(() => (goingIn = true))],
             ],
