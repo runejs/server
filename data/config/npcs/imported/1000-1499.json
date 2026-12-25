@@ -20111,9 +20111,9 @@
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 861,
-                "defend": 868,
-                "death": 866
+                "attack": 862,
+                "defend": 864,
+                "death": 863
             }
         },
         "drop_table": [
