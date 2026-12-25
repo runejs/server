@@ -47,7 +47,7 @@ export const farmOf = (player: Player): Farm => {
     return player.savedMetadata[SAVED];
 };
 
-const shows = (player: Player, object: string): void =>
+export const shows = (player: Player, object: string): void =>
     setVarbit(player, places.get(object)!.varbit, looksOf(patchOf(farmOf(player), object)));
 
 export const showsBin = (player: Player, object: string): void =>
@@ -83,15 +83,15 @@ export const takes = (player: Player, ticks: number): Promise<boolean> =>
         () => false,
     );
 /** Something they go on with until they do anything else. */
-const goesOn = (player: Player, ticks: number): Promise<boolean> =>
+export const goesOn = (player: Player, ticks: number): Promise<boolean> =>
     player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK }).then(
         () => true,
         () => false,
     );
 
 export const nameOf = (item: string): string => findItem(item)!.name.toLowerCase();
-const called = (object: string): string => kinds[places.get(object)!.kind].called;
-const aOrAn = (name: string): string => `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
+export const called = (object: string): string => kinds[places.get(object)!.kind].called;
+export const aOrAn = (name: string): string => `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
 
 /** One item in the pack becomes another: a bucket is emptied, a can has less in it. */
 export const swaps = (player: Player, from: string, to: string): boolean => {
@@ -239,6 +239,10 @@ export const cures = async (player: Player, object: string): Promise<void> => {
         player.sendMessage("This patch doesn't need curing.");
         return;
     }
+    if (kinds[places.get(object)!.kind].pruned) {
+        player.sendMessage('The cure is for small plants: this one has to be pruned with secateurs.');
+        return;
+    }
     swings(player, Seq.CURES, 'farming_plantcure');
     if ((await takes(player, 2)) && patchOf(farm, object).health === 'ill' && swaps(player, 'rs:plant_cure', 'rs:vial')) {
         cure(farm, object, Date.now());
@@ -247,15 +251,31 @@ export const cures = async (player: Player, object: string): Promise<void> => {
     }
 };
 
-/** Dead things are dug out at once, and living ones once they are sure. */
-export const digsOut = async (player: Player, object: string): Promise<void> => {
+/** Why something cannot be dug out yet. */
+const mustWait = (patch: Patch): string | undefined => {
+    const crop = cropOn(patch);
+    if (!crop) {
+        return patch.scarecrow ? undefined : "There aren't any crops in this patch to dig up.";
+    }
+    if (patch.health || patch.stump || !isGrown(patch)) {
+        return undefined;
+    }
+    if (patch.fruit) {
+        return 'You need to pick all that is on it first.';
+    }
+    return crop.stump === undefined ? undefined : 'You need to chop the tree down before you can dig up its stump.';
+};
+
+/** Dead things, stumps and scarecrows are dug out at once, and living things once they are sure. `roots` is what comes with a stump. */
+export const digsOut = async (player: Player, object: string, roots: (crop: Crop) => void): Promise<void> => {
     const farm = farmOf(player);
-    const { crop, health, scarecrow } = patchOf(farm, object);
-    if (!crop && !scarecrow) {
-        player.sendMessage("There aren't any crops in this patch to dig up.");
+    const patch = patchOf(farm, object);
+    const refused = mustWait(patch);
+    if (refused) {
+        player.sendMessage(refused);
         return;
     }
-    if (health !== 'dead' && !scarecrow) {
+    if (patch.crop && patch.health !== 'dead' && !patch.stump) {
         let isSure = false;
         await dialogue(
             [player],
@@ -282,10 +302,15 @@ export const digsOut = async (player: Player, object: string): Promise<void> => 
     if (!(await goesOn(player, 2))) {
         return;
     }
+    const { stump, scarecrow } = patch;
+    const crop = cropOn(patch);
     clear(farm, object, Date.now());
     shows(player, object);
     if (scarecrow) {
         giveOrDrop(player, { itemId: gameId('rs:scarecrow'), amount: 1 });
+    }
+    if (stump && crop) {
+        roots(crop);
     }
     player.sendMessage('You have successfully cleared this patch for new crops.');
 };
@@ -317,8 +342,11 @@ const MORE_WITH_MAGIC = 1.1;
 
 /** Whether this harvest is one of the patch's last. */
 const takesALife = (player: Player, { odds }: Crop): boolean => {
+    if (!odds) {
+        return true;
+    }
     const more = player.isItemEquipped('rs:magic_secateurs') ? MORE_WITH_MAGIC : 1;
-    const [low, high] = odds!.map(each => Math.floor(each * more));
+    const [low, high] = odds.map(each => Math.floor(each * more));
     return !statRandom(player.skills.getLevel('farming'), low, high);
 };
 
@@ -327,7 +355,12 @@ const emptied = (player: Player, object: string): void => {
     shows(player, object);
 };
 
-const picksFlower = async (player: Player, object: string, crop: Crop): Promise<void> => {
+/** A flower, or belladonna: all of it at once. */
+const picksAll = async (player: Player, object: string, crop: Crop): Promise<void> => {
+    if (crop.kind === 'belladonna' && !player.getEquippedItem('hands')) {
+        player.sendMessage('You would need gloves to pick that: it is poisonous.');
+        return;
+    }
     if (player.inventory.getOpenSlotCount() < crop.amount!) {
         player.sendMessage("You don't have enough inventory space to do that.");
         return;
@@ -335,25 +368,31 @@ const picksFlower = async (player: Player, object: string, crop: Crop): Promise<
     swings(player, Seq.PICKS_FLOWER, 'farming_pick');
     if ((await takes(player, 3)) && isGrown(patchOf(farmOf(player), object))) {
         for (let picked = 0; picked < crop.amount!; picked++) {
-            player.giveItem(gameId(crop.produce));
+            player.giveItem(gameId(crop.produce!));
         }
-        player.skills.addExp('farming', crop.harvesting);
+        player.skills.addExp('farming', crop.harvesting!);
         emptied(player, object);
     }
 };
 
-/** "Harvest", or "pick" of herbs and flowers. */
+/** What is picked by hand, without a sound but the picking's; the rest is dug. */
+const SWINGS: Partial<Record<Crop['kind'], [animation: number, sound?: string]>> = {
+    herb: [Seq.PICKS_HERB],
+    mushroom: [Seq.PICKS_FLOWER],
+};
+
+/** "Harvest", or "pick" of what is gone when it has been picked. */
 export const harvests = async (player: Player, object: string): Promise<void> => {
     const farm = farmOf(player);
     const crop = cropOn(patchOf(farm, object));
     if (!crop || !isGrown(patchOf(farm, object))) {
         return;
     }
-    if (crop.kind === 'flower') {
-        await picksFlower(player, object, crop);
+    if (crop.amount !== undefined) {
+        await picksAll(player, object, crop);
         return;
     }
-    if (!player.hasItemInInventory('rs:spade')) {
+    if (crop.picks === undefined && !player.hasItemInInventory('rs:spade')) {
         player.sendMessage('You need a spade to do that.');
         return;
     }
@@ -362,7 +401,7 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
         return;
     }
     player.sendMessage(`You begin to harvest the ${called(object)}.`);
-    const [animation, sound] = crop.kind === 'herb' ? [Seq.PICKS_HERB, undefined] : [Seq.DIGS, 'digspade'];
+    const [animation, sound] = SWINGS[crop.kind] ?? [Seq.DIGS, 'digspade'];
     const patch = patchOf(farm, object);
     while (patch.lives) {
         player.playAnimation(animation);
@@ -376,13 +415,14 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
             player.sendMessage("You don't have enough inventory space to do that.");
             return;
         }
-        player.giveItem(gameId(crop.produce));
+        player.giveItem(gameId(crop.produce!));
         if (!sound) {
             player.playSound('rs:sound/pick');
         }
-        player.skills.addExp('farming', crop.harvesting);
+        player.skills.addExp('farming', crop.harvesting!);
         if (takesALife(player, crop)) {
             patch.lives--;
+            shows(player, object);
         }
         if (patch.lives === 0) {
             emptied(player, object);
@@ -404,6 +444,9 @@ const growthOf = (patch: Patch): string => {
         return patch.weeds > 0 ? 'The patch needs weeding.' : 'The patch is empty and weeded.';
     }
     const name = patch.crop!;
+    if (patch.stump) {
+        return `There is the stump of the ${name} in the patch.`;
+    }
     if (patch.health === 'dead') {
         return `The ${name} in the patch has died.`;
     }

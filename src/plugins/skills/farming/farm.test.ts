@@ -1,6 +1,21 @@
 import { gameId } from '@engine/config/item-keys';
 import { Filestore } from '@runejs/filestore';
-import { type Farm, crops, hasten, illnessOf, isGrown, kinds, looksOf, passTime, patchOf, places, plant, stageEnds } from './farm';
+import {
+    type Farm,
+    crops,
+    fell,
+    growsAgain,
+    hasten,
+    illnessOf,
+    isGrown,
+    kinds,
+    looksOf,
+    passTime,
+    patchOf,
+    places,
+    plant,
+    stageEnds,
+} from './farm';
 
 const MINUTE = 60_000;
 const NOON = Date.UTC(2026, 11, 25, 12);
@@ -35,7 +50,13 @@ describe('the farming data', () => {
     });
 
     it('has seeds and produce that are items', () => {
-        expect([...crops.values()].flatMap(({ seed, produce }) => [seed, produce]).filter(key => !(gameId(key) > 0))).toEqual([]);
+        const keys = [...crops.values()].flatMap(({ seed, produce, roots, cuts, pot }) => [
+            seed,
+            ...[produce, roots, cuts?.item, pot?.sown, pot?.watered, pot?.sapling].filter(key => key !== undefined),
+        ]);
+        expect(keys.filter(key => !(gameId(key) > 0))).toEqual([]);
+        // Every seed and sapling is planted for one crop
+        expect(new Set([...crops.values()].map(({ seed }) => seed)).size).toBe(crops.size);
     });
 
     it.each([...crops])('has every look of %s right', (name, crop) => {
@@ -45,8 +66,10 @@ describe('the farming data', () => {
         for (let stage = 0; stage <= crop.stages; stage++) {
             const { name: called, options } = shown({ stage });
             expect([name, stage, called]).toEqual([name, stage, expect.stringMatching(wanted)]);
-            const offered = ['Harvest', 'Pick'].some(option => options?.includes(option));
-            expect([name, stage, offered]).toEqual([name, stage, stage === crop.stages]);
+            const offered = options?.find(option => /^(harvest|pick|check)/i.test(option ?? ''));
+            const wantedOption = stage < crop.stages ? undefined : crop.check === undefined ? expect.anything() : 'Check-health';
+            // What has been checked can only be talked to, felled or picked
+            expect([name, stage, offered]).toEqual([name, stage, wantedOption]);
         }
         for (let stage = 1; stage < crop.stages; stage++) {
             expect(shown({ stage, health: 'ill' }).name).toMatch(/diseased/i);
@@ -60,6 +83,29 @@ describe('the farming data', () => {
                 expect(looks(object, wet)!.name).toMatch(wanted);
             }
         }
+    });
+
+    const perennials = [...crops].filter(([, { check }]) => check !== undefined);
+    it.each(perennials)('has every look of %s right once it has been checked', (name, crop) => {
+        const object = patchFor(crop.kind);
+        const optionsOf = (patch: object): string =>
+            looks(object, looksOf({ weeds: 0, stage: crop.stages, crop: name, checked: true, ...patch }))!
+                .options!.filter(Boolean)
+                .join(', ');
+        for (let fruit = 0; crop.bears && fruit <= crop.bears.holds; fruit++) {
+            expect([name, fruit, /^Pick/.test(optionsOf({ fruit }))]).toEqual([name, fruit, fruit > 0]);
+        }
+        if (crop.kind === 'tree' || crop.kind === 'fruit tree') {
+            expect(optionsOf({ fruit: crop.bears ? 0 : undefined })).toMatch(/^Chop[ -]down/);
+            expect(looks(object, looksOf({ weeds: 0, stage: crop.stages, crop: name, checked: true, stump: true }))!.name).toMatch(
+                /stump/i,
+            );
+        }
+    });
+
+    it('shows a mushroom patch with fewer and fewer', () => {
+        const values = [6, 5, 4, 3, 2, 1].map(lives => looksOf({ weeds: 0, stage: 6, crop: 'bittercap mushroom', lives }));
+        expect(values).toEqual([10, 11, 12, 13, 14, 15]);
     });
 
     it('shows a patch with its weeds, and a scarecrow', () => {
@@ -146,6 +192,31 @@ describe('a farm', () => {
         expect(patchOf(mine, FALADOR.herb).weeds).toBe(2);
         passTime(mine, NOON + 1000 * MINUTE, NEVER_ILL);
         expect(patchOf(mine, FALADOR.herb)).toEqual({ weeds: 3, stage: 0 });
+    });
+
+    it('has berries and fruit grow again, and a felled tree stand again', () => {
+        const mine = farm();
+        const BUSH = 'rs:object/7577';
+        planted(mine, BUSH, 'redberry');
+        passTime(mine, NOON + 100 * MINUTE, NEVER_ILL);
+        const bush = patchOf(mine, BUSH);
+        expect(bush).toMatchObject({ stage: 5, fruit: 4 });
+        Object.assign(bush, { checked: true, fruit: 0 });
+        growsAgain(mine, BUSH, NOON + 100 * MINUTE);
+        passTime(mine, NOON + 140 * MINUTE, NEVER_ILL);
+        expect(bush.fruit).toBe(2);
+        passTime(mine, NOON + 1000 * MINUTE, NEVER_ILL);
+        expect([bush.fruit, bush.due]).toEqual([4, undefined]);
+
+        const TREE = 'rs:object/8388';
+        planted(mine, TREE, 'oak');
+        passTime(mine, NOON + 160 * MINUTE, NEVER_ILL);
+        const tree = patchOf(mine, TREE);
+        tree.checked = true;
+        fell(mine, TREE, NOON + 161 * MINUTE);
+        expect(looksOf(tree)).toBe(14);
+        passTime(mine, NOON + 161 * MINUTE, NEVER_ILL);
+        expect(looksOf(tree)).toBe(13);
     });
 
     it('can be hastened', () => {

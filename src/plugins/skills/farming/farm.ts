@@ -22,10 +22,13 @@ export type Compost = 'compost' | 'supercompost';
 export interface Crop {
     kind: Kind;
     seed: string;
-    produce: string;
+    /** What is picked of it, and what each teaches. A tree has its logs from woodcutting. */
+    produce?: string;
     level: number;
     planting: number;
-    harvesting: number;
+    harvesting?: number;
+    /** What is learned when it is found in perfect health, once it has grown. */
+    checking?: number;
     /** What the patch's varbit is when it has just been planted; one more for each stage. */
     first: number;
     stages: number;
@@ -34,8 +37,33 @@ export interface Crop {
     odds?: [number, number];
     /** A flower's whole harvest. */
     amount?: number;
+    /** So many are picked of it, one after another, and then it is gone. */
+    picks?: number;
     /** The crops that it keeps well once it has grown. */
     protects?: string[];
+    /** What it bears, over and over, one more in so many minutes. */
+    bears?: Regrowth;
+    /** What secateurs cut of it. */
+    cuts?: Regrowth & { item: string };
+    /** Its values, where they are not the usual ones: grown, not yet checked, felled, and ill and dead in its second stage. */
+    grown?: number;
+    check?: number;
+    stump?: number;
+    ill?: number;
+    dead?: number;
+    /** Where it is not its kind's. */
+    illness?: number;
+    /** What it comes from, where that is not a seed put into the ground: a pot sown, watered, and grown. */
+    pot?: { sown: string; watered: string; sapling: string; called?: string };
+    /** What is dug up with its stump. */
+    roots?: string;
+    /** What it is felled for. */
+    logs?: string;
+}
+
+export interface Regrowth {
+    holds: number;
+    minutes: number;
 }
 
 export interface PatchPlace {
@@ -58,6 +86,12 @@ export interface Patch {
     watered?: true;
     /** Harvests left. */
     lives?: number;
+    /** Found in perfect health. */
+    checked?: true;
+    /** What it bears now, and the branches it has to cut. */
+    fruit?: number;
+    branches?: number;
+    stump?: true;
     scarecrow?: true;
     /** When it changes next, in milliseconds; never, when unset. */
     due?: number;
@@ -70,15 +104,18 @@ export interface Farm {
     bins?: Record<string, Bin>;
     /** What the leprechauns keep. */
     shed?: Shed;
+    /** When the seedlings that have been watered are saplings. */
+    pots?: number;
 }
 
 export const crops = new Map(Object.entries(data.crops as unknown as Record<string, Crop>));
 export const places = new Map((data.patches as PatchPlace[]).map(place => [place.object, place]));
-export const kinds = data.kinds as Record<Kind, { called: string; minutes: number; illness: number; watered?: boolean }>;
+export const kinds = data.kinds as Record<Kind, { called: string; minutes: number; illness: number; watered?: boolean; pruned?: boolean }>;
 
 const MINUTE = 60_000;
 export const WEEDS = 3;
-const WEED_MINUTES = 5;
+/** A weed's stage, and a seedling's. */
+export const WEED_MINUTES = 5;
 /** Moved by less than half an hour. */
 export const MOST_EARLY = 30;
 /** How long stages may be, in minutes: an ill crop's is as long as the next. */
@@ -87,8 +124,6 @@ const PACES = [5, 10, 20, 40, 80, 160, 320, 640];
 const WATERED = 64;
 const ILL = 128;
 const DEAD = 192;
-/** All herbs look the same, but the ill ones by themselves: three values for each kind, and three for a dead one of any. */
-const HERBS_DEAD = 169;
 
 const ILLNESS_OF = 128;
 const ILLNESS_LEFT: Record<Compost, number> = { compost: 0.5, supercompost: 0.2 };
@@ -138,8 +173,8 @@ export const cure = (farm: Farm, object: string, now: number): void => {
 };
 
 /** Of 128, that a crop falls ill as a stage ends. */
-export const illnessOf = ({ kind }: Crop, { compost, watered }: Pick<Patch, 'compost' | 'watered'>): number => {
-    let rolls = kinds[kind].illness - 1;
+export const illnessOf = ({ kind, illness }: Crop, { compost, watered }: Pick<Patch, 'compost' | 'watered'>): number => {
+    let rolls = (illness ?? kinds[kind].illness) - 1;
     if (watered) {
         rolls = Math.floor(rolls * ILLNESS_LEFT_WATERED);
     }
@@ -163,6 +198,46 @@ export const isKeptWell = (farm: Farm, object: string): boolean => {
     });
 };
 
+/** Has what was picked or cut of it grow again, from now. */
+export const growsAgain = (farm: Farm, object: string, now: number): void => {
+    const patch = patchOf(farm, object);
+    const crop = cropOn(patch)!;
+    const waits = [
+        { of: crop.bears, has: patch.fruit },
+        { of: crop.cuts, has: patch.branches },
+    ].find(({ of, has }) => of && has !== undefined && has < of.holds);
+    if (waits && !patch.stump) {
+        patch.due ??= stageEnds(farm, now, waits.of!.minutes);
+    }
+};
+
+/** Felled: a stump, until so many milliseconds on, or for good. */
+export const fell = (farm: Farm, object: string, standsAgain: number | undefined): void => {
+    const patch = patchOf(farm, object);
+    patch.stump = true;
+    delete patch.fruit;
+    if (standsAgain === undefined) {
+        delete patch.due;
+    } else {
+        patch.due = standsAgain;
+    }
+};
+
+const regrows = (farm: Farm, object: string, patch: Patch, at: number): void => {
+    const { bears, cuts } = cropOn(patch)!;
+    if (patch.stump) {
+        delete patch.stump;
+    } else {
+        if (bears && patch.fruit !== undefined) {
+            patch.fruit = Math.min(patch.fruit + 1, bears.holds);
+        }
+        if (cuts && patch.branches !== undefined) {
+            patch.branches = Math.min(patch.branches + 1, cuts.holds);
+        }
+    }
+    growsAgain(farm, object, at);
+};
+
 /** What the end of a stage does to one patch. */
 const stagePasses = (farm: Farm, object: string, patch: Patch, at: number, roll: () => number): void => {
     const crop = cropOn(patch);
@@ -178,12 +253,23 @@ const stagePasses = (farm: Farm, object: string, patch: Patch, at: number, roll:
         patch.health = 'dead';
         return;
     }
+    if (isGrown(patch)) {
+        regrows(farm, object, patch, at);
+        return;
+    }
     const { minutes } = kinds[crop.kind];
     const illness = illnessOf(crop, patch);
     patch.stage++;
     delete patch.watered;
     if (isGrown(patch)) {
-        patch.lives = crop.amount === undefined ? LIVES + (patch.compost ? MORE_LIVES[patch.compost] : 0) : 1;
+        if (crop.bears) {
+            patch.fruit = crop.bears.holds;
+        } else if (crop.produce) {
+            patch.lives = crop.picks ?? (crop.odds ? LIVES + (patch.compost ? MORE_LIVES[patch.compost] : 0) : 1);
+        }
+        if (crop.cuts) {
+            patch.branches = crop.cuts.holds;
+        }
         return;
     }
     if (!isKeptWell(farm, object) && roll() * ILLNESS_OF < illness) {
@@ -217,6 +303,9 @@ export const hasten = (farm: Farm, minutes: number): void => {
             patch.due -= minutes * MINUTE;
         }
     }
+    if (farm.pots !== undefined) {
+        farm.pots -= minutes * MINUTE;
+    }
     for (const bin of Object.values(farm.bins ?? {})) {
         if (bin.rotsUntil !== undefined) {
             bin.rotsUntil -= minutes * MINUTE;
@@ -224,20 +313,24 @@ export const hasten = (farm: Farm, minutes: number): void => {
     }
 };
 
-const herbs = [...crops].filter(([, { kind }]) => kind === 'herb').map(([name]) => name);
-
 /** The value of the patch's varbit, by which the client draws it. */
 export const looksOf = (patch: Patch): number => {
     const crop = cropOn(patch);
     if (!crop) {
         return patch.scarecrow ? data.scarecrow.value - patch.weeds : WEEDS - patch.weeds;
     }
-    if (patch.health && crop.kind === 'herb') {
-        return patch.stage + (patch.health === 'dead' ? HERBS_DEAD : ILL - 1 + 3 * herbs.indexOf(patch.crop!));
-    }
-    const grown = crop.first + patch.stage;
+    const { first, stages, grown = first + stages, check, stump, picks, ill = first + 1 + ILL, dead = first + 1 + DEAD } = crop;
     if (patch.health) {
-        return grown + (patch.health === 'dead' ? DEAD : ILL);
+        return (patch.health === 'dead' ? dead : ill) + patch.stage - 1;
     }
-    return patch.watered ? grown + WATERED : grown;
+    if (!isGrown(patch)) {
+        return first + patch.stage + (patch.watered ? WATERED : 0);
+    }
+    if (patch.stump && stump !== undefined) {
+        return stump;
+    }
+    if (check !== undefined && !patch.checked) {
+        return check;
+    }
+    return grown + (patch.fruit ?? 0) + (picks === undefined ? 0 : picks - (patch.lives ?? picks));
 };

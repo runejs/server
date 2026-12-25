@@ -77,13 +77,14 @@ const NEST_LIFETIME_TICKS = 50;
  */
 const fell = (player: Player, tree: LandscapeObject, treeData: Tree): void => {
     const stump = treeData.objects.get(tree.objectId);
-    if (!stump) {
-        return;
+    if (stump) {
+        player.playSound(WOODCUTTING_SOUNDS.TREE_FALLS);
+        player.instance.replaceGameObject(stump, tree, regrowsIn(treeData));
     }
-    player.playSound(WOODCUTTING_SOUNDS.TREE_FALLS);
-    const { low, high } = treeData.respawn;
-    player.instance.replaceGameObject(stump, tree, respawnTicks(randomBetween(low, high), playersOnline()));
 };
+
+/** How many ticks a stump of the kind stands now. */
+const regrowsIn = ({ respawn: { low, high } }: Tree): number => respawnTicks(randomBetween(low, high), playersOnline());
 
 /**
  * Lost City's `%action_delay`: the world tick of the player's next roll. It outlives one click, so a player who clicks the
@@ -95,8 +96,10 @@ const nextRoll = new WeakMap<Player, number>();
 /** One go at a tree, from the click until the axe stops. */
 interface Chop {
     player: Player;
-    tree: LandscapeObject;
     treeData: Tree;
+    /** The tree is still there. */
+    stands: () => boolean;
+    falls: () => void;
     swinging: boolean;
     /** The player did something else, or a box opened (a level gained). */
     interrupted: boolean;
@@ -109,7 +112,7 @@ const nextTick = async (chop: Chop): Promise<boolean> => {
     } catch {
         return false;
     }
-    return !chop.interrupted && objectStillThere(chop.player, chop.tree);
+    return !chop.interrupted && chop.stands();
 };
 
 /** Lost City's checks, before the first swing and again every tick: the level, room for the logs, an axe. Says why not. */
@@ -137,7 +140,7 @@ const swing = (chop: Chop, axe: Axe): void => {
 };
 
 /** A roll is due: the log, the XP and now and then a nest. True when the tree came down with it. */
-const roll = ({ player, tree, treeData }: Chop, axe: Axe): boolean => {
+const roll = ({ player, treeData, falls }: Chop, axe: Axe): boolean => {
     if (!rollChop(treeData, axe, player.skills.getLevel('woodcutting'))) {
         return false;
     }
@@ -155,7 +158,7 @@ const roll = ({ player, tree, treeData }: Chop, axe: Axe): boolean => {
     if (random() >= treeData.fallChance) {
         return false;
     }
-    fell(player, tree, treeData);
+    falls();
     return true;
 };
 
@@ -213,13 +216,46 @@ const keepChopping = async (chop: Chop): Promise<void> => {
     }
 };
 
+/** A tree that is one player's own, and no object of its own (one they have grown): how it stands, and what comes of felling it. */
+export interface OwnTree {
+    /** The kind of tree, by its logs. */
+    logs: string;
+    stands: () => boolean;
+    /** It is down, and would stand again so many ticks on. */
+    falls: (ticks: number) => void;
+}
+
+export const chopsOwnTree = async (player: Player, { logs, stands, falls }: OwnTree): Promise<void> => {
+    const treeData = ALL_TREES.find(tree => tree.logs === logs);
+    if (treeData) {
+        await chops({
+            player,
+            treeData,
+            stands,
+            falls: () => {
+                player.playSound(WOODCUTTING_SOUNDS.TREE_FALLS);
+                falls(regrowsIn(treeData));
+            },
+        });
+    }
+};
+
 /** Clicking "Chop down" and using an axe on the tree both start here. */
 const startWoodcutting = async ({ player, object: tree }: { player: Player; object: LandscapeObject }): Promise<void> => {
     const treeData = treeFor(tree.objectId);
-    if (!treeData) {
-        return;
+    if (treeData) {
+        await chops({
+            player,
+            treeData,
+            stands: () => objectStillThere(player, tree),
+            falls: () => fell(player, tree, treeData),
+        });
     }
-    const chop: Chop = { player, tree, treeData, swinging: false, interrupted: false };
+};
+
+const chops = async (how: Pick<Chop, 'player' | 'treeData' | 'stands' | 'falls'>): Promise<void> => {
+    const { player } = how;
+    const chop: Chop = { ...how, swinging: false, interrupted: false };
     const stop = (): void => {
         if (chop.swinging) {
             chop.swinging = false;
