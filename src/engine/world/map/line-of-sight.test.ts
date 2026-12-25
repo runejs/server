@@ -52,6 +52,18 @@ describe('the lines of sight and of walk', () => {
         mockRock.clear();
     });
 
+    it('go by the floor of a map of the instance’s own, laid where the world has none', () => {
+        const own: Record<string, number> = { '11,10': 0x200000, '10,11': 0 };
+        const column = (x: string) => new Proxy({}, { get: (_, y) => own[`${x},${String(y)}`] });
+        const adjacency = new Proxy({}, { get: (_, x) => column(String(x)) });
+        const composed = { getInstancedChunk: () => ({ collisionMap: { adjacency } }) } as unknown as WorldInstance;
+        const to = (x: number, y: number) => [standable(at(x, y), composed), hasLineOfWalk(at(10, 10), at(x, y), composed)];
+        expect([to(11, 10), to(10, 11)]).toEqual([
+            [false, false],
+            [true, true],
+        ]);
+    });
+
     it('do not walk onto a tile with something on it, though it is seen', () => {
         mockFlags['12,10'] = 0x100 | 0x20000;
         expect([sees(at(12, 10)), walks(at(12, 10))]).toEqual([true, false]);
