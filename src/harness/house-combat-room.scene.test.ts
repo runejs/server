@@ -211,6 +211,13 @@ describe("a house's combat room", () => {
         ]);
         // Along it, from either end, until they stand side by side
         const apart = (): number => spot(guest.self)[0] - spot(host.self)[0];
+        // A blow from two tiles off: nobody recorded one. It strikes nothing, and brings nobody off the beam
+        const whole = hitpointsOf(guest.self);
+        await attack(player, GUEST);
+        await time.advance(6);
+        expect([spot(host.self)[1], spot(guest.self)]).toEqual([5, [5, 5]]);
+        expect(host.self.equipment.items[HAND]?.itemId).toBe(gameId(PUGEL));
+        expect(hitpointsOf(guest.self)).toBe(whole);
         // The one all the way along, as far as the other lets them
         await host.use(Id.beam, 'Stand-on');
         await time.advance(4);
