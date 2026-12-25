@@ -18,7 +18,7 @@ import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../proj
 import { strikeFirst } from '../pvp-terms';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
-import { npcSoundsOf, playFightSound } from '../sounds';
+import { playFightSound } from '../sounds';
 import { spellbookOf } from '../spellbook';
 import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellCast, spellDamages, spellMaxHit } from '../spells';
 import type { AttackStrategy } from '../strategy';
@@ -102,9 +102,6 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
     } else {
         target.playGraphics({ id: spell.graphics.impact, delay: impactDelay, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
         playFightSound([caster, target], spell.sounds?.hit, spell.sounds?.hitDelay ?? landingCycles);
-        if (isNpc(target)) {
-            playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
-        }
         applySpellEffects(caster, target, spell);
         if (spell.teleblock && isPlayer(target)) {
             // It takes as it lands, and follows a target who teleports, as a blow does not (the RuneScape wiki)

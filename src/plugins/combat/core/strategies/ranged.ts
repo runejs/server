@@ -1,7 +1,7 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
-import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { isPlayer } from '@engine/world/actor/util';
 import { ammunitionFor, dropSpentAmmunition, projectileOf, spendAmmunition } from '../ammunition';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
@@ -9,7 +9,7 @@ import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison'
 import { ARROW, BOLT, type ProjectileProfile, THROWN, fireProjectile, flightCycles, playerShotTicks } from '../projectiles';
 import { distanceToFootprint, withinReach } from '../reach';
 import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
-import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
+import { playFightSound, swingSoundOf } from '../sounds';
 import { takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
 import { attackRangeOf, isThrownWeapon, weaponSpeedOf, wieldedWeapon } from '../weapons';
@@ -83,9 +83,6 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     };
     queueHit(target, hit);
     showBlock(target, landing);
-    if (isNpc(target)) {
-        playFightSound([attacker], npcSoundsOf(target).defend, landing);
-    }
 
     if (left === 0 && isThrownWeapon(ammunition)) {
         attacker.sendMessage('That was your last one!');

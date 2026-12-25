@@ -2,10 +2,12 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
+import { isNpc } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { queueHit, showBlock } from '../core/hits';
 import { footprintOf } from '../core/reach';
 import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
+import { npcSoundsOf, playFightSound } from '../core/sounds';
 
 /**
  * Shove: for a quarter of the bar, no damage, but anything a tile wide is pushed a tile straight away from the spear, if that tile is
@@ -20,9 +22,14 @@ const SHOW: SpecialShow = { animation: 1064, graphic: 253, sound: 2544 };
 const STUN_GRAPHIC = 254;
 const STUN_GRAPHIC_HEIGHT = 96;
 export const SHOVE_STUN_TICKS = 5;
+/** No hit lands for an NPC to cry at: Lost City 377 has it cry this many client cycles after the shove (pvm_dragon_spear.rs2). */
+const CRY_AFTER = 20;
 
 const shove = (attacker: Player, target: Actor): void => {
     showSpecial(attacker, target, SHOW);
+    if (isNpc(target)) {
+        playFightSound([attacker], npcSoundsOf(target).defend, CRY_AFTER);
+    }
     if (footprintOf(target) > 1) {
         attacker.sendMessage('That creature is too large to knock back!');
         return;
