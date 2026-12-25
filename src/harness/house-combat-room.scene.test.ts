@@ -210,15 +210,12 @@ describe("a house's combat room", () => {
         ]);
         // Along it, from either end, until they stand side by side
         const apart = (): number => spot(guest.self)[0] - spot(host.self)[0];
-        for (const [who, channel, step] of [
-            [host, player, 1],
-            [guest, friend, -1],
-        ] as const) {
-            const { x, y } = who.self.position;
-            const next = (await who.see(Id.beam)).find(({ at }) => at.x === x + step && at.y === y)!;
-            await clickInView(channel, time, next.ref, 'Stand-on');
-            await time.advance(4);
-        }
+        // The one all the way along, as far as the other lets them
+        await host.use(Id.beam, 'Stand-on');
+        await time.advance(4);
+        const [far] = (await guest.see(Id.beam)).sort((one, other) => one.at.x - other.at.x);
+        await clickInView(friend, time, far.ref, 'Stand-on');
+        await time.advance(4);
         expect(apart()).toBe(1);
         host.self.settings.autoRetaliateEnabled = true;
         guest.self.settings.autoRetaliateEnabled = true;
