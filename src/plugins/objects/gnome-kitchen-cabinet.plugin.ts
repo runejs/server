@@ -8,7 +8,7 @@ import { box, give } from '@plugins/skills/cooking/by-hand';
  * The kitchen cabinet by Hudo's in the Grand Tree, which has a knife and the gnome cooks' three moulds for the taking: tip.it's guide
  * of 28 September 2006, and its words the OSRS wiki's Transcript:Kitchen cabinet (rev 15425990).
  */
-const CABINET = 17132;
+const CABINET = 'rs:object/17132';
 const TOOLS = [
     { choice: 'A knife', item: 'rs:knife', says: 'You take a knife from the knife block.' },
     { choice: 'A batta tin', item: 'rs:batta_tin', says: 'You take a batta tin from the cupboard.' },

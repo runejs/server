@@ -25,6 +25,9 @@ const CUPBOARD = { objectId: SHUT_CUPBOARD, ...CUPBOARD_AT, type: 10, orientatio
 const OPEN_TICKS = standsFor(300);
 const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
+/** Both as OSRS records this very cupboard (3241 t1965 and t1972). The film 0FDhKi2PoLk (12 March 2013, 6:26.6) has music over it, and cannot tell. */
+const OPEN_SOUND = 'rs:sound/cupboard_open';
+const CLOSE_SOUND = 'rs:sound/cupboard_close';
 /**
  * How near Sir Vyvin catches whoever searches it: beside them, and no further, by Lost City 377 and on film: Y5Gicoto9ss (22 December
  * 2007), 2:03 to 2:05.6, and B4LAIfKVFXc (1 January 2008), 2:32, where he strolls about the same small room as the portrait is taken. "Sir Vyvin will stop you if he is in the
@@ -59,13 +62,13 @@ const vyvinWatching = (player: Player): Npc | undefined =>
                 !listensToAnother(npc, player),
         );
 
-/** Without a sound, unlike Morgan's: 0FDhKi2PoLk (12 March 2013) 6:26.8, where the room's door is heard four seconds before. */
-// UNVERIFIED (MT-58): that it shuts as silently. A film or recording of it shut would settle it.
 export const openCupboard: objectInteractionActionHandler = ({ player }) =>
-    afterTheGesture(player, { animation: OPEN_ANIMATION }, () => showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS));
+    afterTheGesture(player, { animation: OPEN_ANIMATION, sound: OPEN_SOUND }, () =>
+        showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS),
+    );
 
 export const shutCupboard: objectInteractionActionHandler = ({ player }) =>
-    afterTheGesture(player, { animation: CLOSE_ANIMATION }, () => showLocAs(player, CUPBOARD, SHUT_CUPBOARD));
+    afterTheGesture(player, { animation: CLOSE_ANIMATION, sound: CLOSE_SOUND }, () => showLocAs(player, CUPBOARD, SHUT_CUPBOARD));
 
 export const searchCupboard: objectInteractionActionHandler = async ({ player }) => {
     const vyvin = vyvinWatching(player);

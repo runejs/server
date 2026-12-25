@@ -41,6 +41,20 @@ describe("Witch's Potion", () => {
         await scene.destroy();
     });
 
+    /** The journal's page, read and closed again. */
+    const page = async (): Promise<string> => {
+        const { text, clipped } = await readJournal(player, time, "Witch's Potion");
+        expect(clipped).toEqual([]);
+        server().interfaceState.closeAllSlots();
+        await time.advance(1);
+        // Without its colours and strokes
+        return text.replace(/<[^>]*>/g, '');
+    };
+
+    it('says in the journal where the quest starts', async () => {
+        expect(await page()).toContain('I can start this quest by talking to Hetty in her house in Rimmington.');
+    }, 120_000);
+
     it('will not let the player drink before the potion is made', async () => {
         expect(await drinkFromCauldron()).toContain("As nice as that looks I think I'll give it a miss for now.");
     }, 120_000);
@@ -52,12 +66,9 @@ describe("Witch's Potion", () => {
     }, 120_000);
 
     it('lists the ingredients in the journal, the onion carried struck through', async () => {
-        const journal = await readJournal(player, time, "Witch's Potion");
-        expect(journal.text).toContain('I have an onion with me');
-        expect(journal.text).toContain('A piece of burnt meat');
-        expect(journal.clipped).toEqual([]);
-        server().interfaceState.closeAllSlots();
-        await time.advance(1);
+        const text = await page();
+        expect(text).toContain('I have an onion with me');
+        expect(text).toContain('A piece of burnt meat');
     }, 120_000);
 
     it('takes the ingredients into the cauldron after a relog', async () => {
@@ -72,6 +83,9 @@ describe("Witch's Potion", () => {
         expect(said).toContain('Ok, now drink from the cauldron.');
         expect(server().getQuest(QUEST).progress).toBe(75);
         expect(INGREDIENTS.some(key => server().inventory.has(id(key)))).toBe(false);
+        const text = await page();
+        expect(text).toContain('I should drink from the cauldron and improve my magic!');
+        expect(text).not.toContain('I spoke to Hetty');
     }, 120_000);
 
     it('ends with the potion drunk', async () => {
@@ -81,5 +95,12 @@ describe("Witch's Potion", () => {
         expect(said).toContain('You drink from the cauldron, it tastes horrible!');
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(server().skills.magic.exp - magicBefore).toBe(325);
+        // The scroll away first, as a player shuts it
+        server().interfaceState.closeAllSlots();
+        await time.advance(2);
+        const text = await page();
+        expect(text).toContain('I drank from the cauldron and my magic power increased!');
+        expect(text).toContain('QUEST COMPLETE!');
+        expect(text).not.toContain('spoke');
     }, 120_000);
 });

@@ -30,8 +30,21 @@ import {
  * with the first piece of the map (chests.ts). The exit door lets the player out only.
  */
 
-/** poordoor, the swung leaf of every door here. */
-const DOOR_LEAF = 1535;
+/**
+ * The leaf each door here swings to, which looks like it: the cache has one of every colour, next to one another. On a film of 23 March
+ * 2013 (3eX72hQ7-PU, 22:29 and 23:24) the front door and the red one stand open in their own look. Lost City has a house's yellow
+ * door (1535) for all of them.
+ */
+export const DOOR_LEAVES: { [door: number]: number } = {
+    2595: 1532,
+    2596: 9464,
+    2597: 9465,
+    2598: 9466,
+    2599: 9467,
+    2600: 9468,
+    2601: 9469,
+    2602: 1532,
+};
 const LOCKED_SOUND = 'rs:sound/locked';
 /** human_pickupfloor: ~climb_ladder going down. */
 const CLIMB_DOWN_ANIMATION = 827;
@@ -64,7 +77,7 @@ export const openFrontDoor: objectInteractionActionHandler = ({ player }) => {
 
 /** The maze key opens it from either side, and stays. */
 export const mazeKeyOnFrontDoor: itemOnObjectActionHandler = ({ player, object }) =>
-    walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
+    walkThroughDoor(player, object, DOOR_LEAVES[object.objectId], onDoorAxis(player, object));
 
 /** The exit door, from inside only. */
 export const openExitDoor: objectInteractionActionHandler = async ({ player, object }) => {
@@ -72,7 +85,7 @@ export const openExitDoor: objectInteractionActionHandler = async ({ player, obj
         player.sendMessage('The door is locked.');
         return;
     }
-    await walkThroughDoor(player, object, DOOR_LEAF, true);
+    await walkThroughDoor(player, object, DOOR_LEAVES[object.objectId], true);
 };
 
 export const openColouredDoor: objectInteractionActionHandler = ({ player }) => {
@@ -84,7 +97,7 @@ export const keyOnColouredDoor: itemOnObjectActionHandler = async ({ player, obj
     // As on a video of 14 January 2007 (kCMB4I_aJJM, 1:00) and in Lost City 377
     player.sendMessage('The key disintegrates as it unlocks the door...');
     player.removeFirstItem(item.itemId);
-    await walkThroughDoor(player, object, DOOR_LEAF, onDoorAxis(player, object));
+    await walkThroughDoor(player, object, DOOR_LEAVES[object.objectId], onDoorAxis(player, object));
 };
 
 /** Down into the cellar, straight below the player (no arrive delay, as Lost City 377's funladdertop). */

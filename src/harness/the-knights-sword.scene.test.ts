@@ -167,8 +167,8 @@ describe("The Knight's Sword", () => {
             await time.advance(1);
         }
         expect(await searchable()).toBe(true);
-        // In silence: 0FDhKi2PoLk (12 March 2013) 6:26.8
-        expect(heard.map(({ id }) => id)).toEqual([]);
+        // cupboard_open: OSRS recording 3241, t1965
+        expect(heard.map(({ id }) => id)).toEqual([58]);
 
         // Beside the player he catches them, and only there: Lost City 377
         await goTo(BY_CUPBOARD);

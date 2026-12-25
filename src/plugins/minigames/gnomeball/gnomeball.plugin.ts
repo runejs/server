@@ -46,10 +46,10 @@ import { throwBall } from './throw';
 // ball of their own back in the pack: Lost City 377 has them lose it when they teleport and find it in their hand when they log in;
 // the line "I can't reach that!" of a pass or shot too far off, the walk to it instead; and what is said of a pack too full for what
 // the hands hold. A recording of each would settle them.
-const GATE = 2394;
+const GATE = 'rs:object/2394';
 const OPEN_GATE = 2395;
 const OUTSIDE = new Position(2382, 3488, 0);
-const GOAL = 2393;
+const GOAL = 'rs:object/2393';
 const REF = 'rs:gnome_ball_referee';
 const SCORE_PANEL = 139;
 const PASS = 'Pass';
