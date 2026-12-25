@@ -405,8 +405,12 @@ describe("Black Knights' Fortress", () => {
     it('is warned off the knights’ meeting, goes in anyway, and climbs to the second secret wall', async () => {
         await goTo(BY_MEETING_DOOR);
         await clickInView(player, time, await loc('Door', { x: 3020, y: 3515 }), 'Open');
+        const putThere = jest.spyOn(server(), 'teleport');
         const { result: lines, shouts } = await hearing(() => talkThrough(player, time, ["I don't care. I'm going in anyway."], 120));
         expect(at()).toBe('3020,3515,0');
+        // They walk in, though the last box was answered between two ticks
+        expect(putThere).not.toHaveBeenCalled();
+        putThere.mockRestore();
 
         await operate('Ladder', { x: 3022, y: 3518 }, 'Climb-up');
         expect(server().position.level).toBe(1);
