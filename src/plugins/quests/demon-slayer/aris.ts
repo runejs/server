@@ -124,6 +124,7 @@ const startParts = (player: Player, npc: Npc, onVision: () => void): Parts<Start
         ],
         withSilver: goTo => [
             player => [Mood.confused, `With silver?`],
+            // UNVERIFIED (MR-94): her words here are 2009scape's alone. A film would settle it.
             aris => [
                 Mood.neutral,
                 `Oh, sorry, I forgot. With gold, I mean. They haven't used silver coins since before you were born! So, do you want your fortune told?`,

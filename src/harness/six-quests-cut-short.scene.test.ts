@@ -461,7 +461,7 @@ describe('six quests, cut short', () => {
             carry(['rs:redberry_pie:0']);
             await besides(hero.player, thurgo());
             await talksTo('Thurgo');
-            await readsTo('You hand over the pie.', ['Would you like a redberry pie?']);
+            await readsTo('You hand over the pie.', ['Would you like some redberry pie?']);
             await picks('rs:redberry_pie:0', 'Drop');
             await readsOut();
             expect([held('rs:redberry_pie:0'), stage(SWORD)]).toEqual([0, 2]);

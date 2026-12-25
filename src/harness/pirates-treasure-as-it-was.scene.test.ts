@@ -19,6 +19,7 @@ describe("Pirate's Treasure, as it was", () => {
     const BY_LUTHAS = { x: 2940, y: 3152 };
     const CRATE = { x: 2943, y: 3151 };
     const BY_THESSALIA = { x: 3205, y: 3416 };
+    const IN_WYDINS_STORE = { x: 3014, y: 3206 };
     const EMPLOYMENT = 'Could you offer me employment on your plantation?';
 
     let scene: Scene;
@@ -88,6 +89,9 @@ describe("Pirate's Treasure, as it was", () => {
         await walkOnFoot(player, time, BY_LUTHAS, 1);
         const said = await i.talkTo('Luthas', ["That customs officer is annoying isn't she?"]);
         expect(said).toContain(EMPLOYMENT);
+        // Gk55SKrpRGE (25 February 2013), 3:47 to 3:50
+        expect(said).toContain('Really? How interesting. Whereabouts do you send those to?');
+        expect(said).toContain('I believe it is run by a man called Wydin.');
         expect(await i.talkTo('Luthas', [EMPLOYMENT])).toContain("If you could fill it up with bananas, I'll pay you 30 gold.");
         expect(stateOf(i.self()).employed).toBe(Employer.plantation);
     }, 180_000);
@@ -131,7 +135,14 @@ describe("Pirate's Treasure, as it was", () => {
         expect(stateOf(i.self())).toMatchObject({ employed: 0, crateBananas: 0, crateRum: CrateRum.none });
     }, 240_000);
 
-    it("15: finds a white apron in Varrock's clothes shop", async () => {
+    it("15: hears from Wydin where white aprons are had, and finds one in Varrock's clothes shop", async () => {
+        await i.put(IN_WYDINS_STORE);
+        const said = await i.talkTo('Wydin', ['Can I get a job here?']);
+        // Gk55SKrpRGE, 4:58 to 5:05
+        expect(said).toContain('Where can I get one of those?');
+        expect(said).toContain('Well, I get all of mine over at the clothing shop in Varrock. They sell them cheap there.');
+        expect(said).toContain("It's the little place just north of here.");
+        expect(stateOf(i.self()).employed).toBe(0);
         await i.put(BY_THESSALIA);
         await i.buys('Thessalia', 'rs:white_apron');
         expect(await i.has('rs:white_apron')).toBe(1);

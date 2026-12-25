@@ -95,6 +95,10 @@ describe('Dragon Slayer', () => {
             expect(text).toContain('First, a drink used by a mage.');
             expect(text).toContain("Last, a bowl that's not seen heat.");
             expect(text).toContain('One-third of the map was stolen by a goblin from the Goblin Village.');
+            // Broken by hand, as on the page (3eX72hQ7-PU, 2013, 12:12)
+            expect(plain(underWayJournal(Stage.spokenToOziach, view({}, toldAll)))).toContain(
+                "One-third of the map is in Melzar's Maze, near\nRimmington.",
+            );
             expect(text).toContain('I should ask the Duke of Lumbridge for an anti-dragonbreath shield.');
             expect(text).toContain('I should see if there is a ship for sale in Port Sarim.');
         });

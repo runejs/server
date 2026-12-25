@@ -118,13 +118,14 @@ export const drinkCadavaPotion: itemInteractionActionHandler = async ({ player }
     }
 };
 
+/** Jagex's own break stands inside the last line, which leaves "to" alone: aY_iTO5mqSo (26 February 2013), 11:05. */
 export const lookAtCadavaPotion: itemInteractionActionHandler = ({ player }) => {
     dialogue(
         [player],
         [
             item => [
                 CADAVA_POTION,
-                `This looks very colourful, but you remember what Father Lawrence told you about it, probably best not to drink it.`,
+                `This looks very colourful, but you remember what Father Lawrence told you about it, probably best not to\ndrink it.`,
             ],
         ],
     );
