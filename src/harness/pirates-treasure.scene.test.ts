@@ -349,6 +349,7 @@ describe("Pirate's Treasure", () => {
         await goTo(BY_HECTORS_CHEST);
         await player.click((await objectAt('Chest', CHEST_AT, 'Open')).ref, 'Open');
         expect(await messagesUntil('The chest is locked.', 10)).toContain('The chest is locked.');
+        heard.splice(0);
         await useOnObject('rs:chest_key', 'Chest', CHEST_AT);
         const said = await messagesUntil('You take the message from the chest.', 20);
         expect(said).toEqual(
@@ -359,6 +360,8 @@ describe("Pirate's Treasure", () => {
             ]),
         );
         expect([held('rs:chest_key'), held('rs:pirate_message')]).toEqual([0, 1]);
+        // chest_open: Gk55SKrpRGE (25 February 2013) 11:45.95
+        expect(heard.map(({ id }) => id)).toContain(52);
         await itemOption('rs:pirate_message', 'Read');
         for (let tick = 0; tick < 6 && (await player.look(0)).interfaces.screen !== PIRATE_MESSAGE_SCROLL; tick++) {
             await time.advance(1);

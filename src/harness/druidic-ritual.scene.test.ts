@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * Druidic Ritual played through the client: Kaqemeex at the stone circle north of Taverley, Sanfew upstairs in the
@@ -39,6 +40,7 @@ describe('Druidic Ritual', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -153,6 +155,7 @@ describe('Druidic Ritual', () => {
             equipment: { main_hand: RUNE_SCIMITAR },
         });
         ({ player, time } = await scene.begin());
+        heard = listen(time);
     }, 240_000);
 
     afterAll(async () => {
@@ -219,11 +222,14 @@ describe('Druidic Ritual', () => {
 
         await goTo(OUTSIDE_THE_DOORS);
         expect(await wakeSuit(NORTH_SUIT_AT)).not.toContain(COMES_TO_LIFE);
+        heard.splice(0);
         await player.click((await objectAt('Prison door', DOOR_AT)).ref, 'Open');
         for (let tick = 0; tick < 6 && server().position.x !== DOOR_AT.x; tick++) {
             await time.advance(1);
         }
         expect([server().position.x, server().position.y]).toEqual([DOOR_AT.x, DOOR_AT.y]);
+        // iron_door_open: uWhSsATZubQ (27 February 2013) 9:44.3; OSRS recording 3250
+        expect(heard.map(({ id }) => id)).toContain(71);
         expect(suitsAwake()).toHaveLength(1);
     }, 240_000);
 
@@ -233,6 +239,7 @@ describe('Druidic Ritual', () => {
         }
         await time.advance(1);
         const said: string[] = [];
+        heard.splice(0);
         for (const [index, key] of RAW_MEATS.entries()) {
             await useOnObject(key, 'Cauldron of Thunder', CAULDRON_AT);
             const name = ['raw rat meat', 'raw beef', 'raw bear meat', 'raw chicken'][index];
@@ -246,6 +253,8 @@ describe('Druidic Ritual', () => {
                 'You dip the raw chicken in the cauldron.',
             ]),
         );
+        // In silence: the same film, 9:44 to 9:59
+        expect(heard).toEqual([]);
         expect(RAW_MEATS.map(held)).toEqual([0, 0, 0, 0]);
         expect(ENCHANTED_MEATS.map(held)).toEqual([1, 1, 1, 1]);
     }, 240_000);
