@@ -61,6 +61,8 @@ const help = (player: Player, npc: Npc, goTo: GoTo<Label>): DialogueTree => {
         ];
     }
     if (stage === Stage.guardDrunk) {
+        // UNVERIFIED (ST-4): the OSRS transcript's, from before its rework of the quest; Lost City 377 has her say in one line that the guard is harmless
+        // now and Keli is to be tied up. A film would settle it.
         return [
             leela => [Mood.quiz, `You're back. How are things going with that guard?`],
             player => [Mood.happy, `He's been dealt with.`],

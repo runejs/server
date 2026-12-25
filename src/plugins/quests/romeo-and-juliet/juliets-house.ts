@@ -6,10 +6,26 @@ import { CADAVA_POTION, MESSAGE, Stage, carries, stageOf } from './stages';
 
 /**
  * Juliet's father and cousin. 2009scape gives each one stage-blind talk that reads like a placeholder; the OSRS
- * transcript's talk follows the quest (Draul noticing the message or the potion is in the wiki's trivia), so it is
- * theirs here, with moods chosen to fit (no source has any). Phillipa has no talk after the quest in the transcript:
- * 2009scape's stands in. Neither is spawned on this server yet; the balcony and crypt cutscenes spawn their own.
+ * transcripts' talk follows the quest (Draul noticing the message or the potion is in the wiki's trivia), so it is
+ * theirs here, with moods chosen to fit (no source has any): the quest's own page from its beginning to its end, and
+ * the two people's pages before and after it. The balcony and crypt cutscenes spawn their own.
+ *
+ * UNVERIFIED (ST-6): their words are the OSRS transcripts' alone, for Lost City 377 has neither of them. A film of 2007 of either would settle it.
  */
+
+/** Before the quest. */
+const inMyHouse: DialogueTree = [
+    draul => [
+        Mood.angry,
+        `What are you doing in my house...why the impertinence...the sheer cheek...how dare you violate my personal lodgings....`,
+    ],
+    player => [Mood.scared, `I..I was just looking around....`],
+    draul => [
+        Mood.angry,
+        `Well get out! Get out....this is my house....and don't go near my daughter Juliet...she's grounded in her room to keep her away from that good for nothing Romeo.`,
+    ],
+    player => [Mood.sad, `Yes....sir....`],
+];
 
 const snooping: DialogueTree = [
     draul => [Mood.angry, `What are you doing here? Snooping around...`],
@@ -127,7 +143,11 @@ const keenSenses = (hasPotion: boolean): DialogueTree => [
 export const talkToDraul: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);
     let tree: DialogueTree;
-    if (stage === 'complete' || stage >= Stage.julietCrypt) {
+    if (stage === 'complete') {
+        tree = [draul => [Mood.angry, `I suppose you're quite pleased with yourself now...`]];
+    } else if (stage === Stage.notStarted) {
+        tree = inMyHouse;
+    } else if (stage === Stage.julietCrypt) {
         tree = [
             draul => [
                 Mood.sad,
@@ -151,25 +171,37 @@ export const talkToDraul: npcInteractionActionHandler = ({ player, npc }) => {
     dialogue([player, { npc, key: 'draul' }], tree);
 };
 
+/** Who she is, to one who has not heard of the plan. */
+const dashingRomeo: DialogueTree = [
+    phillipa => [
+        Mood.neutral,
+        `Hi, I'm Phillipa, Juliet's cousin. I like to keep an eye on her, make sure that dashing young Romeo doesn't just steal her away under our plain old noses!`,
+    ],
+    phillipa => [Mood.neutral, `He'd do it, you know - he's ever so dashing, and cavalier, in a wet blanket sort of way.`],
+];
+
 export const talkToPhillipa: npcInteractionActionHandler = ({ player, npc }) => {
     const stage = stageOf(player);
     let tree: DialogueTree;
     if (stage === 'complete') {
         tree = [
-            player => [Mood.neutral, `Hello, who are you?`],
             phillipa => [
-                Mood.neutral,
-                `Hi, I'm Phillipa! Juliet's cousin? I like to keep an eye on her, make sure that dashing young Romeo doesn't just steal away from here under our plain old noses!`,
+                Mood.happy,
+                `Hello, I seem to be getting on really well with that dashing lovely dovely, Romeo. Pity about poor Juliet - she missed out there I reckon!`,
             ],
-            phillipa => [Mood.neutral, `He'd do it to you know... he's ever so dashing, and cavalier, in a wet blanket sort of way.`],
+        ];
+    } else if (stage === Stage.notStarted) {
+        tree = [
+            player => [Mood.neutral, `Hello, who are you?`],
+            ...dashingRomeo,
             player => [Mood.neutral, `Romeo? Where would I find him then?`],
             phillipa => [
                 Mood.neutral,
-                `Well, that's a good question! Who knows where his head's at most of the time... in the clouds most likely!`,
+                `Well, that's a good question! Who knows where his head's at most of the time? In the clouds, most likely!`,
             ],
             phillipa => [
                 Mood.neutral,
-                `But he's probably chasing the ladies who frequent Varrock market. He does like a bit of kiss chase so I've heard!`,
+                `But he's probably chasing the ladies who frequent Varrock market. He does like a bit of kiss chase, so I've heard!`,
             ],
         ];
     } else if (stage === Stage.julietCrypt) {
@@ -197,14 +229,7 @@ export const talkToPhillipa: npcInteractionActionHandler = ({ player, npc }) => 
             player => [Mood.happy, `Oh, thanks. I like to do my cupid bit.`],
         ];
     } else {
-        tree = [
-            player => [Mood.neutral, `Hello.`],
-            phillipa => [
-                Mood.neutral,
-                `Hi, I'm Phillipa, Juliet's cousin. I like to keep an eye on her, make sure that dashing young Romeo doesn't just steal her away under our plain old noses!`,
-            ],
-            phillipa => [Mood.neutral, `He'd do it, you know - he's ever so dashing, and cavalier, in a wet blanket sort of way.`],
-        ];
+        tree = [player => [Mood.neutral, `Hello.`], ...dashingRomeo];
     }
     dialogue([player, { npc, key: 'phillipa' }], tree);
 };
