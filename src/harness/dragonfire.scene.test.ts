@@ -112,6 +112,7 @@ describe('Elvarg breathing from afar', () => {
     let scene: Scene;
     let distance: number;
     let ticksToLand: number;
+    let heard: unknown[];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 122 });
@@ -123,6 +124,9 @@ describe('Elvarg breathing from afar', () => {
         const until = await time.until({ observation: 'npc.animation', where: { animation: BREATH }, maxTicks: 40 });
         const breath = until.observations.find(observation => observation.type === 'npc.animation' && observation.animation === BREATH)!;
         expect(breath).toBeDefined();
+        heard = until.observations
+            .filter(({ type, tick }) => type === 'message.PlaySound' && tick === breath.tick)
+            .map(each => each.soundId);
         // Her footprint spans the player's row, so the distance is along x alone
         distance = scene.truth().npcs.find(npc => npc.key === 'rs:elvarg')!.position.x - PLAYER.x;
         const landed = await time.until({ observation: 'self.hit', maxTicks: 8 });
@@ -137,6 +141,11 @@ describe('Elvarg breathing from afar', () => {
 
     it('breathes without closing in', () => {
         expect(distance).toBeGreaterThan(1);
+    });
+
+    it('is heard as the blast lands, and not as it leaves', () => {
+        expect(heard).toContain(156);
+        expect(heard).not.toContain(162);
     });
 
     it('burns the player as the blast lands, the flight after the breath', () => {
