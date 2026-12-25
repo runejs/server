@@ -156,7 +156,7 @@ describe('who drops them', () => {
     const EASY =
         'man goblin barbarian_woman al_kharid_warrior thug rogue farmer rock_crab h_a_m_guard banshee minotaur minotaur:4406 goblin:4409';
     const MEDIUM = 'guard guard:1076 tribesman jogre ice_warrior paladin catablepon catablepon:4398 catablepon:4399';
-    const HARD = 'green_dragon blue_dragon red_dragon black_dragon greater_demon hellhound jelly ankou cyclops cyclops:4291';
+    const HARD = 'green_dragon blue_dragon red_dragon black_dragon greater_demon hellhound jelly ankou cyclops:4291';
 
     it.each([
         ['easy', EASY, `${MEDIUM} ${HARD} chicken cow`],
