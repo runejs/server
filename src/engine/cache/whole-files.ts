@@ -7,6 +7,11 @@ import { decodeContainer, encryptedEnd, isZeroKey, xteaDecrypt } from './js5';
  * filestore is made: by the server (game-server.ts), the tools that make their own, and jest's settings. The package's other modules
  * call decompress through its exports, so the right one takes its place there.
  *
+ * The package has two more faults, which nothing of ours meets and which are NOT put right here. An archive with gaps in its files' ids is
+ * numbered anew from nought: varps from 286 on, inventories from 467, the floors (config archives 16, 5, 1 and 4), frame archives 240
+ * and 596. And an archive in more than one chunk, as nearly all animation frames are (index 0), is cut wrong or throws. Whoever needs
+ * one of these reads it with our own js5 (Js5Store.groupFiles), which has all three right.
+ *
  * To go, with all that load it, once the package reads them whole: its test says when.
  */
 interface Decompressed {
