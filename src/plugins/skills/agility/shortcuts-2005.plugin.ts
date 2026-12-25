@@ -558,29 +558,36 @@ const salveRocksDown = ({ player }: ObjectInteractionAction) => {
     });
 };
 
-/**
- * Port Phasmatys' weathered wall by the Ectopool (58): down off it (2586, then a level lower a tile east, 2588), or
- * back up, which was not recorded and mirrors it.
- */
-const weatheredWall =
-    (down: boolean) =>
-    ({ player, position }: ObjectInteractionAction) => {
-        if (!hasAgility(player, 58)) {
-            return;
-        }
-        return onObstacle(player, async () => {
-            await tick();
-            player.playAnimation(Seq.WALL_JUMP_DOWN);
-            player.playSound(ShortcutSound.WALL_JUMP);
-            await tick();
-            player.teleport(
-                down
-                    ? new Position(position.x + 1, position.y, position.level - 1)
-                    : new Position(position.x, position.y, position.level + 1),
-            );
-            player.playAnimation(Seq.WALL_LAND);
-        });
-    };
+/** The way up's is on film (15 April 2007, YouTube CPmoRiTbTy4 at 1:32); the way down's follows it, as 2009scape also has it. */
+const weatheredWallRefusal = (way: 'up' | 'down'): string => `You need an agility level of at least 58 to climb ${way} this wall.`;
+
+/** Port Phasmatys' weathered wall by the Ectopool (58), down off it: 2586, then a level lower a tile east, 2588. */
+const downWeatheredWall = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 58, weatheredWallRefusal('down'))) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        await tick();
+        player.playAnimation(Seq.WALL_JUMP_DOWN);
+        player.playSound(ShortcutSound.WALL_JUMP);
+        await tick();
+        player.teleport(new Position(position.x + 1, position.y, position.level - 1));
+        player.playAnimation(Seq.WALL_LAND);
+    });
+};
+
+/** And back up: on top of it three ticks after the player gets there, with the jump and its sound (OSRS 377 t1011 to t1014). */
+const upWeatheredWall = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 58, weatheredWallRefusal('up'))) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        await pDelay(1);
+        player.teleport(new Position(position.x, position.y, position.level + 1));
+        player.playAnimation(Seq.WALL_JUMP_UP);
+        player.playSound(ShortcutSound.WALL_JUMP_UP);
+    });
+};
 
 const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown, walkTo = true) => ({
     type: 'object_interaction',
@@ -618,7 +625,7 @@ export default {
         hook(['rs:object/9334'], 'squeeze-through', salveSouthRailing),
         hook(['rs:object/9335'], 'climb', salveRocksUp),
         hook(['rs:object/9336'], 'climb', salveRocksDown),
-        hook(['rs:object/9308'], 'jump-down', weatheredWall(true)),
-        hook(['rs:object/9307'], 'jump-up', weatheredWall(false)),
+        hook(['rs:object/9308'], 'jump-down', downWeatheredWall),
+        hook(['rs:object/9307'], 'jump-up', upWeatheredWall),
     ],
 };
