@@ -1,3 +1,4 @@
+import { widgets } from '@engine/config/config-handler';
 import { actionHookMap } from '@engine/plugins/loader';
 import { type Player, holdLostPlayers } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -16,6 +17,7 @@ describe('a client that comes back to a character it lost', () => {
     const FALADOR = new Position(2965, 3380, 0);
     const COINS = 995;
     const LOBSTER = 379;
+    const BONES = 526;
     const SWORD = 1277;
     const COMBAT_TAB = 0;
     /** The flour in the mill's bin, which nothing here fills. */
@@ -99,6 +101,52 @@ describe('a client that comes back to a character it lost', () => {
         await time.advance(3);
         expect((await peopleSeen()).npcs).toEqual(npcsThere());
         expect((await itemsSeen()).filter(id => id === COINS)).toHaveLength(2);
+    }, 240_000);
+
+    it('has it all too when the connection was lost again before anything was said to it', async () => {
+        const { inventory } = self();
+        const bones = () => self().giveItem(BONES);
+        await scene.dropConnection(time, async tick => {
+            self().teleport(new Position(START.x, START.y, 0));
+            bones();
+            await tick(3);
+        });
+        await scene.dropConnection(time, async tick => {
+            bones();
+            await tick(3);
+        });
+        await scene.dropConnection(time, async () => undefined);
+        await time.advance(3);
+        const seen = await player.look(0);
+        expect(seen.self.position).toMatchObject(START);
+        expect((await peopleSeen()).npcs).toEqual(npcsThere());
+        expect(seen.inventory.filter(({ id }) => id === BONES)).toHaveLength(2);
+        expect(inventory.amount(BONES)).toBe(2);
+    }, 240_000);
+
+    it('has the windows an encounter has up: the one that was, and one that came meanwhile', async () => {
+        const shown = async () => (await player.look(0)).interfaces.screen;
+        const encounter = self().lock.hold('encounter');
+        const open = (widgetId: number) => self().interfaceState.openWidget(widgetId, { slot: 'screen' });
+        try {
+            open(widgets.questReward);
+            await time.advance(1);
+            await scene.dropConnection(time, tick => tick(3));
+            await time.advance(2);
+            expect(await shown()).toBe(widgets.questReward);
+            await scene.dropConnection(time, async tick => {
+                open(widgets.questJournal);
+                await tick(3);
+            });
+            await time.advance(2);
+            expect(await shown()).toBe(widgets.questJournal);
+            expect(self().interfaceState.widgetOpen('screen', widgets.questJournal)).toBe(true);
+            self().interfaceState.closeAllSlots();
+            await time.advance(1);
+            expect(await shown()).toBeNull();
+        } finally {
+            encounter.release();
+        }
     }, 240_000);
 
     it('has all of its own state as the server has it, and is not greeted again', async () => {

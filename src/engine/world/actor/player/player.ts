@@ -473,6 +473,9 @@ export class Player extends Actor {
         }
         this._linkDead = true;
         logger.info(`${this.username} lost their connection in the middle of something; held in the world.`);
+        const lost = this._socket;
+        // Not once a client has come back, though it be gone again in the same tick: that loss is waited out by itself, from its beginning
+        const isGone = (): boolean => this._linkDead && this._socket === lost;
         const holdOut = async (): Promise<void> => {
             try {
                 // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An
@@ -480,13 +483,13 @@ export class Player extends Actor {
                 if (!this.lock.has('encounter')) {
                     this.interfaceState.closeAllSlots();
                 }
-                for (let tick = 0; this._linkDead && held(tick); tick++) {
+                for (let tick = 0; isGone() && held(tick); tick++) {
                     await activeWorld.ticks(1);
                 }
             } catch (error) {
                 failed(error);
             }
-            if (this._linkDead) {
+            if (isGone()) {
                 this._linkDead = false;
                 this.logout();
             }
