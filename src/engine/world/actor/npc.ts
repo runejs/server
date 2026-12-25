@@ -32,6 +32,11 @@ export const npcSizeOf = (details: NpcDetails | null, id: number): number =>
  */
 const WANDER_WITNESS_DISTANCE = 24;
 
+/** How near a player must stay for an NPC to go on minding them: beside it, or anywhere in its sight. */
+export type MindingReach = 'beside' | 'any';
+/** Beyond this nobody sees either of the two any more. */
+const OUT_OF_SIGHT = 15;
+
 export class Npc extends Actor {
     public readonly uuid: string;
     public options: string[];
@@ -161,6 +166,65 @@ export class Npc extends Actor {
         this._initialized = true;
     }
 
+    /** Whom the NPC minds ({@link minds}), and by which of its looks: none as long as it has still to turn to them. */
+    private minded: { player: Player; reach: MindingReach; look: number | null } | null = null;
+
+    /**
+     * Has the NPC mind a player: turn to them in its own next turn and stand still, till they are gone or no longer near. It is what
+     * the game does with every line an NPC says (Lost City 377's ~chatnpc: `npc_setmode(playerfaceclose)`, and `playerface` for
+     * `any`), and recorded so: turned a tick after a line said in the player's turn, in the same tick after one clicked on to; let go
+     * the tick after the player is more than a tile away, never by time or by the box that closes; and of two players the last one
+     * spoken to is minded. An NPC busy with an interaction of its own (a fight, a walk to someone) goes on with that.
+     *
+     * Only its wandering stops: a script that walks it, or turns it elsewhere, has its way until the next line.
+     */
+    public minds(player: Player, reach: MindingReach = 'beside'): void {
+        if (this.interaction.active) {
+            return;
+        }
+        this.wake();
+        this.minded = { player, reach, look: this.minded?.player === player && this.looksAtMinded() ? this.looks : null };
+    }
+
+    /** Whether it still looks at whom it minds of its own accord: no script has turned it since. */
+    private looksAtMinded(): boolean {
+        const { minded } = this;
+        return !!minded && minded.look === this.looks && this.metadata.faceActor === minded.player;
+    }
+
+    /** The NPC's turn as far as whom it minds goes: before its wandering, which waits for as long. */
+    private mind(): void {
+        const { minded } = this;
+        if (!minded) {
+            return;
+        }
+        const { player, reach, look } = minded;
+        if (this.interaction.active) {
+            this.minded = null;
+            return;
+        }
+        const near = player.inWorld && player.position.level === this.position.level;
+        if (near && look === null) {
+            // Over a counter this look is all there is: the distance ends it in the next turn
+            this.face(player, false, false, false);
+            minded.look = this.looks;
+            return;
+        }
+        if (!near || this.tilesTo(player.position) > (reach === 'any' ? OUT_OF_SIGHT : 1)) {
+            if (this.looksAtMinded()) {
+                this.clearFaceActor();
+            }
+            this.minded = null;
+        }
+    }
+
+    /** Tiles from the nearest tile the NPC stands on: none on its own, one beside it, diagonally too. */
+    private tilesTo({ x, y }: Position): number {
+        const { size, position } = this;
+        const from = (low: number, at: number): number => Math.max(low - at, at - (low + size - 1), 0);
+        return Math.max(from(position.x, x), from(position.y, y));
+    }
+
     /** Where the NPC is wandering to, kept until it gets there or picks another (2004Scape's waypoint). */
     private wanderTo: Position | null = null;
     /** Wandering ticks without a step (2004Scape's wanderCounter), and where the NPC stood on the last one. */
@@ -193,6 +257,7 @@ export class Npc extends Actor {
             !this.scripted &&
             this.instanceId === activeWorld.globalInstance.instanceId &&
             !this.interaction.active &&
+            !this.minded &&
             !this.delayManager.isDelayed() &&
             this.tickQueue.onlyPausable
         );
@@ -228,7 +293,7 @@ export class Npc extends Actor {
      * somewhere other than its spawn, is put back on it.
      */
     public moveSomewhere(): void {
-        if (this.interaction.active) {
+        if (this.interaction.active || this.minded) {
             // Busy with something (a fight, a conversation): not wandering, and not idle either, as 2004Scape's
             // aiMode resets the wander counter every tick
             this.wanderIdleTicks = 0;
@@ -308,6 +373,7 @@ export class Npc extends Actor {
     }
 
     public async tick(): Promise<void> {
+        this.mind();
         await super.tick();
 
         return new Promise<void>(resolve => {

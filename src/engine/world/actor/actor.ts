@@ -222,6 +222,9 @@ export abstract class Actor {
         return true;
     }
 
+    /** Counts the times the actor was turned to another, so that a look's own end ends no later one. */
+    protected looks = 0;
+
     public face(
         face: Position | Actor | null,
         clearWalkingQueue: boolean = true,
@@ -244,8 +247,14 @@ export abstract class Actor {
             this.stopFacing = face.onLeave(() => this.clearFaceActor());
             this.metadata.faceActorClearedByWalking = clearedByWalking;
 
+            const look = ++this.looks;
             if (autoClear) {
-                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => this.clearFaceActor());
+                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => {
+                    // Not a later look, at somebody else or held on purpose
+                    if (this.looks === look) {
+                        this.clearFaceActor();
+                    }
+                });
             }
         }
 

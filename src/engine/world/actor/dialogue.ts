@@ -1,9 +1,9 @@
 import { findItem, findNpc, npcDefinition } from '@engine/config/config-handler';
 import { wrapText } from '@engine/util/strings';
 import { Actor } from '@engine/world/actor/actor';
-import type { Npc } from '@engine/world/actor/npc';
+import type { MindingReach, Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
-import { isPlayer } from '@engine/world/actor/util';
+import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
 import type { ParentWidget } from '@runejs/filestore';
 import { filestore } from '@server/game/game-server';
@@ -219,7 +219,23 @@ interface NpcParticipant {
     key: string;
     // The name over the chathead; the NPC's cache name when absent.
     name?: string;
+    /**
+     * Whether the NPC, with each line it says, turns to the player and stands still ({@link Npc.minds}): while they are beside it,
+     * unless given. `any`: while they are in its sight (bankers, over their counters). `no`: it goes on with what it does, which is for
+     * the few the game has so (Lost City 377's ~chatnpcnoturn: the Digsite's workmen) and for scripts that move their NPC themselves.
+     */
+    minds?: MindingReach | 'no';
 }
+
+/** What a line of this participant's does to the NPC itself; nothing where only a head speaks, or a cutscene has them all in hand. */
+const minding = (player: Player, { npc, minds = 'beside' }: NpcParticipant): (() => void) | undefined =>
+    npc instanceof Actor && isNpc(npc) && minds !== 'no'
+        ? () => {
+              if (!player.lock.has('cutscene')) {
+                  npc.minds(player, minds);
+              }
+          }
+        : undefined;
 
 class DialogueFunction {
     constructor(
@@ -262,6 +278,8 @@ interface ActorDialogueAction extends DialogueAction {
 interface NpcDialogueAction extends ActorDialogueAction {
     npcId: number;
     name?: string;
+    /** Has the speaker mind the player as the line is shown. No NPC here: a conversation's tree is copied whole. */
+    turnsSpeaker?: () => void;
 }
 
 interface PlayerDialogueAction extends ActorDialogueAction {
@@ -476,6 +494,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
             let dialogueDetails: [Emote, string];
             let npc: Npc | number | string = -1;
             let npcName: string | undefined;
+            let turnsSpeaker: (() => void) | undefined;
 
             if (dialogueType !== 'player') {
                 const participant = npcParticipants.find(p => p.key === dialogueType) as NpcParticipant;
@@ -486,6 +505,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
 
                 npc = participant.npc;
                 npcName = participant.name;
+                turnsSpeaker = minding(player, participant);
                 if (typeof npc !== 'number') {
                     if (typeof npc === 'string') {
                         npc = findNpc(npc).gameId;
@@ -519,6 +539,7 @@ function parseDialogueTree(player: Player, npcParticipants: NpcParticipant[], di
                     const npcDialogueAction: NpcDialogueAction = {
                         npcId: npc as number,
                         name: npcName,
+                        turnsSpeaker,
                         animation,
                         lines,
                         tag: tag || '',
@@ -731,6 +752,7 @@ async function runDialogueAction(
             if (dialogueAction.type === 'NPC') {
                 widgetId = npcWidgetIds[lines.length - 1];
                 player.outgoingPackets.setWidgetNpcHead(widgetId, 0, npcId);
+                (dialogueAction as NpcDialogueAction).turnsSpeaker?.();
 
                 const name = npcName ?? npcDefinition(npcId)?.name;
 
