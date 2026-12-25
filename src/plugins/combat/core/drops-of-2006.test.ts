@@ -26,3 +26,7 @@ it.each([
 it.each(['rs:ogre_trader', 'rs:ogre_trader:875', 'rs:ogre_trader:876', 'rs:ogre_merchant'])("%s has the ogre's seeds", key => {
     expect(npcs[key].drop_table).toEqual(npcs['rs:ogre'].drop_table);
 });
+
+it("has the guard bandit share the table of his camp's bandit", () => {
+    expect(npcs['rs:guard_bandit'].drop_table).toEqual(npcs['rs:bandit'].drop_table);
+});
