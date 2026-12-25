@@ -274,13 +274,14 @@ describe("Black Knights' Fortress", () => {
             await time.advance(8);
             return [...(box.widgets.dialogue ?? []), ...(box.widgets.chatbox ?? [])].map(widget => widget.text ?? '').join(' ');
         });
-        expect(boxed).toContain('Infiltrate fortress... sabotage secret weapon... self destruct in 3...2...1...');
+        expect(boxed).toContain('Infiltrate fortress... sabotage secret weapon... self destruct in 3...2...ARG!');
         const shown = seen.filter(o => o.type === 'self.animation' || o.type === 'self.graphic').filter(o => Number(o.id) !== -1);
         const reading = shown.find(o => o.type === 'self.animation' && o.id === 4549)!;
         const explosion = shown.find(o => o.type === 'self.graphic' && o.id === 770)!;
-        const cooling = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
-        expect([reading, explosion, cooling].every(Boolean)).toBe(true);
-        expect([explosion.tick - reading.tick, cooling.tick - explosion.tick]).toEqual([4, 2]);
+        const smoking = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
+        expect([reading, explosion, smoking].every(Boolean)).toBe(true);
+        expect([explosion.tick - reading.tick, smoking.tick - explosion.tick]).toEqual([7, 0]);
+        expect(ofType(seen, 'message.PlaySound', 'soundId')).toContainEqual({ tick: explosion.tick, id: 1418 });
         expect(held('rs:dossier')).toBe(0);
         const lines = await talkTo('Sir Amik Varze');
         expect(lines).toContain("Here's the dossier on the case.");
@@ -458,9 +459,9 @@ describe("Black Knights' Fortress", () => {
         expect(ofType(seen, 'self.graphic').map(shown => shown.id)).toContain(771);
         expect(ofType(seen, 'message.CreateProjectile', 'gfxId').map(shown => shown.id)).toEqual([772, 772]);
         expect(ofType(seen, 'message.CreateStationaryGFX').map(shown => shown.id)).toEqual([773]);
-        // The recording's sounds, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, cat_attack
+        // The films' sounds of 2013, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, BK_cauldron_bubbles
         const sounds = ofType(seen, 'message.PlaySound', 'soundId').map(shown => shown.id);
-        expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 333]);
+        expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 1415]);
         // The Ruined Potion jingle (5), as the scene's camera takes over
         const jingle = ofType(seen, 'message.PlayQuickSong', 'songId');
         expect(jingle.map(shown => shown.id)).toEqual([5]);
