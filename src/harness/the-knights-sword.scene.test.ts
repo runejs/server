@@ -155,7 +155,7 @@ describe("The Knight's Sword", () => {
 
     it('is stopped by Sir Vyvin beside them, and takes the portrait with him across the bedroom', async () => {
         await goTo(BY_CUPBOARD);
-        expect(await talkTo('Sir Vyvin', ['Can I just distract you for a minute?'])).toContain('... ...you are very odd.');
+        expect(await talkTo('Sir Vyvin', ['Can I distract you for a minute?'])).toContain('... ...you are very odd.');
         vyvin().teleport(new Position(AWAY_FROM_CUPBOARD.x, AWAY_FROM_CUPBOARD.y, AWAY_FROM_CUPBOARD.level));
         await time.advance(1);
         heard.splice(0);
