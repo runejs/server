@@ -14209,15 +14209,15 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 4271,
-                    "weight": 1
-                },
-                {
-                    "type": "magic",
-                    "attack_type": "magic",
-                    "animation": 4272,
-                    "spell": "rs:weaken",
-                    "attack_range": 10,
-                    "weight": 1
+                    "weight": 1,
+                    "along": {
+                        "chance": 0.5,
+                        "type": "magic",
+                        "attack_type": "magic",
+                        "animation": 4272,
+                        "spell": "rs:weaken",
+                        "when_lowered": "stacks"
+                    }
                 }
             ],
             "aggressive": true,
@@ -14228,7 +14228,7 @@
                 "death": 329
             }
         },
-        "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
+        "___unverified": "UNVERIFIED (SOS-23): that it was so in 2006. Recorded (OSRS, 31 breaths): Weaken from beside alone, 14 turns in 26, with the bite and not in its place, again and again on one it has weakened. Tip.it of 12 October 2006 has that it weakens. A film of a long fight would settle it.",
         "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 101 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {
@@ -14404,15 +14404,15 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 4271,
-                    "weight": 1
-                },
-                {
-                    "type": "magic",
-                    "attack_type": "magic",
-                    "animation": 4272,
-                    "spell": "rs:weaken",
-                    "attack_range": 10,
-                    "weight": 1
+                    "weight": 1,
+                    "along": {
+                        "chance": 0.5,
+                        "type": "magic",
+                        "attack_type": "magic",
+                        "animation": 4272,
+                        "spell": "rs:weaken",
+                        "when_lowered": "stacks"
+                    }
                 }
             ],
             "aggressive": true,
@@ -14423,7 +14423,7 @@
                 "death": 329
             }
         },
-        "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
+        "___unverified": "UNVERIFIED (SOS-23): that it was so in 2006. Recorded (OSRS, 31 breaths): Weaken from beside alone, 14 turns in 26, with the bite and not in its place, again and again on one it has weakened. Tip.it of 12 October 2006 has that it weakens. A film of a long fight would settle it.",
         "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 101 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {
@@ -14599,15 +14599,15 @@
                     "type": "melee",
                     "attack_type": "stab",
                     "animation": 4271,
-                    "weight": 1
-                },
-                {
-                    "type": "magic",
-                    "attack_type": "magic",
-                    "animation": 4272,
-                    "spell": "rs:weaken",
-                    "attack_range": 10,
-                    "weight": 1
+                    "weight": 1,
+                    "along": {
+                        "chance": 0.5,
+                        "type": "magic",
+                        "attack_type": "magic",
+                        "animation": 4272,
+                        "spell": "rs:weaken",
+                        "when_lowered": "stacks"
+                    }
                 }
             ],
             "aggressive": true,
@@ -14618,7 +14618,7 @@
                 "death": 329
             }
         },
-        "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
+        "___unverified": "UNVERIFIED (SOS-23): that it was so in 2006. Recorded (OSRS, 31 breaths): Weaken from beside alone, 14 turns in 26, with the bite and not in its place, again and again on one it has weakened. Tip.it of 12 October 2006 has that it weakens. A film of a long fight would settle it.",
         "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 101 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {

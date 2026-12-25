@@ -3,6 +3,7 @@ import { ambientOf } from '@engine/world/actor/ambient/runner';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
 import { combatStateOf, isDying, markInCombat, rememberAttack } from './combat-state';
+import { brokenOff } from './npc-rules';
 import type { AttackStrategy } from './strategy';
 
 /**
@@ -63,15 +64,14 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
         pursuit: strategy.pursuit ?? 'route',
         // The target left the world, or the level: the fight is over
         lost: end,
-        holds: strategy.holds
-            ? () => {
-                  if (strategy.holds?.(attacker, target)) {
-                      return true;
-                  }
-                  end();
-                  return false;
-              }
-            : undefined,
+        holds: () => {
+            const holds = strategy.holds?.(attacker, target) ?? true;
+            if (holds && !(isPlayer(attacker) && isNpc(target) && brokenOff(attacker, target))) {
+                return true;
+            }
+            end();
+            return false;
+        },
         run: () => {
             if (state.target !== target || isDying(target) || untouchable(target)) {
                 end();
