@@ -19,6 +19,9 @@ export const journalLines = (text: string): string[] =>
         textWidth(line) <= WIDEST_JOURNAL_LINE ? [line] : wrapText(line, JOURNAL_TEXT_WIDTH),
     );
 
+/** The rows the journal has: child 3, and 5 to 103. */
+const JOURNAL_ROWS = 100;
+
 export const handler: buttonActionHandler = async ({ player, buttonId }) => {
     const quest = Object.values<Quest>(questMap).find(quest => quest.questTabId === buttonId);
     if (!quest) {
@@ -45,7 +48,7 @@ export const handler: buttonActionHandler = async ({ player, buttonId }) => {
 
     player.modifyWidget(widgets.questJournal, { childId: 2, text: '@dre@' + (quest.journalTitle ?? quest.name) });
 
-    for (let i = 0; i <= 100; i++) {
+    for (let i = 0; i < JOURNAL_ROWS; i++) {
         if (i === 0) {
             player.modifyWidget(widgets.questJournal, { childId: 3, text: `<col=${color}>${lines[0]}</col>` });
             continue;
