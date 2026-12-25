@@ -18,7 +18,7 @@ import { GENERALS, GOLD_BAR, QUEST_ID, Stage, type Wanted, grubfootFor, stageOf,
  * that of three films: 7 October 2006 (CZ0g7pr1-9g), 25 May 2007 (FVdWI8uTVH8) and 13 March 2013 (4AmdpaX2yb0, 0:17 to 0:52), which
  * is the game of August 2007 and shows the quest taken on. The OSRS wiki's transcript is a later rewriting: it has other
  * words at the offer, a way out of each menu and more to ask. 2009scape agrees with the films wherever they can be
- * compared, and has what no film chooses. Moods: goblin chat, and 2004scape's for the player where it has the line.
+ * compared. What no film chooses is Lost City 377's, and OSRS's only where that has nothing. Moods: goblin chat, and 2004scape's for the player where it has the line.
  */
 
 type General = 'bentnoze' | 'wartface';
@@ -44,6 +44,7 @@ type Label =
     | 'why'
     | 'peace'
     | 'pick'
+    | 'colours'
     | 'red'
     | 'green'
     | 'howToGetIt'
@@ -138,25 +139,30 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
                 ...aboutArmour(goTo),
             ],
         ],
-        // UNVERIFIED (MF-144): the answers to the first two questions, and that each ends the talk: 2009scape's. The films choose
-        // neither; OSRS's transcript has other words, and goes on. A film of either would settle it.
-        why: () => [
+        // UNVERIFIED (MF-144): this answer and the next, and that they lead back to the choice: Lost City 377's, 2009scape much the
+        // same. The films have both questions in the menu and ask neither. A film of either would settle it.
+        why: goTo => [
             player => [Mood.confused, `Why are you arguing about the colour of your armour?`],
             bentnoze => [
                 Mood.goblin,
-                `We decide to celebrate goblin new century by changing colour of our armour. Brown get boring after a bit. We want change.`,
+                `We decide to celebrate goblin new century by changing colour of our armour, brown get boring after a bit. We want change.`,
             ],
             wartface => [Mood.goblin, `Problem is they want different change to us.`],
+            goTo('topics'),
         ],
-        peace: () => [
+        peace: goTo => [
             player => [Mood.confused, `Wouldn't you prefer peace?`],
-            wartface => [Mood.goblin, `Yeah peace is good as long as it peace wearing my armour.`],
-            bentnoze => [Mood.goblin, `But his colour too ugly. Nearly make you look like an ugly goblin!`],
+            wartface => [Mood.goblin, `Yeah peace is good as long as it peace wearing green armour.`],
+            bentnoze => [Mood.goblin, `But green too much like skin. Nearly make you look naked!`],
+            goTo('topics'),
         ],
         pick: goTo => [
             player => [Mood.confused, `Do you want me to pick an armour colour for you?`],
             wartface => [Mood.goblin, `Yes as long as you pick green.`],
             bentnoze => [Mood.goblin, `No you have to pick red!`],
+            goTo('colours'),
+        ],
+        colours: goTo => [
             options => [
                 `You should wear red`,
                 [goTo('red')],
@@ -179,15 +185,16 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
                 ],
             ],
         ],
-        // UNVERIFIED (MF-144): what they say to red and to green, OSRS's transcript, and that the talk is over with it: the menu is
-        // on film, neither chosen, and 2009scape leaves both out. A film of either would settle it.
-        red: () => [
+        // UNVERIFIED (MF-144): what they say to red and to green, and that it leads back to the choice: the OSRS transcript's alone.
+        // The film of 2013 has both in the menu and takes neither; Lost City and 2009scape have none. A film of either would settle it.
+        red: goTo => [
             player => [Mood.neutral, `You should wear red.`],
             bentnoze => [Mood.goblin, `See? Even stupid human think red best. Now we all wear red!`],
             wartface => [Mood.goblin, `Human not know anything! If we wear red then whole village be ugly like YOU!`],
             bentnoze => [Mood.goblin, `Go away human. You not helping.`],
+            goTo('colours'),
         ],
-        green: () => [
+        green: goTo => [
             player => [Mood.neutral, `You should wear green.`],
             wartface => [Mood.goblin, `Green! We all wear green now, human has decided!`],
             bentnoze => [Mood.goblin, `Why we have to do what human say? He not boss of us!`],
@@ -195,6 +202,7 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             bentnoze => [Mood.goblin, `That prove you a filthy human-lover!`],
             wartface => [Mood.goblin, `Me hate humans! This human just happen to be right!`],
             bentnoze => [Mood.goblin, `Go away human. You not know anything.`],
+            goTo('colours'),
         ],
         howToGetIt: goTo => [
             player => [Mood.confused, `Where am I meant to get ${colour} armour?`],

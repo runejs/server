@@ -164,15 +164,25 @@ describe('Goblin Diplomacy', () => {
 
     it('hears why the generals argue, and may take a side, which helps nobody', async () => {
         expect((await journal()).text).toContain('I can start this quest by speaking to Generals Wartface and Bentnoze');
-        const why = await talkTo('General Wartface', [NOT_FAT, 'Why are you arguing about the colour of your armour?']);
-        expect(why).toContain('We decide to celebrate goblin new century by changing colour of our armour.');
-        expect(why).toContain('Problem is they want different change to us.');
-        const red = await talkTo('General Bentnoze', [NOT_FAT, 'Do you want me to pick an armour colour for you?', 'You should wear red']);
-        expect(red).toContain('Yes as long as you pick green.');
-        expect(red).toContain('Go away human. You not helping.');
+        // Each answer leads back to the choice, and the last is walked away from
+        const said = await talkTo('General Wartface', [
+            NOT_FAT,
+            'Why are you arguing about the colour of your armour?',
+            "Wouldn't you prefer peace?",
+            'Do you want me to pick an armour colour for you?',
+            'You should wear red',
+            'You should wear green',
+        ]);
+        expect(said).toContain('Problem is they want different change to us.');
+        expect(said).toContain('But green too much like skin. Nearly make you look naked!');
+        expect(said).toContain('Yes as long as you pick green.');
+        expect(said).toContain('Go away human. You not helping.');
+        expect(said).toContain('Go away human. You not know anything.');
         // Three choices in each menu, and no way out among them, as on film
-        expect(why + red).not.toContain("I'll leave you to it.");
+        expect(said).not.toContain("I'll leave you to it.");
         expect(stage()).toBe(0);
+        server().interfaceState.closeAllSlots();
+        await time.advance(2);
     }, 180_000);
 
     it('is sent for orange armour once it names a different colour, and asks where to find that and the dye', async () => {
