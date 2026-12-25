@@ -77,7 +77,7 @@ export default {
                     pointsText: '1 quest point',
                     rewardText: ['1000 Crafting XP', '1000 Thieving XP'],
                     itemId: gameId(STATUETTE),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {

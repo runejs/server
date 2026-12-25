@@ -33,6 +33,7 @@ describe('The Golem', () => {
     const Alcove = { a: { x: 2718, y: 4899 }, b: { x: 2718, y: 4896 }, d: { x: 2725, y: 4896 } } as const;
     const DOOR = { x: 2720, y: 4912 };
     const IMPLEMENT = { x: 2713, y: 4913 };
+    const BEFORE_THE_THRONE = { x: 2719, y: 4911 };
     /** Six more stand beside it, and hold nothing. */
     const BOOKCASE = { x: 3366, y: 3332 };
     const CURATOR = { x: 3257, y: 3449 };
@@ -339,6 +340,7 @@ describe('The Golem', () => {
             expect(ticksOf(journal, 'line', 'This room is dominated by a colossal horned skeleton!')).toEqual([step]);
             expect(await seen()).toMatchObject({ stage: 6 });
 
+            await walker.go(BEFORE_THE_THRONE.x, BEFORE_THE_THRONE.y, 1);
             expect(await walker.useOn('rs:chisel', /throne/i, 'object')).toEqual(["You prise the gems from the demon's throne."]);
             expect(['rs:ruby', 'rs:emerald', 'rs:sapphire'].map(gem => walker.count(gem))).toEqual([2, 2, 2]);
             await walker.useOn('rs:hammer', /throne/i, 'object');
@@ -346,6 +348,7 @@ describe('The Golem', () => {
             expect(await seen()).toMatchObject({ gems: 1 });
 
             journal.splice(0);
+            await walker.go(2720, 4884, 1);
             await walker.use('Portal', 'Enter');
             expect(heard('You step into the portal.')).toBe(true);
             expect(walker.at).toEqual({ x: 2721, y: 4911, level: 0 });
