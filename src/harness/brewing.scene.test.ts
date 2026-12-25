@@ -13,7 +13,7 @@ import { Conversation } from './util/conversation';
 
 /**
  * Brewing in Keldagrim (plans/server/review/brewing.md): an Asgarnian ale from the water to the last glass and a keg, apple mush, a brew let
- * out too soon, and Blandebir's yeast.
+ * out too soon, and Blandebir's yeast. And the way into Port Phasmatys' brewery and out of it, through the trapdoor behind the Green Ghost's bar.
  */
 const BREWERY = new Position(2916, 10193, 1);
 const VAT = { object: 'rs:object/7494', ref: 'object:7494@2917,10194' };
@@ -139,6 +139,27 @@ describe('brewing', () => {
         await uses('rs:cooking_apple', APPLES);
         await until(() => held('rs:apple_mush') === 1, 20);
         expect([held('rs:cooking_apple'), held('rs:bucket')]).toEqual([1, 0]);
+    }, 300_000);
+
+    it('has a way down behind the bar in Port Phasmatys, a vat there that takes water, and a way out', async () => {
+        const behindTheBar = new Position(3681, 3497, 0);
+        const { x, y } = behindTheBar;
+        me().teleport(behindTheBar);
+        await time.advance(3);
+        give({ 'rs:bucket_of_water': 2 });
+        await clickInView(player, time, `object:7434@${x},${y + 1}`, 'Open');
+        const isOpen = async (): Promise<boolean> => (await player.look(2)).entities.some(({ ref }) => ref === `object:7435@${x},${y + 1}`);
+        for (let tick = 0; tick < 6 && !(await isOpen()); tick++) {
+            await time.advance(1);
+        }
+        await clickInView(player, time, `object:7435@${x},${y + 1}`, 'Climb-down');
+        await until(() => me().position.y > 6400, 10);
+        await time.advance(3);
+        await uses('rs:bucket_of_water', 'object:7495@3679,9961');
+        await until(() => breweryAt(farmOf(me()), 'rs:object/7495').vat?.step === 'water', 15);
+        await clickInView(player, time, 'object:7433@3682,9962', 'Climb-up');
+        await until(() => me().position.y < 6400, 15);
+        expect(me().position.equals(new Position(x, y, 0))).toBe(true);
     }, 300_000);
 
     it('is told of by Blandebir, who fills a pot with yeast for 25 coins', async () => {

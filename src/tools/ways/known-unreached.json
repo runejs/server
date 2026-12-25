@@ -280,7 +280,7 @@
         "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],
         "44_158 the way to Keldagrim": ["object 2090","object 2091","object 2092","object 2093","object 2094","object 2095","object 2096","object 2097","rs:dwarf:120"],
         "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
-        "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:tati","rs:vermundi"]
+        "45_159 Keldagrim": ["object 2096","object 2097","rs:blandebir","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:tati","rs:vermundi"]
     },
     "quest: The Grand Tree": {
         "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
