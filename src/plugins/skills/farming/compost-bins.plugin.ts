@@ -11,6 +11,8 @@ import { BIN_HOLDS, type Contents, ROTS, binOf, bins, hasRotted, open, putInto, 
  * The compost bins beside the allotments. How a bin is filled, shut, opened and emptied, with its lines, sounds and ticks, is recorded in
  * OSRS (1858), where one use goes on until the pack or the bin is empty: that came in 2013 (the OSRS wiki), so here each use is of one thing.
  *
+ * What is said of a bucket filled is on a film of 26 January 2007 (t8KBBpVzOP4, 0:59).
+ *
  * UNVERIFIED (MR-79): what is said of a bin that is full, is shut too soon or has not rotted yet. A film of a bin before 2008 would settle it.
  */
 const BINS = [...bins.keys()];
@@ -97,7 +99,13 @@ const fillsBucket: itemOnObjectActionHandler = ({ player, object }) => {
         player.sendMessage('There is no compost in it.');
         return;
     }
-    void takesOne(player, at, 'farming_fillpot', what => swaps(player, 'rs:bucket', what));
+    void takesOne(player, at, 'farming_fillpot', what => {
+        const isFilled = swaps(player, 'rs:bucket', what);
+        if (isFilled) {
+            player.sendMessage(`You fill a bucket with ${bin.contents}.`);
+        }
+        return isFilled;
+    });
 };
 
 const takesTomato: objectInteractionActionHandler = ({ player, object }) =>

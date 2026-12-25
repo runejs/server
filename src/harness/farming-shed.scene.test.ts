@@ -125,7 +125,9 @@ describe("the farmer's shed and bin", () => {
         await time.advance(1);
         const before = me().skills.farming.exp;
         await uses('rs:bucket', BIN.ref);
-        await until(() => held('rs:compost') === 1, 12);
+        const filling = await until(() => held('rs:compost') === 1, 12);
+        filling.push(...(await time.advance(1)).observations);
+        expect(filling.map(o => o.message)).toContain('You fill a bucket with compost.');
         expect(me().skills.farming.exp - before).toBeCloseTo(4.5, 1);
         farmOf(me()).bins![BIN.object].amount = 1;
         await uses('rs:bucket', BIN.ref);
