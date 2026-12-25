@@ -48,10 +48,11 @@ const ARENA_DOOR_AT = rsCoord('0_40_49_46_16');
 /** ~door_open of a diagonal door facing west: one tile north, turned a quarter. */
 const ARENA_DOOR_LEAF_AT = rsCoord('0_40_49_46_17');
 
-/** The cells' doors (377's arena_prisondoor, arena_jeremydoor) and the gate leaf they swing to (ctratgatea). */
+/** The cells' doors (377's arena_prisondoor, arena_jeremydoor), and the gate leaf they swing to. */
 export const PRISON_DOOR = 79;
 export const JEREMYS_DOOR = 80;
-const GATE_LEAF = 37;
+/** Lost City's ctratgatea (37) without its Open: no leaf OSRS records at a door walked through can be clicked. */
+const GATE_LEAF = 1541;
 /** The player's cell, which Hengrad shares: its door faces south, and swings one tile south, facing west. */
 const CELL_DOOR_AT = rsCoord('0_40_49_40_6');
 const CELL_DOOR_LEAF_AT = rsCoord('0_40_49_40_5');

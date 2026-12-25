@@ -28,8 +28,8 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     'objects/doors/whistle-door.plugin.ts': [[22, 11445]],
     'objects/doors/zanaris-shed-door.plugin.ts': [[2406, 10363]],
     'objects/dungeon-entrances/taverley-dungeon/jail-and-gate.plugin.ts': [
-        [2631, 37],
-        [2623, 37],
+        [2631, 1541],
+        [2623, 1541],
     ],
     'objects/guilds/guild-doors.plugin.ts': [
         [2647, 1532],
@@ -190,6 +190,11 @@ describe('an open door', () => {
         expect(all.filter(pair => !alike(pair)).map(pair => pair.join(' '))).toEqual(
             all.map(pair => pair.join(' ')).filter(pair => OTHERWISE.has(pair)),
         );
+    });
+
+    it('cannot be clicked where it is walked through', () => {
+        const leaves = [...Object.values(WALKED_THROUGH).flat(), ...lockedDoors.doors.map(({ object, leaf }): Leaf => [object, leaf])];
+        expect(leaves.filter(([, open]) => objectStore.getObject(open)!.options?.some(Boolean))).toEqual([]);
     });
 
     it('is not excused where nothing has to be', () => {
