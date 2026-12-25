@@ -134,7 +134,7 @@ describe('Imp Catcher', () => {
         const beadsOnTable = first(o => o.type === 'message.CreateObject' && Number(o.id) === TABLE_WITH_BEADS);
         const spell = first(o => o.type === 'message.CreateStationaryGFX' && Number(o.id) === SPELL);
         const cast = first(sound(BEADS_SPELL));
-        const amulet = first(message('The wizard hands you an amulet.'));
+        const amulet = first(message('The Wizard hands you an amulet.'));
         expect(beadsJingle).toBeGreaterThanOrEqual(0);
         // The films' beats: he leans over the table after three ticks, the beads are on it after eight, all at once, the
         // stars rise over them for the last second and a half (their animation waits four ticks first), and after eighteen

@@ -173,7 +173,7 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
         mizgog.resumeWandering();
     }
     BEADS.forEach(bead => player.removeFirstItem(gameId(bead)));
-    player.sendMessage('The wizard hands you an amulet.');
+    player.sendMessage('The Wizard hands you an amulet.');
     player.giveItem(AMULET);
     player.setQuestProgress(QUEST_ID, 'complete');
 };

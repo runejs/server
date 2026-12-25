@@ -77,6 +77,23 @@ describe('playing cutscenes', () => {
         expect(player.lock.has('cutscene')).toBe(false);
     });
 
+    it('puts the player back only when what waits at its end is done', async () => {
+        const { player, setMinimapState } = watcher();
+        let close = (): void => undefined;
+        const atEnd = jest.fn(() => new Promise<void>(resolve => (close = resolve)));
+        const played = playCutscene(player, threeTicks('waiting'), { atEnd });
+        await tick(2);
+        expect(atEnd).not.toHaveBeenCalled();
+        await tick(6);
+        expect(atEnd).toHaveBeenCalledTimes(1);
+        expect(player.lock.has('cutscene')).toBe(true);
+        expect(setMinimapState.mock.calls).toEqual([[MinimapState.BLACK]]);
+        close();
+        await expect(played).resolves.toBe('finished');
+        expect(setMinimapState.mock.calls).toEqual([[MinimapState.BLACK], [MinimapState.NORMAL]]);
+        expect(player.lock.has('cutscene')).toBe(false);
+    });
+
     it('plays a row to its end, its parts not refusing one another, the minimap black throughout', async () => {
         const { player, playSound, setMinimapState } = watcher();
         const row = playCutscenes(player, [{ cutscene: threeTicks('first') }, { cutscene: threeTicks('second') }]);

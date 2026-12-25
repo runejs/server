@@ -75,11 +75,18 @@ describe('Goblin Diplomacy', () => {
     const staged = new Map<string, { x: number; y: number }[]>();
     const seenAt = (key: string, at: { x: number; y: number }): boolean =>
         (staged.get(key) ?? []).some(seen => seen.x === at.x && seen.y === at.y);
-    /** Reads on through a talk and any cutscene it starts, until the player is free. */
+    /** Whether the quest's scroll was seen while the player was still on the cutscene's stage. */
+    let scrollOverTheHut = false;
+    /** Reads on through a talk and any cutscene it starts, closing the scroll at its end, until the player is free. */
     const readOn = async (choices: string[] = []): Promise<string> => {
         const said = [await talkThrough(player, time, choices, 200)];
         for (let round = 0; round < 200 && server().lock.has('cutscene'); round++) {
             said.push(await talkThrough(player, time, [], 4));
+            if (server().interfaceState.hasModalOpen()) {
+                scrollOverTheHut = server().getQuest(QUEST).complete;
+                server().interfaceState.closeAllSlots();
+                await time.advance(3);
+            }
             // Over meanwhile: what is in view now is the village again, with its own Grubfoot
             if (!server().lock.has('cutscene')) {
                 break;
@@ -328,6 +335,9 @@ describe('Goblin Diplomacy', () => {
     it('settles the argument with the plain brown armour, and completes the quest', async () => {
         const craftingBefore = server().skills.crafting.exp;
         const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here.']);
+        // The scroll stands over the hut, the player still on its stage, until it is closed
+        expect(scrollOverTheHut).toBe(true);
+        expect(server().lock.has('cutscene')).toBe(false);
         expect(said).toContain('...And emerges wearing brown armour.');
         expect(said).toContain('It a deal then. Brown armour it is.');
         expect(said).toContain('Thank you for sorting out our argument. Take this gold bar as reward!');
