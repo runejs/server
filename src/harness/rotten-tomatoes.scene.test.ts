@@ -12,6 +12,7 @@ describe('a rotten tomato', () => {
     const TOMATO = 'rs:rotten_tomato';
     const AT = { x: 3222, y: 3218 };
     const APART = 5;
+    const CLICKS = 8;
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
@@ -66,17 +67,19 @@ describe('a rotten tomato', () => {
 
     it('is kept by one who throws again too soon', async () => {
         const threw: number[] = [];
+        // More than they can throw: one with none left has nothing to click
+        q.give({ [TOMATO]: CLICKS });
+        const had = q.held(TOMATO);
         const gesture = jest.spyOn(q.me(), 'playAnimation').mockImplementation(() => void threw.push(q.me().tickQueue.currentTick));
-        let clicks = 0;
-        for (; clicks < 12 && q.held(TOMATO) > 0; clicks++) {
+        for (let clicks = 0; clicks < CLICKS; clicks++) {
             await throwsOne();
             await time.advance(1);
             // As many are gone as were thrown, however often they click
-            expect(q.held(TOMATO)).toBe(2 - threw.length);
+            expect(q.held(TOMATO)).toBe(had - threw.length);
         }
         gesture.mockRestore();
-        expect(threw).toHaveLength(2);
-        expect(threw[1] - threw[0]).toBeGreaterThanOrEqual(5);
-        expect(clicks).toBeGreaterThan(2);
+        expect(threw.length).toBeGreaterThan(1);
+        expect(threw.length).toBeLessThan(CLICKS);
+        expect(Math.min(...threw.slice(1).map((tick, index) => tick - threw[index]))).toBeGreaterThanOrEqual(5);
     }, 180_000);
 });
