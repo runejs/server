@@ -217,7 +217,7 @@
                         [
                             "player: Hello.",
                             "npc: Greetings traveller.",
-                            "MENU Do you have anything to trade? | Why are there so many knights in this city? | Can I distract you for a minute?"
+                            "MENU Do you have anything to trade? | Why are there so many knights in this city? | Can I just distract you for a minute?"
                         ]
                     ]
                 }

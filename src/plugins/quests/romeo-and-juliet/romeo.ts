@@ -48,7 +48,7 @@ const whereIsJuliet: DialogueTree = [
             romeo => [Mood.neutral, `So much can I tell you...`],
             player => [Mood.neutral, `Yes..`],
             romeo => [Mood.neutral, `So much to tell...why, where do I start!`],
-            player => [Mood.happy, `Yes..yes!  Please go on...don't let me interrupt...`],
+            player => [Mood.happy, `Yes..yes!\nPlease go on...don't let me interrupt...`],
             romeo => [Mood.confused, `Ermmm.....`],
             romeo => [Mood.confused, `...`],
             player => [Mood.quiz, `You can't remember can you?`],
@@ -87,7 +87,7 @@ const tellHerThat = (player: Player): DialogueTree => [
             player => [Mood.quiz, `Sorry Romeo, I've got better things to do right now. Maybe later?`],
             romeo => [
                 Mood.neutral,
-                `Oh, okay, well, I guess my Juliet and I can spend some time apart.  And as the old saying goes, 'Absinthe makes the heart glow longer'.`,
+                `Oh, okay, well, I guess my Juliet and I can spend some time apart. And as the old saying goes, 'Absinthe makes the heart glow longer'.`,
             ],
             player => [Mood.quiz, `Don't you mean that, 'Absence makes the...`],
             player => [Mood.neutral, `Actually forget it...`],
@@ -246,7 +246,7 @@ const readsTheMessage = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Well are you going to open it or not?`],
     romeo => [
         Mood.neutral,
-        `Oh yes, yes, of course! 'Dearest Romeo, I am very pleased that you sent ${player.displayName} to look for me and to tell me that you still hold affliction...', Affliction! She thinks I'm diseased?`,
+        `Oh yes, yes, of course!\n'Dearest Romeo, I am very pleased that you sent ${player.displayName} to look for me and to tell me that you still hold affliction...', Affliction! She thinks I'm diseased?`,
     ],
     player => [Mood.neutral, `'Affection?'`],
     romeo => [
@@ -370,7 +370,8 @@ const toTheCrypt: DialogueTree = [
         `The Cadava potion...you know, the one which will make her appear dead! She's in the crypt, pop along and claim your true love.`,
     ],
     romeo => [Mood.neutral, `But I'm scared...will you come with me?`],
-    player => [Mood.neutral, `Oh, ok...come on! I think I saw the entrance when I visited there last...`],
+    // The space before the comma is Jagex's: aY_iTO5mqSo (26 February 2013), 14:36
+    player => [Mood.neutral, `Oh , ok...come on! I think I saw the entrance when I visited there last...`],
 ];
 
 export const talkToRomeo: npcInteractionActionHandler = async ({ player, npc }) => {

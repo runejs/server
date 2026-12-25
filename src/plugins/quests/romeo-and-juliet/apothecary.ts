@@ -142,7 +142,7 @@ const lawrenceSentMe = (player: Player): DialogueTree => [
     player => [Mood.neutral, `Apothecary. Father Lawrence sent me.`],
     player => [Mood.neutral, `I need a Cadava potion to help Romeo and Juliet.`],
     apothecary => [Mood.neutral, `Cadava potion. It's pretty nasty. And hard to make.`],
-    apothecary => [Mood.neutral, `Wing of rat, tail of frog. Ear of snake and horn of dog.`],
+    apothecary => [Mood.neutral, `Wing of rat, tail of frog.\nEar of snake and horn of dog.`],
     apothecary => [Mood.neutral, `I have all that, but I need some Cadava berries.`],
     apothecary => [Mood.neutral, `You will have to find them while I get the rest ready.`],
     apothecary => [Mood.neutral, `Bring them here when you have them. But be careful. They are nasty.`],
