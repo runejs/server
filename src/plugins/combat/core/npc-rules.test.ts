@@ -5,7 +5,7 @@ import { createCombatActor } from './_testing';
 import { combatStateOf, rememberAttack } from './combat-state';
 import { brokenOff, mayAttackNpc } from './npc-rules';
 
-jest.mock('./npc-details', () => ({ npcDetailsOf: () => ({}) }));
+jest.mock('./npc-details', () => ({ goesUnnoticed: () => false, npcDetailsOf: () => ({}) }));
 
 it('says that an NPC with no fight in it cannot be attacked (video UFgMqvI4to8, 8 December 2005)', () => {
     const said: string[] = [];

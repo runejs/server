@@ -128,7 +128,7 @@ describe('the Stronghold of Security, Pit of Pestilence', () => {
         const catablepon = scene.world.npcList
             .filter((npc): npc is Npc => npc?.key === 'rs:catablepon:4398' && npc.exists && !isDying(npc))
             .sort((one, other) => one.position.y - other.position.y)[0];
-        // Heard from before they come: whom it has weakened already it does not curse again
+        // Heard from before they come: the first breath may come with the first bite
         const told = jest.spyOn(self(), 'sendMessage');
         await goTo(catablepon.position.x, catablepon.position.y);
         for (let tick = 0; tick < 80 && !told.mock.calls.some(([line]) => line === 'You feel weakened.'); tick++) {

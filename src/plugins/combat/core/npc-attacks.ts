@@ -66,14 +66,18 @@ export const keepsTruce = (npc: Npc, target: Actor): boolean => [...truceRules.v
  */
 export const farthestReach = (attacks: NpcAttackConfig[]): number => Math.max(...attacks.map(attack => attack.attackRange));
 
-/**
- * Whether an attack that lowers stats could take: none of them is lowered already (2004scape's npc_debuff_allowed),
- * whether it is an attack of the NPC's own or a curse of the spellbook (Melzar's Weaken and Curse).
- */
-export const drainsAllowed = (attack: NpcAttackConfig, target: Actor): boolean => {
+/** Whether a stat the attack lowers is lowered already, by an attack of the NPC's own or a curse of the spellbook. */
+export const findsLowered = (attack: NpcAttackConfig, target: Actor): boolean => {
     const curse = attack.spell ? spellByKey(attack.spell)?.drain : undefined;
-    return !attack.drains?.some(drain => isDrained(target, drain.skill)) && !(curse && isDrained(target, curse.skill));
+    return [...(attack.drains ?? []), ...(curse ? [curse] : [])].some(({ skill }) => isDrained(target, skill));
 };
+
+/**
+ * Whether the NPC would make an attack that lowers stats: not while one of them is lowered already (Lost City's
+ * npc_debuff_allowed; the dark wizards, in recordings), unless its habit is another.
+ */
+export const drainsAllowed = (attack: NpcAttackConfig, target: Actor): boolean =>
+    (attack.whenLowered ?? 'holds') !== 'holds' || !findsLowered(attack, target);
 
 /**
  * The attack the NPC makes this turn: of those content allows, one that reaches the target, picked by weight, leaving out one that
