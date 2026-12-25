@@ -51,7 +51,7 @@ interface QuestAt {
 }
 
 /** Each quest at a stage where the world looks other than before, one player in them all; and how it looks. */
-const MIDWAY: { when: string; quests: QuestAt[]; looks: Record<string, string> }[] = [
+const MIDWAY: { when: string; quests: QuestAt[]; looks: Record<string, unknown> }[] = [
     {
         when: 'earlier on',
         quests: [
@@ -87,6 +87,9 @@ const MIDWAY: { when: string; quests: QuestAt[]; looks: Record<string, string> }
         ],
         looks: {
             Juliet: 'Juliet',
+            // Prysin's key has done its work, and is in neither place
+            "Prysin's key in the drain": 'Drain, 2',
+            "Prysin's key in the sewer": expect.stringMatching(/^(Mud|nothing), 2$/),
             "Silverlight's case": 'Sword case, 1',
             'the stone table': 'Stone table, 1',
             Grubfoot: 'Grubfoot, 5',
