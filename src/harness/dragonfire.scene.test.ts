@@ -296,3 +296,46 @@ describe('Elvarg and a player who steps off from beside her to where she sees th
         expect(Math.max(...bolts.slice(1).map((tick, index) => tick - bolts[index]))).toBeLessThanOrEqual(2 * TURN);
     });
 });
+
+/**
+ * Just inside her gate, where a ruined wall bars her last step and, level with the player, she looks for no other way (Lost City 377's
+ * engine neither). She has nothing to wait for there: her bolts come four ticks apart, as on film (2TJp-tnFyxc, 27 June 2006, 0:49).
+ */
+describe('Elvarg held up a tile short of a player by the wall at her gate', () => {
+    const INSIDE = { x: 2847, y: 9636 };
+    const HELD_UP = { x: 2849, y: 9636 };
+    const breaths: number[] = [];
+    const flames: unknown[] = [];
+    let stands: { x: number; y: number };
+
+    beforeAll(async () => {
+        const scene = await Scene.create({ seed: 125 });
+        try {
+            scene.placePlayer({ at: INSIDE, skills: { defence: 99, hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
+            const { time } = await scene.begin();
+            const elvarg = await scene.world.spawnNpc('rs:elvarg', new Position(HELD_UP.x, HELD_UP.y, 0), 'WEST', 0, null, {
+                respawn: false,
+            });
+            for (let tick = 0; tick < 60; tick++) {
+                scene.world.findPlayer(scene.username)!.skills.setLevel('hitpoints', 99);
+                for (const { type, animation, soundId, tick: at } of (await time.advance(1)).observations) {
+                    if (type === 'npc.animation' && animation === BREATH) {
+                        breaths.push(at);
+                    } else if (type === 'message.PlaySound' && soundId === FLAME_SOUND) {
+                        flames.push(at);
+                    }
+                }
+            }
+            stands = { x: elvarg.position.x, y: elvarg.position.y };
+        } finally {
+            await scene.destroy();
+        }
+    }, 240_000);
+
+    it('sends a bolt every four ticks, whether she means to keep off or to come up', () => {
+        expect(stands).toEqual(HELD_UP);
+        expect(flames).toEqual([]);
+        expect(breaths.length).toBeGreaterThan(12);
+        expect(new Set(breaths.slice(1).map((tick, index) => tick - breaths[index]))).toEqual(new Set([4]));
+    });
+});
