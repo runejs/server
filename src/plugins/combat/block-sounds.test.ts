@@ -40,13 +40,26 @@ describe('what a blow that takes nothing is heard on', () => {
         expect(kindOn(shield, body)).toBe(kind);
     });
 
+    // Lost City 289's items (defend_sound), where no recording says otherwise
+    it.each([
+        ['swordclash6', 'rune_kiteshield', undefined],
+        ['swordclash6', 'saradomin_kiteshield', undefined],
+        ['swordclash2', 'mithril_sq_shield', undefined],
+        ['blade4', 'steel_kiteshield:8746', undefined],
+        ['swordclash3', undefined, 'rune_platebody_g'],
+        ['blade2_mail', undefined, 'steel_chainbody'],
+        ['wood_armour3', undefined, 'splitbark_body'],
+    ])('is taken to be %s on %s and %s', (kind, shield, body) => {
+        expect(kindOn(shield, body)).toBe(kind);
+    });
+
     it('is the body where the hand holds a defender or a book', () => {
         expect(kindOn('rune_defender', 'karils_top_100')).toBe('karil_spikebody');
         expect(kindOn('holy_book')).toBe('human_block');
     });
 
     it('is not known of every shield and body, and is nothing then', () => {
-        expect([blockSoundsOn(item('rune_kiteshield'), item('studded_body')), blockSoundsOn(undefined, item('rune_platebody'))]).toEqual([
+        expect([blockSoundsOn(item('white_kiteshield'), item('studded_body')), blockSoundsOn(undefined, item('white_platebody'))]).toEqual([
             [],
             [],
         ]);

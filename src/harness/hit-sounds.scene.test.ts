@@ -81,6 +81,10 @@ describe('a blow that takes nothing, on each kind of shield and armour', () => {
             ['toktz_ket_xil', undefined, FIVE(2963)],
             ['new_crystal_shield', undefined, [1345, 1349, 1350, 30, 2968]],
             ['dragon_sq_shield', undefined, FIVE(2958)],
+            ['rune_kiteshield', 'rune_platebody', FIVE(2746)],
+            ['mithril_kiteshield', undefined, FIVE(2859)],
+            [undefined, 'rune_platebody', FIVE(2831)],
+            [undefined, 'bronze_chainbody', [2781, 2786, 2787, 2788, 2789]],
             [undefined, 'adamant_platebody', FIVE(2821)],
             [undefined, 'black_platebody_g', [2772, 2777, 2778, 2779, 2780]],
             ['rune_defender', 'studded_body', FIVE(2811)],
@@ -108,8 +112,8 @@ describe('a blow that takes nothing, on each kind of shield and armour', () => {
             expect(heard.every(o => Number(o.delay) === 20)).toBe(true);
         }
 
-        wear('off_hand', 'rune_kiteshield');
-        wear('torso', 'rune_platebody');
+        wear('off_hand', 'white_kiteshield');
+        wear('torso', 'white_platebody');
         dealDamage(me, { damage: 0, source: goblin });
         // Nobody's: a trap that missed
         dealDamage(me, { damage: 0 });

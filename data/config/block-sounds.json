@@ -1,7 +1,32 @@
 {
-    "___source": "What a player hears when a blow at them takes nothing: one of the sounds of their shield or, where they carry none that speaks, of what they wear on the body. On film on 30 September 2006 (YouTube JmlR1NcDkGI, 3:04 to 3:26: eleven of the Count's attacks, each with one of the five of swordclash6 0.4 seconds on) and 25 February 2013 (Gk55SKrpRGE, 17:04 to 17:55, a zero over the player at each; the game of August 2007). Which item has which: OSRS's recordings, some 21,600 such blows, where each item has one kind and no other (wt/music-tools/ear/blockall.py; the ticks in `by`), and that second film. The first row whose `items` fits an item's key counts. Without a row a shield or a body is silent, as it is not known.",
-    "___unverified": "UNVERIFIED (MT-59): the rows marked so. They have the sound that Jagex named for just such an item, or the sound recorded on others of the same stuff. A recording, or a film with the game's sound, of a blow of nothing at somebody who wears one would settle it.",
+    "___source": "What a player hears when a blow at them takes nothing: one of the sounds of their shield or, where they carry none that speaks, of what they wear on the body. On film on 30 September 2006 (YouTube JmlR1NcDkGI, 3:04 to 3:26: eleven of the Count's attacks, each with one of the five of swordclash6 0.4 seconds on) and 25 February 2013 (Gk55SKrpRGE, 17:04 to 17:55, a zero over the player at each; the game of August 2007). Which item has which: OSRS's recordings, some 21,600 such blows, where each item has one kind and no other (wt/music-tools/ear/blockall.py; the ticks in `by`), and that second film. The first row whose `items` fits an item's key counts. A row for a kind stands after those recorded. Without a row a shield or a body is silent, as it is not known.",
+    "___unverified": "UNVERIFIED (MT-59): the rows marked so. Those of Lost City 289 are its items' defend_sound, for which it gives no source; it agrees with six of the eight that are recorded, and with both films (swordclash6 is its rune shield's, and the training shield sounds as its bronze one). Not taken from it: the anti-dragon shield and the black platebodies, where the recordings have others (it gives their recorded sound to the mithril platebody, which is so the least sure), the trimmed adamant ones, which go with the plain, and the dragon and granite pieces, whose own sounds came later. The rest have the sound that Jagex named for just such an item, or the one recorded on others of the same stuff. A recording, or a film with the game's sound, of a blow of nothing at somebody who wears one would settle each.",
     "sounds": {
+        "big_bar": ["rs:sound/big_bar_1", "rs:sound/big_bar_2", "rs:sound/big_bar_3", "rs:sound/big_bar_4", "rs:sound/big_bar_5"],
+        "big_bar_mail": [
+            "rs:sound/big_bar_mail_1",
+            "rs:sound/big_bar_mail_2",
+            "rs:sound/big_bar_mail_3",
+            "rs:sound/big_bar_mail_4",
+            "rs:sound/big_bar_mail_5"
+        ],
+        "blade2": ["rs:sound/blade2_1", "rs:sound/blade2_2", "rs:sound/blade2_3", "rs:sound/blade2_4", "rs:sound/blade2_5"],
+        "blade2_mail": [
+            "rs:sound/blade2_mail_1",
+            "rs:sound/blade2_mail_2",
+            "rs:sound/blade2_mail_3",
+            "rs:sound/blade2_mail_4",
+            "rs:sound/blade2_mail_5"
+        ],
+        "blade3": ["rs:sound/blade3_1", "rs:sound/blade3_2", "rs:sound/blade3_3", "rs:sound/blade3_4", "rs:sound/blade3_5"],
+        "blade3_mail": [
+            "rs:sound/blade3_mail_1",
+            "rs:sound/blade3_mail_2",
+            "rs:sound/blade3_mail_3",
+            "rs:sound/blade3_mail_4",
+            "rs:sound/blade3_mail_5"
+        ],
+        "blade4": [2751, "rs:sound/blade4_2", "rs:sound/blade4_3", "rs:sound/blade4_4", "rs:sound/blade4_5"],
         "blade5": ["rs:sound/blade5_1", "rs:sound/blade5_2", "rs:sound/blade5_3", "rs:sound/blade5_4", "rs:sound/blade5_5"],
         "brassclash": ["rs:sound/brassclash_1", 2849, "rs:sound/brassclash_3", "rs:sound/brassclash_4", "rs:sound/brassclash_5"],
         "brassclash2": [
@@ -63,6 +88,55 @@
         ],
         "steel": ["rs:sound/steel_1", 2777, "rs:sound/steel_3", "rs:sound/steel_4", "rs:sound/steel_5"],
         "steel2": ["rs:sound/steel2_1", "rs:sound/steel2_2", "rs:sound/steel2_3", "rs:sound/steel2_4", "rs:sound/steel2_5"],
+        "steel2_mail": [
+            "rs:sound/steel2_mail_1",
+            "rs:sound/steel2_mail_2",
+            "rs:sound/steel2_mail_3",
+            "rs:sound/steel2_mail_4",
+            "rs:sound/steel2_mail_5"
+        ],
+        "steel_mail": [
+            "rs:sound/steel_mail_1",
+            "rs:sound/steel_mail_2",
+            "rs:sound/steel_mail_3",
+            "rs:sound/steel_mail_4",
+            "rs:sound/steel_mail_5"
+        ],
+        "sword_hit2_mail": [
+            "rs:sound/sword_hit2_mail_1",
+            "rs:sound/sword_hit2_mail_2",
+            "rs:sound/sword_hit2_mail_3",
+            "rs:sound/sword_hit2_mail_4",
+            "rs:sound/sword_hit2_mail_5"
+        ],
+        "swordclash2": [
+            "rs:sound/swordclash2_1",
+            "rs:sound/swordclash2_2",
+            "rs:sound/swordclash2_3",
+            "rs:sound/swordclash2_4",
+            "rs:sound/swordclash2_5"
+        ],
+        "swordclash3": [
+            "rs:sound/swordclash3_1",
+            "rs:sound/swordclash3_2",
+            "rs:sound/swordclash3_3",
+            "rs:sound/swordclash3_4",
+            "rs:sound/swordclash3_5"
+        ],
+        "swordclash3_mail": [
+            "rs:sound/swordclash3_mail_1",
+            "rs:sound/swordclash3_mail_2",
+            "rs:sound/swordclash3_mail_3",
+            "rs:sound/swordclash3_mail_4",
+            "rs:sound/swordclash3_mail_5"
+        ],
+        "swordclash5": [
+            "rs:sound/swordclash5_1",
+            "rs:sound/swordclash5_2",
+            "rs:sound/swordclash5_3",
+            "rs:sound/swordclash5_4",
+            "rs:sound/swordclash5_5"
+        ],
         "swordclash6": [
             "rs:sound/swordclash6_1",
             "rs:sound/swordclash6_2",
@@ -86,35 +160,238 @@
         ]
     },
     "shields": [
-        { "items": "wooden_shield", "sound": "wood_armour3", "by": "1718 t1655" },
-        { "items": "training_shield", "sound": "brassclash", "by": "Gk55SKrpRGE 17:04 to 17:55" },
-        { "items": "iron_kiteshield", "sound": "brassclash2", "by": "75 t17115" },
-        { "items": "anti_dragon_shield", "sound": "dragon_shield", "by": "1106 t5080" },
-        { "items": "black_kiteshield_g", "sound": "blade5", "by": "1108 t2658" },
-        { "items": "mirror_shield", "sound": "swordclash6", "by": "1768 t1467" },
-        { "items": "toktz_ket_xil", "sound": "granite_shield", "by": "1140 t20" },
-        { "items": "(new_)?crystal_shield(_.+)?", "sound": "crystal_armour", "by": "1162 t8368, by its later number" },
-        { "items": "dragon_sq_shield", "sound": "dragon_shield", "___unverified": "MT-59" },
-        { "items": "granite_shield", "sound": "granite_shield", "___unverified": "MT-59" },
-        { "items": ".+_defender", "sound": "body", "by": "1637 t6844, 1636 t2186" },
-        { "items": ".+_book|book_of_balance|damaged_book(:.+)?", "sound": "body", "by": "3209 t7025, a book of later" }
+        {
+            "items": "wooden_shield",
+            "sound": "wood_armour3",
+            "by": "1718 t1655"
+        },
+        {
+            "items": "training_shield",
+            "sound": "brassclash",
+            "by": "Gk55SKrpRGE 17:04 to 17:55"
+        },
+        {
+            "items": "iron_kiteshield",
+            "sound": "brassclash2",
+            "by": "75 t17115"
+        },
+        {
+            "items": "anti_dragon_shield",
+            "sound": "dragon_shield",
+            "by": "1106 t5080"
+        },
+        {
+            "items": "black_kiteshield_g",
+            "sound": "blade5",
+            "by": "1108 t2658"
+        },
+        {
+            "items": "mirror_shield",
+            "sound": "swordclash6",
+            "by": "1768 t1467"
+        },
+        {
+            "items": "toktz_ket_xil",
+            "sound": "granite_shield",
+            "by": "1140 t20"
+        },
+        {
+            "items": "(new_)?crystal_shield(_.+)?",
+            "sound": "crystal_armour",
+            "by": "1162 t8368, by its later number"
+        },
+        {
+            "items": "bronze_(sq_shield|kiteshield)",
+            "sound": "brassclash",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "iron_sq_shield",
+            "sound": "brassclash2",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "steel_(sq_shield|kiteshield(:.+)?)|elemental_shield",
+            "sound": "blade4",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "black_(sq_shield|kiteshield(_t)?)",
+            "sound": "blade5",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "mithril_(sq_shield|kiteshield)",
+            "sound": "swordclash2",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "adamant_(sq_shield|kiteshield)|adam_kiteshield_[tg]",
+            "sound": "swordclash5",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "rune_(sq_shield|kiteshield(_[tg]|:.+)?)|(guthix|zamorak|saradomin)_kiteshield",
+            "sound": "swordclash6",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "fremennik_shield",
+            "sound": "wood_armour3",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "dragon_sq_shield",
+            "sound": "dragon_shield",
+            "___unverified": "MT-59"
+        },
+        {
+            "items": "granite_shield",
+            "sound": "granite_shield",
+            "___unverified": "MT-59"
+        },
+        {
+            "items": ".+_defender",
+            "sound": "body",
+            "by": "1637 t6844, 1636 t2186"
+        },
+        {
+            "items": ".+_book|book_of_balance|damaged_book(:.+)?",
+            "sound": "body",
+            "by": "3209 t7025, a book of later"
+        }
     ],
     "bodies": [
-        { "items": "adamant_platebody", "sound": "steel2", "by": "1102 t11771" },
-        { "items": "black_platebody_g", "sound": "steel", "by": "1106 t2082" },
-        { "items": "studded_body|black_d_hide_body|moonclan_armour", "sound": "leather_hit", "by": "75 t23072, 572 t1391, 75 t614" },
-        { "items": "veracs_(brassard|top_.+)", "sound": "leather_hit", "by": "3285 t3873, 101 t7861" },
-        { "items": "dharoks_(platebody|body_.+)", "sound": "brassclash", "by": "1140 t8258" },
-        { "items": "karils_(leathertop|top_.+)", "sound": "karil_spikebody", "by": "1637 t6844" },
+        {
+            "items": "adamant_platebody",
+            "sound": "steel2",
+            "by": "1102 t11771"
+        },
+        {
+            "items": "black_platebody_g",
+            "sound": "steel",
+            "by": "1106 t2082"
+        },
+        {
+            "items": "studded_body|black_d_hide_body|moonclan_armour",
+            "sound": "leather_hit",
+            "by": "75 t23072, 572 t1391, 75 t614"
+        },
+        {
+            "items": "veracs_(brassard|top_.+)",
+            "sound": "leather_hit",
+            "by": "3285 t3873, 101 t7861"
+        },
+        {
+            "items": "dharoks_(platebody|body_.+)",
+            "sound": "brassclash",
+            "by": "1140 t8258"
+        },
+        {
+            "items": "karils_(leathertop|top_.+)",
+            "sound": "karil_spikebody",
+            "by": "1637 t6844"
+        },
         {
             "items": "mystic_robe_top(:.+)?|robe_of_elidinis|black_robe|wizard_robe_t",
             "sound": "human_block",
             "by": "3275 t25004, 1788 t5079, 1710 t6570, 1108 t21447"
         },
-        { "items": "(hard)?leather_body|studded_body_[gt]|.*d_hide_body(_[gt](:.+)?)?", "sound": "leather_hit", "___unverified": "MT-59" },
-        { "items": "torags_(platebody|body_.+)", "sound": "torag_breastplate", "___unverified": "MT-59" },
-        { "items": "guthans_(platebody|body_.+)", "sound": "guthan_breastplate", "___unverified": "MT-59" },
-        { "items": "dragon_chainbody(:.+)?", "sound": "dragon_mail", "___unverified": "MT-59" },
+        {
+            "items": "bronze_platebody",
+            "sound": "big_bar",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "bronze_chainbody",
+            "sound": "big_bar_mail",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "iron_platebody|khazard_armour",
+            "sound": "blade3",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "iron_chainbody",
+            "sound": "blade3_mail",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "steel_platebody",
+            "sound": "blade2",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "steel_chainbody",
+            "sound": "blade2_mail",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "black_platebody(_t)?",
+            "sound": "steel",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "black_chainbody",
+            "sound": "steel_mail",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "mithril_platebody",
+            "sound": "steel",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "mithril_chainbody",
+            "sound": "steel2_mail",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "adam_platebody_[tg]",
+            "sound": "steel2",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "adamant_chainbody",
+            "sound": "sword_hit2_mail",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "rune_platebody(_[tg])?|(guthix|zamorak|saradomin)_platebody",
+            "sound": "swordclash3",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "rune_chainbody",
+            "sound": "swordclash3_mail",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "splitbark_body",
+            "sound": "wood_armour3",
+            "___unverified": "MT-59, Lost City 289"
+        },
+        {
+            "items": "(hard)?leather_body|studded_body_[gt]|.*d_hide_body(_[gt](:.+)?)?",
+            "sound": "leather_hit",
+            "___unverified": "MT-59"
+        },
+        {
+            "items": "torags_(platebody|body_.+)",
+            "sound": "torag_breastplate",
+            "___unverified": "MT-59"
+        },
+        {
+            "items": "guthans_(platebody|body_.+)",
+            "sound": "guthan_breastplate",
+            "___unverified": "MT-59"
+        },
+        {
+            "items": "dragon_chainbody(:.+)?",
+            "sound": "dragon_mail",
+            "___unverified": "MT-59"
+        },
         {
             "items": ".*(robe|robetop|robe_top|gown|shirt|tunic|blouse|apron)(_s_robe|_g)?(:.+)?|(ahrims|mime|woven|desert|menaphite|enchanted|infinity|lederhosen|citizen)_top(:.+|_\\d+)?",
             "sound": "human_block",

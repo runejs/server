@@ -11,9 +11,10 @@ import { blockSoundsOf } from './block-sounds';
  * `human_hit2`, `human_hit3`, `human_hit4`, a woman `female_hit` or `female_hit2`, at random, twenty client cycles on.
  * The ids are ours by the sounds' bytes (data/config/registry/sound-names.json), not LC's numbers.
  *
- * A blow of theirs that takes nothing, shot or prayed away too, is heard on the shield or the armour instead, as late (block-sounds.ts,
- * whose data has the film of 30 September 2006 that shows it; Lost City has none). Each blow of a tick has its own. OSRS, 21,600
- * recorded: nobody but the one struck hears it, and there is none for poison, nor for a spell that splashes, which has its own.
+ * A blow that takes nothing, shot or prayed away too, is heard on the shield or the armour instead, as late (block-sounds.ts, whose
+ * data has the film of 30 September 2006 that shows it; Lost City 289 has it as `combat_defend_sound`). Each blow of a tick has its
+ * own. OSRS, 21,600 recorded: nobody but the one struck hears it, and there is none for poison, nor for a spell that splashes, which
+ * has its own.
  *
  * UNVERIFIED (CB-14): which cries are Lost City 377's. Films of 2013 and OSRS have human_hit_1 to _4; one of 2005-07 with the
  * game's sound would settle it.
