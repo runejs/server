@@ -74,7 +74,7 @@ describe('mining that goes on by itself', () => {
     const swingsOnAfter = async (meanwhile: () => Promise<unknown>): Promise<boolean> => {
         const { player, time } = begun;
         await player.click(`object:${ROCK.id}@${ROCK.at.x},${ROCK.at.y}`, 'Mine');
-        await time.until({ observation: 'self.animation' });
+        await time.until({ observation: 'self.animation', maxTicks: 10 });
         await time.advance(3);
         await meanwhile();
         await time.advance(2);
