@@ -21,18 +21,19 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
     const KINDS = [
         { name: 'Light Jungle', at: LIGHT, from: { x: 2810, y: 3077 }, level: 10, spar: 'rs:thatch_spar_light' },
         { name: 'Medium Jungle', at: MEDIUM, from: { x: 2811, y: 3079 }, level: 20, spar: 'rs:thatch_spar_med' },
-        { name: 'Dense Jungle', at: DENSE, from: { x: 2812, y: 3086 }, level: 35, spar: 'rs:thatch_spar_dense' },
+        { name: 'Dense Jungle', at: DENSE, from: { x: 2814, y: 3087 }, level: 35, spar: 'rs:thatch_spar_dense' },
     ];
     const FENCE = { x: 2812, y: 3072 };
     const BY_THE_FENCE = { x: 2812, y: 3074 };
     /** The rotten fence, its three steps and the whole one. */
     const FENCES = [9025, 9026, 9027, 9028, 9029];
     const IN_THE_OPEN = { x: 2815, y: 3081 };
-    const PLANT = { x: 2817, y: 3079 };
+    const PLANT = { x: 2816, y: 3081 };
     const FIRE = { x: 2813, y: 3079 };
     const IN_THE_GROVE = { x: 2821, y: 3078 };
     const TEAK = { x: 2822, y: 3078 };
-    const OVERLAY_TEXT = /%/;
+    const FAVOUR_TEXT = '%1 %';
+    const FAVOUR = { varp: 535, from: 2, mask: 0x3ff };
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -43,8 +44,11 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
     const level = (skill: Skill, to: number): void => i.self().skills.setLevel(skill, to);
     const standsAt = async ({ x, y }: { x: number; y: number }): Promise<number[]> =>
         (await player.look(8)).entities.flatMap(({ type, id, at }) => (type === 'object' && id && at.x === x && at.y === y ? [id] : []));
-    const favourShown = async (): Promise<string[]> =>
-        ((await player.interfaces()).widgets.walkable ?? []).flatMap(({ text }) => (text && OVERLAY_TEXT.test(text) ? [text] : []));
+    /** The favour as the client draws it: "%1 %" on the screen, with the value it holds for it (varbit 907). */
+    const favourShown = async (): Promise<number | null> => {
+        const drawn = ((await player.interfaces()).widgets.walkable ?? []).some(({ text }) => text === FAVOUR_TEXT);
+        return drawn ? ((await player.varp(FAVOUR.varp)).value >> FAVOUR.from) & FAVOUR.mask : null;
+    };
     /** Something that comes out of the jungle, set down beside the player; what its menu says, and what it leaves when it is killed. */
     const killed = async (key: string, name: string): Promise<{ menu: string; left: string[] }> => {
         const { x, y } = IN_THE_OPEN;
@@ -197,10 +201,10 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
         cleanup.spent = {};
         addFavour(i.self(), 500);
         await time.advance(1);
-        expect((await favourShown()).join()).toContain('50');
+        expect(await favourShown()).toBe(50);
         addFavour(i.self(), 250);
         await time.advance(1);
-        expect((await favourShown()).join()).toContain('75');
+        expect(await favourShown()).toBe(75);
         const sticks = async (): Promise<number> => i.has('rs:trading_sticks');
         expect(await i.talkTo('Murcaily')).toContain('trading sticks. Your remaining favour totals');
         const once = await sticks();
