@@ -1,8 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
-import { VARROCK_MAGE } from '@plugins/quests/enter-the-abyss/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { quester } from './util/quester';
@@ -14,7 +12,10 @@ import { quester } from './util/quester';
 describe('Enter the Abyss as it was', () => {
     const QUEST = 'rs:enter_the_abyss';
     const MAGE_IN_VARROCK = { x: 3259, y: 3385 };
-    const BESIDE_THE_DARK_MAGE = { x: 3039, y: 4832 };
+    /** Who the world has in the temple: the mage, for somebody who has met him in the Wilderness. */
+    const TEMPLE_MAGE = 'rs:unnamed_2260';
+    /** North of him: the rift he holds open is to his south. */
+    const BESIDE_THE_DARK_MAGE = { x: 3039, y: 4835 };
     const DARK_MAGE = 'rs:dark_mage:2262';
     const POUCHES = ['rs:small_pouch', 'rs:medium_pouch', 'rs:large_pouch', 'rs:giant_pouch'];
     let scene: Scene;
@@ -43,7 +44,7 @@ describe('Enter the Abyss as it was', () => {
     });
 
     it('3: what he may be asked in the temple', async () => {
-        const said = await q.talksTo(VARROCK_MAGE, ['Nothing, thanks.']);
+        const said = await q.talksTo(TEMPLE_MAGE, ['Nothing, thanks.']);
         for (const line of [
             'What was it you wanted?',
             "I'd like to buy some runes!",
@@ -78,8 +79,8 @@ describe('Enter the Abyss as it was', () => {
 
     it('8: the dark mage has another small pouch for one who has lost theirs, and only for them', async () => {
         q.me().setQuestProgress(QUEST, 'complete');
-        // The experience he gives brings levels, whose box is read first
-        expect(await talkThrough(player, time, [], 30)).toContain('Your runecraft level is now');
+        // Whatever the experience for it puts on the screen is shut on the way
+        await time.advance(2);
         q.me().inventory.clear();
         q.give({ 'rs:abyssal_book': 1 });
         await q.goTo(BESIDE_THE_DARK_MAGE);

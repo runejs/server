@@ -56,7 +56,9 @@ describe('the barcrawl as it was', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1900, leaveOutNpcSpawns: [] });
-        scene.placePlayer({ at: BY_THE_GATE, skills: { attack: 40, defence: 40, strength: 40, hitpoints: HITPOINTS } });
+        // At 40 all that a drink may lower: one level lost of a few would soon be back
+        const drained = Object.fromEntries([...new Set(Object.values(LOWERS).flat())].map(skill => [skill, 40]));
+        scene.placePlayer({ at: BY_THE_GATE, skills: { ...drained, hitpoints: HITPOINTS } });
         ({ player, time } = await scene.begin());
         q = quester(scene, player, time);
         await time.advance(2);
