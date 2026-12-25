@@ -120,18 +120,19 @@ export const fliesTo = (player: Player, lands: Position, graphic: number, flight
 };
 
 export interface HeadFlight {
-    tool: Tool;
+    tool: Pick<Tool, 'whole' | 'head'>;
     handle: string;
     animation: number;
-    /** What is seen to fly. */
-    graphic: number;
-    says: string;
+    sound?: string;
+    /** What is seen to fly, where the cache has it. */
+    graphic?: number;
+    says?: string;
 }
 
 /** The head flies off as the player swings. They keep the handle, and it is the head's owner who sees it first. */
 export const headFliesOff = async (
     player: Player,
-    { tool, handle, animation, graphic, says }: HeadFlight,
+    { tool, handle, animation, sound = LOST_SOUND, graphic, says }: HeadFlight,
     lands: Position,
 ): Promise<void> => {
     if (!changeTool(player, tool.whole, handle)) {
@@ -139,9 +140,11 @@ export const headFliesOff = async (
     }
     const { instance } = player;
     player.playAnimation(animation);
-    player.playSound(LOST_SOUND);
-    player.sendMessage(says);
-    const cycles = fliesTo(player, lands, graphic, HEADS_FLIGHT);
+    player.playSound(sound);
+    if (says) {
+        player.sendMessage(says);
+    }
+    const cycles = graphic === undefined ? 0 : fliesTo(player, lands, graphic, HEADS_FLIGHT);
     // One who logs out while it is in the air has it whole again: it would lie there for anybody
     const stays = player.onLogout(() => changeTool(player, handle, tool.whole));
     try {
@@ -157,7 +160,7 @@ export const headFliesOff = async (
 const ATTACH_SOUND = 'rs:sound/attach_handle';
 
 /** A head used on its handle, or the handle on it, is the tool again. */
-export const mendsWith = (handle: string, tools: readonly Tool[]): PluginHook[] =>
+export const mendsWith = (handle: string, tools: readonly Pick<Tool, 'whole' | 'head'>[]): PluginHook[] =>
     tools.map(tool => ({
         type: 'item_on_item',
         items: [{ item1: tool.head, item2: handle }],

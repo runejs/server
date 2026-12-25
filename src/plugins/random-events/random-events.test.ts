@@ -7,6 +7,7 @@ import { detourNextLanding, landByTeleport } from '@plugins/items/teleports/cros
 import { logger } from '@runejs/common';
 import * as data from '../../../data/config/random-events.json';
 import { isBuilt, scattered } from './beekeeper.plugin';
+import { PICTURES, seenAt } from './capt-arnav.plugin';
 import { guardianFor } from './core/guardians';
 import { giftFor } from './core/rewards';
 import { LANDINGS } from './core/thrown';
@@ -156,6 +157,16 @@ describe('the mystery box', () => {
         for (const { item } of CONTENTS) {
             expect(registry).toContain(`"${item}":`);
         }
+    });
+});
+
+describe("Capt' Arnav's chest", () => {
+    it('shows of each wheel the picture in the middle, and those before and after it', () => {
+        const models = PICTURES.map(({ model }) => model);
+        expect(seenAt(1)).toEqual([models[0], models[1], models[2]]);
+        // Round it goes
+        expect(seenAt(0)).toEqual([models[3], models[0], models[1]]);
+        expect(seenAt(3)).toEqual([models[2], models[3], models[0]]);
     });
 });
 

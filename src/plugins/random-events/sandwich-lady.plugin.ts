@@ -1,15 +1,14 @@
 import type { ButtonAction } from '@engine/action/pipe/button.action';
-import { setDarkness } from '@engine/interface/fade';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { addRandomEvent, eventOver } from './core/events';
+import { addRandomEvent } from './core/events';
+import { knocksOutWith } from './core/knock-out';
 import { calls, isWoman, tells, vanishesSoon } from './core/manners';
 import { oneOf, single } from './core/rewards';
 import { SMOKE_SOUND } from './core/smoke';
-import { throwFar } from './core/thrown';
-import { type Act, type Visit, bringCaller, hasItsAnswer, talkTo, visitorTicks, whileThere } from './core/visitors';
+import { type Visit, bringCaller, hasItsAnswer, talkTo, visitorTicks, whileThere } from './core/visitors';
 
 /**
  * The Sandwich Lady: "She'll tell you what kind of snack to take from her tray; make sure you don't take the wrong item, or she'll get
@@ -39,35 +38,8 @@ export const SNACKS = new Map([
     [7, { item: 'rs:chocolate_bar', called: 'chocolate bar' }],
 ]);
 
-const Seq = { SWINGS: 3045, KNOCKED_OUT: 2304 };
-const LIES_TICKS = 3;
-/** All goes dark so soon after her last word. */
-const DARK_AFTER = 2;
-
 /** Her baguette, and the player out cold. */
-const knocksOut: Act = visit => {
-    const { npc, player } = visit;
-    visit.over = true;
-    visit.done = true;
-    npc.interaction.cancel();
-    whileThere(visitorTicks(npc, LIES_TICKS + 4).then(() => npc.despawn()));
-    void throwFar(player, {
-        begins: () => {
-            npc.playAnimation(Seq.SWINGS);
-            player.playAnimation(Seq.KNOCKED_OUT);
-            whileThere(visitorTicks(npc, DARK_AFTER).then(() => setDarkness(player, 4)));
-        },
-        ticks: LIES_TICKS,
-        smoke: false,
-        lands: () => {
-            player.stopAnimation();
-            player.sendMessage('You wake up some time later in a strange place ...');
-        },
-    }).finally(() => {
-        setDarkness(player, 0);
-        eventOver(player);
-    });
-};
+const knocksOut = knocksOutWith({ animation: 3045 });
 
 /** The snack she has told each player to take. */
 const told = new WeakMap<Visit, number>();

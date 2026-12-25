@@ -1,3 +1,4 @@
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { streamOf } from '@engine/util/rng';
@@ -94,6 +95,9 @@ export const goesOn = (player: Player, ticks: number): Promise<boolean> =>
         () => false,
     );
 
+/** Whether something else takes this turn at a patch: a random event. */
+const turnTaken = (player: Player, tool?: string): boolean => skillTurnTaken(player, { work: 'farming', tool });
+
 export const nameOf = (item: string): string => findItem(item)!.name.toLowerCase();
 export const called = (object: string): string => kinds[places.get(object)!.kind].called;
 export const aOrAn = (name: string): string => `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
@@ -123,6 +127,9 @@ export const rakes = async (player: Player, object: string): Promise<void> => {
         return;
     }
     while (patchOf(farm, object).weeds > 0) {
+        if (turnTaken(player, 'rs:rake')) {
+            return;
+        }
         swings(player, Seq.RAKES, 'farming_raking');
         if (!(await goesOn(player, 4))) {
             return;
@@ -170,6 +177,9 @@ export const plantsSeed = async (player: Player, object: string, name: string): 
     const refused = refusal();
     if (refused) {
         player.sendMessage(refused);
+        return;
+    }
+    if (turnTaken(player, 'rs:seed_dibber')) {
         return;
     }
     swings(player, Seq.DIBS, 'farming_dibbing');
@@ -298,6 +308,9 @@ export const digsOut = async (player: Player, object: string, roots: (crop: Crop
             return;
         }
     }
+    if (turnTaken(player, 'rs:spade')) {
+        return;
+    }
     player.sendMessage('You start digging the farming patch...');
     swings(player, Seq.DIGS, 'digspade');
     if (!(await goesOn(player, 3))) {
@@ -409,6 +422,10 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
     const [animation, sound] = SWINGS[crop.kind] ?? [Seq.DIGS, 'digspade'];
     const patch = patchOf(farm, object);
     while (patch.lives) {
+        // Vegetables and hops are dug up
+        if (turnTaken(player, sound ? 'rs:spade' : undefined)) {
+            return;
+        }
         player.playAnimation(animation);
         if (sound) {
             player.playSound(`rs:sound/${sound}`);

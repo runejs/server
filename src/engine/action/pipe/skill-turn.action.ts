@@ -23,7 +23,8 @@ export type SkillWork =
     | 'stalls'
     | 'chests'
     | 'spells'
-    | 'essence mine';
+    | 'essence mine'
+    | 'farming';
 
 /** One turn at a skill: a swing at a rock, a fish cooked, a spell cast. */
 export interface SkillTurn {
