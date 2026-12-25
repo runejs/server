@@ -67,16 +67,18 @@ describe('treasure trails, level 2', () => {
     it('sends to a chest that is locked to all, whose key the one it hints at drops', async () => {
         const { search } = row(2831);
         const { x, y } = search!;
-        await setOut(gameId('rs:jug'), { x, y: y - 1 });
+        // Before its front: another chest stands right behind it, seen from the south
+        const front = { x: x + 1, y };
+        await setOut(gameId('rs:jug'), front);
         await use(375, search!, 'Open');
         await time.advance(3);
         expect(await chat()).toContain('The chest is locked.');
 
-        await setOut(2831, { x, y: y - 1 });
+        await setOut(2831, front);
         await use(375, search!, 'Open');
         expect(await talkThrough(player, time)).toContain('Property of Clock Tower Monastery.');
 
-        const monk = await spawn('rs:monk:281', { x: x - 1, y: y - 2 });
+        const monk = await spawn('rs:monk:281', { x: x + 1, y: y - 2 });
         const where = monk.position.clone();
         dealDamage(monk, { damage: 50, source: self() });
         await time.advance(8);

@@ -63,8 +63,8 @@ const read: itemInteractionActionHandler = ({ player, itemId }) => {
     player.interfaceState.openWidget(map ?? PARCHMENT, { slot: 'screen', multi: false });
 };
 
-// UNVERIFIED (MF-97): "another clue!" is on films of 26 November 2006 (yH6YaavzuMc at 0:56, YT_tGdVMjGs at 2:04) and in OSRS; Lost City 377 has
-// "another clue scroll!" here too. An older film of a casket opened would settle it.
+// "Another clue!" on film: _WMyqrv1SeQ, 16 July 2006, at 1:41, and Yb53SKVt7z8, 16 August 2006, at 6:02. Lost City 377 has "another clue scroll!"
+// here too, which is what a crate gives (Yb53SKVt7z8 at 3:02).
 const openCasket: itemInteractionActionHandler = ({ player, itemId }) =>
     solve(player, scrollOf(itemId)!, itemId, `You've found another clue!`);
 

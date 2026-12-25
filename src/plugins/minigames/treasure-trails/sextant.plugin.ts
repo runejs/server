@@ -169,7 +169,7 @@ const pressed: buttonActionHandler = ({ player, buttonId }) => {
 const plugin: ContentPlugin = {
     pluginId: 'rs:sextant',
     hooks: [
-        { type: 'item_interaction', itemIds: SEXTANT, widgets: widgets.inventory, options: 'look through', handler: lookThrough },
+        { type: 'item_interaction', itemIds: SEXTANT, widgets: widgets.inventory, options: 'look-through', handler: lookThrough },
         { type: 'button', widgetId: SCREEN, buttonIds: Object.values(Button), handler: pressed },
     ],
 };
