@@ -1,5 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
+import { isDying } from '@plugins/combat/core/combat-state';
 import type { Observation } from '../clock';
 import type { PlayerChannel } from '../player';
 import type { Scene } from '../scene';
@@ -142,7 +143,8 @@ export const questOnFoot = (play: () => { scene: Scene; player: PlayerChannel; t
             .scene.world.npcList.filter(npc => npc?.key === key && npc.exists && npc.position.level === level)
             .sort((one, other) => away(one) - away(other));
         for (let tick = 0; tick < 400 && prey.exists; tick++) {
-            if (tick % 20 === 0) {
+            // Not once it is falling: that click would be played after it is gone, and close whatever its death has opened
+            if (tick % 20 === 0 && !isDying(prey)) {
                 await clickNpc(name, 'Attack', key).catch(() => undefined);
             }
             seen.push(...(await play().time.advance(1)).observations);
