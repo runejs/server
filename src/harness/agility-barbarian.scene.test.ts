@@ -240,23 +240,20 @@ describe('the Barbarian Outpost agility course', () => {
         await time.advance(3);
         self().skills.setLevel('hitpoints', 99);
         const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(false);
-        const seen: Observation[] = [];
+        /** The floor they are on and the hitpoints they have, tick by tick. */
+        const fall: [level: number, hitpoints: number][] = [];
         try {
             const ledge = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2302)!;
             await clickInView(player, time, ledge.ref, 'Walk-across');
-            for (let tick = 0; tick < 20 && !seen.some(({ type }) => type === 'self.hit'); tick++) {
-                seen.push(...(await time.advance(1)).observations);
+            for (let tick = 0; tick < 20 && fall.at(-1)?.[0] !== 0; tick++) {
+                await time.advance(1);
+                fall.push([self().position.level, self().skills.getLevel('hitpoints')]);
             }
-            seen.push(...(await time.advance(2)).observations);
         } finally {
             footing.mockRestore();
         }
-        const hit = seen.find(({ type }) => type === 'self.hit')!;
-        expect(hit.damage).toBeGreaterThan(0);
-        // As every recorded fall onto hard ground (WR-18), both as the client shows them
-        const landed = seen.filter(({ type }) => type === 'self.moved').at(-1)!;
-        expect(landed.to).toMatchObject({ y: self().position.y });
-        expect(self().position.level).toBe(0);
-        expect(hit.tick).toBe(landed.tick);
+        // As every recorded fall onto hard ground (WR-18): whole until they land, and a share of 99 and one gone in that very tick
+        expect(fall.at(-2)).toEqual([1, 99]);
+        expect(fall.at(-1)).toEqual([0, 99 - (Math.floor(99 * 0.15) + 1)]);
     });
 });
