@@ -199,6 +199,8 @@ describe('Romeo & Juliet', () => {
     }, 180_000);
 
     it('has a second message waved at him, and wonders why', async () => {
+        // Used on him where he is: he strolls
+        await goToNpc('rs:romeo');
         server().giveItem(id('rs:message'));
         await time.advance(1);
         await player.openTab(3);
