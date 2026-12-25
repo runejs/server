@@ -8,7 +8,8 @@ import { onDoorAxis, walkThroughDoor } from './walk-through-door';
  * (Lost City 377, edgeville_dungeon.rs2).
  */
 const DOOR = 'rs:object/1804';
-const DOOR_LEAF = 1535;
+/** `inactivepoordoor`, as OSRS records it (cap3213 t3437, there 1539). */
+const DOOR_LEAF = 1532;
 const BRASS_KEY = 'rs:brass_key';
 /** The key turning. */
 const UNLOCK = 'rs:sound/locked';

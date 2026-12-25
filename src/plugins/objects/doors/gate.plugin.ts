@@ -11,7 +11,7 @@ import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { DOOR_RESET_TICKS } from './door.plugin';
 
-const gates = [
+export const gates = [
     {
         main: 1551,
         mainOpen: 1552,
