@@ -220,6 +220,13 @@ describe('the Barbarian Outpost agility course', () => {
             }
             // Lost City's spotanim_map(watersplash, a tile south of the log, height 0, delay 3)
             expect(graphics()).toEqual([[2545, 3545, 68, 3]]);
+            // Out again and bitten, before anything else is asked of them
+            const swims: Observation[] = [];
+            for (let tick = 0; tick < 20 && self().lock.has('cutscene'); tick++) {
+                swims.push(...(await time.advance(1)).observations);
+            }
+            expect(self().lock.has('cutscene')).toBe(false);
+            expect(swims.filter(({ type }) => type === 'self.hit')).toHaveLength(1);
         } finally {
             footing.mockRestore();
             sent.mockRestore();
