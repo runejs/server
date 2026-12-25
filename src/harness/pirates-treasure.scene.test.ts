@@ -494,8 +494,8 @@ describe("Pirate's Treasure", () => {
         await itemOption('rs:casket:7956', 'Open');
         // In the chat, not in a box, on two videos of 2007
         expect(await messagesOver(2)).toContain("You open the casket, and find One-Eyed Hector's treasure.");
-        // casket_open: that film, 19:05.2
-        expect(heard.map(({ id }) => id)).toEqual([50]);
+        // chest_open: that film, 19:05.2
+        expect(heard.map(({ id }) => id)).toEqual([52]);
         expect(server().interfaceState.chatboxWidget).toBeFalsy();
         expect([held('rs:casket:7956'), held('rs:coins'), held('rs:gold_ring'), held('rs:emerald')]).toEqual([
             0,
