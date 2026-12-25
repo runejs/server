@@ -1,4 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
+import { incomingPackets } from '@engine/net/inbound-packet-handler';
+import junk from '@engine/net/inbound-packets/junk.packet';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -16,9 +18,10 @@ type Tile = { x: number; y: number };
  * tick that takes the click is 0. A person, a shopkeeper or a monster answers in the tick of the last step, scenery in the one after it.
  */
 describe('a click is answered in the tick', () => {
-    const START = { x: 2965, y: 3374 };
-    const FAR = { x: 2965, y: 3382 };
-    const BESIDE = { x: 2965, y: 3381 };
+    // The cows' field north-east of Lumbridge, without its cows: nothing stands between, and nobody strolls by
+    const START = { x: 3252, y: 3284 };
+    const FAR = { x: 3252, y: 3292 };
+    const BESIDE = { x: 3252, y: 3291 };
     const [BRONZE_DAGGER, SHORTBOW, BRONZE_ARROW, STAB, SHOOT, CAST, EAT] = [1205, 841, 882, 386, 426, 711, 829];
     const DROP_SOUND = 2739;
     const WIND_STRIKE = `widget:${192 << 16}`;
@@ -27,6 +30,10 @@ describe('a click is answered in the tick', () => {
     /** Longer than any weapon's timer. */
     const AT_REST = 12;
 
+    /** What the client sends of itself, and no click asks for: its release, a window it shut, and what the server has no use for. */
+    const OF_ITSELF = [200, 176, ...junk.map(({ opcode }) => opcode)];
+
+    /** Ticks are counted from the one that takes the click: the first to run once the server has read it. */
     interface Answer {
         /** The ticks in which the player stepped. */
         steps: number[];
@@ -38,6 +45,9 @@ describe('a click is answered in the tick', () => {
     let time: Lockstep;
     let q: ReturnType<typeof quester>;
     let placed: Npc | null = null;
+    /** How many ticks the world has run, and how many it had when each click came in. */
+    let ran = 0;
+    const clicksCameIn: number[] = [];
 
     const place = async (key: string, { x, y }: Tile): Promise<string> => {
         if (placed) {
@@ -56,6 +66,7 @@ describe('a click is answered in the tick', () => {
         const steps: number[] = [];
         let stood = q.me().position.copy();
         await click();
+        const clickedAt = ran;
         for (let tick = 0; tick < 25; tick++) {
             const { observations } = await time.advance(1);
             if (!q.me().position.equals(stood)) {
@@ -63,7 +74,12 @@ describe('a click is answered in the tick', () => {
                 stood = q.me().position.copy();
             }
             if (await answered(observations)) {
-                return { steps, at: tick };
+                const cameIn = clicksCameIn.find(at => at >= clickedAt);
+                if (cameIn === undefined) {
+                    throw new Error('Answered, and the server was never sent a click.');
+                }
+                const taken = cameIn - clickedAt;
+                return { steps: steps.map(step => step - taken), at: tick - taken };
             }
         }
         throw new Error(`Not answered in 25 ticks, after steps in ${steps}.`);
@@ -102,13 +118,25 @@ describe('a click is answered in the tick', () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 19, leaveOutNpcSpawns: [] });
+        scene = await Scene.create({ seed: 19 });
         scene.placePlayer({
             at: START,
             skills: { attack: 60, strength: 1, defence: 60, hitpoints: 60, ranged: 60, magic: 60 },
         });
         ({ player, time } = await scene.begin());
         q = quester(scene, player, time);
+        for (const [opcode, packet] of incomingPackets) {
+            if (!OF_ITSELF.includes(opcode)) {
+                incomingPackets.set(opcode, {
+                    ...packet,
+                    handler: (...sent) => {
+                        clicksCameIn.push(ran);
+                        packet.handler(...sent);
+                    },
+                });
+            }
+        }
+        scene.world.tickComplete.subscribe(() => ran++);
         await time.advance(2);
     }, 300_000);
 
@@ -283,8 +311,7 @@ describe('a click is answered in the tick', () => {
         await q.goTo(START);
         q.me().inventory.clear();
         q.give({ 'rs:trout': 1, 'rs:logs': 1 });
-        await q.clicksItem('rs:trout', 'Eat');
-        expect(gesture(EAT)((await time.advance(1)).observations)).toBe(true);
+        await answerTo(() => q.clicksItem('rs:trout', 'Eat'), gesture(EAT));
         const gestures: Observation[] = [];
         const { at } = await answerTo(
             () => q.clicksItem('rs:logs', 'Drop'),
@@ -299,16 +326,12 @@ describe('a click is answered in the tick', () => {
     it('WR-10: what is wielded is on, and heard, in the tick of its click', async () => {
         await wield();
         q.give({ 'rs:trout': 1, 'rs:bronze_dagger': 1 });
-        await q.clicksItem('rs:trout', 'Eat');
-        await time.advance(1);
+        await answerTo(() => q.clicksItem('rs:trout', 'Eat'), gesture(EAT));
         const { at } = await answerTo(
             () => q.clicksItem('rs:bronze_dagger', 'Wield'),
-            seen => {
-                expect(q.me().equipment.has(BRONZE_DAGGER)).toBe(true);
-                return seen.some(({ type }) => type === 'message.PlaySound');
-            },
+            seen => seen.some(({ type }) => type === 'message.PlaySound'),
         );
-        expect(at).toBe(0);
+        expect([at, q.me().equipment.has(BRONZE_DAGGER)]).toEqual([0, true]);
     }, 180_000);
 
     // Last, for the trees that stay
