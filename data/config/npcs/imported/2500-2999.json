@@ -731,6 +731,7 @@
         }
     },
     "rs:mahogany": {
+        "block_walk": "all",
         "cache": {
             "name": "Mahogany",
             "models": [8950],
@@ -744,6 +745,7 @@
         }
     },
     "rs:teak": {
+        "block_walk": "all",
         "cache": {
             "name": "Teak",
             "models": [8951],
@@ -831,6 +833,45 @@
             "options": ["Talk-to", null, null, null, null],
             "colours": [[8741, 1451], [8078, 64156], [8741, 64049], [25238, 8396], [5231, 7496]],
             "render_priority": true
+        },
+        "skills": {
+            "hitpoints": 255,
+            "attack": 50,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4230
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_range": 7,
+            "projectile": {
+                "travel": 27,
+                "profile": "bolt"
+            },
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_range": 7,
+                    "max_hit": 1
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "attack": 2695
+            }
         }
     },
     "rs:dr_jekyll": {
@@ -866,7 +907,20 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 8485], [4626, 0], [25238, 12], [6798, 10308], [7236, 4550]],
             "render_priority": true
-        }
+        },
+        "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
+        "killable": true,
+        "respawn_time": 100,
+        "skills": { "hitpoints": 20, "attack": 9, "strength": 9, "defence": 9 },
+        "offensive_stats": { "speed": 4 },
+        "defensive_stats": { "ranged": 0 },
+        "animations": { "attack": 422, "defend": 424, "death": 836 },
+        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "drop_table": [
+            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
+            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+        ],
+        "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
     "rs:mr_hyde:2542": {
         "cache": {
@@ -883,7 +937,20 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 8485], [4626, 0], [25238, 12], [6798, 10308], [7236, 4550]],
             "render_priority": true
-        }
+        },
+        "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
+        "killable": true,
+        "respawn_time": 100,
+        "skills": { "hitpoints": 40, "attack": 22, "strength": 22, "defence": 22 },
+        "offensive_stats": { "speed": 4 },
+        "defensive_stats": { "ranged": 0 },
+        "animations": { "attack": 422, "defend": 424, "death": 836 },
+        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "drop_table": [
+            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
+            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+        ],
+        "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
     "rs:mr_hyde:2543": {
         "cache": {
@@ -900,7 +967,20 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 8485], [4626, 0], [25238, 12], [6798, 10308], [7236, 4550]],
             "render_priority": true
-        }
+        },
+        "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
+        "killable": true,
+        "respawn_time": 100,
+        "skills": { "hitpoints": 60, "attack": 38, "strength": 38, "defence": 38 },
+        "offensive_stats": { "speed": 4 },
+        "defensive_stats": { "ranged": 0 },
+        "animations": { "attack": 422, "defend": 424, "death": 836 },
+        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "drop_table": [
+            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
+            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+        ],
+        "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
     "rs:mr_hyde:2544": {
         "cache": {
@@ -917,7 +997,20 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 8485], [4626, 0], [25238, 12], [6798, 10308], [7236, 4550]],
             "render_priority": true
-        }
+        },
+        "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
+        "killable": true,
+        "respawn_time": 100,
+        "skills": { "hitpoints": 85, "attack": 65, "strength": 65, "defence": 65 },
+        "offensive_stats": { "speed": 4 },
+        "defensive_stats": { "ranged": 0 },
+        "animations": { "attack": 422, "defend": 424, "death": 836 },
+        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "drop_table": [
+            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
+            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+        ],
+        "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
     "rs:mr_hyde:2545": {
         "cache": {
@@ -934,7 +1027,20 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 8485], [4626, 0], [25238, 12], [6798, 10308], [7236, 4550]],
             "render_priority": true
-        }
+        },
+        "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
+        "killable": true,
+        "respawn_time": 100,
+        "skills": { "hitpoints": 120, "attack": 100, "strength": 100, "defence": 100 },
+        "offensive_stats": { "speed": 4 },
+        "defensive_stats": { "ranged": 0 },
+        "animations": { "attack": 422, "defend": 424, "death": 836 },
+        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "drop_table": [
+            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
+            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+        ],
+        "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
     "rs:mr_hyde:2546": {
         "cache": {
@@ -951,7 +1057,20 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[8741, 8485], [4626, 0], [25238, 12], [6798, 10308], [7236, 4550]],
             "render_priority": true
-        }
+        },
+        "___unverified": "UNVERIFIED (MR-74): his numbers, which are the zombie's of the same level that comes to one who buries bones; his blows, a man's fists; and which of the potions of guides of 2006 he leaves how often. A film of a fight with him would settle some.",
+        "killable": true,
+        "respawn_time": 100,
+        "skills": { "hitpoints": 170, "attack": 130, "strength": 130, "defence": 130 },
+        "offensive_stats": { "speed": 4 },
+        "defensive_stats": { "ranged": 0 },
+        "animations": { "attack": 422, "defend": 424, "death": 836 },
+        "combat": { "type": "melee", "attack_type": "crush", "max_range": 5, "sounds": {}, "experience_share": 0.0625 },
+        "drop_table": [
+            { "itemKey": "rs:restore_potion_4", "frequency": "1/2", "amount": 1, "group": "main" },
+            { "itemKey": "rs:strength_potion_4", "frequency": "1/2", "amount": 1, "group": "main" }
+        ],
+        "drop_source": "tip.it (31 October 2006): \"stat restore potions, strength potions\"; four doses, as Dr Jekyll's own"
     },
     "rs:dr_ford": {
         "cache": {
@@ -1318,7 +1437,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -5637,7 +5756,7 @@
             "retreat_hitpoints": 8,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -5841,7 +5960,7 @@
             "aggression_radius": 5,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6612,7 +6731,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6834,7 +6953,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7997,7 +8116,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8178,7 +8297,7 @@
             "retreat_hitpoints": 8,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8339,7 +8458,7 @@
             "max_range": 14,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             },
             "aggressive": true,
@@ -8379,7 +8498,7 @@
         "combat": {
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9479,7 +9598,6 @@
         "animations": {
             "defend": 415
         },
-        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9496,7 +9614,7 @@
                 }
             ],
             "sounds": {
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9564,7 +9682,6 @@
         "animations": {
             "defend": 415
         },
-        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9581,7 +9698,7 @@
                 }
             ],
             "sounds": {
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9649,7 +9766,6 @@
         "animations": {
             "defend": 415
         },
-        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9666,7 +9782,7 @@
                 }
             ],
             "sounds": {
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9734,7 +9850,6 @@
         "animations": {
             "defend": 415
         },
-        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9751,7 +9866,7 @@
                 }
             ],
             "sounds": {
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12003,7 +12118,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -17249,7 +17364,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -17567,7 +17682,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -17885,7 +18000,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -18203,7 +18318,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -18521,7 +18636,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -18839,7 +18954,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },

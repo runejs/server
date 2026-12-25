@@ -2,6 +2,7 @@ import 'source-map-support/register';
 import { readFileSync, readdirSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { Filestore } from '@runejs/filestore';
+import '@engine/cache/whole-files';
 import { setItemExamines } from './examine-items';
 import { Texts377, sameText } from './examine-register/texts-377';
 import { type Wiki2006, type WikiRow, wiki2006 as pagesOf2006, wikiSnapshot } from './examine-wiki';

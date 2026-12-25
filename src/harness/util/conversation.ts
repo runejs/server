@@ -44,6 +44,12 @@ export class Conversation {
         await this.time.advance(1);
     }
 
+    /** Clicks a line of a page that has only just come: it can be clicked once the client has drawn it, a tick on. */
+    public async answer(text: string): Promise<void> {
+        await this.time.advance(1);
+        await this.click(text);
+    }
+
     /**
      * Plays a conversation through: clicks continue whenever it is offered, picks each of `choices` in order when it
      * appears as an option, and returns everything the chatbox showed once it closes. Fails when the conversation

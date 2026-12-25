@@ -6,6 +6,7 @@ import { isDying } from '@plugins/combat/core/combat-state';
 import { revive } from '@plugins/combat/core/death';
 import { type FightGround, setFightGround } from '@plugins/combat/core/pvp-terms';
 import { showRedSkull } from '@plugins/combat/core/skull';
+import { setNoEventsRule } from '@plugins/random-events/core/events';
 import { logger } from '@runejs/common';
 import { casteName } from './caste';
 import { owe, payDues } from './dues';
@@ -249,3 +250,7 @@ const ground: FightGround = (player, other) => {
     return stage === 'fight' ? { allowed: true } : { refusal: "The fight hasn't started yet." };
 };
 setFightGround('tzhaar-fight-pit', ground);
+
+// UNVERIFIED (MR-90): that no random event comes to one in the pit. No source names it; it is a fight between players, as the Duel Arena and
+// Castle Wars are, which Lost City 377 keeps free of them from film. A film of somebody thrown out of a pit, or left alone in it, would settle it
+setNoEventsRule('tzhaar-fight-pit', isInPitFight);

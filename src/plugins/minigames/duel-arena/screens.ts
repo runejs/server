@@ -15,7 +15,7 @@ export const CONFIRM_SCREEN = {
     yours: { nothing: 102, oneColumn: 96, twoColumns: 94 },
     theirs: { nothing: 103, oneColumn: 90, twoColumns: 95 },
 };
-export const VICTORY_SCREEN = { widgetId: 110, spoils: 88, title: 91, claim: 92, name: 105, level: 104 };
+export const VICTORY_SCREEN = { widgetId: 110, spoils: 88, title: 91, name: 105, level: 104 };
 
 /** The confirm screen's one column has room for this many. */
 const ONE_COLUMN_ITEMS = 10;

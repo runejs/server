@@ -30,6 +30,8 @@ export const loadWorld = async (
     }
     // The stand-ins are nobody's players: they skip the tutorial, and whatever is saved of them is thrown away
     serverConfig.newPlayerStart = 'demo';
+    // Nobody comes by while they are on their way
+    serverConfig.randomEvents = false;
     serverConfig.playerSavePath = saves;
     itemSpawns.length = 0;
     const driver = new ManualTickDriver();

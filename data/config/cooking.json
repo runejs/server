@@ -694,6 +694,16 @@
             "fire": [1, 202],
             "range": [1, 222]
         },
+        "rs:barley": {
+            "___source": "Jagex's manual, article 1850 (2 November 2006): malt is made by using barley on a cooking range.",
+            "___unverified": "UNVERIFIED (MR-88): that it never burns and teaches nothing, and the line. A film of it done would settle it.",
+            "cooked": "rs:barley_malt",
+            "burnt": "rs:barley_malt",
+            "level": 1,
+            "experience": 0,
+            "range": [1, 1],
+            "messages": { "cooked": "You make some barley malt.", "burnt": null }
+        },
         "rs:seaweed": {
             "cooked": "rs:soda_ash",
             "burnt": "rs:soda_ash",

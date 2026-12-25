@@ -40,7 +40,7 @@ import {
 } from './duel';
 import { type DuelRule, RULES, SLOT_BUTTONS, hasRule, mayWear, meansRefusal } from './rules';
 import { showBoard } from './scoreboard';
-import { CONFIRM_SCREEN, RULES_SCREEN, SIDE_PANEL, VICTORY_SCREEN } from './screens';
+import { CONFIRM_SCREEN, RULES_SCREEN, SIDE_PANEL } from './screens';
 import { keepArrow, recover } from './stakes';
 
 const CHALLENGE = 'Challenge';
@@ -195,7 +195,6 @@ const unstaked: itemInteractionActionHandler = ({ player, itemId, itemSlot, opti
 const clicked: buttonActionHandler = ({ player, buttonId }) => clickRule(player, buttonId);
 const wayOut: objectInteractionActionHandler = ({ player }) => forfeit(player);
 const board: objectInteractionActionHandler = ({ player }) => showBoard(player);
-const claim: buttonActionHandler = ({ player }) => player.interfaceState.closeAllSlots();
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:duel_arena',
@@ -230,7 +229,6 @@ const plugin: ContentPlugin = {
             buttonIds: [CONFIRM_SCREEN.accept],
             handler: ({ player }) => accept(player, 'confirm'),
         },
-        { type: 'button', widgetId: VICTORY_SCREEN.widgetId, buttonIds: [VICTORY_SCREEN.claim], handler: claim },
         {
             type: 'item_interaction',
             widgets: widgets.inventory,

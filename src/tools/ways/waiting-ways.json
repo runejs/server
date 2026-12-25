@@ -86,7 +86,6 @@
     "Observatory Quest, which is not built": ["2187 climb-down"],
     "Pest Control, which waits for the end of the freeze": ["14304 cross"],
     "Plague City, which is not built": ["2054 open", "2526 open", "2532 climb-down", "11422 open"],
-    "Port Phasmatys' brewery, which comes with brewing": ["7434 open"],
     "Ratcatchers, which is not built": ["10309 climb-up", "10321 climb-down", "10322 climb-down", "10325 open"],
     "Recipe for Disaster, which is not built": ["3209 push", "3211 push", "12266 go-down", "12266 open", "12389 climb-down"],
     "Regicide, which is not built": ["3944 enter", "3945 enter", "4026 operate"],

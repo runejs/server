@@ -30,7 +30,7 @@
                 "max_range": 7,
                 "sounds": {
                     "attack": 2566,
-                    "defend": 516,
+                    "defend": 513,
                     "death": 512
                 }
             },

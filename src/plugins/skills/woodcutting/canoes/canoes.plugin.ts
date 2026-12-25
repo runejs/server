@@ -267,7 +267,17 @@ export default {
         { ...atOnce, options: 'shape-canoe', handler: shapeCanoe },
         { ...atOnce, options: ['float log', 'float canoe'], handler: floatCanoe },
         { ...atOnce, options: ['paddle log', 'paddle canoe'], handler: paddleCanoe },
-        { type: 'button', widgetId: SHAPE_WIDGET, handler: chooseCanoe },
-        { type: 'button', widgetId: DESTINATION_WIDGET, handler: chooseDestination },
+        {
+            type: 'button',
+            widgetId: SHAPE_WIDGET,
+            buttonIds: CANOE_TYPES.flatMap(({ shapeButtons }) => shapeButtons),
+            handler: chooseCanoe,
+        },
+        {
+            type: 'button',
+            widgetId: DESTINATION_WIDGET,
+            buttonIds: [...CANOE_STATIONS, WILDERNESS_POND].flatMap(({ travelButtons }) => travelButtons),
+            handler: chooseDestination,
+        },
     ],
 } as ContentPlugin;
