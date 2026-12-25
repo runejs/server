@@ -1,3 +1,5 @@
+import type { Socket } from 'net';
+import type { Isaac } from '@engine/net/isaac';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
@@ -102,5 +104,27 @@ describe('what a client is told in the tick of a teleport', () => {
         player.outgoingPackets.setLocationObject(doorAt(DOOR.x, DOOR.y), DOOR);
 
         expect(placed(player.outgoingPackets, START)).toEqual({ tiles: ['3216,3217'], maps: 0 });
+    });
+
+    it('is told where it is and who is about once it is back, whatever was sent while its connection was gone', async () => {
+        const player = playerAt(START);
+        const packetsOf = () => (player.outgoingPackets as unknown as { packetQueue: Buffer[] }).packetQueue;
+        Object.assign(player, { trackedPlayers: ['somebody'], trackedNpcs: ['something'] });
+        player.teleport(LANDING);
+        await player.update();
+        expect(packetsOf().map(packet => packet[0])).toContain(MAP);
+        player.updateFlags.mapRegionUpdateRequired = false;
+
+        Object.defineProperty(player, 'interfaceState', { value: { hasAnyOpen: () => true } });
+        player.reattach({ destroyed: false } as Socket, null as unknown as Isaac, null as unknown as Isaac);
+        expect(packetsOf()).toEqual([]);
+        await player.update();
+        player.outgoingPackets.setLocationObject(doorAt(DOOR.x, DOOR.y), DOOR);
+
+        expect(placed(player.outgoingPackets, START)).toEqual({ tiles: ['3216,3217'], maps: 1 });
+        expect([player.trackedPlayers, player.trackedNpcs, player.nearbyChunks]).toEqual([[], [], []]);
+        player.updateFlags.mapRegionUpdateRequired = false;
+        await player.update();
+        expect(placed(player.outgoingPackets, START).maps).toBe(1);
     });
 });

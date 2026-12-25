@@ -255,6 +255,8 @@ export class Player extends Actor {
     private _inCipher: Isaac;
     private _outCipher: Isaac;
     private _linkDead = false;
+    /** A client took this character up again since its last update: what was sent while it was gone went nowhere. */
+    private cameBack = false;
     private readonly logoutListeners = new Set<() => void>();
     private readonly sidebarWidgets = new Map<SidebarTab, number | null>();
     private readonly _outgoingPackets: OutboundPacketHandler;
@@ -497,7 +499,8 @@ export class Player extends Actor {
 
     /**
      * A reconnecting client takes over a link-dead player: the game carries on writing to the new connection, and
-     * the client, which kept its own state through the reconnection, resumes where it was.
+     * the client, which kept its own state through the reconnection, resumes where it was. The world round it may have
+     * changed meanwhile, so its next update has all of that anew.
      */
     public reattach(socket: Socket, inCipher: Isaac, outCipher: Isaac): void {
         this._socket = socket;
@@ -505,6 +508,7 @@ export class Player extends Actor {
         this._outCipher = outCipher;
         this._outgoingPackets.attach(socket);
         this._linkDead = false;
+        this.cameBack = true;
         // Their client still shows what was closed while it was away
         if (!this.interfaceState.hasAnyOpen()) {
             this._outgoingPackets.closeActiveWidgets();
@@ -594,7 +598,10 @@ export class Player extends Actor {
         logger.info(`${this.username} has logged out.`);
     }
 
-    /** One who has left keeps no one: a script that still holds the player would hold everyone their client was shown. */
+    /**
+     * One who has left keeps no one: a script that still holds the player would hold everyone their client was shown. One who is back
+     * is shown them again.
+     */
     private forgetWhoWasNear(): void {
         this.trackedPlayers = [];
         this.trackedNpcs = [];
@@ -627,6 +634,16 @@ export class Player extends Actor {
         if (this._arena === arena) {
             this._arena = null;
         }
+    }
+
+    /**
+     * Has the client told again where it is and what and who is about: the map (which it passes over when it has that one), everybody
+     * near (it lets go of all it knew of, whom the update no longer counts), and the state of the chunks.
+     */
+    private showWorldAnew(): void {
+        this.updateFlags.mapRegionUpdateRequired = true;
+        this.forgetWhoWasNear();
+        this.refreshChunks();
     }
 
     /**
@@ -737,6 +754,10 @@ export class Player extends Actor {
      * but the client would never be sent the region, and `reset()` would then drop the flag.
      */
     public async update(): Promise<void> {
+        if (this.cameBack) {
+            this.cameBack = false;
+            this.showWorldAnew();
+        }
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
         if (regionSent) {
             const { map, cutOut } = this.instance;
