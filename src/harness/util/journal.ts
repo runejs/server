@@ -1,5 +1,6 @@
 import { incomingPackets } from '@engine/net/inbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
+import { Skill, type SkillName } from '@engine/world/actor/skills';
 import { turnClock } from '@engine/world/actor/tick-queue';
 
 /** Something a player did or was sent, and the tick it was played in. */
@@ -40,7 +41,8 @@ export const keepJournal = (player: Player): Entry[] => {
     hear(player.outgoingPackets, 'playSound', (sound: number) => note('sound', sound));
     hear(player.outgoingPackets, 'playQuickSong', (jingle: number) => note('jingle', jingle));
     hear(player.interfaceState, 'openWidget', (widget: number) => note('opens', widget));
-    hear(player.skills, 'addExp', (skill: string) => note('experience', skill));
+    // Some of what gives it names the skill, and some its number
+    hear(player.skills, 'addExp', (skill: number | SkillName) => note('experience', Skill[player.skills.getSkillId(skill)].toLowerCase()));
     player.interfaceState.closed.subscribe(({ widget: { widgetId } }) => note('shuts', widgetId));
     player.walkingQueue.movementEvent$.subscribe(({ x, y }) => note('step', `${x},${y}`));
     for (const packet of incomingPackets.values()) {
