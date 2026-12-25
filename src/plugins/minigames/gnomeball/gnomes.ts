@@ -33,9 +33,6 @@ const AROUND = 34;
 const Seq = { catches: 200, throws: 201, knockedOver: 203, dodges: 204, getsUp: 206, misses: 207, getsUpAgain: 209, tackles: 210 };
 const PlayerSeq = { tackles: 778, isTackled: 779, misses: 780 };
 const Sound = { gnomeTackled: 1571, gnomeDodges: 1572, gnomeMisses: 1573, playerTackled: 1574 };
-/** The three grunts of a player who is hurt. */
-const HURT = [518, 520];
-const HURT_DELAY = 20;
 
 /** The ticks nobody else may tackle a gnome somebody is at. */
 const TACKLE_TICKS = 3;
@@ -129,7 +126,6 @@ const goFor = (gnome: Npc, player: Player): void => {
     player.walkingQueue.clear();
     player.playAnimation(PlayerSeq.isTackled);
     player.playSound(Sound.playerTackled);
-    player.playSound(randomBetween(HURT[0], HURT[1]), 1, HURT_DELAY);
     setBall(player, false);
     dealDamage(player, { damage: randomBetween(1, 2) });
 };
