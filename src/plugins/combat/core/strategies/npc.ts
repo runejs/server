@@ -40,9 +40,11 @@ const MAX_RANGE_BEYOND_WANDER = 2;
 const LAUNCH_HEIGHT = 96;
 
 /**
- * How often what an NPC shoots falls at its target's feet: about one in seven, as the game has it.
+ * How often what an NPC shoots falls at its target's feet: about one in seven, and less often the better the arrow (Mod Ash's figures, in
+ * Lost City 377's npc_drop_ammo).
  */
 const AMMUNITION_DROP_CHANCE = 0.14;
+const BETTER_AMMUNITION: Record<string, number> = { 'rs:steel_arrow': 0.12, 'rs:mithril_arrow': 0.1, 'rs:adamant_arrow': 0.08 };
 const SPENT_AMMUNITION_TICKS = 200;
 
 /**
@@ -127,7 +129,7 @@ const shoot = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<
     const ammunition = attack.ammunition ? findItem(attack.ammunition) : null;
     if (ammunition) {
         hit.landed = () => {
-            if (random() < AMMUNITION_DROP_CHANCE) {
+            if (random() < (BETTER_AMMUNITION[ammunition.key] ?? AMMUNITION_DROP_CHANCE)) {
                 npc.instance.spawnWorldItem({ itemId: ammunition.gameId, amount: 1 }, struck, { expires: SPENT_AMMUNITION_TICKS });
             }
         };
