@@ -279,6 +279,13 @@ export class Walker {
         return this.outcome(choices, quiet);
     }
 
+    /** Any option of somebody that is no talk, and waits until all that comes of it is over. */
+    public async useNpc(who: What, option: string, { near, choices = [], quiet }: Using = {}): Promise<string[]> {
+        const { ref } = await this.find(who, 'npc', option, near);
+        await this.click(ref, option);
+        return this.outcome(choices, quiet);
+    }
+
     /** Uses something carried on somebody or something in the scene. */
     public async useOn(item: string, what: What, type: 'npc' | 'object', { near, choices = [], quiet }: Using = {}): Promise<string[]> {
         const target = await this.find(what, type, undefined, near);
