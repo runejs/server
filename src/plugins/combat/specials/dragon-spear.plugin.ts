@@ -6,8 +6,8 @@ import { isNpc } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { queueHit, showBlock } from '../core/hits';
 import { footprintOf } from '../core/reach';
-import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
 import { npcSoundsOf, playFightSound } from '../core/sounds';
+import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
 
 /**
  * Shove: for a quarter of the bar, no damage, but anything a tile wide is pushed a tile straight away from the spear, if that tile is

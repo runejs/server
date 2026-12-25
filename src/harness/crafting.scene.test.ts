@@ -180,8 +180,10 @@ describe('crafting', () => {
         await time.advance(2);
         // The leather screen (154): the body's Make 1
         await player.click(`widget:${(154 << 16) | 112}`);
-        await time.advance(4);
+        const sewn = (await time.advance(4)).observations.filter(each => each.type === 'message.PlaySound');
         expect(count('rs:leather_body')).toBe(1);
+        // `stitching`, where OSRS's cache hangs it on the movement
+        expect(sewn.map(each => [Number(each.soundId), Number(each.delay)])).toEqual([[2592, 4]]);
         await useOn('rs:needle', 'rs:leather');
         await time.advance(2);
         // The gloves' Make 5

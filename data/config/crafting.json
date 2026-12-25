@@ -204,6 +204,7 @@
     "sounds": {
         "chisel": "rs:sound/chisel",
         "pottery": "rs:sound/pottery",
+        "stitching": "rs:sound/stitching",
         "furnace": "rs:sound/furnace",
         "glassblowing": "rs:sound/glassblowing"
     },

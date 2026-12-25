@@ -72,6 +72,15 @@ const canCut = (player: Player, log: Log, product: string): boolean => {
     return true;
 };
 
+/**
+ * The knife's strokes, in client cycles from the movement's start: where OSRS's cache hangs `fletch` on human_fletching (1248, frames
+ * 4, 6 and 8). The 435's sequences carry no sounds, so the server sends them.
+ *
+ * UNVERIFIED (MT-63): that it was heard so in 2006. Lost City 289 plays it once as the knife is put to the log, 377 not at all. A film
+ * of logs being cut, with the game's own sound, would settle it.
+ */
+const KNIFE_STROKES = [16, 35, 54];
+
 /** One cut: the log into its product, with the XP and the message, or false when there is no more to cut. */
 const cutOnce = (player: Player, log: Log, product: string): boolean => {
     const logId = gameId(log.log);
@@ -123,8 +132,12 @@ const knifeOnLog = async ({ player, usedItem, usedWithItem }: ItemOnItemAction):
     const product = productsOf(log).find(each => gameId(each) === chosen.itemId)!;
     await makeInBatches(player, chosen.amount, {
         ready: () => canCut(player, log, product),
-        // No sound: OSRS sends none for cutting logs, nor does Lost City's cut_logs.rs2 (fletch is the feathers' and tips')
-        start: () => player.playAnimation(data.animation),
+        start: () => {
+            player.playAnimation(data.animation);
+            for (const delay of KNIFE_STROKES) {
+                player.playSound(data.sounds.fletch, 1, delay);
+            }
+        },
         make: () => cutOnce(player, log, product),
     });
 };
