@@ -121,7 +121,7 @@ describe("The Knight's Sword", () => {
         const read = await journal();
         expect(read.text).toContain('Reldo');
         expect(read.clipped).toEqual([]);
-        expect(await talkTo('Squire')).toContain("I'm looking for Imcando dwarves to help me.");
+        expect(await talkTo('Squire')).toContain("I'm still looking for Imcando dwarves to help me...");
     }, 240_000);
 
     it('hears from Reldo of the Imcando and their love of redberry pie', async () => {
@@ -136,7 +136,11 @@ describe("The Knight's Sword", () => {
         await goTo(BY_THURGO);
         server().giveItem('rs:redberry_pie:0');
         await time.advance(1);
-        let said = await talkTo('Thurgo', ['Would you like a redberry pie?']);
+        let said = await talkTo('Thurgo', ['Hello. Are you an Imcando dwarf?', 'Can you make me a special sword?']);
+        // Jagex's slip, in what is said alone (UzGY466KA84, 27 December 2007, 1:14)
+        expect(said).toContain('Hello. Are you are an Imcando dwarf?');
+        expect([held('rs:redberry_pie:0'), stage()]).toEqual([1, 2]);
+        said = await talkTo('Thurgo', ['Would you like some redberry pie?']);
         expect(said).toContain('Would you like some redberry pie?');
         expect(said).toContain("You see Thurgo's eyes light up.");
         expect(said).toContain('By Guthix! THAT was good pie!');

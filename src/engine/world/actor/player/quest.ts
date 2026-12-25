@@ -63,6 +63,8 @@ export class Quest {
      */
     public questTabId?: number;
     public name: string;
+    /** The title on the journal's page, for a quest that is not called there as in the list. */
+    public journalTitle?: string;
     public points: number;
     public journalHandler: QuestJournalHandler;
     public onComplete: QuestCompletion;
@@ -84,6 +86,7 @@ export class Quest {
         id: string;
         questTabId?: number;
         name: string;
+        journalTitle?: string;
         points: number;
         journalHandler: QuestJournalHandler;
         onComplete: QuestCompletion;
@@ -94,6 +97,7 @@ export class Quest {
         this.questTabId = options.questTabId;
         this.questTabText = options.questTabText;
         this.name = options.name;
+        this.journalTitle = options.journalTitle;
         this.points = options.points;
         this.journalHandler = options.journalHandler;
         this.onComplete = options.onComplete;

@@ -137,7 +137,8 @@ const stillLooking = (player: Player): DialogueTree => [
     player => [Mood.sad, `I haven't managed to find what the secret weapon is yet...`],
     amik => [Mood.neutral, `Well, keep at it! Falador's future is at stake!`],
     ...(holdsDossier(player)
-        ? [amik => [Mood.neutral, `Don't forget to read that dossier of information I gave you.`]]
+        ? // UNVERIFIED (MR-94): 2009scape's words alone. A film would settle it.
+          [amik => [Mood.neutral, `Don't forget to read that dossier of information I gave you.`]]
         : [
               amik => [Mood.neutral, `Here's the dossier on the case.`],
               ...(player.inventory.hasSpace()

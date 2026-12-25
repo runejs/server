@@ -93,7 +93,8 @@ describe('Fight Arena', () => {
         for (const stage of Object.values(Stage).filter(stage => stage < Stage.complete)) {
             expect(journalAt(stage)).not.toBe('');
         }
-        expect(journalAt(Stage.notStarted)).toContain('<col=800000>level 137</col>');
+        // Without a full stop, as on the page itself (Oltfw1gvWjQ, 0:02)
+        expect(journalAt(Stage.notStarted)).toMatch(/<col=800000>level 137<\/col> enemy$/);
         expect(journalAt(Stage.givenKhaliBrew)).toContain('<str>After plying one of the guards with some Khali Brew');
         expect(journalAt(Stage.defeatedScorpion)).toContain('ordered\nme to fight his pet, <col=800000>Bouncer</col>.');
         expect(journalAt(Stage.defeatedGeneral)).toContain(

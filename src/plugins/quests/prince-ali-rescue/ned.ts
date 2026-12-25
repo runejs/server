@@ -31,6 +31,12 @@ type Label =
     | 'makeWig'
     | 'comeBack';
 
+/**
+ * UNVERIFIED (CQ-95): five things in his talk are Lost City 377's, of May 2006, where a film of 29 November 2007 (aCLYSayRErw, 3:18 to 3:27)
+ * has others: "Why, hello there, lad. Me friends call me Ned."; "No thanks Ned, I don't need any."; "How about some sort of a wig?"; four more
+ * boxes on making rope from wool; and the wool's choice in the middle of the rope's menu. Dragon Slayer, in which he has a part, was rebuilt
+ * before it. A film of him from 2006 or early 2007 would settle it.
+ */
 const parts = (player: Player) => ({
     start: (goTo: GoTo<Label>): DialogueTree => [
         ned => [

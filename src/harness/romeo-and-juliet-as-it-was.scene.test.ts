@@ -47,12 +47,12 @@ describe('Romeo & Juliet, as it was', () => {
         // He may have come up himself, with the same words
         const said = await walker.talk('Romeo', [
             'Perhaps I could help to find her for you?',
-            "Sorry Romeo, I've got better things to do right now. Maybe later?",
+            "Sorry Romeo, I've got better things to do right now but maybe later?",
         ]);
         expect(said[0]).toMatch(/^Romeo .*Juliet/);
         expect(said[1]).toBe("Yes, I have seen her actually! | No sorry, I haven't seen her. | Perhaps I could help to find her for you?");
         expect(said).toContain("Harness What? Surely you mean that 'she is the love of your life and that you long to be with her?'");
-        expect(said).toContain("Yes, okay. I'll let her know. | Sorry Romeo, I've got better things to do right now. Maybe later?");
+        expect(said).toContain("Yes, ok, I'll let her know. | Sorry Romeo, I've got better things to do right now but maybe later?");
         expect(stage()).toBe(0);
     }, 180_000);
 
@@ -130,6 +130,9 @@ describe('Romeo & Juliet, as it was', () => {
         expect(said.filter(line => line === BERRY_MENU)).toHaveLength(4);
         expect(said).toContain(
             "Apothecary They're a nice bright pink colour, with green leaves, stalks are a pale brown colour...you can't miss them. They look pretty tasty, but I wouldn't advise eating them.",
+        );
+        expect(said).toContain(
+            "Apothecary Hmm, they're generally Ok, but if handled improperly they can be a bit nasty. And I certainly wouldn't advise drinking the potion!",
         );
         expect(said[said.length - 1]).toBe('Harness Ok, thanks.');
         expect(stage()).toBe(50);
