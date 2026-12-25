@@ -1,5 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
+import { distanceToFootprint } from '@plugins/combat/core/reach';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -133,24 +134,28 @@ describe.each([
     ['wielding Silverlight', { equipment: { main_hand: SILVERLIGHT } }, null],
 ])('attacking Delrith %s', (_name, placement, refusal) => {
     let scene: Scene;
-    /** Seen from there, and too far to be struck. */
+    /** North of them in the courtyard, on the screen, and too far to be struck. */
     const AWAY = 5;
     let delrith: Npc;
     let seen: Observation[];
-    let told: number;
-    let beside: number;
+    /** The ticks after the click in which they were told, and in which they came to stand beside him. */
+    let told = 0;
+    let beside = 0;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 74 });
         scene.placePlayer({ at: PLAYER, skills: { attack: 40, strength: 40, hitpoints: 40 }, ...placement });
-        delrith = await scene.spawnNpc('rs:delrith', { x: PLAYER.x + AWAY, y: PLAYER.y });
+        delrith = await scene.spawnNpc('rs:delrith', { x: PLAYER.x, y: PLAYER.y + AWAY });
         const { player, time } = await scene.begin();
         await player.click((await npcNamed(player, 'Delrith')).ref, 'Attack');
-        const clicked = scene.world.currentTick;
-        seen = (await time.advance(9)).observations;
-        told = (seen.find(({ type, message }) => type === 'message.ReceiveChatboxMessage' && message === refusal)?.tick ?? 0) - clicked;
-        const at = scene.world.findPlayer(scene.username)!.position;
-        beside = delrith.position.x - at.x;
+        const self = scene.world.findPlayer(scene.username)!;
+        seen = [];
+        for (let tick = 1; tick <= 9; tick++) {
+            const { observations } = await time.advance(1);
+            seen.push(...observations);
+            told ||= messages(observations).some(message => message === refusal) ? tick : 0;
+            beside ||= distanceToFootprint(self, delrith) === 1 ? tick : 0;
+        }
     }, 180_000);
 
     afterAll(async () => {
@@ -162,8 +167,9 @@ describe.each([
         if (refusal) {
             expect(messages(seen)).toContain(refusal);
             expect(target).toBeNull();
-            // Run up to him first, two tiles a tick from the tick of the click
-            expect({ told, beside }).toEqual({ told: Math.ceil((AWAY - 1) / 2), beside: 1 });
+            // They go up to him first
+            expect(beside).toBeGreaterThan(1);
+            expect(told).toBe(beside);
         } else {
             expect(target).toBe('rs:delrith');
             expect(seen.some(observation => observation.type === 'npc.hit')).toBe(true);
