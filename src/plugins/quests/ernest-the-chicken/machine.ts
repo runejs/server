@@ -20,6 +20,14 @@ const STARTS = 2;
 const HUMS = 2;
 const FIRES = 3;
 const TURNS = 2;
+/**
+ * Ernest's coins are told of, and the scroll opens these ticks later, the room in view meanwhile: two pictures of it on both videos.
+ *
+ * UNVERIFIED (CQ-92): that it is two, and that the coins come with the scroll. Both videos are at one or two pictures a second here,
+ * which fits one to three. The same moment at ten a second would settle it.
+ */
+const COINS_TO_SCROLL = 2;
+const HANDS_COINS = 'Ernest hands you 300 coins.';
 
 /** The arm of his strange machine (11550), where the stars burst on the video, and where he works it (2009scape's tile). */
 const MACHINE = new Position(3111, 3366, 2);
@@ -82,13 +90,16 @@ const ernestStandsAt = async (player: Player, at: Position): Promise<Npc> => {
     return ernest;
 };
 
-/** Ernest is himself again, but the quest's end has not come: the player left while he thanked them. */
-export const finishIfRestored = (player: Player): boolean => {
-    if (stageOf(player) !== Stage.spokenToOddenstein || player.getQuest(QUEST_ID).metadata.ernestRestored !== true) {
-        return false;
+/** Whether Ernest is himself again, but the quest's end has not come. */
+const isRestored = (player: Player): boolean =>
+    stageOf(player) === Stage.spokenToOddenstein && player.getQuest(QUEST_ID).metadata.ernestRestored === true;
+
+/** For a player who left while Ernest thanked them, or before the scroll: the end, as they are back. */
+export const finishIfRestored = (player: Player): void => {
+    if (isRestored(player)) {
+        player.sendMessage(HANDS_COINS);
+        player.setQuestProgress(QUEST_ID, 'complete');
     }
-    player.setQuestProgress(QUEST_ID, 'complete');
-    return true;
 };
 
 /** Ticks from the one the script runs in, or from the next when a clicked line started it (p_delay's one more). */
@@ -146,11 +157,22 @@ export const startTheMachine = async (player: Player, oddenstein: Npc): Promise<
             ernest => [Mood.neutral, `Of course, of course.`],
         ],
     );
-    finishIfRestored(player);
+    if (!isRestored(player)) {
+        return;
+    }
+    player.sendMessage(HANDS_COINS);
+    try {
+        await ticks(player, COINS_TO_SCROLL);
+    } catch {
+        // Logged out meanwhile: finishIfRestored has the end for them
+        return;
+    }
+    if (isRestored(player)) {
+        player.setQuestProgress(QUEST_ID, 'complete');
+    }
 };
 
-/** 2004scape's haunted_quest_complete and 2009scape's finish: 300 coins, and its line. */
+/** 2004scape's haunted_quest_complete and 2009scape's finish. */
 export const ernestRewards = (player: Player): void => {
-    player.sendMessage('Ernest hands you 300 coins.');
     giveOrDrop(player, { itemId: gameId(COINS), amount: 300 });
 };

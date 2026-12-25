@@ -29,7 +29,8 @@ describe("Alfred Grimhand's Barcrawl", () => {
         blueMoon: { npc: 733, at: { x: 3226, y: 3399, level: 0 } },
         jollyBoar: { npc: 731, at: { x: 3277, y: 3488, level: 0 } },
         rustyAnchor: { npc: 734, at: { x: 3045, y: 3257, level: 0 } },
-        risingSun: { npc: 736, at: { x: 2954, y: 3373, level: 0 } },
+        // Before the bar, with Emily behind it
+        risingSun: { npc: 736, at: { x: 2956, y: 3372, level: 0 } },
         blurberry: { npc: 848, at: { x: 2480, y: 3490, level: 1 } },
         deadMansChest: { npc: 735, at: { x: 2797, y: 3155, level: 0 } },
         dragonInn: { npc: 739, at: { x: 2556, y: 3078, level: 0 } },
