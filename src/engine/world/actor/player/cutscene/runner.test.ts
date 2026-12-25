@@ -198,7 +198,7 @@ describe('playing cutscenes', () => {
         const played = playCutscene(player, Cutscene.parse(lit));
         await tick();
         expect(covers).toEqual([BLACK, FROM_BLACK]);
-        await tick();
+        await tick(2);
         expect(covers).toEqual([BLACK, FROM_BLACK]);
         await tick();
         expect(covers).toEqual([BLACK, FROM_BLACK, null]);

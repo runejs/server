@@ -4,7 +4,7 @@ import type { ScreenCover } from './interface-state';
 
 /**
  * The game's own fade: a black model (item 4032, fade_to_black_inv in Lost City 377) in widget 120, whose only model is empty and
- * held at the item's own zoom and tilt, and an animation of its transparency that the client plays by itself. 1377 makes it opaque in
+ * held at the item's own tilt, and an animation of its transparency that the client plays by itself. 1377 makes it opaque in
  * sixteen even steps of a tenth of a second, holds it for some fourteen seconds and lets go again; 1378 makes it clear in as many. A
  * film of 10 September 2006 lightens as evenly in as long (27RndYNyFeM, 7.8 to 9.8 seconds), and one of 3 November darkens so
  * (7J-eNJ66auE).
@@ -12,8 +12,11 @@ import type { ScreenCover } from './interface-state';
 const FADE_WIDGET = 120;
 const FADE_MODEL_CHILD = 0;
 const BLACK_MODEL_ITEM = 4032;
-/** The item as large as its own definition has it, which is what the widget's empty model has too. */
-const ITEM_ZOOM = 100;
+/**
+ * Ten times as large as its own definition has it, as Lost City sends it (quest_mm.rs2, fade_out and fade_in): at its own size, 100, two
+ * columns of the view stay lit at its left edge.
+ */
+const ITEM_ZOOM = 1000;
 const TO_BLACK = 1377;
 const FROM_BLACK = 1378;
 

@@ -24,6 +24,9 @@ describe('the fade on the screen', () => {
     /** A tick in slices of a tenth of a second, which is a frame of the fade. */
     const SLICES = 6;
     const FRAMES = 16;
+    /** The model's own black is 9, 7, 7. */
+    const BLACK = (9 + 7 + 7) / 3;
+    const DARK = BLACK + 0.1;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -53,12 +56,12 @@ describe('the fade on the screen', () => {
             [VIEW.x + VIEW.width - PATCH, VIEW.y + VIEW.height - PATCH],
         ].map(([x, y]) => brightness(shot, { x, y, width: PATCH, height: PATCH }));
 
-    /** Plays so many ticks and gives the view's brightness after each tenth of a second, as a part of what it was. */
+    /** Plays so many ticks and gives the view's light after each tenth of a second: 1 as it was, 0 the fade's black. */
     const watch = async (ticks: number, full: number): Promise<number[]> => {
         const seen: number[] = [];
         for (let tick = 0; tick < ticks; tick++) {
             await time.advanceInSlices(SLICES, async () => {
-                seen.push(brightness(await picture(), VIEW) / full);
+                seen.push((brightness(await picture(), VIEW) - BLACK) / (full - BLACK));
             });
         }
         return seen;
@@ -75,7 +78,7 @@ describe('the fade on the screen', () => {
     const leftInTheDark = async (): Promise<void> => {
         void darken(self());
         await time.advance(4);
-        expect(Math.max(...patches(await picture()))).toBeLessThan(1);
+        expect(Math.max(...patches(await picture()))).toBeLessThan(DARK);
     };
 
     beforeAll(async () => {
@@ -100,11 +103,10 @@ describe('the fade on the screen', () => {
         const dark = await picture();
         const reached = falling.findIndex(part => part < 0.02);
         // Every step of the way as deep as the last, a sixteenth
-        const ramp = falling.slice(falling.findIndex(part => part < 0.97) - 1, reached + 1);
-        expect(Math.abs(ramp.length - 1 - FRAMES)).toBeLessThanOrEqual(1);
-        const offTheLine = ramp.map((part, frame) => Math.abs(part - (1 - frame / FRAMES)));
-        expect(Math.max(...offTheLine)).toBeLessThan(0.08);
-        expect(Math.max(...patches(dark))).toBeLessThan(1);
+        expect(reached + 1).toBe(FRAMES);
+        const offTheLine = falling.slice(0, FRAMES).map((part, frame) => Math.abs(part - (1 - (frame + 1) / FRAMES)));
+        expect(Math.max(...offTheLine)).toBeLessThan(0.03);
+        expect(Math.max(...patches(dark))).toBeLessThan(DARK);
         expect(brightness(dark, PANEL)).toBeCloseTo(panel, 0);
 
         void lighten(self());
@@ -118,7 +120,7 @@ describe('the fade on the screen', () => {
     it('lets go by itself after some sixteen seconds, when nobody ends it', async () => {
         await leftInTheDark();
         await time.advance(20);
-        expect(Math.max(...patches(await picture()))).toBeLessThan(1);
+        expect(Math.max(...patches(await picture()))).toBeLessThan(DARK);
         await time.advance(LETS_GO_TICKS - 24);
         await seesTheWorld();
     }, 240_000);
@@ -130,7 +132,7 @@ describe('the fade on the screen', () => {
         void darken(self());
         await time.advance(4);
         const dark = await picture();
-        expect(Math.max(...patches(dark))).toBeLessThan(1);
+        expect(Math.max(...patches(dark))).toBeLessThan(DARK);
         expect(brightness(dark, PANEL)).toBeCloseTo(panel, 0);
         void lighten(self());
         await time.advance(4);

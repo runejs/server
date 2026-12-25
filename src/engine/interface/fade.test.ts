@@ -32,8 +32,8 @@ describe('the fade', () => {
     const FADE = 120;
     const BLACK = 317;
     const NOTHING = -1;
-    const TO_BLACK = ['item 4032 in 120:0 at 100', 'animation 1377 on 120:0', FADE];
-    const FROM_BLACK = ['item 4032 in 120:0 at 100', 'animation 1378 on 120:0', FADE];
+    const TO_BLACK = ['item 4032 in 120:0 at 1000', 'animation 1377 on 120:0', FADE];
+    const FROM_BLACK = ['item 4032 in 120:0 at 1000', 'animation 1378 on 120:0', FADE];
     let sent: (string | number)[];
     let player: Player;
 
