@@ -44,6 +44,8 @@ describe("the Rogues' Den, as it was", () => {
         await walker.step(3);
     };
     const again = async () => {
+        // He keeps to the hall's south, with a wall between him and the way in
+        await walker.go(3049, 4980, 2);
         const said = await walker.talk(BRIAN, ['I want to try the maze again!']);
         await enters();
         expect(walker.at).toEqual(WAY_IN);
@@ -191,8 +193,8 @@ describe("the Rogues' Den, as it was", () => {
     it("20: pays in a rogue's outfit, not to be traded, or a kit, which stacks", () => {
         const defences = { rogue_mask: 5, rogue_top: 10, rogue_trousers: 7, rogue_gloves: 2, rogue_boots: 2 };
         for (const [piece, bonus] of Object.entries(defences)) {
-            const { tradable, defensiveBonuses } = findItem(`rs:${piece}`)!;
-            expect([piece, tradable, Object.values(defensiveBonuses!)]).toEqual([piece, false, Array(5).fill(bonus)]);
+            const { tradable, equipmentData } = findItem(`rs:${piece}`)!;
+            expect([piece, tradable, Object.values(equipmentData!.defensiveBonuses!)]).toEqual([piece, false, Array(5).fill(bonus)]);
         }
         expect(findItem('rs:rogue_kit')!.stackable).toBe(true);
     });
