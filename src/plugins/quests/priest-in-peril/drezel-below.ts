@@ -90,20 +90,22 @@ const drezelsIdea = (player: Player): DialogueTree => [
 ];
 
 /**
- * To one who has, who knows of the essence themselves: Nhgp_fe9Ld4 (9 March 2013, 12:19 to 12:35), the lines whole.
+ * To one who has, who knows of the essence themselves: Nhgp_fe9Ld4 (9 March 2013, 12:19 to 12:35), the lines whole; Drezel's faces from
+ * GBVtthRFDoQ (5 March, 9:41) and Tdac7gIa-kA (6 March, 8:56).
  *
- * UNVERIFIED (CQ-74): the faces, which a helmet hides on the only film of it. Another player's film would settle them.
+ * UNVERIFIED (CQ-74): the player's own faces. The head is upright on all three, which quiz and confused are not; a helmet or a fringe
+ * hides the rest. Another player's film would settle them.
  */
 const playersIdea = (player: Player): DialogueTree => [
     player => [
-        Mood.confused,
+        Mood.neutral,
         `Hmmm. I think I may have an idea. Would a type of rock that absorbs magic easily be of any use in getting this evil magic out of the river somehow?`,
     ],
     drezel => [
         Mood.happy,
         `Yes! That would be perfect! It could work as a kind of natural filter, removing the potion from the water at the very source and keeping the river pure!`,
     ],
-    drezel => [Mood.neutral, `I have never heard of such a rock however. You must tell me of what you speak!`],
+    drezel => [Mood.quiz, `I have never heard of such a rock however. You must tell me of what you speak!`],
     player => [
         Mood.neutral,
         `Well, it is somewhat of a secret, but recently I helped the Mages at the Wizards' Tower discover a new kind of rock that absorbed magic and could be used to make Runes from.`,
