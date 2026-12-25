@@ -85,6 +85,19 @@ describe('Rune Mysteries', () => {
         expect(has('rs:research_package')).toBe(true);
     }, 120_000);
 
+    it('has Sedridor cast a lost package back', async () => {
+        server().removeFirstItem('rs:research_package');
+        const sedridor = scene.world.npcList.find(npc => npc?.name === 'Sedridor')!;
+        const moves = jest.spyOn(sedridor, 'playAnimation');
+        const said = await talkTo('Sedridor');
+        expect(said).toContain('will be able to teleport it back here without too much effort.');
+        expect(await talkThrough(player, time, [], 30)).toContain('Ok, I have retrieved it.');
+        // The OSRS wiki's transcript of 31 March 2021: "casts a spell, that looks like a teleport"
+        expect(moves.mock.calls.flat()).toContain(1818);
+        moves.mockRestore();
+        expect(has('rs:research_package')).toBe(true);
+    }, 120_000);
+
     it('has the 2009 journal for the package', async () => {
         const journal = await readJournal(player, time, 'Rune Mysteries Quest');
         expect(journal.text).toContain('I should take this Research Package to Aubury in Varrock');

@@ -23,5 +23,7 @@ export const searchCrate: objectInteractionActionHandler = async ({ player, obje
     quest.metadata.searchedCrates = [...searched, object.objectId];
     player.sendQuestVarps(QUEST_ID);
     giveOrDrop(player, { itemId: gameId(GOBLIN_MAIL), amount: 1 });
+    // A recording's (OSRS, revision 240), as the TSPS project wrote it down (GoblinDiplomacy.Quest.js)
+    player.playSound('rs:sound/pick');
     await dialogue([player], [item => [GOBLIN_MAIL, `You find some goblin mail in the crate.`]]);
 };

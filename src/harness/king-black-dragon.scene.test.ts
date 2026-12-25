@@ -96,7 +96,7 @@ describe('the King Black Dragon at a player with no protection', () => {
 
 describe.each([
     ['behind an anti-dragon shield', 'shield', 15, "Your shield absorbs most of the dragon's fiery breath!"],
-    ['under Protect from Magic', 'prayer', 20, "You manage to resist some of the dragon's fiery breath!"],
+    ['under Protect from Magic', 'prayer', 20, "Your prayers resist some of the dragon's fiery breath!"],
 ] as const)('the King Black Dragon at a player %s', (_name, guard, most, line) => {
     let fought: Fight;
 

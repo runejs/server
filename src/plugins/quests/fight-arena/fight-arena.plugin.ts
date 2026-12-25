@@ -65,6 +65,7 @@ export default {
                     rewardText: ['1000 coins', '12,175 Attack XP', '2,175 Thieving XP'],
                     itemId: gameId(COINS),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
                     player.skills.attack.addExp(REWARD_ATTACK_XP);

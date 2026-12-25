@@ -116,6 +116,8 @@ export const ActorStep = z
          * appearance's NPC form) until the cutscene ends: Aris's vision plays the player as Wally.
          */
         transform: ConfigKey.optional(),
+        /** The player only: out of the picture where they stand (true), or back in it. They are back when the cutscene ends. */
+        hidden: z.boolean().optional(),
         /** Put the actor on a tile at once. */
         teleport: Tile.optional(),
         /**
@@ -129,6 +131,8 @@ export const ActorStep = z
                 direction: z.enum(['NORTH', 'EAST', 'SOUTH', 'WEST']),
             })
             .optional(),
+        /** From here on an NPC actor strolls about, up to this many tiles from where it stands. */
+        strolls: z.int().min(1).max(16).optional(),
         /** Take the actor off the stage. */
         despawn: z.literal(true).optional(),
     })
@@ -142,8 +146,10 @@ export const ActorStep = z
                 step.gfx,
                 step.say,
                 step.transform,
+                step.hidden,
                 step.teleport,
                 step.exactMove,
+                step.strolls,
                 step.despawn,
             ].some(part => part !== undefined),
         { message: 'an actor step does something' },
@@ -315,6 +321,8 @@ export const ActorDeclaration = z.strictObject({
     face: Direction.optional(),
     /** The tick the actor steps onto the stage; on the stage from the start when absent. */
     enters: Tick.optional(),
+    /** How many tiles from there it strolls about by itself, as an NPC of the world does; it stands still when absent. For one no step walks. */
+    strolls: z.int().min(1).max(16).optional(),
 });
 
 export const Stage = z.union([
@@ -335,6 +343,11 @@ export const Cutscene = z.strictObject({
     actors: z.record(Name, ActorDeclaration).optional(),
     /** Fade to black on the way in and out. On when absent; a cutscene that moves the player hides the move. */
     fade: z.boolean().optional(),
+    /**
+     * The player's own place comes back out of the dark afterwards, a step lighter each tick, though the cutscene never went dark
+     * before it. With `fade` it does so anyway.
+     */
+    lightens: z.boolean().optional(),
     steps: z.array(Step).min(1).max(400),
     /** How many ticks the cutscene runs; one past its last step when absent. */
     length: z.int().min(1).max(MAX_CUTSCENE_TICKS).optional(),

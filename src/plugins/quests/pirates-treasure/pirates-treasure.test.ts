@@ -69,7 +69,7 @@ describe("Pirate's Treasure", () => {
 
     it("puts the message on the scroll's fourth and fifth lines", () => {
         expect(MESSAGE.slice(3)).toEqual([
-            'Visit the city of the White Knights, in the park',
+            'Visit the city of the White Knights. In the park,',
             'Saradomin points to the X which marks the spot.',
         ]);
     });

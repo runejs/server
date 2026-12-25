@@ -15,6 +15,13 @@ jest.mock('@engine/world', () => ({
     },
 }));
 
+/** The line in the chatbox, until the tests click it away. */
+let mockRead: ((shown: boolean) => void) | null = null;
+jest.mock('@engine/world/actor/dialogue', () => ({
+    ...jest.requireActual('@engine/world/actor/dialogue'),
+    dialogue: () => new Promise<boolean>(resolve => (mockRead = resolve)),
+}));
+
 const tick = async (count = 1): Promise<void> => {
     for (let i = 0; i < count; i++) {
         mockWaiting.splice(0).forEach(resolve => resolve());
@@ -42,6 +49,7 @@ const threeTicks = (id: string): Cutscene =>
 const watcher = () => {
     const setMinimapState = jest.fn();
     const playSound = jest.fn();
+    const covers: (number | null)[] = [];
     const player = {
         username: 'watcher',
         lock: new PlayerLock(),
@@ -51,7 +59,12 @@ const watcher = () => {
         instance: { name: 'world' },
         interaction: { cancel: jest.fn() },
         walkingQueue: { clear: jest.fn(), speed: null },
-        interfaceState: { closeAllSlots: jest.fn(), chatboxWidget: null },
+        interfaceState: {
+            closeAllSlots: jest.fn(),
+            chatboxWidget: null,
+            coverScreen: (widget: number) => covers.push(widget),
+            uncoverScreen: () => covers.push(null),
+        },
         outgoingPackets: { setMinimapState },
         camera: { reset: jest.fn() },
         playSound,
@@ -59,7 +72,7 @@ const watcher = () => {
         stopAnimation: jest.fn(),
         clearFaceActor: jest.fn(),
     };
-    return { player: player as unknown as Player, setMinimapState, playSound };
+    return { player: player as unknown as Player, setMinimapState, playSound, covers };
 };
 
 describe('playing cutscenes', () => {
@@ -77,6 +90,23 @@ describe('playing cutscenes', () => {
         expect(player.lock.has('cutscene')).toBe(false);
     });
 
+    it('puts the player back only when what waits at its end is done', async () => {
+        const { player, setMinimapState } = watcher();
+        let close = (): void => undefined;
+        const atEnd = jest.fn(() => new Promise<void>(resolve => (close = resolve)));
+        const played = playCutscene(player, threeTicks('waiting'), { atEnd });
+        await tick(2);
+        expect(atEnd).not.toHaveBeenCalled();
+        await tick(6);
+        expect(atEnd).toHaveBeenCalledTimes(1);
+        expect(player.lock.has('cutscene')).toBe(true);
+        expect(setMinimapState.mock.calls).toEqual([[MinimapState.BLACK]]);
+        close();
+        await expect(played).resolves.toBe('finished');
+        expect(setMinimapState.mock.calls).toEqual([[MinimapState.BLACK], [MinimapState.NORMAL]]);
+        expect(player.lock.has('cutscene')).toBe(false);
+    });
+
     it('plays a row to its end, its parts not refusing one another, the minimap black throughout', async () => {
         const { player, playSound, setMinimapState } = watcher();
         const row = playCutscenes(player, [{ cutscene: threeTicks('first') }, { cutscene: threeTicks('second') }]);
@@ -88,6 +118,76 @@ describe('playing cutscenes', () => {
         expect(playSound).toHaveBeenCalledTimes(2);
         expect(setMinimapState.mock.calls).toEqual([[MinimapState.BLACK], [MinimapState.BLACK], [MinimapState.NORMAL]]);
         expect(player.lock.has('cutscene')).toBe(false);
+    });
+
+    it('says when the player is put back, before it is over, and only when it was not cut short', async () => {
+        const { player } = watcher();
+        const seen: string[] = [];
+        const played = playCutscene(player, threeTicks('told'), { onPutBack: () => seen.push(`held ${player.lock.has('cutscene')}`) }).then(
+            outcome => seen.push(outcome),
+        );
+        await tick(5);
+        await played;
+        expect(seen).toEqual(['held true', 'finished']);
+    });
+
+    it('comes back out of the dark, though it never went dark, and gives the player back even when what follows it fails', async () => {
+        const { player, covers } = watcher();
+        const failing = () => {
+            throw new Error('no such reward');
+        };
+        const played = playCutscene(player, { ...threeTicks('dark'), lightens: true }, { onPutBack: failing }).catch(
+            error => error.message,
+        );
+        await tick(4);
+        expect(covers).toEqual([96]);
+        await tick(4);
+        expect(covers).toEqual([96, 98, 97, null]);
+        await expect(played).resolves.toBe('no such reward');
+        expect(player.lock.has('cutscene')).toBe(false);
+    });
+
+    it('goes on lightening while a line waits to be read, a step a tick and no faster after it', async () => {
+        const { player, covers } = watcher();
+        const lit = {
+            ...threeTicks('lit'),
+            steps: [
+                { at: 0, darkness: 4 },
+                { at: 0, fade: 'in' },
+                { at: 0, dialogue: [{ who: 'player', text: 'Oh, be quiet...' }] },
+            ],
+        };
+        const played = playCutscene(player, Cutscene.parse(lit));
+        await tick();
+        expect(covers).toEqual([317, 96]);
+        await tick();
+        expect(covers).toEqual([317, 96, 98]);
+        // Clicked away within the next tick
+        mockRead!(true);
+        await new Promise(resolve => setImmediate(resolve));
+        expect(covers).toEqual([317, 96, 98, 97]);
+        await tick(4);
+        expect(covers).toEqual([317, 96, 98, 97, null]);
+        await expect(played).resolves.toBe('finished');
+    });
+
+    it('stays dark while a line waits, when the light is told to come after it', async () => {
+        const { player, covers } = watcher();
+        const dark = {
+            ...threeTicks('dark'),
+            steps: [
+                { at: 0, darkness: 4 },
+                { at: 0, dialogue: [{ who: 'player', text: 'Oh, be quiet...' }] },
+                { at: 0, fade: 'in' },
+            ],
+        };
+        const played = playCutscene(player, Cutscene.parse(dark));
+        await tick(5);
+        expect(covers).toEqual([317]);
+        mockRead!(true);
+        await tick(5);
+        expect(covers).toEqual([317, 96, 98, 97, null]);
+        await expect(played).resolves.toBe('finished');
     });
 
     it('lets another start once the first is over', async () => {
@@ -144,6 +244,27 @@ describe('playing cutscenes', () => {
                 1, 0, 1,
             ]);
             expect(isPerforming(own as never)).toBe(false);
+        });
+
+        it('lets an actor stroll about the stage, and keeps the others where they stand', async () => {
+            const { player } = watcher();
+            mockSpawnNpc.mockReset().mockImplementation(async () => npc());
+            const cutscene = twoGuards([{ at: 1, sound: { id: 1 } }]);
+            cutscene.actors!.copy.strolls = 5;
+            const played = playCutscene(player, cutscene);
+            await tick(5);
+            await expect(played).resolves.toBe('finished');
+            expect(mockSpawnNpc.mock.calls.map(([, , , strolls]) => strolls)).toEqual([0, 5]);
+        });
+
+        it('sets an actor strolling from where it stands when a step says so', async () => {
+            const { player } = watcher();
+            const [own, copy] = [npc(), { ...npc(), strollFromHere: jest.fn() }];
+            mockSpawnNpc.mockReset().mockResolvedValue(copy);
+            const played = playCutscene(player, twoGuards([{ at: 1, actor: 'copy', strolls: 3 }]), { cast: { own: own as never } });
+            await tick(5);
+            await expect(played).resolves.toBe('finished');
+            expect(copy.strollFromHere.mock.calls).toEqual([[3]]);
         });
 
         it('takes one out of the world as a death does when a step says so: it comes back in its time, a copy does not', async () => {
