@@ -77,8 +77,12 @@ describe('Romeo & Juliet, as it was', () => {
 
     it('gets past Draul Leptoc, and begins with Juliet as well', async () => {
         await walker.go(3157, 3434);
-        const father = await walker.talk('Draul Leptoc', ["I've come to see Juliet on Romeo's behalf."]);
-        expect(father).toContain("Draul Leptoc Harsh but fair I think you'll find...now get OUT!");
+        expect(await walker.talk('Draul Leptoc')).toEqual([
+            'Draul Leptoc What are you doing in my house...why the impertinence...the sheer cheek...how dare you violate my personal lodgings....',
+            'Harness I..I was just looking around....',
+            "Draul Leptoc Well get out! Get out....this is my house....and don't go near my daughter Juliet...she's grounded in her room to keep her away from that good for nothing Romeo.",
+            'Harness Yes....sir....',
+        ]);
         await upToJuliet();
         const said = await walker.talk('Juliet', ['I guess I could look for him for you.']);
         expect(said).toContain('Juliet gives you a message.');
@@ -196,5 +200,14 @@ describe('Romeo & Juliet, as it was', () => {
     it('is greeted by Father Lawrence the same way afterwards', async () => {
         walker.me.interfaceState.closeAllSlots();
         await hearsOfWhiskey();
+    }, 240_000);
+
+    it('hears no more of the plan in Juliet’s house', async () => {
+        await walker.go(3157, 3434);
+        expect(await walker.talk('Draul Leptoc')).toEqual(["Draul Leptoc I suppose you're quite pleased with yourself now..."]);
+        await upToJuliet();
+        expect(await walker.talk('Phillipa')).toEqual([
+            'Phillipa Hello, I seem to be getting on really well with that dashing lovely dovely, Romeo. Pity about poor Juliet - she missed out there I reckon!',
+        ]);
     }, 240_000);
 });
