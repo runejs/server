@@ -162,6 +162,8 @@ const putOn: itemOnObjectActionHandler = async ({ player, object }) => {
     kettle.boiled = true;
     if (player.instance === instance && kettles.has(withKettle)) {
         player.sendMessage('The kettle boils.');
+        // UNVERIFIED (HS-18): poh_boil, by Jagex's name alone: nothing else in a house boils. A recording of a kettle on a stove would settle it.
+        player.playSound('rs:sound/poh_boil');
     }
 };
 

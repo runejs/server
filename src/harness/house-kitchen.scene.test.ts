@@ -67,7 +67,8 @@ describe("a house's kitchen", () => {
         await home.use(13540, 'Take-kettle');
         await time.advance(3);
         expect(await home.chat()).toContain('The kettle has not boiled yet.');
-        await time.advance(18);
+        // poh_boil
+        expect(await home.hears(() => time.advance(18))).toEqual([{ id: 935, delay: 0 }]);
         expect(await home.chat()).toContain('The kettle boils.');
         await home.use(13540, 'Take-kettle');
         await time.advance(3);
