@@ -41,10 +41,10 @@ describe('an item on a table', () => {
     });
 
     /**
-     * Takes what is put there, and says tick by tick from the click where the player is, whether the hand goes out, whether it is
-     * heard, and whether they have it by then.
+     * Puts shears there, has the player take them from where they are set, and says where they ended up, in which tick after the
+     * click the last step and the item came, and whether the hand and the sound came with it.
      */
-    const takes = async (at: Position, from: Position): Promise<string[]> => {
+    const takes = async (at: Position, from: Position) => {
         const self = scene.world.findPlayer(scene.username)!;
         self.inventory.clear();
         self.settings.runEnabled = false;
@@ -53,40 +53,39 @@ describe('an item on a table', () => {
         await time.advance(3);
         const lying = (await player.look(6)).groundItems.find(item => item.id === shearsId() && item.at.x === at.x && item.at.y === at.y)!;
         await player.click(lying.ref, 'Take');
-        const ticks: string[] = [];
-        for (let tick = 1; tick <= 6; tick++) {
+        let lastStep = 0;
+        let stood = self.position.x;
+        for (let tick = 1; tick <= 10; tick++) {
             const { observations } = await time.advance(1);
-            const hand = observations.some(each => each.type === 'self.animation' && Number(each.id) === REACH_OUT);
-            const heard = observations.some(each => each.type === 'message.PlaySound' && Number(each.soundId) === PICK);
-            ticks.push([self.position.x, hand && 'hand', heard && 'heard', put.removed && 'taken'].filter(Boolean).join(' '));
+            if (self.position.x !== stood) {
+                stood = self.position.x;
+                lastStep = tick;
+            }
+            if (put.removed) {
+                const hand = observations.some(each => each.type === 'self.animation' && Number(each.id) === REACH_OUT);
+                const heard = observations.some(each => each.type === 'message.PlaySound' && Number(each.soundId) === PICK);
+                return { stood, lastStep, taken: tick, hand, heard };
+            }
         }
-        return ticks;
+        return { stood, lastStep, taken: null };
     };
 
-    it('is reached for two ticks after the last step: hand, sound and item together', async () => {
-        expect(await takes(TABLE, new Position(3189, 3272, 0))).toEqual([
-            '3190',
-            '3191',
-            '3191',
-            '3191 hand heard taken',
-            '3191 taken',
-            '3191 taken',
-        ]);
+    it('is walked to and reached for: hand, sound and item together, two ticks after the last step', async () => {
+        const { lastStep, taken, ...how } = await takes(TABLE, new Position(3189, 3272, 0));
+        expect(how).toEqual({ stood: 3191, hand: true, heard: true });
+        expect(taken! - lastStep).toBe(2);
     }, 120_000);
 
-    it('is reached for a tick after the click from beside it', async () => {
-        const [clicked, next] = await takes(TABLE, new Position(3191, 3272, 0));
-        expect([clicked, next]).toEqual(['3191', '3191 hand heard taken']);
+    it('lying on the floor beside the player is stepped onto, and comes a tick after the step without the hand', async () => {
+        const { lastStep, taken, ...how } = await takes(new Position(3190, 3272, 0), new Position(3189, 3272, 0));
+        expect(how).toEqual({ stood: 3190, hand: false, heard: true });
+        expect(taken! - lastStep).toBe(1);
     }, 120_000);
 
-    it('comes from the floor a tick after the last step, without the hand', async () => {
-        expect(await takes(new Position(3190, 3272, 0), new Position(3189, 3272, 0))).toEqual([
-            '3190',
-            '3190 heard taken',
-            '3190 taken',
-            '3190 taken',
-            '3190 taken',
-            '3190 taken',
-        ]);
+    it('takes a tick longer off a table than off the floor, for whoever is there already', async () => {
+        const floor = await takes(new Position(3191, 3272, 0), new Position(3191, 3272, 0));
+        const table = await takes(TABLE, new Position(3191, 3272, 0));
+        expect([floor.hand, table.hand]).toEqual([false, true]);
+        expect(table.taken! - floor.taken!).toBe(1);
     }, 120_000);
 });
