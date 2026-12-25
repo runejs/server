@@ -1,5 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
+import { homeOf } from '@plugins/skills/construction/home';
 import { GROUND_PLANE, type OwnedHouse } from '@plugins/skills/construction/owned-house';
+import { setBuildingMode } from '@plugins/skills/construction/visits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -113,5 +115,30 @@ describe("a house's halls", () => {
         expect(house().rooms.find(({ kind, level }) => kind === 'quest_hall' && level === 0)!.pieces).toEqual({
             guild_trophy: 'amulet_of_glory',
         });
+    });
+
+    it('has its upper floor as it is lived in when seen from the garden, on the way in and once building is done', async () => {
+        const upstairs = { kind: 'skill_hall', ...HALL, level: 1, turn: 0, pieces: { stairs: 'oak_staircase' } };
+        const RUG_SPOTS = [15377, 15378, 15379];
+        /** What the client has on the floor above, without a word to it about that floor: `placeSelfOn` alone, and back. */
+        const above = async (): Promise<{ spots: number; steps: number }> => {
+            const { outgoingPackets } = home.self;
+            outgoingPackets.placeSelfOn(GROUND_PLANE + 1);
+            await time.advance(1);
+            const [spots, steps] = [await home.see(...RUG_SPOTS), await home.see(13498)];
+            outgoingPackets.placeSelfOn(GROUND_PLANE);
+            await time.advance(1);
+            return { spots: spots.length, steps: steps.length };
+        };
+        const rooms = [{ kind: 'skill_hall', ...HALL, turn: 0, pieces: { stairs: 'oak_staircase' } }, upstairs];
+        await home.settle(rooms);
+        expect(home.self.position.level).toBe(GROUND_PLANE);
+        expect(await above()).toEqual({ spots: 0, steps: 1 });
+        await setBuildingMode(home.self, homeOf(home.self)!, true);
+        await time.advance(3);
+        expect((await above()).spots).toBeGreaterThan(0);
+        await setBuildingMode(home.self, homeOf(home.self)!, false);
+        await time.advance(3);
+        expect(await above()).toEqual({ spots: 0, steps: 1 });
     });
 });

@@ -130,6 +130,13 @@ export class ComposedMap implements MapOfPieces {
         return x >= this.at.x && y >= this.at.y && x < this.at.x + this.width * PIECE && y < this.at.y + this.depth * PIECE;
     }
 
+    /** The south-west corner of each of its places on a level, those without a piece too. */
+    public cornersOn(level: number): Position[] {
+        return Array.from({ length: this.width }, (_, x) =>
+            Array.from({ length: this.depth }, (_, y) => new Position(this.at.x + x * PIECE, this.at.y + y * PIECE, level)),
+        ).flat();
+    }
+
     /** The piece a tile of the world lies on. */
     public pieceAt({ x, y, level }: { x: number; y: number; level: number }): MapPiece | null {
         return this.pieces[level]?.[(x - this.at.x) >> 3]?.[(y - this.at.y) >> 3] ?? null;

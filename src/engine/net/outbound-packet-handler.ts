@@ -284,6 +284,22 @@ export class OutboundPacketHandler {
         this.queue(packet);
     }
 
+    /** Has the client take the player to be on this plane, on the tile where they are: what changes it is sent next are on it. */
+    public placeSelfOn(level: number): void {
+        const { x, y } = this.player.position;
+        const at = this.onClientMap(x, y);
+        if (!at) {
+            return;
+        }
+        const packet = new Packet(129);
+        // Without the lowest bit, which would drop what steps they still have to take on the screen
+        packet.put(level << 1);
+        packet.put(at.offsetX);
+        packet.put(at.offsetY);
+
+        this.queue(packet);
+    }
+
     public updateChunk(chunk: Chunk, chunkUpdates: ChunkUpdateItem[]): void {
         const at = this.onClientMap((chunk.position.x + 6) * 8, (chunk.position.y + 6) * 8);
         if (!at) {

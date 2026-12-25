@@ -61,6 +61,7 @@ import type { Item } from '@engine/world/items/item';
 import type { ContainerUpdateEvent } from '@engine/world/items/item-container';
 import { ItemContainer, getItemFromContainer } from '@engine/world/items/item-container';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
+import { type ComposedMap, LEVELS } from '@engine/world/map/composed-map';
 import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
@@ -284,6 +285,8 @@ export class Player extends Actor {
     private _carryWeight: number;
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
+    /** The map put together from pieces that the client has just been sent, and is yet to hear of the changes on its other floors. */
+    private floorsToTell: ComposedMap | null = null;
     private _arena: PrivateArena | null = null;
 
     public constructor(
@@ -847,7 +850,8 @@ export class Player extends Actor {
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
         if (regionSent) {
             const { map, cutOut } = this.instance;
-            const pieces = map?.covers(this.position) ? map : cutOut?.pieceAt(this.position) ? cutOut : null;
+            this.floorsToTell = map?.covers(this.position) ? map : null;
+            const pieces = this.floorsToTell ?? (cutOut?.pieceAt(this.position) ? cutOut : null);
             if (pieces) {
                 this.outgoingPackets.sendComposedMap(pieces);
             } else {
@@ -869,6 +873,11 @@ export class Player extends Actor {
             this.updateFlags.reset();
 
             this.outgoingPackets.flushQueue();
+
+            if (this.floorsToTell) {
+                this.tellOtherFloors(this.floorsToTell);
+                this.floorsToTell = null;
+            }
 
             if (this.metadata.updateChunk) {
                 const { newChunk, oldChunk } = this.metadata.updateChunk;
@@ -1820,6 +1829,21 @@ export class Player extends Actor {
             }
         }
         this.updateCarryWeight();
+    }
+
+    /**
+     * Tells the client what has changed on every floor of a map but the one the player is on, all of it at once: seen from below, a house would else have
+     * its upper rooms as the game's map has them. OSRS does so in the tick after such a map (rsprox 2742 to 2752, eight houses). The client takes a
+     * change to be on the plane it last had the player on, so it is told they are on each, and at last where they are.
+     */
+    private tellOtherFloors(map: ComposedMap): void {
+        for (let level = 0; level < LEVELS; level++) {
+            if (level !== this.position.level) {
+                this.outgoingPackets.placeSelfOn(level);
+                this.sendChunkUpdates(map.cornersOn(level).map(corner => activeWorld.chunkManager.getChunkForWorldPosition(corner)));
+            }
+        }
+        this.outgoingPackets.placeSelfOn(this.position.level);
     }
 
     /**
