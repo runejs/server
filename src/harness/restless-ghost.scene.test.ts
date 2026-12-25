@@ -209,6 +209,8 @@ describe('The Restless Ghost', () => {
         const told = seen.find(o => messages([o]).includes('The skeleton in the corner suddenly comes to life!'))!.tick;
         expect(npcAnimations(seen, SKELETON_ID)[0]).toBe(SKELETON_GET_UP);
         expect(seen.find(o => npcAnimations([o], SKELETON_ID).includes(SKELETON_GET_UP))!.tick).toBe(told);
+        // Once: raised in the player's own turn, it was sent again in the next tick, and he began to get up anew
+        expect(npcAnimations(seen, SKELETON_ID).filter(animation => animation === SKELETON_GET_UP)).toHaveLength(1);
         expect(sounds(seen)).toContain(RG_SKELETON_AWAKE);
         expect((await player.look(6)).entities.some(seen => seen.type === 'npc' && seen.name === 'Skeleton')).toBe(true);
         // Its blows sound as any armed skeleton's

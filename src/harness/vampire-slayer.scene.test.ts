@@ -200,6 +200,9 @@ describe('Vampire Slayer', () => {
         await player.click((await objectAt('Coffin', COFFIN_AT, 'Open')).ref, 'Open');
         let lidLifted = -1;
         let shutAgain = -1;
+        // He steps out onto the player's own tile, then off it, and strikes
+        let offThePlayer = -1;
+        let struck = -1;
         // Until the coffin has shut behind him, long into the fight, in which the player only stands there
         for (let tick = 0; tick < 80 && shutAgain < 0; tick++) {
             server().skills.setHitpoints(server().skills.hitpoints.levelForExp);
@@ -211,6 +214,9 @@ describe('Vampire Slayer', () => {
                     .filter(observation => observation.type === 'npc.animation')
                     .map(observation => ({ id: observation.id as number, animation: observation.animation as number })),
             );
+            const out = scene.world.npcList.find(npc => npc?.key === 'rs:count_draynor');
+            offThePlayer = offThePlayer < 0 && out && !out.position.equals(server().position) ? tick : offThePlayer;
+            struck = struck < 0 && observations.some(({ type }) => type === 'self.hit') ? tick : struck;
             const seen = (await player.look(8)).entities;
             const coffin = seen.find(each => each.type === 'object' && each.at.x === COFFIN_AT.x && each.at.y === COFFIN_AT.y);
             const form = coffin?.id ?? null;
@@ -239,6 +245,8 @@ describe('Vampire Slayer', () => {
         // On the tile he always steps out to, where this player stood, and off it to fight
         expect(count?.initialPosition).toMatchObject({ x: 3077, y: 9774 });
         expect(count?.position.equals(server().position)).toBe(false);
+        // On film (67aR5-_INcU, 1:16.2 and 1:16.8) his blow comes the tick after that step
+        expect(struck - offThePlayer).toBe(1);
     }, 120_000);
 
     it('is weakened by the garlic and, with a stake but no hammer, regenerates at no hitpoints', async () => {

@@ -83,7 +83,7 @@ const riseFromTheCoffin = async (player: Player): Promise<void> => {
         const count = await activeWorld.spawnNpc(COUNT, STEPS_OUT_TO, 'WEST', 0, instance, { respawn: false });
         count.playAnimation(STEP_OUT_ANIMATION);
         claimCount(count, player);
-        // He swings the tick after he steps out
+        // He turns on them the tick after he steps out: strikes from beside them, or steps off their tile and strikes the tick after that
         await wait(COUNT_STEPS_OUT, COUNT_ATTACKS);
         if (count.exists) {
             turnOn(count, player);
