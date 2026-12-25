@@ -96,7 +96,13 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:imp_catcher',
         'rs:the_restless_ghost',
     ],
-    'rs:quest_complete_2': ['rs:goblin_diplomacy', 'rs:pirates_treasure', 'rs:prince_ali_rescue', 'rs:the_knights_sword'],
+    'rs:quest_complete_2': [
+        'rs:goblin_diplomacy',
+        'rs:pirates_treasure',
+        'rs:priest_in_peril',
+        'rs:prince_ali_rescue',
+        'rs:the_knights_sword',
+    ],
     'rs:quest_complete_3': [
         'rs:romeo_and_juliet',
         'rs:rune_mysteries',

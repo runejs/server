@@ -92,6 +92,7 @@ export default {
                     rewardText: ['1406 Prayer XP', 'Wolfbane dagger', 'Route to Canifis'],
                     itemId: gameId(WOLFBANE),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_2',
                 },
                 giveRewards: (player: Player): void => {
                     giveOrDrop(player, { itemId: gameId(WOLFBANE), amount: 1 });
