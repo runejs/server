@@ -12,7 +12,8 @@ import { Stage, stageOf } from './stages';
 /**
  * Romeo goes up to somebody standing about near him who knows nothing of Juliet yet, and starts the talk himself: "Romeo approaches you..."
  * in the chat as his first words come up (AJU5eVg5Zls, 20 November 2007, 0:14 and 0:25: the player's mouse is on the quest list; LoKzbkkwbfM,
- * 30 July 2007, 0:00). One he has gone up to is let be until they have been out of his sight for a while.
+ * 30 July 2007, 0:00). One he has met, whoever of the two began the talk, is let be until they have been out of his
+ * sight for a while.
  *
  * UNVERIFIED (SQ-1): how near one has to stand, how often he does it, and for how long he lets one be. On one film he passes a tile away from
  * such a player without a word (1grrZMIsT88, 24 December 2007, 0:17). A longer film of the square, or a recording, would settle it.
@@ -26,16 +27,17 @@ const LETS_BE_TICKS = 500;
 /** Held up on his way for longer than this, he gives it up. */
 const HELD_UP_TICKS = 3;
 
-/** The tick he last had each of those he went up to about him. */
+/** The tick he last had each of those he has met about him. */
 const lastAbout = new WeakMap<Player, number>();
 const talksWith = new WeakMap<Npc, Set<Player>>();
 
-/** His talk, whoever began it: he goes up to nobody else meanwhile. */
+/** His talk, whoever began it: he goes up to nobody else meanwhile, and not to this one again when it is over. */
 export const inTalk =
     <Action extends { npc: Npc; player: Player }>(talk: (action: Action) => unknown) =>
     async (action: Action): Promise<void> => {
         const listeners = talksWith.get(action.npc) ?? new Set();
         talksWith.set(action.npc, listeners.add(action.player));
+        lastAbout.set(action.player, activeWorld.currentTick);
         try {
             await talk(action);
         } finally {
@@ -109,7 +111,6 @@ const goUpTo = (romeo: Npc, player: Player): void => {
         lost: letBe,
         run: () => {
             letBe();
-            lastAbout.set(player, activeWorld.currentTick);
             player.sendMessage('Romeo approaches you...');
             void speak({ player, npc: romeo, position: romeo.position, option: 'talk-to' });
         },
