@@ -285,7 +285,9 @@ const theSecret: DialogueTree = [
     ],
     wizard => [
         Mood.neutral,
-        `When this Tower was burnt down the secret of creating runes was lost to us for all time... except it wasn't. Some months ago, while searching these ruins for information from old days,`,
+        // UNVERIFIED (CW-115): "the old days", and "this spell, I saw" further on, as on two films (khWXGF8spNs, 21 July 2007, 3:34 and 3:40;
+        // gJPNBdiyTCA, 18 May 2008); Lost City 377 lacks "the" and the comma. A film of 2006 would settle it.
+        `When this Tower was burnt down the secret of creating runes was lost to us for all time... except it wasn't. Some months ago, while searching these ruins for information from the old days,`,
     ],
     wizard => [
         Mood.neutral,
@@ -309,7 +311,7 @@ const theSecret: DialogueTree = [
     ],
     wizard => [
         Mood.neutral,
-        `As I'm sure you have now guessed, he had discovered a portal leading to the mythical Rune Essence. As soon as he told me of this spell I saw the importance of his find,`,
+        `As I'm sure you have now guessed, he had discovered a portal leading to the mythical Rune Essence. As soon as he told me of this spell, I saw the importance of his find,`,
     ],
     wizard => [
         Mood.neutral,

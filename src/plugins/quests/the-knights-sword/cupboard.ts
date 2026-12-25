@@ -27,7 +27,7 @@ const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 /**
  * How near Sir Vyvin catches whoever searches it: beside them, and no further, by Lost City 377 and on film: Y5Gicoto9ss (22 December
- * 2007), 2:03 to 2:05.6, where he strolls about the same small room as the portrait is taken. "Sir Vyvin will stop you if he is in the
+ * 2007), 2:03 to 2:05.6, and B4LAIfKVFXc (1 January 2008), 2:32, where he strolls about the same small room as the portrait is taken. "Sir Vyvin will stop you if he is in the
  * room" (RuneScape wiki, 1 November 2006) says more than that.
  *
  * UNVERIFIED (CW-111): that he does not while somebody else talks to him, which the wiki and tip.it had in 2006 and Lost City has not.
