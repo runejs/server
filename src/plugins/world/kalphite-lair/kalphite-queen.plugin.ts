@@ -32,7 +32,7 @@ import { protectsFrom, takePrayerPoints } from '@plugins/combat/prayer/prayers';
  *   leaps from her target to every player within ten tiles of them in turn. Both always strike (OSRS), for up to 31,
  *   and a player praying against the style takes nothing (LC 377). A spine that does damage takes a prayer point.
  * - Her first form's death is no death: she lets go of who she fights, it plays three ticks after the last blow (31 of
- *   31 recorded, the 3276 and 1757 recordings; her second form there falls in the blow's tick), and four ticks on its shell
+ *   31 in the 3276 and 1757 recordings), and four ticks on its shell
  *   cracks open (1159 with 1187) and she rises from it (1181) in her second form, whole again, attacking thirteen ticks
  *   after that (the recording: the crack at D+4, her first blow at D+17). The second form dies as any NPC does, and she
  *   comes back in her first.
@@ -136,6 +136,8 @@ const LEAP = profile(36, 36, 0, 0, 0, 11, 5);
 
 const FIRST_FORM_DEATH = 1190;
 const FIRST_FORM_DEATH_SOUND = 564;
+// UNVERIFIED (CB-65): both recordings are of special worlds (Leagues, Grid Master), where falls have their own time: her second form's comes
+// in the blow's tick there, and a monster's a tick after it in the ordinary ones. The film of 9 December 2006 (ZHaxxMq3nVI) would settle it.
 const FALLS_AFTER = 3;
 const CRACKS_AT = 4;
 const CRACK_OPEN = 1187;
