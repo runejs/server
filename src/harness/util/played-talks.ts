@@ -218,7 +218,7 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
                 expect(findNpc(person)).toBeTruthy();
                 const wrong: { at: string; heard: string[]; wanted: string[][] }[] = [];
                 for (const talk of talks) {
-                    const says = talk.says.map(lines => lines.map(line => line.split('{player}').join(scene.username)));
+                    const says = talk.says.map(lines => lines.map(line => line.split('{player}').join(server().displayName)));
                     for (const stage of talk.stages) {
                         server().quests = [];
                         done.forEach(each => setQuest(each, 'complete'));
