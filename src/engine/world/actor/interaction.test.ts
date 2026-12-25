@@ -1,5 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
-import { Interaction, type InteractionRequest, settled } from '@engine/world/actor/interaction';
+import { Interaction, type InteractionRequest, type InteractionTarget, settled } from '@engine/world/actor/interaction';
 import { createActorHarness, flushPromises } from '@engine/world/actor/utils/_testing';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
@@ -729,6 +729,26 @@ describe('an interaction', () => {
 
             const { x, y } = harness.actor.position;
             expect(Math.abs(x - 3200) + Math.abs(y - 3200)).toBe(1);
+        });
+
+        it('should act a turn after it stepped off the target, and at once when it walks up', async () => {
+            const beside = (actor: { position: Position }, target: InteractionTarget) =>
+                target.kind === 'actor' &&
+                Math.abs(actor.position.x - target.actor.position.x) + Math.abs(actor.position.y - target.actor.position.y) === 1;
+            const under = { position: new Position(3200, 3200, 0), size: 1 } as Actor;
+            const run = harness.start({ target: { kind: 'actor', actor: under }, pursuit: 'direct', repeat: true, reach: beside });
+
+            await harness.advance(1);
+            expect(run).not.toHaveBeenCalled();
+            await harness.advance(1);
+            expect(run).toHaveBeenCalledTimes(1);
+
+            const { x, y } = harness.actor.position;
+            const twoOff = { position: new Position(x + 2, y, 0), size: 1 } as Actor;
+            const walkedUp = harness.start({ target: { kind: 'actor', actor: twoOff }, pursuit: 'direct', repeat: true, reach: beside });
+
+            await harness.advance(1);
+            expect(walkedUp).toHaveBeenCalledTimes(1);
         });
     });
 
