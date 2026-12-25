@@ -307,7 +307,7 @@ const cellUnlocked = (player: Player): DialogueTree => [
                 player => [Mood.neutral, `Do you have any ideas about dealing with the vampire?`],
                 drezel => [
                     Mood.neutral,
-                    `Well, the water of the Salve should still have enough power to work against the vampyre despite what those Zamorakians might have done to it...`,
+                    `Well, the water of the Salve should still have enough power to work against the vampire despite what those Zamorakians might have done to it...`,
                 ],
                 drezel => [Mood.neutral, `Maybe you should try and get hold of some from somewhere?`],
             ]),

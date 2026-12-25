@@ -1,6 +1,6 @@
 import type { FilmedBox } from './filmed-box';
 
-/** N: Nhgp_fe9Ld4, G: GBVtthRFDoQ, both of March 2013; Y: _YOX1OcqCvI, 18 April 2007. Left out: the boxes with the player's name or a number in them. */
+/** N: Nhgp_fe9Ld4, G: GBVtthRFDoQ, both of March 2013, T: Tdac7gIa-kA, C: Cc2zeJUWrKc; Y: _YOX1OcqCvI, 18 April 2007. Left out: the boxes with the player's name or a number in them. */
 export const PRIEST_IN_PERIL: readonly FilmedBox[] = [
     ['N 0:52', 'Greetings, your majesty.'],
     ['N 0:55', 'Well hello there. What do you want?'],
@@ -336,4 +336,12 @@ export const PRIEST_IN_PERIL: readonly FilmedBox[] = [
         'Y 6:22',
         'Well I have no knowledge of these ores other than|speculation and gossip, but if the things I hear are true|around fifty should be sufficient for the task.',
     ],
+    ['C 12:27', "I don't think pouring normal water on the coffin is|going to help..."],
+    ['T 7:04', 'Do you have any ideas about dealing with the vampire?'],
+    [
+        'T 7:06',
+        'Well, the water of the Salve should still have enough|power to work against the vampire despite what those|Zamorakians might have done to it...',
+    ],
+    ['T 7:07', 'Maybe you should try and get hold of some from|somewhere?'],
+    ['T 7:36', "This water doesn't look particularly holy to me... I think|I'd better check with the priest first."],
 ];
