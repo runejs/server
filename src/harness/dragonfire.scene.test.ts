@@ -1,6 +1,7 @@
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
+import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { activatePrayer, prayerByKey } from '@plugins/combat/prayer/prayers';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -197,6 +198,7 @@ describe('Elvarg and a player who steps off from beside her to where she sees th
     let ticksToFirst: number;
     let bolts: number[];
     let flames: number;
+    let stood: Record<string, unknown>;
 
     beforeAll(async () => {
         const scene = await Scene.create({ seed: 124 });
@@ -231,30 +233,33 @@ describe('Elvarg and a player who steps off from beside her to where she sees th
             }
             flames = heardOf(FLAME_SOUND).length;
 
-            /** Whether she comes beside the tile, going straight at it as monsters do. */
-            const comesTo = (tile: Position): boolean => {
+            /** Where she comes to a stand, going straight at the tile as monsters do; null if she comes beside it. */
+            const standsShortOf = (tile: Position): Position | null => {
                 const { size, pathfinding } = elvarg;
-                for (let at = elvarg.position, steps = 0; steps < 40; steps++) {
+                let at = elvarg.position;
+                for (let steps = 0; steps < 40; steps++) {
                     const gapX = Math.max(tile.x - (at.x + size - 1), at.x - tile.x, 0);
                     const gapY = Math.max(tile.y - (at.y + size - 1), at.y - tile.y, 0);
                     if (gapX + gapY <= 2) {
-                        return true;
+                        return null;
                     }
                     const next = pathfinding.naiveStep(at, tile);
                     if (!next) {
-                        return false;
+                        return at;
                     }
                     at = next;
                 }
-                return false;
+                return at;
             };
+            const seesFrom = (from: Position, tile: Position): boolean => hasLineOfSight(from, tile, elvarg.size, 1, player.instance);
             const { x, y } = elvarg.position;
             const hidden: Position[] = [];
             for (let dx = -BREATHES_TO; dx < elvarg.size + BREATHES_TO; dx++) {
                 for (let dy = -BREATHES_TO; dy < elvarg.size + BREATHES_TO; dy++) {
                     const tile = new Position(x + dx, y + dy, 0);
-                    const seesIt = hasLineOfSight(elvarg.position, tile, elvarg.size, 1, player.instance);
-                    if (canStandAt(player.instance, tile) && seesIt && !comesTo(tile)) {
+                    const stands = canStandAt(player.instance, tile) ? standsShortOf(tile) : null;
+                    // Over the ruin that stops her, too
+                    if (stands && seesFrom(elvarg.position, tile) && seesFrom(stands, tile)) {
                         hidden.push(tile);
                     }
                 }
@@ -266,6 +271,9 @@ describe('Elvarg and a player who steps off from beside her to where she sees th
             bolts = heardOf(BOLT_SOUND).filter(tick => tick >= left);
             ticksToFirst = bolts[0] - left;
             expect([player.position.x, player.position.y]).toEqual([hidden[0].x, hidden[0].y]);
+            // What there is to say of it, should no bolt have come
+            const { target, breathMode } = combatStateOf(elvarg);
+            stood = { at: elvarg.position.key, sees: seesFrom(elvarg.position, hidden[0]), fights: target === player, breathMode };
         } finally {
             await scene.destroy();
         }
@@ -276,6 +284,7 @@ describe('Elvarg and a player who steps off from beside her to where she sees th
     });
 
     it('sends her bolt after them within two of her turns, and turn after turn', () => {
+        expect({ bolts: bolts.length > 0, ...stood }).toMatchObject({ bolts: true, sees: true, fights: true });
         expect(ticksToFirst).toBeLessThanOrEqual(2 * TURN + 1);
         // A turn of hers is spent walking at them now and then, and never two
         expect(bolts.length).toBeGreaterThanOrEqual(5);
