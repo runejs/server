@@ -20,22 +20,26 @@ import { whileLoading } from './visits';
  * 15532 to 15537, three times). Taken out it is gone in the answer's own tick, for nothing (ticks 15545 to 15548).
  */
 
-/** human_poh_build, human_poh_build_floor and human_poh_build_wall; how a plant is planted is 2009scape's. */
-const BUILD: Record<Way, number> = { middle: 3676, floor: 3683, wall: 3684, plant: 3691 };
 /**
- * The hammering: recorded for a piece of wood.
+ * human_poh_build, human_poh_build_floor and human_poh_build_wall; and human_pray for guards and what fills an oubliette, which come without a sound (OSRS, rsprox
+ * 2857 to 2904, 60 pieces).
+ */
+const BUILD: Record<Way, number> = { middle: 3676, floor: 3683, wall: 3684, plant: 3691, summon: 645 };
+/**
+ * The hammering: the same for all that is recorded, a marble attack stone, a cage of bones and a glove rack too.
  *
- * UNVERIFIED (MF-116): that everything sounds so but a plant, which makes none; and 3691 for a plant, 2009scape's. The cache has poh_build_stone,
- * poh_build_metal and poh_cloth besides. A recording of a fireplace, a rug, a portal and a plant would settle them.
+ * UNVERIFIED (MF-116): that cloth sounds so as well; that a plant makes no sound, and 3691 for it, 2009scape's. A recording of a rug and of a plant would
+ * settle them.
  */
 const HAMMERING = 'rs:sound/poh_build_wood';
+const SILENT: Way[] = ['plant', 'summon'];
 const REMOVE = 3685;
 /** Between one nail and the next. */
 const NAIL_TICKS = 3;
 
 const showWork = (player: Player, { way }: Spot): void => {
     player.playAnimation(BUILD[way]);
-    if (way !== 'plant') {
+    if (!SILENT.includes(way)) {
         player.playSound(HAMMERING);
     }
 };

@@ -37,12 +37,13 @@ const godOf = (room: OwnedRoom): string =>
         .spots.flatMap(({ key, pieces }) => pieces.filter(piece => piece.key === room.pieces[key]))
         .find(({ god }) => god)?.god ?? 'saradomin';
 
-/** What stands in a room where the map has this object: the same, another, or null for nothing. */
+/** What stands in a room where the map has this object: the same, another, or null for nothing; a guard that is about does not stand there. */
 export const standsFor = (
     { objectId, orientation }: Pick<LandscapeObject, 'objectId' | 'orientation'>,
     house: OwnedHouse,
     room: OwnedRoom,
     building: boolean,
+    manned = false,
 ): number | null => {
     const style = styles[house.style];
     const kind = kindOf(room);
@@ -56,6 +57,9 @@ export const standsFor = (
     const spot = spotOf(kind, objectId);
     if (spot) {
         const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key]);
+        if (manned && piece?.npc) {
+            return null;
+        }
         const lived = building ? undefined : piece?.lived;
         const objects = lived ?? piece?.looks?.[room.directed?.[spot.key] ?? godOf(room)] ?? piece?.objects;
         const built = !outside && piece?.inside !== undefined ? piece.inside : objects?.[spot.hotspots.indexOf(objectId)];
@@ -88,6 +92,8 @@ const homes = new WeakMap<WorldInstance, Home>();
 
 export class Home {
     public readonly instance: WorldInstance;
+    /** Whether the monsters of its dungeon are about, and not in their places as things (dungeon.ts). */
+    public manned = false;
 
     public constructor(
         public readonly owner: Player,
@@ -147,7 +153,7 @@ export class Home {
     /** Puts in place of one of the map's objects what should stand for it now. */
     private stand(object: LandscapeObject): void {
         const room = this.roomOf(object);
-        const instead = room ? standsFor(object, this.house, room, this.building) : object.objectId;
+        const instead = room ? standsFor(object, this.house, room, this.building, this.manned) : object.objectId;
         const { mods } = this.instance.getTileModifications(new Position(object.x, object.y, object.level));
         const alike = ({ type, orientation }: LandscapeObject): boolean => type === object.type && orientation === object.orientation;
         const standing = mods.spawnedObjects.find(alike);

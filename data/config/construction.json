@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2565, 2567, 2568, 2566, 2570, 2571, 2572, 2573, 2574 and 2575 (25 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'within' the one it is walled in by, which must be built first; 'below' is a room of the dungeon; 'lived' is what stands there but while building; 'open' what it is while it stands open; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2565, 2567, 2568, 2566, 2570, 2571, 2572, 2573, 2574 and 2575 (25 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'within' the one it is walled in by, which must be built first; 'below' is a room of the dungeon; 'lived' is what stands there but while building; 'open' what it is while it stands open; 'npc' who it is while challenge mode is on; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -4774,7 +4774,7 @@
             ]
         },
         "guards": {
-            "way": "middle",
+            "way": "summon",
             "pieces": [
                 {
                     "key": "skeleton_guard",
@@ -4784,7 +4784,8 @@
                     "materials": {
                         "rs:coins": 50000
                     },
-                    "objects": [13366]
+                    "objects": [13366],
+                    "npc": "rs:skeleton:3581"
                 },
                 {
                     "key": "guard_dog",
@@ -4794,7 +4795,8 @@
                     "materials": {
                         "rs:coins": 75000
                     },
-                    "objects": [13367]
+                    "objects": [13367],
+                    "npc": "rs:guard_dog:3582"
                 },
                 {
                     "key": "hobgoblin_guard",
@@ -4804,7 +4806,8 @@
                     "materials": {
                         "rs:coins": 100000
                     },
-                    "objects": [13368]
+                    "objects": [13368],
+                    "npc": "rs:hobgoblin:3583"
                 },
                 {
                     "key": "baby_red_dragon",
@@ -4814,7 +4817,8 @@
                     "materials": {
                         "rs:coins": 150000
                     },
-                    "objects": [13372]
+                    "objects": [13372],
+                    "npc": "rs:baby_red_dragon"
                 },
                 {
                     "key": "huge_spider",
@@ -4824,7 +4828,8 @@
                     "materials": {
                         "rs:coins": 200000
                     },
-                    "objects": [13370]
+                    "objects": [13370],
+                    "npc": "rs:huge_spider"
                 },
                 {
                     "key": "troll_guard",
@@ -4834,7 +4839,8 @@
                     "materials": {
                         "rs:coins": 1000000
                     },
-                    "objects": [13369]
+                    "objects": [13369],
+                    "npc": "rs:troll:3584"
                 },
                 {
                     "key": "hellhound",
@@ -4844,7 +4850,8 @@
                     "materials": {
                         "rs:coins": 5000000
                     },
-                    "objects": [13371]
+                    "objects": [13371],
+                    "npc": "rs:hellhound:3586"
                 }
             ]
         },
@@ -4996,7 +5003,7 @@
             ]
         },
         "cages": {
-            "way": "middle",
+            "way": "wall",
             "pieces": [
                 {
                     "key": "oak_cage",
@@ -5054,7 +5061,7 @@
             ]
         },
         "oubliette_floors": {
-            "way": "floor",
+            "way": "summon",
             "pieces": [
                 {
                     "key": "spikes",
@@ -5097,7 +5104,8 @@
                     "materials": {
                         "rs:coins": 150000
                     },
-                    "objects": [13338, 13339, 13340, -1, 13373]
+                    "objects": [13338, 13339, 13340, -1, 13373],
+                    "npc": "rs:rocnar"
                 }
             ]
         },
@@ -5137,7 +5145,7 @@
             ]
         },
         "guardians": {
-            "way": "middle",
+            "way": "summon",
             "pieces": [
                 {
                     "key": "demon",
@@ -5147,7 +5155,8 @@
                     "materials": {
                         "rs:coins": 500000
                     },
-                    "objects": [13378]
+                    "objects": [13378],
+                    "npc": "rs:demon:3593"
                 },
                 {
                     "key": "kalphite_soldier",
@@ -5157,7 +5166,8 @@
                     "materials": {
                         "rs:coins": 750000
                     },
-                    "objects": [13374]
+                    "objects": [13374],
+                    "npc": "rs:kalphite_soldier:3589"
                 },
                 {
                     "key": "tok_xil",
@@ -5167,7 +5177,8 @@
                     "materials": {
                         "rs:coins": 5000000
                     },
-                    "objects": [13377]
+                    "objects": [13377],
+                    "npc": "rs:tok_xil:3592"
                 },
                 {
                     "key": "dagannoth",
@@ -5177,7 +5188,8 @@
                     "materials": {
                         "rs:coins": 7500000
                     },
-                    "objects": [13376]
+                    "objects": [13376],
+                    "npc": "rs:dagannoth:3591"
                 },
                 {
                     "key": "steel_dragon",
@@ -5187,7 +5199,8 @@
                     "materials": {
                         "rs:coins": 10000000
                     },
-                    "objects": [13375]
+                    "objects": [13375],
+                    "npc": "rs:steel_dragon:3590"
                 }
             ]
         },

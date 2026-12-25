@@ -3,6 +3,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
 import { schedule } from '@engine/world/task';
 import type { LandscapeObject } from '@runejs/filestore';
+import { modeOf } from './dungeon';
 import { type Home, homeOf } from './home';
 import { roomAt } from './owned-house';
 import { type Piece, piecesOf } from './rooms';
@@ -73,6 +74,10 @@ const openFromBelow = (home: Home, ladder: LandscapeObject): void => {
 
 const climbLadder: objectInteractionActionHandler = async ({ player, object }) => {
     const home = homeOf(player);
+    if (home && home.owner !== player && modeOf(home)) {
+        player.sendMessage('Only the house owner can open the trapdoor from below during challenge mode.');
+        return;
+    }
     if (home && !player.delayManager.isDelayed()) {
         openFromBelow(home, object);
         await goThrough(player, home, 1);

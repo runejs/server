@@ -71,7 +71,8 @@ export const hindrance = (player: Player, { way }: Pick<Spot, 'way'>, piece: Pie
     if (way === 'plant') {
         return filledCan(player) < 0 ? 'You need a watering can to plant this.' : null;
     }
-    return toolMissing(player);
+    // "A saw and hammer is not required to hire guards" (runescape.wiki's Dungeon (player-owned house), 1 June 2010)
+    return piece.npc ? null : toolMissing(player);
 };
 
 /** Takes the materials, but for the nails, which are hammered in one by one; the caller has looked that they are all there. */

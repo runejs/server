@@ -1,6 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
-import { GROUND_PLANE, type OwnedHouse, type OwnedRoom } from '@plugins/skills/construction/owned-house';
+import { type OwnedHouse, type OwnedRoom, planeOf } from '@plugins/skills/construction/owned-house';
 import { arriveHome } from '@plugins/skills/construction/visits';
 import type { EntityView, PlayerChannel } from '../player';
 import type { Scene } from '../scene';
@@ -27,13 +27,13 @@ export class AtHome {
     }
 
     /** Gives the player a house of the first garden and these rooms, and puts them in it, by its portal. */
-    public async settle(rooms: Omit<OwnedRoom, 'level'>[], building = false): Promise<void> {
+    public async settle(rooms: (Omit<OwnedRoom, 'level'> & Partial<Pick<OwnedRoom, 'level'>>)[], building = false): Promise<void> {
         this.self.savedMetadata.house = {
             town: 'rimmington',
             style: 'basic_wood',
             rooms: [
                 { kind: 'garden', x: 0, y: 0, level: 0, turn: 1, pieces: { centrepiece: 'exit_portal' } },
-                ...rooms.map(room => ({ ...room, level: 0 })),
+                ...rooms.map(room => ({ level: 0, ...room })),
             ],
         } satisfies OwnedHouse;
         await this.goHome(building);
@@ -46,8 +46,9 @@ export class AtHome {
     }
 
     /** Puts the player on a tile of the room at this place of the house. */
-    public async standIn(room: { x: number; y: number }, tile: { x: number; y: number }): Promise<void> {
-        this.self.teleport(new Position(GARDEN.x + room.x * 8 + tile.x, GARDEN.y + room.y * 8 + tile.y, GROUND_PLANE), true, true);
+    public async standIn(room: { x: number; y: number; level?: number }, tile: { x: number; y: number }): Promise<void> {
+        const plane = planeOf({ level: room.level ?? 0 });
+        this.self.teleport(new Position(GARDEN.x + room.x * 8 + tile.x, GARDEN.y + room.y * 8 + tile.y, plane), true, true);
         await this.time.advance(3);
     }
 

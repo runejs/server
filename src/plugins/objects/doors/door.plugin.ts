@@ -38,6 +38,9 @@ const BIG_DOOR = { open: 46, close: 45 };
 // UNVERIFIED (MT-42): shutting it is not recorded. A recording of it would settle the sound.
 const CREAKY_DOOR = { open: 56, close: 49 };
 
+/** nicedoor_open. */
+const HOUSE_DUNGEON = { open: 81, close: 81 };
+
 /**
  * How long a door the player swung stays that way before it swings back by itself: the duration 2004Scape's door
  * scripts give `loc_del` and `loc_add`, five minutes.
@@ -432,6 +435,12 @@ export const doors: DoorConfig[] = [
         open: 13121,
         hinge: 'RIGHT',
     },
+    // The doors of a house's dungeon, of oak, of steel and of marble (dungeon-doors.plugin.ts), heard the same opening and shutting: OSRS, rsprox 2881 ticks 4220
+    // and 4540
+    ...[13344, 13346, 13348].flatMap((left): DoorConfig[] => [
+        { closed: left, open: left + 6, hinge: 'LEFT', sounds: HOUSE_DUNGEON },
+        { closed: left + 1, open: left + 7, hinge: 'RIGHT', sounds: HOUSE_DUNGEON },
+    ]),
 ];
 
 /** Whether the map itself has the object on the tile. */

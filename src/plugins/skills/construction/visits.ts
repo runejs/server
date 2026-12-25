@@ -66,6 +66,8 @@ interface HouseWatcher {
     out?: (player: Player) => void;
     /** The house is about to be put together anew round its owner. */
     anew?: (owner: Player) => void;
+    /** Building mode has gone on or off. */
+    built?: (home: Home) => void;
 }
 const watchers: HouseWatcher[] = [];
 export const watchHouses = (watcher: HouseWatcher): void => void watchers.push(watcher);
@@ -174,5 +176,6 @@ export const setBuildingMode = (player: Player, home: Home, building: boolean): 
         home.building = building;
         home.compose();
         player.teleport(arrivalIn(home), true, true);
+        watchers.forEach(({ built }) => built?.(home));
     });
 };

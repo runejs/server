@@ -105,6 +105,8 @@ const doubleDoors = [
         closed: [13118, 13119],
         open: [13120, 13121],
     },
+    // And of its dungeon: oak, steel and marble (dungeon-doors.plugin.ts)
+    ...[13344, 13346, 13348].map(left => ({ closed: [left, left + 1], open: [left + 6, left + 7] })),
 ];
 
 const closingDelta = {

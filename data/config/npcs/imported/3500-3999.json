@@ -1939,7 +1939,7 @@
             "colours": [[68, 43076], [9152, 8125], [5231, 7386]]
         },
         "killable": true,
-        "respawn_time": 140,
+        "respawn_time": 31,
         "skills": {
             "hitpoints": 29,
             "attack": 15,
@@ -1971,150 +1971,12 @@
                 "attack": 776,
                 "defend": 779,
                 "death": 777
-            }
+            },
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:bronze_arrow",
-                "frequency": "7/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:bronze_arrow",
-                "frequency": "4/128",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:iron_arrow",
-                "frequency": "4/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:air_rune",
-                "frequency": "2/128",
-                "amount": 15,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:earth_rune",
-                "frequency": "2/128",
-                "amount": 3,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:fire_rune",
-                "frequency": "2/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:chaos_rune",
-                "frequency": "2/128",
-                "amount": 3,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_rune",
-                "frequency": "1/128",
-                "amount": 3,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_arrow",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "table": "rs:herb_drop_table",
-                "frequency": "21/128",
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "18/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "15/128",
-                "amount": 12,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "7/128",
-                "amount": 4,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "4/128",
-                "amount": 16,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "4/128",
-                "amount": 25,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "4/128",
-                "amount": 33,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "1/128",
-                "amount": 48,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:iron_dagger",
-                "frequency": "6/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:fire_talisman",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:iron_ore",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grain",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "table": "rs:gem_drop_table",
-                "frequency": "1/128",
-                "group": "main"
-            },
-            {
-                "maker": "rs:clue_scroll_easy",
-                "frequency": "1/128"
-            }
-        ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:guard_dog:3582": {
         "cache": {
@@ -2129,7 +1991,7 @@
             "colours": [[45, 5272], [16, 5392], [8, 3594], [9137, 5272]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 31,
         "skills": {
             "hitpoints": 49,
             "attack": 35,
@@ -2157,16 +2019,12 @@
                 "attack": 909,
                 "defend": 912,
                 "death": 911
-            }
+            },
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "as its twin rs:guard_dog (same name and level): 2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key is the treasure trails' own"
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:hobgoblin:3583": {
         "cache": {
@@ -2179,7 +2037,49 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[28, 5392], [6554, 3619], [6808, 4510], [8078, 4510], [5309, 5392]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 62,
+            "attack": 45,
+            "strength": 43,
+            "defence": 43,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 8,
+            "strength": 10
+        },
+        "defensive_stats": {
+            "stab": 1,
+            "slash": 1,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 164,
+            "defend": 165,
+            "death": 167
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 469,
+                "defend": 472,
+                "death": 471
+            },
+            "aggressive": true,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0,
+            "aggression_radius": 1
+        },
+        "respawn_time": 31,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:troll:3584": {
         "cache": {
@@ -2222,8 +2122,18 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1
-        }
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            },
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0
+        },
+        "respawn_time": 31,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:huge_spider": {
         "cache": {
@@ -2276,8 +2186,13 @@
                 "attack": 537,
                 "defend": 539,
                 "death": 538
-            }
-        }
+            },
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0
+        },
+        "respawn_time": 31,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:hellhound:3586": {
         "cache": {
@@ -2292,7 +2207,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 178,
+        "respawn_time": 31,
         "skills": {
             "hitpoints": 116,
             "attack": 105,
@@ -2320,20 +2235,12 @@
                 "attack": 488,
                 "defend": 487,
                 "death": 512
-            }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
             },
-            {
-                "maker": "rs:clue_scroll_hard",
-                "frequency": "1/64"
-            }
-        ],
-        "drop_source": "as its twin rs:hellhound (same name and level): 2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64)"
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0
+        },
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:ogre:3587": {
         "cache": {
@@ -2583,8 +2490,13 @@
                 "attack": 405,
                 "defend": 407,
                 "death": 406
-            }
-        }
+            },
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0
+        },
+        "respawn_time": 31,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:kalphite_soldier:3589": {
         "cache": {
@@ -2655,253 +2567,13 @@
                 "defend": 569,
                 "death": 568
             },
-            "poison_severity": 20
+            "poison_severity": 20,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:steel_full_helm",
-                "frequency": "4/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_scimitar",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_axe",
-                "frequency": "4/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:mithril_chainbody",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:mithril_sq_shield",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:adamant_med_helm",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:fire_rune",
-                "frequency": "1/128",
-                "amount": 30,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:fire_rune",
-                "frequency": "8/128",
-                "amount": 60,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:chaos_rune",
-                "frequency": "5/128",
-                "amount": 12,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:death_rune",
-                "frequency": "3/128",
-                "amount": 3,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_rune",
-                "frequency": "2/128",
-                "amount": 1,
-                "amountMax": 4,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_guam",
-                "frequency": "1/512",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_marrentill",
-                "frequency": "1/682.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_tarromin",
-                "frequency": "1/910.2",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_harralander",
-                "frequency": "1/1170.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_ranarr",
-                "frequency": "1/1489.5",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_irit",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_avantoe",
-                "frequency": "1/2730.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_kwuarm",
-                "frequency": "1/3276.8",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_cadantine",
-                "frequency": "1/4096",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_lantadyme",
-                "frequency": "1/5461.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:grimy_dwarf_weed",
-                "frequency": "1/5461.3",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "7/128",
-                "amount": 10,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "29/128",
-                "amount": 40,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "40/128",
-                "amount": 120,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "10/128",
-                "amount": 200,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "1/128",
-                "amount": 450,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:waterskin_4",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_sapphire",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_emerald",
-                "frequency": "1/256",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_ruby",
-                "frequency": "1/512",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:chaos_talisman",
-                "frequency": "1/1365.33",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_talisman",
-                "frequency": "1/1365.33",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_diamond",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "1/4096",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key:987",
-                "frequency": "1/4096",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key",
-                "frequency": "1/4096",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_spear",
-                "frequency": "1/65536",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:shield_left_half",
-                "frequency": "1/131072",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_spear",
-                "frequency": "1/174762.67",
-                "amount": 1,
-                "group": "main"
-            }
-        ],
-        "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not",
-        "respawn_time": 25
+        "respawn_time": 101,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:steel_dragon:3590": {
         "extends": "rs:steel_dragon_base",
@@ -2919,300 +2591,17 @@
             "scale_x": 96,
             "scale_y": 96
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones_dragon",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
-                "itemKey": "rs:steel_bar",
-                "frequency": "always",
-                "amount": 5
-            },
-            {
-                "itemKey": "rs:dragon_plateskirt",
-                "frequency": "1/512",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_platelegs",
-                "frequency": "1/512",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_dart:p",
-                "frequency": "7/128",
-                "amount": 12,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_mace",
-                "frequency": "4/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:adamant_kiteshield",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_knife",
-                "frequency": "3/128",
-                "amount": 7,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_axe",
-                "frequency": "2/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_full_helm",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:blood_rune",
-                "frequency": "19/128",
-                "amount": 20,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "20/128",
-                "amount": 7,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:runite_bolt",
-                "frequency": "6/128",
-                "amount": 2,
-                "amountMax": 12,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:soul_rune",
-                "frequency": "5/128",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "17/128",
-                "amount": 470,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "5/128",
-                "amount": 650,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:super_attack_3",
-                "frequency": "13/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:runite_limbs",
-                "frequency": "8/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:runite_bar",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:super_defence_2",
-                "frequency": "3/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:curry",
-                "frequency": "1/128",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:curry",
-                "frequency": "1/128",
-                "amount": 2,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:coins",
-                "frequency": "1/195.05",
-                "amount": 3000,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_sapphire",
-                "frequency": "1/110.7",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key:987",
-                "frequency": "1/193.61",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:half_of_a_key",
-                "frequency": "1/193.61",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_emerald",
-                "frequency": "1/221.41",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_ruby",
-                "frequency": "1/442.81",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:runite_bar",
-                "frequency": "1/819.2",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_rune",
-                "frequency": "1/1365.33",
-                "amount": 67,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_2h_sword",
-                "frequency": "1/1365.33",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_battleaxe",
-                "frequency": "1/1365.33",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:law_rune",
-                "frequency": "1/2048",
-                "amount": 45,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:death_rune",
-                "frequency": "1/2048",
-                "amount": 45,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:steel_arrow",
-                "frequency": "1/2048",
-                "amount": 150,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_arrow",
-                "frequency": "1/2048",
-                "amount": 42,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:adamant_javelin",
-                "frequency": "1/2048",
-                "amount": 20,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_sq_shield",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragonstone",
-                "frequency": "1/2048",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:silver_ore:noted",
-                "frequency": "1/2048",
-                "amount": 100,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:nature_talisman",
-                "frequency": "1/1180.83",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:uncut_diamond",
-                "frequency": "1/1771.24",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_kiteshield",
-                "frequency": "1/4096",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_med_helm",
-                "frequency": "1/4096",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_spear",
-                "frequency": "1/4056.39",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:rune_javelin",
-                "frequency": "1/3542.49",
-                "amount": 5,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:shield_left_half",
-                "frequency": "1/8112.77",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "itemKey": "rs:dragon_spear",
-                "frequency": "1/10817.03",
-                "amount": 1,
-                "group": "main"
-            },
-            {
-                "maker": "rs:clue_scroll_hard",
-                "frequency": "1/64"
-            }
-        ],
-        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 64 is OSRS's of today); left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
+        "combat": {
+            "aggressive": true,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0,
+            "aggression_radius": 3
+        },
+        "respawn_time": 101,
+        "drop_table": [],
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)",
+        "___unverified": "UNVERIFIED (MF-161): how it fights in a house, which nobody recorded: as its kind elsewhere. A film of it in a treasure room would settle it"
     },
     "rs:dagannoth:3591": {
         "cache": {
@@ -3226,7 +2615,50 @@
             },
             "options": [null, "Attack", null, null, null],
             "colours": [[10291, 5165], [10287, 5161], [10283, 5157], [10279, 5281]]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 142,
+            "attack": 114,
+            "strength": 117,
+            "defence": 98,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 50,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 50,
+            "crush": 50,
+            "magic": 50,
+            "ranged": 50
+        },
+        "animations": {
+            "attack": 1341,
+            "defend": 1340,
+            "death": 1342
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "stab",
+            "sounds": {
+                "attack": 1615,
+                "defend": 1622,
+                "death": 1621
+            },
+            "aggressive": true,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0,
+            "aggression_radius": 3
+        },
+        "respawn_time": 101,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)",
+        "___unverified": "UNVERIFIED (MF-161): how it fights in a house, which nobody recorded: as its kind elsewhere. A film of it in a treasure room would settle it"
     },
     "rs:tok_xil:3592": {
         "cache": {
@@ -3303,8 +2735,19 @@
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
-        }
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            },
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0
+        },
+        "respawn_time": 101,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)",
+        "___unverified": "UNVERIFIED (MF-161): how it fights in a house, which nobody recorded: as its kind elsewhere. A film of it in a treasure room would settle it"
     },
     "rs:demon:3593": {
         "cache": {
@@ -3319,7 +2762,48 @@
             "options": [null, "Attack", null, null, null],
             "scale_x": 65,
             "scale_y": 65
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 79,
+            "attack": 68,
+            "strength": 70,
+            "defence": 71,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": -10,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 64,
+            "defend": 65,
+            "death": 67
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "demon": true,
+            "sounds": {
+                "attack": 400,
+                "defend": 404,
+                "death": 403
+            },
+            "aggressive": true,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0,
+            "aggression_radius": 2
+        },
+        "respawn_time": 101,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:rocnar": {
         "cache": {
@@ -3332,7 +2816,49 @@
                 "walk": 3708
             },
             "options": [null, "Attack", null, null, null]
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 80,
+            "strength": 80,
+            "defence": 80,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 6,
+            "attack": 22,
+            "strength": 20
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 3709,
+            "defend": 3710,
+            "death": 3711
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 936,
+                "defend": 961,
+                "death": 960
+            },
+            "aggressive": true,
+            "hunts_any_level": true,
+            "ignores_tolerance": true,
+            "experience_share": 0,
+            "aggression_radius": 2
+        },
+        "respawn_time": 31,
+        "___source": "no experience (runescape.wiki's Dungeon (player-owned house), 2010; the owner's skills stand still in OSRS, rsprox 2877) and nothing dropped (none in rsprox 2877), and back after so long (rsprox 2872, 2877, 2904)"
     },
     "rs:toy_soldier": {
         "cache": {

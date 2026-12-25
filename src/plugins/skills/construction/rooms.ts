@@ -25,6 +25,8 @@ export interface Piece {
     looks?: Record<string, number[]>;
     /** What stands there instead, but while the house is being built: a trap nobody sees (poh_trap_1_hidden). */
     lived?: number[];
+    /** Who it is once challenge mode is on: a dungeon's guard. */
+    npc?: string;
     /** What it is while it stands open: a trapdoor. */
     open?: number;
     /** What it is while it burns: the lamps of a chapel are lit one by one. */
@@ -51,8 +53,8 @@ export const looksOf = ({ objects, inside, looks = {}, lived = [], open, lit }: 
     ...[inside, open, lit].filter(id => id !== undefined),
 ];
 
-/** How it is built, which the player's movements show: at table height, on the floor, high against a wall, or planted. */
-export type Way = 'middle' | 'floor' | 'wall' | 'plant';
+/** How it is built, which the player's movements show: at table height, on the floor, high against a wall, planted, or called up in a dungeon. */
+export type Way = 'middle' | 'floor' | 'wall' | 'plant' | 'summon';
 
 /** A place to build on. Everything of a kind in the room is one: eight curtains, two bookcases, a rug of sixteen parts. */
 export interface Spot {
