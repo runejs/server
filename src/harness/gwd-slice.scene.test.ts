@@ -382,9 +382,14 @@ describeWithGwd('the God Wars Dungeon, Bandos', () => {
         jest.restoreAllMocks();
         const dying = listen();
         void die(graardor, me());
+        // He falls the tick after the blow, or the one after that when he was on his way (monster-falls.scene)
+        const falling = await time.until({
+            observation: 'npc.animation',
+            where: { index: graardor.worldIndex, animation: 7020 },
+            maxTicks: 3,
+        });
+        expect(falling.observations.some(o => o.type === 'npc.animation' && o.animation === 7020)).toBe(true);
         // His death runs 8 ticks from its sequence before he is gone (captured, 76 of 76), his 7020 played out
-        const falling = (await time.advance(1)).observations;
-        expect(falling.some(o => o.type === 'npc.animation' && o.index === graardor.worldIndex)).toBe(true);
         let gone = 0;
         while (graardor.exists && gone < 12) {
             await time.advance(1);
