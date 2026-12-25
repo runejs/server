@@ -25,16 +25,16 @@ const searchNest: itemInteractionActionHandler = ({ player, itemSlot, itemDetail
     }
 
     const empty = findItem(EMPTY_NEST);
-    const found = findItem(contents);
+    const found = findItem(contents.item);
     if (!empty || !found) {
         return;
     }
 
     player.inventory.set(itemSlot, { itemId: empty.gameId, amount: 1 });
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, itemSlot, { itemId: empty.gameId, amount: 1 });
-    player.giveItem(found.gameId);
-    if (SEED_TAKEN[contents]) {
-        player.sendMessage(`You take ${SEED_TAKEN[contents]} out of the bird's nest.`);
+    player.giveItem({ itemId: found.gameId, amount: contents.amount ?? 1 });
+    if (SEED_TAKEN[contents.item]) {
+        player.sendMessage(`You take ${SEED_TAKEN[contents.item]} out of the bird's nest.`);
     }
 };
 

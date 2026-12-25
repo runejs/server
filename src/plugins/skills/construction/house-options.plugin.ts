@@ -14,7 +14,7 @@ import { expelGuests, guestsOf, leaveHouse, setBuildingMode } from './visits';
  */
 const HOUSE_OPTIONS = 398;
 const OPEN_BUTTON = 5;
-const Button = { off: 1, leave: 13, on: 14, expel: 15 };
+const Button = { off: 1, leave: 13, on: 14, expel: 15, underExpel: 5 };
 const BUILDING_VARP = 261;
 const ROOMS_VARP = 262;
 
@@ -99,6 +99,6 @@ export default {
         { type: 'button', widgetId: widgets.settingsTab, buttonIds: OPEN_BUTTON, handler: open },
         { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: [Button.on, Button.off], handler: toggle },
         { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: Button.leave, handler: leave },
-        { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: Button.expel, handler: expel },
+        { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: [Button.expel, Button.underExpel], handler: expel },
     ],
 } satisfies ContentPlugin;
