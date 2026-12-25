@@ -88,6 +88,14 @@ export default {
             walkTo: true,
             handler: openMarketDoor,
         },
-        { type: 'npc_interaction', npcs: GATE_KEEPER, options: 'talk-to', walkTo: true, handler: talkToGateKeeper },
+        {
+            type: 'npc_interaction',
+            npcs: GATE_KEEPER,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: talkToGateKeeper,
+        },
     ],
 } satisfies ContentPlugin;
