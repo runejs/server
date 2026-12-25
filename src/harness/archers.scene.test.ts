@@ -18,7 +18,7 @@ const said = (seen: Observation[], type: string): Observation[] => seen.filter(e
 /** Who holds a bow shoots it: Lost City 377's archer, guard and tower archers, and tip.it of 12 October 2006 of the archer and the towers. */
 describe.each([
     // Up on Ardougne castle's roof, and by the Ranging Guild's door
-    { who: 'rs:archer', at: { x: 2577, y: 3292, level: 2 }, launch: 18, arrow: 9, animation: HUMAN_BOW, sound: 2693 },
+    { who: 'rs:archer', at: { x: 2582, y: 3284, level: 2 }, launch: 18, arrow: 9, animation: HUMAN_BOW, sound: 2693 },
     { who: 'rs:guard:678', at: { x: 2668, y: 3420, level: 0 }, launch: 18, arrow: 9, animation: HUMAN_BOW, sound: 2693 },
     // Falador's guard with the crossbow: his bolt, where he shot arrows
     { who: 'rs:guard:3229', at: { x: 2965, y: 3380, level: 0 }, launch: undefined, arrow: 27, animation: 427, sound: 2695 },
@@ -35,12 +35,9 @@ describe.each([
         scene.placePlayer({ at, skills: ALL, settings: { autoRetaliateEnabled: false } });
         ({ time } = await scene.begin());
         const player = scene.world.findPlayer(scene.username)!;
-        const place = [
-            [APART, 0],
-            [-APART, 0],
-            [0, APART],
-            [0, -APART],
-        ]
+        const place = [...Array((2 * APART + 1) ** 2).keys()]
+            .map(i => [(i % (2 * APART + 1)) - APART, Math.floor(i / (2 * APART + 1)) - APART])
+            .filter(([dx, dy]) => Math.max(Math.abs(dx), Math.abs(dy)) === APART)
             .map(([dx, dy]) => new Position(at.x + dx, at.y + dy, at.level))
             .find(tile => canStandAt(player.instance, tile) && hasLineOfSight(player.position, tile, 1, 1, player.instance))!;
         archer = await scene.world.spawnNpc(who, place, 'SOUTH', 0, null, { respawn: false });
@@ -62,7 +59,7 @@ describe.each([
         expect(said(seen, 'message.CreateProjectile').map(({ gfxId }) => gfxId)).toEqual(expect.arrayContaining([arrow]));
         expect(said(seen, 'message.PlaySound').some(({ soundId }) => soundId === sound)).toBe(true);
         expect([...new Set(launched)]).toEqual(launch === undefined ? [] : [launch]);
-        expect(Math.max(Math.abs(archer.position.x - at.x), Math.abs(archer.position.y - at.y))).toBe(4);
+        expect(Math.max(Math.abs(archer.position.x - at.x), Math.abs(archer.position.y - at.y))).toBe(APART);
     });
 });
 
@@ -86,7 +83,7 @@ describe("the Ranging Guild's towers", () => {
         ({ time, player } = await scene.begin());
         const ladder = (await player.look(4)).entities.find(({ type, options }) => type === 'object' && options.includes('Climb-up'))!;
         await player.click(ladder.ref, 'Climb-up');
-        seen = (await time.advance(4)).observations;
+        seen = (await time.advance(6)).observations;
     }, 240_000);
 
     afterAll(async () => {
@@ -136,7 +133,9 @@ describe("the Ranging Guild's towers", () => {
         120_000,
     );
 
-    it('are cheered once cleared, and manned again thirty ticks later', async () => {
+    it('are cheered once cleared, by all three at once too, and manned again thirty ticks later', async () => {
+        self().teleport(new Position(FOOT.x, FOOT.y, 2));
+        await time.advance(2);
         for (const archer of archers(TOWERS.north)) {
             dealDamage(archer, { damage: hitpointsOf(archer), source: self() });
         }
@@ -145,10 +144,21 @@ describe("the Ranging Guild's towers", () => {
         expect(defeated).toBeDefined();
         expect(archers(TOWERS.north)).toEqual([]);
         const later = (await time.advance(REINFORCED_AFTER)).observations;
+        expect(said(heard, 'npc.chat').filter(({ text }) => text === defeated.text)).toHaveLength(1);
         const [reinforced] = said(later, 'npc.chat').filter(
             ({ text }) => text === 'The north tower has received reinforcements, kill them quickly!',
         );
         expect(reinforced.tick - defeated.tick).toBe(REINFORCED_AFTER);
         expect(archers(TOWERS.north)).toHaveLength(3);
     }, 120_000);
+
+    it('are left by the ladder again', async () => {
+        const ladder = (await player.look(4)).entities.find(({ type, options }) => type === 'object' && options.includes('Climb-down'))!;
+        await player.click(ladder.ref, 'Climb-down');
+        await time.advance(6);
+        expect(self().position.level).toBe(0);
+        expect((await player.look(1)).chat.map(({ text }) => text)).toEqual(
+            expect.arrayContaining(['You climb up the ladder.', 'You climb down the ladder.']),
+        );
+    }, 60_000);
 });

@@ -1,6 +1,7 @@
 import type { areaEnterActionHandler } from '@engine/action/pipe/area-enter.action';
 import type { npcDeathActionHandler } from '@engine/action/pipe/npc-death.action';
 import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
+import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -46,6 +47,12 @@ const ADVISORS = Object.keys(TOWERS);
 const ARCHERS = Object.values(TOWERS).map(({ archer }) => archer);
 const TOP = 2;
 const ROAMS = 1;
+/**
+ * Where the ladder to the central tower's top sets one down, there and below.
+ *
+ * UNVERIFIED (CB-68): that one is up at once, without a hand on the ladder, is Lost City's script for these two.
+ */
+const LADDER = { x: 2667, y: 3429 };
 /** The central tower's top, the advisors at its sides. */
 const CENTRAL_TOWER: Area = { x: 2664, y: 3424, w: 9, h: 9, level: TOP };
 
@@ -71,8 +78,12 @@ const advisorComes: npcInitActionHandler = ({ npc }) => {
     void man(TOWERS[npc.key], npc);
 };
 
-const archerGone: npcDeathActionHandler = async ({ npc }) => {
-    const others = inTheInstanceOf(npc, [npc.key]).filter(other => other !== npc);
+/** The archers whose end has been told of: several may go in one tick, each while the others still lie there. */
+const gone = new WeakSet<Npc>();
+
+const archerGone: npcDeathActionHandler = ({ npc }) => {
+    gone.add(npc);
+    const others = inTheInstanceOf(npc, [npc.key]).filter(other => !gone.has(other));
     const advisor = inTheInstanceOf(npc, ADVISORS).find(({ key }) => TOWERS[key].archer === npc.key);
     if (others.length > 0 || !advisor) {
         return;
@@ -87,6 +98,13 @@ const archerGone: npcDeathActionHandler = async ({ npc }) => {
         }
     });
 };
+
+const climb =
+    (way: 'up' | 'down'): objectInteractionActionHandler =>
+    ({ player }) => {
+        player.sendMessage(`You climb ${way} the ladder.`);
+        player.teleport(new Position(LADDER.x, LADDER.y, way === 'up' ? TOP : 0));
+    };
 
 const comesUp: areaEnterActionHandler = ({ player }) => {
     for (const advisor of inTheInstanceOf(player, ADVISORS)) {
@@ -103,6 +121,22 @@ const plugin: ContentPlugin = {
         { type: 'npc_init', npcs: ADVISORS, handler: advisorComes },
         { type: 'npc_death', npcs: ARCHERS, handler: archerGone },
         { type: 'area_enter', areas: CENTRAL_TOWER, handler: comesUp },
+        {
+            type: 'object_interaction',
+            objectIds: 'rs:object/2511',
+            options: 'climb-up',
+            walkTo: true,
+            scriptArriveDelay: true,
+            handler: climb('up'),
+        },
+        {
+            type: 'object_interaction',
+            objectIds: 'rs:object/2512',
+            options: 'climb-down',
+            walkTo: true,
+            scriptArriveDelay: true,
+            handler: climb('down'),
+        },
     ],
 };
 
