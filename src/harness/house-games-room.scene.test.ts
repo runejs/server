@@ -39,7 +39,11 @@ describe("a house's games room", () => {
         await clickInView(channelOf(who), time, (await figure(who))!.ref, 'Guess-letter');
         await who.until(async () => (await channelOf(who).look(0)).interfaces.chatbox === Id.board);
     };
-    const press = (who: AtHome, letter: string): Promise<void> => who.press(Id.board, letter.charCodeAt(0) - 'A'.charCodeAt(0));
+    const press = async (who: AtHome, letter: string): Promise<void> => {
+        await who.press(Id.board, letter.charCodeAt(0) - 'A'.charCodeAt(0));
+        // The answer to a guess comes a tick after it
+        await time.advance(1);
+    };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2565 });
@@ -159,6 +163,7 @@ describe("a house's games room", () => {
         // poh_select and poh_wrong, for all about: a letter twice is no use, and a sixth is one too many
         expect(heard.map(({ id }) => id)).toEqual([970, 990, 970, 970, 970, 970, 990]);
         await host.press(Id.board, Id.guess);
+        await time.advance(1);
         expect(await word(host)).toMatch(/^_+$/);
         for (let wrong = 2; wrong < FORMS; wrong++) {
             await openBoard(host);
@@ -207,9 +212,8 @@ describe("a house's games room", () => {
             for (let shot = 1; shot <= 10; shot++) {
                 const [stick] = await who.see(...STICK);
                 await clickInView(channelOf(who), time, stick.ref, 'Hoop');
-                await time.advance(3);
                 const row = who === host ? 0 : 1;
-                expect((await board(who)).get(10 + row)).toBe(`${shot}`);
+                await who.until(async () => (await board(who)).get(10 + row) === `${shot}`, 8);
             }
             expect(who.self.position.equals(stood)).toBe(true);
         }
