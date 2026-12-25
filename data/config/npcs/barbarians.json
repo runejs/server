@@ -153,6 +153,10 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
         "metadata": {
@@ -175,6 +179,6 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[6798, 61], [8741, 8], [920, 41246], [25238, 8], [7446, 127], [4626, 8]]
         },
-        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128)"
     }
 }

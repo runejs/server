@@ -6,10 +6,12 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Item } from '@engine/world/items/item';
 import type { Area } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
+import { dropMaker } from '@plugins/combat/core/drop-makers';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import {
     type Pocket,
@@ -45,6 +47,7 @@ const POCKETS: Record<string, Pocket> = {
 };
 
 interface Find {
+    /** The item, or {@link CLUE_SCROLL}. */
     item: string;
     weight: number;
     words: string;
@@ -54,7 +57,9 @@ interface Find {
     one?: string;
 }
 
-// The wiki's easy clue scroll, 2 in 100, is left out, as in every drop table here: treasure trails are not built
+/** A clue scroll of level 1, whichever it is: Jagex's manual of 2006 (articles 1964 and 1967) has the members carry them. */
+export const CLUE_SCROLL = 'rs:clue_scroll_easy';
+
 export const FINDS: Find[] = [
     { item: 'rs:coins', weight: 15, words: 'some coins', most: 21 },
     { item: 'rs:buttons', weight: 4, words: 'some buttons' },
@@ -85,6 +90,7 @@ export const FINDS: Find[] = [
     { item: 'rs:uncut_jade', weight: 2, words: 'an uncut jade' },
     { item: 'rs:coal', weight: 2, words: 'some coal' },
     { item: 'rs:iron_ore', weight: 2, words: 'an iron ore' },
+    { item: CLUE_SCROLL, weight: 2, words: 'a clue scroll' },
     // One herb of three, 2 in 100 between them, by 6, 3 and 2 of 11
     { item: 'rs:grimy_guam', weight: 12 / 11, words: 'a herb' },
     { item: 'rs:grimy_marrentill', weight: 6 / 11, words: 'a herb' },
@@ -132,13 +138,28 @@ const find = (): Find => {
     return FINDS.find(({ weight }) => (roll -= weight) < 0) ?? FINDS[0];
 };
 
+/** What the thief gets: something else for a clue scroll while they have one already (Jagex's manual, article 1989). */
+// UNVERIFIED (MF-95): that it is another draw, and not an empty hand. A film of 2006 would settle it.
+const take = (player: Player): Find & { stack?: Item } => {
+    for (;;) {
+        const found = find();
+        if (found.item !== CLUE_SCROLL) {
+            return found;
+        }
+        const stack = dropMaker(CLUE_SCROLL)?.(player);
+        if (stack) {
+            return { ...found, stack };
+        }
+    }
+};
+
 const rob = (player: Player, { pocket, xp }: Pocket): void => {
-    const { item, words, most = 1, one } = find();
+    const { item, words, most = 1, one, stack } = take(player);
     const amount = randomBetween(1, most);
     player.playAnimation(Seq.PICKPOCKET);
     player.playSound(ThievingSound.PICK);
     player.sendMessage(`You pick the ${pocket}.`);
-    giveOrDrop(player, { itemId: gameId(item), amount });
+    giveOrDrop(player, stack ?? { itemId: gameId(item), amount });
     player.sendMessage(`You steal ${amount === 1 && one ? one : words}.`);
     player.skills.addExp('thieving', xp);
 };

@@ -2037,9 +2037,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fortress Guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:black_knight_captain": {
         "cache": {
@@ -2858,6 +2862,9 @@
             "death": 126
         },
         "combat": {
+            "falls_after": 2,
+            "death_ticks": 3,
+            "___falls_after": "From the last blow, by a spell, its own block plays out, it falls 1.2 seconds on, and it is gone with the box 3.0 seconds on: films of 12 and 18 March 2013 (N1KQVyVwFyA, 7:54.9 to 7:57.9; _Vly6Ed2PlE, 9:08.9 to 9:11.9).",
             "type": "melee",
             "attack_type": "crush",
             "max_range": 7,
@@ -5482,9 +5489,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:zombie:751": {
         "cache": {
@@ -6897,14 +6908,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:tanner": {
         "cache": {
@@ -12750,9 +12756,13 @@
                 "frequency": "1/349525.33",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Jerro\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Jerro)"
+        "drop_source": "OSRS wiki \"Sir Jerro\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, no item id on the wiki to match by: Paladin's badge (Sir Jerro)"
     },
     "rs:sir_carl": {
         "cache": {
@@ -13021,9 +13031,13 @@
                 "frequency": "1/349525.33",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Carl\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Carl)"
+        "drop_source": "OSRS wiki \"Sir Carl\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, no item id on the wiki to match by: Paladin's badge (Sir Carl)"
     },
     "rs:sir_harry": {
         "cache": {
@@ -13292,9 +13306,13 @@
                 "frequency": "1/349525.33",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Sir Harry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, no item id on the wiki to match by: Paladin's badge (Sir Harry)"
+        "drop_source": "OSRS wiki \"Sir Harry\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 62; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, no item id on the wiki to match by: Paladin's badge (Sir Harry)"
     },
     "rs:half_soulless": {
         "cache": {

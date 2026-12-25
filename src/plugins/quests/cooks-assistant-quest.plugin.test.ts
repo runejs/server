@@ -1,6 +1,6 @@
+import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import plugin from './cooks-assistant-quest.plugin';
-import { gameId } from '@engine/config/item-keys';
 
 /**
  * The journal during the quest, as the 2006 game wrote it: an ingredient still to find, one found and carried,

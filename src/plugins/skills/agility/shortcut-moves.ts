@@ -77,9 +77,9 @@ export const hasAgility = (
     return false;
 };
 
-/** A hurt of `min` to `max` hitpoints, as a slip on a shortcut deals. */
+/** A hurt of `min` to `max` hitpoints, as a slip on a shortcut deals, in the tick of the slip (WR-18). */
 export const hurt = (player: Player, [min, max]: readonly [number, number]): void => {
-    dealDamage(player, { damage: randomBetween(min, max) });
+    dealDamage(player, { damage: randomBetween(min, max), atOnce: true });
 };
 
 /**

@@ -194,7 +194,7 @@ const openChest = async ({ player, object }: ObjectInteractionAction): Promise<v
         return;
     }
     // The OSRS wiki's nature rune chest formula, as 2004Scape takes it: 12% of the hitpoints the player has now, plus three
-    dealDamage(player, { damage: Math.floor((player.skills.hitpoints.level * 12) / 100) + 3 });
+    dealDamage(player, { damage: Math.floor((player.skills.hitpoints.level * 12) / 100) + 3, atOnce: true });
 };
 
 const CHEST_OPEN_TICKS = 3;

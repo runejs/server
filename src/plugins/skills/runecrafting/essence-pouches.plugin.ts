@@ -182,7 +182,9 @@ const check = ({ player, itemId }: ItemInteractionAction): void => {
     }
     // Lost City 377's line; for a single essence it falls through to "many", so it reads "one" here, as its others do
     const one = held.count === 1;
-    player.sendMessage(`There ${one ? 'is' : 'are'} ${NUMBERS[held.count] ?? 'many'} ${held.essence} ${one ? 'essence' : 'essences'} in this pouch.`);
+    player.sendMessage(
+        `There ${one ? 'is' : 'are'} ${NUMBERS[held.count] ?? 'many'} ${held.essence} ${one ? 'essence' : 'essences'} in this pouch.`,
+    );
 };
 
 /**
@@ -190,7 +192,10 @@ const check = ({ player, itemId }: ItemInteractionAction): void => {
  * kept with the player is what counts, wherever the pouch is).
  */
 export const hasDegradedPouches = (player: Player): boolean =>
-    POUCHES.some(pouch => pouch.degraded !== undefined && capacityAt(pouch, heldIn(player, pouch).wear) < pouch.capacity[pouch.capacity.length - 1][1]);
+    POUCHES.some(
+        pouch =>
+            pouch.degraded !== undefined && capacityAt(pouch, heldIn(player, pouch).wear) < pouch.capacity[pouch.capacity.length - 1][1],
+    );
 
 /**
  * The Dark mage's repair: every pouch's wear is undone, and a degraded pouch becomes whole again, in the inventory or
@@ -213,21 +218,32 @@ export const repairPouches = (player: Player): void => {
     refresh(player);
 };
 
+const owns = (player: Player, { whole, degraded }: Pouch): boolean =>
+    [whole, degraded].some(key => key !== undefined && (player.inventory.has(key) || player.bank.has(key)));
+
+/** A pouch comes empty and unworn, whatever became of the last one. */
+const anew = (player: Player, pouch: Pouch): number => {
+    Object.assign(heldIn(player, pouch), { count: 0, essence: null, wear: 0 });
+    return gameId(pouch.whole);
+};
+
+const [SMALL, ...DROPPED] = POUCHES;
+
+export const hasSmallPouch = (player: Player): boolean => owns(player, SMALL);
+
 /**
- * The next pouch the player may be given: the smallest size they have none of, whole or worn, carried or banked
- * (RuneScape wiki, 2007: "You can only get a pouch if you have all of the smaller pouches", one of each). It comes empty
- * and unworn, whatever became of the last one. Null once they have all four.
+ * The small pouch, for a player who has none: the Mage of Zamorak's, and after that the Dark mage's, who "will replace it" (RuneScape wiki, 30 November
+ * 2006). Null for one who has theirs.
+ */
+export const anotherSmallPouch = (player: Player): number | null => (hasSmallPouch(player) ? null : anew(player, SMALL));
+
+/**
+ * The next pouch the Abyss's creatures may drop: "Medium to Giant are dropped", and "you can only get a pouch if you have all of the smaller pouches",
+ * so none for one who has lost the small one (RuneScape wiki, 30 November 2006 and 30 June 2007). A worn or banked one counts. Null when there is none.
  */
 export const nextPouch = (player: Player): number | null => {
-    const lacking = POUCHES.find(
-        pouch =>
-            ![pouch.whole, pouch.degraded].some(key => key !== undefined && (player.inventory.has(key) || player.bank.has(key))),
-    );
-    if (!lacking) {
-        return null;
-    }
-    Object.assign(heldIn(player, lacking), { count: 0, essence: null, wear: 0 });
-    return gameId(lacking.whole);
+    const lacking = hasSmallPouch(player) && DROPPED.find(pouch => !owns(player, pouch));
+    return lacking ? anew(player, lacking) : null;
 };
 
 const ALL_POUCHES = POUCHES.flatMap(pouch => [pouch.whole, ...(pouch.degraded ? [pouch.degraded] : [])]);

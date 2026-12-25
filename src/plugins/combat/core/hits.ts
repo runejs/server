@@ -208,8 +208,8 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
 
     hit.landed?.();
 
-    const { source, delay: _delay, landed: _landed, splat: _splat, accurate: _accurate, poison: venom, ...struck } = hit;
-    const action: CombatHitAction = { hit: struck, source, target, poison: venom };
+    const { source, delay: _delay, landed: _landed, splat, accurate: _accurate, poison: venom, ...struck } = hit;
+    const action: CombatHitAction = { hit: splat === false ? { ...struck, unseen: true } : struck, source, target, poison: venom };
     await target.actionPipeline.call('combat_hit', action);
 
     // Read again rather than trusting `remaining`: a combat_hit hook may have healed the target

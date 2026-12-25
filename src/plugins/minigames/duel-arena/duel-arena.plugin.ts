@@ -17,7 +17,7 @@ import { isPlayer } from '@engine/world/actor/util';
 import { schedule } from '@engine/world/task';
 import { setSpentAmmunitionRule } from '@plugins/combat/core/ammunition';
 import { setSpellRule } from '@plugins/combat/core/effects';
-import { type FightGround, setFightGround } from '@plugins/combat/core/pvp';
+import { type FightGround, setFightGround } from '@plugins/combat/core/pvp-terms';
 import { setSpecialRule } from '@plugins/combat/core/specials';
 import { wieldedWeapon } from '@plugins/combat/core/weapons';
 import { setPrayerRule } from '@plugins/combat/prayer/prayers';
@@ -93,7 +93,7 @@ const ground: FightGround = (player, other, means) => {
         return undefined;
     }
     if (!duel || duel !== theirs || opponentOf(duel, player) !== other) {
-        // The rule is Jagex's (1956); the words are on two films, both of 25 July 2007 (YlnPnlfgMQ4 at 3:55, nRiXrgWEJ40 at 2:45)
+        // The rule is Jagex's (1956); the words are on film: CVKtfse2LvI, 12 July 2006, at 2:22
         return { refusal: 'You can only attack your opponent!' };
     }
     if (duel.stage !== 'fight') {
@@ -160,7 +160,11 @@ setDropRule(NAME, player => {
     return true;
 });
 
-/** Food and drink, before what each does: a refusal, or on to that. UNVERIFIED (DA-3): the words for both. */
+/**
+ * Food and drink, before what each does: a refusal, or on to that. "Potions" is on a film put up on 15 September 2006 (pFcSLpaTPe8, 0:21).
+ * UNVERIFIED (DA-3): that film's own title says 2004, and it stands alone; the words for food are Lost City 377's, after a picture. Another film
+ * of 2005-07 of either refused would settle it.
+ */
 const consume =
     (rule: DuelRule, line: string): itemInteractionActionHandler =>
     ({ player }) => {
@@ -241,7 +245,7 @@ const plugin: ContentPlugin = {
             options: 'drink',
             priority: 20,
             mayPass: true,
-            handler: consume('noDrinks', 'Use of drinks has been turned off for this duel.'),
+            handler: consume('noDrinks', 'Use of potions has been turned off for this duel.'),
         },
         { type: 'player_death_rules', handler: deathRules },
         // After the respawn (10) and the prayers
