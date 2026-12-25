@@ -176,7 +176,10 @@ class CutsceneRun {
     public async play(): Promise<CutsceneOutcome> {
         try {
             this.stopPlayer();
-            await this.dressScreen();
+            this.dressScreen();
+            if (this.cutscene.caption) {
+                await this.speak([{ who: 'text', text: this.cutscene.caption, continue: false }]);
+            }
             if (this.fades) {
                 await this.goDark();
             }
@@ -236,17 +239,14 @@ class CutsceneRun {
         player.interfaceState.closeAllSlots();
     }
 
-    /** Hides what the cutscene hides all through, and puts its caption in the chatbox. */
-    private async dressScreen(): Promise<void> {
-        const { caption, hides } = this.cutscene;
+    /** Hides what the cutscene hides all through. */
+    private dressScreen(): void {
+        const { hides } = this.cutscene;
         if (hides?.minimap) {
             this.showMinimap(hides.minimap);
         }
         if (hides?.tabs) {
             this.showTabs(false, hides.tabs === 'all' ? [] : hides.tabs.but);
-        }
-        if (caption) {
-            await this.speak([{ who: 'text', text: caption, continue: false }]);
         }
     }
 

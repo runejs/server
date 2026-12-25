@@ -7,6 +7,40 @@ export const dialogueLine = (interfaces: Interfaces, text: string): WidgetView |
     [...(interfaces.widgets.dialogue ?? []), ...(interfaces.widgets.chatbox ?? [])].find(widget => widget.visible && widget.text === text);
 
 /**
+ * Clicks a conversation on, picking `choices` where they are offered, only until it is `there`: the box then up is left there. A box that has
+ * just changed is clicked only once drawn again, one that is clicked not again until it is answered, and a choice but once: the player then
+ * says it, in a line that is not to be clicked.
+ */
+export const talkUntil = async (
+    player: PlayerChannel,
+    time: Lockstep,
+    there: (interfaces: Interfaces) => boolean,
+    choices: string[] = [],
+    maxTicks = 120,
+): Promise<void> => {
+    const wanted = [...choices];
+    for (let tick = 0, previous = ''; tick < maxTicks; tick++) {
+        const interfaces = await player.interfaces();
+        if (there(interfaces)) {
+            return;
+        }
+        const text = JSON.stringify(interfaces.widgets);
+        const choice = wanted.map(line => dialogueLine(interfaces, line)).find(Boolean);
+        const next = choice ?? dialogueLine(interfaces, 'Click here to continue');
+        const click = next && text === previous;
+        if (click) {
+            await player.click(next.ref);
+            if (choice) {
+                wanted.splice(wanted.indexOf(choice.text!), 1);
+            }
+        }
+        previous = click ? '' : text;
+        await time.advance(1);
+    }
+    throw new Error('The conversation never came that far.');
+};
+
+/**
  * Plays a conversation through as a player does: waits until the client has drawn each line, clicks the given options
  * when they are offered (each once, in any order) and "Click here to continue" otherwise, and stops when the dialogue
  * closes. Returns every line the client drew, in order and each once, joined by spaces: a sentence the client wrapped

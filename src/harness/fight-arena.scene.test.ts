@@ -240,7 +240,11 @@ describe('Fight Arena', () => {
         expect([held('rs:khali_brew'), held('rs:coins')]).toEqual([1, 5]);
 
         await goTo(BY_THE_STAIRS);
+        const moves = jest.spyOn(all('rs:khazard_guard:254')[0], 'playAnimation');
         const drunk = await talkTo('rs:khazard_guard:254');
+        // He drinks the once, as he finishes the bottle: Oltfw1gvWjQ (17 March 2013) 5:02.6
+        expect(moves.mock.calls).toEqual([[829]]);
+        moves.mockRestore();
         expect(drunk).toContain('You hand a bottle of Khali brew to the guard.');
         expect(drunk).toContain("Here, 'hiccup', take the keysch.");
         expect([held('rs:khali_brew'), held('rs:khazard_cell_keys'), stage()]).toEqual([0, 1, 5]);
@@ -305,6 +309,14 @@ describe('Fight Arena', () => {
         expect(said).toContain('Guards! Take him to the cells.');
         expect(said).toContain('The General seems to have taken a liking to you.');
         expect(server().position).toMatchObject({ x: 2600, y: 3142, level: 0 });
+        // The guard stands on before the cell with his box clicked away, and is gone 30 ticks after he came (Oltfw1gvWjQ 7:41 to 7:48)
+        const [guard] = all('rs:khazard_guard:257');
+        expect(guard.position).toMatchObject({ x: 2600, y: 3141 });
+        for (let tick = 0; tick < 30 && guard.exists; tick++) {
+            await time.advance(1);
+            expect(guard.position).toMatchObject({ x: 2600, y: 3141 });
+        }
+        expect(all('rs:khazard_guard:257')).toEqual([]);
         expect(await journal()).toContain("I'm going to have to fight in the Arena!");
     }, 300_000);
 
