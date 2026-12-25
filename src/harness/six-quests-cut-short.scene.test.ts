@@ -372,7 +372,8 @@ describe('six quests, cut short', () => {
             const row = (await other.menuFor(theirs.ref)).menu.find(each => each.option.startsWith('Use'))!;
             await uses('rs:chest_key', isChest);
             await other.click(theirs.ref, row.option);
-            await time.advance(12);
+            // The one of them has a step to walk to it first
+            await until('both messages', () => both.every(who => held('rs:pirate_message', who) > 0), 20);
             expect(both.map(who => [held('rs:chest_key', who), held('rs:pirate_message', who)])).toEqual([
                 [0, 1],
                 [0, 1],
@@ -510,14 +511,22 @@ describe('six quests, cut short', () => {
             await time.advance(3);
             await hero.clicks('Search', cupboard);
             await readsTo('HEY! Just WHAT do you THINK you are DOING???');
-            await goesOn();
-            await goesOn().catch(() => undefined);
-            expect(held('rs:portrait')).toBe(0);
+            await readsOut();
+            expect([held('rs:portrait'), await box()]).toEqual([0, '']);
             await clickInView(other, time, `npc:${vyvin.worldIndex}`, 'Talk-to');
             await readsTo('Greetings traveller.', [], other);
             await hero.clicks('Search', cupboard);
-            await readsTo('You find a small portrait');
-            expect(held('rs:portrait')).toBe(1);
+            await until('the box', () => hero.player.interfaceState.chatboxWidget !== null, 10);
+            await time.advance(1);
+            expect([held('rs:portrait'), await box()]).toEqual([1, expect.stringContaining('You find a small portrait')]);
+            // The friend has walked off from it, or shut the window
+            them().interfaceState.closeAllSlots();
+            await readsOut();
+            carry([]);
+            await hero.clicks('Search', cupboard);
+            await readsTo('HEY! Just WHAT do you THINK you are DOING???');
+            await readsOut();
+            expect(held('rs:portrait')).toBe(0);
             vyvin.resumeWandering();
         }, 240_000);
     });
@@ -573,8 +582,11 @@ describe('six quests, cut short', () => {
             await hero.clicks('Open', each => each.type === 'object' && each.id === 2338 && each.at?.x === 3020);
             const GOES_IN = "I don't care. I'm going in anyway.";
             await readsTo(GOES_IN);
+            // The client draws the options once before they can be clicked, and the player then says it in a box of their own
+            await time.advance(1);
             await new Conversation(hero.channel, time).click(GOES_IN);
-            await readsTo(GOES_IN);
+            await readsTo(CONTINUE);
+            await time.advance(1);
             await goesOn();
             await until('the knights', () => hero.stands().foes.length > 0);
         };
@@ -595,17 +607,32 @@ describe('six quests, cut short', () => {
             expect(hero.stands().held).toBe(false);
         }, 360_000);
 
-        it('leaves the secret wall shut behind two who push it from its two sides', async () => {
+        it('lets one of two through the secret wall when they push it at once, shuts it behind them, and then the other', async () => {
             const WALL = { x: 3030, y: 3510 };
             await puts(hero.player, [WALL.x, 3510, 1]);
             await puts(them(), [WALL.x, 3509, 1]);
             const wall = `object:2341@${WALL.x},${WALL.y}`;
+            const wallNow = async () =>
+                (await hero.channel.look(6)).entities
+                    .filter(each => each.type === 'object' && [2341, 17142].includes(each.id!))
+                    .map(({ id, at }) => [id, at.x, at.y]);
+            const sides = () => [hero.player.position.y, them().position.y];
             await hero.channel.click(wall, 'Push');
             await other.click(wall, 'Push');
             await time.advance(12);
-            expect([hero.player.position.y, them().position.y]).toEqual([3509, 3510]);
-            const seen = (await hero.channel.look(6)).entities.filter(each => each.type === 'object' && [2341, 17142].includes(each.id!));
-            expect(seen.map(({ id, at }) => [id, at.x, at.y])).toEqual([[2341, WALL.x, WALL.y]]);
+            // The first to push has it swung away from the other's hands for two ticks: Lost City 377's loc_change does the same
+            const passed = sides();
+            expect([
+                [3509, 3509],
+                [3510, 3510],
+            ]).toContainEqual(passed);
+            expect(await wallNow()).toEqual([[2341, WALL.x, WALL.y]]);
+            const [left, channel] = passed[0] === 3510 ? [hero.player, hero.channel] : [them(), other];
+            const stood = left.position.y;
+            await channel.click(wall, 'Push');
+            await time.advance(12);
+            expect(left.position.y).not.toBe(stood);
+            expect(await wallNow()).toEqual([[2341, WALL.x, WALL.y]]);
         }, 180_000);
     });
 
