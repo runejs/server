@@ -44,7 +44,8 @@ describe('canoes', () => {
     it('finds a station by its map object and a canoe by its button', () => {
         expect(stationFor(12163)?.name).toBe('Lumbridge');
         expect(stationFor(12144)).toBeUndefined();
-        expect(canoeTypeForShapeButton(37)?.name).toBe('dugout');
+        // The buttons on the lit pictures of interface 52: "Make dugout canoe" and the others'
+        expect([24, 25, 26, 27].map(button => canoeTypeForShapeButton(button)?.name)).toEqual(['log', 'dugout', 'stable dugout', 'waka']);
         expect(canoeTypeForShapeButton(1)).toBeUndefined();
     });
 

@@ -6,6 +6,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { leadsTo } from './util/leads-to';
+import { ObjectUser } from './util/object-user';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
 
 /**
@@ -18,6 +19,7 @@ describe("Yanille's ways", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let user: ObjectUser;
     const self = () => scene.world.findPlayer(scene.username)!;
     const where = () => [self().position.x, self().position.y, self().position.level];
     const at = ({ x, y, level }: LandscapeObject) => new Position(x, y, level);
@@ -27,9 +29,7 @@ describe("Yanille's ways", () => {
             self().teleport(new Position(...from));
             await time.advance(1);
         }
-        const { cacheOriginal } = seen(object.objectId, at(object));
-        const objectConfig = config.findObject(object.objectId);
-        await self().actionPipeline.call('object_interaction', self(), object, objectConfig, at(object), option, cacheOriginal);
+        await user.use(object, option);
         await time.advance(ticks);
     };
     const swungTo = (id: number, by: LandscapeObject): LandscapeObject | null => {
@@ -49,6 +49,7 @@ describe("Yanille's ways", () => {
         scene = await Scene.create({ seed: 81 });
         scene.placePlayer({ at: { x: 2546, y: 3108 }, skills: { agility: 17 } });
         ({ player, time } = await scene.begin());
+        user = new ObjectUser(scene, player, time);
         await time.advance(2);
     }, 180_000);
 
@@ -78,7 +79,7 @@ describe("Yanille's ways", () => {
     it("climbs the Watchtower's ladders, and back again from where each lands", async () => {
         const ladders = placedIn(TOWN, [2833, 17122, 2796, 2797]);
         expect(ladders).toHaveLength(4);
-        expect(await thereAndBack(scene, time, ladders)).toEqual([]);
+        expect(await thereAndBack(scene, player, time, ladders)).toEqual([]);
     }, 200_000);
 
     it('has a way out on foot for a player who teleports to the Watchtower: down its ladders, out of the tower and on to town', async () => {
@@ -175,5 +176,9 @@ describe("Yanille's ways", () => {
         }
         expect(reached.filter(Boolean)).toHaveLength(1);
         expect(reached).toHaveLength(2);
+    });
+
+    it('was offered every one of these options by the client, at the mouse', () => {
+        expect(user.neverClicked).toEqual([]);
     });
 });

@@ -43,7 +43,10 @@ describe('the Abyss', () => {
         const me = scene.world.findPlayer(scene.username)!;
         const other = scene.world.findPlayer(scene.secondUsername)!;
         expect(scene.truth().player.combat.wildernessLevel).toBe(0);
-        // As the client's option sends it, whether or not the menu shows it there
+        // The menu has no Attack here, so no client can ask for it: the request is made by hand
+        const { entities } = await player.look(5);
+        const shown = entities.find(({ type, name }) => type === 'player' && name?.toLowerCase() === scene.secondUsername)!;
+        expect((await player.menuFor(shown.ref)).options).not.toContain('Attack');
         me.actionPipeline.call('player_interaction', me, other, new Position(other.position.x, other.position.y, 0), 'attack');
         const seen = (await time.advance(3)).observations;
         expect(messages(seen)).toContain("You can't attack players who aren't in the Wilderness.");

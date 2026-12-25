@@ -32,12 +32,15 @@ const hears = (player: Player, sounds: CacheRef[], pick: () => number): void => 
     }
 };
 
+/** The player cries out, for what hurts them without a blow of a fight. */
+export const cry = (player: Player): void => hears(player, player.appearance.gender === 1 ? FEMALE : MALE, pickCry);
+
 const struck: combatHitActionHandler = ({ hit, source, target }) => {
     if (!isPlayer(target)) {
         return;
     }
     if (hit.damage > 0) {
-        hears(target, target.appearance.gender === 1 ? FEMALE : MALE, pickCry);
+        cry(target);
     } else if (source && !hit.recoil && !hit.unseen) {
         hears(target, blockSoundsOf(target), pickBlock);
     }

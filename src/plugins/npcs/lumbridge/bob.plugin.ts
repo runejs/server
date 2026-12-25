@@ -9,8 +9,8 @@ import { Mood } from '@plugins/quests/mesanim';
  * Bob of Bob's Brilliant Axes, Lumbridge. His talk is the OSRS wiki's Transcript:Bob (rev 15326888), standard dialogue:
  * Lost City 377's bob.rs2 is 289's, and its own comment doubts its opening line ("This line isn't in OSRS ... but
  * exists in RSC"), which the transcript does not have, so it is left out. The chathead moods are bob.rs2's. The
- * transcript's Repair option is later: the 435 cache gives Bob Talk-to and Trade only. His repairs on an item used on
- * him are not built.
+ * transcript's Repair option is later: the 435 cache gives Bob Talk-to and Trade only. His repairs, of an item used on
+ * him, are mending.plugin.ts's.
  */
 const openShop = (player: Player): void => {
     findShop('rs:lumbridge_bobs_axes')?.open(player);

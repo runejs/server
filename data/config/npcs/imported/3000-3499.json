@@ -6162,7 +6162,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6429,7 +6429,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6696,7 +6696,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6963,7 +6963,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7230,7 +7230,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7497,7 +7497,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7764,7 +7764,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8031,7 +8031,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8298,7 +8298,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8565,7 +8565,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -10851,13 +10851,13 @@
             "ranged": 15
         },
         "animations": {
-            "attack": 426,
+            "attack": 427,
             "defend": 424,
             "death": 836
         },
         "combat": {
             "sounds": {
-                "attack": 2549,
+                "attack": 2695,
                 "defend": 1979,
                 "death": 512
             },
@@ -10865,10 +10865,9 @@
             "attack_type": "ranged",
             "attack_range": 7,
             "projectile": {
-                "launch": 19,
-                "travel": 10
-            },
-            "ammunition": "rs:bronze_arrow"
+                "travel": 27,
+                "profile": "bolt"
+            }
         },
         "drop_table": [
             {
@@ -11257,14 +11256,15 @@
         "combat": {
             "sounds": {
                 "defend": 1979,
-                "attack": 2549
+                "attack": 2693
             },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
             "projectile": {
                 "launch": 19,
-                "travel": 10
+                "travel": 10,
+                "profile": "arrow"
             },
             "ammunition": "rs:bronze_arrow"
         },
@@ -11460,14 +11460,15 @@
         "combat": {
             "sounds": {
                 "defend": 1979,
-                "attack": 2549
+                "attack": 2693
             },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
             "projectile": {
                 "launch": 19,
-                "travel": 10
+                "travel": 10,
+                "profile": "arrow"
             },
             "ammunition": "rs:bronze_arrow"
         },
@@ -11663,14 +11664,15 @@
         "combat": {
             "sounds": {
                 "defend": 1979,
-                "attack": 2549
+                "attack": 2693
             },
             "type": "ranged",
             "attack_type": "ranged",
             "attack_range": 7,
             "projectile": {
                 "launch": 19,
-                "travel": 10
+                "travel": 10,
+                "profile": "arrow"
             },
             "ammunition": "rs:bronze_arrow"
         },
@@ -11868,7 +11870,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -11990,7 +11992,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12157,7 +12159,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12324,7 +12326,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12708,7 +12710,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12946,7 +12948,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13184,7 +13186,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13422,7 +13424,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13977,12 +13979,13 @@
             "attack_range": 7,
             "projectile": {
                 "launch": 18,
-                "travel": 9
+                "travel": 9,
+                "profile": "arrow"
             },
             "ammunition": "rs:iron_arrow",
             "sounds": {
                 "attack": 2693,
-                "defend": 516
+                "defend": 513
             }
         }
     },

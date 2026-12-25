@@ -50,7 +50,7 @@ describe("Port Sarim's and Rimmington's ways", () => {
         async (_, ids, area, atLeast) => {
             const objects = placedIn(area, ids).filter(({ x, y }) => !SEALED_HOLDS.includes(`${x},${y}`));
             expect(objects.length).toBeGreaterThanOrEqual(atLeast);
-            expect(await thereAndBack(scene, time, objects)).toEqual([]);
+            expect(await thereAndBack(scene, player, time, objects)).toEqual([]);
         },
         400_000,
     );

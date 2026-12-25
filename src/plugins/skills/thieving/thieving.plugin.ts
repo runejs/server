@@ -1,6 +1,7 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findQuest, gameId } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
@@ -55,7 +56,7 @@ const pickpocket = async ({ player, npc }: NpcInteractionAction): Promise<void> 
         player.sendMessage("You can't pickpocket during combat.");
         return;
     }
-    if (isStunned(player)) {
+    if (isStunned(player) || skillTurnTaken(player, { work: 'pickpocketing', npc })) {
         return;
     }
     player.sendMessage(`You attempt to pick the ${pocket.pocket}.`);
@@ -114,7 +115,7 @@ const keptByQuest = (player: Player, { quest }: Stall): boolean =>
 /** 2004Scape's attempt_steal_from_stall and steal_from_stall. */
 const stealFromStall = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     const stall = stalls.get(`rs:object/${object.objectId}`);
-    if (!stall || keptByQuest(player, stall)) {
+    if (!stall || keptByQuest(player, stall) || skillTurnTaken(player, { work: 'stalls', object })) {
         return;
     }
     if (inCombat(player, STALL_COMBAT_TICKS)) {
@@ -240,6 +241,9 @@ const searchChest = async ({ player, object }: ObjectInteractionAction): Promise
     try {
         if (chest.lockpick) {
             await pickChestLock(player, object, chest);
+            return;
+        }
+        if (skillTurnTaken(player, { work: 'chests', object })) {
             return;
         }
         player.sendMessage('You search the chest for traps.');
