@@ -11,6 +11,7 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { startCombat } from '@plugins/combat/core/combat-loop';
+import { forgetAttackers } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { playerStrategy } from '@plugins/combat/core/strategies/player';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -108,7 +109,7 @@ const setUp: objectInteractionActionHandler = async ({ player, object }) => {
     heard(npc, Sound.SET_UP);
 };
 
-/** One blow a click. */
+/** One blow a click, and nobody's fight: whoever strikes next is not told that someone else is fighting it. */
 const strikeOnce: npcInteractionActionHandler = ({ player, npc }) => {
     const game = games.get(homeOf(player)!);
     if (game?.npc !== npc || game.stone.shattered) {
@@ -124,6 +125,7 @@ const strikeOnce: npcInteractionActionHandler = ({ player, npc }) => {
         perform: async (attacker, target) => {
             await strategy.perform(attacker, target);
             game.turns.goes(player);
+            forgetAttackers(target);
             return false;
         },
     });
@@ -148,6 +150,8 @@ const struck: combatHitActionHandler = async ({ hit, source, target }) => {
         return;
     }
     const { stone, kind, npc, piece } = game;
+    // The blow is counted again as it lands
+    forgetAttackers(npc);
     heard(npc, kind.sound);
     stone.take(hit.damage, hit.attackType);
     const trained = TRAINS[hit.stance ?? ''] ?? [];
