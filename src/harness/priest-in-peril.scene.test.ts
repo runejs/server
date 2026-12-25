@@ -359,6 +359,9 @@ describe('Priest in Peril', () => {
         await useOnThing(MURKY_WATER, COFFIN);
         expect(await said()).toContain("I think I'd better check with the priest first.");
         await walk({ x: 3414, y: 3489 });
+        await use(CELL_DOOR, 'Talk-through');
+        expect(await said()).toContain('Almost certainly adventurer, but not from inside here. You must first open my cell door!');
+        expect([held(MURKY_WATER), held(IRON_KEY)]).toEqual([1, 1]);
         const putThere = jest.spyOn(server(), 'jumpTo');
         await useOnThing(IRON_KEY, CELL_DOOR);
         await hear('You unlock the cell door.');
