@@ -115,14 +115,44 @@ describe('the Stronghold of Security, Vault of War', () => {
         expect(await chat.text()).not.toContain('Oh my! I just got sucked through that door... what a');
     });
 
-    it('lets go of who walks off in the middle of its reply', async () => {
-        await goTo(1858, 5236);
-        await player.click('object:16123@1858,5235', 'Open');
-        await answer(chat, time, await asked(chat), false);
-        await player.walkTo(1858, 5238);
-        await time.advance(4);
-        expect(at()).toBe('1858,5238');
-        expect(await chat.text()).toEqual([]);
+    describe('lets go of who breaks off', () => {
+        const stops: [stop: string, goThere: () => Promise<void>][] = [
+            ['at the question', async () => void (await asked(chat))],
+            [
+                'at the choices',
+                async () => {
+                    const { choices } = await asked(chat);
+                    await time.advance(1);
+                    await chat.click('Click here to continue');
+                    await chat.until(choices[0].say);
+                },
+            ],
+            ['in the middle of the reply', async () => answer(chat, time, await asked(chat), false)],
+        ];
+        const letsGo = async () => {
+            await time.advance(6);
+            expect(at()).toBe('1858,5238');
+            expect(await chat.text()).toEqual([]);
+        };
+
+        beforeEach(async () => {
+            await goTo(1858, 5236);
+            await player.click('object:16123@1858,5235', 'Open');
+        });
+
+        it.each(stops)('by walking away %s', async (_, goThere) => {
+            await goThere();
+            await player.walkTo(1858, 5238);
+            await letsGo();
+        });
+
+        it('by logging out in the middle of the reply', async () => {
+            await stops[2][1]();
+            await scene.relog(time);
+            await time.advance(3);
+            expect(at()).toBe('1858,5236');
+            expect(await chat.text()).toEqual([]);
+        });
     });
 
     it('asks at the second, asks another after a wrong answer, and lets a right one through', async () => {
