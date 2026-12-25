@@ -104,8 +104,10 @@ const dies = (at: number, actor: string, stands: Tile, coins: number): Step[] =>
 ];
 
 const cameras: Step[] = [
-    camMoveTo(2, tile(2139, 4910), 900, 10, 10),
-    camLookAt(2, tile(2128, 4911), 25, 10, 10),
+    // Recorded as a glide of 10 and 10 from where the player looked, over in the dark: on both films the view stands still from the first
+    // light on. Our client glides from wherever its last cutscene ended, which takes longer, so here it is a cut
+    camMoveTo(2, tile(2139, 4910), 900, 10, 100),
+    camLookAt(2, tile(2128, 4911), 25, 10, 100),
     camMoveTo(18, tile(2139, 4911), 950, 2, 1),
     camLookAt(18, tile(2130, 4908), 25, 2, 1),
     camMoveTo(24, tile(2139, 4905), 950, 1, 1),
@@ -352,7 +354,8 @@ const theMoney: Step[] = [
 export const robberyTape = (random: () => number): Cutscene =>
     Cutscene.parse({
         id: 'draynor_bank_robbery',
-        stage: { around: WALL, radiusChunks: 3 },
+        // The piece of map recording 321 is sent, but for its upper floor: no film has a roof, and one looks into the bank from above
+        stage: { around: WALL, radiusChunks: 1, more: { west: 1 }, cut: 1 },
         player: { at: WALL },
         // Thirteen ticks from closing the eyes to the first words on the film of November, where OSRS has eleven
         darkAfter: 5,
