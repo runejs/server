@@ -11,6 +11,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
+import { listensToAnother } from './sir-vyvin';
 import { PORTRAIT, SIR_VYVIN, Stage, owns, reachedStage } from './stages';
 
 /**
@@ -50,12 +51,6 @@ export const searchOutcome = (portraitTold: boolean, vyvinNear: boolean, ownsPor
 const inBedroom = ({ x, y, level }: Position): boolean =>
     level === BEDROOM.level && x >= BEDROOM.from.x && x <= BEDROOM.to.x && y >= BEDROOM.from.y && y <= BEDROOM.to.y;
 
-/** Whether somebody else has his attention. */
-const isDistractedFrom = (npc: Npc, player: Player): boolean => {
-    const { faceActor } = npc.metadata;
-    return !!faceActor && faceActor !== player;
-};
-
 const vyvinWatching = (player: Player): Npc | undefined =>
     activeWorld
         .findNpcsByKey(SIR_VYVIN, player.instance.instanceId)
@@ -63,7 +58,7 @@ const vyvinWatching = (player: Player): Npc | undefined =>
             npc =>
                 npc.exists &&
                 inBedroom(npc.position) &&
-                !isDistractedFrom(npc, player) &&
+                !listensToAnother(npc, player) &&
                 hasLineOfSight(npc.position, player.position, 1, 1, player.instance),
         );
 
