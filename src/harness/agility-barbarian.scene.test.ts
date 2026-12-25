@@ -104,14 +104,14 @@ describe('the Barbarian Outpost agility course', () => {
     it('lets a barcrawler through the gate', async () => {
         self().getQuest(BARCRAWL).complete = true;
         const play = jest.spyOn(self().outgoingPackets, 'playSound');
-        // The open leaf 1563 on the tile east of the gate: the world tick it is set and the tick it is taken away
+        // The left leaf, open, on the tile east of the gate: the world tick it is set and the tick it is taken away
         const leafAt = { x: 2546, y: 3570 };
         const leafTicks: { open?: number; shut?: number } = {};
         const packets = self().outgoingPackets;
         const originalSet = packets.setLocationObject.bind(packets);
         const originalRemove = packets.removeLocationObject.bind(packets);
         const set = jest.spyOn(packets, 'setLocationObject').mockImplementation((object, position, offset) => {
-            if (object.objectId === 1563 && position.x === leafAt.x && position.y === leafAt.y) {
+            if (object.objectId === 1562 && position.x === leafAt.x && position.y === leafAt.y) {
                 leafTicks.open ??= scene.world.currentTick;
             }
             originalSet(object, position, offset);
