@@ -41,9 +41,11 @@ describe('an item used on an object that was walked to', () => {
         const object = { objectId, x: START.x + APART, y: START.y, level: 0, type: 10, orientation: 0 } as LandscapeObject;
         instance.spawnGameObject(object);
         const use = async (): Promise<number> => {
+            // Whatever they were still at ends for want of anything to go on with
             self().inventory.clear();
-            self().giveItem(gameId(item));
             await time.advance(6);
+            self().giveItem(gameId(item));
+            await time.advance(1);
             const target = `object:${objectId}@${object.x},${object.y}`;
             await player.openTab(3);
             await time.advance(1);
@@ -76,7 +78,7 @@ describe('an item used on an object that was walked to', () => {
     it.each([
         ['a fire', 2732, 'rs:raw_shrimp'],
         ['a sandpit', 2645, 'rs:bucket'],
-        ['a furnace, given ore', 11666, 'rs:iron_ore'],
+        ['a furnace, given ore', 11666, 'rs:silver_ore'],
     ])(
         'answers two ticks after the last step at %s, and at once to one who stands there',
         async (_name, objectId, item) => {
