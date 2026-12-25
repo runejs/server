@@ -9,7 +9,7 @@ import { isTalk } from '../dead-clicks/waiting';
 import { type PlacedObject, Reach } from '../dead-clicks/walk';
 import { type Landing, toTile } from './landings';
 import { isDoor, isFurniture, isPassage, isWay, isWorkedOpen } from './options';
-import { type Outcome, Traveller, type Way } from './traveller';
+import { type Outcome, Traveller, VETERAN, type Way } from './traveller';
 
 /**
  * The tiles along each of an object's four sides, from all those around it. A way is tried from every side a player gets to, since
@@ -110,7 +110,7 @@ export const everywhereFrom = async (
     landings: Landing[],
     /** Doors that open to a key, a lever or somebody else's help, which the stand-in does without. */
     openOtherwise: ReadonlySet<number> = new Set(),
-    questsDone = true,
+    walker = VETERAN,
 ): Promise<Journey> => {
     loadWholeMap(world);
     const optionsOf = objectOptions();
@@ -169,7 +169,7 @@ export const everywhereFrom = async (
         landings.filter(({ from }) => !from).flatMap(({ at }) => at.map(toTile)),
     );
     const further = new Set(landings.filter(({ from }) => from));
-    const traveller = new Traveller(world, driver, questsDone);
+    const traveller = new Traveller(world, driver, walker);
     const gone: Gone[] = [];
     const tried = new Set<string>();
     for (;;) {

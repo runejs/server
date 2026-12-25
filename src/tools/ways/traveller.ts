@@ -42,6 +42,13 @@ const TICKS = 40;
 const QUIET = 6;
 /** How many travel at once. More is quicker, until the world's own ticks grow slow. */
 const PARTY = 400;
+/** Who walks: with every quest the server has, or none, and at what level in every skill. */
+export interface Walker {
+    questsDone: boolean;
+    level: number;
+}
+export const VETERAN: Walker = { questsDone: true, level: 99 };
+
 /** How many answers are tried on one way: some conversations go round and round. */
 const ANSWERS = 20;
 /** The menus of the chatbox, by how many rows they have, from two on. */
@@ -87,8 +94,8 @@ const samePlace = (one: Tile, other: Tile): boolean => one.x === other.x && one.
 
 /**
  * Tries ways as a player does, through the engine's own pipes and the hooks' own handlers, in a world with nobody else in it: a
- * stand-in of level 99, with a full purse, who has done every quest the server has and none it has not, or none at all. Where they
- * stand when it is over is where the way leads.
+ * stand-in with a full purse, of level 99 and with every quest done that the server has, unless another {@link Walker} is asked for. Where
+ * they stand when it is over is where the way leads.
  */
 export class Traveller {
     private joined = 0;
@@ -98,7 +105,7 @@ export class Traveller {
     public constructor(
         private readonly world: World,
         private readonly driver: ManualTickDriver,
-        private readonly questsDone = true,
+        private readonly walker = VETERAN,
     ) {
         const { globalInstance } = world;
         const hide = globalInstance.hideGameObject.bind(globalInstance);
@@ -222,10 +229,10 @@ export class Traveller {
         }
         await player.init();
         skillDetails.forEach((_, skill) => {
-            player.skills.setExp(skill, player.skills.getExpForLevel(99));
-            player.skills.setLevel(skill, 99);
+            player.skills.setExp(skill, player.skills.getExpForLevel(this.walker.level));
+            player.skills.setLevel(skill, this.walker.level);
         });
-        for (const questId of this.questsDone ? Object.keys(questMap) : []) {
+        for (const questId of this.walker.questsDone ? Object.keys(questMap) : []) {
             const quest = player.getQuest(questId);
             quest.progress = 'complete';
             quest.complete = true;

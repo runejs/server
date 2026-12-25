@@ -8,6 +8,7 @@ import { SHUT_DOORS, type ShutDoors, doorsIn } from './dead';
 import { everywhereFrom } from './journey';
 import { readLandings } from './landings';
 import { type Standing, outOfReach } from './standing';
+import { VETERAN } from './traveller';
 import { LEAST_TILES, loadWorld, runWithSaves } from './world';
 
 /**
@@ -15,6 +16,9 @@ import { LEAST_TILES, loadWorld, runWithSaves } from './world';
  * them, to search, to dig, to speak to somebody, or to kill one who has a key. ways:check walks as one who has done every quest the
  * server has; a scroll that only a quest makes possible has to name it (`quest` in data/config/treasure-trails.json), so that it
  * comes only to those who have done it. Prints those that name none and exits 1.
+ *
+ * `-- --level <n>` walks as somebody of that level in every skill and only lists what is beyond them: the game sends a player to a
+ * place whose skill they lack all the same, as it did in 2006.
  *
  * What it cannot see is what ways:check cannot. The doors that open to a key or a lever (shut-doors.json) count as open here too,
  * but for those whose reason names a quest.
@@ -56,12 +60,14 @@ const withoutQuests = (opens: ShutDoors['opens']): ShutDoors['opens'] => {
 };
 
 const check = async (saves: string): Promise<number> => {
+    const asked = process.argv.indexOf('--level');
+    const level = asked > 0 ? Number(process.argv[asked + 1]) : VETERAN.level;
     const { opens }: ShutDoors = JSON.parse(readFileSync(SHUT_DOORS, 'utf8'));
     const landings = Object.values(readLandings()).filter(({ quest }) => !quest);
     const { world, driver } = await loadWorld(saves);
     // A click that fails says so in the world's own errors; here it is only a way that leads nowhere
     process.on('unhandledRejection', () => undefined);
-    const { reach, placed } = await everywhereFrom(world, driver, landings, doorsIn(withoutQuests(opens)), false);
+    const { reach, placed } = await everywhereFrom(world, driver, landings, doorsIn(withoutQuests(opens)), { questsDone: false, level });
     if (reach.size < LEAST_TILES) {
         throw new Error(`Only ${reach.size} tiles were reached: the map did not load, or the walk set out from nowhere.`);
     }
@@ -72,10 +78,10 @@ const check = async (saves: string): Promise<number> => {
     );
     console.log(
         lines.length
-            ? `Trails: ${lines.length} that nobody without a quest can follow, and that name none:\n${lines.join('\n')}`
+            ? `Trails: ${lines.length} that nobody without a quest${level === VETERAN.level ? '' : ` and of level ${level}`} can follow, and that name none:\n${lines.join('\n')}`
             : 'Trails: nobody is sent where they cannot go.',
     );
-    return lines.length ? 1 : 0;
+    return lines.length && level === VETERAN.level ? 1 : 0;
 };
 
 runWithSaves(check);
