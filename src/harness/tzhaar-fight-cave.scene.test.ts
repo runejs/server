@@ -260,12 +260,20 @@ describe('the TzHaar Fight Cave', () => {
         const [one, other] = small();
         // Further than a monster turned on somebody follows of itself (TURN_LEASH)
         expect(Math.min(apart(one), apart(other))).toBeGreaterThan(16);
-        for (let tick = 0; tick < 40 && Math.max(apart(one), apart(other)) > 1; tick++) {
-            self().skills.setLevel('hitpoints', 5000);
-            await time.advance(1);
-        }
+        const until = async (done: () => boolean): Promise<void> => {
+            for (let tick = 0; tick < 40 && !done(); tick++) {
+                self().skills.setLevel('hitpoints', 5000);
+                await time.advance(1);
+            }
+            expect(done()).toBe(true);
+        };
+        // They go straight at one and not round each other: the second may have to wait behind the first, and comes as that is dead
+        await until(() => small().every(npc => apart(npc) <= 2) && small().some(npc => apart(npc) === 1));
+        const [first] = small().filter(npc => apart(npc) === 1);
+        const second = first === one ? other : one;
+        dealDamage(first, { damage: 1000, source: self() });
+        await until(() => apart(second) === 1);
         expect(at()).toEqual([stands.x, stands.y]);
-        expect([apart(one), apart(other)]).toEqual([1, 1]);
         expect(caveRunOf(self())!.wave).toBe(3);
     }, 300_000);
 
