@@ -50,7 +50,10 @@ describe('a player whose connection is lost', () => {
     const ticks = jest.mocked(activeWorld.ticks);
     const logout = jest.fn();
     let closes: jest.Mock;
-    const lost = async (is: { delayed?: boolean; box?: boolean; encounter?: boolean }): Promise<void> => {
+    const lost = async (
+        is: { delayed?: boolean; box?: boolean; encounter?: boolean },
+        meanwhile: (player: Player, tick: number) => void = () => undefined,
+    ): Promise<void> => {
         const player: Player = Object.assign(Object.create(Player.prototype), {
             active: true,
             _linkDead: false,
@@ -60,6 +63,7 @@ describe('a player whose connection is lost', () => {
             interfaceState: { hasModalOpen: () => false, widgetOpen: () => is.box === true, closeAllSlots: closes },
             logout,
         });
+        ticks.mockImplementation(async () => meanwhile(player, ticks.mock.calls.length));
         player.connectionLost();
         for (let turn = 0; turn < 10 * FINISHED_BY_TICKS && logout.mock.calls.length === 0; turn++) {
             await Promise.resolve();
@@ -85,6 +89,18 @@ describe('a player whose connection is lost', () => {
         await lost(is);
         expect(logout).toHaveBeenCalledTimes(1);
         expect(ticks).toHaveBeenCalledTimes(LINK_DEAD_TICKS);
+    });
+
+    it('has a whole minute again when the connection of a client that came back is lost at once', async () => {
+        const CAME_BACK = 10;
+        await lost({ encounter: true }, (player, tick) => {
+            if (tick === CAME_BACK) {
+                Object.assign(player, { _linkDead: false, _socket: {} });
+                player.connectionLost();
+            }
+        });
+        expect(logout).toHaveBeenCalledTimes(1);
+        expect(ticks).toHaveBeenCalledTimes(CAME_BACK + LINK_DEAD_TICKS);
     });
 
     it('is gone in the end from a death that never finishes', async () => {

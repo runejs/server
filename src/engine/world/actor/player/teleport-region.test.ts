@@ -58,6 +58,7 @@ const playerAt = (at: Position): Player => {
         camera: { flush: () => undefined },
         playerUpdateTask: { execute: async () => undefined },
         npcUpdateTask: { execute: async () => undefined },
+        tellOwnState: () => undefined,
         stepped: () => undefined,
     };
     for (const [name, value] of Object.entries(fields)) {
