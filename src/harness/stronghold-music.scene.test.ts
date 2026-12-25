@@ -51,7 +51,8 @@ describe('Stronghold of Security music', () => {
         expect(arrival.unlocked).toContain(song);
     });
 
-    it.each(FLOORS)('tells the client $song is unlocked', ({ song }) => {
-        expect(chat.some(text => text.includes('You have unlocked a new music track') && text.includes(song))).toBe(true);
+    // The chatbox tells of a new song only since February 2008
+    it('says nothing of the new songs', () => {
+        expect(chat.filter(text => /music/i.test(text))).toEqual([]);
     });
 });

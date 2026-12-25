@@ -21,6 +21,16 @@
     ],
     "areas": [
         {
+            "name": "A player's own house, on the plot where all of them stand (RuneScape wiki, 5 January 2007; OSRS recordings)",
+            "song": "rs:home_sweet_home",
+            "box": {
+                "x": 6400,
+                "y": 6400,
+                "w": 104,
+                "h": 104
+            }
+        },
+        {
             "name": "The beekeeper's field (OSRS recording 1875)",
             "song": "rs:horizon",
             "box": {

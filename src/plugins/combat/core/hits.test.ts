@@ -252,6 +252,28 @@ describe('a hit on a goblin', () => {
         });
     });
 
+    describe('that is not the only one of its tick', () => {
+        // The goblin has five hitpoints
+        it.each([
+            ['falls in that tick when a nought lands behind the killing one', [5, 0], 0],
+            ['falls in that tick when a blow that hurts lands behind it', [5, 3], 0],
+            ['falls the tick after when the last of them kills', [0, 5], 1],
+            ['falls the tick after when it takes both', [3, 2], 1],
+            ['falls the tick after with one alone', [5], 1],
+        ])('%s', async (_, damages, falls) => {
+            for (const damage of damages) {
+                queueHit(goblin.actor, hit({ damage, kind: damage > 0 ? 'hit' : 'miss' }));
+            }
+            const fallen = () => jest.mocked(goblin.actor.playAnimation).mock.calls.flat().includes(313);
+            let ticks = -1;
+            for (let tick = 0; tick < 4 && ticks < 0; tick++) {
+                await goblin.advance(1);
+                ticks = fallen() ? tick : -1;
+            }
+            expect(ticks).toBe(falls);
+        });
+    });
+
     it.each([-1, 0, 1])('should kill it though it heals a hitpoint about then (%i ticks off)', async off => {
         restartHitpointsRegeneration(goblin.actor);
         await goblin.advance(HITPOINTS_REGENERATION_TICKS - 1 + off);

@@ -87,11 +87,7 @@ describe('an amulet of glory with four charges, rubbed for Draynor Village', () 
     });
 
     it('says the charges left before it goes, and lands three ticks on with one charge less', () => {
-        // Arriving in Draynor also unlocks its music track
-        expect(rubbed.said.filter(line => !line.startsWith('You have unlocked a new music track'))).toEqual([
-            'You rub the amulet...',
-            'Your amulet has three charges left.',
-        ]);
+        expect(rubbed.said).toEqual(['You rub the amulet...', 'Your amulet has three charges left.']);
         const cast = rubbed.seen.find(o => o.type === 'message.PlaySound' && o.soundId === 200)!.tick;
         expect(rubbed.seen.some(o => o.type === 'self.animation' && o.id === 714 && o.tick === cast)).toBe(true);
         expect(rubbed.seen.some(o => o.type === 'self.graphic' && o.id === 111 && o.tick === cast)).toBe(true);

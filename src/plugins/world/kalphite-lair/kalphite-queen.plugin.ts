@@ -31,8 +31,8 @@ import { protectsFrom, takePrayerPoints } from '@plugins/combat/prayer/prayers';
  * - Spines (ranged) strike her target and every player within five tiles of them, five at most; lightning (magic)
  *   leaps from her target to every player within ten tiles of them in turn. Both always strike (OSRS), for up to 31,
  *   and a player praying against the style takes nothing (LC 377). A spine that does damage takes a prayer point.
- * - Her first form's death is no death: she lets go of who she fights, it plays three ticks after the last blow (31 of
- *   31 in the 3276 and 1757 recordings), and four ticks on its shell
+ * - Her first form's death is no death: she lets go of who she fights, it plays four ticks after the last blow
+ *   (FALLS_AFTER), and four ticks on its shell
  *   cracks open (1159 with 1187) and she rises from it (1181) in her second form, whole again, attacking thirteen ticks
  *   after that (the recording: the crack at D+4, her first blow at D+17). The second form dies as any NPC does, and she
  *   comes back in her first.
@@ -136,9 +136,10 @@ const LEAP = profile(36, 36, 0, 0, 0, 11, 5);
 
 const FIRST_FORM_DEATH = 1190;
 const FIRST_FORM_DEATH_SOUND = 564;
-// UNVERIFIED (CB-65): both recordings are of special worlds (Leagues, Grid Master), where falls have their own time: her second form's comes
-// in the blow's tick there, and a monster's a tick after it in the ordinary ones. The film of 9 December 2006 (ZHaxxMq3nVI) would settle it.
-const FALLS_AFTER = 3;
+// Three more than her second form, by any weapon: struck with a crossbow, 4 and 1 (19 of 20 and 19 of 20, recording 96); with a blowpipe or
+// a special of OSRS's own, whose victims fall in the blow's tick, 3 and 0 (31 of 31 and 30 of 31, 1757 and 3276).
+// UNVERIFIED (CB-65): that it was so in 2006. The film of 9 December 2006 (ZHaxxMq3nVI) would settle it.
+const FALLS_AFTER = 4;
 const CRACKS_AT = 4;
 const CRACK_OPEN = 1187;
 const CRACK_OPEN_SOUND = 552;

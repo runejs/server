@@ -1008,7 +1008,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 50,
             "attack": 27,
@@ -1094,7 +1094,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 50,
             "attack": 27,
@@ -1994,7 +1994,7 @@
             "colours": [[57, 5652], [61, 5652], [25238, 12], [8741, 12], [7952, 0]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 22,
             "attack": 18,
@@ -2190,7 +2190,7 @@
             "colours": [[25238, 12], [8741, 12], [57, 5652], [7952, 54410], [61, 5652]]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 22,
             "attack": 18,
@@ -8130,7 +8130,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -8304,7 +8304,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -8478,7 +8478,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -8651,7 +8651,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -11911,7 +11911,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 50,
             "attack": 40,
@@ -12168,7 +12168,7 @@
             "ambient": 10
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 29,
             "attack": 22,
@@ -12933,7 +12933,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 21,
             "attack": 20,
@@ -12995,7 +12995,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 21,
             "attack": 20,
@@ -13057,7 +13057,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 28,
             "attack": 31,
@@ -13122,7 +13122,7 @@
             "scale_y": 100
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 21,
             "attack": 20,
@@ -13187,7 +13187,7 @@
             "scale_y": 100
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 21,
             "attack": 20,
@@ -13252,7 +13252,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 28,
             "attack": 31,
@@ -13558,7 +13558,7 @@
             "colours": [[10295, 28723], [10291, 26673], [10287, 21553], [10283, 15405], [10279, 15405], [10275, 7335]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 25,
             "attack": 22,
@@ -13618,7 +13618,7 @@
             "colours": [[10295, 5165], [10291, 59437], [10287, 45], [10283, 43], [10279, 43], [10275, 167]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 25,
             "attack": 22,
@@ -15393,7 +15393,7 @@
             "colours": [[5161, 8472], [926, 9123], [4550, 4645], [10353, 8472], [5652, 8472], [8741, 24]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15538,7 +15538,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15596,7 +15596,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15654,7 +15654,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15710,7 +15710,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15766,7 +15766,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15822,7 +15822,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15878,7 +15878,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15934,7 +15934,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -15990,7 +15990,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -16046,7 +16046,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,
@@ -16102,7 +16102,7 @@
             "ambient": 15
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 60,
             "attack": 32,

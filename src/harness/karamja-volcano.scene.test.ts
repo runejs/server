@@ -52,8 +52,6 @@ describe("Karamja's volcano", () => {
             lines.push(
                 ...observations
                     .filter((seen: Observation) => seen.type === 'message.ReceiveChatboxMessage')
-                    // The dungeon's own song, unlocked on arrival
-                    .filter((seen: Observation) => !String(seen.message).startsWith('You have unlocked a new music track'))
                     .map((seen: Observation): [number, unknown] => [tick, seen.message]),
             );
             if (Math.abs(at()[1] - from[1]) > 100) {

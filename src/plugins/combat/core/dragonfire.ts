@@ -3,6 +3,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
+import type { Position } from '@engine/world/position';
 import { isPraying } from '../prayer/prayers';
 import { combatStateOf } from './combat-state';
 import { drainCurrentStat } from './effects';
@@ -217,7 +218,23 @@ export const breathesByPlace = (npc: Npc): boolean => npcDetailsOf(npc)?.combat?
 /** This near, a step more may bring her beside them in the same turn. */
 const A_STEP_OFF = 2;
 
-/** Whether her bolt is due: it is her turn, and one is not beside her nor to be with a step, or her step has not brought her there. */
+/** Where she stood as she last breathed from afar, until she fights beside somebody again. */
+const lastBoltFrom = new WeakMap<Npc, Position>();
+
+/** Notes how she spends her turn, and where when it is a bolt. */
+export const breathesFrom = (npc: Npc, afar: boolean): void => {
+    if (afar) {
+        lastBoltFrom.set(npc, npc.position.copy());
+    } else {
+        lastBoltFrom.delete(npc);
+    }
+};
+
+/**
+ * Whether her bolt is due: it is her turn, and one is not beside her nor to be with a step, or her step has not brought her there. One who
+ * stands where she stood for the last bolt has no step to wait for: a wall bars her way, and her bolts go on four ticks apart, as on film
+ * (2TJp-tnFyxc, 27 June 2006, 0:49).
+ */
 export const boltIsDue = (npc: Npc, target: Actor): boolean => {
     const now = npc.tickQueue.currentTick;
     const turn = combatStateOf(npc).nextAttackTick;
@@ -225,5 +242,5 @@ export const boltIsDue = (npc: Npc, target: Actor): boolean => {
         return false;
     }
     const { dx, dy } = gapsBetween(npc, target);
-    return Math.max(dx, dy) > A_STEP_OFF || now > turn;
+    return Math.max(dx, dy) > A_STEP_OFF || now > turn || lastBoltFrom.get(npc)?.equals(npc.position) === true;
 };

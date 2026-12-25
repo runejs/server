@@ -1,3 +1,4 @@
+import { findNpc } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import { inMultiwayArea } from '@plugins/combat/core/areas';
 import { startCombat } from '@plugins/combat/core/combat-loop';
@@ -103,7 +104,6 @@ describe.each([
 describe('a rock crab', () => {
     const ROCK = { x: 3222, y: 3224 };
     const BESIDE = { x: ROCK.x - 1, y: ROCK.y };
-    const RESPAWN = 50;
 
     let scene: Scene;
     let time: Lockstep;
@@ -176,7 +176,7 @@ describe('a rock crab', () => {
                 .position.copy()
                 .setX(ROCK.x - 8),
         );
-        await time.advance(RESPAWN + 6);
+        await time.advance(findNpc('rs:rocks')!.respawnTime! + 6);
         const back = scene.truth().npcs.filter(({ position }) => position.x === ROCK.x && position.y === ROCK.y);
         expect(back.map(({ key }) => key)).toEqual(['rs:rocks']);
     }, 120_000);

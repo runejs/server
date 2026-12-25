@@ -135,14 +135,28 @@ describe('what monsters cast', () => {
         expect(wizard.told.filter(line => line === 'You feel weakened.')).toHaveLength(1);
     }, 120_000);
 
-    it('a monk of the monastery heals himself', async () => {
-        const monk = await fought('rs:monk:803', 60, 1, npc => {
-            combatStateOf(npc).maxHitpoints = hitpointsOf(npc);
-            setHitpoints(npc, 5);
-        });
-        expect(monk.casts).toEqual(expect.arrayContaining([422, 709]));
-        expect(hitpointsOf(monk.npc)).toBeGreaterThan(5);
+    it('a gnome woman shoots from beside', async () => {
+        const gnome = await fought('rs:gnome_woman', 20, 5);
+        expect(gnome.casts).toContain(190);
+        expect(gnome.flies).toBeGreaterThan(1);
+        expect(gnome.npc.position.x - self().position.x).toBe(1);
     }, 120_000);
+
+    it.each([
+        ['the monastery', 'rs:monk:803'],
+        ['Entrana', 'rs:monk'],
+    ])(
+        'a monk of %s heals himself',
+        async (_, key) => {
+            const monk = await fought(key, 60, 1, npc => {
+                combatStateOf(npc).maxHitpoints = hitpointsOf(npc);
+                setHitpoints(npc, 5);
+            });
+            expect(monk.casts).toEqual(expect.arrayContaining([422, 709]));
+            expect(hitpointsOf(monk.npc)).toBeGreaterThan(5);
+        },
+        120_000,
+    );
 
     it('a highwayman calls out once, and strikes from beside', async () => {
         const highwayman = await fought('rs:highwayman', 30, 5);
