@@ -17,6 +17,7 @@ describe('clicking what nothing handles', () => {
         await time.advance(3);
         const seen: Observation[] = [];
         const self = scene.world.findPlayer(scene.username)!;
+        // No client has such an interface to click
         void self.actionPipeline.call('button', self, NO_INTERFACE, 1);
         seen.push(...(await time.advance(3)).observations);
         await player.openTab(3);

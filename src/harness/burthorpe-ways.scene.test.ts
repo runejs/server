@@ -63,7 +63,7 @@ describe("Burthorpe's ways", () => {
     it("climbs the castle's stairs and the games room's, and back again from where each lands", async () => {
         const stairs = [...placedIn(CASTLE, [4624, 4625, 4626]), ...placedIn(GAMES_ROOM, [4620, 4622, 4627])];
         expect(stairs).toHaveLength(8);
-        expect(await thereAndBack(scene, time, stairs)).toEqual([]);
+        expect(await thereAndBack(scene, player, time, stairs)).toEqual([]);
     }, 200_000);
 
     it('climbs them on the ticks recorded', async () => {

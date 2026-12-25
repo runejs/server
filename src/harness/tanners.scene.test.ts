@@ -169,7 +169,7 @@ describe('the tanners', () => {
         await screenTexts();
         await player.click(button(TAN_X, SOFT));
         await time.advance(1);
-        self().numericInputEvent.next(4);
+        await player.say('4');
         await time.advance(2);
         expect([count('rs:leather'), count('rs:cowhide'), count('rs:coins')]).toEqual([4, 2, 46]);
     });
