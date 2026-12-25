@@ -6178,9 +6178,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6188,11 +6188,34 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:warrior_guild_token",
+                "frequency": "always",
+                "amount": 5
+            },
+            {
+                "itemKey": "rs:bronze_full_helm",
+                "frequency": "9/10",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_platebody",
+                "frequency": "9/10",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_platelegs",
+                "frequency": "9/10",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it, 12 October 2006 (the tokens); OSRS wiki \"Animated Bronze Armour\" of today (what is lost, and how often)"
     },
     "rs:animated_iron_armour": {
         "cache": {
@@ -6233,9 +6256,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6243,8 +6266,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6312,9 +6335,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6322,8 +6345,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6391,9 +6414,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6401,8 +6424,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6469,9 +6492,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6479,8 +6502,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6521,7 +6544,67 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[61, 21662], [41, 21776], [24, 22026], [37, 21776], [7110, 21660], [6550, 22406]],
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 99,
+            "attack": 99,
+            "strength": 99,
+            "defence": 99,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 25,
+            "crush": 19,
+            "magic": 400,
+            "ranged": 400
+        },
+        "animations": {
+            "attack": 406,
+            "defend": 410,
+            "death": 4167
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2502,
+                "defend": 1979,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:warrior_guild_token",
+                "frequency": "always",
+                "amount": 30
+            },
+            {
+                "itemKey": "rs:adamant_full_helm",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:adamant_platebody",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:adamant_platelegs",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it, 12 October 2006 (the tokens); OSRS wiki \"Animated Adamant Armour\" of today (what is lost, and how often)"
     },
     "rs:animated_rune_armour": {
         "cache": {
@@ -6562,9 +6645,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6572,8 +6655,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },

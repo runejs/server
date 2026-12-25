@@ -5,6 +5,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { closeSkillcapeSale, isMaster } from '@plugins/items/capes/skillcape-sale';
 import { Mood } from '@plugins/quests/mesanim';
+import { handBack, hasRoomForSuit, suitsKept } from './animator';
 import { isWarrior } from './entrance';
 import { SHANOMIS, claimTokens, kegTokens, writeKegsIn } from './tokens';
 
@@ -169,10 +170,28 @@ export const talkToHarrallak = talkOf(player => [
     ],
 ]);
 
+/** For armour that nobody beat in time (animator.ts). */
+const givesArmourBack = (player: Player): DialogueTree => [
+    player => [Mood.sad, `My armour disappeared!`],
+    them => [Mood.neutral, `Correct you are. Not killed it was. Collected your armour I did.`],
+    player => [Mood.happy, `Excellent, may I have it so I can try the machine again?`],
+    ...(!hasRoomForSuit(player)
+        ? [
+              (them: Npc) => [Mood.neutral, `Space you will need in your pack.`],
+              (player: Player) => [Mood.neutral, `Okay, I'll go make some room in my inventory and come back.`],
+          ]
+        : [
+              (them: Npc) => [Mood.neutral, `It is as you say.`],
+              execute(() => handBack(player)),
+              (player: Player) => [Mood.happy, `Thanks!`],
+          ]),
+];
+
 export const talkToShanomi = talkOf(
     (player, _npc, claims) => [
         them => [Mood.neutral, `Greetings ${player.displayName}. Welcome you are in the test of combat.`],
         (options, tag_start) => [
+            ...(suitsKept(player).length > 0 ? [`My armour disappeared!`, givesArmourBack(player)] : []),
             `What do I do here?`,
             [
                 player => [Mood.quiz, `What do I do here?`],
