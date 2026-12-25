@@ -6,7 +6,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
-import { BLACK_ARM_HALF, BlackArm, gangsOf, isBlackArm, owns } from './stages';
+import { BLACK_ARM_HALF, BlackArm, GANG_DOOR, gangsOf, isBlackArm, owns } from './stages';
 
 /**
  * The Black Arm Gang's house off the alley: the door from Katrine's room to the gang's rooms (2399), bolted to all but
@@ -32,7 +32,7 @@ export const openBlackArmDoor: objectInteractionActionHandler = async ({ player,
         return;
     }
     player.sendMessage('You hear heavy bolts being drawn back as the door is unlocked.');
-    await walkThroughDoor(player, object, OPEN_DOOR, onDoorAxis(player, object));
+    await walkThroughDoor(player, object, OPEN_DOOR, onDoorAxis(player, object), GANG_DOOR);
 };
 
 const asShut = (object: LandscapeObject): LandscapeObject => ({ ...object, objectId: SHUT_CUPBOARD }) as LandscapeObject;

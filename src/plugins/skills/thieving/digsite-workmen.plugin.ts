@@ -36,7 +36,7 @@ const caught = async (player: Player, npc: Npc): Promise<void> => {
     player.playGraphics(STUNNED_GRAPHIC);
     player.playSound(ThievingSound.STUNNED);
     player.playAnimation(blockAnimationFor(player));
-    dealDamage(player, { damage: workmen.stunDamage });
+    dealDamage(player, { damage: workmen.stunDamage, atOnce: true });
     player.sendMessage("You've been stunned!");
     holdStunned(player, workmen.stunTicks);
 };

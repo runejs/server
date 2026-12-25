@@ -16,6 +16,8 @@ import { BLACK_KNIGHT, npcsNear } from './stages';
 
 /** The swung leaf of the fortress's sturdy doors, as OSRS recorded the entrance's (recording 1698, t3953). */
 export const FORTRESS_DOOR_LEAF = 2340;
+/** How all the fortress' doors open: OSRS recording 469 (t5798, t5949), and RVpmQL_ZljY (12 March 2013) six times. */
+export const FORTRESS_DOOR = { sound: 'rs:sound/bigdoor_open' };
 /** The pushed wall, swung aside for two ticks, and the stone scraping (recording 1698, t3959). */
 const SECRET_WALL_LEAF = 17142;
 const WALL_PUSHED_SOUND = 'rs:sound/scrape';
@@ -52,7 +54,7 @@ export const openHallDoor: objectInteractionActionHandler = async ({ player, obj
     if (!outside) {
         knightsAttack(player, player.position, player.position);
     }
-    await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, outside);
+    await walkThroughDoor(player, object, FORTRESS_DOOR_LEAF, outside, FORTRESS_DOOR);
 };
 
 /**

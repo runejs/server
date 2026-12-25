@@ -5,8 +5,9 @@ import type { Lockstep } from './time';
 
 /**
  * An imp left alone teleports now and then, as 2004Scape's imp script has it (Imp Catcher): its timer fires 70
- * ticks after it appears and every 50 to 200 after, and each time there is an even chance it vanishes in a puff of
- * smoke and lands on a free tile within 20. An imp near Lumbridge, watched for 600 ticks.
+ * ticks after it appears and every 50 to 200 after, and one time in four it vanishes in a puff of
+ * smoke and lands on a free tile within 20; the others it laughs, struts or scratches. An imp near Lumbridge, watched until it
+ * has done both.
  */
 describe('an imp left alone', () => {
     const SMOKEPUFF = 86;
@@ -19,6 +20,7 @@ describe('an imp left alone', () => {
     let firstJumpOn = 0;
     const jumps: { tick: number; from: { x: number; y: number }; to: { x: number; y: number } }[] = [];
     const smoke: { tick: number; x: number; y: number }[] = [];
+    const antics: number[] = [];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 57 });
@@ -34,7 +36,12 @@ describe('an imp left alone', () => {
             return play(position, id, ...rest);
         };
         let last = { x: imp.position.x, y: imp.position.y };
-        for (let tick = 0; tick < 600; tick++) {
+        const animate = imp.playAnimation.bind(imp);
+        imp.playAnimation = (animation: Parameters<typeof animate>[0]) => {
+            antics.push(Number(animation));
+            return animate(animation);
+        };
+        for (let tick = 0; tick < 4000 && !(jumps.length > 0 && antics.length > 0 && tick >= 300); tick++) {
             await time.advance(1);
             const now = { x: imp.position.x, y: imp.position.y };
             if (Math.max(Math.abs(now.x - last.x), Math.abs(now.y - last.y)) > 1) {
@@ -43,7 +50,7 @@ describe('an imp left alone', () => {
             }
             last = now;
         }
-    }, 180_000);
+    }, 600_000);
 
     afterAll(async () => {
         await scene.destroy();
@@ -52,6 +59,11 @@ describe('an imp left alone', () => {
     it('teleports, but not before its timer first fires 70 ticks after it appears', () => {
         expect(jumps.length).toBeGreaterThan(0);
         expect(firstJumpOn).toBeGreaterThanOrEqual(70);
+    });
+
+    it('is up to its antics between, by the sequences of its own', () => {
+        expect(antics.length).toBeGreaterThan(0);
+        expect(antics.every(animation => [4287, 4288, 4289].includes(animation))).toBe(true);
     });
 
     it('lands within 20 tiles of where it vanished', () => {

@@ -97,13 +97,17 @@ export const talkToGuard: npcInteractionActionHandler = async ({ player, npc }) 
     ]);
 };
 
+const HUMAN_EAT = 829;
+
 /** arena_guard2's Khali brew: the drink handed over, the keys taken (377's `[label,arena_guard2_interested]`). */
-const brewForKeys = (player: Player): DialogueTree => [
+const brewForKeys = (player: Player, npc: Npc): DialogueTree => [
     player => [Mood.quiz, `Do you still fancy a drink?`],
     guard => [Mood.neutral, `I really shouldn't... oh... ok then just the one.`],
     text => `You hand a bottle of Khali brew to the guard. He takes a mouthful of the drink.`,
     guard => [Mood.happy, `Blimey this stuff is pretty good. It's not too strong is it?`],
     player => [Mood.happy, `No, not at all. You'll be fine.`],
+    // Seen on Oltfw1gvWjQ (17 March 2013), 5:02.6 to 5:04.0, and not at the first mouthful; nothing is heard
+    execute(() => npc.playAnimation(HUMAN_EAT)),
     text => `The guard quickly finishes the rest of the bottle and begins to sway slightly.`,
     guard => [Mood.happy, `That is some gooood stuff... yeah... wooh yeah!`],
     player => [Mood.quiz, `Are you alright?`],
@@ -176,7 +180,7 @@ export const talkToDrunkGuard: npcInteractionActionHandler = async ({ player, np
             player,
             npc,
             carried(player, KHALI_BREW) > 0
-                ? [...greeting, ...brewForKeys(player)]
+                ? [...greeting, ...brewForKeys(player, npc)]
                 : [...greeting, guard => [Mood.bored, `I used to enjoy this job, but now all I want is a decent drink.`]],
         );
         return;
