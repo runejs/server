@@ -1,5 +1,7 @@
 import type { QuestVarps } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
+import { type Area, areaContains } from '@engine/world/map/area';
+import type { Position } from '@engine/world/position';
 
 /**
  * Haunted Mine. Lost City 289's quest_hauntedmine is the ground of it, corrected by a recording of the whole quest (OSRS 1768, ticks 4993 to
@@ -84,3 +86,12 @@ export const reach = (player: Player, stage: number): void => {
 };
 
 export const ZEALOTS_KEY = 'rs:zealot_s_key';
+export const GLOWING_FUNGUS = 'rs:glowing_fungus';
+
+/** The mines of Mort Ridge: the galleries behind the tunnels, and the six maps the ladders, the lift and the stairs lead to. */
+export const THE_MINE: Area[] = [
+    { x: 3392, y: 9600, w: 64, h: 64 },
+    { x: 2688, y: 4416, w: 128, h: 192 },
+];
+
+export const inTheMine = (position: Position): boolean => THE_MINE.some(area => areaContains(area, position));
