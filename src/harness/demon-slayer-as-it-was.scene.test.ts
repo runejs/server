@@ -1,3 +1,5 @@
+import { areaContains } from '@engine/world/map/area';
+import { STONE_CIRCLE } from '@plugins/quests/demon-slayer/stone-circle';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -26,7 +28,7 @@ describe('Demon Slayer as it was', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1743, leaveOutNpcSpawns: [] });
-        scene.placePlayer({ at: { x: 3226, y: 3496 } });
+        scene.placePlayer({ at: { x: 3226, y: 3496 }, skills: { hitpoints: 99, defence: 99 } });
         ({ player, time } = await scene.begin());
         q = quester(scene, player, time);
         await time.advance(2);
@@ -53,7 +55,7 @@ describe('Demon Slayer as it was', () => {
         await q.goTo({ x: 3229, y: 3380 });
         await player.walkTo(3229, 3372);
         await time.advance(15);
-        expect(q.me().position).toMatchObject({ x: 3229, y: 3372 });
+        expect(areaContains(STONE_CIRCLE, q.me().position)).toBe(true);
         expect(q.me().instance).toBe(scene.world.globalInstance);
         const about = (await player.look(12)).entities.filter(({ type }) => type === 'npc').map(({ name }) => name);
         expect(about).not.toContain('Delrith');

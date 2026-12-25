@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import { Skill } from '@engine/world/actor/skills';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
@@ -8,12 +9,13 @@ import { quester } from './util/quester';
 
 /**
  * Ernest the Chicken by the guides of 2006 (tip.it, 23 July; the RuneScape wiki, 21 November), where ernest-the-chicken.scene does not
- * go: whom the skeleton in the closet sets upon, and that one can take the rubber tube and run.
+ * go: what lies about in the manor, whom the skeleton in the closet sets upon, and that one can take the rubber tube and run.
  */
 describe('Ernest the Chicken as it was', () => {
     const SKELETON = 'rs:skeleton:3291';
     const DOOR = { id: 131, x: 3107, y: 3367 };
     const BEFORE_THE_CLOSET = { x: 3106, y: 3367 };
+    const LEVEL_99 = 13_034_431;
     const FIGHTING = [Skill.ATTACK, Skill.STRENGTH, Skill.DEFENCE, Skill.HITPOINTS];
     let scene: Scene;
     let player: PlayerChannel;
@@ -40,8 +42,41 @@ describe('Ernest the Chicken as it was', () => {
         expect(inside()).toBe(inwards);
     };
 
-    it('10 and 11: the skeleton, of level 22, sets upon a low level, who takes the tube and runs', async () => {
+    it.each([
+        ['4: fish food, a floor up', 'rs:fish_food', { x: 3108, y: 3356, level: 1 }],
+        ["5: poison, by the witch's room in the north-west", 'rs:poison', { x: 3097, y: 3366, level: 0 }],
+        ['8: a spade, by the back door', 'rs:spade', { x: 3120, y: 3359, level: 0 }],
+    ])(
+        '%s',
+        async (_what, key, at) => {
+            await q.goTo(at);
+            const { ref } = (await player.look(3)).groundItems.find(
+                item => item.id === gameId(key) && item.at.x === at.x && item.at.y === at.y,
+            )!;
+            await clickInView(player, time, ref, 'Take');
+            await q.until(() => q.held(key) === 1);
+            expect(q.held(key)).toBe(1);
+        },
+        120_000,
+    );
+
+    it('11: the skeleton leaves a high level alone', async () => {
         q.give({ 'rs:key': 1 });
+        const before = FIGHTING.map(skill => q.me().skills.get(skill).exp);
+        FIGHTING.forEach(skill => q.me().skills.setExp(skill, LEVEL_99));
+        expect(q.me().skills.getCombatLevel()).toBeGreaterThan(44);
+        await q.goTo(BEFORE_THE_CLOSET);
+        await throughTheDoor(true);
+        for (let tick = 0; tick < 30; tick++) {
+            await time.advance(1);
+            expect(setsUpon()).toBe(false);
+        }
+        await throughTheDoor(false);
+        FIGHTING.forEach((skill, i) => q.me().skills.setExp(skill, before[i]));
+    }, 180_000);
+
+    it('10 and 11: the skeleton, of level 22, sets upon a low level, who takes the tube and runs', async () => {
+        await q.goTo(BEFORE_THE_CLOSET);
         expect(q.near(SKELETON).combatLevel).toBe(22);
         expect(q.me().skills.getCombatLevel()).toBeLessThan(44);
         await throughTheDoor(true);
@@ -52,18 +87,5 @@ describe('Ernest the Chicken as it was', () => {
         await q.until(() => q.held('rs:rubber_tube') === 1);
         expect(q.held('rs:rubber_tube')).toBe(1);
         await throughTheDoor(false);
-    }, 180_000);
-
-    it('11: and leaves a high level alone', async () => {
-        FIGHTING.forEach(skill => q.me().skills.setLevel(skill, 99));
-        await q.goTo({ x: 3095, y: 3367 });
-        // It has forgotten who was there
-        await q.until(() => !setsUpon(), 60);
-        await q.goTo(BEFORE_THE_CLOSET);
-        await throughTheDoor(true);
-        for (let tick = 0; tick < 30; tick++) {
-            await time.advance(1);
-            expect(setsUpon()).toBe(false);
-        }
     }, 180_000);
 });

@@ -1,11 +1,14 @@
+import { Skill } from '@engine/world/actor/skills';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { quester } from './util/quester';
 
 /**
  * Doric's Quest by what a film of 7 September 2006 (umCTXiw4hZ0) shows of its first talk, where dorics-quest.scene does not: all that
- * Doric may be asked and answered, word for word.
+ * Doric may be asked and answered, word for word; and the iron, for a miner of level 15 (tip.it, 12 March 2006).
  */
 describe("Doric's Quest as it was", () => {
     const DORIC = 'rs:doric';
@@ -57,4 +60,17 @@ describe("Doric's Quest as it was", () => {
         expect(q.held('rs:bronze_pickaxe')).toBe(1);
         expect(stage()).toBe(10);
     }, 180_000);
+
+    it('8: iron wants Mining 15', async () => {
+        const IRON_ROCKS = [2092, 2093];
+        await q.goTo({ x: 2981, y: 3234 });
+        const rock = (await player.look(8)).entities.find(({ type, id }) => type === 'object' && IRON_ROCKS.includes(id ?? 0))!;
+        q.me().skills.setLevel(Skill.MINING, 14);
+        await clickInView(player, time, rock.ref, 'Mine');
+        expect(await talkThrough(player, time)).toContain('You need a Mining level of 15 to mine this rock.');
+        q.me().skills.setLevel(Skill.MINING, 15);
+        await clickInView(player, time, rock.ref, 'Mine');
+        await q.until(() => q.held('rs:iron_ore') === 1, 200);
+        expect(q.held('rs:iron_ore')).toBe(1);
+    }, 300_000);
 });
