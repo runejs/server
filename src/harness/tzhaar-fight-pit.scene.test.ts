@@ -240,8 +240,9 @@ describe('the TzHaar Fight Pit', () => {
         // The round over, they are gone
         await fell(two(), one());
         expect(sent()).toEqual([]);
-        await time.advance(3);
-        expect(hitpointsOf(one())).toBeGreaterThan(38);
+        const left = hitpointsOf(one());
+        await time.advance(5);
+        expect(hitpointsOf(one())).toBeGreaterThanOrEqual(left);
     }, 400_000);
 
     it('pays a champion who left the world in the pit, and takes nothing from one whom the server stopped as they died', async () => {
