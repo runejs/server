@@ -22,7 +22,7 @@ describe('gnomeball', () => {
 
     // "Tackling is always 12% at level 1 Agility, rising to 78% or 86% at level 99" (Mod Ash, 22 June 2024)
     it('has the odds of a tackle', () => {
-        const chance = (level: number, high: number) => Math.round((100 * statRandomOdds(level, 30, high)) / 256);
+        const chance = (level: number, high: number) => Math.floor((100 * statRandomOdds(level, 30, high)) / 256);
         expect([chance(1, 200), chance(99, 200), chance(99, 220)]).toEqual([12, 78, 86]);
     });
 

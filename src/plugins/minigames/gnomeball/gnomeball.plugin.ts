@@ -313,7 +313,9 @@ const keepInHand = ({ player }: ItemInteractionAction): unknown => {
     return undefined;
 };
 
-const notInterested = ({ player }: NpcInteractionAction): void => player.sendMessage('The gnome is not interested in chatting.');
+const notInterested = ({ player }: NpcInteractionAction): void => {
+    player.sendMessage('The gnome is not interested in chatting.');
+};
 const goesIn = ({ player, npc }: NpcInteractionAction): Promise<void> => tackle(player, npc);
 
 export default {
