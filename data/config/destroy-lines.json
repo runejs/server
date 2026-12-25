@@ -1,7 +1,9 @@
 {
     "___source": "What the destroy box says about getting an item back, by item id: the OSRS wiki's infobox line for each (the earlier one where a later quest changed it). An item whose own config has a `destroy` line says that instead.",
-    "___unverified": "UNVERIFIED (MF-43): the lines are those of OSRS today, not of 2006. A 2006 video of a destroy box would settle them.",
+    "___unverified": "UNVERIFIED (MF-43): the lines are those of OSRS today, not of 2006, but for the fighting boots' (T6wkybIKV1c, 25 November 2006), which the fancy boots' follows. A 2006 video of a destroy box would settle them.",
     "lines": {
+        "rs:fighting_boots": "You can get another pair of Fighting boots from the Stronghold of Security.",
+        "rs:fancy_boots": "You can get another pair of Fancy boots from the Stronghold of Security.",
         "rs:dwarf_remains": "These are the remains of the dwarf who was stationed in the Guard Tower.",
         "rs:toolkit": "I got this from Captain Lawgof.",
         "rs:nulodion_s_notes": "I hope Nulodion has copies of these notes.",

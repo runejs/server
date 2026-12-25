@@ -657,9 +657,12 @@
         "rs:burnt_pie": { "gives": "rs:pie_dish", "says": "You remove the burnt pie from the pie dish." },
         "rs:burnt_stew": { "gives": "rs:bowl", "says": "You empty the burnt stew from the bowl." },
         "rs:burnt_curry": { "gives": "rs:bowl", "says": "You empty the burnt curry from the bowl." },
-        "___unverified": "UNVERIFIED (CK-72, CK-73): the three lines below are worded as 2004scape's for a burnt stew. A recording would settle them.",
+        "___unverified": "UNVERIFIED (CK-72, CK-73): the three lines below are worded as 2004scape's for a burnt stew, and (MT-46) the three of gnome cooking as its for a burnt pie. A recording would settle them.",
         "rs:burnt_egg": { "gives": "rs:bowl", "says": "You empty the burnt egg from the bowl." },
         "rs:burnt_onion": { "gives": "rs:bowl", "says": "You empty the burnt onion from the bowl." },
-        "rs:burnt_mushroom": { "gives": "rs:bowl", "says": "You empty the burnt mushroom from the bowl." }
+        "rs:burnt_mushroom": { "gives": "rs:bowl", "says": "You empty the burnt mushroom from the bowl." },
+        "rs:burnt_batta": { "gives": "rs:batta_tin", "says": "You remove the burnt batta from the batta tin." },
+        "rs:burnt_crunchies": { "gives": "rs:crunchy_tray", "says": "You remove the burnt crunchies from the crunchy tray." },
+        "rs:burnt_gnomebowl": { "gives": "rs:gnomebowl_mould", "says": "You remove the burnt gnomebowl from the gnomebowl mould." }
     }
 }

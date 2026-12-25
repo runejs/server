@@ -10,6 +10,7 @@
         "37_55": ["object 1281"],
         "37_56": ["object 1281"],
         "37_75 round the nature altar": ["object 1281"],
+        "40_49 above the Fight Arena": ["rs:khazard_guard","rs:khazard_guard:254"],
         "40_51 Ardougne Zoo and its walls": ["rs:archer","rs:monkey","rs:wolf"],
         "40_53": ["rs:duck","rs:duck:45"],
         "40_54": ["object 1308"],
@@ -19,6 +20,7 @@
         "42_53": ["object 1281"],
         "44_52 Entrana's church tower": ["rs:monk"],
         "44_75 round the air altar": ["object 1281"],
+        "45_50": ["object 1281"],
         "46_48": ["object 10089"],
         "46_52": ["rs:duck","rs:duck:45"],
         "47_47": ["object 3037"],
@@ -37,9 +39,7 @@
         "52_47": ["object 2670"],
         "52_49": ["object 2670"],
         "52_52": ["object 1281"],
-        "58_54": ["rs:rat"],
-        "45_50": ["object 1281"],
-        "40_49 above the Fight Arena": ["rs:khazard_guard","rs:khazard_guard:254"]
+        "58_54": ["rs:rat"]
     },
     "fault JM-14: nobody sails to Waterbirth Island": {
         "28_68 Waterbirth Island and its dungeon": ["rs:bardur","rs:dagannoth_fledgeling","rs:dagannoth:2887","rs:dagannoth:2888","rs:wallasalki:2884"],
@@ -85,7 +85,6 @@
         "36_150": ["object 4008"],
         "36_161": ["object 16998","object 16999","object 17000","object 17001","object 17002","object 17003","object 17004","object 17005","object 17006"],
         "40_152": ["object 453"],
-        "41_152": ["rs:giant_spider"],
         "45_46": ["object 452"],
         "47_73": ["object 2670"],
         "51_154": ["rs:rat"]

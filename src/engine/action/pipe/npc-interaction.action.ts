@@ -2,7 +2,8 @@ import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { PASS, getActionHooks } from '@engine/action/hook/action-hook';
 import { questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
-import { nothingInteresting } from '@engine/action/nothing-interesting';
+import { nothingCameOfIt, nothingInteresting } from '@engine/action/nothing-interesting';
+import type { UnhandledAction } from '@engine/action/unhandled';
 import { findNpc } from '@engine/config/config-handler';
 import { settled } from '@engine/world/actor/interaction';
 import type { Npc } from '@engine/world/actor/npc';
@@ -58,15 +59,16 @@ export interface NpcInteractionAction {
 
 /**
  * Runs the hooks that answer in turn, one after another until one does not return {@link PASS}. Each is told whether
- * another stands behind it. If the last one passes too, none of them answers the click.
+ * another stands behind it. False if the last one passes too: none of them answers the click.
  */
-const answerInTurn = async (hooks: NpcInteractionActionHook[], action: NpcInteractionAction): Promise<void> => {
+const answerInTurn = async (hooks: NpcInteractionActionHook[], action: NpcInteractionAction): Promise<boolean> => {
     for (let i = 0; i < hooks.length; i++) {
         const answer = await hooks[i].handler?.({ ...action, fallback: i < hooks.length - 1 });
         if (answer !== PASS) {
-            return;
+            return true;
         }
     }
+    return false;
 };
 
 /**
@@ -103,21 +105,19 @@ const npcInteractionActionPipe = (
         matchingHooks = questActions;
     }
 
+    // Not every NPC has something to say: the player gets the game's answer for an option with no script, the server
+    // log the details. Lost City 377's engine (Player.ts, its default op) and 2004scape send "Nothing interesting
+    // happens." for any of them, Talk-to included; an NPC that refused to talk in 2006 was scripted to say so.
+    const tried: UnhandledAction = {
+        kind: 'npc',
+        target: morphedNpc?.key || npc.key,
+        name: morphedNpc?.name || npc.name,
+        option,
+        at: { x: position.x, y: position.y, level: position.level },
+    };
+
     if (matchingHooks.length === 0) {
-        // Not every NPC has something to say: the player gets the game's answer for an option with no script, the server
-        // log the details. Lost City 377's engine (Player.ts, its default op) and 2004scape send "Nothing interesting
-        // happens." for any of them, Talk-to included; an NPC that refused to talk in 2006 was scripted to say so.
-        nothingInteresting(
-            player,
-            { kind: 'actor', actor: npc },
-            {
-                kind: 'npc',
-                target: morphedNpc?.key || npc.key,
-                name: morphedNpc?.name || npc.name,
-                option,
-                at: { x: position.x, y: position.y, level: position.level },
-            },
-        );
+        nothingInteresting(player, { kind: 'actor', actor: npc }, tried);
         return null;
     }
 
@@ -134,7 +134,12 @@ const npcInteractionActionPipe = (
                 const inTurn = walkToPlugins.filter(plugin => plugin.mayPass);
                 const alongside = walkToPlugins.filter(plugin => !plugin.mayPass);
                 const answers = alongside.map(plugin => plugin.handler?.(action));
-                return settled(inTurn.length ? [...answers, answerInTurn(inTurn, action)] : answers);
+                const answered = async (): Promise<void> => {
+                    if (!(await answerInTurn(inTurn, action)) && alongside.length === 0) {
+                        await nothingCameOfIt(player, tried);
+                    }
+                };
+                return settled(inTurn.length ? [...answers, answered()] : answers);
             },
         });
 

@@ -24,3 +24,15 @@ export const nothingInteresting = (player: Player, target: InteractionTarget, tr
     walks.add(walk);
     player.interact(walk);
 };
+
+/**
+ * The same for one who has gone there already, to somebody whose every hook let the next answer and none did: at once, or a tick after
+ * the step that brought them.
+ */
+export const nothingCameOfIt = async (player: Player, tried: UnhandledAction): Promise<void> => {
+    reportUnhandled(player, tried);
+    if (player.interaction.movedSince(player.tickQueue.currentTick - 1)) {
+        await player.delayManager.applyDelay(1);
+    }
+    player.sendMessage(NOTHING_INTERESTING);
+};

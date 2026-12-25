@@ -1,0 +1,892 @@
+[
+    {
+        "npc": "rs:flesh_crawler",
+        "spawn_x": 2013,
+        "spawn_y": 5237,
+        "movement_radius": 5,
+        "___source": "The RuneScape wiki's map, which has them by these very ids, and by later ones for the looks its zombies got in 2007; two recordings (OSRS) have as many of each in every room they saw.",
+        "___unverified": "UNVERIFIED (SOS-20): that they stood so in 2006, and that they walk 5 tiles from there, as far as most were recorded. Films of the rooms would settle it."
+    },
+    {
+        "npc": "rs:flesh_crawler",
+        "spawn_x": 2021,
+        "spawn_y": 5237,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler",
+        "spawn_x": 2032,
+        "spawn_y": 5231,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler",
+        "spawn_x": 2040,
+        "spawn_y": 5231,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler",
+        "spawn_x": 2045,
+        "spawn_y": 5233,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4390",
+        "spawn_x": 2037,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4390",
+        "spawn_x": 2038,
+        "spawn_y": 5187,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4390",
+        "spawn_x": 2040,
+        "spawn_y": 5186,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4390",
+        "spawn_x": 2041,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4390",
+        "spawn_x": 2042,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4390",
+        "spawn_x": 2043,
+        "spawn_y": 5186,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4390",
+        "spawn_x": 2044,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4390",
+        "spawn_x": 2045,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 1988,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 1989,
+        "spawn_y": 5239,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 1991,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 1992,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 1994,
+        "spawn_y": 5239,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 1994,
+        "spawn_y": 5241,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 2003,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 2003,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 2005,
+        "spawn_y": 5199,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 2006,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 2006,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 2008,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:flesh_crawler:4391",
+        "spawn_x": 2008,
+        "spawn_y": 5204,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2026,
+        "spawn_y": 5234,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2026,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2028,
+        "spawn_y": 5234,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2029,
+        "spawn_y": 5231,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2029,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2031,
+        "spawn_y": 5230,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2031,
+        "spawn_y": 5233,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2031,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4392",
+        "spawn_x": 2033,
+        "spawn_y": 5233,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1988,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1988,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1989,
+        "spawn_y": 5187,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1990,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1992,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1993,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1993,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1995,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 1995,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2003,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2004,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2005,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2005,
+        "spawn_y": 5206,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2007,
+        "spawn_y": 5209,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2009,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2009,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2039,
+        "spawn_y": 5212,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2039,
+        "spawn_y": 5215,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2039,
+        "spawn_y": 5218,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2040,
+        "spawn_y": 5213,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2041,
+        "spawn_y": 5218,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2042,
+        "spawn_y": 5213,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2042,
+        "spawn_y": 5215,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2043,
+        "spawn_y": 5215,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4393",
+        "spawn_x": 2043,
+        "spawn_y": 5217,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 1988,
+        "spawn_y": 5237,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 1988,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 1990,
+        "spawn_y": 5234,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 1990,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 1992,
+        "spawn_y": 5238,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 1994,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 1995,
+        "spawn_y": 5240,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2008,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2012,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2014,
+        "spawn_y": 5187,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2016,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2018,
+        "spawn_y": 5186,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2022,
+        "spawn_y": 5186,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2023,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2025,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2027,
+        "spawn_y": 5186,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2029,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:zombie:4394",
+        "spawn_x": 2031,
+        "spawn_y": 5194,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4395",
+        "spawn_x": 1988,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4395",
+        "spawn_x": 1989,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4395",
+        "spawn_x": 2015,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4395",
+        "spawn_x": 2037,
+        "spawn_y": 5211,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1987,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1988,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1988,
+        "spawn_y": 5205,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1989,
+        "spawn_y": 5223,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1989,
+        "spawn_y": 5226,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1989,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1990,
+        "spawn_y": 5228,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1990,
+        "spawn_y": 5237,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1991,
+        "spawn_y": 5233,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1992,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1992,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1993,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1993,
+        "spawn_y": 5199,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1993,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1994,
+        "spawn_y": 5207,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1994,
+        "spawn_y": 5211,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1994,
+        "spawn_y": 5218,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1995,
+        "spawn_y": 5214,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 1995,
+        "spawn_y": 5239,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2000,
+        "spawn_y": 5187,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2004,
+        "spawn_y": 5186,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2004,
+        "spawn_y": 5189,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2004,
+        "spawn_y": 5204,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2004,
+        "spawn_y": 5207,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2005,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2007,
+        "spawn_y": 5203,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2009,
+        "spawn_y": 5187,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2012,
+        "spawn_y": 5194,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2013,
+        "spawn_y": 5236,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2014,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2014,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2015,
+        "spawn_y": 5186,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2017,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2018,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2018,
+        "spawn_y": 5238,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2022,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2024,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2027,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2027,
+        "spawn_y": 5192,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2028,
+        "spawn_y": 5232,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2029,
+        "spawn_y": 5185,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2030,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2030,
+        "spawn_y": 5244,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2031,
+        "spawn_y": 5191,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2031,
+        "spawn_y": 5243,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2032,
+        "spawn_y": 5230,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2032,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2033,
+        "spawn_y": 5242,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2033,
+        "spawn_y": 5246,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2034,
+        "spawn_y": 5234,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2034,
+        "spawn_y": 5244,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2036,
+        "spawn_y": 5202,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2038,
+        "spawn_y": 5207,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2040,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2041,
+        "spawn_y": 5186,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2042,
+        "spawn_y": 5200,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2042,
+        "spawn_y": 5204,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2044,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2044,
+        "spawn_y": 5193,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:rat:4396",
+        "spawn_x": 2046,
+        "spawn_y": 5201,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4944",
+        "spawn_x": 1990,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4944",
+        "spawn_x": 1992,
+        "spawn_y": 5188,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4944",
+        "spawn_x": 2019,
+        "spawn_y": 5235,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4944",
+        "spawn_x": 2040,
+        "spawn_y": 5215,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4945",
+        "spawn_x": 1995,
+        "spawn_y": 5190,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_rat:4945",
+        "spawn_x": 2019,
+        "spawn_y": 5238,
+        "movement_radius": 5
+    }
+]

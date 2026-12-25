@@ -33,6 +33,8 @@ describe('a click that nothing answers', () => {
     let self: Player;
     let said: { line: string; tick: number }[];
     let lastStep: number;
+    /** The tick after which the click was heard: the player's next turn is the first that can answer it. */
+    let heard: number;
 
     const put = (objectId: number, x: number, y: number): void => {
         scene.world.globalInstance.spawnGameObject({ objectId, x, y, level: 0, type: 10, orientation: 0 } as LandscapeObject);
@@ -66,6 +68,11 @@ describe('a click that nothing answers', () => {
             owner: self,
         });
         self.walkingQueue.movementEvent.subscribe(() => (lastStep = self.tickQueue.currentTick));
+        const interact = self.interact.bind(self);
+        self.interact = request => {
+            heard = self.tickQueue.currentTick;
+            interact(request);
+        };
         const send = self.sendMessage.bind(self) as (...args: unknown[]) => Promise<boolean>;
         self.sendMessage = ((line: string, ...rest: unknown[]) => {
             said.push({ line, tick: self.tickQueue.currentTick });
@@ -119,11 +126,10 @@ describe('a click that nothing answers', () => {
 
     it.each(kinds)('%s: at once in place, without a step', async (_, at, act) => {
         await stand({ x: at.x, y: at.y - 1 });
-        const clicked = self.tickQueue.currentTick;
         await act();
         await time.advance(4);
         expect(said.map(({ line }) => line)).toEqual([NOTHING]);
-        expect(said[0].tick - clicked).toBeLessThanOrEqual(1);
+        expect(said[0].tick - heard).toBe(1);
         expect(lastStep).toBe(Number.NEGATIVE_INFINITY);
     });
 

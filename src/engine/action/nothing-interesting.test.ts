@@ -1,6 +1,6 @@
 import type { InteractionRequest } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
-import { NOTHING_INTERESTING, endsInNothing, nothingInteresting } from './nothing-interesting';
+import { NOTHING_INTERESTING, endsInNothing, nothingCameOfIt, nothingInteresting } from './nothing-interesting';
 import { unhandledActions } from './unhandled';
 
 describe('a click nothing answers', () => {
@@ -30,5 +30,23 @@ describe('a click nothing answers', () => {
         nothingInteresting(player, target, { kind: 'npc', target: 'rs:hans', name: 'Hans', option: 'tickle' });
         expect(endsInNothing(walks[0])).toBe(true);
         expect(endsInNothing({ target, run: () => undefined })).toBe(false);
+    });
+
+    it.each([
+        ['at once by one who stood there', false, 0],
+        ['a tick later by one whom a step has just brought', true, 1],
+    ])('is heard %s, when everybody who could have answered let it pass', async (_, stepped, ticks) => {
+        const waited: number[] = [];
+        const said: string[] = [];
+        const player = {
+            username: 'ann',
+            tickQueue: { currentTick: 100 },
+            interaction: { movedSince: (tick: number) => stepped && tick <= 100 },
+            delayManager: { applyDelay: async (delay: number) => waited.push(delay) },
+            sendMessage: (line: string) => said.push(line),
+        } as unknown as Player;
+        await nothingCameOfIt(player, { kind: 'npc', target: 'rs:hans', name: 'Hans', option: 'tickle' });
+        expect(waited).toEqual(ticks ? [ticks] : []);
+        expect(said).toEqual([NOTHING_INTERESTING]);
     });
 });
