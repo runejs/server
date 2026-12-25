@@ -47,7 +47,8 @@ describe('The Restless Ghost', () => {
     const RG_GHOST_APPROACH = 1743;
     const BIGGHOST_APPEAR = 1595;
     const RG_PLACE_SKULL = 1744;
-    const RG_SKELETON_ATTACK = 1745;
+    /** armed_skeleton, five times on qEqaJ9uCjoA (25 February 2013), 7:36.3 to 7:57.4; RG_skeleton_attack (1745) is not to be heard there. */
+    const ARMED_SKELETON = 775;
     const RG_SKELETON_AWAKE = 1746;
 
     let scene: Scene;
@@ -208,12 +209,12 @@ describe('The Restless Ghost', () => {
         expect(seen.find(o => npcAnimations([o], SKELETON_ID).includes(SKELETON_GET_UP))!.tick).toBe(told);
         expect(sounds(seen)).toContain(RG_SKELETON_AWAKE);
         expect((await player.look(6)).entities.some(seen => seen.type === 'npc' && seen.name === 'Skeleton')).toBe(true);
-        // Its attacks sound as its own, RG_skeleton_attack
-        if (!sounds(seen).includes(RG_SKELETON_ATTACK)) {
-            const until = { observation: 'message.PlaySound', where: { soundId: RG_SKELETON_ATTACK }, maxTicks: 20 };
+        // Its blows sound as any armed skeleton's
+        if (!sounds(seen).includes(ARMED_SKELETON)) {
+            const until = { observation: 'message.PlaySound', where: { soundId: ARMED_SKELETON }, maxTicks: 20 };
             seen.push(...(await time.until(until)).observations);
         }
-        const swung = seen.find(o => sounds([o]).includes(RG_SKELETON_ATTACK));
+        const swung = seen.find(o => sounds([o]).includes(ARMED_SKELETON));
         expect(swung).toBeDefined();
         // The fourth tick after the line on film (7_wYkNHq8rs, 12 December 2006, 6:30.3 and 6:32.7), read to a tenth of a second
         expect(swung!.tick - told).toBeGreaterThanOrEqual(3);

@@ -356,7 +356,7 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
  * UNVERIFIED (FAR-2): that the wait for the gates is the creature's walk is read from the ogre's script. It does differ from film
  * to film; one that shows where the creature starts would settle it.
  */
-const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile): Cutscene => {
+const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile, sound?: number): Cutscene => {
     const delay = Math.max(Math.abs(creatureAt.x - cage.x), Math.abs(creatureAt.y - cage.y));
     const opens = delay + 1;
     return Cutscene.parse({
@@ -371,6 +371,7 @@ const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: 
             camMoveTo(0, { x: cage.x - 6, y: cage.y }, 400, 2, 6),
             ...(delay > 0 ? [{ at: 0, actor: 'creature', walk: [cage], ticks: opens }] : []),
             ...openCage(opens, { x: cage.x - 1, y: cage.y }),
+            ...(sound === undefined ? [] : [{ at: opens, sound: { id: sound } }]),
             { at: opens, actor: 'creature', walk: [outOfCage(cage)], ticks: 2 },
             camReset(opens + 2),
         ],
@@ -385,5 +386,6 @@ export const outOfCage = (cage: Tile): Tile => ({ x: cage.x - 2, y: cage.y });
 export const releaseScorpion = (player: Tile, creatureAt: Tile): Cutscene =>
     release('fight_arena_release_scorpion', SCORPION, SCORPION_CAGE, player, creatureAt);
 
+/** His cage alone is heard as it opens: Oltfw1gvWjQ (17 March 2013) 10:03.0, where the ogre's and the scorpion's open in silence. */
 export const releaseBouncer = (player: Tile, creatureAt: Tile): Cutscene =>
-    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt);
+    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt, CELL_DOOR_SOUND);
