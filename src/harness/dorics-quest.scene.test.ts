@@ -77,6 +77,8 @@ describe("Doric's Quest", () => {
         const said = await useBarOnAnvil();
         expect(said).toContain('Hey, who said you could use that?');
         expect(said).toContain('Could you get me 6 clay, 4 copper ore, and 2 iron ore, please?');
+        expect(said).toContain('Take this pickaxe with you just in case you need it.');
+        expect(count('rs:bronze_pickaxe')).toBe(1);
         expect(server().getQuest(QUEST).progress).toBe(10);
     }, 120_000);
 

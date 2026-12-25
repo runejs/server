@@ -134,7 +134,7 @@ describe('Imp Catcher', () => {
         const beadsOnTable = first(o => o.type === 'message.CreateObject' && Number(o.id) === TABLE_WITH_BEADS);
         const spell = first(o => o.type === 'message.CreateStationaryGFX' && Number(o.id) === SPELL);
         const cast = first(sound(BEADS_SPELL));
-        const amulet = first(message('The wizard hands you an amulet.'));
+        const amulet = first(message('The Wizard hands you an amulet.'));
         expect(beadsJingle).toBeGreaterThanOrEqual(0);
         // mizgog_beads some five ticks after mizgog_placebeads: 4OANJYvAE6g (3 March 2013) and vv17mWT6DNM.
         // The other films' beats: he leans over the table after four ticks, the beads are on it after eight, all at once, the

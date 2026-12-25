@@ -26,7 +26,9 @@ const STARTED = 1;
 const BEADS = ['rs:black_bead', 'rs:white_bead', 'rs:yellow_bead', 'rs:red_bead'];
 const AMULET = 'rs:amulet_of_accuracy';
 
-/** How long the beads stay on the table afterwards, for the player who brought them (2009scape's ImpCatcher.finish). */
+// UNVERIFIED (MF-141): how long the beads stay on the table afterwards, for the player who brought them: 2009scape's
+// ImpCatcher.finish. A video of 23 October 2007 (IPV_8q3bxwQ) still has them there some eight seconds on, and ends its view. One
+// of 2006 that stays in the room would settle it.
 const BEADS_ON_TABLE_TICKS = 80;
 
 const beadsCarried = (player: Player): number => BEADS.filter(bead => player.inventory.has(gameId(bead))).length;
@@ -176,7 +178,7 @@ const castOverTheBeads = async (player: Player, mizgog: Npc): Promise<void> => {
         mizgog.resumeWandering();
     }
     BEADS.forEach(bead => player.removeFirstItem(gameId(bead)));
-    player.sendMessage('The wizard hands you an amulet.');
+    player.sendMessage('The Wizard hands you an amulet.');
     player.giveItem(AMULET);
     player.setQuestProgress(QUEST_ID, 'complete');
 };
