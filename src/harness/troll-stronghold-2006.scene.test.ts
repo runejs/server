@@ -20,7 +20,7 @@ import { onFoot } from './util/on-foot';
  * Rows 6 and 7 are Dad, the champion (world/trollheim/dad.plugin.ts).
  */
 type Tile = [x: number, y: number, level: number];
-const STURDY = 990;
+const STURDY = 99;
 const FLIES_BACK = 1157;
 
 describe('the trolls, as they were in 2006', () => {
@@ -156,8 +156,9 @@ describe('the trolls, as they were in 2006', () => {
             }
             expect(struck).toBe(true);
             const flights: number[] = [];
+            const trace: string[] = [];
             const moves = jest.spyOn(self(), 'playAnimation');
-            for (let tick = 0; tick < 200 && flights.length < 3; tick++) {
+            for (let tick = 0; tick < 300 && flights.length < 3; tick++) {
                 self().skills.setLevel('hitpoints', STURDY);
                 const before = self().position.copy();
                 await time.advance(1);
@@ -165,13 +166,28 @@ describe('the trolls, as they were in 2006', () => {
                     ([what]) => typeof what === 'object' && what !== null && 'id' in what && what.id === FLIES_BACK,
                 );
                 moves.mockClear();
+                const [me, he] = [self(), dad()];
+                trace.push(
+                    [
+                        `${tick}: ${me.position.x},${me.position.y}${flew ? ' flies' : ''}${isDying(me) ? ' dying' : ''} ${me.skills.getLevel('hitpoints')}`,
+                        `him ${he.position.x},${he.position.y} ${hitpointsOf(he)}${combatStateOf(he).target === me ? '' : ' at peace'}`,
+                        `on me ${underAttackBy(me).map(other => (other as Npc).key)}`,
+                    ].join(', '),
+                );
                 if (flew && !self().position.equals(before)) {
                     const middle = [dad().position.x + 1, dad().position.y + 1];
                     flights.push(Math.max(Math.abs(self().position.x - middle[0]), Math.abs(self().position.y - middle[1])));
                 }
             }
             moves.mockRestore();
-            expect(flights).toEqual([7, 7, 7]);
+            const [last] = trace
+                .map((line, i) => [line, i] as const)
+                .filter(([line]) => line.includes('at peace'))
+                .map(([, i]) => i);
+            expect({ flights, whenHeStopped: last === undefined ? [] : trace.slice(Math.max(0, last - 6), last + 3) }).toEqual({
+                flights: [7, 7, 7],
+                whenHeStopped: [],
+            });
         });
 
         it('is whole again once his challenger has left the arena', async () => {
@@ -297,6 +313,10 @@ describe('the trolls, as they were in 2006', () => {
 
     it('19: stands up to arrows and spells, and is weak against blows', async () => {
         const troll = npcOf('rs:mountain_troll:1138');
+        // Alone with it: another that strikes first would keep the player from it
+        scene.world.npcList
+            .filter(npc => npc?.exists && npc !== troll && npc.position.level === troll.position.level && npc.key.includes('troll'))
+            .forEach(npc => scene.world.deregisterNpc(npc!));
         const landed = async (hold: () => Promise<void>): Promise<number> => {
             await getAway();
             await hold();
