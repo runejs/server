@@ -371,6 +371,12 @@ const still = (player: Player): void => {
     loseBlowsOnTheWay(player);
 };
 
+/**
+ * Puts one of the two in the ring, by the duel's rules, with its jingle.
+ *
+ * UNVERIFIED (MT-68): that jingle, duel_start, and the winner's, duel_win2, are Lost City 377's, with both moments; in none of 486 recordings, and on no
+ * film here with its sound. A film of 2005-07 of a duel with its sound would settle both.
+ */
 const enterRing = (duel: Duel, player: Player, ring: Area, tile: Position): void => {
     const { rules } = duel;
     still(player);

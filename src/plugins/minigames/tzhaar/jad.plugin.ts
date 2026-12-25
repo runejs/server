@@ -130,7 +130,6 @@ const attacks: npcAttackActionHandler = ({ npc, target, replace }) => {
  *
  * They come above the half: on film the first walks in with some 134 to 142 of his 250 left and nobody yet near enough to have healed
  * him (video fXhfyjqhiNc, 28 August 2006, at 1:52); in OSRS he had 131 to 137 as they came. Below 150 is the OSRS wiki's, and fits both.
- * OSRS's heal themselves as well once struck: no word of it in 2006.
  */
 const CALLS_BELOW = 150;
 const HEALERS = 4;
@@ -199,6 +198,35 @@ const turnsAway: combatHitActionHandler = ({ source, target }) => {
     }
 };
 
+/**
+ * One that fights the player heals too, itself or another beside it: 18 of 72 turns once one of them is hurt, 5 each, with the staff, the glow and a sound to
+ * whom it fights (OSRS, rsprox 83, 1141 and 3276).
+ *
+ * UNVERIFIED (TZ-19): that they did so in 2006, when nobody wrote of it; and that it is one chance in four, by those three fights. A film of 2005-07 of a
+ * player at the healers would settle the first.
+ */
+const HEALS_ONE_IN = 4;
+const HEALS_HEARD = 167;
+const isHurt = (npc: Npc): boolean => !isDying(npc) && hitpointsOf(npc) < maxHitpointsOf(npc);
+const isBeside = ({ position: one }: Npc, { position: other }: Npc): boolean =>
+    Math.max(Math.abs(one.x - other.x), Math.abs(one.y - other.y)) <= 1;
+
+const healsInstead: npcAttackActionHandler = ({ npc, target, replace }) => {
+    if (!isPlayer(target)) {
+        return;
+    }
+    const hurt = isHurt(npc) ? npc : healersOf(npc).find(other => other !== npc && isHurt(other) && isBeside(npc, other));
+    if (!hurt || randomBetween(1, HEALS_ONE_IN) !== 1) {
+        return;
+    }
+    replace(() => {
+        npc.playAnimation(HEALS.animation);
+        playFightSound([target], HEALS_HEARD);
+        hurt.playGraphics({ id: HEALS.glow, delay: 0, height: HEALS.glowHeight });
+        setHitpoints(hurt, Math.min(maxHitpointsOf(hurt), hitpointsOf(hurt) + HEALS.hitpoints));
+    });
+};
+
 const arrives: npcInitActionHandler = ({ npc }) => {
     const watch = async (): Promise<void> => {
         while (npc.exists) {
@@ -221,6 +249,7 @@ export default {
         { type: 'npc_attack', npcs: JAD, handler: attacks },
         { type: 'combat_hit', targets: 'npc', npcs: JAD, handler: struck },
         { type: 'combat_hit', targets: 'npc', npcs: HEALER, handler: turnsAway },
+        { type: 'npc_attack', npcs: HEALER, handler: healsInstead },
         { type: 'npc_init', npcs: HEALER, handler: arrives },
     ],
 } satisfies ContentPlugin;

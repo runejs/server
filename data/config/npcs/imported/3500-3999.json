@@ -412,7 +412,7 @@
             "scale_y": 140
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -482,7 +482,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -552,7 +552,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -622,7 +622,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -692,7 +692,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -848,7 +848,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -914,7 +914,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -980,7 +980,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -2292,7 +2292,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 178,
+        "respawn_time": 180,
         "skills": {
             "hitpoints": 116,
             "attack": 105,
@@ -2349,7 +2349,7 @@
             "colours": [[10318, 11714]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 60,
             "attack": 43,
@@ -2901,7 +2901,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not",
-        "respawn_time": 25
+        "respawn_time": 100
     },
     "rs:steel_dragon:3590": {
         "extends": "rs:steel_dragon_base",
@@ -4741,7 +4741,7 @@
                 "death": 877
             }
         },
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
@@ -4807,7 +4807,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Angry giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Angry giant rat bone",
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:angry_goblin:3663": {
@@ -4860,7 +4860,7 @@
                 "death": 463
             }
         },
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
@@ -4919,7 +4919,7 @@
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         },
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:fear_reaper:3665": {
@@ -4975,7 +4975,7 @@
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         },
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:confusion_beast:3666": {
@@ -4993,7 +4993,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 64,
             "attack": 52,
@@ -5043,7 +5043,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 71,
             "attack": 59,
@@ -5162,7 +5162,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 45,
+        "respawn_time": 90,
         "skills": {
             "hitpoints": 8,
             "attack": 1,
@@ -5214,7 +5214,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 45,
+        "respawn_time": 90,
         "skills": {
             "hitpoints": 8,
             "attack": 1,
@@ -5284,7 +5284,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 10,
             "attack": 40,
@@ -7989,7 +7989,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 120,
             "attack": 30,
@@ -8491,7 +8491,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 15,
@@ -10069,7 +10069,7 @@
             "colours": [[8741, 43150], [908, 43150], [25238, 43150], [12, 43150]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 10,
@@ -11328,7 +11328,7 @@
             "colours": [[8741, 6689], [40237, 6806], [40117, 6682], [25238, 6682], [57, 6806], [6798, 7585]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 7,
             "attack": 1,

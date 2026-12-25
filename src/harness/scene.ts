@@ -18,6 +18,7 @@ import { type HarnessWorld, bootHarnessWorld } from './server/harness-world';
 import { type ClientLink, Lockstep } from './time';
 import { type PlayerTruth, playerTruth } from './truth';
 import { tellWidgetFaults, watchWidgets } from './util/widget-faults';
+import { tellWindowFaults, watchWindows } from './util/window-faults';
 
 export interface SceneOptions {
     seed: number;
@@ -167,6 +168,7 @@ export class Scene {
             worldClock.setHour(options.hour);
         }
         watchWidgets();
+        watchWindows();
         return new Scene(harness, options);
     }
 
@@ -273,10 +275,20 @@ export class Scene {
         );
 
         this.client = await this.launchClient('client', HARNESS_USERNAME, cacheDir, this.options.musicRecording);
-        const links: ClientLink[] = [{ client: this.client, socket: () => this.serverPlayer(HARNESS_USERNAME)?.socket ?? null }];
+        const links: ClientLink[] = [
+            {
+                client: this.client,
+                socket: () => this.serverPlayer(HARNESS_USERNAME)?.socket ?? null,
+                windows: () => this.serverPlayer(HARNESS_USERNAME)?.interfaceState ?? null,
+            },
+        ];
         if (this.secondPlacement) {
             this.secondClient = await this.launchClient('client-2', SECOND_USERNAME, cacheDir);
-            links.push({ client: this.secondClient, socket: () => this.serverPlayer(SECOND_USERNAME)?.socket ?? null });
+            links.push({
+                client: this.secondClient,
+                socket: () => this.serverPlayer(SECOND_USERNAME)?.socket ?? null,
+                windows: () => this.serverPlayer(SECOND_USERNAME)?.interfaceState ?? null,
+            });
         }
         const time = new Lockstep(this.harness.world, this.harness.tickDriver!, links);
         this.lockstep = time;
@@ -363,6 +375,7 @@ export class Scene {
         if (!this.harnessWorld) {
             return;
         }
+        await this.lockstep?.lookAtWindows();
         await this.client?.close();
         this.client = null;
         await this.secondClient?.close();
@@ -373,6 +386,7 @@ export class Scene {
         this.lockstep = null;
         this.harnessWorld = null;
         tellWidgetFaults();
+        tellWindowFaults();
     }
 
     private serverPlayer(username: string = HARNESS_USERNAME): Player | null {
@@ -426,7 +440,7 @@ export class Scene {
             const theirs = this.serverPlayer(SECOND_USERNAME)?.socket;
             return theirs && !theirs.destroyed ? theirs : null;
         };
-        time.follow({ client, socket });
+        time.follow({ client, socket, windows: () => this.serverPlayer(SECOND_USERNAME)?.interfaceState ?? null });
         const index = this.client ? 1 : 0;
         await this.reachLoginScreen(time, index);
         await client.call('login');

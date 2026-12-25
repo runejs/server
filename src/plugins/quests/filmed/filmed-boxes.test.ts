@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { wrapDialogueText } from '@engine/util/dialogue-lines';
 import ts from 'typescript';
 import { BLACK_KNIGHTS_FORTRESS } from './black-knights-fortress';
+import { DRAGON_SLAYER } from './dragon-slayer';
 import { FIGHT_ARENA } from './fight-arena';
 import { GOBLIN_DIPLOMACY } from './goblin-diplomacy';
 import { LOST_CITY } from './lost-city';
@@ -66,6 +67,7 @@ describe.each([
     ["Black Knights' Fortress", BLACK_KNIGHTS_FORTRESS, ['quests/black-knights-fortress']],
     ['Rune Mysteries', RUNE_MYSTERIES, ['quests/rune-mysteries']],
     ['Prince Ali Rescue', PRINCE_ALI_RESCUE, ['quests/prince-ali-rescue', 'quests/goblin-diplomacy', 'quests/dragon-slayer']],
+    ['Dragon Slayer', DRAGON_SLAYER, ['quests/dragon-slayer']],
     ['Priest in Peril', PRIEST_IN_PERIL, ['quests/priest-in-peril', 'quests/shield-of-arrav']],
 ] as const)('%s, as filmed', (_, boxes, folders) => {
     const written = writtenIn([...folders]);
