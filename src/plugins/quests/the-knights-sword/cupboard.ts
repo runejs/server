@@ -4,8 +4,6 @@ import { activeWorld } from '@engine/world';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { hasLineOfSight } from '@engine/world/map/line-of-sight';
-import type { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
@@ -31,13 +29,14 @@ const CLOSE_ANIMATION = 535;
 const OPEN_SOUND = 'rs:sound/cupboard_open';
 const CLOSE_SOUND = 'rs:sound/cupboard_close';
 /**
- * Sir Vyvin's bedroom, behind the wall his cupboard stands against: "Sir Vyvin will stop you if he is in the room", unless someone
- * is talking to him (RuneScape wiki, 1 November 2006; tip.it, 2006), or he is behind the open door (RuneScape wiki, 1 July 2007).
+ * How near Sir Vyvin catches whoever searches it: beside them, and no further, by Lost City 377 and on two films, where he strolls about
+ * the same small room as the portrait is taken: Y5Gicoto9ss (22 December 2007), 2:03 to 2:05.6, and B4LAIfKVFXc (1 January 2008), 2:32.
+ * "Sir Vyvin will stop you if he is in the room" (RuneScape wiki, 1 November 2006) says more than that.
  *
- * UNVERIFIED (CW-111): that it goes by whether he can see the player from where he stands. Lost City 377 has him catch those within
- * a tile of him. A film of him walking about while the cupboard is searched would settle it.
+ * UNVERIFIED (CW-111): that he does not while somebody else talks to him, which the wiki and tip.it had in 2006 and Lost City has not.
+ * A film of two players at it would settle it.
  */
-const BEDROOM = { from: { x: 2981, y: 3331 }, to: { x: 2989, y: 3336 }, level: 2 };
+const CATCHES_WITHIN = 1;
 
 /** What a search of the cupboard comes to. */
 export type Search = 'caught' | 'portrait' | 'junk';
@@ -52,29 +51,24 @@ export const searchOutcome = (portraitTold: boolean, vyvinNear: boolean, ownsPor
     return ownsPortrait ? 'junk' : 'portrait';
 };
 
-const inBedroom = ({ x, y, level }: Position): boolean =>
-    level === BEDROOM.level && x >= BEDROOM.from.x && x <= BEDROOM.to.x && y >= BEDROOM.from.y && y <= BEDROOM.to.y;
-
 const vyvinWatching = (player: Player): Npc | undefined =>
     activeWorld
         .findNpcsByKey(SIR_VYVIN, player.instance.instanceId)
         .find(
             npc =>
                 npc.exists &&
-                inBedroom(npc.position) &&
-                !listensToAnother(npc, player) &&
-                hasLineOfSight(npc.position, player.position, 1, 1, player.instance),
+                npc.position.level === player.position.level &&
+                npc.position.withinInteractionDistance(player.position, CATCHES_WITHIN) &&
+                !listensToAnother(npc, player),
         );
 
 export const openCupboard: objectInteractionActionHandler = ({ player }) =>
-    afterTheGesture(player, { animation: OPEN_ANIMATION, sound: OPEN_SOUND }, () =>
-        showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS),
-    );
+    afterTheGesture(player, { animation: OPEN_ANIMATION, sound: OPEN_SOUND }, () => showLocAs(player, CUPBOARD, OPEN_CUPBOARD, OPEN_TICKS));
 
 export const shutCupboard: objectInteractionActionHandler = ({ player }) =>
     afterTheGesture(player, { animation: CLOSE_ANIMATION, sound: CLOSE_SOUND }, () => showLocAs(player, CUPBOARD, SHUT_CUPBOARD));
 
-export const searchCupboard: objectInteractionActionHandler = ({ player }) => {
+export const searchCupboard: objectInteractionActionHandler = async ({ player }) => {
     const vyvin = vyvinWatching(player);
     const outcome = searchOutcome(reachedStage(player, Stage.lookingPortrait), vyvin !== undefined, owns(player, PORTRAIT));
     if (outcome === 'caught' && vyvin) {
@@ -88,8 +82,10 @@ export const searchCupboard: objectInteractionActionHandler = ({ player }) => {
         return;
     }
     if (outcome === 'portrait') {
-        giveOrDrop(player, { itemId: gameId(PORTRAIT), amount: 1 });
-        void dialogue([player], [text => `You find a small portrait in here which you take.`]);
+        // In the pack once the box is read, not as it opens: Y5Gicoto9ss 2:04.6 to 2:05.2, and Lost City 377
+        if ((await dialogue([player], [text => `You find a small portrait in here which you take.`])) && !owns(player, PORTRAIT)) {
+            giveOrDrop(player, { itemId: gameId(PORTRAIT), amount: 1 });
+        }
         return;
     }
     void dialogue([player], [text => `There is just a load of junk in here.`]);

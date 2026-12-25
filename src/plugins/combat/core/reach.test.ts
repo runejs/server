@@ -113,3 +113,31 @@ describe('a halberd, reaching two tiles', () => {
         expect(withinMeleeReach(actor(3202, 3200).actor, goblin, 2)).toBe(false);
     });
 });
+
+describe('sight from afar', () => {
+    it('goes from a player to what they attack, and from its target to a monster, so that it sees whoever sees it', () => {
+        const giant = actor(3200, 3200, { key: 'rs:giant' }).actor;
+        const player = actor(3206, 3204, { type: 'player', key: undefined } as Partial<Actor>).actor;
+        const sight = jest.mocked(hasLineOfSight);
+        sight.mockClear();
+
+        expect([withinMeleeReach(player, giant, 8), withinMeleeReach(giant, player, 8)]).toEqual([true, true]);
+        const rays = sight.mock.calls.map(([from, to, fromSize, toSize]) => [from.key, to.key, fromSize, toSize]);
+        const shot = [player.position.key, giant.position.key, 1, 2];
+        expect(rays).toEqual([shot, shot]);
+    });
+
+    it('goes from the target too when a monster attacks another (goblins, guards), so each sees whoever sees it: meant so, as in Lost City', () => {
+        const goblin = actor(3200, 3200).actor;
+        const guard = actor(3204, 3203, { key: 'rs:guard' }).actor;
+        const sight = jest.mocked(hasLineOfSight);
+        sight.mockClear();
+
+        withinMeleeReach(goblin, guard, 8);
+        withinMeleeReach(guard, goblin, 8);
+        expect(sight.mock.calls.map(([from, to]) => [from.key, to.key])).toEqual([
+            [guard.position.key, goblin.position.key],
+            [goblin.position.key, guard.position.key],
+        ]);
+    });
+});

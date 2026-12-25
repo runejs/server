@@ -141,9 +141,13 @@
                     "frequency": "1/128",
                     "amount": 1,
                     "group": "main"
+                },
+                {
+                    "maker": "rs:clue_scroll_easy",
+                    "frequency": "1/128"
                 }
             ],
-            "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+            "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
         },
         "rs:cow_family": {
             "killable": true,
@@ -392,9 +396,13 @@
                     "frequency": "1/128",
                     "amount": 1,
                     "group": "main"
+                },
+                {
+                    "maker": "rs:clue_scroll_easy",
+                    "frequency": "1/128"
                 }
             ],
-            "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128) left out: there are no treasure trails",
+            "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128)",
             "animations": {
                 "death": 836
             }
@@ -443,14 +451,15 @@
                 "defend": 100,
                 "death": 102
             },
+            "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
             "combat": {
                 "type": "melee",
                 "attack_type": "stab",
                 "max_range": 15,
                 "sounds": {
                     "attack": 2497,
-                    "defend": 516,
-                    "death": 512
+                    "defend": 419,
+                    "death": 418
                 }
             },
             "drop_table": [

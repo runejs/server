@@ -1032,6 +1032,31 @@ const CAPTURED: Record<string, CapturedNpc> = {
         // A quarter (LC 377's combat_xp_multiplier, and the OSRS wiki)
         traits: { experience_share: 0.25 },
     },
+    // The Fight Caves' melee fighters (research's NPC-ATTACKS.md cap3276 for the Tz-Kek and Yt-MejKot; the Tz-Kih by
+    // Jagex's firebat names), each the same id in our cache; the wiki's stats. Their specials are fight-caves.plugin.ts's
+    'tz-kih': { attacks: [melee('stab', 2621)], defend: 2622, death: 2620, sounds: { attack: 291, defend: 296, death: 295 }, always: true },
+    'tz-kek': {
+        attacks: [melee('crush', 2625)],
+        defend: 2626,
+        death: 2627,
+        sounds: { attack: 595, defend: 597, death: 596 },
+        always: true,
+    },
+    'yt-mejkot': {
+        attacks: [melee('crush', 2637)],
+        defend: 2635,
+        death: 2638,
+        sounds: { attack: 608, defend: 610, death: 609 },
+        always: true,
+    },
+    // Jad's healers: the Yt-MejKot's rig (its stand and walk), so its sequences (GUESS: none recorded for the HurKot)
+    'yt-hurkot': {
+        attacks: [melee('crush', 2637)],
+        defend: 2635,
+        death: 2638,
+        sounds: { attack: 608, defend: 610, death: 609 },
+        always: true,
+    },
     // The cockatrice and the basilisk, LC 377 skill_slayer (#148), slayer_monsters.npc: their melee at a player with a
     // mirror shield (the wiki's styles and max hits), and their gaze at one without, from up to 5 tiles (attackrange=5),
     // which slayer.plugin.ts makes the turn; the gaze's flight is LC's player_projectile call, marked "TODO: recheck

@@ -406,6 +406,11 @@ export const Cutscene = z.strictObject({
     /** How many ticks the screen has to go black, on the way in and out: the stage is set, and the player back, as they are over. */
     darkAfter: z.int().min(2).max(5).optional(),
     /**
+     * How many ticks it stays dark once the player is back in their own place. Their minimap and tabs come back after it, with the light
+     * and with what the quest has to follow (its scroll). None when absent.
+     */
+    darkWhenBack: z.int().min(1).max(5).optional(),
+    /**
      * The player's own place comes back out of the dark afterwards, though the cutscene never went dark
      * before it. With `fade` it does so anyway.
      */

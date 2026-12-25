@@ -30,7 +30,7 @@ const scratched = async ({ player, npc }: NpcInteractionAction): Promise<boolean
         npc.say('Hisss!');
         npc.playAnimation(CAT_ATTACK);
         await player.delayManager.scriptDelay(0);
-        dealDamage(player, { damage: SCRATCH });
+        dealDamage(player, { damage: SCRATCH, atOnce: true });
         player.forceChat('Ouch!');
         await player.delayManager.scriptDelay(3);
     } catch {

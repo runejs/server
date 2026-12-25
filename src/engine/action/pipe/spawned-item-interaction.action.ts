@@ -1,9 +1,10 @@
-import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
 import type { ActionPipe, RunnableHooks } from '@engine/action/action-pipeline';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { numberHookFilter, questHookFilter, stringHookFilter } from '@engine/action/hook/hook-filters';
-import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
+import { type ItemRef, itemNumbers } from '@engine/action/hook/hook-refs';
+import { nothingInteresting } from '@engine/action/nothing-interesting';
+import { itemKey, itemName } from '@engine/action/unhandled';
 import { findItem } from '@engine/config/config-handler';
 import type { ItemDetails } from '@engine/config/item-config';
 import { settled } from '@engine/world/actor/interaction';
@@ -79,14 +80,17 @@ const spawnedItemInteractionPipe = (
     }
 
     if (matchingHooks.length === 0) {
-        player.sendMessage('Nothing interesting happens.');
-        reportUnhandled(player, {
-            kind: 'ground_item',
-            target: itemKey(worldItem.itemId),
-            name: itemName(worldItem.itemId),
-            option,
-            at: { x: worldItem.position.x, y: worldItem.position.y, level: worldItem.position.level },
-        });
+        nothingInteresting(
+            player,
+            { kind: 'item', item: worldItem },
+            {
+                kind: 'ground_item',
+                target: itemKey(worldItem.itemId),
+                name: itemName(worldItem.itemId),
+                option,
+                at: { x: worldItem.position.x, y: worldItem.position.y, level: worldItem.position.level },
+            },
+        );
         return null;
     }
 

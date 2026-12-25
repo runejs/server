@@ -216,7 +216,7 @@ const MONSTERS: [key: string, level: number, hitpoints: number][] = [
 /** No block on their skeleton. */
 const NO_BLOCK = /^rs:(monkey_zombie|plague_frog)/;
 /** No sound of theirs has a name. */
-const SILENT = /^rs:(experiment:\d+|the_shaikahan|temple_guardian|confusion_beast:\d+)$/;
+const SILENT = /^rs:(experiment:\d+|temple_guardian|confusion_beast:\d+)$/;
 
 describe("the members' monsters", () => {
     it.each(MONSTERS)('%s, level %i, has a whole fight', (key, level, hitpoints) => {

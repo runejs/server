@@ -39,7 +39,7 @@ export type ActorType = 'player' | 'npc';
  * Handles an entity within the game world.
  */
 /** Lets the promise work a queue's resolutions started run to its end: everything already queued, and its own. */
-const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
+export const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
 
 export abstract class Actor {
     public readonly type: ActorType;
@@ -197,8 +197,6 @@ export abstract class Actor {
         });
     }
 
-    public walkTo(target: Actor): boolean;
-    public walkTo(position: Position): boolean;
     public walkTo(target: Actor | Position): boolean {
         const desiredPosition = target instanceof Position ? target : target.position;
 
@@ -222,6 +220,9 @@ export abstract class Actor {
         return true;
     }
 
+    /** Counts the times the actor was turned to another, so that a look's own end ends no later one. */
+    protected looks = 0;
+
     public face(
         face: Position | Actor | null,
         clearWalkingQueue: boolean = true,
@@ -244,8 +245,14 @@ export abstract class Actor {
             this.stopFacing = face.onLeave(() => this.clearFaceActor());
             this.metadata.faceActorClearedByWalking = clearedByWalking;
 
+            const look = ++this.looks;
             if (autoClear) {
-                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => this.clearFaceActor());
+                schedule(FACE_ACTOR_AUTO_CLEAR_TICKS).then(() => {
+                    // Not a later look, at somebody else or held on purpose
+                    if (this.looks === look) {
+                        this.clearFaceActor();
+                    }
+                });
             }
         }
 

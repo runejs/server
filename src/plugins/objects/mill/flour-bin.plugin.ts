@@ -1,12 +1,12 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
-import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { arriveDelayFor, type objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { ObjectConfig } from '@runejs/filestore';
 
-function flourBin(details: { objectConfig: ObjectConfig; player: Player }): void {
+async function flourBin(details: { objectConfig: ObjectConfig; player: Player }): Promise<void> {
     const { player, objectConfig } = details;
 
     if (!details.player.savedMetadata['mill-flour']) {
@@ -15,6 +15,8 @@ function flourBin(details: { objectConfig: ObjectConfig; player: Player }): void
         );
         player.sendMessage(`first.`);
     } else {
+        // Lost City 377's take_flour_bin: an empty bin answers a tick sooner
+        await arriveDelayFor(player)();
         if (player.hasItemInInventory(gameId('rs:pot'))) {
             player.playSound(soundIds.potContentModified);
             player.removeFirstItem(gameId('rs:pot'));
@@ -39,13 +41,9 @@ export const updateBin: playerInitActionHandler = details => {
     details.player.outgoingPackets.updateClientConfig(695, count);
 };
 
-const actionInteract: objectInteractionActionHandler = details => {
-    flourBin(details);
-};
+const actionInteract: objectInteractionActionHandler = details => flourBin(details);
 
-const actionItem: itemOnObjectActionHandler = details => {
-    flourBin(details);
-};
+const actionItem: itemOnObjectActionHandler = details => flourBin(details);
 
 export default {
     pluginId: 'rs:flour_bin',

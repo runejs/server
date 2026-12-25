@@ -21,6 +21,13 @@ export const holdItems = (player: Player, keeper: string, items: Item[]): void =
 
 export const itemsHeldBy = (player: Player, keeper: string): Item[] => [...(heldOf(player)[keeper] ?? [])];
 
+/** Takes all a keeper holds away from it, for whoever asks to do with as they must. */
+export const releaseItems = (player: Player, keeper: string): Item[] => {
+    const items = itemsHeldBy(player, keeper);
+    delete heldOf(player)[keeper];
+    return items;
+};
+
 /** Every keeper that holds something of this player's. */
 export const keepersOf = (player: Player): string[] => Object.keys(heldOf(player)).filter(keeper => heldOf(player)[keeper].length);
 

@@ -14,6 +14,7 @@
             "src/tools/dead-clicks/known-dead.json",
             "src/tools/hollow-monsters/known-hollow.json",
             "src/tools/hollow-monsters/known-dropless.json",
+            "src/tools/hollow-monsters/known-bones-only.json",
             "src/tools/examine-register/known-silent.json",
             "src/tools/ways/known-unreached.json"
         ]

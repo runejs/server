@@ -72,8 +72,6 @@ const searchBooks: objectInteractionActionHandler = async ({ player }) => {
 /** Mod Ash's odds, 25 October 2018 (the OSRS wiki's Haystack); 71 recorded searches gave 9 needles and 1 prick. */
 const SHARP_PERCENT = 2;
 const NEEDLE_PERCENT = 10;
-/** The sound of the one prick recorded (OSRS cap3179), and its delay in client cycles. */
-const PRICK_SOUND = { sound: 'rs:sound/human_hit_3', delay: 20 };
 
 /** Hay: a bend into it, and three ticks later a needle, something sharp, or nothing (OSRS caps 1718 and 3179). */
 const searchHay =
@@ -84,8 +82,7 @@ const searchHay =
         await pDelay(player, 2);
         const roll = Math.floor(random() * 100);
         if (roll < SHARP_PERCENT) {
-            dealDamage(player, { damage: 1 });
-            player.playSound(PRICK_SOUND.sound, 1, PRICK_SOUND.delay);
+            dealDamage(player, { damage: 1, atOnce: true });
             await dialogue([player], [player => [Mood.sad, `Ow! There's something sharp in there!`]]);
         } else if (roll < SHARP_PERCENT + NEEDLE_PERCENT) {
             giveOrDrop(player, { itemId: gameId('rs:needle'), amount: 1 });

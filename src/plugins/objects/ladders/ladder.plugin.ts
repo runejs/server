@@ -36,6 +36,8 @@ const LANDINGS: { id: number; at: [x: number, y: number, level: number]; to: [x:
     // The Black Knights' Fortress: down from the top floor into the knights' hall, beside the ladder rather than in
     // the room below it (2004scape's loc_1746 at 2_47_54_17_57)
     { id: 17149, at: [3025, 3513, 2], to: [3025, 3514, 1] },
+    // Up from the pool of slime, beside the Ectofuntus' trapdoor (recorded: OSRS 377 t4 and t1021)
+    { id: 5264, at: [3668, 9888, 3], to: [3654, 3519, 0] },
     // jewellersladder: up over Grum's shop in Port Sarim (Lost City 377, quest_arthur.rs2; the Lady of the Lake waits there
     // in Merlin's Crystal)
     { id: 60, at: [3013, 3244, 0], to: [3013, 3245, 1] },
@@ -169,6 +171,12 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/18322',
     'rs:object/10493',
     'rs:object/10494',
+    // fairy_ladder_wind_up and fairy_ladder_wind_down, in Zanaris' mill. UNVERIFIED (CQ-89): nobody has recorded them; they are taken
+    // to be the same ladders as the others. A recording would settle it.
+    'rs:object/12112',
+    'rs:object/12113',
+    // Out of the pool of slime, two ticks as recorded (OSRS 377 t1018 to t1020)
+    'rs:object/5264',
     // ship_ladder and ship_laddertop, between a ship's hold and deck (Lost City 377, ladders.rs2), and the jeweller's
     'rs:object/272',
     'rs:object/273',

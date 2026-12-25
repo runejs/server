@@ -93,7 +93,7 @@ describe('slayer', () => {
         expect(bestMaster(100, 50)).toBe('duradel');
     });
 
-    it("gives no task whose monsters stand nowhere: the Stronghold of Security's, and those of quests the world lacks", () => {
+    it('gives no task whose monsters stand nowhere: those of quests the world lacks', () => {
         // Brought out by a script: fished up, or out of a fungus, a shadow or a hole in the wall, which do stand somewhere
         const broughtOut: Record<string, string[]> = {
             mogres: [],
@@ -106,7 +106,7 @@ describe('slayer', () => {
         const marked = Object.entries(data.tasks).filter(([, task]) => 'nowhere' in task && task.nowhere);
         // A monster put in the world takes the mark off its task
         expect(marked.map(([id]) => id)).toEqual(absent.map(([id]) => id));
-        expect(marked).toHaveLength(7);
+        expect(marked).toHaveLength(3);
         expect(
             Object.values(broughtOut)
                 .flat()

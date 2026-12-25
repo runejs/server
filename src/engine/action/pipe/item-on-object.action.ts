@@ -3,8 +3,9 @@ import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks, runHooks } from '@engine/action/hook/action-hook';
 import { advancedNumberHookFilter, questHookFilter } from '@engine/action/hook/hook-filters';
 import { type ItemRef, type ObjectRef, itemNumbers, objectNumbers } from '@engine/action/hook/hook-refs';
+import { nothingInteresting } from '@engine/action/nothing-interesting';
 import { objectSize } from '@engine/action/pipe/object-interaction.action';
-import { itemKey, itemName, reportUnhandled } from '@engine/action/unhandled';
+import { itemKey, itemName } from '@engine/action/unhandled';
 import { settled } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
@@ -93,14 +94,17 @@ const itemOnObjectActionPipe = (
     }
 
     if (matchingHooks.length === 0) {
-        player.sendMessage('Nothing interesting happens.');
-        reportUnhandled(player, {
-            kind: 'item_on_object',
-            target: String(landscapeObject.objectId),
-            name: objectConfig.name ?? `object ${landscapeObject.objectId}`,
-            used: itemKey(item.itemId),
-            at: { x: position.x, y: position.y, level: position.level },
-        });
+        nothingInteresting(
+            player,
+            { kind: 'object', object: landscapeObject, position, size: objectSize(objectConfig) },
+            {
+                kind: 'item_on_object',
+                target: String(landscapeObject.objectId),
+                name: objectConfig.name ?? `object ${landscapeObject.objectId}`,
+                used: itemKey(item.itemId),
+                at: { x: position.x, y: position.y, level: position.level },
+            },
+        );
         return null;
     }
 

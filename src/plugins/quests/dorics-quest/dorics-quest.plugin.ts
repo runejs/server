@@ -69,9 +69,10 @@ const whereOrBack = (player: Player): DialogueTree => [
     ],
 ];
 
+/** The two answers as a film of 7 September 2006 has them (umCTXiw4hZ0, 0:14); OSRS's transcript is without "the". */
 const startOptions = (player: Player): DialogueTree => [
     options => [
-        `Yes, I will get you materials.`,
+        `Yes, I will get you the materials.`,
         [
             player => [Mood.happy, `Yes, I will get you the materials.`],
             execute(() => {

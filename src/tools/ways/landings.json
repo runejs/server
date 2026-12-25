@@ -4,7 +4,11 @@
         "in": "src/plugins/buttons/magic-teleports.plugin.ts",
         "at": [[3213, 3424, 0], [3221, 3218, 0], [2965, 3378, 0], [2757, 3478, 0], [2661, 3302, 0], [2933, 4713, 2], [2890, 3679, 0]]
     },
-    "The Ancient teleports": { "in": "src/plugins/buttons/ancient-teleports.plugin.ts", "at": [[3494, 3473, 0]] },
+    "The Ancient teleports": {
+        "in": "src/plugins/buttons/ancient-teleports.plugin.ts",
+        "quest": "rs:desert_treasure",
+        "at": [[3494, 3473, 0]]
+    },
     "The amulet of glory, the ring of dueling and the games necklace": {
         "in": "src/plugins/items/teleports/teleport-jewellery.plugin.ts",
         "at": [[3087, 3496, 0], [2918, 3176, 0], [3105, 3251, 0], [3293, 3163, 0], [3315, 3235, 0], [2441, 3090, 0], [2207, 4940, 0]]
@@ -39,6 +43,21 @@
         "from": [[2984, 3387, 0], [2989, 3378, 0], [2999, 3375, 0]],
         "at": [[1752, 5237, 0]]
     },
+    "The Lumbridge Swamp caves, down the hole once it has a rope": {
+        "in": "src/plugins/world/darkness/swamp-caves.plugin.ts",
+        "from": [[3169, 3173, 0]],
+        "at": [[3167, 9573, 0]]
+    },
+    "The southern stepping stone in the Lumbridge Swamp caves, leapt from the water's edge": {
+        "in": "src/plugins/skills/agility/shortcuts-2005.plugin.ts",
+        "from": [[3221, 9556, 0]],
+        "at": [[3221, 9552, 0]]
+    },
+    "The dark stairs in the Temple of Ikov's dungeon": {
+        "in": "src/plugins/world/darkness/ikov-dark-stairs.plugin.ts",
+        "from": [[2649, 9804, 0]],
+        "at": [[2641, 9764, 0], [2641, 9741, 0]]
+    },
     "The Barrows' crypts, dug into from the mounds": {
         "in": "data/config/barrows.json",
         "from": [[3563, 3291, 0], [3573, 3295, 0], [3578, 3282, 0], [3564, 3276, 0], [3552, 3280, 0], [3558, 3295, 0]],
@@ -56,13 +75,28 @@
     },
     "The Lady Lumbridge, for who has bought her: her deck, and her hold": {
         "in": "src/plugins/quests/dragon-slayer/lady-lumbridge.ts",
+        "quest": "rs:dragon_slayer",
         "from": [[3047, 3203, 0]],
         "at": [[3047, 3207, 1], [3047, 9640, 3]]
     },
     "The Abyss, by the Mage of Zamorak once he has warned the player": {
         "in": "src/plugins/skills/runecrafting/abyss-teleport.plugin.ts",
+        "quest": "rs:enter_the_abyss",
         "from": [[3106, 3558, 0]],
-        "at": [[3042, 4810, 0], [3027, 4812, 0], [3017, 4822, 0], [3017, 4834, 0], [3020, 4843, 0], [3029, 4852, 0], [3039, 4856, 0], [3050, 4852, 0], [3061, 4840, 0], [3063, 4831, 0], [3060, 4822, 0], [3050, 4812, 0]]
+        "at": [
+            [3042, 4810, 0],
+            [3027, 4812, 0],
+            [3017, 4822, 0],
+            [3017, 4834, 0],
+            [3020, 4843, 0],
+            [3029, 4852, 0],
+            [3039, 4856, 0],
+            [3050, 4852, 0],
+            [3061, 4840, 0],
+            [3063, 4831, 0],
+            [3060, 4822, 0],
+            [3050, 4812, 0]
+        ]
     },
     "The pits under Yanille's Agility Dungeon, off the monkey bars": {
         "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
@@ -73,5 +107,20 @@
         "in": "src/plugins/skills/agility/shortcuts.plugin.ts",
         "from": [[2580, 9512, 0]],
         "at": [[2578, 9580, 0]]
+    },
+    "Morytania, through the holy barrier, once Priest in Peril is done": {
+        "in": "src/plugins/quests/priest-in-peril/mausoleum.ts",
+        "from": [[3440, 9887, 0]],
+        "at": [[3423, 3485, 0]]
+    },
+    "Zanaris, through the shed in Lumbridge Swamp with a Dramen staff": {
+        "in": "src/plugins/quests/lost-city/way-to-zanaris.ts",
+        "from": [[3202, 3169, 0]],
+        "at": [[2452, 4473, 0]]
+    },
+    "The Rogues' Den's maze, once Brian has given his jewel": {
+        "in": "src/plugins/minigames/rogues-maze/brian.plugin.ts",
+        "from": [[3056, 4990, 1]],
+        "at": [[3056, 4992, 1]]
     }
 }

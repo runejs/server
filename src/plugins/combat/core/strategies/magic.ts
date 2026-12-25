@@ -9,12 +9,13 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { inMultiwayArea } from '../areas';
 import { castAnimationFor } from '../attack-styles';
 import { clearAutocast } from '../autocast';
+import { bystanders } from '../bystanders';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '../combat-state';
 import { applySpellEffects, isImmuneToFreeze, spellEffectAllowed } from '../effects';
 import { FROZEN_BY_SPELL } from '../frozen';
 import { queueHit, showBlock } from '../hits';
-import { isStruckBeside } from '../npc-rules';
 import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
+import { strikeFirst } from '../pvp-terms';
 import { distanceToFootprint, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
 import { npcSoundsOf, playFightSound } from '../sounds';
@@ -65,15 +66,9 @@ const PLAYER_SPELL_EXTRA_TICKS = 1;
 /**
  * What else a burst or barrage strikes: NPCs that can fight, standing within a tile of the target.
  */
-const areaTargets = (caster: Player, target: Actor): Npc[] =>
-    activeWorld
-        .findNearbyNpcs(target.position, 3, caster.instance.instanceId)
-        .filter(
-            npc =>
-                npc !== target &&
-                isStruckBeside(caster, npc, 'magic') &&
-                Math.max(Math.abs(npc.position.x - target.position.x), Math.abs(npc.position.y - target.position.y)) <= 1,
-        )
+const areaTargets = (caster: Player, target: Actor): Actor[] =>
+    bystanders(caster, target, target.position, 3, 'magic')
+        .filter(({ position }) => Math.max(Math.abs(position.x - target.position.x), Math.abs(position.y - target.position.y)) <= 1)
         .slice(0, MAX_AREA_TARGETS - 1);
 
 /**
@@ -140,6 +135,7 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
 };
 
 export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStrategy => ({
+    means: 'magic',
     reach: (attacker: Actor, target: Actor): boolean => withinReach(attacker, target, SPELL_RANGE),
 
     speed: (): number => CAST_SPEED,
@@ -173,6 +169,9 @@ export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStr
         // with a roll of its own, for the one set of runes
         if (spell.area && inMultiwayArea(target.position)) {
             for (const other of areaTargets(attacker, target)) {
+                if (isPlayer(other)) {
+                    strikeFirst(attacker, other, 'magic');
+                }
                 await strike(attacker, other, spell);
             }
         }

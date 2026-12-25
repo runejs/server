@@ -4,7 +4,7 @@ import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
-import { BUCKET, BUCKET_OF_WATER, DrainKey, PRYSIN_KEY, QUEST_ID, drainKeyOf, huntingKeys, stageOf } from './stages';
+import { DRAIN_WATER, DrainKey, PRYSIN_KEY, QUEST_ID, drainKeyOf, huntingKeys, stageOf } from './stages';
 
 /**
  * Prysin's key, down the drain outside the palace kitchen (2843) and washed into the sewer below (17431): the OSRS
@@ -40,13 +40,14 @@ export const searchDrain: objectInteractionActionHandler = async ({ player }) =>
     );
 };
 
-export const pourIntoDrain: itemOnObjectActionHandler = async ({ player }) => {
-    const slot = player.inventory.findIndex(BUCKET_OF_WATER);
-    if (slot === -1) {
+export const pourIntoDrain: itemOnObjectActionHandler = async ({ player, item }) => {
+    const [, emptied] = Object.entries(DRAIN_WATER).find(([full]) => gameId(full) === item.itemId) ?? [];
+    const slot = player.inventory.findIndex(item.itemId);
+    if (!emptied || slot === -1) {
         return;
     }
-    // The bucket emptied where it lies
-    player.inventory.set(slot, { itemId: gameId(BUCKET), amount: 1 });
+    // Emptied where it lies
+    player.inventory.set(slot, { itemId: gameId(emptied), amount: 1 });
     player.playAnimation(POUR_ANIMATION);
     player.sendMessage('You pour the liquid down the drain.');
     player.playSound(DRAIN_SOUND);

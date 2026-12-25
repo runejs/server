@@ -1,14 +1,14 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { Mood } from '@plugins/quests/mesanim';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
+import { Mood } from '@plugins/quests/mesanim';
 import { BLURITE_SWORD, PORTRAIT, QUEST_ID, Stage, carries, setStage, stageOf } from './stages';
 
 /**
  * The squire in the courtyard of Falador's castle: 2004scape's squire.rs2 and quest_squire.rs2. He lost Sir Vyvin's
- * sword, starts the quest, tells of the portrait in Vyvin's cupboard, and takes the new sword. 2004scape's treasure
- * trail branch is left out: the server has no clue scrolls.
+ * sword, starts the quest, tells of the portrait in Vyvin's cupboard, and takes the new sword. What he says to a clue
+ * scroll is the treasure trails'.
  */
 
 type Label = 'start' | 'angry' | 'findSoon' | 'vagueArea' | 'kingdomSwords' | 'newSword' | 'thingIs';
@@ -185,13 +185,15 @@ const statusReport = (player: Player, stage: number): DialogueTree => {
     }
     if (stage === Stage.spokenThurgo) {
         return [
-            player => [Mood.happy, `I have found an Imcando dwarf but he needs a picture of the sword before he can make it.`],
+            // UNVERIFIED (CW-115): "I've" and "try and get", on film (8dheLKtf_5o, 21 June 2007, 0:41 to 0:43); Lost City 377 has "I have" and
+            // "try to get". A film of 2006 would settle it.
+            player => [Mood.happy, `I've found an Imcando dwarf but he needs a picture of the sword before he can make it.`],
             squire => [
                 Mood.confused,
                 `A picture eh? Hmmm.... The only one I can think of is in a small portrait of Sir Vyvin's father... Sir Vyvin keeps it in a cupboard in his room I think.`,
             ],
             execute(() => setStage(player, Stage.lookingPortrait)),
-            player => [Mood.neutral, `Ok, I'll try to get that then.`],
+            player => [Mood.neutral, `Ok, I'll try and get that then.`],
             squire => [Mood.confused, `Please don't let him catch you! He MUSTN'T know what happened!`],
         ];
     }

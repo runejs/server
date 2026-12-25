@@ -153,9 +153,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:5": {
         "cache": {
@@ -311,9 +315,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:6": {
         "cache": {
@@ -469,9 +477,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:farmer": {
         "cache": {
@@ -627,9 +639,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/farmer.rs2\" [ai_queue3,farmer1]; members"
+        "drop_source": "2004scape \"drop tables/scripts/farmer.rs2\" [ai_queue3,farmer1]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:thief": {
         "cache": {
@@ -785,9 +801,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:tramp": {
         "cache": {
@@ -1015,9 +1035,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128)"
     },
     "rs:wizard": {
         "cache": {
@@ -1606,9 +1630,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:al_kharid_warrior": {
         "cache": {
@@ -1768,9 +1796,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,al_kharid_warrior] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,al_kharid_warrior] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:paladin": {
         "cache": {
@@ -1916,9 +1948,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128)"
     },
     "rs:forester": {
         "cache": {
@@ -2130,9 +2166,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:25": {
         "cache": {
@@ -2288,9 +2328,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:archer": {
         "cache": {
@@ -3094,9 +3138,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/64"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64)"
     },
     "rs:king_black_dragon": {
         "___unverified": "UNVERIFIED (NS-60): the respawn, 150 ticks, has no source; OSRS's 16 dates from 2017. A 2005-07 video of two kills would settle it.",
@@ -3444,7 +3492,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"King Black Dragon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 276; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Dragon pickaxe, Dragon arrowtips, Dragon dart tip, Dragon javelin tips, Key (elite), Brimstone key, Prince Black Dragon, Draconic visage"
+        "drop_source": "OSRS wiki \"King Black Dragon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 276; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Dragon pickaxe, Dragon arrowtips, Dragon dart tip, Dragon javelin tips, Key (elite), Brimstone key, Prince Black Dragon, Draconic visage"
     },
     "rs:baby_dragon": {
         "extends": "rs:baby_dragon_base",
@@ -3623,9 +3671,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_dragon": {
         "extends": "rs:black_dragon_base",
@@ -3771,9 +3823,13 @@
                 "table": "rs:rare_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:blue_dragon": {
         "extends": "rs:blue_dragon_base",
@@ -3919,9 +3975,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:dryad": {
         "cache": {
@@ -4615,7 +4675,11 @@
             "max_range": 7,
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": {}
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -5761,9 +5825,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_demon": {
         "cache": {
@@ -6100,8 +6168,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 36, the Clock Tower's dungeon); OSRS wiki \"Dungeon rat\" the same for those there"
     },
     "rs:unicorn": {
         "cache": {
@@ -6143,7 +6217,7 @@
             "sounds": {
                 "attack": 369,
                 "defend": 657,
-                "death": 512
+                "death": 370
             }
         },
         "drop_table": [
@@ -6342,9 +6416,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:skeleton:91": {
         "cache": {
@@ -7101,7 +7179,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:white_wolf": {
         "cache": {
@@ -7271,7 +7349,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key is the treasure trails' own"
     },
     "rs:ghost": {
         "cache": {
@@ -8179,7 +8257,7 @@
             "aggressive": true,
             "aggression_radius": 2,
             "sounds": {
-                "attack": 448,
+                "attack": 449,
                 "defend": 451,
                 "death": 450
             }
@@ -8283,9 +8361,13 @@
                 "frequency": "5/129",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/129"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/jogre.rs2\" [ai_queue3,jogre]; members; its medium clue scroll (1/129) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/jogre.rs2\" [ai_queue3,jogre]; members; its medium clue scroll (1/129)"
     },
     "rs:ogre": {
         "cache": {
@@ -8719,8 +8801,151 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_full_helm",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_kiteshield",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "6/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "3/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "14/128",
+                "amount": 38,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 52,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 88,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_root",
+                "frequency": "11/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Cyclops (Ardougne Zoo)\", 25 December 2026: the hill giant's own table, here as rs:hill_giant has it. UNVERIFIED (MF-150): that it was so in 2006; tip.it and the RuneScape wiki of June 2007 name the zoo on the page of the Warriors' Guild's cyclopes, who leave other things"
     },
     "rs:hill_giant": {
         "cache": {
@@ -8956,14 +9181,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -9121,6 +9347,7 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
@@ -9128,9 +9355,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "attack": 2567,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -9313,14 +9540,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 15,
             "sounds": {
-                "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "attack": 2567,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -10224,9 +10452,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "3/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:otherworldly_being": {
         "cache": {
@@ -10435,7 +10667,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Magic axe\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment, Ancient shard, Dark totem base, Dark totem middle, Dark totem top"
+        "drop_source": "OSRS wiki \"Magic axe\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment, Ancient shard, Dark totem base, Dark totem middle, Dark totem top"
     },
     "rs:snake": {
         "cache": {
@@ -10679,11 +10911,12 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_monkey_normal",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006, and Lost City 377 (mm_normal_monkey_bones): a monkey's own bones. Left out: the paw tip.it has besides, which no other source of the time has"
     },
     "rs:black_unicorn": {
         "cache": {
@@ -10726,7 +10959,7 @@
             "sounds": {
                 "attack": 369,
                 "defend": 657,
-                "death": 512
+                "death": 370
             }
         },
         "drop_table": [
@@ -11177,7 +11410,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:jungle_wolf": {
         "cache": {
@@ -11408,9 +11641,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "3/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:gull": {
         "cache": {
@@ -11944,9 +12181,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:gnome_guard:164": {
         "cache": {
@@ -12001,9 +12242,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:gnome_shop_keeper": {
         "cache": {
@@ -12375,9 +12620,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/mugger.rs2\" [ai_queue3,mugger]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/mugger.rs2\" [ai_queue3,mugger]; members; its easy clue scroll (1/128)"
     },
     "rs:witch": {
         "cache": {
@@ -13628,9 +13877,13 @@
                 "frequency": "1/128",
                 "amount": 20,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/thug.rs2\" [ai_queue3,thug]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/thug.rs2\" [ai_queue3,thug]; members; its easy clue scroll (1/128)"
     },
     "rs:rogue": {
         "cache": {
@@ -13789,9 +14042,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/rogue.rs2\" [ai_queue3,rogue]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/rogue.rs2\" [ai_queue3,rogue]; members; its easy clue scroll (1/128)"
     },
     "rs:monk_of_zamorak": {
         "cache": {
@@ -14193,9 +14450,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/138",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/138"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138)"
     },
     "rs:dark_warrior": {
         "cache": {
@@ -14991,9 +15252,121 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_scimitar",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_sq_shield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "3/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "3/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "37/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "26/128",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 53,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 80,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Guard Bandit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "drop_source": "the table of the bandit 22 inside the same camp (rs:bandit, 2004scape \"drop tables/scripts/bandit.rs2\"), rates and all. UNVERIFIED (MF-151): that he shares it. For it: tip.it's own page of him, 12 October 2006, has 10 coins and an iron scimitar, and RuneHQ (April 2005) and the RuneScape wiki (2007-08) saw nearly that table from him, 53 coins, coal, water runes, gems and half a key among it; against it: OSRS gives him bones alone. Left out: silver and 88 coins, which that table has not. Ruled by the coordinator, 25 December 2026; a film of him killed would settle it"
     },
     "rs:barbarian_guard": {
         "cache": {
@@ -15253,9 +15626,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,gunthor_the_brave]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,gunthor_the_brave]; members; its easy clue scroll (1/128)"
     },
     "rs:lord_daquarius": {
         "cache": {
@@ -15498,9 +15875,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:donny_the_lad": {
         "cache": {
@@ -15663,9 +16044,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:speedy_keith": {
         "cache": {
@@ -15828,9 +16213,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:salarin_the_twisted": {
         "cache": {
@@ -16236,14 +16625,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:brother_kojo": {
         "cache": {
@@ -16312,8 +16696,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 36, the Clock Tower's dungeon); OSRS wiki \"Dungeon rat\" the same for those there"
     },
     "rs:bonzo": {
         "cache": {
@@ -16862,7 +17252,7 @@
             "max_range": 25,
             "sounds": {
                 "attack": 2503,
-                "defend": 516,
+                "defend": 28,
                 "death": 512
             }
         },
@@ -17164,6 +17554,7 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[3627, 41], [3738, 24]]
         },
+        "___unverified": "UNVERIFIED (CB-63): how it sounds as it is hit and as it dies: every scorpion's, 539 and 538. Its own attack is another beast's, 718 rock_crab_attack, heard three times on a film of the arena (Oltfw1gvWjQ, 17 March 2013, 8:40.0 to 8:46.6), where nothing is heard of the rest. A film with the game's sound of one hit or dying would settle it.",
         "killable": true,
         "respawn_time": 100,
         "skills": {
@@ -17194,7 +17585,7 @@
             "aggression_radius": 2,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 537,
+                "attack": 718,
                 "defend": 539,
                 "death": 538
             }
@@ -17255,13 +17646,9 @@
                 "death": 512
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ]
+        "___nothing": {
+            "drops": "nothing at all, no bones: the RuneScape wiki, 21 October 2006 (\"always drops none, other drops none\"), and Lost City 377"
+        }
     },
     "rs:lucien:273": {
         "cache": {
@@ -17578,14 +17965,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:thief:282": {
         "cache": {
@@ -17750,9 +18132,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief_blanket] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief_blanket] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:head_thief": {
         "cache": {
@@ -25484,14 +25870,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:orbs_of_protection",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orbs of protection left out: Tree Gnome Village's, taken from his satchel by who is after them"
     },
     "rs:khazard_commander": {
         "cache": {
@@ -25545,14 +25926,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:orb_of_protection",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orb of protection left out: Tree Gnome Village's, out of a chest there"
     },
     "rs:gnome_troop": {
         "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",

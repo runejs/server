@@ -19,6 +19,8 @@ export interface HoldOptions {
     bounds?: Area;
     /** What the player is told when they try to leave or log out. */
     message?: string;
+    /** What they are told when they try to log out, when it is not that. */
+    logoutMessage?: string;
     /**
      * Whether a blow already on its way to the player, a missile in the air, comes to nothing while the hold is up. A
      * spell's drain or freeze is applied as it is cast, not as it lands, so this does not stop it.
@@ -33,6 +35,7 @@ export interface Hold {
     readonly kind: HoldKind;
     readonly bounds: Area | null;
     readonly message: string;
+    readonly logoutMessage: string;
     readonly unhurt: boolean;
     readonly held: boolean;
     /** Lets go. Releasing a hold twice is harmless. */
@@ -110,6 +113,7 @@ export class PlayerLock {
             kind,
             bounds: options.bounds ?? null,
             message: options.message ?? DEFAULT_MESSAGES[kind],
+            logoutMessage: options.logoutMessage ?? options.message ?? DEFAULT_MESSAGES[kind],
             unhurt: options.unhurt ?? false,
             get held() {
                 return held;
@@ -193,7 +197,7 @@ export class PlayerLock {
             return "You can't log out during a cutscene.";
         }
         const encounter = this.first('encounter');
-        return encounter ? encounter.message : null;
+        return encounter ? encounter.logoutMessage : null;
     }
 
     /**

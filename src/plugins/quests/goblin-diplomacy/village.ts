@@ -25,5 +25,6 @@ export const searchCrate: objectInteractionActionHandler = async ({ player, obje
     giveOrDrop(player, { itemId: gameId(GOBLIN_MAIL), amount: 1 });
     // A recording's (OSRS, revision 240), as the TSPS project wrote it down (GoblinDiplomacy.Quest.js)
     player.playSound('rs:sound/pick');
-    await dialogue([player], [item => [GOBLIN_MAIL, `You find some goblin mail in the crate.`]]);
+    // wsmyzUKOY14 (2013, the game of August 2007) 1:24.7, 2:16.7 and 2:35.3; "goblin mail in the crate" is OSRS's
+    await dialogue([player], [item => [GOBLIN_MAIL, `You find some goblin armour.`]]);
 };

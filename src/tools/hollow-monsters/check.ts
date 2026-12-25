@@ -1,11 +1,11 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { join, resolve } from 'path';
-import { npcSpawns } from '@engine/config/config-handler';
+import { findNpc, npcSpawns } from '@engine/config/config-handler';
 import { loadNpcSpawnConfigurations } from '@engine/config/npc-spawn-config';
 import { logger } from '@runejs/common';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { type Dead, type KnownDead, extended, notKnown, trimmed, written } from '../dead-clicks/known';
-import { type KnownDropless, stillDropless, unexplained, writtenDropless } from './dropless';
+import { type KnownDropless, leavesBonesAlone, stillDropless, unexplained, writtenDropless } from './dropless';
 import { type Field, missingOf } from './monsters';
 import { attackable, monsterReader } from './spawned';
 
@@ -15,7 +15,8 @@ import { attackable, monsterReader } from './spawned';
  * are new and exits 1.
  *
  * One that drops nothing at all needs a reason, written by a person: in its own config if that is right (___nothing), or in
- * known-dropless.json if its drops are still to come.
+ * known-dropless.json if its drops are still to come. One that leaves bones or ashes alone needs one in known-bones-only.json: so no
+ * import loses a table unseen.
  *
  * --trim takes out what is filled in by now. It can add nothing, keeps a monster this checkout does not spawn (a branch's,
  * before its merge) while it lacks it still, and writes the file only when something goes.
@@ -25,6 +26,7 @@ import { attackable, monsterReader } from './spawned';
  */
 const KNOWN_HOLLOW = join('src', 'tools', 'hollow-monsters', 'known-hollow.json');
 const KNOWN_DROPLESS = join('src', 'tools', 'hollow-monsters', 'known-dropless.json');
+const KNOWN_BONES_ONLY = join('src', 'tools', 'hollow-monsters', 'known-bones-only.json');
 const NO_FIGHT = 'fight';
 const NO_DROPS: Field = 'drops';
 
@@ -52,6 +54,9 @@ const main = async (): Promise<number> => {
     const hollow = all.filter(({ option }) => option !== NO_DROPS);
     const dropless = new Map(all.filter(({ option }) => option === NO_DROPS).map(({ id, name }) => [String(id), name]));
 
+    const bonesOnly: KnownDropless = JSON.parse(readFileSync(KNOWN_BONES_ONLY, 'utf8'));
+    const leavesBones = (key: string): boolean => leavesBonesAlone(findNpc(key)?.dropTable ?? []);
+
     let list = known;
     if (process.argv.includes('--trim')) {
         const keys = new Set(hollow.map(({ id, option }) => `${id}|${option}`));
@@ -62,6 +67,11 @@ const main = async (): Promise<number> => {
         console.log(`Without drops yet: ${Object.values(left).flat().length} left.`);
         if (writtenDropless(left) !== writtenDropless(reasons)) {
             writeFileSync(KNOWN_DROPLESS, writtenDropless(left));
+        }
+        const bones = stillDropless(bonesOnly, leavesBones);
+        console.log(`With bones alone: ${Object.values(bones).flat().length} left.`);
+        if (writtenDropless(bones) !== writtenDropless(bonesOnly)) {
+            writeFileSync(KNOWN_BONES_ONLY, writtenDropless(bones));
         }
     }
     const added = notKnown(hollow, known);
@@ -81,7 +91,14 @@ const main = async (): Promise<number> => {
         const lines = silent.map(key => `  ${key} (${dropless.get(key)})`).join('\n');
         console.log(`Drop nothing, and nobody says why: ${silent.length}. Give each its drops, or a reason (dropless.ts):\n${lines}`);
     }
-    return silent.length || (added.length && !process.argv.includes('--add')) ? 1 : 0;
+    const bare = unexplained(new Set(spawned.filter(leavesBones)), bonesOnly);
+    if (bare.length) {
+        const lines = bare.map(key => `  ${key} (${findNpc(key)?.name})`).join('\n');
+        console.log(
+            `Leave bones alone, and nobody says why: ${bare.length}. Give each its drops, or a reason (known-bones-only.json):\n${lines}`,
+        );
+    }
+    return silent.length || bare.length || (added.length && !process.argv.includes('--add')) ? 1 : 0;
 };
 
 main().then(

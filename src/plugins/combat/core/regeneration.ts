@@ -119,7 +119,20 @@ const restoreNpcStats = (npc: Npc): void => {
 const restoringSkills = (player: Player): number[] =>
     player.skills.values.map((_, skill) => skill).filter(skill => skill !== Skill.HITPOINTS && skill !== Skill.PRAYER);
 
+/** A place's own say over whether a player's skills come back to their levels there (the Rogues' Den's maze, where none does). */
+export type RestoringRule = (player: Player) => boolean;
+
+const restoringRules = new Map<string, RestoringRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setRestoringRule = (name: string, rule: RestoringRule): void => {
+    restoringRules.set(name, rule);
+};
+
 const nudgeSkill = (player: Player, skill: number, towards: 'up' | 'down'): void => {
+    if ([...restoringRules.values()].some(rule => !rule(player))) {
+        return;
+    }
     const { level, exp } = player.skills.get(skill);
     const base = player.skills.getLevelForExp(exp);
     if ((towards === 'up' && level < base) || (towards === 'down' && level > base)) {

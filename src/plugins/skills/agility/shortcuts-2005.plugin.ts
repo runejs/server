@@ -3,6 +3,9 @@ import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
+import { putOut } from '@plugins/items/light-sources';
+import { QUEST_ID as PRIEST_IN_PERIL } from '@plugins/quests/priest-in-peril/stages';
+import { lightChanged } from '@plugins/world/darkness/darkness';
 import {
     CLIMBING,
     Glide,
@@ -208,10 +211,10 @@ const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
  * fall (764) and stumble_loop; off the stone sideways into the water the next tick (a tile, the splash, the swimming gait,
  * pool_plop); out on the far side two
  * ticks later; "You scramble out of the muddy water." and 1 XP two ticks after that. A slip also puts out the
- * player's light (Mod Ash): we have no lit lights to put out.
+ * player's light (Mod Ash).
  */
 const SWAMP_SWIM = scriptedStance(765, 765, 765);
-/** The open water beside each stone: south of the recorded one, east of the other, whose west is rock. */
+/** The open water beside each stone: south of the recorded one, east of the other (from 3221, 9556 to 3221, 9552), whose west is rock. */
 const SWAMP_WATER: Record<number, [dx: number, dy: number]> = { 5948: [0, -1], 5949: [1, 0] };
 const swampStone = async ({ player, object, position }: ObjectInteractionAction) => {
     // From the tile two before the stone on the player's side of it, along the line they come from
@@ -243,6 +246,8 @@ const swampStone = async ({ player, object, position }: ObjectInteractionAction)
             player.instance.playGraphic(water, WATERSPLASH, 0, 1);
             player.overrideStance(SWAMP_SWIM);
             player.playSound(Sound.POOL_PLOP);
+            putOut(player, ({ doused }) => doused);
+            lightChanged(player);
             await pDelay(1);
             await walkOver(player, 2 * dx - sideX, 2 * dy - sideY, 'run');
             player.overrideStance(null);
@@ -512,7 +517,19 @@ const salveNorthRailing = ({ player, position }: ObjectInteractionAction) => {
     const to = new Position(position.x, player.position.y >= SALVE.northRailingY ? position.y - 1 : position.y, position.level);
     return onObstacle(player, () => squeezeRailing(player, to));
 };
+/**
+ * The way in starts at the south railing and asks for Priest in Peril: "you will still need to complete the Priest in Peril quest to
+ * access Morytania initially" (Jagex's news post of 6 September 2005); "Can be used after completing the Priest in Peril quest"
+ * (tip.it's Agility page, 3 October 2006). The way out does not: whoever is there got there.
+ *
+ * UNVERIFIED (CQ-81): the refusal's words, 2009scape's, and that the way out is open to everybody. A film of 2005 to 2007 of
+ * somebody refused, or of somebody going west, would settle it.
+ */
 const salveSouthRailing = ({ player, position }: ObjectInteractionAction) => {
+    if (player.position.x < position.x && !player.hasQuestRequirement(PRIEST_IN_PERIL)) {
+        player.sendMessage('You need to have completed Priest in Peril in order to do this.');
+        return;
+    }
     if (!hasAgility(player, SALVE.level)) {
         return;
     }
@@ -554,29 +571,36 @@ const salveRocksDown = ({ player }: ObjectInteractionAction) => {
     });
 };
 
-/**
- * Port Phasmatys' weathered wall by the Ectopool (58): down off it (2586, then a level lower a tile east, 2588), or
- * back up, which was not recorded and mirrors it.
- */
-const weatheredWall =
-    (down: boolean) =>
-    ({ player, position }: ObjectInteractionAction) => {
-        if (!hasAgility(player, 58)) {
-            return;
-        }
-        return onObstacle(player, async () => {
-            await tick();
-            player.playAnimation(Seq.WALL_JUMP_DOWN);
-            player.playSound(ShortcutSound.WALL_JUMP);
-            await tick();
-            player.teleport(
-                down
-                    ? new Position(position.x + 1, position.y, position.level - 1)
-                    : new Position(position.x, position.y, position.level + 1),
-            );
-            player.playAnimation(Seq.WALL_LAND);
-        });
-    };
+/** The way up's is on film (15 April 2007, YouTube CPmoRiTbTy4 at 1:32); the way down's follows it, as 2009scape also has it. */
+const weatheredWallRefusal = (way: 'up' | 'down'): string => `You need an agility level of at least 58 to climb ${way} this wall.`;
+
+/** Port Phasmatys' weathered wall by the Ectopool (58), down off it: 2586, then a level lower a tile east, 2588. */
+const downWeatheredWall = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 58, weatheredWallRefusal('down'))) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        await tick();
+        player.playAnimation(Seq.WALL_JUMP_DOWN);
+        player.playSound(ShortcutSound.WALL_JUMP);
+        await tick();
+        player.teleport(new Position(position.x + 1, position.y, position.level - 1));
+        player.playAnimation(Seq.WALL_LAND);
+    });
+};
+
+/** And back up: on top of it three ticks after the player gets there, with the jump and its sound (OSRS 377 t1011 to t1014). */
+const upWeatheredWall = ({ player, position }: ObjectInteractionAction) => {
+    if (!hasAgility(player, 58, weatheredWallRefusal('up'))) {
+        return;
+    }
+    return onObstacle(player, async () => {
+        await pDelay(1);
+        player.teleport(new Position(position.x, position.y, position.level + 1));
+        player.playAnimation(Seq.WALL_JUMP_UP);
+        player.playSound(ShortcutSound.WALL_JUMP_UP);
+    });
+};
 
 const hook = (objectIds: string[], options: string, handler: (action: ObjectInteractionAction) => unknown, walkTo = true) => ({
     type: 'object_interaction',
@@ -614,7 +638,7 @@ export default {
         hook(['rs:object/9334'], 'squeeze-through', salveSouthRailing),
         hook(['rs:object/9335'], 'climb', salveRocksUp),
         hook(['rs:object/9336'], 'climb', salveRocksDown),
-        hook(['rs:object/9308'], 'jump-down', weatheredWall(true)),
-        hook(['rs:object/9307'], 'jump-up', weatheredWall(false)),
+        hook(['rs:object/9308'], 'jump-down', downWeatheredWall),
+        hook(['rs:object/9307'], 'jump-up', upWeatheredWall),
     ],
 };

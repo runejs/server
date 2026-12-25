@@ -12,8 +12,8 @@ import { BALL_OF_WOOL, PLAIN_WIG, ROPE, Stage, stageBetween } from './stages';
 
 /**
  * Ned, the old sailor in Draynor Village: 2004scape's ned.rs2, his rope for anyone and, while the prince is being
- * rescued, a wig of wool. His Dragon Slayer lines and his treasure-trail clue are left out: that quest is not built,
- * and clues are members' content.
+ * rescued, a wig of wool. His Dragon Slayer lines are that quest's, and his answer to a clue scroll the treasure
+ * trails'.
  */
 
 type Label =
@@ -144,14 +144,14 @@ const parts = (player: Player) => ({
     makeWig: (): DialogueTree => [
         player => [Mood.neutral, `I have that now. Please, make me a wig.`],
         ned => [Mood.neutral, `Okay, I will have a go.`],
-        text => `You hand Ned 3 balls of wool. Ned works with the wool. His hands move with a speed you couldn't imagine.`,
+        text => `You hand Ned 3 balls of wool. Ned works with the wool.\nHis hands move with a speed you couldn't imagine.`,
         ...(canMakeWig(player.inventory)
             ? [
                   execute(() => {
                       takeExactly(player, [BALL_OF_WOOL, WIG_WOOL]);
                       player.giveItem(PLAIN_WIG);
                   }),
-                  ned => [Mood.happy, `Here you go, how's that for a quick effort? Not bad I think!`],
+                  ned => [Mood.happy, `Here you go, how's that for a quick effort?\nNot bad I think!`],
                   text => `Ned gives you a pretty good wig.`,
                   player => [Mood.neutral, `Thanks Ned, there's more to you than meets the eye.`],
               ]

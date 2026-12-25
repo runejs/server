@@ -1,68 +1,28 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
-import { inMultiwayArea, wildernessLevel } from './areas';
-import { combatStateOf, isDying, underAttackBy } from './combat-state';
-import { skull } from './skull';
+import { canAttackPlayer, strikeFirst } from './pvp-terms';
 import { playerStrategy } from './strategies/player';
 import type { AttackStrategy } from './strategy';
 
-/**
- * Whether the player may attack the other: both in the Wilderness, deep enough for the difference in their
- * combat levels, and neither already in a single-way fight with someone else. Says why not.
- */
-export const canAttackPlayer = (player: Player, other: Player): boolean => {
-    if (isDying(other) || isDying(player)) {
-        return false;
-    }
-    const level = Math.min(wildernessLevel(player.position), wildernessLevel(other.position));
-    if (level < 1) {
-        player.sendMessage("You can't attack players who aren't in the Wilderness.");
-        return false;
-    }
-    const difference = Math.abs(player.skills.getCombatLevel() - other.skills.getCombatLevel());
-    if (level < difference) {
-        player.sendMessage('Your level difference is too great!');
-        // The capital is on film: videos s5sDZdBzapk, 6 October 2005, at 2:17, and 8G92ZQxRamY, 13 September 2006, at 1:00
-        player.sendMessage('You need to move deeper into the Wilderness.');
-        return false;
-    }
-    if (!inMultiwayArea(other.position)) {
-        if (underAttackBy(player).some(attacker => attacker !== other)) {
-            player.sendMessage("I'm already under attack.");
-            return false;
-        }
-        if (underAttackBy(other).some(attacker => attacker !== player)) {
-            player.sendMessage('Someone else is already fighting your opponent.');
-            return false;
-        }
-    }
-    return true;
-};
-
-/**
- * Whether attacking the other now is unprovoked: they have not swung at the player since the player last
- * came back from the dead.
- */
-export const deservesSkull = (player: Player, other: Player): boolean => !combatStateOf(player).attackers.has(other);
+/** The option on one's opponent in a duel, in Attack's place. */
+export const FIGHT_OPTION = 'Fight';
 
 /**
  * How a player fights another: their usual strategy, or the one given (a spell from the book), with the
- * Wilderness rules checked again before every swing, and the skull put on the first unprovoked one.
+ * place's rules checked again before every swing, and the skull put on the first unprovoked one.
  */
 export const pvpStrategy = (player: Player, other: Player, strategy: AttackStrategy = playerStrategy(player)): AttackStrategy => {
     return {
         ...strategy,
         check: (attacker: Actor, target: Actor): 'attack' | 'wait' | 'end' => {
-            if (!canAttackPlayer(player, other)) {
+            if (!canAttackPlayer(player, other, strategy.means)) {
                 return 'end';
             }
             return strategy.check?.(attacker, target) ?? 'attack';
         },
         perform: (attacker: Actor, target: Actor) => {
-            if (deservesSkull(player, other)) {
-                skull(player);
-            }
+            strikeFirst(player, other, strategy.means);
             return strategy.perform(attacker, target);
         },
     };
