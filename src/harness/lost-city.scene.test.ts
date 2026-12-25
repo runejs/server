@@ -70,6 +70,7 @@ describe('Lost City', () => {
     const VANISH = 3265;
     const APPEAR = 3266;
     const FAIRY_TELEPORT = 1098;
+    const GHOST_DEATH = 126;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -179,7 +180,15 @@ describe('Lost City', () => {
         await time.advance(1);
         await use(DRAMEN_TREE, 'Chop down');
         await until(() => !!living(SPIRIT));
-        await kill('Tree spirit', SPIRIT);
+        const spirit = living(SPIRIT)!.id;
+        const fight = await kill('Tree spirit', SPIRIT);
+        // Its fall, and the box as it is gone, from the last blow: N1KQVyVwFyA (12 March 2013), 7:54.9 to 7:57.9
+        const tickOf = (sees: (seen: Observation) => boolean) => fight.find(sees)!.tick;
+        const lastBlow = tickOf(each => each.type === 'npc.hit' && each.id === spirit && each.hitpoints === 0);
+        expect([
+            tickOf(each => each.type === 'npc.animation' && each.id === spirit && each.animation === GHOST_DEATH) - lastBlow,
+            tickOf(each => each.type === 'message.ShowChatboxWidget' && each.tick > lastBlow) - lastBlow,
+        ]).toEqual([2, 5]);
         expect(await said()).toContain('With the Tree Spirit defeated you can now chop the tree.');
         expect(stage()).toBe(3);
         expect(await journal()).toContain('defeated I can cut a');

@@ -127,8 +127,9 @@ export const questOnFoot = (play: () => { scene: Scene; player: PlayerChannel; t
         const text = (widgets.screen ?? []).filter(widget => widget.visible && widget.text).map(widget => widget.text!);
         return { id: interfaces.screen, text };
     };
-    /** Fights the nearest one of these on the player's floor until it is dead, clicking again now and then as a player does. */
-    const kill = async (name: string, key: string) => {
+    /** Fights the nearest one of these on the player's floor until it is dead, clicking again now and then as a player does. What the client saw of it. */
+    const kill = async (name: string, key: string): Promise<Observation[]> => {
+        const seen: Observation[] = [];
         const { x, y, level } = server().position;
         const away = (npc: Npc) => Math.max(Math.abs(npc.position.x - x), Math.abs(npc.position.y - y));
         const [prey] = play()
@@ -138,10 +139,11 @@ export const questOnFoot = (play: () => { scene: Scene; player: PlayerChannel; t
             if (tick % 20 === 0) {
                 await clickNpc(name, 'Attack', key).catch(() => undefined);
             }
-            await play().time.advance(1);
+            seen.push(...(await play().time.advance(1)).observations);
         }
         expect(prey.exists).toBe(false);
-        await play().time.advance(1);
+        seen.push(...(await play().time.advance(1)).observations);
+        return seen;
     };
 
     return {
