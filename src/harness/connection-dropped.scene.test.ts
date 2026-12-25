@@ -1,5 +1,7 @@
+import { actionHookMap } from '@engine/plugins/loader';
 import { type Player, holdLostPlayers } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { activatePrayer, prayers } from '@plugins/combat/prayer/prayers';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -13,6 +15,11 @@ describe('a client that comes back to a character it lost', () => {
     /** Falador's square, so far off that nothing of the first map is in it. */
     const FALADOR = new Position(2965, 3380, 0);
     const COINS = 995;
+    const LOBSTER = 379;
+    const SWORD = 1277;
+    const COMBAT_TAB = 0;
+    /** The flour in the mill's bin, which nothing here fills. */
+    const VARP = 695;
     const WITHIN = 12;
 
     let scene: Scene;
@@ -44,7 +51,7 @@ describe('a client that comes back to a character it lost', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 83 });
-        scene.placePlayer({ at: START });
+        scene.placePlayer({ at: START, skills: { hitpoints: 60, prayer: 60, attack: 40 }, inventory: [LOBSTER, SWORD] });
         scene.placeSecondPlayer({ at: { x: FALADOR.x + 2, y: FALADOR.y } });
         ({ player, time } = await scene.begin());
         await time.advance(3);
@@ -92,5 +99,44 @@ describe('a client that comes back to a character it lost', () => {
         await time.advance(3);
         expect((await peopleSeen()).npcs).toEqual(npcsThere());
         expect((await itemsSeen()).filter(id => id === COINS)).toHaveLength(2);
+    }, 240_000);
+
+    it('has all of its own state as the server has it, and is not greeted again', async () => {
+        const PROTECT_FROM_MELEE = prayers.find(({ key }) => key === 'protect_from_melee')!;
+        const greetings = async () => (await player.look(0)).chat.filter(({ text }) => text.startsWith('Welcome to RuneJS')).length;
+        const before = await player.look(0);
+        const greeted = await greetings();
+        let logins = 0;
+        const counted = { type: 'player_init' as const, handler: () => void logins++ };
+        actionHookMap.player_init!.push(counted);
+        await scene.dropConnection(time, async tick => {
+            const lost = self();
+            lost.skills.setHitpoints(40);
+            lost.removeFirstItem(LOBSTER);
+            lost.skills.setHitpoints(52);
+            lost.equipItem(SWORD, lost.inventory.findIndex(SWORD), 'main_hand');
+            lost.skills.addExp('attack', 200_000);
+            lost.setRunEnergy(3_300);
+            lost.outgoingPackets.updateClientConfig(VARP, 1);
+            expect(activatePrayer(lost, PROTECT_FROM_MELEE)).toBe(true);
+            await tick(4);
+        });
+        actionHookMap.player_init = actionHookMap.player_init!.filter(hook => hook !== counted);
+        await time.advance(3);
+
+        const { inventory, skills, self: own, interfaces } = await player.look(0);
+        const truth = scene.truth().player;
+        expect(inventory.map(({ slot, id, amount }) => ({ slot, itemId: id, amount }))).toEqual(truth.inventory);
+        expect(inventory.length).toBe(before.inventory.length - 2);
+        for (const [name, { level, exp }] of Object.entries(truth.skills)) {
+            expect([name, skills[name].level, skills[name].xp]).toEqual([name, level, Math.floor(exp)]);
+        }
+        expect(skills.attack.baseLevel).toBeGreaterThan(before.skills.attack.baseLevel);
+        expect(own.headIcon).not.toBeNull();
+        expect(interfaces.tabs[COMBAT_TAB]).toBe(self().sidebarWidget(COMBAT_TAB));
+        expect(interfaces.tabs[COMBAT_TAB]).not.toBe(before.interfaces.tabs[COMBAT_TAB]);
+        expect((await player.varp(VARP)).value).toBe(1);
+        expect((await player.varp(PROTECT_FROM_MELEE.varp)).value).toBe(1);
+        expect([await greetings(), logins]).toEqual([greeted, 0]);
     }, 240_000);
 });

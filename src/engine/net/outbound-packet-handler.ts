@@ -33,6 +33,21 @@ export enum MinimapState {
 }
 
 /**
+ * The packets that mean nothing to a client that gets them later: a sound, a flight, a line of chat (lost, as in the game); and those counted
+ * from the map it had, which it is sent anew with everything on it.
+ */
+const OF_THE_MOMENT: ReadonlySet<number> = new Set([
+    // Jingles and sounds; projectiles and graphics
+    ...[40, 131, 9, 1, 202],
+    // Private messages, chat, the console
+    ...[51, 71, 82, 83, 85],
+    // Maps, chunks, ground items and objects, and the tile they are counted from
+    ...[23, 166, 63, 64, 175, 74, 241, 143, 49, 254],
+    // The camera's places and shakes; the blinking of a tab; the logout
+    ...[253, 234, 255, 88, 181],
+]);
+
+/**
  * A helper class for sending various network packets back to the game client.
  */
 export class OutboundPacketHandler {
@@ -51,12 +66,12 @@ export class OutboundPacketHandler {
     }
 
     /**
-     * Writes to a new connection from now on, for a player who reconnected. Whatever was queued for the old one is
-     * dropped.
+     * Writes to a new connection from now on, for a player who reconnected. Of what was queued since the old one went, the client
+     * is told what lasts (a window, a tab, a hint), in its order, and nothing of what only had its moment.
      */
     public attach(socket: Socket): void {
         this.socket = socket;
-        this.packetQueue = [];
+        this.packetQueue = this.packetQueue.filter(([opcode]) => !OF_THE_MOMENT.has(opcode));
         this.updatingQueue = [];
     }
 
@@ -939,7 +954,8 @@ export class OutboundPacketHandler {
     }
 
     public queue(packet: Packet, updateTask: boolean = false): void {
-        if (!this.socket || this.socket.destroyed) {
+        // What there is to say while the connection is gone waits for the client that comes back ({@link attach})
+        if (!this.socket || (this.socket.destroyed && (updateTask || OF_THE_MOMENT.has(packet.packetId)))) {
             return;
         }
 
