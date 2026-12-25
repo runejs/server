@@ -89,8 +89,18 @@ describe('Count Draynor, cut short', () => {
         await scene?.destroy();
     });
 
+    // Each test stands by itself, whatever became of the one before
+    beforeEach(async () => {
+        if (!fighter.online) {
+            await fighter.comesBack();
+        }
+    });
+
     it('is gone when they teleport away as he rises', async () => {
-        await opensTheCoffin(6);
+        await opensTheCoffin(1);
+        for (let tick = 0; tick < 12 && counts().length === 0; tick++) {
+            await time.advance(1);
+        }
         expect(counts().map(count => count.key)).toEqual(['rs:count_draynor:3154']);
         await fighter.teleports();
         const at = fighter.stands();
@@ -122,6 +132,11 @@ describe('Count Draynor, cut short', () => {
     }, 240_000);
 
     it('fights on with a player whose window is shut, and goes when they go', async () => {
+        if (counts().length === 0) {
+            await back();
+            await raises();
+        }
+        await fighter.isStruckAt();
         await fighter.shutsTheWindow();
         await time.advance(3);
         expect(fighter.online).not.toBeNull();
@@ -141,6 +156,7 @@ describe('Count Draynor, cut short', () => {
     it('leaves nobody behind when they log in again at once', async () => {
         await back();
         await raises();
+        await fighter.isStruckAt();
         await fighter.shutsTheWindow();
         await fighter.comesBack();
         await time.advance(3);
@@ -154,6 +170,10 @@ describe('Count Draynor, cut short', () => {
     }, 240_000);
 
     it('is seen by nobody else, who raises one of their own', async () => {
+        if (counts().length === 0) {
+            await back();
+            await raises();
+        }
         await bystander.click((await bystander.look(6)).entities.find(isCoffin)!.ref, 'Open');
         for (let tick = 0; tick < 30 && counts().length < 2; tick++) {
             fighter.heal();

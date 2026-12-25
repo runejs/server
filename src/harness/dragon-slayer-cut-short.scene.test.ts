@@ -84,6 +84,13 @@ describe('Elvarg, cut short', () => {
         await scene?.destroy();
     });
 
+    // Each test stands by itself, whatever became of the one before
+    beforeEach(async () => {
+        if (!fighter.online) {
+            await fighter.comesBack();
+        }
+    });
+
     it('is left behind by a teleport, in her own lair', async () => {
         const elvarg = await fightsHer();
         await fighter.teleports();
@@ -108,6 +115,7 @@ describe('Elvarg, cut short', () => {
 
     it('fights on with a player whose window is shut, and with the one who logs in again', async () => {
         const elvarg = await fightsHer();
+        await fighter.isStruckAt();
         const left = fighter.player;
         await fighter.shutsTheWindow();
         await wait(2);
@@ -137,6 +145,7 @@ describe('Elvarg, cut short', () => {
             fighter.player.giveItem('rs:anti_dragon_shield');
         }
         const elvarg = await fightsHer();
+        await fighter.isStruckAt();
         dealDamage(elvarg, { damage: 500, source: fighter.player });
         await time.advance(1);
         expect(isDying(elvarg)).toBe(true);

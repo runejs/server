@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
-import { combatStateOf, hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, isDying, stillInTheFight } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import type { EntityView, PlayerChannel } from '../player';
 import type { Scene } from '../scene';
@@ -70,6 +70,20 @@ export class Fighter {
         await this.time.advance(1);
         await this.channel.click(VARROCK_TELEPORT);
         await this.time.advance(8);
+    }
+
+    /**
+     * Until somebody has struck at them: before the first blow a player is in no fight yet, whoever is after them, and one who shuts the
+     * window then is gone at once.
+     */
+    public async isStruckAt(): Promise<void> {
+        for (let tick = 0; tick < 40 && !stillInTheFight(this.player); tick++) {
+            this.heal();
+            await this.time.advance(1);
+        }
+        if (!stillInTheFight(this.player)) {
+            throw new Error('Nobody struck at the player.');
+        }
     }
 
     /** Taken out of the world at once, as by a stop of the server; their client goes with it. */

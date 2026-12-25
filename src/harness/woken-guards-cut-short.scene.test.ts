@@ -80,6 +80,13 @@ describe('Those a player wakes, cut short', () => {
         await scene?.destroy();
     });
 
+    // Each test stands by itself, whatever became of the one before
+    beforeEach(async () => {
+        if (!fighter.online) {
+            await fighter.comesBack();
+        }
+    });
+
     it('has a suit left by a teleport stay awake for whoever is there, as it is everybody’s', async () => {
         await fighter.clicks('Open', isDoor);
         await isFought(SUIT);
@@ -98,6 +105,7 @@ describe('Those a player wakes, cut short', () => {
         await fighter.clicks('Open', isDoor);
         await isFought(SUIT);
         expect(awake(SUIT)).toHaveLength(2);
+        await fighter.isStruckAt();
         const left = fighter.player;
         await fighter.shutsTheWindow();
         await wait(2);
@@ -143,6 +151,7 @@ describe('Those a player wakes, cut short', () => {
 
     it('has the skeleton stay with one who shuts the window, and leave nobody behind once they are back or gone', async () => {
         await wakesTheSkeleton();
+        await fighter.isStruckAt();
         await fighter.shutsTheWindow();
         await wait(2);
         expect(awake(SKELETON)).toHaveLength(1);
