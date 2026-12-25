@@ -189,6 +189,8 @@ const JUMP_OFF = { animation: 3598, from: 34, to: 46 };
 const FALL_OFF = { animation: 3597, from: 6, to: 15 };
 /** land_flat */
 const LAND_FLAT = 2469;
+/** jump */
+const JUMP = 2461;
 /** How long the pugel is still in one's hands after a fall. */
 const LIES_TICKS = 2;
 
@@ -255,6 +257,9 @@ const down = (player: Player, { tiles, room }: Fighter, { animation, from, to }:
     player.exactMove(lands, to, towards(player.position, lands), true, from);
 };
 
+const heardFrom = ({ position, instance }: Player, sound: number): void =>
+    activeWorld.playLocationSound(position, instance.instanceId, sound, 1, SOUND_REACH);
+
 const getDown: objectInteractionActionHandler = async ({ player }) => {
     const fighter = fighters.get(player);
     if (fighter?.kind !== 'balance_beam') {
@@ -262,6 +267,7 @@ const getDown: objectInteractionActionHandler = async ({ player }) => {
     }
     offBeam(player);
     await onObstacle(player, async () => {
+        heardFrom(player, JUMP);
         down(player, fighter, JUMP_OFF);
         await tick();
     });
@@ -284,7 +290,7 @@ const struck: combatHitActionHandler = async ({ hit, source, target }) => {
         return;
     }
     source.interaction.cancel();
-    activeWorld.playLocationSound(target.position, target.instance.instanceId, LAND_FLAT, 1, SOUND_REACH);
+    heardFrom(target, LAND_FLAT);
     await onObstacle(target, async () => {
         down(target, fighter, FALL_OFF);
         await activeWorld.ticks(LIES_TICKS);
@@ -310,7 +316,7 @@ setEquipRule(NAME, (player, item) => {
 });
 
 /** How far off a fall is heard. */
-const SOUND_REACH = 10;
+const SOUND_REACH = 5;
 const ROOM_TILES = 8;
 
 /** Somewhere in the room that is not in the ring. */
@@ -351,7 +357,7 @@ const search: objectInteractionActionHandler = ({ player, object }) =>
 
 const ROPES = (['boxing_ring', 'fencing_ring', 'combat_ring'] as const).flatMap(objectsOf);
 /** The magic barriers round the pedestals. */
-const BARRIER = 13145;
+const BARRIER = 'rs:object/13145';
 const BEAM = objectsOf('balance_beam');
 
 export default {

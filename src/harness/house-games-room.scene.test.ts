@@ -146,10 +146,13 @@ describe("a house's games room", () => {
         await time.advance(6);
         await openBoard(host);
         await host.press(Id.board, Id.guess);
-        for (const letter of 'QXJZVK') {
-            await press(host, letter);
-        }
-        expect(await host.chat()).toContain('You can only guess five letters.');
+        const heard = await guest.hears(async () => {
+            for (const letter of 'QQXJZVK') {
+                await press(host, letter);
+            }
+        });
+        // poh_select and poh_wrong, for all about: a letter twice is no use, and a sixth is one too many
+        expect(heard.map(({ id }) => id)).toEqual([970, 990, 970, 970, 970, 970, 990]);
         await host.press(Id.board, Id.guess);
         expect(await word(host)).toMatch(/^_+$/);
         for (let wrong = 2; wrong < FORMS; wrong++) {
@@ -163,6 +166,25 @@ describe("a house's games room", () => {
         await clickInView(player, time, (await figure(host))!.ref, 'Banish');
         await host.until(async () => (await figure(host)) === undefined);
         expect(await host.see(Id.machine)).toHaveLength(1);
+    });
+
+    it('has a stone struck in turns too, with a sound of its own for a blow out of turn', async () => {
+        await host.settle([{ kind: 'games_room', ...ROOM, turn: 0, pieces: { stone: 'marble_attack_stone' } }]);
+        void visit(guest.self, homeOf(host.self)!, () => true);
+        await time.advance(4);
+        await host.standIn(ROOM, { x: 3, y: 4 });
+        await guest.standIn(ROOM, { x: 4, y: 5 });
+        await host.use(13394, 'Set-up');
+        await host.until(async () => (await host.chat()).includes('You activate the stone.'), 8);
+        const hit = async (who: AtHome): Promise<void> => {
+            const stone = (await channelOf(who).look(15)).entities.find(({ type, name }) => type === 'npc' && name === 'Combat stone')!;
+            await clickInView(channelOf(who), time, stone.ref, 'Hit');
+            await time.advance(6);
+        };
+        await hit(host);
+        await hit(guest);
+        expect((await guest.hears(() => hit(guest))).filter(({ id }) => id === 990)).toHaveLength(1);
+        expect(await guest.chat()).toContain("You've just had your turn.");
     });
 
     it('has ten hoops for each of them, thrown from where they stand, and a board of who scores what', async () => {
