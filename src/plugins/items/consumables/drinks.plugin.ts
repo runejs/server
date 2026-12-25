@@ -6,6 +6,7 @@ import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
 import { boostStat, drainCurrentStat, healStat } from '@plugins/combat/core/effects';
+import { brews } from '../../../../data/config/brewing.json';
 import * as data from '../../../../data/config/drinks.json';
 import { EAT_ATTACK_DELAY_TICKS, EAT_CLOCK_TICKS, type Eating, tell } from './eating.plugin';
 import { foodEffects } from './food-effects';
@@ -29,7 +30,26 @@ interface Drink extends Eating {
     sways?: boolean;
 }
 
-const { ___source: _source, ___unverified: _unverified, ...drinks } = data as unknown as Record<string, Drink>;
+const { ___source: _source, ___unverified: _unverified, ...glasses } = data as unknown as Record<string, Drink>;
+
+/** Four pints, in a calquat's shell. */
+const KEG_HOLDS = 4;
+const EMPTY_KEG = 'rs:calquat_keg';
+/** farming_keg_drink. */
+const DRINKS_FROM_KEG = 2289;
+
+/** An ale out of a keg does what it does out of a glass, a pint at a time. */
+const kegs: Record<string, Drink> = Object.fromEntries(
+    brews.flatMap(({ glass, keg }) =>
+        glass.flatMap((pint, kind) =>
+            Array.from({ length: KEG_HOLDS }, (_, left) => [
+                `${keg[kind]}${left + 1}`,
+                { ...glasses[pint], leaves: left === 0 ? EMPTY_KEG : `${keg[kind]}${left}`, animation: DRINKS_FROM_KEG },
+            ]),
+        ),
+    ),
+);
+const drinks: Record<string, Drink> = { ...glasses, ...kegs };
 const DRINK_SOUND = 'rs:sound/liquid';
 const FOOD_CLOCK = 'clock_food';
 

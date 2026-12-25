@@ -1,3 +1,4 @@
+import type { Brewery } from '@plugins/skills/brewing/brewery';
 import * as data from '../../../../data/config/farming.json';
 import type { Bin } from './bins';
 import type { Shed } from './shed';
@@ -110,6 +111,8 @@ export interface Farm {
     early: number;
     patches: Record<string, Patch>;
     bins?: Record<string, Bin>;
+    /** Their fermenting vats and barrels, which go by the same clock. */
+    breweries?: Record<string, Brewery>;
     /** The patch the player's amulet of nature is attuned to. */
     attuned?: string;
     /** What the leprechauns keep. */
@@ -320,6 +323,11 @@ export const hasten = (farm: Farm, minutes: number): void => {
     for (const bin of Object.values(farm.bins ?? {})) {
         if (bin.rotsUntil !== undefined) {
             bin.rotsUntil -= minutes * MINUTE;
+        }
+    }
+    for (const { vat } of Object.values(farm.breweries ?? {})) {
+        if (vat?.due !== undefined) {
+            vat.due -= minutes * MINUTE;
         }
     }
 };

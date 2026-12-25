@@ -19,6 +19,7 @@ import {
     showsAll,
     showsChanges,
     standsScarecrow,
+    timePassesElsewhere,
     treats,
     waters,
 } from './acts';
@@ -58,12 +59,14 @@ const looksAfter = async (player: Player): Promise<void> => {
     if (isHere) {
         hums(player, showsAll(player));
         potsGrow(player, Date.now());
+        timePassesElsewhere(player, true);
     }
     while (isHere) {
         await activeWorld.ticks(LOOKS_OVER_TICKS);
         if (isHere) {
             hums(player, showsChanges(player));
             potsGrow(player, Date.now());
+            timePassesElsewhere(player, false);
         }
     }
 };

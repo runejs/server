@@ -54,6 +54,15 @@ export const shows = (player: Player, object: string): void =>
 export const showsBin = (player: Player, object: string): void =>
     setVarbit(player, bins.get(object)!, looksOfBin(binOf(farmOf(player), object)));
 
+type PassesTime = (player: Player, hasJustCome: boolean) => void;
+const others = new Map<string, PassesTime>();
+
+/** Has something else that works by a farm's clock looked over with the patches, and shown to its player when they come. */
+export const whenTimePasses = (key: string, passes: PassesTime): void => {
+    others.set(key, passes);
+};
+export const timePassesElsewhere: PassesTime = (player, hasJustCome) => others.forEach(passes => passes(player, hasJustCome));
+
 /** Every patch and bin as it is now, for one who has just come. The patches that changed while they were away. */
 export const showsAll = (player: Player): Set<string> => {
     const farm = farmOf(player);
