@@ -98,7 +98,7 @@ const parts = (player: Player): Parts<Label> => ({
             Mood.neutral,
             `Your mission, should you decide to accept it, is to infiltrate their fortress, find out what their secret weapon is, and then sabotage it.`,
         ],
-        // 2009scape's menu: the OSRS transcript's "Start the Black Knights' Fortress quest?" Yes/No is OSRS's own
+        // The two answers as on cbJE-AjhON4 (28 February 2007, 1:08) and vNPISjaWfvQ (23 November 2007, 0:28), not under OSRS's "Start the ... quest?"
         options => [
             `Ok, I'll do my best.`,
             [

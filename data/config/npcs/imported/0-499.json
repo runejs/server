@@ -1298,13 +1298,50 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 8,
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "closes_in": {
+                "after": 0.8,
+                "instead": 0.5
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 8,
+                    "animation": 710,
+                    "projectile": {
+                        "launch": 177,
+                        "travel": 178,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 0,
+                            "delay": 75,
+                            "slope": 16,
+                            "length": -29,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "impact": 179,
+                    "sound": 151,
+                    "impact_sound": 153,
+                    "miss_sound": 227,
+                    "max_hit": 4,
+                    "weight": 1
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 4
+                }
+            ]
         },
         "drop_table": [
             {
@@ -1420,7 +1457,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/druid.rs2\" [ai_queue3,druid]; members"
+        "drop_source": "2004scape \"drop tables/scripts/druid.rs2\" [ai_queue3,druid]; members",
+        "___unverified": "UNVERIFIED (CB-72): how often he casts, up to 4, and that his Entangle holds nobody, are Lost City 377's (druid.rs2, counted in OSRS). That he attacks with magic is tip.it's of 12 October 2006. The film fxCXNO-46pc would settle whether it holds."
     },
     "rs:warrior_woman": {
         "cache": {
@@ -4461,15 +4499,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 6,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 6,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -4518,15 +4580,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 6,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 6,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -4575,15 +4661,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 6,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 6,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -12486,7 +12596,40 @@
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:confuse",
+                    "animation": 716,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:weaken",
+                    "animation": 717,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:vulnerability",
+                    "animation": 718,
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -12495,7 +12638,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Invrigar the Necromancer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Invrigar the Necromancer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-73): what he casts and how often is Lost City 377's (necromancer_tower.rs2, a rough estimate by its own word); that he calls zombies of level 13 now and then is tip.it's of 12 October 2006. A film of the tower would settle it."
     },
     "rs:mugger": {
         "cache": {
@@ -12816,7 +12960,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "attack_range": 3,
+            "attack_range": 1,
             "max_range": 14,
             "aggressive": true,
             "aggression_radius": 5,
@@ -12879,7 +13023,6 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 8,
             "max_range": 7,
             "aggressive": true,
             "aggression_radius": 3,
@@ -12887,7 +13030,53 @@
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "closes_in": {
+                "after": 0.75
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 8,
+                    "animation": 710,
+                    "projectile": {
+                        "launch": 177,
+                        "travel": 178,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 0,
+                            "delay": 75,
+                            "slope": 16,
+                            "length": -29,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "impact": 181,
+                    "sound": 101,
+                    "impact_sound": 99,
+                    "miss_sound": 227,
+                    "drains": [
+                        {
+                            "skill": "attack",
+                            "constant": 1,
+                            "percent": 5,
+                            "line": "You feel confused."
+                        }
+                    ],
+                    "when_lowered": "lands",
+                    "freeze": 3,
+                    "weight": 1
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 2
+                }
+            ]
         },
         "drop_table": [
             {
@@ -12994,7 +13183,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/chaos_druid.rs2\" [ai_queue3,chaos_druid]; members; a drop for itgronigen at itgronigen_complete left out"
+        "drop_source": "2004scape \"drop tables/scripts/chaos_druid.rs2\" [ai_queue3,chaos_druid]; members; a drop for itgronigen at itgronigen_complete left out",
+        "___unverified": "UNVERIFIED (CB-71): how his spell goes is Lost City 377's (chaos_druid.rs2): Bind's look, Confuse's effect, three ticks' hold, from up to eight tiles and one time in three beside his target. That he lowers Attack is tip.it's of 12 October 2006. A film of a fight would settle the rest."
     },
     "rs:pirate": {
         "cache": {
@@ -14103,7 +14293,39 @@
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "animation": 707,
+                    "projectile": {
+                        "launch": 82,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 100
+                        }
+                    },
+                    "sound": 224,
+                    "at_once": true,
+                    "weight": 1,
+                    "max_hit": 8
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 3
+                }
+            ]
         },
         "drop_table": [
             {
@@ -14172,7 +14394,39 @@
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "animation": 707,
+                    "projectile": {
+                        "launch": 82,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 100
+                        }
+                    },
+                    "sound": 224,
+                    "at_once": true,
+                    "weight": 1,
+                    "max_hit": 4
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 3
+                }
+            ]
         },
         "drop_table": [
             {
@@ -14193,7 +14447,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 17; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 17; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag",
+        "___unverified": "UNVERIFIED (CB-70): that his zap takes up to 4: the most of nine recorded (OSRS), where a zap of up to 8 would have shown a 5 or more. How often is recorded."
     },
     "rs:monk_of_zamorak:190": {
         "cache": {
@@ -14241,7 +14496,39 @@
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "animation": 707,
+                    "projectile": {
+                        "launch": 82,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 100
+                        }
+                    },
+                    "sound": 224,
+                    "at_once": true,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 3
+                }
+            ]
         },
         "drop_table": [
             {
@@ -14262,7 +14549,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag",
+        "___unverified": "UNVERIFIED (CB-70): his zap, one turn in four and up to 13, is Lost City 377's; nobody recorded him. A film or a recording would settle it."
     },
     "rs:tribesman": {
         "cache": {
@@ -14862,7 +15150,24 @@
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:curse",
+                    "animation": 718,
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -15027,7 +15332,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/necromancer.rs2\" [ai_queue3,necromancer]; members"
+        "drop_source": "2004scape \"drop tables/scripts/necromancer.rs2\" [ai_queue3,necromancer]; members",
+        "___unverified": "UNVERIFIED (CB-73): what he casts and how often is Lost City 377's (necromancer_tower.rs2, a rough estimate by its own word); that he calls zombies of level 13 now and then is tip.it's of 12 October 2006. A film of the tower would settle it."
     },
     "rs:bandit": {
         "cache": {
