@@ -690,9 +690,13 @@ export class World {
     /** The NPCs waiting out their respawn time, for respawnNow. */
     private readonly pendingRespawns = new Set<Npc>();
 
+    /**
+     * Brings the NPC back when its respawn time is up. The tick it goes in is the first of that time, so that it is seen again one less
+     * after: recorded in OSRS's ordinary worlds, monsters are gone for 14, 24, 34, 44, 49 or 59 ticks (87 kinds, hardly one otherwise).
+     */
     public async scheduleNpcRespawn(npc: Npc): Promise<boolean> {
         this.pendingRespawns.add(npc);
-        await schedule(findNpc(npc.id)?.respawnTime ?? DEFAULT_NPC_RESPAWN_TICKS);
+        await schedule((findNpc(npc.id)?.respawnTime ?? DEFAULT_NPC_RESPAWN_TICKS) - 1);
         // Brought back early by respawnNow: not a second time
         if (!this.pendingRespawns.delete(npc)) {
             return false;

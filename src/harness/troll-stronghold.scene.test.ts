@@ -2,8 +2,9 @@ import * as config from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { setHitpoints } from '@plugins/combat/core/combat-state';
+import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { npcSoundsOf } from '@plugins/combat/core/sounds';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -180,17 +181,55 @@ describe("the trolls' stronghold", () => {
 });
 
 describe('its guards', () => {
-    it('snore where they sleep', async () => {
-        const scene = await Scene.create({ seed: 3772 });
+    const SLEEPS = 1159;
+    const SNORE = 869;
+
+    it.each([
+        ['Mushroom, before the front, sleeps and snores', 'rs:mushroom', SLEEPS, 3],
+        ['Twig, by the cells, sleeps and snores', 'rs:twig:1128', SLEEPS, 1],
+        ['Berry, by the cells, sleeps and snores', 'rs:berry:1129', SLEEPS, 1],
+        ["the storeroom's guard is awake", 'rs:guard:1142', 286, 0],
+    ])(
+        '%s',
+        async (_who, key, stance, atLeast) => {
+            const scene = await Scene.create({ seed: 3772 });
+            try {
+                const guard = await scene.spawnNpc(key, { x: 2857, y: 10075 });
+                scene.placePlayer({ at: { x: 2857, y: 10074 } });
+                const { time } = await scene.begin();
+                const { observations } = await time.advance(60);
+                // One who sleeps strikes nobody, however near
+                expect(observations.filter(({ type, animation }) => type === 'npc.animation' && Number(animation) === 284)).toEqual([]);
+                const heard = observations.filter(
+                    ({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === SNORE,
+                );
+                expect(config.findNpc(guard.key).animations?.stand).toBe(stance);
+                expect(heard.length).toBeGreaterThanOrEqual(atLeast);
+                expect(heard.length).toBeLessThanOrEqual(atLeast ? 14 : 0);
+            } finally {
+                await scene.destroy();
+            }
+        },
+        120_000,
+    );
+
+    it('Twig wakes when he is struck, as hurt as he was, and dozes off again when he is left alone', async () => {
+        const scene = await Scene.create({ seed: 3773 });
         try {
-            await scene.spawnNpc('rs:guard:1150', { x: 2857, y: 10075 });
-            scene.placePlayer({ at: { x: 2857, y: 10072 } });
+            const twig = await scene.spawnNpc('rs:twig:1128', { x: 2857, y: 10075 });
+            scene.placePlayer({ at: { x: 2857, y: 10073 }, skills: { hitpoints: 99 }, settings: { autoRetaliateEnabled: false } });
             const { time } = await scene.begin();
-            const heard = (await time.advance(60)).observations.filter(
-                ({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === 869,
-            );
-            expect(heard.length).toBeGreaterThanOrEqual(3);
-            expect(heard.length).toBeLessThanOrEqual(8);
+            const me = scene.world.findPlayer(scene.username)!;
+            dealDamage(twig, { source: me, damage: 5 });
+            await time.advance(4);
+            expect([twig.key, hitpointsOf(twig)]).toEqual(['rs:twig:1126', 85]);
+            // Awake he is heard as he was
+            expect(npcSoundsOf(twig)).toEqual({ attack: 861, defend: 868, death: 866 });
+            me.teleport(new Position(3222, 3218, 0));
+            await time.advance(1);
+            me.teleport(new Position(2857, 10068, 0));
+            await time.advance(30);
+            expect(twig.key).toBe('rs:twig:1128');
         } finally {
             await scene.destroy();
         }

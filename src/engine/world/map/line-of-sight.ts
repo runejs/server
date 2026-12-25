@@ -21,10 +21,16 @@ const SIGHT_BLOCKED_NORTH = SIGHT_WALL_NORTH | SIGHT_OCCUPANT;
 const TILE_SHIFT = 16;
 const HALF_TILE = 1 << (TILE_SHIFT - 1);
 
+/** Floor no one walks onto (rock, water). The collision map has it only where something marked it; the map's own is the tile's. */
+const BLOCKED_FLOOR = 0x200000;
+
 /**
- * The collision bits of a tile in an instance: the instance's own where it has any, else the world's.
+ * The collision bits of a tile in an instance, the instance's own where it has any, else the world's; and its floor, if asked for.
  */
 const flaggedAt = (instance: WorldInstance, x: number, y: number, level: number, mask: number): boolean => {
+    if ((mask & BLOCKED_FLOOR) !== 0 && activeWorld.chunkManager.getTile(new Position(x, y, level))?.blocked) {
+        return true;
+    }
     const chunk = activeWorld.chunkManager.getChunkForWorldPosition(new Position(x, y, level));
     const localX = x - chunk.collisionMap.insetX;
     const localY = y - chunk.collisionMap.insetY;
@@ -37,7 +43,7 @@ const flaggedAt = (instance: WorldInstance, x: number, y: number, level: number,
 };
 
 // The collision bits that keep anyone from standing on a tile: an object on it, or a floor marked blocked
-const STAND_BLOCKED = 0x100 | 0x200000;
+const STAND_BLOCKED = 0x100 | BLOCKED_FLOOR;
 
 /**
  * Whether a tile can be stood on: no object on it and its floor not blocked, in the instance (or the world).

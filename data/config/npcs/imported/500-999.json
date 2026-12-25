@@ -2847,9 +2847,7 @@
             "death": 126
         },
         "combat": {
-            "falls_after": 2,
-            "death_ticks": 3,
-            "___falls_after": "From the last blow, by a spell, its own block plays out, it falls 1.2 seconds on, and it is gone with the box 3.0 seconds on: films of 12 and 18 March 2013 (N1KQVyVwFyA, 7:54.9 to 7:57.9; _Vly6Ed2PlE, 9:08.9 to 9:11.9).",
+            "___falls": "As every monster: a tick after the blow, gone two later. Films of March 2013 (N1KQVyVwFyA, 7:54.9 to 7:57.9; _Vly6Ed2PlE, 9:08.9 to 9:11.9) have it gone five ticks after, but show the ghosts as remade after our cache: their death is ghost_update_normal_death (5534), 1.8 seconds long and lying four ticks in OSRS, where ours is ghost_death (126), over in 0.36.",
             "type": "melee",
             "attack_type": "crush",
             "max_range": 7,
@@ -3503,7 +3501,8 @@
             "speed": 6,
             "attack": 19,
             "strength": 8,
-            "ranged": 8
+            "ranged": 0,
+            "ranged_strength": 8
         },
         "defensive_stats": {
             "stab": 18,
@@ -3519,15 +3518,21 @@
         },
         "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 10,
+            "projectile": {
+                "launch": 18,
+                "travel": 9,
+                "profile": "arrow"
+            },
             "max_range": 20,
             "sounds": {
                 "attack": 2693,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "___unverified": "UNVERIFIED (CB-67): a ranged strength of 8, for up to 6, is Lost City 377's, as the archer's in the same clothes; the OSRS wiki says he hits up to 4, which 40 in Ranged cannot give with any arrow. A film or recording of one shooting would settle it."
         },
         "drop_table": [
             {
@@ -3721,7 +3726,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 16
+            "ranged": 0,
+            "ranged_strength": 16
         },
         "defensive_stats": {
             "magic": 6,
@@ -3734,9 +3740,15 @@
         },
         "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 18,
+                "travel": 9,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:iron_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
@@ -3784,7 +3796,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 22
+            "ranged": 0,
+            "ranged_strength": 22
         },
         "defensive_stats": {
             "magic": 24,
@@ -3797,9 +3810,15 @@
         },
         "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 20,
+                "travel": 11,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:steel_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
@@ -3847,7 +3866,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 31
+            "ranged": 0,
+            "ranged_strength": 31
         },
         "defensive_stats": {
             "magic": 20,
@@ -3860,9 +3880,15 @@
         },
         "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 21,
+                "travel": 12,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:mithril_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
@@ -3910,7 +3936,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 49
+            "ranged": 0,
+            "ranged_strength": 49
         },
         "defensive_stats": {
             "magic": 34,
@@ -3923,9 +3950,15 @@
         },
         "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 22,
+                "travel": 13,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:adamant_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,

@@ -345,7 +345,7 @@ export const finishWithItem: itemOnNpcActionHandler = ({ player, npc, item }) =>
         if (finisher.broken) {
             npc.changeType(finisher.broken);
         }
-        void die(npc, player);
+        void die(npc, player, { atOnce: true });
     });
 };
 

@@ -228,13 +228,23 @@ describe('the Barrows crypts', () => {
             // The sarcophagus is empty even as he rises (cap3275 30577)
             nothing: await chatHas(player, data.messages.nothing),
         };
-        if (verac) {
-            dealDamage(verac, { damage: 500, source: owner() });
+        const { worldIndex } = verac!;
+        dealDamage(verac!, { damage: 500, source: owner() });
+        let [fell, counted] = [-1, -1];
+        for (let tick = 0; tick < 8; tick++) {
+            const { observations } = await time.advance(1);
+            // His last animation is his fall
+            fell = observations.some(({ type, index }) => type === 'npc.animation' && index === worldIndex) ? tick : fell;
+            counted = counted < 0 && (await player.varp(data.varps.kills)).value !== 0 ? tick : counted;
         }
-        await time.advance(8);
+        const { value } = await player.varp(data.varps.kills);
+        const { levelSumShift, levelSumBits, killCountShift } = data.kills;
         seen.laidToRest = {
             killed: [...runOf(owner()).killed],
-            veracBit: ((await player.varp(data.varps.kills)).value >> data.brothers.verac.killedBit) & 1,
+            veracBit: (value >> data.brothers.verac.killedBit) & 1,
+            kills: value >> killCountShift,
+            levels: (value >> levelSumShift) & ((1 << levelSumBits) - 1),
+            afterHisFall: counted - fell,
         };
         await player.click(VERAC_SARCOPHAGUS, 'Search');
         await time.advance(3);
@@ -304,7 +314,8 @@ describe('the Barrows crypts', () => {
 
     it("raises the crypt's brother for the player from an empty sarcophagus, and once laid to rest he stays so", () => {
         expect(seen.rose).toEqual({ risen: true, seenByPlayer: true, nothing: true });
-        expect(seen.laidToRest).toEqual({ killed: ['verac'], veracBit: 1 });
+        // The client is told as he falls, two ticks before he is gone: a kill, and his level (OSRS 1694)
+        expect(seen.laidToRest).toEqual({ killed: ['verac'], veracBit: 1, kills: 1, levels: 115, afterHisFall: 0 });
         expect(seen.searchedAgain).toContain(data.messages.nothing);
     });
 
