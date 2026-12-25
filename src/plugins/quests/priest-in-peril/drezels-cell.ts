@@ -42,6 +42,7 @@ const POUR = 'rs:sound/holy_water_pour';
 type Label = 'start' | 'tellMe' | 'noTime' | 'yes' | 'no';
 
 /** Whether he told the river's tale or not: GBVtthRFDoQ (5 March 2013), 4:22 to 4:25, has him ask it after "You're right, we don't." too. */
+// UNVERIFIED (CQ-101): that he did so in 2006: Lost City 377 ends the talk there.
 const willYouAidMe = (goTo: GoTo<Label>): DialogueTree => [
     drezel => [Mood.quiz, `So what do you say adventurer? Will you aid me and all of Misthalin in foiling this Zamorakian plot?`],
     options => [`Yes.`, [goTo('yes')], `No.`, [goTo('no')]],
@@ -307,6 +308,7 @@ const cellUnlocked = (player: Player): DialogueTree => [
                 player => [Mood.neutral, `Do you have any ideas about dealing with the vampire?`],
                 drezel => [
                     Mood.neutral,
+                    // UNVERIFIED (CQ-101): Tdac7gIa-kA (6 March 2013), 7:06; Lost City 377 has "vampyre"
                     `Well, the water of the Salve should still have enough power to work against the vampire despite what those Zamorakians might have done to it...`,
                 ],
                 drezel => [Mood.neutral, `Maybe you should try and get hold of some from somewhere?`],

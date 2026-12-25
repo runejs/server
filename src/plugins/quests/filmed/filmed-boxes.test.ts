@@ -2,12 +2,15 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { wrapDialogueText } from '@engine/util/dialogue-lines';
 import ts from 'typescript';
+import { BLACK_KNIGHTS_FORTRESS } from './black-knights-fortress';
 import { FIGHT_ARENA } from './fight-arena';
 import { GOBLIN_DIPLOMACY } from './goblin-diplomacy';
 import { LOST_CITY } from './lost-city';
 import { PIRATES_TREASURE } from './pirates-treasure';
 import { PRIEST_IN_PERIL } from './priest-in-peril';
+import { PRINCE_ALI_RESCUE } from './prince-ali-rescue';
 import { ROMEO_AND_JULIET } from './romeo-and-juliet';
+import { RUNE_MYSTERIES } from './rune-mysteries';
 import { THE_KNIGHTS_SWORD } from './the-knights-sword';
 
 // The client's own fonts: where a line breaks is what is tested
@@ -60,6 +63,9 @@ describe.each([
     ['Goblin Diplomacy', GOBLIN_DIPLOMACY, ['quests/goblin-diplomacy']],
     ['Fight Arena', FIGHT_ARENA, ['quests/fight-arena']],
     ['Lost City', LOST_CITY, ['quests/lost-city', 'npcs/entrana', 'travel']],
+    ["Black Knights' Fortress", BLACK_KNIGHTS_FORTRESS, ['quests/black-knights-fortress']],
+    ['Rune Mysteries', RUNE_MYSTERIES, ['quests/rune-mysteries']],
+    ['Prince Ali Rescue', PRINCE_ALI_RESCUE, ['quests/prince-ali-rescue', 'quests/goblin-diplomacy', 'quests/dragon-slayer']],
     ['Priest in Peril', PRIEST_IN_PERIL, ['quests/priest-in-peril', 'quests/shield-of-arrav']],
 ] as const)('%s, as filmed', (_, boxes, folders) => {
     const written = writtenIn([...folders]);

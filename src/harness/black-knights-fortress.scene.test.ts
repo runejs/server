@@ -398,7 +398,7 @@ describe("Black Knights' Fortress", () => {
         expect(lines).toContain("It's taken me FIVE YEARS, but it's almost ready.");
         expect(lines).toContain('grown by my cousin Helda who lives in Draynor Manor.');
         expect(lines).toContain('THAT would ENTIRELY wreck the potion!');
-        expect(lines).toContain('Yeth, Mithreth.');
+        expect(lines).toContain('Yeth, Mithtreth.');
         expect(stage()).toBe(2);
         expect((await operate('Grill', { x: 3026, y: 3507 }, 'Listen-at', 3)).messages).toContain("I can't hear much right now.");
     }, 180_000);
