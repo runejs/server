@@ -54,4 +54,18 @@ describe("a rat's tail", () => {
         server().removeFirstItem(tail());
         expect(await leavesATail()).toBe(true);
     }, 120_000);
+
+    it('is not there any more once the quest is done', async () => {
+        const [left] = (await player.look(6)).groundItems.filter(item => item.id === tail());
+        await clickInView(player, time, left.ref, 'Take');
+        for (let tick = 0; tick < 10 && !server().hasItemInInventory(tail()); tick++) {
+            await time.advance(1);
+        }
+        expect(server().removeFirstItem(tail())).not.toBe(-1);
+        server().setQuestProgress(QUEST, 'complete');
+        await time.advance(3);
+        server().interfaceState.closeAllSlots();
+        await time.advance(1);
+        expect(await leavesATail()).toBe(false);
+    }, 120_000);
 });

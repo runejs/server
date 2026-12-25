@@ -129,6 +129,7 @@ function createInteractionHarness() {
         start,
         walkTo,
         walkToReach,
+        tileFlags,
         canMoveTo,
         face,
         clearFaceActor,
@@ -280,6 +281,47 @@ describe('an interaction', () => {
 
             expect(run).toHaveBeenCalledTimes(1);
             expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+        });
+    });
+
+    describe('with a ground item to take', () => {
+        const at = new Position(3200, 3201, 0);
+        const item = { position: at, removed: false } as WorldItem;
+
+        it('should step onto its tile first, though it lies beside them', async () => {
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+            expect(run).not.toHaveBeenCalled();
+
+            await harness.advance(2);
+
+            expect(harness.actor.position).toEqual(at);
+            expect(run).toHaveBeenCalledTimes(1);
+        });
+
+        it('should take it from beside the table it lies on', async () => {
+            harness.tileFlags.mockImplementation((x, y) => (x === at.x && y === at.y ? 0x100 : 0));
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+
+            await harness.advance(1);
+
+            expect(harness.actor.position).toEqual(new Position(3200, 3200, 0));
+            expect(run).toHaveBeenCalledTimes(1);
+        });
+
+        it('should ask for the way as near to it as there is, for the table it may lie on', () => {
+            harness.start({ target: { kind: 'item', item: { ...item, position: new Position(3200, 3204, 0) } as WorldItem } });
+
+            expect(harness.walkToReach).toHaveBeenCalledWith(expect.any(Function), 16, { x: 3200, y: 3204, width: 1, length: 1 });
+        });
+
+        it('should take what lies beside them where they are frozen', async () => {
+            harness.isFrozen.mockReturnValue(true);
+            const run = harness.start({ target: { kind: 'item', item }, arriveDelay: false });
+
+            await harness.advance(1);
+
+            expect(run).toHaveBeenCalledTimes(1);
+            expect(harness.sendMessage).not.toHaveBeenCalled();
         });
     });
 

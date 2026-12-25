@@ -32,6 +32,7 @@ const RECAST_AFTER_TICKS = 600;
 const CAST_ANIMATION = 811;
 const CAST_GRAPHIC = 111;
 const CHARGE_SOUND = 1651;
+// UNVERIFIED (MT-64), heard in no recording and on no film: charge_gone by Lost City 377 alone.
 const CHARGE_GONE_SOUND = 1650;
 
 const GOD_GEAR: Record<string, { cape: string; staff: string }> = {

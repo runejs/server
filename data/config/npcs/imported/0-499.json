@@ -153,9 +153,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:5": {
         "cache": {
@@ -311,9 +315,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:6": {
         "cache": {
@@ -469,9 +477,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:farmer": {
         "cache": {
@@ -517,7 +529,7 @@
             "max_range": 22,
             "sounds": {
                 "attack": 2562,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -627,9 +639,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/farmer.rs2\" [ai_queue3,farmer1]; members"
+        "drop_source": "2004scape \"drop tables/scripts/farmer.rs2\" [ai_queue3,farmer1]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:thief": {
         "cache": {
@@ -674,7 +690,7 @@
             "retreat_hitpoints": 8,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -785,9 +801,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief1] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:tramp": {
         "cache": {
@@ -832,7 +852,7 @@
             "max_range": 22,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -892,7 +912,7 @@
             "max_range": 12,
             "sounds": {
                 "attack": 2498,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1015,9 +1035,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,_barbarian]; members; its easy clue scroll (1/128)"
     },
     "rs:wizard": {
         "cache": {
@@ -1072,7 +1096,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1274,13 +1298,50 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 8,
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
-            }
+            },
+            "closes_in": {
+                "after": 0.8,
+                "instead": 0.5
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 8,
+                    "animation": 710,
+                    "projectile": {
+                        "launch": 177,
+                        "travel": 178,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 0,
+                            "delay": 75,
+                            "slope": 16,
+                            "length": -29,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "impact": 179,
+                    "sound": 151,
+                    "impact_sound": 153,
+                    "miss_sound": 227,
+                    "max_hit": 4,
+                    "weight": 1
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 4
+                }
+            ]
         },
         "drop_table": [
             {
@@ -1396,7 +1457,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/druid.rs2\" [ai_queue3,druid]; members"
+        "drop_source": "2004scape \"drop tables/scripts/druid.rs2\" [ai_queue3,druid]; members",
+        "___unverified": "UNVERIFIED (CB-72): how often he casts, up to 4, and that his Entangle holds nobody, are Lost City 377's (druid.rs2, counted in OSRS). That he attacks with magic is tip.it's of 12 October 2006. The film fxCXNO-46pc would settle whether it holds."
     },
     "rs:warrior_woman": {
         "cache": {
@@ -1495,7 +1557,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1606,9 +1668,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:al_kharid_warrior": {
         "cache": {
@@ -1768,9 +1834,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,al_kharid_warrior] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,al_kharid_warrior] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:paladin": {
         "cache": {
@@ -1916,9 +1986,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/paladin.rs2\" [ai_queue3,paladin]; members; its medium clue scroll (1/128)"
     },
     "rs:forester": {
         "cache": {
@@ -1964,7 +2038,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2498,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2019,7 +2093,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2130,9 +2204,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:man:16 (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:woman:25": {
         "cache": {
@@ -2288,9 +2366,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:woman (same name and level): 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:archer": {
         "cache": {
@@ -2321,7 +2403,8 @@
             "speed": 6,
             "attack": 19,
             "strength": 8,
-            "ranged": 8
+            "ranged": 19,
+            "ranged_strength": 8
         },
         "defensive_stats": {
             "stab": 18,
@@ -2335,14 +2418,20 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 10,
+            "projectile": {
+                "launch": 18,
+                "travel": 9,
+                "profile": "arrow"
+            },
             "max_range": 12,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2693,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2483,7 +2572,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2543,7 +2632,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2755,7 +2844,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2813,7 +2902,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2498,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2851,7 +2940,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 3
         },
@@ -2901,7 +2990,7 @@
             "minimap": false
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 3
         },
@@ -3059,7 +3148,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 178,
+        "respawn_time": 180,
         "skills": {
             "hitpoints": 116,
             "attack": 105,
@@ -3094,9 +3183,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/64"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64)"
     },
     "rs:king_black_dragon": {
         "___unverified": "UNVERIFIED (NS-60): the respawn, 150 ticks, has no source; OSRS's 16 dates from 2017. A 2005-07 video of two kills would settle it.",
@@ -3444,7 +3537,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"King Black Dragon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 276; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Dragon pickaxe, Dragon arrowtips, Dragon dart tip, Dragon javelin tips, Key (elite), Brimstone key, Prince Black Dragon, Draconic visage"
+        "drop_source": "OSRS wiki \"King Black Dragon\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 276; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Dragon pickaxe, Dragon arrowtips, Dragon dart tip, Dragon javelin tips, Key (elite), Brimstone key, Prince Black Dragon, Draconic visage"
     },
     "rs:baby_dragon": {
         "extends": "rs:baby_dragon_base",
@@ -3623,9 +3716,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/red_dragon.rs2\" [ai_queue3,red_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_dragon": {
         "extends": "rs:black_dragon_base",
@@ -3771,9 +3868,13 @@
                 "table": "rs:rare_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/black_dragon.rs2\" [ai_queue3,black_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:blue_dragon": {
         "extends": "rs:blue_dragon_base",
@@ -3919,9 +4020,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/blue_dragon.rs2\" [ai_queue3,blue_dragon]; members; its hard clue scroll (1/128)"
     },
     "rs:dryad": {
         "cache": {
@@ -4373,7 +4478,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -4394,15 +4500,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 6,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 6,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -4430,7 +4560,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -4451,15 +4582,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 6,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 6,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -4487,7 +4642,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -4508,15 +4664,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 6,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 6,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -4615,7 +4795,11 @@
             "max_range": 7,
             "aggressive": true,
             "aggression_radius": 1,
-            "sounds": {}
+            "sounds": {
+                "attack": 861,
+                "defend": 868,
+                "death": 866
+            }
         },
         "drop_table": [
             {
@@ -5611,7 +5795,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 87,
             "attack": 76,
@@ -5761,9 +5945,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "5/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/greater_demon.rs2\" [ai_queue3,greater_demon]; members; its hard clue scroll (1/128)"
     },
     "rs:black_demon": {
         "cache": {
@@ -6100,8 +6288,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 36, the Clock Tower's dungeon); OSRS wiki \"Dungeon rat\" the same for those there"
     },
     "rs:unicorn": {
         "cache": {
@@ -6143,7 +6337,7 @@
             "sounds": {
                 "attack": 369,
                 "defend": 657,
-                "death": 512
+                "death": 370
             }
         },
         "drop_table": [
@@ -6342,9 +6536,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:skeleton:91": {
         "cache": {
@@ -6545,7 +6743,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 140,
+        "respawn_time": 120,
         "skills": {
             "hitpoints": 17,
             "attack": 24,
@@ -7101,7 +7299,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 64; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:white_wolf": {
         "cache": {
@@ -7271,7 +7469,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key is the treasure trails' own"
     },
     "rs:ghost": {
         "cache": {
@@ -8179,7 +8377,7 @@
             "aggressive": true,
             "aggression_radius": 2,
             "sounds": {
-                "attack": 448,
+                "attack": 449,
                 "defend": 451,
                 "death": 450
             }
@@ -8283,9 +8481,13 @@
                 "frequency": "5/129",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/129"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/jogre.rs2\" [ai_queue3,jogre]; members; its medium clue scroll (1/129) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/jogre.rs2\" [ai_queue3,jogre]; members; its medium clue scroll (1/129)"
     },
     "rs:ogre": {
         "cache": {
@@ -8719,8 +8921,151 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_full_helm",
+                "frequency": "5/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_dagger",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_kiteshield",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_arrow",
+                "frequency": "6/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fire_rune",
+                "frequency": "3/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "3/128",
+                "amount": 7,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "3/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_arrow",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "2/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "7/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "14/128",
+                "amount": 38,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "8/128",
+                "amount": 15,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 52,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "4/128",
+                "amount": 8,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 88,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_root",
+                "frequency": "11/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:beer",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:body_talisman",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "OSRS wiki \"Cyclops (Ardougne Zoo)\", 25 December 2026: the hill giant's own table, here as rs:hill_giant has it. UNVERIFIED (MF-150): that it was so in 2006; tip.it and the RuneScape wiki of June 2007 name the zoo on the page of the Warriors' Guild's cyclopes, who leave other things"
     },
     "rs:hill_giant": {
         "cache": {
@@ -8956,14 +9301,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -9121,6 +9467,7 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
@@ -9128,9 +9475,9 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "attack": 2567,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -9313,14 +9660,15 @@
             "defend": 100,
             "death": 102
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and its death are the Black Guard's, who moves as it does: the death is recorded, the block by its name alone (dwarf_hit). A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 15,
             "sounds": {
-                "attack": 2497,
-                "defend": 516,
-                "death": 512
+                "attack": 2567,
+                "defend": 419,
+                "death": 418
             }
         },
         "drop_table": [
@@ -9480,7 +9828,7 @@
             "max_range": 15,
             "sounds": {
                 "attack": 2497,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9614,7 +9962,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 29,
             "attack": 22,
@@ -10224,9 +10572,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "3/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:otherworldly_being": {
         "cache": {
@@ -10435,7 +10787,7 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Magic axe\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment, Ancient shard, Dark totem base, Dark totem middle, Dark totem top"
+        "drop_source": "OSRS wiki \"Magic axe\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: OSRS's alone, tip.it has none for it; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment, Ancient shard, Dark totem base, Dark totem middle, Dark totem top"
     },
     "rs:snake": {
         "cache": {
@@ -10649,7 +11001,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 74,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 6,
             "attack": 2,
@@ -10679,11 +11031,12 @@
         },
         "drop_table": [
             {
-                "itemKey": "rs:bones",
+                "itemKey": "rs:bones_monkey_normal",
                 "frequency": "always",
                 "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006, and Lost City 377 (mm_normal_monkey_bones): a monkey's own bones. Left out: the paw tip.it has besides, which no other source of the time has"
     },
     "rs:black_unicorn": {
         "cache": {
@@ -10726,7 +11079,7 @@
             "sounds": {
                 "attack": 369,
                 "defend": 657,
-                "death": 512
+                "death": 370
             }
         },
         "drop_table": [
@@ -11177,7 +11530,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Wolf\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 25; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; its Wolf bone left out: it drops only for Rag and Bone Man; left out, not in the 435 cache: Looting bag"
     },
     "rs:jungle_wolf": {
         "cache": {
@@ -11408,9 +11761,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "3/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128) left out: there are no treasure trails; its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
+        "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:gull": {
         "cache": {
@@ -11944,9 +12301,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:gnome_guard:164": {
         "cache": {
@@ -12001,9 +12362,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome guard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 23; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:gnome_shop_keeper": {
         "cache": {
@@ -12064,7 +12429,8 @@
         "killable": true,
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 2
+            "hitpoints": 2,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -12084,15 +12450,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 1,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 1,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -12101,7 +12491,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-76): that she shoots her bow, from beside alone, is Lost City 377's (gnomes.rs2, its reach of one); the arrow is the recorded gnomes'. Nobody recorded her in a fight. A film of one would settle it."
     },
     "rs:gnome_woman:169": {
         "cache": {
@@ -12120,7 +12511,8 @@
         "killable": true,
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 2
+            "hitpoints": 2,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -12140,15 +12532,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 1,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 1,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -12157,7 +12573,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-76): that she shoots her bow, from beside alone, is Lost City 377's (gnomes.rs2, its reach of one); the arrow is the recorded gnomes'. Nobody recorded her in a fight. A film of one would settle it."
     },
     "rs:gnome_pilot": {
         "cache": {
@@ -12232,9 +12649,42 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:confuse",
+                    "animation": 716,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:weaken",
+                    "animation": 717,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:vulnerability",
+                    "animation": 718,
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -12243,7 +12693,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Invrigar the Necromancer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Invrigar the Necromancer\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 20; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-73): what he casts and how often is Lost City 377's (necromancer_tower.rs2, a rough estimate by its own word); that he calls zombies of level 13 now and then is tip.it's of 12 October 2006. A film of the tower would settle it."
     },
     "rs:mugger": {
         "cache": {
@@ -12262,7 +12713,7 @@
             "colours": [[25238, 6674], [8741, 1569], [6798, 5921], [43072, 4550]]
         },
         "killable": true,
-        "respawn_time": 100,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 8,
             "attack": 5,
@@ -12289,7 +12740,7 @@
             "aggression_radius": 5,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12375,9 +12826,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/mugger.rs2\" [ai_queue3,mugger]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/mugger.rs2\" [ai_queue3,mugger]; members; its easy clue scroll (1/128)"
     },
     "rs:witch": {
         "cache": {
@@ -12560,13 +13015,13 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "attack_range": 3,
+            "attack_range": 1,
             "max_range": 14,
             "aggressive": true,
             "aggression_radius": 5,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12623,15 +13078,60 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 8,
             "max_range": 7,
             "aggressive": true,
             "aggression_radius": 3,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
-            }
+            },
+            "closes_in": {
+                "after": 0.75
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 8,
+                    "animation": 710,
+                    "projectile": {
+                        "launch": 177,
+                        "travel": 178,
+                        "profile": {
+                            "start_height": 45,
+                            "end_height": 0,
+                            "delay": 75,
+                            "slope": 16,
+                            "length": -29,
+                            "offset": 64,
+                            "step": 10
+                        }
+                    },
+                    "impact": 181,
+                    "sound": 101,
+                    "impact_sound": 99,
+                    "miss_sound": 227,
+                    "drains": [
+                        {
+                            "skill": "attack",
+                            "constant": 1,
+                            "percent": 5,
+                            "line": "You feel confused."
+                        }
+                    ],
+                    "when_lowered": "lands",
+                    "freeze": 3,
+                    "weight": 1
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 2
+                }
+            ]
         },
         "drop_table": [
             {
@@ -12738,7 +13238,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/chaos_druid.rs2\" [ai_queue3,chaos_druid]; members; a drop for itgronigen at itgronigen_complete left out"
+        "drop_source": "2004scape \"drop tables/scripts/chaos_druid.rs2\" [ai_queue3,chaos_druid]; members; a drop for itgronigen at itgronigen_complete left out",
+        "___unverified": "UNVERIFIED (CB-71): how his spell goes is Lost City 377's (chaos_druid.rs2): Bind's look, Confuse's effect, three ticks' hold, from up to eight tiles and one time in three beside his target. That he lowers Attack is tip.it's of 12 October 2006. A film of a fight would settle the rest."
     },
     "rs:pirate": {
         "cache": {
@@ -12785,7 +13286,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12969,7 +13470,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13155,7 +13656,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13524,7 +14025,7 @@
             "aggression_radius": 3,
             "sounds": {
                 "attack": 2501,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13628,9 +14129,13 @@
                 "frequency": "1/128",
                 "amount": 20,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/thug.rs2\" [ai_queue3,thug]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/thug.rs2\" [ai_queue3,thug]; members; its easy clue scroll (1/128)"
     },
     "rs:rogue": {
         "cache": {
@@ -13678,7 +14183,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2501,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13789,9 +14294,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/rogue.rs2\" [ai_queue3,rogue]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/rogue.rs2\" [ai_queue3,rogue]; members; its easy clue scroll (1/128)"
     },
     "rs:monk_of_zamorak": {
         "cache": {
@@ -13837,9 +14346,41 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "animation": 707,
+                    "projectile": {
+                        "launch": 82,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 100
+                        }
+                    },
+                    "sound": 224,
+                    "at_once": true,
+                    "weight": 1,
+                    "max_hit": 8
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 3
+                }
+            ]
         },
         "drop_table": [
             {
@@ -13906,9 +14447,41 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "animation": 707,
+                    "projectile": {
+                        "launch": 82,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 100
+                        }
+                    },
+                    "sound": 224,
+                    "at_once": true,
+                    "weight": 1,
+                    "max_hit": 4
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 3
+                }
+            ]
         },
         "drop_table": [
             {
@@ -13929,7 +14502,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 17; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 17; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag",
+        "___unverified": "UNVERIFIED (CB-70): that his zap takes up to 4: the most of nine recorded (OSRS), where a zap of up to 8 would have shown a 5 or more. How often is recorded."
     },
     "rs:monk_of_zamorak:190": {
         "cache": {
@@ -13975,9 +14549,41 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "animation": 707,
+                    "projectile": {
+                        "launch": 82,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 100
+                        }
+                    },
+                    "sound": 224,
+                    "at_once": true,
+                    "weight": 1,
+                    "max_hit": 13
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 3
+                }
+            ]
         },
         "drop_table": [
             {
@@ -13998,7 +14604,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag",
+        "___unverified": "UNVERIFIED (CB-70): his zap, one turn in four and up to 13, is Lost City 377's; nobody recorded him. A film or a recording would settle it."
     },
     "rs:tribesman": {
         "cache": {
@@ -14048,7 +14655,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2562,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -14193,9 +14800,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/138",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/138"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/tribesman.rs2\" [ai_queue3,tribesman]; members; its medium clue scroll (1/138)"
     },
     "rs:dark_warrior": {
         "cache": {
@@ -14412,6 +15023,7 @@
             "defend": 403,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
@@ -14420,7 +15032,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 14,
                 "death": 512
             }
         },
@@ -14591,9 +15203,26 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:curse",
+                    "animation": 718,
+                    "weight": 1
+                }
+            ]
         },
         "drop_table": [
             {
@@ -14758,7 +15387,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/necromancer.rs2\" [ai_queue3,necromancer]; members"
+        "drop_source": "2004scape \"drop tables/scripts/necromancer.rs2\" [ai_queue3,necromancer]; members",
+        "___unverified": "UNVERIFIED (CB-73): what he casts and how often is Lost City 377's (necromancer_tower.rs2, a rough estimate by its own word); that he calls zombies of level 13 now and then is tip.it's of 12 October 2006. A film of the tower would settle it."
     },
     "rs:bandit": {
         "cache": {
@@ -14807,7 +15437,7 @@
             "aggression_radius": 6,
             "sounds": {
                 "attack": 2549,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -14973,6 +15603,7 @@
             "defend": 388,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
@@ -14982,7 +15613,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2549,
-                "defend": 516,
+                "defend": 1973,
                 "death": 512
             }
         },
@@ -14991,9 +15622,121 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:iron_scimitar",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_sq_shield",
+                "frequency": "2/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_axe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "3/128",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:water_rune",
+                "frequency": "3/128",
+                "amount": 9,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:air_rune",
+                "frequency": "2/128",
+                "amount": 10,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:death_rune",
+                "frequency": "2/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:law_rune",
+                "frequency": "2/128",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:blood_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mind_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:nature_rune",
+                "frequency": "1/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "37/128",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "26/128",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "13/128",
+                "amount": 12,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/128",
+                "amount": 53,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "2/128",
+                "amount": 80,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "6/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "3/128",
+                "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Guard Bandit\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag, Larran's key, Slayer's enchantment"
+        "drop_source": "the table of the bandit 22 inside the same camp (rs:bandit, 2004scape \"drop tables/scripts/bandit.rs2\"), rates and all. UNVERIFIED (MF-151): that he shares it. For it: tip.it's own page of him, 12 October 2006, has 10 coins and an iron scimitar, and RuneHQ (April 2005) and the RuneScape wiki (2007-08) saw nearly that table from him, 53 coins, coal, water runes, gems and half a key among it; against it: OSRS gives him bones alone. Left out: silver and 88 coins, which that table has not. Ruled by the coordinator, 25 December 2026; a film of him killed would settle it"
     },
     "rs:barbarian_guard": {
         "cache": {
@@ -15253,9 +15996,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,gunthor_the_brave]; members; its easy clue scroll (1/128) left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/barbarian.rs2\" [ai_queue3,gunthor_the_brave]; members; its easy clue scroll (1/128)"
     },
     "rs:lord_daquarius": {
         "cache": {
@@ -15313,12 +16060,13 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 7,
             "sounds": {
-                "attack": 2566,
+                "attack": 2565,
                 "defend": 1976,
                 "death": 512
             }
@@ -15498,9 +16246,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:donny_the_lad": {
         "cache": {
@@ -15548,7 +16300,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -15663,9 +16415,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:speedy_keith": {
         "cache": {
@@ -15713,7 +16469,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -15828,9 +16584,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/bandit_camp_leaders.rs2\" [ai_queue3,_bandit_camp_leader]; members; its medium clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:salarin_the_twisted": {
         "cache": {
@@ -15873,7 +16633,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             },
             "aggressive": true,
@@ -16227,7 +16987,7 @@
             "max_range": 5,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -16236,14 +16996,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 5; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:brother_kojo": {
         "cache": {
@@ -16312,8 +17067,14 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:raw_rat_meat",
+                "frequency": "always",
+                "amount": 1
             }
-        ]
+        ],
+        "drop_source": "tip.it, 12 October 2006 (page 36, the Clock Tower's dungeon); OSRS wiki \"Dungeon rat\" the same for those there"
     },
     "rs:bonzo": {
         "cache": {
@@ -16604,13 +17365,14 @@
             "defend": 398,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 5,
             "sounds": {
                 "attack": 2498,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             }
         },
@@ -16664,13 +17426,14 @@
             "defend": 398,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 6,
             "sounds": {
                 "attack": 2498,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             }
         },
@@ -16724,13 +17487,14 @@
             "defend": 398,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 6,
             "sounds": {
                 "attack": 2498,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             }
         },
@@ -16784,13 +17548,14 @@
             "defend": 398,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "slash",
             "max_range": 6,
             "sounds": {
                 "attack": 2498,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             }
         },
@@ -16862,7 +17627,7 @@
             "max_range": 25,
             "sounds": {
                 "attack": 2503,
-                "defend": 516,
+                "defend": 28,
                 "death": 512
             }
         },
@@ -17079,6 +17844,7 @@
             "defend": 159,
             "death": 161
         },
+        "___unverified": "UNVERIFIED (MT-61): its death's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
@@ -17089,7 +17855,7 @@
             "sounds": {
                 "attack": 488,
                 "defend": 487,
-                "death": 512
+                "death": 485
             }
         },
         "drop_table": [
@@ -17251,17 +18017,13 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2549,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
-        "drop_table": [
-            {
-                "itemKey": "rs:bones",
-                "frequency": "always",
-                "amount": 1
-            }
-        ]
+        "___nothing": {
+            "drops": "nothing at all, no bones: the RuneScape wiki, 21 October 2006 (\"always drops none, other drops none\"), and Lost City 377"
+        }
     },
     "rs:lucien:273": {
         "cache": {
@@ -17569,7 +18331,7 @@
             "retreat_hitpoints": 2,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -17578,14 +18340,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Monk\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:thief:282": {
         "cache": {
@@ -17639,7 +18396,7 @@
             "retreat_hitpoints": 8,
             "sounds": {
                 "attack": 2549,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -17750,9 +18507,13 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief_blanket] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,thief_blanket] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     },
     "rs:head_thief": {
         "cache": {
@@ -17804,7 +18565,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2548,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -18737,7 +19498,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -18861,7 +19622,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -18952,7 +19713,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -19206,7 +19967,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2562,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -19531,7 +20292,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -19623,7 +20384,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -19680,7 +20441,7 @@
             "max_range": 3,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -19737,7 +20498,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -20283,7 +21044,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20425,7 +21186,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20567,7 +21328,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20709,7 +21470,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20851,7 +21612,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20993,7 +21754,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21325,6 +22086,7 @@
         }
     },
     "rs:strange_plant:408": {
+        "___unverified": "UNVERIFIED (MR-72): that it always leaves its fruit. A count of dead plants of 2005-07 would settle it.",
         "cache": {
             "name": "Strange plant",
             "models": [3371],
@@ -21364,8 +22126,17 @@
                 "attack": 2321,
                 "death": 512
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625,
+            "poison_severity": 10
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:strange_fruit",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Strange plant\"; the RuneScape wiki (3 August 2007) has \"strange fruit or nothing\", and no odds"
     },
     "rs:genie": {
         "cache": {
@@ -21415,6 +22186,34 @@
             "colours": [[12, 3988]],
             "minimap": false,
             "render_priority": true
+        },
+        "skills": {
+            "hitpoints": 255,
+            "attack": 50,
+            "strength": 10,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 8,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2,
+            "defend": 1
+        },
+        "combat": {
+            "type": "melee",
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "attack": 819
+            }
         }
     },
     "rs:bat": {
@@ -21432,7 +22231,7 @@
             "scale_y": 64
         },
         "killable": true,
-        "respawn_time": 35,
+        "respawn_time": 70,
         "skills": {
             "hitpoints": 8,
             "attack": 5,
@@ -21520,8 +22319,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:414": {
         "cache": {
@@ -21567,8 +22424,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:415": {
         "cache": {
@@ -21614,8 +22529,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:416": {
         "cache": {
@@ -21661,8 +22634,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:417": {
         "cache": {
@@ -21708,8 +22739,119 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "25/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamantite_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:418": {
         "cache": {
@@ -21755,8 +22897,119 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "25/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamantite_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; Zybez (14 August 2006) has the same things"
     },
     "rs:zombie:419": {
         "cache": {
@@ -21801,15 +23054,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:420": {
         "cache": {
@@ -21854,15 +23197,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:421": {
         "cache": {
@@ -21907,15 +23340,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:422": {
         "cache": {
@@ -21960,15 +23483,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:423": {
         "cache": {
@@ -22013,15 +23626,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:424": {
         "cache": {
@@ -22066,15 +23769,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:shade": {
         "cache": {
@@ -22120,8 +23913,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:426": {
         "cache": {
@@ -22167,8 +23975,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:427": {
         "cache": {
@@ -22214,8 +24037,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:428": {
         "cache": {
@@ -22261,8 +24099,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:429": {
         "cache": {
@@ -22308,8 +24161,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:430": {
         "cache": {
@@ -22355,7 +24223,7 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22409,16 +24277,17 @@
             "defend": 404,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22464,16 +24333,17 @@
             "defend": 404,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22519,16 +24389,17 @@
             "defend": 404,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22574,16 +24445,17 @@
             "defend": 404,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22629,16 +24501,17 @@
             "defend": 404,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22684,16 +24557,17 @@
             "defend": 404,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22759,7 +24633,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23074,7 +24948,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23389,7 +25263,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23704,7 +25578,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -24019,7 +25893,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -24334,7 +26208,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -24675,10 +26549,9 @@
             "max_range": 12,
             "aggressive": true,
             "aggression_radius": 5,
-            "hunts_any_level": true,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -24741,10 +26614,9 @@
             "max_range": 12,
             "aggressive": true,
             "aggression_radius": 5,
-            "hunts_any_level": true,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -24805,10 +26677,9 @@
             "max_range": 12,
             "aggressive": true,
             "aggression_radius": 5,
-            "hunts_any_level": true,
             "sounds": {
                 "attack": 2508,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -25484,14 +27355,9 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:orbs_of_protection",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Khazard warlord\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 112; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orbs of protection left out: Tree Gnome Village's, taken from his satchel by who is after them"
     },
     "rs:khazard_commander": {
         "cache": {
@@ -25545,17 +27411,12 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
-            },
-            {
-                "itemKey": "rs:orb_of_protection",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Khazard commander\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 48; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Orb of protection left out: Tree Gnome Village's, out of a chest there"
     },
     "rs:gnome_troop": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's, and twice the recorded 30. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],
@@ -25636,7 +27497,7 @@
         "drop_source": "OSRS wiki \"Gnome troop\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:gnome_troop:480": {
-        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's; the OSRS wiki of today has 30 for the higher gnome troops. A video of 2005-07 of two kills would settle it.",
+        "___unverified": "UNVERIFIED (MR-17): the respawn, 60 ticks, is 2004scape's, and twice the recorded 30. A video of 2005-07 of two kills would settle it.",
         "cache": {
             "name": "Gnome troop",
             "models": [2914, 2903, 2919],

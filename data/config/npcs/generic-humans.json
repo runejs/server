@@ -2,13 +2,13 @@
     "presets": {
         "rs:human_male": {
             "killable": true,
-            "respawn_time": 25,
+            "respawn_time": 50,
             "combat": {
                 "type": "melee",
                 "attack_type": "crush",
                 "sounds": {
                     "attack": 2566,
-                    "defend": 516,
+                    "defend": 513,
                     "death": 512
                 }
             },
@@ -209,8 +209,12 @@
                 "frequency": "1/128",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128) left out: there are no treasure trails; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "the list of every Man, as tip.it (12 October 2006) and the RuneScape wiki have it: 2004scape \"drop tables/scripts/man.rs2\" [ai_queue3,_citizen] → [label,man_drop_table]; members; its easy clue scroll (1/128); a medium clue's key is the treasure trails' own"
     }
 }

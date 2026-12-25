@@ -1,6 +1,7 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { randomBetween } from '@engine/util/rng';
+import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import { animationIds } from '@engine/world/config/animation-ids';
@@ -30,6 +31,8 @@ export interface Eating {
     said?: boolean;
     /** What is said instead of eating it. */
     refused?: string;
+    /** That comes in a box, and not in the chat. */
+    boxed?: boolean;
     /** An effect of its own, in food-effects.ts, lines and all. */
     effect?: string;
     /** Neither waits for the last bite nor holds up the next, nor the next attack: gnome food. */
@@ -70,7 +73,11 @@ export const action: itemInteractionActionHandler = details => {
     const { player, itemId, itemSlot, itemDetails } = details;
     const food = eatingOf(itemDetails.key);
     if (food.refused) {
-        player.sendMessage(food.refused);
+        if (food.boxed) {
+            void dialogue([player], [text => food.refused!]);
+        } else {
+            player.sendMessage(food.refused);
+        }
         return;
     }
     const effects = itemDetails.metadata?.consume_effects;

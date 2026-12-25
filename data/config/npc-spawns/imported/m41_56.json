@@ -59,14 +59,14 @@
         "npc": "rs:town_guard",
         "spawn_x": 2660,
         "spawn_y": 3646,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:town_guard:1299",
         "spawn_x": 2664,
         "spawn_y": 3646,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

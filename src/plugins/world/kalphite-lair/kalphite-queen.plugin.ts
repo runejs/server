@@ -31,9 +31,11 @@ import { protectsFrom, takePrayerPoints } from '@plugins/combat/prayer/prayers';
  * - Spines (ranged) strike her target and every player within five tiles of them, five at most; lightning (magic)
  *   leaps from her target to every player within ten tiles of them in turn. Both always strike (OSRS), for up to 31,
  *   and a player praying against the style takes nothing (LC 377). A spine that does damage takes a prayer point.
- * - Her first form's death is no death: it plays, and four ticks on its shell cracks open (1159 with 1187) and she
- *   rises from it (1181) in her second form, whole again, attacking thirteen ticks after that (the recording: the
- *   crack at D+4, her first blow at D+17). The second form dies as any NPC does, and she comes back in her first.
+ * - Her first form's death is no death: she lets go of who she fights, it plays four ticks after the last blow
+ *   (FALLS_AFTER), and four ticks on its shell
+ *   cracks open (1159 with 1187) and she rises from it (1181) in her second form, whole again, attacking thirteen ticks
+ *   after that (the recording: the crack at D+4, her first blow at D+17). The second form dies as any NPC does, and she
+ *   comes back in her first.
  *
  * Her head icons are the cache's; they show her defence bonuses, not an immunity (NS-61). The worker eggs are not
  * built: how often they hatch has no source (NS-61).
@@ -61,8 +63,14 @@ const profile = (
     step: number,
 ): ProjectileProfile => ({ startHeight, endHeight, delay, slope, length, offset, step });
 
+interface Blow {
+    animation: number;
+    sound?: number;
+}
+
 interface Form {
-    blows: [number, number];
+    /** Her two blows, at even odds; `sound` where it is not her `sounds.attack`. */
+    blows: [Blow, Blow];
     spinesAnimation: number;
     lightningAnimation: number;
     /** On her as she casts. */
@@ -79,7 +87,8 @@ export const FORMS = new Map<string, Form>([
     [
         FORM_1,
         {
-            blows: [1184, 1185],
+            // Her jaws, and her claws with a sound of their own (57 of 57 in recording #96)
+            blows: [{ animation: 1184 }, { animation: 1185, sound: 574 }],
             spinesAnimation: 1251,
             lightningAnimation: 1172,
             glow: 278,
@@ -94,7 +103,7 @@ export const FORMS = new Map<string, Form>([
     [
         FORM_2,
         {
-            blows: [1177, 1178],
+            blows: [{ animation: 1177 }, { animation: 1178 }],
             spinesAnimation: 1250,
             lightningAnimation: 1170,
             glow: 279,
@@ -127,6 +136,10 @@ const LEAP = profile(36, 36, 0, 0, 0, 11, 5);
 
 const FIRST_FORM_DEATH = 1190;
 const FIRST_FORM_DEATH_SOUND = 564;
+// Three more than her second form, by any weapon: struck with a crossbow, 4 and 1 (19 of 20 and 19 of 20, recording 96); with a blowpipe or
+// a special of OSRS's own, whose victims fall in the blow's tick, 3 and 0 (31 of 31 and 30 of 31, 1757 and 3276).
+// UNVERIFIED (CB-65): that it was so in 2006. The film of 9 December 2006 (ZHaxxMq3nVI) would settle it.
+const FALLS_AFTER = 4;
 const CRACKS_AT = 4;
 const CRACK_OPEN = 1187;
 const CRACK_OPEN_SOUND = 552;
@@ -242,8 +255,9 @@ const lightning = (npc: Npc, target: Player, form: Form): void => {
 };
 
 const blow = async (npc: Npc, target: Player, form: Form): Promise<void> => {
-    npc.playAnimation(form.blows[random() < 0.5 ? 0 : 1]);
-    playFightSound([target], npcSoundsOf(npc).attack);
+    const { animation, sound } = form.blows[random() < 0.5 ? 0 : 1];
+    npc.playAnimation(animation);
+    playFightSound([target], sound ?? npcSoundsOf(npc).attack);
     queueHit(target, await resolveMelee(npc, target, npcMeleeRoll(npc, 'stab')));
     showBlock(target);
 };
@@ -272,6 +286,10 @@ const turn: npcAttackActionHandler = ({ npc, target, replace }) => {
 };
 
 const change = async (npc: Npc): Promise<void> => {
+    await schedule(FALLS_AFTER);
+    if (!npc.exists) {
+        return;
+    }
     npc.playAnimation(FIRST_FORM_DEATH);
     soundAround(npc.position, npc.instance, FIRST_FORM_DEATH_SOUND, CHANGE_SOUND_RADIUS);
     await schedule(CRACKS_AT);

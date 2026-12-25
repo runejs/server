@@ -27,6 +27,8 @@ export default {
             id: QUEST_ID,
             questTabId: 37,
             name: 'Romeo & Juliet',
+            // aY_iTO5mqSo (26 February 2013), 0:04, with "&" in the list beside it
+            journalTitle: 'Romeo and Juliet',
             points: 5,
             journalHandler: ROMEO_AND_JULIET_JOURNAL,
             varps: julietVarps,

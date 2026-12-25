@@ -111,9 +111,7 @@ describe("Taverley Dungeon's deep half", () => {
             const { observations } = await time.advance(1);
             for (const seen of observations) {
                 if (seen.type === 'message.ReceiveChatboxMessage') {
-                    // A place's song, unlocked on arrival, is no line of the door's
-                    const line = String(seen.message);
-                    lines.push(...(line.startsWith('You have unlocked a new music track') ? [] : [line]));
+                    lines.push(String(seen.message));
                 } else if (seen.type === 'message.PlaySound') {
                     sounds.push(Number(seen.soundId));
                 }
@@ -194,12 +192,12 @@ describe("Taverley Dungeon's deep half", () => {
         const chat = new Conversation(player, time);
         const velrak = async () =>
             (await player.look(12)).entities.find(({ type, name }) => type === 'npc' && /velrak/i.test(name ?? ''))!.ref;
-        await player.click(await velrak(), 'Talk-to');
+        await clickInView(player, time, await velrak(), 'Talk-to');
         const said = (await chat.through(['So... do you know anywhere good to explore?', 'Yes please!'])).join(' ');
         expect(said).toContain('Thank you for rescuing me!');
         expect(said).toContain('Velrak reaches somewhere mysterious and passes you a key.');
         expect(has('rs:dusty_key')).toBe(true);
-        await player.click(await velrak(), 'Talk-to');
+        await clickInView(player, time, await velrak(), 'Talk-to');
         expect((await chat.through([])).join(' ')).toContain('Are you still here?');
 
         await clickInView(player, time, await objectNear(CELL, [2931, 9690]), 'Open');

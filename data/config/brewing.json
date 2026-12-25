@@ -1,0 +1,99 @@
+{
+    "___source": "Ingredients, levels and experience: Jagex's manual, articles 1850 and 2060 (2 November 2006). The order is the 435 cache's: a brew's number is what the varbits count by. What it is ordinary and mature, by the glass and by the keg, whose keys end in the pints that are left.",
+    "breweries": [
+        { "vat": "rs:object/7494", "vatVarbit": 736, "barrel": "rs:object/7431", "barrelVarbit": 738, "valve": "rs:object/7442" },
+        { "vat": "rs:object/7495", "vatVarbit": 737, "barrel": "rs:object/7432", "barrelVarbit": 739, "valve": "rs:object/7443" }
+    ],
+    "brews": [
+        {
+            "called": "dwarven stout",
+            "ingredient": "rs:hammerstone_hops",
+            "amount": 4,
+            "level": 19,
+            "experience": 215,
+            "glass": ["rs:dwarven_stout", "rs:dwarven_stout_m"],
+            "keg": ["rs:dwarven_stout_", "rs:dwarven_stout_m"]
+        },
+        {
+            "called": "Asgarnian ale",
+            "ingredient": "rs:asgarnian_hops",
+            "amount": 4,
+            "level": 24,
+            "experience": 248,
+            "glass": ["rs:asgarnian_ale", "rs:asgarnian_ale_m"],
+            "keg": ["rs:asgarnian_ale_", "rs:asgarnian_ale_m"]
+        },
+        {
+            "called": "Greenman's ale",
+            "ingredient": "rs:harralander",
+            "amount": 4,
+            "level": 29,
+            "experience": 281,
+            "glass": ["rs:greenman_s_ale", "rs:greenman_s_ale_m"],
+            "keg": ["rs:greenmans_ale_", "rs:greenmans_ale_m"]
+        },
+        {
+            "called": "wizard's mind bomb",
+            "ingredient": "rs:yanillian_hops",
+            "amount": 4,
+            "level": 34,
+            "experience": 314,
+            "glass": ["rs:wizards_mind_bomb", "rs:mature_wmb"],
+            "keg": ["rs:mind_bomb_", "rs:mind_bomb_m"]
+        },
+        {
+            "called": "dragon bitter",
+            "ingredient": "rs:krandorian_hops",
+            "amount": 4,
+            "level": 39,
+            "experience": 347,
+            "glass": ["rs:dragon_bitter", "rs:dragon_bitter_m"],
+            "keg": ["rs:dragon_bitter_", "rs:dragon_bitter_m"]
+        },
+        {
+            "called": "moonlight mead",
+            "ingredient": "rs:mushroom",
+            "amount": 4,
+            "level": 44,
+            "experience": 380,
+            "glass": ["rs:moonlight_mead", "rs:moonlight_mead_m"],
+            "keg": ["rs:moonlight_mead_", "rs:m_light_mead_m"]
+        },
+        {
+            "called": "axeman's folly",
+            "ingredient": "rs:oak_roots",
+            "amount": 1,
+            "level": 49,
+            "experience": 413,
+            "glass": ["rs:axemans_folly", "rs:axeman_s_folly_m"],
+            "keg": ["rs:axeman_s_folly_", "rs:axeman_s_folly_m"]
+        },
+        {
+            "called": "chef's delight",
+            "ingredient": "rs:chocolate_dust",
+            "amount": 4,
+            "level": 54,
+            "experience": 446,
+            "glass": ["rs:chefs_delight", "rs:chef_s_delight_m"],
+            "keg": ["rs:chef_s_delight_", "rs:chef_s_delight_m"]
+        },
+        {
+            "called": "slayer's respite",
+            "ingredient": "rs:wildblood_hops",
+            "amount": 4,
+            "level": 59,
+            "experience": 479,
+            "glass": ["rs:slayers_respite", "rs:slayer_s_respite_m"],
+            "keg": ["rs:slayer_s_respite_", "rs:slayer_respite_m"]
+        },
+        {
+            "called": "cider",
+            "ingredient": "rs:apple_mush",
+            "amount": 4,
+            "level": 14,
+            "experience": 182,
+            "glass": ["rs:cider", "rs:mature_cider"],
+            "keg": ["rs:cider_", "rs:cider_m"]
+        }
+    ]
+}

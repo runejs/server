@@ -285,12 +285,14 @@ const deathslide = async ({ player }: ObjectInteractionAction): Promise<void> =>
         player.playSound(WolfSound.BITE);
         await pDelay(1);
         player.playAnimation(Seq.ZIPLINE_SLIDE);
-        player.playSound(WolfSound.SLIDE_START);
+        player.playSound(WolfSound.SLIDE_START, 1, 15);
         for (const y of SLIDE_STOPS) {
             player.exactMove(new Position(player.position.x, y, player.position.level), 30, Glide.SOUTH);
+            if (y === SLIDE_STOPS[SLIDE_STOPS.length - 1]) {
+                player.playSound(WolfSound.SLIDE_END);
+            }
             await tick();
         }
-        player.playSound(WolfSound.SLIDE_END);
         player.exactMove(new Position(player.position.x, SLIDE_END, player.position.level), 15, Glide.SOUTH);
         await tick();
         player.sendMessage('... and land safely on your feet.');

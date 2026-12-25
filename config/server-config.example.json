@@ -20,6 +20,8 @@
     "giveAchievements": true,
     "checkCredentials": true,
     "newPlayerStart": "tutorial",
+    "randomEvents": true,
+    "respawnsAsWith": 0,
     "adminDropsEnabled": true,
     "bypassTeleportRequirements": false
 }

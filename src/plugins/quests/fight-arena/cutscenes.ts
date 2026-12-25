@@ -48,10 +48,11 @@ const ARENA_DOOR_AT = rsCoord('0_40_49_46_16');
 /** ~door_open of a diagonal door facing west: one tile north, turned a quarter. */
 const ARENA_DOOR_LEAF_AT = rsCoord('0_40_49_46_17');
 
-/** The cells' doors (377's arena_prisondoor, arena_jeremydoor) and the gate leaf they swing to (ctratgatea). */
+/** The cells' doors (377's arena_prisondoor, arena_jeremydoor), and the gate leaf they swing to. */
 export const PRISON_DOOR = 79;
 export const JEREMYS_DOOR = 80;
-const GATE_LEAF = 37;
+/** Lost City's ctratgatea (37) without its Open: no leaf OSRS records at a door walked through can be clicked. */
+const GATE_LEAF = 1541;
 /** The player's cell, which Hengrad shares: its door faces south, and swings one tile south, facing west. */
 const CELL_DOOR_AT = rsCoord('0_40_49_40_6');
 const CELL_DOOR_LEAF_AT = rsCoord('0_40_49_40_5');
@@ -358,7 +359,7 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
  * The wait for the gates is the creature's walk to them: on Oltfw1gvWjQ (17 March 2013) Bouncer stands behind his gate, seen before
  * the camera takes over (9:56 to 10:02.4), and it opens a tick later; the scorpion, further in, takes two (8:34.9).
  */
-const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile, sound?: number): Cutscene => {
+const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile, sounds: readonly number[] = []): Cutscene => {
     const delay = Math.max(Math.abs(creatureAt.x - cage.x), Math.abs(creatureAt.y - cage.y));
     const opens = delay + 1;
     return Cutscene.parse({
@@ -373,7 +374,7 @@ const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: 
             camMoveTo(0, { x: cage.x - 6, y: cage.y }, 400, 2, 6),
             ...(delay > 0 ? [{ at: 0, actor: 'creature', walk: [cage], ticks: opens }] : []),
             ...openCage(opens, { x: cage.x - 1, y: cage.y }),
-            ...(sound === undefined ? [] : [{ at: opens, sound: { id: sound } }]),
+            ...sounds.map(id => ({ at: opens, sound: { id } })),
             { at: opens, actor: 'creature', walk: [outOfCage(cage)], ticks: 2 },
             camReset(opens + 2),
         ],
@@ -388,6 +389,9 @@ export const outOfCage = (cage: Tile): Tile => ({ x: cage.x - 2, y: cage.y });
 export const releaseScorpion = (player: Tile, creatureAt: Tile): Cutscene =>
     release('fight_arena_release_scorpion', SCORPION, SCORPION_CAGE, player, creatureAt);
 
-/** His cage alone is heard as it opens: Oltfw1gvWjQ (17 March 2013) 10:03.0, where the ogre's and the scorpion's open in silence. */
+/**
+ * His cage alone is heard as it opens, and twice in the one tick: Oltfw1gvWjQ (17 March 2013) 10:03.15, where it stands at
+ * 2.01 times the loudness the cells' doors have in that film. The ogre's and the scorpion's open in silence there.
+ */
 export const releaseBouncer = (player: Tile, creatureAt: Tile): Cutscene =>
-    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt, CELL_DOOR_SOUND);
+    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt, [CELL_DOOR_SOUND, CELL_DOOR_SOUND]);

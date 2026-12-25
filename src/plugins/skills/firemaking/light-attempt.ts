@@ -9,6 +9,7 @@ import type { Burnable } from './types';
 
 /** human_createfire, with tinderbox_strike: each attempt at the logs. */
 const CREATE_FIRE = 733;
+// UNVERIFIED (MT-64), heard in no recording and on no film: tinderbox_strike by Lost City 377 alone.
 const TINDERBOX_STRIKE = 'rs:sound/tinderbox_strike';
 /** Lost City's stat_random(firemaking, 64, 512). */
 const ROLL_LOW = 64;

@@ -27,6 +27,7 @@ import type { Direction } from '@engine/world/direction';
 import { WorldInstance } from '@engine/world/instances';
 import { ChunkManager } from '@engine/world/map/chunk-manager';
 import { Position } from '@engine/world/position';
+import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
 import { slowTicks } from '@engine/world/slow-ticks';
 import { schedule } from '@engine/world/task';
 import { IntervalTickDriver, type TickDriver } from '@engine/world/tick-driver';
@@ -43,9 +44,9 @@ export interface QuadtreeKey {
  * Controls the game world and all entities within it.
  */
 /**
- * How long a killed NPC stays gone when its config does not say: fifteen seconds, the common low-level respawn.
+ * How long a killed NPC stays gone on an empty world when its config does not say: a minute, as Lost City's engine (NpcType.respawnrate).
  */
-const DEFAULT_NPC_RESPAWN_TICKS = 25;
+const DEFAULT_NPC_RESPAWN_TICKS = 100;
 
 /**
  * Resolves once every promise continuation queued so far has run: a macrotask turn, after which the microtask
@@ -690,9 +691,14 @@ export class World {
     /** The NPCs waiting out their respawn time, for respawnNow. */
     private readonly pendingRespawns = new Set<Npc>();
 
+    /**
+     * Brings the NPC back when its respawn time is up, sooner the more players are on. The tick it goes in is the first of that time, so
+     * that it is seen again one less after: recorded in OSRS's ordinary worlds, monsters are gone for 14, 24, 34, 44, 49 or 59 ticks (87
+     * kinds, hardly one otherwise), a full world's half of 30, 50, 70, 90, 100 and 120.
+     */
     public async scheduleNpcRespawn(npc: Npc): Promise<boolean> {
         this.pendingRespawns.add(npc);
-        await schedule(findNpc(npc.id)?.respawnTime ?? DEFAULT_NPC_RESPAWN_TICKS);
+        await schedule(respawnTicks(findNpc(npc.id)?.respawnTime ?? DEFAULT_NPC_RESPAWN_TICKS, playersOnline()));
         // Brought back early by respawnNow: not a second time
         if (!this.pendingRespawns.delete(npc)) {
             return false;

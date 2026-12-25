@@ -7,6 +7,7 @@ import { SocketServer, parseServerConfig } from '@runejs/common/net';
 import { Filestore } from '@runejs/filestore';
 
 import { buildCache, dataFileLimit, referenceTableCrcs } from '@engine/cache/build-cache';
+import '@engine/cache/whole-files';
 import {
     itemMap,
     songRegistry,

@@ -1,20 +1,15 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { findItem, widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { activeWorld } from '@engine/world';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { animationIds } from '@engine/world/config/animation-ids';
-import { gfxIds } from '@engine/world/config/gfx-ids';
-import { soundIds } from '@engine/world/config/sound-ids';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
 import { wildernessLevel } from '@plugins/combat/core/areas';
-import { depart } from '@plugins/combat/core/departure';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
-import { landByTeleport } from './crossing';
+import { isOnline, teleportAsSpell } from './spell-teleport';
 
 /**
  * Teleport jewellery rubbed from the inventory (435 objs have no worn options), as LC 377's enchanted_jewellry scripts
@@ -33,8 +28,6 @@ import { landByTeleport } from './crossing';
 const MENU_TITLE = 'Where would you like to teleport to?';
 const MENU_WAIT_TICKS = 2;
 const NOWHERE = 'Nowhere.';
-const TELEPORT_GRAPHIC_HEIGHT = 92;
-const ARRIVE_AT = 3;
 const GLORY_WILDERNESS_LIMIT = 30;
 
 interface Destination {
@@ -130,8 +123,6 @@ const necklace: Jewel = {
 const JEWELS = [glory, ring, necklace];
 const jewelOf = (itemId: number): Jewel | undefined => JEWELS.find(jewel => jewel.charges.has(itemId));
 
-const isOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
-
 const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
     if (itemId === UNCHARGED_GLORY) {
         player.sendMessage('The amulet has lost its charge.');
@@ -172,17 +163,7 @@ const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) =
 
     const charges = jewel.charges.get(itemId)!;
     if (jewel.before) player.sendMessage(jewel.before(charges));
-    player.playSound(soundIds.teleport);
-    player.playAnimation(animationIds.teleport);
-    player.playGraphics({ id: gfxIds.teleport, delay: 0, height: TELEPORT_GRAPHIC_HEIGHT });
-    // Held until they land; counted in world ticks, as the choice is handled before its tick's queue runs
-    const arrived = depart(player);
-    player.delayManager.applyDelay(ARRIVE_AT + 1).catch(() => undefined);
-    await schedule(ARRIVE_AT);
-    if (!isOnline(player)) return;
-    landByTeleport(player, landing);
-    arrived();
-    player.playAnimation(animationIds.reset);
+    if (!(await teleportAsSpell(player, landing))) return;
 
     const next = jewel.lessOne(charges);
     if (player.inventory.items[itemSlot]?.itemId === itemId) {

@@ -24,7 +24,8 @@ import { CASKET, COINS, EMERALD, GARDENER, GOLD_RING, QUEST_ID, Stage, stageOf, 
 export const DIG_SPOT = { x: 2999, y: 3383, level: 0 };
 const DIG_ANIMATION = 830;
 const DIG_SOUND = 'rs:sound/digspade';
-const CASKET_SOUND = 'rs:sound/casket_open';
+/** A casket opens with the chests' sound: Gk55SKrpRGE 19:05.2, and every casket opened in OSRS's recordings, in the tick of its line. */
+const CASKET_SOUND = 'rs:sound/chest_open';
 
 /** The spade's movement and sound together, as in every recording of one; here on Gk55SKrpRGE (25 February 2013), 18:57.65. */
 const swingSpade = (player: Player): void => {
@@ -112,7 +113,7 @@ const findTreasure = async (player: Player): Promise<void> => {
     giveOrDrop(player, { itemId: gameId(CASKET), amount: 1 });
 };
 
-/** Opening Hector's casket: 2009scape's rewards, and the line in the chat, as on videos of 15 May and 18 November 2007; its sound is on Gk55SKrpRGE 19:05.2. */
+/** Opening Hector's casket: 2009scape's rewards, and the line in the chat, as on videos of 15 May and 18 November 2007. */
 export const openCasket: itemInteractionActionHandler = ({ player, itemSlot }) => {
     if (player.inventory.remove(itemSlot) === null) {
         return;

@@ -380,7 +380,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -412,7 +412,7 @@
             "scale_y": 140
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -445,7 +445,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -454,9 +454,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3522": {
         "cache": {
@@ -478,7 +482,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -511,7 +515,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -520,9 +524,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3523": {
         "cache": {
@@ -544,7 +552,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -577,7 +585,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -586,9 +594,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3524": {
         "cache": {
@@ -610,7 +622,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -643,7 +655,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -652,9 +664,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3525": {
         "cache": {
@@ -676,7 +692,7 @@
             "ambient": -25
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 85,
             "attack": 40,
@@ -709,7 +725,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -718,9 +734,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Vampyre Juvinate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 54; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:vampyre_juvinate:3526": {
         "cache": {
@@ -828,7 +848,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -859,7 +879,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -868,9 +888,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:vampyre_juvenile:3532": {
         "cache": {
@@ -890,7 +914,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -921,7 +945,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -930,9 +954,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:vampyre_juvenile:3533": {
         "cache": {
@@ -952,7 +980,7 @@
             "scale_y": 142
         },
         "killable": true,
-        "respawn_time": 51,
+        "respawn_time": 102,
         "skills": {
             "hitpoints": 60,
             "attack": 40,
@@ -983,7 +1011,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -992,9 +1020,13 @@
                 "itemKey": "rs:vampire_dust",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key"
+        "drop_source": "OSRS wiki \"Vampyre Juvenile\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 45; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Brimstone key; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:held_vampyre_juvenile": {
         "cache": {
@@ -1099,7 +1131,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -1164,7 +1196,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -2076,9 +2108,13 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/128",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members"
+        "drop_source": "as its twin rs:skeleton (same name and level): 2004scape \"drop tables/scripts/skeleton.rs2\" [ai_queue3,skeleton_unagressive] → [label,skeleton_unarmed]; members; a clue scroll of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is that of nearly every other creature)"
     },
     "rs:guard_dog:3582": {
         "cache": {
@@ -2130,7 +2166,7 @@
                 "amount": 1
             }
         ],
-        "drop_source": "as its twin rs:guard_dog (same name and level): 2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key left out: there are no treasure trails"
+        "drop_source": "as its twin rs:guard_dog (same name and level): 2004scape \"drop tables/scripts/guard_dog.rs2\" [ai_queue3,guarddog]; members; a medium clue's key is the treasure trails' own"
     },
     "rs:hobgoblin:3583": {
         "cache": {
@@ -2256,7 +2292,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 178,
+        "respawn_time": 180,
         "skills": {
             "hitpoints": 116,
             "attack": 105,
@@ -2291,9 +2327,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/64"
             }
         ],
-        "drop_source": "as its twin rs:hellhound (same name and level): 2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64) left out: there are no treasure trails"
+        "drop_source": "as its twin rs:hellhound (same name and level): 2004scape \"drop tables/scripts/hellhound.rs2\" [ai_queue3,hellhound]; members; its hard clue scroll (1/64)"
     },
     "rs:ogre:3587": {
         "cache": {
@@ -2309,7 +2349,7 @@
             "colours": [[10318, 11714]]
         },
         "killable": true,
-        "respawn_time": 30,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 60,
             "attack": 43,
@@ -2861,7 +2901,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Kalphite Soldier\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 85; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not",
-        "respawn_time": 25
+        "respawn_time": 100
     },
     "rs:steel_dragon:3590": {
         "extends": "rs:steel_dragon_base",
@@ -3166,9 +3206,13 @@
                 "frequency": "1/10817.03",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/64"
             }
         ],
-        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
+        "drop_source": "OSRS wiki \"Steel dragon#Standard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 246; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 64 is OSRS's of today); left out, not in the 435 cache: Dragon javelin tips, Brimstone key, Draconic visage"
     },
     "rs:dagannoth:3591": {
         "cache": {
@@ -3185,6 +3229,7 @@
         }
     },
     "rs:tok_xil:3592": {
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 601 fifteen cycles late with each of 828 shots, 598 with 55 punches, 599 with 180 deaths, 600 as it is struck",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331, 12747],
@@ -3233,6 +3278,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2633,
+                    "sound_delay": 15,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 443,
@@ -3253,13 +3299,19 @@
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 2628,
+                    "sound": 598,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 19
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            }
         }
     },
     "rs:demon:3593": {
@@ -3972,7 +4024,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -4689,7 +4741,7 @@
                 "death": 877
             }
         },
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
@@ -4755,7 +4807,7 @@
             }
         ],
         "drop_source": "OSRS wiki \"Angry giant rat\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 47; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Angry giant rat bone",
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:angry_goblin:3663": {
@@ -4808,7 +4860,7 @@
                 "death": 463
             }
         },
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it",
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
@@ -4867,7 +4919,7 @@
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         },
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:fear_reaper:3665": {
@@ -4923,7 +4975,7 @@
         "___nothing": {
             "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) lists nothing"
         },
-        "respawn_time": 25,
+        "respawn_time": 50,
         "___unverified": "UNVERIFIED (CB-28): its respawn time is that of the rift's other two, the Confusion beast and the Hopeless creature. A recording of one killed would settle it"
     },
     "rs:confusion_beast:3666": {
@@ -4941,7 +4993,7 @@
             "scale_y": 110
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 64,
             "attack": 52,
@@ -4991,7 +5043,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 25,
+        "respawn_time": 50,
         "skills": {
             "hitpoints": 71,
             "attack": 59,
@@ -5110,7 +5162,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 45,
+        "respawn_time": 90,
         "skills": {
             "hitpoints": 8,
             "attack": 1,
@@ -5162,7 +5214,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 45,
+        "respawn_time": 90,
         "skills": {
             "hitpoints": 8,
             "attack": 1,
@@ -5188,9 +5240,15 @@
             "defend": 251,
             "death": 253
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack and its block are by the sounds' names alone (ram_attack, ram_hit), as the goats'; the death is recorded with its animation. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
-            "attack_type": "crush"
+            "attack_type": "crush",
+            "sounds": {
+                "attack": 757,
+                "defend": 759,
+                "death": 758
+            }
         },
         "drop_table": [
             {
@@ -5226,7 +5284,7 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 10,
             "attack": 40,
@@ -7931,7 +7989,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 120,
             "attack": 30,
@@ -8000,7 +8058,12 @@
                     "weight": 1,
                     "max_hit": 11
                 }
-            ]
+            ],
+            "sounds": {
+                "attack": 456,
+                "defend": 461,
+                "death": 460
+            }
         },
         "drop_table": [
             {
@@ -8135,7 +8198,7 @@
             }
         ],
         "drop_source": "Items: tip.it's bestiary, 12 October 2006, Tortoise, level 92; rates: OSRS wiki \"Tortoise\", December 2026. Only inferred: that the rates of 2006 were OSRS's. Bones: OSRS and the RuneScape wiki of 29 May 2007 (three of them, the three gnomes'); tip.it has big bones. The pink clothes are the boots, robe top and robe bottoms 626, 636 and 646. Left out: the perfect shell (2 in 128), which came on 20 March 2007, and the bone for Rag and Bone Man",
-        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them"
+        "___unverified": "UNVERIFIED (MR-29): the rates are OSRS's of today, the items October 2006's. A list of 2005 to 2007 with rates, or some hundred kills on film, would settle them. UNVERIFIED (MT-61): its sounds are by their names alone (gnome_tortoise_mounted_attack, _hit and _death): it is the one with riders. A recording, or a film with the game's sound, of somebody fighting one would settle it"
     },
     "rs:captain_dalbur": {
         "cache": {
@@ -8428,7 +8491,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 100,
             "attack": 15,
@@ -10006,7 +10069,7 @@
             "colours": [[8741, 43150], [908, 43150], [25238, 43150], [12, 43150]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
             "attack": 10,
@@ -11265,7 +11328,7 @@
             "colours": [[8741, 6689], [40237, 6806], [40117, 6682], [25238, 6682], [57, 6806], [6798, 7585]]
         },
         "killable": true,
-        "respawn_time": 50,
+        "respawn_time": 100,
         "skills": {
             "hitpoints": 7,
             "attack": 1,
@@ -11296,7 +11359,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12254,9 +12317,13 @@
                 "itemKey": "rs:heavy_box",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
         ],
-        "drop_source": "OSRS wiki \"Giant Sea Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 149; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: there are no treasure trails; left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone, Water sapphire"
+        "drop_source": "OSRS wiki \"Giant Sea Snake\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 149; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); left out, not in the 435 cache: Snape grass seed, Potato cactus seed, Long bone, Curved bone, Water sapphire"
     },
     "rs:hangman_game": {
         "cache": {

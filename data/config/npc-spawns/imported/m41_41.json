@@ -101,7 +101,7 @@
         "npc": "rs:squire:3792",
         "spawn_x": 2667,
         "spawn_y": 2654,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

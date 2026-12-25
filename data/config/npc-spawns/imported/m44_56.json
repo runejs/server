@@ -73,7 +73,7 @@
         "npc": "rs:dung",
         "spawn_x": 2862,
         "spawn_y": 3588,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -94,7 +94,7 @@
         "npc": "rs:ash",
         "spawn_x": 2864,
         "spawn_y": 3588,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

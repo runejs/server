@@ -8,10 +8,9 @@ import { random, randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { logger } from '@runejs/common';
+import { LOOT_LIES_TICKS } from './core/drop-for';
+import { dropMaker } from './core/drop-makers';
 import { npcDetailsOf } from './core/npc-details';
-
-/** How long a drop lies there: Lost City's ^lootdrop_duration, and OSRS's (458 recorded). What a player drops lies 300. */
-const DROP_EXPIRY_TICKS = 200;
 
 /**
  * The chance of a drop as written in the table: `always`, or a fraction such as `1/128`.
@@ -45,13 +44,16 @@ const eligible = (drop: DropTable, killer: Player): boolean => {
     return drop.ground === undefined || (drop.ground === 'below') === killer.position.y > NORTHMOST_ABOVE_GROUND;
 };
 
+/** What the game's drop tables are rolled out of. */
+const PARTS = 128;
+
 // Shared tables may name shared tables (the rare drop table names the gem table); a loop among them stops here
 const MAX_TABLE_DEPTH = 4;
 
 /**
  * The drops a kill gives: each ungrouped drop rolled on its own, and one roll per group, landing on the drop whose
  * share of the roll it falls in (nothing when it falls past the group's chances added up). A drop that names a
- * shared table gives what a roll of that table gives, so every drop returned names an item.
+ * shared table gives what a roll of that table gives, so every drop returned names an item or a maker.
  */
 export const rollDrops = (
     table: DropTable[],
@@ -59,6 +61,8 @@ export const rollDrops = (
     roll: () => number = random,
     tables: () => Record<string, SharedDropTable> = sharedDropTables,
     depth = 0,
+    // How much likelier than written each share of a group's roll is
+    denser = 1,
 ): DropTable[] => {
     const landed: DropTable[] = [];
     const groups = new Map<string, DropTable[]>();
@@ -75,7 +79,7 @@ export const rollDrops = (
     for (const drops of groups.values()) {
         let at = roll();
         for (const drop of drops) {
-            at -= chanceOf(drop.frequency);
+            at -= chanceOf(drop.frequency) * denser;
             if (at < 0) {
                 landed.push(drop);
                 break;
@@ -91,7 +95,9 @@ export const rollDrops = (
             logger.error(`Drop table ${drop.table} is ${shared ? 'nested too deep' : 'not a shared table'}`);
             return [];
         }
-        return rollDrops(shared.drops, killer, roll, tables, depth + 1);
+        const { denserFor } = shared;
+        const worn = denserFor !== undefined && killer.isItemEquipped(denserFor.worn);
+        return rollDrops(shared.drops, killer, roll, tables, depth + 1, worn ? PARTS / denserFor.outOf : 1);
     });
 };
 
@@ -106,6 +112,17 @@ const dropLoot: npcDeathActionHandler = ({ npc, killer }) => {
     const where = npc.position.clone();
 
     for (const drop of rollDrops(table, killer)) {
+        if (drop.maker !== undefined) {
+            const make = dropMaker(drop.maker);
+            if (!make) {
+                logger.error(`Drop table of ${npc.key} names an unknown maker ${drop.maker}`);
+            }
+            const made = make?.(killer);
+            if (made) {
+                npc.instance.spawnWorldItem(made, where, { owner: killer, expires: LOOT_LIES_TICKS });
+            }
+            continue;
+        }
         const item = drop.itemKey ? findItem(drop.itemKey) : null;
         if (!item) {
             logger.error(`Drop table of ${npc.key} names an unknown item ${drop.itemKey}`);
@@ -113,7 +130,7 @@ const dropLoot: npcDeathActionHandler = ({ npc, killer }) => {
         }
         const least = drop.amount ?? 1;
         const amount = randomBetween(least, Math.max(least, drop.amountMax ?? least));
-        npc.instance.spawnWorldItem({ itemId: item.gameId, amount }, where, { owner: killer, expires: DROP_EXPIRY_TICKS });
+        npc.instance.spawnWorldItem({ itemId: item.gameId, amount }, where, { owner: killer, expires: LOOT_LIES_TICKS });
     }
 };
 

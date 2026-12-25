@@ -70,7 +70,7 @@ import { filestore, serverConfig } from '@server/game/game-server';
 import { startsOnTutorialIsland } from '@server/game/game-server-config';
 import { Subject } from 'rxjs';
 import { v4 } from 'uuid';
-import { Actor } from '../actor';
+import { Actor, queueSettled } from '../actor';
 import { dialogue } from '../dialogue';
 import type { Npc } from '../npc';
 import type { SkillName } from '../skills';
@@ -105,20 +105,28 @@ export interface PlayerOption {
 
 export const playerOptions: PlayerOption[] = [
     {
+        // Third: "Challenge" is before it at the Duel Arena (Jagex's own picture of the menu, 2006), and the client answers a
+        // challenge in the chatbox with the first one's packet
         option: 'Follow',
-        index: 0,
+        index: 2,
         placement: 'BOTTOM',
     },
 ];
 
 /**
  * Offers another option on players, from content (a plugin's "Trade with"): players logging in from then on are shown
- * it in its place in the menu. A place already taken keeps what it has.
+ * it in its place in the menu. Options that are only there when shown may share a place, as they are never shown together; two others
+ * that want the same one are a fault of the content's: the plugin that asks second does not load, which stops a release (varbits:check).
  */
 export const registerPlayerOption = (option: PlayerOption): void => {
-    if (!playerOptions.some(existing => existing.index === option.index)) {
-        playerOptions.push(option);
+    if (playerOptions.some(existing => existing.option === option.option)) {
+        return;
     }
+    const inTheWay = playerOptions.find(({ index, onlyWhenShown }) => index === option.index && !(onlyWhenShown && option.onlyWhenShown));
+    if (inTheWay) {
+        throw new Error(`"${option.option}" and "${inTheWay.option}" want the same place (${option.index}) among the options on a player.`);
+    }
+    playerOptions.push(option);
 };
 
 /** How a character starts on Tutorial Island: in the RuneScape Guide's house (Lost City 377's start_tutorial), bare. */
@@ -320,7 +328,7 @@ export class Player extends Actor {
         playerChunk.addPlayer(this);
 
         this.outgoingPackets.updateCurrentMapChunk();
-        this.outgoingPackets.chatboxMessage('Welcome to RuneJS.');
+        this.outgoingPackets.chatboxMessage(this.savedMetadata.welcome ?? 'Welcome to RuneJS.');
 
         for (const item of this.equipment.items) {
             if (item) {
@@ -970,13 +978,14 @@ export class Player extends Actor {
      * asked for by what was clicked itself, it comes the tick after ({@link goesOnFromPause}). One for a level-up, which is never on the
      * tick of its experience (34 at one tick, 93 at two), and comes a tick after a box is clicked away (cap1843 t7571): another
      * level-up's too, which it never opens over (44 recorded, 36 of them one tick after; cap70 t3458, t3925). So does a screen that
-     * is closed: a quest's scroll is gone, the game behind it seen, before the level-up opens (FVdWI8uTVH8, 25 May 2007, 5:41).
+     * is closed: a quest's scroll is gone, the game behind it seen, before the level-up opens (FVdWI8uTVH8, 25 May 2007, 5:41). A blow
+     * that shuts the scroll brings the level-up with it (zmYEl97Smxs, 21 July 2006, 3:45.4; FZZRg4PFBj8, 16 September 2006, 0:46.0).
      */
     public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
         const busy = (): boolean => this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen();
-        let ticks: number = wait;
-        // The turn in which something was last closed: a click between two turns is played in the coming one. The tick queue holds
-        // what is due while a screen is open, so it may come out of its wait in the very turn the screen is gone
+        // The turn in which something was last closed: a click between two turns is played in the coming one, but a monster's blow comes
+        // before the player's turn, and what it closed was gone by then. The tick queue holds what is due while a screen is open, so it
+        // may come out of its wait in the very turn the screen is gone
         let closedIn = -1;
         const closings = this.interfaceState.closed.subscribe(() => {
             closedIn = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
@@ -990,18 +999,16 @@ export class Player extends Actor {
                     return;
                 }
             }
-            for (;;) {
+            for (let ticks: number = wait; ; ticks = 1) {
                 await this.tickQueue.requestTicks({ ticks });
+                if (wait > 0) {
+                    // After all else the turn's queue brings, as Lost City's engine queue is played after the player's own: whoever
+                    // strikes back at the blow would shut it again
+                    await queueSettled();
+                }
                 if (!busy() && (wait === 0 || closedIn !== this.tickQueue.currentTick)) {
                     break;
                 }
-                while (busy()) {
-                    await this.tickQueue.requestTicks({ ticks: 1 });
-                }
-                if (wait === 0) {
-                    break;
-                }
-                ticks = wait;
             }
         } catch {
             return;
@@ -1315,6 +1322,12 @@ export class Player extends Actor {
     public showInHand(itemId: number | null): void {
         this.shownInHand = itemId;
         this.updateFlags.appearanceUpdateRequired = true;
+    }
+
+    /** The option in a place of the menu: the one shown there, or else the first that ever is, which has its own answer elsewhere. */
+    public playerOptionAt(index: number): PlayerOption | undefined {
+        const here = playerOptions.filter(option => option.index === index);
+        return here.find(({ option }) => this.shownPlayerOptions.has(option)) ?? here[0];
     }
 
     /** Gives the player an option on other players that is not there from login, or takes it away. */

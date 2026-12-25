@@ -511,12 +511,50 @@ export const exclusionOf = (facts: PlacementFacts): Exclusion | null => {
 };
 
 /**
+ * People and monsters at their posts, for whom Lost City 377 has no range and the import would take five tiles: guards, shopkeepers, those who sit
+ * or lie. No recording of OSRS's shows one of them take a step (all 547 read, 25 December 2026), nor on any tile but the same one or, of several,
+ * their own; three recordings of each or more, up to 56, or fewer where Lost City 289 says as well that they do not move.
+ */
+const AT_THEIR_POSTS = [
+    200, 225, 305, 337, 338, 339, 343, 530, 531, 595, 706, 744, 782, 784, 805, 881, 1056, 1057, 1058, 1059, 1099, 1100, 1150, 1151, 1169,
+    1170, 1173, 1203, 1206, 1215, 1278, 1296, 1297, 1298, 1299, 1302, 1304, 1360, 1373, 1374, 1375, 1395, 1396, 1397, 1398, 1458, 1461,
+    1462, 1526, 1702, 1704, 1705, 1716, 1834, 1840, 1862, 1875, 1920, 1927, 1928, 1929, 1930, 1985, 2020, 2040, 2041, 2142, 2163, 2164,
+    2193, 2206, 2254, 2312, 2354, 2355, 2435, 2438, 2458, 2704, 2732, 2733, 2825, 2827, 2829, 2879, 2941, 3022, 3043, 3046, 3110, 3198,
+    3199, 3315, 3316, 3317, 3328, 3481, 3482, 3483, 3567, 3792, 3820,
+];
+
+/**
  * NPCs that never take a step, whatever the source says, by id: the Dagannoth Kings' Spinolyps and the water they hide in. 244
  * of them in 14 recordings of the lair, 982 updates, and not one step, where Rex took 217. And the rocks and boulders that are rock
  * crabs, giant ones and rock lobsters asleep: 543 of 543 came into view on the same tile (rock-crabs.plugin.ts); and Waterbirth's
- * eggs (dagannoth-eggs.plugin.ts).
+ * eggs (dagannoth-eggs.plugin.ts). And in the Haunted Mine, whose list has no word of it: the pickaxes and corpses that lie asleep, the cranes,
+ * the key and the boss's carts, none of which took a step in three recordings (rsprox 1149, 1768, 1846), though a sleeper
+ * once woken lies down again where it then is; and the four carts upstairs, which leave their end of the rails only along them, with the quest.
  */
-export const STANDS_STILL: ReadonlySet<number> = new Set([1266, 1268, 2449, 2453, 2886, 2890, 2891, 2892, 2893, 2894, 2895, 2896]);
+export const STANDS_STILL: ReadonlySet<number> = new Set([
+    1266,
+    1268,
+    1537,
+    1538,
+    1542,
+    1543,
+    1544,
+    1545,
+    1546,
+    1547,
+    1548,
+    2449,
+    2453,
+    2886,
+    2890,
+    2891,
+    2892,
+    2893,
+    2894,
+    2895,
+    2896,
+    ...AT_THEIR_POSTS,
+]);
 
 /**
  * How far an NPC wanders from its spawn: 2004scape's `wanderrange` (5 when unset), and none at all for a type that

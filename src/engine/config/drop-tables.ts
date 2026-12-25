@@ -10,6 +10,8 @@ export interface SharedDropTable {
     /** Where the table comes from, in words, with any guess named. */
     source: string;
     drops: DropTable[];
+    /** Rolled out of fewer parts for a killer who wears this, so that less of the roll comes to nothing (the gem table and the ring of wealth). */
+    denserFor?: { worn: string; outOf: number };
 }
 
 let loaded: Record<string, SharedDropTable> | null = null;
@@ -27,14 +29,15 @@ export const sharedDropTables = (): Record<string, SharedDropTable> => {
 };
 
 /**
- * What is wrong with a drop table: a drop that names neither an item nor a table (or both), a table not among the
+ * What is wrong with a drop table: a drop that names none of an item, a table and a maker (or more than one), a table not among the
  * shared ones, or a frequency that is not `always` or a fraction.
  */
 export const dropTableProblems = (drops: DropTable[], tables: Record<string, SharedDropTable>): string[] =>
     drops.flatMap((drop, index) => {
         const problems: string[] = [];
-        if ((drop.itemKey === undefined) === (drop.table === undefined)) {
-            problems.push(`drop ${index} names ${drop.itemKey === undefined ? 'neither an item nor a table' : 'both an item and a table'}`);
+        const named = [drop.itemKey, drop.table, drop.maker].filter(name => name !== undefined).length;
+        if (named !== 1) {
+            problems.push(`drop ${index} names ${named === 0 ? 'neither an item nor a table' : 'both an item and a table'}`);
         }
         if (drop.table !== undefined && !tables[drop.table]) {
             problems.push(`drop ${index} names an unknown table ${drop.table}`);

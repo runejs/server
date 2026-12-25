@@ -10,7 +10,10 @@ import { QUEST_ID, QUEST_POINTS_NEEDED, Stage } from './stages';
  */
 
 const investigated = done(`Sir Amik Varze asked me to investigate the Black Knights'\nFortress. I sneaked inside disguised as a Guard.`);
-const eavesdropped = `I eavesdropped on a Witch and the Black Knight Captain\nand discovered that their invincibility potion can be\ndestroyed with a normal`;
+const eavesdropped = (canBe: 'can be' | 'could be'): string =>
+    `I eavesdropped on a Witch and the Black Knight Captain\nand discovered that their invincibility potion ${canBe}\ndestroyed with a normal`;
+/** "Could" once it has been: RVpmQL_ZljY, 12 March 2013, at 5:50, with "can" before that at 7:57 and 8:50. */
+const overheard = done(`${eavesdropped('could be')} cabbage.`);
 
 const askedToInvestigate = `${red('Sir Amik Varze')} has asked me to investigate the ${red("Black\nKnights' Fortress")} which is located on ${red('Ice Mountain.')}`;
 const needDisguise = `I need to disguise myself to gain entry to the ${red("Black\nKnights' Fortress.")}`;
@@ -32,15 +35,15 @@ export const notStartedJournal = (questPoints: number): string =>
 export const BLACK_KNIGHTS_FORTRESS_JOURNAL: QuestJournalHandler = {
     [Stage.notStarted]: (player: Player) => notStartedJournal(player.getQuestPoints()),
     [Stage.started]: (player: Player) => startedJournal(player.getQuest(QUEST_ID).metadata.turnedAway === true),
-    [Stage.heardPlan]: journal(investigated, `${eavesdropped} ${red('cabbage.')}`),
+    [Stage.heardPlan]: journal(investigated, `${eavesdropped('can be')} ${red('cabbage.')}`),
     [Stage.sabotaged]: journal(
         investigated,
-        done(`${eavesdropped} cabbage.`),
+        overheard,
         `Now that I have sabotaged the witch's potion, I can claim\nmy ${red('reward')} from ${red('Sir Amik Varze')} in ${red('Falador Castle.')}`,
     ),
     complete: journal(
         investigated,
-        done(`${eavesdropped} cabbage.`),
+        overheard,
         done(`I found a cabbage, and used it to destroy the potion, then\nclaimed my reward for a job well done.`),
         '',
         QUEST_COMPLETE,

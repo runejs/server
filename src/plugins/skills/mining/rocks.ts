@@ -11,7 +11,9 @@
  *
  * Sandstone, granite and limestone, which Lost City lacks, are OSRS's: its recordings (3162, 3165) and its wiki.
  *
- * NEEDS-SOURCE (NS-MN-4): the Tai Bwo Wannai gem rocks: their odds and lines are unknown, so they are not here.
+ * The gem-rich rock the jungle round Tai Bwo Wannai hides gives three gems with Shilo Village's own lines (film BnpIKA5_dXQ, 13 March 2007, 7:55).
+ *
+ * UNVERIFIED (CW-98): that its odds are Shilo Village's too, and how long a rock begun stays. A long recording would settle both.
  */
 
 /** How the rock is mined, after Lost City's labels in `mining.rs2`. */
@@ -174,6 +176,26 @@ export const ROCKS: readonly Rock[] = [
         experience: 65,
         odds: [28, 70],
         respawn: 200,
+    },
+    {
+        // Tai Bwo Wannai's: a gem from each of its three stages, and then the stump of the jungle that hid it
+        oreName: 'gems',
+        kind: 'gem',
+        objects: new Map([
+            [9030, 9031],
+            [9031, 9032],
+            [9032, 9014],
+        ]),
+        ore: null,
+        level: 40,
+        experience: 65,
+        odds: [28, 70],
+        respawn: 150,
+        wholeAfter: new Map([
+            [9030, 200],
+            [9031, 200],
+            [9032, 150],
+        ]),
     },
     {
         // UNVERIFIED (QU-1): the odds, and the ticks until the rock is whole, for this rock and the next two. They are

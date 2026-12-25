@@ -10,7 +10,7 @@ jest.mock('@engine/config/config-handler', () => ({
     findItem: jest.fn(),
     findNpc: jest.fn((key: string) =>
         key === 'rs:goblin'
-            ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3 } }
+            ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3, sounds: { defend: 472 } } }
             : key === 'rs:death_spawn'
               ? { combat: { unnoticed: true } }
               : undefined,
@@ -31,6 +31,36 @@ describe('a blow of an NPC whose blows put nobody in combat', () => {
         expect(combatStateOf(player.actor).damageLog.get(monster.actor)).toBe(2);
         expect(inCombat(player.actor)).toBe(fighting);
         expect(combatStateOf(player.actor).attackers.has(monster.actor)).toBe(fighting);
+    });
+});
+
+describe('the cry of a goblin struck by a player', () => {
+    const heardOf = async (hit: Partial<PendingHit>): Promise<unknown[][]> => {
+        const player = createCombatActor('player');
+        const goblin = createCombatActor('npc', 'rs:goblin');
+        const playSound = jest.fn();
+        Object.assign(player.actor, { playSound });
+        goblin.actor.skills.setLevel('hitpoints', 5);
+        await land(goblin.actor, { source: player.actor, damage: 1, kind: 'hit', combatType: 'melee', delay: 0, ...hit });
+        return playSound.mock.calls;
+    };
+
+    it.each<[string, Partial<PendingHit>]>([
+        ['a blow that hurts', {}],
+        ['a blow of nothing', { damage: 0, kind: 'miss' }],
+        ['an arrow, undelayed as it lands', { combatType: 'ranged', delay: 2 }],
+        ['a spell that binds and shows no splat', { damage: 0, combatType: 'magic', splat: false, accurate: true }],
+    ])('is heard with %s', async (_name, hit) => {
+        expect(await heardOf(hit)).toEqual([[472, 1, 0]]);
+    });
+
+    it.each<[string, Partial<PendingHit>]>([
+        ['a spell that splashes', { damage: 0, kind: 'miss', combatType: 'magic', splat: false, accurate: false }],
+        ['a shove', { damage: 0, kind: 'miss', splat: false }],
+        ['poison', { kind: 'poison' }],
+        ['a ring of recoil', { recoil: true }],
+    ])('is not heard with %s', async (_name, hit) => {
+        expect(await heardOf(hit)).toEqual([]);
     });
 });
 
@@ -191,12 +221,15 @@ describe('a hit on a goblin', () => {
             await inTurn(() => land(goblin.actor, hit({ damage: 5 })));
         });
 
-        it('should start the death: dying, held, playing the death animation', () => {
+        it('should start the death: dying, held, and the death animation the tick after', async () => {
             expect(hitpointsOf(goblin.actor)).toBe(0);
             expect(combatStateOf(goblin.actor).dying).toBe(true);
             expect(goblin.delayManager.isDelayed()).toBe(true);
-            expect(goblin.actor.playAnimation).toHaveBeenLastCalledWith(313);
             expect(goblin.actor.interaction.cancel).toHaveBeenCalled();
+            expect(goblin.actor.playAnimation).not.toHaveBeenCalledWith(313);
+            // Killed between two turns, from where a wait counts from the coming one
+            await goblin.advance(2);
+            expect(goblin.actor.playAnimation).toHaveBeenLastCalledWith(313);
         });
 
         it('should ignore a further hit', async () => {
@@ -205,8 +238,8 @@ describe('a hit on a goblin', () => {
             expect(combatStateOf(goblin.actor).damageLog.get(player.actor)).toBe(5);
         });
 
-        it('should tell content and remove the goblin once the death ticks have passed', async () => {
-            await goblin.advance(2);
+        it('should tell content and remove the goblin once it has fallen and the death ticks have passed', async () => {
+            await goblin.advance(3);
             expect(goblin.actor.actionPipeline.call).not.toHaveBeenCalledWith('npc_death', expect.anything());
 
             await goblin.advance(1);
@@ -216,6 +249,28 @@ describe('a hit on a goblin', () => {
                 expect.objectContaining({ npc: goblin.actor, killer: player.actor }),
             );
             expect(goblin.actor.kill).toHaveBeenCalledWith(true);
+        });
+    });
+
+    describe('that is not the only one of its tick', () => {
+        // The goblin has five hitpoints
+        it.each([
+            ['falls in that tick when a nought lands behind the killing one', [5, 0], 0],
+            ['falls in that tick when a blow that hurts lands behind it', [5, 3], 0],
+            ['falls the tick after when the last of them kills', [0, 5], 1],
+            ['falls the tick after when it takes both', [3, 2], 1],
+            ['falls the tick after with one alone', [5], 1],
+        ])('%s', async (_, damages, falls) => {
+            for (const damage of damages) {
+                queueHit(goblin.actor, hit({ damage, kind: damage > 0 ? 'hit' : 'miss' }));
+            }
+            const fallen = () => jest.mocked(goblin.actor.playAnimation).mock.calls.flat().includes(313);
+            let ticks = -1;
+            for (let tick = 0; tick < 4 && ticks < 0; tick++) {
+                await goblin.advance(1);
+                ticks = fallen() ? tick : -1;
+            }
+            expect(ticks).toBe(falls);
         });
     });
 

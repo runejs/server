@@ -1364,7 +1364,7 @@
                 "level": 13,
                 "xp": 15,
                 "chance": [3, 38],
-                "leaf": 2001,
+                "leaf": 1532,
                 "trap": {
                     "chance": [30, 250],
                     "percent": 10,

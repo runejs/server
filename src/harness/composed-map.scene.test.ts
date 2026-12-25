@@ -2,6 +2,9 @@ import type { Player } from '@engine/world/actor/player/player';
 import { openArena } from '@engine/world/arena';
 import { WorldInstance } from '@engine/world/instances';
 import { ComposedMap, LEVELS, type MapPiece } from '@engine/world/map/composed-map';
+import { landingAround } from '@engine/world/map/landing';
+import { hasLineOfWalk, standable } from '@engine/world/map/line-of-sight';
+import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -108,6 +111,27 @@ describe('a composed map', () => {
         const SOUTH_SHUT = 0x20;
         const flags = (x: number): number => self().pathfinding.tileFlags(west + x, south, 0) & SOUTH_SHUT;
         expect([flags(2), flags(3), flags(4)]).toEqual([SOUTH_SHUT, 0, 0]);
+    });
+
+    it('has ground to land and to walk on, and none where it has no piece: the world, which has nothing there, shuts nothing', () => {
+        const { instance } = self();
+        const ways = (from: Position, to: Position) => [
+            canStandAt(instance, to) && standable(to, instance),
+            hasLineOfWalk(from, to, instance),
+        ];
+        const ground = [...Array(8 * 8).keys()].map(i => new Position(AT.x + 6 * 8 + (i % 8), AT.y + 6 * 8 + (i >> 3), 0));
+        expect(ground.filter(tile => scene.world.chunkManager.getTile(tile).blocked)).toEqual([]);
+        const beside = new Position(MIDDLE.x - 1, MIDDLE.y, 0);
+        expect(ways(MIDDLE, beside)).toEqual([true, true]);
+        const landings = new Set([...Array(40)].map(() => landingAround(MIDDLE, 2, instance)).map(({ x, y }) => `${x},${y}`));
+        expect(landings.size).toBeGreaterThan(3);
+        // Out by the doorway, and not by the window beside it
+        const [west, south] = [AT.x + 6 * 8, AT.y + 6 * 8];
+        const outBy = (x: number) => hasLineOfWalk(new Position(west + x, south, 0), new Position(west + x, south - 1, 0), instance);
+        expect([outBy(2), outBy(3)]).toEqual([false, true]);
+        // No piece upstairs
+        const upstairs = new Position(MIDDLE.x, MIDDLE.y, 1);
+        expect(ways(upstairs, new Position(MIDDLE.x - 1, MIDDLE.y, 1))).toEqual([false, false]);
     });
 
     it('stands nowhere the world has something', () => {

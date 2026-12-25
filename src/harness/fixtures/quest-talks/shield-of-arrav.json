@@ -1,0 +1,302 @@
+{
+    "quest": "rs:shield_of_arrav",
+    "people": [
+        {
+            "npc": "rs:reldo",
+            "talks": [
+                {
+                    "stages": [0, 100, 200, 300],
+                    "says": [["npc: Hello stranger.", "MENU Do you have anything to trade? | What do you do? | I'm in search of a quest."]]
+                },
+                {
+                    "stages": [1, 3, 4, 8, 9, "complete"],
+                    "says": [["npc: Hello stranger.", "MENU Do you have anything to trade? | What do you do?"]]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "player: Ok. I've read the book. Do you know where I can find the Phoenix Gang?",
+                            "npc: No, I don't. I think I know someone who might however.",
+                            "npc: If I were you I would talk to Baraek, the fur trader in the market place. I've heard he has connections with the Phoenix Gang.",
+                            "player: Thanks, I'll try that!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:varrock_baraek",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 4, 8, 9, 100, 200, 300, "complete"],
+                    "says": [["MENU Can you sell me some furs? | Hello. I am in search of a quest."]]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "MENU Can you tell me where I can find the Phoenix Gang? | Can you sell me some furs? | Hello. I am in search of a quest."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:tramp:641",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 8, 9, 100, 200, 300, "complete"],
+                    "says": [
+                        [
+                            "npc: Spare some change guv?",
+                            "MENU Sorry, I haven't got any. | Go get a job! | Ok. Here you go. | Is there anything down this alleyway?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:katrine",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 8],
+                    "says": [
+                        [
+                            "player: What is this place?",
+                            "npc: It's a private business. Can I help you at all?",
+                            "MENU What sort of business? | I'm looking for fame and riches."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, "complete"],
+                    "says": [["npc: You've got some guts coming here, Phoenix guy!", "box: Katrine spits.", "npc: Now get lost!"]]
+                },
+                {
+                    "stages": [100],
+                    "says": [
+                        [
+                            "player: What is this place?",
+                            "npc: It's a private business. Can I help you at all?",
+                            "MENU I've heard you're the Black Arm Gang. | What sort of business? | I'm looking for fame and riches."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [200],
+                    "says": [
+                        [
+                            "npc: Have you got those crossbows for me yet?",
+                            "player: No, I haven't found them yet.",
+                            "npc: I need two crossbows stolen from the Phoenix Gang weapons stash, which if you head east for a bit, is a building on the south side of the road.",
+                            "npc: Come back when you got 'em."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [200],
+                    "carried": ["rs:phoenix_crossbow*2"],
+                    "says": [
+                        [
+                            "npc: Have you got those crossbows for me yet?",
+                            "player: Yes, I have.",
+                            "box: You give the crossbows to Katrine.",
+                            "npc: Ok. You can join our gang now. Feel free to enter any of the rooms of the ganghouse."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [300],
+                    "says": [
+                        ["player: Hey.", "npc: Hey.", "MENU Who are all those people in there? | Teach me to be a top class criminal."]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:straven",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 100, 200],
+                    "says": [
+                        [
+                            "player: What's through that door?",
+                            "npc: Hey! You can't go in there. Only authorised personnel of the VTAM Corporation are allowed beyond this point.",
+                            "MENU How do I get a job with the VTAM corporation? | Why not?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "player: What's through that door?",
+                            "npc: Hey! You can't go in there. Only authorised personnel of the VTAM Corporation are allowed beyond this point.",
+                            "MENU I know who you are! | How do I get a job with the VTAM corporation? | Why not?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [8],
+                    "says": [
+                        [
+                            "npc: How's your little mission going?",
+                            "player: I haven't managed to find the report yet...",
+                            "npc: You need to kill Jonny the Beard, who should be in the Blue Moon Inn."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [8],
+                    "carried": ["rs:scroll"],
+                    "says": [
+                        [
+                            "npc: How's your little mission going?",
+                            "player: I have the intelligence report!",
+                            "npc: Let's see it then.",
+                            "box: You hand over the report. The man reads the report.",
+                            "npc: Yes. Yes, this is very good.",
+                            "npc: Ok! You can join the Phoenix Gang! I am Straven, one of the gang leaders.",
+                            "player: Nice to meet you.",
+                            "npc: Take this key.",
+                            "box: Straven hands you a key.",
+                            "npc: This key will give you access to our weapons supply depot round the front of this building."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, "complete"],
+                    "says": [
+                        [
+                            "npc: Greetings fellow gang member.",
+                            "player: I'm afraid I've lost the key you gave me...",
+                            "npc: You really need to be more careful. We don't want that key falling into the wrong hands. Ah well... Have this spare. Don't lose THIS one.",
+                            "box: Straven hands you a key."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [300],
+                    "says": [["npc: You stay away from here! Black Arm dog!"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:weaponsmaster",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 8, 100, 200, 300],
+                    "says": [["player: Hello.", "npc: Hey! Who are you? You're not meant to be here!"]]
+                },
+                {
+                    "stages": [9, "complete"],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Hello fellow Phoenix! What are you after?",
+                            "MENU I'm after a weapon or two. | I'm looking for treasure."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:curator",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 8, 9, 100, 200, 300, "complete"],
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "MENU Have you any interesting news? | Do you know where I could find any treasure?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 300],
+                    "carried": ["rs:broken_shield"],
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "player: I have half the shield of Arrav here. Can I get a reward?",
+                            "npc: Well it might be worth a small reward. The entire shield would be worth much more.",
+                            "player: Ok, I'll hang onto it. And see if I can find the other half."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 300],
+                    "carried": ["rs:broken_shield:765"],
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "player: I have half the shield of Arrav here. Can I get a reward?",
+                            "npc: Well it might be worth a small reward. The entire shield would be worth much more.",
+                            "player: Ok, I'll hang onto it. And see if I can find the other half."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:king_roald",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 8, 9, 100, 200, 300, "complete"],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: Well hello there. What do you want?",
+                            "player: I am looking for a quest!",
+                            "npc: A quest you say? Hmm, what an odd request to make of the king. It's funny you should mention it though, as there is something you can do for me.",
+                            "npc: Are you aware of the temple east of here? It stands on the river Salve and guards the entrance to the lands of Morytania?",
+                            "player: No, I don't think I know it...",
+                            "npc: Hmm, how strange that you don't. Well anyway, it has been some days since last I heard from Drezel, the priest who lives there.",
+                            "npc: Be a sport and go make sure that nothing untoward has happened to the silly old codger for me, would you?",
+                            "MENU Sure. | No, that sounds boring."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [0, 1, 2, 3, 4, 8, 100, 200],
+                    "carried": ["rs:certificate"],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "player: Your majesty. I have come to claim the reward for the return of the Shield Of Arrav.",
+                            "npc: The name on this certificate isn't yours! I can't give you the reward unless you do the quest yourself!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 300],
+                    "carried": ["rs:certificate"],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "player: Your majesty. I have come to claim the reward for the return of the Shield Of Arrav.",
+                            "box: You show the certificate to the king.",
+                            "npc: My goodness! This claim is for the reward offered by my father many years ago!",
+                            "npc: I never thought I'd see anyone claim this reward!",
+                            "npc: I see you are claiming half the reward, so I will give you half of the bounty. That comes to exactly 600 gold coins!",
+                            "box: You hand over a certificate. The king gives you 600 gold coins."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "carried": ["rs:certificate"],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "player: Your majesty. I have come to claim the reward for the return of the Shield Of Arrav.",
+                            "npc: You have already claimed the reward. You can't claim it twice!",
+                            "box: Why don't you give this certificate to the person who helped you get the shield?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -29,6 +29,9 @@ import { type SentCamera, type SentShake, SentToPlayer } from './util/sent';
  * summoning, the fight's start, the banishing and the end (cap1843 t10110-10227): tiles, camera, shakes, sounds,
  * objects, rocks, chat heads, the minimap and tabs, and the timing between them.
  */
+// What the first wizard's spells sound like as he casts them, by Jagex name
+const WATER_STRIKE_CAST = 211;
+const CONFUSE_CAST = 119;
 const SILVERLIGHT = 2402;
 const RUNE_SCIMITAR = 1333;
 const MITHRIL_PLATEBODY = 1121;
@@ -472,6 +475,16 @@ describe('Delrith at the stone circle', () => {
             denath: standing('rs:denath:4663'),
         };
 
+        const delrith = inFight('rs:delrith')!;
+        const from = { x: delrith.position.x, y: delrith.position.y };
+        // The first wizard casts in the very tick the picture is given back, and every fourth from then on (cap1843 t10135, t10139, t10143)
+        await time.advance(8);
+        const [, givenBack] = sent.minimap;
+        const cast = sent.sounds
+            .filter(({ id }) => id === WATER_STRIKE_CAST || id === CONFUSE_CAST)
+            .map(({ tick }) => tick - givenBack.tick);
+        seen.casts = cast.slice(0, 2);
+
         // The fighting wizard is sent away (see above)
         for (const npc of scene.world.npcList) {
             if (npc && npc.key === 'rs:dark_wizard:4658' && npc.instanceId === owner().instance.instanceId) {
@@ -479,8 +492,6 @@ describe('Delrith at the stone circle', () => {
             }
         }
         // Delrith, a player beside him, for as long as recorded: he strolls, and does not strike
-        const delrith = inFight('rs:delrith')!;
-        const from = { x: delrith.position.x, y: delrith.position.y };
         owner().teleport(new Position(3226, 3368, 0), true, true);
         const strikes = jest.spyOn(delrith, 'playAnimation');
         let farthest = 0;
@@ -667,6 +678,7 @@ describe('Delrith at the stone circle', () => {
             third: { x: 3226, y: 3368, onPlayer: false, spawnFacing: directionData.NORTHEAST.index },
             denath: null,
         });
+        expect(seen.casts).toEqual([0, 4]);
     });
 
     it('leaves the player alone as Delrith until he is struck, where recorded', () => {
@@ -742,13 +754,26 @@ describe('Weakened Delrith left too long', () => {
                 npc.despawn();
             }
         }
-        dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
-        await time.advance(3);
+        const brought = inFight('rs:delrith')!;
+        dealDamage(brought, { damage: 50, source: owner() });
+        await time.advance(1);
+        const { x, y } = brought.position;
+        const strayed: string[] = [];
+        const watchFor = async (ticks: number) => {
+            for (let tick = 0; tick < ticks; tick++) {
+                await time.advance(1);
+                if (brought.position.x !== x || brought.position.y !== y) {
+                    strayed.push(`${scene.world.currentTick}: ${brought.position.x - x},${brought.position.y - y}`);
+                }
+            }
+        };
+        await watchFor(2);
         const weakenedAt = scene.world.currentTick;
         seen.weakened = Boolean(inFight('rs:weakened_delrith'));
         // Unanswered: still weakened a tick short of the hundred, himself again after them
-        await time.advance(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
+        await watchFor(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
         seen.stillWeakened = Boolean(inFight('rs:weakened_delrith'));
+        seen.strayed = strayed;
         await time.advance(6);
         const risen = inFight('rs:delrith');
         seen.risen = {
@@ -763,7 +788,13 @@ describe('Weakened Delrith left too long', () => {
     });
 
     it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and waiting to be struck", () => {
-        expect(seen).toEqual({ weakened: true, stillWeakened: true, risen: { risen: true, full: true, onPlayer: false } });
+        // On the tile he sank down on all the while (cap1843 t10167 to t10209)
+        expect(seen).toEqual({
+            weakened: true,
+            stillWeakened: true,
+            strayed: [],
+            risen: { risen: true, full: true, onPlayer: false },
+        });
     });
 });
 

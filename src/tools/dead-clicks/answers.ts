@@ -1,6 +1,7 @@
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { getActionHooks } from '@engine/action/hook/action-hook';
 import { objectNumbers } from '@engine/action/hook/hook-refs';
+import { endsInNothing } from '@engine/action/nothing-interesting';
 import itemPipe from '@engine/action/pipe/item-interaction.action';
 import npcPipe from '@engine/action/pipe/npc-interaction.action';
 import objectPipe, { type ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
@@ -9,6 +10,7 @@ import { widgets } from '@engine/config/config-handler';
 import type { NpcDetails } from '@engine/config/npc-config';
 import type { QuestKey } from '@engine/config/quest-config';
 import { actionHookMap } from '@engine/plugins/loader';
+import type { InteractionRequest } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
 import { getItemOption } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
@@ -48,8 +50,8 @@ const standIn = (stage?: Stage, morphed: NpcDetails | null = null): { player: Pl
         outgoingPackets: { chatboxMessage: () => undefined },
         sendMessage: () => undefined,
         getMorphedNpcDetails: () => morphed,
-        interact: () => {
-            interacting = true;
+        interact: (request: InteractionRequest) => {
+            interacting = !endsInNothing(request);
         },
     };
     return { player: player as unknown as Player, interacted: () => interacting };
@@ -94,13 +96,16 @@ type Kind = 'object_interaction' | 'npc_interaction' | 'item_interaction';
 const tellsOptionsApart = (hook: ActionHook & { options?: string | string[] }): boolean =>
     hook.options !== undefined || /\boption\b/.test(String(hook.handler));
 
-/** Asks with the hooks that could be meant by this option: all of them for a target's first, those that tell them apart for the rest. */
+/**
+ * Asks with the hooks that could be meant by this option: all of them for a target's first, those that tell them apart for the rest.
+ * One that is asked first is left out: it answers now and then (a clue in the pack), and it is the others that answer otherwise.
+ */
 const forOption = (type: Kind, first: boolean, ask: () => Answer): Answer => {
     const all = actionHookMap[type];
-    if (first || !all) {
+    if (!all) {
         return ask();
     }
-    actionHookMap[type] = all.filter(tellsOptionsApart);
+    actionHookMap[type] = all.filter(hook => !hook.first && (first || tellsOptionsApart(hook)));
     try {
         return ask();
     } finally {

@@ -1,12 +1,12 @@
 import { journalEntryFor } from '@engine/world/actor/player/quest';
-import { gatheringJournal, PRINCE_ALI_RESCUE_JOURNAL } from './journal';
+import { PRINCE_ALI_RESCUE_JOURNAL, gatheringJournal } from './journal';
 import {
+    type Holdings,
     canMakeRope,
     canMakeWig,
     enoughBeerForJoe,
     hasDisguise,
     hasEscapeKit,
-    type Holdings,
     lostTheKey,
     osmanCanMakeKey,
     pasteIngredients,
@@ -27,8 +27,8 @@ describe('Prince Ali Rescue', () => {
         expect(pasteIngredients(holding({ ...base, 'rs:jug_of_water': 1 }))).toEqual([
             'rs:redberries',
             'rs:pot_of_flour',
-            'rs:jug_of_water',
             'rs:ashes',
+            'rs:jug_of_water',
         ]);
         expect(pasteIngredients(holding({ ...base, 'rs:jug_of_water': 1, 'rs:bucket_of_water': 1 }))).toContain('rs:bucket_of_water');
         expect(pasteIngredients(holding({ 'rs:ashes': 1, 'rs:pot_of_flour': 1, 'rs:bucket_of_water': 1 }))).toBeNull();

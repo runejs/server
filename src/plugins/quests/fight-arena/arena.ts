@@ -87,9 +87,22 @@ const LEAD_GUARD_STAYS_TICKS = 30;
 /** 377's p_aprange(2): how near an approach-option NPC answers from, through cell bars. */
 const APPROACH_RANGE = 2;
 
+/**
+ * How far they roam, those of the map and those added alike (Lost City 377's wanderrange). One left with nobody to fight cannot get
+ * back into its shut cage, and without room to roam would stand before it, in the way of the next one let out.
+ */
+const CREATURE_ROAMS = 5;
+const GENERAL_ROAMS = 1;
+
 /** Adds somebody to the world for a while (377's npc_add): another of a kind when the one that belongs there is taken, or a guard. */
-const addFor = async (player: Player, npcKey: string, at: Tile, face: Direction, ticks = ADDED_FOR_TICKS): Promise<Npc> => {
-    const npc = await activeWorld.spawnNpc(npcKey, tile(at.x, at.y), face, 0, player.instance, { respawn: false });
+const addFor = async (
+    player: Player,
+    npcKey: string,
+    at: Tile,
+    face: Direction,
+    { roams = 0, ticks = ADDED_FOR_TICKS }: { roams?: number; ticks?: number },
+): Promise<Npc> => {
+    const npc = await activeWorld.spawnNpc(npcKey, tile(at.x, at.y), face, roams, player.instance, { respawn: false });
     void activeWorld.ticks(ticks).then(() => {
         if (npc.exists) {
             npc.despawn();
@@ -117,7 +130,7 @@ const fromItsCage = async (player: Player, npcKey: string): Promise<Npc | null> 
             return null;
         }
     }
-    return addFor(player, npcKey, cage, 'WEST');
+    return addFor(player, npcKey, cage, 'WEST', { roams: CREATURE_ROAMS });
 };
 
 /** Plays one of the quest's scenes where everybody sees it, the world's own people in their parts. */
@@ -160,8 +173,9 @@ export const approach =
 
 const announce = (player: Player, words: string): Promise<boolean> => dialogue([player], [text => words]);
 
-const SCORPION_FIGHT = `From above you hear a voice..... 'Ladies and gentlemen! Let today's first fight between the outsider and everyone's favourite scorpion commence.'`;
-const BOUNCER_FIGHT = `From above you hear a voice..... 'Ladies and gentlemen! Today's second round of battle is between the outsider and Bouncer.'`;
+/** Two spaces before what the voice says, in both: Oltfw1gvWjQ (March 2013), 8:27 and 9:33. */
+const SCORPION_FIGHT = `From above you hear a voice.....  'Ladies and gentlemen! Let today's first fight between the outsider and everyone's favourite scorpion commence.'`;
+const BOUNCER_FIGHT = `From above you hear a voice.....  'Ladies and gentlemen! Today's second round of battle is between the outsider and Bouncer.'`;
 
 /** The announcer's call to the first fight, from above. */
 export const announceScorpionFight = (player: Player): Promise<boolean> => announce(player, SCORPION_FIGHT);
@@ -310,7 +324,7 @@ export const sentToTheCells = async (
     // As 377 has it, before the player is taken there
     setStage(player, Stage.sentToJail);
     const { at, face } = LEAD_GUARD_COMES;
-    await playOut(player, TO_THE_CELLS, { guard: await addFor(player, LEAD_GUARD, at, face, LEAD_GUARD_STAYS_TICKS) });
+    await playOut(player, TO_THE_CELLS, { guard: await addFor(player, LEAD_GUARD, at, face, { ticks: LEAD_GUARD_STAYS_TICKS }) });
 };
 
 /** Justin's thanks for his life: the transcript's comma when the ogre falls. */
@@ -336,7 +350,7 @@ const summonBouncer = async (player: Player): Promise<void> => {
 const angryGeneral = async (player: Player): Promise<Npc> => {
     const { x, y } = player.position;
     const general = npcNearTile(player, { x: x + 8, y }, GENERAL_KHAZARD, GENERAL_NEAR);
-    return general && !inCombat(general) ? general : addFor(player, GENERAL_KHAZARD, GENERAL_COMES_IN, 'SOUTH');
+    return general && !inCombat(general) ? general : addFor(player, GENERAL_KHAZARD, GENERAL_COMES_IN, 'SOUTH', { roams: GENERAL_ROAMS });
 };
 
 /** 377's `[label,general_khazard_attack]`: the Servils go free, and the General comes at the player. */

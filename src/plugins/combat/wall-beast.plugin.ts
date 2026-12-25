@@ -18,16 +18,15 @@ import { npcStrategy } from './core/strategies/npc';
  *
  * Recorded (r227, two repels by research's own player and five kills by another; research/SLAYER-FAMILIES.md): the
  * trigger on the end-of-tick tile and the dropped route, the repel two ticks later with its message, 1805 and the
- * foiled sound 895, the beast's first claw two ticks after that, its return to the wall 18 ticks after the repel or its
+ * foiled sound 895 (the player's own, 3 of 3), the beast's first claw two ticks after that, its return to the wall 18 ticks after the repel or its
  * last swing (1801), that it never leaves the wall (its config's max_range of 0), and the hole back two ticks after the beast falls (its death_ticks and the hole's respawn_time).
  *
- * Not recorded, the grab itself: its sequences pair by frame length in the cache (1806 with the player's 1809, the hold
- * 1807 with 1810, the release 1808 with 1811), the sounds by their names (893 attack, 897 swipe), the damage the
- * wiki's 18 at most as 2009scape rolls it (1 to 18), the hold 2009scape's 8 ticks. That the grab comes when the repel
- * would is assumed. A hole reaches for a player who arrives on its tile, not one already standing there when it came
+ * The grab is recorded once (rsprox 1441 ticks 1235 to 1247): two ticks after the player ends one on the tile, with its line and 893, which they alone hear;
+ * the hold from the next tick, and the ninth after the grab it lets go with the damage, 15 there. The damage is the wiki's 18 at most as
+ * 2009scape rolls it (1 to 18). A hole reaches for a player who arrives on its tile, not one already standing there when it came
  * back (no source settles it; otherwise a player without a helmet would be caught again as soon as they were let go).
- * UNVERIFIED (MR-2): the grab's moment, its 8 ticks, its damage, and whom it reaches for. A recording of a player without
- * a spiny helmet would settle all four.
+ * UNVERIFIED (MR-2): the least and the most it takes, and whom it reaches for. More recordings of players without a spiny helmet
+ * would settle both.
  */
 
 const HOLE = 'rs:hole_in_the_wall';
@@ -35,6 +34,7 @@ const BEAST = 'rs:wall_beast';
 const SPINY_HELMET = 'rs:spiny_helmet';
 
 const REPELLED = 'Your helmet repels the wall beast!';
+const GRABBED = 'A giant hand appears and grabs your head!';
 const FOILED = 1805;
 const FOILED_SOUND = 895;
 const GONE = 1801;
@@ -48,8 +48,8 @@ const STAYS_OUT_TICKS = 18;
 
 const GRAB = { beast: 1806, player: 1809, sound: 893 };
 const HOLD = { beast: 1807, player: 1810 };
-const RELEASE = { beast: 1808, player: 1811, sound: 897 };
-const HELD_TICKS = 8;
+const RELEASE = { beast: 1808, player: 1811 };
+const HELD_TICKS = 9;
 const GRAB_MAX_HIT = 18;
 
 /** The tile a hole reaches: the one in front of it, to the south. */
@@ -84,8 +84,9 @@ const wait = async (npc: Npc, ticks: number, pausable = false): Promise<boolean>
 /** Caught without a helmet: held through the grab, then let go with the damage. */
 const grab = async (hole: Npc, player: Player): Promise<void> => {
     hole.face(player, false);
+    player.sendMessage(GRABBED);
     hole.playAnimation(GRAB.beast);
-    hole.playSound(GRAB.sound);
+    player.playSound(GRAB.sound);
     player.playAnimation(GRAB.player);
     player.delayManager.applyDelay(HELD_TICKS).catch(() => undefined);
     if (!(await wait(hole, 1))) return;
@@ -93,7 +94,6 @@ const grab = async (hole: Npc, player: Player): Promise<void> => {
     player.playAnimation(HOLD.player);
     if (!(await wait(hole, HELD_TICKS - 1))) return;
     hole.playAnimation(RELEASE.beast);
-    hole.playSound(RELEASE.sound);
     player.playAnimation(RELEASE.player);
     // The wall's blow, which no one can fight back against: no source to retaliate on
     dealDamage(player, { damage: randomBetween(1, GRAB_MAX_HIT) });
@@ -106,7 +106,7 @@ const drawnOut = async (hole: Npc, player: Player): Promise<void> => {
     combatStateOf(hole).maxHitpoints = hole.skills.hitpoints.level;
     hole.face(player, false);
     hole.playAnimation(FOILED);
-    hole.playSound(FOILED_SOUND);
+    player.playSound(FOILED_SOUND);
     // On the beast's own count of turns, which is what its fights are marked by (combat-state.ts)
     const out = hole.tickQueue.currentTick;
     // A fight started from a wait swings in that same turn: an actor's queue lands before it acts

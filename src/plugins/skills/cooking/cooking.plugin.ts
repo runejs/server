@@ -1,4 +1,5 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
@@ -84,6 +85,14 @@ const cookAll = async (
             return;
         }
         if (!stillThere(player, where.objectId, where.position)) {
+            return;
+        }
+        if (food.needsRoom && player.inventory.isFull()) {
+            // On film, over a gnome tray (11 August 2008, YouTube YOT-7UWy57M)
+            player.sendMessage("You don't have enough inventory space.");
+            return;
+        }
+        if (player.inventory.has(gameId(raw)) && skillTurnTaken(player, { work: 'cooking' })) {
             return;
         }
         if (!take(player, [raw])) {
@@ -180,6 +189,8 @@ export default {
             objectIds: cookingSourceIds().map(id => `rs:object/${id}`),
             itemIds: cookableKeys(),
             walkTo: true,
+            // Two ticks after the last step, all ten recorded (OSRS cap90 t6011, cap1718 t7580, cap3276 t10197)
+            scriptArriveDelay: true,
             handler: useOnSource,
         },
     ],

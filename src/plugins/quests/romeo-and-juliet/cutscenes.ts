@@ -100,7 +100,7 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
                     who: 'npc',
                     actor: 'phillipa',
                     emote: Mood.angry,
-                    text: `OH NO...JULIET HAS...DIED?....Oooooohhhhhh....(sob), (sob).Juliet...my poor dead cousin!`,
+                    text: `OH NO...JULIET HAS...DIED?....\nOooooohhhhhh....(sob), (sob).Juliet...my poor dead cousin!`,
                 },
             ],
         },
@@ -160,6 +160,8 @@ const HE_SPEAKS = SENT_TO_HER + 14;
 export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
     id: 'romeo_and_juliet_crypt',
     darkAfter: 3,
+    // The square has loaded by 15:20.5 and stays black, the scroll and the light come at 15:20.9 (aY_iTO5mqSo, 26 February 2013)
+    darkWhenBack: 2,
     stage: { around: { x: 2328, y: 4644, level: 0 }, radiusChunks: 1 },
     // The two of them at the foot of the stairs, face to face
     player: { at: { x: 2333, y: 4646 }, face: 'SOUTH' },
@@ -177,7 +179,8 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
             at: 0,
             dialogue: [
                 { who: 'npc', actor: 'romeo', emote: Mood.neutral, text: `This is pretty scary...` },
-                { who: 'player', emote: Mood.neutral, text: `Oh, be quiet...` },
+                // So on film, with the space before the comma: aY_iTO5mqSo (26 February 2013), 14:42
+                { who: 'player', emote: Mood.neutral, text: `Oh , be quiet...` },
             ],
         },
         { at: 0, fade: 'in' },

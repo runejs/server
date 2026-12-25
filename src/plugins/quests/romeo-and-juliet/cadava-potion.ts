@@ -40,7 +40,7 @@ const passOut = async (player: Player, apothecary: Npc): Promise<void> => {
         return;
     }
     let dark = false;
-    const wait = (from: number, to: number) => player.delayManager.scriptDelay(to - from);
+    const wait = (from: number, to: number) => player.delayManager.scriptDelay(to - from - 1);
     await wait(0, DRINK.at);
     const slot = player.removeFirstItem(CADAVA_POTION);
     if (slot === -1) {
@@ -118,13 +118,14 @@ export const drinkCadavaPotion: itemInteractionActionHandler = async ({ player }
     }
 };
 
+/** "to" has a line to itself, though it would fit the one before: aY_iTO5mqSo (26 February 2013), 11:05. */
 export const lookAtCadavaPotion: itemInteractionActionHandler = ({ player }) => {
     dialogue(
         [player],
         [
             item => [
                 CADAVA_POTION,
-                `This looks very colourful, but you remember what Father Lawrence told you about it, probably best not to drink it.`,
+                `This looks very colourful, but you remember what Father Lawrence told you about it, probably best not\nto\ndrink it.`,
             ],
         ],
     );

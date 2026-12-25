@@ -1,6 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import * as obstacles from '@plugins/skills/agility/obstacles';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -104,14 +105,14 @@ describe('the Barbarian Outpost agility course', () => {
     it('lets a barcrawler through the gate', async () => {
         self().getQuest(BARCRAWL).complete = true;
         const play = jest.spyOn(self().outgoingPackets, 'playSound');
-        // The open leaf 1563 on the tile east of the gate: the world tick it is set and the tick it is taken away
+        // The left leaf, open, on the tile east of the gate: the world tick it is set and the tick it is taken away
         const leafAt = { x: 2546, y: 3570 };
         const leafTicks: { open?: number; shut?: number } = {};
         const packets = self().outgoingPackets;
         const originalSet = packets.setLocationObject.bind(packets);
         const originalRemove = packets.removeLocationObject.bind(packets);
         const set = jest.spyOn(packets, 'setLocationObject').mockImplementation((object, position, offset) => {
-            if (object.objectId === 1563 && position.x === leafAt.x && position.y === leafAt.y) {
+            if (object.objectId === 1562 && position.x === leafAt.x && position.y === leafAt.y) {
                 leafTicks.open ??= scene.world.currentTick;
             }
             originalSet(object, position, offset);
@@ -219,9 +220,40 @@ describe('the Barbarian Outpost agility course', () => {
             }
             // Lost City's spotanim_map(watersplash, a tile south of the log, height 0, delay 3)
             expect(graphics()).toEqual([[2545, 3545, 68, 3]]);
+            // Out again and bitten, before anything else is asked of them
+            const swims: Observation[] = [];
+            for (let tick = 0; tick < 20 && self().lock.has('cutscene'); tick++) {
+                swims.push(...(await time.advance(1)).observations);
+            }
+            expect(self().lock.has('cutscene')).toBe(false);
+            // The client is told of its last tick in the next
+            swims.push(...(await time.advance(1)).observations);
+            expect(swims.filter(({ type }) => type === 'self.hit')).toHaveLength(1);
         } finally {
             footing.mockRestore();
             sent.mockRestore();
         }
+    });
+
+    it('falls off the ledge onto the spikes, hurt as they land', async () => {
+        self().teleport(new Position(2536, 3547, 1));
+        await time.advance(3);
+        self().skills.setLevel('hitpoints', 99);
+        const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(false);
+        /** The floor they are on and the hitpoints they have, tick by tick. */
+        const fall: [level: number, hitpoints: number][] = [];
+        try {
+            const ledge = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2302)!;
+            await clickInView(player, time, ledge.ref, 'Walk-across');
+            for (let tick = 0; tick < 20 && fall.at(-1)?.[0] !== 0; tick++) {
+                await time.advance(1);
+                fall.push([self().position.level, self().skills.getLevel('hitpoints')]);
+            }
+        } finally {
+            footing.mockRestore();
+        }
+        // As every recorded fall onto hard ground (WR-18): whole until they land, and a share of 99 and one gone in that very tick
+        expect(fall.at(-2)).toEqual([1, 99]);
+        expect(fall.at(-1)).toEqual([0, 99 - (Math.floor(99 * 0.15) + 1)]);
     });
 });

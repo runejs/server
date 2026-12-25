@@ -27,7 +27,6 @@
         "rs:unnamed_294 prod",
         "rs:unnamed_295 prod"
     ],
-    "Farming, which is not built": ["rs:tool_leprechaun exchange"],
     "Castle Wars, which is not built": ["rs:lanthus trade-with"],
     "Pest Control, which is not built": [
         "rs:void_knight:3786 exchange",
@@ -36,19 +35,7 @@
         "rs:void_knight:3789 exchange"
     ],
     "The Mage Training Arena, which is not built": ["rs:rewards_guardian trade-with"],
-    "Gnome Ball, which is not built": [
-        "rs:gnome_baller:621 tackle",
-        "rs:gnome_baller:625 tackle",
-        "rs:gnome_baller:629 tackle",
-        "rs:gnome_winger pass-to"
-    ],
     "The Wise Old Man's small tasks, which are not built: the thing under his bed": ["rs:bed kick"],
-    "Prison Pete's random event, which is not built": [
-        "rs:balloon_animal pop",
-        "rs:balloon_animal:3120 pop",
-        "rs:balloon_animal:3121 pop",
-        "rs:balloon_animal:3122 pop"
-    ],
     "Fishing Contest, which is not built": [
         "rs:bonzo pay",
         "rs:fishing_spot bait",

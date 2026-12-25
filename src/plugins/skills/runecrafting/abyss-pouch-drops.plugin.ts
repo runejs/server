@@ -4,8 +4,8 @@ import { isPlayer } from '@engine/world/actor/util';
 import { nextPouch } from '@plugins/skills/runecrafting/essence-pouches.plugin';
 
 /**
- * The Abyss's creatures drop essence pouches, each size only once the player has every smaller one (OSRS wiki: Essence
- * pouch; RuneScape wiki, 2007), beside whatever their drop tables give.
+ * The Abyss's creatures drop essence pouches, the medium to the giant one, each only once the player has every smaller one (RuneScape wiki, 26
+ * October 2006), beside whatever their drop tables give. That it is these three and not the small one, its page of 27 June 2007 has in words.
  */
 const CREATURES = ['rs:abyssal_leech', 'rs:abyssal_guardian', 'rs:abyssal_walker'];
 

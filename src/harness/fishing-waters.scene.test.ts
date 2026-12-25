@@ -106,6 +106,8 @@ describe('the recorded waters', () => {
         const at = () => spots(npcId).map(({ position: { x, y } }) => `${x},${y}`);
         const [{ position }] = spots(npcId);
         await put(position.x - 1, position.y);
+        // A lantern, for the caves
+        self().giveItem('rs:bullseye_lantern:4550');
         const before = String(at());
         const seen: string[][] = [];
         for (let hundred = 0; hundred < 12; hundred++) {

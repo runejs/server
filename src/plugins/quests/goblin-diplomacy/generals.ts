@@ -73,7 +73,7 @@ const quarrels = (goTo: GoTo<Label>): DialogueTree[] => [
         wartface => [Mood.goblin, `Human! What colour armour they wearing out there?`],
         player => [Mood.neutral, `Half of them are wearing red and half of them green.`],
         wartface => [Mood.goblin, `Shut up human! They wearing green armour really! Human lying because he scared of you!`],
-        bentnoze => [Mood.goblin, `Human scared of me not you? Then you think me bigger general!`],
+        bentnoze => [Mood.goblin, `Human scared of me not you! Then you think me bigger general!`],
         wartface => [Mood.goblin, `What? Me mean...`],
         wartface => [Mood.goblin, `Shut up! Me bigger general!`],
         goTo('topics'),
@@ -112,7 +112,8 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             return [`Do you want me to pick an armour colour for you?`, [goTo('pick')]];
         }
         return player.inventory.has(wanted.mail)
-            ? [`I have some ${wanted.colour} armour here.`, [...hasIt(wanted), execute(onHandingOver)]]
+            ? // UNVERIFIED (CQ-99): without a full stop, which the spoken line has: wsmyzUKOY14 (2013), 3:12 to 3:14, 3:59 and 4:36
+              [`I have some ${wanted.colour} armour here`, [...hasIt(wanted), execute(onHandingOver)]]
             : [`Where am I meant to get ${wanted.colour} armour?`, [goTo('howToGetIt')]];
     };
     const colour = wanted?.colour ?? 'orange';
@@ -145,7 +146,7 @@ const parts = (player: Player, wanted: Wanted | undefined, onHandingOver: () => 
             player => [Mood.confused, `Why are you arguing about the colour of your armour?`],
             bentnoze => [
                 Mood.goblin,
-                `We decide to celebrate goblin new century by changing colour of our armour, brown get boring after a bit. We want change.`,
+                `We decide to celebrate goblin new century by changing colour of our armour, brown get boring after a bit.\nWe want change.`,
             ],
             wartface => [Mood.goblin, `Problem is they want different change to us.`],
             goTo('topics'),

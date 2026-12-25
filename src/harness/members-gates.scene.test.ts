@@ -1,9 +1,9 @@
-import { findObject } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { ObjectUser } from './util/object-user';
 
 /**
  * The gates into the members' lands open and shut on a members' world, as Lost City 377 has them (doubledoors.rs2's
@@ -50,6 +50,7 @@ describe("the members' gates", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let user: ObjectUser;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = () => [self().position.x, self().position.y];
 
@@ -57,6 +58,7 @@ describe("the members' gates", () => {
         scene = await Scene.create({ seed: 72 });
         scene.placePlayer({ at: { x: 2938, y: 3450 } });
         ({ player, time } = await scene.begin());
+        user = new ObjectUser(scene, player, time);
         await time.advance(2);
     }, 180_000);
 
@@ -148,9 +150,7 @@ describe("the members' gates", () => {
                 ),
             );
         const use = async (objectId: number, at: [number, number], option: string) => {
-            const { object, cacheOriginal } = there(objectId, at);
-            const position = new Position(at[0], at[1], 0);
-            await self().actionPipeline.call('object_interaction', self(), object, findObject(objectId), position, option, cacheOriginal);
+            await user.use(there(objectId, at).object!, option);
             await time.advance(4);
         };
         const shut = () => !!there(id, left).object && !!there(id + 1, right).object;
@@ -184,5 +184,9 @@ describe("the members' gates", () => {
                 expect([shut(), passable(), openLeaves()]).toEqual([true, false, []]);
             }
         });
+    });
+
+    it('was offered every one of these options by the client, at the mouse', () => {
+        expect(user.neverClicked).toEqual([]);
     });
 });

@@ -65,7 +65,7 @@ const parts = (player: Player) => ({
         player => [Mood.happy, `The great Lady Keli, of course I have heard of you. You are famous in RuneScape!`],
         keli => [
             Mood.happy,
-            `That's very kind of you to say. Reputations are not easily earned. I have managed to succeed where many fail.`,
+            `That's very kind of you to say. Reputations are\nnot easily earned. I have managed to succeed\nwhere many fail.`,
         ],
         options => [
             `I think Katrine is still tougher.`,
@@ -95,13 +95,17 @@ const parts = (player: Player) => ({
     trained: (goTo: GoTo<Label>): DialogueTree => [
         player => [Mood.happy, `You must have trained a lot for this work.`],
         keli => [Mood.angry, `I have used a sword since I was a small girl. I stabbed three people before I was 6 years old.`],
+        // The four and their order: aCLYSayRErw (29 November 2007), 3:51; Lost City 377 has three, without the one just asked.
+        // UNVERIFIED (CQ-97): that asked again she says the same and offers them again: Old School's transcript. Nobody on film asks twice.
         options => [
             `What is your latest plan then?`,
             [goTo('plan')],
-            `I should not disturb someone as tough as you.`,
-            [goTo('notDisturb')],
+            `You must have trained a lot for this work.`,
+            [goTo('trained')],
             `I think Katrine is still tougher.`,
             [goTo('stillKatrine')],
+            `I should not disturb someone as tough as you.`,
+            [goTo('notDisturb')],
         ],
     ],
     never: (goTo: GoTo<Label>): DialogueTree => [
@@ -144,14 +148,15 @@ const parts = (player: Player) => ({
     katrine: (): DialogueTree => [player => [Mood.neutral, `I have heard a little, but I think Katrine is tougher.`], ...katrineAnswer],
     stillKatrine: (): DialogueTree => [player => [Mood.neutral, `I think Katrine is still tougher.`], ...katrineAnswer],
     plan: (goTo: GoTo<Label>): DialogueTree => [
-        player => [Mood.neutral, `What is your latest plan then? Of course, you need not go into specific details.`],
-        keli => [Mood.neutral, `Well, I can tell you I have a valuable prisoner here in my cells.`],
+        player => [Mood.neutral, `What is your latest plan then? Of course, you need\nnot go into specific details.`],
+        keli => [Mood.neutral, `Well, I can tell you I have a valuable prisoner here\nin my cells.`],
         keli => [
             Mood.neutral,
             `I can expect a high reward to be paid very soon for this guy. I can't tell you who he is, but he is a lot colder now.`,
         ],
         options => [
-            `Ah I see. You must have been very skillful.`,
+            // UNVERIFIED (CQ-96): aCLYSayRErw (29 November 2007), 3:53; Lost City 377 has no comma, and no "please" below
+            `Ah, I see. You must have been very skillful.`,
             [goTo('skillful')],
             `Thats great, are you sure they will pay?`,
             [goTo('pay')],
@@ -163,7 +168,8 @@ const parts = (player: Player) => ({
     ],
     skillful: (goTo: GoTo<Label>): DialogueTree => [
         player => [Mood.neutral, `You must have been very skillful.`],
-        keli => [Mood.neutral, `Yes. I did most of the work. We had to grab the Pr...`],
+        // UNVERIFIED (CQ-101): gfWdQJH2Pmc (15 January 2008), 7:32; Lost City 377 has "Yes."
+        keli => [Mood.neutral, `Yes, I did most of the work. We had to grab the Pr...`],
         keli => [Mood.neutral, `Er, we had to grab him without his ten bodyguards noticing. It was a stroke of genius.`],
         options => [
             `Are you sure they will pay?`,
@@ -219,7 +225,8 @@ const parts = (player: Player) => ({
         ...(stageOf(player) === Stage.spokenOsman && carries(player, SOFT_CLAY)
             ? [
                   options => [
-                      `Could I touch the key for a moment?`,
+                      // UNVERIFIED (CQ-96): aCLYSayRErw, 3:57, and gfWdQJH2Pmc (15 January 2008), 8:06
+                      `Could I touch the key for a moment please?`,
                       [goTo('touchKey')],
                       `I should not disturb someone as tough as you.`,
                       [goTo('notDisturb')],

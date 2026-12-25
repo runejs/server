@@ -28,12 +28,13 @@ export const Seq = {
     CREVICE_WALK: 2590,
     CREVICE_LEAVE: 2595,
     RAILING_SQUEEZE: 746,
+    WALL_JUMP_UP: 2585,
     WALL_JUMP_DOWN: 2586,
     WALL_LAND: 2588,
     JUTTING_WALL: 2240,
 };
 
-export const ShortcutSound = { JUMP_BLADES: 2464, JUMP: 2461, SQUEEZE_OUT: 2490, WALL_JUMP: 2462 };
+export const ShortcutSound = { JUMP_BLADES: 2464, JUMP: 2461, SQUEEZE_OUT: 2490, WALL_JUMP: 2462, WALL_JUMP_UP: 2468 };
 
 /** Client cycles in a tick. */
 const CYCLES = 30;
@@ -64,17 +65,21 @@ export const walkUpTo = async (player: Player, tile: Position, ticks = 20): Prom
 };
 
 /** Whether the player has the level, and if not, tells them. */
-export const hasAgility = (player: Player, needed: number): boolean => {
+export const hasAgility = (
+    player: Player,
+    needed: number,
+    refusal = `You need an Agility level of ${needed} to use this shortcut.`,
+): boolean => {
     if (player.skills.getLevel('agility') >= needed) {
         return true;
     }
-    player.sendMessage(`You need an Agility level of ${needed} to use this shortcut.`);
+    player.sendMessage(refusal);
     return false;
 };
 
-/** A hurt of `min` to `max` hitpoints, as a slip on a shortcut deals. */
+/** A hurt of `min` to `max` hitpoints, as a slip on a shortcut deals, in the tick of the slip (WR-18). */
 export const hurt = (player: Player, [min, max]: readonly [number, number]): void => {
-    dealDamage(player, { damage: randomBetween(min, max) });
+    dealDamage(player, { damage: randomBetween(min, max), atOnce: true });
 };
 
 /**

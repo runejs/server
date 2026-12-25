@@ -95,7 +95,8 @@
             ]
         },
         "rs:gem_drop_table": {
-            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomjewel]; members; the ring of wealth is not worn (its gem table is not read); Legends' Quest is taken as not done (no mega-rare gems). By hand: the talisman is chaos below ground and nature above it (the script's coordz(coord) > 6400, where the killer stands; so the OSRS wiki, and Jagex's manual of 2 November 2006 names droppers of both that live so)",
+            "source": "2004scape \"drop tables/scripts/shared_droptables.rs2\" [proc,randomjewel]; members; the ring of wealth: out of 65 for 128, the script's own (Jagex's manual, 2161: it \"increases the chance of getting a rare drop\"); Legends' Quest is taken as not done (no mega-rare gems). By hand: the talisman is chaos below ground and nature above it (the script's coordz(coord) > 6400, where the killer stands; so the OSRS wiki, and Jagex's manual of 2 November 2006 names droppers of both that live so)",
+            "denserFor": { "worn": "rs:ring_of_wealth", "outOf": 65 },
             "drops": [
                 {
                     "itemKey": "rs:uncut_sapphire",

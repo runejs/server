@@ -112,16 +112,22 @@ const dontSpeakGhost: DialogueTree = [
     player => [Mood.neutral, `Never mind.`],
 ];
 
-/** Without the amulet the ghost only says woo; the player's half of the talk is the transcript's. */
+/**
+ * Without the amulet the ghost only says woo; the player's half of the talk is the transcript's.
+ *
+ * UNVERIFIED (ST-9): that it is so before the quest too is Lost City 377's. The OSRS transcript has one "Wooooo! Ooooooh!" there, and the player think of
+ * Father Aereck. A film would settle it.
+ */
 const woo: DialogueTree = [
     player => [Mood.neutral, `Hello ghost, how are you?`],
     ghost => [Mood.neutral, `Wooo wooo wooooo!`],
     options => [
         `Sorry, I don't speak ghost.`,
         dontSpeakGhost,
-        `Ooh, THAT'S interesting.`,
+        // QX-ieoyDXh4 (15 October 2005, 9:11), Lost City 377
+        `Ooh... THAT'S interesting.`,
         [
-            player => [Mood.neutral, `Ooh, THAT'S interesting.`],
+            player => [Mood.neutral, `Ooh... THAT'S interesting.`],
             ghost => [Mood.neutral, `Woo wooo. Woooooooooooooooooo!`],
             options => [
                 `Did he really?`,

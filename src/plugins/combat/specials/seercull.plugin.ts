@@ -11,6 +11,7 @@ import { shoot } from '../core/strategies/ranged';
  */
 const LAUNCH_GRAPHIC = 472;
 const TRAVEL_GRAPHIC = 473;
+// UNVERIFIED (MT-64), heard in no recording and on no film: soulshot by Jagex's name for the sound alone.
 /** Jagex's by name (`soulshot`) and 2009scape's. */
 const SOUND = 2546;
 

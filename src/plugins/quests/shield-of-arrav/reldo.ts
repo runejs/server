@@ -30,8 +30,7 @@ export const talkToReldoForArrav: npcInteractionActionHandler = async action => 
     const { player, npc } = action;
     const { phoenix, blackArm } = gangsOf(player);
     if (phoenix === Phoenix.readBook) {
-        const shown = player.getMorphedNpcDetails(npc)?.gameId ?? npc.id;
-        await dialogue([player, { npc: shown, key: 'reldo' }], readBook(player));
+        await dialogue([player, { npc, key: 'reldo' }], readBook(player));
         return;
     }
     if ((phoenix > 0 || blackArm > 0) && !isComplete(player)) {

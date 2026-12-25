@@ -1,0 +1,1463 @@
+{
+    "___source": "Levels, experience, seeds: Jagex's manual, article 1883 (16 July 2006) and 1875 (2 November 2006); how many of a flower, four jute seeds, and how many fruit, berries and spines a plant holds: tip.it, 31 October 2006. Patches, varbits, and the values they take (first: a crop's first stage; grown, check, stump, ill, dead: what each says, the last two in its second stage): the 435 cache, held to it by farm.test.ts. Who looks after which patch, and for what: Jagex's manual, articles 1884 and 1881 (2 November 2006); how a gardener says it: the OSRS wiki's transcripts of Kragen, Fayeth and Taria, and ours after them.",
+    "___unverified": "UNVERIFIED (MR-76, MR-77, MR-82): minutes, odds (a harvest that takes no life, at level 1 and at 99, of 256) and illness (of 128, a stage) are the OSRS wiki's where it has them, and 16 of 128 is ours; tip.it's growing times of October 2006 fit the minutes. A crop measured on film would settle them.",
+    "kinds": {
+        "allotment": {
+            "called": "allotment",
+            "minutes": 10,
+            "illness": 16,
+            "watered": true
+        },
+        "flower": {
+            "called": "flower patch",
+            "minutes": 5,
+            "illness": 16,
+            "watered": true
+        },
+        "herb": {
+            "called": "herb patch",
+            "minutes": 20,
+            "illness": 27
+        },
+        "hops": {
+            "called": "hops patch",
+            "minutes": 10,
+            "illness": 16,
+            "watered": true
+        },
+        "tree": {
+            "called": "tree patch",
+            "minutes": 40,
+            "illness": 16,
+            "pruned": true
+        },
+        "fruit tree": {
+            "called": "fruit tree patch",
+            "minutes": 160,
+            "illness": 18,
+            "pruned": true
+        },
+        "bush": {
+            "called": "bush patch",
+            "minutes": 20,
+            "illness": 16,
+            "pruned": true
+        },
+        "cactus": {
+            "called": "cactus patch",
+            "minutes": 80,
+            "illness": 16
+        },
+        "mushroom": {
+            "called": "mushroom patch",
+            "minutes": 40,
+            "illness": 16
+        },
+        "belladonna": {
+            "called": "belladonna patch",
+            "minutes": 80,
+            "illness": 16
+        },
+        "calquat": {
+            "called": "calquat patch",
+            "minutes": 160,
+            "illness": 16,
+            "pruned": true
+        },
+        "spirit tree": {
+            "called": "spirit tree patch",
+            "minutes": 320,
+            "illness": 16,
+            "pruned": true
+        }
+    },
+    "patches": [
+        {
+            "object": "rs:object/8550",
+            "varbit": 708,
+            "kind": "allotment",
+            "field": "Falador"
+        },
+        {
+            "object": "rs:object/8551",
+            "varbit": 709,
+            "kind": "allotment",
+            "field": "Falador"
+        },
+        {
+            "object": "rs:object/8552",
+            "varbit": 710,
+            "kind": "allotment",
+            "field": "Catherby"
+        },
+        {
+            "object": "rs:object/8553",
+            "varbit": 711,
+            "kind": "allotment",
+            "field": "Catherby"
+        },
+        {
+            "object": "rs:object/8554",
+            "varbit": 712,
+            "kind": "allotment",
+            "field": "Ardougne"
+        },
+        {
+            "object": "rs:object/8555",
+            "varbit": 713,
+            "kind": "allotment",
+            "field": "Ardougne"
+        },
+        {
+            "object": "rs:object/8556",
+            "varbit": 714,
+            "kind": "allotment",
+            "field": "Port Phasmatys"
+        },
+        {
+            "object": "rs:object/8557",
+            "varbit": 715,
+            "kind": "allotment",
+            "field": "Port Phasmatys"
+        },
+        {
+            "object": "rs:object/7847",
+            "varbit": 728,
+            "kind": "flower",
+            "field": "Falador"
+        },
+        {
+            "object": "rs:object/7848",
+            "varbit": 729,
+            "kind": "flower",
+            "field": "Catherby"
+        },
+        {
+            "object": "rs:object/7849",
+            "varbit": 730,
+            "kind": "flower",
+            "field": "Ardougne"
+        },
+        {
+            "object": "rs:object/7850",
+            "varbit": 731,
+            "kind": "flower",
+            "field": "Port Phasmatys"
+        },
+        {
+            "object": "rs:object/8150",
+            "varbit": 780,
+            "kind": "herb",
+            "field": "Falador"
+        },
+        {
+            "object": "rs:object/8151",
+            "varbit": 781,
+            "kind": "herb",
+            "field": "Catherby"
+        },
+        {
+            "object": "rs:object/8152",
+            "varbit": 782,
+            "kind": "herb",
+            "field": "Ardougne"
+        },
+        {
+            "object": "rs:object/8153",
+            "varbit": 783,
+            "kind": "herb",
+            "field": "Port Phasmatys"
+        },
+        {
+            "object": "rs:object/8173",
+            "varbit": 716,
+            "kind": "hops",
+            "field": "Yanille"
+        },
+        {
+            "object": "rs:object/8174",
+            "varbit": 717,
+            "kind": "hops",
+            "field": "Entrana"
+        },
+        {
+            "object": "rs:object/8175",
+            "varbit": 718,
+            "kind": "hops",
+            "field": "Lumbridge"
+        },
+        {
+            "object": "rs:object/8176",
+            "varbit": 719,
+            "kind": "hops",
+            "field": "McGrubor's Wood"
+        },
+        {
+            "object": "rs:object/8388",
+            "varbit": 700,
+            "kind": "tree",
+            "field": "Taverley"
+        },
+        {
+            "object": "rs:object/8389",
+            "varbit": 701,
+            "kind": "tree",
+            "field": "Falador Park"
+        },
+        {
+            "object": "rs:object/8390",
+            "varbit": 702,
+            "kind": "tree",
+            "field": "Varrock Palace"
+        },
+        {
+            "object": "rs:object/8391",
+            "varbit": 703,
+            "kind": "tree",
+            "field": "Lumbridge"
+        },
+        {
+            "object": "rs:object/7962",
+            "varbit": 704,
+            "kind": "fruit tree",
+            "field": "Tree Gnome Stronghold"
+        },
+        {
+            "object": "rs:object/7963",
+            "varbit": 705,
+            "kind": "fruit tree",
+            "field": "Tree Gnome Village"
+        },
+        {
+            "object": "rs:object/7964",
+            "varbit": 706,
+            "kind": "fruit tree",
+            "field": "Brimhaven"
+        },
+        {
+            "object": "rs:object/7965",
+            "varbit": 707,
+            "kind": "fruit tree",
+            "field": "Catherby"
+        },
+        {
+            "object": "rs:object/7577",
+            "varbit": 732,
+            "kind": "bush",
+            "field": "Champions' Guild"
+        },
+        {
+            "object": "rs:object/7578",
+            "varbit": 733,
+            "kind": "bush",
+            "field": "Rimmington"
+        },
+        {
+            "object": "rs:object/7579",
+            "varbit": 734,
+            "kind": "bush",
+            "field": "Etceteria"
+        },
+        {
+            "object": "rs:object/7580",
+            "varbit": 735,
+            "kind": "bush",
+            "field": "Ardougne"
+        },
+        {
+            "object": "rs:object/7771",
+            "varbit": 744,
+            "kind": "cactus",
+            "field": "Al Kharid"
+        },
+        {
+            "object": "rs:object/8337",
+            "varbit": 746,
+            "kind": "mushroom",
+            "field": "Canifis"
+        },
+        {
+            "object": "rs:object/7572",
+            "varbit": 748,
+            "kind": "belladonna",
+            "field": "Draynor Manor"
+        },
+        {
+            "object": "rs:object/7807",
+            "varbit": 726,
+            "kind": "calquat",
+            "field": "Tai Bwo Wannai"
+        },
+        {
+            "object": "rs:object/8338",
+            "varbit": 720,
+            "kind": "spirit tree",
+            "field": "Port Sarim"
+        },
+        {
+            "object": "rs:object/8382",
+            "varbit": 722,
+            "kind": "spirit tree",
+            "field": "Etceteria"
+        },
+        {
+            "object": "rs:object/8383",
+            "varbit": 724,
+            "kind": "spirit tree",
+            "field": "Brimhaven"
+        }
+    ],
+    "crops": {
+        "potato": {
+            "kind": "allotment",
+            "seed": "rs:potato_seed",
+            "produce": "rs:potato",
+            "level": 1,
+            "planting": 8,
+            "harvesting": 9,
+            "first": 6,
+            "stages": 4,
+            "seeds": 3,
+            "odds": [101, 180]
+        },
+        "onion": {
+            "kind": "allotment",
+            "seed": "rs:onion_seed",
+            "produce": "rs:onion",
+            "level": 5,
+            "planting": 9.5,
+            "harvesting": 10.5,
+            "first": 13,
+            "stages": 4,
+            "seeds": 3,
+            "odds": [105, 180]
+        },
+        "cabbage": {
+            "kind": "allotment",
+            "seed": "rs:cabbage_seed",
+            "produce": "rs:cabbage",
+            "level": 7,
+            "planting": 10,
+            "harvesting": 11.5,
+            "first": 20,
+            "stages": 4,
+            "seeds": 3,
+            "odds": [107, 180]
+        },
+        "tomato": {
+            "kind": "allotment",
+            "seed": "rs:tomato_seed",
+            "produce": "rs:tomato",
+            "level": 12,
+            "planting": 12.5,
+            "harvesting": 14,
+            "first": 27,
+            "stages": 4,
+            "seeds": 3,
+            "odds": [112, 180]
+        },
+        "sweetcorn": {
+            "kind": "allotment",
+            "seed": "rs:sweetcorn_seed",
+            "produce": "rs:sweetcorn:5986",
+            "level": 20,
+            "planting": 17,
+            "harvesting": 19,
+            "first": 34,
+            "stages": 6,
+            "seeds": 3,
+            "odds": [88, 180]
+        },
+        "strawberry": {
+            "kind": "allotment",
+            "seed": "rs:strawberry_seed",
+            "produce": "rs:strawberry",
+            "level": 31,
+            "planting": 26,
+            "harvesting": 29,
+            "first": 43,
+            "stages": 6,
+            "seeds": 3,
+            "odds": [103, 180]
+        },
+        "watermelon": {
+            "kind": "allotment",
+            "seed": "rs:watermelon_seed",
+            "produce": "rs:watermelon",
+            "level": 47,
+            "planting": 48.5,
+            "harvesting": 54.5,
+            "first": 52,
+            "stages": 8,
+            "seeds": 3,
+            "odds": [126, 180]
+        },
+        "marigold": {
+            "kind": "flower",
+            "seed": "rs:marigold_seed",
+            "produce": "rs:marigolds",
+            "level": 2,
+            "planting": 8.5,
+            "harvesting": 47,
+            "first": 8,
+            "stages": 4,
+            "seeds": 1,
+            "amount": 1,
+            "protects": ["onion", "potato", "tomato"]
+        },
+        "rosemary": {
+            "kind": "flower",
+            "seed": "rs:rosemary_seed",
+            "produce": "rs:rosemary",
+            "level": 11,
+            "planting": 12,
+            "harvesting": 66.5,
+            "first": 13,
+            "stages": 4,
+            "seeds": 1,
+            "amount": 1,
+            "protects": ["cabbage"]
+        },
+        "nasturtium": {
+            "kind": "flower",
+            "seed": "rs:nasturtium_seed",
+            "produce": "rs:nasturtiums",
+            "level": 24,
+            "planting": 19.5,
+            "harvesting": 111,
+            "first": 18,
+            "stages": 4,
+            "seeds": 1,
+            "amount": 1,
+            "protects": ["watermelon"]
+        },
+        "woad": {
+            "kind": "flower",
+            "seed": "rs:woad_seed",
+            "produce": "rs:woad_leaf",
+            "level": 25,
+            "planting": 20.5,
+            "harvesting": 115.5,
+            "first": 23,
+            "stages": 4,
+            "seeds": 1,
+            "amount": 3
+        },
+        "limpwurt": {
+            "kind": "flower",
+            "seed": "rs:limpwurt_seed",
+            "produce": "rs:limpwurt_root",
+            "level": 26,
+            "planting": 21.5,
+            "harvesting": 120,
+            "first": 28,
+            "stages": 4,
+            "seeds": 1,
+            "amount": 3
+        },
+        "guam": {
+            "kind": "herb",
+            "seed": "rs:guam_seed",
+            "produce": "rs:grimy_guam",
+            "level": 9,
+            "planting": 11,
+            "harvesting": 12.5,
+            "first": 4,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [25, 80],
+            "ill": 128,
+            "dead": 170
+        },
+        "marrentill": {
+            "kind": "herb",
+            "seed": "rs:marrentill_seed",
+            "produce": "rs:grimy_marrentill",
+            "level": 14,
+            "planting": 13.5,
+            "harvesting": 15,
+            "first": 11,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [28, 80],
+            "ill": 131,
+            "dead": 170
+        },
+        "tarromin": {
+            "kind": "herb",
+            "seed": "rs:tarromin_seed",
+            "produce": "rs:grimy_tarromin",
+            "level": 19,
+            "planting": 16,
+            "harvesting": 18,
+            "first": 18,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [31, 80],
+            "ill": 134,
+            "dead": 170
+        },
+        "harralander": {
+            "kind": "herb",
+            "seed": "rs:harralander_seed",
+            "produce": "rs:grimy_harralander",
+            "level": 26,
+            "planting": 21.5,
+            "harvesting": 24,
+            "first": 25,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [36, 80],
+            "ill": 137,
+            "dead": 170
+        },
+        "ranarr": {
+            "kind": "herb",
+            "seed": "rs:ranarr_seed",
+            "produce": "rs:grimy_ranarr",
+            "level": 32,
+            "planting": 27,
+            "harvesting": 30.5,
+            "first": 32,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [39, 80],
+            "ill": 140,
+            "dead": 170
+        },
+        "toadflax": {
+            "kind": "herb",
+            "seed": "rs:toadflax_seed",
+            "produce": "rs:grimy_toadflax",
+            "level": 38,
+            "planting": 34,
+            "harvesting": 38.5,
+            "first": 39,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [43, 80],
+            "ill": 143,
+            "dead": 170
+        },
+        "irit": {
+            "kind": "herb",
+            "seed": "rs:irit_seed",
+            "produce": "rs:grimy_irit",
+            "level": 44,
+            "planting": 43,
+            "harvesting": 48.5,
+            "first": 46,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [46, 80],
+            "ill": 146,
+            "dead": 170
+        },
+        "avantoe": {
+            "kind": "herb",
+            "seed": "rs:avantoe_seed",
+            "produce": "rs:grimy_avantoe",
+            "level": 50,
+            "planting": 54.5,
+            "harvesting": 61.5,
+            "first": 53,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [50, 80],
+            "ill": 149,
+            "dead": 170
+        },
+        "kwuarm": {
+            "kind": "herb",
+            "seed": "rs:kwuarm_seed",
+            "produce": "rs:grimy_kwuarm",
+            "level": 56,
+            "planting": 69,
+            "harvesting": 78,
+            "first": 68,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [54, 80],
+            "ill": 152,
+            "dead": 170
+        },
+        "snapdragon": {
+            "kind": "herb",
+            "seed": "rs:snapdragon_seed",
+            "produce": "rs:grimy_snapdragon",
+            "level": 62,
+            "planting": 87.5,
+            "harvesting": 98.5,
+            "first": 75,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [57, 80],
+            "ill": 155,
+            "dead": 170
+        },
+        "cadantine": {
+            "kind": "herb",
+            "seed": "rs:cadantine_seed",
+            "produce": "rs:grimy_cadantine",
+            "level": 67,
+            "planting": 106.5,
+            "harvesting": 120,
+            "first": 82,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [60, 80],
+            "ill": 158,
+            "dead": 170
+        },
+        "lantadyme": {
+            "kind": "herb",
+            "seed": "rs:lantadyme_seed",
+            "produce": "rs:grimy_lantadyme",
+            "level": 73,
+            "planting": 134.5,
+            "harvesting": 151.5,
+            "first": 89,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [64, 80],
+            "ill": 161,
+            "dead": 170
+        },
+        "dwarf weed": {
+            "kind": "herb",
+            "seed": "rs:dwarf_weed_seed",
+            "produce": "rs:grimy_dwarf_weed",
+            "level": 79,
+            "planting": 170.5,
+            "harvesting": 192,
+            "first": 96,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [67, 80],
+            "ill": 164,
+            "dead": 170
+        },
+        "torstol": {
+            "kind": "herb",
+            "seed": "rs:torstol_seed",
+            "produce": "rs:grimy_torstol",
+            "level": 85,
+            "planting": 199.5,
+            "harvesting": 224.5,
+            "first": 103,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [71, 80],
+            "ill": 167,
+            "dead": 170
+        },
+        "goutweed": {
+            "kind": "herb",
+            "seed": "rs:gout_tuber",
+            "produce": "rs:goutweed",
+            "level": 29,
+            "planting": 105,
+            "harvesting": 45,
+            "first": 192,
+            "stages": 4,
+            "seeds": 1,
+            "odds": [39, 80],
+            "ill": 198,
+            "dead": 201
+        },
+        "barley": {
+            "kind": "hops",
+            "seed": "rs:barley_seed",
+            "produce": "rs:barley",
+            "level": 3,
+            "planting": 8.5,
+            "harvesting": 9.5,
+            "first": 49,
+            "stages": 4,
+            "seeds": 4,
+            "odds": [103, 180]
+        },
+        "hammerstone": {
+            "kind": "hops",
+            "seed": "rs:hammerstone_seed",
+            "produce": "rs:hammerstone_hops",
+            "level": 4,
+            "planting": 9,
+            "harvesting": 10,
+            "first": 4,
+            "stages": 4,
+            "seeds": 4,
+            "odds": [104, 180]
+        },
+        "asgarnian": {
+            "kind": "hops",
+            "seed": "rs:asgarnian_seed",
+            "produce": "rs:asgarnian_hops",
+            "level": 8,
+            "planting": 10.5,
+            "harvesting": 12,
+            "first": 11,
+            "stages": 5,
+            "seeds": 4,
+            "odds": [108, 180]
+        },
+        "jute": {
+            "kind": "hops",
+            "seed": "rs:jute_seed",
+            "produce": "rs:jute_fibre",
+            "level": 13,
+            "planting": 13,
+            "harvesting": 14.5,
+            "first": 56,
+            "stages": 5,
+            "seeds": 4,
+            "odds": [113, 180]
+        },
+        "yanillian": {
+            "kind": "hops",
+            "seed": "rs:yanillian_seed",
+            "produce": "rs:yanillian_hops",
+            "level": 16,
+            "planting": 14.5,
+            "harvesting": 16,
+            "first": 19,
+            "stages": 6,
+            "seeds": 4,
+            "odds": [116, 180]
+        },
+        "krandorian": {
+            "kind": "hops",
+            "seed": "rs:krandorian_seed",
+            "produce": "rs:krandorian_hops",
+            "level": 21,
+            "planting": 17.5,
+            "harvesting": 19.5,
+            "first": 28,
+            "stages": 7,
+            "seeds": 4,
+            "odds": [121, 180]
+        },
+        "wildblood": {
+            "kind": "hops",
+            "seed": "rs:wildblood_seed",
+            "produce": "rs:wildblood_hops",
+            "level": 28,
+            "planting": 23,
+            "harvesting": 26,
+            "first": 38,
+            "stages": 8,
+            "seeds": 4,
+            "odds": [128, 180]
+        },
+        "oak": {
+            "kind": "tree",
+            "seed": "rs:acorn",
+            "level": 15,
+            "planting": 14,
+            "checking": 467.3,
+            "first": 8,
+            "stages": 4,
+            "seeds": 1,
+            "grown": 13,
+            "check": 12,
+            "stump": 14,
+            "ill": 73,
+            "dead": 137,
+            "pot": {
+                "sown": "rs:oak_seedling",
+                "watered": "rs:oak_seedling:5364",
+                "sapling": "rs:oak_sapling"
+            },
+            "roots": "rs:oak_roots",
+            "logs": "rs:oak_logs"
+        },
+        "willow": {
+            "kind": "tree",
+            "seed": "rs:willow_seed",
+            "level": 30,
+            "planting": 25,
+            "checking": 1456.3,
+            "first": 15,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 22,
+            "check": 21,
+            "stump": 23,
+            "ill": 80,
+            "dead": 144,
+            "pot": {
+                "sown": "rs:willow_seedling",
+                "watered": "rs:willow_seedling:5365",
+                "sapling": "rs:willow_sapling"
+            },
+            "roots": "rs:willow_roots",
+            "cuts": {
+                "item": "rs:willow_branch",
+                "holds": 6,
+                "minutes": 5
+            },
+            "logs": "rs:willow_logs"
+        },
+        "maple": {
+            "kind": "tree",
+            "seed": "rs:maple_seed",
+            "level": 45,
+            "planting": 45,
+            "checking": 3403.4,
+            "first": 24,
+            "stages": 8,
+            "seeds": 1,
+            "grown": 33,
+            "check": 32,
+            "stump": 34,
+            "ill": 89,
+            "dead": 153,
+            "pot": {
+                "sown": "rs:maple_seedling",
+                "watered": "rs:maple_seedling:5366",
+                "sapling": "rs:maple_sapling"
+            },
+            "roots": "rs:maple_roots",
+            "illness": 13,
+            "logs": "rs:maple_logs"
+        },
+        "yew": {
+            "kind": "tree",
+            "seed": "rs:yew_seed",
+            "level": 60,
+            "planting": 81,
+            "checking": 7069.9,
+            "first": 35,
+            "stages": 10,
+            "seeds": 1,
+            "grown": 46,
+            "check": 45,
+            "stump": 47,
+            "ill": 100,
+            "dead": 164,
+            "pot": {
+                "sown": "rs:yew_seedling",
+                "watered": "rs:yew_seedling:5367",
+                "sapling": "rs:yew_sapling"
+            },
+            "roots": "rs:yew_roots",
+            "logs": "rs:yew_logs"
+        },
+        "magic": {
+            "kind": "tree",
+            "seed": "rs:magic_seed",
+            "level": 75,
+            "planting": 145.5,
+            "checking": 13768.3,
+            "first": 48,
+            "stages": 12,
+            "seeds": 1,
+            "grown": 61,
+            "check": 60,
+            "stump": 62,
+            "ill": 113,
+            "dead": 177,
+            "pot": {
+                "sown": "rs:magic_seedling",
+                "watered": "rs:magic_seedling:5368",
+                "sapling": "rs:magic_sapling",
+                "called": "magic tree sapling"
+            },
+            "roots": "rs:magic_roots",
+            "illness": 9,
+            "logs": "rs:magic_logs"
+        },
+        "apple": {
+            "kind": "fruit tree",
+            "seed": "rs:apple_tree_seed",
+            "produce": "rs:cooking_apple",
+            "level": 27,
+            "planting": 22,
+            "harvesting": 8.5,
+            "checking": 1199.5,
+            "first": 8,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 14,
+            "check": 34,
+            "stump": 33,
+            "ill": 21,
+            "dead": 27,
+            "bears": {
+                "holds": 6,
+                "minutes": 40
+            },
+            "pot": {
+                "sown": "rs:apple_seedling",
+                "watered": "rs:apple_seedling:5488",
+                "sapling": "rs:apple_sapling",
+                "called": "apple tree sapling"
+            }
+        },
+        "banana": {
+            "kind": "fruit tree",
+            "seed": "rs:banana_tree_seed",
+            "produce": "rs:banana",
+            "level": 33,
+            "planting": 28,
+            "harvesting": 10.5,
+            "checking": 1750.5,
+            "first": 35,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 41,
+            "check": 61,
+            "stump": 60,
+            "ill": 48,
+            "dead": 54,
+            "bears": {
+                "holds": 6,
+                "minutes": 40
+            },
+            "pot": {
+                "sown": "rs:banana_seedling",
+                "watered": "rs:banana_seedling:5489",
+                "sapling": "rs:banana_sapling",
+                "called": "banana tree sapling"
+            }
+        },
+        "orange": {
+            "kind": "fruit tree",
+            "seed": "rs:orange_tree_seed",
+            "produce": "rs:orange",
+            "level": 39,
+            "planting": 35.5,
+            "harvesting": 13.5,
+            "checking": 2470.2,
+            "first": 72,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 78,
+            "check": 98,
+            "stump": 97,
+            "ill": 85,
+            "dead": 91,
+            "bears": {
+                "holds": 6,
+                "minutes": 40
+            },
+            "pot": {
+                "sown": "rs:orange_seedling",
+                "watered": "rs:orange_seedling:5490",
+                "sapling": "rs:orange_sapling",
+                "called": "orange tree sapling"
+            }
+        },
+        "curry": {
+            "kind": "fruit tree",
+            "seed": "rs:curry_tree_seed",
+            "produce": "rs:curry_leaf",
+            "level": 42,
+            "planting": 40,
+            "harvesting": 15,
+            "checking": 2906.9,
+            "first": 99,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 105,
+            "check": 125,
+            "stump": 124,
+            "ill": 112,
+            "dead": 118,
+            "bears": {
+                "holds": 6,
+                "minutes": 40
+            },
+            "pot": {
+                "sown": "rs:curry_seedling",
+                "watered": "rs:curry_seedling:5491",
+                "sapling": "rs:curry_sapling",
+                "called": "curry tree sapling"
+            }
+        },
+        "pineapple": {
+            "kind": "fruit tree",
+            "seed": "rs:pineapple_seed",
+            "produce": "rs:pineapple",
+            "level": 51,
+            "planting": 57,
+            "harvesting": 21.5,
+            "checking": 4605.7,
+            "first": 136,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 142,
+            "check": 162,
+            "stump": 161,
+            "ill": 149,
+            "dead": 155,
+            "bears": {
+                "holds": 6,
+                "minutes": 40
+            },
+            "pot": {
+                "sown": "rs:pineapple_seedling",
+                "watered": "rs:pineapple_seedling:5492",
+                "sapling": "rs:pineapple_sapling",
+                "called": "pineapple tree sapling"
+            }
+        },
+        "papaya": {
+            "kind": "fruit tree",
+            "seed": "rs:papaya_tree_seed",
+            "produce": "rs:papaya_fruit",
+            "level": 57,
+            "planting": 72,
+            "harvesting": 27,
+            "checking": 6146.4,
+            "first": 163,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 169,
+            "check": 189,
+            "stump": 188,
+            "ill": 176,
+            "dead": 182,
+            "bears": {
+                "holds": 6,
+                "minutes": 40
+            },
+            "pot": {
+                "sown": "rs:papaya_seedling",
+                "watered": "rs:papaya_seedling:5493",
+                "sapling": "rs:papaya_sapling",
+                "called": "papaya tree sapling"
+            }
+        },
+        "palm": {
+            "kind": "fruit tree",
+            "seed": "rs:palm_tree_seed",
+            "produce": "rs:coconut",
+            "level": 68,
+            "planting": 110.5,
+            "harvesting": 41.5,
+            "checking": 10150.1,
+            "first": 200,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 206,
+            "check": 226,
+            "stump": 225,
+            "ill": 213,
+            "dead": 219,
+            "bears": {
+                "holds": 6,
+                "minutes": 40
+            },
+            "pot": {
+                "sown": "rs:palm_seedling",
+                "watered": "rs:palm_seedling:5494",
+                "sapling": "rs:palm_sapling",
+                "called": "palm tree sapling"
+            }
+        },
+        "redberry": {
+            "kind": "bush",
+            "seed": "rs:redberry_seed",
+            "produce": "rs:redberries",
+            "level": 10,
+            "planting": 11.5,
+            "harvesting": 4.5,
+            "checking": 64,
+            "first": 5,
+            "stages": 5,
+            "seeds": 1,
+            "grown": 10,
+            "check": 250,
+            "ill": 70,
+            "dead": 134,
+            "bears": {
+                "holds": 4,
+                "minutes": 20
+            }
+        },
+        "cadavaberry": {
+            "kind": "bush",
+            "seed": "rs:cadavaberry_seed",
+            "produce": "rs:cadava_berries",
+            "level": 22,
+            "planting": 18,
+            "harvesting": 7,
+            "checking": 102.5,
+            "first": 15,
+            "stages": 6,
+            "seeds": 1,
+            "grown": 21,
+            "check": 251,
+            "ill": 80,
+            "dead": 144,
+            "bears": {
+                "holds": 4,
+                "minutes": 20
+            }
+        },
+        "dwellberry": {
+            "kind": "bush",
+            "seed": "rs:dwellberry_seed",
+            "produce": "rs:dwellberries",
+            "level": 36,
+            "planting": 31.5,
+            "harvesting": 12,
+            "checking": 177.5,
+            "first": 26,
+            "stages": 7,
+            "seeds": 1,
+            "grown": 33,
+            "check": 252,
+            "ill": 91,
+            "dead": 155,
+            "bears": {
+                "holds": 4,
+                "minutes": 20
+            }
+        },
+        "jangerberry": {
+            "kind": "bush",
+            "seed": "rs:jangerberry_seed",
+            "produce": "rs:jangerberries",
+            "level": 48,
+            "planting": 50.5,
+            "harvesting": 19,
+            "checking": 284.5,
+            "first": 38,
+            "stages": 8,
+            "seeds": 1,
+            "grown": 46,
+            "check": 253,
+            "ill": 103,
+            "dead": 167,
+            "bears": {
+                "holds": 4,
+                "minutes": 20
+            }
+        },
+        "whiteberry": {
+            "kind": "bush",
+            "seed": "rs:whiteberry_seed",
+            "produce": "rs:white_berries",
+            "level": 59,
+            "planting": 78,
+            "harvesting": 29,
+            "checking": 437.5,
+            "first": 51,
+            "stages": 8,
+            "seeds": 1,
+            "grown": 59,
+            "check": 254,
+            "ill": 116,
+            "dead": 180,
+            "bears": {
+                "holds": 4,
+                "minutes": 20
+            }
+        },
+        "poison ivy": {
+            "kind": "bush",
+            "seed": "rs:poison_ivy_seed",
+            "produce": "rs:poisonivy_berries",
+            "level": 70,
+            "planting": 120,
+            "harvesting": 45,
+            "checking": 674,
+            "first": 197,
+            "stages": 8,
+            "seeds": 1,
+            "grown": 205,
+            "check": 255,
+            "ill": 210,
+            "dead": 217,
+            "bears": {
+                "holds": 4,
+                "minutes": 20
+            }
+        },
+        "cactus": {
+            "kind": "cactus",
+            "seed": "rs:cactus_seed",
+            "produce": "rs:cactus_spine",
+            "level": 55,
+            "planting": 66.5,
+            "harvesting": 25,
+            "checking": 374,
+            "first": 8,
+            "stages": 7,
+            "seeds": 1,
+            "grown": 15,
+            "check": 31,
+            "ill": 19,
+            "dead": 25,
+            "bears": {
+                "holds": 3,
+                "minutes": 20
+            }
+        },
+        "bittercap mushroom": {
+            "kind": "mushroom",
+            "seed": "rs:mushroom_spore",
+            "produce": "rs:mushroom",
+            "level": 53,
+            "planting": 61.5,
+            "harvesting": 57.7,
+            "first": 4,
+            "stages": 6,
+            "seeds": 1,
+            "ill": 16,
+            "dead": 21,
+            "picks": 6
+        },
+        "belladonna": {
+            "kind": "belladonna",
+            "seed": "rs:belladonna_seed",
+            "produce": "rs:nightshade",
+            "level": 63,
+            "planting": 91,
+            "harvesting": 512,
+            "first": 4,
+            "stages": 4,
+            "seeds": 1,
+            "ill": 9,
+            "dead": 12,
+            "amount": 1
+        },
+        "calquat": {
+            "kind": "calquat",
+            "seed": "rs:calquat_tree_seed",
+            "produce": "rs:calquat_fruit",
+            "level": 72,
+            "planting": 129.5,
+            "harvesting": 48.5,
+            "checking": 12096,
+            "first": 4,
+            "stages": 8,
+            "seeds": 1,
+            "grown": 12,
+            "check": 34,
+            "ill": 19,
+            "dead": 26,
+            "bears": {
+                "holds": 6,
+                "minutes": 40
+            },
+            "pot": {
+                "sown": "rs:calquat_seedling",
+                "watered": "rs:calquat_seedling:5495",
+                "sapling": "rs:calquat_sapling",
+                "called": "calquat tree sapling"
+            }
+        },
+        "spirit tree": {
+            "kind": "spirit tree",
+            "seed": "rs:spirit_seed",
+            "level": 83,
+            "planting": 199.5,
+            "checking": 19301.8,
+            "first": 8,
+            "stages": 12,
+            "seeds": 1,
+            "grown": 20,
+            "check": 44,
+            "ill": 21,
+            "dead": 32,
+            "pot": {
+                "sown": "rs:spirit_seedling",
+                "watered": "rs:spirit_seedling:5369",
+                "sapling": "rs:spirit_sapling",
+                "called": "Spirit Tree sapling"
+            },
+            "roots": "rs:spirit_roots"
+        }
+    },
+    "scarecrow": {
+        "item": "rs:scarecrow",
+        "value": 36,
+        "protects": ["sweetcorn"]
+    },
+    "bins": [
+        {
+            "object": "rs:object/7836",
+            "varbit": 740,
+            "field": "Falador"
+        },
+        {
+            "object": "rs:object/7837",
+            "varbit": 741,
+            "field": "Catherby"
+        },
+        {
+            "object": "rs:object/7838",
+            "varbit": 742,
+            "field": "Port Phasmatys"
+        },
+        {
+            "object": "rs:object/7839",
+            "varbit": 743,
+            "field": "Ardougne"
+        }
+    ],
+    "rots": {
+        "___source": "Jagex's manual, article 1875 (2 November 2006), both lists. A herb goes in whether it has been identified or not: ours.",
+        "compost": [
+            "rs:weeds",
+            "rs:barley",
+            "rs:hammerstone_hops",
+            "rs:asgarnian_hops",
+            "rs:jute_fibre",
+            "rs:yanillian_hops",
+            "rs:krandorian_hops",
+            "rs:wildblood_hops",
+            "rs:marigolds",
+            "rs:rosemary",
+            "rs:nasturtiums",
+            "rs:woad_leaf",
+            "rs:limpwurt_root",
+            "rs:dwellberries",
+            "rs:redberries",
+            "rs:cadava_berries",
+            "rs:potato",
+            "rs:cabbage",
+            "rs:onion",
+            "rs:tomato",
+            "rs:strawberry",
+            "rs:sweetcorn:5986",
+            "rs:guam_leaf",
+            "rs:grimy_guam",
+            "rs:marrentill",
+            "rs:grimy_marrentill",
+            "rs:tarromin",
+            "rs:grimy_tarromin",
+            "rs:harralander",
+            "rs:grimy_harralander",
+            "rs:goutweed",
+            "rs:ranarr_weed",
+            "rs:grimy_ranarr",
+            "rs:irit_leaf",
+            "rs:grimy_irit",
+            "rs:cooking_apple",
+            "rs:banana",
+            "rs:orange",
+            "rs:curry_leaf"
+        ],
+        "supercompost": [
+            "rs:oak_roots",
+            "rs:willow_roots",
+            "rs:maple_roots",
+            "rs:yew_roots",
+            "rs:magic_roots",
+            "rs:pineapple",
+            "rs:watermelon",
+            "rs:coconut",
+            "rs:papaya_fruit",
+            "rs:mushroom",
+            "rs:poisonivy_berries",
+            "rs:jangerberries",
+            "rs:white_berries",
+            "rs:avantoe",
+            "rs:grimy_avantoe",
+            "rs:kwuarm",
+            "rs:grimy_kwuarm",
+            "rs:snapdragon",
+            "rs:grimy_snapdragon",
+            "rs:cadantine",
+            "rs:grimy_cadantine",
+            "rs:lantadyme",
+            "rs:grimy_lantadyme",
+            "rs:dwarf_weed",
+            "rs:grimy_dwarf_weed",
+            "rs:torstol",
+            "rs:grimy_torstol",
+            "rs:toadflax",
+            "rs:grimy_toadflax"
+        ]
+    },
+    "gardeners": {
+        "rs:elstan": ["rs:object/8550", "rs:object/8551"],
+        "rs:dantaera": ["rs:object/8552", "rs:object/8553"],
+        "rs:kragen": ["rs:object/8554", "rs:object/8555"],
+        "rs:lyra": ["rs:object/8556", "rs:object/8557"],
+        "rs:rhonen": ["rs:object/8176"],
+        "rs:francis": ["rs:object/8174"],
+        "rs:selena": ["rs:object/8173"],
+        "rs:vasquen": ["rs:object/8175"],
+        "rs:alain": ["rs:object/8388"],
+        "rs:heskel": ["rs:object/8389"],
+        "rs:treznor": ["rs:object/8390"],
+        "rs:fayeth": ["rs:object/8391"],
+        "rs:bolongo": ["rs:object/7962"],
+        "rs:gileth": ["rs:object/7963"],
+        "rs:garth": ["rs:object/7964"],
+        "rs:ellena": ["rs:object/7965"],
+        "rs:dreven": ["rs:object/7577"],
+        "rs:taria": ["rs:object/7578"],
+        "rs:rhazien": ["rs:object/7579"],
+        "rs:torrell": ["rs:object/7580"],
+        "rs:frizzy_skernip": ["rs:object/8338"],
+        "rs:yulf_squecks": ["rs:object/8382"],
+        "rs:praistan_ebola": ["rs:object/8383"]
+    },
+    "charges": {
+        "potato": { "items": { "rs:compost": 2 }, "called": "2 buckets of compost" },
+        "onion": { "items": { "rs:potatoes_10": 1 }, "called": "one sack of potatoes" },
+        "cabbage": { "items": { "rs:onions_10": 1 }, "called": "one sack of onions" },
+        "tomato": { "items": { "rs:cabbages_10": 2 }, "called": "2 sacks of cabbages" },
+        "sweetcorn": { "items": { "rs:jute_fibre": 10 }, "called": "10 jute fibres" },
+        "strawberry": { "items": { "rs:apples_5": 1 }, "called": "one basket of apples" },
+        "watermelon": { "items": { "rs:curry_leaf": 10 }, "called": "10 curry leaves" },
+        "hammerstone": { "items": { "rs:marigolds": 1 }, "called": "one bunch of marigolds" },
+        "asgarnian": { "items": { "rs:onions_10": 1 }, "called": "one sack of onions" },
+        "yanillian": { "items": { "rs:tomatoes_5": 1 }, "called": "one basket of tomatoes" },
+        "krandorian": { "items": { "rs:cabbages_10": 3 }, "called": "3 sacks of cabbages" },
+        "wildblood": { "items": { "rs:nasturtiums": 1 }, "called": "one bunch of nasturtiums" },
+        "barley": { "items": { "rs:compost": 3 }, "called": "3 buckets of compost" },
+        "jute": { "items": { "rs:barley_malt": 6 }, "called": "6 handfuls of barley malt" },
+        "oak": { "items": { "rs:tomatoes_5": 1 }, "called": "one basket of tomatoes" },
+        "willow": { "items": { "rs:apples_5": 1 }, "called": "one basket of apples" },
+        "maple": { "items": { "rs:oranges_5": 1 }, "called": "one basket of oranges" },
+        "yew": { "items": { "rs:cactus_spine": 10 }, "called": "10 cactus spines" },
+        "magic": { "items": { "rs:coconut": 25 }, "called": "25 coconuts" },
+        "redberry": { "items": { "rs:cabbages_10": 4 }, "called": "4 sacks of cabbages" },
+        "cadavaberry": { "items": { "rs:tomatoes_5": 3 }, "called": "3 baskets of tomatoes" },
+        "dwellberry": { "items": { "rs:strawberries_5": 3 }, "called": "3 baskets of strawberries" },
+        "jangerberry": { "items": { "rs:watermelon": 6 }, "called": "6 watermelons" },
+        "whiteberry": { "items": { "rs:mushroom": 8 }, "called": "8 Bittercap mushrooms" },
+        "poison ivy": { "items": { "rs:coconut": 15 }, "called": "15 coconuts" },
+        "apple": { "items": { "rs:sweetcorn:5986": 9 }, "called": "9 sweetcorn" },
+        "banana": { "items": { "rs:apples_5": 4 }, "called": "4 baskets of apples" },
+        "orange": { "items": { "rs:strawberries_5": 3 }, "called": "3 baskets of strawberries" },
+        "curry": { "items": { "rs:bananas_5": 5 }, "called": "5 baskets of bananas" },
+        "pineapple": { "items": { "rs:watermelon": 10 }, "called": "10 watermelons" },
+        "papaya": { "items": { "rs:pineapple": 10 }, "called": "10 pineapples" },
+        "palm": { "items": { "rs:papaya_fruit": 15 }, "called": "15 papaya fruit" },
+        "spirit tree": {
+            "items": { "rs:monkey_nuts": 5, "rs:monkey_bar": 1, "rs:ground_tooth": 1 },
+            "called": "5 monkey nuts, a monkey bar and a ground-up Suqah tooth"
+        }
+    },
+    "containers": {
+        "___source": "Jagex's manual, article 1876 (2 November 2006): ten to a sack, five to a basket, and what goes into which.",
+        "rs:empty_sack": {
+            "called": "sack",
+            "holds": 10,
+            "of": {
+                "rs:potato": "rs:potatoes",
+                "rs:onion": "rs:onions",
+                "rs:cabbage": "rs:cabbages"
+            }
+        },
+        "rs:basket": {
+            "called": "basket",
+            "holds": 5,
+            "of": {
+                "rs:cooking_apple": "rs:apples",
+                "rs:orange": "rs:oranges",
+                "rs:tomato": "rs:tomatoes",
+                "rs:strawberry": "rs:strawberries",
+                "rs:banana": "rs:bananas"
+            }
+        }
+    }
+}

@@ -44,7 +44,7 @@ export const stepThrough = (player: Player, to: Position): void => {
  * Waits for the player's turn in the tick coming, for a door asked for between two ticks (a box answered, a button clicked): the
  * game plays that click in the coming tick, and only in their turn can the player take the step.
  */
-const onTheirTurn = async (player: Player): Promise<void> => {
+export const onTheirTurn = async (player: Player): Promise<void> => {
     if (!turnClock.inProgress) {
         await player.delayManager.applyDelay(1);
     }

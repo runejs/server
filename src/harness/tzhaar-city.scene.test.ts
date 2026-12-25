@@ -66,13 +66,7 @@ describe("the TzHaar's city", () => {
         for (let tick = 1; tick < 30; tick++) {
             const [x, y] = at();
             const { observations } = await time.advance(1);
-            lines.push(
-                ...observations
-                    .filter(seen => seen.type === 'message.ReceiveChatboxMessage')
-                    .map(seen => String(seen.message))
-                    // A place's song, unlocked on arrival
-                    .filter(line => !line.startsWith('You have unlocked a new music track')),
-            );
+            lines.push(...observations.filter(seen => seen.type === 'message.ReceiveChatboxMessage').map(seen => String(seen.message)));
             const moved = Math.max(Math.abs(at()[0] - x), Math.abs(at()[1] - y));
             if (moved > 100) {
                 return { to: at(), after: lastStep ? tick - lastStep : null, lines };

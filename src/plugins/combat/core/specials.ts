@@ -1,9 +1,8 @@
 import type { ItemDetails } from '@engine/config/item-config';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
-import { isNpc } from '@engine/world/actor/util';
 import { attackStyleTables, weaponStyleOf } from './attack-styles';
-import { npcSoundsOf, playFightSound } from './sounds';
+import { playFightSound } from './sounds';
 import { wieldedWeapon } from './weapons';
 
 /**
@@ -47,8 +46,8 @@ export interface SpecialShow {
 const GRAPHIC_HEIGHT = 96;
 
 /**
- * Shows a special: its animation and graphic, its sound to the attacker and to a player it strikes, and to the attacker the cry of
- * an NPC, at once as with a plain blow. Recorded in OSRS: 63 of 63 of the dragon dagger's, 42 of 42 of the battleaxe's and 20 of 20
+ * Shows a special: its animation and graphic, and its sound to the attacker and to a player it strikes. An NPC cries out as the hit
+ * lands, as from any blow (hits.ts). Recorded in OSRS: 63 of 63 of the dragon dagger's, 42 of 42 of the battleaxe's and 20 of 20
  * of the halberd's have theirs, in the tick of the animation; the others' are Lost City 377's (specwep.rs2, specs/).
  */
 export const showSpecial = (attacker: Player, target: Actor | null, show: SpecialShow): void => {
@@ -60,9 +59,6 @@ export const showSpecial = (attacker: Player, target: Actor | null, show: Specia
         return;
     }
     playFightSound([target], show.targetHears ?? show.sound);
-    if (isNpc(target)) {
-        playFightSound([attacker], npcSoundsOf(target).defend);
-    }
 };
 
 const handlers = new Map<string, SpecialAttackHandler>();
@@ -117,6 +113,29 @@ export const setSpecialArmed = (player: Player, armed: boolean): void => {
     player.outgoingPackets.updateClientConfig(SPECIAL_ARMED_VARP, armed ? 1 : 0);
 };
 
+/** Content's refusal of special attacks where the player is, as the line that says so, or undefined to let them be (a duel). */
+export type SpecialRule = (player: Player) => string | undefined;
+
+const specialRules = new Map<string, SpecialRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setSpecialRule = (name: string, rule: SpecialRule): void => {
+    specialRules.set(name, rule);
+};
+
+/** Whether a rule refuses the player's special, saying so and disarming it. */
+const specialRefused = (player: Player): boolean => {
+    for (const rule of specialRules.values()) {
+        const refusal = rule(player);
+        if (refusal !== undefined) {
+            player.sendMessage(refusal);
+            setSpecialArmed(player, false);
+            return true;
+        }
+    }
+    return false;
+};
+
 /** Whether the player has a special armed that is made between swings, and the energy for it. */
 export const strikesBetweenSwings = (player: Player): boolean => {
     const special = isSpecialArmed(player) ? specialOf(wieldedWeapon(player)) : undefined;
@@ -142,7 +161,7 @@ const spendSpecialEnergy = (player: Player, special: SpecialAttack): boolean => 
  */
 export const toggleSpecial = async (player: Player): Promise<void> => {
     const special = specialOf(wieldedWeapon(player));
-    if (!special) {
+    if (!special || specialRefused(player)) {
         return;
     }
     const instant = instantHandlers.get(special.key);
@@ -175,7 +194,7 @@ export const showSpecialBar = (player: Player): void => {
  * handler runs, so a handler that awaits cannot be run twice.
  */
 export const takeSpecial = (player: Player): SpecialAttackHandler | null => {
-    if (!isSpecialArmed(player)) {
+    if (!isSpecialArmed(player) || specialRefused(player)) {
         return null;
     }
     const special = specialOf(wieldedWeapon(player));

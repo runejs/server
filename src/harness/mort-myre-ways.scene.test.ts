@@ -6,6 +6,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { clickObject } from './util/object-user';
 import { type Area, placedIn } from './util/there-and-back';
 
 /**
@@ -27,8 +28,7 @@ describe("Mort Myre's ways", () => {
         await time.advance(1);
         const away = (o: { x: number; y: number }) => Math.abs(o.x - start[0]) + Math.abs(o.y - start[1]);
         const [object] = placedIn(SWAMP, [id]).sort((a, b) => away(a) - away(b));
-        const at = new Position(object.x, object.y, object.level);
-        await self().actionPipeline.call('object_interaction', self(), object, config.findObject(id), at, option, true);
+        await clickObject(player, time, object, option);
         await time.advance(14);
     };
     const told = async () => JSON.stringify([await player.interfaces(), (await player.look(0)).chat]);

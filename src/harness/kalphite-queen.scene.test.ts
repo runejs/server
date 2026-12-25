@@ -1,5 +1,7 @@
+import { findNpc } from '@engine/config/config-handler';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { queueHit } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
@@ -54,6 +56,41 @@ describe('the Queen fighting one player, with another beside them', () => {
     });
 });
 
+describe('the Queen with a player at her feet', () => {
+    let scene: Scene;
+    let seen: Observation[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 574, leaveOutNpcSpawns: [] });
+        scene.placePlayer({ at: PLAYER, skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } });
+        const { time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 5000);
+        const her = queen();
+        me.teleport(new Position(her.position.x + 2, her.position.y - 1, her.position.level));
+        turnOn(her, me);
+        seen = (await time.advance(160)).observations;
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it.each([
+        ['claws', 1185, 574],
+        ['jaws', 1184, 563],
+    ])('strikes with her %s (%i), heard as %i', (_part, animation, sound) => {
+        const blows = seen.filter(o => o.type === 'npc.animation' && Number(o.animation) === animation);
+        expect(blows.length).toBeGreaterThan(0);
+        const heard = blows.map(({ tick }) =>
+            seen
+                .filter(o => o.tick === tick && o.type === 'message.PlaySound' && [574, 563].includes(Number(o.soundId)))
+                .map(o => o.soundId),
+        );
+        expect(heard).toEqual(blows.map(() => [sound]));
+    });
+});
+
 describe('the Queen brought down', () => {
     let scene: Scene;
     let seen: Observation[];
@@ -73,12 +110,13 @@ describe('the Queen brought down', () => {
         const drops = jest.spyOn(her.instance, 'spawnWorldItem');
         // A blow that empties her first form, as a player's would
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
-        seen = (await time.advance(24)).observations;
+        seen = (await time.advance(28)).observations;
         after = { key: her.key, hitpoints: hitpointsOf(her) };
         const first = drops.mock.calls.length;
         // And her second
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
-        await time.advance(70);
+        // Her second form's fall and lying, and her time
+        await time.advance(findNpc('rs:kalphite_queen')!.respawnTime! + 20);
         back = queen()?.key;
         dropped = { first, second: drops.mock.calls.length - first };
         drops.mockRestore();
@@ -88,8 +126,9 @@ describe('the Queen brought down', () => {
         await scene.destroy();
     });
 
-    it('dies, cracks open four ticks on and rises in her second form, whole', () => {
+    it('stands four ticks more, dies, cracks open four ticks on and rises in her second form, whole', () => {
         const died = seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1190)!.tick;
+        expect(died - seen.find(o => o.type === 'npc.hit' && o.hitpoints === 0)!.tick).toBe(4);
         expect(seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1187)!.tick).toBe(died + 4);
         expect(seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1181)!.tick).toBe(died + 4);
         expect(after).toEqual({ key: 'rs:kalphite_queen:1160', hitpoints: 255 });

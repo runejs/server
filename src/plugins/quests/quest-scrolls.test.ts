@@ -30,11 +30,22 @@ const SCROLLS: { [questId: string]: string[] } = {
         '12,175 Attack XP',
         '2,175 Thieving XP',
     ],
+    'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
     'rs:goblin_diplomacy': ['You have completed the Goblin Diplomacy Quest!', '5 Quest Points', '200 Crafting XP', 'A gold bar'],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     'rs:black_knights_fortress': ["You have completed Black Knights' Fortress!", '3 Quest Points', '2500 Coins'],
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
+    // Not among those screenshots: ycZSArj7FPE (26 June 2013, 8:26)
+    'rs:lost_city': ['You have completed the Lost City Of Zanaris Quest!', '3 Quest Points', 'Access to Zanaris'],
     'rs:pirates_treasure': ["You have completed the Pirate's Treasure Quest!", '2 Quest Points', "One-Eyed Hector's Treasure", 'Chest'],
+    // Not among those screenshots: _YOX1OcqCvI (18 April 2007, 8:41)
+    'rs:priest_in_peril': [
+        'You have completed the Priest In Peril Quest!',
+        '1 Quest Point',
+        '1406 Prayer XP',
+        'Wolfbane dagger',
+        'Route to Canifis',
+    ],
     'rs:prince_ali_rescue': ['You have completed the Prince Ali Rescue Quest!', '3 Quest Points', '700 coins'],
     'rs:the_restless_ghost': ['You have completed the Restless Ghost Quest!', '1 Quest Point', '1125 Prayer XP'],
     'rs:romeo_and_juliet': ['You have completed the Romeo & Juliet Quest!', '5 Quest Points'],
@@ -55,9 +66,12 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:fight_arena': 260,
     'rs:goblin_diplomacy': 260,
     'rs:imp_catcher': 200,
+    'rs:the_golem': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
+    'rs:lost_city': 260,
     'rs:pirates_treasure': 260,
+    'rs:priest_in_peril': 260,
     'rs:prince_ali_rescue': 260,
     'rs:the_restless_ghost': 200,
     'rs:romeo_and_juliet': 200,
@@ -72,7 +86,8 @@ const PICTURE_SIZES: { [questId: string]: number } = {
  * The jingle each scroll opens with: heard on films of Jagex's restored August 2007 game, 25 February to 23 March 2013 (the series
  * "Old School Runescape Quests" for all of them, Goblin Diplomacy, Ernest and Fight Arena on others too), where one of the three
  * stands out at the scroll's second against the rest of the film (measured 25 December 2026, plans/server/review/quest-sounds.md).
- * Seventeen are on OSRS recordings as well: fourteen the same, and Ernest, Imp Catcher and Doric's Quest others since.
+ * Seventeen are on OSRS recordings as well: fourteen the same, and Ernest, Imp Catcher and Doric's Quest others since. The Golem's is on
+ * no film: OSRS recordings 3333 (t1260) and 1788 (t4402), the same on both.
  */
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
@@ -85,9 +100,17 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:ernest_the_chicken',
         'rs:fight_arena',
         'rs:imp_catcher',
+        'rs:the_golem',
         'rs:the_restless_ghost',
     ],
-    'rs:quest_complete_2': ['rs:goblin_diplomacy', 'rs:pirates_treasure', 'rs:prince_ali_rescue', 'rs:the_knights_sword'],
+    'rs:quest_complete_2': [
+        'rs:goblin_diplomacy',
+        'rs:lost_city',
+        'rs:pirates_treasure',
+        'rs:priest_in_peril',
+        'rs:prince_ali_rescue',
+        'rs:the_knights_sword',
+    ],
     'rs:quest_complete_3': [
         'rs:romeo_and_juliet',
         'rs:rune_mysteries',

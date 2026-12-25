@@ -203,6 +203,6 @@ describe('the way to the Dagannoth Kings', () => {
         const ids = LADDERS.map(({ id }) => id).filter(id => id !== 10229 && id !== 10230);
         const placed = placedIn({ west: 1790, east: 1985, south: 4350, north: 4415 }, ids);
         expect(placed.map(({ objectId }) => objectId).sort()).toEqual([...ids].sort());
-        expect(await thereAndBack(scene, time, placed)).toEqual([]);
+        expect(await thereAndBack(scene, one.client, time, placed)).toEqual([]);
     }, 900_000);
 });

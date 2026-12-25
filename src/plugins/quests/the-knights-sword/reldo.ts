@@ -78,8 +78,6 @@ const questBranches = (player: Player): Branch[] => [
 ];
 
 export const talkToReldo: npcInteractionActionHandler = async ({ player, npc }) => {
-    // The world's Reldo is a nameless multi-NPC: the face and name are those of the Reldo the player sees
-    const shown = player.getMorphedNpcDetails(npc)?.gameId ?? npc.id;
     const branches = [trade, whatDoYouDo, ...questBranches(player)];
-    await dialogue([player, { npc: shown, key: 'reldo' }], [reldo => [Mood.neutral, `Hello stranger.`], options => branches.flat()]);
+    await dialogue([player, { npc, key: 'reldo' }], [reldo => [Mood.neutral, `Hello stranger.`], options => branches.flat()]);
 };

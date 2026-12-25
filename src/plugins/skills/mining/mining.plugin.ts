@@ -1,4 +1,5 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
@@ -80,10 +81,13 @@ const empty = (player: Player, object: LandscapeObject, rock: Rock): void => {
     }
 };
 
+/** What happens on the tick a roll is due: true when the mining is over with it. */
+export type Roll = (player: Player, object: LandscapeObject, rock: Rock) => boolean;
+
 /**
  * A roll is due: Lost City's `get_ore_*` labels. True when the ore came and the action is over.
  */
-const roll = (player: Player, object: LandscapeObject, rock: Rock): boolean => {
+const roll: Roll = (player, object, rock) => {
     const level = player.skills.getLevel(Skill.MINING);
 
     if (rock.kind === 'essence') {
@@ -149,10 +153,10 @@ const nextTick = async (player: Player): Promise<boolean> => {
  *
  * @returns Whether mining goes on.
  */
-const firstSwing = async (player: Player, object: LandscapeObject, rock: Rock): Promise<boolean> => {
+const firstSwing = async (player: Player, object: LandscapeObject, rock: Rock, atRoll: Roll): Promise<boolean> => {
     for (;;) {
         const pickaxe = readyToSwing(player, rock);
-        if (!pickaxe) {
+        if (!pickaxe || (atRoll === roll && skillTurnTaken(player, { work: 'mining', object }))) {
             return false;
         }
         const now = turnClock.tick;
@@ -166,7 +170,7 @@ const firstSwing = async (player: Player, object: LandscapeObject, rock: Rock): 
         }
         player.playAnimation(pickaxe.animation);
         player.sendMessage(MINING_MESSAGES.SWING);
-        return !(due === now && roll(player, object, rock));
+        return !(due === now && atRoll(player, object, rock));
     }
 };
 
@@ -174,7 +178,7 @@ const firstSwing = async (player: Player, object: LandscapeObject, rock: Rock): 
  * Lost City's `mining_continue`, once a tick: the checks, the pick's sound, and on the roll's tick the animation again
  * and the roll. The tick after a roll sets the next one, so rolls come `ticksPerRoll` apart.
  */
-const keepMining = async (player: Player, object: LandscapeObject, rock: Rock): Promise<void> => {
+const keepMining = async (player: Player, object: LandscapeObject, rock: Rock, atRoll: Roll): Promise<void> => {
     while ((await nextTick(player)) && rockStillThere(player, object)) {
         const pickaxe = readyToSwing(player, rock);
         if (!pickaxe) {
@@ -187,10 +191,20 @@ const keepMining = async (player: Player, object: LandscapeObject, rock: Rock): 
             nextRoll.set(player, now + pickaxe.ticksPerRoll - 1);
         } else if (due === now) {
             player.playAnimation(pickaxe.animation);
-            if (roll(player, object, rock)) {
+            if (atRoll(player, object, rock)) {
                 return;
             }
         }
+    }
+};
+
+/**
+ * Mines a rock until it is done with. `atRoll` takes the place of the roll for ore, for a rock that has something else in store; no
+ * event is offered its turns.
+ */
+export const mineAt = async (player: Player, object: LandscapeObject, rock: Rock, atRoll: Roll = roll): Promise<void> => {
+    if (await firstSwing(player, object, rock, atRoll)) {
+        await keepMining(player, object, rock, atRoll);
     }
 };
 
@@ -200,9 +214,7 @@ const mine: objectInteractionActionHandler = async ({ player, object, position }
         return;
     }
     player.face(position);
-    if (await firstSwing(player, object, rock)) {
-        await keepMining(player, object, rock);
-    }
+    await mineAt(player, object, rock);
 };
 
 /** An empty rock keeps its "Mine" option, which only says so (Lost City's `mining_rock_empty` check). */

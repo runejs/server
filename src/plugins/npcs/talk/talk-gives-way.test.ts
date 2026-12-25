@@ -13,8 +13,8 @@ const BEHIND_QUESTS = -20;
 const PASSES_TO_THE_BANK = 'rs:banker:953';
 /** The hooks that answer every option of theirs, whose NPCs are never talked to: fishing spots. */
 const NEVER_TALKED_TO = ['rs:fishing'];
-/** The hooks that say nothing and hand something back, whoever answers: an arena's keeper. */
-const NOT_TALK = ['rs:arenas'];
+/** The hooks that are no talk of an NPC's own: an arena's keeper hands something back, and one whose food is brought takes it. */
+const NOT_TALK = ['rs:arenas', 'rs:gnome_deliveries'];
 
 const isOrdinary = (file: string): boolean => relative(PLUGINS, file).split(sep)[0] !== 'quests';
 const talks = ({ options }: NpcInteractionActionHook): boolean =>
@@ -38,7 +38,11 @@ describe('ordinary talk', () => {
         return (plugin.hooks ?? [])
             .filter(
                 hook =>
-                    hook.type === 'npc_interaction' && talks(hook) && ![...NEVER_TALKED_TO, ...NOT_TALK].includes(plugin.pluginId ?? ''),
+                    hook.type === 'npc_interaction' &&
+                    talks(hook) &&
+                    // Asked ahead of the quests on purpose, and no talk of the NPC's own: a clue scroll's bearer, whom it passes on without one
+                    !hook.first &&
+                    ![...NEVER_TALKED_TO, ...NOT_TALK].includes(plugin.pluginId ?? ''),
             )
             .map(hook => ({ who: `${relative(PLUGINS, file)}: ${[hook.npcs ?? 'everyone'].flat().join(', ')}`, hook }));
     });

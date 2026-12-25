@@ -79,8 +79,8 @@ import {
  * the RuneScape Wiki's page of 18 Nov 2006 (plans: server/review/tutorial-island.md). A character made while
  * `newPlayerStart` is `tutorial` starts here with nothing (player.ts), and is in the tutorial until they leave.
  */
-/** The leaf the door swings open to (newbie_door1's next_loc_stage). */
-const DOOR_LEAF = 1535;
+/** The leaf the doors swing open to, of their own look; Lost City hangs another (newbie_door1's next_loc_stage). */
+const DOOR_LEAF = 1532;
 
 const designCharacter = async (player: Player): Promise<void> => {
     player.interfaceState.openWidget(widgets.characterDesign, { slot: 'screen' });
@@ -204,7 +204,15 @@ export default {
         { type: 'item_on_item', items: [{ item1: gameId(TINDERBOX), item2: gameId(LOGS) }], handler: lightLogs },
         { type: 'npc_interaction', npcs: 'rs:fishing_spot:952', options: 'net', walkTo: true, ...FIRST, handler: catchShrimp },
         { type: 'item_on_npc', npcs: 'rs:fishing_spot:952', itemIds: NET, walkTo: true, ...FIRST, handler: catchShrimp },
-        { type: 'item_on_object', objectIds: objects([FIRE]), itemIds: RAW_SHRIMPS, walkTo: true, ...FIRST, handler: cookShrimp },
+        {
+            type: 'item_on_object',
+            objectIds: objects([FIRE]),
+            itemIds: RAW_SHRIMPS,
+            walkTo: true,
+            scriptArriveDelay: true,
+            ...FIRST,
+            handler: cookShrimp,
+        },
         {
             type: 'object_interaction',
             objectIds: objects([GATE_LEFT, GATE_RIGHT]),
@@ -273,7 +281,15 @@ export default {
         },
         { type: 'object_interaction', objectIds: objects(Object.keys(ROCKS)), options: 'mine', walkTo: true, ...FIRST, handler: mineRock },
         { type: 'object_interaction', objectIds: objects([FURNACE]), options: 'use', walkTo: true, ...FIRST, handler: useFurnace },
-        { type: 'item_on_object', objectIds: objects([FURNACE]), itemIds: ORES, walkTo: true, ...FIRST, handler: smeltOre },
+        {
+            type: 'item_on_object',
+            objectIds: objects([FURNACE]),
+            itemIds: ORES,
+            walkTo: true,
+            scriptArriveDelay: true,
+            ...FIRST,
+            handler: smeltOre,
+        },
         { type: 'item_on_object', objectIds: anvilIds, itemIds: BAR, walkTo: true, ...FIRST, handler: useAnvil },
         {
             type: 'item_interaction',

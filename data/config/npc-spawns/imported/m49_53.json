@@ -17,7 +17,7 @@
         "npc": "rs:philop",
         "spawn_x": 3150,
         "spawn_y": 3407,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -45,7 +45,7 @@
         "npc": "rs:kanel",
         "spawn_x": 3155,
         "spawn_y": 3406,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

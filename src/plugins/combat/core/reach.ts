@@ -1,4 +1,5 @@
 import type { Actor } from '@engine/world/actor/actor';
+import { isNpc } from '@engine/world/actor/util';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
@@ -22,13 +23,29 @@ export const gapsBetween = (attacker: Actor, target: Actor, as = footprintOf(att
     };
 };
 
+/** The collision flag of a wall on that side of a tile which a step this way crosses. */
+const wallCrossed = (dx: number, dy: number): number => (dx < 0 ? 0x8 : dx > 0 ? 0x80 : dy < 0 ? 0x2 : 0x20);
+
 /**
- * Whether nothing stands between two tiles side by side. What fills the target's own tile does not: a door's support stands in the
- * doorway it blocks, and is struck from beside it (rsmod's reach looks at the attacker's tile alone). A wall stands there from the
- * target's side too.
+ * Whether nothing stands between two tiles side by side. What fills either tile does not: a door's support stands in the doorway it blocks, and is
+ * struck from beside it (rsmod's reach looks at the attacker's tile alone), and two on a house's balance beam, which fills every tile it lies on, strike each
+ * other (OSRS, rsprox 2530 and 2773). A wall on the side of either does.
  */
-const nothingBetween = (attacker: Actor, from: Position, to: Position): boolean =>
-    attacker.pathfinding.canMoveTo(from, to) || (!canStandAt(attacker.instance, to) && attacker.pathfinding.canMoveTo(to, from));
+const nothingBetween = (attacker: Actor, from: Position, to: Position): boolean => {
+    const { pathfinding, instance } = attacker;
+    if (pathfinding.canMoveTo(from, to)) {
+        return true;
+    }
+    if (canStandAt(instance, to)) {
+        return false;
+    }
+    return (
+        pathfinding.canMoveTo(to, from) ||
+        (!canStandAt(instance, from) &&
+            (pathfinding.tileFlags(to.x, to.y, to.level) & wallCrossed(to.x - from.x, to.y - from.y)) === 0 &&
+            (pathfinding.tileFlags(from.x, from.y, from.level) & wallCrossed(from.x - to.x, from.y - to.y)) === 0)
+    );
+};
 
 /**
  * Whether the attacker can hit the target with a weapon of the given range. Melee, range one, needs a tile
@@ -80,7 +97,13 @@ export const withinMeleeReach = (attacker: Actor, target: Actor, range = 1): boo
         }
         return false;
     }
-    return Math.max(dx, dy) <= range && hasLineOfSight(attacker.position, target.position, footprintOf(attacker), size, attacker.instance);
+    // Past a corner one may see another and not be seen: the ray is not the same both ways. A monster's is taken from its target to itself,
+    // as Lost City 377's engine has found the game to do (PathingEntity.inApproachDistance), so that whoever can shoot it, it can shoot;
+    // of two monsters each one's from the other
+    const [from, fromSize, to, toSize] = isNpc(attacker)
+        ? [target.position, size, attacker.position, attackerSize]
+        : [attacker.position, attackerSize, target.position, size];
+    return Math.max(dx, dy) <= range && hasLineOfSight(from, to, fromSize, toSize, attacker.instance);
 };
 
 /**
@@ -117,4 +140,13 @@ export const meleeApproachTiles = (attacker: Actor, target: Actor): Position[] =
         .filter(([tile, beside]) => nothingBetween(attacker, tile, beside))
         .map(([tile]) => tile)
         .sort((a, b) => distance(a) - distance(b));
+};
+
+/**
+ * The tiles to shoot or cast from for an attacker who stands on the target: right beside it, as Lost City 377's engine has it, where
+ * whoever is under their target is out of approach range and walks to it. None for anybody else, who walks until it is in range.
+ */
+export const tilesOffTheTarget = (attacker: Actor, target: Actor): Position[] => {
+    const { dx, dy } = gapsBetween(attacker, target);
+    return dx === 0 && dy === 0 ? meleeApproachTiles(attacker, target) : [];
 };

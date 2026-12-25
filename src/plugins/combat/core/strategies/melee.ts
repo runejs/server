@@ -1,12 +1,12 @@
 import type { Actor } from '@engine/world/actor/actor';
-import { isNpc, isPlayer } from '@engine/world/actor/util';
+import { isPlayer } from '@engine/world/actor/util';
 import type { Position } from '@engine/world/position';
 import { attackAnimationFor, selectedStyle } from '../attack-styles';
 import { queueHit, showBlock } from '../hits';
 import { MELEE_POISON_CHANCE, venomOf } from '../poison';
 import { meleeApproachTiles, withinMeleeReach } from '../reach';
 import { playerMeleeRoll, resolveMelee } from '../rolls';
-import { npcSoundsOf, playFightSound, swingSoundOf } from '../sounds';
+import { playFightSound, swingSoundOf } from '../sounds';
 import { strikesBetweenSwings, takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
 import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedOf, wieldedWeapon } from '../weapons';
@@ -16,6 +16,7 @@ import { DEFAULT_ATTACK_RANGE, DEFAULT_WEAPON_SPEED, attackRangeOf, weaponSpeedO
  * range of two reaches over a fence, as the game's does.
  */
 export const melee: AttackStrategy = {
+    means: 'melee',
     reach: (attacker: Actor, target: Actor): boolean =>
         withinMeleeReach(attacker, target, isPlayer(attacker) ? attackRangeOf(attacker) : DEFAULT_ATTACK_RANGE),
 
@@ -42,8 +43,5 @@ export const melee: AttackStrategy = {
         hit.poison = venomOf(wieldedWeapon(attacker), MELEE_POISON_CHANCE);
         queueHit(target, hit);
         showBlock(target);
-        if (isNpc(target)) {
-            playFightSound([attacker], npcSoundsOf(target).defend);
-        }
     },
 };

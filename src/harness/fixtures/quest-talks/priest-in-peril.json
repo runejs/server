@@ -1,0 +1,255 @@
+{
+    "quest": "rs:priest_in_peril",
+    "people": [
+        {
+            "npc": "rs:king_roald",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: Well hello there. What do you want?",
+                            "player: I am looking for a quest!",
+                            "npc: A quest you say? Hmm, what an odd request to make of the king. It's funny you should mention it though, as there is something you can do for me.",
+                            "npc: Are you aware of the temple east of here? It stands on the river Salve and guards the entrance to the lands of Morytania?",
+                            "player: No, I don't think I know it...",
+                            "npc: Hmm, how strange that you don't. Well anyway, it has been some days since last I heard from Drezel, the priest who lives there.",
+                            "npc: Be a sport and go make sure that nothing untoward has happened to the silly old codger for me, would you?",
+                            "MENU Sure. | No, that sounds boring."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: Well hello there. What do you want?",
+                            "npc: You have news of Drezel for me?",
+                            "player: Where am I supposed to go again?",
+                            "npc: The temple east of here where Drezel lives. It lies south of the cliffs, at the source of the River Salve.",
+                            "npc: Don't worry, you can't miss it."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: You have news of Drezel for me?",
+                            "player: Well... I went to the temple like you asked me to... and I spoke to someone inside...",
+                            "npc: Ah, well that must have been Drezel then. What did he say?",
+                            "player: Well... he seemed to be having some kind of trouble. He asked for my help.",
+                            "npc: Well I expect you to offer him your full assistance in whatever he needs.",
+                            "player: Well... okay then."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: Well hello there. What do you want?",
+                            "npc: You have news of Drezel for me?",
+                            "player: Yeah, I spoke to the guys at the temple and they said they were being bothered by that dog in the crypt, so I went and killed it for them. No problem.",
+                            "npc: YOU DID WHAT???",
+                            "npc: Are you mentally deficient??? That guard dog was protecting the route to Morytania! Without it we could be in severe peril of attack!",
+                            "player: Did I make a mistake?",
+                            "npc: YES YOU DID!!!!! You need to get there right now and find out what is happening! Before it is too late for us all!",
+                            "player: B-but Drezel TOLD me to...!",
+                            "npc: No, you absolute cretin! Obviously some fiend has done something to Drezel and tricked your feeble intellect into helping them kill that guard dog!",
+                            "npc: You get back there and do whatever is necessary to safeguard my kingdom from attack, or I will see you beheaded for high treason!",
+                            "player: Y-yes your Highness."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: YOU! Why haven't you ensured the border with Morytania is secure yet?",
+                            "player: Okay, okay... I'm going, I'm going... There's no need to shout...",
+                            "npc: NO NEED TO SHOUT???",
+                            "npc: Listen, and listen well, and see if your puny mind can comprehend this: if the border is not protected, then we are all at the mercy of the vampires!",
+                            "npc: I would say that me shouting at you for your incompetence is the LEAST of your worries right now. NOW GO!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: You have news of Drezel for me?",
+                            "player: I do indeed, sire. He has been imprisoned by some Zamorakian monks.",
+                            "npc: What? This is wholly unacceptable! I order you to do all that you can to free Drezel immediately!",
+                            "player: I was doing that anyway.",
+                            "npc: Ah, I see. In that case keep up the good work."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: Have you freed Drezel yet?",
+                            "player: Well, I found the key to his cell and unlocked it, but there's a vampire in there stopping him leaving.",
+                            "npc: A vampire? Well, I order you to do something about it at once!",
+                            "player: Yeah, I was planning on doing that anyway.",
+                            "npc: Good work! Always a place for quick thinkers in my kingdom!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [7],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: Have you freed Drezel yet?",
+                            "player: Yes sire.",
+                            "npc: Aha! Good work adventurer! What news of the border defences against Morytania?",
+                            "player: I, uh, don't know about that...",
+                            "npc: Well get back and find out at once! This is a matter of national security and if I find out we are vulnerable I will hold you personally responsible!",
+                            "player: Yes sire."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [8, 10],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: Have you ensured Misthalin's border is fully secured?",
+                            "player: Not yet. I'm working on it though.",
+                            "npc: Good, good."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "player: Greetings, your majesty.",
+                            "npc: Do you have anything of importance to say?",
+                            "player: ...Not really.",
+                            "npc: You will have to excuse me, then. I am very busy as I have a kingdom to run!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:drezel",
+            "talks": [
+                {
+                    "stages": [6],
+                    "says": [
+                        [
+                            "player: The key fitted the lock! You're free to leave now!",
+                            "npc: Well excellent work adventurer! Unfortunately, as you know, I cannot risk waking that vampire in the coffin.",
+                            "player: Do you have any ideas about dealing with the vampire?",
+                            "npc: Well, the water of the Salve should still have enough power to work against the vampire despite what those Zamorakians might have done to it...",
+                            "npc: Maybe you should try and get hold of some from somewhere?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "carried": ["rs:bucket_of_water:2954"],
+                    "says": [
+                        [
+                            "player: The key fitted the lock! You're free to leave now!",
+                            "npc: Well excellent work adventurer! Unfortunately, as you know, I cannot risk waking that vampire in the coffin.",
+                            "player: I have some blessed water from the Salve in this bucket. Do you think it would help against that vampire?",
+                            "npc: Yes! Great idea! If his coffin is doused in the blessed water he will be unable to leave it! Use it on his coffin, quickly!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [7],
+                    "says": [
+                        [
+                            "player: I poured the blessed water over the vampires coffin. I think that should trap him in there long enough for you to escape.",
+                            "npc: Excellent work adventurer! I am free at last! Let me ensure that evil vampire is trapped for good. I will meet you down by the monument.",
+                            "npc: Look for me down there, I need to assess what damage has been done to our holy barrier by those evil Zamorakians!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [8, 10, "complete"],
+                    "says": [
+                        [
+                            "npc: I will meet you downstairs by the monuments. I must see what damage has been done. Meet me there, I fear I may require more of your assistance.",
+                            "player: Okay."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:drezel:1049",
+            "talks": [
+                {
+                    "stages": [8],
+                    "says": [
+                        [
+                            "npc: Ah, {player}. I see you finally made it down here. Things are worse than I feared. I'm not sure if I will be able to repair the damage.",
+                            "player: Why, what's happened?",
+                            "npc: From what I can tell, after you killed the guard dog who protected the entrance to the monuments, those Zamorakians forced the door into the main chamber",
+                            "npc: and have used some kind of evil potion upon the well which leads to the source of the river Salve. As they have done this at the very mouth of the river",
+                            "npc: it will spread along the entire river, disrupting the blessing placed upon it and allowing the evil creatures of Morytania to invade at their leisure.",
+                            "player: What can we do to prevent that?",
+                            "npc: Well, as you can see, I have placed a holy barrier on the entrance to this room from the South, but it is not very powerful and requires me to remain",
+                            "npc: here focussing upon it to keep it intact. Should an attack come, they would be able to breach this defence very quickly indeed. What we need to do is",
+                            "npc: find some kind of way of removing or counteracting the evil magic that has been put into the river source at the well, so that the river will flow pure once again.",
+                            "player: Couldn't you bless the river to purify it? Like you did with the water I took from the well?",
+                            "npc: No, that would not work, the power I have from Saradomin is not great enough to cleanse an entire river of this foul Zamorakian pollutant.",
+                            "npc: I have only one idea how we could possibly cleanse the river.",
+                            "player: What's that?",
+                            "npc: I have heard rumours recently that Mages have found some secret ore that absorbs magic into it and allows them to create runes.",
+                            "npc: Should you be able to collect enough of this ore, it is possible it will soak up the evil potion that has been poured into the river, and purify it.",
+                            "player: Kind of like a filter? Okay, I guess it's worth a try. How many should I get?",
+                            "npc: Well I have no knowledge of these ores other than speculation and gossip, but if the things I hear are true around fifty should be sufficient for the task."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "player: What am I supposed to do again?",
+                            "npc: Bring me fifty Rune Essence so that I can undo the damage done by those Zamorakians."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "carried": ["rs:rune_essence*5"],
+                    "says": [
+                        [
+                            "player: I brought you some Rune Essence.",
+                            "npc: Quickly, give it to me!",
+                            "chat: You give the priest your blank runes."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "player: I've lost my wolfbane dagger.",
+                            "npc: Yes, I know! Luckily for you it washed up on the banks of the Salve earlier! Here, take it again, but please try and be more careful this time.",
+                            "npc: It's a family heirloom after all!",
+                            "player: Thanks for that!"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

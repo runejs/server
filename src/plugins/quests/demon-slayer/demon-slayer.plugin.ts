@@ -6,7 +6,7 @@ import { pourIntoDrain, searchDrain, takeSewerKey } from './drain';
 import { DEMON_SLAYER_JOURNAL } from './journal';
 import { talkToPrysin } from './prysin';
 import { talkToRovin } from './rovin';
-import { ARIS, PRYSIN, QUEST_ID, ROVIN, SILVERLIGHT, TRAIBORN, demonSlayerVarps } from './stages';
+import { ARIS, DRAIN_WATER, PRYSIN, QUEST_ID, ROVIN, SILVERLIGHT, TRAIBORN, demonSlayerVarps } from './stages';
 import { STONE_CIRCLE, enterStoneCircle } from './stone-circle';
 import { talkToTraiborn } from './traiborn';
 
@@ -38,7 +38,7 @@ export default {
         ...classicTalkHooks(TRAIBORN, QUEST_ID, talkToTraiborn),
         // The drain outside the palace kitchen, and the sewer below it: multilocs on varbit 2568
         { type: 'object_interaction', objectIds: 'rs:object/2843', options: 'search', walkTo: true, handler: searchDrain },
-        { type: 'item_on_object', objectIds: 'rs:object/2843', itemIds: 'rs:bucket_of_water', walkTo: true, handler: pourIntoDrain },
+        { type: 'item_on_object', objectIds: 'rs:object/2843', itemIds: Object.keys(DRAIN_WATER), walkTo: true, handler: pourIntoDrain },
         { type: 'object_interaction', objectIds: 'rs:object/17431', options: 'take', walkTo: true, handler: takeSewerKey },
         { type: 'area_enter', areas: STONE_CIRCLE, handler: enterStoneCircle },
     ],

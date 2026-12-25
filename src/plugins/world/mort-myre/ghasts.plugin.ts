@@ -32,6 +32,7 @@ const TURNED_AWAY_TICKS = 10;
 const ROT_CHANCE = 3 / 10;
 const ATTACK = 1093;
 const ATTACK_SOUND = 50;
+// UNVERIFIED (MT-64), heard in no recording and on no film: underwater_mogre_attack by Jagex's name for the sound alone.
 const ROT_SOUND = 240;
 const ROTTEN_FOOD = 'rs:rotten_food';
 const PIE_DISH = 'rs:pie_dish';

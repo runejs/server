@@ -56,6 +56,33 @@ const openShop = (player: Player): void => {
 
 const ownsApron = (player: Player): boolean => player.inventory.has(WHITE_APRON) || player.isItemEquipped(WHITE_APRON);
 
+const askForJob = (player: Player): DialogueTree => [
+    player => [Mood.quiz, `Can I get a job here?`],
+    // SInMQzx1K1I (15 May 2007), 4:12 to 4:14; a comma after "Okay" by 2013 (Gk55SKrpRGE, 4:55)
+    wydin => [Mood.neutral, `Well, you're keen, I'll give you that. Okay. I'll give you a go. Have you got your own white apron?`],
+    ...(ownsApron(player)
+        ? [
+              player => [Mood.happy, `Yes, I have one right here.`],
+              execute(() => employ(player, Employer.foodStore)),
+              wydin => [Mood.happy, `Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please.`],
+          ]
+        : [
+              player => [Mood.sad, `No, I haven't.`],
+              wydin => [
+                  Mood.neutral,
+                  `Well, you can't work here unless you have a white apron. Health and safety regulations, you understand.`,
+              ],
+              // UNVERIFIED (CQ-96): Gk55SKrpRGE (25 February 2013), 4:58 to 5:05; Lost City 377 ends before it. UNVERIFIED (CQ-98):
+              // the player's face, as at their other questions here
+              player => [Mood.quiz, `Where can I get one of those?`],
+              wydin => [Mood.neutral, `Well, I get all of mine over at the clothing shop in Varrock. They sell them cheap there.`],
+              wydin => [
+                  Mood.neutral,
+                  `Oh, and I'm sure that I've seen a spare one over in Gerrant's fish store somewhere. It's the little place just north of here.`,
+              ],
+          ]),
+];
+
 const parts = (player: Player, shopping: () => void): Parts<Label> => ({
     shop: (): DialogueTree => [player => [Mood.happy, `Yes please.`], execute(shopping)],
     no: (): DialogueTree => [player => [Mood.neutral, `No, thank you.`]],
@@ -73,23 +100,7 @@ const parts = (player: Player, shopping: () => void): Parts<Label> => ({
         player => [Mood.neutral, `I don't like the sound of that.`],
         wydin => [Mood.neutral, `Well, it's your choice, but I do recommend them.`],
     ],
-    job: (): DialogueTree => [
-        player => [Mood.quiz, `Can I get a job here?`],
-        wydin => [Mood.neutral, `Well, you're keen, I'll give you that. Okay, I'll give you a go. Have you got your own white apron?`],
-        ...(ownsApron(player)
-            ? [
-                  player => [Mood.happy, `Yes, I have one right here.`],
-                  execute(() => employ(player, Employer.foodStore)),
-                  wydin => [Mood.happy, `Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please.`],
-              ]
-            : [
-                  player => [Mood.sad, `No, I haven't.`],
-                  wydin => [
-                      Mood.neutral,
-                      `Well, you can't work here unless you have a white apron. Health and safety regulations, you understand.`,
-                  ],
-              ]),
-    ],
+    job: (): DialogueTree => askForJob(player),
 });
 
 /**
@@ -143,6 +154,8 @@ export const talkToWydin: npcInteractionActionHandler = async ({ player, npc }) 
     }
 };
 
+const sorry: DialogueTree = [player => [Mood.neutral, `Sorry, I didn't realise.`]];
+
 const wydinNear = (player: Player): Npc | undefined =>
     activeWorld
         .findNpcsByKey(WYDIN, player.instance.instanceId)
@@ -162,7 +175,11 @@ export const openBackRoomDoor: objectInteractionActionHandler = async ({ player,
         if (!worksFor(stateOf(player), Employer.foodStore)) {
             await dialogue(participants, [
                 wydin => [Mood.neutral, `Hey, you can't go in there. Only employees of the grocery store can go in.`],
-                player => [Mood.neutral, `Sorry, I didn't realise.`],
+                // UNVERIFIED (CW-115): the choice, on film while the rum is wanted (vR0OxHCkSeg, 18 November 2007, 2:55.5); Lost City 377 has them
+                // say sorry, as for anybody else here. A film of 2006 would settle it.
+                ...(stageOf(player) === Stage.fetchRum
+                    ? [options => [`Well, can I get a job here?`, askForJob(player), `Sorry, I didn't realise.`, sorry]]
+                    : sorry),
             ]);
             return;
         }

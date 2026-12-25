@@ -1,0 +1,688 @@
+[
+    {
+        "npc": "rs:catablepon",
+        "spawn_x": 2142,
+        "spawn_y": 5252,
+        "movement_radius": 5,
+        "___source": "The RuneScape wiki's map, which has them by these very ids; the OSRS wiki's has every one on the same tile, and two recordings (OSRS) as many of each in the rooms they saw. Five whose tile something stands on in our map are on the nearest beside it.",
+        "___unverified": "UNVERIFIED (SOS-20): that they stood so in 2006, and that they walk 5 tiles from there, as far as most were recorded. Films of the rooms would settle it."
+    },
+    {
+        "npc": "rs:catablepon",
+        "spawn_x": 2145,
+        "spawn_y": 5252,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon",
+        "spawn_x": 2145,
+        "spawn_y": 5256,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon",
+        "spawn_x": 2148,
+        "spawn_y": 5253,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon",
+        "spawn_x": 2149,
+        "spawn_y": 5255,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon",
+        "spawn_x": 2152,
+        "spawn_y": 5251,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon",
+        "spawn_x": 2153,
+        "spawn_y": 5254,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon",
+        "spawn_x": 2155,
+        "spawn_y": 5252,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4398",
+        "spawn_x": 2158,
+        "spawn_y": 5282,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4398",
+        "spawn_x": 2161,
+        "spawn_y": 5281,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4398",
+        "spawn_x": 2162,
+        "spawn_y": 5284,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4398",
+        "spawn_x": 2164,
+        "spawn_y": 5280,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2119,
+        "spawn_y": 5296,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2120,
+        "spawn_y": 5292,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2120,
+        "spawn_y": 5299,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2122,
+        "spawn_y": 5291,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2123,
+        "spawn_y": 5302,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2127,
+        "spawn_y": 5305,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2128,
+        "spawn_y": 5302,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2130,
+        "spawn_y": 5298,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2163,
+        "spawn_y": 5301,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2166,
+        "spawn_y": 5303,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2166,
+        "spawn_y": 5306,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2167,
+        "spawn_y": 5300,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2169,
+        "spawn_y": 5303,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:catablepon:4399",
+        "spawn_x": 2170,
+        "spawn_y": 5306,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2120,
+        "spawn_y": 5275,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2121,
+        "spawn_y": 5273,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2123,
+        "spawn_y": 5270,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2123,
+        "spawn_y": 5275,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2124,
+        "spawn_y": 5272,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2124,
+        "spawn_y": 5274,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2125,
+        "spawn_y": 5270,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2126,
+        "spawn_y": 5274,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2127,
+        "spawn_y": 5272,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2129,
+        "spawn_y": 5268,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2129,
+        "spawn_y": 5270,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2130,
+        "spawn_y": 5272,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2131,
+        "spawn_y": 5267,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2142,
+        "spawn_y": 5256,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2143,
+        "spawn_y": 5251,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2145,
+        "spawn_y": 5253,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2145,
+        "spawn_y": 5306,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2146,
+        "spawn_y": 5259,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2146,
+        "spawn_y": 5306,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2147,
+        "spawn_y": 5255,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2147,
+        "spawn_y": 5305,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2147,
+        "spawn_y": 5307,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2149,
+        "spawn_y": 5304,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2149,
+        "spawn_y": 5305,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2149,
+        "spawn_y": 5306,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2150,
+        "spawn_y": 5307,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2150,
+        "spawn_y": 5308,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2151,
+        "spawn_y": 5268,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2151,
+        "spawn_y": 5305,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2151,
+        "spawn_y": 5308,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2152,
+        "spawn_y": 5268,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2152,
+        "spawn_y": 5306,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2153,
+        "spawn_y": 5270,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2153,
+        "spawn_y": 5305,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2153,
+        "spawn_y": 5306,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2153,
+        "spawn_y": 5307,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2154,
+        "spawn_y": 5269,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2154,
+        "spawn_y": 5271,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2154,
+        "spawn_y": 5273,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2154,
+        "spawn_y": 5305,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2155,
+        "spawn_y": 5254,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2155,
+        "spawn_y": 5305,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2157,
+        "spawn_y": 5272,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2157,
+        "spawn_y": 5273,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:giant_spider:4400",
+        "spawn_x": 2157,
+        "spawn_y": 5274,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2119,
+        "spawn_y": 5274,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2120,
+        "spawn_y": 5277,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2121,
+        "spawn_y": 5276,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2122,
+        "spawn_y": 5271,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2124,
+        "spawn_y": 5269,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2124,
+        "spawn_y": 5273,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2126,
+        "spawn_y": 5270,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2126,
+        "spawn_y": 5272,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2127,
+        "spawn_y": 5269,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2127,
+        "spawn_y": 5273,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2128,
+        "spawn_y": 5271,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2129,
+        "spawn_y": 5267,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2129,
+        "spawn_y": 5273,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2150,
+        "spawn_y": 5267,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2152,
+        "spawn_y": 5270,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2155,
+        "spawn_y": 5270,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2155,
+        "spawn_y": 5271,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2156,
+        "spawn_y": 5273,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2156,
+        "spawn_y": 5274,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2165,
+        "spawn_y": 5255,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2166,
+        "spawn_y": 5256,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2167,
+        "spawn_y": 5251,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2167,
+        "spawn_y": 5253,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2167,
+        "spawn_y": 5255,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2168,
+        "spawn_y": 5253,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2168,
+        "spawn_y": 5256,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2168,
+        "spawn_y": 5257,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2169,
+        "spawn_y": 5251,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2169,
+        "spawn_y": 5254,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2169,
+        "spawn_y": 5255,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2170,
+        "spawn_y": 5252,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2170,
+        "spawn_y": 5254,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2170,
+        "spawn_y": 5256,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2170,
+        "spawn_y": 5253,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:spider:4401",
+        "spawn_x": 2171,
+        "spawn_y": 5254,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:scorpion:4402",
+        "spawn_x": 2169,
+        "spawn_y": 5290,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:scorpion:4402",
+        "spawn_x": 2170,
+        "spawn_y": 5285,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:scorpion:4402",
+        "spawn_x": 2171,
+        "spawn_y": 5280,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:scorpion:4402",
+        "spawn_x": 2172,
+        "spawn_y": 5274,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:scorpion:4403",
+        "spawn_x": 2170,
+        "spawn_y": 5277,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:scorpion:4403",
+        "spawn_x": 2170,
+        "spawn_y": 5288,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:scorpion:4403",
+        "spawn_x": 2172,
+        "spawn_y": 5283,
+        "movement_radius": 5
+    },
+    {
+        "npc": "rs:scorpion:4403",
+        "spawn_x": 2173,
+        "spawn_y": 5272,
+        "movement_radius": 5
+    }
+]

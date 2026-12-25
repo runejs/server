@@ -25,6 +25,10 @@ The game server currently runs a build of RuneScape from October 30th-31st, 2006
 2. Go into your new `server-config.json` file and modify your RSA modulus and exponent with the ones matching your game client
     - You may also modify the server's port and host address from this configuration file
     - New characters start on Tutorial Island. With `"newPlayerStart": "demo"` they start as `data/config/new-player.json` says instead
+    - Random events come to players by themselves, one in one to two hours. With `"randomEvents": false` they do not
+    - Monsters, rocks, trees and stalls come back sooner the more players are on, as in 2006: with 2,000 in half the time.
+      A small server can have them back as if more were on: with `"respawnsAsWith": 2000` monsters keep Old School's pace,
+      and rocks are twice as quick as there. 0, the default, counts only those who are on
 3. Build the docker image with `docker-compose build`
 4. Run the game server with `docker-compose up`
 

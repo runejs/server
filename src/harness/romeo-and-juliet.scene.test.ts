@@ -12,7 +12,7 @@ import type { Lockstep } from './time';
 
 /**
  * Romeo & Juliet played through the client, the 2006 rework: Romeo, Juliet's message, Romeo reading it, Father
- * Lawrence's plan, a relog, the Apothecary's potion from imp-dropped berries, Juliet drinking it on her balcony (the
+ * Lawrence's plan, a relog, the Apothecary's potion from cadava berries, Juliet drinking it on her balcony (the
  * first cutscene), and Romeo meeting Phillipa in the crypt (the second), after which the quest is complete.
  */
 describe('Romeo & Juliet', () => {
@@ -168,7 +168,7 @@ describe('Romeo & Juliet', () => {
     it('hears Romeo out, and may still turn him down', async () => {
         const said = await talkTo('Romeo', [
             "No sorry, I haven't seen her.",
-            "Sorry Romeo, I've got better things to do right now. Maybe later?",
+            "Sorry Romeo, I've got better things to do right now but maybe later?",
         ]);
         expect(said).toContain("I was asking 'YOU' how 'YOU' know Juliet!");
         expect(said).toContain('Absinthe makes the heart glow longer');
@@ -176,7 +176,7 @@ describe('Romeo & Juliet', () => {
     }, 120_000);
 
     it('starts with Romeo, who wants Juliet found', async () => {
-        const said = await talkTo('Romeo', ['Yes, I have seen her actually!', "Yes, okay. I'll let her know.", 'Ok, thanks.']);
+        const said = await talkTo('Romeo', ['Yes, I have seen her actually!', "Yes, ok, I'll let her know.", 'Ok, thanks.']);
         expect(said).toContain("And I'll bet she's a bit of a fox!");
         expect(said).toContain('Oh great! And tell her that I want to kiss her a give.');
         expect(stage()).toBe(10);
@@ -282,7 +282,7 @@ describe('Romeo & Juliet', () => {
 
     it('has the Apothecary make the potion from cadava berries', async () => {
         await goTo(BESIDE_APOTHECARY);
-        expect(await talkTo('Apothecary')).toContain('I have all that, but I need some Cadava berries.');
+        expect(await talkTo('Apothecary', ['Ok, thanks.'])).toContain('I have all that, but I need some Cadava berries.');
         expect(stage()).toBe(50);
         server().giveItem(id('rs:cadava_berries'));
         await time.advance(1);
@@ -293,6 +293,12 @@ describe('Romeo & Juliet', () => {
         expect(said).toContain('The Apothecary gives you a Cadava potion.');
         // human_apothecary_create_potion
         expect(npcAnimations(from, 638)).toContain(3283);
+        // A tick after the box is gone, and "Phew!" two later (OSRS's recording, and aY_iTO5mqSo 10:57.35 to 10:59.05)
+        const mixing = observedSince(from);
+        const mixes = mixing.find(o => o.type === 'npc.animation' && o.animation === 3283)!.tick;
+        const gone = mixing.filter(o => o.type === 'message.CloseAllWidgets' && o.tick < mixes).pop()!.tick;
+        const phew = mixing.find(o => o.type === 'message.ShowChatboxWidget' && o.tick > mixes)!.tick;
+        expect([mixes - gone, phew - mixes]).toEqual([1, 2]);
         // smokepuff_large, which makes no sound
         expect(heardSince(from, [1930])).toEqual([]);
         expect(smoke.mock.calls).toEqual([[expect.objectContaining({ id: 188 })]]);
@@ -347,6 +353,17 @@ describe('Romeo & Juliet', () => {
         expect(said).toContain("Blimey... you've been out for hours!");
         const messages = observedSince(from).filter(each => each.type === 'message.ReceiveChatboxMessage');
         expect(messages.map(each => String(each.message))).toContain('Oh dear...you are nearly dead.');
+        // From the drink on: the sway, the fall, the dark, the light, and his words (OSRS's recording)
+        const passing = observedSince(from);
+        const drinks = passing.find(o => o.type === 'self.animation' && o.id === 829)!.tick;
+        const steps = [
+            passing.find(o => o.type === 'message.ShakeCamera'),
+            passing.find(o => o.type === 'self.animation' && o.id === 836),
+            passing.find(o => o.type === 'message.AnimateWidgetModel' && o.animationId === TO_BLACK),
+            passing.find(o => o.type === 'message.AnimateWidgetModel' && o.animationId === FROM_BLACK),
+            passing.filter(o => o.type === 'message.ShowChatboxWidget').pop(),
+        ];
+        expect(steps.map(step => step!.tick - drinks)).toEqual([2, 5, 11, 16, 18]);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(false);
         expect(server().inventory.has(id('rs:vial'))).toBe(true);
         expect(stage()).toBe(50);
@@ -359,6 +376,7 @@ describe('Romeo & Juliet', () => {
 
     it('shows the potion in the journal', async () => {
         const journal = await readJournal(player, time, 'Romeo & Juliet');
+        expect(journal.text).toContain('Romeo and Juliet');
         expect(journal.text).toContain('I found Father Lawrence and he suggested the use of a potion');
         expect(journal.clipped).toEqual([]);
         // The whole story is longer than the page: the last line, below it, scrolls into view
@@ -439,16 +457,27 @@ describe('Romeo & Juliet', () => {
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
-        // Dark for three ticks, and then the client has the light and the scroll at once: both come up together on film (aY_iTO5mqSo, 15:20.95)
+        // Three ticks into the dark he is back, two more it stays black; then the light and the scroll come up at once (aY_iTO5mqSo, 15:17.75 to 15:20.95)
         const opened = observedSince(from).find(o => o.type === 'message.ShowScreenWidget' && o.widgetId === QUEST_SCROLL)!.tick;
         const fades = observedSince(from)
             .filter(o => o.type === 'message.AnimateWidgetModel' && o.widgetId === FADE)
             .map(o => [Number(o.animationId), o.tick - opened]);
         expect(fades.slice(-2)).toEqual([
-            [TO_BLACK, -3],
+            [TO_BLACK, -5],
             [FROM_BLACK, 0],
         ]);
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
     }, 240_000);
+
+    it('leaves Juliet done with Romeo, and with men like him', async () => {
+        server().interfaceState.closeAllSlots();
+        await time.advance(2);
+        await goToNpc(JULIETS);
+        const said = await talkTo('Juliet');
+        expect(said).toContain('I sat in that cold crypt for ages waiting for Romeo.');
+        expect(said).toContain('That useless fool never showed up.');
+        expect(said).toContain('And all I got was indigestion. I am done with men like him.');
+        expect(said).toContain('Now go away before I call my father!');
+    }, 120_000);
 });

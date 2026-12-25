@@ -1,4 +1,3 @@
-import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { HoldOptions } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
@@ -32,17 +31,13 @@ export const Sound = {
     SWING_ACROSS: 2494,
     BALANCING_LEDGE: 2451,
     CLIMB_WALL: 2453,
+    // UNVERIFIED (MT-64), heard in no recording and on no film: jump_no_land, sizzle by Lost City 377 alone.
     JUMP_NO_LAND: 2467,
     SIZZLE: 2412,
     CLIMBING_LOOP: 2454,
     STUMBLE_LOOP: 2493,
     DOOR_OPEN: 62,
     WATERSPLASH: 2496,
-    HUMAN_HIT: 514,
-    FEMALE_HIT: 508,
-    HUMAN_HIT3: 515,
-    HUMAN_HIT4: 516,
-    FEMALE_HIT_FIRST: 506,
     MONKEYBARS_ON: 2474,
     MONKEYBARS_LOOP: 2466,
     MONKEYBARS_OFF: 2473,
@@ -171,7 +166,8 @@ export const glide = async (
 
 /**
  * 2004Scape's `~agility_delay_fail`: the stumble, facing the fall, and two ticks later the player is down where
- * they fell, hurt, and told how.
+ * they fell, hurt, and told how: all in one tick, the hurt with the landing (recorded on the Wilderness course's stones, OSRS cap449
+ * t363 to t365).
  */
 export const stumbleAndFall = async (player: Player, face: Position, landing: Position, damage: number, message: string): Promise<void> => {
     player.playAnimation(STUMBLE);
@@ -179,25 +175,17 @@ export const stumbleAndFall = async (player: Player, face: Position, landing: Po
     player.face(face, false, false, false);
     await pDelay(1);
     player.teleport(landing);
-    dealDamage(player, { damage });
-    player.playSound(player.appearance.gender === 0 ? Sound.HUMAN_HIT : Sound.FEMALE_HIT, 1, 20);
+    dealDamage(player, { damage, atOnce: true });
     player.sendMessage(message);
     await pDelay(0);
 };
 
 /**
- * Lost City 377's `~damage_self`: the hit, and a cry of pain for it, one of the player's gender's at random
- * (`~human_hit_sound`: human_hit2, 3 or 4; female_hit or female_hit2), 20 cycles on.
+ * Lost City 377's `~damage_self`: the hit, in the script's own tick with its line, and a cry of pain for it, as for every hit
+ * (hit-sounds.plugin.ts): so recorded in Taverley's pipe (OSRS cap1437 t146), on Cairn Isle's rocks (cap73 t2817) and under the arena's plank (cap1863 t1980).
  */
 export const hurt = (player: Player, damage: number): void => {
-    dealDamage(player, { damage });
-    if (damage > 0) {
-        const cries =
-            player.appearance.gender === 0
-                ? [Sound.HUMAN_HIT, Sound.HUMAN_HIT3, Sound.HUMAN_HIT4]
-                : [Sound.FEMALE_HIT_FIRST, Sound.FEMALE_HIT];
-        player.playSound(cries[randomBetween(0, cries.length - 1)], 1, 20);
-    }
+    dealDamage(player, { damage, atOnce: true });
 };
 
 /** Lost City 377's `~agility_instant_fail`: the player is down where they fell at once, hurt, and told how. */

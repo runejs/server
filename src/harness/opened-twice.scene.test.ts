@@ -1,8 +1,8 @@
-import { findObject } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { ObjectUser } from './util/object-user';
 import { type Area, placedIn } from './util/there-and-back';
 
 /**
@@ -47,6 +47,7 @@ const KINDS: [string, Kind][] = [
 describe('opened, shut and opened again', () => {
     let scene: Scene;
     let time: Lockstep;
+    let user: ObjectUser;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = ({ x, y, level }: LandscapeObject) => new Position(x, y, level);
     /** One of these on the object's tile or by it that the map does not have there. */
@@ -66,9 +67,7 @@ describe('opened, shut and opened again', () => {
     const use = async (object: LandscapeObject, option: string) => {
         self().teleport(at(object));
         await time.advance(1);
-        const { cacheOriginal } = scene.world.findObjectAtLocation(self(), object.objectId, at(object));
-        const config = findObject(object.objectId);
-        await self().actionPipeline.call('object_interaction', self(), object, config, at(object), option, cacheOriginal);
+        await user.use(object, option);
         await time.advance(4);
     };
     /** Everything changed on the tiles about it. */
@@ -87,7 +86,9 @@ describe('opened, shut and opened again', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 78 });
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
-        ({ time } = await scene.begin());
+        const begun = await scene.begin();
+        ({ time } = begun);
+        user = new ObjectUser(scene, begun.player, time);
         await time.advance(2);
     }, 180_000);
 
@@ -158,5 +159,9 @@ describe('opened, shut and opened again', () => {
         expect(near([SHUT], coffin)).not.toBeNull();
         await time.advance(15);
         expect(changed(coffin)).toEqual([]);
+    });
+
+    it('was offered every one of these options by the client, at the mouse', () => {
+        expect(user.neverClicked).toEqual([]);
     });
 });

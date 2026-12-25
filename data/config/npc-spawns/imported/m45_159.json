@@ -31,7 +31,7 @@
         "npc": "rs:dwarven_boatman:2206",
         "spawn_x": 2888,
         "spawn_y": 10227,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -80,7 +80,7 @@
         "npc": "rs:ulifed",
         "spawn_x": 2899,
         "spawn_y": 10218,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -94,7 +94,7 @@
         "npc": "rs:unnamed_2142",
         "spawn_x": 2904,
         "spawn_y": 10207,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -136,7 +136,7 @@
         "npc": "rs:the_beast",
         "spawn_x": 2913,
         "spawn_y": 10189,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

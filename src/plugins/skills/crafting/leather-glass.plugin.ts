@@ -103,6 +103,8 @@ const sew = (player: Player, row: LeatherRow): boolean => {
 const sewMany = (player: Player, row: LeatherRow, amount: number): Promise<void> =>
     makeInBatches(player, amount, {
         ready: () => canSew(player, row),
+        // UNVERIFIED (MT-63): that sewing is silent. A sound named stitching (2592) is in the 435, whose sequences carry none, so the
+        // server would have had to send it; only OSRS's cache has it on this movement. A film with the game's own sound would settle it
         start: () => player.playAnimation(data.leather.animation),
         make: () => sew(player, row),
     });

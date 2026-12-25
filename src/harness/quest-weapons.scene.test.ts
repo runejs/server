@@ -1,5 +1,6 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
+import { distanceToFootprint } from '@plugins/combat/core/reach';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -133,27 +134,42 @@ describe.each([
     ['wielding Silverlight', { equipment: { main_hand: SILVERLIGHT } }, null],
 ])('attacking Delrith %s', (_name, placement, refusal) => {
     let scene: Scene;
+    /** North of them in the courtyard, on the screen, and too far to be struck. */
+    const AWAY = 5;
     let delrith: Npc;
     let seen: Observation[];
+    /** The ticks after the click in which they were told, and in which they came to stand beside him. */
+    let told = 0;
+    let beside = 0;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 74 });
         scene.placePlayer({ at: PLAYER, skills: { attack: 40, strength: 40, hitpoints: 40 }, ...placement });
-        delrith = await scene.spawnNpc('rs:delrith', { x: PLAYER.x + 2, y: PLAYER.y });
+        delrith = await scene.spawnNpc('rs:delrith', { x: PLAYER.x, y: PLAYER.y + AWAY });
         const { player, time } = await scene.begin();
         await player.click((await npcNamed(player, 'Delrith')).ref, 'Attack');
-        seen = (await time.advance(6)).observations;
+        const self = scene.world.findPlayer(scene.username)!;
+        seen = [];
+        for (let tick = 1; tick <= 9; tick++) {
+            const { observations } = await time.advance(1);
+            seen.push(...observations);
+            told ||= messages(observations).some(message => message === refusal) ? tick : 0;
+            beside ||= distanceToFootprint(self, delrith) === 1 ? tick : 0;
+        }
     }, 180_000);
 
     afterAll(async () => {
         await scene.destroy();
     });
 
-    it(refusal ? 'is refused with the game words' : 'is a fight', () => {
+    it(refusal ? 'is refused with the game words, once they stand beside him' : 'is a fight', () => {
         const target = scene.truth().player.combat.target;
         if (refusal) {
             expect(messages(seen)).toContain(refusal);
             expect(target).toBeNull();
+            // They go up to him first
+            expect(beside).toBeGreaterThan(1);
+            expect(told).toBe(beside);
         } else {
             expect(target).toBe('rs:delrith');
             expect(seen.some(observation => observation.type === 'npc.hit')).toBe(true);

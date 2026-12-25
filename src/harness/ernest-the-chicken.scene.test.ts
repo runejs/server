@@ -525,6 +525,7 @@ describe('Ernest the Chicken', () => {
         for (let tries = 0; tries < 4 && !said.includes('Of course'); tries++) {
             said += ` ${await talkThrough(player, time, [], 30)}`;
         }
+        await time.advance(3);
         server().sendMessage = send;
         // The machine's rumble, the stun and the change
         expect(played.mock.calls.map(([sound]) => sound).filter(sound => [1790, 187, 1564].includes(Number(sound)))).toEqual([
@@ -532,8 +533,9 @@ describe('Ernest the Chicken', () => {
         ]);
         const since = (line: string) => chatTicks.find(([text]) => text === line)![1] - chatTicks[0][1];
         expect([since('Oddenstein starts up the machine.'), since('The machine hums and shakes.')]).toEqual([2, 4]);
+        // The coins are told of alone, and the scroll comes after (tP_L0NX8G7E and eKa4xwh0sr8)
+        expect(since('Congratulations! Quest complete!') - since('Ernest hands you 300 coins.')).toBe(2);
         expect((await player.look(10)).entities.some(seen => seen.type === 'npc' && seen.name === 'Ernest')).toBe(true);
-        await time.advance(2);
         expect(said).toContain('I have everything!');
         expect(said).toContain("Give 'em here then.");
         expect(said).toContain('Thank you sir. It was dreadfully irritating being a chicken. How can I ever thank you?');
@@ -563,6 +565,22 @@ describe('Ernest the Chicken', () => {
         await scene.relog(time);
         await time.advance(3);
         expect(await chickenInRoom()).toBe(false);
+    }, 120_000);
+
+    it('has no key in the heap for one who has done the quest', async () => {
+        while (server().removeFirstItem('rs:key') !== -1);
+        if (held('rs:spade') === 0) {
+            server().giveItem('rs:spade');
+        }
+        const before = server().position.copy();
+        await goTo(BY_THE_COMPOST);
+        await player.click((await object('Compost heap', { x: 3084, y: 3360 })).ref, 'Search');
+        expect(await messagesUntil('... but you find nothing of interest.')).toEqual([
+            'You dig through the compost...',
+            '... but you find nothing of interest.',
+        ]);
+        expect(held('rs:key')).toBe(0);
+        await goTo(before);
     }, 120_000);
 
     it('has the professor’s and Veronica’s lines for after', async () => {
