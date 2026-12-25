@@ -108,10 +108,10 @@ describe("Cook's Assistant, as it was", () => {
         await walker.useOn('rs:grain', 'Hopper', 'object');
         heard.splice(0);
         await walker.use('Hopper controls', 'Operate');
-        // The lever and the millstones in one moment: lBk4UFWyPFU (25 February 2013), 2:52.80
+        // The lever, the millstones and the lever again in one moment: lBk4UFWyPFU (25 February 2013), 2:52.96
         const mill = heard.splice(0).filter(({ id }) => id === 2400 || id === 2579);
-        expect(mill.map(({ id }) => id)).toEqual([2400, 2579]);
-        expect(mill[0].tick).toBe(mill[1].tick);
+        expect(mill.map(({ id }) => id)).toEqual([2400, 2579, 2400]);
+        expect(new Set(mill.map(({ tick }) => tick)).size).toBe(1);
         await walker.climb('Climb-down', { x: 3164, y: 3307 });
         await walker.climb('Climb-down', { x: 3164, y: 3307 });
         await walker.use(/flour bin/i, 'Empty');

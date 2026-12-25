@@ -3229,6 +3229,7 @@
         }
     },
     "rs:tok_xil:3592": {
+        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331, 12747],
@@ -3297,13 +3298,19 @@
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 2628,
+                    "sound": 598,
                     "attack_range": 1,
                     "weight": 1,
                     "max_hit": 19
                 }
             ],
             "aggressive": true,
-            "aggression_radius": 1
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 601,
+                "defend": 600,
+                "death": 599
+            }
         }
     },
     "rs:demon:3593": {
