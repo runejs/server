@@ -250,8 +250,8 @@ describe('smithing, as the review has it', () => {
                 expect([held('rs:blurite_ore'), held('rs:blurite_bar')]).toEqual([1, 0]);
             }
 
-            self().setQuestProgress('rs:the_knights_sword', 'complete');
-            await time.advance(3);
+            // Without its reward, whose new levels would be told over the furnace
+            Object.assign(self().getQuest('rs:the_knights_sword'), { progress: 'complete', complete: true });
             for (const smelts of ways) {
                 give(8, 'rs:blurite_ore');
                 await time.advance(1);

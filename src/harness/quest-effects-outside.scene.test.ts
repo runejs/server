@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { startRegeneration } from '@plugins/combat/core/regeneration';
 import { HEROES_ARMOUR, REFUSAL as ONLY_FOR_HEROES } from '@plugins/quests/dragon-slayer/armour';
 import { DRAGON_WEAPONS, REFUSAL as ONLY_FROM_ZANARIS } from '@plugins/quests/lost-city/dragon-weapons';
 import type { PlayerChannel } from './player';
@@ -93,8 +94,11 @@ describe('what quests open in the world outside them', () => {
         await time.advance(1);
         await q.clicksItem('rs:grimy_guam', 'Identify');
         expect(await q.told(3)).toEqual(['You cannot identify this herb.', 'You need a higher Herblore level.']);
+        // What is lent goes by one a minute, counted from the login: here from the pint on
+        startRegeneration(q.me());
         await q.clicksItem('rs:greenman_s_ale_m', 'Drink');
         await time.advance(4);
+        expect(q.me().skills.getLevel('herblore')).toBe(3);
         await q.clicksItem('rs:grimy_guam', 'Identify');
         await time.advance(3);
         expect([q.held('rs:grimy_guam'), q.held('rs:guam_leaf')]).toEqual([0, 1]);
