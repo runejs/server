@@ -282,6 +282,7 @@ export default {
                     rewardText: ['1300 Mining XP', '180 coins', "Use of Doric's Anvils"],
                     itemId: gameId('rs:steel_pickaxe'),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_1',
                 },
                 // 2004scape: 180 coins from Doric, stat_advance(mining, 13000)
                 giveRewards: (player: Player): void => {

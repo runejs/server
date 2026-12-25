@@ -28,6 +28,7 @@ export default {
                     rewardText: ['200 Crafting XP', 'A gold bar'],
                     itemId: gameId(GOBLIN_MAIL),
                     modelZoom: 260,
+                    jingle: 'rs:quest_complete_2',
                 },
                 giveRewards: goblinDiplomacyRewards,
             },

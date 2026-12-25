@@ -11,7 +11,7 @@ import { z } from 'zod';
  * The events name jingles by key:
  * - `levelUp`, per skill: `jingle` on a level, `unlockJingle` on a level in `unlockLevels` (a level that unlocks
  *   something), as 2004scape's levelup script picks them
- * - `questComplete`: one of these, chosen at random by weight
+ * - `questComplete`: one of these, chosen at random by weight, for a quest whose scroll names no jingle of its own
  * - `death`: as the player dies
  */
 const SKILL_NAMES = [
