@@ -203,4 +203,23 @@ describe('a guard outside the jail', () => {
         const said = await talkThrough(player, time, ["I had better leave, I don't want trouble."]);
         expect(said).toContain('having your mouth stitched up.');
     });
+
+    // AYgahiNzRkw (18 February 2007) 3:22 and 4:29; ySB0cdJs83U (19 April 2008) 4:17, half a minute of the same fight after it
+    it('shouts at the blow that starts his fight, and not again in it', async () => {
+        const shouts: number[] = [];
+        const blows: number[] = [];
+        await player.click(`npc:${guard.worldIndex}`, 'Attack');
+        for (let tick = 0; tick < 30; tick++) {
+            for (const seen of (await time.advance(1)).observations) {
+                if (seen.type === 'npc.chat' && String(seen.text) === 'You will suffer for this!') {
+                    shouts.push(tick);
+                }
+                if (seen.type === 'npc.hit' && seen.index === guard.worldIndex) {
+                    blows.push(tick);
+                }
+            }
+        }
+        expect(blows.length).toBeGreaterThan(2);
+        expect(shouts).toEqual([blows[0]]);
+    });
 });

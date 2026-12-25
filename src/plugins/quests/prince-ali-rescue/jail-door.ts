@@ -46,8 +46,9 @@ const walkThrough = async (player: Player, door: LandscapeObject, leaving: boole
 
 export const openPrisonDoor: objectInteractionActionHandler = async ({ player, object }) => {
     if (outside(player, object)) {
-        // OSRS recording 3202, t5866; Lost City 377 has "The door is locked."
-        player.sendMessage('The gate is locked.');
+        // Lost City 377's. OSRS recording 3202, t5866, has "The gate is locked.", where the object is a "Prison Gate": it is
+        // still the "Prison Door" in our cache and on film (AYgahiNzRkw, 18 February 2007, 3:41)
+        player.sendMessage('The door is locked.');
         player.playSound(LOCKED_SOUND);
         return;
     }
