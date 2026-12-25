@@ -32,8 +32,9 @@ import {
  */
 
 /**
- * The player bends to listen (dttd_bend_to_listen_at_door), two ticks on stays bent as the talk begins, and stands up
- * again after its last line (OSRS recording 469, t6038 to 6051).
+ * The player bends to listen (dttd_bend_to_listen_at_door), two ticks on stays bent as the first voice is heard, and stands up
+ * again after the last: OSRS recording 469 (revision 233), as TSPS reads it; bent and up again on film, 1Z7QAs_ydIY (1 August
+ * 2007) 4:50.4 to 4:55.
  */
 const BENDING_TO_LISTEN = 4195;
 const BENT_LISTENING = 4552;
@@ -93,11 +94,11 @@ export const listenAtGrill: objectInteractionActionHandler = async ({ player }) 
     player.playAnimation(BENDING_TO_LISTEN);
     await player.delayManager.applyDelay(BENDS_FOR);
     player.playAnimation(BENT_LISTENING);
-    if (!(await dialogue(voices(player), spoilt ? ruined : thePlan))) {
-        return;
+    const heard = await dialogue(voices(player), spoilt ? ruined : thePlan);
+    if (heard) {
+        player.playAnimation(STANDING_UP);
     }
-    player.playAnimation(STANDING_UP);
-    if (stageOf(player) === Stage.started) {
+    if (heard && stageOf(player) === Stage.started) {
         setStage(player, Stage.heardPlan);
     }
 };

@@ -271,17 +271,21 @@ describe("Black Knights' Fortress", () => {
             await itemOption('rs:dossier', 'Read');
             await time.advance(3);
             const box = await player.interfaces();
-            await time.advance(8);
+            await time.advance(10);
             return [...(box.widgets.dialogue ?? []), ...(box.widgets.chatbox ?? [])].map(widget => widget.text ?? '').join(' ');
         });
         expect(boxed).toContain('Infiltrate fortress... sabotage secret weapon... self destruct in 3...2...ARG!');
         const shown = seen.filter(o => o.type === 'self.animation' || o.type === 'self.graphic').filter(o => Number(o.id) !== -1);
         const reading = shown.find(o => o.type === 'self.animation' && o.id === 4549)!;
         const explosion = shown.find(o => o.type === 'self.graphic' && o.id === 770)!;
-        const smoking = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
-        expect([reading, explosion, smoking].every(Boolean)).toBe(true);
-        expect([explosion.tick - reading.tick, smoking.tick - explosion.tick]).toEqual([7, 0]);
+        const burnt = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
+        expect([reading, explosion, burnt].every(Boolean)).toBe(true);
+        // BWtNP4NQMhs (17 July 2007), 3:16.8 to 3:21.65; nothing to click in the box, which goes by itself
+        expect([explosion.tick - reading.tick, burnt.tick - reading.tick]).toEqual([8, 8]);
+        // BK_explosion with it: RVpmQL_ZljY (12 March 2013), 1:14.57 and 1:31.98
         expect(ofType(seen, 'message.PlaySound', 'soundId')).toContainEqual({ tick: explosion.tick, id: 1418 });
+        expect(boxed).not.toContain('Click here to continue');
+        expect(server().interfaceState.chatboxWidget).toBeFalsy();
         expect(held('rs:dossier')).toBe(0);
         const lines = await talkTo('Sir Amik Varze');
         expect(lines).toContain("Here's the dossier on the case.");
@@ -364,6 +368,8 @@ describe("Black Knights' Fortress", () => {
         const bent = ofType(seen, 'self.animation').find(shown => shown.id === 4552)!;
         expect([bending, bent].every(Boolean)).toBe(true);
         expect(bent.tick - bending.tick).toBe(2);
+        // Up again once he has heard it all (1Z7QAs_ydIY, 1 August 2007, 4:55)
+        expect(ofType(seen, 'self.animation').some(shown => shown.id === 4197 && shown.tick > bent.tick)).toBe(true);
         expect(lines).toContain("So... how's the secret weapon coming along?");
         expect(lines).toContain("It's taken me FIVE YEARS, but it's almost ready.");
         expect(lines).toContain('grown by my cousin Helda who lives in Draynor Manor.');

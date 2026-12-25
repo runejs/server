@@ -4,7 +4,9 @@ import type { DialogueTree } from '@engine/world/actor/dialogue';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { animationIds } from '@engine/world/config/animation-ids';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { TELEPORT_ANIMATION, TELEPORT_GRAPHIC, TELEPORT_GRAPHIC_HEIGHT, TELEPORT_SOUND } from '@plugins/objects/levers/lever-teleport';
 import { Mood } from '@plugins/quests/mesanim';
 import { teleportToEssenceMine } from '@plugins/skills/runecrafting/essence-mine.plugin';
 import { QUEST_ID, Stage, ownsAnywhere, stageOf } from './stages';
@@ -207,7 +209,40 @@ const deliveredYet = (player: Player): DialogueTree => [
     ],
 ];
 
-const packageOut = (player: Player): DialogueTree =>
+/**
+ * "Wizard Sedridor casts a spell, that looks like a teleport, to retrieve a new research package" (the OSRS wiki's transcript of
+ * 31 March 2021, before the quest was rewritten), between his two lines.
+ *
+ * UNVERIFIED (MR-12): that it is the game's own teleport cast, animation, graphic and sound, and how long it takes. A film or a
+ * recording of a package lost before 2022 would settle it.
+ */
+const RETRIEVING = 3;
+
+const retrievesPackage = async (player: Player, wizard: Npc): Promise<void> => {
+    player.interfaceState.closeAllSlots();
+    wizard.playAnimation(TELEPORT_ANIMATION);
+    wizard.playGraphics({ id: TELEPORT_GRAPHIC, height: TELEPORT_GRAPHIC_HEIGHT });
+    wizard.playSound(TELEPORT_SOUND);
+    try {
+        await player.delayManager.scriptDelay(RETRIEVING);
+    } catch {
+        return;
+    } finally {
+        wizard.playAnimation(animationIds.reset);
+    }
+    await dialogue(
+        [player, { npc: wizard, key: 'wizard' }],
+        [
+            wizard => [
+                Mood.neutral,
+                `Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again.`,
+            ],
+            execute(() => giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 })),
+        ],
+    );
+};
+
+const packageOut = (player: Player, retrieves: () => void): DialogueTree =>
     ownsAnywhere(player, PACKAGE)
         ? [
               ...deliveredYet(player),
@@ -228,12 +263,7 @@ const packageOut = (player: Player): DialogueTree =>
                   Mood.neutral,
                   `Tch, that was really very careless of you. Luckily as head wizard I have great powers, and will be able to teleport it back here without too much effort.`,
               ],
-              wizard => [
-                  Mood.neutral,
-                  `Ok, I have retrieved it. Luckily it doesn't appear to have been damaged. Now please take it to Aubury, and try not to lose it again.`,
-              ],
-              // UNVERIFIED (MR-12): that he shows nothing as he does it; no source says whether he casts
-              execute(() => giveOrDrop(player, { itemId: gameId(PACKAGE), amount: 1 })),
+              execute(retrieves),
           ];
 
 const packageDelivered = (player: Player): DialogueTree => [
@@ -385,6 +415,7 @@ export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc 
     ];
     let completes = () => false;
     let teleport = false;
+    let retrieves = false;
     let rest: DialogueTree;
 
     if (stage === Stage.notStarted) {
@@ -403,7 +434,7 @@ export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc 
     } else if (stage === Stage.givenTalisman) {
         rest = incredible(player);
     } else if (stage === Stage.receivedPackage) {
-        rest = packageOut(player);
+        rest = packageOut(player, () => (retrieves = true));
     } else if (stage === Stage.givenPackage) {
         rest = packageDelivered(player);
     } else if (stage === Stage.receivedNotes) {
@@ -425,6 +456,9 @@ export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc 
 
     if (completes()) {
         player.setQuestProgress(QUEST_ID, 'complete');
+    }
+    if (retrieves) {
+        await retrievesPackage(player, npc);
     }
     if (teleport) {
         await teleportToEssenceMine(player, npc, 'sedridor');

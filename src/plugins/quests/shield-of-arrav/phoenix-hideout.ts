@@ -12,7 +12,19 @@ import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
-import { PHOENIX_CROSSBOW, PHOENIX_HALF, Phoenix, STRAVEN, WEAPONSMASTER, gangsOf, isBlackArm, isPhoenix, npcNear, owns } from './stages';
+import {
+    GANG_DOOR,
+    PHOENIX_CROSSBOW,
+    PHOENIX_HALF,
+    Phoenix,
+    STRAVEN,
+    WEAPONSMASTER,
+    gangsOf,
+    isBlackArm,
+    isPhoenix,
+    npcNear,
+    owns,
+} from './stages';
 import { blackArmDog, cantEnter, mission, talkWithStraven } from './straven';
 
 /**
@@ -51,7 +63,7 @@ export const openHideoutDoor: objectInteractionActionHandler = async ({ player, 
     const leaving = onDoorAxis(player, object);
     if (isPhoenix(player) || leaving) {
         player.sendMessage('The door automatically opens for you.');
-        await walkThroughDoor(player, object, OPEN_DOOR, leaving);
+        await walkThroughDoor(player, object, OPEN_DOOR, leaving, GANG_DOOR);
         return;
     }
     const straven = npcNear(player, STRAVEN, STRAVEN_GUARDS);
@@ -106,7 +118,7 @@ const throughWeaponStoreDoor = async (player: Player, door: LandscapeObject, key
         return;
     }
     player.sendMessage(keyUsed ? 'You unlock the door.' : 'You slip out through the door.');
-    await walkThroughDoor(player, door, OPEN_DOOR, leaving);
+    await walkThroughDoor(player, door, OPEN_DOOR, leaving, GANG_DOOR);
 };
 
 export const openWeaponStoreDoor: objectInteractionActionHandler = ({ player, object }) => throughWeaponStoreDoor(player, object, false);
