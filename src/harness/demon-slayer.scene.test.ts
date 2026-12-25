@@ -233,18 +233,22 @@ describe('Demon Slayer', () => {
     it('starts with Gypsy Aris: a coin, her vision of Wally, and the incantation', async () => {
         expect((await journal()).text).toContain("Varrock's main square");
         const ball = record('rs:gypsy_aris');
+        const hums = jest.spyOn(scene.world, 'playLocationSound');
         const fortune = await talkTo('Gypsy Aris', [
             'Ok, here you go.',
             "Okay, where is he? I'll kill him for you!",
             'So how did Wally kill Delrith?',
         ]);
         ball.stop();
-        // As recorded (1723, 1843): taken up, glowing with each of the three lines she reads in it, put back
-        expect(ball.seen.map(([what]) => what)).toEqual([
-            ...['anim 4614', 'gfx 779', 'ds_crystal_ball_start'],
-            ...Array(3).fill(['gfx 780', 'ds_crystal_ball_anim']).flat(),
-            ...['anim 4615', 'gfx 781', 'ds_crystal_ball_end'],
-        ]);
+        // As recorded (1723, 1843) and filmed (DAi7yl-AZug): taken up, glowing and humming every tick she looks into it, put back
+        const did = ball.seen.map(([what]) => what);
+        expect(did.slice(0, 3)).toEqual(['anim 4614', 'gfx 779', 'ds_crystal_ball_start']);
+        expect(did.slice(-3)).toEqual(['anim 4615', 'gfx 781', 'ds_crystal_ball_end']);
+        const glowed = ball.seen.slice(3, -3);
+        expect(glowed.length).toBeGreaterThanOrEqual(3);
+        expect(glowed).toEqual(glowed.map((_, index) => ['gfx 780', glowed[0][1] + index]));
+        expect(hums.mock.calls.filter(([, , sound]) => sound === 'rs:sound/ds_crystal_ball_anim')).toHaveLength(glowed.length);
+        hums.mockRestore();
         expect(fortune).toContain('Cross my palm with silver');
         expect(fortune).toContain("It's Delrith! Delrith is coming!");
         expect(fortune).toContain('Ah, the overconfidence of the young!');

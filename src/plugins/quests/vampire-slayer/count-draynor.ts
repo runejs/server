@@ -11,6 +11,7 @@ import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf, setHitpoints, topDamageDealer } from '@plugins/combat/core/combat-state';
 import { die } from '@plugins/combat/core/death';
 import { drainStat } from '@plugins/combat/core/effects';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { COUNT, GARLIC, HAMMER, QUEST_ID, STAKE, carries, stageOf } from './stages';
 
 /**
@@ -56,6 +57,8 @@ export const stakeOutcome = (hasStake: boolean, hasHammer: boolean): StakeOutcom
     return hasHammer ? 'staked' : 'cannotPush';
 };
 
+// UNVERIFIED (CB-57): that he is whole again at once without a stake or a hammer, and both his lines, are Lost City 377's
+// (count_draynor.rs2). On no film of the Count found so far. One of a player who comes without either would settle it.
 export const STAKE_MESSAGES: { [outcome in StakeOutcome]: string[] } = {
     regenerates: ['The vampire seems to regenerate!'],
     cannotPush: ["You're unable to push the stake far enough in!", 'The vampire seems to regenerate!'],
@@ -68,6 +71,8 @@ const STAKE_ANIMATION = 806;
 const STAKE_DELAY_TICKS = 1;
 const COMPLETE_DELAY_TICKS = 2;
 /** 2004scape's ai_timer: he goes when his player is further off than this, or elsewhere. */
+// UNVERIFIED (CB-58): both, and that another click on the coffin raises a new one, are Lost City 377's too (count_draynor.rs2,
+// quest_vampire.rs2). A film of a player who raises him and walks off, up to 2007, would settle them.
 const LEASH_TILES = 10;
 /** 2004scape's npc_add duration: he goes after this long whatever happens. */
 const LIFETIME_TICKS = 500;
@@ -174,10 +179,14 @@ const driveStakeIn = async (count: Npc, player: Player): Promise<void> => {
     STAKE_MESSAGES.staked.forEach(message => player.sendMessage(message));
     player.playAnimation(STAKE_ANIMATION);
     void die(count, player);
+    // The stake is gone, so the quest is done though they leave the world before the scroll
+    const complete = evenIfTheyLeave(player, () => {
+        if (stageOf(player) !== 'complete') {
+            player.setQuestProgress(QUEST_ID, 'complete');
+        }
+    });
     await activeWorld.ticks(COMPLETE_DELAY_TICKS);
-    if (stageOf(player) !== 'complete') {
-        player.setQuestProgress(QUEST_ID, 'complete');
-    }
+    complete();
 };
 
 /**
