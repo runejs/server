@@ -124,7 +124,7 @@ describe('worn things that do something', () => {
     }, 300_000);
 });
 
-/** The desert's bandits and a symbol of Saradomin or Zamorak, beside the camp's lodge (npcs/desert/bandits.plugin.ts). */
+/** The desert's bandits and a symbol of Saradomin or Zamorak, in the camp's lodge (npcs/desert/bandits.plugin.ts). */
 describe.each([
     ['nobody without a symbol', undefined, undefined],
     ["one with Saradomin's on", 'rs:holy_symbol', 'Time to die, Saradominist filth!'],
@@ -150,7 +150,7 @@ describe.each([
     });
 
     it('with their cry', async () => {
-        scene.world.findPlayer(scene.username)!.teleport(new Position(3176, 2978));
+        scene.world.findPlayer(scene.username)!.teleport(new Position(3161, 2985));
         const { observations } = await time.advance(40);
         const said = observations.filter(o => o.type === 'npc.chat').map(o => String(o.text));
         const me = scene.world.findPlayer(scene.username)!;
