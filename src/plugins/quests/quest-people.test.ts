@@ -7,7 +7,9 @@ import { QUEST_ID as ROMEO_AND_JULIET, Stage as Romeo } from '@plugins/quests/ro
 import { QUEST_ID as VAMPIRE_SLAYER, Stage as Vampire } from '@plugins/quests/vampire-slayer/stages';
 import { QUEST_ID as IMP_CATCHER, talkToGrayzag } from './imp-catcher/imp-catcher.plugin';
 import { talkToLeela } from './prince-ali-rescue/leela';
+import { talkToApothecary } from './romeo-and-juliet/apothecary';
 import { talkToFatherLawrence } from './romeo-and-juliet/father-lawrence';
+import { talkToJuliet } from './romeo-and-juliet/juliet';
 import { talkToDraul, talkToPhillipa } from './romeo-and-juliet/juliets-house';
 import { talkToAereck } from './the-restless-ghost/aereck';
 import { QUEST_ID as RESTLESS_GHOST } from './the-restless-ghost/stages';
@@ -27,7 +29,9 @@ const hear = (tree: unknown[]): boolean => {
     for (const step of tree.filter(step => !isAction(step))) {
         const speaker = String(step)
             .split('=>')[0]
-            .replace(/[()\s]/g, '');
+            .replace(/[()\s]/g, '')
+            // A menu one can come back to has its tag as a second parameter
+            .split(',')[0];
         const said = (step as (speaker: string) => unknown[] | string)(speaker);
         if (speaker === 'options') {
             heard.push(`menu: ${(said as unknown[]).filter((_, index) => index % 2 === 0).join(' / ')}`);
@@ -111,6 +115,28 @@ const PEOPLE: Record<string, Line[]> = {
                 says: 'phillipa: Hello, I seem to be getting on really well with that dashing lovely dovely, Romeo. Pity about poor Juliet - she missed out there I reckon!',
             },
         ].map(line => ({ who: 'Phillipa', talk: talkToPhillipa, ...line })),
+        {
+            who: 'Juliet',
+            talk: talkToJuliet,
+            stage: 'complete',
+            says: 'juliet: I sat in that cold crypt for ages waiting for Romeo.',
+            ends: 'juliet: Now go away before I call my father!',
+        },
+        ...[
+            {
+                ends: 'menu: What do these berries look like? / Where can I get these berries? / How are these berries dangerous? / Ok, thanks.',
+            },
+            {
+                carried: ['rs:cadava_berries'],
+                ends: 'item: You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.',
+            },
+        ].map(line => ({
+            who: 'The Apothecary',
+            talk: talkToApothecary,
+            stage: Romeo.spokenFather,
+            says: 'player: Apothecary. Father Lawrence sent me.',
+            ...line,
+        })),
     ],
     [IMP_CATCHER]: [
         { stage: 0, says: "grayzag: Not now, I'm trying to concentrate on a very difficult spell!" },

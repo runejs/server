@@ -247,5 +247,7 @@ export const talkToThurgo: npcInteractionActionHandler = async ({ player, npc })
         await dialogue(participants, aboutSword(player, stage));
         return;
     }
+    // UNVERIFIED (ST-10): Lost City 377's, before Reldo has told of the dwarves. Old School's transcript has "I don't talk about that sort of thing
+    // anymore. I'm getting old." to one who has the quest. A film would settle it.
     await dialogue(participants, [text => `Thurgo doesn't appear to be interested in talking.`]);
 };

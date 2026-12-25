@@ -10,9 +10,9 @@ import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
 import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, boltIsDue, breathe, breatheFromAfar, breathesByPlace, breathesThisTurn } from '../dragonfire';
-import { applySpellEffects, drainStat, isDrained } from '../effects';
+import { applySpellEffects, drainStat } from '../effects';
 import { type PendingHit, queueHit, showBlock } from '../hits';
-import { chooseAttack, drainsAllowed, farthestReach, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
+import { chooseAttack, drainsAllowed, farthestReach, findsLowered, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
 import { npcDetailsOf } from '../npc-details';
 import {
     type ProjectileProfile,
@@ -148,7 +148,7 @@ const IMPACT_HEIGHT = 124;
 /**
  * An NPC's spell, the one its config names: the cast graphic over it, the projectile, and the hit queued
  * for the flight with the impact on the target, or the splash and no splat when the roll fails. A curse or a
- * binding takes at once on a successful roll, and is not cast at all while the target is still under one.
+ * binding takes at once on a successful roll. One whose stat is lowered already is cursed again or not by the NPC's habit.
  * Whether it lands or not, the target blocks as it comes in (recorded of Ahrim, his curses too).
  */
 const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Promise<void> => {
@@ -161,6 +161,12 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             if (!drainsAllowed(attack, target)) {
                 return;
             }
+            if (attack.atOnce) {
+                const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit ?? 0), attack), 'magic', 0);
+                hit.splat = hit.damage > 0;
+                sendHit(target, hit);
+                return;
+            }
             const distance = flightDistance(npc, target);
             const profile = attack.projectile?.profile ?? SPELL;
             const landing = flightCycles(profile, distance);
@@ -170,13 +176,16 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
             }
             const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, attack.maxHit ?? 0), attack), 'magic', delay);
             playLanding(target, attack, hit.accurate === true, landing, SPLASH_GRAPHIC);
-            if (hit.accurate && attack.drains) {
+            if (hit.accurate && attack.freeze) {
+                target.freeze(attack.freeze);
+            }
+            if (hit.accurate && attack.drains && (attack.whenLowered === 'stacks' || !findsLowered(attack, target))) {
                 // npc_stat_change_effect: one message however many stats it lowers
                 for (const drain of attack.drains) {
                     drainStat(target, drain.skill, drain.constant, drain.percent);
                 }
                 if (isPlayer(target)) {
-                    target.sendMessage('You feel weakened.');
+                    target.sendMessage(attack.drains.find(({ line }) => line)?.line ?? 'You feel weakened.');
                 }
             }
             if (!hit.accurate || attack.maxHit === undefined) {
@@ -187,9 +196,10 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         }
         return;
     }
-    if ((spell.freeze && target.isFrozen()) || (spell.drain && isDrained(target, spell.drain.skill))) {
+    if ((spell.freeze && target.isFrozen()) || !drainsAllowed(attack, target)) {
         return;
     }
+    const wasted = attack.whenLowered === 'splashes' && findsLowered(attack, target);
     const distance = flightDistance(npc, target);
     // The impact shows as the projectile lands; an NPC's spell hits in the flight's whole ticks (npc_spell_success)
     const profile = attack.projectile?.profile ?? spellProfile(spell.key);
@@ -210,6 +220,9 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay, {
         spell: spell.key,
     });
+    if (wasted) {
+        hit.accurate = false;
+    }
     playFightSound([target], hit.accurate ? spell.sounds?.hit : spell.sounds?.fail, landingCycles);
     if (!hit.accurate) {
         hit.splat = false;
@@ -217,7 +230,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: landingCycles, height: IMPACT_HEIGHT });
     } else {
         target.playGraphics({ id: spell.graphics.impact, delay: landingCycles, height: IMPACT_HEIGHT });
-        applySpellEffects(npc, target, spell);
+        applySpellEffects(npc, target, spell, attack.whenLowered === 'stacks');
         if (spell.maxHit === undefined) {
             hit.splat = false;
         }
@@ -269,9 +282,13 @@ export const areaTargets = (npc: Npc, target: Actor, attack: NpcAttackConfig): A
 export const npcStrategy = (npc: Npc): AttackStrategy => {
     const details = npcDetailsOf(npc);
     const attacks = npcAttacksOf(npc);
+    // One that casts from afar and then comes up to its target: until it does, it only casts
+    const closesIn = details?.combat?.closesIn;
+    const casts = attacks.filter(({ attackRange }) => attackRange > 1);
+    let walksUp = false;
     // How far it reaches this target: with the attacks content allows against it, asked each time, so a player who puts
     // on or takes off what a rule looks at changes the fight at once
-    const rangeAgainst = (target: Actor): number => farthestReach(usableAttacks(npc, target, attacks));
+    const rangeAgainst = (target: Actor): number => (walksUp ? 1 : farthestReach(usableAttacks(npc, target, attacks)));
     // How far from its spawn an NPC will pursue: its wander radius and a little, as the game defaults it
     const maxRange = details?.combat?.maxRange ?? npc.movementRadius + MAX_RANGE_BEYOND_WANDER;
     const speed = details?.offensiveStats?.speed || DEFAULT_NPC_SPEED;
@@ -335,6 +352,12 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             if (keepsTruce(npc, target)) {
                 return 'wait';
             }
+            // Rolled when its turn has come, which it keeps: it strikes as soon as it is there
+            const ready = npc.tickQueue.currentTick >= combatStateOf(npc).nextAttackTick;
+            if (closesIn?.instead && !walksUp && ready && random() < closesIn.instead) {
+                walksUp = true;
+                return withinMeleeReach(npc, target) ? 'attack' : 'wait';
+            }
             return 'attack';
         },
 
@@ -359,7 +382,10 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                 return;
             }
             // Of the ways it attacks, one that reaches: the reach check that let this turn through found one
-            const attack = chooseAttack(npc, target, attacks) ?? attacks[0];
+            const attack = chooseAttack(npc, target, closesIn && !walksUp ? casts : attacks) ?? attacks[0];
+            if (closesIn && !walksUp) {
+                walksUp = random() < closesIn.after;
+            }
             if (attack.say) {
                 npc.say(attack.say);
             }
@@ -408,6 +434,10 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             hit.poison = details?.combat?.poisonSeverity;
             sendHit(target, hit);
             showBlock(target);
+            if (attack.along && random() < attack.along.chance) {
+                attacker.playAnimation(attack.along.animation ?? CAST_ANIMATION);
+                await castSpell(npc, target, attack.along);
+            }
         },
 
         ended: (): void => {

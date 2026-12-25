@@ -4839,8 +4839,7 @@
                 "attack": 601,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:tok_xil:2632": {
@@ -4926,8 +4925,7 @@
                 "attack": 601,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:wise_old_man:2633": {
@@ -5958,7 +5956,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "attack_range": 3,
+            "attack_range": 1,
             "max_range": 14,
             "aggressive": true,
             "aggression_radius": 5,
@@ -9615,6 +9613,14 @@
                     "attack_range": 8,
                     "weight": 1,
                     "max_hit": 4
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1164,
+                    "spell": "rs:weaken",
+                    "attack_range": 8,
+                    "weight": 1
                 }
             ],
             "sounds": {
@@ -9642,7 +9648,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Fire wizard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Fire wizard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-74): that he casts Weaken is recorded (OSRS, two of four turns); how often, one time in two, is Lost City's guess. A film would settle it."
     },
     "rs:water_wizard": {
         "cache": {
@@ -9699,6 +9706,14 @@
                     "attack_range": 8,
                     "weight": 1,
                     "max_hit": 2
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1164,
+                    "spell": "rs:weaken",
+                    "attack_range": 8,
+                    "weight": 1
                 }
             ],
             "sounds": {
@@ -9726,7 +9741,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Water wizard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Water wizard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-74): that he casts Weaken: the Air and Fire Wizards do (recorded, OSRS), and Lost City 377 has one script for all four; how often, one time in two, is Lost City's guess. A film would settle it."
     },
     "rs:earth_wizard": {
         "cache": {
@@ -9783,6 +9799,14 @@
                     "attack_range": 8,
                     "weight": 1,
                     "max_hit": 6
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1164,
+                    "spell": "rs:weaken",
+                    "attack_range": 8,
+                    "weight": 1
                 }
             ],
             "sounds": {
@@ -9810,7 +9834,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Earth wizard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Earth wizard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-74): that he casts Weaken: the Air and Fire Wizards do (recorded, OSRS), and Lost City 377 has one script for all four; how often, one time in two, is Lost City's guess. A film would settle it."
     },
     "rs:air_wizard": {
         "cache": {
@@ -9867,6 +9892,14 @@
                     "attack_range": 8,
                     "weight": 1,
                     "max_hit": 1
+                },
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "animation": 1164,
+                    "spell": "rs:weaken",
+                    "attack_range": 8,
+                    "weight": 1
                 }
             ],
             "sounds": {
@@ -9894,7 +9927,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Air wizard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Air wizard\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 13; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-74): that he casts Weaken is recorded (OSRS, two of two turns); how often, one time in two, is Lost City's guess. A film would settle it."
     },
     "rs:malignius_mortifer": {
         "cache": {
@@ -11002,8 +11036,7 @@
                 "attack": 601,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:tok_xil:2740": {
@@ -11089,8 +11122,7 @@
                 "attack": 601,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:yt_mejkot": {
@@ -11154,8 +11186,7 @@
                 "attack": 608,
                 "defend": 610,
                 "death": 609
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:yt_mejkot:2742": {
@@ -11220,8 +11251,7 @@
                 "attack": 608,
                 "defend": 610,
                 "death": 609
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:ket_zek": {
@@ -11308,8 +11338,7 @@
                 "attack": 598,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:ket_zek:2744": {
@@ -11397,8 +11426,7 @@
                 "attack": 598,
                 "defend": 600,
                 "death": 599
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:tztok_jad": {
@@ -11472,7 +11500,6 @@
             ],
             "aggressive": true,
             "aggression_radius": 1,
-            "death_ticks": 6,
             "sounds": {
                 "defend": 410,
                 "death": 409
@@ -11541,8 +11568,7 @@
                 "attack": 608,
                 "defend": 610,
                 "death": 609
-            },
-            "death_ticks": 4
+            }
         }
     },
     "rs:solus_dellagar": {
