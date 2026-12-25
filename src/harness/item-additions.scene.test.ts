@@ -38,6 +38,8 @@ describe('a static item added live', () => {
     /** The bank's buttons for how things come out of it. */
     const AS_NOTE = 92;
     const AS_ITEM = 93;
+    /** From one slot of the pack beside the bank to the next. */
+    const PACK_PITCH = 42;
     const WHIP = {
         namespace: 'harness',
         slug: 'harness_whip',
@@ -88,13 +90,13 @@ describe('a static item added live', () => {
         }
         return lines;
     };
-    /** Picks an option of the first item in one of the bank's two panels. */
-    const choose = async ({ widgetId, containerId }: { widgetId: number; containerId: number }, option: string) => {
+    /** Picks an option of the first item in the bank, or of one in the first row of the pack beside it. */
+    const choose = async ({ widgetId, containerId }: { widgetId: number; containerId: number }, option: string, packSlot = 0) => {
         const { widgets: shown } = await player.interfaces();
         const panel = Object.values(shown)
             .flat()
             .find(widget => widget?.id === (widgetId << 16) + containerId)!;
-        await player.menuPick(panel.x + 16, panel.y + 16, option);
+        await player.menuPick(panel.x + packSlot * PACK_PITCH + 16, panel.y + 16, option);
         await time.advance(2);
     };
     const bankButton = async (button: number) => {
@@ -184,7 +186,7 @@ describe('a static item added live', () => {
             }
             expect((await player.look()).interfaces.screen).toBe(widgets.bank.screenWidget.widgetId);
 
-            await choose(widgets.bank.tabWidget, 'Deposit 1');
+            await choose(widgets.bank.tabWidget, 'Deposit 1', self().inventory.findIndex(whip().gameId));
             expect(self().bank.amount(whip().gameId)).toBe(1);
             const drawn = Object.values((await player.interfaces()).widgets)
                 .flat()
@@ -199,7 +201,7 @@ describe('a static item added live', () => {
             expect(self().inventory.has(note.gameId)).toBe(true);
             expect((await player.look()).inventory.map(item => [item.id, item.name])).toEqual([[note.gameId, 'Hennings whip']]);
 
-            await choose(widgets.bank.tabWidget, 'Deposit 1');
+            await choose(widgets.bank.tabWidget, 'Deposit 1', self().inventory.findIndex(note.gameId));
             await choose(widgets.bank.screenWidget, 'Withdraw 1');
             expect(await names()).toEqual(['Hennings whip']);
             self().interfaceState.closeAllSlots();
