@@ -208,11 +208,14 @@ describe("a house's combat room", () => {
             [5, 5],
         ]);
         // Along it, from either end, until they stand side by side
-        for (const who of [host, guest]) {
-            await who.use(Id.beam, 'Stand-on');
-            await time.advance(4);
+        const apart = (): number => spot(guest.self)[0] - spot(host.self)[0];
+        for (const who of [host, guest, host, guest]) {
+            if (apart() > 1) {
+                await who.use(Id.beam, 'Stand-on');
+                await time.advance(4);
+            }
         }
-        expect(spot(guest.self)[0] - spot(host.self)[0]).toBe(1);
+        expect(apart()).toBe(1);
         host.self.settings.autoRetaliateEnabled = true;
         guest.self.settings.autoRetaliateEnabled = true;
         const bashes = jest.spyOn(host.self, 'playAnimation');

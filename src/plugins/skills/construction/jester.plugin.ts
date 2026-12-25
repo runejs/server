@@ -239,7 +239,14 @@ export default {
     hooks: [
         { type: 'object_interaction', objectIds: [BOX, `rs:object/${OPEN_BOX}`], options: 'activate', walkTo: true, handler: activate },
         { type: 'npc_interaction', npcs: JESTER, options: 'banish', walkTo: true, handler: banish },
-        // Beside the emote itself, which has its own hook
-        { type: 'button', widgetId: widgets.emotesTab, buttonIds: COMMON.map(({ button }) => button), handler: copied },
+        // Before the emote itself, whose own hook comes after it
+        {
+            type: 'button',
+            widgetId: widgets.emotesTab,
+            buttonIds: COMMON.map(({ button }) => button),
+            handler: copied,
+            priority: 10,
+            multi: true,
+        },
     ],
 } satisfies ContentPlugin;

@@ -113,7 +113,7 @@ describe("a house's party games", () => {
             host.self.teleport(new Position(x, y, 0), true, true);
             await time.advance(1);
             await player.click(`item:${host.self.inventory.findIndex(STONE)}`, 'Feel');
-            await time.advance(1);
+            await time.advance(2);
             return (await host.chat()).filter(line => /hot!$|\.$|\.\.\.$|fairy!$/i.test(line)).at(-1)!;
         };
         // Tile after tile of the garden and the room
@@ -186,9 +186,10 @@ describe("a house's party games", () => {
     it('has a dartboard and a target for what one wields, and tells one with nothing to throw', async () => {
         const board = async (child: number): Promise<string | undefined> =>
             ((await player.interfaces()).widgets.walkable ?? []).find(({ id }) => id === ((BOARD << 16) | child))?.text ?? undefined;
-        const shoot = async (ids: number[], option: string): Promise<void> => {
-            const [thing] = await host.see(...ids);
-            await clickInView(player, time, thing.ref, option);
+        const shoot = async ([whole]: number[], option: string): Promise<void> => {
+            // Not while the last shot sticks in it: it turns back into the whole one under the mouse
+            await host.until(async () => (await host.see(whole)).length === 1);
+            await host.use(whole, option);
             await time.advance(5);
         };
         await settle({ ranging_game: 'dartboard' });

@@ -146,7 +146,7 @@ describe("a house's games room", () => {
         expect(await host.see(Id.machine)).toHaveLength(1);
         const before = winner.held(COINS);
         await winner.use(Id.chest, 'Open');
-        await time.advance(5);
+        await winner.until(() => winner.held(KEY) === 0);
         expect([winner.held(COINS) - before, winner.held(KEY), prize()]).toEqual([500, 0, undefined]);
     });
 
@@ -204,14 +204,15 @@ describe("a house's games room", () => {
         await host.standIn(ROOM, { x: 3, y: 4 });
         await guest.standIn(ROOM, { x: 4, y: 5 });
         const before = [host, guest].map(({ self }) => self.skills.ranged.exp);
-        const STICK = [13398, 13399];
+        const STICK = 13398;
         const board = async (who: AtHome): Promise<Map<number, string>> =>
             new Map(((await channelOf(who).interfaces()).widgets.walkable ?? []).map(({ id, text }) => [id & 0xffff, text ?? '']));
         for (const who of [host, guest]) {
             const stood = who.self.position.copy();
             for (let shot = 1; shot <= 10; shot++) {
-                const [stick] = await who.see(...STICK);
-                await clickInView(channelOf(who), time, stick.ref, 'Hoop');
+                // Not while the last hoop is on it: it turns back into the bare one under the mouse
+                await who.until(async () => (await who.see(STICK)).length === 1);
+                await who.use(STICK, 'Hoop');
                 const row = who === host ? 0 : 1;
                 await who.until(async () => (await board(who)).get(10 + row) === `${shot}`, 8);
             }
