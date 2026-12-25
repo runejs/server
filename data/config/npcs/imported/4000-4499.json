@@ -11632,9 +11632,9 @@
             "aggression_radius": 1,
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [
@@ -12065,9 +12065,9 @@
             "aggression_radius": 1,
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [
@@ -12498,9 +12498,9 @@
             "aggression_radius": 1,
             "undead": true,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "attack": 924,
+                "defend": 926,
+                "death": 925
             }
         },
         "drop_table": [

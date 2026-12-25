@@ -85,7 +85,7 @@ export const searchFountain: objectInteractionActionHandler = async ({ player })
     }
     player.sendMessage('Something in the water bites you.');
     player.forceChat('Ow!');
-    dealDamage(player, { damage: 1 });
+    dealDamage(player, { damage: 1, atOnce: true });
     await pDelay(player, 0);
     await say(player, Mood.confused, `... and a lot of piranhas! I can't get the gauge out.`);
 };
