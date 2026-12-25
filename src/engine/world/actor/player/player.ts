@@ -51,7 +51,6 @@ import {
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { Rights } from '@engine/world/actor/player/rights';
 import { UNMAPPED, readSaveItems } from '@engine/world/actor/player/saved-items';
-import { turnClock } from '@engine/world/actor/tick-queue';
 import type { Arena, PrivateArena } from '@engine/world/arena';
 import type { PlayerWidget } from '@engine/world/config/widget';
 import { widgetScripts } from '@engine/world/config/widget';
@@ -932,16 +931,25 @@ export class Player extends Actor {
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
      * otherwise find no screen open yet, and be hidden under the first. Not shown at all to a player who has left.
      *
-     * `wait` is how many ticks it comes after it is asked for, and after the click that closes what was in its way (asked in
-     * the player's own turn, a tick at least). None for a quest's scroll, which opens in the tick its conversation's last page
-     * is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and all 31 recorded). One for a level-up, which is never on the
+     * `wait` is how many ticks it comes after it is asked for, and after the click that closes what was in its way. None for a
+     * quest's scroll, which opens in the tick its conversation's last page is clicked away (OSRS: cap1695 t2411, cap3333 t1260, and
+     * all 31 recorded), and in that of a script's last pause (a treasure dug up, on film: SInMQzx1K1I 6:41.5, Gk55SKrpRGE 19:00.5);
+     * asked for by what was clicked itself, it comes the tick after ({@link goesOnFromPause}). One for a level-up, which is never on the
      * tick of its experience (34 at one tick, 93 at two), and comes a tick after a box is clicked away (cap1843 t7571): another
      * level-up's too, which it never opens over (44 recorded, 36 of them one tick after; cap70 t3458, t3925).
      */
     public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
         const busy = (): boolean => this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen();
-        let ticks = turnClock.inProgress ? 1 : wait;
+        let ticks: number = wait;
         try {
+            if (wait === 0 && this.goesOnFromPause) {
+                // The rest of the script's step first
+                await Promise.resolve();
+                if (!busy()) {
+                    show();
+                    return;
+                }
+            }
             for (;;) {
                 await this.tickQueue.requestTicks({ ticks });
                 if (!busy()) {

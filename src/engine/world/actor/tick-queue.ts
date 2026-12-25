@@ -270,6 +270,11 @@ export class TickQueue {
         return this.tasks.every(task => task.rejected || (typeof task.pausable === 'function' ? task.pausable() : task.pausable));
     }
 
+    /** Whether the queue has been played in the tick whose turns are being taken. */
+    public get hadTurn(): boolean {
+        return this.lastTurn === turnClock.tick;
+    }
+
     /**
      * Where a request starts counting: from the tick the script that makes it is played in, so a wait of N ends N
      * ticks after that tick, as the game's queue delays do. Only a request made in this actor's own turn, or after
@@ -289,7 +294,7 @@ export class TickQueue {
      * timerInterval` from the first turn on).
      */
     private startTickForRequest(): number {
-        const turnCounted = turnClock.inProgress ? this.lastTurn === turnClock.tick : this.lastTurn === null && !isPlayer(this.actor);
+        const turnCounted = turnClock.inProgress ? this.hadTurn : this.lastTurn === null && !isPlayer(this.actor);
         return turnCounted ? this.currentTick : this.currentTick + 1;
     }
 
