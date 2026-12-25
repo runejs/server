@@ -19,6 +19,10 @@ describe('Romeo & Juliet', () => {
     const SEED = 83;
     const QUEST = 'rs:romeo_and_juliet';
     const QUEST_SCROLL = 277;
+    /** What the fade is played in, and its animations to black and back (fade.ts). */
+    const FADE = 120;
+    const TO_BLACK = 1377;
+    const FROM_BLACK = 1378;
     const BESIDE_ROMEO = { x: 3211, y: 3422, level: 0 };
     const BESIDE_LAWRENCE = { x: 3254, y: 3477, level: 0 };
     const BESIDE_APOTHECARY = { x: 3195, y: 3406, level: 0 };
@@ -72,16 +76,17 @@ describe('Romeo & Juliet', () => {
         await goTo({ x: npc.position.x, y: npc.position.y, level: npc.position.level });
     };
     /**
-     * Talks to an NPC in view and reads on through any cutscene the talk starts, until the player is free. The NPCs
-     * here wander: while one stands at the edge of the view, out of the mouse's reach, the player waits a moment.
+     * Clicks an NPC in view, by the first of its options that begins so. The NPCs here wander: while one stands at the edge of the
+     * view, out of the mouse's reach, the player waits a moment.
      */
-    const talkTo = async (name: string, choices: string[] = []): Promise<string> => {
+    const clickNpc = async (name: string, option: string): Promise<void> => {
         for (let tries = 0; ; tries++) {
             const npc = (await player.look(8)).entities.find(seen => seen.type === 'npc' && seen.name === name);
             const menu = npc ? await player.menuFor(npc.ref).catch(() => null) : null;
-            if (npc && menu?.menu.some(row => row.option === 'Talk-to')) {
-                await player.click(npc.ref, 'Talk-to');
-                break;
+            const row = menu?.menu.find(each => each.option.startsWith(option));
+            if (npc && row) {
+                await player.click(npc.ref, row.option);
+                return;
             }
             if (tries === 20) {
                 throw new Error(`${name} never came within the player's reach.`);
@@ -92,6 +97,10 @@ describe('Romeo & Juliet', () => {
             }
             await time.advance(2);
         }
+    };
+    /** Talks to an NPC and reads on through any cutscene the talk starts, until the player is free. */
+    const talkTo = async (name: string, choices: string[] = []): Promise<string> => {
+        await clickNpc(name, 'Talk-to');
         const said = [await talkThrough(player, time, choices, 200)];
         staged.clear();
         for (let round = 0; round < 200 && server().lock.has('cutscene'); round++) {
@@ -134,6 +143,27 @@ describe('Romeo & Juliet', () => {
     afterAll(async () => {
         await scene.destroy();
     });
+
+    it('is gone up to by Romeo, who begins the talk himself, and only once', async () => {
+        const approaches = (from: number): number =>
+            observedSince(from).filter(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'Romeo approaches you...').length;
+        const start = observed.length;
+        for (let tries = 0; tries < 60 && approaches(start) === 0; tries++) {
+            await goToNpc('rs:romeo');
+            await time.advance(10);
+        }
+        expect(approaches(start)).toBe(1);
+        // One of his openings, all of which ask after her
+        expect(JSON.stringify((await player.interfaces()).widgets)).toMatch(/Juliet/);
+        expect(stage()).toBe(0);
+        server().interfaceState.closeAllSlots();
+        const after = observed.length;
+        for (let tries = 0; tries < 15; tries++) {
+            await goToNpc('rs:romeo');
+            await time.advance(10);
+        }
+        expect(approaches(after)).toBe(0);
+    }, 240_000);
 
     it('hears Romeo out, and may still turn him down', async () => {
         const said = await talkTo('Romeo', [
@@ -178,14 +208,14 @@ describe('Romeo & Juliet', () => {
     }, 180_000);
 
     it('has a second message waved at him, and wonders why', async () => {
+        // Used on him where he is: he strolls
+        await goToNpc('rs:romeo');
         server().giveItem(id('rs:message'));
         await time.advance(1);
         await player.openTab(3);
         await time.advance(1);
         await player.click(`item:${server().inventory.findIndex(id('rs:message'))}`, 'Use');
-        const romeo = (await player.look(8)).entities.find(each => each.type === 'npc' && each.name === 'Romeo')!;
-        const row = (await player.menuFor(romeo.ref)).menu.find(each => each.option.startsWith('Use'))!;
-        await player.click(romeo.ref, row.option);
+        await clickNpc('Romeo', 'Use');
         expect(await talkThrough(player, time, [], 30)).toContain("Why are you waving that around at me as if it's something important?");
         server().removeFirstItem('rs:message');
         await time.advance(1);
@@ -390,15 +420,8 @@ describe('Romeo & Juliet', () => {
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
         await goTo(BESIDE_ROMEO);
-        // What darkens the picture after each tick, and whether the quest's scroll is open
-        const light: [number | null, boolean][] = [];
-        const { interfaceState } = server();
-        const watch = scene.world.tickComplete.subscribe(() =>
-            setImmediate(() => light.push([interfaceState.screenOverlayWidget, interfaceState.widgetOpen('screen', QUEST_SCROLL)])),
-        );
         const from = observed.length;
         const said = await talkTo('Romeo');
-        watch.unsubscribe();
         expect(said).toContain("Romeo, it's all set.");
         expect(said).toContain("Hi Romeo...I'm Phillipa!");
         expect(said).toContain("Who's Juliet?");
@@ -416,12 +439,14 @@ describe('Romeo & Juliet', () => {
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
-        // The square is still dark when the scroll opens, and lightens behind it
-        const opened = light.findIndex(([, scroll]) => scroll);
-        expect(light.slice(opened - 2, opened + 1)).toEqual([
-            [317, false],
-            [96, false],
-            [98, true],
+        // Dark for three ticks, and then the client has the light and the scroll at once: both come up together on film (aY_iTO5mqSo, 15:20.95)
+        const opened = observedSince(from).find(o => o.type === 'message.ShowScreenWidget' && o.widgetId === QUEST_SCROLL)!.tick;
+        const fades = observedSince(from)
+            .filter(o => o.type === 'message.AnimateWidgetModel' && o.widgetId === FADE)
+            .map(o => [Number(o.animationId), o.tick - opened]);
+        expect(fades.slice(-2)).toEqual([
+            [TO_BLACK, -3],
+            [FROM_BLACK, 0],
         ]);
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);

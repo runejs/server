@@ -442,6 +442,8 @@ describe('Demon Slayer', () => {
         expect(summoning.join(' ')).toContain('Arise, O mighty Delrith!');
         expect(summoning.join(' ')).toContain('Not Silverlight! Delrith is not ready yet!');
 
+        // The fight begins in the tick of the last click; the box is off the screen a tick later
+        await time.advance(1);
         // Out of the circle and in again: the fight as it was left, and no second summoning
         expect(await player.look(0)).toMatchObject({ interfaces: { chatbox: null } });
         await goTo(NORTH_OF_THE_CIRCLE);

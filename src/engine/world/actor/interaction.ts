@@ -677,7 +677,10 @@ export class Interaction {
     private standsOn(other: Actor, from: Position = this.actor.position): boolean {
         const { x, y } = other.position;
         return (
-            from.x <= x + other.size - 1 && x <= from.x + this.actor.size - 1 && from.y <= y + other.size - 1 && y <= from.y + this.actor.size - 1
+            from.x <= x + other.size - 1 &&
+            x <= from.x + this.actor.size - 1 &&
+            from.y <= y + other.size - 1 &&
+            y <= from.y + this.actor.size - 1
         );
     }
 
