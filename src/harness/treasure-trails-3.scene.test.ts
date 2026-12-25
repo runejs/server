@@ -72,6 +72,9 @@ describe('treasure trails, level 3', () => {
         dealDamage(about(wizard)[0], { damage: 200, source: self() });
         await time.advance(8);
         expect(about(wizard)).toHaveLength(0);
+        // Striking back may have taken the player off the spot
+        self().teleport(new Position(row.dig!.x, row.dig!.y, 0));
+        await time.advance(2);
         await clickItem(gameId('rs:spade'), 'Dig');
         expect(await talkThrough(player, time)).toContain(`You've found a casket!`);
         expect(trailItem()).toBe(row.casket);

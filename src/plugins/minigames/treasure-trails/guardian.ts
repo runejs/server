@@ -15,8 +15,9 @@ import { turnOn } from '@plugins/combat/core/turn-on';
  */
 export type Guardian = 'zamorak' | 'saradomin';
 const GUARDIANS: Record<Guardian, { npc: string; says: string }> = {
-    zamorak: { npc: 'rs:zamorak_wizard', says: 'Die, human!' },
-    // UNVERIFIED (MF-106): what he says is OSRS's; Lost City does not have him. A film of 2004 to 2007 would settle it
+    // On film without the comma it has in Lost City 377: Yb53SKVt7z8, 16 August 2006, at 5:26, and YT_tGdVMjGs, 26 November 2006, at 1:48
+    zamorak: { npc: 'rs:zamorak_wizard', says: 'Die human!' },
+    // On film: JU6DlEsgv5Q, 23 February 2007, at 1:07
     saradomin: { npc: 'rs:saradomin_wizard', says: 'For Saradomin!' },
 };
 /** smokepuff_large, and the height Lost City plays it at. */

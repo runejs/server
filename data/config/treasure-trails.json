@@ -2457,7 +2457,7 @@
     },
     "hard": {
         "___": "Level 3, 87 scrolls: 31 of 5 May 2004, 38 of 26 October 2004 and 18 of 20 February 2006. Texts, places and answers as for the levels below. A follower of Zamorak guards the coordinates in the Wilderness, one of Saradomin the others (Jagex's manual, 5 November 2006). 7255 is \"There is no 'worthier' lord\" in the RuneScape wiki's guides of October 2006 to September 2007, and Lord Iorwerth's; OSRS has another text there since 2022.",
-        "___unverified": "UNVERIFIED (MF-101): the words of those Lost City does not have (3564 to 3577, 7268 to 7273) are OSRS's transcripts, and Lord Iorwerth has none: he only hands it over. A film would settle each. (MF-108): 3524's map shows one crate by the Observatory, where ours has two side by side: either will do.",
+        "___unverified": "UNVERIFIED (MF-101): the words of those Lost City does not have (3564 to 3577, 7268 to 7273) are OSRS's transcripts, and Lord Iorwerth has none: he only hands it over. A film would settle each, as these have: Captain Bleemadge (Yb53SKVt7z8, 16 August 2006, at 1:11), Bolkoy (TwihE8LB6FE, 2 July 2006, at 5:27), Abbot Langley (Yb53SKVt7z8 at 8:53), the coach and the gnome trainer (YT_tGdVMjGs, 26 November 2006, at 2:29 and 3:20), the parrot (JU6DlEsgv5Q, 23 February 2007, at 0:18), Heckel Funch (azPOMX71EV4, 3 March 2007, at 1:56) and General Bentnoze (zB_Ey_Auais, 14 March 2007, at 2:51). Heckel Funch's comma may be younger than October: Jagex put the trails' commas in between 26 November and 6 December 2006. (MF-108): 3524's map shows one crate by the Observatory, where ours has two side by side: either will do.",
         "mostSteps": 6,
         "rewards": {
             "___": "As level 1's: 4 to 6 rewards, and Lost City's 20 ordinary ones. The rare ones have the plateskirts, the gilded rune and the blue dragonhide that came by October 2006.",
@@ -3039,7 +3039,7 @@
                 "talk": {
                     "npc": "rs:abbot_langley",
                     "mood": "happy",
-                    "line": "Congratulations, traveller!",
+                    "line": "Congratulations traveller!",
                     "box": "Abbot Langley has given you another clue scroll!"
                 }
             },
@@ -3892,7 +3892,7 @@
                         },
                         "right": {
                             "mood": "happy",
-                            "line": "Lucky for you, that's the right answer!"
+                            "line": "Lucky for you thats the right answer!"
                         },
                         "wrong": {
                             "mood": "angry",
