@@ -220,36 +220,48 @@ const firstMeeting = (player: Player) => ({
 
 const EXCELLENT_TRY_IT = `Excellent work adventurer! Quickly, try it on the door, and see if it will free me!`;
 
+const BLESS_THIS_WATER = `I have some water from the Salve. It seems to have been desecrated though. Do you think you could bless it for me?`;
+
+/**
+ * He is asked of the water before he hears of any key: GBVtthRFDoQ (5 March 2013), 7:26 to 7:31, with murky water and the iron key in the
+ * pack.
+ */
+// UNVERIFIED (CQ-94): that he was asked so in 2006. Lost City 377 has no such words, and only this one film shows them.
 const lookingForTheKey = (player: Player): DialogueTree => [
     drezel => [Mood.neutral, `How goes it adventurer? Any luck in finding the key to the cell or a way of stopping the vampire yet?`],
-    ...(player.inventory.has(IRON_KEY)
+    ...(player.inventory.has(MURKY_WATER)
         ? [
-              player => [Mood.neutral, `I have this key I took from one of the monuments underground.`],
-              drezel => [Mood.happy, EXCELLENT_TRY_IT],
+              player => [Mood.neutral, BLESS_THIS_WATER],
+              drezel => [Mood.neutral, `Almost certainly adventurer, but not from inside here. You must first open my cell door!`],
           ]
-        : player.inventory.has(GOLDEN_KEY)
+        : player.inventory.has(IRON_KEY)
           ? [
-                player => [Mood.neutral, `I have this key I took from one of those Zamorakian monks!`],
+                player => [Mood.neutral, `I have this key I took from one of the monuments underground.`],
                 drezel => [Mood.happy, EXCELLENT_TRY_IT],
             ]
-          : [
-                player => [Mood.neutral, `No, not yet...`],
-                drezel => [
-                    Mood.happy,
-                    `Well don't give up adventurer! That key MUST be around here somewhere! I know none of those Zamorakians ever got very far from this building!`,
-                ],
-                player => [Mood.neutral, `How do you know that?`],
-                drezel => [
-                    Mood.happy,
-                    `I could hear them laughing about some gullible fool that they tricked into killing the guard dog at the monument.`,
-                ],
-                player => [Mood.neutral, `Oh.`],
-                drezel => [
-                    Mood.happy,
-                    `Honestly, what kind of idiot would go around killing things just because a stranger told them to? What kind of oafish, numb-skulled, dim-witted,`,
-                ],
-                player => [Mood.neutral, `Okay, OKAY, I get the picture!`],
-            ]),
+          : player.inventory.has(GOLDEN_KEY)
+            ? [
+                  player => [Mood.neutral, `I have this key I took from one of those Zamorakian monks!`],
+                  drezel => [Mood.happy, EXCELLENT_TRY_IT],
+              ]
+            : [
+                  player => [Mood.neutral, `No, not yet...`],
+                  drezel => [
+                      Mood.happy,
+                      `Well don't give up adventurer! That key MUST be around here somewhere! I know none of those Zamorakians ever got very far from this building!`,
+                  ],
+                  player => [Mood.neutral, `How do you know that?`],
+                  drezel => [
+                      Mood.happy,
+                      `I could hear them laughing about some gullible fool that they tricked into killing the guard dog at the monument.`,
+                  ],
+                  player => [Mood.neutral, `Oh.`],
+                  drezel => [
+                      Mood.happy,
+                      `Honestly, what kind of idiot would go around killing things just because a stranger told them to? What kind of oafish, numb-skulled, dim-witted,`,
+                  ],
+                  player => [Mood.neutral, `Okay, OKAY, I get the picture!`],
+              ]),
 ];
 
 const swapBucket = (player: Player, from: string, to: string): void => {
@@ -260,10 +272,7 @@ const swapBucket = (player: Player, from: string, to: string): void => {
 };
 
 const blessWater = (player: Player): DialogueTree => [
-    player => [
-        Mood.neutral,
-        `I have some water from the Salve. It seems to have been desecrated though. Do you think you could bless it for me?`,
-    ],
+    player => [Mood.neutral, BLESS_THIS_WATER],
     drezel => [Mood.neutral, `Yes, good thinking adventurer! Give it to me, I will bless it!`],
     execute(() => {
         if (player.inventory.has(MURKY_WATER)) {
