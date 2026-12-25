@@ -682,9 +682,14 @@
             "ranged": 0
         },
         "animations": {
-            "defend": 2079
+            "defend": 2079,
+            "death": 836
         },
         "combat": {
+            "sounds": {
+                "defend": 1339,
+                "death": 1338
+            },
             "type": "magic",
             "attack_type": "magic",
             "attack_range": 10,
@@ -938,8 +943,8 @@
             "aggression_radius": 2,
             "sounds": {
                 "attack": 2695,
-                "defend": 516,
-                "death": 512
+                "defend": 1339,
+                "death": 1338
             }
         },
         "block_walk": "none",
@@ -8224,7 +8229,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9038,7 +9043,7 @@
             "attack_type": "slash",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -11288,7 +11293,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -12521,7 +12526,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12647,7 +12652,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -12773,7 +12778,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2560,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13035,7 +13040,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -13342,7 +13347,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -19468,7 +19473,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2562,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
