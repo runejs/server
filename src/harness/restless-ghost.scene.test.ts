@@ -21,6 +21,8 @@ describe('The Restless Ghost', () => {
     const SEED = 67;
     const QUEST = 'rs:the_restless_ghost';
     const QUEST_SCROLL = 277;
+    /** What the fade is played in (fade.ts). */
+    const FADE = 120;
     const INVENTORY_TAB = 3;
     const BESIDE_AERECK = { x: 3243, y: 3207, level: 0 };
     const IN_URHNEYS_SHACK = { x: 3148, y: 3175, level: 0 };
@@ -305,11 +307,11 @@ describe('The Restless Ghost', () => {
         const done = seen.findIndex(each => each.complete);
         expect(done - thanks).toBeGreaterThanOrEqual(15);
         expect(seen[seen.length - 1].view).toBe('own');
-        // The churchyard comes back out of the dark, a step a tick, and the scroll opens on the second
+        // The churchyard comes back out of the dark, and the scroll opens a tick later
         expect(seen.slice(done, done + 4).map(each => each.light)).toEqual([
-            [96, false],
-            [98, true],
-            [97, true],
+            [FADE, false],
+            [FADE, true],
+            [FADE, true],
             [null, true],
         ]);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });

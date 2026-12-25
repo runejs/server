@@ -130,7 +130,9 @@ const CABBAGE_TRAVEL = 772;
 const CAULDRON_BUBBLING = 773;
 const WITCH_CRIES = 860;
 const CAPTAIN_PANICS = 2105;
-const THROW_TICKS = 5;
+/** From the throw to where the light begins to fall, and from there to black: the scene below is there then, eight ticks after the throw. */
+const THROW_TICKS = 6;
+const DARK_TICKS = 2;
 const CAULDRON = { x: 3031, y: 3507, level: 0 };
 const HOLE = { x: 3031, y: 3507, level: 1 };
 const STROLLS = 5;
@@ -139,7 +141,9 @@ const RUINED_POTION = 'rs:jingle_5';
 /** The song "silence" (147 in the 435's archive 6, by its name's hash): the area's music stops under the jingle. */
 const SILENCE = 'rs:song_147';
 /** The tick the cauldron turns: the "My potion!" beat. */
-const RUINS = 24;
+const RUINS = 27;
+/** How long the scene stands after the cat's last word (RVpmQL_ZljY, 7:41.9 to 7:43.9). */
+const STAYS_TICKS = 3;
 
 /** The throw, where the player stands at the hole. */
 export const cabbageThrow = (at: { x: number; y: number; level: number }): Cutscene =>
@@ -176,6 +180,7 @@ export const cabbageThrow = (at: { x: number; y: number; level: number }): Cutsc
 export const cabbageScene = (): Cutscene =>
     Cutscene.parse({
         id: 'black_knights_fortress_cabbage',
+        darkAfter: DARK_TICKS,
         stage: { around: CAULDRON, radiusChunks: 1 },
         player: { at: VANTAGE },
         actors: {
@@ -187,27 +192,27 @@ export const cabbageScene = (): Cutscene =>
         steps: [
             { at: 0, minimap: 'black' },
             { at: 0, tabs: 'hidden' },
-            // Black for a second or more before it lightens
-            { at: 0, darkness: 4 },
+            // Still on its way to black, and then black for six ticks in all (RVpmQL_ZljY, 7:15.2 to 7:18.6)
+            { at: 0, fade: 'out' },
             { at: 0, actor: 'player', face: 'witch' },
+            { at: 0, song: SILENCE },
+            { at: 0, jingle: RUINED_POTION },
             {
-                at: 0,
+                at: 2,
                 camera: {
                     moveTo: { x: 3035, y: 3499, height: 1500 },
                     lookAt: { x: 3032, y: 3505, height: 300 },
                     speed: { base: 100, scale: 100 },
                 },
             },
-            { at: 0, song: SILENCE },
-            { at: 0, jingle: RUINED_POTION },
-            { at: 1, fade: 'in' },
+            { at: 6, fade: 'in' },
             {
-                at: 13,
+                at: 16,
                 dialogue: [{ who: 'npc', npc: WITCH, emote: Mood.neutral, text: `Where has Greldo got to with that magic cabbage!` }],
             },
-            { at: 15, sound: { id: soundId('rs:sound/bk_cabbage_hit') } },
+            { at: 18, sound: { id: soundId('rs:sound/bk_cabbage_hit') } },
             {
-                at: 18,
+                at: 21,
                 dialogue: [
                     { who: 'npc', npc: CAPTAIN, emote: Mood.quiz, text: `What's that noise?` },
                     {
@@ -219,7 +224,7 @@ export const cabbageScene = (): Cutscene =>
                 ],
             },
             {
-                at: 19,
+                at: 22,
                 projectile: {
                     from: { x: 3032, y: 3507 },
                     to: CAULDRON,
@@ -232,8 +237,8 @@ export const cabbageScene = (): Cutscene =>
                     offset: 128,
                 },
             },
-            { at: 19, spotAnim: { id: CAULDRON_BUBBLING, at: CAULDRON, delay: 100 } },
-            { at: 19, sound: { id: soundId('rs:sound/bk_cabbage_land'), delay: 12 } },
+            { at: 22, spotAnim: { id: CAULDRON_BUBBLING, at: CAULDRON, delay: 100 } },
+            { at: 22, sound: { id: soundId('rs:sound/bk_cabbage_land'), delay: 12 } },
             // The cauldron boils over 2.75 seconds after the cabbage is heard to land, on two films (13BEI71pCgw, 24 February 2013,
             // 4:15.0; RVpmQL_ZljY 7:37.6), and the cat makes no sound on either; OSRS has these the other way about
             { at: RUINS, sound: { id: soundId('rs:sound/bk_cauldron_bubbles') } },
@@ -243,7 +248,7 @@ export const cabbageScene = (): Cutscene =>
             { at: RUINS + 1, actor: 'captain', anim: CAPTAIN_PANICS },
             { at: RUINS + 1, dialogue: [{ who: 'npc', npc: BLACK_CAT, emote: Mood.neutral, text: `Meow!` }] },
         ],
-        length: RUINS + 2,
+        length: RUINS + 1 + STAYS_TICKS,
         end: 'return',
     });
 

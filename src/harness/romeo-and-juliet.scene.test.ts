@@ -19,6 +19,10 @@ describe('Romeo & Juliet', () => {
     const SEED = 83;
     const QUEST = 'rs:romeo_and_juliet';
     const QUEST_SCROLL = 277;
+    /** What the fade is played in, and its animations to black and back (fade.ts). */
+    const FADE = 120;
+    const TO_BLACK = 1377;
+    const FROM_BLACK = 1378;
     const BESIDE_ROMEO = { x: 3211, y: 3422, level: 0 };
     const BESIDE_LAWRENCE = { x: 3254, y: 3477, level: 0 };
     const BESIDE_APOTHECARY = { x: 3195, y: 3406, level: 0 };
@@ -135,6 +139,27 @@ describe('Romeo & Juliet', () => {
         await scene.destroy();
     });
 
+    it('is gone up to by Romeo, who begins the talk himself, and only once', async () => {
+        const approaches = (from: number): number =>
+            observedSince(from).filter(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'Romeo approaches you...').length;
+        const start = observed.length;
+        for (let tries = 0; tries < 60 && approaches(start) === 0; tries++) {
+            await goToNpc('rs:romeo');
+            await time.advance(10);
+        }
+        expect(approaches(start)).toBe(1);
+        // One of his openings, all of which ask after her
+        expect(JSON.stringify((await player.interfaces()).widgets)).toMatch(/Juliet/);
+        expect(stage()).toBe(0);
+        server().interfaceState.closeAllSlots();
+        const after = observed.length;
+        for (let tries = 0; tries < 15; tries++) {
+            await goToNpc('rs:romeo');
+            await time.advance(10);
+        }
+        expect(approaches(after)).toBe(0);
+    }, 240_000);
+
     it('hears Romeo out, and may still turn him down', async () => {
         const said = await talkTo('Romeo', [
             "No sorry, I haven't seen her.",
@@ -178,6 +203,8 @@ describe('Romeo & Juliet', () => {
     }, 180_000);
 
     it('has a second message waved at him, and wonders why', async () => {
+        // Used on him where he is: he strolls
+        await goToNpc('rs:romeo');
         server().giveItem(id('rs:message'));
         await time.advance(1);
         await player.openTab(3);
@@ -390,15 +417,8 @@ describe('Romeo & Juliet', () => {
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
         await goTo(BESIDE_ROMEO);
-        // What darkens the picture after each tick, and whether the quest's scroll is open
-        const light: [number | null, boolean][] = [];
-        const { interfaceState } = server();
-        const watch = scene.world.tickComplete.subscribe(() =>
-            setImmediate(() => light.push([interfaceState.screenOverlayWidget, interfaceState.widgetOpen('screen', QUEST_SCROLL)])),
-        );
         const from = observed.length;
         const said = await talkTo('Romeo');
-        watch.unsubscribe();
         expect(said).toContain("Romeo, it's all set.");
         expect(said).toContain("Hi Romeo...I'm Phillipa!");
         expect(said).toContain("Who's Juliet?");
@@ -416,12 +436,14 @@ describe('Romeo & Juliet', () => {
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
-        // The square is still dark when the scroll opens, and lightens behind it
-        const opened = light.findIndex(([, scroll]) => scroll);
-        expect(light.slice(opened - 2, opened + 1)).toEqual([
-            [317, false],
-            [96, false],
-            [98, true],
+        // Dark for three ticks, and then the client has the light and the scroll at once: both come up together on film (aY_iTO5mqSo, 15:20.95)
+        const opened = observedSince(from).find(o => o.type === 'message.ShowScreenWidget' && o.widgetId === QUEST_SCROLL)!.tick;
+        const fades = observedSince(from)
+            .filter(o => o.type === 'message.AnimateWidgetModel' && o.widgetId === FADE)
+            .map(o => [Number(o.animationId), o.tick - opened]);
+        expect(fades.slice(-2)).toEqual([
+            [TO_BLACK, -3],
+            [FROM_BLACK, 0],
         ]);
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
