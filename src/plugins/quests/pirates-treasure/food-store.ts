@@ -71,7 +71,8 @@ const askForJob = (player: Player): DialogueTree => [
                   Mood.neutral,
                   `Well, you can't work here unless you have a white apron. Health and safety regulations, you understand.`,
               ],
-              // UNVERIFIED (CQ-96): Gk55SKrpRGE (25 February 2013), 4:58 to 5:05; Lost City 377 ends before it
+              // UNVERIFIED (CQ-96): Gk55SKrpRGE (25 February 2013), 4:58 to 5:05; Lost City 377 ends before it. UNVERIFIED (CQ-98):
+              // the player's face, as at their other questions here
               player => [Mood.quiz, `Where can I get one of those?`],
               wydin => [Mood.neutral, `Well, I get all of mine over at the clothing shop in Varrock. They sell them cheap there.`],
               wydin => [
