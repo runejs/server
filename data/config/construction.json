@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568, 2570, 2571 and 2572 (28 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, a throne room's lever and trapdoor, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2567, 2568, 2566, 2570, 2571 and 2572 (25 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, a throne room's lever and trapdoor, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -294,6 +294,28 @@
                 "rune_case": {
                     "set": "rune_cases",
                     "hotspots": [15386]
+                }
+            }
+        },
+        "combat_room": {
+            "name": "Combat room",
+            "level": 32,
+            "cost": 25000,
+            "button": 168,
+            "from": [1880, 5088],
+            "doors": [0, 2, 3],
+            "waiting": [15297],
+            "spots": {
+                "ring": {
+                    "set": "combat_rings",
+                    "hotspots": [
+                        15277, 15278, 15279, 15280, 15281, 15282, 15283, 15284, 15285, 15286, 15287, 15288, 15289, 15290, 15291, 15292,
+                        15293, 15294, 15295
+                    ]
+                },
+                "storage": {
+                    "set": "weapon_racks",
+                    "hotspots": [15296]
                 }
             }
         },
@@ -4028,6 +4050,110 @@
                         "rs:gold_leaf:8784": 1
                     },
                     "objects": [13595, 13594]
+                }
+            ]
+        },
+        "combat_rings": {
+            "way": "floor",
+            "pieces": [
+                {
+                    "key": "boxing_ring",
+                    "icon": "rs:boxing_ring",
+                    "level": 32,
+                    "xp": 420,
+                    "materials": {
+                        "rs:oak_plank": 6,
+                        "rs:bolt_of_cloth": 4
+                    },
+                    "objects": [
+                        13129, 13132, 13130, 13129, 13131, 13130, -1, -1, -1, 13129, 13129, 13128, 13126, 13126, 13128, 13127, 13128, 13126,
+                        13126
+                    ]
+                },
+                {
+                    "key": "fencing_ring",
+                    "icon": "rs:fencing_ring",
+                    "level": 41,
+                    "xp": 570,
+                    "materials": {
+                        "rs:oak_plank": 8,
+                        "rs:bolt_of_cloth": 6
+                    },
+                    "objects": [
+                        13133, 13133, 13133, 13133, 13133, 13133, -1, -1, -1, 13133, 13133, 13134, 13135, 13135, 13134, 13136, 13134, 13135,
+                        13135
+                    ]
+                },
+                {
+                    "key": "combat_ring",
+                    "icon": "rs:combat_ring",
+                    "level": 51,
+                    "xp": 630,
+                    "materials": {
+                        "rs:teak_plank": 6,
+                        "rs:bolt_of_cloth": 6
+                    },
+                    "objects": [
+                        13137, 13137, 13137, 13137, 13137, 13137, -1, -1, -1, 13137, 13137, 13139, 13138, 13138, 13139, 13140, 13139, 13138,
+                        13138
+                    ]
+                },
+                {
+                    "key": "ranging_pedestals",
+                    "icon": "rs:ranging_pedestals",
+                    "level": 71,
+                    "xp": 720,
+                    "materials": {
+                        "rs:teak_plank": 8
+                    },
+                    "objects": [-1, -1, -1, 13145, -1, -1, 13145, 13145, -1, -1, 13145, -1, -1, 13147, -1, -1, -1, -1, 13147]
+                },
+                {
+                    "key": "balance_beam",
+                    "icon": "rs:balance_beam",
+                    "level": 81,
+                    "xp": 1000,
+                    "materials": {
+                        "rs:teak_plank": 10,
+                        "rs:steel_bar": 5
+                    },
+                    "objects": [-1, -1, -1, 13141, -1, -1, -1, 13141, 13141, 13141, -1, 13142, 13144, 13143, -1, -1, -1, -1, -1]
+                }
+            ]
+        },
+        "weapon_racks": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "glove_rack",
+                    "icon": "rs:glove_rack",
+                    "level": 34,
+                    "xp": 120,
+                    "materials": {
+                        "rs:oak_plank": 2
+                    },
+                    "objects": [13381]
+                },
+                {
+                    "key": "weapons_rack",
+                    "icon": "rs:weapons_rack",
+                    "level": 44,
+                    "xp": 180,
+                    "materials": {
+                        "rs:teak_plank": 2
+                    },
+                    "objects": [13382]
+                },
+                {
+                    "key": "extra_weapons_rack",
+                    "icon": "rs:extra_weapons_rack",
+                    "level": 54,
+                    "xp": 440,
+                    "materials": {
+                        "rs:teak_plank": 4,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13383]
                 }
             ]
         }

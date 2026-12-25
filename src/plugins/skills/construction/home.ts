@@ -4,7 +4,7 @@ import { ComposedMap, LEVELS, type MapPiece, PIECE } from '@engine/world/map/com
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type OwnedHouse, type OwnedRoom, type Place, beyond, houseOf, kindOf, roomAt } from './owned-house';
-import { type Spot, cornerOnFloor, hasDoorway, opposite, spotOf } from './rooms';
+import { NOTHING, type Spot, cornerOnFloor, hasDoorway, opposite, spotOf } from './rooms';
 import { WINDOW_SPACE, inStyle, styles } from './styles';
 
 /**
@@ -47,6 +47,9 @@ export const standsFor = (
         const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key]);
         const objects = piece?.looks?.[room.directed?.[spot.key] ?? godOf(room)] ?? piece?.objects;
         const built = !outside && piece?.inside !== undefined ? piece.inside : objects?.[spot.hotspots.indexOf(objectId)];
+        if (built === NOTHING) {
+            return null;
+        }
         return built ?? (building ? objectId : aWindow ? style.window : null);
     }
     if (kind.waiting.includes(objectId)) {

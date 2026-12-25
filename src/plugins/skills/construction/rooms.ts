@@ -15,7 +15,7 @@ export interface Piece {
     /** What it takes, by item key; nails are of any metal. */
     materials: Record<string, number>;
     nails?: number;
-    /** What stands there once it is built, in place of the hotspots of the spot, in their order. */
+    /** What stands there once it is built, in place of the hotspots of the spot, in their order: {@link NOTHING} where this piece has nothing. */
     objects: number[];
     /** What hangs there instead, for curtains, on a wall that another room is behind. */
     inside?: number;
@@ -36,9 +36,12 @@ export interface Piece {
     returned?: string[];
 }
 
+/** In place of an object: a balance beam takes four tiles of those a boxing ring fills. */
+export const NOTHING = -1;
+
 /** All it may be seen as. */
 export const looksOf = ({ objects, inside, looks = {}, lit }: Piece): number[] => [
-    ...objects,
+    ...objects.filter(id => id !== NOTHING),
     ...Object.values(looks).flat(),
     ...[inside, lit].filter(id => id !== undefined),
 ];

@@ -2,7 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import { standsFor } from './home';
 import { type OwnedHouse, type OwnedRoom, beyond, exitPortals, fitsThePlot, hallAtOtherEnd, turnsThatMeet, widestAt } from './owned-house';
-import { hasDoorway, looksOf, rooms } from './rooms';
+import { NOTHING, type Piece, hasDoorway, looksOf, piecesOf, rooms } from './rooms';
 import { type Style, inStyle, styles } from './styles';
 
 jest.mock('@engine/world/instances', () => ({ WorldInstance: jest.fn() }));
@@ -63,19 +63,46 @@ describe("the rooms' data", () => {
 
     /** Before the workshop's benches; they come and go with those, and say nothing by themselves. */
     const STOOLS = [15440, 15442];
+    /** The rail along a balance beam, poh_agility_rail, "Nothing" to the cache: it is taken out by the beam. */
+    const RAIL = 13141;
 
     it.each(pieces)('$name, $spot.key: $piece.key can be built, and taken out again', ({ spot, piece }) => {
         expect(piece.objects).toHaveLength(spot.hotspots.length);
-        for (const id of looksOf(piece).filter((_, index) => !STOOLS.includes(spot.hotspots[index]))) {
+        for (const id of looksOf(piece).filter((id, index) => id !== RAIL && !STOOLS.includes(spot.hotspots[index]))) {
             expect(objectOf(id).options?.[4]).toBe('Remove');
         }
         piece.objects.forEach((id, index) => {
+            if (id === NOTHING) {
+                return;
+            }
             const size = (object: ReturnType<typeof objectOf>) => [object.rendering?.sizeX ?? 1, object.rendering?.sizeY ?? 1];
             expect(size(objectOf(id))).toEqual(size(objectOf(spot.hotspots[index])));
         });
         for (const key of [piece.icon, ...Object.keys(piece.materials)]) {
             expect([key, gameId(key) > 0]).toEqual([key, true]);
         }
+    });
+});
+
+describe('the rings of a combat room', () => {
+    const [boxing, , , pedestals, beam] = piecesOf('combat_room', 'ring');
+    const { hotspots } = rooms.get('combat_room')!.spots.find(({ key }) => key === 'ring')!;
+    const laid = (piece: Piece): number => piece.objects.filter(id => id !== NOTHING).length;
+    const ROOM: OwnedRoom = { kind: 'combat_room', x: 0, y: 0, level: 0, turn: 0, pieces: {} };
+    const standing = (ring: string, hotspot: number, building: boolean) => {
+        const room = { ...ROOM, pieces: { ring } };
+        return standsFor({ objectId: hotspot, orientation: 0 }, { town: 'rimmington', style: 'basic_wood', rooms: [room] }, room, building);
+    };
+
+    it('take what Jagex named their hotspots for: the square, two pedestals, or a beam', () => {
+        expect([laid(boxing), laid(pedestals), laid(beam)]).toEqual([16, 6, 7]);
+    });
+
+    it('leave the rest of the floor bare, while building too', () => {
+        const middle = hotspots.indexOf(15292);
+        expect([boxing, pedestals].map(({ objects }) => objects[middle])).toEqual([13127, NOTHING]);
+        expect([true, false].map(building => standing('ranging_pedestals', 15292, building))).toEqual([null, null]);
+        expect(standing('boxing_ring', 15292, false)).toBe(13127);
     });
 });
 
