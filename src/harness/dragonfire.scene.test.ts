@@ -253,27 +253,32 @@ describe('Elvarg and a player who steps off from beside her to where she sees th
             };
             const seesFrom = (from: Position, tile: Position): boolean => hasLineOfSight(tile, from, 1, elvarg.size, player.instance);
             const { x, y } = elvarg.position;
-            const hidden: Position[] = [];
-            for (let dx = -BREATHES_TO; dx < elvarg.size + BREATHES_TO; dx++) {
-                for (let dy = -BREATHES_TO; dy < elvarg.size + BREATHES_TO; dy++) {
+            let hidden: Position | null = null;
+            for (let dx = -BREATHES_TO; dx < elvarg.size + BREATHES_TO && !hidden; dx++) {
+                for (let dy = -BREATHES_TO; dy < elvarg.size + BREATHES_TO && !hidden; dy++) {
                     const tile = new Position(x + dx, y + dy, 0);
-                    const stands = canStandAt(player.instance, tile) ? standsShortOf(tile) : null;
+                    if (!canStandAt(player.instance, tile)) {
+                        continue;
+                    }
+                    // There already as her way is worked out: from beside her the player would be in it
+                    player.teleport(tile.copy());
+                    const stands = standsShortOf(tile);
                     // Over the ruin that stops her, too
                     if (stands && seesFrom(elvarg.position, tile) && seesFrom(stands, tile)) {
-                        hidden.push(tile);
+                        hidden = tile;
                     }
                 }
             }
-            expect(hidden.length).toBeGreaterThan(0);
-            player.teleport(hidden[0].copy());
+            expect(hidden).not.toBeNull();
+            const tile = hidden!;
             const left = scene.world.currentTick;
             await pass(40);
             bolts = heardOf(BOLT_SOUND).filter(tick => tick >= left);
             ticksToFirst = bolts[0] - left;
-            expect([player.position.x, player.position.y]).toEqual([hidden[0].x, hidden[0].y]);
+            expect([player.position.x, player.position.y]).toEqual([tile.x, tile.y]);
             // What there is to say of it, should no bolt have come
             const { target, breathMode } = combatStateOf(elvarg);
-            stood = { at: elvarg.position.key, sees: seesFrom(elvarg.position, hidden[0]), fights: target === player, breathMode };
+            stood = { at: elvarg.position.key, sees: seesFrom(elvarg.position, tile), fights: target === player, breathMode };
         } finally {
             await scene.destroy();
         }
