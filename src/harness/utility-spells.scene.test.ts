@@ -308,6 +308,7 @@ describe('the spells that are not for fighting', () => {
         give({ 'rs:air_rune': 10, 'rs:cosmic_rune': 5, 'rs:opal_bolt': 15 });
         await player.openTab(MAGIC_TAB);
         await time.advance(1);
+        await player.scroll(`widget:${(SPELLBOOK << 16) | 595}`);
         await player.click(`widget:${(SPELLBOOK << 16) | 595}`);
         for (let tick = 0; tick < 6 && (await player.look(0)).interfaces.screen !== 432; tick++) {
             await time.advance(1);

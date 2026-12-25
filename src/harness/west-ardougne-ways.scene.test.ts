@@ -148,8 +148,10 @@ describe("West Ardougne's ways", () => {
             await use({ ...manhole, objectId: 2544 }, 'climb-down');
             expect(self().position).toMatchObject({ x: 2514, y: 9739 });
             const [out] = placedIn(sewer, [i ? 2533 : 2542]);
-            // The mud pile is the length of the sewer away
-            await use(out, i ? 'climb' : 'climb-up', i ? 35 : 12);
+            // The mud pile is the length of the sewer away: walked to before it can be seen
+            await player.walkTo(out.x, out.y);
+            await time.advance(i ? 35 : 2);
+            await use(out, i ? 'climb' : 'climb-up');
             expect(self().position).toMatchObject(i ? { x: 2566, y: 3331 } : { x: 2529, y: 3304 });
             self().teleport(new Position(manhole.x + 1, manhole.y, 0));
             await time.advance(1);
