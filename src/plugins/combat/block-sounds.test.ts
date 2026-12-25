@@ -80,7 +80,7 @@ describe('a blow at a player', () => {
     const HUMAN_BLOCK = 'rs:sound/human_block_1';
     const heardOf = (hit: Partial<CombatHit>, source: unknown = { type: 'npc' }): unknown[] => {
         const target = { type: 'player', appearance: { gender: 0 }, getEquippedItem: () => null, playSound: jest.fn() };
-        void handler({ hit: { damage: 0, kind: 'miss', ...hit }, source, target } as unknown as CombatHitAction);
+        void handler!({ hit: { damage: 0, kind: 'miss', ...hit }, source, target } as unknown as CombatHitAction);
         return target.playSound.mock.calls;
     };
 
