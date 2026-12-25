@@ -9,7 +9,7 @@ import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { inMultiwayArea } from '../areas';
 import { IN_COMBAT_TICKS, combatStateOf, flinchTicks, isDying, underAttackBy } from '../combat-state';
-import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn } from '../dragonfire';
+import { BREATH_BACKS_OFF, BREATH_CLOSES_IN, breathe, breatheFromAfar, breathesThisTurn, staysUpClose } from '../dragonfire';
 import { applySpellEffects, drainStat, isDrained } from '../effects';
 import { type PendingHit, queueHit, showBlock } from '../hits';
 import { chooseAttack, drainsAllowed, farthestReach, keepsTruce, npcAttacksOf, usableAttacks } from '../npc-attacks';
@@ -372,6 +372,9 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             // off again, and breathes on some of its turns instead of biting
             if (breathRange !== undefined && isPlayer(target)) {
                 const state = combatStateOf(npc);
+                if (staysUpClose(npc) && withinMeleeReach(npc, target)) {
+                    state.breathMode = 'melee';
+                }
                 if (state.breathMode === 'range') {
                     breatheFromAfar(npc, target);
                     if (random() < BREATH_CLOSES_IN) {
@@ -379,7 +382,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
                     }
                     return;
                 }
-                if (random() < BREATH_BACKS_OFF) {
+                if (!staysUpClose(npc) && random() < BREATH_BACKS_OFF) {
                     state.breathMode = 'range';
                 }
             }
