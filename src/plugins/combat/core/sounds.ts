@@ -54,8 +54,8 @@ export const npcSoundsOf = (npc: Npc): { attack?: number; defend?: number; death
 const LANDING_HEARD = 10;
 
 /**
- * A player's spell as it lands or splashes, once it has flown: placed on its target, so everybody within ten tiles hears it, whoever cast it; the cast
- * itself its caster hears alone.
+ * A player's spell as it lands or splashes, once it has flown: placed on its target, so everybody within ten tiles hears it, whoever cast it, and one for each
+ * that a barrage strikes. The cast its caster hears, and a player it is cast at.
  *
  * Recorded in OSRS: 38,732 of 38,800 landings and 1,215 of 1,233 splashes of the recorder's own casts, and other players' just so. A monster's spell its target
  * hears alone, cast and landing (infernal mages, 516 of 516), but for the few whose attack gives them a radius: Ahrim, Dagannoth Prime and the wallasalkis.
