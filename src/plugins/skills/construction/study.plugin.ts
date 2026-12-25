@@ -134,7 +134,11 @@ const makeTablets: buttonActionHandler = async ({ player, buttonId }) => {
 
 /** The spells in clay that are not teleports (those: teleport-tablets.plugin.ts), broken where one stands. */
 const inClay = new Map(TABLETS.flatMap(({ item, key }) => (key ? [[gameId(item), key] as const] : [])));
-/** poh_tablet_break, together with the spell's own sound; the look is the spell's (the OSRS wiki's Bones to peaches (tablet)). */
+/**
+ * poh_tablet_break, together with the spell's own sound; the look is the spell's (the OSRS wiki's Bones to peaches (tablet)).
+ *
+ * UNVERIFIED (MF-168): the sound, by Jagex's name alone. A recording of a tablet broken that is no teleport would settle it.
+ */
 const BREAK_SOUND = 'rs:sound/poh_tablet_break';
 const breakTablet: itemInteractionActionHandler = ({ player, itemId }) => {
     if (player.delayManager.isDelayed() || !releaseSpell(player, inClay.get(itemId)!)) {

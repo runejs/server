@@ -54,6 +54,7 @@ const dressers = piecesOf('bedroom', 'dresser').map(({ objects }) => objects[0])
 /** poh_shave_at_stand for the two stands, and poh_pose_at_dresser. */
 const PREEN = { stand: 3669, dresser: 3670 };
 const STANDS = 2;
+// UNVERIFIED (MF-168): by Jagex's name alone, poh_change_hair. A recording of hair changed at a dresser would settle it.
 const CHANGE_SOUND = 'rs:sound/poh_change_hair';
 
 const preen: objectInteractionActionHandler = async ({ player, object }) => {

@@ -51,7 +51,10 @@ export const whileLoading = async (player: Player, change: () => void, house = h
         // Logged out meanwhile
         return;
     } finally {
-        interfaceState.closeWidget('screen', LOADING);
+        // Not closeWidget, which has the server alone forget it: the client would keep the picture over all there is to click
+        if (interfaceState.widgetOpen('screen', LOADING)) {
+            interfaceState.closeAllSlots();
+        }
         outgoingPackets.setMinimapState(MinimapState.NORMAL);
     }
 };

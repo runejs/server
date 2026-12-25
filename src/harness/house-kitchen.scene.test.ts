@@ -67,7 +67,8 @@ describe("a house's kitchen", () => {
         await home.use(13540, 'Take-kettle');
         await time.advance(3);
         expect(await home.chat()).toContain('The kettle has not boiled yet.');
-        await time.advance(18);
+        // poh_boil
+        expect(await home.hears(() => time.advance(18))).toEqual([{ id: 935, delay: 0 }]);
         expect(await home.chat()).toContain('The kettle boils.');
         await home.use(13540, 'Take-kettle');
         await time.advance(3);
@@ -76,7 +77,9 @@ describe("a house's kitchen", () => {
     });
 
     it('fills a glass at the barrel', async () => {
-        await home.useOn('rs:beer_glass:7742', 13569);
+        // tap_fill
+        expect(await home.hears(() => home.useOn('rs:beer_glass:7742', 13569))).toEqual([{ id: 2609, delay: 0 }]);
+        expect(await home.chat()).toContain('You fill the glass with cider.');
         expect(home.held('rs:cider:7752')).toBe(1);
     });
 

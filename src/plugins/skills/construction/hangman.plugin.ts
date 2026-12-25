@@ -126,9 +126,17 @@ const look: npcInteractionActionHandler = ({ player }) => {
     }
 };
 
+/** Off the client too, with whatever letters were being put together on it. */
+const closeBoard = (player: Player): void => {
+    together.delete(player);
+    if (player.interfaceState.widgetOpen('chatbox', BOARD)) {
+        player.interfaceState.closeAllSlots();
+    }
+};
+
 const guess = async (player: Player, home: Home, now: Played, letters: string[]): Promise<void> => {
     const { game, turns, figure } = now;
-    player.interfaceState.closeWidget('chatbox', BOARD);
+    closeBoard(player);
     if (now.answering || !turns.mayGo(player)) {
         return;
     }
@@ -166,7 +174,7 @@ const click: buttonActionHandler = async ({ player, buttonId }) => {
     const home = homeOf(player);
     const now = home && played.get(home);
     if (!now || now.game.won || now.game.lost) {
-        player.interfaceState.closeWidget('chatbox', BOARD);
+        closeBoard(player);
         return;
     }
     const picked = together.get(player);

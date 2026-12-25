@@ -385,9 +385,24 @@ export const MENDINGS: Record<string, Mending> = {
 };
 const repairBenches = piecesOf('workshop', 'repair').map(({ objects }) => objects[0]);
 const ARMOUR_STAND = repairBenches[2];
-/** human_poh_build, for the bench has none of its own; poh_human_whetstone; human_use_armour_repair_stand. */
-const MEND = [3676, 3657, 3654];
-const MEND_TICKS = 3;
+/**
+ * human_use_armour_repair_stand, at the plain bench too, and hammering_3; poh_human_whetstone. What it turns out to be is said in the same tick, in a box (OSRS,
+ * rsprox 2601 tick 1231: an arrow at the bench).
+ *
+ * UNVERIFIED (MF-132): that the whetstone makes no sound, and that the stand sounds as the bench. A recording of each used would settle it.
+ */
+const MEND = [
+    { animation: 3654, sound: 'rs:sound/hammering_3' },
+    { animation: 3657, sound: undefined },
+    { animation: 3654, sound: 'rs:sound/hammering_3' },
+];
+const mendAt = (player: Player, bench: number): void => {
+    const { animation, sound } = MEND[bench];
+    player.playAnimation(animation);
+    if (sound) {
+        player.playSound(sound);
+    }
+};
 
 /** What a roll of 1 to 100 finds. */
 export const mended = ({ finds }: Mending, roll: number): string => {
@@ -407,26 +422,19 @@ const mend: itemOnObjectActionHandler = async ({ player, object, item }) => {
         player.sendMessage("You can't repair that here.");
         return;
     }
-    player.playAnimation(MEND[bench]);
-    try {
-        await player.delayManager.scriptDelay(MEND_TICKS - 1);
-    } catch {
-        return;
-    }
-    if (!player.inventory.has(item.itemId)) {
-        return;
-    }
-    const old = findItem(key)!.name.toLowerCase();
+    mendAt(player, bench);
+    // "Broken arrow": the arrow
+    const old = findItem(key)!.name.toLowerCase().split(' ').slice(1).join(' ');
     takeItems(player, item.itemId, 1);
     if (!statRandom(player.skills.getLevel(mending.skill), mending.low, mending.high)) {
-        player.sendMessage(`The ${old} breaks beyond repair.`);
+        await dialogue([player], [text => `The ${old} breaks beyond repair.`]);
         return;
     }
     const found = mended(mending, randomBetween(1, 100));
     giveOrDrop(player, { itemId: gameId(found), amount: 1 });
     player.skills.addExp(mending.skill, mending.xp);
     const name = findItem(found)!.name.toLowerCase();
-    player.sendMessage(`You repair the ${old}: it is ${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}.`);
+    await dialogue([player], [text => `You repair the ${old} and find it is ${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}.`]);
 };
 
 /**
@@ -464,7 +472,7 @@ const repairArmour: itemOnObjectActionHandler = async ({ player, item }) => {
     }
     payCoins(player, cost);
     player.inventory.set(slot, itemFamilies.repaired(player.inventory.items[slot]!));
-    player.playAnimation(MEND[2]);
+    mendAt(player, 2);
     player.sendMessage(`You repair your ${name} for ${cost}gp.`);
 };
 

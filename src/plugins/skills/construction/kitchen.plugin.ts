@@ -1,6 +1,5 @@
 import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-object.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import type { Player } from '@engine/world/actor/player/player';
@@ -85,14 +84,14 @@ const search: objectInteractionActionHandler = ({ player, object }) => {
     return takeFrom(player, stock, `You need at least one free inventory space to take from the ${from}.`, undefined, taken);
 };
 
-/** What each barrel gives, in its own glass. */
-const BARRELS = [
-    'rs:beer:7740',
-    'rs:cider:7752',
-    'rs:asgarnian_ale:7744',
-    'rs:greenmans_ale',
-    'rs:dragon_bitter:7748',
-    'rs:chef_s_delight',
+/** What each barrel gives, in its own glass, and what it is called as it is poured (OSRS, rsprox 264, all six). */
+const BARRELS: [drink: string, called: string][] = [
+    ['rs:beer:7740', 'beer'],
+    ['rs:cider:7752', 'cider'],
+    ['rs:asgarnian_ale:7744', 'Asgarnian Ale'],
+    ['rs:greenmans_ale', "Greenman's Ale"],
+    ['rs:dragon_bitter:7748', 'Dragon Bitter'],
+    ['rs:chef_s_delight', "Chef's Delight"],
 ];
 const barrels = new Map(piecesOf('kitchen', 'barrel').map(({ objects }, place) => [objects[0], BARRELS[place]]));
 const GLASS = 'rs:beer_glass:7742';
@@ -109,11 +108,12 @@ const BEER_FULL = 3661;
 const FILL_TICKS = 2;
 
 const fillGlass: itemOnObjectActionHandler = async ({ player, object }) => {
-    const drink = barrels.get(object.objectId)!;
+    const [drink, called] = barrels.get(object.objectId)!;
     if (player.delayManager.isDelayed()) {
         return;
     }
     player.playAnimation(HOLD_GLASS);
+    player.playSound('rs:sound/tap_fill');
     try {
         await player.delayManager.scriptDelay(FILL_TICKS - 1);
     } catch {
@@ -125,7 +125,7 @@ const fillGlass: itemOnObjectActionHandler = async ({ player, object }) => {
     }
     player.playAnimation(GLASS_FULL[drink] ?? BEER_FULL);
     player.inventory.set(slot, { itemId: gameId(drink), amount: 1 });
-    player.sendMessage(`You fill up your glass with ${findItem(drink)!.name.toLowerCase()}.`);
+    player.sendMessage(`You fill the glass with ${called}.`);
 };
 
 /** The stoves a kettle goes on, and as they are with one on them: poh_stove_2 to 7, and poh_stove_2_kettle and so on. The plain firepit has no place for it. */
@@ -162,6 +162,8 @@ const putOn: itemOnObjectActionHandler = async ({ player, object }) => {
     kettle.boiled = true;
     if (player.instance === instance && kettles.has(withKettle)) {
         player.sendMessage('The kettle boils.');
+        // UNVERIFIED (HS-18): poh_boil, by Jagex's name alone: nothing else in a house boils. A recording of a kettle on a stove would settle it.
+        player.playSound('rs:sound/poh_boil');
     }
 };
 

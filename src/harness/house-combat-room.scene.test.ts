@@ -1,5 +1,6 @@
 import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
@@ -216,6 +217,7 @@ describe("a house's combat room", () => {
         host.self.settings.autoRetaliateEnabled = true;
         guest.self.settings.autoRetaliateEnabled = true;
         const bashes = jest.spyOn(host.self, 'playAnimation');
+        const sounds = jest.spyOn(activeWorld, 'playLocationSound');
         await attack(player, GUEST);
         const isUp = ({ self }: AtHome): boolean => self.equipment.items[HAND]?.itemId === gameId(PUGEL);
         for (let tick = 0; tick < 6000 && isUp(host) && isUp(guest); tick += 4) {
@@ -226,6 +228,10 @@ describe("a house's combat room", () => {
         expect([isUp(down), isUp(up)]).toEqual([false, true]);
         expect(bashes.mock.calls.map(([animation]) => (typeof animation === 'number' ? animation : animation!.id))).toContain(Anim.bash);
         bashes.mockRestore();
+        // land_flat, once, and to be heard five tiles off
+        const falls = sounds.mock.calls.filter(([, , sound]) => sound === 2469);
+        expect(falls.map(([, , , , distance]) => distance)).toEqual([5]);
+        sounds.mockRestore();
         // Beside the beam, with all they had, and not dead
         expect(spot(down.self)[1]).not.toBe(5);
         expect(down.held(PUGEL)).toBe(1);
