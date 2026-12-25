@@ -61,7 +61,8 @@ const box = (player: Player, message: string, held = false): Promise<boolean> =>
     dialogue([player], [(text: unknown) => message], held ? { held: true } : undefined);
 
 /**
- * Weakens a boss brought to nothing: nobody fights it, it becomes its weakened form, and the player is asked at once.
+ * Weakens a boss brought to nothing: nobody fights it from now on, and the tick after the blow it becomes its weakened form, is heard to,
+ * and the player is asked (OSRS recording 1843, t10167 and t10168).
  */
 export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
     for (const actor of [npc, player]) {
@@ -70,16 +71,25 @@ export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
             state.target = null;
         }
     }
-    const boss = npc.key;
+    const state: Weakened = { player, boss: npc.key, step, asking: true };
+    weakened.set(npc, state);
+    void sink(npc, state);
+};
+
+const sink = async (npc: Npc, state: Weakened): Promise<void> => {
+    const { player, step } = state;
+    await activeWorld.ticks(1);
+    if (weakened.get(npc) !== state || !npc.exists) {
+        return;
+    }
     npc.changeType(step.into);
     if (step.sound !== undefined) {
         player.playSound(step.sound);
     }
-    const state: Weakened = { player, boss, step, asking: false };
-    weakened.set(npc, state);
     if (step.lasts !== undefined) {
         void wearOff(npc, state, step.lasts);
     }
+    state.asking = false;
     void askAgain(npc, player);
 };
 

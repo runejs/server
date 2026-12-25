@@ -246,4 +246,19 @@ describe('cutscene data', () => {
             'player.at.level: a shared-stage cutscene names the floor it plays on: give player.at a level',
         ]);
     });
+
+    it('keeps the chatbox to a caption, sounds to the stage and bars to their length', () => {
+        const captioned = parse({ caption: 'You close your eyes.', steps: [{ at: 0, dialogue: [{ who: 'text', text: 'Wake up.' }] }] });
+        expect(cutsceneProblems(captioned)).toEqual([
+            "steps.0.dialogue: the chatbox shows the cutscene's caption all through, and a dialogue would take its place",
+        ]);
+        const far = parse({ steps: [{ at: 0, sound: { id: 1, from: { x: 2700, y: 3500 }, radius: 5 } }] });
+        expect(cutsceneProblems(far)[0]).toContain('steps.0.sound: 2700,3500 is off the stage');
+        const step = (more: object) => Cutscene.safeParse({ ...base, steps: [{ at: 0, ...more }] }).success;
+        expect(step({ sound: { id: 1, radius: 5 } })).toBe(false);
+        expect(step({ actor: 'knight', hit: { damage: 3, left: 4, of: 3 } })).toBe(false);
+        expect(Cutscene.safeParse({ ...base, hides: { tabs: { but: ['spellbook'] } }, steps: [{ at: 0, message: 'x' }] }).success).toBe(
+            false,
+        );
+    });
 });

@@ -1,4 +1,3 @@
-import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
@@ -20,16 +19,5 @@ export const waitsThere = async (player: Player, n: number): Promise<boolean> =>
     } catch {
         return false;
     }
-    return isStillThere(player, at);
-};
-
-/**
- * {@link waitsThere} for what ends a quest: goes on just ahead of the tick a `p_delay(n)` would go on in, so that the scroll opens in that
- * tick with all that is said and given there. Asked for in the player's own turn, a scroll opens a tick later (Player.showWhenFree).
- */
-export const waitsThereToTheEnd = async (player: Player, n: number): Promise<boolean> => {
-    const at = player.position.copy();
-    void player.delayManager.scriptDelay(n);
-    await activeWorld.ticks(n + 1);
     return isStillThere(player, at);
 };
