@@ -232,7 +232,14 @@
                 },
                 {
                     "stages": ["complete"],
-                    "says": [["npc: Oh, Romeo, that no good scoundrel!"]]
+                    "says": [
+                        [
+                            "npc: I sat in that cold crypt for ages waiting for Romeo.",
+                            "npc: That useless fool never showed up.",
+                            "npc: And all I got was indigestion. I am done with men like him.",
+                            "npc: Now go away before I call my father!"
+                        ]
+                    ]
                 }
             ]
         },
@@ -313,7 +320,8 @@
                     "stages": [0, 10, 20, 30, 60, "complete"],
                     "says": [
                         [
-                            "npc: I am the Apothecary. I brew potions. Do you need anything specific?",
+                            "npc: I am the Apothecary.",
+                            "npc: I have potions to brew. Do you need anything specific?",
                             "MENU Can you make a strength potion? | Do you know a potion to make hair fall out? | Have you got any good potions to give away? | Can you make a potion that makes it seem like I'm dead?"
                         ]
                     ]
@@ -330,6 +338,25 @@
                             "npc: You will have to find them while I get the rest ready.",
                             "npc: Bring them here when you have them. But be careful. They are nasty.",
                             "MENU What do these berries look like? | Where can I get these berries? | How are these berries dangerous? | Ok, thanks."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [40],
+                    "carried": ["rs:cadava_berries"],
+                    "says": [
+                        [
+                            "player: Apothecary. Father Lawrence sent me.",
+                            "player: I need a Cadava potion to help Romeo and Juliet.",
+                            "npc: Cadava potion. It's pretty nasty. And hard to make.",
+                            "npc: Wing of rat, tail of frog. Ear of snake and horn of dog.",
+                            "npc: I have all that, but I need some Cadava berries.",
+                            "npc: You will have to find them while I get the rest ready.",
+                            "npc: Bring them here when you have them. But be careful. They are nasty.",
+                            "player: Conveniently, I have some here.",
+                            "box: You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.",
+                            "npc: Phew! Here is what you need.",
+                            "box: The Apothecary gives you a Cadava potion."
                         ]
                     ]
                 },
@@ -354,7 +381,8 @@
                     "carried": ["rs:cadava_potion"],
                     "says": [
                         [
-                            "npc: I am the Apothecary. I brew potions. Do you need anything specific?",
+                            "npc: I am the Apothecary.",
+                            "npc: I have potions to brew. Do you need anything specific?",
                             "MENU Can you make a strength potion? | Do you know a potion to make hair fall out? | Have you got any good potions to give away? | Can you make a potion that makes it seem like I'm dead?"
                         ]
                     ]

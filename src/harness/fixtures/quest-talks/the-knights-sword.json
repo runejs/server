@@ -18,7 +18,7 @@
                     "says": [
                         [
                             "npc: So how are you doing getting a sword?",
-                            "player: I'm looking for Imcando dwarves to help me.",
+                            "player: I'm still looking for Imcando dwarves to help me...",
                             "npc: Please try and find them quickly... I am scared Sir Vyvin will find out!"
                         ]
                     ]
@@ -114,7 +114,7 @@
                     "stages": [2],
                     "says": [
                         [
-                            "player: Hello. Are you an Imcando dwarf?",
+                            "player: Hello. Are you are an Imcando dwarf?",
                             "npc: Maybe. Who wants to know?",
                             "player: Can you make me a special sword?",
                             "npc: No, I don't do that anymore. I'm getting old."
@@ -124,7 +124,7 @@
                 {
                     "stages": [2],
                     "carried": ["rs:redberry_pie:0"],
-                    "says": [["MENU Hello. Are you an Imcando dwarf? | Would you like a redberry pie?"]]
+                    "says": [["MENU Hello. Are you an Imcando dwarf? | Would you like some redberry pie?"]]
                 },
                 {
                     "stages": [3],
