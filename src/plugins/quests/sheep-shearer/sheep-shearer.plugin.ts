@@ -12,7 +12,7 @@ import { animationIds } from '@engine/world/config/animation-ids';
 import { schedule } from '@engine/world/task';
 import { callOffRetreat, retreat } from '@plugins/combat/core/retreat';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
-import { evenIfTheyLeave } from '@plugins/quests/even-if-they-leave';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { SHEEP_SHEARER_JOURNAL } from './journal';
 
 /**

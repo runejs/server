@@ -441,9 +441,9 @@ export class Player extends Actor {
 
     /**
      * The client's connection has gone. A player whom an encounter or other content holds (`holdLostPlayers`: a fight, a
-     * death) stays in the world: it plays out without them (they can die in it), and they are logged out once it lets go of
-     * them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile picks the same character up
-     * (`reattach`). Anyone else is logged out at once.
+     * death), or who is in the middle of something (`comesToAnEnd`), stays in the world: it plays out without them (they can die in
+     * it), and they are logged out once it lets go of them or after LINK_DEAD_TICKS, whichever comes first. A reconnection meanwhile
+     * picks the same character up (`reattach`). Anyone else is logged out at once.
      */
     public connectionLost(): void {
         if (!this.active || this._linkDead) {
@@ -451,20 +451,26 @@ export class Player extends Actor {
         }
         const holds = [...lostPlayerHolds.values()];
         const finishes = (): boolean => holds.some(hold => hold.finishes?.(this));
-        const kept = (): boolean => this.lock.has('encounter') || holds.some(hold => hold.keeps(this));
-        if (!kept() && !finishes()) {
+        const kept = (): boolean => this.lock.has('encounter') || this.delayManager.isDelayed() || holds.some(hold => hold.keeps(this));
+        const answering = this.hasBoxOpen();
+        if (!answering && !kept() && !finishes()) {
             this.logout();
             return;
         }
         this._linkDead = true;
-        logger.info(`${this.username} lost their connection in a fight or the like; held in the world.`);
+        logger.info(`${this.username} lost their connection in the middle of something; held in the world.`);
         // Nobody is there to answer what is on their screen: a trade ends for the other at once, a shop is left. An encounter's own
         // words stay up, for whoever reconnects to it
         if (!this.lock.has('encounter')) {
             this.interfaceState.closeAllSlots();
         }
         const holdOut = async (): Promise<void> => {
-            for (let tick = 0; this._linkDead && (finishes() || (tick < LINK_DEAD_TICKS && kept())); tick++) {
+            // A tick at least for what waited on the box just shut, which may hold them from then on
+            for (
+                let tick = 0;
+                this._linkDead && (finishes() || (tick < LINK_DEAD_TICKS && ((tick === 0 && answering) || kept())));
+                tick++
+            ) {
                 await activeWorld.ticks(1);
             }
             if (this._linkDead) {
@@ -475,6 +481,31 @@ export class Player extends Actor {
         void holdOut();
     }
 
+    /** Whether a window or box is open that a script may wait on. */
+    private hasBoxOpen(): boolean {
+        return this.interfaceState.hasModalOpen() || this.interfaceState.widgetOpen('chatbox');
+    }
+
+    /**
+     * Before the player leaves of their own will, lets what has begun with them come to its end: their windows are shut, which a
+     * conversation takes as walking away, and a script that holds them runs on until it lets go, LINK_DEAD_TICKS at most. So a fare
+     * that is paid gets them there, and a teleport's runes too. Lost City 377's engine lets nobody go before that (World.ts,
+     * processLogouts: closeModal, and then only one who `canAccess`).
+     *
+     * UNVERIFIED (CB-60): that the game of 2006 did so. A film of somebody logging out or shutting the window at sea or in the middle of
+     * a teleport, and where they come back, would settle it.
+     */
+    public async comesToAnEnd(): Promise<void> {
+        const answering = this.hasBoxOpen();
+        if (answering) {
+            this.interfaceState.closeAllSlots();
+        }
+        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.delayManager.isDelayed();
+        for (let tick = 0; this.active && tick < LINK_DEAD_TICKS && goesOn(tick); tick++) {
+            await activeWorld.ticks(1);
+        }
+    }
+
     /**
      * The player has logged in anew, from a client that knows nothing, while their character was kept in the world: it is saved
      * and leaves now, so that they get themselves back as they stood, and what goes on with them goes on with the one who comes
@@ -483,7 +514,9 @@ export class Player extends Actor {
      */
     public async makeWay(): Promise<((next: Player) => void) | null> {
         const holds = [...lostPlayerHolds.values()];
-        while (this._linkDead && holds.some(hold => hold.finishes?.(this))) {
+        const goesOn = (tick: number): boolean =>
+            holds.some(hold => hold.finishes?.(this)) || (tick < LINK_DEAD_TICKS && this.delayManager.isDelayed());
+        for (let tick = 0; this._linkDead && goesOn(tick); tick++) {
             await activeWorld.ticks(1);
         }
         if (!this.active) {
