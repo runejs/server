@@ -354,8 +354,8 @@ const theMoney: Step[] = [
 export const robberyTape = (random: () => number): Cutscene =>
     Cutscene.parse({
         id: 'draynor_bank_robbery',
-        // The piece of map recording 321 is sent, but for its upper floor: no film has a roof, and one looks into the bank from above
-        stage: { around: WALL, radiusChunks: 1, more: { west: 1 }, cut: 1 },
+        // The piece of map recording 321 is sent: two floors, without the roofs above them, so that one looks into the bank from above
+        stage: { around: WALL, radiusChunks: 1, more: { west: 1 }, cut: 2 },
         player: { at: WALL },
         // Thirteen ticks from closing the eyes to the first words on the film of November, where OSRS has eleven
         darkAfter: 5,
