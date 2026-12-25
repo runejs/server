@@ -236,7 +236,8 @@ export class Npc extends Actor {
 
     public walkTo(target: Actor | Position): boolean {
         const goes = super.walkTo(target);
-        if (goes) {
+        // Where there is no way it stays, and goes on minding
+        if (goes && this.walkingQueue.moving()) {
             this.mindsNobody();
         }
         return goes;

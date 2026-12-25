@@ -99,32 +99,15 @@ describe('an NPC spoken to', () => {
         await tickOf("the player's own line", hasBox(one()));
         await time.advance(3);
         expect(facing(workman)).toBeNull();
-        await new Conversation(first, time).click('Click here to continue');
-        expect((await new Conversation(first, time).text()).join(' ')).toContain('what can I do for you?');
+        const talk = new Conversation(first, time);
+        await talk.click('Click here to continue');
+        for (let tick = 0; tick < 5 && !(await talk.text()).join(' ').includes('what can I do for you?'); tick++) {
+            expect(facing(workman)).toBeNull();
+            await time.advance(1);
+        }
+        expect((await talk.text()).join(' ')).toContain('what can I do for you?');
         expect(facing(workman)).toBe(one());
         workman.despawn();
-        one().interfaceState.closeAllSlots();
-    }, 240_000);
-
-    it('turns to whoever got its last line, and stays with them when the first goes', async () => {
-        const hassan = await spawn(HASSAN);
-        await beside(one(), hassan, 1);
-        await talks(first, hassan);
-        await tickOf('his turning', () => facing(hassan) === one());
-        await beside(two(), hassan, -1);
-        await talks(second, hassan);
-        const box = await tickOf('his line to the second', hasBox(two()));
-        expect((await tickOf('his turning to the second', () => facing(hassan) === two())) - box).toBe(1);
-        const stood = tileOf(hassan);
-        await first.walkTo(hassan.position.x + 5, hassan.position.y);
-        await time.advance(10);
-        expect([facing(hassan) === two(), tileOf(hassan)]).toEqual([true, stood]);
-
-        // Gone from the world, nobody is minded
-        two().logout();
-        await time.advance(2);
-        expect(facing(hassan)).toBeNull();
-        hassan.despawn();
         one().interfaceState.closeAllSlots();
     }, 240_000);
 
@@ -148,12 +131,19 @@ describe('an NPC spoken to', () => {
             one().interfaceState.closeAllSlots();
         }
 
-        // Walked off while his box is open
+        // Walked off while his box is open, to whichever side is clear
         await minded();
-        expect(hassan.walkTo(new Position(x, y - 4, level))).toBe(true);
+        const off = (steps: number, [dx, dy]: number[]): Position => new Position(x + dx * steps, y + dy * steps, level);
+        const clear = [
+            [-1, 0],
+            [0, -1],
+            [0, 1],
+        ].find(way => [0, 1, 2, 3].every(step => hassan.pathfinding.canStep(off(step, way), off(step + 1, way))));
+        expect(clear).toBeDefined();
+        expect(hassan.walkTo(off(4, clear!))).toBe(true);
         expect(facing(hassan)).toBeNull();
         await time.advance(3);
-        expect([hassan.position.y < y, facing(hassan)]).toEqual([true, null]);
+        expect([tileOf(hassan) !== `${x},${y}`, facing(hassan)]).toEqual([true, null]);
         await time.advance(4);
         one().interfaceState.closeAllSlots();
 
@@ -163,6 +153,28 @@ describe('an NPC spoken to', () => {
         hassan.follow(two());
         await time.advance(2);
         expect(facing(hassan)).toBe(two());
+        hassan.despawn();
+        one().interfaceState.closeAllSlots();
+    }, 240_000);
+
+    it('turns to whoever got its last line, and stays with them when the first goes', async () => {
+        const hassan = await spawn(HASSAN);
+        await beside(one(), hassan, 1);
+        await talks(first, hassan);
+        await tickOf('his turning', () => facing(hassan) === one());
+        await beside(two(), hassan, -1);
+        await talks(second, hassan);
+        const box = await tickOf('his line to the second', hasBox(two()));
+        expect((await tickOf('his turning to the second', () => facing(hassan) === two())) - box).toBe(1);
+        const stood = tileOf(hassan);
+        await first.walkTo(hassan.position.x + 5, hassan.position.y);
+        await time.advance(10);
+        expect([facing(hassan) === two(), tileOf(hassan)]).toEqual([true, stood]);
+
+        // Gone from the world, nobody is minded
+        two().logout();
+        await time.advance(2);
+        expect(facing(hassan)).toBeNull();
         hassan.despawn();
         one().interfaceState.closeAllSlots();
     }, 240_000);
