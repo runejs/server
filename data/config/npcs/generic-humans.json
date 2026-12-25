@@ -8,7 +8,7 @@
                 "attack_type": "crush",
                 "sounds": {
                     "attack": 2566,
-                    "defend": 516,
+                    "defend": 513,
                     "death": 512
                 }
             },

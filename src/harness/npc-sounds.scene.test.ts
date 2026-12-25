@@ -6,7 +6,8 @@ import { Scene } from './scene';
 /**
  * NPCs' own sounds (plans/server/review/combat-npcs.md NF-BB-5, NF-BW-5, NF-WB-8; ids by their bytes,
  * data/config/registry/sound-names.json): struck by a player, each makes its hit sound to them, and its attack sound
- * as it strikes back. Karil's is the crossbow's (2695), recorded; the bloodworm's are the leech's (604/603), recorded;
+ * as it strikes back. Karil's are the crossbow's (2695) and the wights' (1339/1338), recorded; a man's block is
+ * 513, in 469 recorded ticks to none with 516; the maze's skeleton strikes with a sword (3eX72hQ7-PU, 24:28 on); the bloodworm's are the leech's (604/603), recorded;
  * the wall beast's its own (893/896), not its grab's swipe. The rest are recorded, or Lost City 377's (the mountain
  * troll, the thrower's block and death): plans/server/review/sounds-missing.md, "Monsters without their sounds". Each
  * is heard dying as well. The Weaponsmaster's block (23) is on film: XUJMpARk6BI, 26 February 2013, from 7:00 on, 83 times.
@@ -14,9 +15,11 @@ import { Scene } from './scene';
 const AT = { x: 3222, y: 3218 };
 
 describe.each([
-    ['Karil the Tainted', 'rs:karil_the_tainted', 'Karil the Tainted', [2695], 516, 512],
+    ['Karil the Tainted', 'rs:karil_the_tainted', 'Karil the Tainted', [2695], 1339, 1338],
     ['a bloodworm', 'rs:bloodworm', 'Bloodworm', [604], 603, 602],
     ['a wall beast', 'rs:wall_beast', 'Wall Beast', [893], 896, 894],
+    ['a man', 'rs:man', 'Man', [2566], 513, 512],
+    ['a skeleton of the maze', 'rs:skeleton:750', 'Skeleton', [2548], 779, 777],
     ['the Weaponsmaster', 'rs:weaponsmaster', 'Weaponsmaster', [2548], 23, 512],
     ['an ankou', 'rs:ankou', 'Ankou', [924], 926, 925],
     ['a green dragon', 'rs:green_dragon', 'Green dragon', [408], 410, 409],

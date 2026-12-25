@@ -120,7 +120,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -274,7 +274,7 @@
             "max_range": 5,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6013,7 +6013,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6082,7 +6082,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6577,7 +6577,7 @@
             "attack_type": "slash",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7551,6 +7551,7 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
@@ -7558,7 +7559,7 @@
             "max_range": 20,
             "sounds": {
                 "attack": 2567,
-                "defend": 516,
+                "defend": 22,
                 "death": 512
             }
         },
@@ -7616,6 +7617,7 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
@@ -7623,7 +7625,7 @@
             "max_range": 20,
             "sounds": {
                 "attack": 2567,
-                "defend": 516,
+                "defend": 28,
                 "death": 512
             }
         },
@@ -7746,7 +7748,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7848,7 +7850,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8067,7 +8069,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8305,7 +8307,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -27155,12 +27157,13 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack and block's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2524,
+                "defend": 17,
                 "death": 512
             }
         },
@@ -27425,13 +27428,14 @@
             "defend": 430,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 2,
             "sounds": {
                 "attack": 2533,
-                "defend": 513,
+                "defend": 17,
                 "death": 512
             }
         },
@@ -27662,13 +27666,14 @@
             "defend": 430,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "stab",
             "attack_range": 2,
             "sounds": {
                 "attack": 2533,
-                "defend": 513,
+                "defend": 17,
                 "death": 512
             }
         },
@@ -28096,7 +28101,7 @@
             "attack_type": "stab",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -29948,7 +29953,7 @@
             "attack_type": "slash",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -30688,15 +30693,16 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack, block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "attack": 918,
+                "defend": 923,
+                "death": 922
             }
         },
         "drop_table": [
@@ -30912,15 +30918,16 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack, block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "attack": 918,
+                "defend": 923,
+                "death": 922
             }
         },
         "drop_table": [
@@ -31166,15 +31173,16 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack, block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "attack": 918,
+                "defend": 923,
+                "death": 922
             }
         },
         "drop_table": [
@@ -31390,15 +31398,16 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack, block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "attack": 918,
+                "defend": 923,
+                "death": 922
             }
         },
         "drop_table": [
@@ -31658,7 +31667,7 @@
             "aggression_radius": 4,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -32642,6 +32651,7 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
@@ -32650,7 +32660,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 439,
                 "death": 512
             }
         }
@@ -33161,7 +33171,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -33500,12 +33510,13 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2497,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -34206,13 +34217,14 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -34550,13 +34562,14 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -34894,13 +34907,14 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -35310,12 +35324,13 @@
             "defend": 388,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 1972,
                 "death": 512
             }
         },
@@ -35630,12 +35645,13 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its attack and block's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
-                "attack": 2566,
-                "defend": 516,
+                "attack": 2567,
+                "defend": 1972,
                 "death": 512
             }
         },
@@ -39133,7 +39149,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -39195,7 +39211,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -39436,7 +39452,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -39498,7 +39514,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -39560,7 +39576,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -39622,7 +39638,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -39679,13 +39695,14 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -39777,13 +39794,14 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -39839,13 +39857,14 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -39901,13 +39920,14 @@
             "defend": 425,
             "death": 836
         },
+        "___unverified": "UNVERIFIED (MT-61): its block and death's sounds are by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
-                "death": 512
+                "defend": 506,
+                "death": 505
             }
         },
         "drop_table": [
@@ -39968,7 +39988,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -40030,7 +40050,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -40092,7 +40112,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },

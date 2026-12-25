@@ -1318,7 +1318,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -5437,7 +5437,7 @@
             "retreat_hitpoints": 8,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -5637,7 +5637,7 @@
             "aggression_radius": 5,
             "sounds": {
                 "attack": 2500,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6392,7 +6392,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -6610,7 +6610,7 @@
             "attack_type": "crush",
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7769,7 +7769,7 @@
             "max_range": 7,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -7950,7 +7950,7 @@
             "retreat_hitpoints": 8,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -8107,7 +8107,7 @@
             "max_range": 14,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             },
             "aggressive": true,
@@ -8147,7 +8147,7 @@
         "combat": {
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9227,7 +9227,6 @@
         "animations": {
             "defend": 415
         },
-        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9244,7 +9243,7 @@
                 }
             ],
             "sounds": {
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9312,7 +9311,6 @@
         "animations": {
             "defend": 415
         },
-        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9329,7 +9327,7 @@
                 }
             ],
             "sounds": {
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9397,7 +9395,6 @@
         "animations": {
             "defend": 415
         },
-        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9414,7 +9411,7 @@
                 }
             ],
             "sounds": {
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -9482,7 +9479,6 @@
         "animations": {
             "defend": 415
         },
-        "___unverified": "UNVERIFIED (MT-61): its block and its death are what Lost City gives any human it says nothing of; the infernal mages and the guards are recorded with that death. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "magic",
             "attack_type": "magic",
@@ -9499,7 +9495,7 @@
                 }
             ],
             "sounds": {
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -11368,7 +11364,7 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         }
@@ -16614,7 +16610,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -16932,7 +16928,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -17250,7 +17246,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -17568,7 +17564,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -17886,7 +17882,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
@@ -18204,7 +18200,7 @@
             "undead": true,
             "sounds": {
                 "attack": 2566,
-                "defend": 516,
+                "defend": 513,
                 "death": 512
             }
         },
