@@ -1,13 +1,15 @@
 import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { dragonWeaponsRule } from './dragon-weapons';
-import { carveStaff, spiritDied } from './dramen-tree';
+import { carveStaff, chopDramenTree, spiritDied } from './dramen-tree';
 import plugin from './lost-city.plugin';
 import { DRAMEN_BRANCH, DRAMEN_STAFF, Stage, stageOf } from './stages';
 
 jest.mock('@engine/config/item-keys', () => ({ ...jest.requireActual('@engine/config/item-keys'), gameId: (key: string) => key }));
+jest.mock('@plugins/skills/woodcutting/axes', () => ({ bestAxe: () => ({ animationId: 1 }) }));
 
-const playerAt = (progress: QuestKey, crafting = 99, pack: string[] = []) => {
+/** Every skill of theirs is at `level`. */
+const playerAt = (progress: QuestKey, level = 99, pack: string[] = []) => {
     const quest = { progress, complete: progress === 'complete', metadata: {} };
     const told: string[] = [];
     const player = {
@@ -19,9 +21,10 @@ const playerAt = (progress: QuestKey, crafting = 99, pack: string[] = []) => {
         hasQuestRequirement: () => quest.complete,
         sendMessage: (text: string) => told.push(text),
         showWhenFree: () => Promise.resolve(),
-        skills: { getLevel: () => crafting },
+        skills: { getLevel: () => level },
         inventory: {
             findIndex: (key: string) => pack.indexOf(key),
+            hasSpace: () => false,
             set: (slot: number, item: { itemId: string }) => {
                 pack[slot] = item.itemId;
             },
@@ -46,6 +49,19 @@ describe('Lost City', () => {
             void spiritDied({ killer: player } as never);
             expect(quest.progress).toBe(after);
         }
+    });
+
+    it('asks for level 36 Woodcutting at the Dramen tree', () => {
+        const toldAt = (level: number) => {
+            const { player, told } = playerAt(Stage.spiritDefeated, level);
+            void chopDramenTree({ player } as never);
+            return told;
+        };
+        expect(toldAt(35)).toEqual([
+            'You are not a high enough Woodcutting level to chop down this tree.',
+            'You need a Woodcutting level of 36.',
+        ]);
+        expect(toldAt(36)).toEqual(["You don't have space to take a branch."]);
     });
 
     it('carves a staff at level 31 Crafting, the first of them for the quest', () => {

@@ -22,10 +22,11 @@ const askAbout = (goTo: GoTo<Label>) => (): unknown[] => [
     `What makes you think it's out here?`,
     [goTo('here')],
 ];
-const hiddenOrNot = (goTo: GoTo<Label>) => (): unknown[] => [
+/** The films print the second choice with a full stop after the first question and an exclamation mark after the third. */
+const hiddenOrNot = (goTo: GoTo<Label>, noSuchThing: string) => (): unknown[] => [
     `If it's hidden how are you planning to find it?`,
     [goTo('hidden')],
-    `There's no such thing!`,
+    noSuchThing,
     [goTo('noSuchThing')],
 ];
 
@@ -33,7 +34,7 @@ const warriorParts = (player: Player): Parts<Label> => ({
     start: goTo => [
         warrior => [Mood.neutral, `Hello there traveller.`],
         options => [
-            `What are you camped here for?`,
+            `What are you camped out here for?`,
             [goTo('campedOut')],
             `Do you know any good adventures I can go on?`,
             [goTo('adventures')],
@@ -50,7 +51,7 @@ const warriorParts = (player: Player): Parts<Label> => ({
             Mood.neutral,
             `Ahahahaha! Zanaris isn't a person! It's a magical hidden city filled with treasures and rich.. uh, nothing. It's nothing.`,
         ],
-        options => hiddenOrNot(goTo)(),
+        options => hiddenOrNot(goTo, `There's no such thing.`)(),
     ],
     what: goTo => [
         player => [Mood.quiz, `What's Zanaris?`],
@@ -63,7 +64,7 @@ const warriorParts = (player: Player): Parts<Label> => ({
             Mood.neutral,
             `Don't you know of the legends that tell of the magical city, hidden in the swam... Uh, no, you're right, we're wasting our time here.`,
         ],
-        options => hiddenOrNot(goTo)(),
+        options => hiddenOrNot(goTo, `There's no such thing!`)(),
     ],
     hidden: goTo => [
         player => [Mood.quiz, `If it's hidden how are you planning to find it?`],
@@ -76,7 +77,6 @@ const warriorParts = (player: Player): Parts<Label> => ({
     dontKnow: () => [
         player => [Mood.confused, `Well, it looks to me like YOU don't know EITHER seeing as you're all just sat around here.`],
         warrior => [Mood.angry, `Of course we know! We just haven't found which tree the stupid leprechaun's hiding in yet!`],
-        player => [Mood.quiz, `Leprechaun?`],
         warrior => [Mood.angry, `GAH! I didn't mean to tell you that! Look, just forget I said anything okay?`],
         player => [Mood.quiz, `So a leprechaun knows where Zanaris is eh?`],
         execute(() => setStage(player, Stage.started)),
@@ -96,10 +96,10 @@ const warriorParts = (player: Player): Parts<Label> => ({
         player => [Mood.quiz, `Do you know any good adventures I can go on?`],
         warrior => [
             Mood.neutral,
-            `Well we're on an adventure right now.\nMind you, this is OUR adventure and\nwe don't want to share it - find your own!`,
+            `Well we're on an adventure right now. Mind you, this is OUR adventure and we don't want to share it - find your own!`,
         ],
         options => [
-            `Please tell me?`,
+            `Please tell me.`,
             [goTo('pleaseTell')],
             `I don't think you've found a good adventure at all!`,
             [

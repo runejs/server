@@ -311,7 +311,7 @@ const coffinSealed = (player: Player): DialogueTree => [
     ],
     drezel => [
         Mood.neutral,
-        `Look for me down there. I need to assess what damage has been done to our holy barrier by those evil Zamorakians!`,
+        `Look for me down there, I need to assess what damage has been done to our holy barrier by those evil Zamorakians!`,
     ],
 ];
 

@@ -49,7 +49,7 @@ const comeOut = async (player: Player): Promise<void> => {
 const chop = async (player: Player): Promise<void> => {
     if (!bestAxe(player)) {
         player.sendMessage('You need an axe to chop down this tree.');
-        player.sendMessage('You do not have an axe which you have the woodcutting level to use.');
+        player.sendMessage('You do not have an axe which you have the level to use.');
         return;
     }
     if (shamusByHisTree(player)) {

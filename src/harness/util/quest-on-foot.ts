@@ -7,6 +7,7 @@ import type { Scene } from '../scene';
 import { readJournal, talkThrough } from '../talk';
 import type { Lockstep } from '../time';
 import { clickInView } from './click-in-view';
+import type { Transcript } from './transcript';
 import { walkOnFoot } from './walk-on-foot';
 
 /** A piece of scenery by its id and its tile. */
@@ -21,7 +22,10 @@ export const sinceTheLastBlow = (seen: Observation[], npcId: number, ...comes: (
 const INVENTORY_TAB = 3;
 
 /** What a quest's scene does over and over: walk, click, talk, listen, fight and read, all as a player does them in the client. */
-export const questOnFoot = (play: () => { scene: Scene; player: PlayerChannel; time: Lockstep }, quest: { id: string; name: string }) => {
+export const questOnFoot = (
+    play: () => { scene: Scene; player: PlayerChannel; time: Lockstep; read?: Transcript },
+    quest: { id: string; name: string },
+) => {
     const server = () => play().scene.world.findPlayer(play().scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
     const progress = () => server().getQuest(quest.id);
@@ -91,6 +95,25 @@ export const questOnFoot = (play: () => { scene: Scene; player: PlayerChannel; t
     };
     const useOnThing = (key: string, thing: Thing) => useItemOn(key, `${thing.id}`, () => find(thing));
     const npcSeen = async (name: string) => (await play().player.look(12)).entities.find(seen => seen.type === 'npc' && seen.name === name);
+    /** What the client's menu reads at an NPC of this name, or of this id, the camera turned until it is in view. */
+    const rowsOf = async (npc: string | number): Promise<string> => {
+        for (let turn = 0; turn < 18; turn++) {
+            const seen = (await play().player.look(14)).entities.find(
+                each => each.type === 'npc' && (each.name === npc || each.id === npc),
+            );
+            const menu =
+                seen &&
+                (await play()
+                    .player.menuFor(seen.ref)
+                    .catch(() => undefined));
+            if (menu) {
+                return menu.menu.map(row => row.text).join();
+            }
+            await play().player.camera('left', 20);
+            await play().time.advance(1);
+        }
+        throw new Error(`${npc} is never in view from ${at()}.`);
+    };
     const clickNpc = async (name: string, option: string, key?: string) => {
         for (let tries = 0; tries < 24; tries++) {
             const npc = (await play().player.look(12)).entities.find(
@@ -115,7 +138,11 @@ export const questOnFoot = (play: () => { scene: Scene; player: PlayerChannel; t
         }
         throw new Error(`${name} never came within the player's reach for ${option}, seen from ${at()}.`);
     };
-    const said = (choices: string[] = []) => talkThrough(play().player, play().time, choices, 400);
+    const said = async (choices: string[] = []) => {
+        const text = await talkThrough(play().player, play().time, choices, 400);
+        play().read?.add(text);
+        return text;
+    };
     const talkTo = async (name: string, choices: string[] = []) => {
         await clickNpc(name, 'Talk-to');
         return said(choices);
@@ -170,6 +197,7 @@ export const questOnFoot = (play: () => { scene: Scene; player: PlayerChannel; t
         useItemOn,
         useOnThing,
         npcSeen,
+        rowsOf,
         clickNpc,
         said,
         talkTo,

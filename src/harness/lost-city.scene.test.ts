@@ -1,9 +1,12 @@
+import { findShop } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { type Thing, questOnFoot, sinceTheLastBlow } from './util/quest-on-foot';
+import { type Transcript, transcript } from './util/transcript';
 import { walkOnFoot } from './util/walk-on-foot';
 
 /**
@@ -14,6 +17,7 @@ import { walkOnFoot } from './util/walk-on-foot';
  */
 describe('Lost City', () => {
     const QUEST_REWARD_INTERFACE = 277;
+    const SHOP = 300;
     const INVENTORY_TAB = 3;
     const LUMBRIDGE = { x: 3222, y: 3218 };
     const TO_THE_CAMP = [
@@ -50,6 +54,9 @@ describe('Lost City', () => {
         { x: 2858, y: 9750 },
         { x: 2860, y: 9737 },
     ];
+    const ZOMBIE = 'rs:zombie:76';
+    const AMONG_THE_FUNGI = { x: 2859, y: 9731 };
+    const STUCK_AT = new Position(2859, 9733, 0);
     const DRAMEN_TREE: Thing = { id: 1292, at: { x: 2860, y: 9734 } };
     const TO_THE_SHED = [
         { x: 3148, y: 3202 },
@@ -75,8 +82,9 @@ describe('Lost City', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
-    const { server, id, quest, stage, held, at, messages, until, hear, walk, use, clickNpc, said, talkTo, journal, screen, kill } =
-        questOnFoot(() => ({ scene, player, time }), { id: 'rs:lost_city', name: 'Lost City' });
+    let read: Transcript;
+    const { server, id, quest, stage, held, at, messages, until, hear, walk, use, rowsOf, clickNpc, said, talkTo, journal, screen, kill } =
+        questOnFoot(() => ({ scene, player, time, read }), { id: 'rs:lost_city', name: 'Lost City' });
 
     const living = (key: string) => scene.world.npcList.find(npc => npc?.key === key && npc.exists);
     const seen = async (what: { id?: number; name?: string }): Promise<Thing> => {
@@ -114,6 +122,7 @@ describe('Lost City', () => {
             skills: { hitpoints: 99, defence: 99, attack: 99, strength: 99, crafting: 31, woodcutting: 36 },
         });
         ({ player, time } = await scene.begin());
+        read = transcript(time);
         await time.advance(2);
         server().settings.runEnabled = true;
     }, 240_000);
@@ -125,6 +134,8 @@ describe('Lost City', () => {
     it('is had out of the Warrior in the swamp, and out of none of the others', async () => {
         expect(await journal()).toContain('I can start this quest by speaking to the Adventurers in');
         await walk(...TO_THE_CAMP);
+        const camp = (await player.look(10)).entities.map(each => each.name);
+        expect(['Warrior', 'Archer', 'Monk', 'Wizard', 'Fire'].filter(each => !camp.includes(each))).toEqual([]);
         expect(await talkTo('Archer')).toContain("Well, that's really none of your business.");
         expect(await talkTo('Monk')).toContain('None of your business. Get lost.');
         expect(await talkTo('Wizard')).toContain("...You're an idiot.");
@@ -136,14 +147,33 @@ describe('Lost City', () => {
         ]);
         expect(begged).toContain('PLEEEEEEEEEEEEEEEEEEEEEEASE???');
         expect(stage()).toBe(0);
+        const refused = await talkTo('Warrior', ['Do you know any good adventures I can go on?', 'Please tell me.']);
+        expect(refused).toContain('Please tell me?');
+        expect(stage()).toBe(0);
+        // One of the choices ends in a full stop after the first of these questions, and in an exclamation mark after the other
+        for (const [question, answer] of [
+            ["Who's Zanaris?", "There's no such thing."],
+            ["What makes you think it's out here?", "There's no such thing!"],
+        ]) {
+            const told = await talkTo('Warrior', [
+                'What are you camped out here for?',
+                question,
+                answer,
+                "What's Zanaris?",
+                'Oh well. Never mind.',
+            ]);
+            expect(told).toContain("When we've found Zanaris you'll... GAH!");
+        }
+        expect(stage()).toBe(0);
         const slipped = await talkTo('Warrior', [
-            'What are you camped here for?',
+            'What are you camped out here for?',
             "What makes you think it's out here?",
             "If it's hidden how are you planning to find it?",
             "Looks like you don't know either.",
         ]);
         expect(slipped).toContain("the stupid leprechaun's hiding in yet!");
         expect(slipped).toContain('Help? What help?');
+        expect(slipped).not.toContain('Leprechaun?');
         expect(stage()).toBe(1);
         expect(await journal()).toContain('who can tell me how to enter the');
         expect(await talkTo('Monk')).toContain("I'm not talking to you anymore.");
@@ -152,14 +182,14 @@ describe('Lost City', () => {
     it('catches Shamus by his tree, which takes an axe', async () => {
         await walk(BY_HIS_TREE);
         await use(HIS_TREE, 'Chop');
-        await hear('You need an axe to chop down this tree.');
+        expect(await hear('You need an axe to chop down this tree.')).toContain('You do not have an axe which you have the level to use.');
         server().giveItem('rs:bronze_axe');
         await time.advance(1);
         await use(HIS_TREE, 'Chop');
         await until(() => !!living('rs:shamus'));
         await use(HIS_TREE, 'Chop');
         expect(await said()).toContain("Don't go choppin' down me house, now!");
-        const [told, toldWhere] = await caught(["I've been in that shed, I didn't see a city."]);
+        const [told, toldWhere] = await caught(['How does it fit in a shed then?']);
         expect(told).toContain("Yer've caught me, to be sure!");
         expect(told).toContain('The leprechaun magically disappears.');
         expect(toldWhere).toEqual([1, true]);
@@ -171,7 +201,7 @@ describe('Lost City', () => {
         expect(again).toContain('Now leave me alone yer great elephant!');
         expect(againWhere).toEqual([1, true]);
         expect(living('rs:shamus')).toBeUndefined();
-        expect(await journal()).toContain('in a cave on');
+        expect(await journal()).toMatch(/in a cave on .*Entrana.* somewhere/);
         // He goes again by himself when nobody catches him
         await use(HIS_TREE, 'Chop');
         await until(() => !!living('rs:shamus'));
@@ -191,6 +221,11 @@ describe('Lost City', () => {
         server().inventory.clear();
         server().giveItem('rs:knife');
         await walk(...TO_PORT_SARIM);
+        server().giveItem('rs:bronze_axe');
+        await clickNpc('Monk of Entrana', 'Talk-to');
+        await said(["Yes, okay, I'm ready to go."]);
+        expect(at()[0]).toBeGreaterThan(2900);
+        server().removeFirstItem('rs:bronze_axe');
         await clickNpc('Monk of Entrana', 'Talk-to');
         await said(["Yes, okay, I'm ready to go."]);
         await until(() => server().position.x < 2900);
@@ -200,19 +235,44 @@ describe('Lost City', () => {
         await time.advance(2);
         await walk(...TO_THE_CAVE);
         await use(await seen({ id: 2408 }), 'Climb-down');
+        await said(["I don't think I'm strong enough to enter then."]);
+        expect(at()[1]).toBeLessThan(9000);
+        await use(await seen({ id: 2408 }), 'Climb-down');
         expect(await said(['Well that is a risk I will have to take.'])).toContain('The only exit from the caves below is a portal');
         await until(() => server().position.y > 9000);
         await time.advance(2);
     }, 600_000);
 
     it('finds the Dramen tree guarded, and beats its spirit with bare hands', async () => {
-        await walk(...TO_THE_TREE);
-        // The dungeon's zombies drop one
-        server().giveItem('rs:bronze_axe');
-        await time.advance(1);
+        // An axe of the dungeon's own zombies, who have one about two times in five
+        await walk(...TO_THE_TREE.slice(0, 2));
+        for (let killed = 0; killed < 12 && !held('rs:bronze_axe'); killed++) {
+            await until(() => !!living(ZOMBIE), 100);
+            await kill('Zombie', ZOMBIE);
+            const axe = (await player.look(12)).groundItems.find(item => item.id === id('rs:bronze_axe'));
+            if (axe) {
+                await clickInView(player, time, axe.ref, 'Take');
+                await until(() => held('rs:bronze_axe') === 1);
+            }
+        }
+        expect(held('rs:bronze_axe')).toBe(1);
+        await walk(...TO_THE_TREE.slice(2));
+        expect(await rowsOf('Greater demon')).toContain('level-92');
+        // Struck on the way, the player keeps running
+        server().settings.autoRetaliateEnabled = false;
         await use(DRAMEN_TREE, 'Chop down');
         await until(() => !!living(SPIRIT));
+        expect(held(BRANCH)).toBe(0);
         const spirit = living(SPIRIT)!.id;
+        // Out of its reach among the fungi: ycZSArj7FPE (26 June 2013, 6:34 to 6:58) and _Vly6Ed2PlE (18 March 2013, 8:18 to 9:06)
+        await walkOnFoot(player, time, AMONG_THE_FUNGI);
+        await until(() => living(SPIRIT)!.position.equals(STUCK_AT));
+        await time.advance(2);
+        const kept = (await time.advance(20)).observations;
+        expect(kept.filter(each => each.type === 'npc.animation' && each.id === spirit)).toEqual([]);
+        expect([living(SPIRIT)!.position.equals(STUCK_AT), at()]).toEqual([true, [AMONG_THE_FUNGI.x, AMONG_THE_FUNGI.y, 0]]);
+        expect(await rowsOf('Tree spirit')).toContain('level-101');
+        server().settings.autoRetaliateEnabled = true;
         const fight = await kill('Tree spirit', SPIRIT);
         // Its fall, and the box as it is gone: N1KQVyVwFyA (12 March 2013), 7:54.9 to 7:57.9
         expect(
@@ -314,7 +374,22 @@ describe('Lost City', () => {
         expect(held('rs:diamond')).toBe(0);
         await time.advance(3);
         await walk({ x: 2478, y: 4443 });
-        expect((await player.look(14)).entities.some(seen => seen.name === 'Jukat')).toBe(true);
+        await clickNpc('Jukat', 'Trade');
+        await until(() => server().interfaceState.getWidget('screen')?.widgetId === SHOP);
+        const shop = await screen();
+        expect(shop.text.join()).toContain('Jukat');
+        const { container } = findShop('rs:shop/dragonswordshop')!;
+        expect(['rs:dragon_dagger', 'rs:dragon_longsword'].filter(sword => !container.has(id(sword)))).toEqual([]);
+        server().interfaceState.closeAllSlots();
+        // The staff is out of the hand, and one of his swords in it: level 60 Attack and the quest
+        server().giveItem('rs:dragon_longsword');
+        await player.openTab(INVENTORY_TAB);
+        await time.advance(1);
+        await player.click(inPack('rs:dragon_longsword'), 'Wield');
+        await time.advance(2);
+        expect(server().isItemEquipped('rs:dragon_longsword')).toBe(true);
+        await player.click(inPack(STAFF), 'Wield');
+        await time.advance(2);
         // Out again for nothing
         await walkOnFoot(player, time, { x: 2470, y: 4437 });
         await use(MARKET_DOOR, 'Open');
@@ -356,4 +431,57 @@ describe('Lost City', () => {
         expect(await talkTo('Warrior')).toContain("I think I'll keep that to myself.");
         expect(await talkTo('Archer')).toContain('Enjoy your little camp fire.');
     }, 600_000);
+
+    it('has said every line the films show, word for word', () => {
+        // research/QUESTS-SHOULD-BE-SO.md, 24, by its rows: iWPhF6tUUSs and HbxQzmA33hc (August 2006) and five films of 2013
+        expect(
+            read.lacks([
+                // 3 to 6
+                'Hello there traveller.',
+                'What are you camped out here for? Do you know any good adventures I can go on?',
+                "Well we're on an adventure right now. Mind you, this is OUR adventure and we don't want to share it - find your own!",
+                "Please tell me. I don't think you've found a good adventure at all!",
+                'What are you camped here for?',
+                "We're looking for Zanaris...GAH! I mean we're not here for any particular reason at all.",
+                "Who's Zanaris? What's Zanaris? What makes you think it's out here?",
+                // 7 to 11
+                "Ahahahaha! Zanaris isn't a person! It's a magical hidden city filled with treasures and rich.. uh, nothing. It's nothing.",
+                "If it's hidden how are you planning to find it? There's no such thing.",
+                "If it's hidden how are you planning to find it? There's no such thing!",
+                "Don't you know of the legends that tell of the magical city, hidden in the swam... Uh, no, you're right, we're wasting our time here.",
+                "Well, we don't want to tell anyone else about that, because we don't want anyone else sharing in all that glory and treasure.",
+                "Please tell me. Looks like you don't know either.",
+                "Well, it looks to me like YOU don't know EITHER seeing as you're all just sat around here.",
+                "Of course we know! We just haven't found which tree the stupid leprechaun's hiding in yet!",
+                "GAH! I didn't mean to tell you that! Look, just forget I said anything okay?",
+                'So a leprechaun knows where Zanaris is eh?',
+                "Ye.. uh, no. No, not at all. And even if he did - which he doesn't - he DEFINITELY ISN'T hiding in some tree around here. Nope, definitely not. Honestly.",
+                "Help? What help? I didn't help! Please don't say I did, I'll get in trouble!",
+                // 14 to 18
+                "Ay yer big elephant! Yer've caught me, to be sure! What would an elephant like yer be wanting wid ol' Shamus then?",
+                'I want to find Zanaris.',
+                "Zanaris is it now? Well well well... Yer'll be needing to be going to that funny little shed out there in the swamp, so you will.",
+                '...but... I thought... Zanaris was a city...?',
+                'Aye that it is!',
+                "How does it fit in a shed then? I've been in that shed, I didn't see a city.",
+                "Oh, was I fergetting to say? Yer need to be carrying a Dramenwood staff to be getting there! Otherwise Yer'll just be ending up in the shed.",
+                'So where would I get a staff?',
+                'Dramenwood staffs are crafted from branches of the Dramen tree, so they are.',
+                'Now leave me alone yer elephant!',
+                "I'm not sure. How do I get to Zanaris again?",
+                "Yer stupid elephant! I'll tell yer again! Yer need to be entering the shed in the middle of the swamp while holding a dramenwood staff!",
+                // 19 to 23
+                "NO WEAPONS OR ARMOUR are permitted on holy Entrana AT ALL. We will not allow you to travel there in breach of mighty Saradomin's edict.",
+                'Do not try and deceive us again. Come back when you have laid down your Zamorakian instruments of death.',
+                'After a quick search, the monk smiles at you and allows you to board.',
+                'The ship arrives at Entrana.',
+                'Be careful going in there! You are unarmed, and there is much evilness lurking down there! The evilness seems to block off our contact with our gods,',
+                "so our prayers seem to have less effect down there. Oh, also, you won't be able to come back this way - This ladder only goes one way!",
+                'The only exit from the caves below is a portal which leads only to the deepest wilderness!',
+                'You climb down the ladder.',
+                // 32
+                'Congratulations! Quest complete!',
+            ]),
+        ).toEqual([]);
+    });
 });

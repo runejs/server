@@ -45,8 +45,7 @@ export const LOST_CITY_JOURNAL: QuestJournalHandler = {
         foundLeprechaun,
         `He told me that the entrance to ${red('Zanaris')} is in the ${red('shed')} in`,
         `${red('Lumbridge swamp')} but only if I am carrying a ${red('Dramen Staff')}`,
-        `I can find a ${red('Dramen Tree')} in a cave on ${red('Entrana')}`,
-        'somewhere',
+        `I can find a ${red('Dramen Tree')} in a cave on ${red('Entrana')} somewhere`,
     ),
     [Stage.spiritDefeated]: journal(...upToTheTree, `With the ${red('Spirit')} defeated I can cut a ${red('branch')} from the tree`),
     [Stage.treeChopped]: journal(

@@ -26,7 +26,7 @@ export const roaldOnDrezel = (player: Player): DialogueTree | null => {
 const LINES: { [stage: number]: (player: Player) => DialogueTree } = {
     [Stage.notStarted]: player => [
         king => [Mood.quiz, `Well hello there. What do you want?`],
-        player => [Mood.neutral, `I'm looking for a quest!`],
+        player => [Mood.neutral, `I am looking for a quest!`],
         king => [
             Mood.neutral,
             `A quest you say? Hmm, what an odd request to make of the king. It's funny you should mention it though, as there is something you can do for me.`,
@@ -103,7 +103,7 @@ const LINES: { [stage: number]: (player: Player) => DialogueTree } = {
             Mood.angry,
             `You get back there and do whatever is necessary to safeguard my kingdom from attack, or I will see you beheaded for high treason!`,
         ],
-        player => [Mood.sad, `Y-yes your highness.`],
+        player => [Mood.sad, `Y-yes your Highness.`],
     ],
     [Stage.returnToDrezel]: () => [
         king => [Mood.angry, `YOU! Why haven't you ensured the border with Morytania is secure yet?`],

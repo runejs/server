@@ -3,6 +3,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { type Thing, questOnFoot, sinceTheLastBlow } from './util/quest-on-foot';
+import { type Transcript, transcript } from './util/transcript';
 import { walkOnFoot } from './util/walk-on-foot';
 
 /**
@@ -67,6 +68,7 @@ describe('Priest in Peril', () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let read: Transcript;
 
     const {
         server,
@@ -75,6 +77,7 @@ describe('Priest in Peril', () => {
         stage,
         held,
         at,
+        messages,
         until,
         hear,
         walk,
@@ -89,7 +92,7 @@ describe('Priest in Peril', () => {
         journal,
         screen,
         kill,
-    } = questOnFoot(() => ({ scene, player, time }), { id: QUEST, name: 'Priest in Peril' });
+    } = questOnFoot(() => ({ scene, player, time, read }), { id: QUEST, name: 'Priest in Peril' });
 
     const throughTempleDoor = async (inwards: boolean) => {
         await use(TEMPLE_DOOR, 'Open');
@@ -140,6 +143,7 @@ describe('Priest in Peril', () => {
             equipment: { main_hand: RUNE_SCIMITAR },
         });
         ({ player, time } = await scene.begin());
+        read = transcript(time);
         await time.advance(2);
         server().settings.runEnabled = true;
     }, 240_000);
@@ -181,6 +185,11 @@ describe('Priest in Peril', () => {
         expect(await said(['The council sent me to check your pipes.'])).toContain(
             'They did? Ummm.... (Psst... Are there any pipes in here, you',
         );
+        for (const story of ['Hi, I just moved in next door...', 'I hear this place is of historic interest.']) {
+            await use(TEMPLE_DOOR, 'Knock-at');
+            await said([story]);
+            expect(stage()).toBe(1);
+        }
         await use(TEMPLE_DOOR, 'Knock-at');
         const refused = await said(['Roald sent me to check on Drezel.', 'Nope.']);
         expect(refused).toContain("(Psst... Hey... Who's Roald? Who's Drezel?)");
@@ -206,10 +215,15 @@ describe('Priest in Peril', () => {
                 each => each.type === 'message.SetVarpValue' && each.index === VARP,
             ),
         ).toEqual([1, 3]);
+        // Nothing is said of it
+        const falls = fight.findIndex(each => each.type === 'npc.animation' && each.id === GUARDIAN && each.animation === GUARDIAN_FALLS);
+        expect(messages(fight.slice(falls))).toEqual([]);
         expect(stage()).toBe(3);
         await walk({ x: 3405, y: 9906 });
         await upTheLadder();
         await walkOnFoot(player, time, OUTSIDE_THE_TEMPLE);
+        await use(TEMPLE_DOOR, 'Open');
+        await hear('This door is securely locked from inside.');
         await use(TEMPLE_DOOR, 'Knock-at');
         expect(await said()).toContain('what a great job you did buddy! HAHAHA');
         expect(await journal()).toContain('and claim my');
@@ -277,6 +291,8 @@ describe('Priest in Peril', () => {
             () => undefined,
         );
         await walk({ x: 3405, y: 9896 });
+        await useOnThing(GOLDEN_KEY, FIRST_GATE);
+        await hear('Nothing interesting happens.');
         await use(FIRST_GATE, 'Open');
         await until(() => server().position.y <= 9894);
         await walk({ x: 3404, y: 9889 }, { x: 3409, y: 9883 }, { x: 3419, y: 9887 });
@@ -307,7 +323,8 @@ describe('Priest in Peril', () => {
         // The hit itself: a point of the player's own healing may come in the same moment
         const hits = jest.spyOn(server().updateFlags, 'addDamage');
         await use(keys, 'Take-from');
-        await hear('A holy power prevents you stealing from the monument!');
+        const warned = await hear('A holy power prevents you stealing from the monument!');
+        expect(warned.at(-2)).toMatch(/^You try and take the .+ from the monument\.\.\.$/);
         await time.advance(2);
         expect(hits.mock.calls.map(([damage]) => damage)).toEqual([2]);
         hits.mockRestore();
@@ -507,4 +524,81 @@ describe('Priest in Peril', () => {
         undone(false);
         expect(await screen()).toMatchObject({ id: null });
     }, 300_000);
+
+    it('has said every line the films show, word for word', () => {
+        // research/QUESTS-SHOULD-BE-SO.md, 23, by its rows: _YOX1OcqCvI (18 April 2007) and Nhgp_fe9Ld4 (9 March 2013)
+        expect(
+            read.lacks([
+                // 2 to 5
+                'Greetings, your majesty.',
+                'Well hello there. What do you want?',
+                'I am looking for a quest!',
+                "A quest you say? Hmm, what an odd request to make of the king. It's funny you should mention it though, as there is something you can do for me.",
+                'Are you aware of the temple east of here? It stands on the river Salve and guards the entrance to the lands of Morytania?',
+                "No, I don't think I know it...",
+                'Be a sport and go make sure that nothing untoward has happened to the silly old codger for me, would you?',
+                "Sure. I don't have anything better to do right now.",
+                'Many thanks adventurer! I would have sent one of my squires but they wanted payment for it!',
+                // 7, 9 and 10
+                'You knock at the door...You hear a voice from inside. Who are you and what do you want?',
+                'Ummmm.....',
+                'Roald sent me to check on Drezel.',
+                'Hi, I just moved in next door...',
+                'I hear this place is of historic interest.',
+                'The council sent me to check your pipes.',
+                "Well, as I say, the King sent me to make sure everything's okay with you.",
+                "I'm not sure. Ask you what help you need I suppose.",
+                "Sure. I'm a helpful person!",
+                "HAHAHAHA! Really? Thanks buddy! You see that mausoleum out there? There's a horrible big dog underneath it that I'd like you to kill for me! It's been really bugging me! Barking all the time and stuff! Please kill it for me buddy!",
+                'Okey-dokey, one dead dog coming up.',
+                // 11
+                'You climb down through the trapdoor...',
+                // 15 to 17
+                'You hear a voice from inside. You again? What do you want now?',
+                'I killed that dog for you.',
+                "HAHAHAHAHA! Really? Hey, that's great! Yeah thanks a lot buddy!",
+                "What's so funny?",
+                "HAHAHAHA nothing buddy! We're just so grateful to you! HAHAHA Yeah, maybe you should go tell the King what a great job you did buddy! HAHAHA",
+                'You have news of Drezel for me?',
+                'Yeah, I spoke to the guys at the temple and they said they were being bothered by that dog in the crypt, so I went and killed it for them. No problem.',
+                'Are you mentally deficient??? That guard dog was protecting the route to Morytania! Without it we could be in severe peril of attack!',
+                'Did I make a mistake?',
+                'YES YOU DID!!!!! You need to get there right now and find out what is happening! Before it is too late for us all!',
+                'B-but Drezel TOLD me to...!',
+                'No, you absolute cretin! Obviously some fiend has done something to Drezel and tricked your feeble intellect into helping them kill that guard dog!',
+                'You get back there and do whatever is necessary to safeguard my kingdom from attack, or I will see you beheaded for high treason!',
+                'Y-yes your Highness.',
+                // 20 to 23
+                'Oh! You do not appear to be one of those Zamorakians who imprisoned me here! Who are you and why are you here?',
+                `My name's ${server().displayName}. King Roald sent me to find out what was going on at the temple. I take it you are Drezel?`,
+                "Tell me anyway. I'd like to know the full facts before acting any further.",
+                'Yes, of course. Any threat to Misthalin must be neutralised immediately. So what can I do to help?',
+                "Okay, well first thing's first; let's get you out of here.",
+                "It sounds like there's something alive inside it. I don't think it would be a very good idea to open it...",
+                // 25
+                'How goes it adventurer? Any luck in finding the key to the cell or a way of stopping the vampire yet?',
+                'Excellent work adventurer! Quickly, try it on the door, and see if it will free me!',
+                // 34 to 38
+                "The key fitted the lock! You're free to leave now!",
+                'Well excellent work adventurer! Unfortunately, as you know, I cannot risk waking that vampire in the coffin.',
+                'I have some water from the Salve. It seems to have been desecrated though. Do you think you could bless it for me?',
+                'The priest blesses the water for you.',
+                'I have some blessed water from the Salve in this bucket. Do you think it would help against that vampire?',
+                'I poured the blessed water over the vampires coffin. I think that should trap him in there long enough for you to escape.',
+                'Excellent work adventurer! I am free at last! Let me ensure that evil vampire is trapped for good. I will meet you down by the monument.',
+                'Look for me down there, I need to assess what damage has been done to our holy barrier by those evil Zamorakians!',
+                // 39 to 43 and 46
+                `Ah, ${server().displayName}. I see you finally made it down here. Things are worse than I feared.`,
+                "Why, what's happened?",
+                'if the things I hear are true around fifty should be sufficient for the task.',
+                'Quickly, give it to me!',
+                'How many more essences do I need to bring you?',
+                'I brought you some more essences.',
+                'Quickly, give them to me!',
+                'Excellent! That should do it! I will bless these stones and place them within the well, and Misthalin should be protected once more!',
+                'Please take this dagger; it has been handed down within my family for generations',
+                'Congratulations! Quest complete!',
+            ]),
+        ).toEqual([]);
+    });
 });
