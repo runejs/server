@@ -9,7 +9,7 @@ import { visit } from '@plugins/skills/construction/visits';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { AtHome } from './util/at-home';
+import { AtHome, GARDEN } from './util/at-home';
 import { clickInView } from './util/click-in-view';
 import { type Line, countedFromFirst, writesDown } from './util/listen';
 import { oneByOne } from './util/one-by-one';
@@ -246,7 +246,7 @@ describe('a house, heard throughout', () => {
             await home.standIn(ROOM, { x: 5, y: 6 });
             const falls = await hears(() => home.use(Id.lever, 'Pull').then(() => time.advance(4)));
             // Four holes; five to eight at once are recorded
-            same(counted(falls, [Moves.pulls]), [...Array.from({ length: 4 }, (): Line => [0, '2475:8']), [0, '@91'], [0, Moves.pulls]]);
+            same(counted(falls, [Moves.pulls]), [[0, '@91'], ...Array.from({ length: 4 }, (): Line => [0, '2475:8']), [0, Moves.pulls]]);
         });
         await tries('challenge mode', async () => {
             await home.use(Id.lever, 'Challenge-mode');
@@ -357,17 +357,18 @@ describe('a house, heard throughout', () => {
                 ]);
                 setMode(homeOf(home.self)!, 'challenge');
                 home.self.skills.setLevel('agility', 1);
-                const isDown = (): boolean => home.self.position.y < 6448 + CORRIDOR.y * 8;
                 let heard: Line[] = [];
-                for (let more = 0; more < 20 && !isDown(); more++) {
+                let isDown = false;
+                for (let more = 0; more < 20 && !isDown; more++) {
                     setHitpoints(home.self, maxHitpointsOf(home.self));
                     await home.standIn(CORRIDOR, { x: 3, y: 4 });
                     heard = await hears(async () => {
                         await home.standIn(CORRIDOR, { x: 3, y: 5 });
                         await time.advance(7);
                     });
+                    isDown = home.self.position.y < GARDEN.y + CORRIDOR.y * 8;
                 }
-                expect(isDown()).toBe(true);
+                expect(isDown).toBe(true);
                 const landing = counted(heard.filter(([, what]) => /^@9[56]/.test(what)));
                 same(
                     landing,
@@ -434,7 +435,8 @@ describe('a house, heard throughout', () => {
                     await watch(60, () => !one.exists);
                 });
                 const told = JSON.stringify(ends.slice(-12));
-                const deaths = ends.filter(([, what]) => what === dies).map(([tick]) => tick);
+                // To the fighter alone in the recordings, to everybody near in ours, as Lost City 377 has it (MT-69)
+                const deaths = ends.filter(([, what]) => what.replace('@', '') === dies).map(([tick]) => tick);
                 same([deaths.length, isDying(one) || !one.exists, told], [1, true, told]);
                 expect(moved).toContain(deaths[0]);
             });
@@ -508,8 +510,10 @@ describe('a house, heard throughout', () => {
                     await time.advance(2);
                 });
                 same(counted(up), [[0, '@971']]);
+                const shattered = async (): Promise<number> => (await home.chat()).filter(line => line === 'You shatter the stone!').length;
+                const before = await shattered();
                 let last: Line[] = [];
-                for (let blows = 0; blows < 200 && !(await home.chat()).slice(-3).includes('You shatter the stone!'); blows++) {
+                for (let blows = 0; blows < 200 && (await shattered()) === before; blows++) {
                     last = await hears(async () => {
                         await clickInView(player, time, (await npc('Combat stone'))!.ref, 'Hit');
                         await time.advance(5);
@@ -551,7 +555,9 @@ describe('a house, heard throughout', () => {
             await home.standIn(ROOM, { x: 3, y: 4 });
             const heard: Record<string, number> = {};
             for (let throws = 0; throws < 10; throws++) {
-                const [stick] = await home.see(13398, 13399);
+                // Not while the last one is still round it
+                await home.until(async () => (await home.see(13398)).length === 1);
+                const [stick] = await home.see(13398);
                 const thrown = counted(await hears(() => clickInView(player, time, stick.ref, 'Hoop').then(() => time.advance(4))));
                 expect(thrown).toHaveLength(2);
                 expect([thrown[0], thrown[1][0]]).toEqual([[0, '@2708'], 2]);
