@@ -270,7 +270,7 @@ export const smeltCannonballs: itemOnObjectActionHandler = async ({ player }) =>
  * An ore used on a furnace smelts one bar; coal, or iron with the coal and the level for it, makes steel.
  *
  * UNVERIFIED (SM-1): Lost City 377's `smelt_ore`, which is 2004's. Whether 2006 opened screen 311 here instead is unknown; a
- * 2005-07 video of an ore used on a furnace would settle it.
+ * 2005-07 video of an ore used on a furnace would settle it. Blurite, which that game had no bar of, goes as the others do (QE-5).
  */
 export const smeltOre: itemOnObjectActionHandler = async ({ player, item }) => {
     const steel =

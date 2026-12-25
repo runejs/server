@@ -176,7 +176,12 @@ type SuperheatBar = { level: number; xp: number; ingredients: [string, number][]
 const superheatBars = show.superheat.bars as unknown as Record<string, SuperheatBar>;
 const smeltsTo = show.superheat.smeltsTo as Record<string, string>;
 
-/** Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP. */
+/**
+ * Superheat Item (Lost City 377's superheat.rs2): an ore, with its coal, into a bar on the spot, with the Smithing XP.
+ *
+ * UNVERIFIED (QE-5): that it does nothing to blurite, which Lost City's list cannot have: its game of May 2006 had no blurite bar. A film of
+ * 2006-07 of the spell cast on the ore would settle it.
+ */
 const superheat =
     (spell: UtilitySpell) =>
     ({ player, item }: MagicOnItemAction): void => {

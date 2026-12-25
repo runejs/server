@@ -1,5 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
+import { altars } from '@plugins/skills/runecrafting/runecrafting-constants';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -9,7 +10,7 @@ import { atFeet, fillPack } from './util/full-pack';
 
 /**
  * The Abyss's inner ring. Its rifts (the 435's 7129-7141, "Exit-through") lead to their altars with no talisman
- * (OSRS wiki: Abyss); the cosmic, law and death rifts need quests not yet built and stay shut; the blood and soul
+ * (OSRS wiki: Abyss); the cosmic rift needs Lost City, and the law and death rifts quests not yet built; the blood and soul
  * rifts say "A strange power blocks your exit." (wiki: Transcript:Blood rift, historical). The Dark mage stands at the
  * centre (wiki: 3039, 4834) and repairs worn pouches, in the bank too, and replaces a lost Abyssal book. A tiara put
  * on in the Abyss keeps its layout: both live in varp 491 (varbits 607-619 and 625).
@@ -85,6 +86,20 @@ describe('the Abyss, inner ring', () => {
         }
         expect(at().x).toBeGreaterThan(3000);
         expect(at().y).toBeLessThan(4900);
+    });
+
+    it('takes one who has been to Zanaris through the cosmic rift, to the cosmic altar', async () => {
+        self().setQuestProgress('rs:lost_city', 'complete');
+        await time.advance(3);
+        self().interfaceState.closeAllSlots();
+        await time.advance(1);
+        await player.click((await rift('Cosmic rift'))!.ref, 'Exit-through');
+        const { entrances } = altars.get('cosmic')!;
+        const arrived = () => entrances.some(entrance => entrance.equals(self().position));
+        for (let tick = 0; tick < 15 && !arrived(); tick++) {
+            await time.advance(1);
+        }
+        expect(arrived()).toBe(true);
     });
 
     it("repairs a worn pouch, in the bank too, through the Dark mage's help", async () => {
