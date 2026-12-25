@@ -1,0 +1,70 @@
+import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
+import { filestore } from '@server/game/game-server';
+
+/** What a child of an interface is, by the cache's number for it. */
+const LAYER = 0;
+const ITEMS = 2;
+const BOX = 3;
+const TEXT = 4;
+const MODEL = 6;
+
+/** What each packet about a child needs that child to be: told to any other, the client draws nothing new and says nothing. */
+const NEEDS = {
+    toggleWidgetVisibility: [LAYER],
+    updateWidgetString: [TEXT],
+    updateWidgetColor: [TEXT, BOX],
+    setItemOnWidget: [MODEL],
+    setWidgetNpcHead: [MODEL],
+    setWidgetPlayerHead: [MODEL],
+    playWidgetAnimation: [MODEL],
+    updateWidgetModel1: [MODEL],
+    setWidgetModelRotationAndZoom: [MODEL],
+} as const;
+type Method = keyof typeof NEEDS;
+
+const faults = new Set<string>();
+const types = new Map<number, Record<string, { type: number }>>();
+
+const typeOf = (widgetId: number, childId: number): number | undefined => {
+    let children = types.get(widgetId);
+    if (!children) {
+        children =
+            (filestore.widgetStore.decodeWidget(widgetId) as unknown as { children?: Record<string, { type: number }> }).children ?? {};
+        types.set(widgetId, children);
+    }
+    return children[childId]?.type;
+};
+
+const check = (what: string, needs: readonly number[], widgetId: number, childId: number): void => {
+    const type = typeOf(widgetId, childId);
+    if (type === undefined || !needs.includes(type)) {
+        faults.add(`${what} for ${widgetId}:${childId}, ${type === undefined ? 'which is not there' : `of type ${type}`}`);
+    }
+};
+
+/** From now on every packet about a child of an interface is held against the cache's own interface. */
+export const watchWidgets = (): void => {
+    faults.clear();
+    const packets = OutboundPacketHandler.prototype;
+    if (Object.hasOwn(packets, 'watched')) {
+        return;
+    }
+    Object.defineProperty(packets, 'watched', { value: true });
+    for (const [method, needs] of Object.entries(NEEDS) as [Method, readonly number[]][]) {
+        const send = packets[method] as (...args: unknown[]) => void;
+        Object.assign(packets, {
+            [method](this: OutboundPacketHandler, widgetId: number, childId: number, ...rest: unknown[]) {
+                check(method, needs, widgetId, childId);
+                return send.call(this, widgetId, childId, ...rest);
+            },
+        });
+    }
+    const sendItems = packets.sendUpdateAllWidgetItems;
+    packets.sendUpdateAllWidgetItems = function (widget, container) {
+        check('sendUpdateAllWidgetItems', [ITEMS], widget.widgetId, widget.containerId);
+        sendItems.call(this, widget, container);
+    };
+};
+
+/** What was sent to a child that can make nothing of it, each once. */
+export const widgetFaults = (): string[] => [...faults];
