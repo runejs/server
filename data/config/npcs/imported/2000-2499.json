@@ -11786,14 +11786,9 @@
                 "frequency": "32/128",
                 "amount": 15,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:chicken:2314": {
         "cache": {
@@ -11869,14 +11864,9 @@
                 "frequency": "32/128",
                 "amount": 15,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:chicken:2315": {
         "cache": {
@@ -11952,14 +11942,9 @@
                 "frequency": "32/128",
                 "amount": 15,
                 "group": "main"
-            },
-            {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing"
+        "drop_source": "OSRS wiki \"Chicken\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scrolls left out: they are OSRS's beginner ones, of 2019; left out, not in the 435 cache: Chicken wing; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pig:2316": {
         "cache": {

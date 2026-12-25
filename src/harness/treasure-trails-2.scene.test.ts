@@ -150,7 +150,8 @@ describe('treasure trails, level 2', () => {
         expect(await screen()).toBe(SEXTANT_SCREEN);
         const press = async (child: number): Promise<void> => {
             await player.click(`widget:${(SEXTANT_SCREEN << 16) | child}`);
-            await time.advance(1);
+            // One for the server to hear it, and one for the answer to be read
+            await time.advance(2);
         };
         // The horizon up or down until the server has it level, and the sun after it
         const set = async (up: number, down: number, line: string): Promise<void> => {

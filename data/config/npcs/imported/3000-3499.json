@@ -6348,17 +6348,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3188": {
         "cache": {
@@ -6620,17 +6615,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3189": {
         "cache": {
@@ -6892,17 +6882,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3190": {
         "cache": {
@@ -7164,17 +7149,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3191": {
         "cache": {
@@ -7436,17 +7416,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3192": {
         "cache": {
@@ -7708,17 +7683,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3193": {
         "cache": {
@@ -7980,17 +7950,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3194": {
         "cache": {
@@ -8252,17 +8217,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3195": {
         "cache": {
@@ -8524,17 +8484,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:pirate:3196": {
         "cache": {
@@ -8796,17 +8751,12 @@
                 "group": "main"
             },
             {
-                "itemKey": "rs:key:2832",
-                "frequency": "always",
-                "amount": 1
-            },
-            {
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Pirate\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 57; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag; its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)"
     },
     "rs:gull:3197": {
         "cache": {

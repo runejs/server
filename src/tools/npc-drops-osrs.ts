@@ -257,6 +257,8 @@ const LATER = /^energy potion/i;
 const BONES_ONLY = /^rs:mourner(:23(49|50|51))?$/;
 // Left out: there are no treasure trails
 const CLUE = /^clue scroll/i;
+// Left out: the key of a clue's locked chest drops only for who carries that clue (the treasure trails' locks.ts); the wiki has it as "Always"
+const CLUE_KEY = /^key \((easy|medium|hard|elite)\)$/i;
 // Left out: the Abyss's creatures drop pouches by a rule and a rate of their own (abyss-pouch-drops.plugin.ts); the wiki's
 // rates for the guardian's and the walker's are from August 2026
 const POUCH = /^(small|medium|large|giant) pouch/i;
@@ -413,6 +415,10 @@ export const importOsrsDrops = (
             }
             if (CLUE.test(item)) {
                 clues = true;
+                continue;
+            }
+            if (CLUE_KEY.test(item)) {
+                leftOut.add('its clue key left out: it drops only for who carries the clue that asks for it (locks.ts)');
                 continue;
             }
             if (POUCH.test(item)) {
