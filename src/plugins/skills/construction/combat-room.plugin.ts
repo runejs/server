@@ -9,7 +9,7 @@ import type { Hold } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { setFall } from '@plugins/combat/core/death';
-import { setFightGround } from '@plugins/combat/core/pvp';
+import { setFightGround } from '@plugins/combat/core/pvp-terms';
 import { isFree } from '@plugins/combat/core/squares';
 import { wieldedWeapon } from '@plugins/combat/core/weapons';
 import { Glide, onObstacle, pDelay, walkOver } from '../agility/obstacles';

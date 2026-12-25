@@ -1,0 +1,151 @@
+import { gameId } from '@engine/config/item-keys';
+import { FORMS, WORDS } from '@plugins/skills/construction/hangman';
+import { homeOf } from '@plugins/skills/construction/home';
+import type { OwnedHouse } from '@plugins/skills/construction/owned-house';
+import { visit } from '@plugins/skills/construction/visits';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+import { AtHome } from './util/at-home';
+import { clickInView } from './util/click-in-view';
+
+/** Two players in a house's games room, each with a client: coins in the prize chest, and a game of hangman for them. */
+describe("a house's games room", () => {
+    const ROOM = { x: 0, y: 1 };
+    const [HOST, GUEST] = ['harness', 'harness2'];
+    const COINS = 'rs:coins';
+    const KEY = 'rs:prize_key';
+    const Id = { chest: 13385, machine: 13404, board: 393, guess: 27 };
+    const FIGURE = 'Hangman game';
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let friend: PlayerChannel;
+    let time: Lockstep;
+    let host: AtHome;
+    let guest: AtHome;
+
+    const prize = (): number | undefined => (host.self.savedMetadata.house as OwnedHouse).prize;
+    const channelOf = (who: AtHome): PlayerChannel => (who === host ? player : friend);
+
+    const figure = async (who: AtHome) =>
+        (await channelOf(who).look(15)).entities.find(({ type, name }) => type === 'npc' && name === FIGURE);
+    /** The word as the chat has it last. */
+    const word = async (who: AtHome): Promise<string> => {
+        const line = (await who.chat()).filter(text => text.startsWith('Hangman word: ')).at(-1);
+        return line?.slice('Hangman word: '.length).split('!')[0] ?? '';
+    };
+    const openBoard = async (who: AtHome): Promise<void> => {
+        await clickInView(channelOf(who), time, (await figure(who))!.ref, 'Guess-letter');
+        await who.until(async () => (await channelOf(who).look(0)).interfaces.chatbox === Id.board);
+    };
+    const press = (who: AtHome, letter: string): Promise<void> => who.press(Id.board, letter.charCodeAt(0) - 'A'.charCodeAt(0));
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 2565 });
+        scene.placePlayer({ at: { x: 2953, y: 3224 } });
+        scene.placeSecondPlayer({ at: { x: 2954, y: 3224 } });
+        const begun = await scene.begin();
+        player = begun.player;
+        friend = begun.second!;
+        time = begun.time;
+        host = new AtHome(scene, player, time);
+        guest = new AtHome(scene, friend, time, GUEST);
+        await host.settle([{ kind: 'games_room', ...ROOM, turn: 0, pieces: { game: 'hangman', storage: 'oak_prize_chest' } }]);
+        void visit(guest.self, homeOf(host.self)!, () => true);
+        await time.advance(4);
+        await host.standIn(ROOM, { x: 4, y: 4 });
+        await guest.standIn(ROOM, { x: 3, y: 4 });
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('takes coins from anybody into the chest, five hundred at most, and shows them to one without a key', async () => {
+        guest.self.giveItem({ itemId: gameId(COINS), amount: 800 });
+        await guest.useOn(COINS, Id.chest);
+        expect([prize(), guest.held(COINS)]).toEqual([500, 300]);
+        await guest.use(Id.chest, 'Open');
+        await time.advance(4);
+        const { widgets } = await friend.interfaces();
+        const said = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].map(({ text }) => text).join(' ');
+        expect(said).toContain('Prize amount: 500.');
+        expect(said).toContain('No game is currently being played for the prize.');
+        expect(prize()).toBe(500);
+    });
+
+    it('is asked whether the prize is for the game, and puts the figure in the place of the machine', async () => {
+        await host.use(Id.machine, 'Activate');
+        await host.choose('Yes');
+        await time.advance(2);
+        expect(await host.chat()).toContain('You activate the hangman game.');
+        expect(await word(guest)).toMatch(/^_{5,10}$/);
+        expect(await figure(guest)).toBeDefined();
+        expect(await host.see(Id.machine)).toHaveLength(0);
+    });
+
+    it('is played in turns, a letter each, until somebody has the word, and the key and the coins with it', async () => {
+        const wrong = new Set<string>();
+        let turn = host;
+        for (let guesses = 0; guesses < 26 && (await word(host)).includes('_'); guesses++) {
+            const shown = await word(host);
+            const fits = WORDS.filter(
+                each =>
+                    each.length === shown.length &&
+                    [...each].every((letter, at) => (shown[at] === '_' ? !shown.includes(letter) : shown[at] === letter)),
+            ).filter(each => ![...wrong].some(letter => each.includes(letter)));
+            const letters = [...new Set(fits.join(''))].filter(letter => !shown.includes(letter));
+            const best = letters.sort(
+                (one, other) => fits.filter(each => each.includes(other)).length - fits.filter(each => each.includes(one)).length,
+            )[0];
+            await openBoard(turn);
+            await press(turn, best);
+            if ((await word(host)) === shown) {
+                wrong.add(best);
+            }
+            if (guesses === 1) {
+                // The same one again: not before the other
+                await press(turn, 'Q');
+                expect(await turn.chat()).toContain("You've just had your turn.");
+            }
+            turn = turn === host ? guest : host;
+        }
+        expect(wrong.size).toBeLessThan(FORMS - 1);
+        const winner = turn === host ? guest : host;
+        const name = winner.self.displayName;
+        expect(WORDS).toContain(await word(host));
+        expect((await guest.chat()).some(line => line.endsWith(`! ${name} is the winner!`))).toBe(true);
+        expect(winner.held(KEY)).toBe(1);
+        await time.advance(2);
+        expect(await figure(host)).toBeUndefined();
+        expect(await host.see(Id.machine)).toHaveLength(1);
+        const before = winner.held(COINS);
+        await winner.use(Id.chest, 'Open');
+        await time.advance(5);
+        expect([winner.held(COINS) - before, winner.held(KEY), prize()]).toEqual([500, 0, undefined]);
+    });
+
+    it('takes up to five letters at once, hangs the figure in the end, and sets it up anew', async () => {
+        await host.use(Id.machine, 'Activate');
+        await time.advance(6);
+        await openBoard(host);
+        await host.press(Id.board, Id.guess);
+        for (const letter of 'QXJZVK') {
+            await press(host, letter);
+        }
+        expect(await host.chat()).toContain('You can only guess five letters.');
+        await host.press(Id.board, Id.guess);
+        expect(await word(host)).toMatch(/^_+$/);
+        for (let wrong = 2; wrong < FORMS; wrong++) {
+            await press(host, 'Q');
+        }
+        expect(await word(host)).not.toContain('_');
+        await time.advance(1);
+        await clickInView(player, time, (await figure(host))!.ref, 'Reset');
+        await host.until(async () => (await word(host)).includes('_'));
+        await clickInView(player, time, (await figure(host))!.ref, 'Banish');
+        await host.until(async () => (await figure(host)) === undefined);
+        expect(await host.see(Id.machine)).toHaveLength(1);
+    });
+});
