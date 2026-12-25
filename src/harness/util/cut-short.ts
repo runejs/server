@@ -145,15 +145,22 @@ export class Fighter {
 
     /** Clicks a conversation on, picking `choices` where they are offered, only until `done`: the box then up is left there. */
     public async talksUntil(done: () => boolean, choices: string[] = []): Promise<void> {
+        const wanted = [...choices];
         for (let tick = 0, previous = ''; tick < 120 && !done(); tick++) {
             const shown = await this.channel.interfaces();
             const text = JSON.stringify(shown.widgets);
-            const next = [...choices, 'Click here to continue'].map(line => dialogueLine(shown, line)).find(Boolean);
-            // A box that has just changed is clicked only once drawn again
-            if (next && text === previous) {
+            const choice = wanted.map(line => dialogueLine(shown, line)).find(Boolean);
+            const next = choice ?? dialogueLine(shown, 'Click here to continue');
+            // A box that has just changed is clicked only once drawn again, and one that is clicked not again until it is answered
+            const click = next && text === previous;
+            if (click) {
                 await this.channel.click(next.ref);
+                // Picked once: the player then says it, in a line that is not to be clicked
+                if (choice) {
+                    wanted.splice(wanted.indexOf(choice.text!), 1);
+                }
             }
-            previous = text;
+            previous = click ? '' : text;
             await this.time.advance(1);
         }
         if (!done()) {
