@@ -157,7 +157,8 @@ describe('Dragon Slayer as it was', () => {
         at(SAILED, { planks: 0, nedHired: false });
         await q.goTo(BY_KLARENSE);
         const said = await q.talksTo('rs:klarense', ['Can I board the ship now?']);
-        expect(said).toMatch(/So[;,] what needs fixing on this ship\?/);
+        // The semicolon is on film: juRWRm7hrGM, 0:46
+        expect(said).toContain('So; what needs fixing on this ship?');
         expect(said).toContain("What are you going to do now you don't have a ship?");
     }, 180_000);
 
