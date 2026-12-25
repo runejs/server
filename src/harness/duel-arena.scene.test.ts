@@ -2,6 +2,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import { HOSPITAL, OBSTACLE_RINGS, PLAIN_RINGS } from '@plugins/minigames/duel-arena/arenas';
 import type { PlayerChannel, WidgetView } from './player';
 import type { PlayerPlacement } from './save';
@@ -348,6 +349,54 @@ describe('duels at the Duel Arena', () => {
         second = await scene.openSecondClient(time);
         expect(held(two())).toEqual({ [LOBSTER]: 2 });
         expect(areaContains(HOSPITAL, two().position)).toBe(true);
+    }, 400_000);
+
+    it('is lost by one alone when both fall in the same tick, and nobody loses more than the stake', async () => {
+        await begin(
+            506,
+            { inventory: [{ itemId: COINS, amount: 100 }, LOBSTER] },
+            { inventory: [{ itemId: COINS, amount: 100 }, LOBSTER] },
+        );
+        const [mine, theirs] = [one(), two()];
+        await challenge();
+        await pick(first, 0, 'Stake 10');
+        await pick(second, 0, 'Stake 5');
+        await agree();
+        await time.advance(COUNTDOWN_TICKS);
+        dealDamage(mine, { damage: 99, source: theirs });
+        dealDamage(theirs, { damage: 99, source: mine });
+        await time.advance(2);
+        expect([isDying(mine), isDying(theirs)]).toEqual([true, true]);
+        await time.advance(10);
+
+        const screens = [await screenOf(first), await screenOf(second)];
+        expect(screens.filter(screen => screen === VICTORY_SCREEN)).toHaveLength(1);
+        const firstWon = screens[0] === VICTORY_SCREEN;
+        await click(firstWon ? first : second, VICTORY_SCREEN, 92);
+        expect(held(mine)).toEqual({ [COINS]: firstWon ? 105 : 90, [LOBSTER]: 1 });
+        expect(held(theirs)).toEqual({ [COINS]: firstWon ? 95 : 110, [LOBSTER]: 1 });
+        for (const player of [mine, theirs]) {
+            expect(areaContains(HOSPITAL, player.position)).toBe(true);
+            expect(hitpointsOf(player)).toBe(maxHitpointsOf(player));
+        }
+    }, 400_000);
+
+    it('ends with nothing moved when one logs out before it has begun', async () => {
+        await begin(507, { inventory: [{ itemId: COINS, amount: 100 }] }, { inventory: [LOBSTER] });
+        const [stays, goes] = [one(), two()];
+        await challenge();
+        await pick(first, 0, 'Stake All');
+        await pick(second, 0, 'Stake 1');
+        await click(first, RULES_SCREEN, 103);
+        await click(second, RULES_SCREEN, 103);
+        await click(second, CONFIRM_SCREEN, 143);
+        goes.logout();
+        await time.advance(3);
+        expect(await screenOf(first)).not.toBe(CONFIRM_SCREEN);
+        expect(await chat(first)).toContain('Other player declined stake and duel options.');
+        expect(held(stays)).toEqual({ [COINS]: 100 });
+        expect(held(goes)).toEqual({ [LOBSTER]: 1 });
+        expect(goes.savedMetadata.heldItems ?? {}).toEqual({});
     }, 400_000);
 
     it('shows the duels on the scoreboard, and takes no challenge outside', async () => {
