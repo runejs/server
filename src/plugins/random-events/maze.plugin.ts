@@ -30,10 +30,12 @@ import { type Stay, awaited, roomEvent, stayIn, things } from './core/rooms';
  * same worth whichever thing it is: each thing's divisor there is its value (runes for fights, a tenth of it), and the recording's
  * three come to one number that way. The silver ore and the bronze arrows, which OSRS no longer has, are by the same rule.
  *
- * UNVERIFIED (MR-62): that amount (all levels together, times the part of the reward left, times ten thirds) for 2006, how the four
- * minutes run down, that they wait while a box is open, what is in the chests, the words and the hundredth part each costs (all OSRS's
- * but the words), that a plain wall says what the one-way doors say, and which fish. Films of 2006 and 2007 with the window's number and
- * a chest would settle most of it.
+ * That a hundredth part goes every five ticks, and none while a box is open, and that each of the three rewards is worth the same and as
+ * much as here, is measured on films of April to November 2007 (2gpzn9oNdy0, A0V4NJn11ow, pKHsMpdT0oY, yCBpihIGy68): five minutes in
+ * all, where RuneHQ has four.
+ *
+ * UNVERIFIED (MR-62): what is in the chests, its words and the hundredth part each costs, all OSRS's but the words; and which walls say
+ * "I can't open that!", as some do on film: here the plain ones, for the one-way doors are recorded with the other line.
  */
 const KEY = 'maze';
 const OLD_MAN = 'rs:mysterious_old_man';
@@ -42,6 +44,7 @@ const WINDOW = 209;
 const LEFT_VARP = 531;
 const WANTED = "You need to reach the maze centre, then you'll be returned to where you were.";
 const WRONG_WAY = "I don't think that's the right way.";
+const NO_DOOR = "I can't open that!";
 
 const WALL = 'rs:object/3626';
 const DOOR = 'rs:object/3628';
@@ -138,7 +141,7 @@ const goThrough =
     ({ player, object, position }) => {
         const fromAcross = isAcrossEdge(object, position, player);
         if (!letsThrough(key, fromAcross)) {
-            player.sendMessage(WRONG_WAY);
+            void dialogue([player], [text => WRONG_WAY]);
             return;
         }
         player.playSound(DOOR_SOUND);
@@ -175,7 +178,7 @@ export default {
             objectIds: WALL,
             options: 'open',
             walkTo: true,
-            handler: ({ player }) => player.sendMessage(WRONG_WAY),
+            handler: ({ player }) => void dialogue([player], [text => NO_DOOR]),
         },
         { type: 'object_interaction', objectIds: 'rs:object/3635', options: 'open', walkTo: true, handler: opensChest },
         {

@@ -47,7 +47,7 @@
         ]
     },
     "maze": {
-        "ticksPerPercent": 4,
+        "ticksPerPercent": 5,
         "rolls": 3,
         "rewards": [
             { "item": "rs:coins", "worth": 1 },

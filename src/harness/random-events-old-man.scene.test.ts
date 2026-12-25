@@ -188,10 +188,10 @@ describe('what the old man and the Teleportation Matrix have for a player', () =
         expect(eventWith(me())).toBeUndefined();
     }, 900_000);
 
-    it('has nothing left for one who takes more than four minutes, but lets them out', async () => {
+    it('has nothing left for one who takes more than five minutes, but lets them out', async () => {
         await inTheMaze();
         await talk.click('Click here to continue');
-        await time.advance(402);
+        await time.advance(502);
         expect(varp(LEFT)).toBe(0);
         me().jumpTo(BESIDE_SHRINE.copy());
         await time.advance(2);
