@@ -29,13 +29,21 @@ const level = (player: Player): number => player.skills.getLevel('crafting');
 const holds = (player: Player, key: string | null): boolean => key === null || player.inventory.has(gameId(key));
 const article = (name: string): string => `${/^[aeiou]/i.test(name) ? 'an' : 'a'} ${name}`;
 
-/** Fills the screen for what the player holds: a row's mould message hidden when it is held, each piece's model. */
+/**
+ * Fills the screen for what the player holds, as Lost City 377 does: a row or the word that its mould is missing, never both,
+ * and links only on the pieces whose gem is held. The client hides layers alone: a text or a picture told to hide stays.
+ */
 const openJewellery = ({ player }: ItemOnObjectAction): void => {
+    const hide = (child: number, hidden: boolean) => player.outgoingPackets.toggleWidgetVisibility(screen.screen, child, hidden);
     for (const row of screen.rows) {
         const mould = holds(player, row.mould);
-        player.outgoingPackets.toggleWidgetVisibility(screen.screen, row.mouldText, mould);
+        hide(row.mouldLayer, mould);
+        hide(row.layer, !mould);
         row.items.forEach((piece, index) => {
-            const shown = mould && holds(player, piece.gem) ? piece.product : row.placeholder;
+            const offered = mould && holds(player, piece.gem);
+            const shown = offered ? piece.product : row.placeholder;
+            // The four links of a piece lie in the layer before them
+            hide(row.links.first + index * row.links.step - 1, !offered);
             player.outgoingPackets.setItemOnWidget(screen.screen, row.models.first + index * row.models.step, gameId(shown), MODEL_ZOOM);
         });
     }
@@ -115,21 +123,14 @@ type SilverPiece = (typeof silver.items)[number] & { with?: string[] };
 /** Whether what a piece takes besides its silver bar is held: the silvthrill rod's mithril bar and sapphire. */
 const holdsRest = (player: Player, piece: SilverPiece): boolean => (piece.with ?? []).every(key => holds(player, key));
 
-/** A silver bar on a furnace: the silver casting screen (438), each piece's model and its mould line hidden when held. */
+/** A silver bar on a furnace: the silver casting screen (438), each piece in its place or the word that its mould is missing. */
 const openSilver = ({ player }: ItemOnObjectAction): void => {
-    silver.items.forEach((piece, index) => {
-        player.outgoingPackets.toggleWidgetVisibility(
-            silver.screen,
-            silver.mouldTexts.first + index * silver.mouldTexts.step,
-            holds(player, piece.mould),
-        );
-        player.outgoingPackets.setItemOnWidget(
-            silver.screen,
-            silver.models.first + index * silver.models.step,
-            gameId(piece.product),
-            MODEL_ZOOM,
-        );
-    });
+    for (const piece of silver.items) {
+        const mould = holds(player, piece.mould);
+        player.outgoingPackets.toggleWidgetVisibility(silver.screen, piece.layer, !mould);
+        player.outgoingPackets.toggleWidgetVisibility(silver.screen, piece.mouldLayer, mould);
+        player.outgoingPackets.setItemOnWidget(silver.screen, piece.model, gameId(piece.product), MODEL_ZOOM);
+    }
     player.interfaceState.openWidget(silver.screen, { slot: 'screen' });
 };
 
@@ -148,12 +149,11 @@ const castSilver = (player: Player, piece: SilverPiece): boolean => {
 };
 
 const pickSilver = async ({ player, childId }: { player: Player; childId: number }): Promise<void> => {
-    const offset = childId - silver.links.first;
-    const piece: SilverPiece | undefined = silver.items[Math.floor(offset / silver.links.step)];
-    const asked = silver.amounts[offset % silver.links.step];
-    if (!piece || asked === undefined) {
+    const piece: SilverPiece | undefined = silver.items.find(({ links }) => childId >= links && childId < links + silver.amounts.length);
+    if (!piece) {
         return;
     }
+    const asked = silver.amounts[childId - piece.links];
     player.interfaceState.closeAllSlots();
     if (!holds(player, piece.mould)) {
         void player.sendMessage('You require a mould to make that.', true);
@@ -180,10 +180,10 @@ const pickSilver = async ({ player, childId }: { player: Player; childId: number
     });
 };
 
-const silverLinks = silver.items.flatMap((_, index) => [0, 1, 2, 3].map(offset => silver.links.first + index * silver.links.step + offset));
+const silverLinks = silver.items.flatMap(piece => silver.amounts.map((_, offset) => piece.links + offset));
 
 const links = screen.rows.flatMap(row =>
-    Array.from({ length: row.items.length * row.links.step }, (_, offset) => row.links.first + offset),
+    row.items.flatMap((_, index) => screen.amounts.map((_, offset) => row.links.first + index * row.links.step + offset)),
 );
 
 export default {
