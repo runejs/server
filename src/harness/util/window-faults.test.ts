@@ -59,7 +59,7 @@ describe('the windows the server has open, held against those the client shows',
         const { state, shows, ticks } = player();
         state.openWidget(12, { slot: 'screen' });
         shows({});
-        await ticks(4);
+        await ticks(3);
         state.closeAllSlots();
         await ticks(6);
         expect(windowFaults().lost).toEqual([]);
