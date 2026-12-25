@@ -494,6 +494,7 @@ describe('Ernest the Chicken', () => {
             return send.apply(this, args);
         } as Player['sendMessage'];
         await player.click((await npcInReach('Professor Oddenstein', 'Talk-to')).ref, 'Talk-to');
+        const played = jest.spyOn(server(), 'playSound');
         const asked = await talkThrough(player, time, [], 60);
         // In the open world: the player's own view, tabs and place
         expect(server().lock.has('cutscene')).toBe(false);
@@ -503,6 +504,10 @@ describe('Ernest the Chicken', () => {
             said += ` ${await talkThrough(player, time, [], 30)}`;
         }
         server().sendMessage = send;
+        // The machine's rumble, the stun and the change
+        expect(played.mock.calls.map(([sound]) => sound).filter(sound => [1790, 187, 1564].includes(Number(sound)))).toEqual([
+            1790, 187, 1564,
+        ]);
         const since = (line: string) => chatTicks.find(([text]) => text === line)![1] - chatTicks[0][1];
         expect([since('Oddenstein starts up the machine.'), since('The machine hums and shakes.')]).toEqual([2, 4]);
         expect((await player.look(10)).entities.some(seen => seen.type === 'npc' && seen.name === 'Ernest')).toBe(true);

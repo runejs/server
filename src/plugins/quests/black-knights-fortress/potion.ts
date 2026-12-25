@@ -32,11 +32,13 @@ import {
  */
 
 /** The player bends to listen (dttd_bend_to_listen_at_door), and two ticks on stays bent. */
-// UNVERIFIED (CQ-39): both animations' use here and the two ticks between them are 2009scape's alone. A video or a recording of
-// someone listening at the grill would settle them.
+// All three, and the two ticks, are in a recording of the fortress (469, OSRS revision 233), as the TSPS project read it
+// (docs/f2p-falador-parity.md).
 const BENDING_TO_LISTEN = 4195;
 const BENT_LISTENING = 4552;
 const BENDS_FOR = 2;
+/** And stands up again when it is all heard (dttd_standing_after_listen_at_door). */
+const STANDING_UP = 4197;
 
 const voices = (player: Player) => [
     player,
@@ -92,6 +94,9 @@ export const listenAtGrill: objectInteractionActionHandler = async ({ player }) 
     await player.delayManager.applyDelay(BENDS_FOR);
     player.playAnimation(BENT_LISTENING);
     const heard = await dialogue(voices(player), spoilt ? ruined : thePlan);
+    if (heard) {
+        player.playAnimation(STANDING_UP);
+    }
     if (heard && stageOf(player) === Stage.started) {
         setStage(player, Stage.heardPlan);
     }
@@ -127,6 +132,7 @@ const CAPTAIN_PANICS = 2105;
 const THROW_TICKS = 5;
 const CAULDRON = { x: 3031, y: 3507, level: 0 };
 const HOLE = { x: 3031, y: 3507, level: 1 };
+const STROLLS = 5;
 const VANTAGE = { x: 3017, y: 3497 };
 const RUINED_POTION = 'rs:jingle_5';
 /** The song "silence" (147 in the 435's archive 6, by its name's hash): the area's music stops under the jingle. */
@@ -172,8 +178,9 @@ export const cabbageScene = (): Cutscene =>
         stage: { around: CAULDRON, radiusChunks: 1 },
         player: { at: VANTAGE },
         actors: {
-            witch: { npc: WITCH, at: { x: 3030, y: 3509 } },
-            captain: { npc: CAPTAIN, at: { x: 3028, y: 3509 } },
+            // Both stroll about the room meanwhile: up to five tiles in TSPS's notes of a recording, and on film (vNPISjaWfvQ, 2:21 to 2:31)
+            witch: { npc: WITCH, at: { x: 3030, y: 3509 }, strolls: STROLLS },
+            captain: { npc: CAPTAIN, at: { x: 3028, y: 3509 }, strolls: STROLLS },
             cat: { npc: BLACK_CAT, at: { x: 3027, y: 3507 } },
         },
         steps: [

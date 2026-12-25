@@ -134,6 +134,7 @@ describe('Vampire Slayer', () => {
         const said = await talkToHarlow();
         expect(said).toContain('You give a beer to Dr Harlow.');
         expect(said).toContain('Dr Harlow appears to sober up slightly.');
+        expect(said).toContain("Well you're gonna to need a stake, otherwise he'll just regenerate.");
         expect(said).toContain('Dr Harlow hands you a stake.');
         expect(said).toContain('But remember, a vampire is still a dangerous foe!');
         expect(stage()).toBe(3);

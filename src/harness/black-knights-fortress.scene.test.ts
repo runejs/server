@@ -269,18 +269,28 @@ describe("Black Knights' Fortress", () => {
     it('reads the dossier, which explodes, and is given another', async () => {
         const { result: boxed, seen } = await observing(async () => {
             await itemOption('rs:dossier', 'Read');
-            await time.advance(3);
-            const box = await player.interfaces();
-            await time.advance(8);
-            return [...(box.widgets.dialogue ?? []), ...(box.widgets.chatbox ?? [])].map(widget => widget.text ?? '').join(' ');
+            const counted: string[] = [];
+            for (let tick = 0; tick < 12; tick++) {
+                await time.advance(1);
+                const box = await player.interfaces();
+                const text = [...(box.widgets.dialogue ?? []), ...(box.widgets.chatbox ?? [])]
+                    .filter(widget => widget.visible && widget.text)
+                    .sort((one, other) => one.y - other.y)
+                    .map(widget => widget.text)
+                    .join(' ');
+                if (text.includes('Infiltrate') && counted[counted.length - 1] !== text) {
+                    counted.push(text);
+                }
+            }
+            return counted;
         });
-        expect(boxed).toContain('Infiltrate fortress... sabotage secret weapon... self destruct in 3...2...1...');
+        expect(boxed).toEqual([3, 2, 1].map(left => `Infiltrate fortress... sabotage secret weapon... self destruct in ${left}...`));
         const shown = seen.filter(o => o.type === 'self.animation' || o.type === 'self.graphic').filter(o => Number(o.id) !== -1);
         const reading = shown.find(o => o.type === 'self.animation' && o.id === 4549)!;
         const explosion = shown.find(o => o.type === 'self.graphic' && o.id === 770)!;
         const cooling = shown.find(o => o.type === 'self.animation' && o.id === 4551)!;
         expect([reading, explosion, cooling].every(Boolean)).toBe(true);
-        expect([explosion.tick - reading.tick, cooling.tick - explosion.tick]).toEqual([4, 2]);
+        expect([explosion.tick - reading.tick, cooling.tick - explosion.tick]).toEqual([8, 0]);
         expect(held('rs:dossier')).toBe(0);
         const lines = await talkTo('Sir Amik Varze');
         expect(lines).toContain("Here's the dossier on the case.");
@@ -359,6 +369,8 @@ describe("Black Knights' Fortress", () => {
         expect(server().position.level).toBe(0);
         const { result: lines, seen } = await observing(() => operateTalking('Grill', { x: 3026, y: 3507 }, 'Listen-at'));
         listenedFrom = { x: server().position.x, y: server().position.y, level: server().position.level };
+        // And stands up again when the last line is heard
+        expect(ofType(seen, 'self.animation').map(shown => shown.id)).toContain(4197);
         const bending = ofType(seen, 'self.animation').find(shown => shown.id === 4195)!;
         const bent = ofType(seen, 'self.animation').find(shown => shown.id === 4552)!;
         expect([bending, bent].every(Boolean)).toBe(true);

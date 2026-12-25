@@ -129,6 +129,8 @@ export const ActorStep = z
                 direction: z.enum(['NORTH', 'EAST', 'SOUTH', 'WEST']),
             })
             .optional(),
+        /** From here on an NPC actor strolls about, up to this many tiles from where it stands. */
+        strolls: z.int().min(1).max(16).optional(),
         /** Take the actor off the stage. */
         despawn: z.literal(true).optional(),
     })
@@ -144,6 +146,7 @@ export const ActorStep = z
                 step.transform,
                 step.teleport,
                 step.exactMove,
+                step.strolls,
                 step.despawn,
             ].some(part => part !== undefined),
         { message: 'an actor step does something' },
@@ -315,6 +318,8 @@ export const ActorDeclaration = z.strictObject({
     face: Direction.optional(),
     /** The tick the actor steps onto the stage; on the stage from the start when absent. */
     enters: Tick.optional(),
+    /** How many tiles from there it strolls about by itself, as an NPC of the world does; it stands still when absent. For one no step walks. */
+    strolls: z.int().min(1).max(16).optional(),
 });
 
 export const Stage = z.union([
