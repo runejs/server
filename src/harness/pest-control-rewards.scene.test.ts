@@ -31,7 +31,7 @@ describe("the Void Knights' rewards", () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 105 });
+        scene = await Scene.create({ seed: 105, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { x: 2659, y: 2664 } });
         ({ player, time } = await scene.begin());
         for (const skill of ['attack', 'strength', 'defence', 'hitpoints', 'ranged', 'magic', 'prayer', 'mining'] as const) {
