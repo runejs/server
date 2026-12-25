@@ -36,7 +36,7 @@ describe("reading 2004scape's drop scripts", () => {
             { ref: { proc: '~randomherb' }, amount: 1, chance: { hits: 15, of: 128, roll: 1 } },
         ]);
         expect(read.notes).toEqual([
-            'its easy clue scroll (1/128) left out: there are no treasure trails',
+            "its easy clue scroll (1/128) left out: who has one is set by tip.it's pages of October 2006",
             'a drop for itgronigen at itgronigen_complete left out',
         ]);
     });

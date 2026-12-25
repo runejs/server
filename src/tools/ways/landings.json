@@ -4,7 +4,11 @@
         "in": "src/plugins/buttons/magic-teleports.plugin.ts",
         "at": [[3213, 3424, 0], [3221, 3218, 0], [2965, 3378, 0], [2757, 3478, 0], [2661, 3302, 0], [2933, 4713, 2], [2890, 3679, 0]]
     },
-    "The Ancient teleports": { "in": "src/plugins/buttons/ancient-teleports.plugin.ts", "at": [[3494, 3473, 0]] },
+    "The Ancient teleports": {
+        "in": "src/plugins/buttons/ancient-teleports.plugin.ts",
+        "quest": "rs:desert_treasure",
+        "at": [[3494, 3473, 0]]
+    },
     "The amulet of glory, the ring of dueling and the games necklace": {
         "in": "src/plugins/items/teleports/teleport-jewellery.plugin.ts",
         "at": [[3087, 3496, 0], [2918, 3176, 0], [3105, 3251, 0], [3293, 3163, 0], [3315, 3235, 0], [2441, 3090, 0], [2207, 4940, 0]]
@@ -71,11 +75,13 @@
     },
     "The Lady Lumbridge, for who has bought her: her deck, and her hold": {
         "in": "src/plugins/quests/dragon-slayer/lady-lumbridge.ts",
+        "quest": "rs:dragon_slayer",
         "from": [[3047, 3203, 0]],
         "at": [[3047, 3207, 1], [3047, 9640, 3]]
     },
     "The Abyss, by the Mage of Zamorak once he has warned the player": {
         "in": "src/plugins/skills/runecrafting/abyss-teleport.plugin.ts",
+        "quest": "rs:enter_the_abyss",
         "from": [[3106, 3558, 0]],
         "at": [
             [3042, 4810, 0],

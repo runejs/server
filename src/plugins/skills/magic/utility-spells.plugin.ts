@@ -9,6 +9,8 @@ import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { pickupRefused } from '@plugins/items/item-rules';
+import { isTrailItem } from '@plugins/minigames/treasure-trails/scrolls';
 import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
 import * as data from '../../../../data/config/utility-spells.json';
 
@@ -242,6 +244,10 @@ const telegrab =
         const refusal = refusalOf(data.refusals.telegrab, worldItem.itemId);
         if (refusal) {
             player.sendMessage(refusal);
+            return;
+        }
+        // Lost City 377's telegrab.rs2 has the same line for a second clue scroll as its pick-up
+        if (isTrailItem(worldItem.itemId) && pickupRefused(player, worldItem)) {
             return;
         }
         const to = worldItem.position;
