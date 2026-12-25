@@ -257,7 +257,7 @@ describe('the TzHaar Fight Cave', () => {
         expect(outside()).toBe(true);
         expect([self().inventory.has(SWORD), tokkul()]).toEqual([true, 0]);
         expect(await said()).toContain('You have been defeated!');
-        expect(await said()).not.toContain('Oh dear you are dead!');
+        expect((await said()).filter(line => /you are dead/i.test(line))).toEqual([]);
         expect(await chatbox()).toContain('Well I suppose you tried... better luck next time.');
     }, 240_000);
 });
