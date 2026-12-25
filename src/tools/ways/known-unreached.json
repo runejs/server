@@ -53,9 +53,6 @@
     "freeze: Pest Control": {
         "41_41 Void Knights' Outpost": ["object 14367","rs:banker","rs:squire:3796","rs:squire:3798","rs:squire:3799","rs:warrior:1318"]
     },
-    "freeze: Tai Bwo Wannai Cleanup": {
-        "44_48 Hardwood Grove": ["object 9034","object 9036","rs:snake"]
-    },
     "freeze: Temple Trekking": {
         "32_78": ["rs:zombie:3622"]
     },
@@ -72,17 +69,14 @@
         "33_79": ["rs:fever_spider","rs:zombie_pirate","rs:zombie_pirate:2838","rs:zombie_pirate:2839","rs:zombie_pirate:2840","rs:zombie_pirate:2841","rs:zombie_pirate:2842","rs:zombie_swab","rs:zombie_swab:2844","rs:zombie_swab:2845","rs:zombie_swab:2846","rs:zombie_swab:2847","rs:zombie_swab:2848"]
     },
     "map copy": {
-        "30_78 random event": ["object 68","object 1281","object 1309"],
         "36_71 Isafdar": ["object 1309","rs:chicken","rs:chicken:1017","rs:grizzly_bear_cub","rs:grizzly_bear:1195","rs:rabbit","rs:rabbit:1193","rs:rabbit:1194","rs:tyras_guard"],
         "39_71 Karamja": ["object 452","object 453","rs:fishing_spot:1176","rs:fishing_spot:1177","rs:monkey"],
         "40_69": ["rs:giant_bat","rs:hobgoblin","rs:zombie","rs:zombie:75"],
         "40_71 the shipyard": ["rs:shipyard_worker","rs:shipyard_worker:39"],
-        "40_74 random event": ["rs:pheasant","rs:pheasant:2460","rs:pheasant:2461","rs:pheasant:2462"],
         "45_73 Burthorpe": ["object 1281","rs:bartender:739","rs:soldier"]
     },
     "not traced: nobody has found out what leads there": {
         "30_83": ["object 3863"],
-        "33_76": ["object 1281","object 1308","object 2213","object 5551","object 5553","object 7053"],
         "36_150": ["object 4008"],
         "36_161": ["object 16998","object 16999","object 17000","object 17001","object 17002","object 17003","object 17004","object 17005","object 17006"],
         "40_152": ["object 453"],
@@ -270,7 +264,7 @@
     "quest: The Fremennik Trials": {
         "39_60 Miscellania": ["object 312","object 1307","object 2096","object 2097","object 4674","rs:alrik","rs:broddi","rs:chicken:1401","rs:chicken:1402","rs:einar","rs:fishmonger:1393","rs:greengrocer:1394","rs:halla","rs:penguin","rs:rabbit:1404","rs:ragnar","rs:ragnvald","rs:rannveig","rs:rooster:1403","rs:skraeling:1389","rs:skraeling:1391","rs:thora","rs:thorhild","rs:valgerd"],
         "39_160 under Miscellania": ["object 15246","object 15247","object 15248","rs:finn","rs:halla:3921","rs:osvald","rs:runa"],
-        "40_60 Etceteria": ["object 9034","object 9036","object 15062","rs:banker:1360","rs:chicken:1401","rs:chicken:1402","rs:fishmonger","rs:greengrocer","rs:pyrefiend","rs:rabbit:1404","rs:rooster:1403","rs:skraeling","rs:skraeling:1368"],
+        "40_60 Etceteria": ["object 9034","object 9036","object 15062","rs:banker:1360","rs:chicken:1401","rs:chicken:1402","rs:fishmonger","rs:greengrocer","rs:pyrefiend","rs:rabbit:1404","rs:rhazien","rs:rooster:1403","rs:skraeling","rs:skraeling:1368","rs:tool_leprechaun","rs:yulf_squecks"],
         "40_61 Etceteria": ["rs:penguin"],
         "41_57 Rellekka's mine": ["object 2096","object 2097","object 2100","object 2101","object 2108","object 2109"],
         "41_58 by Rellekka's mine": ["rs:hobgoblin:123"]
@@ -278,8 +272,8 @@
     "quest: The Giant Dwarf": {
         "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],
         "44_158 the way to Keldagrim": ["object 2090","object 2091","object 2092","object 2093","object 2094","object 2095","object 2096","object 2097","rs:dwarf:120"],
-        "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
-        "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:tati","rs:vermundi"]
+        "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
+        "45_159 Keldagrim": ["object 2096","object 2097","rs:blandebir","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:tati","rs:vermundi"]
     },
     "quest: The Grand Tree": {
         "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],

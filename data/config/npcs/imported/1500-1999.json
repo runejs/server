@@ -24105,6 +24105,7 @@
         }
     },
     "rs:tree:1719": {
+        "block_walk": "all",
         "cache": {
             "name": "Tree",
             "models": [5462],
@@ -24133,6 +24134,7 @@
         }
     },
     "rs:tree:1721": {
+        "block_walk": "all",
         "cache": {
             "name": "Tree",
             "models": [5463],
@@ -24147,6 +24149,7 @@
         }
     },
     "rs:dead_tree": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5446],
@@ -24160,6 +24163,7 @@
         }
     },
     "rs:dead_tree:1723": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5446],
@@ -24174,6 +24178,7 @@
         }
     },
     "rs:dead_tree:1724": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5447],
@@ -24188,6 +24193,7 @@
         }
     },
     "rs:dead_tree:1725": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5447],
@@ -24215,6 +24221,7 @@
         }
     },
     "rs:dead_tree:1727": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5447],
@@ -24229,6 +24236,7 @@
         }
     },
     "rs:dead_tree:1728": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5448],
@@ -24242,6 +24250,7 @@
         }
     },
     "rs:dead_tree:1729": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5447],
@@ -24269,6 +24278,7 @@
         }
     },
     "rs:dead_tree:1731": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5449],
@@ -24309,6 +24319,7 @@
         }
     },
     "rs:magic_tree": {
+        "block_walk": "all",
         "cache": {
             "name": "Magic tree",
             "models": [5457],
@@ -24322,6 +24333,7 @@
         }
     },
     "rs:maple_tree": {
+        "block_walk": "all",
         "cache": {
             "name": "Maple tree",
             "models": [5458],
@@ -24335,6 +24347,7 @@
         }
     },
     "rs:willow": {
+        "block_walk": "all",
         "cache": {
             "name": "Willow",
             "models": [5464],
@@ -24348,6 +24361,7 @@
         }
     },
     "rs:willow:1737": {
+        "block_walk": "all",
         "cache": {
             "name": "Willow",
             "models": [5465],
@@ -24362,6 +24376,7 @@
         }
     },
     "rs:willow:1738": {
+        "block_walk": "all",
         "cache": {
             "name": "Willow",
             "models": [5466],
@@ -24376,6 +24391,7 @@
         }
     },
     "rs:oak": {
+        "block_walk": "all",
         "cache": {
             "name": "Oak",
             "models": [5459],
@@ -24389,6 +24405,7 @@
         }
     },
     "rs:yew": {
+        "block_walk": "all",
         "cache": {
             "name": "Yew",
             "models": [5467],
@@ -24402,6 +24419,7 @@
         }
     },
     "rs:evergreen": {
+        "block_walk": "all",
         "cache": {
             "name": "Evergreen",
             "models": [5453],
@@ -24415,6 +24433,7 @@
         }
     },
     "rs:evergreen:1742": {
+        "block_walk": "all",
         "cache": {
             "name": "Evergreen",
             "models": [5454],
@@ -24441,6 +24460,7 @@
         }
     },
     "rs:tree:1744": {
+        "block_walk": "all",
         "cache": {
             "name": "Tree",
             "models": [5461],
@@ -24454,6 +24474,7 @@
         }
     },
     "rs:dead_tree:1745": {
+        "block_walk": "all",
         "cache": {
             "name": "Dead tree",
             "models": [5450],
@@ -24467,6 +24488,7 @@
         }
     },
     "rs:achey_tree": {
+        "block_walk": "all",
         "cache": {
             "name": "Achey Tree",
             "models": [5445],
@@ -24480,6 +24502,7 @@
         }
     },
     "rs:tree:1747": {
+        "block_walk": "all",
         "cache": {
             "name": "Tree",
             "models": [5460],
@@ -24495,6 +24518,7 @@
         }
     },
     "rs:tree:1748": {
+        "block_walk": "all",
         "cache": {
             "name": "Tree",
             "models": [5460],
@@ -24512,6 +24536,7 @@
         }
     },
     "rs:hollow_tree": {
+        "block_walk": "all",
         "cache": {
             "name": "Hollow tree",
             "models": [5456],
@@ -24526,6 +24551,7 @@
         }
     },
     "rs:hollow_tree:1750": {
+        "block_walk": "all",
         "cache": {
             "name": "Hollow tree",
             "models": [5444],

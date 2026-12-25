@@ -5,12 +5,24 @@ import type { Position } from '@engine/world/position';
 
 const KARAMJAN_RUM = 'rs:karamjan_rum';
 
+/** Takes over a landing, and says whether it has: the player is then somewhere else, and on their way from there. */
+export type Detour = (landing: Position) => boolean;
+
+const detours = new WeakMap<Player, Detour>();
+
+/** Has the player's next landing by teleport taken over by content that sends them somewhere else first. */
+export const detourNextLanding = (player: Player, detour: Detour): void => {
+    detours.set(player, detour);
+};
+
 /**
  * Lands a player who teleports: every teleport by magic arrives through here, so none carries over what does not survive
  * the crossing. False, and nothing broken, when an encounter keeps them from the tile.
  */
 export const landByTeleport = (player: Player, landing: Position): boolean => {
-    if (!player.teleport(landing)) {
+    const detour = detours.get(player);
+    detours.delete(player);
+    if (!detour?.(landing) && !player.teleport(landing)) {
         return false;
     }
     breakRum(player);

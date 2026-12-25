@@ -1,4 +1,5 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { skillTurnTaken } from '@engine/action/pipe/skill-turn.action';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -125,6 +126,9 @@ export const castCurseTeleport = async (player: Player, wizard: Npc, incantation
  * the mine's portals send them back to.
  */
 export const teleportToEssenceMine = async (player: Player, wizard: Npc, from: EssenceMineEntrance): Promise<void> => {
+    if (skillTurnTaken(player, { work: 'essence mine', teleport: { runes: [] } })) {
+        return;
+    }
     const exit = ESSENCE_MINE_EXITS[from];
     player.savedMetadata[EXIT_KEY] = { x: exit.x, y: exit.y, level: exit.level };
     if (!(await castCurseTeleport(player, wizard, INCANTATION))) {
@@ -147,6 +151,9 @@ export const essenceMineExit = (player: Player): Position => {
  * where they came from.
  */
 const leave: objectInteractionActionHandler = async ({ player, position }) => {
+    if (skillTurnTaken(player, { work: 'essence mine', teleport: { runes: [] } })) {
+        return;
+    }
     const portal = new Position(position.x, position.y, position.level);
     for (const viewer of activeWorld.findNearbyPlayers(portal, VIEW_SIDE, player.instance.instanceId)) {
         viewer.outgoingPackets.sendProjectile(

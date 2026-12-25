@@ -20669,7 +20669,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20811,7 +20811,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -20953,7 +20953,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21095,7 +21095,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21237,7 +21237,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21379,7 +21379,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -21711,6 +21711,7 @@
         }
     },
     "rs:strange_plant:408": {
+        "___unverified": "UNVERIFIED (MR-72): that it always leaves its fruit. A count of dead plants of 2005-07 would settle it.",
         "cache": {
             "name": "Strange plant",
             "models": [3371],
@@ -21750,8 +21751,17 @@
                 "attack": 2321,
                 "death": 512
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625,
+            "poison_severity": 10
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:strange_fruit",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "OSRS wiki \"Strange plant\"; the RuneScape wiki (3 August 2007) has \"strange fruit or nothing\", and no odds"
     },
     "rs:genie": {
         "cache": {
@@ -21801,6 +21811,34 @@
             "colours": [[12, 3988]],
             "minimap": false,
             "render_priority": true
+        },
+        "skills": {
+            "hitpoints": 255,
+            "attack": 50,
+            "strength": 10,
+            "defence": 1,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 8,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2,
+            "defend": 1
+        },
+        "combat": {
+            "type": "melee",
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "attack": 819
+            }
         }
     },
     "rs:bat": {
@@ -21906,8 +21944,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:414": {
         "cache": {
@@ -21953,8 +22049,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:415": {
         "cache": {
@@ -22000,8 +22154,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:416": {
         "cache": {
@@ -22047,8 +22259,66 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/78",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/78",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/78",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/78",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/78",
+                "amount": 1,
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the four weaker; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:417": {
         "cache": {
@@ -22094,8 +22364,119 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "25/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamantite_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; Zybez (14 August 2006) has the same things"
     },
     "rs:rock_golem:418": {
         "cache": {
@@ -22141,8 +22522,119 @@
                 "attack": 474,
                 "defend": 476,
                 "death": 475
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bronze_pickaxe",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:rune_pickaxe",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "30/128",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:earth_rune",
+                "frequency": "4/128",
+                "amount": 42,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "4/128",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coal",
+                "frequency": "25/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_ore",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bronze_bar",
+                "frequency": "7/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_ore",
+                "frequency": "4/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_bar",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tin_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:copper_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamantite_ore",
+                "frequency": "3/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:runite_ore",
+                "frequency": "1/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarven_stout",
+                "frequency": "13/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:hammer",
+                "frequency": "10/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/128",
+                "group": "main"
             }
-        }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_rock_golem.rs2\", its table for the two stronger; Zybez (14 August 2006) has the same things"
     },
     "rs:zombie:419": {
         "cache": {
@@ -22187,15 +22679,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:420": {
         "cache": {
@@ -22240,15 +22822,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:421": {
         "cache": {
@@ -22293,15 +22965,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:422": {
         "cache": {
@@ -22346,15 +23108,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:423": {
         "cache": {
@@ -22399,15 +23251,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:zombie:424": {
         "cache": {
@@ -22452,15 +23394,105 @@
                 "defend": 923,
                 "death": 922
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "36/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:fishing_bait",
+                "frequency": "24/256",
+                "amount": 27,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "32/256",
+                "amount": 35,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:chaos_rune",
+                "frequency": "8/256",
+                "amount": 50,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:swordfish",
+                "frequency": "28/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cosmic_rune",
+                "frequency": "16/256",
+                "amount": 5,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "16/256",
+                "amount": 26,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "40/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "32/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 6,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "5/256",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 2,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_dragon",
+                "frequency": "1/256",
+                "amount": 3,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "8/256",
+                "amount": 4,
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "1/256",
+                "group": "main"
             }
-        ]
+        ],
+        "drop_source": "Lost City 377 \"macro_event_zombie.rs2\", its own guess from pictures; of its drops that come with a second pile of bones only the better pile is here. Tip.it (31 October 2006) and Zybez (14 August 2006) have the same things, but no coins and no swordfish"
     },
     "rs:shade": {
         "cache": {
@@ -22506,8 +23538,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:426": {
         "cache": {
@@ -22553,8 +23600,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:427": {
         "cache": {
@@ -22600,8 +23662,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:428": {
         "cache": {
@@ -22647,8 +23724,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:429": {
         "cache": {
@@ -22694,8 +23786,23 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
-        }
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:shade_robe",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:shade_robe:548",
+                "frequency": "32/128",
+                "amount": 1,
+                "group": "main"
+            }
+        ],
+        "drop_source": "Lost City 377 \"macro_event_shade.rs2\": the same for all six; Tip.it (31 October 2006) and Zybez (14 August 2006) have the two robes for any of them"
     },
     "rs:shade:430": {
         "cache": {
@@ -22741,7 +23848,7 @@
                 "defend": 439,
                 "death": 438
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22804,7 +23911,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22859,7 +23966,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22914,7 +24021,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -22969,7 +24076,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23024,7 +24131,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23079,7 +24186,7 @@
                 "defend": 516,
                 "death": 512
             },
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23145,7 +24252,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23460,7 +24567,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -23775,7 +24882,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -24090,7 +25197,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -24405,7 +25512,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {
@@ -24720,7 +25827,7 @@
             "attack_type": "crush",
             "max_range": 5,
             "sounds": {},
-            "experience_share": 0.25
+            "experience_share": 0.0625
         },
         "drop_table": [
             {

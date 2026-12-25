@@ -20,6 +20,11 @@ export interface GameServerConfig {
      * Unset: `tutorial`. Characters that exist already are never moved by it.
      */
     newPlayerStart?: 'tutorial' | 'demo';
+    /**
+     * Whether random events come by themselves (src/plugins/random-events). Unset: they do. An operator can bring one with
+     * `::randomevent` either way.
+     */
+    randomEvents?: boolean;
     adminDropsEnabled: boolean;
     bypassTeleportRequirements?: boolean;
     playerSavePath?: string;

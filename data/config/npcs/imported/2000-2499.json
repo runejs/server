@@ -17971,6 +17971,9 @@
         }
     },
     "rs:pheasant": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -18014,22 +18017,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2460": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -18074,22 +18073,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2461": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -18134,22 +18129,18 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:pheasant:2462": {
+        "___nothing": {
+            "drops": "The Freaky Forester's plugin gives them their meat, which is one of two items: of the bird he asked for, and of another."
+        },
         "___unverified": "UNVERIFIED (NS-62): no source has its ranged defence; 0, as most of its kind. An OSRS wiki revision from before 2024 with this NPC would settle it.",
         "cache": {
             "name": "Pheasant",
@@ -18194,20 +18185,13 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
+            "experience_share": 0,
             "sounds": {
                 "attack": 690,
                 "defend": 692,
                 "death": 691
             }
-        },
-        "drop_table": [
-            {
-                "itemKey": "rs:raw_pheasant",
-                "frequency": "always",
-                "amount": 1
-            }
-        ],
-        "drop_source": "OSRS wiki \"Pheasant\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 3; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        }
     },
     "rs:evil_chicken": {
         "cache": {
@@ -18223,7 +18207,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 19,
+            "attack": 19,
+            "strength": 1,
+            "defence": 9,
+            "ranged": 1,
+            "magic": 19
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 1,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2464": {
         "cache": {
@@ -18239,7 +18291,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 40,
+            "attack": 38,
+            "strength": 1,
+            "defence": 19,
+            "ranged": 1,
+            "magic": 38
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 1,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2465": {
         "cache": {
@@ -18255,7 +18375,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 60,
+            "attack": 69,
+            "strength": 1,
+            "defence": 34,
+            "ranged": 1,
+            "magic": 69
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 2,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2466": {
         "cache": {
@@ -18271,7 +18459,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 80,
+            "attack": 81,
+            "strength": 1,
+            "defence": 40,
+            "ranged": 1,
+            "magic": 81
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 3,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2467": {
         "cache": {
@@ -18287,7 +18543,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 105,
+            "attack": 121,
+            "strength": 1,
+            "defence": 60,
+            "ranged": 1,
+            "magic": 121
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 4,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:evil_chicken:2468": {
         "cache": {
@@ -18303,7 +18627,75 @@
             "scale_x": 40,
             "scale_y": 40,
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "respawn_time": 100,
+        "skills": {
+            "hitpoints": 120,
+            "attack": 159,
+            "strength": 1,
+            "defence": 79,
+            "ranged": 1,
+            "magic": 159
+        },
+        "offensive_stats": {
+            "speed": 4
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 2302,
+            "defend": 2300,
+            "death": 2301
+        },
+        "combat": {
+            "type": "magic",
+            "attack_range": 10,
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_range": 10,
+                    "max_hit": 5,
+                    "animation": 2302,
+                    "sound": 2288,
+                    "projectile": {
+                        "travel": 94
+                    },
+                    "impact": 95
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "death": 356
+            },
+            "experience_share": 0.0625
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:feather",
+                "frequency": "always",
+                "amount": 50,
+                "amountMax": 750
+            },
+            {
+                "itemKey": "rs:raw_chicken",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bones",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:egg",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "Tip.it (31 October 2006), Zybez (14 August 2006) and RuneHQ (28 May 2006); how many feathers: the RuneScape wiki of August 2007"
     },
     "rs:frog:2469": {
         "cache": {
@@ -18433,6 +18825,45 @@
             "options": ["Talk-to", null, null, null, null],
             "colours": [[8741, 22], [25238, 18], [10004, 0], [15252, 0], [28318, 50469], [7952, 56869]],
             "render_priority": true
+        },
+        "skills": {
+            "hitpoints": 255,
+            "attack": 50,
+            "strength": 1,
+            "defence": 1,
+            "ranged": 50,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "ranged": 0
+        },
+        "animations": {
+            "attack": 4230
+        },
+        "combat": {
+            "type": "ranged",
+            "attack_range": 7,
+            "projectile": {
+                "travel": 27,
+                "profile": "bolt"
+            },
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_range": 7,
+                    "max_hit": 1
+                }
+            ],
+            "retaliates": false,
+            "ignores_single_way": true,
+            "sounds": {
+                "attack": 2695
+            }
         }
     },
     "rs:quiz_master": {

@@ -237,5 +237,12 @@
         "spawn_level": 1,
         "movement_radius": 5,
         "face": "SOUTH"
+    },
+    {
+        "npc": "rs:yulf_squecks",
+        "spawn_x": 2614,
+        "spawn_y": 3856,
+        "movement_radius": 5,
+        "face": "SOUTH"
     }
 ]
