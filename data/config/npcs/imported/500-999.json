@@ -3324,7 +3324,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "slash",
-            "attack_range": 19,
+            "attack_range": 1,
             "max_range": 21,
             "demon": true,
             "sounds": {
@@ -11827,7 +11827,7 @@
         "combat": {
             "type": "melee",
             "attack_type": "stab",
-            "attack_range": 10,
+            "attack_range": 1,
             "max_range": 15,
             "aggressive": true,
             "aggression_radius": 1,

@@ -6045,7 +6045,24 @@
                 "attack": 2566,
                 "defend": 513,
                 "death": 512
-            }
+            },
+            "attacks": [
+                {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "spell": "rs:weaken",
+                    "animation": 717,
+                    "weight": 1
+                },
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "attack_range": 1,
+                    "animation": 422,
+                    "weight": 3
+                }
+            ]
         },
         "drop_table": [
             {
@@ -6066,7 +6083,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag"
+        "drop_source": "OSRS wiki \"Monk of Zamorak\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 22; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Looting bag",
+        "___unverified": "UNVERIFIED (CB-70): how often he casts Weaken: four of 18 recorded turns (OSRS), and that he does not cast it on one it holds already, as the dark wizards do not. A longer recording would settle it."
     },
     "rs:monk_of_zamorak:1045": {
         "cache": {
@@ -6185,11 +6203,34 @@
             "attack_range": 1,
             "attacks": [
                 {
+                    "type": "magic",
+                    "attack_type": "magic",
+                    "attack_range": 1,
+                    "animation": 707,
+                    "projectile": {
+                        "launch": 82,
+                        "profile": {
+                            "start_height": 43,
+                            "end_height": 31,
+                            "delay": 51,
+                            "slope": 16,
+                            "length": -5,
+                            "offset": 64,
+                            "step": 10,
+                            "launch_height": 100
+                        }
+                    },
+                    "sound": 224,
+                    "at_once": true,
+                    "weight": 1,
+                    "max_hit": 8
+                },
+                {
                     "type": "melee",
                     "attack_type": "crush",
                     "animation": 422,
                     "attack_range": 1,
-                    "weight": 1,
+                    "weight": 3,
                     "max_hit": 3
                 }
             ],
@@ -6220,7 +6261,8 @@
                 "group": "main"
             }
         ],
-        "drop_source": "OSRS wiki \"Monk of Zamorak (Paterdomus)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 30; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its quest item left out: it drops only at that quest's stage"
+        "drop_source": "OSRS wiki \"Monk of Zamorak (Paterdomus)\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 30; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its quest item left out: it drops only at that quest's stage",
+        "___unverified": "UNVERIFIED (CB-70): the most his zap takes, 8, is that of the monks of level 22 (recorded); of his own one hit is recorded, a 6. That he zaps one turn in four is recorded."
     },
     "rs:temple_guardian": {
         "cache": {

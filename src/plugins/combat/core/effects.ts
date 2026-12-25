@@ -27,9 +27,7 @@ export const baseLevelOf = (actor: Actor, skill: SkillName): number => {
 };
 
 /**
- * Whether a curse has already taken hold: it is not cast again on a stat below its level.
- * UNVERIFIED (MR-1): that this holds for an NPC's curses too (Ahrim's), and that his take 1 and 5% as a player's do. A
- * recording of Ahrim against a player who drinks nothing would settle both.
+ * Whether a curse has already taken hold. A player may not cast another then; what a monster does is its own (NpcCurseHabit).
  */
 export const isDrained = (actor: Actor, skill: SkillName): boolean => actor.skills.get(skill).level < baseLevelOf(actor, skill);
 
@@ -155,11 +153,12 @@ const drainOnHit = (caster: Actor, target: Actor, { skill, constant, percent, wh
  * The spell has landed: the curse takes, the binding holds. An NPC is held a tick longer, as the game holds it;
  * a player protecting from magic is held half as long.
  */
-export const applySpellEffects = (caster: Actor, target: Actor, spell: CombatSpell): void => {
-    if (spell.drain && !isDrained(target, spell.drain.skill)) {
-        drainStat(target, spell.drain.skill, spell.drain.constant, spell.drain.percent);
+export const applySpellEffects = (caster: Actor, target: Actor, spell: CombatSpell, stacks = false): void => {
+    if (spell.drain && (stacks || !isDrained(target, spell.drain.skill))) {
+        // The share is of the level as it stands: 37 to 35 by a catablepon, 112 to 106 by Ahrim (recorded)
+        drainCurrentStat(target, spell.drain.skill, spell.drain.constant, spell.drain.percent);
         if (isPlayer(target)) {
-            target.sendMessage('You feel weakened.');
+            target.sendMessage(spell.drain.line ?? 'You feel weakened.');
         }
     }
     if (spell.drainOnHit) {
