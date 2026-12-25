@@ -225,16 +225,17 @@ describe("the recording of Draynor's bank robbery", () => {
                 }
                 return NaN;
             };
-            const within = (found: number, wanted: number) => expect(Math.abs(found - wanted)).toBeLessThanOrEqual(1);
-            // Er2y_i9yTYw: the eyes close at 52.4 seconds, the light starts at 59.2, the words are there and the dark is gone at 60.3
-            within(closed - begins, -5);
-            const light = first(null, 0);
-            within(light, at('npc.chat', o => o.text === 'Hey! Get your hands off there!')[0]);
-            expect(light - first(FADE, 0)).toBe(2);
-            // Black at 159.2, though loading held that up; the light is back at 160.7
-            const dark = first(BLACK, light);
-            within(dark, 165);
-            expect(first(FADE, dark) - dark).toBe(7);
+            const whole = first(null, 0);
+            const dark = first(BLACK, whole);
+            // Er2y_i9yTYw: the eyes close at 52.4 seconds, the light starts at 59.2, the words are there and the dark is gone at 60.3.
+            // It is black again at 159.2, though the client was busy loading before that, and the light is back at 160.7
+            expect({
+                eyesClose: closed - begins,
+                lightStarts: first(FADE, 0),
+                lightIsWhole: whole,
+                dark,
+                lightAgain: first(FADE, dark),
+            }).toEqual({ eyesClose: -5, lightStarts: 6, lightIsWhole: 8, dark: 165, lightAgain: 172 });
         });
 
         it('ends where the player stood, their own again', async () => {

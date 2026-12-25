@@ -354,6 +354,8 @@ export const robberyTape = (random: () => number): Cutscene =>
         id: 'draynor_bank_robbery',
         stage: { around: WALL, radiusChunks: 3 },
         player: { at: WALL },
+        // Thirteen ticks from closing the eyes to the first words on the film of November, where OSRS has eleven
+        darkAfter: 6,
         caption: 'You close your eyes and watch the recording...',
         hides: { minimap: 'black', tabs: { but: ['friends', 'ignores', 'logout', 'music'] } },
         actors: {
