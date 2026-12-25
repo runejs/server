@@ -84,8 +84,13 @@ describe('Goblin Diplomacy', () => {
             said.push(await talkThrough(player, time, [], 4));
             if (server().interfaceState.hasModalOpen()) {
                 scrollOverTheHut = server().getQuest(QUEST).complete;
-                server().interfaceState.closeAllSlots();
+                // Read for a moment, then closed; the level-up it held back is read in the village
                 await time.advance(3);
+                expect(server().lock.has('cutscene')).toBe(true);
+                server().interfaceState.closeAllSlots();
+                await time.advance(1);
+                expect(server().lock.has('cutscene')).toBe(false);
+                said.push(await talkThrough(player, time, [], 20));
             }
             // Over meanwhile: what is in view now is the village again, with its own Grubfoot
             if (!server().lock.has('cutscene')) {
@@ -347,6 +352,7 @@ describe('Goblin Diplomacy', () => {
     it('settles the argument with the plain brown armour, and completes the quest', async () => {
         const craftingBefore = server().skills.crafting.exp;
         const said = await talkTo('General Wartface', [NOT_FAT, 'I have some brown armour here.']);
+        expect(said).toMatch(/your crafting level is now/i);
         // The scroll stands over the hut, the player still on its stage, until it is closed
         expect(scrollOverTheHut).toBe(true);
         expect(server().lock.has('cutscene')).toBe(false);

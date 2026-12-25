@@ -49,8 +49,7 @@ export interface CutsceneOptions {
      */
     openly?: boolean;
     /**
-     * Called once its last step is over, with the player still on the stage under its camera; they are put back, and freed, when
-     * it is done. For a quest whose scroll stands over the scene until it is closed. Not when the cutscene was cut short.
+     * Called once its last step is over, in the tick its last line is clicked away, with the player still on the stage under its camera; they are put back, and freed, when it is done. For a quest whose scroll stands over the scene until it is closed. Not when the cutscene was cut short.
      */
     atEnd?: () => Promise<void>;
 }

@@ -241,9 +241,16 @@ const hasIt = ({ colour }: Wanted): DialogueTree => [player => [Mood.quiz, `I ha
 
 /** The quest's scroll opens within a tick or two of the quest's end (Player.showWhenFree), and is the player's to close. */
 const SCROLL_OPENS_IN = 2;
+/**
+ * Until the scroll is closed, and no tick longer: the level-up that waits for it comes a tick after, and is to be seen back in the
+ * village, as on both films.
+ */
 const scrollClosed = async (player: Player): Promise<void> => {
-    await activeWorld.ticks(SCROLL_OPENS_IN);
-    while (!player.hasLeft && player.interfaceState.hasModalOpen()) {
+    const open = (): boolean => !player.hasLeft && player.interfaceState.hasModalOpen();
+    for (let tick = 0; tick < SCROLL_OPENS_IN && !open(); tick++) {
+        await activeWorld.ticks(1);
+    }
+    while (open()) {
         await activeWorld.ticks(1);
     }
 };
