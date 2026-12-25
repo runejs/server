@@ -6,7 +6,7 @@ import { Position } from '@engine/world/position';
 import { attackRefused } from '@plugins/combat/core/attack-rules';
 import { combatStateOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { isTrading, offer, requestTrade } from '@plugins/player/trade/trade';
-import { bringEvent, eventOver, eventWith, makeEventDue } from '@plugins/random-events/core/events';
+import { bringEvent, eventOver, eventWith, makeEventDue, setNoEventsRule } from '@plugins/random-events/core/events';
 import { LANDINGS } from '@plugins/random-events/core/thrown';
 import { serverConfig } from '@server/game/game-server';
 import type { Observation } from './clock';
@@ -209,6 +209,21 @@ describe('a random event', () => {
         expect(arena.open).toBe(true);
         expect(me().position.equals(FIELD)).toBe(true);
         arena.close();
+    }, 120_000);
+
+    it('comes to nobody whom a rule keeps it from, and does not follow them there', async () => {
+        let plays = false;
+        setNoEventsRule('scene', player => plays && player === me());
+        bringEvent(me(), 'old man');
+        await time.advance(3);
+        plays = true;
+        expect(bringEvent(me(), 'genie')).toBe(false);
+        await time.advance(60);
+        expect(visitor('rs:mysterious_old_man')).toBeUndefined();
+        expect(me().position.equals(FIELD)).toBe(true);
+        expect(eventWith(me())).toBeUndefined();
+        plays = false;
+        expect(bringEvent(me(), 'genie')).toBe(true);
     }, 120_000);
 
     it('comes to nobody held by an encounter, and says nothing over a cutscene', async () => {
