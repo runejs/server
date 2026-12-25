@@ -1,6 +1,7 @@
 import type { CacheRef } from '@engine/config/cache-refs';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { soundIds } from '@engine/world/config/sound-ids';
 import type { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
@@ -36,6 +37,16 @@ const ONTO_DOOR_TICKS = 2;
 export const stepThrough = (player: Player, to: Position): void => {
     if (!player.position.equals(to) && !player.walkingQueue.stepOnto(to)) {
         player.jumpTo(to);
+    }
+};
+
+/**
+ * Waits for the player's turn in the tick coming, for a door asked for between two ticks (a box answered, a button clicked): the
+ * game plays that click in the coming tick, and only in their turn can the player take the step.
+ */
+const onTheirTurn = async (player: Player): Promise<void> => {
+    if (!turnClock.inProgress) {
+        await player.delayManager.applyDelay(1);
     }
 };
 
@@ -130,6 +141,7 @@ export const walkThroughDoor = async (
     const leafOrientation = (door.orientation + (mirrored ? 3 : 1)) & 3;
     let destination = doorTile;
     let open = false;
+    await onTheirTurn(player);
     player.playSound(sound);
     if (entering) {
         if (!player.position.equals(doorTile)) {
@@ -176,6 +188,7 @@ export const walkThroughDoubleDoor = async (
     const { object: other } = activeWorld.findObjectAtLocation(player, otherId, otherAt);
     const doorway = new Position(door.x, door.y, door.level);
 
+    await onTheirTurn(player);
     player.playSound(sound);
     let destination = doorway;
     if (entering) {
