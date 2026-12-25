@@ -1,6 +1,7 @@
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import * as obstacles from '@plugins/skills/agility/obstacles';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -223,5 +224,29 @@ describe('the Barbarian Outpost agility course', () => {
             footing.mockRestore();
             sent.mockRestore();
         }
+    });
+
+    it('falls off the ledge onto the spikes, hurt as they land', async () => {
+        self().teleport(new Position(2536, 3547, 1));
+        await time.advance(3);
+        self().skills.setLevel('hitpoints', 99);
+        const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(false);
+        const seen: Observation[] = [];
+        let landed: number | undefined;
+        try {
+            const ledge = (await player.look(15)).entities.find(entity => entity.type === 'object' && entity.id === 2302)!;
+            await clickInView(player, time, ledge.ref, 'Walk-across');
+            for (let tick = 0; tick < 20 && !seen.some(({ type }) => type === 'self.hit'); tick++) {
+                const now = (await time.advance(1)).observations;
+                seen.push(...now);
+                landed ??= self().position.level === 0 ? now[0].tick : undefined;
+            }
+        } finally {
+            footing.mockRestore();
+        }
+        const hit = seen.find(({ type }) => type === 'self.hit')!;
+        expect(hit.damage).toBeGreaterThan(0);
+        // As every recorded fall onto hard ground (WR-18)
+        expect(hit.tick).toBe(landed);
     });
 });
