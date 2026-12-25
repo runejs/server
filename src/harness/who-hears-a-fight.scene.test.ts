@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -12,7 +13,7 @@ import { placeBystander } from './util/bystander';
 import { clickInView } from './util/click-in-view';
 
 /**
- * Who hears a monster die and a player's spell land, with three players about: one with a client who only stands by, one with a client who fights, and a third
+ * Who hears a monster die and a spell land, a player's and a monster's, with three players about: one with a client who only stands by, one with a client who fights, and a third
  * who fights too and has none, whose packets are written down instead (plans/server/review/sounds-outside-quests.md, "Who hears a fight"; MT-69 and MT-70).
  */
 describe('who hears a fight', () => {
@@ -147,4 +148,28 @@ describe('who hears a fight', () => {
         }
         expect(seen.size).toBe(4);
     }, 600_000);
+
+    it.each([
+        ['an infernal mage: whom it strikes alone', 'rs:infernal_mage', [155, 156, 227], false],
+        ['Ahrim: everybody near', 'rs:ahrim_the_blighted', [162, 163, 119, 121, 127, 126, 3011, 3010, 227], true],
+        ['Dagannoth Prime: everybody near', 'rs:dagannoth_prime', [213, 214, 227], true],
+        ['a wallasalki: everybody near', 'rs:wallasalki', [213, 214, 227], true],
+    ] as const)(
+        "lets a monster's spell be heard by its kind, cast and landing: %s",
+        async (_, key, ids, near) => {
+            fighter().skills.setLevel('hitpoints', 5000);
+            const caster = await monster(key, AT.x + 4);
+            await standBy(AT.x - 2);
+            turnOn(caster, fighter());
+            const { standsBy, fights } = await hear(20, ...ids);
+            caster.kill(false);
+            await time.advance(2);
+            fighter().skills.setLevel('hitpoints', 99);
+            // A cast and a landing at the least
+            expect(new Set(fights.map(one => one.split(':')[0])).size).toBeGreaterThan(1);
+            expect(fights.every(one => one.startsWith('@') === near)).toBe(true);
+            expect(standsBy).toEqual(near ? fights : []);
+        },
+        240_000,
+    );
 });

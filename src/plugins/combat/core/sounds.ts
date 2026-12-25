@@ -11,7 +11,7 @@ import { wieldedWeapon } from './weapons';
 /**
  * The sounds of a fight, as the 2004scape scripts play them but for the last two: a swing's sound goes to the swinger and, when the
  * target is a player, to them as well; an NPC's attack sound goes to the player it strikes; an NPC's block
- * sound goes to whoever struck it. A player's spell is heard about its target as it lands ({@link playLanding}), and a monster's
+ * sound goes to whoever struck it. A player's spell is heard about its target as it lands ({@link playSpellLanding}), and a monster's
  * death by whoever struck it down ({@link playDeathSound}). A player struck cries out, or hears the blow on their shield or
  * armour (hit-sounds.plugin.ts).
  */
@@ -57,12 +57,12 @@ const LANDING_HEARD = 10;
  * A player's spell as it lands or splashes, once it has flown: placed on its target, so everybody within ten tiles hears it, whoever cast it; the cast
  * itself its caster hears alone.
  *
- * Recorded in OSRS: 38,732 of 38,800 landings and 1,215 of 1,233 splashes of the recorder's own casts, and other players' just so. A monster's spell has no one
- * rule: an infernal mage's is its target's alone, Ahrim's is placed.
+ * Recorded in OSRS: 38,732 of 38,800 landings and 1,215 of 1,233 splashes of the recorder's own casts, and other players' just so. A monster's spell its target
+ * hears alone, cast and landing (infernal mages, 516 of 516), but for the few whose attack gives them a radius: Ahrim, Dagannoth Prime and the wallasalkis.
  *
  * UNVERIFIED (MT-70): that it was so in 2006. A film with its sound, by somebody who stands by as another casts, would settle it.
  */
-export const playLanding = (target: Actor, sound: CacheRef | undefined, clientDelay: number): void => {
+export const playSpellLanding = (target: Actor, sound: CacheRef | undefined, clientDelay: number): void => {
     if (sound !== undefined) {
         activeWorld.playLocationSound(target.position, target.instance.instanceId, sound, 1, LANDING_HEARD, LANDING_HEARD, clientDelay);
     }
