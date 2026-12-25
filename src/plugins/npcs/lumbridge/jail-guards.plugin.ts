@@ -7,8 +7,8 @@ import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * The guards outside the jail east of Draynor. The words are what the OSRS wiki's Transcript:Jail guard (rev 15095892)
- * keeps as their historical dialogue. These three set upon a passer-by, so they talk only to one they have grown used to;
- * the fourth (917), who does not, is Prince Ali Rescue's.
+ * keeps as their historical dialogue. All four set upon a passer-by (Lost City 377: aggressive_melee, five tiles), so they talk only to one they
+ * have grown used to; the talk of the fourth (917) is Prince Ali Rescue's.
  *
  * UNVERIFIED (MT-20): no source gives their faces, so they are neutral. A recording would settle them.
  */
