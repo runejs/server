@@ -3,7 +3,7 @@ import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { readJournal, talkThrough } from './talk';
+import { dialogueLine, readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 
 /**
@@ -215,6 +215,21 @@ describe('Sheep Shearer', () => {
         });
     });
 
+    describe('a ball dropped while Fred asks for it', () => {
+        it('is neither taken nor counted', async () => {
+            server().giveItem(id('rs:ball_of_wool'));
+            await time.advance(1);
+            const counted = stage();
+            const talk = talkToFred(["I'm back!"]);
+            for (let turn = 0; turn < 200; turn++) {
+                await new Promise(resolve => setImmediate(resolve));
+            }
+            server().removeFirstItem(id('rs:ball_of_wool'));
+            expect(await talk).toContain("Give 'em here then.");
+            expect(stage()).toBe(counted);
+        }, 120_000);
+    });
+
     describe('one more, then the last fourteen balls', () => {
         let one: string;
         let said: string;
@@ -256,6 +271,37 @@ describe('Sheep Shearer', () => {
             expect(scroll).toContain('You have completed the Sheep Shearer Quest!');
             expect(coins).toBe(60);
             expect(server().skills.crafting.exp - craftingBefore).toBe(150);
+        });
+    });
+
+    describe('a player who logs out over "That\'s the last of them."', () => {
+        beforeAll(async () => {
+            // The quest once more, one ball short
+            server().interfaceState.closeAllSlots();
+            await talkThrough(player, time, [], 30);
+            Object.assign(server().getQuest(QUEST), { complete: false, progress: 20 });
+            server().giveItem(id('rs:ball_of_wool'));
+            await time.advance(1);
+            const fred = (await player.look(6)).entities.find(entity => entity.type === 'npc' && entity.name === 'Fred the Farmer')!;
+            await player.click(fred.ref, 'Talk-to');
+            for (let turn = 0; turn < 60; turn++) {
+                await time.advance(1);
+                const interfaces = await player.interfaces();
+                if (dialogueLine(interfaces, "That's the last of them.")) {
+                    break;
+                }
+                const next = dialogueLine(interfaces, "I'm back!") ?? dialogueLine(interfaces, 'Click here to continue');
+                if (next) {
+                    await player.click(next.ref);
+                }
+            }
+            expect(balls()).toBe(0);
+            expect(server().getQuest(QUEST).complete).toBe(false);
+            await scene.relog(time);
+        }, 180_000);
+
+        it('has been paid for the wool Fred has', () => {
+            expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         });
     });
 });

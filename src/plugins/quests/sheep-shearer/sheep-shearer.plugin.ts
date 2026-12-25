@@ -205,90 +205,87 @@ const startQuest = (player: Player, npc: Npc): void => {
     );
 };
 
-/**
- * The balls handed over, all at once, and what Fred says to the count: the last one pays (completion runs after the
- * dialogue, also for a player who walks off before its last line: he has their wool), anything less leaves him wanting
- * the rest.
- */
-const handIn = (player: Player, stage: number): { tree: DialogueTree; completes: () => boolean } => {
-    const carried = ballsCarried(player);
-    const still = BALLS_WANTED - ballsGiven(stage);
-    const giving = Math.min(carried, still);
-    const completes = giving === still;
-    const after = stage + giving;
-    let handedOver = false;
+/** Takes as many balls as are still wanted and still carried, whatever was carried when the talk began, and counts them. */
+const takeBalls = (player: Player, stage: number): number => {
+    const giving = Math.min(ballsCarried(player), BALLS_WANTED - ballsGiven(stage));
+    for (let i = 0; i < giving; i++) {
+        player.removeFirstItem(BALL_OF_WOOL());
+    }
+    return giving;
+};
 
-    const tree: DialogueTree = [
-        player => [Emote.HAPPY, `I have some.`],
-        fred => [Emote.GENERIC, `Give 'em here then.`],
-        execute(() => {
-            for (let i = 0; i < giving; i++) {
-                player.removeFirstItem(BALL_OF_WOOL());
-            }
-            handedOver = true;
-            if (!completes) {
-                player.setQuestProgress(QUEST_ID, after);
-            }
-        }),
-    ];
-    if (completes) {
+/**
+ * The balls handed over, all at once, and what Fred says to the count: the last one pays (also a player who walks off before
+ * his last line: he has their wool), anything less leaves him wanting the rest.
+ */
+const handOver = async (player: Player, npc: Npc, stage: number): Promise<void> => {
+    const giving = takeBalls(player, stage);
+    const remaining = BALLS_WANTED - ballsGiven(stage) - giving;
+    if (giving === 0) {
+        // Dropped while he was asked for them
+        return;
+    }
+    if (remaining === 0) {
+        // He has their wool from here on, so one who logs out over his last words is paid all the same, before they are saved
+        const pay = () => player.setQuestProgress(QUEST_ID, 'complete');
+        const stopListening = player.onLogout(pay);
         // No box for the last of them (the OSRS wiki's transcript, 2009scape)
-        tree.push(
-            player => [Emote.HAPPY, `That's the last of them.`],
-            fred => [Emote.SAD, `I guess I'd better pay you then.`],
+        await dialogue(
+            [player, { npc, key: 'fred' }],
+            [player => [Emote.HAPPY, `That's the last of them.`], fred => [Emote.SAD, `I guess I'd better pay you then.`]],
         );
-    } else {
-        const remaining = still - giving;
-        tree.push(
+        stopListening();
+        pay();
+        return;
+    }
+    player.setQuestProgress(QUEST_ID, stage + giving);
+    await dialogue(
+        [player, { npc, key: 'fred' }],
+        [
             // One is "a ball" on a video of 7 October 2005 (eQEYx8hwA_I, 9:28)
             text => `You give Fred ${giving === 1 ? 'a ball' : `${giving} balls`} of wool.`,
             player => [Emote.GENERIC, `That's all I've got so far.`],
             fred => [Emote.GENERIC, `I need ${remaining} more before I can pay you.`],
             player => [Emote.GENERIC, `Ok I'll work on it.`],
-        );
-    }
-    return { tree, completes: () => completes && handedOver };
+        ],
+    );
 };
 
-/** Fred asking after the wool (2009scape; 2004scape's fred_progressed opens the same way). */
-const shearingTalk = (player: Player, stage: number): { tree: DialogueTree; completes: () => boolean } => {
+/** Fred asking after the wool (2009scape; 2004scape's fred_progressed opens the same way). `onHanding` hears that he is to have it. */
+const shearingTalk = (player: Player, stage: number, onHanding: () => void): DialogueTree => {
     const asked: DialogueTree = [fred => [Emote.GENERIC, `How are you doing getting those balls of wool?`]];
     if (ballsCarried(player) > 0) {
-        const { tree, completes } = handIn(player, stage);
-        return { tree: [...asked, ...tree], completes };
+        return [...asked, player => [Emote.HAPPY, `I have some.`], fred => [Emote.GENERIC, `Give 'em here then.`], execute(onHanding)];
     }
     const howMany: DialogueTree = [
         player => [Emote.POMPOUS, `How many more do I need to give you?`],
         fred => [Emote.GENERIC, `You need to collect ${BALLS_WANTED - ballsGiven(stage)} more balls of wool.`],
     ];
     if (player.hasItemInInventory(WOOL())) {
-        return {
-            tree: [
-                ...asked,
-                ...howMany,
-                player => [Emote.GENERIC, `Well I've got some wool. I've not managed to make it into a ball though.`],
-                fred => [
-                    Emote.GENERIC,
-                    `Well go find a spinning wheel then. You can find one on the first floor of Lumbridge Castle, just walk east on the road outside my house and you'll find Lumbridge.`,
-                ],
-            ],
-            completes: () => false,
-        };
-    }
-    return {
-        tree: [
+        return [
             ...asked,
             ...howMany,
-            player => [Emote.SAD, `I haven't got any at the moment.`],
-            fred => [Emote.HAPPY, `Ah well at least you haven't been eaten.`],
-        ],
-        completes: () => false,
-    };
+            player => [Emote.GENERIC, `Well I've got some wool. I've not managed to make it into a ball though.`],
+            fred => [
+                Emote.GENERIC,
+                `Well go find a spinning wheel then. You can find one on the first floor of Lumbridge Castle, just walk east on the road outside my house and you'll find Lumbridge.`,
+            ],
+        ];
+    }
+    return [
+        ...asked,
+        ...howMany,
+        player => [Emote.SAD, `I haven't got any at the moment.`],
+        fred => [Emote.HAPPY, `Ah well at least you haven't been eaten.`],
+    ];
 };
 
 const questUnderWay: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = player.getQuest(QUEST_ID).progress as number;
-    const { tree: wool, completes } = shearingTalk(player, stage);
+    let handing = false;
+    const wool = shearingTalk(player, stage, () => {
+        handing = true;
+    });
 
     // Once The Thing has been met, the player has news for Fred: Lost City 377's fred_progressed, whose "I'm back!" is on a
     // video of July 2007 (gJkcYE-6luc)
@@ -306,8 +303,8 @@ const questUnderWay: npcInteractionActionHandler = async ({ player, npc }) => {
 
     await dialogue([player, { npc, key: 'fred' }], conversation);
 
-    if (completes()) {
-        player.setQuestProgress(QUEST_ID, 'complete');
+    if (handing) {
+        await handOver(player, npc, stage);
     }
 };
 
