@@ -69,7 +69,6 @@ const TOYS: Toy[] = [
     },
 ];
 
-// UNVERIFIED (MT-64), heard in no recording and on no film: poh_clockwork, poh_toy_fallover by Jagex's name for the sound alone.
 /** poh_wind, poh_clockwork, poh_toy_fallover. */
 const Sound = { WIND: 989, CLOCKWORK: 941, FALL_OVER: 988 };
 /** poh_toy_soldier_fallover. */

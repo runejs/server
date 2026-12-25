@@ -142,6 +142,8 @@ addRandomEvent(
         cast: player => [
             { npc: mollyKey(mollies.get(player) ?? meetsMolly(player)), at: new Position(1860, 5135, 0), face: 'NORTH' as const },
         ],
+        // OSRS, rsprox 75 tick 23680 and 1104 tick 2137, her jingle alone
+        backInSilence: true,
         plays: async stay => {
             const { player } = stay;
             const look = mollies.get(player) ?? 0;

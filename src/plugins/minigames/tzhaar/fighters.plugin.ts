@@ -8,6 +8,7 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { playFightSound } from '@plugins/combat/core/sounds';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { takePrayerPoints } from '@plugins/combat/prayer/prayers';
@@ -71,11 +72,13 @@ const YT_MEJKOT = ['rs:yt_mejkot', 'rs:yt_mejkot:2742'];
 const HEAL_EVERY_TURNS = 3;
 const HEAL = 10;
 const HEAL_ANIMATION = 2639;
+/** selfheal, to whom it fights: 133 of 133 (rsprox 83, 552, 1141 and 3276). Those that tend TzTok-Jad heal without a sound. */
+const HEAL_SOUND = 167;
 const HEAL_GLOW = 444;
 const HEAL_GLOW_HEIGHT = 256;
 const turnsTaken = new WeakMap<Npc, number>();
 const wounded = (npc: Npc): boolean => !isDying(npc) && hitpointsOf(npc) < maxHitpointsOf(npc) / 2;
-const mejKotTurn: npcAttackActionHandler = ({ npc, replace }) => {
+const mejKotTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
     const turn = (turnsTaken.get(npc) ?? 0) + 1;
     turnsTaken.set(npc, turn);
     if (turn % HEAL_EVERY_TURNS !== 0) {
@@ -93,6 +96,7 @@ const mejKotTurn: npcAttackActionHandler = ({ npc, replace }) => {
     }
     replace(() => {
         npc.playAnimation(HEAL_ANIMATION);
+        playFightSound([target], HEAL_SOUND);
         healed.playGraphics({ id: HEAL_GLOW, delay: 0, height: HEAL_GLOW_HEIGHT });
         setHitpoints(healed, Math.min(maxHitpointsOf(healed), hitpointsOf(healed) + HEAL));
     });

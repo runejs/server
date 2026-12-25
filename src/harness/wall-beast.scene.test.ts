@@ -180,6 +180,10 @@ describe('a wall beast, a player without a spiny helmet', () => {
     it('catches the player two ticks after they stop in front of it', () => {
         expect(grabbed - arrived).toBe(2);
         expect(of(seen, 'self.animation').find(o => o.id === HELD)?.tick).toBe(grabbed + 1);
+        expect(of(seen, 'message.ReceiveChatboxMessage').map(({ message, tick }) => [message, tick])).toEqual([
+            ['A giant hand appears and grabs your head!', grabbed],
+        ]);
+        expect(of(seen, 'message.PlaySound').find(({ soundId }) => soundId === 893)?.tick).toBe(grabbed);
     });
 
     it('holds them where they stand, and stays a hole', () => {
@@ -188,11 +192,12 @@ describe('a wall beast, a player without a spiny helmet', () => {
         expect(names).not.toContain('Wall Beast');
     });
 
-    it('lets go 8 ticks after the grab, with 1 to 18 damage', () => {
-        expect(of(seen, 'self.animation').find(o => o.id === LET_GO)?.tick).toBe(grabbed + 8);
+    // OSRS, rsprox 1441 ticks 1237 to 1246
+    it('lets go 9 ticks after the grab, with 1 to 18 damage', () => {
+        expect(of(seen, 'self.animation').find(o => o.id === LET_GO)?.tick).toBe(grabbed + 9);
         const hits = of(seen, 'self.hit');
         expect(hits).toHaveLength(1);
-        expect(hits[0].tick).toBe(grabbed + 8);
+        expect(hits[0].tick).toBe(grabbed + 9);
         expect(Number(hits[0].damage)).toBeGreaterThanOrEqual(1);
         expect(Number(hits[0].damage)).toBeLessThanOrEqual(18);
     });

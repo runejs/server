@@ -4758,7 +4758,7 @@
         }
     },
     "rs:tok_xil": {
-        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 601 fifteen cycles late with each of 828 shots, 598 with 55 punches, 599 with 180 deaths, 600 as it is struck",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331],
@@ -4807,6 +4807,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2633,
+                    "sound_delay": 15,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 443,
@@ -4843,7 +4844,7 @@
         }
     },
     "rs:tok_xil:2632": {
-        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 601 fifteen cycles late with each of 828 shots, 598 with 55 punches, 599 with 180 deaths, 600 as it is struck",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331],
@@ -4893,6 +4894,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2633,
+                    "sound_delay": 15,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 443,
@@ -10955,7 +10957,7 @@
         }
     },
     "rs:tok_xil:2739": {
-        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 601 fifteen cycles late with each of 828 shots, 598 with 55 punches, 599 with 180 deaths, 600 as it is struck",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331],
@@ -11004,6 +11006,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2633,
+                    "sound_delay": 15,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 443,
@@ -11040,7 +11043,7 @@
         }
     },
     "rs:tok_xil:2740": {
-        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (magmaquiris_spines 601 with magmaquris_spine_attack 2633, magmaquiris_attack 598 with the punch 2628, _hit 600, _death 599); no recording and no film with the game's sound has this one, and its successor in the Inferno shoots with 598.",
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 601 fifteen cycles late with each of 828 shots, 598 with 55 punches, 599 with 180 deaths, 600 as it is struck",
         "cache": {
             "name": "Tok-Xil",
             "models": [9332, 9330, 9329, 9331],
@@ -11090,6 +11093,7 @@
                     "type": "ranged",
                     "attack_type": "ranged",
                     "animation": 2633,
+                    "sound_delay": 15,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 443,
@@ -11255,7 +11259,7 @@
         }
     },
     "rs:ket_zek": {
-        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (it has none of its own: Tok-Xil's magmaquiris_attack 598, _hit 600 and _death 599, which its successor in the Inferno has in every recorded blow); no recording and no film with the game's sound has this one.",
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 598 with each of 2,626 casts and 60 blows, 599 with 165 deaths, 600 as it is struck",
         "cache": {
             "name": "Ket-Zek",
             "models": [9324, 9323, 9322, 9321],
@@ -11342,7 +11346,7 @@
         }
     },
     "rs:ket_zek:2744": {
-        "___unverified": "UNVERIFIED (TZ-18): how it sounds. By Jagex's names of the sounds and of the sequences (it has none of its own: Tok-Xil's magmaquiris_attack 598, _hit 600 and _death 599, which its successor in the Inferno has in every recorded blow); no recording and no film with the game's sound has this one.",
+        "___sounds": "OSRS, rsprox 83, 552, 1141 and 3276, four runs of the Fight Cave: 598 with each of 2,626 casts and 60 blows, 599 with 165 deaths, 600 as it is struck",
         "cache": {
             "name": "Ket-Zek",
             "models": [9324, 9323, 9322, 9321],

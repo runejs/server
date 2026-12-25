@@ -46,7 +46,6 @@ const FLARES_FOR = 6;
 const BURST = { id: 157, height: 92 };
 const HIT_AFTER = 1;
 const GAS_HURTS = 0.25;
-// UNVERIFIED (MT-64), heard in no recording and on no film: insect_bites by Jagex's name for the sound alone.
 const Sound = { SWARM: 'rs:sound/insect_swarm', BITES: 'rs:sound/insect_bites', EXPLODES: 'rs:sound/lantern_explodes' } as const;
 
 const isIn = (areas: Area[] | undefined, position: Position): boolean => !!areas?.some(area => areaContains(area, position));

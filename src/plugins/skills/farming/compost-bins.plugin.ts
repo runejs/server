@@ -38,8 +38,6 @@ const throwsIn: itemOnObjectActionHandler = async ({ player, object, item }) => 
         );
         return;
     }
-    // UNVERIFIED (MT-64), heard in no recording and on no film: compost_close, compost_open, farming_fillpot, farming_putin by Jagex's
-    // name for the sound alone.
     swings(player, Seq.REACHES, 'farming_putin');
     if ((await takes(player, 1)) && takesMore(binOf(farm, bin)) && player.removeFirstItem(item.itemId) !== -1) {
         putInto(farm, bin, findItem(item.itemId)!.key);

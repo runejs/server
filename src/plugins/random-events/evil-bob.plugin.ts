@@ -163,7 +163,7 @@ addRandomEvent(
             };
         },
         // They arrive as by any teleport
-        arrives: () => undefined,
+        backInSilence: true,
     }),
 );
 

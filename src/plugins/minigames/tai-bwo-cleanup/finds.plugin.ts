@@ -57,7 +57,6 @@ const hackSkewers = ({ player, usedItem, usedWithItem }: ItemOnItemAction): void
         return;
     }
     player.playAnimation({ id: macheteAtHand(player)?.prepare ?? 2389, delay: 30 });
-    // UNVERIFIED (MT-64), heard in no recording and on no film: TBCU_prepare_wood, TBCU_spider_stick by Jagex's name for the sound alone.
     player.playSound('rs:sound/tbcu_prepare_wood', 1, 30);
     player.sendMessage('You hack the spar into skewers.');
     giveOrDrop(player, { itemId: gameId(SKEWER), amount: randomBetween(...SKEWERS) });

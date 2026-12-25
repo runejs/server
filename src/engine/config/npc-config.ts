@@ -139,6 +139,8 @@ export interface NpcAttackServerConfig {
      * for Steelwill's cast and Grimspike's axe, as recorded.
      */
     sound_radius?: number;
+    /** How long after the attack's tick the client plays that sound, in its cycles of 20 ms (Tok-Xil's spines). */
+    sound_delay?: number;
     /** The sound the target hears when the attack misses, as it lands (227, the spell fail, for Graardor's rock), by number or key. */
     miss_sound?: CacheRef;
     ammunition?: string;
@@ -215,6 +217,7 @@ export interface NpcAttackConfig {
     /** The sound as the attack is made, in place of the NPC's attack sound. */
     sound?: number;
     soundRadius?: number;
+    soundDelay?: number;
     missSound?: number;
     ammunition?: string;
     animation?: number;
@@ -528,6 +531,7 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         minHit: attack.min_hit,
         sound: attack.sound === undefined ? undefined : ref('sounds', attack.sound, `${where}'s attack sound`),
         soundRadius: attack.sound_radius,
+        soundDelay: attack.sound_delay,
         missSound: attack.miss_sound === undefined ? undefined : ref('sounds', attack.miss_sound, `${where}'s miss sound`),
         drains: attack.drains,
         impactSoundRadius: attack.impact_sound_radius,

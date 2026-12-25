@@ -31,8 +31,6 @@ const Seq = {
 const MONKEYBARS = scriptedStance(745, 744, 745);
 const SIDESTEP = scriptedStance(755, 754, 755);
 const SIDESTEP_LEFT = scriptedStance(757, 756, 757);
-// UNVERIFIED (MT-64), heard in no recording and on no film: handholds_grab_to_second, handholds_off, plank_break, plankwalk by Lost City
-// 377 alone.
 /** The arena's own sounds (matched byte for byte with Lost City's .synth files). */
 const ArenaSound = { PLANKWALK: 2480, PLANK_BREAK: 2479, FALL_LAND: 2455, HANDHOLDS_GRAB: 2450, HANDHOLDS_LOOP: 2459, HANDHOLDS_OFF: 2460 };
 /** How far from a rope swing a player may use it (an approach op's reach). */

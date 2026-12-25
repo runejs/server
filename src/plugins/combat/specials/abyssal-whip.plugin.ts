@@ -11,7 +11,7 @@ import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/sp
  * that lands on a player also takes a tenth of their run energy and gives it to the wielder (the release
  * version gave the wielder a boost instead).
  */
-// UNVERIFIED (MT-64), heard in no recording and on no film: cleave, energydrain by Lost City 377 alone.
+// UNVERIFIED (MT-64), heard in no recording and on no film: cleave by Lost City 377 alone.
 /** Its graphic is on whom it strikes, as recorded; a player struck hears `cleave` (Lost City 377, pvp_abyssal_whip.rs2). */
 const SHOW: SpecialShow = { animation: 1658, graphic: 341, onTarget: true, sound: 2713, targetHears: 2529 };
 const ACCURACY = 1.25;

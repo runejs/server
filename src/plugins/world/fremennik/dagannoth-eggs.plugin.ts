@@ -27,7 +27,6 @@ const NOTICES_WITHIN = 2;
 const HATCHES_AFTER = 4;
 export const WHOLE_AFTER = 500;
 const WANDERS = 5;
-// UNVERIFIED (MT-64), heard in no recording and on no film: dagganoth_egg_open by Jagex's name for the sound alone.
 const CRACKS = { sound: 1063, plays: 15, radius: 5 };
 
 const hatch = async (egg: Npc, player: Player): Promise<void> => {

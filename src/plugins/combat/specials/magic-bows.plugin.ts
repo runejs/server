@@ -20,7 +20,6 @@ const SNAPSHOT_GRAPHIC = 256;
 // As recorded in OSRS, 24 of 24
 const SNAPSHOT_GRAPHIC_HEIGHT = 92;
 const SNAPSHOT_GRAPHIC_DELAY = 30;
-// UNVERIFIED (MT-64), heard in no recording and on no film: powershot, snapshot by Lost City 377 alone.
 const SNAPSHOT_SOUND = 2545;
 const SNAPSHOT_ACCURACY = 0.9;
 const POWERSHOT_ANIMATION = 426;

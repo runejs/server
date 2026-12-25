@@ -48,8 +48,6 @@ const knock = async (player: Player, { start, mid }: { start: number; mid: numbe
             return false;
         }
         player.playAnimation(mid);
-        // UNVERIFIED (MT-64), heard in no recording and on no film: TBCU_prepare_wood, TBCU_repair_middle by Jagex's name for the sound
-        // alone.
         player.playSound('rs:sound/tbcu_repair_middle');
     }
     return wait(player, 1);

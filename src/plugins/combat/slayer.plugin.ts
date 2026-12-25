@@ -283,7 +283,6 @@ const FINISHERS: [string[], Finisher][] = [
             tooEarly: "The zygomite isn't weak enough to be affected by the fungicide.",
             finished: 'The Zygomite is covered in fungicide. It bubbles away to nothing!',
             playerAnimation: 3331,
-            // UNVERIFIED (MT-64), heard in no recording and on no film: zygo_spray by Jagex's name for the sound alone.
             sound: 1967,
             dies: 1,
         },

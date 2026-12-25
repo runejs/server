@@ -41,7 +41,6 @@ const YIELDS_UNDER = 20;
 const LEASH = 25;
 const ARENA = { west: 2897, south: 3598, east: 2924, north: 3628 };
 
-// UNVERIFIED (MT-64), heard in no recording and on no film: troll_champion_swing by Lost City 377 alone.
 const TRUNK = { animation: 1158, sound: 'rs:sound/troll_champion_swing', oneIn: 3 };
 const FLIES_BACK = { animation: 1157, tiles: 7, from: 20, until: 40 };
 

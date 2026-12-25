@@ -106,6 +106,8 @@ addRandomEvent(
         taker: { npc: OLD_MAN, says: player => `Aha, you'll do ${player.displayName}!` },
         lands: CORNERS,
         bounds: { x: 2885, y: 4549, w: 55, h: 55, level: 0 },
+        // OSRS, rsprox 1764 tick 9145
+        backInSilence: true,
         plays: async stay => {
             const { player } = stay;
             const { interfaceState } = player;

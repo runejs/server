@@ -40,7 +40,6 @@ export const SHIELDS: Shield[] = [
 ];
 
 const ONE_IN = 10;
-// UNVERIFIED (MT-64), heard in no recording and on no film: TBCU_broodoo by Jagex's name for the sound alone.
 const CASTS = { animation: 2403, graphic: 428, sound: 'rs:sound/tbcu_broodoo' };
 const CLOSE_BY = 1;
 const LOWERED = { constant: 1, percent: 5 };

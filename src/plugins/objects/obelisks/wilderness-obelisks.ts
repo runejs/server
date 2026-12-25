@@ -34,7 +34,6 @@ const LIT_STONE = 14825;
 export const STONE_REACH = 2;
 const PAD_REACH = 1;
 
-// UNVERIFIED (MT-64), heard in no recording and on no film: wilderness_teleport by Jagex's name for the sound alone.
 const LIT_SOUND = 204;
 const LIT_SOUND_DELAY = 10;
 /** human_wilderness_portal, and wilderness_portal on every tile of the pad. */

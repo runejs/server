@@ -29,8 +29,6 @@ const TRAINERS = ['rs:agility_trainer', STICK_TRAINER];
 const STICK = 'rs:stick';
 /** Animations and sounds, as recorded (the 435 cache's numbers, OSRS's names). */
 const Seq = { JUMP_STONES: 1604, JUMP_HURDLE: 1603, PIPE: 749, THROW_STICK: 1619, ZIPLINE_BITE: 1601, ZIPLINE_SLIDE: 1602 };
-// UNVERIFIED (MT-64), heard in no recording and on no film: bite by Lost City 377 alone; deathslide_first, deathslide_second by Jagex's
-// name for the sound alone.
 const WolfSound = { JUMP: 2461, HURDLE: 1936, BITE: 1933, SLIDE_START: 1934, SLIDE_END: 1935 };
 /** Stepping stones are jumped to from the stone before, two tiles off over the water. */
 const STONE_REACH = 2;
@@ -287,12 +285,14 @@ const deathslide = async ({ player }: ObjectInteractionAction): Promise<void> =>
         player.playSound(WolfSound.BITE);
         await pDelay(1);
         player.playAnimation(Seq.ZIPLINE_SLIDE);
-        player.playSound(WolfSound.SLIDE_START);
+        player.playSound(WolfSound.SLIDE_START, 1, 15);
         for (const y of SLIDE_STOPS) {
             player.exactMove(new Position(player.position.x, y, player.position.level), 30, Glide.SOUTH);
+            if (y === SLIDE_STOPS[SLIDE_STOPS.length - 1]) {
+                player.playSound(WolfSound.SLIDE_END);
+            }
             await tick();
         }
-        player.playSound(WolfSound.SLIDE_END);
         player.exactMove(new Position(player.position.x, SLIDE_END, player.position.level), 15, Glide.SOUTH);
         await tick();
         player.sendMessage('... and land safely on your feet.');

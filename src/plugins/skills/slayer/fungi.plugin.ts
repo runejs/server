@@ -15,7 +15,6 @@ const FUNGI: Record<string, { zygomite: string; graphic: number }> = {
 const PICK = 3335;
 const PICK_SOUND = 2581;
 const STIR = 3329;
-// UNVERIFIED (MT-64), heard in no recording and on no film: zygo_grow by Jagex's name for the sound alone.
 const STIR_SOUND = 1963;
 const STIR_TICKS = 1;
 const RISE_TICKS = 2;
