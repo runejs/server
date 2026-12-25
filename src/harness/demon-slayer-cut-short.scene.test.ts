@@ -97,6 +97,13 @@ describe('Delrith, cut short', () => {
         await scene?.destroy();
     });
 
+    // Each test stands by itself, whatever became of the one before
+    beforeEach(async () => {
+        if (!fighter.online) {
+            await fighter.comesBack();
+        }
+    });
+
     it('is seen by nobody else on the circle', async () => {
         const his = (await facesHim()).worldIndex;
         scene.world.findPlayer(scene.username)!.teleport(new Position(ON_THE_CIRCLE.x, ON_THE_CIRCLE.y, 0));

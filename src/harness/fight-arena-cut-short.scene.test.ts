@@ -91,6 +91,13 @@ describe('The Khazard fights, cut short', () => {
         await scene?.destroy();
     });
 
+    // Each test stands by itself, whatever became of the one before
+    beforeEach(async () => {
+        if (!fighter.online) {
+            await fighter.comesBack();
+        }
+    });
+
     it('leaves the scorpion to itself when the player is taken out of the world as it is let out', async () => {
         await isStoppedAtTheDoor();
         for (let tick = 0; tick < 20 && !fighter.player.lock.has('cutscene'); tick++) {
@@ -167,6 +174,7 @@ describe('The Khazard fights, cut short', () => {
     }, 300_000);
 
     it('goes on with Bouncer for a player who shut the window and logs in again', async () => {
+        await fighter.isStruckAt();
         const left = fighter.player;
         await fighter.shutsTheWindow();
         await wait(2);
@@ -211,6 +219,7 @@ describe('The Khazard fights, cut short', () => {
             await wait(3);
         }
         const general = await isFought(GENERAL);
+        await fighter.isStruckAt();
         dealDamage(general, { damage: 500, source: fighter.player });
         await time.advance(1);
         await fighter.shutsTheWindow();
