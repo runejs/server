@@ -4,7 +4,7 @@ jest.mock('@engine/config/config-handler', () => ({
         stackable: id === 995,
         bankNoteId: undefined,
         weight: id === 995 ? undefined : 2,
-        equipmentData: id === 88 ? { wornWeight: -4.5 } : undefined,
+        equipmentData: id === 88 ? { wornWeight: -4 } : undefined,
     }),
 }));
 
