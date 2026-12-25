@@ -70,7 +70,7 @@ describe('what comes in which tick', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1911 });
-        scene.placePlayer({ at: START, skills: { hitpoints: 50, thieving: 40, cooking: 50, strength: 60, attack: 20 } });
+        scene.placePlayer({ at: START, skills: { hitpoints: 50, thieving: 40, cooking: 50, strength: 60, attack: 20, crafting: 50 } });
         scene.placeSecondPlayer({ at: { x: START.x, y: START.y - 1 } });
         const begun = await scene.begin();
         ({ player, time } = begun);

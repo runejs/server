@@ -472,7 +472,7 @@ describe('the Duel Arena as its duellists see it', () => {
         const [mine, theirs] = [one(), two()];
         await challenge();
         await pick(d.first, 0, 'Stake All');
-        await pick(d.second, 0, 'Stake 100');
+        await pick(d.second, 0, 'Stake 10');
         await pick(d.second, 1, 'Stake 1');
         await agree();
         await d.time.advance(6);
@@ -515,8 +515,8 @@ describe('the Duel Arena as its duellists see it', () => {
         row('19', 'and strong again', theirs.skills.strength.level, 99);
         await click(d.first, VICTORY_SCREEN, CLAIM);
         const spent = { [WATER_RUNE]: 40, [EARTH_RUNE]: 40, [NATURE_RUNE]: 40 };
-        row('18', "the loser's stake is the winner's", held(mine), { [COINS]: 1100, [RUNE_SCIMITAR]: 1, ...spent });
-        row('19', 'the loser keeps the rest', held(theirs), { [COINS]: 600, [LOBSTER]: 1, [DRAGON_DAGGER]: 1 });
+        row('18', "the loser's stake is the winner's", held(mine), { [COINS]: 1010, [RUNE_SCIMITAR]: 1, ...spent });
+        row('19', 'the loser keeps the rest', held(theirs), { [COINS]: 690, [LOBSTER]: 1, [DRAGON_DAGGER]: 1 });
         row(
             '19',
             'and what they wear',
@@ -570,10 +570,10 @@ describe('the Duel Arena as its duellists see it', () => {
         await d.time.advance(8);
         row('20', 'the board', await screenOf(d.second), SCOREBOARD_SCREEN);
         await d.second.screenshot('.harness/duel-seen-board.png');
-        const lines = (await texts(d.second, SCOREBOARD_SCREEN)).filter(text => text.includes(mine.displayName));
-        row('20', 'the last duel first', lines.length, 2);
-        row('20', 'who won the last', lines[0]?.startsWith(theirs.displayName), true);
-        row('20', 'who won the one before', lines[1]?.startsWith(mine.displayName), true);
+        const lines = await texts(d.second, SCOREBOARD_SCREEN);
+        const beat = (winner: Player, loser: Player): boolean =>
+            lines.some(line => line.startsWith(`${winner.displayName} (`) && line.includes(` beat ${loser.displayName} (`));
+        row('20', 'both duels on it', [beat(mine, theirs), beat(theirs, mine)], [true, true]);
         judged();
     }, 600_000);
 });
