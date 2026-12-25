@@ -14,7 +14,7 @@ const npcs: Record<string, NpcServerConfig> = Object.assign(
 );
 const items = read<{ ids: Record<string, number> }>('item-registry.json').ids;
 const drops = (key: string): DropTable[] => npcs[key].drop_table ?? [];
-const names = (key: string): string[] => drops(key).map(({ itemKey, table }) => (itemKey ?? table)!.replace('rs:', ''));
+const names = (key: string): string[] => drops(key).map(({ itemKey, table, maker }) => (itemKey ?? table ?? maker)!.replace('rs:', ''));
 const share = (frequency: string): number => {
     const [over, under] = frequency.split('/').map(Number);
     return over / under;
