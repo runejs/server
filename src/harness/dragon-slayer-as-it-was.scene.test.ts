@@ -22,6 +22,8 @@ describe('Dragon Slayer as it was', () => {
     const IN_THE_READY_HOLD = { x: 3047, y: 9640, level: 3 };
     const HOLE = { x: 3047, y: 9639 };
     const SECRET_WALL = { x: 2836, y: 9600 };
+    const OUTSIDE_ELVARGS_GATE = { x: 2846, y: 9636 };
+    const ELVARGS_GATE = { x: 2847, y: 9636 };
     const ORACLE_ASKED = { oracle: 1, knowsAboutShield: true, knowsAboutGoblin: true };
     const [SPOKEN_TO_OZIACH, NED_HAS_THE_MAP, SAILED] = [2, 8, 9];
     /** By the guide's colours: who has the key, the key, and a door of that colour. */
@@ -181,5 +183,35 @@ describe('Dragon Slayer as it was', () => {
         await q.goTo(crandor);
         expect(await opens()).toBe(karamja.y);
         expect(await opens()).toBe(crandor.y);
+    }, 240_000);
+
+    it("opens Elvarg's gates to nobody but who is sent to her, and the secret wall to whoever has slain her", async () => {
+        const gate = async (): Promise<string> =>
+            (await player.look(4)).entities.find(
+                ({ type, name, at: { x, y } }) => type === 'object' && name === 'Gate' && x === ELVARGS_GATE.x && y === ELVARGS_GATE.y,
+            )!.ref;
+        const triesTheGate = async (): Promise<void> => {
+            await q.goTo(OUTSIDE_ELVARGS_GATE);
+            await clickInView(player, time, await gate(), 'Open');
+            expect(await q.told(4)).toEqual(['This gate is locked.']);
+            expect(q.me().position).toMatchObject(OUTSIDE_ELVARGS_GATE);
+        };
+        at(NED_HAS_THE_MAP, { knowsTheWall: false });
+        await triesTheGate();
+        q.me().setQuestProgress(QUEST, 'complete');
+        await time.advance(3);
+        q.me().interfaceState.closeAllSlots();
+        await time.advance(1);
+        await triesTheGate();
+
+        // Never found from Crandor's side, and yet it opens from Karamja's
+        await q.goTo({ x: SECRET_WALL.x, y: SECRET_WALL.y - 1 });
+        const wall = (await player.look(4)).entities.find(
+            ({ type, options, at: { x, y } }) =>
+                type === 'object' && options.includes('Open') && x === SECRET_WALL.x && y === SECRET_WALL.y,
+        )!;
+        await clickInView(player, time, wall.ref, 'Open');
+        expect(await q.told(8)).toEqual(['You found a secret door!', 'You remember where the secret door is for future reference.']);
+        expect(q.me().position.y).toBe(SECRET_WALL.y);
     }, 240_000);
 });
