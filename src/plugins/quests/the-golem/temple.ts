@@ -74,9 +74,9 @@ export const turnStatuette =
         }
         const state = stateOf(player);
         const turnsLeft = state[alcove] !== LEFT;
-        player.sendMessage(`You turn the statuette to the ${turnsLeft ? 'left' : 'right'}.`);
         const turned = { ...state, [alcove]: turnsLeft ? LEFT : rightOf(alcove) };
         update(player, turned);
+        player.sendMessage(`You turn the statuette to the ${turnsLeft ? 'left' : 'right'}.`);
         player.playSound(TURN_SOUND);
         if (isThePattern(turned)) {
             doorOpens(player);

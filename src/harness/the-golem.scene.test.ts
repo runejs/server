@@ -59,6 +59,33 @@ describe('The Golem', () => {
         sent = new SentToPlayer(walker.me, scene.world);
     };
     const slotOf = (key: string): number => walker.me.inventory.findIndex(gameId(key));
+    /** What the client is sent from now on of the quest's varp, of lines and of things that move, in order. */
+    const sentInOrder = (): string[] => {
+        const order: string[] = [];
+        const packets = walker.me.outgoingPackets;
+        const note = (what: string): void => {
+            // The varp goes out whole for each of its parts
+            if (order.at(-1) !== what) {
+                order.push(what);
+            }
+        };
+        const { updateClientConfig, chatboxMessage, animateLocationObject } = packets;
+        packets.updateClientConfig = (varp, value) => {
+            if (varp === VARP) {
+                note(`varp ${value}`);
+            }
+            updateClientConfig.call(packets, varp, value);
+        };
+        packets.chatboxMessage = message => {
+            note(message);
+            chatboxMessage.call(packets, message);
+        };
+        packets.animateLocationObject = (object, at, animation) => {
+            note(`moves ${animation}`);
+            animateLocationObject.call(packets, object, at, animation);
+        };
+        return order;
+    };
     const heard = (line: string): boolean => ticksOf(journal, 'line', line).length > 0;
     const golem = (choices: string[] = []) => walker.talk(GOLEM, choices);
     const onGolem = (item: string) => walker.useOn(item, GOLEM, 'npc');
@@ -307,8 +334,7 @@ describe('The Golem', () => {
             expect(await seen()).toMatchObject({ stage: 4 });
             await walker.use(/alcove/i, 'Turn', { near: Alcove.d });
             journal.splice(0);
-            const opensNow = jest.spyOn(walker.me, 'setQuestProgress');
-            const moves = jest.spyOn(walker.me.outgoingPackets, 'animateLocationObject');
+            const order = sentInOrder();
             await walker.use(/alcove/i, 'Turn', { near: Alcove.b });
             const [opens] = ticksOf(journal, 'line', 'The door grinds open.');
             expect(opens).toBeDefined();
@@ -317,8 +343,14 @@ describe('The Golem', () => {
                 [opens, Sound.turn],
                 [opens, Sound.door],
             ]);
-            // The client has the open door before it is told to move it, as in both recordings
-            expect(opensNow.mock.invocationCallOrder[0]).toBeLessThan(moves.mock.invocationCallOrder[0]);
+            // As in both recordings, to the varp's value (3333 t1031, 1788 t4265)
+            expect(order).toEqual([
+                'varp 413284',
+                'You turn the statuette to the left.',
+                'varp 413285',
+                'The door grinds open.',
+                `moves ${DOOR_OPENS}`,
+            ]);
             expect(sent.locs.filter(({ kind }) => kind === 'animate').map(({ x, y, anim }) => ({ x, y, anim }))).toEqual([
                 { ...DOOR, anim: DOOR_OPENS },
             ]);
@@ -438,7 +470,10 @@ describe('The Golem', () => {
             journal.splice(0);
             await onGolem('rs:golem_program');
             expect(heard("You can't see a way to put the instructions in the golem's skull.")).toBe(true);
+            const order = sentInOrder();
             await onGolem('rs:strange_implement');
+            // 3333 t1251, 1788 t4392
+            expect(order.slice(0, 2)).toEqual([expect.stringMatching(/^varp/), "You insert the key and the golem's skull hinges open."]);
             expect(await seen()).toMatchObject({ head: 1 });
             await walker.step(12);
             const [opens] = ticksOf(journal, 'line', "You insert the key and the golem's skull hinges open.");
