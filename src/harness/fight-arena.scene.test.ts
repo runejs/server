@@ -343,8 +343,9 @@ describe('Fight Arena', () => {
         // Out of the cell and through the arena's door
         expect(server().position).toMatchObject({ x: 2603, y: 3155, level: 0 });
         expect([all('rs:khazard_scorpion').length, fighter('rs:khazard_scorpion')!.respawns]).toEqual([1, true]);
-        // Its sting is heard three times on that film, 8:40.0 to 8:46.6: rock_crab_attack
-        expect(await hears(718)).toBe(true);
+        // insect_attack, every scorpion's in Lost City 377. That film has 3611 scorpion_attack, which came with the new
+        // scorpion of May 2007 and is not in the 435's cache
+        expect(await hears(537)).toBe(true);
         await beat('rs:khazard_scorpion');
         await readThrough(() => fighting('rs:bouncer'), read);
         // His cage, sent twice in one tick: 10:03.15, twice as loud as the cells' doors
