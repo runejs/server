@@ -15,12 +15,15 @@ import { earnTokens } from './tokens';
 
 /**
  * The dummies' room: seven kinds of dummy, each in its own hole, and each to be struck in its own way (Jagex's manual, article 2626, and
- * the poster on the wall). Their clock is recorded over 48 turns (OSRS 1685, 1688, 3144), and no kind came twice running.
+ * the poster on the wall). Their clock is recorded in seven recordings (OSRS 1685, 1688, 1698,
+ * 2262, 3138, 3144, 3276).
  */
 type Kind = 'accurate' | 'slash' | 'aggressive' | 'controlled' | 'crush' | 'stab' | 'defensive';
 
+type Place = [x: number, y: number, orientation: number];
+
 /** Each kind's object, the hole it comes out of, and where: the 435 cache's map. The controlled one comes out of two at once. */
-const DUMMIES: Record<Kind, { dummy: number; hole: number; places: [x: number, y: number, orientation: number][] }> = {
+const DUMMIES: Record<Kind, { dummy: number; hole: number; places: Place[] }> = {
     accurate: { dummy: 15624, hole: 15631, places: [[2856, 3554, 0]] },
     slash: { dummy: 15625, hole: 15632, places: [[2858, 3554, 0]] },
     aggressive: { dummy: 15626, hole: 15633, places: [[2860, 3553, 1]] },
@@ -51,23 +54,20 @@ const SOUND_REACHES = 15;
 /** It stands for so long, sinks, and is gone a tick later. */
 const STANDS = 7;
 const SINKS = 1;
+/** The second of the controlled pair does so a tick after the first. */
+const APART = 1;
 
 /** From where any of them can be seen: fifteen tiles about their room. */
 export const SEEN_FROM: Area = { x: 2839, y: 3533, w: 38, h: 38, level: 0 };
 
-/** The turn being played, and what is up in it. */
+/** The turn being played. */
 let turn = 0;
-let up: Kind | undefined;
 /** The turn each player last struck a dummy in. */
 const struckIn = new WeakMap<Player, number>();
 
-/** Any kind but the last. */
-export const nextKind = (last: Kind | undefined): Kind => {
-    const others = KINDS.filter(kind => kind !== last);
-    return others[randomBetween(0, others.length - 1)];
-};
+const anyKind = (): Kind => KINDS[randomBetween(0, KINDS.length - 1)];
 
-const objectAt = (objectId: number, [x, y, orientation]: [number, number, number]): LandscapeObject => ({
+const objectAt = (objectId: number, [x, y, orientation]: Place): LandscapeObject => ({
     objectId,
     x,
     y,
@@ -79,18 +79,40 @@ const objectAt = (objectId: number, [x, y, orientation]: [number, number, number
 const world = () => activeWorld.globalInstance;
 const sounds = (sound: string): void => activeWorld.playLocationSound(HEARD_AT, world().instanceId, sound, 1, SOUND_REACHES, HEARD_WITHIN);
 
-/** One dummy up and down again, `lingers` ticks after the others of its kind. */
-const comesAndGoes = async (kind: Kind, place: [number, number, number], lingers: number): Promise<void> => {
-    const hole = objectAt(DUMMIES[kind].hole, place);
+const rises = async (kind: Kind, place: Place): Promise<void> => {
     const dummy = objectAt(DUMMIES[kind].dummy, place);
-    await world().replaceGameObject(dummy, hole);
+    await world().replaceGameObject(dummy, objectAt(DUMMIES[kind].hole, place));
     world().animateGameObject(dummy, Seq.UP);
     sounds(Sound.UP);
-    await activeWorld.ticks(STANDS + lingers);
+};
+
+const sinks = async (kind: Kind, place: Place, later: number): Promise<void> => {
+    const dummy = objectAt(DUMMIES[kind].dummy, place);
+    await activeWorld.ticks(later);
     world().animateGameObject(dummy, Seq.DOWN);
     sounds(Sound.DOWN);
     await activeWorld.ticks(SINKS);
-    await world().replaceGameObject(hole, dummy);
+    await world().replaceGameObject(objectAt(DUMMIES[kind].hole, place), dummy);
+};
+
+/**
+ * One kind up and down again; gives the one to come after it. When that is the same kind it does not sink, but stands for another turn
+ * (16 of some 130 changes, twice running among them).
+ */
+const comesAndGoes = async (kind: Kind): Promise<Kind> => {
+    const { places } = DUMMIES[kind];
+    turn++;
+    await Promise.all(places.map(place => rises(kind, place)));
+    await activeWorld.ticks(STANDS);
+    let next = anyKind();
+    while (next === kind) {
+        await activeWorld.ticks(SINKS);
+        turn++;
+        await activeWorld.ticks(STANDS);
+        next = anyKind();
+    }
+    await Promise.all(places.map((place, nth) => sinks(kind, place, nth * APART)));
+    return next;
 };
 
 const anybodyNear = (): boolean =>
@@ -106,11 +128,8 @@ const play = async (): Promise<void> => {
     }
     playing = true;
     try {
-        while (anybodyNear()) {
-            turn++;
-            const kind = nextKind(up);
-            up = kind;
-            await Promise.all(DUMMIES[kind].places.map((place, later) => comesAndGoes(kind, place, later)));
+        for (let kind = anyKind(); anybodyNear(); ) {
+            kind = await comesAndGoes(kind);
         }
     } catch (error) {
         logger.error("Error in the Warriors' Guild's dummies", error);

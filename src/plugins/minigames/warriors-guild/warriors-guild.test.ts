@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { hasRoomForSuit, losesHeart, metalOf, suitOf, suitsKept } from './animator';
-import { KINDS, isRightFor, nextKind } from './dummies';
+import { isRightFor } from './dummies';
 import { isWarrior, strengthOfAPush } from './entrance';
 import { earnKegTokens, earnTokens, kegTokens, payTokens, tokensEarned, writeKegsIn } from './tokens';
 
@@ -78,13 +78,6 @@ describe("the guild's book of tokens", () => {
 });
 
 describe("the dummies' room", () => {
-    it('brings up any kind but the one that has just gone', () => {
-        for (const last of KINDS) {
-            const next = new Set(Array.from({ length: 500 }, () => nextKind(last)));
-            expect([...next].sort()).toEqual(KINDS.filter(kind => kind !== last).sort());
-        }
-    });
-
     it.each([
         ['stab', 'stab', 'controlled', true],
         ['stab', 'slash', 'accurate', false],

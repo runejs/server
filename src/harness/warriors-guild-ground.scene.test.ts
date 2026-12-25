@@ -15,7 +15,7 @@ import { quester } from './util/quester';
 
 /**
  * The games of the Warriors' Guild's ground floor (Jagex's manual, article 2626): the dummies on their recorded clock (OSRS 1685, 1688,
- * 3144), and armour brought to life, tick for tick as recorded (OSRS 3276, 3138).
+ * 3144 and others), and armour brought to life, tick for tick as recorded (OSRS 3276, 3138).
  */
 describe("the Warriors' Guild's ground floor", () => {
     const TOKEN = 'rs:warrior_guild_token';
@@ -62,7 +62,7 @@ describe("the Warriors' Guild's ground floor", () => {
     /** Waits for the next dummy to come up. */
     const nextUp = async (): Promise<string> => {
         const before = kindUp();
-        await q.until(() => kindUp() !== undefined && kindUp() !== before, 12);
+        await q.until(() => kindUp() !== undefined && kindUp() !== before, 60);
         return kindUp()!;
     };
     const wields = (key: string | null): void => {
@@ -112,7 +112,7 @@ describe("the Warriors' Guild's ground floor", () => {
         await scene.destroy();
     });
 
-    it('has one kind of dummy up at a time, eight ticks each, and never the same twice running', async () => {
+    it('has one kind of dummy up at a time, eight ticks a turn, and and a kind that is drawn again stays up', async () => {
         await q.goTo(AMONG_DUMMIES);
         await nextUp();
         const turns: { kind: string; ticks: number }[] = [];
@@ -129,9 +129,9 @@ describe("the Warriors' Guild's ground floor", () => {
             sounds.push(...(await time.advance(1)).observations.filter(({ type }) => type === 'message.PlaySoundAtPosition'));
         }
         const whole = turns.slice(1, -1);
-        expect(whole.length).toBeGreaterThanOrEqual(8);
+        expect(whole.length).toBeGreaterThanOrEqual(5);
         // The second of the controlled pair goes a tick after the first
-        expect(whole.filter(({ kind, ticks }) => ticks !== (kind === 'controlled' ? 9 : 8))).toEqual([]);
+        expect(whole.filter(({ kind, ticks }) => (ticks - (kind === 'controlled' ? 1 : 0)) % 8 !== 0)).toEqual([]);
         expect(sounds.length).toBeGreaterThanOrEqual(whole.length * 2);
     }, 240_000);
 
