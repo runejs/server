@@ -103,6 +103,36 @@ describe("the Warriors' Guild's house", () => {
         judged();
     }, 300_000);
 
+    it('has two heavy doors that are pushed, on the recorded ticks', async () => {
+        for (const [id, y] of [
+            [15660, 3551],
+            [15658, 3552],
+        ]) {
+            await q.goTo({ x: 2850, y, level: 1 });
+            await q.clicks(id, { x: 2852, y }, 'Open');
+            const steps: Record<string, number> = {};
+            let tick = 0;
+            const strength = q.me().skills.strength.exp;
+            for (; tick < 14 && at()[0] < 2853; tick++) {
+                const { observations } = await time.advance(1);
+                if (at()[0] === 2852) {
+                    steps.onTheTile ??= tick;
+                }
+                if (observations.some(({ type, id }) => type === 'self.animation' && id === 2572)) {
+                    steps.pushes ??= tick;
+                }
+                if (observations.some(({ message }) => String(message).startsWith('The door creaks slowly open'))) {
+                    steps.through ??= tick;
+                }
+            }
+            expect(at()).toEqual([2853, y, 1]);
+            expect([steps.pushes - steps.onTheTile, steps.through - steps.onTheTile]).toEqual([2, 3]);
+            expect(q.me().skills.strength.exp - strength).toBeLessThanOrEqual(id === 15660 ? 1 : 11);
+            await time.advance(3);
+            expect(await opens(id, { x: 2852, y })).toEqual([2852, y, 1]);
+        }
+    }, 240_000);
+
     it('has stairs from floor to floor', async () => {
         await q.goTo({ x: 2842, y: 3539 });
         const flights: [number, { x: number; y: number }, string, [number, number, number]][] = [
@@ -246,7 +276,7 @@ describe("the Warriors' Guild's house", () => {
     it('has Shanomi speak every fifteen ticks, one saying after the other', async () => {
         await q.goTo({ x: 2856, y: 3542 });
         const { observations } = await time.advance(46);
-        const said = observations.filter(({ type, npc }) => type === 'npc.chat' && npc === q.near('rs:shanomi').worldIndex);
+        const said = observations.filter(({ type, index }) => type === 'npc.chat' && index === q.near('rs:shanomi').worldIndex);
         expect(said.length).toBeGreaterThanOrEqual(3);
         expect(new Set(said.slice(1).map(({ tick }, i) => tick - said[i].tick))).toEqual(new Set([15]));
         expect(new Set(said.map(({ text }) => text)).size).toBe(said.length);

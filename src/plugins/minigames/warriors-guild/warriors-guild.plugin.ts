@@ -5,10 +5,13 @@ import {
     ANIMATION_ROOM_DOORS,
     DUMMY_ROOM_DOOR,
     FRONT_DOOR,
+    NORTHERN_HEAVY_DOOR,
+    SOUTHERN_HEAVY_DOOR,
     TARGET_ROOM_DOOR,
     goThroughAnimationRoomDoors,
     goThroughDoor,
     goThroughFrontDoor,
+    pushHeavyDoor,
 } from './entrance';
 import { talkToJade } from './jade';
 import {
@@ -60,6 +63,13 @@ export default {
             options: 'open',
             walkTo: true,
             handler: goThroughAnimationRoomDoors,
+        },
+        {
+            type: 'object_interaction',
+            objectIds: [NORTHERN_HEAVY_DOOR, SOUTHERN_HEAVY_DOOR],
+            options: 'open',
+            walkTo: true,
+            handler: pushHeavyDoor,
         },
         ...TALKS.map(([npcs, handler]) => ({ type: 'npc_interaction' as const, npcs, options: 'talk-to', walkTo: true, handler })),
         {

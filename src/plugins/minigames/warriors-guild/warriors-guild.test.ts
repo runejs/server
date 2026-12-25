@@ -1,5 +1,5 @@
 import type { Player } from '@engine/world/actor/player/player';
-import { isWarrior } from './entrance';
+import { isWarrior, strengthOfAPush } from './entrance';
 import { earnKegTokens, earnTokens, kegTokens, payTokens, tokensEarned, writeKegsIn } from './tokens';
 
 const levels = (attack: number, strength: number, boosted = 0): Player =>
@@ -22,6 +22,14 @@ describe("the Warriors' Guild's front door", () => {
 
     it('goes by the real levels, not by a potion', () => {
         expect(isWarrior(levels(60, 60, 20))).toBe(false);
+    });
+});
+
+describe('a push at the heavy doors', () => {
+    it('is worth up to 11 at the northern one, and never more than 1 at the southern', () => {
+        const pushes = (isNorthern: boolean) => Array.from({ length: 2_000 }, () => strengthOfAPush(isNorthern));
+        expect([Math.min(...pushes(true)), Math.max(...pushes(true))]).toEqual([0, 11]);
+        expect([Math.min(...pushes(false)), Math.max(...pushes(false))]).toEqual([0, 1]);
     });
 });
 
