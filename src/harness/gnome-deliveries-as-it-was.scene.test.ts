@@ -116,16 +116,15 @@ describe("the gnome restaurant's deliveries, as they were", () => {
 
     it('tip seed pods, each of which takes five Farming levels more, and none works deep in the Wilderness', async () => {
         await carries(POD, POD, POD);
-        for (let pods = 0; pods < 2; pods++) {
-            // Levels come back by themselves, one at a time: the lowest it stood at is what the pod left
-            const before = self().skills.farming.level;
-            let lowest = before;
+        // Levels come back one at a time, all at the same moment: straight after one has, there is time for both pods
+        self().skills.setLevel('farming', 19);
+        for (let tick = 0; tick < 110 && self().skills.farming.level < 20; tick++) {
+            await walker.step();
+        }
+        for (const left of [15, 10]) {
             await walker.item(POD, 'Squash');
-            for (let tick = 0; tick < 8; tick++) {
-                await walker.step();
-                lowest = Math.min(lowest, self().skills.farming.level);
-            }
-            expect([self().position.key, before - lowest]).toEqual([new Position(2465, 3495, 0).key, 5]);
+            await walker.step(8);
+            expect([self().position.key, self().skills.farming.level]).toEqual([new Position(2465, 3495, 0).key, left]);
         }
         await goTo(DEEP_IN_THE_WILDERNESS);
         for (const use of ['Squash', 'Launch']) {

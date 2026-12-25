@@ -10,6 +10,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { pushPiece } from './util/push-piece';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -173,7 +174,8 @@ describe('treasure trails, as they were', () => {
         await clicksItem(BLEEMADGES_PUZZLE, 'Open');
         await walker.step(2);
         expect(await screen()).toBe(PUZZLE_SCREEN);
-        await pushesTheLastPiece();
+        await pushPiece(player, 24);
+        await walker.step(2);
         expect(self().savedMetadata.treasureTrailPuzzle).toEqual(whole('troll'));
         await walker.closeScreen();
         expect(await walker.talk('Captain Bleemadge')).toEqual([
@@ -182,23 +184,6 @@ describe('treasure trails, as they were', () => {
         ]);
         expect([holds(BLEEMADGES_PUZZLE), trailItems().length]).toEqual([false, 1]);
     }, 300_000);
-
-    /** The piece in the lower right corner, found with the mouse from that corner on, as the pieces have no size to read. */
-    const pushesTheLastPiece = async (): Promise<void> => {
-        const [right, bottom, step] = [508, 334, 8];
-        for (let y = bottom; y > bottom / 2; y -= step) {
-            for (let x = right; x > right / 2; x -= step) {
-                const { menu } = await player.menuAt(x, y);
-                const row = menu.find(({ option }) => option === 'Move');
-                if (row) {
-                    await player.menuPick(x, y, row.option);
-                    await walker.step(2);
-                    return;
-                }
-            }
-        }
-        throw new Error('No piece can be moved');
-    };
 
     it('end with somebody on their last words, and the reward at once', async () => {
         const last = levels.hard.mostSteps - 1;
