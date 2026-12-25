@@ -20,15 +20,18 @@ describe('who hears a fight', () => {
     const AT = { x: 3222, y: 3218 };
     const GOBLIN_DEATH = 471;
     const CRACKS = 429;
+    const OUT_OF_COMBAT_TICKS = 12;
     const WIND_STRIKE = { button: 0, cast: 220, hit: 221, fail: 227 };
     const SPELLBOOK = 192;
     const SPELLS_TAB = 6;
+    const INVENTORY_TAB = 3;
 
     let scene: Scene;
     let time: Lockstep;
     let friend: PlayerChannel;
     let third: Player;
     const thirdHears: string[] = [];
+    const out: Npc[] = [];
 
     const self = (): Player => scene.world.findPlayer(scene.username)!;
     const fighter = (): Player => scene.world.findPlayer(scene.secondUsername)!;
@@ -44,8 +47,11 @@ describe('who hears a fight', () => {
         const only = (heard: string[]): string[] => heard.filter(one => ids.includes(Number(one.replace('@', '').split(':')[0])));
         return { standsBy: only(standsBy), fights: only(fights), third: only(thirdHears) };
     };
+    const seenBy = ({ entities }: Awaited<ReturnType<PlayerChannel['look']>>, npc: Npc): string =>
+        entities.find(({ index, type }) => type === 'npc' && index === npc.worldIndex)!.ref;
     const monster = async (key: string, x: number): Promise<Npc> => {
         const npc = (await scene.world.spawnNpc(key, new Position(x, AT.y), 'SOUTH', 0, null, { respawn: false })) as Npc;
+        out.push(npc);
         await time.advance(1);
         return npc;
     };
@@ -60,9 +66,12 @@ describe('who hears a fight', () => {
         scene.placePlayer({ at: { x: AT.x - 4, y: AT.y }, skills: { hitpoints: 99, defence: 99 }, settings });
         scene.placeSecondPlayer({
             at: AT,
-            skills: { magic: 99, hitpoints: 99, defence: 99 },
+            skills: { magic: 99, hitpoints: 99, defence: 99, slayer: 99 },
             settings,
-            inventory: ['rs:air_rune', 'rs:mind_rune'].map(key => ({ itemId: gameId(key), amount: 1000 })),
+            inventory: ['rs:rock_hammer', 'rs:air_rune', 'rs:mind_rune'].map(key => ({
+                itemId: gameId(key),
+                amount: key === 'rs:rock_hammer' ? 1 : 1000,
+            })),
         });
         scene.removeNpcsInView(AT);
         const begun = await scene.begin();
@@ -80,6 +89,17 @@ describe('who hears a fight', () => {
 
     afterAll(async () => {
         await scene.destroy();
+    });
+
+    // Whoever is left alive would keep the fighter in its own fight, and nobody else could come at them
+    afterEach(async () => {
+        for (const npc of out.splice(0)) {
+            if (npc.exists) {
+                npc.kill(false);
+            }
+        }
+        await time.advance(OUT_OF_COMBAT_TICKS);
+        setHitpoints(fighter(), 99);
     });
 
     // The blows are dealt by hand: whose is the last, and whose the most, is what is asked
@@ -103,8 +123,6 @@ describe('who hears a fight', () => {
             dealDamage(goblin, { damage: 1, source: killer });
             const { standsBy, fights } = await hear(5, GOBLIN_DEATH);
             expect([tiles, standsBy, fights]).toEqual([tiles, heard, [`@${GOBLIN_DEATH}`]]);
-            killer.kill(false);
-            await time.advance(1);
         }
     });
 
@@ -113,10 +131,13 @@ describe('who hears a fight', () => {
             [4, [`@${CRACKS}`]],
             [5, []],
         ] as const) {
-            const gargoyle = await monster('rs:gargoyle:1611', AT.x + 1);
+            const gargoyle = await monster('rs:gargoyle', AT.x + 1);
             await standBy(gargoyle.position.x - tiles);
-            gargoyle.skills.setLevel('hitpoints', 1);
-            dealDamage(gargoyle, { damage: 1, source: fighter() });
+            setHitpoints(gargoyle, 5);
+            await friend.openTab(INVENTORY_TAB);
+            await time.advance(1);
+            await friend.click('item:0', 'Use');
+            await clickInView(friend, time, seenBy(await friend.look(6), gargoyle), 'Use');
             const { standsBy, fights } = await hear(6, CRACKS);
             expect([tiles, standsBy, fights]).toEqual([tiles, heard, [`@${CRACKS}`]]);
         }
@@ -135,8 +156,7 @@ describe('who hears a fight', () => {
                 await friend.openTab(SPELLS_TAB);
                 await time.advance(1);
                 await friend.click(`widget:${(SPELLBOOK << 16) | WIND_STRIKE.button}`);
-                const { ref } = (await friend.look(6)).entities.find(({ index, type }) => type === 'npc' && index === goblin.worldIndex)!;
-                await clickInView(friend, time, ref, 'Cast');
+                await clickInView(friend, time, seenBy(await friend.look(6), goblin), 'Cast');
                 const { standsBy, fights } = await hear(6, WIND_STRIKE.cast, WIND_STRIKE.hit, WIND_STRIKE.fail);
                 const [cast, lands] = fights;
                 expect([fights.length, cast]).toEqual([2, `${WIND_STRIKE.cast}`]);
@@ -157,14 +177,11 @@ describe('who hears a fight', () => {
     ] as const)(
         "lets a monster's spell be heard by its kind, cast and landing: %s",
         async (_, key, ids, near) => {
-            fighter().skills.setLevel('hitpoints', 5000);
+            fighter().skills.setLevel('hitpoints', 255);
             const caster = await monster(key, AT.x + 4);
             await standBy(AT.x - 2);
             turnOn(caster, fighter());
             const { standsBy, fights } = await hear(20, ...ids);
-            caster.kill(false);
-            await time.advance(2);
-            fighter().skills.setLevel('hitpoints', 99);
             // A cast and a landing at the least
             expect(new Set(fights.map(one => one.split(':')[0])).size).toBeGreaterThan(1);
             expect(fights.every(one => one.startsWith('@') === near)).toBe(true);
