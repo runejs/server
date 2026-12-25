@@ -11223,7 +11223,6 @@
             "max_range": 12,
             "aggressive": true,
             "aggression_radius": 5,
-            "hunts_any_level": true,
             "sounds": {
                 "attack": 2508,
                 "defend": 513,
