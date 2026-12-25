@@ -8,6 +8,7 @@ import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Hold, HoldBreak } from '@engine/world/actor/player/lock';
 import type { Player } from '@engine/world/actor/player/player';
+import { DamageType } from '@engine/world/actor/update-flags';
 import { projectileLockOn } from '@engine/world/actor/util';
 import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
 import { type Direction, directionData } from '@engine/world/direction';
@@ -150,6 +151,8 @@ class CutsceneRun {
     private ownLook: { npc: number | undefined } | null = null;
     // The music a `song` step took, given back when the cutscene is over
     private music: MusicHold | null = null;
+    // Whether an `overlay` step has its interface over the game view
+    private pictured = false;
 
     public constructor(
         private readonly player: Player,
@@ -173,6 +176,7 @@ class CutsceneRun {
     public async play(): Promise<CutsceneOutcome> {
         try {
             this.stopPlayer();
+            await this.dressScreen();
             if (this.fades) {
                 await this.goDark();
             }
@@ -230,6 +234,20 @@ class CutsceneRun {
         player.interaction.cancel();
         player.walkingQueue.clear();
         player.interfaceState.closeAllSlots();
+    }
+
+    /** Hides what the cutscene hides all through, and puts its caption in the chatbox. */
+    private async dressScreen(): Promise<void> {
+        const { caption, hides } = this.cutscene;
+        if (hides?.minimap) {
+            this.showMinimap(hides.minimap);
+        }
+        if (hides?.tabs) {
+            this.showTabs(false, hides.tabs === 'all' ? [] : hides.tabs.but);
+        }
+        if (caption) {
+            await this.speak([{ who: 'text', text: caption, continue: false }]);
+        }
     }
 
     /**
@@ -409,6 +427,10 @@ class CutsceneRun {
         if (step.gfx) {
             actor.playGraphics({ id: step.gfx.id, height: step.gfx.height ?? 0, delay: step.gfx.delay ?? 0 });
         }
+        if (step.hit) {
+            const { damage, left, of } = step.hit;
+            actor.updateFlags.addDamage(damage, damage > 0 ? DamageType.DAMAGE : DamageType.NO_DAMAGE, left, of);
+        }
         if (step.say) {
             actor.overhead(step.say);
         }
@@ -514,7 +536,14 @@ class CutsceneRun {
             const { id, at, height, delay } = step.spotAnim;
             this.stageInstance.playGraphic(this.position(at), id, height ?? 0, delay ?? 0);
         } else if ('sound' in step) {
-            player.playSound(step.sound.id, 1, step.sound.delay ?? 0);
+            const { id, delay = 0, from, radius } = step.sound;
+            if (from) {
+                player.outgoingPackets.playSoundAtPosition(id, from.x, from.y, 1, radius, delay);
+            } else {
+                player.playSound(id, 1, delay);
+            }
+        } else if ('overlay' in step) {
+            this.showPicture(step.overlay);
         } else if ('projectile' in step) {
             this.fire(step.projectile);
         } else if ('jingle' in step) {
@@ -528,9 +557,7 @@ class CutsceneRun {
         } else if ('message' in step) {
             player.sendMessage(step.message);
         } else if ('minimap' in step) {
-            const state = { normal: MinimapState.NORMAL, locked: MinimapState.UNCLICKABLE, black: MinimapState.BLACK }[step.minimap];
-            player.outgoingPackets.setMinimapState(state);
-            this.hidden.minimap = state !== MinimapState.NORMAL;
+            this.showMinimap(step.minimap);
         } else if ('tabs' in step) {
             this.showTabs(step.tabs === 'shown');
         }
@@ -663,15 +690,26 @@ class CutsceneRun {
         return spawned ?? activeWorld.findObjectAtLocation(this.player, id, position).object;
     }
 
+    private showPicture(widgetId: number | null): void {
+        this.player.interfaceState.showPicture(widgetId);
+        this.pictured = widgetId !== null;
+    }
+
+    private showMinimap(as: 'normal' | 'locked' | 'black'): void {
+        const state = { normal: MinimapState.NORMAL, locked: MinimapState.UNCLICKABLE, black: MinimapState.BLACK }[as];
+        this.player.outgoingPackets.setMinimapState(state);
+        this.hidden.minimap = state !== MinimapState.NORMAL;
+    }
+
     /**
      * Hides the side tabs without forgetting them (straight to the client, past the player's own record), or puts back
-     * what each held, as the player's record has it.
+     * what each held, as the player's record has it. Hiding leaves those named in `but` alone.
      */
-    private showTabs(shown: boolean): void {
-        for (const index of Object.values(tabIndex)) {
+    private showTabs(shown: boolean, but: string[] = []): void {
+        for (const [name, index] of Object.entries(tabIndex)) {
             if (shown) {
                 this.player.setSidebarWidget(index, this.player.sidebarWidget(index));
-            } else {
+            } else if (!but.includes(name)) {
                 this.player.outgoingPackets.sendTabWidget(index, null);
             }
         }
@@ -732,13 +770,16 @@ class CutsceneRun {
         if (this.hidden.tabs && !handsOver) {
             this.showTabs(true);
         }
+        if (this.pictured) {
+            this.showPicture(null);
+        }
         this.restoreLook();
         player.walkingQueue.speed = null;
         player.walkingQueue.clear();
         player.stopAnimation();
         player.clearFaceActor();
         // A line cut off in the middle goes from the client's screen too, which closing it here alone does not see to. One that stood to
-        // the end without a click stays up until what follows takes its place, as filmed (QcLBljlGwOo, 6:37)
+        // the end without a click, a caption too, stays up until what follows takes its place, as filmed (QcLBljlGwOo, 6:37)
         const lineStands = player.interfaceState.chatboxWidget !== null;
         if (lineStands && reason !== null) {
             player.interfaceState.closeAllSlots();

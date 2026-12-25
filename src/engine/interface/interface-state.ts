@@ -93,7 +93,9 @@ export class InterfaceState {
     private readonly player: Player;
     /** What the place the player is in shows over the game view: a run's count, the Wilderness level. */
     private placeOverlay: number | null;
-    /** What lies over that for a while: a fade, or darkness. */
+    /** What a scene draws over the game view, over the place's own: a cracked lens. */
+    private picture: number | null;
+    /** What lies over them all for a while: a fade, or darkness. */
     private screenCover: ScreenCover | null;
     private _chatOverlayWidget: number | null;
     /**
@@ -124,6 +126,7 @@ export class InterfaceState {
 
         this.widgetSlots = {};
         this.placeOverlay = null;
+        this.picture = null;
         this.screenCover = null;
         this._chatOverlayWidget = null;
         this.clearSlots();
@@ -188,8 +191,13 @@ export class InterfaceState {
         }
     }
 
+    /** Draws a scene's picture over the game view, in the place's overlay's stead, or with null takes it away. */
+    public showPicture(widgetId: number | null): void {
+        this.setOverlay(() => (this.picture = widgetId));
+    }
+
     /**
-     * Covers the game view and the place's overlay, for a fade or darkness. `fill` puts into the widget what the cache's own lacks, and
+     * Covers the game view and what else is over it, for a fade or darkness. `fill` puts into the widget what the cache's own lacks, and
      * is called before it is shown: the client starts its animations from the beginning as it shows it, the one there already too.
      */
     public coverScreen(widgetId: number, fill?: () => void): ScreenCover {
@@ -451,6 +459,6 @@ export class InterfaceState {
     }
 
     public get screenOverlayWidget(): number | null {
-        return this.screenCover?.widgetId ?? this.placeOverlay;
+        return this.screenCover?.widgetId ?? this.picture ?? this.placeOverlay;
     }
 }
