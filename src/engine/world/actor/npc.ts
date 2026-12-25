@@ -176,7 +176,8 @@ export class Npc extends Actor {
      * the tick after the player is more than a tile away, never by time or by the box that closes; and of two players the last one
      * spoken to is minded. An NPC busy with an interaction of its own (a fight, a walk to someone) goes on with that.
      *
-     * Only its wandering stops: a script that walks it, or turns it elsewhere, has its way until the next line.
+     * Only its wandering stops. A script that turns it ({@link face}) or sends it somewhere ({@link walkTo}, an interaction) ends it,
+     * though the player stays beside the NPC, until the NPC's next line.
      */
     public minds(player: Player, reach: MindingReach = 'beside'): void {
         if (this.interaction.active) {
@@ -200,22 +201,40 @@ export class Npc extends Actor {
         }
         const { player, reach, look } = minded;
         if (this.interaction.active) {
-            this.minded = null;
+            this.mindsNobody();
             return;
         }
         const near = player.inWorld && player.position.level === this.position.level;
         if (near && look === null) {
             // Over a counter this look is all there is: the distance ends it in the next turn
-            this.face(player, false, false, false);
+            super.face(player, false, false, false);
             minded.look = this.looks;
             return;
         }
         if (!near || this.tilesTo(player.position) > (reach === 'any' ? OUT_OF_SIGHT : 1)) {
-            if (this.looksAtMinded()) {
-                this.clearFaceActor();
-            }
-            this.minded = null;
+            this.mindsNobody();
         }
+    }
+
+    /** Lets go of whom it minds, and looks at them no longer unless a script has it do so. */
+    private mindsNobody(): void {
+        if (this.looksAtMinded()) {
+            this.clearFaceActor();
+        }
+        this.minded = null;
+    }
+
+    public face(face: Position | Actor | null, clearWalkingQueue?: boolean, autoClear?: boolean, clearedByWalking?: boolean): void {
+        this.mindsNobody();
+        super.face(face, clearWalkingQueue, autoClear, clearedByWalking);
+    }
+
+    public walkTo(target: Actor | Position): boolean {
+        const goes = super.walkTo(target);
+        if (goes) {
+            this.mindsNobody();
+        }
+        return goes;
     }
 
     /** Tiles from the nearest tile the NPC stands on: none on its own, one beside it, diagonally too. */

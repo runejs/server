@@ -197,8 +197,6 @@ export abstract class Actor {
         });
     }
 
-    public walkTo(target: Actor): boolean;
-    public walkTo(position: Position): boolean;
     public walkTo(target: Actor | Position): boolean {
         const desiredPosition = target instanceof Position ? target : target.position;
 

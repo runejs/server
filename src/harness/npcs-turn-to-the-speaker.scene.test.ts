@@ -125,5 +125,45 @@ describe('an NPC spoken to', () => {
         await time.advance(2);
         expect(facing(hassan)).toBeNull();
         hassan.despawn();
+        one().interfaceState.closeAllSlots();
+    }, 240_000);
+
+    it('gives way to a script that turns it, walks it or sends it to somebody, and minds the player again from its next line', async () => {
+        const hassan = await spawn(HASSAN, 0);
+        const minded = async (): Promise<void> => {
+            await beside(one(), hassan, 1);
+            await talks(first, hassan);
+            await tickOf('his turning', () => facing(hassan) === one());
+        };
+        const { x, y, level } = hassan.position;
+
+        // To a tile, and to nobody
+        for (const elsewhere of [new Position(x, y - 1, level), null]) {
+            await minded();
+            hassan.face(elsewhere);
+            for (let tick = 0; tick < 5; tick++) {
+                expect(facing(hassan)).toBeNull();
+                await time.advance(1);
+            }
+            one().interfaceState.closeAllSlots();
+        }
+
+        // Walked off while his box is open
+        await minded();
+        expect(hassan.walkTo(new Position(x, y - 4, level))).toBe(true);
+        expect(facing(hassan)).toBeNull();
+        await time.advance(3);
+        expect([hassan.position.y < y, facing(hassan)]).toEqual([true, null]);
+        await time.advance(4);
+        one().interfaceState.closeAllSlots();
+
+        // Sent to the second player: it is them he looks at, and no longer the first
+        await minded();
+        await beside(two(), hassan, -3);
+        hassan.follow(two());
+        await time.advance(2);
+        expect(facing(hassan)).toBe(two());
+        hassan.despawn();
+        one().interfaceState.closeAllSlots();
     }, 240_000);
 });
