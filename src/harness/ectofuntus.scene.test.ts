@@ -74,7 +74,7 @@ describe('the Ectofuntus', () => {
         ].map(([dx, dy]) => new Position(x + dx, y + dy, level));
         const free = beside.find(tile => npc.pathfinding.canMoveTo(npc.position, tile))!;
         await feet.walk([free.x, free.y]);
-        await clickInView(player, time, `npc:${npc.worldIndex}`, 'Talk-to');
+        await clickInView(player, time, `npc:${npc.worldIndex}`, 'Talk-To');
         return talkThrough(player, time, choices, 120);
     };
     const wear = (key: string | null) =>
