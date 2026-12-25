@@ -8,31 +8,37 @@ import { Mood } from '@plugins/quests/mesanim';
  * (168) on Romeo's "Wow! You're a fox!".
  */
 
-/** The balcony door between Draul Leptoc's room and the balcony (435: wall 1533, type 0, rotation 2), and its open leaf. */
-const BALCONY_DOOR = { id: 1533, at: { x: 3164, y: 3433 } };
-const OPEN_LEAF = { id: 1534, at: { x: 3165, y: 3433 }, type: 0, rotation: 1 };
+/*
+ * The cameras and the pauses that wait for nobody are those of a recording (OSRS, revision 240), as the TSPS project wrote them down
+ * (docs/f2p-varrock-parity.md, RomeoAndJuliet.Quest.js at d9d9433); the films of 2007 show the same pictures.
+ */
 
-/** The balcony seen from outside it, south-east; and from the east as the door opens. */
-const ALONG_THE_BALCONY = { moveTo: { x: 3169, y: 3427, height: 350 }, lookAt: { x: 3165, y: 3431, height: 100 } };
-const AT_THE_DOOR = { moveTo: { x: 3171, y: 3430, height: 350 }, lookAt: { x: 3165, y: 3432, height: 75 } };
+/** The door from Juliet's room to its south balcony (435: wall 1533, type 0, rotation 3), and its open leaf. */
+const BALCONY_DOOR = { id: 1533, at: { x: 3158, y: 3427 } };
+const OPEN_LEAF = { id: 1534, at: { x: 3158, y: 3426 }, type: 0, rotation: 2 };
+
+/** Where the player stands, and is left. */
+const ON_THE_BALCONY = { x: 3157, y: 3425 };
+
+/** Along the balcony from outside it, south-west; and rounder to the door as it opens. */
+const ALONG_THE_BALCONY = { moveTo: { x: 3153, y: 3422, height: 375 }, lookAt: { x: 3156, y: 3425, height: 175 } };
+const AT_THE_DOOR = { moveTo: { x: 3156, y: 3421, height: 425 }, lookAt: { x: 3157, y: 3426, height: 125 } };
 
 /**
  * Juliet drinks the potion on her balcony; her cousin Phillipa rehearses her grief until Draul Leptoc comes running. The
- * words are 2009scape's, how it plays is on three videos of 2007, all alike (research/CUTSCENES-ON-FILM.md 1; wOOq9nJ4ih4,
- * 12 July, 0:09 to 0:52): Phillipa, Juliet and the player in a row along the wall; the door shut until Draul opens it, as
- * the camera glides round to it; his second line once he is out; and Juliet lying where she fell to the end, which 836,
- * human_death, sees to: its last frame lasts.
+ * words are 2009scape's, how it plays is on six films of 2007, all alike (research/CUTSCENES-ON-FILM.md 1; wOOq9nJ4ih4,
+ * 12 July, 0:09 to 0:52, and QSFUImmUpKs, 7 June, 4:23 to 4:42): Phillipa and Juliet along the wall, the player before them; the door
+ * shut until Draul opens it, as the camera glides round to it; his second line once he is out; Juliet lying where she fell to the end,
+ * which 836, human_death, sees to: its last frame lasts; and the player left standing on the balcony.
  */
-// UNVERIFIED (CQ-36): both cameras, worked out from where the people and the door are in the picture: Varrock had been
-// redrawn by then, so the house itself cannot be compared. A video from before July 2007 would settle them.
 export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
     id: 'romeo_and_juliet_balcony',
-    stage: { around: { x: 3164, y: 3431, level: 1 }, radiusChunks: 1 },
-    player: { at: { x: 3165, y: 3432 }, face: 'SOUTH' },
+    stage: { around: { x: 3157, y: 3425, level: 1 }, radiusChunks: 1 },
+    player: { at: ON_THE_BALCONY, face: 'NORTH' },
     actors: {
-        juliet: { npc: 'rs:juliet', at: { x: 3165, y: 3431 }, face: 'NORTH' },
-        phillipa: { npc: 'rs:phillipa', at: { x: 3165, y: 3430 }, face: 'NORTH' },
-        draul: { npc: 'rs:draul_leptoc', at: { x: 3164, y: 3433 }, face: 'EAST' },
+        juliet: { npc: 'rs:juliet', at: { x: 3157, y: 3426 }, face: 'SOUTH' },
+        phillipa: { npc: 'rs:phillipa', at: { x: 3156, y: 3426 }, face: 'EAST' },
+        draul: { npc: 'rs:draul_leptoc', at: { x: 3158, y: 3427 }, face: 'SOUTH' },
     },
     steps: [
         { at: 0, minimap: 'black' },
@@ -81,10 +87,10 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
         // He opens the door, and the camera glides round to it for some 1.4 seconds
         { at: 12, object: { remove: BALCONY_DOOR } },
         { at: 12, object: { add: OPEN_LEAF } },
-        { at: 12, camera: { ...AT_THE_DOOR, speed: { base: 6, scale: 0 } } },
+        { at: 12, camera: { ...AT_THE_DOOR, speed: { base: 5, scale: 5 } } },
         { at: 12, actor: 'player', face: 'draul' },
         { at: 12, dialogue: [{ who: 'npc', actor: 'draul', emote: Mood.neutral, text: `What's all that screaming?` }] },
-        { at: 13, actor: 'draul', walk: [{ x: 3165, y: 3433 }], ticks: 2 },
+        { at: 13, actor: 'draul', walk: [{ x: 3158, y: 3426 }], ticks: 2 },
         {
             at: 15,
             dialogue: [{ who: 'npc', actor: 'draul', emote: Mood.neutral, text: `Oh no! My poor daughter...what has become of you?` }],
@@ -102,28 +108,28 @@ export const JULIET_CUTSCENE: Cutscene = Cutscene.parse({
         },
     ],
     length: 17,
-    end: 'return',
+    end: { at: ON_THE_BALCONY },
 });
 
 /** The tile east of the crypt's west end where the walk from the tomb turns towards Juliet. */
 const CRYPT_WEST_END = { x: 2326, y: 4645 };
-/** Phillipa's walk from the tomb to two tiles from Romeo: ten tiles, a tick each. */
-const PHILLIPA_WALK_TICKS = 10;
+/** Phillipa's walk from the tomb to two tiles from Romeo: nine tiles, a tick each. */
+const PHILLIPA_WALK_TICKS = 9;
 
-/** The two of them by the stairs, found by photographing our crypt until it was the video's picture. */
-const BY_THE_STAIRS = { moveTo: { x: 2330, y: 4641, height: 400 }, lookAt: { x: 2335, y: 4647, height: 0 } };
-/** The look at Juliet: a swing to a view over the crypt, a pause, and a glide right up to her. */
-const OVER_THE_CRYPT = { moveTo: { x: 2334, y: 4647, height: 350 }, lookAt: { x: 2328, y: 4643, height: 0 } };
-const CLOSE_TO_JULIET = { moveTo: { x: 2324, y: 4644, height: 250 }, lookAt: { x: 2322, y: 4641, height: 50 } };
-const PAST_THE_COFFIN = { x: 2329, y: 4646, height: 300 };
+/** The two of them by the stairs. */
+const BY_THE_STAIRS = { moveTo: { x: 2330, y: 4641, height: 400 }, lookAt: { x: 2342, y: 4655, height: 25 } };
+/** The look at Juliet: a swing to a view over the crypt, then past the coffin and right up to her. */
+const OVER_THE_CRYPT = { moveTo: { x: 2334, y: 4647, height: 375 }, lookAt: { x: 2322, y: 4639, height: 250 } };
+const PAST_THE_COFFIN = { moveTo: { x: 2330, y: 4647, height: 375 }, lookAt: { x: 2320, y: 4639, height: 250 } };
+const CLOSE_TO_JULIET = { moveTo: { x: 2324, y: 4644, height: 250 }, lookAt: { x: 2320, y: 4639, height: 200 } };
 const SWING = { base: 10, scale: 10 };
-const GLIDE = { base: 6, scale: 0 };
+const GLIDE = { base: 5, scale: 5 };
 const LOOK = 7;
 const BACK = LOOK + 15;
 /** Her body from the side, as Romeo comes to it. */
-const BESIDE_JULIET = { moveTo: { x: 2322, y: 4639, height: 275 }, lookAt: { x: 2324, y: 4644, height: 0 } };
+const BESIDE_JULIET = { moveTo: { x: 2322, y: 4639, height: 300 }, lookAt: { x: 2328, y: 4654, height: 25 } };
 const TO_THE_BODY = BACK + 2;
-const HE_SPEAKS = TO_THE_BODY + 12;
+const HE_SPEAKS = TO_THE_BODY + 14;
 
 /**
  * Romeo comes to the crypt for Juliet and meets Phillipa instead. Juliet is the crypt's own scenery (12133 at
@@ -154,8 +160,7 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
         { at: 4, camera: BY_THE_STAIRS },
         { at: 6, dialogue: [{ who: 'player', emote: Mood.neutral, text: `We're here. Look, Juliet is over there!` }] },
         { at: LOOK, camera: { ...OVER_THE_CRYPT, speed: SWING } },
-        // Past the coffin, not through it: the client moves the camera along both axes at the same speed
-        { at: LOOK + 5, camera: { moveTo: PAST_THE_COFFIN, lookAt: CLOSE_TO_JULIET.lookAt, speed: GLIDE } },
+        { at: LOOK + 5, camera: { ...PAST_THE_COFFIN, speed: GLIDE } },
         { at: LOOK + 8, camera: { ...CLOSE_TO_JULIET, speed: GLIDE } },
         { at: BACK, camera: BY_THE_STAIRS },
         {
@@ -165,12 +170,12 @@ export const CRYPT_CUTSCENE: Cutscene = Cutscene.parse({
                 { who: 'npc', actor: 'romeo', emote: Mood.neutral, text: `Ohhh, ok then...` },
             ],
         },
-        { at: TO_THE_BODY, camera: BESIDE_JULIET },
+        { at: TO_THE_BODY + 1, camera: BESIDE_JULIET },
         // Round the coffins and the wall between them on the way the client's pathfinder takes, as 2009scape's
         // addPath and Pathfinder do: a straight line from the tomb stops at the wall east of Juliet (2330,4643)
         { at: TO_THE_BODY, actor: 'romeo', walk: [CRYPT_WEST_END, { x: 2323, y: 4643 }] },
         // Phillipa comes down the stairs as Romeo finds the body, and walks up to him while he talks to it
-        { at: HE_SPEAKS, actor: 'phillipa', walk: [CRYPT_WEST_END, { x: 2325, y: 4643 }], ticks: PHILLIPA_WALK_TICKS },
+        { at: HE_SPEAKS, actor: 'phillipa', walk: [CRYPT_WEST_END, { x: 2325, y: 4644 }], ticks: PHILLIPA_WALK_TICKS },
         {
             at: HE_SPEAKS,
             dialogue: [

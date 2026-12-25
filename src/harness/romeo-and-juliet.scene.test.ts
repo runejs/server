@@ -1,5 +1,6 @@
 import { findItem } from '@engine/config/config-handler';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
+import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { JULIETS } from '@plugins/quests/romeo-and-juliet/stages';
 import { filestore } from '@server/game/game-server';
@@ -242,12 +243,15 @@ describe('Romeo & Juliet', () => {
         expect(stage()).toBe(50);
         server().giveItem(id('rs:cadava_berries'));
         await time.advance(1);
+        const smoke = jest.spyOn(scene.world.npcList.find(npc => npc?.key === 'rs:apothecary') as Npc, 'playGraphics');
         const from = observed.length;
         const said = await talkTo('Apothecary');
         expect(saidInBox(said, 'You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.')).toBe(true);
         expect(said).toContain('The Apothecary gives you a Cadava potion.');
         // human_apothecary_create_potion
         expect(npcAnimations(from, 638)).toContain(3283);
+        // smokepuff_large
+        expect(smoke.mock.calls).toEqual([[expect.objectContaining({ id: 188 })]]);
         expect(server().inventory.has(id('rs:cadava_berries'))).toBe(false);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(true);
     }, 120_000);
@@ -290,14 +294,17 @@ describe('Romeo & Juliet', () => {
         await player.click(potion(), 'Drink');
         let said = await talkThrough(player, time, ["Yes, I'll drink it all down."], 60);
         // The chatbox is empty while the player drinks
-        await time.advance(2);
-        said += ` ${await talkThrough(player, time, [], 60)}`;
+        for (let tries = 0; tries < 12 && !said.includes('out for hours'); tries++) {
+            await time.advance(2);
+            said += ` ${await talkThrough(player, time, [], 60)}`;
+        }
         expect(saidInBox(said, "In defiance of Father Lawrence's warnings, you drink the entire contents of the potion.")).toBe(true);
         expect(said).toContain('Some time later.....');
         expect(said).toContain("Blimey... you've been out for hours!");
         const messages = observedSince(from).filter(each => each.type === 'message.ReceiveChatboxMessage');
         expect(messages.map(each => String(each.message))).toContain('Oh dear...you are nearly dead.');
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(false);
+        expect(server().inventory.has(id('rs:vial'))).toBe(true);
         expect(stage()).toBe(50);
 
         server().giveItem(id('rs:cadava_berries'));
@@ -332,9 +339,12 @@ describe('Romeo & Juliet', () => {
 
     it('gives Juliet the potion, which she drinks on her balcony', async () => {
         await goToNpc(JULIETS);
+        const juliet = scene.world.npcList.find(each => !!each && JULIETS.includes(each.key))!;
+        const indoors = juliet.position.y > 3426;
         const from = observed.length;
         const said = await talkTo('Juliet');
         expect(said).toContain('You pass the suspicious potion to Juliet.');
+        expect(said.includes('let me stand on the balcony')).toBe(indoors);
         // She drinks with human_drink_from_vial_cadava, then dies
         const julietAnimations = npcAnimations(from, 637);
         expect(julietAnimations).toContain(3284);
@@ -348,12 +358,14 @@ describe('Romeo & Juliet', () => {
         expect(await julietHidden()).toBe(1);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(false);
         expect(server().position.level).toBe(1);
-        // In a row along the wall, as filmed: Phillipa, Juliet and the player; Draul opens the door and steps out beside them
-        expect(seenAt('npc:Phillipa', { x: 3165, y: 3430, level: 1 })).toBe(true);
-        expect(seenAt('npc:Juliet', { x: 3165, y: 3431, level: 1 })).toBe(true);
-        expect((staged.get('npc:Juliet') ?? []).some(seen => seen.playerX === 3165 && seen.playerY === 3432)).toBe(true);
-        expect(seenAt('npc:Draul Leptoc', { x: 3164, y: 3433, level: 1 })).toBe(true);
-        expect(seenAt('npc:Draul Leptoc', { x: 3165, y: 3433, level: 1 })).toBe(true);
+        // On the south balcony, as filmed: Phillipa and Juliet along the wall, the player before them; Draul opens the door and steps out
+        expect(seenAt('npc:Phillipa', { x: 3156, y: 3426, level: 1 })).toBe(true);
+        expect(seenAt('npc:Juliet', { x: 3157, y: 3426, level: 1 })).toBe(true);
+        expect((staged.get('npc:Juliet') ?? []).some(seen => seen.playerX === 3157 && seen.playerY === 3425)).toBe(true);
+        expect(seenAt('npc:Draul Leptoc', { x: 3158, y: 3427, level: 1 })).toBe(true);
+        expect(seenAt('npc:Draul Leptoc', { x: 3158, y: 3426, level: 1 })).toBe(true);
+        // And that is where the player is left
+        expect([server().position.x, server().position.y]).toEqual([3157, 3425]);
     }, 240_000);
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
@@ -368,7 +380,7 @@ describe('Romeo & Juliet', () => {
         // Phillipa stops two tiles short of Romeo, as filmed, and stands there when she introduces herself
         expect(
             (staged.get('npc:Phillipa') ?? []).some(
-                seen => seen.x === 2325 && seen.y === 4643 && seen.lines.includes("Hi Romeo...I'm Phillipa!"),
+                seen => seen.x === 2325 && seen.y === 4644 && seen.lines.includes("Hi Romeo...I'm Phillipa!"),
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });

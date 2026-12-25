@@ -1,6 +1,5 @@
 import { findItem } from '@engine/config/config-handler';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
-import { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -43,6 +42,7 @@ describe('The Restless Ghost', () => {
     const GHOST_VANISH = 4018;
     const SKELETON_GET_UP = 4017;
     const WHIRLWIND = 668;
+    const SHADE_SIGH = 748;
     const RG_GHOST_APPROACH = 1743;
     const BIGGHOST_APPEAR = 1595;
     const RG_PLACE_SKULL = 1744;
@@ -238,7 +238,6 @@ describe('The Restless Ghost', () => {
         await player.click(`item:${server().inventory.findIndex(id('rs:ghosts_skull'))}`, 'Use');
         await time.advance(1);
         const row = (await player.menuFor(coffin.ref)).menu.find(each => each.target.includes('Coffin') && each.option.startsWith('Use'))!;
-        const graphics = jest.spyOn(Npc.prototype, 'playGraphics');
         await player.click(coffin.ref, row.option);
 
         // Tick by tick, as two videos of 2006 show the ending
@@ -256,8 +255,6 @@ describe('The Restless Ghost', () => {
                 complete: server().getQuest(QUEST).complete,
             });
         }
-        const whirlwinds = graphics.mock.calls.filter(([graphic]) => typeof graphic === 'object' && graphic.id === WHIRLWIND);
-        graphics.mockRestore();
         const on = (of: (observation: Observation) => boolean): number[] =>
             seen.flatMap((each, tick) => (each.observations.some(of) ? [tick] : []));
         const placed = on(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'You put the skull in the coffin.')[0];
@@ -266,16 +263,16 @@ describe('The Restless Ghost', () => {
         const says = (text: string) => on(o => o.type === 'npc.chat' && o.id === GHOST_ID && o.text === text)[0];
         const thanks = says('Release! Thank you');
         const inside = seen.findIndex(each => each.view === '3252,3193,350');
-        const outside = seen.findIndex(each => each.view === '3240,3193,1050');
-        const flights = on(o => o.type === 'message.CreateProjectile');
+        const outside = seen.findIndex(each => each.view === '3240,3193,900');
+        const flights = on(o => o.type === 'message.CreateProjectile' && Number(o.gfxId) === WHIRLWIND);
 
-        // "stranger.." three ticks after "Release! Thank you", the whirlwind after seven, and after nine the view from outside
+        // "stranger.." three ticks after "Release! Thank you", the whirlwind out of the door after seven, and after nine the view from outside
         expect(thanks - placed).toBeGreaterThanOrEqual(4);
         expect(thanks - placed).toBeLessThanOrEqual(6);
         expect(inside).toBe(thanks);
-        expect([says('stranger..'), outside, ...flights].map(tick => tick - thanks)).toEqual([3, 9, 9, 11]);
+        expect([says('stranger..'), outside, ...flights].map(tick => tick - thanks)).toEqual([3, 9, 7, 9, 11]);
         expect(on(o => o.type === 'npc.animation' && o.id === GHOST_ID && Number(o.animation) === GHOST_VANISH)).toEqual([thanks + 7]);
-        expect(whirlwinds).toEqual([[expect.objectContaining({ id: WHIRLWIND, height: 0 })]]);
+        expect(sounds(seen[thanks + 7].observations)).toContain(SHADE_SIGH);
         // Its line stands in the chatbox all the while, with nothing to click
         const playing = seen.slice(thanks, thanks + 15);
         expect(playing.every(each => each.text.includes('Release! Thank you stranger..') && !each.canContinue)).toBe(true);
@@ -285,6 +282,8 @@ describe('The Restless Ghost', () => {
         expect(seen[seen.length - 1].view).toBe('own');
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         expect(server().inventory.has(id('rs:ghosts_skull'))).toBe(false);
+        // The player is left in the crypt's doorway
+        expect([server().position.x, server().position.y]).toEqual([3247, 3193]);
         expect(await varbit(2129)).toBe(1);
         // The altar's corner skeleton lies there again, as 168 of our OSRS recordings have it
         expect([await varbit(2130), await varbit(2128)]).toEqual([1, 0]);

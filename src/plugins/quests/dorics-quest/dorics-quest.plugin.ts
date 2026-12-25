@@ -158,11 +158,15 @@ const notStarted = (player: Player): DialogueTree => [
     ],
 ];
 
+/** Jagex's human_dwarf_recieve and dwarf_hand_over, with the box: a recording's (OSRS, revision 240), as the TSPS project wrote it down. */
+const HANDS_OVER = 3071;
+const TAKES = 3072;
+
 /**
  * Asked for the materials: handed over and paid for when all are carried (completion follows the dialogue), or a
  * reminder of what is still wanted.
  */
-const materials = (player: Player): { tree: DialogueTree; completes: () => boolean } => {
+const materials = (player: Player, npc: Npc): { tree: DialogueTree; completes: () => boolean } => {
     let handedOver = false;
     const asked: DialogueTree = [doric => [Mood.neutral, `Have you got my materials yet, traveller?`]];
     if (!hasMaterials(player)) {
@@ -185,6 +189,12 @@ const materials = (player: Player): { tree: DialogueTree; completes: () => boole
                 `Many thanks! Pass them here, please. I can spare you some coins for your trouble, and please use my anvils any time you want.`,
             ],
             execute(() => {
+                player.playAnimation(HANDS_OVER);
+                npc.playAnimation(TAKES);
+            }),
+            item => ['rs:copper_ore', `You hand the clay, copper, and iron to Doric.`],
+            // Theirs until the box is clicked away, as recorded
+            execute(() => {
                 if (!hasMaterials(player)) {
                     return;
                 }
@@ -195,7 +205,6 @@ const materials = (player: Player): { tree: DialogueTree; completes: () => boole
                 }
                 handedOver = true;
             }),
-            item => ['rs:copper_ore', `You hand the clay, copper, and iron to Doric.`],
         ],
         completes: () => handedOver,
     };
@@ -220,7 +229,7 @@ const talkToDoric: npcInteractionActionHandler = async ({ player, npc }) => {
     if (quest.complete) {
         await talk(player, npc, afterQuest);
     } else if (quest.progress === STARTED) {
-        const { tree, completes } = materials(player);
+        const { tree, completes } = materials(player, npc);
         await talk(player, npc, tree, completes);
     } else {
         await talk(player, npc, notStarted(player));
@@ -240,7 +249,7 @@ const useDoricsAnvil: itemOnObjectActionHandler = async ({ player, object }) => 
         return;
     }
     if (player.getQuest(QUEST_ID).progress === STARTED) {
-        const { tree, completes } = materials(player);
+        const { tree, completes } = materials(player, doric);
         await talk(player, doric, tree, completes);
         return;
     }
