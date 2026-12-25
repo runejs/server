@@ -178,7 +178,7 @@ const LINE_WIDTH = { ACTOR: 381, TEXT: 471 };
  * @param text - The text to wrap.
  * @param type - 'ACTOR' if the widget has a chat-head or an item sprite on the left, 'TEXT' if the dialogue is text only
  */
-function wrapDialogueText(text: string, type: 'ACTOR' | 'TEXT'): string[] {
+export function wrapDialogueText(text: string, type: 'ACTOR' | 'TEXT'): string[] {
     return wrapText(text, LINE_WIDTH[type], DIALOGUE_FONT);
 }
 
