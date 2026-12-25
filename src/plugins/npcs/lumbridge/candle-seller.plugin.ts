@@ -8,7 +8,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 /**
  * The candle seller by the hole into the Lumbridge Swamp caves, since 14 Mar 2005: a lit candle for a thousand coins, and
  * how to make a lantern, which he then offers to explain at once. The words are the OSRS wiki's Transcript:Candle seller
- * (rev 14853336), the faces 2009scape's (community).
+ * (rev 14853336), the faces 2009scape's (community) but where recorded (OSRS 75 t11659).
  */
 const PRICE = 1000;
 
@@ -44,10 +44,10 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         options => [...giveIn, `No thanks, I'd rather curse the darkness.`, RATHER_DARKNESS],
     ];
     await dialogue(participants, [
-        seller => [Mood.happy, `Do you want a lit candle for 1000 gold?`],
+        seller => [Mood.neutral, `Do you want a lit candle for 1000 gold?`],
         options => [
             `Yes please.`,
-            [player => [Mood.happy, `Yes please.`], buy],
+            [player => [Mood.neutral, `Yes please.`], buy],
             `One thousand gold?!`,
             [
                 player => [Mood.shock, `One thousand gold?!`],

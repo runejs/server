@@ -191,13 +191,13 @@ const talks = (stay: Stay, tree: DialogueTree): Promise<boolean> => dialogue([st
 const TASK: DialogueTree = [
     molly => [Mood.neutral, 'Through that door is a room with a cage and a control panel that operates a giant mechanical claw.'],
     molly => [
-        Mood.angry,
+        Mood.neutral,
         'I lured my sister into the room so I could imprison her in the cage by using the claw. The problem is my sister managed to herd some innocent civilians in there with her.',
     ],
     player => [Mood.quiz, 'So what do you need me to do?'],
     molly => [Mood.neutral, 'I need you to go next door and use the claw to catch my sister.'],
-    molly => [Mood.happy, "Once she's in prison, she won't be causing me anymore bother!"],
-    player => [Mood.happy, 'Sounds easy enough to me.'],
+    molly => [Mood.angry, "Once she's in prison, she won't be causing me anymore bother!"],
+    player => [Mood.neutral, 'Sounds easy enough to me.'],
     molly => [
         Mood.happy,
         'Fabulous! Now take a good long look at me because the door will be locked behind you. My twin looks exactly like me, even her clothes!',
@@ -206,12 +206,12 @@ const TASK: DialogueTree = [
         Mood.neutral,
         "One more thing to make your life difficult; the magic powering the claw is running low so you'll only have two attempts to catch her.",
     ],
-    player => [Mood.happy, "I'll do my best then!"],
-    molly => [Mood.quiz, "By the way, would you like me to run through the controls for you, or do you think you'll manage?"],
+    player => [Mood.neutral, "I'll do my best then!"],
+    molly => [Mood.neutral, "By the way, would you like me to run through the controls for you, or do you think you'll manage?"],
     options => [
         'Yes please.',
         [
-            player => [Mood.happy, "Yes please. I mean, it's always best to be prepared, right?"],
+            player => [Mood.neutral, "Yes please. I mean, it's always best to be prepared, right?"],
             molly => [
                 Mood.neutral,
                 "Oh, when you turn the machine on you'll see the glowing mark on the floor where the claw is currently aiming, and you'll see a lever and button on the right hand side of your screen.",
@@ -220,7 +220,7 @@ const TASK: DialogueTree = [
                 Mood.neutral,
                 "To move the claw's current location, click on the direction you want it to move in, as indicated on the right hand panel.",
             ],
-            molly => [Mood.neutral, "You'll know which way the claw will go as the lever will point that way to show you."],
+            molly => [Mood.happy, "You'll know which way the claw will go as the lever will point that way to show you."],
             molly => [
                 Mood.neutral,
                 'When you see someone on top of the glowing mark, then hit the button on the right hand panel, as this will send the claw down to pick them up.',
@@ -239,7 +239,7 @@ const firstTalk = (name: string): DialogueTree => [
     molly => [Mood.happy, 'Thanks for coming!'],
     player => [Mood.angry, "It's not like I had a lot of choice you know!"],
     molly => [Mood.sad, `I'm sorry for abducting you like that, but I really need your help ${name}.`],
-    player => [Mood.quiz, "What's the problem then?"],
+    player => [Mood.neutral, "What's the problem then?"],
     molly => [
         Mood.angry,
         "It's my evil twin sister! She's been galavanting around RuneScape committing crimes and now I'm getting the blame!",
@@ -263,8 +263,8 @@ const talksToMolly: npcInteractionActionHandler = async ({ player }) => {
     if (twins.outcome === 'caught') {
         // It is done whether they hear her out or not
         await talks(stay, [
-            player => [Mood.happy, "Well, I've managed to get her into the cage."],
-            molly => [Mood.happy, "Fantastic! For so many years I've had to put up with her and now she's locked up for good."],
+            player => [Mood.neutral, "Well, I've managed to get her into the cage."],
+            molly => [Mood.laugh, "Fantastic! For so many years I've had to put up with her and now she's locked up for good."],
             molly => [Mood.happy, 'Thank you for all your help. Take this as a reward.'],
         ]);
         over.does(player, KEY, 'caught');
@@ -288,17 +288,17 @@ const throughDoor: objectInteractionActionHandler = async ({ player, object }) =
     const { stay, twins } = found;
     const isWithMolly = player.position.x <= DOOR.at.x;
     if (!isWithMolly && !twins.outcome) {
-        await talks(stay, [molly => [Mood.angry, 'You need to finish grabbing my twin before you come back through!']]);
+        await talks(stay, [molly => [Mood.neutral, 'You need to finish grabbing my twin before you come back through!']]);
         return;
     }
     if (isWithMolly && !twins.isTold && !twins.outcome) {
         await talks(stay, [
-            molly => [Mood.quiz, "Wait! Do you know what you're doing here?"],
+            molly => [Mood.neutral, "Wait! Do you know what you're doing here?"],
             options => [
                 'Yes, I know.',
                 [
-                    player => [Mood.happy, "Yes, I know, I've been here before."],
-                    molly => [Mood.happy, 'Well good luck then!'],
+                    player => [Mood.neutral, "Yes, I know, I've been here before."],
+                    molly => [Mood.neutral, 'Well good luck then!'],
                     execute(() => (twins.isTold = true)),
                 ],
                 "Erm, no I don't actually.",
