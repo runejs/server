@@ -2,6 +2,10 @@ import { gameId } from '@engine/config/item-keys';
 import { questMap } from '@engine/plugins/loader';
 import type { Npc } from '@engine/world/actor/npc';
 import { Quest } from '@engine/world/actor/player/quest';
+import { canStandAt, tileFlagsIn } from '@engine/world/map/standing';
+import { Position } from '@engine/world/position';
+import type { World } from '@engine/world/world';
+import { inMultiwayArea } from '@plugins/combat/core/areas';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { die } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
@@ -27,8 +31,22 @@ const [CANNON, ON_ITS_BASE] = [6, 7];
 /** Its line in the quest tab. */
 const QUEST_LINE = 56;
 const TURN_SOUND = 2877;
-/** Where only two may fight. */
-const COURTYARD = { x: 3222, y: 3218 };
+/** Open country where only two may fight: the first nine tiles by nine with nothing on them, from Lumbridge's swamp on north. */
+const OPEN = 9;
+const lonelyField = (world: World): Position => {
+    for (let x = 3200; x < 3300; x += 3) {
+        for (let y = 3160; y < 3300; y += 3) {
+            const tiles = Array.from({ length: OPEN ** 2 }, (_, i) => new Position(x + (i % OPEN), y + Math.floor(i / OPEN)));
+            if (
+                !tiles.some(inMultiwayArea) &&
+                tiles.every(tile => canStandAt(world.globalInstance, tile) && tileFlagsIn(world.globalInstance, tile.x, tile.y, 0) === 0)
+            ) {
+                return new Position(x + 4, y + 4);
+            }
+        }
+    }
+    throw new Error('No open country found.');
+};
 const FIRE_SOUND = 1667;
 
 describe('the dwarf multicannon', () => {
@@ -160,7 +178,7 @@ describe('the dwarf multicannon', () => {
             self().skills.setLevel('hitpoints', 99);
             seen.push(...(await time.advance(1)).observations);
         }
-        const heard = (id: number) => seen.filter(({ type, soundId }) => type === 'message.PlaySound' && Number(soundId) === id);
+        const heard = (id: number) => seen.filter(({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === id);
         // It turns every tick, and shoots at each of the two but once a round
         expect(heard(TURN_SOUND).length).toBeGreaterThan(36);
         expect(heard(FIRE_SOUND).length).toBeGreaterThanOrEqual(7);
@@ -257,22 +275,16 @@ describe('the dwarf multicannon', () => {
     }, 400_000);
 
     it('holds its fire, and says why, at a monster somebody else is fighting where only two may', async () => {
-        await begin(COURTYARD, [...PARTS, { itemId: BALL, amount: 30 }]);
+        await begin({ x: 3222, y: 3218 }, [...PARTS, { itemId: BALL, amount: 30 }]);
+        const field = lonelyField(scene.world);
+        self().teleport(field);
+        await time.advance(3);
+        scene.removeNpcsInView(field);
         await setUp();
         await add(BALL, CANNON, () => ballsIn(self()) === 30);
-        const goblin = await scene.world.spawnNpc(
-            'rs:goblin',
-            self()
-                .position.copy()
-                .setX(COURTYARD.x)
-                .setY(COURTYARD.y + 4),
-            'SOUTH',
-            0,
-            null,
-            { respawn: false },
-        );
+        const goblin = await scene.world.spawnNpc('rs:goblin', new Position(field.x, field.y + 4), 'SOUTH', 0, null, { respawn: false });
         goblin.freeze(1000);
-        const { player: other, leave } = await placeBystander(scene.world, 'other', goblin.position.copy().setX(COURTYARD.x + 1));
+        const { player: other, leave } = await placeBystander(scene.world, 'other', new Position(field.x + 1, field.y + 4));
         await clickCannon('Fire');
         for (let tick = 0; tick < 24; tick++) {
             goblin.skills.setLevel('hitpoints', 5000);
