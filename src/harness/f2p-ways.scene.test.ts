@@ -1,4 +1,5 @@
 import { Position } from '@engine/world/position';
+import { TRAPDOOR_OPEN_TICKS } from '@plugins/objects/trapdoors/trapdoor.plugin';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -72,11 +73,12 @@ describe("The free towns' ways", () => {
     });
 
     it.each([
-        ["Lumbridge Castle's trapdoor", 14879, 14880, 1],
-        ["the trapdoors to Draynor's sewers", 6434, 6435, 2],
+        ["Lumbridge Castle's trapdoor", 14879, 14880, 1, 'by hand'],
+        // The client offers no Close on these
+        ["the trapdoors to Draynor's sewers", 6434, 6435, 2, 'by themselves'],
     ])(
-        'opens %s, climbs down from every side and out again, and shuts it',
-        async (_, shutId, openId, count) => {
+        'opens %s, climbs down from every side and out again, and finds it shut again',
+        async (_, shutId, openId, count, shuts) => {
             const trapdoors = placedIn(TOWNS, [shutId]);
             expect(trapdoors).toHaveLength(count);
             for (const trapdoor of trapdoors) {
@@ -88,7 +90,13 @@ describe("The free towns' ways", () => {
                 expect(await thereAndBack(scene, player, time, [open])).toEqual([]);
                 self().teleport(at(trapdoor));
                 await time.advance(1);
-                await use(open, 'close', 3);
+                if (shuts === 'by hand') {
+                    await use(open, 'close', 3);
+                }
+                for (let tick = 0; tick < TRAPDOOR_OPEN_TICKS && seen(openId, at(trapdoor)).object; tick++) {
+                    expect(shuts).toBe('by themselves');
+                    await time.advance(1);
+                }
                 expect(seen(openId, at(trapdoor)).object).toBeFalsy();
                 expect(seen(shutId, at(trapdoor)).cacheOriginal).toBe(true);
             }
