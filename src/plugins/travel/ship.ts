@@ -97,7 +97,7 @@ export const setSail = async (player: Player, voyage: Voyage, boarding: string |
     try {
         await player.delayManager.scriptDelay(voyage.delay ?? VOYAGE_DELAY);
     } catch {
-        // The player left the world at sea; they log back in where they boarded
+        // Taken out of the world at sea by a stop of the server, which waits for nobody: they log back in where they boarded
         return false;
     }
     befell.forEach(message => player.sendMessage(message));

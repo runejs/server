@@ -23,7 +23,12 @@ export default {
             points: 1,
             journalHandler: THE_KNIGHTS_SWORD_JOURNAL,
             onComplete: {
-                questCompleteWidget: { rewardText: ['12,725 Smithing XP'], itemId: gameId(BLURITE_SWORD), modelZoom: 200 },
+                questCompleteWidget: {
+                    rewardText: ['12,725 Smithing XP'],
+                    itemId: gameId(BLURITE_SWORD),
+                    modelZoom: 200,
+                    jingle: 'rs:quest_complete_2',
+                },
                 giveRewards: (player: Player): void => player.skills.smithing.addExp(REWARD_SMITHING_XP),
             },
         }),

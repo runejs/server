@@ -188,6 +188,9 @@ export const cutsceneProblems = (cutscene: Cutscene): string[] => {
         if (ref === PLAYER && step.despawn !== undefined) {
             problem(where, 'the player cannot be taken off the stage');
         }
+        if (step.hidden !== undefined && ref !== PLAYER) {
+            problem(`${where}.hidden`, 'only the player can be hidden; an NPC enters late or despawns');
+        }
         if (step.exactMove) {
             if (ref !== PLAYER) {
                 problem(`${where}.exactMove`, 'only the player can be moved exactly; an NPC walks, runs or teleports');
