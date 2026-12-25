@@ -3503,7 +3503,8 @@
             "speed": 6,
             "attack": 19,
             "strength": 8,
-            "ranged": 8
+            "ranged": 0,
+            "ranged_strength": 8
         },
         "defensive_stats": {
             "stab": 18,
@@ -3518,15 +3519,21 @@
             "death": 836
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 10,
+            "projectile": {
+                "launch": 18,
+                "travel": 9,
+                "profile": "arrow"
+            },
             "max_range": 20,
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 516,
                 "death": 512
-            }
+            },
+            "___unverified": "UNVERIFIED (CB-67): a ranged strength of 8, for up to 6, is Lost City 377's, as the archer's in the same clothes; the OSRS wiki says he hits up to 4, which 40 in Ranged cannot give with any arrow. A film or recording of one shooting would settle it."
         },
         "drop_table": [
             {
@@ -3720,7 +3727,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 16
+            "ranged": 0,
+            "ranged_strength": 16
         },
         "defensive_stats": {
             "magic": 6,
@@ -3732,15 +3740,21 @@
             "death": 836
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 18,
+                "travel": 9,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:iron_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 516,
                 "death": 512
             }
@@ -3782,7 +3796,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 22
+            "ranged": 0,
+            "ranged_strength": 22
         },
         "defensive_stats": {
             "magic": 24,
@@ -3794,15 +3809,21 @@
             "death": 836
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 20,
+                "travel": 11,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:steel_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 516,
                 "death": 512
             }
@@ -3844,7 +3865,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 31
+            "ranged": 0,
+            "ranged_strength": 31
         },
         "defensive_stats": {
             "magic": 20,
@@ -3856,15 +3878,21 @@
             "death": 836
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 21,
+                "travel": 12,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:mithril_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 516,
                 "death": 512
             }
@@ -3906,7 +3934,8 @@
         },
         "offensive_stats": {
             "speed": 6,
-            "ranged": 49
+            "ranged": 0,
+            "ranged_strength": 49
         },
         "defensive_stats": {
             "magic": 34,
@@ -3918,15 +3947,21 @@
             "death": 836
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 11,
+            "projectile": {
+                "launch": 22,
+                "travel": 13,
+                "profile": "arrow"
+            },
+            "ammunition": "rs:adamant_arrow",
             "max_range": 11,
             "aggressive": true,
             "aggression_radius": 11,
             "hunts_any_level": true,
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 516,
                 "death": 512
             }
