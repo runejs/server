@@ -6,6 +6,7 @@ import { onDoorAxis, walkThroughDoor } from './walk-through-door';
  * rather than opened for good. The beggar who waits by it is Merlin's Crystal's.
  */
 const DOOR = 'rs:object/59';
+/** `inactiveposhdoor`, as OSRS records it (cap465 t9419, there 1542). */
 const DOOR_LEAF = 1535;
 
 const throughDoor = ({ player, object }: ObjectInteractionAction): Promise<void> =>
