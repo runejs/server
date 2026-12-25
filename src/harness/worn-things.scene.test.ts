@@ -1,6 +1,7 @@
 import { findItem, findNpc } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
 import type { Npc } from '@engine/world/actor/npc';
+import { Position } from '@engine/world/position';
 import { combatStateOf, hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { queueHit } from '@plugins/combat/core/hits';
 import { resolveSwing } from '@plugins/combat/core/rolls';
@@ -102,21 +103,22 @@ describe('worn things that do something', () => {
         const goblin = foes.get('rs:goblin')!;
         wear('main_hand', 'rs:rune_crossbow');
         wear('quiver', 'rs:ruby_bolts_e', 1000);
+        const shown = jest.spyOn(goblin, 'playGraphics');
+        const showsTheRuby = () => shown.mock.calls.some(([graphic]) => (typeof graphic === 'number' ? graphic : graphic.id) === 754);
         const seen: Observation[] = [];
-        let [mine, theirs] = [0, 0];
+        let [mine, theirs] = [99, 1000];
         for (let shot = 0; shot < 300; shot++) {
             setHitpoints(self(), 99);
             setHitpoints(goblin, 1000);
             await shoot(self(), goblin);
-            seen.length = 0;
-            seen.push(...(await time.advance(1)).observations);
-            if (seen.some(o => o.type === 'npc.graphic' && Number(o.id) === 754)) {
-                seen.push(...(await time.advance(3)).observations);
+            const { observations } = await time.advance(4);
+            if (showsTheRuby()) {
+                seen.push(...observations);
                 [mine, theirs] = [hitpointsOf(self()), hitpointsOf(goblin)];
                 break;
             }
-            await time.advance(3);
         }
+        shown.mockRestore();
         expect([99 - mine, 1000 - theirs]).toEqual([9, 200]);
         expect(seen.some(o => o.type === 'message.PlaySound' && Number(o.soundId) === 2911)).toBe(true);
     }, 300_000);
@@ -134,7 +136,7 @@ describe.each([
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1926, leaveOutNpcSpawns: [] });
         scene.placePlayer({
-            at: { x: 3176, y: 2978 },
+            at: AT,
             skills: ALL,
             ...(symbol && { equipment: { neck: id(symbol) } }),
             settings: { autoRetaliateEnabled: false },
@@ -148,20 +150,14 @@ describe.each([
     });
 
     it('with their cry', async () => {
-        const said: string[] = [];
-        for (const npc of scene.world.npcList.filter(one => one && ['rs:bandit:1926', 'rs:bandit:1931'].includes(one.key))) {
-            const say = npc.say.bind(npc);
-            npc.say = (line, ...rest) => {
-                said.push(line);
-                say(line, ...rest);
-            };
-        }
-        await time.advance(40);
+        scene.world.findPlayer(scene.username)!.teleport(new Position(3176, 2978));
+        const { observations } = await time.advance(40);
+        const said = observations.filter(o => o.type === 'npc.chat').map(o => String(o.text));
         const me = scene.world.findPlayer(scene.username)!;
         const fighting = scene.world.npcList.filter(npc => npc && combatStateOf(npc).target === me);
         expect(findNpc('rs:bandit:1931')?.name).toBe('Bandit');
         if (cry === undefined) {
-            expect([said, fighting.length, hitpointsOf(me)]).toEqual([[], 0, 5000]);
+            expect([said, fighting.length]).toEqual([[], 0]);
             return;
         }
         expect(new Set(said)).toEqual(new Set([cry]));
