@@ -234,6 +234,8 @@ describe('the Stronghold of Security, Vault of War', () => {
             const minotaur = await beside('rs:minotaur');
             await time.advance(10);
             expect(combatStateOf(minotaur).target).not.toBe(self());
+            // He strolls about, out of the view too: he is walked up to and struck where he stands by now
+            await goTo(minotaur.position.x, minotaur.position.y);
             await player.click(`npc:${minotaur.worldIndex}`, 'Attack');
             await turnsOnPlayer(minotaur, 20);
         });
