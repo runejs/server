@@ -10,7 +10,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
-import { answer, asked } from './util/door-questions';
+import { answer, asked, whereDoorsAsk } from './util/door-questions';
 
 /**
  * The Stronghold of Security's third floor: the way down to it, its doors, its two vines up, the Box of Health and the portal to it, and a
@@ -72,15 +72,18 @@ describe('the Stronghold of Security, Pit of Pestilence', () => {
         expect(at()).toBe(START);
     });
 
-    it('has an Oozing Barrier that asks', async () => {
-        await goTo(2125, 5288);
-        await player.click('object:16089@2124,5288', 'Open');
-        await answer(chat, time, await asked(chat), true);
-        expect(await chat.text()).toContain('Oozing Barrier');
-        await chat.click('Click here to continue');
-        await time.advance(3);
-        expect(at()).toBe('2123,5288');
-    });
+    it(
+        'has an Oozing Barrier that asks',
+        whereDoorsAsk(async () => {
+            await goTo(2125, 5288);
+            await player.click('object:16089@2124,5288', 'Open');
+            await answer(chat, time, await asked(chat), true);
+            expect(await chat.text()).toContain('Oozing Barrier');
+            await chat.click('Click here to continue');
+            await time.advance(3);
+            expect(at()).toBe('2123,5288');
+        }),
+    );
 
     it('heals and rewards who opens the Box of Health, and opens its portal to them', async () => {
         await usePortal();

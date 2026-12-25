@@ -92,7 +92,7 @@ const incredible = (player: Player): DialogueTree => [
     wizard => [Mood.shock, `Wow! This is... incredible!`],
     wizard => [
         Mood.shock,
-        `Th-this talisman you brought me...! It is the last piece of the puzzle, I think! Finally! The legacy of our ancestors... it will return to us once more!`,
+        `Th-this talisman you brought me...! It is the last piece\nof the puzzle, I think! Finally! The legacy of our\nancestors... it will return to us once more!`,
     ],
     wizard => [
         Mood.neutral,
@@ -112,7 +112,7 @@ const incredible = (player: Player): DialogueTree => [
     ],
     wizard => [
         Mood.neutral,
-        `original Wizards' Tower all of those centuries ago! My research, combined with this mysterious talisman... I cannot believe the answer to the mysteries is so close now!`,
+        `original Wizards' Tower all of those centuries\nago! My research, combined with this mysterious\ntalisman... I cannot believe the answer to\nthe mysteries is so close now!`,
     ],
     wizard => [Mood.neutral, `Do this thing for me ${player.displayName}. Be rewarded in a way you can never imagine.`],
     options => [
@@ -121,7 +121,7 @@ const incredible = (player: Player): DialogueTree => [
             player => [Mood.neutral, `Yes, certainly.`],
             wizard => [
                 Mood.neutral,
-                `Take this package, and head directly North from here, through Draynor village, until you reach the Barbarian Village. Then head East from there until you reach Varrock.`,
+                `Take this package, and head directly North\nfrom here, through Draynor village, until you reach\nthe Barbarian Village. Then head East from there\nuntil you reach Varrock.`,
             ],
             wizard => [
                 Mood.neutral,
@@ -171,14 +171,14 @@ const handOverTalisman = (player: Player): DialogueTree => {
 
 const lookingForTheHeadWizard = (player: Player): DialogueTree => [
     player => [Mood.quiz, `I'm looking for the head wizard.`],
-    wizard => [Mood.quiz, `Oh you are, are you? And just why would you be doing that?`],
+    wizard => [Mood.quiz, `Oh you are, are you?\nAnd just why would you be doing that?`],
     player => [
         Mood.neutral,
         `The Duke of Lumbridge sent me to find him. I have this weird talisman he found. He said the head wizard would be very interested in it.`,
     ],
     wizard => [
         Mood.neutral,
-        `Did he now? HmmmMMMMMmmmmm. Well that IS interesting. Hand it over then adventurer, let me see what all the hubbub about it is. Just some amulet I'll wager.`,
+        `Did he now? HmmmMMMMMmmmmm.\nWell that IS interesting. Hand it over then adventurer,\nlet me see what all the hubbub about it is.\nJust some amulet I'll wager.`,
     ],
     options => [
         `Ok, here you are.`,
@@ -281,11 +281,13 @@ const theSecret: DialogueTree = [
     ],
     wizard => [
         Mood.neutral,
-        `Now as you may or may not know, many centuries ago, the wizards at this Tower learnt the secret of creating Rune Stones, which allowed us to cast Magic very easily.`,
+        `Now as you may or may not know, many\ncenturies ago, the wizards at this Tower\nlearnt the secret of creating Rune Stones, which\nallowed us to cast Magic very easily.`,
     ],
     wizard => [
         Mood.neutral,
-        `When this Tower was burnt down the secret of creating runes was lost to us for all time... except it wasn't. Some months ago, while searching these ruins for information from old days,`,
+        // UNVERIFIED (CW-115): "the old days", and "this spell, I saw" further on, as on two films (khWXGF8spNs, 21 July 2007, 3:34 and 3:40;
+        // gJPNBdiyTCA, 18 May 2008); Lost City 377 lacks "the" and the comma. A film of 2006 would settle it.
+        `When this Tower was burnt down the secret of creating runes was lost to us for all time... except it wasn't. Some months ago, while searching these ruins for information from the old days,`,
     ],
     wizard => [
         Mood.neutral,
@@ -293,15 +295,15 @@ const theSecret: DialogueTree = [
     ],
     wizard => [
         Mood.neutral,
-        `This rock was called the 'Rune Essence' by the magicians who studied its powers. Apparently, by simply breaking a chunk from it, a Rune Stone could be fashioned very quickly and easily at certain`,
+        `This rock was called the 'Rune Essence' by the\nmagicians who studied its powers. Apparently, by simply\nbreaking a chunk from it, a Rune Stone could be\nfashioned very quickly and easily at certain`,
     ],
     wizard => [
         Mood.neutral,
-        `elemental altars that were scattered across the land back then. Now, this is an interesting little piece of history, but not much use to us as modern wizards without access to the Rune Essence,`,
+        `elemental altars that were scattered across the land\nback then. Now, this is an interesting little piece of\nhistory, but not much use to us as modern wizards\nwithout access to the Rune Essence,`,
     ],
     wizard => [
         Mood.neutral,
-        `or these elemental altars. This is where you and Aubury come into this story. A few weeks back, Aubury discovered in a standard delivery of runes to his store, a parchment detailing a`,
+        `or these elemental altars. This is where you and\nAubury come into this story. A few weeks back,\nAubury discovered in a standard delivery of runes\nto his store, a parchment detailing a`,
     ],
     wizard => [
         Mood.neutral,
@@ -309,20 +311,20 @@ const theSecret: DialogueTree = [
     ],
     wizard => [
         Mood.neutral,
-        `As I'm sure you have now guessed, he had discovered a portal leading to the mythical Rune Essence. As soon as he told me of this spell I saw the importance of his find,`,
+        `As I'm sure you have now guessed, he had discovered a portal leading to the mythical Rune Essence. As soon as he told me of this spell, I saw the importance of his find,`,
     ],
     wizard => [
         Mood.neutral,
-        `for if we could but find the elemental altars spoken of in the ancient texts, we would once more be able to create runes as our ancestors had done! It would be the saviour of the wizards' art!`,
+        `for if we could but find the elemental altars spoken\nof in the ancient texts, we would once more be able\nto create runes as our ancestors had done! It would\nbe the saviour of the wizards' art!`,
     ],
-    player => [Mood.neutral, `I'm still not sure how I fit into this little story of yours...`],
+    player => [Mood.neutral, `I'm still not sure how I fit into\nthis little story of yours...`],
     wizard => [
         Mood.neutral,
-        `You haven't guessed? This talisman you brought me... it is the key to the elemental altar of air! When you hold it next, it will direct you towards`,
+        `You haven't guessed? This talisman you brought me...\nit is the key to the elemental altar of air! When\nyou hold it next, it will direct you towards`,
     ],
     wizard => [
         Mood.neutral,
-        `the entrance to the long forgotten Air Altar! By bringing pieces of the Rune Essence to the Air Temple, you will be able to fashion your own Air Runes!`,
+        `the entrance to the long forgotten Air Altar! By\nbringing pieces of the Rune Essence to the Air Temple,\nyou will be able to fashion your own Air Runes!`,
     ],
     wizard => [
         Mood.neutral,
@@ -334,34 +336,34 @@ const theSecret: DialogueTree = [
     ],
     wizard => [
         Mood.neutral,
-        `I will keep the teleport skill to the Rune Essence a closely guarded secret, shared only by myself and those Magic users around the world whom I trust enough to keep it.`,
+        `I will keep the teleport skill to the Rune Essence\na closely guarded secret, shared only by myself\nand those Magic users around the world\nwhom I trust enough to keep it.`,
     ],
     wizard => [
         Mood.neutral,
-        `This means that if any evil power should discover the talismans required to enter the elemental temples, we will be able to prevent their access to the Rune Essence and prevent`,
+        `This means that if any evil power should discover\nthe talismans required to enter the elemental\ntemples, we will be able to prevent their access\nto the Rune Essence and prevent`,
     ],
     wizard => [
         Mood.neutral,
-        `tragedy befalling this world. I know not where the temples are located, nor do I know where the talismans have been scattered to in this land, but I now`,
+        `tragedy befalling this world. I know not where the\ntemples are located, nor do I know where the talismans\nhave been scattered to in this land, but I now`,
     ],
     wizard => [
         Mood.neutral,
-        `return your Air Talisman to you. Find the Air Temple, and you will be able to charge your Rune Essences to become Air Runes at will. Any time`,
+        `return your Air Talisman to you. Find the Air\nTemple, and you will be able to charge your Rune\nEssences to become Air Runes at will. Any time`,
     ],
     wizard => [
         Mood.neutral,
-        `you wish to visit the Rune Essence, speak to me or Aubury and we will open a portal to that mystical place for you to visit.`,
+        `you wish to visit the Rune Essence, speak to me\nor Aubury and we will open a portal to that\nmystical place for you to visit.`,
     ],
-    player => [Mood.neutral, `So only you and Aubury know the teleport spell to the Rune Essence?`],
+    player => [Mood.neutral, `So only you and Aubury know the teleport\nspell to the Rune Essence?`],
     wizard => [
         Mood.neutral,
-        `No... there are others... whom I will tell of your authorisation to visit that place. When you speak to them, they will know you, and grant you access to that place when asked.`,
+        `No... there are others... whom I will tell of your\nauthorisation to visit that place. When you speak\nto them, they will know you, and grant you\naccess to that place when asked.`,
     ],
     wizard => [
         Mood.neutral,
-        `Use the Air Talisman to locate the air temple, and use any further talismans you find to locate the other missing elemental temples. Now... my research notes please?`,
+        `Use the Air Talisman to locate the air temple,\nand use any further talismans you find to locate\nthe other missing elemental temples.\nNow... my research notes please?`,
     ],
-    text => `You hand the head wizard the research notes. He hands you back the Air Talisman.`,
+    text => `You hand the head wizard the research notes.\nHe hands you back the Air Talisman.`,
 ];
 
 /**
@@ -372,7 +374,7 @@ const notesBack = (player: Player): { tree: DialogueTree; completes: () => boole
     let handedOver = false;
     const asked: DialogueTree = [
         ...deliveredYet(player),
-        player => [Mood.neutral, `Yes, I have. He gave me some research notes to pass on to you.`],
+        player => [Mood.neutral, `Yes, I have. He gave me some research notes\nto pass on to you.`],
         wizard => [Mood.neutral, `May I have his notes then?`],
     ];
     if (!ownsAnywhere(player, NOTES)) {
@@ -410,7 +412,7 @@ const notesBack = (player: Player): { tree: DialogueTree; completes: () => boole
 export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = stageOf(player);
     const greeting: DialogueTree = [
-        wizard => [Mood.neutral, `Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?`],
+        wizard => [Mood.neutral, `Welcome adventurer, to the world renowned\nWizards' Tower. How may I help you?`],
     ];
     let completes = () => false;
     let teleport = false;

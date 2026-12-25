@@ -8,7 +8,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
-import { answer, asked } from './util/door-questions';
+import { answer, asked, whereDoorsAsk } from './util/door-questions';
 
 /**
  * The Stronghold of Security's last floor: the way down to it, its doors, the Cradle of Life for one who comes first, who swaps their boots
@@ -85,15 +85,18 @@ describe('the Stronghold of Security, Sepulchre of Death', () => {
         expect(at()).toBe(START);
     });
 
-    it('has a Portal of Death that asks', async () => {
-        await goTo(2356, 5221);
-        await player.click('object:16043@2356,5221', 'Open');
-        await answer(chat, time, await asked(chat), true);
-        expect(await chat.text()).toContain('Portal of Death');
-        await chat.click('Click here to continue');
-        await time.advance(3);
-        expect(at()).toBe('2356,5222');
-    });
+    it(
+        'has a Portal of Death that asks',
+        whereDoorsAsk(async () => {
+            await goTo(2356, 5221);
+            await player.click('object:16043@2356,5221', 'Open');
+            await answer(chat, time, await asked(chat), true);
+            expect(await chat.text()).toContain('Portal of Death');
+            await chat.click('Click here to continue');
+            await time.advance(3);
+            expect(at()).toBe('2356,5222');
+        }),
+    );
 
     it('gives a pair of boots and the last emote at the Cradle of Life, and opens its portal', async () => {
         await usePortal();

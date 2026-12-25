@@ -37,7 +37,8 @@ export const talkToSirVyvin: npcInteractionActionHandler = async ({ player, npc 
                             `We are the White Knights of Falador. We are the most powerful order of knights in the land. We are helping the king Vallance rule the kingdom as he is getting old and tired.`,
                         ],
                     ],
-                    `Can I distract you for a minute?`,
+                    // UNVERIFIED (CW-115): "just", on film (B4LAIfKVFXc, 1 January 2008, 2:05); not in Lost City 377. A film of 2006 would settle it.
+                    `Can I just distract you for a minute?`,
                     [
                         player => [
                             Mood.happy,

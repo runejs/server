@@ -34,10 +34,10 @@ export const doorSays = (player: Player, { npc, name }: Speaker, lines: string[]
         lines.map(line => door => [Emote.TALKING_DOOR, line]),
     );
 
-/** Asks one question. Whether the answer lets the player through; undefined when they leave off. */
+/** Asks one question. Whether the answer lets the player through; undefined when they leave off, in the middle of its reply too. */
 export const answersTheDoor = async (player: Player, { npc, name }: Speaker): Promise<boolean | undefined> => {
     const { ask, choices } = QUESTIONS[randomBetween(0, QUESTIONS.length - 1)];
-    let passes = false;
+    let passes: boolean | undefined;
     const tree: DialogueTree = [
         door => [Emote.TALKING_DOOR, `To pass you must answer me this: ${ask}`],
         options =>
@@ -51,6 +51,6 @@ export const answersTheDoor = async (player: Player, { npc, name }: Speaker): Pr
                 ],
             ]),
     ];
-    const heardOut = await dialogue([player, { npc, key: 'door', name }], tree);
-    return heardOut ? passes : undefined;
+    await dialogue([player, { npc, key: 'door', name }], tree);
+    return passes;
 };

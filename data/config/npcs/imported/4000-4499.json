@@ -13077,6 +13077,9 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) has nothing for the ghosts of 19 and 29, and the OSRS wiki has only what came after 2006 for this one"
+        },
         "respawn_time": 40,
         "skills": {
             "hitpoints": 80,
@@ -13131,6 +13134,9 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) has nothing for the ghosts of 19 and 29, and the OSRS wiki has only what came after 2006 for this one"
+        },
         "respawn_time": 40,
         "skills": {
             "hitpoints": 75,
@@ -14577,6 +14583,9 @@
             "colours": [[10258, 8084]]
         },
         "killable": true,
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) has nothing for the giant spiders of 2 and 27, and the OSRS wiki has only what came after 2006 for this one"
+        },
         "respawn_time": 25,
         "skills": {
             "hitpoints": 50,
@@ -14629,6 +14638,9 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
+        "___nothing": {
+            "drops": "tip.it's page of 12 October 2006 (research/captures/tipit_2006) lists nothing, and the OSRS wiki only what came after 2006"
+        },
         "respawn_time": 27,
         "skills": {
             "hitpoints": 22,
@@ -14681,6 +14693,9 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) has nothing for the scorpions of 14 and 38, and the OSRS wiki has only what came after 2006 for this one"
+        },
         "respawn_time": 22,
         "skills": {
             "hitpoints": 55,
@@ -14735,6 +14750,9 @@
             "options": [null, "Attack", null, null, null]
         },
         "killable": true,
+        "___nothing": {
+            "drops": "tip.it's bestiary, October 2006 (research/captures/tipit_2006) has nothing for the scorpions of 14 and 38, and the OSRS wiki has only what came after 2006 for this one"
+        },
         "respawn_time": 25,
         "skills": {
             "hitpoints": 37,
