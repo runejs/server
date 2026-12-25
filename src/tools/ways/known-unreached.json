@@ -10,7 +10,8 @@
         "37_55": ["object 1281"],
         "37_56": ["object 1281"],
         "37_75 round the nature altar": ["object 1281"],
-        "40_49 above the Fight Arena": ["rs:khazard_guard","rs:khazard_guard:254"],
+        "38_69 Zanaris": ["rs:fairy"],
+        "40_49 above the Fight Arena": ["rs:khazard_guard", "rs:khazard_guard:254"],
         "40_51 Ardougne Zoo and its walls": ["rs:archer","rs:monkey","rs:wolf"],
         "40_53": ["rs:duck","rs:duck:45"],
         "40_54": ["object 1308"],
@@ -176,12 +177,6 @@
         "44_45 Kharazi Jungle": ["object 2887","object 2889","object 2890","object 2892","object 2893","object 9036","rs:jungle_savage","rs:jungle_wolf","rs:oomlie_bird"],
         "45_45 Kharazi Jungle": ["object 2887","object 2889","object 2890","object 2892","object 2893","object 9036","rs:jungle_savage","rs:jungle_wolf","rs:oomlie_bird","rs:snake"]
     },
-    "quest: Lost City": {
-        "33_75 the cosmic altar": ["object 2471","object 2484"],
-        "37_69 Zanaris": ["object 1281","object 1309","object 12100","rs:banker:498","rs:fairy","rs:fairy_shop_assistant","rs:fairy_shop_keeper","rs:fungi","rs:otherworldly_being"],
-        "38_68 Zanaris": ["object 11946","object 11947","object 11948","object 11949","object 11950","object 11951","object 11952","object 11953","object 11954","object 11955","object 11956","object 11963","object 11964","rs:baby_black_dragon","rs:black_dragon"],
-        "38_69 Zanaris": ["object 1281","object 1309","rs:chaeldar","rs:cow:3309","rs:fairy","rs:irksol","rs:jukat"]
-    },
     "quest: Lunar Diplomacy": {
         "32_61 Lunar Isle": ["object 2646","object 16700","rs:baba_yaga","rs:melana_moonlander","rs:rimae_sirsalis"],
         "33_60 Lunar Isle": ["object 2646","object 17010"],
@@ -220,15 +215,13 @@
     "quest: Observatory Quest": {
         "37_147 the Observatory's dungeon": ["rs:goblin","rs:goblin_guard","rs:goblin_with_spear","rs:rat"]
     },
-    "quest: Priest in Peril": {
-        "53_54 Paterdomus": ["object 409","rs:monk_of_zamorak:1044","rs:monk_of_zamorak:1045","rs:monk_of_zamorak:1046"]
-    },
     "quest: Ratcatchers": {
         "30_73 Keldagrim's rat pits": ["rs:rat"],
         "44_79 a mansion": ["object 1281","object 1309"],
         "46_150 Port Sarim's rat pits": ["rs:rat"]
     },
     "quest: Recipe for Disaster": {
+        "38_68 the Evil Chicken's lair": ["object 11946","object 11947","object 11948","object 11949","object 11950","object 11951","object 11952","object 11953","object 11954","object 11955","object 11956","object 11963","object 11964","rs:baby_black_dragon","rs:black_dragon"],
         "46_148 the mogres' sea bed": ["rs:crab:3421","rs:crab:3424","rs:mudskipper","rs:mudskipper:3423"],
         "47_85": ["rs:big_snake"],
         "48_154 Evil Dave's cellar": ["rs:giant_rat","rs:Giant_rat"]

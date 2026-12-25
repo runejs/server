@@ -17,7 +17,7 @@ import { clearSkull, isSkulled } from './core/skull';
  */
 const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
     // With the comma since about June 2006: on film from 17 June (xxizkIGyjRY) to 30 October 2006 (immv11gGxyo); without it until 16 June
-    player.sendMessage('Oh dear, you are dead!');
+    player.sendMessage(rules.says ?? 'Oh dear, you are dead!');
     const jingle = jingleEvents.death();
     if (jingle) {
         player.music.jingle(jingle);

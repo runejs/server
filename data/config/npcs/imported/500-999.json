@@ -2858,6 +2858,9 @@
             "death": 126
         },
         "combat": {
+            "falls_after": 2,
+            "death_ticks": 3,
+            "___falls_after": "From the last blow, by a spell, its own block plays out, it falls 1.2 seconds on, and it is gone with the box 3.0 seconds on: films of 12 and 18 March 2013 (N1KQVyVwFyA, 7:54.9 to 7:57.9; _Vly6Ed2PlE, 9:08.9 to 9:11.9).",
             "type": "melee",
             "attack_type": "crush",
             "max_range": 7,
