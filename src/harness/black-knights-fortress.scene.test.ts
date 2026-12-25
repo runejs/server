@@ -34,6 +34,8 @@ describe("Black Knights' Fortress", () => {
     const BY_AMIK = { x: 2958, y: 3337, level: 2 };
     /** South of the guards' entrance, outside the fortress. */
     const OUTSIDE_ENTRANCE = { x: 3016, y: 3511, level: 0 };
+    /** West of the entrance's own tile: from here the door is stepped to first, and is heard two ticks before it opens. */
+    const BESIDE_ENTRANCE = { x: 3015, y: 3514, level: 0 };
     /** In the guards' hall, west of the door to the knights' meeting. */
     const BEFORE_THE_LARGE_DOORS = { x: 3005, y: 3516, level: 0 };
     const BY_MEETING_DOOR = { x: 3018, y: 3515, level: 0 };
@@ -325,6 +327,7 @@ describe("Black Knights' Fortress", () => {
         await operate('Sturdy door', { x: 3016, y: 3514 }, 'Open');
         expect(at()).toBe('3016,3514,0');
         expect(await talkTo('Fortress Guard')).toContain('Hey! Get back on duty!');
+        await goTo(BESIDE_ENTRANCE);
         // The door and the wall as OSRS recorded them (1698): their open leaves for two ticks, and their own sounds
         const { seen } = await observing(async () => {
             await operate('Sturdy door', { x: 3016, y: 3514 }, 'Open');
@@ -461,7 +464,8 @@ describe("Black Knights' Fortress", () => {
                 blacks.push(lasts);
             }
         });
-        expect(blacks).toEqual([2, 1]);
+        // Black from the seventh tick after the throw to the fourteenth (RVpmQL_ZljY, 12 March 2013, 7:13 to 7:18.6; a recording the same)
+        expect(blacks).toEqual([7, 1]);
         expect(minimap.mock.calls.map(([state]) => state)).toEqual([MinimapState.BLACK, MinimapState.BLACK, MinimapState.NORMAL]);
         const tabsBack = tabs.mock.calls.findIndex(([, widget]) => widget !== null);
         expect(tabsBack).toBe(2 * Object.values(tabIndex).length);
@@ -474,12 +478,15 @@ describe("Black Knights' Fortress", () => {
         // The films' sounds of 2013, in order: BK_throw_cabbage, BK_cabbage_hit, BK_cabbage_land, BK_cauldron_bubbles
         const sounds = ofType(seen, 'message.PlaySound', 'soundId').map(shown => shown.id);
         expect(sounds.filter(sound => [1420, 1414, 1416, 333, 1415, 1419, 1418].includes(sound))).toEqual([1420, 1414, 1416, 1415]);
-        // The Ruined Potion jingle (5), as the scene's camera takes over
+        // The Ruined Potion jingle (5), as the scene below is there, eight ticks after the throw; its camera two later, the witch's words sixteen
         const jingle = ofType(seen, 'message.PlayQuickSong', 'songId');
         expect(jingle.map(shown => shown.id)).toEqual([5]);
         // The area's music stops under it: the song "silence" (147), as recorded
         expect(ofType(seen, 'message.PlaySong', 'songId')).toContainEqual({ tick: jingle[0].tick, id: 147 });
-        expect(seen.some(o => o.type.startsWith('message.Cutscene') && o.tick === jingle[0].tick)).toBe(true);
+        const since = (tick: number | undefined) => (tick === undefined ? undefined : tick - jingle[0].tick);
+        expect(since(ofType(seen, 'self.animation').find(shown => shown.id === 4553)?.tick)).toBe(-8);
+        expect(since(seen.find(o => o.type.startsWith('message.Cutscene') && o.tick >= jingle[0].tick)?.tick)).toBe(2);
+        expect(since(seen.find(o => o.type === 'message.ShowChatboxWidget' && o.tick >= jingle[0].tick)?.tick)).toBe(16);
         // The witch cries and the captain panics
         const npcAnims = seen.filter(o => o.type === 'npc.animation').map(o => Number(o.animation));
         expect(npcAnims).toEqual(expect.arrayContaining([860, 2105]));

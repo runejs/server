@@ -62,6 +62,11 @@ export const isPerforming = (npc: Npc): boolean => performing.has(npc);
 
 // The fade's darkness levels, lightest to black, one a tick
 const DARKNESS_STEPS = 4;
+/** The next level on the way to black in so many ticks: fewer than the levels leave out the ones between. */
+const darkerThan = (level: number, ticks: number): number => {
+    const levels = Array.from({ length: ticks }, (_, tick) => Math.round(1 + (tick * (DARKNESS_STEPS - 1)) / (ticks - 1)));
+    return levels.find(each => each > level) ?? DARKNESS_STEPS;
+};
 // How long a walk may run over its distance when it has no budget of its own
 const WALK_GRACE_TICKS = 2;
 // How long a cutscene's song plays on after it ends, for a fight that follows it to take the music over seamlessly
@@ -139,6 +144,8 @@ class CutsceneRun {
     private readonly aborted: Promise<void>;
     private signalAbort!: () => void;
     private darkness = 0;
+    // Whether the player has clicked a line away in the tick that is being played
+    private clickedOn = false;
     private fading: 'in' | 'out' | null = null;
     // The player's own NPC look before a `transform` step gave them another, put back when the cutscene is over
     private ownLook: { npc: number | undefined } | null = null;
@@ -230,8 +237,13 @@ class CutsceneRun {
 
     private async fadeFully(direction: 'in' | 'out'): Promise<void> {
         this.fading = direction;
-        for (let step = 0; step < DARKNESS_STEPS && !this.abortedBy; step++) {
+        const ticks = direction === 'out' ? (this.cutscene.darkAfter ?? DARKNESS_STEPS) : DARKNESS_STEPS;
+        for (let step = 0; step < ticks && !this.abortedBy; step++) {
             this.stepFade();
+            if (direction === 'in' && this.darkness === 0) {
+                // Light again: nothing more to wait for
+                break;
+            }
             await this.tick();
         }
         this.fading = null;
@@ -239,7 +251,7 @@ class CutsceneRun {
 
     private stepFade(): void {
         if (this.fading === 'out' && this.darkness < DARKNESS_STEPS) {
-            this.darkness++;
+            this.darkness = darkerThan(this.darkness, this.cutscene.darkAfter ?? DARKNESS_STEPS);
         } else if (this.fading === 'in' && this.darkness > 0) {
             this.darkness--;
         } else {
@@ -302,6 +314,7 @@ class CutsceneRun {
                     await this.spawn(name);
                 }
             }
+            this.clickedOn = false;
             const now: Step[] = [];
             while (next < steps.length && steps[next].at === clock) {
                 now.push(steps[next++]);
@@ -314,6 +327,10 @@ class CutsceneRun {
                 await this.playStep(step);
             }
             this.settleWalks(clock);
+            if (clock === length - 1 && this.clickedOn && !this.fading) {
+                // What follows its last word follows in the tick of the click
+                return;
+            }
             if (this.fading) {
                 this.stepFade();
             }
@@ -523,6 +540,7 @@ class CutsceneRun {
             if (!shown || this.abortedBy) {
                 return;
             }
+            this.clickedOn = !options;
         }
     }
 
@@ -708,7 +726,12 @@ class CutsceneRun {
         player.walkingQueue.clear();
         player.stopAnimation();
         player.clearFaceActor();
-        if (player.interfaceState.chatboxWidget) {
+        // A line cut off in the middle goes from the client's screen too, which closing it here alone does not see to. One that stood to
+        // the end without a click stays up until what follows takes its place, as filmed (QcLBljlGwOo, 6:37)
+        const lineStands = player.interfaceState.chatboxWidget !== null;
+        if (lineStands && reason !== null) {
+            player.interfaceState.closeAllSlots();
+        } else if (lineStands) {
             player.interfaceState.closeWidget('chatbox');
         }
 
@@ -767,6 +790,9 @@ class CutsceneRun {
                 await this.fadeFully('in');
             } else if (this.darkness !== 0) {
                 setDarkness(player, 0);
+            }
+            if (lineStands && !player.interfaceState.hasAnyOpen()) {
+                player.interfaceState.closeAllSlots();
             }
             this.hold.release();
         }

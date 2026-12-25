@@ -62,6 +62,14 @@ describe('A player who leaves midway', () => {
         await scene?.destroy();
     });
 
+    // Each test stands by itself, whatever became of the one before
+    beforeEach(async () => {
+        if (!fighter.online) {
+            await fighter.comesBack();
+        }
+        await time.advance(8);
+    });
+
     it('gets where the ship they paid for sails, the window shut at sea', async () => {
         await fighter.clicks('Pay-fare', seen => seen.type === 'npc' && seen.id === LORRIS);
         await fighter.talksUntil(() => coins() === COINS - 30, ['Yes please.']);
@@ -101,6 +109,7 @@ describe('A player who leaves midway', () => {
     it('gets there too with a click on the logout button', async () => {
         await casts();
         await fighter.channel.openTab(LOGOUT_TAB);
+        await time.advance(1);
         await fighter.channel.click(LOGOUT_BUTTON);
         for (let tick = 0; tick < 10 && fighter.online; tick++) {
             await time.advance(1);

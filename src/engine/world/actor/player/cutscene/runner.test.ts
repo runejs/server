@@ -171,6 +171,32 @@ describe('playing cutscenes', () => {
         await expect(played).resolves.toBe('finished');
     });
 
+    it('is over in the tick its last line is clicked away', async () => {
+        const { player } = watcher();
+        const lastWord = { ...threeTicks('last word'), steps: [{ at: 2, dialogue: [{ who: 'player', text: `Who's Juliet?` }] }] };
+        const over = jest.fn();
+        void playCutscene(player, Cutscene.parse(lastWord)).then(over);
+        await tick(6);
+        expect(over).not.toHaveBeenCalled();
+        mockRead!(true);
+        await new Promise(resolve => setImmediate(resolve));
+        expect(over).toHaveBeenCalledWith('finished');
+    });
+
+    it('goes dark in as many ticks as it says, black on the last of them', async () => {
+        const { player, covers } = watcher();
+        void playCutscene(player, Cutscene.parse({ ...threeTicks('quick'), fade: true, darkAfter: 3 }));
+        await tick(2);
+        expect(covers).toEqual([97, 96, 317]);
+        await tick();
+        // The stage is set, and it lightens at once
+        expect(covers).toEqual([97, 96, 317, 96]);
+        const slow = watcher();
+        void playCutscene(slow.player, Cutscene.parse({ ...threeTicks('slow'), fade: true }));
+        await tick(3);
+        expect(slow.covers).toEqual([97, 98, 96, 317]);
+    });
+
     it('stays dark while a line waits, when the light is told to come after it', async () => {
         const { player, covers } = watcher();
         const dark = {

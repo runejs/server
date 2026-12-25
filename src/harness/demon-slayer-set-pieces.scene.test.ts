@@ -493,11 +493,16 @@ describe('Delrith at the stone circle', () => {
         // Delrith brought to nothing
         const words = incantationOf(owner());
         dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
-        await time.advance(3);
+        // Himself still as the blow lands, and weakened the tick after (cap1843 t10167, t10168)
+        const asItLands = Boolean(inFight('rs:delrith'));
+        await time.advance(1);
+        const theTickAfter = Boolean(inFight('rs:weakened_delrith'));
+        await time.advance(2);
         const weakened = inFight('rs:weakened_delrith');
         const askedAt = sent.textTick('Now what was that incantation again?');
         seen.weakened = {
             weakened: Boolean(weakened),
+            inTime: asItLands && theTickAfter,
             asked: (await chat.text()).includes('Now what was that incantation again?'),
             // The portal opens as he weakens, and the question is asked angrily (cap1843 t10168)
             portal: sent.sounds.some(sound => sound.id === 2985),
@@ -673,7 +678,7 @@ describe('Delrith at the stone circle', () => {
     });
 
     it('weakens Delrith brought to nothing with the portal opening, and asks for the incantation angrily', () => {
-        expect(seen.weakened).toEqual({ weakened: true, asked: true, portal: true, angry: true });
+        expect(seen.weakened).toEqual({ weakened: true, inTime: true, asked: true, portal: true, angry: true });
     });
 
     it('raises him at full hitpoints on a wrong incantation', () => {

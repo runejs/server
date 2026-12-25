@@ -86,6 +86,10 @@ describe('Romeo & Juliet', () => {
             if (tries === 20) {
                 throw new Error(`${name} never came within the player's reach.`);
             }
+            // One who has strolled out of the mouse's reach is walked up to
+            if (npc && tries % 5 === 4) {
+                await goTo({ x: npc.at.x, y: npc.at.y, level: server().position.level });
+            }
             await time.advance(2);
         }
         const said = [await talkThrough(player, time, choices, 200)];
@@ -128,6 +132,27 @@ describe('Romeo & Juliet', () => {
     afterAll(async () => {
         await scene.destroy();
     });
+
+    it('is gone up to by Romeo, who begins the talk himself, and only once', async () => {
+        const approaches = (from: number): number =>
+            observedSince(from).filter(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'Romeo approaches you...').length;
+        const start = observed.length;
+        for (let tries = 0; tries < 60 && approaches(start) === 0; tries++) {
+            await goToNpc('rs:romeo');
+            await time.advance(10);
+        }
+        expect(approaches(start)).toBe(1);
+        // One of his openings, all of which ask after her
+        expect(JSON.stringify((await player.interfaces()).widgets)).toMatch(/Juliet/);
+        expect(stage()).toBe(0);
+        server().interfaceState.closeAllSlots();
+        const after = observed.length;
+        for (let tries = 0; tries < 15; tries++) {
+            await goToNpc('rs:romeo');
+            await time.advance(10);
+        }
+        expect(approaches(after)).toBe(0);
+    }, 240_000);
 
     it('hears Romeo out, and may still turn him down', async () => {
         const said = await talkTo('Romeo', [
@@ -252,7 +277,8 @@ describe('Romeo & Juliet', () => {
         await time.advance(1);
         const smoke = jest.spyOn(scene.world.npcList.find(npc => npc?.key === 'rs:apothecary') as Npc, 'playGraphics');
         const from = observed.length;
-        const said = await talkTo('Apothecary');
+        // He mixes it with the chat bare for three ticks, and the talk goes on
+        const said = `${await talkTo('Apothecary')} ${await talkThrough(player, time)}`;
         expect(saidInBox(said, 'You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.')).toBe(true);
         expect(said).toContain('The Apothecary gives you a Cadava potion.');
         // human_apothecary_create_potion

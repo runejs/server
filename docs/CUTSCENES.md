@@ -147,6 +147,7 @@ A cutscene is one JSON object. Every object in the format is strict: a field not
 | `player` | `{ at?: Tile, face?: Direction }`       | no       |                         | Where the player stands when it starts, and which way they face. `at` is required on a shared stage. Without `at` on a private stage the player stands on `around`. |
 | `actors` | object of name to actor                 | no       | none                    | The NPCs on stage, by the name steps use: see [Actors](#actors). |
 | `fade`   | boolean                                 | no       | `true`                  | Fade to black on the way in and out. |
+| `darkAfter` | 2 to 4                              | no       | 4                       | How many ticks the screen takes to go black, on the way in and out: the stage is set, and the player back, as they are over. |
 | `lightens` | boolean                               | no       | `false`                 | The player's own place comes back out of the dark at the end, though the cutscene did not go dark before it. With `fade` it does so anyway. |
 | `steps`  | array of steps                          | yes      |                         | 1 to 400 steps, in order of `at`: see [Steps](#steps). |
 | `length` | integer                                 | no       | last step's `at` + 1    | 1 to 200: how many ticks the cutscene runs. Every step's `at` must be below it. |
@@ -448,7 +449,8 @@ script waits as Lost City's engine-377 does:
   left a comment);
 - `~forcemove` walks the player a tile a tick, through walls: a `forced` walk;
 - chat waits for the click, and the script goes on on the click's own tick, so a chat takes no tick of the
-  cutscene's clock: its dialogue holds the clock instead, and what follows plays on the same `at`, after the click.
+  cutscene's clock: its dialogue holds the clock instead, and what follows plays on the same `at`, after the click. A line put at the
+  next tick leaves the chat bare for a tick, which the game's own talks never do. After the cutscene's last line it ends in the tick of the click too.
 
 A wait it cannot count (a variable's or a proc's `p_delay`, `p_arrivedelay`, a choice, an item box, a chat it cannot
 read) is left a comment that says so and is listed as unresolved, and the skeleton's head says `SHORT` from the tick

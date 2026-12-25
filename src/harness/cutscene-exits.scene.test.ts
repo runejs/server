@@ -17,6 +17,7 @@ describe('a cutscene cut short', () => {
     const START = { x: 2758, y: 3494 };
     const KNIGHT = 'rs:white_knight';
     const AWAY = new Position(2757, 3478, 0);
+    const CUT_OFF = 'Nobody reads this to its end.';
 
     const long = (id: string, stage: Cutscene['stage'], playerAt: { x: number; y: number; level?: number }) =>
         Cutscene.parse({
@@ -29,6 +30,7 @@ describe('a cutscene cut short', () => {
                 { at: 0, minimap: 'black' },
                 { at: 0, tabs: 'hidden' },
                 { at: 2, actor: 'knight', say: 'Wait here.' },
+                { at: 4, dialogue: [{ who: 'text', text: CUT_OFF }] },
             ],
             length: 60,
         });
@@ -37,6 +39,9 @@ describe('a cutscene cut short', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     const seen: Record<string, Record<string, unknown>> = { death: {}, teleport: {}, logout: {} };
+
+    /** Whether the line is on the client's screen. */
+    const lineShown = async () => JSON.stringify((await player.interfaces()).widgets).includes(CUT_OFF);
 
     const knightsOnStage = () => activeWorld.npcList.filter(npc => npc && npc.key === KNIGHT).length;
 
@@ -60,6 +65,7 @@ describe('a cutscene cut short', () => {
         record.cameraAway = owner.camera.active;
         record.overlay = (await player.look(0)).interfaces.walkable;
         record.at = { x: owner.position.x, y: owner.position.y };
+        record.lineAfter = await lineShown();
     };
 
     beforeAll(async () => {
@@ -71,12 +77,16 @@ describe('a cutscene cut short', () => {
         // Death: the respawn of a death in an arena brings the player back where it opened
         const dying = await startAndReach(long('harness_death', { around: { x: 2758, y: 3500 } }, { x: 2760, y: 3500 }), 4);
         seen.death.knightsDuring = knightsOnStage();
+        await time.advance(1);
+        seen.death.lineDuring = await lineShown();
         queueHit(owner(), { source: null, damage: 200, kind: 'hit', delay: 0 });
         await time.advance(14);
         await afterwards(seen.death, dying);
 
         // A teleport someone else makes takes the player off the stage, which ends the cutscene
         const teleported = await startAndReach(long('harness_teleport', { around: { x: 2758, y: 3500 } }, { x: 2760, y: 3500 }), 4);
+        await time.advance(1);
+        seen.teleport.lineDuring = await lineShown();
         owner().teleport(AWAY);
         await time.advance(4);
         await afterwards(seen.teleport, teleported);
@@ -117,6 +127,11 @@ describe('a cutscene cut short', () => {
             overlay: null,
             at: { x: AWAY.x, y: AWAY.y },
         });
+    });
+
+    it('takes the line it was cut off in from the screen', () => {
+        expect([seen.death.lineDuring, seen.death.lineAfter]).toEqual([true, false]);
+        expect([seen.teleport.lineDuring, seen.teleport.lineAfter]).toEqual([true, false]);
     });
 
     it('stops when the player logs out, saving them where they stood before it', () => {
