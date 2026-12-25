@@ -293,6 +293,12 @@ describe('Romeo & Juliet', () => {
         expect(said).toContain('The Apothecary gives you a Cadava potion.');
         // human_apothecary_create_potion
         expect(npcAnimations(from, 638)).toContain(3283);
+        // A tick after the box is gone, and "Phew!" two later (OSRS's recording, and aY_iTO5mqSo 10:57.35 to 10:59.05)
+        const mixing = observedSince(from);
+        const mixes = mixing.find(o => o.type === 'npc.animation' && o.animation === 3283)!.tick;
+        const gone = mixing.filter(o => o.type === 'message.CloseAllWidgets' && o.tick < mixes).pop()!.tick;
+        const phew = mixing.find(o => o.type === 'message.ShowChatboxWidget' && o.tick > mixes)!.tick;
+        expect([mixes - gone, phew - mixes]).toEqual([1, 2]);
         // smokepuff_large, which makes no sound
         expect(heardSince(from, [1930])).toEqual([]);
         expect(smoke.mock.calls).toEqual([[expect.objectContaining({ id: 188 })]]);
@@ -347,6 +353,17 @@ describe('Romeo & Juliet', () => {
         expect(said).toContain("Blimey... you've been out for hours!");
         const messages = observedSince(from).filter(each => each.type === 'message.ReceiveChatboxMessage');
         expect(messages.map(each => String(each.message))).toContain('Oh dear...you are nearly dead.');
+        // From the drink on: the sway, the fall, the dark, the light, and his words (OSRS's recording)
+        const passing = observedSince(from);
+        const drinks = passing.find(o => o.type === 'self.animation' && o.id === 829)!.tick;
+        const steps = [
+            passing.find(o => o.type === 'message.ShakeCamera'),
+            passing.find(o => o.type === 'self.animation' && o.id === 836),
+            passing.find(o => o.type === 'message.AnimateWidgetModel' && o.animationId === TO_BLACK),
+            passing.find(o => o.type === 'message.AnimateWidgetModel' && o.animationId === FROM_BLACK),
+            passing.filter(o => o.type === 'message.ShowChatboxWidget').pop(),
+        ];
+        expect(steps.map(step => step!.tick - drinks)).toEqual([2, 5, 11, 16, 18]);
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(false);
         expect(server().inventory.has(id('rs:vial'))).toBe(true);
         expect(stage()).toBe(50);
