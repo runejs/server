@@ -122,11 +122,27 @@ describe('the trolls, as they were in 2006', () => {
             expect(combatStateOf(dad()).target).not.toBe(self());
         });
 
-        it('takes a blow for a challenge, and sends his challenger flying', async () => {
+        it('is challenged by talking, may then be attacked, and sends his challenger flying', async () => {
             await beside();
-            await click('Attack');
+            await click('Talk-to');
+            await chat.until('What tiny human do in troll arena?');
+            await goOn();
+            await chat.until('I accept your challenge!');
+            await time.advance(1);
+            await chat.click('I accept your challenge!');
+            await goOn();
             await chat.until('Tiny human brave. Dad squish!');
             await goOn();
+            await time.advance(1);
+            expect(combatStateOf(dad()).target).toBe(self());
+            await click('Attack');
+            let struckAt = false;
+            for (let tick = 0; tick < 15 && !struckAt; tick++) {
+                self().skills.setLevel('hitpoints', STURDY);
+                await time.advance(1);
+                struckAt = combatStateOf(self()).target === dad();
+            }
+            expect(struckAt).toBe(true);
             const flights: number[] = [];
             const moves = jest.spyOn(self(), 'playAnimation');
             for (let tick = 0; tick < 200 && flights.length < 3; tick++) {
@@ -154,7 +170,7 @@ describe('the trolls, as they were in 2006', () => {
             expect(combatStateOf(dad()).target ?? null).toBeNull();
         });
 
-        it('gives up before he is dead, and is not fought again', async () => {
+        it('gives up where he stands before he is dead, and is not fought again', async () => {
             await beside();
             await click('Attack');
             await chat.until('Tiny human brave. Dad squish!');
@@ -164,10 +180,12 @@ describe('the trolls, as they were in 2006', () => {
             dealDamage(dad(), { source: self(), damage: 5 });
             await chat.until('Stop! You win. Not hurt Dad.');
             expect(isDying(dad())).toBe(false);
+            const stood = dad().position.copy();
             expect(hitpointsOf(dad())).toBe(maxHitpointsOf(dad()));
             await goOn();
             await chat.until("I'm not done yet! Prepare to die!");
-            await time.advance(1);
+            await time.advance(10);
+            expect(dad().position.equals(stood)).toBe(true);
             await chat.click("I'll be going now.");
             await goOn();
             expect(Math.max(...(await losses(20)))).toBe(0);

@@ -23,6 +23,7 @@ import { playerStrategy } from '@plugins/combat/core/strategies/player';
 import { standDown, turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
 import { Glide } from '@plugins/skills/agility/obstacles';
+import { logger } from '@runejs/common';
 
 /**
  * Dad, the trolls' champion, in his arena on the way up Trollheim: "He's honourable, though, and will let anyone that bests him travel
@@ -69,18 +70,24 @@ const letGo = (dad: Npc, player: Player): void => {
     player.outgoingPackets.hideHintIcon();
 };
 
-const fight = async (dad: Npc, player: Player): Promise<void> => {
-    if (challengers.has(dad) || !turnOn(dad, player, { leash: LEASH })) {
-        return;
-    }
-    challengers.set(dad, player);
-    player.outgoingPackets.showNpcHintIcon(dad);
+/** Lets go of a challenger who dies, logs out or leaves the arena. */
+const watch = async (dad: Npc, player: Player): Promise<void> => {
     while (challengers.get(dad) === player) {
         await schedule(1);
         if (challengers.get(dad) === player && (!player.active || !dad.exists || isDying(player) || !inArena(player))) {
             letGo(dad, player);
         }
     }
+};
+
+/** Begins the fight, and leaves it to run: whoever calls has a click to finish. */
+const fight = (dad: Npc, player: Player): void => {
+    if (challengers.has(dad) || !turnOn(dad, player, { leash: LEASH })) {
+        return;
+    }
+    challengers.set(dad, player);
+    player.outgoingPackets.showNpcHintIcon(dad);
+    watch(dad, player).catch(error => logger.error('Error watching over the fight with Dad', error));
 };
 
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
@@ -107,7 +114,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         ],
     );
     if (accepted) {
-        await fight(npc, player);
+        fight(npc, player);
     }
 };
 
@@ -122,7 +129,7 @@ const attack: npcInteractionActionHandler = async ({ player, npc }) => {
         if (!(await dialogue([player, { npc, key: 'dad' }], [dad => [Mood.happy, 'Tiny human brave. Dad squish!']]))) {
             return;
         }
-        fight(npc, player).catch(() => undefined);
+        fight(npc, player);
     }
     if (challengers.get(npc) === player && mayAttackNpc(player, npc)) {
         startCombat(player, npc, playerStrategy(player));
@@ -181,11 +188,13 @@ const struck: combatHitActionHandler = ({ source, target, hit }) => {
     letGo(dad, player);
     player.savedMetadata[BEATEN] = true;
     player.interrupt('interaction');
-    yields(dad, player, before).catch(() => undefined);
+    yields(dad, player, before).catch(error => logger.error('Error as Dad gave up', error));
 };
 
+/** He stands where he gave up until he is answered, and only then strolls home; Lost City has him stand there for good. */
 const yields = async (dad: Npc, player: Player, left: number): Promise<void> => {
     let goesOn = false;
+    dad.haltRandomMovement();
     await dialogue(
         [player, { npc: dad, key: 'dad' }],
         [
@@ -205,7 +214,11 @@ const yields = async (dad: Npc, player: Player, left: number): Promise<void> => 
     );
     if (goesOn && !challengers.has(dad)) {
         setHitpoints(dad, left);
-        await fight(dad, player);
+        fight(dad, player);
+        return;
+    }
+    if (!challengers.has(dad)) {
+        dad.resumeWandering();
     }
 };
 
@@ -230,7 +243,8 @@ const plugin: ContentPlugin = {
         { type: 'npc_interaction', npcs: DAD, options: 'talk-to', walkTo: true, handler: talk },
         { type: 'npc_interaction', npcs: DAD, options: 'attack', walkTo: true, approachRange: CALLS_WITHIN, handler: attack },
         { type: 'npc_attack', npcs: DAD, handler: swing },
-        { type: 'combat_hit', npcs: DAD, sources: 'player', targets: 'npc', handler: struck },
+        // After whatever has him strike back at the same blow
+        { type: 'combat_hit', npcs: DAD, sources: 'player', targets: 'npc', priority: -100, handler: struck },
         { type: 'npc_defeat', npcs: DAD, handler: killed },
     ],
 };
