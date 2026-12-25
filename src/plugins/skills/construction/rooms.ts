@@ -23,6 +23,10 @@ export interface Piece {
     god?: string;
     /** What stands there instead, in a chapel of that god's, or in a frame directed there. */
     looks?: Record<string, number[]>;
+    /** What stands there instead, but while the house is being built: a trap nobody sees (poh_trap_1_hidden). */
+    lived?: number[];
+    /** What it is while it stands open: a trapdoor. */
+    open?: number;
     /** What it is while it burns: the lamps of a chapel are lit one by one. */
     lit?: number;
     /** Levels in other skills it takes, and experience it gives there. */
@@ -40,10 +44,11 @@ export interface Piece {
 export const NOTHING = -1;
 
 /** All it may be seen as. */
-export const looksOf = ({ objects, inside, looks = {}, lit }: Piece): number[] => [
+export const looksOf = ({ objects, inside, looks = {}, lived = [], open, lit }: Piece): number[] => [
     ...objects.filter(id => id !== NOTHING),
+    ...lived,
     ...Object.values(looks).flat(),
-    ...[inside, lit].filter(id => id !== undefined),
+    ...[inside, open, lit].filter(id => id !== undefined),
 ];
 
 /** How it is built, which the player's movements show: at table height, on the floor, high against a wall, or planted. */
@@ -57,6 +62,8 @@ export interface Spot {
     pieces: Piece[];
     /** Another spot in the same place, which must be empty: a rug where the stairs would be. */
     instead?: string;
+    /** The spot it is walled in by, which must be built first, and through which it is built and emptied from then on: an oubliette's cage. */
+    within?: string;
 }
 
 export interface RoomKind {
@@ -68,12 +75,14 @@ export interface RoomKind {
     button: number;
     /** The corner of the room in the game's map. */
     from: { x: number; y: number };
-    /** And of the same room on an upper floor, where that is another: a hall whose stairs lead down. */
+    /** And of the same room where its stairs lead down. */
     top?: { x: number; y: number };
     /** The sides with a doorway, as the map has the room (west 0, north 1, east 2, south 3). */
     doors: number[];
     /** Under the sky: a garden has no walls. */
     open: boolean;
+    /** A room of the dungeon, and of no floor above it. */
+    below: boolean;
     /** A house has only one of it. */
     only?: boolean;
     spots: Spot[];
@@ -82,11 +91,11 @@ export interface RoomKind {
 }
 
 /** A room as the file has it: its corners as pairs, its spots by key with the set of pieces that goes there. */
-type RoomData = Omit<RoomKind, 'key' | 'from' | 'top' | 'spots' | 'open' | 'waiting'> &
-    Partial<Pick<RoomKind, 'open' | 'waiting'>> & {
+type RoomData = Omit<RoomKind, 'key' | 'from' | 'top' | 'spots' | 'open' | 'below' | 'waiting'> &
+    Partial<Pick<RoomKind, 'open' | 'below' | 'waiting'>> & {
         from: [number, number];
         top?: [number, number];
-        spots: Record<string, { set: string; hotspots: number[]; instead?: string }>;
+        spots: Record<string, { set: string } & Pick<Spot, 'hotspots' | 'instead' | 'within'>>;
     };
 
 export const rooms = new Map<string, RoomKind>(
@@ -94,6 +103,7 @@ export const rooms = new Map<string, RoomKind>(
         key,
         {
             open: false,
+            below: false,
             waiting: [],
             ...room,
             key,
@@ -120,5 +130,5 @@ export const spotOf = (room: RoomKind, hotspot: number): Spot | undefined => roo
 /** The objects of every piece that may be on the spots with these keys, in whichever room, in the order of the menu. */
 export const piecesOf = (room: string, spot: string): Piece[] => rooms.get(room)?.spots.find(({ key }) => key === spot)?.pieces ?? [];
 
-/** The corner of a room in the game's map, as it is on this floor. */
-export const cornerOnFloor = ({ from, top }: RoomKind, level: number): { x: number; y: number } => (level > 0 && top ? top : from);
+/** The corner of a room in the game's map, by whether its stairs lead down. */
+export const mapCornerOf = ({ from, top }: RoomKind, leadsDown: boolean): { x: number; y: number } => (leadsDown && top ? top : from);

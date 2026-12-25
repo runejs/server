@@ -1,9 +1,20 @@
 import { gameId } from '@engine/config/item-keys';
 import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import { standsFor } from './home';
-import { type OwnedHouse, type OwnedRoom, beyond, exitPortals, fitsThePlot, hallAtOtherEnd, turnsThatMeet, widestAt } from './owned-house';
+import {
+    type OwnedHouse,
+    type OwnedRoom,
+    STAIRS,
+    beyond,
+    exitPortals,
+    fitsThePlot,
+    flightThrough,
+    leadsDown,
+    turnsThatMeet,
+    widestAt,
+} from './owned-house';
 import { NOTHING, type Piece, hasDoorway, looksOf, piecesOf, rooms } from './rooms';
-import { type Style, inStyle, styles } from './styles';
+import { DUNGEON_DOORWAY, type Style, inStyle, styles } from './styles';
 
 jest.mock('@engine/world/instances', () => ({ WorldInstance: jest.fn() }));
 jest.mock('@engine/world/map/composed-map', () => ({ ComposedMap: jest.fn(), LEVELS: 4, PIECE: 8 }));
@@ -33,13 +44,19 @@ describe("the rooms' data", () => {
             const built = [from, ...(top ? [top] : [])]
                 .flatMap(inRoom(style))
                 .filter(({ objectId }) => objectOf(objectId).options?.includes('Build'));
-            const [ways, places] = [true, false].map(way => built.filter(({ objectId }) => objectId in style.doors === way));
+            const [ways, places] = [true, false].map(way =>
+                built.filter(({ objectId }) => (objectId in style.doors || objectId === DUNGEON_DOORWAY) === way),
+            );
             const sorted = (all: number[]) => [...new Set(all)].sort((a, b) => a - b);
             // A chapel's windows and a throne room's floor have a hotspot for each style
             const elsewhere = Object.values(styles)
                 .filter(other => other !== style)
                 .flatMap(({ chapelWindow, throneFloor }) => [chapelWindow, throneFloor]);
-            const known = [...spots.flatMap(({ hotspots }) => hotspots), ...waiting].filter(id => !elsewhere.includes(id));
+            // The dungeon's stairs lead up alone: the map has no hotspot there for steps down
+            const stepsDown = top ? [] : spots.flatMap(({ key, hotspots: [, down] }) => (key === STAIRS ? [down] : []));
+            const known = [...spots.flatMap(({ hotspots }) => hotspots), ...waiting].filter(
+                id => ![...elsewhere, ...stepsDown].includes(id),
+            );
             expect(sorted(places.map(({ objectId }) => objectId))).toEqual(sorted(known));
             expect(sorted(ways.map(({ orientation }) => orientation))).toEqual(doors);
         },
@@ -65,14 +82,19 @@ describe("the rooms' data", () => {
     const STOOLS = [15440, 15442];
     /** The rail along a balance beam, poh_agility_rail, "Nothing" to the cache: it is taken out by the beam. */
     const RAIL = 13141;
+    /** The floor under what burns or lives in an oubliette, which is seen through and says nothing (poh_oubliette_invisible_floor_mid...). */
+    const SEEN_THROUGH = [13338, 13339, 13340];
+    const silent = [RAIL, ...SEEN_THROUGH];
+    /** Monsters larger than the place they are put in. */
+    const LARGER = ['kalphite_soldier', 'tok_xil', 'dagannoth', 'steel_dragon', 'rocnar'];
 
     it.each(pieces)('$name, $spot.key: $piece.key can be built, and taken out again', ({ spot, piece }) => {
         expect(piece.objects).toHaveLength(spot.hotspots.length);
-        for (const id of looksOf(piece).filter((id, index) => id !== RAIL && !STOOLS.includes(spot.hotspots[index]))) {
+        for (const id of looksOf(piece).filter((id, index) => !silent.includes(id) && !STOOLS.includes(spot.hotspots[index]))) {
             expect(objectOf(id).options?.[4]).toBe('Remove');
         }
         piece.objects.forEach((id, index) => {
-            if (id === NOTHING) {
+            if (id === NOTHING || LARGER.includes(piece.key)) {
                 return;
             }
             const size = (object: ReturnType<typeof objectOf>) => [object.rendering?.sizeX ?? 1, object.rendering?.sizeY ?? 1];
@@ -218,16 +240,55 @@ describe('what stands in a house', () => {
         expect(beyond({ x: 0, y: 2, level: 0 }, NORTH)).toEqual({ x: 0, y: 3, level: 0 });
     });
 
+    const hall = (level: number, turn = 0, stairs?: string): OwnedRoom => ({
+        kind: level < 0 ? 'dungeon_stairs' : 'skill_hall',
+        x: 0,
+        y: 1,
+        level,
+        turn,
+        pieces: stairs ? { stairs } : {},
+    });
+
     it('has one flight of stairs between two halls that are turned alike, and walls all round above', () => {
-        const hall = (level: number, turn = 0): OwnedRoom => ({ kind: 'skill_hall', x: 0, y: 1, level, turn, pieces: {} });
         const [below, above] = [hall(0), hall(1)];
         const both = house(below, above);
-        expect(hallAtOtherEnd(both, below)).toBe(above);
-        expect(hallAtOtherEnd(both, above)).toBe(below);
-        expect(hallAtOtherEnd(house(below, hall(1, 1)), below)).toBeUndefined();
-        expect(hallAtOtherEnd(house(below), below)).toBeUndefined();
+        expect(flightThrough(both, below)).toEqual([above, below]);
+        expect(flightThrough(both, above)).toEqual([above, below]);
+        const turned = hall(1, 1);
+        expect(flightThrough(house(below, turned), below)).toEqual([below]);
+        expect(flightThrough(house(below, turned), turned)).toEqual([turned]);
         expect([NORTH, EAST].map(side => standsFor(doorway(side), both, below, false))).toEqual([13100, 13100]);
         expect([NORTH, EAST].map(side => standsFor(doorway(side), both, above, false))).toEqual([13098, 13098]);
+    });
+
+    it.each([
+        { stairs: 'oak_staircase', through: [1, 0], alone: [-1] },
+        { stairs: 'spiral_staircase', through: [1, 0, -1], alone: [1, 0, -1] },
+    ])('has a $stairs through as many floors as it may lead to', ({ stairs, through, alone }) => {
+        const [above, ground, dungeon] = [1, 0, -1].map(level => hall(level, 0, stairs));
+        const all = house(above, ground, dungeon);
+        const floors = (room: OwnedRoom): number[] => flightThrough(all, room).map(({ level }) => level);
+        expect([above, ground, dungeon].map(floors)).toEqual([through, through, alone]);
+        expect([above, ground, dungeon].map(room => leadsDown(all, room))).toEqual([true, false, false]);
+        // With nothing above it the hall is the head of the stairs, whichever they are
+        const lower = house(ground, dungeon);
+        expect(flightThrough(lower, ground)).toEqual([ground, dungeon]);
+        expect(leadsDown(lower, ground)).toBe(stairs === 'oak_staircase');
+    });
+
+    it('has a dungeon walled in all round, but for where its rooms meet', () => {
+        const corridor = (y: number): OwnedRoom => ({ kind: 'corridor', x: 0, y, level: -1, turn: 0, pieces: {} });
+        const [first, second] = [corridor(1), corridor(2)];
+        const dungeon = house(parlour(0, 1), first, second);
+        const opening = (orientation: number) => ({ objectId: 15317, orientation });
+        expect([SOUTH, NORTH].map(side => standsFor(opening(side), dungeon, first, false))).toEqual([13098, null]);
+        expect([SOUTH, NORTH].map(side => standsFor(opening(side), dungeon, first, true))).toEqual([15317, 15317]);
+    });
+
+    it('shows its traps while it is being built alone', () => {
+        const room: OwnedRoom = { kind: 'corridor', x: 0, y: 1, level: -1, turn: 0, pieces: { trap_1: 'man_trap' } };
+        const trap = { objectId: 15324, orientation: 0 };
+        expect([true, false].map(building => standsFor(trap, house(room), room, building))).toEqual([13357, 13362]);
     });
 
     it('counts its ways out', () => {

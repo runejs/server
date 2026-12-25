@@ -1,5 +1,5 @@
 {
-    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2565, 2567, 2568, 2566, 2570, 2571 and 2572 (25 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, a throne room's lever and trapdoor, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
+    "___source": "Levels, materials and experience: Jagex's manual, articles 2558 (28 August 2006) and 2559 to 2563, 2564, 2569, 2565, 2567, 2568, 2566, 2570, 2571, 2572, 2573, 2574 and 2575 (25 August to 2 November 2006), and 2870 (5 November 2006), which has no picture for what the gilded cape rack takes besides its planks: gold leaf, as the gilded wardrobe and the RuneScape wiki of 24 December 2006. Rooms, their levels and prices: article 2556 (1 November 2006) and the 435's interface 402. Where each room is in the game's map (basic wood, square 29,79), its hotspots and the pieces' objects and pictures: the 435 cache. 'objects' go in place of the spot's 'hotspots', in their order; 'inside' is what hangs there instead when another room is behind the wall (Jagex's names, poh_curtains_1 to 3 and poh_wall_deco_1 to 3; the OSRS wiki's Curtain space); 'doors' are the sides with a doorway, as the map has the room: west 0, north 1, east 2, south 3; 'top' is where the map has the room as it is on an upper floor, its stairs leading down; 'instead' is the spot that must be empty; 'within' the one it is walled in by, which must be built first; 'below' is a room of the dungeon; 'lived' is what stands there but while building; 'open' what it is while it stands open; 'only' is a room a house has one of; 'returned' comes back when the piece is taken out; 'waiting' are hotspots nothing can be built on yet: the family crest's decorations, the taxidermist's trophies, the portraits, landscapes and maps of Sir Renitee, and the heraldry of his crests; 'upgradeOf' is the piece it is made from, in its place; 'flatpack' is the piece as a workbench makes it; 'god' is whom an icon makes a chapel's, which is Saradomin's otherwise (the RuneScape wiki, 30 June 2008), 'looks' what stands there instead in a chapel of that god's, or in a portal's frame that leads there, and 'lit' what it is while it burns.",
     "___unverified": "UNVERIFIED (MF-109): the fern among the small plants gives 100: the manual has 70, the same as the small fern before it, but the bag is that of the reeds, the tall plant and the huge plant, which it has at 100, and OSRS has 100. A film of 2006-07 of one planted would settle it.",
     "rooms": {
         "parlour": {
@@ -532,7 +532,7 @@
             "button": 175,
             "from": [1904, 5096],
             "doors": [3],
-            "waiting": [15434, 15435, 15438],
+            "waiting": [15434],
             "spots": {
                 "throne": {
                     "set": "thrones",
@@ -549,6 +549,205 @@
                 "seating_2": {
                     "set": "audience_benches",
                     "hotspots": [15437]
+                },
+                "lever": {
+                    "set": "levers",
+                    "hotspots": [15435]
+                },
+                "trapdoor": {
+                    "set": "trapdoors",
+                    "hotspots": [15438]
+                }
+            }
+        },
+        "oubliette": {
+            "name": "Oubliette",
+            "level": 65,
+            "cost": 150000,
+            "button": 176,
+            "from": [1904, 5080],
+            "doors": [0, 1, 2, 3],
+            "below": true,
+            "spots": {
+                "floor": {
+                    "set": "oubliette_floors",
+                    "hotspots": [15347, 15348, 15349, 15350, 15351],
+                    "within": "prison"
+                },
+                "prison": {
+                    "set": "cages",
+                    "hotspots": [15352, 15353]
+                },
+                "guard": {
+                    "set": "guards",
+                    "hotspots": [15354]
+                },
+                "lighting": {
+                    "set": "dungeon_lights",
+                    "hotspots": [15355]
+                },
+                "ladder": {
+                    "set": "ladders",
+                    "hotspots": [15356]
+                },
+                "decoration": {
+                    "set": "dungeon_walls",
+                    "hotspots": [15331]
+                }
+            }
+        },
+        "corridor": {
+            "name": "Dungeon corridor",
+            "level": 70,
+            "cost": 7500,
+            "button": 177,
+            "from": [1888, 5080],
+            "doors": [1, 3],
+            "below": true,
+            "spots": {
+                "guard": {
+                    "set": "guards",
+                    "hotspots": [15323]
+                },
+                "trap_1": {
+                    "set": "traps",
+                    "hotspots": [15324]
+                },
+                "trap_2": {
+                    "set": "traps",
+                    "hotspots": [15325]
+                },
+                "door_1": {
+                    "set": "dungeon_doors",
+                    "hotspots": [15326, 15327]
+                },
+                "door_2": {
+                    "set": "dungeon_doors",
+                    "hotspots": [15328, 15329]
+                },
+                "lighting": {
+                    "set": "dungeon_lights",
+                    "hotspots": [15330]
+                },
+                "decoration": {
+                    "set": "dungeon_walls",
+                    "hotspots": [15331]
+                }
+            }
+        },
+        "junction": {
+            "name": "Dungeon junction",
+            "level": 70,
+            "cost": 7500,
+            "button": 178,
+            "from": [1856, 5080],
+            "doors": [0, 1, 2, 3],
+            "below": true,
+            "spots": {
+                "guard": {
+                    "set": "guards",
+                    "hotspots": [15323]
+                },
+                "trap_1": {
+                    "set": "traps",
+                    "hotspots": [15324]
+                },
+                "trap_2": {
+                    "set": "traps",
+                    "hotspots": [15325]
+                },
+                "door_1": {
+                    "set": "dungeon_doors",
+                    "hotspots": [15326, 15327]
+                },
+                "door_2": {
+                    "set": "dungeon_doors",
+                    "hotspots": [15328, 15329]
+                },
+                "lighting": {
+                    "set": "dungeon_lights",
+                    "hotspots": [15330]
+                },
+                "decoration": {
+                    "set": "dungeon_walls",
+                    "hotspots": [15331]
+                }
+            }
+        },
+        "dungeon_stairs": {
+            "name": "Dungeon stairs",
+            "level": 70,
+            "cost": 7500,
+            "button": 179,
+            "from": [1872, 5080],
+            "doors": [0, 1, 2, 3],
+            "below": true,
+            "spots": {
+                "stairs": {
+                    "set": "staircases",
+                    "hotspots": [15380, 15381],
+                    "instead": "rug"
+                },
+                "rug": {
+                    "set": "rugs",
+                    "hotspots": [15377, 15378, 15379],
+                    "instead": "stairs"
+                },
+                "guard_1": {
+                    "set": "guards",
+                    "hotspots": [15336]
+                },
+                "guard_2": {
+                    "set": "guards",
+                    "hotspots": [15337]
+                },
+                "door_1": {
+                    "set": "dungeon_doors",
+                    "hotspots": [15326, 15327]
+                },
+                "door_2": {
+                    "set": "dungeon_doors",
+                    "hotspots": [15328, 15329]
+                },
+                "lighting": {
+                    "set": "dungeon_lights",
+                    "hotspots": [15330]
+                },
+                "decoration": {
+                    "set": "dungeon_walls",
+                    "hotspots": [15331]
+                }
+            }
+        },
+        "treasure_room": {
+            "name": "Treasure room",
+            "level": 75,
+            "cost": 250000,
+            "button": 180,
+            "from": [1912, 5088],
+            "doors": [3],
+            "below": true,
+            "waiting": [15259],
+            "spots": {
+                "monster": {
+                    "set": "guardians",
+                    "hotspots": [15257]
+                },
+                "treasure": {
+                    "set": "treasures",
+                    "hotspots": [15256]
+                },
+                "door": {
+                    "set": "treasure_doors",
+                    "hotspots": [15326, 15327]
+                },
+                "lighting": {
+                    "set": "dungeon_lights",
+                    "hotspots": [15330]
+                },
+                "decoration": {
+                    "set": "dungeon_walls",
+                    "hotspots": [15331]
                 }
             }
         }
@@ -834,6 +1033,16 @@
                         "rs:soft_clay": 5
                     },
                     "objects": [13408]
+                },
+                {
+                    "key": "dungeon_entrance",
+                    "icon": "rs:dungeon_entrance",
+                    "level": 70,
+                    "xp": 500,
+                    "materials": {
+                        "rs:marble_block": 1
+                    },
+                    "objects": [13409]
                 }
             ]
         },
@@ -2292,6 +2501,16 @@
                         "rs:steel_bar": 4
                     },
                     "objects": [13477]
+                },
+                {
+                    "key": "dungeon_entrance",
+                    "icon": "rs:dungeon_entrance",
+                    "level": 70,
+                    "xp": 500,
+                    "materials": {
+                        "rs:marble_block": 1
+                    },
+                    "objects": [13409]
                 },
                 {
                     "key": "small_fountain",
@@ -3947,6 +4166,123 @@
                         "rs:mahogany_plank": 5
                     },
                     "objects": [13689, 13686, 13687, 13688, 13684, 13685]
+                },
+                {
+                    "key": "steel_cage",
+                    "icon": "rs:steel_cage:8371",
+                    "level": 68,
+                    "xp": 1100,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:steel_bar": 20
+                    },
+                    "objects": [13689, 13686, 13687, 13688, 13684, 13685]
+                },
+                {
+                    "key": "trapdoor",
+                    "icon": "rs:trapdoor:8372",
+                    "level": 74,
+                    "xp": 770,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:clockwork": 10
+                    },
+                    "objects": [13689, 13686, 13687, 13688, 13684, 13685]
+                },
+                {
+                    "key": "lesser_magic_cage",
+                    "icon": "rs:lesser_magic_cage",
+                    "level": 82,
+                    "xp": 2700,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:magic_stone:8788": 2
+                    },
+                    "objects": [13689, 13686, 13687, 13688, 13684, 13685]
+                },
+                {
+                    "key": "greater_magic_cage",
+                    "icon": "rs:greater_magic_cage",
+                    "level": 89,
+                    "xp": 4700,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:magic_stone:8788": 4
+                    },
+                    "objects": [13689, 13686, 13687, 13688, 13684, 13685]
+                }
+            ]
+        },
+        "levers": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_lever",
+                    "icon": "rs:oak_lever",
+                    "level": 68,
+                    "xp": 300,
+                    "materials": {
+                        "rs:oak_plank": 5
+                    },
+                    "objects": [13674]
+                },
+                {
+                    "key": "teak_lever",
+                    "icon": "rs:teak_lever",
+                    "level": 78,
+                    "xp": 450,
+                    "materials": {
+                        "rs:teak_plank": 5
+                    },
+                    "objects": [13672]
+                },
+                {
+                    "key": "mahogany_lever",
+                    "icon": "rs:mahogany_lever",
+                    "level": 88,
+                    "xp": 700,
+                    "materials": {
+                        "rs:mahogany_plank": 5
+                    },
+                    "objects": [13673]
+                }
+            ]
+        },
+        "trapdoors": {
+            "way": "floor",
+            "pieces": [
+                {
+                    "key": "oak_trapdoor",
+                    "icon": "rs:trapdoor",
+                    "level": 68,
+                    "xp": 300,
+                    "materials": {
+                        "rs:oak_plank": 5
+                    },
+                    "objects": [13675],
+                    "open": 13678
+                },
+                {
+                    "key": "teak_trapdoor",
+                    "icon": "rs:trapdoor:8368",
+                    "level": 78,
+                    "xp": 450,
+                    "materials": {
+                        "rs:teak_plank": 5
+                    },
+                    "objects": [13676],
+                    "open": 13679
+                },
+                {
+                    "key": "mahogany_trapdoor",
+                    "icon": "rs:trapdoor:8369",
+                    "level": 88,
+                    "xp": 700,
+                    "materials": {
+                        "rs:mahogany_plank": 5
+                    },
+                    "objects": [13677],
+                    "open": 13680
                 }
             ]
         },
@@ -4374,6 +4710,543 @@
                         "rs:steel_bar": 3
                     },
                     "objects": [13402]
+                }
+            ]
+        },
+        "traps": {
+            "way": "floor",
+            "pieces": [
+                {
+                    "key": "spike_trap",
+                    "icon": "rs:spike_trap",
+                    "level": 72,
+                    "xp": 223,
+                    "materials": {
+                        "rs:coins": 50000
+                    },
+                    "objects": [13356],
+                    "lived": [13361]
+                },
+                {
+                    "key": "man_trap",
+                    "icon": "rs:man_trap",
+                    "level": 76,
+                    "xp": 273,
+                    "materials": {
+                        "rs:coins": 75000
+                    },
+                    "objects": [13357],
+                    "lived": [13362]
+                },
+                {
+                    "key": "tangle_vine",
+                    "icon": "rs:tangle_vine",
+                    "level": 80,
+                    "xp": 316,
+                    "materials": {
+                        "rs:coins": 100000
+                    },
+                    "objects": [13358],
+                    "lived": [13363]
+                },
+                {
+                    "key": "marble_trap",
+                    "icon": "rs:marble_trap",
+                    "level": 84,
+                    "xp": 387,
+                    "materials": {
+                        "rs:coins": 150000
+                    },
+                    "objects": [13359],
+                    "lived": [13364]
+                },
+                {
+                    "key": "teleport_trap",
+                    "icon": "rs:teleport_trap",
+                    "level": 88,
+                    "xp": 447,
+                    "materials": {
+                        "rs:coins": 200000
+                    },
+                    "objects": [13360],
+                    "lived": [13365]
+                }
+            ]
+        },
+        "guards": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "skeleton_guard",
+                    "icon": "rs:skeleton_guard",
+                    "level": 70,
+                    "xp": 223,
+                    "materials": {
+                        "rs:coins": 50000
+                    },
+                    "objects": [13366]
+                },
+                {
+                    "key": "guard_dog",
+                    "icon": "rs:guard_dog",
+                    "level": 74,
+                    "xp": 273,
+                    "materials": {
+                        "rs:coins": 75000
+                    },
+                    "objects": [13367]
+                },
+                {
+                    "key": "hobgoblin_guard",
+                    "icon": "rs:hobgoblin_guard",
+                    "level": 78,
+                    "xp": 316,
+                    "materials": {
+                        "rs:coins": 100000
+                    },
+                    "objects": [13368]
+                },
+                {
+                    "key": "baby_red_dragon",
+                    "icon": "rs:baby_red_dragon",
+                    "level": 82,
+                    "xp": 387,
+                    "materials": {
+                        "rs:coins": 150000
+                    },
+                    "objects": [13372]
+                },
+                {
+                    "key": "huge_spider",
+                    "icon": "rs:huge_spider",
+                    "level": 86,
+                    "xp": 447,
+                    "materials": {
+                        "rs:coins": 200000
+                    },
+                    "objects": [13370]
+                },
+                {
+                    "key": "troll_guard",
+                    "icon": "rs:troll_guard",
+                    "level": 90,
+                    "xp": 1000,
+                    "materials": {
+                        "rs:coins": 1000000
+                    },
+                    "objects": [13369]
+                },
+                {
+                    "key": "hellhound",
+                    "icon": "rs:hellhound",
+                    "level": 94,
+                    "xp": 2236,
+                    "materials": {
+                        "rs:coins": 5000000
+                    },
+                    "objects": [13371]
+                }
+            ]
+        },
+        "dungeon_doors": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "oak_door",
+                    "icon": "rs:oak_door",
+                    "level": 74,
+                    "xp": 600,
+                    "materials": {
+                        "rs:oak_plank": 10
+                    },
+                    "objects": [13344, 13345]
+                },
+                {
+                    "key": "steel_plated_door",
+                    "icon": "rs:steel_plated_door",
+                    "level": 84,
+                    "xp": 800,
+                    "materials": {
+                        "rs:oak_plank": 10,
+                        "rs:steel_bar": 10
+                    },
+                    "objects": [13346, 13347]
+                },
+                {
+                    "key": "marble_door",
+                    "icon": "rs:marble_door",
+                    "level": 94,
+                    "xp": 2000,
+                    "materials": {
+                        "rs:marble_block": 4
+                    },
+                    "objects": [13348, 13349]
+                }
+            ]
+        },
+        "treasure_doors": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "oak_door",
+                    "icon": "rs:oak_door",
+                    "level": 72,
+                    "xp": 600,
+                    "materials": {
+                        "rs:oak_plank": 10
+                    },
+                    "objects": [13344, 13345]
+                },
+                {
+                    "key": "steel_plated_door",
+                    "icon": "rs:steel_plated_door",
+                    "level": 84,
+                    "xp": 800,
+                    "materials": {
+                        "rs:oak_plank": 10,
+                        "rs:steel_bar": 10
+                    },
+                    "objects": [13346, 13347]
+                },
+                {
+                    "key": "marble_door",
+                    "icon": "rs:marble_door",
+                    "level": 94,
+                    "xp": 2000,
+                    "materials": {
+                        "rs:marble_block": 4
+                    },
+                    "objects": [13348, 13349]
+                }
+            ]
+        },
+        "dungeon_lights": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "candles",
+                    "icon": "rs:candles",
+                    "level": 72,
+                    "xp": 243,
+                    "materials": {
+                        "rs:oak_plank": 4,
+                        "rs:lit_candle": 4
+                    },
+                    "objects": [13342]
+                },
+                {
+                    "key": "torches",
+                    "icon": "rs:torches",
+                    "level": 84,
+                    "xp": 244,
+                    "materials": {
+                        "rs:oak_plank": 4,
+                        "rs:lit_torch": 4
+                    },
+                    "objects": [13341]
+                },
+                {
+                    "key": "skull_torches",
+                    "icon": "rs:skull_torches",
+                    "level": 94,
+                    "xp": 246,
+                    "materials": {
+                        "rs:oak_plank": 4,
+                        "rs:lit_torch": 4,
+                        "rs:skull": 4
+                    },
+                    "objects": [13343]
+                }
+            ]
+        },
+        "dungeon_walls": {
+            "way": "wall",
+            "pieces": [
+                {
+                    "key": "decorative_blood",
+                    "icon": "rs:decorative_blood",
+                    "level": 72,
+                    "xp": 4,
+                    "materials": {
+                        "rs:red_dye": 4
+                    },
+                    "objects": [13312]
+                },
+                {
+                    "key": "decorative_pipe",
+                    "icon": "rs:decorative_pipe",
+                    "level": 83,
+                    "xp": 120,
+                    "materials": {
+                        "rs:steel_bar": 6
+                    },
+                    "objects": [13311]
+                },
+                {
+                    "key": "hanging_skeleton",
+                    "icon": "rs:hanging_skeleton",
+                    "level": 94,
+                    "xp": 3,
+                    "materials": {
+                        "rs:skull": 2,
+                        "rs:bones": 6
+                    },
+                    "objects": [13310]
+                }
+            ]
+        },
+        "cages": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_cage",
+                    "icon": "rs:oak_cage",
+                    "level": 65,
+                    "xp": 640,
+                    "materials": {
+                        "rs:oak_plank": 10,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13313, 13314]
+                },
+                {
+                    "key": "oak_and_steel_cage",
+                    "icon": "rs:oak_and_steel_cage",
+                    "level": 70,
+                    "xp": 800,
+                    "materials": {
+                        "rs:oak_plank": 10,
+                        "rs:steel_bar": 10
+                    },
+                    "objects": [13316, 13317]
+                },
+                {
+                    "key": "steel_cage",
+                    "icon": "rs:steel_cage",
+                    "level": 75,
+                    "xp": 400,
+                    "materials": {
+                        "rs:steel_bar": 20
+                    },
+                    "objects": [13319, 13320]
+                },
+                {
+                    "key": "spiked_cage",
+                    "icon": "rs:spiked_cage",
+                    "level": 80,
+                    "xp": 500,
+                    "materials": {
+                        "rs:steel_bar": 25
+                    },
+                    "objects": [13322, 13323]
+                },
+                {
+                    "key": "bone_cage",
+                    "icon": "rs:bone_cage",
+                    "level": 85,
+                    "xp": 603,
+                    "materials": {
+                        "rs:oak_plank": 10,
+                        "rs:bones": 10
+                    },
+                    "objects": [13325, 13326]
+                }
+            ]
+        },
+        "oubliette_floors": {
+            "way": "floor",
+            "pieces": [
+                {
+                    "key": "spikes",
+                    "icon": "rs:spikes",
+                    "level": 65,
+                    "xp": 623,
+                    "materials": {
+                        "rs:steel_bar": 20,
+                        "rs:coins": 50000
+                    },
+                    "objects": [13334, 13335, 13336, -1, -1]
+                },
+                {
+                    "key": "tentacle_pool",
+                    "icon": "rs:tentacle_pool",
+                    "level": 71,
+                    "xp": 326,
+                    "materials": {
+                        "rs:bucket_of_water": 20,
+                        "rs:coins": 100000
+                    },
+                    "objects": [13331, 13332, 13333, -1, -1]
+                },
+                {
+                    "key": "flame_pit",
+                    "icon": "rs:flame_pit",
+                    "level": 77,
+                    "xp": 357,
+                    "materials": {
+                        "rs:tinderbox": 20,
+                        "rs:coins": 125000
+                    },
+                    "objects": [13338, 13339, 13340, 13337, 13337]
+                },
+                {
+                    "key": "rocnar",
+                    "icon": "rs:rocnar",
+                    "level": 83,
+                    "xp": 387,
+                    "materials": {
+                        "rs:coins": 150000
+                    },
+                    "objects": [13338, 13339, 13340, -1, 13373]
+                }
+            ]
+        },
+        "ladders": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "oak_ladder",
+                    "icon": "rs:oak_ladder",
+                    "level": 68,
+                    "xp": 300,
+                    "materials": {
+                        "rs:oak_plank": 5
+                    },
+                    "objects": [13328]
+                },
+                {
+                    "key": "teak_ladder",
+                    "icon": "rs:teak_ladder",
+                    "level": 78,
+                    "xp": 450,
+                    "materials": {
+                        "rs:teak_plank": 5
+                    },
+                    "objects": [13329]
+                },
+                {
+                    "key": "mahogany_ladder",
+                    "icon": "rs:mahogany_ladder",
+                    "level": 88,
+                    "xp": 700,
+                    "materials": {
+                        "rs:mahogany_plank": 5
+                    },
+                    "objects": [13330]
+                }
+            ]
+        },
+        "guardians": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "demon",
+                    "icon": "rs:demon",
+                    "level": 75,
+                    "xp": 707,
+                    "materials": {
+                        "rs:coins": 500000
+                    },
+                    "objects": [13378]
+                },
+                {
+                    "key": "kalphite_soldier",
+                    "icon": "rs:kalphite_soldier",
+                    "level": 80,
+                    "xp": 866,
+                    "materials": {
+                        "rs:coins": 750000
+                    },
+                    "objects": [13374]
+                },
+                {
+                    "key": "tok_xil",
+                    "icon": "rs:tok_xil",
+                    "level": 85,
+                    "xp": 2236,
+                    "materials": {
+                        "rs:coins": 5000000
+                    },
+                    "objects": [13377]
+                },
+                {
+                    "key": "dagannoth",
+                    "icon": "rs:dagannoth",
+                    "level": 90,
+                    "xp": 2738,
+                    "materials": {
+                        "rs:coins": 7500000
+                    },
+                    "objects": [13376]
+                },
+                {
+                    "key": "steel_dragon",
+                    "icon": "rs:steel_dragon",
+                    "level": 95,
+                    "xp": 3162,
+                    "materials": {
+                        "rs:coins": 10000000
+                    },
+                    "objects": [13375]
+                }
+            ]
+        },
+        "treasures": {
+            "way": "middle",
+            "pieces": [
+                {
+                    "key": "wooden_crate",
+                    "icon": "rs:wooden_crate",
+                    "level": 75,
+                    "xp": 143,
+                    "materials": {
+                        "rs:plank": 5
+                    },
+                    "nails": 5,
+                    "objects": [13283]
+                },
+                {
+                    "key": "oak_chest",
+                    "icon": "rs:oak_chest",
+                    "level": 79,
+                    "xp": 340,
+                    "materials": {
+                        "rs:oak_plank": 5,
+                        "rs:steel_bar": 2
+                    },
+                    "objects": [13285]
+                },
+                {
+                    "key": "teak_chest",
+                    "icon": "rs:teak_chest",
+                    "level": 83,
+                    "xp": 530,
+                    "materials": {
+                        "rs:teak_plank": 5,
+                        "rs:steel_bar": 4
+                    },
+                    "objects": [13287]
+                },
+                {
+                    "key": "mahogany_chest",
+                    "icon": "rs:mahogany_chest",
+                    "level": 87,
+                    "xp": 1000,
+                    "materials": {
+                        "rs:mahogany_plank": 5,
+                        "rs:gold_leaf:8784": 1
+                    },
+                    "objects": [13289]
+                },
+                {
+                    "key": "magic_chest",
+                    "icon": "rs:magic_chest",
+                    "level": 91,
+                    "xp": 1000,
+                    "materials": {
+                        "rs:magic_stone:8788": 1
+                    },
+                    "objects": [13291]
                 }
             ]
         }

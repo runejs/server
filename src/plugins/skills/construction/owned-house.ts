@@ -122,12 +122,37 @@ export const turnsThatMeet = (kind: RoomKind, side: number): number[] =>
 export const exitPortals = ({ rooms }: OwnedHouse): number =>
     rooms.reduce((count, { pieces }) => count + Object.values(pieces).filter(piece => piece === 'exit_portal').length, 0);
 
-/** The spot whose piece two rooms share, one above the other: a flight of stairs. */
+/** The spot whose piece rooms share that lie one above the other: a flight of stairs. */
 export const STAIRS = 'stairs';
 
-/** The hall a hall's stairs lead to: above or below it, turned the same way. */
-export const hallAtOtherEnd = (house: OwnedHouse, room: OwnedRoom): OwnedRoom | undefined => {
+/** The stairs that lead both up and down where they stand; any others leave a hall one way alone. */
+const BOTH_WAYS = ['spiral_staircase', 'marble_spiral'];
+
+/**
+ * The rooms one flight of stairs goes through, from the top down: halls one above the other that are turned the same way, and the dungeon's stairs under
+ * them. A hall with another above it leads on down only by a spiral.
+ */
+export const flightThrough = (house: OwnedHouse, room: OwnedRoom, stairs: string | undefined = room.pieces[STAIRS]): OwnedRoom[] => {
     const hasStairs = (one: OwnedRoom): boolean => kindOf(one).spots.some(({ key }) => key === STAIRS);
-    const other = roomAt(house, { ...room, level: room.level > 0 ? 0 : 1 });
-    return other && hasStairs(room) && hasStairs(other) && other.turn === room.turn ? other : undefined;
+    if (!hasStairs(room)) {
+        return [];
+    }
+    const joined = (level: number): OwnedRoom[] => {
+        const other = level === room.level ? room : roomAt(house, { ...room, level });
+        return other && hasStairs(other) && other.turn === room.turn ? [other] : [];
+    };
+    const [above, ground, below] = [1, 0, -1].map(joined);
+    if (!ground.length) {
+        return [room];
+    }
+    if (above.length && below.length && !BOTH_WAYS.includes(stairs ?? '')) {
+        return room.level < 0 ? below : [...above, ...ground];
+    }
+    return [...above, ...ground, ...below];
+};
+
+/** Whether a room's stairs lead down and nowhere else, which has other steps and a hole in the floor. */
+export const leadsDown = (house: OwnedHouse, room: OwnedRoom): boolean => {
+    const flight = flightThrough(house, room);
+    return room.level > 0 || (flight[0] === room && flight.length > 1 && !BOTH_WAYS.includes(room.pieces[STAIRS] ?? ''));
 };

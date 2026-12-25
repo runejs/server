@@ -20,13 +20,14 @@ import {
     fitsThePlot,
     keepsAnything,
     kindOf,
+    leadsDown,
     planeOf,
     roomAt,
     turnsThatMeet,
     widestAt,
 } from './owned-house';
-import { type Piece, type RoomKind, cornerOnFloor, rooms, spotOf } from './rooms';
-import { inStyle, styles } from './styles';
+import { type Piece, type RoomKind, mapCornerOf, rooms, spotOf } from './rooms';
+import { DUNGEON_DOORWAY, inStyle, styles } from './styles';
 import { whileLoading } from './visits';
 
 /**
@@ -37,8 +38,6 @@ import { whileLoading } from './visits';
  * 2006-07 with the chatbox in it would settle them.
  */
 const ROOM_MENU = 402;
-const FIRST_BUTTON = 160;
-const BUTTONS = 21;
 /** The menu has the prices in yellow that the player can pay, by its own sums on what this varp holds. */
 const COINS_VARP = 261;
 
@@ -51,11 +50,12 @@ const Refusal = {
     supports: "You can't remove a room supporting another room.",
     nothingBelow: "You can't build a room here, you need a room to build on.",
     gardenAbove: 'A garden can only be on ground floor.',
+    // UNVERIFIED (MF-160): ours, both. A film of 2006-07 of the room menu opened at a doorway of the dungeon would settle it
+    onlyBelow: 'That room can only be built underground.',
+    notBelow: 'That room cannot be built underground.',
     // UNVERIFIED (MF-133): ours, for "You can only have one costume room" and that what is in it must come out first (the manual, article 2870)
     only: ({ name }: RoomKind) => `You can only have one ${name.toLowerCase()}.`,
     keeps: 'You need to take everything out of its furniture first.',
-    // UNVERIFIED (MF-117): ours, for the rooms that are still to come
-    notYet: 'That room cannot be built yet.',
 };
 
 /** The doorway each player has the menu open for. */
@@ -86,7 +86,7 @@ export const removeRoom = async (player: Player, home: Home, room: OwnedRoom, st
         await tell(player, Refusal.portal);
         return;
     }
-    if (roomAt(house, { ...room, level: room.level + 1 })) {
+    if (room.level >= 0 && roomAt(house, { ...room, level: room.level + 1 })) {
         await tell(player, Refusal.supports);
         return;
     }
@@ -138,14 +138,16 @@ const FLOOR = 22;
 const outlineOf = (home: Home, kind: RoomKind, place: Place, turn: number): LandscapeObject[] => {
     const style = styles[home.house.style];
     const drawing = new WorldInstance('outline');
-    const piece = { from: inStyle(style, cornerOnFloor(kind, place.level)), turn };
+    const down = leadsDown(home.house, { kind: kind.key, ...place, turn, pieces: {} });
+    const piece = { from: inStyle(style, mapCornerOf(kind, down)), turn };
     // Only its own floor
     const map = new ComposedMap(
         home.cornerOf(place),
         Array.from({ length: LEVELS }, (_, plane) => [[plane === planeOf(place) ? piece : null]]),
     );
     drawing.composeMap(map);
-    return map.allObjects.filter(({ objectId, type }) => type !== FLOOR && (spotOf(kind, objectId) || objectId in style.doors));
+    const isDoorway = (id: number): boolean => id in style.doors || id === DUNGEON_DOORWAY;
+    return map.allObjects.filter(({ objectId, type }) => type !== FLOOR && (spotOf(kind, objectId) || isDoorway(objectId)));
 };
 
 /** Has the player turn the room until it is right: the turn to build it in, or null. */
@@ -192,9 +194,9 @@ const chooseRoom: buttonActionHandler = async ({ player, buttonId }) => {
     if (!stillBuilding(player, home)) {
         return;
     }
-    const kind = [...rooms.values()].find(({ button }) => button === buttonId);
-    if (!kind) {
-        await tell(player, Refusal.notYet);
+    const kind = [...rooms.values()].find(({ button }) => button === buttonId)!;
+    if (kind.below !== place.level < 0) {
+        await tell(player, kind.below ? Refusal.onlyBelow : Refusal.notBelow);
         return;
     }
     if (kind.open && place.level > 0) {
@@ -237,7 +239,7 @@ export default {
     hooks: [
         {
             type: 'object_interaction',
-            objectIds: Object.values(styles).flatMap(({ doors }) => Object.keys(doors).map(Number)),
+            objectIds: [...Object.values(styles).flatMap(({ doors }) => Object.keys(doors).map(Number)), DUNGEON_DOORWAY],
             options: 'build',
             walkTo: true,
             handler: atTheDoor,
@@ -245,7 +247,7 @@ export default {
         {
             type: 'button',
             widgetId: ROOM_MENU,
-            buttonIds: Array.from({ length: BUTTONS }, (_, room) => FIRST_BUTTON + room),
+            buttonIds: [...rooms.values()].map(({ button }) => button),
             handler: chooseRoom,
         },
     ],

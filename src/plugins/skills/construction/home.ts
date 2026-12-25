@@ -3,9 +3,20 @@ import { WorldInstance } from '@engine/world/instances';
 import { ComposedMap, LEVELS, type MapPiece, PIECE } from '@engine/world/map/composed-map';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
-import { GROUND_PLANE, type OwnedHouse, type OwnedRoom, type Place, beyond, houseOf, kindOf, planeOf, roomAt } from './owned-house';
-import { NOTHING, type Spot, cornerOnFloor, hasDoorway, opposite, spotOf } from './rooms';
-import { WINDOW_SPACE, inStyle, styles } from './styles';
+import {
+    GROUND_PLANE,
+    type OwnedHouse,
+    type OwnedRoom,
+    type Place,
+    beyond,
+    houseOf,
+    kindOf,
+    leadsDown,
+    planeOf,
+    roomAt,
+} from './owned-house';
+import { NOTHING, type Spot, hasDoorway, mapCornerOf, opposite, spotOf } from './rooms';
+import { DUNGEON_DOORWAY, WINDOW_SPACE, inStyle, styles } from './styles';
 
 /**
  * A house somebody is in: an instance whose map is put together from its rooms. The rooms come from the game's map with everything in them that can be
@@ -45,7 +56,8 @@ export const standsFor = (
     const spot = spotOf(kind, objectId);
     if (spot) {
         const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key]);
-        const objects = piece?.looks?.[room.directed?.[spot.key] ?? godOf(room)] ?? piece?.objects;
+        const lived = building ? undefined : piece?.lived;
+        const objects = lived ?? piece?.looks?.[room.directed?.[spot.key] ?? godOf(room)] ?? piece?.objects;
         const built = !outside && piece?.inside !== undefined ? piece.inside : objects?.[spot.hotspots.indexOf(objectId)];
         if (built === NOTHING) {
             return null;
@@ -59,15 +71,15 @@ export const standsFor = (
         return style.window;
     }
     const leaf = style.doors[objectId];
-    if (leaf === undefined || building) {
+    if ((leaf === undefined && objectId !== DUNGEON_DOORWAY) || building) {
         return objectId;
     }
     if (kind.open) {
         return null;
     }
     if (outside) {
-        // Nobody steps out of an upper floor
-        return room.level > 0 ? style.wall : leaf;
+        // Nobody steps out of an upper floor, or into the earth
+        return room.level === 0 ? leaf : style.wall;
     }
     return hasDoorway(kindOf(next), next.turn, opposite(orientation)) ? null : style.wall;
 };
@@ -101,7 +113,7 @@ export class Home {
         );
         for (const room of house.rooms) {
             pieces[planeOf(room)][MIDDLE + room.x][MIDDLE + room.y] = {
-                from: inStyle(style, cornerOnFloor(kindOf(room), room.level)),
+                from: inStyle(style, mapCornerOf(kindOf(room), leadsDown(house, room))),
                 turn: room.turn,
             };
         }

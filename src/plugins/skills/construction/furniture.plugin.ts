@@ -10,8 +10,9 @@ import { furnitureMenuHook, openFurnitureMenu } from './furniture-menu';
 import { type Home, homeOf, ownHomeOf } from './home';
 import { canTakeBack, hasMaterials, hindrance, takeBack, takeMaterials, toolMissing } from './materials';
 import { hammerNail } from './nails';
-import { type OwnedRoom, STAIRS, exitPortals, hallAtOtherEnd, keepsAnything, kindOf } from './owned-house';
+import { type OwnedRoom, STAIRS, exitPortals, flightThrough, keepsAnything, kindOf, leadsDown } from './owned-house';
 import { type Piece, type Spot, type Way, looksOf, rooms, spotOf } from './rooms';
+import { whileLoading } from './visits';
 
 /**
  * Building furniture on the hotspots of a house in building mode, and taking it out again. The menu comes up a tick after the player is there; on a
@@ -65,17 +66,37 @@ const hammerIn = async (player: Player, spot: Spot, nails: number): Promise<bool
 };
 
 /** Whether a piece may go there now: on an empty spot, or in place of the one it is made from. */
-const mayGoThere = (player: Player, home: Home, room: OwnedRoom, spot: Spot, { upgradeOf }: Piece): boolean =>
+const mayGoThere = (player: Player, home: Home, room: OwnedRoom, spot: Spot, { key, upgradeOf }: Piece): boolean =>
     ownHomeOf(player) === home &&
     home.building &&
     home.house.rooms.includes(room) &&
     room.pieces[spot.key] === upgradeOf &&
-    !inTheWay(home, room, spot);
+    !inTheWay(home, room, spot, key);
 
-/** The room, and for its stairs the hall at their other end: what is built at the one is built at the other. */
-const withOtherEnd = (home: Home, room: OwnedRoom, { key }: Spot): OwnedRoom[] => {
-    const other = key === STAIRS ? hallAtOtherEnd(home.house, room) : undefined;
-    return other ? [room, other] : [room];
+/**
+ * The room, and for its stairs those at their other ends: what is built at the one is built at all where these stairs stand, or none yet.
+ */
+const withOtherEnds = (home: Home, room: OwnedRoom, { key }: Spot, stairs?: string): OwnedRoom[] => {
+    const flight = key === STAIRS ? flightThrough(home.house, room, stairs).filter(other => other !== room) : [];
+    return [room, ...flight.filter(({ pieces }) => !pieces[key] || pieces[key] === stairs)];
+};
+
+/**
+ * Changes what is built on a spot of these rooms, and gives what shows it. A hall whose stairs lead another way than before is another room of the map, so
+ * that then the house is put together anew.
+ */
+const change = (
+    home: Home,
+    changed: OwnedRoom[],
+    spot: Spot,
+    how: (room: OwnedRoom) => unknown,
+): ((player: Player) => void | Promise<void>) => {
+    const ways = (): string => changed.map(room => leadsDown(home.house, room)).join();
+    const before = ways();
+    changed.forEach(how);
+    return ways() === before
+        ? () => changed.forEach(room => home.showSpot(room, spot))
+        : player => whileLoading(player, () => home.compose());
 };
 
 // UNVERIFIED (MF-131): 2009scape's words. A film of 2006-07 of a bench or a tool store upgraded would settle them.
@@ -91,6 +112,10 @@ const build = async (player: Player, home: Home, room: OwnedRoom, spot: Spot, pi
         return;
     }
     if (!mayGoThere(player, home, room, spot, piece)) {
+        return;
+    }
+    if (spot.within && !room.pieces[spot.within]) {
+        await dialogue([player], [text => 'You must build a cage before you build that.']);
         return;
     }
     const why = flatpack ? toolMissing(player) : hindrance(player, spot, piece);
@@ -118,13 +143,12 @@ const build = async (player: Player, home: Home, room: OwnedRoom, spot: Spot, pi
             player.skills.addExp('farming', piece.xp);
         }
     }
-    const changed = withOtherEnd(home, room, spot);
-    changed.forEach(({ pieces }) => (pieces[spot.key] = piece.key));
+    const show = change(home, withOtherEnds(home, room, spot, piece.key), spot, ({ pieces }) => (pieces[spot.key] = piece.key));
     if (!nails) {
         showWork(player, spot);
         await player.delayManager.scriptDelay(0).catch(() => undefined);
     }
-    changed.forEach(each => home.showSpot(each, spot));
+    await show(player);
 };
 
 /**
@@ -132,8 +156,16 @@ const build = async (player: Player, home: Home, room: OwnedRoom, spot: Spot, pi
  *
  * UNVERIFIED (MF-129): what is said of it is 2009scape's. A film of 2006-07 would settle it.
  */
-const inTheWay = (home: Home, room: OwnedRoom, spot: Spot): boolean =>
-    !!spot.instead && withOtherEnd(home, room, spot).some(({ pieces }) => pieces[spot.instead!]);
+const inTheWay = (home: Home, room: OwnedRoom, spot: Spot, stairs?: string): boolean =>
+    !!spot.instead && withOtherEnds(home, room, spot, stairs).some(({ pieces }) => pieces[spot.instead!]);
+
+const chooseFor = (player: Player, home: Home, room: OwnedRoom, spot: Spot): void =>
+    openFurnitureMenu(
+        player,
+        spot,
+        piece => !piece.upgradeOf && hindrance(player, spot, piece) === null,
+        piece => build(player, home, room, spot, piece),
+    );
 
 const openMenu: objectInteractionActionHandler = ({ player, object }) => {
     const home = ownHomeOf(player);
@@ -146,12 +178,7 @@ const openMenu: objectInteractionActionHandler = ({ player, object }) => {
         player.sendMessage(spot.key === STAIRS ? "You can't build a staircase on a rug." : "You can't build a rug under a staircase.");
         return;
     }
-    openFurnitureMenu(
-        player,
-        spot,
-        piece => !piece.upgradeOf && hindrance(player, spot, piece) === null,
-        piece => build(player, home, room, spot, piece),
-    );
+    chooseFor(player, home, room, spot);
 };
 
 /** The next piece made out of the one that stands there. */
@@ -223,6 +250,14 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
         player.sendMessage(NO_ROOM_FOR_IT);
         return;
     }
+    // What a cage is built round comes out before the cage (recorded: OSRS, rsprox 2872 ticks 649 to 656)
+    const inside = kindOf(room).spots.find(({ key, within }) => within === spot.key && room.pieces[key]);
+    return takeOut(player, home, room, inside ?? spot);
+};
+
+/** Takes out what is built on a spot, once the player is sure; they get back what it showed. */
+const takeOut = async (player: Player, home: Home, room: OwnedRoom, spot: Spot): Promise<void> => {
+    const piece = spot.pieces.find(({ key }) => key === room.pieces[spot.key])!;
     let sure = false;
     await dialogue([player], [options => titled('Really remove it?', ['Yes', [execute(() => (sure = true))], 'No', []])]);
     const stillThere = home.house.rooms.includes(room) && room.pieces[spot.key] === piece.key;
@@ -237,15 +272,37 @@ const remove: objectInteractionActionHandler = async ({ player, object }) => {
         return;
     }
     player.playAnimation(REMOVE);
-    const changed = withOtherEnd(home, room, spot);
-    changed.forEach(({ pieces }) => delete pieces[spot.key]);
+    const show = change(home, withOtherEnds(home, room, spot, piece.key), spot, ({ pieces }) => delete pieces[spot.key]);
     // A portal in another frame has to be directed again (the RuneScape wiki's Portal chamber, 24 July 2008)
     delete room.directed?.[spot.key];
     takeBack(player, piece);
-    changed.forEach(each => home.showSpot(each, spot));
+    await show(player);
+};
+
+/** Through the bars of a cage: what is to be inside it, or what is there out of it again (OSRS, rsprox 2872 ticks 176 to 206). */
+const buildInside: objectInteractionActionHandler = async ({ player, object }) => {
+    const home = ownHomeOf(player);
+    const room = home?.building ? home.roomOf(object) : undefined;
+    const cage = room && home?.spotAt(object);
+    const spot = room && cage && kindOf(room).spots.find(({ within }) => within === cage.key);
+    if (!home || !room || !spot) {
+        return;
+    }
+    if (!room.pieces[spot.key]) {
+        chooseFor(player, home, room, spot);
+        return;
+    }
+    let sure = false;
+    await dialogue([player], [options => ['Remove the contents of the oubliette', [execute(() => (sure = true))], 'Never mind', []]]);
+    if (sure && ownHomeOf(player) === home && home.building && home.house.rooms.includes(room) && room.pieces[spot.key]) {
+        await takeOut(player, home, room, spot);
+    }
 };
 
 const spots = [...rooms.values()].flatMap(room => room.spots);
+
+/** The spots that wall another in. */
+const cages = [...rooms.values()].flatMap(room => room.spots.filter(({ key }) => room.spots.some(({ within }) => within === key)));
 
 /** The looks of the pieces that another is made out of. */
 const upgradable = [
@@ -273,6 +330,13 @@ export default {
             options: 'remove',
             walkTo: true,
             handler: remove,
+        },
+        {
+            type: 'object_interaction',
+            objectIds: [...new Set(cages.flatMap(({ pieces }) => pieces.map(({ objects: [bars] }) => bars)))],
+            options: 'build-in',
+            walkTo: true,
+            handler: buildInside,
         },
         {
             type: 'object_interaction',

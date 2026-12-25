@@ -25,6 +25,9 @@ export interface Style {
 /** A window yet without a style. */
 export const WINDOW_SPACE = 13830;
 
+/** The two leaves of a doorway in the dungeon, which has them alike for every style, and no doors: what is not open there is wall (recorded). */
+export const DUNGEON_DOORWAY = 15317;
+
 const NEXT_SQUARE = 64;
 
 export const styles: Record<string, Style> = {
