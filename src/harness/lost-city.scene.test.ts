@@ -256,8 +256,10 @@ describe('Lost City', () => {
             }
         }
         expect(held('rs:bronze_axe')).toBe(1);
-        await walk(...TO_THE_TREE.slice(2));
+        // Two greater demons are on the way
+        await walk(...TO_THE_TREE.slice(2, 4));
         expect(await rowsOf('Greater demon')).toContain('level-92');
+        await walk(...TO_THE_TREE.slice(4));
         // Struck on the way, the player keeps running
         server().settings.autoRetaliateEnabled = false;
         await use(DRAMEN_TREE, 'Chop down');
