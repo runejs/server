@@ -119,16 +119,11 @@ describe('four ways in', () => {
         it('open from the arch over them too', async () => {
             await put([3428, 3534]);
             await swing(4491, 'Close');
-            const arch = scene.world.findObjectAtLocation(self(), 4489, new Position(3429, 3535, 0));
-            await self().actionPipeline.call(
-                'object_interaction',
-                self(),
-                arch.object,
-                findObject(4489),
-                new Position(3429, 3535, 0),
-                'open',
-                arch.cacheOriginal,
-            );
+            // By hand: the cache gives this nameless rim about the leaf an Open, but the mouse found it nowhere, from six headings.
+            // Whether any player could click it is not known; the leaf in it, clicked above, does the same.
+            const at = new Position(3429, 3535, 0);
+            const { object, cacheOriginal } = scene.world.findObjectAtLocation(self(), 4489, at);
+            await self().actionPipeline.call('object_interaction', self(), object, findObject(4489), at, 'open', cacheOriginal);
             await time.advance(6);
             expect([leaves(), statues()]).toEqual([
                 [false, true],

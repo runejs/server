@@ -458,6 +458,7 @@ export const leaveByTeleport = async (player: Player, look: TeleportLook, before
 export const STANDARD_LOOK: TeleportLook = {
     animation: animationIds.teleport,
     graphic: { id: gfxIds.teleport, height: 92 },
+    // UNVERIFIED (MT-65): that the caster alone hears it, see spell-teleport.ts
     sound: player => player.outgoingPackets.playSound(soundIds.teleport),
     arriveAt: ARRIVE_AT,
 };

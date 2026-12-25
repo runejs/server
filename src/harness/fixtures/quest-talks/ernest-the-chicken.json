@@ -1,0 +1,116 @@
+{
+    "quest": "rs:ernest_the_chicken",
+    "people": [
+        {
+            "npc": "rs:veronica",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Can you please help me? I'm in a terrible spot of trouble.",
+                            "MENU Aha, sounds like a quest. I'll help. | No, I'm looking for something to kill."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [["npc: Have you found my sweetheart yet?", "player: No, not yet."]]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: Have you found my sweetheart yet?",
+                            "player: Yes, he's a chicken.",
+                            "npc: I know he's not exactly brave but I think you're being a bit harsh.",
+                            "player: No no, he's been turned into an actual chicken by a mad scientist.",
+                            "npc: Eeeeeek!",
+                            "npc: My poor darling, why must these things happen to us.",
+                            "player: Well I'm doing my best to turn him back.",
+                            "npc: Well be quick, I'm sure being a chicken can't be good for him."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Thank you for rescuing Ernest.",
+                            "player: Where is he now?",
+                            "npc: Oh he went off to talk to some green warty guy. I'm sure he'll be back soon."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:professor_oddenstein",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Be careful in here, there's lots of dangerous equipment.",
+                            "MENU What does this machine do? | Is this your house?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Be careful in here, there's lots of dangerous equipment.",
+                            "MENU I'm looking for a guy called Ernest. | What does this machine do? | Is this your house?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: Have you found anything yet?",
+                            "player: I'm afraid I don't have any of them yet!",
+                            "npc: I need a rubber tube, a pressure gauge and a can of oil. Then your friend can stop being a chicken."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "carried": ["rs:rubber_tube", "rs:pressure_gauge", "rs:oil_can"],
+                    "says": [
+                        [
+                            "npc: Have you found anything yet?",
+                            "player: I have everything!",
+                            "npc: Give 'em here then.",
+                            "chat: You give a rubber tube, a pressure gauge,",
+                            "chat: and a can of oil to the professor.",
+                            "chat: Oddenstein starts up the machine.",
+                            "chat: The machine hums and shakes.",
+                            "npc: Thank you sir. It was dreadfully irritating being a chicken. How can I ever thank you?",
+                            "player: Well a cash reward is always nice...",
+                            "npc: Of course, of course.",
+                            "chat: Ernest hands you 300 coins."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "carried": ["rs:oil_can"],
+                    "says": [
+                        [
+                            "npc: Have you found anything yet?",
+                            "player: I've only got the oil can so far.",
+                            "npc: It's a good start, but I'll need my pressure gauge and rubber tube too.",
+                            "player: Ok, I'll go and look for them."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["MENU What does the portal machine do? | Is this your house?"]]
+                }
+            ]
+        }
+    ]
+}

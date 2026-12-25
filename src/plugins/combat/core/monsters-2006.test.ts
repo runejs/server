@@ -33,6 +33,17 @@ describe('the imported monsters', () => {
         expect(combatLevelOf({ ranged: 1, magic: 1, prayer: 1, ...stats } as never)).toBe(level);
     });
 
+    // Jagex's manual (2594, 2 November 2006): they attack "if you wander past, and they think they can kill you"; the RuneScape wiki of 27 November 2006
+    // warns those of lower levels. In OSRS two of them (4276, the quest's, and 4279) passed a player of level 126 a tile away and did not turn
+    // (capture 1858). Lost City 377 has the quest's go for any level
+    it.each(['rs:jail_guard', 'rs:jail_guard:448', 'rs:jail_guard:449', 'rs:jail_guard:917'])(
+        '%s sets upon a passer-by, but not one of more than twice its level',
+        key => {
+            expect(all[key].combat).toMatchObject({ aggressive: true, aggression_radius: 5 });
+            expect(all[key].combat?.hunts_any_level).toBeUndefined();
+        },
+    );
+
     it('leave Elvarg 80 hitpoints, which with her 70s make her level 83 (tip.it, 8 November 2006; OSRS)', () => {
         const { skills, cache } = JSON.parse(readFileSync(join(IMPORTED, '..', 'dragons.json'), 'utf8'))['rs:elvarg'] as NpcServerConfig;
         const { hitpoints, attack, strength, defence } = skills as Record<string, number>;

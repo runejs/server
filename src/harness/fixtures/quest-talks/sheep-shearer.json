@@ -1,0 +1,63 @@
+{
+    "quest": "rs:sheep_shearer",
+    "people": [
+        {
+            "npc": "rs:fred_the_farmer",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: What are you doing on my land? You're not the one who keeps leaving all my gates open and letting out all my sheep, are you?",
+                            "MENU I'm looking for a quest. | I'm looking for something to kill. | I'm lost."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: How are you doing getting those balls of wool?",
+                            "player: How many more do I need to give you?",
+                            "npc: You need to collect 20 more balls of wool.",
+                            "player: I haven't got any at the moment.",
+                            "npc: Ah well at least you haven't been eaten."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "carried": ["rs:ball_of_wool"],
+                    "says": [
+                        [
+                            "npc: How are you doing getting those balls of wool?",
+                            "player: I have some.",
+                            "npc: Give 'em here then.",
+                            "box: You give Fred a ball of wool.",
+                            "player: That's all I've got so far.",
+                            "npc: I need 19 more before I can pay you.",
+                            "player: Ok I'll work on it."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "carried": ["rs:ball_of_wool*20"],
+                    "says": [
+                        [
+                            "npc: How are you doing getting those balls of wool?",
+                            "player: I have some.",
+                            "npc: Give 'em here then.",
+                            "player: That's the last of them.",
+                            "npc: I guess I'd better pay you then."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["npc: What are you doing on my land?", "MENU I'm looking for something to kill. | I'm lost."]]
+                }
+            ]
+        }
+    ]
+}

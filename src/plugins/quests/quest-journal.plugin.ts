@@ -1,6 +1,6 @@
+import { questProgressOf } from '@engine/action/hook/hook-filters';
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { widgets } from '@engine/config/config-handler';
-import { questProgressOf } from '@engine/action/hook/hook-filters';
 import { questMap } from '@engine/plugins/loader';
 import { textWidth, wrapText } from '@engine/util/strings';
 import { type Quest, journalEntryFor } from '@engine/world/actor/player/quest';
@@ -18,6 +18,9 @@ export const journalLines = (text: string): string[] =>
     wrapText(text, Number.POSITIVE_INFINITY).flatMap(line =>
         textWidth(line) <= WIDEST_JOURNAL_LINE ? [line] : wrapText(line, JOURNAL_TEXT_WIDTH),
     );
+
+/** The rows the journal has: child 3, and 5 to 103. */
+const JOURNAL_ROWS = 100;
 
 export const handler: buttonActionHandler = async ({ player, buttonId }) => {
     const quest = Object.values<Quest>(questMap).find(quest => quest.questTabId === buttonId);
@@ -43,9 +46,9 @@ export const handler: buttonActionHandler = async ({ player, buttonId }) => {
         lines = ['Invalid Quest Stage'];
     }
 
-    player.modifyWidget(widgets.questJournal, { childId: 2, text: '@dre@' + quest.name });
+    player.modifyWidget(widgets.questJournal, { childId: 2, text: '@dre@' + (quest.journalTitle ?? quest.name) });
 
-    for (let i = 0; i <= 100; i++) {
+    for (let i = 0; i < JOURNAL_ROWS; i++) {
         if (i === 0) {
             player.modifyWidget(widgets.questJournal, { childId: 3, text: `<col=${color}>${lines[0]}</col>` });
             continue;

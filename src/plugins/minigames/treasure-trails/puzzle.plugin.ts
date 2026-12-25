@@ -12,6 +12,7 @@ import { type Picture, puzzles } from './scrolls';
 const SCREEN = 363;
 const PIECES = { widgetId: SCREEN, containerId: 1 };
 const SOLVED = { widgetId: SCREEN, containerId: 7 };
+// UNVERIFIED (MT-64), heard in no recording and on no film: slide_puzzle by Lost City 377 alone.
 const SLIDE_SOUND = 'rs:sound/slide_puzzle';
 const SIDE = 5;
 const PLACES = SIDE * SIDE;

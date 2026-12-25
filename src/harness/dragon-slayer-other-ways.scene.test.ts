@@ -223,6 +223,9 @@ describe('Dragon Slayer, the other ways', () => {
         give('rs:steel_nails', 90);
         give('rs:hammer');
         await time.advance(1);
+        await useOnObject('rs:hammer', 'Hole', HOLE_AT, 'Repair');
+        expect(await talkThrough(player, time, [], 30)).toContain("That won't help get the ship seaworthy.");
+        expect(quest().metadata.planks).toBe(0);
         for (let plank = 0; plank < 3; plank++) {
             await useOnObject('rs:plank', 'Hole', HOLE_AT, 'Repair');
             await talkThrough(player, time, [], 30);

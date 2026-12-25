@@ -125,3 +125,12 @@ export const meleeApproachTiles = (attacker: Actor, target: Actor): Position[] =
         .map(([tile]) => tile)
         .sort((a, b) => distance(a) - distance(b));
 };
+
+/**
+ * The tiles to shoot or cast from for an attacker who stands on the target: right beside it, as Lost City 377's engine has it, where
+ * whoever is under their target is out of approach range and walks to it. None for anybody else, who walks until it is in range.
+ */
+export const tilesOffTheTarget = (attacker: Actor, target: Actor): Position[] => {
+    const { dx, dy } = gapsBetween(attacker, target);
+    return dx === 0 && dy === 0 ? meleeApproachTiles(attacker, target) : [];
+};

@@ -107,6 +107,8 @@ const mainIngredients = brews.map(({ ingredient, amount, level }, brew): [string
             amount,
             level,
             leaves: isCider ? BUCKET : undefined,
+            // UNVERIFIED (MT-64), heard in no recording and on no film: farming_emptybarrel, farming_fill, farming_pourpint,
+            // farming_scoop, farming_sprinkle, farming_valve, fill_vat by Jagex's name for the sound alone.
             sound: isCider ? 'farming_fill' : 'farming_sprinkle',
             animation: isCider ? Seq.POURS : Seq.SPRINKLES,
             into: vat => (isCider ? vat === undefined : vat?.step === 'malt'),

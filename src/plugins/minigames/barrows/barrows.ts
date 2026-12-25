@@ -265,7 +265,13 @@ export const climbLadder = (player: Player): void => {
 
 // --- Deaths: a brother laid to rest, a tunnel monster counted ---
 
-export const npcDied = (npc: Npc, killer: Player): void => {
+/** Every kill counts, a brother's as a monster's, with its combat level (OSRS 1694: Dharok, 115, and the count one up, all in one tick). */
+const count = (run: BarrowsRun, npc: Npc): void => {
+    run.killCount++;
+    run.levelSum += npc.combatLevel ?? 0;
+};
+
+export const npcFell = (npc: Npc, killer: Player): void => {
     const run = runOf(killer);
     const brother = brotherOfNpc(npc.key);
     if (brother && risenOf(killer).get(brother) === npc) {
@@ -273,14 +279,14 @@ export const npcDied = (npc: Npc, killer: Player): void => {
         if (!run.killed.includes(brother)) {
             run.killed.push(brother);
         }
+        count(run, npc);
         showRun(killer);
         return;
     }
     // UNVERIFIED (MR-3): that the tunnels' monsters better the chest, as OSRS has it; our cache keeps the sum of their
     // levels (varbit 463), but the wiki of February 2007 says that only killing the brothers does
     if (!brother && inTunnels(npc.position)) {
-        run.killCount++;
-        run.levelSum += npc.combatLevel ?? 0;
+        count(run, npc);
         showRun(killer);
     }
 };

@@ -92,7 +92,7 @@ export interface BarrowsRun {
     looted: boolean;
     /** The chest-room door's puzzle answered this run: the door opens freely until the doors change. */
     puzzleSolved: boolean;
-    /** Tunnel monsters killed this run, and the sum of their combat levels. */
+    /** Brothers and tunnel monsters killed this run, and the sum of their combat levels. */
     killCount: number;
     levelSum: number;
 }

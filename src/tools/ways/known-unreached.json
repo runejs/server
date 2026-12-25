@@ -336,6 +336,9 @@
         "38_146 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048"],
         "38_147 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048","rs:zogre:2049"]
     },
+    "the Ranging Guild's four closed towers: their archers shoot at the central one, and are shot from it": {
+        "41_53 Ranging Guild": ["rs:tower_archer","rs:tower_archer:689","rs:tower_archer:690","rs:tower_archer:691"]
+    },
     "the tutorial: only a new player stands there": {
         "48_48 Tutorial Island": ["object 409","object 450","object 452","object 3037","object 3039","object 3045","rs:banker:953","rs:brother_brace","rs:financial_advisor","rs:fishing_spot:952","rs:master_chef","rs:quest_guide","rs:runescape_guide","rs:survival_expert"],
         "48_148 under Tutorial Island": ["object 3042","object 3043","object 3044","rs:combat_instructor","rs:giant_rat:950","rs:mining_instructor"],

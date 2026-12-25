@@ -11,6 +11,7 @@ import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/aren
 import type { WorldInstance } from '@engine/world/instances';
 import { landingAround } from '@engine/world/map/landing';
 import { Position } from '@engine/world/position';
+import { schedule } from '@engine/world/task';
 import { onLogoutAsked, tryLogout } from '@plugins/buttons/logout-asked';
 import { hitpointsOf, isDying, stillInTheFight } from '@plugins/combat/core/combat-state';
 import { revive } from '@plugins/combat/core/death';
@@ -62,7 +63,9 @@ const BACK_AFTER = 3;
 const PAID_AFTER_LOGIN = 2;
 const OUTSIDE = new Position(2438, 5170, 0);
 const LANDS_WITHIN = 2;
+/** As a wave is done and the next comes, so not at the first. */
 const WAVE_JINGLE = 'rs:jingle_76';
+const JINGLE_AGAIN_AFTER = 4;
 /** From TzTok-Jad's being gone to standing outside. */
 const LEAVES_AFTER_JAD = 3;
 
@@ -129,7 +132,6 @@ const nextWave = async (player: Player, run: CaveRun): Promise<void> => {
     run.wave++;
     keep(player, run);
     const places = placesOf(run.start, run.wave);
-    player.music.jingle(WAVE_JINGLE);
     for (const [index, key] of monstersOf(run.wave).entries()) {
         const { x, y } = places[index];
         const npc = await comesIn(key, new Position(x, y, 0), run.arena.instance);
@@ -167,6 +169,7 @@ const gone = (player: Player, run: CaveRun, npc: Npc): void => {
         void tryLogout(player);
         return;
     }
+    player.music.jingle(WAVE_JINGLE);
     void nextWave(player, run);
 };
 
@@ -200,7 +203,13 @@ const over = (player: Player, run: CaveRun, reason: ArenaCloseReason): void => {
         return;
     }
     if (run.won) {
+        // Twice, four ticks apart (OSRS, rsprox 83, 552 and 3276)
         player.music.jingle(WAVE_JINGLE);
+        void schedule(JINGLE_AGAIN_AFTER).then(() => {
+            if (!player.hasLeft) {
+                player.music.jingle(WAVE_JINGLE);
+            }
+        });
         void jalSays(player, 'impressed');
         return;
     }

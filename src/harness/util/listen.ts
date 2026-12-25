@@ -52,8 +52,8 @@ const inWords = ({ type, soundId, delay, songId, id }: Observation): string | un
     }
 };
 
-/** Writes down all the client is told while `during` lasts, as a recording has it. */
-export const writesDown = async (time: Lockstep, during: () => Promise<unknown>): Promise<Line[]> => {
+/** Writes down all the client is told while `during` lasts, or in so many ticks, as a recording has it. */
+export const writesDown = async (time: Lockstep, during: number | (() => Promise<unknown>)): Promise<Line[]> => {
     const lines: Line[] = [];
     const { advance } = time;
     time.advance = async ticks => {
@@ -67,7 +67,7 @@ export const writesDown = async (time: Lockstep, during: () => Promise<unknown>)
         return passed;
     };
     try {
-        await during();
+        await (typeof during === 'number' ? time.advance(during) : during());
     } finally {
         time.advance = advance;
     }

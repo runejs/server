@@ -1,8 +1,9 @@
-import { findObject } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject } from '@runejs/filestore';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { ObjectUser } from './util/object-user';
 import { type Area, placedIn, thereAndBack } from './util/there-and-back';
 
 /**
@@ -15,14 +16,14 @@ const UNDERGROUND: Area = { west: 2880, east: 2900, south: 9815, north: 9835 };
 
 describe("the members' lands' ways", () => {
     let scene: Scene;
+    let player: PlayerChannel;
     let time: Lockstep;
+    let user: ObjectUser;
     const self = () => scene.world.findPlayer(scene.username)!;
     const at = ({ x, y, level }: LandscapeObject) => new Position(x, y, level);
     const seen = (id: number, where: Position) => scene.world.findObjectAtLocation(self(), id, where);
     const use = async (object: LandscapeObject, option: string, ticks: number) => {
-        const { cacheOriginal } = seen(object.objectId, at(object));
-        const config = findObject(object.objectId);
-        await self().actionPipeline.call('object_interaction', self(), object, config, at(object), option, cacheOriginal);
+        await user.use(object, option);
         await time.advance(ticks);
     };
     /** One of these the player swung, on the object's tile or by it. */
@@ -41,7 +42,8 @@ describe("the members' lands' ways", () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 79 });
         scene.placePlayer({ at: { x: 2662, y: 3305 } });
-        ({ time } = await scene.begin());
+        ({ player, time } = await scene.begin());
+        user = new ObjectUser(scene, player, time);
         await time.advance(2);
     }, 180_000);
 
@@ -57,7 +59,7 @@ describe("the members' lands' ways", () => {
         async (_, ids, count) => {
             const stairs = placedIn(SURFACE, ids);
             expect(stairs).toHaveLength(count);
-            expect(await thereAndBack(scene, time, stairs)).toEqual([]);
+            expect(await thereAndBack(scene, player, time, stairs)).toEqual([]);
         },
         600_000,
     );
@@ -90,4 +92,8 @@ describe("the members' lands' ways", () => {
         },
         300_000,
     );
+
+    it('was offered every one of these options by the client, at the mouse', () => {
+        expect(user.neverClicked).toEqual([]);
+    });
 });

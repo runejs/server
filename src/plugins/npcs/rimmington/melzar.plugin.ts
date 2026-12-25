@@ -18,6 +18,9 @@ import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
  * UNVERIFIED (SQ-4): one tick in five. The client shows an NPC's words for 100 cycles, so he has some over him half the time; on a video
  * of 28 February 2007 (tmPf68hogzw) he has in 21 of 29 stills two seconds apart, which one tick in three or four would fit better. A
  * second film of the fight, or that one at ten stills a second, would settle it.
+ *
+ * UNVERIFIED (MR-97): that he sets upon a player of any level, and not only one of no more than twice his 43, is Lost City 377's alone. A film or
+ * a recording of a strong player at his door would settle it.
  */
 
 const MELZAR = 'rs:melzar_the_mad';

@@ -700,7 +700,7 @@
                     "animation": 1167,
                     "spell": "rs:fire_wave",
                     "attack_range": 10,
-                    "weight": 82,
+                    "weight": 9,
                     "max_hit": 20
                 },
                 {
@@ -709,7 +709,8 @@
                     "animation": 1163,
                     "spell": "rs:confuse",
                     "attack_range": 10,
-                    "weight": 8
+                    "weight": 1,
+                    "when_lowered": "splashes"
                 },
                 {
                     "type": "magic",
@@ -717,7 +718,8 @@
                     "animation": 1165,
                     "spell": "rs:curse",
                     "attack_range": 10,
-                    "weight": 5
+                    "weight": 1,
+                    "when_lowered": "splashes"
                 },
                 {
                     "type": "magic",
@@ -725,7 +727,8 @@
                     "animation": 1164,
                     "spell": "rs:weaken",
                     "attack_range": 10,
-                    "weight": 4
+                    "weight": 1,
+                    "when_lowered": "splashes"
                 }
             ],
             "aggressive": true,
@@ -8765,7 +8768,8 @@
         "killable": true,
         "respawn_time": 120,
         "skills": {
-            "hitpoints": 3
+            "hitpoints": 3,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -8786,15 +8790,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 6,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 6,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {

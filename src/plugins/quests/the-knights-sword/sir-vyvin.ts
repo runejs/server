@@ -37,7 +37,8 @@ export const talkToSirVyvin: npcInteractionActionHandler = async ({ player, npc 
                             `We are the White Knights of Falador. We are the most powerful order of knights in the land. We are helping the king Vallance rule the kingdom as he is getting old and tired.`,
                         ],
                     ],
-                    `Can I distract you for a minute?`,
+                    // 8dheLKtf_5o (21 June 2007), 0:48
+                    `Can I just distract you for a minute?`,
                     [
                         player => [
                             Mood.happy,

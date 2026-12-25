@@ -219,6 +219,7 @@ const drawSettings = (player: Player, message = REMINDER): void => {
     confirming.delete(player);
     if (!isOpen(player, SETTINGS)) {
         player.interfaceState.openWidget(SETTINGS, { slot: 'screen' });
+        // UNVERIFIED (MT-64), heard in no recording and on no film: PIN_pending by Lost City 377 alone.
         player.playSound('rs:sound/pin_pending');
     }
     // The first is on the screenshot; UNVERIFIED (FD-5): the other two

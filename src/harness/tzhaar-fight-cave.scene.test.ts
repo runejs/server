@@ -107,6 +107,7 @@ describe('the TzHaar Fight Cave', () => {
     it('sends its 63 waves, and TzTok-Jad dead pays the cape and 8,032 TokKul', async () => {
         await goIn();
         const { start } = caveRunOf(self())!;
+        const jingle = jest.spyOn(self().music, 'jingle');
         for (let wave = 1; wave <= LAST_WAVE; wave++) {
             await fightTo(wave);
             const places = placesOf(start, wave);
@@ -117,6 +118,9 @@ describe('the TzHaar Fight Cave', () => {
                     .sort(),
             );
         }
+        // With every wave but the first, and twice for the last one done (OSRS, rsprox 552: 64)
+        const forWaves = () => jingle.mock.calls.filter(([key]) => key === 'rs:jingle_76').length;
+        expect(forWaves()).toBe(LAST_WAVE - 1);
         await time.advance(1);
         expect(await chatbox()).toContain('Look out, here comes TzTok-Jad!');
         const [jad] = monsters();
@@ -130,6 +134,8 @@ describe('the TzHaar Fight Cave', () => {
         await time.advance(2);
         expect([tokkul(), self().inventory.amount(gameId('rs:fire_cape'))]).toEqual([8032, 1]);
         expect(await chatbox()).toContain('You even defeated TzTok-Jad, I am most impressed!');
+        await time.advance(4);
+        expect(forWaves()).toBe(LAST_WAVE + 1);
     }, 600_000);
 
     it('lets one out by the way one came, paid for how far one came', async () => {

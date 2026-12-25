@@ -59,8 +59,8 @@ export interface Room {
     lies?: { item: string; at: Position[]; respawns: number };
     /** All that happens there. The player goes back when it is done, and has what it gives once they are. */
     plays: (stay: Stay) => Promise<Gift>;
-    /** How they come back, as heard: in a puff of smoke unless the room has its own way. */
-    arrives?: (player: Player) => void;
+    /** They come back without the puff of smoke that is heard from the others: by a teleport, to a jingle, or without a sound. */
+    backInSilence?: boolean;
 }
 
 /** Somebody there, wandering so many tiles. */
@@ -297,10 +297,13 @@ class OpenStay implements Stay {
         return this.place.adds(npc, at, face, roams);
     }
 
+    private isSentElsewhere = false;
+
     public goesTo({ x, y, level }: Position): void {
         const away = awayOf(this.player);
         if (away) {
             away.from = [x, y, level];
+            this.isSentElsewhere = true;
         }
     }
 
@@ -336,8 +339,9 @@ class OpenStay implements Stay {
         player.teleport(new Position(...from));
         player.refreshChunks();
         player.stopAnimation();
-        const { arrives = (back: Player) => back.playSound(SMOKE_SOUND.comes) } = this.room;
-        arrives(player);
+        if (!this.room.backInSilence || this.isSentElsewhere) {
+            player.playSound(SMOKE_SOUND.comes);
+        }
     }
 
     /** The player is in the world again, and the event over; where they stand is for whoever moves them. */
@@ -452,7 +456,8 @@ const takes = async (player: Player, room: RoomWithTaker, beside: Position, work
     const { npc } = visit;
     npc.face(player, false, false);
     npc.say(room.taker.says(player));
-    player.playSound(room.taker.sound ?? SMOKE_SOUND.comes);
+    // Evil Bob's two in one tick: OSRS, rsprox 73 tick 1001 and 1718 tick 6501
+    [SMOKE_SOUND.comes, room.taker.sound].forEach(sound => sound && player.playSound(sound));
     await visitorTicks(npc, 2);
     while (mayBeVisited(player) && !isFree(player)) {
         await visitorTicks(npc, 1);

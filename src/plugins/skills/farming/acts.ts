@@ -267,6 +267,7 @@ export const cures = async (player: Player, object: string): Promise<void> => {
         player.sendMessage('The cure is for small plants: this one has to be pruned with secateurs.');
         return;
     }
+    // UNVERIFIED (MT-64), heard in no recording and on no film: farming_plantcure by Jagex's name for the sound alone.
     swings(player, Seq.CURES, 'farming_plantcure');
     if ((await takes(player, 2)) && patchOf(farm, object).health === 'ill' && swaps(player, 'rs:plant_cure', 'rs:vial')) {
         cure(farm, object, Date.now());
@@ -407,11 +408,22 @@ const picksAll = async (player: Player, object: string, crop: Crop): Promise<voi
     }
 };
 
-/** What is picked by hand, without a sound but the picking's; the rest is dug. */
-const SWINGS: Partial<Record<Crop['kind'], [animation: number, sound?: string]>> = {
-    herb: [Seq.PICKS_HERB],
-    mushroom: [Seq.PICKS_FLOWER],
+/**
+ * How a crop is taken, one every three ticks: heard as the player reaches for it, or as they have it; and the ticks till they have it. The rest is
+ * dug. Mushrooms are recorded in OSRS (1846, ticks 10710 to 10715), herbs too (1108, tick 314).
+ */
+interface Swing {
+    animation: number;
+    reaches?: string;
+    has?: string;
+    ticks: number;
+}
+const DIGS: Swing = { animation: Seq.DIGS, reaches: 'digspade', ticks: 1 };
+const SWINGS: Partial<Record<Crop['kind'], Swing>> = {
+    herb: { animation: Seq.PICKS_HERB, has: 'pick', ticks: 1 },
+    mushroom: { animation: Seq.PICKS_FLOWER, reaches: 'farming_pick', ticks: 2 },
 };
+const HARVEST_TICKS = 3;
 
 /** "Harvest", or "pick" of what is gone when it has been picked. */
 export const harvests = async (player: Player, object: string): Promise<void> => {
@@ -437,18 +449,18 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
     if (!isPicked) {
         player.sendMessage(`You begin to harvest the ${called(object)}.`);
     }
-    const [animation, sound] = SWINGS[crop.kind] ?? [Seq.DIGS, 'digspade'];
+    const swing = SWINGS[crop.kind] ?? DIGS;
     const patch = patchOf(farm, object);
     while (patch.lives) {
         // Vegetables and hops are dug up
-        if (turnTaken(player, sound ? 'rs:spade' : undefined)) {
+        if (turnTaken(player, swing === DIGS ? 'rs:spade' : undefined)) {
             return;
         }
-        player.playAnimation(animation);
-        if (sound) {
-            player.playSound(`rs:sound/${sound}`);
+        player.playAnimation(swing.animation);
+        if (swing.reaches) {
+            player.playSound(`rs:sound/${swing.reaches}`);
         }
-        if (!(await goesOn(player, 1)) || !patch.lives) {
+        if (!(await goesOn(player, swing.ticks)) || !patch.lives) {
             return;
         }
         if (!player.inventory.hasSpace()) {
@@ -456,8 +468,8 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
             return;
         }
         player.giveItem(gameId(crop.produce!));
-        if (!sound) {
-            player.playSound('rs:sound/pick');
+        if (swing.has) {
+            player.playSound(`rs:sound/${swing.has}`);
         }
         if (isPicked) {
             player.sendMessage('You pick a Bittercap mushroom.');
@@ -478,7 +490,7 @@ export const harvests = async (player: Player, object: string): Promise<void> =>
             player.sendMessage('You have run out of inventory space.');
             return;
         }
-        if (!(await goesOn(player, 2))) {
+        if (!(await goesOn(player, HARVEST_TICKS - swing.ticks))) {
             return;
         }
     }

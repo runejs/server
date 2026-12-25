@@ -31,6 +31,12 @@ const deliverAMessage = (player: Player, npc: Npc): DialogueTree => [
     ...givesMessage(player, npc),
 ];
 
+/**
+ * To somebody Romeo has not sent.
+ *
+ * UNVERIFIED (MR-94): the words of the three choices, and of what is said after each up to the message, are 2009scape's alone; no film,
+ * recording or transcript has them. A film would settle it.
+ */
 const notStarted = (player: Player, npc: Npc): DialogueTree => [
     juliet => [
         Mood.sad,
@@ -62,7 +68,7 @@ const notStarted = (player: Player, npc: Npc): DialogueTree => [
 ];
 
 const fromRomeo = (player: Player, npc: Npc): DialogueTree => [
-    player => [Mood.neutral, `Juliet, I come from Romeo. He begs me to tell you that he cares still.`],
+    player => [Mood.neutral, `Juliet, I come from Romeo.\nHe begs me to tell you that he cares still.`],
     juliet => [Mood.neutral, `Oh how my heart soars to hear this news! Please take this message to him with great haste.`],
     player => [Mood.neutral, `Well, I hope it's good news...he was quite upset when I left him.`],
     juliet => [
@@ -184,11 +190,19 @@ const drinksThePotion = async (player: Player): Promise<void> => {
     }
 };
 
+/** Once the quest is done: Lost City 377's juliet_postquest, and Old School's transcript. */
+const leftInTheCrypt: DialogueTree = [
+    juliet => [Mood.angry, `I sat in that cold crypt for ages waiting for Romeo.`],
+    juliet => [Mood.angry, `That useless fool never showed up.`],
+    juliet => [Mood.angry, `And all I got was indigestion.\nI am done with men like him.`],
+    juliet => [Mood.angry, `Now go away before I call my father!`],
+];
+
 export const talkToJuliet: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = stageOf(player);
     const talk = (tree: DialogueTree) => dialogue([player, { npc, key: 'juliet' }], tree);
     if (stage === 'complete') {
-        await talk([juliet => [Mood.angry, `Oh, Romeo, that no good scoundrel!`]]);
+        await talk(leftInTheCrypt);
     } else if (stage === Stage.notStarted) {
         await talk(notStarted(player, npc));
     } else if (stage === Stage.spokenRomeo) {
@@ -206,6 +220,7 @@ export const talkToJuliet: npcInteractionActionHandler = async ({ player, npc })
             await drinksThePotion(player);
         }
     } else if (stage === Stage.julietCrypt) {
+        // UNVERIFIED (MR-94): her words are 2009scape's alone. A film would settle it.
         await talk([juliet => [Mood.neutral, `Quickly! Go and tell Romeo the plan!`], player => [Mood.neutral, `I'm on my way!`]]);
     }
 };

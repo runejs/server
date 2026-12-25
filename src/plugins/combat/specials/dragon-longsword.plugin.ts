@@ -5,6 +5,7 @@ import { queueHit, showBlock } from '../core/hits';
 import { playerMeleeRoll, resolveMelee } from '../core/rolls';
 import { type SpecialShow, registerSpecialAttack, showSpecial } from '../core/specials';
 
+// UNVERIFIED (MT-64), heard in no recording and on no film: cleave by Lost City 377 alone.
 /**
  * Cleave: one blow a quarter harder than a plain one, for a quarter of the bar. The special of June 2004,
  * unchanged since.

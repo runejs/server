@@ -193,6 +193,7 @@ const startQuestAction: npcInteractionActionHandler = details => {
                     `them in time now. He'll sack me! What will I do? I have four children and a goat to ` +
                     `look after. Would you help me? Please?`,
             ],
+            // Both answers, the second with its capital, on doMzNSoNalU (29 January 2007) and Z02cqg2L0nM (29 July 2007), 0:19 of each
             options => [
                 `I'm always happy to help a cook in distress.`,
                 [

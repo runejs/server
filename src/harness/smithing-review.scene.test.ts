@@ -115,6 +115,17 @@ describe('smithing, as the review has it', () => {
         expect((await player.look(0)).interfaces.chatbox).toBe(SMELTING);
     };
 
+    const useOre = async (key: string) => {
+        await player.openTab(3);
+        await time.advance(1);
+        forget();
+        await player.click(`item:${self().inventory.findIndex(gameId(key))}`, 'Use');
+        await time.advance(1);
+        const ref = `object:${FURNACE}@${FURNACE_AT.x},${FURNACE_AT.y}`;
+        const row = (await player.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
+        await player.click(ref, row.option);
+    };
+
     const useOnAnvil = async (key: string) => {
         await player.openTab(3);
         await time.advance(1);
@@ -209,16 +220,6 @@ describe('smithing, as the review has it', () => {
         });
 
         it('smelts one bar of an ore used on it, perfect gold with it', async () => {
-            const useOre = async (key: string) => {
-                await player.openTab(3);
-                await time.advance(1);
-                forget();
-                await player.click(`item:${self().inventory.findIndex(gameId(key))}`, 'Use');
-                await time.advance(1);
-                const ref = `object:${FURNACE}@${FURNACE_AT.x},${FURNACE_AT.y}`;
-                const row = (await player.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
-                await player.click(ref, row.option);
-            };
             give(1, 'rs:copper_ore', 'rs:copper_ore', 'rs:tin_ore', 'rs:tin_ore');
             await useOre('rs:tin_ore');
             await time.advance(12);
@@ -232,6 +233,34 @@ describe('smithing, as the review has it', () => {
             await useOre('rs:perfect_gold_ore');
             await runUntil(() => held('rs:perfect_gold_bar') === 1, 12);
             expect(held('rs:perfect_gold_bar')).toBe(1);
+        });
+
+        it("smelts blurite, by its screen and by the ore used on it, for nobody before The Knight's Sword and for whoever has done it", async () => {
+            const byTheScreen = async () => {
+                await openSmelting();
+                // Blurite's "Smelt 1"
+                await player.click(`widget:${(SMELTING << 16) | 20}`);
+            };
+            const ways = [byTheScreen, () => useOre('rs:blurite_ore')];
+            for (const smelts of ways) {
+                give(8, 'rs:blurite_ore');
+                await smelts();
+                await time.advance(5);
+                expect(await chatboxText()).toContain("You need to complete The Knight's Sword to smelt blurite bars.");
+                expect([held('rs:blurite_ore'), held('rs:blurite_bar')]).toEqual([1, 0]);
+            }
+
+            // Without its reward, whose new levels would be told over the furnace
+            Object.assign(self().getQuest('rs:the_knights_sword'), { progress: 'complete', complete: true });
+            for (const smelts of ways) {
+                give(8, 'rs:blurite_ore');
+                await time.advance(1);
+                const before = xp();
+                await smelts();
+                await runUntil(() => held('rs:blurite_bar') === 1, 12);
+                expect([held('rs:blurite_ore'), held('rs:blurite_bar')]).toEqual([0, 1]);
+                expect(xp() - before).toBeCloseTo(8);
+            }
         });
 
         it('casts cannonballs: a steel bar on the furnace with an ammo mould, four steps, four balls and 25.6 experience', async () => {

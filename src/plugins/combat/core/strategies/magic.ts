@@ -16,9 +16,9 @@ import { FROZEN_BY_SPELL } from '../frozen';
 import { queueHit, showBlock } from '../hits';
 import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../projectiles';
 import { strikeFirst } from '../pvp-terms';
-import { distanceToFootprint, withinReach } from '../reach';
+import { distanceToFootprint, tilesOffTheTarget, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
-import { npcSoundsOf, playFightSound } from '../sounds';
+import { playFightSound } from '../sounds';
 import { spellbookOf } from '../spellbook';
 import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellCast, spellDamages, spellMaxHit } from '../spells';
 import type { AttackStrategy } from '../strategy';
@@ -102,9 +102,6 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
     } else {
         target.playGraphics({ id: spell.graphics.impact, delay: impactDelay, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
         playFightSound([caster, target], spell.sounds?.hit, spell.sounds?.hitDelay ?? landingCycles);
-        if (isNpc(target)) {
-            playFightSound([caster], npcSoundsOf(target).defend, landingCycles);
-        }
         applySpellEffects(caster, target, spell);
         if (spell.teleblock && isPlayer(target)) {
             // It takes as it lands, and follows a target who teleports, as a blow does not (the RuneScape wiki)
@@ -137,6 +134,7 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
 export const magic = (spell: CombatSpell, options: MagicOptions = {}): AttackStrategy => ({
     means: 'magic',
     reach: (attacker: Actor, target: Actor): boolean => withinReach(attacker, target, SPELL_RANGE),
+    approach: tilesOffTheTarget,
 
     speed: (): number => CAST_SPEED,
 

@@ -9,8 +9,8 @@ import { Scene } from './scene';
  * tile and on. Recorded (r227): the route ends there, and two ticks later a spiny helmet repels the beast, which comes
  * out (1805, the foiled sound 895), claws two ticks after that at a player still in reach, goes back into the wall
  * (1801) 18 ticks after the repel if nobody fights it, and is a hole again two ticks after it falls. Without the helmet
- * (not recorded; 2009scape's numbers): the player is caught and held for 8 ticks, can't walk away, and is let go with
- * up to 18 damage; the hole stays a hole.
+ * (recorded once, rsprox 1441 ticks 1235 to 1247): the player is caught, told so, and held for 9 ticks, can't walk away, and is let go with up to 18
+ * damage; the hole stays a hole.
  */
 const FRONT = { x: 3222, y: 3218 };
 const HOLE_AT = { x: FRONT.x, y: FRONT.y + 1 };
@@ -84,7 +84,7 @@ describe('a wall beast, a player with a spiny helmet who walks on', () => {
     it('is repelled two ticks after the player stops there, and comes out of the wall', () => {
         expect(repelled - arrived).toBe(2);
         expect(of(seen, 'npc.animation').find(o => o.animation === FOILED)?.tick).toBe(repelled);
-        expect(of(seen, 'message.PlaySoundAtPosition').some(o => o.soundId === FOILED_SOUND && o.tick === repelled)).toBe(true);
+        expect(of(seen, 'message.PlaySound').some(o => o.soundId === FOILED_SOUND && o.tick === repelled)).toBe(true);
         expect(namesOut).toContain('Wall Beast');
         expect(namesOut).not.toContain('Hole in the wall');
     });
@@ -180,6 +180,10 @@ describe('a wall beast, a player without a spiny helmet', () => {
     it('catches the player two ticks after they stop in front of it', () => {
         expect(grabbed - arrived).toBe(2);
         expect(of(seen, 'self.animation').find(o => o.id === HELD)?.tick).toBe(grabbed + 1);
+        expect(of(seen, 'message.ReceiveChatboxMessage').map(({ message, tick }) => [message, tick])).toEqual([
+            ['A giant hand appears and grabs your head!', grabbed],
+        ]);
+        expect(of(seen, 'message.PlaySound').find(({ soundId }) => soundId === 893)?.tick).toBe(grabbed);
     });
 
     it('holds them where they stand, and stays a hole', () => {
@@ -188,11 +192,12 @@ describe('a wall beast, a player without a spiny helmet', () => {
         expect(names).not.toContain('Wall Beast');
     });
 
-    it('lets go 8 ticks after the grab, with 1 to 18 damage', () => {
-        expect(of(seen, 'self.animation').find(o => o.id === LET_GO)?.tick).toBe(grabbed + 8);
+    // OSRS, rsprox 1441 ticks 1237 to 1246
+    it('lets go 9 ticks after the grab, with 1 to 18 damage', () => {
+        expect(of(seen, 'self.animation').find(o => o.id === LET_GO)?.tick).toBe(grabbed + 9);
         const hits = of(seen, 'self.hit');
         expect(hits).toHaveLength(1);
-        expect(hits[0].tick).toBe(grabbed + 8);
+        expect(hits[0].tick).toBe(grabbed + 9);
         expect(Number(hits[0].damage)).toBeGreaterThanOrEqual(1);
         expect(Number(hits[0].damage)).toBeLessThanOrEqual(18);
     });

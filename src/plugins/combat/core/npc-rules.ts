@@ -6,6 +6,7 @@ import { inMultiwayArea } from './areas';
 import { type AttackMeans, attackRefused } from './attack-rules';
 import { isDying, underAttackBy } from './combat-state';
 import { npcDetailsOf } from './npc-details';
+import { distanceToFootprint } from './reach';
 
 /**
  * Whether the player wields one of the requirement's weapons.
@@ -25,6 +26,42 @@ export const wieldsRequiredWeapon = (player: Player, requirement: NpcWeaponRequi
  */
 export const isStruckBeside = (player: Player, npc: Npc, means: AttackMeans): boolean =>
     !isDying(npc) && npcDetailsOf(npc)?.combat !== undefined && !attackRefused(player, npc, means, true);
+
+/**
+ * How near a player is, in tiles to the monster's edge, as they are told that it is not theirs to fight. Recorded in OSRS: 179 clicks from
+ * up to 11 tiles off, answered on the spot, five of them with a wall between by our map; two from 13 and 15, who ran up to 11 first.
+ */
+const TOLD_WITHIN = 11;
+
+/**
+ * Told, and stopped where they stand: the click brought its walk with it. Recorded: 45 of 58 told from two tiles off or more stood still
+ * after, the rest were on their way or turned on their attacker; Lost City 377's engine drops the walk as it answers.
+ */
+const refused = (player: Player, line: string): true => {
+    player.sendMessage(line);
+    player.walkingQueue.clear();
+    return true;
+};
+
+/**
+ * Single-way combat, the rule everywhere but the multi-way areas, judged where the NPC stands: whether somebody else has a fight with either
+ * of the two, and the player is told so. Asked every tick of a fight, not only as it begins: the player who has struck one monster and is
+ * then set upon by another is told so in the tick it strikes, and their fight is over (113 times recorded without a click, and Lost City
+ * 377's player_in_combat_check, before every swing); auto-retaliate then turns them on the new one.
+ */
+export const brokenOff = (player: Player, npc: Npc): boolean => {
+    if (inMultiwayArea(npc.position) || distanceToFootprint(player, npc) > TOLD_WITHIN) {
+        return false;
+    }
+    if (underAttackBy(player).some(attacker => attacker !== npc)) {
+        // With a full stop, the 2006 form (recorded 460 times; the "!" was 2004's)
+        return refused(player, "I'm already under attack.");
+    }
+    if (underAttackBy(npc).some(attacker => attacker !== player)) {
+        return refused(player, 'Someone else is fighting that.');
+    }
+    return false;
+};
 
 /**
  * Whether the player may start a fight with the NPC, by hand, bow or spell, telling them why not: it must be able
@@ -50,17 +87,5 @@ export const mayAttackNpc = (player: Player, npc: Npc): boolean => {
         player.sendMessage((carried ? requirement.carried_message : undefined) ?? requirement.message ?? "You can't attack that.");
         return false;
     }
-    // Single-way combat, the rule everywhere but the multi-way areas, judged where the NPC stands
-    if (!inMultiwayArea(npc.position)) {
-        if (underAttackBy(player).some(attacker => attacker !== npc)) {
-            // With a full stop, the 2006 form (recorded 460 times; the "!" was 2004's)
-            player.sendMessage("I'm already under attack.");
-            return false;
-        }
-        if (underAttackBy(npc).some(attacker => attacker !== player)) {
-            player.sendMessage('Someone else is fighting that.');
-            return false;
-        }
-    }
-    return true;
+    return !brokenOff(player, npc);
 };

@@ -34,7 +34,8 @@ describe('the last option on an item', () => {
     const box = async () => ((await player.interfaces()).widgets.chatbox ?? []).filter(({ visible }) => visible);
     const answer = async (text: 'Yes.' | 'No.') => {
         await player.click((await box()).find(widget => widget.text === text)!.ref);
-        await time.advance(1);
+        await time.advance(2);
+        expect((await player.look(0)).interfaces.chatbox).toBeNull();
     };
 
     beforeAll(async () => {

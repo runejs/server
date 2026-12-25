@@ -105,6 +105,8 @@ addRandomEvent(
         // A pheasant is hunted with whatever the player has
         shuts: [],
         props: [RIGHT, WRONG],
+        // OSRS, rsprox 554 tick 14544, 1757 tick 15061 and 3998 tick 3063
+        backInSilence: true,
         plays: async stay => {
             const { player } = stay;
             const hunt = newHunt(player);

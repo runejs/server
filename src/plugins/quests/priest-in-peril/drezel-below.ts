@@ -218,7 +218,7 @@ const warning = (player: Player): DialogueTree => [
     ],
     drezel => [
         Mood.neutral,
-        `You should take some basic precautions before heading over the Salve into it. The first place you will come across is the Werewolf trading post.`,
+        `you should take some basic precautions before heading over the Salve into it. The first place you will come across is the Werewolf trading post.`,
     ],
     drezel => [
         Mood.neutral,

@@ -5,39 +5,57 @@ import { PLAYER_DEATH_ANIMATION, die } from './death';
 
 const FALL = 4642;
 const config: { deathTicks?: number; fallsAfter?: number } = {};
+const animations = { death: FALL };
 jest.mock('@engine/world', () => ({ activeWorld: { playLocationSound: jest.fn() } }));
-jest.mock('./npc-details', () => ({ npcDetailsOf: () => ({ combat: config, combatAnimations: { death: FALL } }) }));
+jest.mock('./npc-details', () => ({ npcDetailsOf: () => ({ combat: config, combatAnimations: animations }) }));
 
 describe('an NPC that dies', () => {
     /** Ticks after the last blow at which it falls and is gone; told at once that it is dying either way. */
-    const death = async (combat: typeof config) => {
+    const death = async (combat: typeof config, { walked = false, atOnce = false } = {}) => {
         Object.assign(config, { deathTicks: undefined, fallsAfter: undefined }, combat);
         const npc = createCombatActor('npc');
         await npc.advance(1);
-        void die(npc.actor, null);
+        // It stepped in the tick before the blow, or not since
+        const now = npc.actor.tickQueue.currentTick;
+        npc.interaction.movedSince.mockImplementation(((tick: number) => walked && now - 1 >= tick) as () => boolean);
+        void die(npc.actor, null, { atOnce });
         await flushPromises();
-        expect(npc.actor.actionPipeline.call).toHaveBeenCalledWith('npc_dying', expect.anything());
+        const [[, { fallsIn }]] = (npc.actor.actionPipeline.call as jest.Mock).mock.calls.filter(([event]) => event === 'npc_dying');
         let [falls, gone] = [-1, -1];
         for (let tick = 0; tick < 12 && gone < 0; tick++) {
             falls = falls < 0 && npc.actor.playAnimation.mock.calls.length > 0 ? tick : falls;
             gone = npc.actor.kill.mock.calls.length > 0 ? tick : gone;
             await npc.advance(1);
         }
-        expect(npc.actor.playAnimation.mock.calls).toEqual([[FALL]]);
+        expect(npc.actor.playAnimation.mock.calls).toEqual([[animations.death]]);
+        // What it says of itself as it is struck dead holds
+        expect(fallsIn).toBe(atOnce ? falls : falls - LATE);
         return { falls, gone };
     };
+    /** Killed between ticks here, from where a wait counts from the coming tick; in the game it dies in its own turn. */
+    const LATE = 1;
 
-    it('falls at once', async () => {
-        const { falls, gone } = await death({ deathTicks: 3 });
-        expect(falls).toBe(0);
-        expect(gone).toBeGreaterThan(0);
+    it.each([
+        ['falls the tick after the blow, and lies as long as its config says', {}, {}, 1],
+        ['falls a tick later still if it was walking', {}, { walked: true }, 2],
+        ['stands as long as its config says, walking or not', { fallsAfter: 3 }, { walked: true }, 3],
+    ])('%s', async (_, combat, how, falls) => {
+        expect(await death({ deathTicks: 3, ...combat }, how)).toEqual({ falls: falls + LATE, gone: falls + 3 + LATE });
     });
 
-    it('stands as long as its config says, and lies as long as ever after it', async () => {
-        const plain = await death({ deathTicks: 3 });
-        // Killed between ticks here, from where a wait counts from the coming tick; in the game it dies in its own turn
-        const late = plain.gone - 3;
-        expect(await death({ deathTicks: 3, fallsAfter: 1 })).toEqual({ falls: 1 + late, gone: 4 + late });
+    it.each([
+        ['two ticks by most deaths', FALL, {}, 2],
+        ["six by the dragons' slow one", 92, {}, 6],
+        ['as its config says, whatever its death', 92, { deathTicks: 3 }, 3],
+    ])('lies %s', async (_, sequence, combat, lies) => {
+        animations.death = sequence;
+        const { falls, gone } = await death(combat);
+        animations.death = FALL;
+        expect(gone - falls).toBe(lies);
+    });
+
+    it('falls at once for a script that has waited already', async () => {
+        expect(await death({ deathTicks: 3 }, { walked: true, atOnce: true })).toEqual({ falls: 0, gone: 3 + LATE });
     });
 });
 

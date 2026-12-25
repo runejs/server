@@ -1,0 +1,662 @@
+{
+    "quest": "rs:fight_arena",
+    "people": [
+        {
+            "npc": "rs:lady_servil",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Hi there, looks like you're in some trouble.",
+                            "npc: Oh I wish this broken cart was my only problem. sob.. I've got to find my family.. sob.",
+                            "MENU I hope you can, good luck. | Can I help you?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [["player: Hello Lady Servil.", "npc: Brave traveller, please... bring back my family."]]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "player: Hello Lady Servil.",
+                            "npc: Have you had any luck with freeing my family?",
+                            "player: I've managed to get a guard's uniform, hopefully I can infiltrate the arena.",
+                            "npc: Please hurry."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3, 5],
+                    "says": [
+                        [
+                            "player: Lady Servil, I've managed to infiltrate General Khazard's arena.",
+                            "npc: And my family?",
+                            "player: I'm working on it.",
+                            "npc: Please hurry."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6, 8, 9, 10, 11],
+                    "says": [
+                        [
+                            "player: Lady Servil. I freed your son, however he has returned to the arena to help your husband.",
+                            "npc: Oh no, they won't stand a chance. Please go back and help."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [12, 13],
+                    "says": [
+                        [
+                            "player: Lady Servil.",
+                            "npc: You're alive, I thought Khazard's men had taken you.",
+                            "npc: My son and husband are safe and recovering at home. Without you they would certainly be dead. I am truly grateful for your service.",
+                            "npc: All I can offer in return is material wealth. Please take these coins as a sign of my gratitude."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [14, 15, "complete"],
+                    "says": [
+                        [
+                            "player: Hello Lady Servil.",
+                            "npc: Oh hello my dear. My husband and son are resting while I wait for the cart fixer.",
+                            "player: I hope he's not too long.",
+                            "npc: Thanks again for everything."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:khazard_guard",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 5, 6, 8, 9, 10, 11, 13],
+                    "says": [["player: Hello.", "npc: This area is restricted, leave now!", "npc: OUT! And don't come back."]]
+                },
+                {
+                    "stages": [3, 5, 9, 10, 11, 13],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: I've never seen you around here before!",
+                            "player: Long live General Khazard!",
+                            "npc: Erm.. yes.. soldier, I take it you're new around here?",
+                            "player: You could say that.",
+                            "npc: Khazard died two hundred years ago. However his dark spirit remains in the form of the undead maniac General Khazard. Remember he is your master, always watching.",
+                            "npc: Got that newbie?",
+                            "player: Undead, maniac, master. Got it, loud and clear."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6, 8],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: I hope you're keeping busy.",
+                            "player: Of course.",
+                            "npc: General Khazard doesn't tolerate the lazy. If you're not keeping busy I'll practice my combat skills on your hide."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [12, 14, 15, "complete"],
+                    "says": [
+                        ["player: Hi.", "npc: You're him. The one who murdered the General's pet.", "over: You'll pay for that mistake!"]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:khazard_guard:254",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 14, 15, "complete"],
+                    "says": [["player: Hello.", "npc: This area is restricted, leave now!", "npc: OUT! And don't come back."]]
+                },
+                {
+                    "stages": [2],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        [
+                            "player: Long live General Khazard!",
+                            "npc: Erm.. yes.. quite right.",
+                            "npc: Have you come to laugh at the fight slaves? I used to really enjoy it, but after a while they become quite boring.",
+                            "npc: Now I just want a decent drink. Mind you, too much Khali brew and I'll fall asleep."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "carried": ["rs:khali_brew"],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        [
+                            "player: Long live General Khazard!",
+                            "npc: Erm.. yes.. quite right.",
+                            "npc: Have you come to laugh at the fight slaves? I used to really enjoy it, but after a while they become quite boring.",
+                            "npc: Now I just want a decent drink. Mind you, too much Khali brew and I'll fall asleep."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        [
+                            "player: Hello again.",
+                            "npc: Bored, bored, bored. You'd think the slaves would be more entertaining. Selfish the lot of them.",
+                            "npc: I used to enjoy this job, but now all I want is a decent drink."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "carried": ["rs:khali_brew"],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        [
+                            "player: Hello again.",
+                            "npc: Bored, bored, bored. You'd think the slaves would be more entertaining. Selfish the lot of them.",
+                            "player: Do you still fancy a drink?",
+                            "npc: I really shouldn't... oh... ok then just the one.",
+                            "box: You hand a bottle of Khali brew to the guard. He takes a mouthful of the drink.",
+                            "npc: Blimey this stuff is pretty good. It's not too strong is it?",
+                            "player: No, not at all. You'll be fine.",
+                            "box: The guard quickly finishes the rest of the bottle and begins to sway slightly.",
+                            "npc: That is some gooood stuff... yeah... wooh yeah!",
+                            "player: Are you alright?",
+                            "npc: Yeesshh, hiccup! Oooh, maybe I sshould relax for a while.",
+                            "player: Good idea. I'll look after the prisoners.",
+                            "npc: Yeesh, yes that shounds reasonable. Here, 'hiccup', take the keysch. Any trouble, you give... you givem a good beating.",
+                            "player: No problem, I'll keep them in line."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5, 6, 8, 9, 10, 11, 12, 13],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Go away. Thish areash resh... restricted! We don't like strangersh, 'specially ones who sway. Oooh!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        [
+                            "player: Hi, er.. I lost the keys.",
+                            "npc: What?! You're foolish...",
+                            "npc: ...and I'm drunk. Here, take my spare set."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "carried": ["rs:khali_brew"],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        [
+                            "player: Hi, er.. I lost the keys.",
+                            "npc: What?! You're foolish...",
+                            "npc: ...and I'm drunk. Here, take my spare set."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6, 8, 9, 10, 11, 12, 13],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        ["player: Hello, how's the job?", "npc: Please, leave me alone. I'm sure the walls never used to sway that much."]
+                    ]
+                },
+                {
+                    "stages": [6, 8, 9, 10, 11, 12, 13],
+                    "carried": ["rs:khali_brew"],
+                    "worn": ["rs:khazard_helmet", "rs:khazard_armour"],
+                    "says": [
+                        ["player: Hello, how's the job?", "npc: Please, leave me alone. I'm sure the walls never used to sway that much."]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:khazard_guard:255",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 5, 6, 8, 9, 10, 11, 13],
+                    "says": [
+                        [
+                            "player: Hi.",
+                            "npc: Who goes there?",
+                            "player: Er... I... um...",
+                            "npc: I don't know who you are. Get out of my house stranger."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [12, 14, 15, "complete"],
+                    "says": [["player: Hi.", "npc: You're the fiend who killed Bouncer.", "over: En garde fiend!"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:khazard_guard:256",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 5, 6, 8, 9, 10, 11, 13],
+                    "says": [["player: Hello.", "npc: I don't know you stranger. Get off our land."]]
+                },
+                {
+                    "stages": [12, 14, 15, "complete"],
+                    "says": [["player: Hello.", "npc: You're the one who killed Bouncer.", "over: Die traitor!"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:khazard_barman",
+            "talks": [
+                {
+                    "stages": [0, 1, 2],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Hi, what can I get you? We have a range of quality brews.",
+                            "MENU I'll have a beer please. | Got any news?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, "complete"],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Hi, what can I get you? We have a range of quality brews.",
+                            "MENU I'll have a beer please. | I'd like a Khali brew please. | Got any news?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:local",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Hello stranger, are you new to these parts? You look lost.",
+                            "npc: I suppose you're here for the fight arena? There are some rich folk fighting tomorrow. Should be entertaining."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1, 2, 3, 5],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Hello stranger, are you new to these parts?",
+                            "player: I suppose I am.",
+                            "npc: What's your business?",
+                            "player: Just visiting friends in the cells.",
+                            "npc: Visiting, that's funny.",
+                            "npc: Only Khazard guards are allowed to see prisoners. Unless you know where to get some Khazard armour, you won't be visiting anyone."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "says": [["player: Hello.", "npc: Hello stranger. Khazard's got some great fights lined up this week. I can't wait."]]
+                },
+                {
+                    "stages": [8, 9, 10],
+                    "says": [["player: Hello.", "npc: Hey you're the guy from the arena! How'd you get out!"]]
+                },
+                {
+                    "stages": [11, 12, 13, 14, 15, "complete"],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: You're the guy who beat Bouncer, amazing!",
+                            "npc: That makes you a champion to many, but you'd better get out of here while you still can. General Khazard liked that brute."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:general_khazard",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 5, 6, 11, 14, "complete"],
+                    "says": [
+                        [
+                            "npc: Who dares enter my home? You? A feeble traveller?",
+                            "player: Feeble?!",
+                            "npc: Get out! Whoever let you in shall be severely punished for this."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [8],
+                    "says": [
+                        [
+                            "player: I have come to demand the release of Sir Servil and his son.",
+                            "npc: Why would I give them up, those two men are my property now.",
+                            "player: They belong to nobody.",
+                            "npc: Well, I suppose we could find some arrangement for their freedom... hmmm?",
+                            "player: What do you mean?",
+                            "npc: I'll let them go, but you must stay and fight for me. You'll make me double the gold if you manage to last a few fights.",
+                            "npc: Guards! Take him to the cells."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 10],
+                    "says": [["player: Hello.", "npc: How dare you speak to me, you are a slave of this arena now."]]
+                },
+                {
+                    "stages": [12],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: You killed my pet, and yet still you dare to speak to me?",
+                            "over: You shall die for your insolence."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [13, 15],
+                    "says": [
+                        [
+                            "player: I thought I was rid of you!",
+                            "npc: You might not believe it young one, but you can't kill that which is already dead."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:kelvin",
+            "talks": [
+                {
+                    "stages": [0, 1, 8, 9, 10, 11, 12, 13, 14, 15, "complete"],
+                    "says": [
+                        ["player: Are you ok?", "npc: You're a brave person. If the guards get you, you'll be in here next."],
+                        ["player: Are you ok?", "npc: You're not safe here traveller. Leave while you still can."]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 5, 6],
+                    "says": [
+                        [
+                            "player: Do you know a Justin or Jeremy Servil?",
+                            "npc: I have heard of those of whom you speak. But I fear it may be too late."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:joe",
+            "talks": [
+                {
+                    "stages": [0, 1, 8, 9, 10, 11, 12, 13, 14, 15, "complete"],
+                    "says": [
+                        ["player: Are you ok?", "npc: You're a brave person. If the guards get you, you'll be in here next."],
+                        ["player: Are you ok?", "npc: You're not safe here traveller. Leave while you still can."]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 5, 6],
+                    "says": [
+                        [
+                            "player: Do you know a Justin or Jeremy Servil?",
+                            "npc: I have heard of those of whom you speak. But I fear it may be too late."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:fightslave",
+            "talks": [
+                {
+                    "stages": [0, 1, 8, 9, 10, 11, 12, 13, 14, 15, "complete"],
+                    "says": [
+                        ["npc: Please help me."],
+                        ["npc: What did I do to deserve this?"],
+                        ["npc: Why am I here?"],
+                        ["npc: You're not safe here, leave while you can."]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 5, 6],
+                    "says": [
+                        [
+                            "player: Do you know of a Justin or Jeremy Servil in this arena?",
+                            "npc: I've not met anybody in here by that name."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:hengrad",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 5, 6, 8],
+                    "says": [
+                        [
+                            "player: Do you know a Justin or Jeremy Servil?",
+                            "npc: I've seen them in here, although they don't look up to much. My advice to you is to leave before you end up in a cell too."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9],
+                    "says": [
+                        [
+                            "player: Are you ok stranger?",
+                            "npc: I'm fine thanks.",
+                            "npc: So Khazard got his hands on you too?",
+                            "player: I'm afraid so.",
+                            "npc: If you're lucky you may last as long as me.",
+                            "player: How long have you been here?",
+                            "npc: I've been in Khazard's prisons ever since I can remember. I was a child when his men kidnapped me. My whole life has been spent killing and fighting, all in the hope that one day I might escape.",
+                            "player: Don't give up.",
+                            "npc: Thanks friend.",
+                            "npc: Wait.. sshh, the guard is coming. Looks like you'll be going into the arena. Good luck friend."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10, 11, 12, 13, 14, 15, "complete"],
+                    "says": [
+                        [
+                            "player: Hello again.",
+                            "npc: I don't know how you managed to escape the arena, but you may not be as lucky next time. Get out of here while you can."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:jeremy_servil",
+            "talks": [
+                {
+                    "stages": [2, 3, 5],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Please Sir, don't hurt me.",
+                            "player: Sshh. I'm here to help. Where do they keep the keys?",
+                            "npc: The guard always keeps hold of them.",
+                            "player: Don't lose heart, I'll be back."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6, 8, 9, 10, 11],
+                    "says": [["chat: Jeremy is in the arena with his father now."]]
+                },
+                {
+                    "stages": [12, 13, 14, 15, "complete"],
+                    "says": [["chat: You've already rescued Jeremy from the fight arena."]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:jeremy_servil:266",
+            "talks": [
+                {
+                    "stages": [6],
+                    "says": [
+                        ["player: Jeremy, where's your father?", "npc: Quick, help him! That beast will kill him. He's too old to fight."]
+                    ]
+                },
+                {
+                    "stages": [8],
+                    "says": [
+                        [
+                            "player: Come on Jeremy, we have to get out of here.",
+                            "npc: Thank you for saving my father.",
+                            "npc: Haha, well done, well done that was rather entertaining. I am the great General Khazard, and the two men you just 'saved' are my property.",
+                            "player: They belong to nobody.",
+                            "npc: Well, I suppose we could find some arrangement for their freedom... hmmm?",
+                            "player: What do you mean?",
+                            "npc: I'll let them go, but you must stay and fight for me. You'll make me double the gold if you manage to last a few fights.",
+                            "npc: Guards! Take him to the cells."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 10],
+                    "says": [
+                        [
+                            "player: Don't worry, I'll get us out of here.",
+                            "npc: Thanks traveller. I'm sorry that you too are now a subject of this arena."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [11],
+                    "says": [
+                        [
+                            "player: What does Khazard want with us now?",
+                            "npc: I don't know, but he won't be happy that you've killed his so called pet.",
+                            "npc: The agreement was that the Servils may leave if you won a few fights, and indeed they are now free to do so.",
+                            "npc: You however have caused me much trouble today. You must remain here so that I may at least have the pleasure of killing you myself."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [12],
+                    "says": [
+                        [
+                            "player: You and your father should run, Khazard's interest is in me now.",
+                            "npc: I'm sorry to have gotten you into so much trouble. You should run as well, Khazard is too dangerous."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [13],
+                    "says": [
+                        [
+                            "player: Khazard is dead, you and your father can return to Lady Servil.",
+                            "npc: Thank you, we are truly indebted to you."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:justin_servil",
+            "talks": [
+                {
+                    "stages": [6],
+                    "says": [
+                        [
+                            "player: Lady Servil sent me to rescue you and your son. Come on, we have to get out of here.",
+                            "npc: I'm too old to fight. I'm afraid you'll have to kill that ogre by yourself."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [8],
+                    "says": [
+                        [
+                            "player: Are you alright?",
+                            "npc: You saved my life and my son's. I am eternally in your debt brave traveller.",
+                            "npc: Haha, well done, well done that was rather entertaining. I am the great General Khazard, and the two men you just 'saved' are my property.",
+                            "player: They belong to nobody.",
+                            "npc: Well, I suppose we could find some arrangement for their freedom... hmmm?",
+                            "player: What do you mean?",
+                            "npc: I'll let them go, but you must stay and fight for me. You'll make me double the gold if you manage to last a few fights.",
+                            "npc: Guards! Take him to the cells."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9],
+                    "says": [
+                        [
+                            "player: Don't worry, I'll get us out of here.",
+                            "npc: You've incurred the anger of Khazard yourself now. He won't let any of us go easily."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "player: Come on, we only have to fight a creature called bouncer now.",
+                            "npc: You may laugh, but the name of the General's 'pet' is feared by many in this land."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [11],
+                    "says": [
+                        [
+                            "player: What does Khazard want with us now?",
+                            "npc: I don't know, but I can't imagine he'll be happy with you now.",
+                            "npc: The agreement was that the Servils may leave if you won a few fights, and indeed they are now free to do so.",
+                            "npc: You however have caused me much trouble today. You must remain here so that I may at least have the pleasure of killing you myself."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [12],
+                    "says": [
+                        [
+                            "player: You can run, Khazard's interest is in me now.",
+                            "npc: My thanks, we'll be ok now. I suggest you run too, General Khazard is mighty and his anger fearsome."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [13],
+                    "says": [
+                        [
+                            "player: Khazard is dead, you can return to your wife.",
+                            "npc: My thanks. But Khazard is not as easy to kill as you might think. I suggest that none of us remain here too long."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

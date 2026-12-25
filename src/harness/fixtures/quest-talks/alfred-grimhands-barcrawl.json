@@ -1,0 +1,40 @@
+{
+    "quest": "rs:alfred_grimhands_barcrawl",
+    "people": [
+        {
+            "npc": "rs:barbarian_guard:384",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["npc: Oi, whaddya want?", "MENU I want to come through this gate. | I want some money."]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: So, how's the Barcrawl coming along?",
+                            "player: I've lost my barcrawl card...",
+                            "npc: What are you like? You're gonna have to start all over now.",
+                            "box: The guard hands you a Barcrawl card"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "carried": ["rs:barcrawl_card"],
+                    "says": [
+                        [
+                            "npc: So, how's the Barcrawl coming along?",
+                            "player: I haven't finished it yet.",
+                            "npc: Well come back when you have, you lightweight."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["npc: 'Ello friend."]]
+                }
+            ]
+        }
+    ]
+}

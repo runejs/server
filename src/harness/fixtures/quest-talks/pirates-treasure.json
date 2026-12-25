@@ -1,0 +1,99 @@
+{
+    "quest": "rs:pirates_treasure",
+    "people": [
+        {
+            "npc": "rs:redbeard_frank",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["npc: Arr, Matey!", "MENU I'm in search of treasure. | Arr! | Do you have anything for trade?"]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Arr, Matey!",
+                            "npc: Have ye brought some rum for yer ol' mate Frank?",
+                            "player: No, not yet.",
+                            "npc: Not surprising, tis no easy task to get it off Karamja.",
+                            "player: What do you mean?",
+                            "npc: The Customs office has been clampin' down on the export of spirits. You seem like a resourceful young lad, I'm sure ye'll be able to find a way to slip the stuff past them.",
+                            "player: Well I'll give it another shot."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "carried": ["rs:karamjan_rum"],
+                    "says": [
+                        [
+                            "npc: Arr, Matey!",
+                            "npc: Have ye brought some rum for yer ol' mate Frank?",
+                            "player: Yes, I've got some.",
+                            "npc: Now a deal's a deal, I'll tell ye about the treasure. I used to serve under a pirate captain called One-Eyed Hector.",
+                            "npc: Hector were very successful and became very rich. But about a year ago we were boarded by the Customs and Excise Agents.",
+                            "npc: Hector were killed along with many of the crew, I were one of the few to escape and I escaped with this.",
+                            "box: Frank happily takes the rum... ... and hands you a key",
+                            "npc: This be Hector's key. I believe it opens his chest in his old room in the Blue Moon Inn in Varrock.",
+                            "npc: With any luck his treasure will be in there.",
+                            "MENU Ok thanks, I'll go and get it. | So why didn't you ever get it?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: Arr, Matey!",
+                            "player: I seem to have lost my chest key...",
+                            "npc: Arr, silly you. Fortunately I took the precaution to have another one made.",
+                            "box: Frank hands you a chest key",
+                            "MENU Arr! | Do you have anything for trade?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3, "complete"],
+                    "says": [["npc: Arr, Matey!", "MENU Arr! | Do you have anything for trade?"]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:luthas",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, "complete"],
+                    "says": [
+                        [
+                            "npc: Hello I'm Luthas, I run the banana plantation here.",
+                            "MENU Could you offer me employment on your plantation? | That customs officer is annoying isn't she?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:wydin",
+            "talks": [
+                {
+                    "stages": [0, 2, 3, "complete"],
+                    "says": [
+                        [
+                            "npc: Welcome to my food store! Would you like to buy anything?",
+                            "MENU Yes please. | No, thank you. | What can you recommend?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Welcome to my food store! Would you like to buy anything?",
+                            "MENU Yes please. | No, thank you. | What can you recommend? | Can I get a job here?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

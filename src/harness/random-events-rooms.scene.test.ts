@@ -132,7 +132,9 @@ describe('a random event in a room of its own', () => {
             await drill(true);
         }
         await continues('you actually did it private.');
-        await time.advance(3);
+        // Back in silence (OSRS, rsprox 1134, 1846 and 1852)
+        const back = (await time.advance(3)).observations;
+        expect(back.filter(o => o.type === 'message.PlaySound' && Number(o.soundId) === 1930)).toEqual([]);
         expect(isHome()).toBe(true);
         expect(tabsShut()).toBe(false);
         // No room in the pack: it lies at their feet
