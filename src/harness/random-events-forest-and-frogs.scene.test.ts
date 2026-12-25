@@ -147,7 +147,7 @@ describe('the forester and the frogs', () => {
         await clickNpc(about('rs:frog:2469')[0], 'Talk-to');
         await talk.until('Will you help me?', 12);
         await talk.answer('Click here to continue');
-        const choices = await talk.text();
+        const choices = await talk.until('Select an Option', 4);
         const yes = choices.find(choice => ['Okay.', 'Alright.', 'Sure, I will.', 'Yeah, okay.', 'I suppose so, sure.'].includes(choice))!;
         await talk.answer(yes);
         await talk.until(yes, 4);

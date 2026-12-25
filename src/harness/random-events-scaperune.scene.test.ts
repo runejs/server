@@ -212,9 +212,13 @@ describe('ScapeRune', () => {
                 await talk.until("That's right, pull it.", 20);
                 await talk.answer('Click here to continue');
             }
-            const seen = await until(() => me().interfaceState.widgetOpen('screen', 273), 20);
-            seen.push(...(await time.advance(1)).observations);
-            return PICTURES[Number(seen.filter(o => o.type === 'message.SetWidgetModel').at(-1)!.modelId)];
+            // Told by what the client is sent, not by the world: the packet comes some ticks after the window opens
+            const shown: number[] = [];
+            for (let tick = 0; tick < 25 && shown.length === 0; tick++) {
+                const { observations } = await time.advance(1);
+                shown.push(...observations.filter(o => o.type === 'message.SetWidgetModel').map(o => Number(o.modelId)));
+            }
+            return PICTURES[shown[0]];
         };
         const pops = async (kind: string): Promise<void> => {
             me().interfaceState.closeAllSlots();

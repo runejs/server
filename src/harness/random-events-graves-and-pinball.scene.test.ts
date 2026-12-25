@@ -124,9 +124,14 @@ describe('the graveyard and the pinball table', () => {
         const ownerOfStone = async (grave: number): Promise<number> => {
             const [, , x, y] = GRAVES[grave];
             await clickInView(player, time, `object:${12716 + grave}@${x},${y}`, 'Read');
-            const seen = await until(() => me().interfaceState.widgetOpen('chatbox', 175), 20);
-            seen.push(...(await time.advance(1)).observations);
-            const sign = Number(seen.filter(o => o.type === 'message.SetWidgetModel').at(-1)!.modelId);
+            // Told by what the client is sent, not by the world: the packet comes some ticks after the window opens
+            const signs: number[] = [];
+            for (let tick = 0; tick < 25 && signs.length === 0; tick++) {
+                const { observations } = await time.advance(1);
+                signs.push(...observations.filter(o => o.type === 'message.SetWidgetModel').map(o => Number(o.modelId)));
+            }
+            expect(signs).toHaveLength(1);
+            const [sign] = signs;
             await talk.answer('Click here to continue');
             return OWNERS.findIndex(([shown]) => shown === sign);
         };
