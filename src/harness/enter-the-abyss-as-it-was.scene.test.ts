@@ -1,6 +1,8 @@
 import { findItem } from '@engine/config/config-handler';
+import { VARROCK_MAGE } from '@plugins/quests/enter-the-abyss/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { quester } from './util/quester';
@@ -41,8 +43,7 @@ describe('Enter the Abyss as it was', () => {
     });
 
     it('3: what he may be asked in the temple', async () => {
-        const mage = scene.world.npcList.find(npc => npc?.exists && npc.name === 'Mage of Zamorak' && npc.position.y < 3500)!;
-        const said = await q.talksTo(mage.key, ['Nothing, thanks.']);
+        const said = await q.talksTo(VARROCK_MAGE, ['Nothing, thanks.']);
         for (const line of [
             'What was it you wanted?',
             "I'd like to buy some runes!",
@@ -77,10 +78,14 @@ describe('Enter the Abyss as it was', () => {
 
     it('8: the dark mage has another small pouch for one who has lost theirs, and only for them', async () => {
         q.me().setQuestProgress(QUEST, 'complete');
+        // The experience he gives brings levels, whose box is read first
+        expect(await talkThrough(player, time, [], 30)).toContain('Your runecraft level is now');
         q.me().inventory.clear();
         q.give({ 'rs:abyssal_book': 1 });
         await q.goTo(BESIDE_THE_DARK_MAGE);
-        await q.talksTo(DARK_MAGE, ['I need your help with something...', 'Can I have another small pouch?']);
+        expect(await q.talksTo(DARK_MAGE, ['I need your help with something...', 'Can I have another small pouch?'])).toContain(
+            'Here, take it.',
+        );
         expect(q.held('rs:small_pouch')).toBe(1);
         const said = await q.talksTo(DARK_MAGE, ['Ok, Sorry.']);
         expect(said).not.toContain('I need your help with something...');
