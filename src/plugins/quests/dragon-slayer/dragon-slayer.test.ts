@@ -6,7 +6,7 @@ import { Position } from '@engine/world/position';
 import { createCombatActor } from '@plugins/combat/core/_testing';
 import { rememberAttack } from '@plugins/combat/core/combat-state';
 import { ANSWERS } from '@plugins/npcs/barbarian-village/oracle-wisdom';
-import { REFUSAL, heroesArmourRule } from './armour';
+import { HEROES_ARMOUR, REFUSAL, heroesArmourRule } from './armour';
 import { elvargDying } from './crandor';
 import { DOOR_ITEMS } from './dwarven-mine';
 import { COMPLETE_JOURNAL, type JournalView, notStartedJournal, underWayJournal } from './journal';
@@ -215,18 +215,17 @@ describe('Dragon Slayer', () => {
 
     describe('the armour of heroes', () => {
         const player = (complete: boolean) => ({ hasQuestRequirement: () => complete }) as unknown as Player;
-        const item = (key: string, quests?: Record<string, string>) =>
-            ({ key, equipmentData: quests ? { requirements: { quests } } : {} }) as unknown as ItemDetails;
+        const item = (key: string) => ({ key }) as unknown as ItemDetails;
 
-        it('refuses the rune platebody and the green dragonhide body until the quest is complete', () => {
-            expect(heroesArmourRule(player(false), item('rs:rune_platebody'))).toEqual(REFUSAL);
-            expect(heroesArmourRule(player(false), item('rs:green_d_hide_body'))).toEqual(REFUSAL);
-            expect(heroesArmourRule(player(true), item('rs:rune_platebody'))).toBeUndefined();
+        it.each([...HEROES_ARMOUR])('refuses %s until the quest is complete', key => {
+            expect(heroesArmourRule(player(false), item(key))).toEqual(REFUSAL);
+            expect(heroesArmourRule(player(true), item(key))).toBeUndefined();
         });
 
-        it('leaves other armour be, and the god platebodies to their own configs', () => {
-            expect(heroesArmourRule(player(false), item('rs:rune_chainbody'))).toBeUndefined();
-            expect(heroesArmourRule(player(false), item('rs:guthix_platebody', { 'rs:dragon_slayer': 'complete' }))).toBeUndefined();
+        it('leaves other armour be, the blue trimmed bodies and the rune chainbody', () => {
+            for (const key of ['rs:rune_chainbody', 'rs:d_hide_body_g:7374', 'rs:d_hide_body_t:7376']) {
+                expect(heroesArmourRule(player(false), item(key))).toBeUndefined();
+            }
         });
     });
 });

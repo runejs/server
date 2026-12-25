@@ -29,6 +29,9 @@ const BRONZE: Bar = {
 /**
  * Blurite was released on 31 Jul 2006 with The Knight's Sword's rework. Level 8 and 8 experience: Tip.It's guide and
  * calculator and Salmoneus's, all of late 2006 (OSRS's 13 is later). Its lines await a source, so none is said.
+ *
+ * UNVERIFIED (MU-8): that the bar is of no use yet. Jagex's manual (article 2740) has bolts smithed of it at 8 and crossbow limbs at 13, once
+ * the quest is done; where they stand on the anvil's screen no source shows. A film of 2006-07 of somebody smithing blurite would settle it.
  */
 const BLURITE: Bar = {
     barId: gameId('rs:blurite_bar'),
