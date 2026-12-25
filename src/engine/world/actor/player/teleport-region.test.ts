@@ -48,6 +48,7 @@ const playerAt = (at: Position): Player => {
         _position: at,
         _lastMapRegionUpdatePosition: at,
         _arena: null,
+        instance: { map: null },
         lock: { mayStandOn: () => true },
         interaction: { cancel: () => undefined },
         walkingQueue: { clear: () => undefined },

@@ -265,7 +265,13 @@ class CutsceneRun {
         const { cutscene, player } = this;
         if (cutscene.stage !== 'shared') {
             const around = this.position(cutscene.stage.around);
-            const arena = openArena(player, { around, radiusChunks: cutscene.stage.radiusChunks ?? 1, sealed: true });
+            const arena = openArena(player, {
+                around,
+                radiusChunks: cutscene.stage.radiusChunks ?? 1,
+                more: cutscene.stage.more,
+                cut: cutscene.stage.cut,
+                sealed: true,
+            });
             this.arena = arena;
             arena.onClose(reason => {
                 if (!this.closingStage) {

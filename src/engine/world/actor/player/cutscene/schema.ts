@@ -325,14 +325,29 @@ export const ActorDeclaration = z.strictObject({
     strolls: z.int().min(1).max(16).optional(),
 });
 
+/** More chunks of a private copy on some sides than its radius gives it. */
+export const MoreChunks = z.strictObject({
+    north: z.int().min(1).max(3).optional(),
+    east: z.int().min(1).max(3).optional(),
+    south: z.int().min(1).max(3).optional(),
+    west: z.int().min(1).max(3).optional(),
+});
+
 export const Stage = z.union([
     /** In place, in the shared world. Actors and objects are the player's alone; everyone else is still about. */
     z.literal('shared'),
     /**
      * A private copy of the place for the player alone, around a tile: nobody else is in it and nobody else sees it.
-     * `radiusChunks` is how many 8-tile chunks it reaches past the middle one, each way.
+     * `radiusChunks` is how many 8-tile chunks it reaches past the middle one, each way, and `more` how many more on some sides.
+     * With `cut`, the number of its floors, the player sees nothing beyond them or above, where the game's own copy is known to end; without
+     * it the world lies there, empty.
      */
-    z.strictObject({ around: Tile, radiusChunks: z.int().min(0).max(3).optional() }),
+    z.strictObject({
+        around: Tile,
+        radiusChunks: z.int().min(0).max(3).optional(),
+        more: MoreChunks.optional(),
+        cut: z.int().min(1).max(4).optional(),
+    }),
 ]);
 
 export const Cutscene = z.strictObject({

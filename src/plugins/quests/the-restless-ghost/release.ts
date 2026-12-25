@@ -50,8 +50,9 @@ const OPEN_DOOR = { id: 1531, at: { x: 3246, y: 3193 }, type: 0, rotation: 1 };
 export const ghostReleased = (from: { x: number; y: number }): Cutscene =>
     Cutscene.parse({
         id: 'restless_ghost_release',
-        // The videos show this copy's southern edge cutting the river off
-        stage: { around: { x: 3248, y: 3188 }, radiusChunks: 1 },
+        // The videos show this copy's southern edge cutting the river off, and the crypt without its roof, the floor above not being there
+        // (27RndYNyFeM, 10 September 2006; QcLBljlGwOo, May 2007)
+        stage: { around: { x: 3248, y: 3188 }, radiusChunks: 1, cut: 1 },
         player: { at: { x: from.x, y: from.y } },
         actors: { ghost: { npc: GHOST, at: GHOST_STANDS, face: 'SOUTH', enters: FADE_IN } },
         fade: false,

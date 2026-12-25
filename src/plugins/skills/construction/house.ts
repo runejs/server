@@ -1,112 +1,46 @@
-import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import type { ConstructedRegion } from '@engine/world/map/region';
-import { ConstructedChunk } from '@engine/world/map/region';
-import type { Position } from '@engine/world/position';
-import type { RoomType } from '@plugins/skills/construction/con-constants';
-import {
-    MAP_SIZE,
-    instance1,
-    instance1Max,
-    instance1PohSpawn,
-    instance2,
-    instance2Max,
-    roomTemplates,
-} from '@plugins/skills/construction/con-constants';
-import { loadHouse } from '@plugins/skills/construction/home-saver';
+import { openArena } from '@engine/world/arena';
+import { WorldInstance } from '@engine/world/instances';
+import { ComposedMap, LEVELS, type MapPiece, PIECE } from '@engine/world/map/composed-map';
+import { Position } from '@engine/world/position';
 
-export const openHouse = (player: Player): void => {
-    let pohPosition: Position = instance1;
-    let playerSpawn: Position = instance1PohSpawn;
+/**
+ * A player's own house: an instance whose map is put together from the rooms of the game's two house squares (29,79 and 30,79 in the 435 cache),
+ * where nothing else of the world is. So far everybody has the one a house begins as, a parlour and a garden (Jagex's manual, article 2556,
+ * 1 November 2006), and nothing can be done in it.
+ */
 
-    if (player.position.within(instance1, instance1Max, false)) {
-        playerSpawn = player.position.copy().setY(player.position.y + 64);
-        pohPosition = instance2;
-    } else if (player.position.within(instance2, instance2Max, false)) {
-        playerSpawn = player.position.copy().setY(player.position.y - 64);
-    }
+/** Where houses stand, each in an instance of its own: past the end of the game's map. */
+const PLOT = { x: 6400, y: 6400 };
+/** The pieces of a house's map each way: the client's whole view of thirteen. */
+const PLOT_PIECES = 13;
+/** The piece in the middle, where the garden with the portal is. */
+const MIDDLE = 6;
 
-    const playerHouse = loadHouse(player);
+const GRASS = { x: 1864, y: 5056 };
+const GARDEN = { x: 1856, y: 5064 };
+const PARLOUR = { x: 1856, y: 5112 };
 
-    if (playerHouse) {
-        player.metadata.customMap = {
-            renderPosition: pohPosition,
-            chunks: playerHouse.rooms,
-        } as ConstructedRegion;
-    }
+/** Outside the portal of Rimmington, where a player's first house is. */
+const RIMMINGTON = new Position(2954, 3224, 0);
 
-    player.teleport(playerSpawn);
-
-    if (!player.metadata.customMap) {
-        const house = new House();
-        house.rooms[0][6][6] = new Room('garden');
-
-        player.metadata.customMap = {
-            renderPosition: pohPosition,
-            chunks: house.rooms,
-        } as ConstructedRegion;
-    } else {
-        player.metadata.customMap.renderPosition = pohPosition;
-    }
-
-    for (let plane = 0; plane < 3; plane++) {
-        for (let chunkX = 0; chunkX < 13; chunkX++) {
-            for (let chunkY = 0; chunkY < 13; chunkY++) {
-                const room = player.metadata.customMap.chunks[plane][chunkX][chunkY];
-                if (!room) {
-                    continue;
-                }
-
-                const templatePosition = room.templatePosition;
-
-                // load all the PoH template maps into memory so that their collision maps are generated
-                activeWorld.chunkManager.getChunk(templatePosition);
-            }
-        }
-    }
+const startingHouse = (): ComposedMap => {
+    const pieces: (MapPiece | null)[][][] = Array.from({ length: LEVELS }, (_, level) =>
+        Array.from({ length: PLOT_PIECES }, () =>
+            Array.from({ length: PLOT_PIECES }, () => (level === 0 ? { from: { ...GRASS, level: 0 }, turn: 0 } : null)),
+        ),
+    );
+    pieces[0][MIDDLE][MIDDLE] = { from: { ...GARDEN, level: 0 }, turn: 0 };
+    pieces[0][MIDDLE][MIDDLE + 1] = { from: { ...PARLOUR, level: 0 }, turn: 0 };
+    return new ComposedMap(PLOT, pieces);
 };
 
-export class House {
-    public rooms: (Room | null)[][][];
-
-    public constructor() {
-        this.rooms = new Array(4);
-        for (let level = 0; level < 4; level++) {
-            this.rooms[level] = new Array(MAP_SIZE);
-            for (let x = 0; x < MAP_SIZE; x++) {
-                this.rooms[level][x] = new Array(MAP_SIZE).fill(null);
-
-                if (level === 0) {
-                    for (let y = 0; y < MAP_SIZE; y++) {
-                        this.rooms[level][x][y] = new Room('empty_grass');
-                    }
-                }
-            }
-        }
-    }
-
-    public copyRooms(rooms: (Room | null)[][][]): void {
-        for (let level = 0; level < 4; level++) {
-            for (let x = 0; x < MAP_SIZE; x++) {
-                for (let y = 0; y < MAP_SIZE; y++) {
-                    const existingRoom = rooms[level][x][y] ?? null;
-
-                    this.rooms[level][x][y] = existingRoom ? new Room(existingRoom.type, existingRoom.orientation) : null;
-                }
-            }
-        }
-    }
-}
-
-export class Room extends ConstructedChunk {
-    public readonly type: RoomType;
-
-    public constructor(type: RoomType, orientation: number = 0) {
-        super(orientation);
-        this.type = type;
-    }
-
-    public getTemplatePosition(): Position {
-        return roomTemplates[this.type];
-    }
-}
+export const openHouse = (player: Player): void => {
+    const instance = new WorldInstance(`house:${player.username}`);
+    instance.composeMap(startingHouse());
+    openArena(player, {
+        around: new Position(PLOT.x + MIDDLE * PIECE + 3, PLOT.y + MIDDLE * PIECE + 5, 0),
+        instance,
+        returnTo: RIMMINGTON,
+    });
+};
