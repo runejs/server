@@ -69,7 +69,7 @@ describe('The Golem', () => {
         const clay = Array.from({ length: 5 }, () => gameId('rs:soft_clay'));
         scene.placePlayer({
             at: UZER,
-            skills: { attack: 70, strength: 70, defence: 70, hitpoints: 99, crafting: 20, thieving: 60, agility: 60 },
+            skills: { attack: 70, strength: 70, defence: 70, hitpoints: 99, crafting: 40, thieving: 60, agility: 60 },
             settings: { runEnabled: true },
             inventory: [
                 ...clay,
@@ -307,6 +307,8 @@ describe('The Golem', () => {
             expect(await seen()).toMatchObject({ stage: 4 });
             await walker.use(/alcove/i, 'Turn', { near: Alcove.d });
             journal.splice(0);
+            const opensNow = jest.spyOn(walker.me, 'setQuestProgress');
+            const moves = jest.spyOn(walker.me.outgoingPackets, 'animateLocationObject');
             await walker.use(/alcove/i, 'Turn', { near: Alcove.b });
             const [opens] = ticksOf(journal, 'line', 'The door grinds open.');
             expect(opens).toBeDefined();
@@ -315,6 +317,8 @@ describe('The Golem', () => {
                 [opens, Sound.turn],
                 [opens, Sound.door],
             ]);
+            // The client has the open door before it is told to move it, as in both recordings
+            expect(opensNow.mock.invocationCallOrder[0]).toBeLessThan(moves.mock.invocationCallOrder[0]);
             expect(sent.locs.filter(({ kind }) => kind === 'animate').map(({ x, y, anim }) => ({ x, y, anim }))).toEqual([
                 { ...DOOR, anim: DOOR_OPENS },
             ]);

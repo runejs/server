@@ -55,12 +55,13 @@ export const insertStatuette: itemOnObjectActionHandler = ({ player }) => {
 };
 
 const doorOpens = (player: Player): void => {
+    // The door is the open one before it moves (3333 t1031, 1788 t4265)
+    setStage(player, Stage.doorOpen);
     player.sendMessage('The door grinds open.');
     const { object } = activeWorld.findObjectAtLocation(player, DOOR.id, DOOR.at);
     if (object) {
         player.outgoingPackets.animateLocationObject(object, DOOR.at, DOOR_OPENS);
     }
-    setStage(player, Stage.doorOpen);
     player.playSound(DOOR_SOUND);
 };
 
