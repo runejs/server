@@ -52,9 +52,10 @@ const lookingForAQuest = (player: Player): DialogueTree => [
     aereck => [Mood.happy, `That's lucky, I need someone to do a quest for me.`],
     // The rework's "Start The Restless Ghost quest?" box is later OSRS; its two answers are ordinary options here
     options => [
-        `Okay, let me help then.`,
+        // 7_wYkNHq8rs (12 December 2006, 0:43), Lost City 377; OSRS has "Okay"
+        `Ok, let me help then.`,
         [
-            player => [Mood.happy, `Okay, let me help then.`],
+            player => [Mood.happy, `Ok, let me help then.`],
             execute(() => player.setQuestProgress(QUEST_ID, Stage.started)),
             aereck => [
                 Mood.happy,

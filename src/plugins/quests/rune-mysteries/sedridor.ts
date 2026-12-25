@@ -171,7 +171,7 @@ const handOverTalisman = (player: Player): DialogueTree => {
 
 const lookingForTheHeadWizard = (player: Player): DialogueTree => [
     player => [Mood.quiz, `I'm looking for the head wizard.`],
-    wizard => [Mood.quiz, `Oh you are, are you?\nAnd just why would you be doing that?`],
+    wizard => [Mood.quiz, `Oh, you are, are you?\nAnd just why would you be doing that?`],
     player => [
         Mood.neutral,
         `The Duke of Lumbridge sent me to find him. I have this weird talisman he found. He said the head wizard would be very interested in it.`,
