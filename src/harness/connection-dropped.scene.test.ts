@@ -14,6 +14,8 @@ describe('a client that comes back to a character it lost', () => {
     const FALADOR = new Position(2965, 3380, 0);
     const COINS = 995;
     const WITHIN = 12;
+    /** How far off the client is shown people: fifteen tiles, and one they may have walked since. */
+    const IN_VIEW = 16;
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -27,18 +29,15 @@ describe('a client that comes back to a character it lost', () => {
             players: entities.flatMap(({ type, name }) => (type === 'player' ? [name!.toLowerCase().replace(' ', '_')] : [])),
         };
     };
+    /** Whom the server takes the client to know, all of them in the world and near: the client counts on the same list, or loses its way in it. */
     const npcsThere = (): number[] => {
-        const { position } = self();
-        return scene.world.npcList
-            .flatMap(npc =>
-                npc?.exists &&
-                npc.instance === self().instance &&
-                npc.position.level === position.level &&
-                Math.max(Math.abs(npc.position.x - position.x), Math.abs(npc.position.y - position.y)) <= WITHIN
-                    ? [npc.worldIndex]
-                    : [],
-            )
-            .sort((a, b) => a - b);
+        const { position, trackedNpcs } = self();
+        for (const npc of trackedNpcs) {
+            const { x, y, level } = npc.position;
+            expect([npc.exists, level]).toEqual([true, position.level]);
+            expect(Math.max(Math.abs(x - position.x), Math.abs(y - position.y))).toBeLessThanOrEqual(IN_VIEW);
+        }
+        return trackedNpcs.map(({ worldIndex }) => worldIndex).sort((a, b) => a - b);
     };
     const itemsSeen = async (): Promise<number[]> => (await player.look(WITHIN)).groundItems.map(({ id }) => id);
 
