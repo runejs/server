@@ -7,11 +7,11 @@ import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
  * What the four farming shops' keepers say (11 July 2005): the OSRS wiki's transcripts, standard dialogue. Trade is the shops
  * plugin's. Alice's thanks after Animal Magnetism are left out: that quest is not built.
  *
- * UNVERIFIED (MF-61): the moods are ours; the transcripts give none. Recordings of them would settle them.
+ * UNVERIFIED (MF-61): the moods of three lines, of which no recording is known; the others are recorded (OSRS 465 t10078, Sarah).
  */
 
 const farmer = (shop: DialogueTree): DialogueTree => [
-    keeper => [Mood.happy, `Hello. How can I help you?`],
+    keeper => [Mood.neutral, `Hello. How can I help you?`],
     options => [
         `What are you selling?`,
         [...shop],
@@ -26,7 +26,7 @@ const thanks: DialogueTree = [player => [Mood.happy, `Thank you, that's very kin
 
 /** Sarah, south of Falador, whose loom it is. */
 const sarah = (shop: DialogueTree): DialogueTree => [
-    keeper => [Mood.happy, `Hello. How can I help you?`],
+    keeper => [Mood.neutral, `Hello. How can I help you?`],
     (options, tag_menu) => [
         `What are you selling?`,
         [player => [Mood.quiz, `What are you selling?`], ...shop],

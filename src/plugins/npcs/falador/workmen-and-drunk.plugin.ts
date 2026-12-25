@@ -6,7 +6,7 @@ import { Mood } from '@plugins/quests/mesanim';
 /**
  * Falador's carpenter, his apprentice, and the drunken man of the Rising Sun, all since 20 Feb 2006. The words are the OSRS
  * wiki's Transcript:Workman (rev 11213157), Transcript:Apprentice workman (rev 15258585) and Transcript:Drunken man (rev
- * 14328665); the workman's and the drunk's faces are 2009scape's (community). What the drunk has heard of a full drop
+ * 14328665); the faces are recorded (the drunk's OSRS 3241 t48 to t52). What the drunk has heard of a full drop
  * chest is the Party Room's.
  */
 const WORKMAN = 'rs:workman';
@@ -25,7 +25,6 @@ const talkToWorkman: npcInteractionActionHandler = async ({ player, npc }) => {
     );
 };
 
-/** UNVERIFIED (MT-20): no source gives the faces here, so they are neutral. A recording would settle them. */
 const talkToApprentice: npcInteractionActionHandler = async ({ player, npc }) => {
     const face = Mood.neutral;
     const workman = activeWorld.findNearbyNpcs(npc.position, IN_THE_WORKSHOP, npc.instance.instanceId).find(({ key }) => key === WORKMAN);
@@ -54,10 +53,10 @@ const talkToDrunk: npcInteractionActionHandler = async ({ player, npc }) => {
             drunk => [Mood.drunk, `... whassup?`],
             player => [Mood.quiz, `Are you alright?`],
             drunk => [Mood.drunk, `... see... two of you... why there two of you?`],
-            player => [Mood.happy, `There's only one of me, friend.`],
+            player => [Mood.confused, `There's only one of me, friend.`],
             drunk => [Mood.drunk, `... no, two of you... you can't count...\n... maybe you drunk too much...`],
-            player => [Mood.happy, `Whatever you say, friend.`],
-            drunk => [Mood.drunk, `... giant hairy cabbages...`],
+            player => [Mood.laugh, `Whatever you say, friend.`],
+            drunk => [Mood.shock, `... giant hairy cabbages...`],
         ],
     );
 };

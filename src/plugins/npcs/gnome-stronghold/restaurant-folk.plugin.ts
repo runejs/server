@@ -10,7 +10,8 @@ import { plainTalk } from '../talk/plain-talk';
  * The gnomes who came with the Gnome Restaurant's deliveries on 7 August 2006, at home in the Stronghold and abroad: what each says
  * to one who brings no food of theirs. The words are the OSRS wiki's transcripts of each, with Runescape for Gielinor.
  */
-// UNVERIFIED (MT-54): the faces, by the words. A recording would settle them.
+// UNVERIFIED (MT-54): the faces, by the words, but for Captain Ninto's, recorded (OSRS 3250 t9369 to t9378). A recording of the
+// others would settle them.
 const TALKS: Record<string, DialogueTree | ((player: Player) => DialogueTree)> = {
     'rs:burkor': [
         player => [Mood.neutral, `Hello.`],
@@ -123,19 +124,19 @@ const TALKS: Record<string, DialogueTree | ((player: Player) => DialogueTree)> =
     ],
     'rs:captain_ninto': [
         player => [Mood.quiz, `Hello, what are you doing here, so far from home?`],
-        npc => [Mood.neutral, `I'm enjoyn' the local hoschpitalieee. hee hee.`],
-        player => [Mood.neutral, `Looks like you've enjoyed more than your fair share of hospitality.`],
+        npc => [Mood.happy, `I'm enjoyn' the local hoschpitalieee. hee hee.`],
+        player => [Mood.happy, `Looks like you've enjoyed more than your fair share of hospitality.`],
         npc => [
-            Mood.neutral,
+            Mood.happy,
             `tee hee, I probblie schoodn' 'av anuva drinkie right now. But dis dwarven beer ish kind of moreish after the fiff pint.`,
         ],
-        player => [Mood.neutral, `I'd go easy on the dwarven stout if I were you.`],
-        npc => [Mood.neutral, `I yousht to be a tesht pilot yoo know. I reeel hero.`],
-        npc => [Mood.neutral, `But I loscht my bottle. Scho I now ffind scholiss in the bottle.`],
+        player => [Mood.happy, `I'd go easy on the dwarven stout if I were you.`],
+        npc => [Mood.sad, `I yousht to be a tesht pilot yoo know. I reeel hero.`],
+        npc => [Mood.sad, `But I loscht my bottle. Scho I now ffind scholiss in the bottle.`],
         player => [Mood.quiz, `What happened? Did you have a glider crash or get attacked by huge flying birds or something?`],
-        npc => [Mood.neutral, `Naaah, I realished I woz scared ov heightsh.`],
-        player => [Mood.neutral, `Ah, I can see that would be a problem ... You should keep an eye on your drinking, though.`],
-        npc => [Mood.neutral, `I'll try. Bofe eyez...`],
+        npc => [Mood.sad, `Naaah, I realished I woz scared ov heightsh.`],
+        player => [Mood.sad, `Ah, I can see that would be a problem ... You should keep an eye on your drinking, though.`],
+        npc => [Mood.sad, `I'll try. Bofe eyez...`],
     ],
     'rs:professor_imblewyn': (player: Player) => [
         player => [Mood.neutral, `I didn't realise gnomes were interested in magic.`],
