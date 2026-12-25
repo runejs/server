@@ -18,6 +18,7 @@ import type { Lockstep } from './time';
 describe('Romeo & Juliet', () => {
     const SEED = 83;
     const QUEST = 'rs:romeo_and_juliet';
+    const QUEST_SCROLL = 277;
     /** What the fade is played in, and its animations to black and back (fade.ts). */
     const FADE = 120;
     const TO_BLACK = 1377;
@@ -436,9 +437,10 @@ describe('Romeo & Juliet', () => {
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
         // Dark for three ticks, and the scroll opens a tick after the square starts to come back
+        const opened = observedSince(from).find(o => o.type === 'message.ShowScreenWidget' && o.widgetId === QUEST_SCROLL)!.tick;
         const fades = observedSince(from)
             .filter(o => o.type === 'message.AnimateWidgetModel' && o.widgetId === FADE)
-            .map(o => [Number(o.animationId), o.tick - scroll.tick]);
+            .map(o => [Number(o.animationId), o.tick - opened]);
         expect(fades.slice(-2)).toEqual([
             [TO_BLACK, -4],
             [FROM_BLACK, -1],
