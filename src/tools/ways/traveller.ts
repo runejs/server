@@ -26,6 +26,7 @@ const KIT: [item: string, amount: number][] = [
     ['rs:tinderbox', 1],
     ['rs:spade', 1],
     ['rs:shantay_pass', 20],
+    ['rs:ecto_token', 1_000],
 ];
 /** For an object that has to be cut, and for no conversation: the monks let no axe onto Entrana. */
 const AXE = 'rs:rune_axe';

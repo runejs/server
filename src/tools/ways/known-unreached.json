@@ -138,10 +138,7 @@
         "42_151 Witchaven's dungeon": ["object 2099","rs:hellhound","rs:ogre"]
     },
     "quest: Fishing Contest": {
-        "44_154 under White Wolf Mountain": ["rs:dwarf:120","rs:holoy"]
-    },
-    "quest: Ghosts Ahoy": {
-        "57_54 Port Phasmatys": ["object 5276","object 11666","rs:ghost_banker","rs:ghost_shopkeeper","rs:trader_crewmember:4652","rs:trader_crewmember:4655","rs:unnamed_1687"]
+        "44_154 under White Wolf Mountain": ["rs:captain_ninto","rs:dwarf:120","rs:holoy"]
     },
     "quest: Hazeel Cult": {
         "40_151 the cult's cave, and the Clock Tower's rats": ["rs:alomone","rs:clivet","rs:dungeon_rat","rs:hazeel_cultist","rs:rat"]
@@ -200,7 +197,7 @@
         "42_142 under Ape Atoll": ["rs:monkey_zombie","rs:skeleton:1471","rs:spider:1473"],
         "42_143 under Ape Atoll": ["object 2073","rs:spider:1473"],
         "43_42 Ape Atoll": ["object 4818","object 4820","object 9036","rs:bird","rs:jungle_spider:1478","rs:scorpion:1477","rs:snake:1479"],
-        "43_43 Ape Atoll": ["object 4818","object 4820","object 4859","rs:bird","rs:daga","rs:hamab","rs:ifaba","rs:monkey_archer","rs:monkey_archer:1458","rs:monkey_guard:1459","rs:monkey_guard:1460","rs:padulah","rs:scorpion:1477","rs:snake:1479","rs:solihib","rs:spider:1473","rs:tutab"],
+        "43_43 Ape Atoll": ["object 4818","object 4820","object 4859","rs:bird","rs:daga","rs:garkor","rs:hamab","rs:ifaba","rs:monkey_archer","rs:monkey_archer:1458","rs:monkey_guard:1459","rs:monkey_guard:1460","rs:padulah","rs:scorpion:1477","rs:snake:1479","rs:solihib","rs:spider:1473","rs:tutab"],
         "43_142 under Ape Atoll": ["rs:monkey_zombie","rs:spider:1473"],
         "43_143 under Ape Atoll": ["rs:monkey_zombie","rs:monkey_zombie:1466","rs:monkey_zombie:1467","rs:spider:1473"],
         "45_42 Ape Atoll's east": ["object 4818","object 4820","rs:bird","rs:scorpion:1477","rs:snake:1479"],
@@ -288,14 +285,14 @@
     "quest: The Giant Dwarf": {
         "30_77 Blast Furnace": ["rs:jorzik","rs:ordan"],
         "44_158 the way to Keldagrim": ["object 2090","object 2091","object 2092","object 2093","object 2094","object 2095","object 2096","object 2097","rs:dwarf:120"],
-        "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:gunslik","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
+        "44_159 Keldagrim": ["object 6084","object 6189","rs:agmundi","rs:banker:2163","rs:banker:2164","rs:black_guard:2131","rs:black_guard:2132","rs:black_guard:2133","rs:black_guard_berserker","rs:black_guard_berserker:2135","rs:black_guard_berserker:2136","rs:gunslik","rs:professor_manglethorp","rs:santiri","rs:saro","rs:stonemason","rs:vigr"],
         "45_159 Keldagrim": ["object 2096","object 2097","rs:black_guard","rs:black_guard:2131","rs:black_guard:2132","rs:gulldamar","rs:hervi","rs:hirko","rs:nolar","rs:randivor","rs:tati","rs:vermundi"]
     },
     "quest: The Grand Tree": {
         "37_54 the gnome guards' platform": ["rs:gnome_guard","rs:gnome_troop","rs:gnome_troop:480"],
         "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"],
-        "38_154 under the Grand Tree": ["object 2092","object 2093","object 2096","object 2097","object 2098","object 2100","object 2102","object 2103","object 2105","object 2108","object 2109","rs:giant_bat","rs:Giant_rat","rs:gnome_guard","rs:rat"],
-        "46_47 the shipyard": ["rs:foreman","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
+        "38_154 under the Grand Tree": ["object 2092","object 2093","object 2096","object 2097","object 2098","object 2100","object 2102","object 2103","object 2105","object 2108","object 2109","rs:giant_bat","rs:Giant_rat","rs:gnome_guard","rs:king_narnode_shareen","rs:rat"],
+        "46_47 the shipyard": ["rs:foreman","rs:g_l_o_caranock","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
     },
     "quest: The Haunted Mine": {
         "43_70 the abandoned mine": ["rs:bat","rs:giant_bat","rs:rat"],
@@ -316,7 +313,7 @@
         "39_50 the Khazard stronghold": ["rs:khazard_commander"]
     },
     "quest: Troll Romance": {
-        "43_60 Trollweiss": ["rs:ice_wolf","rs:ice_wolf:1559"],
+        "43_60 Trollweiss": ["rs:brambickle","rs:ice_wolf","rs:ice_wolf:1559"],
         "43_159 the way to Trollweiss": ["rs:ice_troll","rs:ice_troll:1561","rs:ice_troll:1562","rs:ice_troll:1563","rs:ice_troll:1564","rs:ice_troll:1565","rs:ice_troll:1566"]
     },
     "quest: Troll Stronghold": {

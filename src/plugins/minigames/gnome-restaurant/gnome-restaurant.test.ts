@@ -1,6 +1,9 @@
+import { readFileSync, readdirSync } from 'fs';
+import { join } from 'path';
 import type { Player } from '@engine/world/actor/player/player';
 import * as itemRegistry from '../../../../data/config/item-registry.json';
 import * as npcRegistry from '../../../../data/config/npc-registry.json';
+import knownUnreached from '../../../tools/ways/known-unreached.json';
 import spawns from '../../../../data/config/npc-spawns/gnome-restaurant/deliveries.json';
 import { CUSTOMERS, ordering } from './customers';
 import { MENU, menuFor } from './menu';
@@ -46,6 +49,25 @@ describe("the gnomes' deliveries", () => {
         expect(all.filter(({ npc, hint, thanks }) => !npcs.has(npc) || !hint || !thanks)).toEqual([]);
         expect(spawns.map(({ npc }) => npc).filter(npc => !npcs.has(npc))).toEqual([]);
         expect(ordering('hard').some(({ noWayYet }) => noWayYet)).toBe(false);
+    });
+
+    // `npm run ways:check` holds that whoever is not on that list can be walked to
+    it('are drawn only for those a player can get to', () => {
+        const unreached = new Set(
+            Object.values(knownUnreached as Record<string, Record<string, string[]>>).flatMap(squares =>
+                Object.entries(squares).flatMap(([heading, keys]) => keys.map(key => `${heading.split(' ')[0]} ${key}`)),
+            ),
+        );
+        const folder = join('data', 'config', 'npc-spawns');
+        const within = new Set(
+            readdirSync(folder, { recursive: true, encoding: 'utf-8' })
+                .filter(file => file.endsWith('.json'))
+                .flatMap(file => JSON.parse(readFileSync(join(folder, file), 'utf-8')) as { npc: string; spawn_x: number; spawn_y: number }[])
+                .filter(({ npc, spawn_x: x, spawn_y: y }) => !unreached.has(`${x >> 6}_${y >> 6} ${npc}`))
+                .map(({ npc }) => npc),
+        );
+        expect([...ordering('easy'), ...ordering('hard')].map(({ npc }) => npc).filter(npc => !within.has(npc))).toEqual([]);
+        expect(CUSTOMERS.hard.filter(({ npc, noWayYet }) => noWayYet && within.has(npc)).map(({ npc }) => npc)).toEqual([]);
     });
 
     it('are offered again until they are answered, and not for a while once refused', () => {
