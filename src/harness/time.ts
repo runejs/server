@@ -1,9 +1,12 @@
 import type { Socket } from 'net';
+import type { InterfaceState } from '@engine/interface/interface-state';
 import type { ManualTickDriver } from '@engine/world/tick-driver';
 import type { World } from '@engine/world/world';
 import type { ClientProcess } from './client/client-process';
 
 import { type Advance, type Clock, type Observation, type Until, type UntilOptions, advanceUntil } from './clock';
+import type { Look } from './player';
+import { WindowWatch, clientWindows } from './util/window-faults';
 
 export type { Advance, Observation, Until, UntilOptions } from './clock';
 
@@ -28,6 +31,8 @@ const IO_WAIT_TIMEOUT_MS = 15000;
 export interface ClientLink {
     client: ClientProcess;
     socket: () => Socket | null;
+    /** What the server has open for the player, to hold the client's windows against; null while they are not in the world. */
+    windows?: () => InterfaceState | null;
 }
 
 /**
@@ -45,6 +50,7 @@ export class Lockstep implements Clock {
      * The observations of every client from the last step, in client order.
      */
     public lastObservations: Observation[][] = [];
+    private readonly watches = new Map<ClientLink, WindowWatch>();
 
     public constructor(world: World, tickDriver: ManualTickDriver, clients: ClientLink | ClientLink[]) {
         this.wiring = { world, tickDriver, links: Array.isArray(clients) ? clients : [clients] };
@@ -56,6 +62,7 @@ export class Lockstep implements Clock {
     public release(): void {
         this.wiring = null;
         this.lastObservations = [];
+        this.watches.clear();
     }
 
     private get live(): { world: World; tickDriver: ManualTickDriver; links: ClientLink[] } {
@@ -189,7 +196,34 @@ export class Lockstep implements Clock {
             await this.awaitServerReceived(this.links[index], result.bytesSent);
             this.lastObservations.push(result.observations);
         }
+        for (const link of this.links) {
+            await this.watchOf(link)?.afterTick(link.windows!());
+        }
         return this.lastObservations[0] ?? [];
+    }
+
+    private watchOf(link: ClientLink): WindowWatch | null {
+        if (!link.windows) {
+            return null;
+        }
+        let watch = this.watches.get(link);
+        if (!watch) {
+            watch = new WindowWatch(() =>
+                link.client.call<Look>('look', { radius: 0 }).then(
+                    ({ interfaces }) => clientWindows(interfaces),
+                    () => null,
+                ),
+            );
+            this.watches.set(link, watch);
+        }
+        return watch;
+    }
+
+    /** At the scene's end, while the clients are still there: whether they show what the server has open. */
+    public async lookAtWindows(): Promise<void> {
+        for (const link of this.wiring?.links ?? []) {
+            await this.watchOf(link)?.atTheEnd(link.windows!());
+        }
     }
 
     private awaitServerReceived(link: ClientLink, target: number): Promise<void> {

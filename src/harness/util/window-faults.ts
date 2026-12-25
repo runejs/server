@@ -1,0 +1,135 @@
+import { widgets } from '@engine/config/config-handler';
+import type { InterfaceState } from '@engine/interface/interface-state';
+import type { Look } from '../player';
+
+/**
+ * Whether the server and the client agree on what windows are open. `closeWidget` tells the client nothing but for a dialogue, so the server
+ * can take a window for closed that stands on the player's screen, "Are you sure you want to destroy this object?" after Yes and No alike; or
+ * for open what the client has shut. Neither fails a scene that asks the server alone.
+ *
+ * The client is asked only once what the server has open has changed and then been still for two ticks, and at a scene's end.
+ */
+type Place = 'fullscreen' | 'screen' | 'tabarea' | 'chatbox' | 'dialogue' | 'overlay';
+export type Windows = Record<Place, number | null>;
+
+const STILL_FOR = 2;
+/** What the player has just clicked shut is gone from their client a little before the server hears of it: so long it may be missing. */
+const LOST_FOR = 2;
+
+/** What the server takes for open. */
+export const serverWindows = (state: InterfaceState): Windows => {
+    const { full, screen, tabarea, chatbox } = state.widgetSlots;
+    const underDialogue = state['chatOverlayShown'] ? state['_chatOverlayWidget'] : null;
+    return {
+        fullscreen: full?.widgetId ?? null,
+        screen: screen?.widgetId ?? null,
+        tabarea: tabarea?.widgetId ?? null,
+        // The client has a dialogue in a place of its own, over the chatbox
+        chatbox: chatbox && !chatbox.multi ? chatbox.widgetId : null,
+        dialogue: chatbox?.multi ? chatbox.widgetId : underDialogue,
+        overlay: state.screenOverlayWidget,
+    };
+};
+
+/** What the client shows. */
+export const clientWindows = ({ fullscreen, screen, tabArea, chatbox, dialogue, walkable }: Look['interfaces']): Windows => ({
+    fullscreen,
+    screen,
+    tabarea: tabArea,
+    chatbox,
+    dialogue,
+    overlay: walkable,
+});
+
+/** Shown with the server's knowledge and not in its books: the form the client opens by itself, and the welcome screen (Player.init). */
+const unregistered = (id: number): boolean => id === widgets.reportAbuse || id === widgets.welcomeScreen;
+
+/** What stands on the client that the server has not, and what the server has that the client does not show. */
+export const compareWindows = (server: Windows, client: Windows): { left: string[]; lost: string[] } => {
+    const left: string[] = [];
+    const lost: string[] = [];
+    for (const place of Object.keys(server) as Place[]) {
+        const [theirs, ours] = [client[place], server[place]];
+        if (theirs === ours) {
+            continue;
+        }
+        if (theirs !== null && !unregistered(theirs)) {
+            left.push(`${theirs} in ${place}`);
+        }
+        if (ours !== null) {
+            lost.push(`${ours} in ${place}`);
+        }
+    }
+    return { left, lost };
+};
+
+const left = new Set<string>();
+const lost = new Set<string>();
+
+/** From now on the windows of this scene are counted. */
+export const watchWindows = (): void => {
+    left.clear();
+    lost.clear();
+};
+
+/** What was left and what was lost, each once. */
+export const windowFaults = (): { left: string[]; lost: string[] } => ({ left: [...left], lost: [...lost] });
+
+/** Watches one player's windows, tick by tick. */
+export class WindowWatch {
+    private known = '';
+    private still = 0;
+    private missing: string[] = [];
+
+    /** @param shows asks the client what it shows; null from one that is not in the game, or gone */
+    public constructor(private readonly shows: () => Promise<Windows | null>) {}
+
+    private async compare(server: Windows): Promise<{ left: string[]; lost: string[] }> {
+        const client = await this.shows();
+        return client ? compareWindows(server, client) : { left: [], lost: [] };
+    }
+
+    /** After every tick, when the client has read all the server sent in it. `state` is null while the player is not in the world. */
+    public async afterTick(state: InterfaceState | null): Promise<void> {
+        const server = state && serverWindows(state);
+        const now = JSON.stringify(server);
+        if (now !== this.known || !server) {
+            this.known = now;
+            this.still = 0;
+            this.missing = [];
+            return;
+        }
+        this.still++;
+        if (this.still === STILL_FOR) {
+            const found = await this.compare(server);
+            found.left.forEach(window => left.add(window));
+            this.missing = found.lost;
+        } else if (this.still === STILL_FOR + LOST_FOR && this.missing.length) {
+            const { lost: missing } = await this.compare(server);
+            missing.filter(window => this.missing.includes(window)).forEach(window => lost.add(window));
+        }
+    }
+
+    /** At the scene's end, for what no change of the server's told of. What the scene itself did since the last tick the client has not heard. */
+    public async atTheEnd(state: InterfaceState | null): Promise<void> {
+        const server = state && serverWindows(state);
+        if (server && JSON.stringify(server) === this.known) {
+            (await this.compare(server)).left.forEach(window => left.add(window));
+        }
+    }
+}
+
+/** Set to `red`, it has a scene fail for its windows. */
+const HOW_LOUD = 'RUNEJS_WINDOW_FAULTS';
+
+/** At a scene's end: "WINDOW LEFT: 94 in chatbox" and "WINDOW LOST: ...", a line each in its log; or a red scene, if asked for. */
+export const tellWindowFaults = (): void => {
+    const lines = [
+        ...(left.size ? [`WINDOW LEFT: ${[...left].join('; ')}`] : []),
+        ...(lost.size ? [`WINDOW LOST: ${[...lost].join('; ')}`] : []),
+    ];
+    if (lines.length && process.env[HOW_LOUD] === 'red') {
+        throw new Error(`The server and the client do not have the same windows open:\n${lines.join('\n')}`);
+    }
+    lines.forEach(line => process.stdout.write(`${line}\n`));
+};
