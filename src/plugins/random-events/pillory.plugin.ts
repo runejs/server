@@ -47,6 +47,8 @@ const BUTTONS = [6, 7, 8];
 const LOCKS = [9, 10, 11, 12, 13, 14];
 const BOLTS = [15, 16, 17, 18, 19, 20];
 const OPEN_VARP = 531;
+/** Off the screen, for a lock there is not: the client hides whole layers only, and these are models. */
+const AWAY = 1000;
 const Seq = { BOLT_SHUT: 4135, BOLT_OPEN: 4134, THROWS: 385 };
 /** The four shapes: the lock for each, and its key. */
 const SHAPES = [0, 1, 2, 3].map(shape => ({ lock: 9753 + shape, key: 9749 + shape }));
@@ -91,7 +93,7 @@ const showsLock = (player: Player, lock: Lock): void => {
     BOLTS.forEach((bolt, place) => {
         client.playWidgetAnimation(WINDOW, bolt, place < lock.opened ? Seq.BOLT_OPEN : Seq.BOLT_SHUT);
         for (const child of [bolt, LOCKS[place]]) {
-            player.modifyWidget(WINDOW, { childId: child, hidden: place >= lock.locks });
+            client.moveWidgetChild(WINDOW, child, 0, place < lock.locks ? 0 : AWAY);
         }
     });
 };
