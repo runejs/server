@@ -1227,7 +1227,9 @@ export class Player extends Actor {
     public teleport(newPosition: Position, updateRegion: boolean = true, withinArena: boolean = false): boolean {
         // An encounter the player may not leave refuses any teleport out of it: a spell, a ladder, a plugin's
         if (!this.lock.mayStandOn(newPosition)) {
-            this.sendMessage(this.lock.leaveRefusal);
+            if (this.lock.leaveRefusal) {
+                this.sendMessage(this.lock.leaveRefusal);
+            }
             return false;
         }
         // A teleport the arena did not make takes the player out of it, to wherever the teleport goes
