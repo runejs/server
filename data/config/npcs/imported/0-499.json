@@ -12429,7 +12429,8 @@
         "killable": true,
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 2
+            "hitpoints": 2,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -12449,15 +12450,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 1,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 1,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -12466,7 +12491,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-76): that she shoots her bow, from beside alone, is Lost City 377's (gnomes.rs2, its reach of one); the arrow is the recorded gnomes'. Nobody recorded her in a fight. A film of one would settle it."
     },
     "rs:gnome_woman:169": {
         "cache": {
@@ -12485,7 +12511,8 @@
         "killable": true,
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 2
+            "hitpoints": 2,
+            "ranged": 1
         },
         "offensive_stats": {
             "speed": 4,
@@ -12505,15 +12532,39 @@
             "death": 196
         },
         "combat": {
-            "type": "melee",
-            "attack_type": "crush",
+            "type": "ranged",
+            "attack_type": "ranged",
             "attack_range": 1,
-            "max_range": 7,
+            "attacks": [
+                {
+                    "type": "ranged",
+                    "attack_type": "ranged",
+                    "animation": 190,
+                    "attack_range": 1,
+                    "projectile": {
+                        "launch": 18,
+                        "travel": 9,
+                        "profile": {
+                            "start_height": 25,
+                            "end_height": 36,
+                            "delay": 41,
+                            "slope": 15,
+                            "length": 5,
+                            "offset": 11,
+                            "step": 5,
+                            "launch_height": 48
+                        }
+                    },
+                    "weight": 1,
+                    "max_hit": 1
+                }
+            ],
             "sounds": {
-                "attack": 2566,
+                "attack": 2693,
                 "defend": 455,
                 "death": 454
-            }
+            },
+            "max_range": 7
         },
         "drop_table": [
             {
@@ -12522,7 +12573,8 @@
                 "amount": 1
             }
         ],
-        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
+        "drop_source": "OSRS wiki \"Gnome woman\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 1; the herb, gem and rare drop tables flattened into one main roll at their overall rates",
+        "___unverified": "UNVERIFIED (CB-76): that she shoots her bow, from beside alone, is Lost City 377's (gnomes.rs2, its reach of one); the arrow is the recorded gnomes'. Nobody recorded her in a fight. A film of one would settle it."
     },
     "rs:gnome_pilot": {
         "cache": {

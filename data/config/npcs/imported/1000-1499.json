@@ -248,7 +248,7 @@
         "killable": true,
         "respawn_time": 100,
         "skills": {
-            "hitpoints": 80,
+            "hitpoints": 76,
             "attack": 24,
             "strength": 24,
             "defence": 24,
