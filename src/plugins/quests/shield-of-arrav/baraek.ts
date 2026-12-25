@@ -69,28 +69,41 @@ const quest: DialogueTree = [
     baraek => [Mood.neutral, `Sorry kiddo, I'm a fur trader not a damsel in distress.`],
 ];
 
-/** Sells every one of a kind of fur the player carries at a price each (377's while loop). */
-const buyAll = (player: Player, itemKey: string, price: number): void => {
-    const sold = takeItems(player, gameId(itemKey), carried(player, itemKey));
-    if (sold > 0) {
-        player.giveItem({ itemId: gameId(COINS), amount: sold * price });
+/** p_delay(3) while he looks the fur over. */
+const LOOKING_AT_FUR = 3;
+
+/** What the talk leaves to be done once its boxes are shut. */
+interface Business {
+    looksAtFur?: boolean;
+    buys?: { fur: string; price: number };
+}
+
+/** Takes every one of a kind of fur the player carries at a price each, one a tick (377's while loop and its p_delay(0)). */
+const buyAll = async (player: Player, itemKey: string, price: number): Promise<void> => {
+    while (takeItems(player, gameId(itemKey), 1) === 1) {
+        giveOrDrop(player, { itemId: gameId(COINS), amount: price });
+        await player.delayManager.scriptDelay(0);
     }
 };
 
-const buyFur = (player: Player): DialogueTree => [
+const buyFur = (business: Business): DialogueTree => [
     player => [Mood.quiz, `Would you like to buy my fur?`],
     baraek => [Mood.neutral, `Let's have a look at it.`],
     item => [FUR, `You hand Baraek your fur to look at.`],
+    execute(() => (business.looksAtFur = true)),
+];
+
+const offer = (business: Business): DialogueTree => [
     baraek => [Mood.neutral, `It's not in the best condition. I guess I could give you 12 coins for each one.`],
     options => [
         `OK, here you go.`,
-        [player => [Mood.neutral, `Yeah, that'll do.`], execute(() => buyAll(player, FUR, FUR_BUYS_AT)), player => [Mood.happy, `Thanks!`]],
+        [player => [Mood.neutral, `Yeah, that'll do.`], execute(() => (business.buys = { fur: FUR, price: FUR_BUYS_AT }))],
         `No thanks, I'll leave it.`,
         [player => [Mood.angry, `I think I'll keep hold of it actually!`], baraek => [Mood.sad, `Oh ok. Didn't want it anyway!`]],
     ],
 ];
 
-const buyGreyWolfFur = (player: Player): DialogueTree => [
+const buyGreyWolfFur = (business: Business): DialogueTree => [
     player => [Mood.quiz, `Would you like to buy my grey wolf fur?`],
     baraek => [Mood.happy, `GREY WOLF FUR??? NOW you're talking!`],
     baraek => [Mood.happy, `Grey wolf fur is something of a desirable item to me.`],
@@ -99,8 +112,7 @@ const buyGreyWolfFur = (player: Player): DialogueTree => [
         `Yep, sounds fine.`,
         [
             player => [Mood.happy, `Yep, sounds fine.`],
-            execute(() => buyAll(player, GREY_WOLF_FUR, GREY_WOLF_FUR_BUYS_AT)),
-            player => [Mood.happy, `Thanks!`],
+            execute(() => (business.buys = { fur: GREY_WOLF_FUR, price: GREY_WOLF_FUR_BUYS_AT })),
         ],
         `No! I almost got my throat torn out by a wolf to get this!`,
         [player => [Mood.angry, `No! I almost got my throat torn out by a wolf to get this!`]],
@@ -148,7 +160,7 @@ const phoenixGang = (player: Player): DialogueTree => [
 ];
 
 /** His menu: the Phoenix Gang first while Reldo's lead is fresh (one fur to sell then, grey wolf's first). */
-const menu = (player: Player): DialogueTree => {
+const menu = (player: Player, business: Business): DialogueTree => {
     const hasFur = carried(player, FUR) > 0;
     const hasGreyWolfFur = carried(player, GREY_WOLF_FUR) > 0;
     const choices: [string, DialogueTree][] = [];
@@ -159,21 +171,37 @@ const menu = (player: Player): DialogueTree => {
     choices.push([`Can you sell me some furs?`, sellFur(player)], [`Hello. I am in search of a quest.`, quest]);
     if (leadFresh) {
         if (hasGreyWolfFur) {
-            choices.push([`Would you like to buy my grey wolf fur?`, buyGreyWolfFur(player)]);
+            choices.push([`Would you like to buy my grey wolf fur?`, buyGreyWolfFur(business)]);
         } else if (hasFur) {
-            choices.push([`Would you like to buy my fur?`, buyFur(player)]);
+            choices.push([`Would you like to buy my fur?`, buyFur(business)]);
         }
     } else {
         if (hasFur) {
-            choices.push([`Would you like to buy my fur?`, buyFur(player)]);
+            choices.push([`Would you like to buy my fur?`, buyFur(business)]);
         }
         if (hasGreyWolfFur) {
-            choices.push([`Would you like to buy my grey wolf fur?`, buyGreyWolfFur(player)]);
+            choices.push([`Would you like to buy my grey wolf fur?`, buyGreyWolfFur(business)]);
         }
     }
     return [options => choices.flat()];
 };
 
 export const talkToBaraek: npcInteractionActionHandler = async ({ player, npc }) => {
-    await dialogue([player, { npc, key: 'baraek' }], menu(player));
+    const participants = [player, { npc, key: 'baraek' }];
+    const business: Business = {};
+    try {
+        await dialogue(participants, menu(player, business));
+        if (business.looksAtFur) {
+            player.interfaceState.closeAllSlots();
+            await player.delayManager.scriptDelay(LOOKING_AT_FUR);
+            await dialogue(participants, offer(business));
+        }
+        if (business.buys) {
+            player.interfaceState.closeAllSlots();
+            await buyAll(player, business.buys.fur, business.buys.price);
+            await dialogue(participants, [player => [Mood.happy, `Thanks!`]]);
+        }
+    } catch {
+        // Gone before the furs were
+    }
 };
