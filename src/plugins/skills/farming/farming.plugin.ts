@@ -6,7 +6,6 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { openSkillGuide } from '../skill-guides/skill-guides.plugin';
 import {
-    CANS,
     COMPOST_ITEMS,
     cures,
     digsOut,
@@ -22,6 +21,7 @@ import {
     waters,
 } from './acts';
 import { crops, hasten, places } from './farm';
+import { CANS } from './shed';
 
 /** Farming's patches (plans/server/review/farming.md): the patches, what is used on them, and time, which goes by for each player's own. */
 const PATCHES = [...places.keys()];

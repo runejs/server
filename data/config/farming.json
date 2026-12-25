@@ -554,5 +554,125 @@
         "item": "rs:scarecrow",
         "value": 36,
         "protects": ["sweetcorn"]
+    },
+    "bins": [
+        {
+            "object": "rs:object/7836",
+            "varbit": 740,
+            "field": "Falador"
+        },
+        {
+            "object": "rs:object/7837",
+            "varbit": 741,
+            "field": "Catherby"
+        },
+        {
+            "object": "rs:object/7838",
+            "varbit": 742,
+            "field": "Port Phasmatys"
+        },
+        {
+            "object": "rs:object/7839",
+            "varbit": 743,
+            "field": "Ardougne"
+        }
+    ],
+    "rots": {
+        "___source": "Jagex's manual, article 1875 (2 November 2006), both lists. A herb goes in whether it has been identified or not: ours.",
+        "compost": [
+            "rs:weeds",
+            "rs:barley",
+            "rs:hammerstone_hops",
+            "rs:asgarnian_hops",
+            "rs:jute_fibre",
+            "rs:yanillian_hops",
+            "rs:krandorian_hops",
+            "rs:wildblood_hops",
+            "rs:marigolds",
+            "rs:rosemary",
+            "rs:nasturtiums",
+            "rs:woad_leaf",
+            "rs:limpwurt_root",
+            "rs:dwellberries",
+            "rs:redberries",
+            "rs:cadava_berries",
+            "rs:potato",
+            "rs:cabbage",
+            "rs:onion",
+            "rs:tomato",
+            "rs:strawberry",
+            "rs:sweetcorn:5986",
+            "rs:guam_leaf",
+            "rs:grimy_guam",
+            "rs:marrentill",
+            "rs:grimy_marrentill",
+            "rs:tarromin",
+            "rs:grimy_tarromin",
+            "rs:harralander",
+            "rs:grimy_harralander",
+            "rs:goutweed",
+            "rs:ranarr_weed",
+            "rs:grimy_ranarr",
+            "rs:irit_leaf",
+            "rs:grimy_irit",
+            "rs:cooking_apple",
+            "rs:banana",
+            "rs:orange",
+            "rs:curry_leaf"
+        ],
+        "supercompost": [
+            "rs:oak_roots",
+            "rs:willow_roots",
+            "rs:maple_roots",
+            "rs:yew_roots",
+            "rs:magic_roots",
+            "rs:pineapple",
+            "rs:watermelon",
+            "rs:coconut",
+            "rs:papaya_fruit",
+            "rs:mushroom",
+            "rs:poisonivy_berries",
+            "rs:jangerberries",
+            "rs:white_berries",
+            "rs:avantoe",
+            "rs:grimy_avantoe",
+            "rs:kwuarm",
+            "rs:grimy_kwuarm",
+            "rs:snapdragon",
+            "rs:grimy_snapdragon",
+            "rs:cadantine",
+            "rs:grimy_cadantine",
+            "rs:lantadyme",
+            "rs:grimy_lantadyme",
+            "rs:dwarf_weed",
+            "rs:grimy_dwarf_weed",
+            "rs:torstol",
+            "rs:grimy_torstol",
+            "rs:toadflax",
+            "rs:grimy_toadflax"
+        ]
+    },
+    "containers": {
+        "___source": "Jagex's manual, article 1876 (2 November 2006): ten to a sack, five to a basket, and what goes into which.",
+        "rs:empty_sack": {
+            "called": "sack",
+            "holds": 10,
+            "of": {
+                "rs:potato": "rs:potatoes",
+                "rs:onion": "rs:onions",
+                "rs:cabbage": "rs:cabbages"
+            }
+        },
+        "rs:basket": {
+            "called": "basket",
+            "holds": 5,
+            "of": {
+                "rs:cooking_apple": "rs:apples",
+                "rs:orange": "rs:oranges",
+                "rs:tomato": "rs:tomatoes",
+                "rs:strawberry": "rs:strawberries",
+                "rs:banana": "rs:bananas"
+            }
+        }
     }
 }

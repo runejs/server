@@ -7,6 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { binOf, bins, looksOfBin } from './bins';
 import {
     type Compost,
     type Crop,
@@ -26,6 +27,7 @@ import {
     plant,
     putScarecrow,
 } from './farm';
+import { CANS } from './shed';
 
 /**
  * What a player does at a patch. In 2006 a patch offered no more than to be inspected, harvested or picked, and the skill's guide: a tool
@@ -38,7 +40,7 @@ import {
  * experience a weed gives, and how long the cure takes: OSRS's, or ours where it has none. A film of anyone farming in 2006 would settle them.
  */
 const SAVED = 'farm';
-const rolls = streamOf('farming');
+export const rolls = streamOf('farming');
 
 export const farmOf = (player: Player): Farm => {
     player.savedMetadata[SAVED] ??= newFarm(rolls);
@@ -48,13 +50,19 @@ export const farmOf = (player: Player): Farm => {
 const shows = (player: Player, object: string): void =>
     setVarbit(player, places.get(object)!.varbit, looksOf(patchOf(farmOf(player), object)));
 
-/** Every patch as it is now, for one who has just come. */
+export const showsBin = (player: Player, object: string): void =>
+    setVarbit(player, bins.get(object)!, looksOfBin(binOf(farmOf(player), object)));
+
+/** Every patch and bin as it is now, for one who has just come. */
 export const showsAll = (player: Player): void => {
     const farm = farmOf(player);
     passTime(farm, Date.now(), rolls);
     Object.keys(farm.patches)
         .filter(object => places.has(object))
         .forEach(object => shows(player, object));
+    Object.keys(farm.bins ?? {})
+        .filter(object => bins.has(object))
+        .forEach(object => showsBin(player, object));
 };
 
 /** What has grown since, or fallen ill. */
@@ -63,13 +71,13 @@ export const showsChanges = (player: Player): void => passTime(farmOf(player), D
 const Seq = { RAKES: 2273, DIBS: 2291, TREATS: 2283, WATERS: 2293, CURES: 2288, DIGS: 830, PICKS_HERB: 2282, PICKS_FLOWER: 2292 };
 const WATER_DROPS = { id: 410, height: 92, delay: 0 };
 
-const swings = (player: Player, animation: number, sound: string): void => {
+export const swings = (player: Player, animation: number, sound: string): void => {
     player.playAnimation(animation);
     player.playSound(`rs:sound/${sound}`);
 };
 
 /** Something they do to the end: false when they are gone before it. */
-const takes = (player: Player, ticks: number): Promise<boolean> =>
+export const takes = (player: Player, ticks: number): Promise<boolean> =>
     player.delayManager.applyDelay(ticks).then(
         () => true,
         () => false,
@@ -81,12 +89,12 @@ const goesOn = (player: Player, ticks: number): Promise<boolean> =>
         () => false,
     );
 
-const nameOf = (item: string): string => findItem(item)!.name.toLowerCase();
+export const nameOf = (item: string): string => findItem(item)!.name.toLowerCase();
 const called = (object: string): string => kinds[places.get(object)!.kind].called;
 const aOrAn = (name: string): string => `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
 
 /** One item in the pack becomes another: a bucket is emptied, a can has less in it. */
-const swaps = (player: Player, from: string, to: string): boolean => {
+export const swaps = (player: Player, from: string, to: string): boolean => {
     const slot = player.inventory.findIndex(gameId(from));
     if (slot === -1) {
         return false;
@@ -196,9 +204,6 @@ export const treats = async (player: Player, object: string, item: string): Prom
         }
     }
 };
-
-/** From the emptiest to the fullest: the can itself, and with one to eight waterings in it. */
-export const CANS = ['rs:watering_can', ...Array.from({ length: 8 }, (_, left) => `rs:watering_can_${left + 1}`)];
 
 export const waters = async (player: Player, object: string, item: string): Promise<void> => {
     const patch = patchOf(farmOf(player), object);

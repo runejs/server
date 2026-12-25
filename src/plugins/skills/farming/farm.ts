@@ -1,4 +1,6 @@
 import * as data from '../../../../data/config/farming.json';
+import type { Bin } from './bins';
+import type { Shed } from './shed';
 
 /**
  * A player's farm: what grows on each patch, and how it fares as time goes by, whether they are there or not (Jagex's manual, 1875). Nothing
@@ -65,6 +67,9 @@ export interface Farm {
     /** How many minutes before the clock's its stages end. */
     early: number;
     patches: Record<string, Patch>;
+    bins?: Record<string, Bin>;
+    /** What the leprechauns keep. */
+    shed?: Shed;
 }
 
 export const crops = new Map(Object.entries(data.crops as unknown as Record<string, Crop>));
@@ -210,6 +215,11 @@ export const hasten = (farm: Farm, minutes: number): void => {
     for (const patch of Object.values(farm.patches)) {
         if (patch.due !== undefined) {
             patch.due -= minutes * MINUTE;
+        }
+    }
+    for (const bin of Object.values(farm.bins ?? {})) {
+        if (bin.rotsUntil !== undefined) {
+            bin.rotsUntil -= minutes * MINUTE;
         }
     }
 };
