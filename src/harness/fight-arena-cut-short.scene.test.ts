@@ -33,7 +33,9 @@ describe('The Khazard fights, cut short', () => {
     let fighter: Fighter;
 
     const one = () => scene.world.findPlayer(scene.username)!;
-    const all = (key: string): Npc[] => scene.world.npcList.filter((npc): npc is Npc => !!npc?.exists && npc.key === key && !isDying(npc));
+    /** Those by the arena: the General stands on the top floor of his house as well. */
+    const all = (key: string): Npc[] =>
+        scene.world.npcList.filter((npc): npc is Npc => !!npc?.exists && npc.key === key && npc.position.level === 0 && !isDying(npc));
     const isArenaDoor = (seen: EntityView) => seen.type === 'object' && seen.id === 82;
     const stage = () => fighter.player.getQuest(QUEST).progress;
     const wait = async (ticks: number) => {
