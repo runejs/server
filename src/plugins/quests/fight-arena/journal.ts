@@ -70,7 +70,7 @@ export const completeJournal = (defeatedGeneral: boolean): string =>
 export const FIGHT_ARENA_JOURNAL: QuestJournalHandler = {
     [Stage.notStarted]: page(
         `I can start this quest by speaking to ${red('Lady Servil')} just\n${red('North-West')} of the ${red('Khazard Port.')}`,
-        `I must be able to defeat a ${red('level 137')} enemy.`,
+        `I must be able to defeat a ${red('level 137')} enemy`,
     ),
     [Stage.started]: page(metLadyServil, `I should go to the ${red('Fight Arena')} and try to find her family.`),
     [Stage.obtainedArmour]: page(

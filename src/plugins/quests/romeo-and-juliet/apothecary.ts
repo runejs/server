@@ -63,7 +63,9 @@ const strengthPotion = (player: Player): DialogueTree => {
 };
 
 const brewsPotions = (player: Player): DialogueTree => [
-    apothecary => [Mood.neutral, `I am the Apothecary. I brew potions. Do you need anything specific?`],
+    // Two boxes, as Lost City 377 has them and aY_iTO5mqSo (26 February 2013), 11:11
+    apothecary => [Mood.neutral, `I am the Apothecary.`],
+    apothecary => [Mood.neutral, `I have potions to brew. Do you need anything specific?`],
     options => [
         `Can you make a strength potion?`,
         strengthPotion(player),
@@ -92,10 +94,8 @@ const brewsPotions = (player: Player): DialogueTree => [
 
 /**
  * What he is asked about the berries: the menu is on three films (LoKzbkkwbfM, 30 July 2007, 8:19; VjKTYp7oDaY, 12 November 2007, 0:56;
- * 2ITKaS_a2Qg, 26 November 2007, 2:01).
- *
- * UNVERIFIED (CQ-93): his three answers, and that the menu comes back after each. They are the OSRS wiki's transcript alone; on the films
- * nobody asks. A film before 2008 of somebody who does would settle them.
+ * 2ITKaS_a2Qg, 26 November 2007, 2:01), his three answers and the menu that comes back after each on aY_iTO5mqSo (26 February 2013), 7:04 to
+ * 7:26.
  */
 const aboutTheBerries: DialogueTree = [
     (options, tag_BERRY_QUESTIONS) => [
@@ -126,7 +126,7 @@ const aboutTheBerries: DialogueTree = [
             player => [Mood.quiz, `How are these berries dangerous?`],
             apothecary => [
                 Mood.neutral,
-                `Hmm, they're generally okay, but if handled improperly they can be a bit nasty. And I certainly wouldn't advise drinking the potion!`,
+                `Hmm, they're generally Ok, but if handled improperly they can be a bit nasty. And I certainly wouldn't advise drinking the potion!`,
             ],
             goto('tag_BERRY_QUESTIONS'),
         ],

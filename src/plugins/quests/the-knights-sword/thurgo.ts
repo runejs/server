@@ -43,10 +43,11 @@ export const materialsFor = (ores: number, bars: number): Materials => {
 
 const pieParts = (player: Player): Parts<Label> => ({
     inquire: (goTo: GoTo<Label>): DialogueTree => [
-        options => [`Hello. Are you an Imcando dwarf?`, [goTo('whoWants')], `Would you like a redberry pie?`, [goTo('pie')]],
+        options => [`Hello. Are you an Imcando dwarf?`, [goTo('whoWants')], `Would you like some redberry pie?`, [goTo('pie')]],
     ],
     whoWants: (goTo: GoTo<Label>): DialogueTree => [
-        player => [Mood.quiz, `Hello. Are you an Imcando dwarf?`],
+        // "are" twice: a slip of Jagex's, which the choice has not (UzGY466KA84, 27 December 2007, 1:14; 0FDhKi2PoLk, 12 March 2013, 4:43)
+        player => [Mood.quiz, `Hello. Are you are an Imcando dwarf?`],
         thurgo => [Mood.angry, `Maybe. Who wants to know?`],
         ...(carries(player, REDBERRY_PIE)
             ? [options => [`Would you like some redberry pie?`, [goTo('pie')], `Can you make me a special sword?`, [goTo('prePie')]]]
@@ -57,8 +58,7 @@ const pieParts = (player: Player): Parts<Label> => ({
         thurgo => [Mood.angry, `No, I don't do that anymore. I'm getting old.`],
     ],
     pie: (): DialogueTree => [
-        // UNVERIFIED (CQ-31): a video of 27 December 2007 (UzGY466KA84, 1:19) has these words; Lost City 377 has "a redberry
-        // pie". One of 2006 would settle it.
+        // UzGY466KA84 (27 December 2007), 1:19, and 0FDhKi2PoLk (12 March 2013), 4:41 for the choices too; Lost City 377 has "a redberry pie"
         player => [Mood.quiz, `Would you like some redberry pie?`],
         text => `You see Thurgo's eyes light up.`,
         thurgo => [Mood.happy, `I'd never say no to a redberry pie! They're GREAT stuff!`],

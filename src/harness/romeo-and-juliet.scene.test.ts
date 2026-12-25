@@ -168,7 +168,7 @@ describe('Romeo & Juliet', () => {
     it('hears Romeo out, and may still turn him down', async () => {
         const said = await talkTo('Romeo', [
             "No sorry, I haven't seen her.",
-            "Sorry Romeo, I've got better things to do right now. Maybe later?",
+            "Sorry Romeo, I've got better things to do right now but maybe later?",
         ]);
         expect(said).toContain("I was asking 'YOU' how 'YOU' know Juliet!");
         expect(said).toContain('Absinthe makes the heart glow longer');
@@ -176,7 +176,7 @@ describe('Romeo & Juliet', () => {
     }, 120_000);
 
     it('starts with Romeo, who wants Juliet found', async () => {
-        const said = await talkTo('Romeo', ['Yes, I have seen her actually!', "Yes, okay. I'll let her know.", 'Ok, thanks.']);
+        const said = await talkTo('Romeo', ['Yes, I have seen her actually!', "Yes, ok, I'll let her know.", 'Ok, thanks.']);
         expect(said).toContain("And I'll bet she's a bit of a fox!");
         expect(said).toContain('Oh great! And tell her that I want to kiss her a give.');
         expect(stage()).toBe(10);
@@ -376,6 +376,7 @@ describe('Romeo & Juliet', () => {
 
     it('shows the potion in the journal', async () => {
         const journal = await readJournal(player, time, 'Romeo & Juliet');
+        expect(journal.text).toContain('Romeo and Juliet');
         expect(journal.text).toContain('I found Father Lawrence and he suggested the use of a potion');
         expect(journal.clipped).toEqual([]);
         // The whole story is longer than the page: the last line, below it, scrolls into view
