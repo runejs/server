@@ -3,7 +3,9 @@ import type { itemOnObjectActionHandler } from '@engine/action/pipe/item-on-obje
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
+import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { type GoTo, converse } from '@plugins/quests/conversation';
@@ -335,6 +337,20 @@ export const waterOnDrezel: itemOnNpcActionHandler = async ({ player, npc }) => 
     await dialogue([player, { npc, key: 'drezel' }], blessWater(player));
 };
 
+/** npc_find(coord, …, 5, 0): how near he has to be to answer through the door. */
+const HEARS_WITHIN = 5;
+
+/** Drezel himself, who speaks through his door as to anybody before him; his head alone when he is not there. */
+const drezelInHisCell = (player: Player): Npc | string =>
+    activeWorld
+        .findNpcsByKey(DREZEL, player.instance.instanceId)
+        .find(
+            npc =>
+                npc.exists &&
+                npc.position.level === player.position.level &&
+                npc.position.withinInteractionDistance(player.position, HEARS_WITHIN),
+        ) ?? DREZEL;
+
 /** The cell door: through it once it is unlocked, and always out of the cell. */
 export const openCellDoor: objectInteractionActionHandler = async ({ player, object }) => {
     const entering = onDoorAxis(player, object);
@@ -351,9 +367,9 @@ export const talkThroughCellDoor: objectInteractionActionHandler = async action 
     if (stage >= Stage.unlockedCell) {
         await openCellDoor(action);
     } else if (stage === Stage.findKey) {
-        await dialogue([player, { npc: DREZEL, key: 'drezel' }], lookingForTheKey(player));
+        await dialogue([player, { npc: drezelInHisCell(player), key: 'drezel' }], lookingForTheKey(player));
     } else if (stage === Stage.returnToDrezel) {
-        await converse([player, { npc: DREZEL, key: 'drezel' }], firstMeeting(player), 'start');
+        await converse([player, { npc: drezelInHisCell(player), key: 'drezel' }], firstMeeting(player), 'start');
     } else {
         nothingInteresting(player);
     }
@@ -370,7 +386,12 @@ export const keyOnCellDoor: itemOnObjectActionHandler = async ({ player, object,
     }
     setStage(player, Stage.unlockedCell);
     player.sendMessage('You unlock the cell door.');
-    if (await dialogue([player, { npc: DREZEL, key: 'drezel' }], [drezel => [Mood.happy, `Oh! Thank you! You have found the key!`]])) {
+    if (
+        await dialogue(
+            [player, { npc: drezelInHisCell(player), key: 'drezel' }],
+            [drezel => [Mood.happy, `Oh! Thank you! You have found the key!`]],
+        )
+    ) {
         await walkThroughDoor(player, object, DOOR_OPEN, onDoorAxis(player, object), { sound: IRON_DOOR_OPEN });
     }
 };

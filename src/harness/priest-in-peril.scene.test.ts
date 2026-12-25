@@ -431,10 +431,14 @@ describe('Priest in Peril', () => {
         await useOnThing(MURKY_WATER, COFFIN);
         expect(await said()).toContain("I think I'd better check with the priest first.");
         await walk({ x: 3414, y: 3489 });
+        const putThere = jest.spyOn(server(), 'jumpTo');
         await useOnThing(IRON_KEY, CELL_DOOR);
         await hear('You unlock the cell door.');
         expect(await said()).toContain('Oh! Thank you! You have found the key!');
         await until(() => server().position.x >= 3416);
+        // They walk in, though his box was answered between two ticks
+        expect(putThere).not.toHaveBeenCalled();
+        putThere.mockRestore();
         expect([stage(), held(IRON_KEY)]).toEqual([6, 0]);
         await time.advance(3);
         expect(await talkTo('Drezel')).toContain('Yes, good thinking adventurer! Give it to me, I will bless it!');
