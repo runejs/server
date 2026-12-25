@@ -180,6 +180,8 @@ export default {
             objectIds: cookingSourceIds().map(id => `rs:object/${id}`),
             itemIds: cookableKeys(),
             walkTo: true,
+            // Two ticks after the last step, all ten recorded (OSRS cap90 t6011, cap1718 t7580, cap3276 t10197)
+            scriptArriveDelay: true,
             handler: useOnSource,
         },
     ],
