@@ -1,13 +1,13 @@
 {
     "___source": "2004scape's skill_cooking: cooking_generic.dbrow (rows by raw item; ids checked against the 435 items of those ids), cooking.rs2 and quest_cook.rs2. experience is per item cooked; fire, range, lumbridge and gauntlets are stat_random's [low, high] out of 256 for a fire, a range where it differs from a fire, the Lumbridge range once Cook's Assistant is done, and cooking gauntlets worn. A food without cooked cannot be cooked (its messages say why). messages: cooked and burnt after (nothing is said as it goes on: the OSRS recordings show only the result), notOnFire and notOnRange for a food that needs the other; null for none, absent for the defaults ('You successfully cook a <cooked>.' and 'You accidentally burn the <cooked>.', recorded). The lines and the stew, curry, pie, pizza and cake XP are the fidelity review's (review cooking C1-C5: recordings and the OSRS wiki); rat and bear meat's lines are marked on them (MF-18). also is an item given back with the result (a cake's tin). orOnRange is what a range can make of it instead, asked as 'What would you like to make?' (interface 303, the 435's only box for two items). Gnome cooking and cocktails are left out: a system of their own.",
     "___unverified": "UNVERIFIED (CK-11): every roll (fire, range, lumbridge, gauntlets) is Lost City's, of 2004. The levels they stop burning at match the OSRS wiki's for 26 of the 30 foods compared; nothing gives the odds of October 2006. Many counted cooks from 2005-07 would settle them. UNVERIFIED (MF-123): that the three firepits of a house cook as a fire and its ovens and ranges as a range.",
-    "___sources": "Objects cooked on: those 2004scape marks cooking_fire or cooking_oven (fire 2732, fireplaces 2724-2726, cooking pot 2727, ranges 2728-2731) and the Lumbridge range 114, and every 435 object named exactly Fire, Range or Cooking range with no option but Use. The seven stoves of a house's kitchen (Jagex's manual, article 2560, 28 August 2006: all of them cook). The OSRS cache's loc ids no longer match fires, so its categories are not used.",
+    "___sources": "Objects cooked on: those 2004scape marks cooking_fire or cooking_oven (fire 2732, fireplaces 2724-2726, cooking pot 2727, ranges 2728-2731) and the Lumbridge range 114, and every 435 object named exactly Fire, Range or Cooking range with no option but Use. The seven stoves of a house's kitchen (Jagex's manual, article 2560, 28 August 2006: all of them cook). The OSRS cache's loc ids no longer match fires, so its categories are not used. Also the gnomes' cooker 17131 in the Grand Tree, of 7 August 2006: \"ranges used by gnomes ... functionally identical to normal ranges\" (OSRS wiki, Gnome cooker, rev 15383756). The OSRS cache's loc ids no longer match fires, so its categories are not used.",
     "sources": {
         "fire": [
             2724, 2725, 2726, 2727, 2732, 3038, 3769, 3775, 4265, 4266, 5249, 5499, 5631, 5632, 5981, 10433, 11404, 11405, 11406, 12796,
             13528, 13529, 13531, 13881, 15156
         ],
-        "range": [114, 2728, 2729, 2730, 2731, 2859, 3039, 4172, 5275, 8750, 9682, 12102, 13533, 13536, 13539, 13542, 14919, 16893],
+        "range": [114, 2728, 2729, 2730, 2731, 2859, 3039, 4172, 5275, 8750, 9682, 12102, 13533, 13536, 13539, 13542, 14919, 16893, 17131],
         "lumbridge": 114
     },
     "items": {
@@ -715,6 +715,199 @@
             "messages": {
                 "cooked": "It thickens into a sticky goo.",
                 "notOnRange": "You need to warm that over a fire."
+            }
+        },
+        "rs:raw_batta": {
+            "cooked": "rs:half_baked_batta",
+            "burnt": "rs:burnt_batta",
+            "level": 1,
+            "experience": 30,
+            "fire": [118, 492],
+            "messages": {
+                "cooked": "You half-cook the batta.",
+                "burnt": "You accidentally burn the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_crunchies": {
+            "cooked": "rs:half_baked_crunchy",
+            "burnt": "rs:burnt_crunchies",
+            "level": 1,
+            "experience": 30,
+            "fire": [118, 492],
+            "messages": {
+                "cooked": "You half-cook the crunchies.",
+                "burnt": "You accidentally burn the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:raw_gnomebowl": {
+            "cooked": "rs:half_baked_bowl",
+            "burnt": "rs:burnt_gnomebowl",
+            "level": 1,
+            "experience": 30,
+            "fire": [118, 492],
+            "messages": {
+                "cooked": "You half-cook the gnome bowl.",
+                "burnt": "You accidentally burn the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta": {
+            "___unverified": "UNVERIFIED (MT-46): that the second baking never burns, as no source has it burn (the burnt ones are of the raw mould alone); a recording of many would settle it.",
+            "cooked": "rs:unfinished_batta:9479",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 25,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta:9480": {
+            "cooked": "rs:unfinished_batta:9481",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 27,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta:9482": {
+            "cooked": "rs:toad_batta",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 26,
+            "experience": 82,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta:9483": {
+            "cooked": "rs:unfinished_batta:9484",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 29,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_batta:9485": {
+            "cooked": "rs:unfinished_batta:9486",
+            "also": "rs:batta_tin",
+            "needsRoom": true,
+            "level": 28,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the batta.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_bowl": {
+            "cooked": "rs:tangled_toad_s_legs",
+            "also": "rs:gnomebowl_mould",
+            "needsRoom": true,
+            "level": 40,
+            "experience": 105,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_bowl:9559": {
+            "cooked": "rs:unfinished_bowl:9560",
+            "also": "rs:gnomebowl_mould",
+            "needsRoom": true,
+            "level": 30,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_bowl:9561": {
+            "cooked": "rs:unfinished_bowl:9562",
+            "also": "rs:gnomebowl_mould",
+            "needsRoom": true,
+            "level": 35,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_bowl:9563": {
+            "cooked": "rs:unfinished_bowl:9564",
+            "also": "rs:gnomebowl_mould",
+            "needsRoom": true,
+            "level": 42,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the gnome bowl.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_crunchy": {
+            "cooked": "rs:unfinished_crunchy:9578",
+            "also": "rs:crunchy_tray",
+            "needsRoom": true,
+            "level": 16,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_crunchy:9579": {
+            "cooked": "rs:unfinished_crunchy:9580",
+            "also": "rs:crunchy_tray",
+            "needsRoom": true,
+            "level": 12,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_crunchy:9581": {
+            "cooked": "rs:unfinished_crunchy:9582",
+            "also": "rs:crunchy_tray",
+            "needsRoom": true,
+            "level": 10,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
+            }
+        },
+        "rs:half_made_crunchy:9583": {
+            "cooked": "rs:unfinished_crunchy:9584",
+            "also": "rs:crunchy_tray",
+            "needsRoom": true,
+            "level": 14,
+            "experience": 0,
+            "fire": [1, 1],
+            "messages": {
+                "cooked": "You bake the crunchies.",
+                "notOnFire": "You need a proper oven to cook that."
             }
         }
     }

@@ -20,9 +20,16 @@ const BEHIND_THE_CURTAIN = { x: 2953, y: 3511 };
 /** Before Wartface, where Grubfoot stands to be sent off. */
 const BEFORE_WARTFACE = { x: 2957, y: 3511 };
 
-/** The tick he is sent off to change, and the one the generals start to judge, after his question. */
-const CHANGING = 7;
-const VERDICT = CHANGING + 13;
+/** How far he strolls from the curtain once he is changed: up to beside the generals, on both films. */
+const STROLLS = 3;
+
+/**
+ * The tick of the first line, and the one he asks what they think. On each film a box follows the last in the tick it is clicked
+ * away, whether or not he has come up to the generals yet, so all that is said between two waits stands at one tick: the clock
+ * waits for every click, and goes on from the last.
+ */
+const SENT_FOR = 1;
+const ASKS = SENT_FOR + 12;
 
 type Speaker = 'wartface' | 'bentnoze' | 'player';
 /** A line of the generals' verdict; `toPlayer` turns both generals to the player as it is said. */
@@ -34,18 +41,15 @@ const line = ([who, text]: Reaction) =>
 /**
  * As a video of 25 May 2007 shows all three (FVdWI8uTVH8, 4:14, 4:44 and 5:18): no fade, the minimap black and the side tabs
  * gone, the camera from the first line on (worked out from the floor's tile lines), and the changing room's ticks, the same
- * in each. He stays by the curtain while they judge him; that he strays from it in two of them is his ordinary wandering.
+ * in each; and so does one of 7 October 2006 (CZ0g7pr1-9g, 4:22, 5:12 and 5:41). He strolls about while they judge him.
  */
 /** A cutscene in which Grubfoot, wearing `from`, comes out of the changing room in `to`, and the generals react. */
 const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: Reaction[]): Cutscene => {
-    const reacting = reactions.flatMap(([who, text, turn], index) => {
-        const at = VERDICT + index;
-        return [
-            ...(who === 'player' ? [] : [{ at, actor: 'player', face: who }]),
-            ...(turn?.toPlayer ? ['wartface', 'bentnoze'].map(general => ({ at, actor: general, face: 'player' })) : []),
-            { at, dialogue: [line([who, text])] },
-        ];
-    });
+    const reacting = reactions.flatMap(([who, text, turn]) => [
+        ...(who === 'player' ? [] : [{ at: ASKS, actor: 'player', face: who }]),
+        ...(turn?.toPlayer ? ['wartface', 'bentnoze'].map(general => ({ at: ASKS, actor: general, face: 'player' })) : []),
+        { at: ASKS, dialogue: [line([who, text])] },
+    ]);
     return Cutscene.parse({
         id,
         stage: { around: { x: 2957, y: 3512, level: 0 }, radiusChunks: 1 },
@@ -60,34 +64,34 @@ const tryOn = (id: string, from: string, to: string, colour: Colour, reactions: 
             { at: 0, minimap: 'black' },
             { at: 0, tabs: 'hidden' },
             { at: 0, actor: 'player', face: 'wartface' },
-            { at: 1, camera: { moveTo: { x: 2961, y: 3514, height: 450 }, lookAt: { x: 2955, y: 3511, height: 0 } } },
-            { at: 1, dialogue: [{ who: 'npc', actor: 'wartface', emote: Mood.goblin, text: `Grubfoot!` }] },
-            { at: 2, actor: 'grubfoot', walk: [BEFORE_WARTFACE], ticks: 4 },
-            { at: 2, actor: 'player', face: 'grubfoot' },
-            { at: 2, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `Yes General Wartface sir?` }] },
-            { at: 6, actor: 'grubfoot', face: 'wartface' },
-            { at: 6, actor: 'player', face: 'wartface' },
-            { at: 6, dialogue: [{ who: 'npc', actor: 'wartface', emote: Mood.goblin, text: `Put on this armour!` }] },
-            { at: CHANGING, actor: 'grubfoot', walk: [BY_THE_CURTAIN], ticks: 4 },
-            { at: CHANGING, actor: 'player', face: 'grubfoot' },
-            { at: CHANGING, dialogue: [{ who: 'text', text: `Grubfoot goes into the changing room...`, continue: false }] },
-            { at: CHANGING + 5, object: { animate: { ...CURTAIN, anim: CURTAIN_OPEN } } },
-            { at: CHANGING + 5, actor: 'grubfoot', walk: [BEHIND_THE_CURTAIN], forced: true },
-            { at: CHANGING + 6, object: { animate: { ...CURTAIN, anim: CURTAIN_CLOSING } } },
-            { at: CHANGING + 8, actor: 'grubfoot', transform: to },
-            { at: CHANGING + 10, object: { animate: { ...CURTAIN, anim: CURTAIN_OPEN } } },
-            { at: CHANGING + 10, actor: 'grubfoot', walk: [BY_THE_CURTAIN], forced: true },
-            { at: CHANGING + 10, dialogue: [{ who: 'text', text: `...And emerges wearing ${colour} armour.`, continue: false }] },
-            { at: CHANGING + 11, object: { animate: { ...CURTAIN, anim: CURTAIN_CLOSING } } },
-            { at: CHANGING + 12, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `What do you think?` }] },
+            { at: SENT_FOR, camera: { moveTo: { x: 2961, y: 3514, height: 450 }, lookAt: { x: 2955, y: 3511, height: 0 } } },
+            { at: SENT_FOR, dialogue: [{ who: 'npc', actor: 'wartface', emote: Mood.goblin, text: `Grubfoot!` }] },
+            { at: SENT_FOR, actor: 'grubfoot', walk: [BEFORE_WARTFACE], ticks: 4 },
+            { at: SENT_FOR, actor: 'player', face: 'grubfoot' },
+            { at: SENT_FOR, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `Yes General Wartface sir?` }] },
+            { at: SENT_FOR, actor: 'player', face: 'wartface' },
+            { at: SENT_FOR, dialogue: [{ who: 'npc', actor: 'wartface', emote: Mood.goblin, text: `Put on this armour!` }] },
+            { at: SENT_FOR, actor: 'grubfoot', walk: [BY_THE_CURTAIN], ticks: 4 },
+            { at: SENT_FOR, actor: 'player', face: 'grubfoot' },
+            { at: SENT_FOR, dialogue: [{ who: 'text', text: `Grubfoot goes into the changing room...`, continue: false }] },
+            { at: SENT_FOR + 5, object: { animate: { ...CURTAIN, anim: CURTAIN_OPEN } } },
+            { at: SENT_FOR + 5, actor: 'grubfoot', walk: [BEHIND_THE_CURTAIN], forced: true },
+            { at: SENT_FOR + 6, object: { animate: { ...CURTAIN, anim: CURTAIN_CLOSING } } },
+            { at: SENT_FOR + 8, actor: 'grubfoot', transform: to },
+            { at: SENT_FOR + 10, object: { animate: { ...CURTAIN, anim: CURTAIN_OPEN } } },
+            { at: SENT_FOR + 10, actor: 'grubfoot', walk: [BY_THE_CURTAIN], forced: true },
+            { at: SENT_FOR + 10, dialogue: [{ who: 'text', text: `...And emerges wearing ${colour} armour.`, continue: false }] },
+            { at: SENT_FOR + 11, object: { animate: { ...CURTAIN, anim: CURTAIN_CLOSING } } },
+            { at: ASKS, actor: 'grubfoot', strolls: STROLLS },
+            { at: ASKS, dialogue: [{ who: 'npc', actor: 'grubfoot', emote: Mood.goblin, text: `What do you think?` }] },
             ...reacting,
         ],
-        length: VERDICT + reactions.length,
+        length: ASKS + 1,
         end: 'return',
     });
 };
 
-// The three talks' words are those of a video of 25 May 2007 (FVdWI8uTVH8, 4:15 to 5:33), after the rework of July 2006;
+// The three talks' words are those of films of 7 October 2006 (CZ0g7pr1-9g) and 25 May 2007 (FVdWI8uTVH8, 4:15 to 5:33);
 // OSRS's transcript differs where the comments say so.
 /** The orange armour: too bright. */
 export const ORANGE_TRY_ON = tryOn('goblin_diplomacy_orange', GRUBFOOT.brown, GRUBFOOT.orange, 'orange', [

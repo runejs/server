@@ -42,8 +42,9 @@ describe('the mill', () => {
             await harness.advance(1);
         });
 
-        it('takes the grain a tick later', () => {
+        it('takes the grain a tick later, and is heard then', () => {
             expect(harness.carried()).toEqual([]);
+            expect(harness.player.playSound).toHaveBeenCalledWith(2576);
         });
 
         it('remembers the grain in the hopper', () => {
@@ -75,12 +76,24 @@ describe('the mill', () => {
         });
     });
 
+    describe('grain just tipped into the hopper', () => {
+        it('is not heard before it is in', () => {
+            useGrainOnHopper();
+            expect(harness.player.playAnimation).toHaveBeenCalledWith(3572);
+            expect(harness.player.playSound).not.toHaveBeenCalled();
+        });
+    });
+
     describe('the lever with grain in the hopper', () => {
         beforeEach(async () => {
             useGrainOnHopper();
             await harness.advance(1);
-            operate();
-            await harness.advance(1);
+            // All on the tick it is pulled
+            await operate();
+        });
+
+        it('is heard, and the millstones with it', () => {
+            expect((harness.player.playSound as jest.Mock).mock.calls.slice(-2)).toEqual([[2400], [2579]]);
         });
 
         it('turns the grain into flour waiting in the bin', () => {
@@ -94,6 +107,29 @@ describe('the mill', () => {
 
         it('describes the grain sliding down', () => {
             expect(harness.player.sendMessage).toHaveBeenCalledWith('You operate the hopper. The grain slides down the chute.');
+        });
+    });
+
+    describe('the lever with the bin nearly full', () => {
+        const withFlour = async (flour: number) => {
+            harness.player.savedMetadata[MILL_FLOUR] = flour;
+            useGrainOnHopper();
+            await harness.advance(1);
+            operate();
+            await harness.advance(1);
+        };
+
+        it('says so at thirty', async () => {
+            await withFlour(29);
+            expect(harness.player.savedMetadata[MILL_FLOUR]).toBe(30);
+            expect(harness.player.sendMessage).toHaveBeenLastCalledWith('The flour bin downstairs is now full.');
+        });
+
+        it('takes no more, and keeps the grain in the hopper', async () => {
+            await withFlour(30);
+            expect(harness.player.savedMetadata[MILL_FLOUR]).toBe(30);
+            expect(harness.player.savedMetadata[MILL_GRAIN]).toBe(1);
+            expect(harness.player.sendMessage).toHaveBeenLastCalledWith('The flour bin downstairs is full, I should empty it first.');
         });
     });
 

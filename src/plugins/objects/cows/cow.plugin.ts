@@ -3,6 +3,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { QueueType } from '@engine/world/actor/tick-queue';
 import { animationIds } from '@engine/world/config/animation-ids';
 import { objectIds } from '@engine/world/config/object-ids';
 import { soundIds } from '@engine/world/config/sound-ids';
@@ -22,14 +23,35 @@ const neverMilked: DialogueTree = [
     player => [Emote.GENERIC, `Right, I'll do that.`],
 ];
 
-const milkCow = async ({ player, position }: { player: Player; position: Position }): Promise<void> => {
-    if (player.hasItemInInventory(gameId('rs:bucket'))) {
-        player.playAnimation(animationIds.milkCow);
-        player.playSound(soundIds.milkCow);
-        player.removeFirstItem(gameId('rs:bucket'));
+/**
+ * From the click beside the cow to the milk, and from one bucket to the next while there are empty ones: OSRS recording 3179
+ * (t11864 to 11866, t11870 to 11872; t11611 to 11619), and Lost City 377's two weakqueues the same.
+ */
+const FIRST_BUCKET_TICKS = 2;
+const NEXT_BUCKET_TICKS = 8;
+
+/** Bucket after bucket, until none is empty or the player does something else. */
+const fillBuckets = async (player: Player): Promise<void> => {
+    for (let wait = FIRST_BUCKET_TICKS; player.inventory.has(gameId('rs:bucket')); wait = NEXT_BUCKET_TICKS) {
+        try {
+            await player.tickQueue.requestTicks({ ticks: wait, type: QueueType.WEAK });
+        } catch {
+            return;
+        }
+        if (player.removeFirstItem(gameId('rs:bucket')) === -1) {
+            return;
+        }
         player.giveItem(gameId('rs:bucket_of_milk'));
+        player.playSound(soundIds.milkCow);
+        player.playAnimation(animationIds.milkCow);
         // Lost City 377's cow_milking.rs2: OSRS's and RuneScape Classic's
         player.sendMessage('You milk the cow.');
+    }
+};
+
+const milkCow = async ({ player, position }: { player: Player; position: Position }): Promise<void> => {
+    if (player.hasItemInInventory(gameId('rs:bucket'))) {
+        await fillBuckets(player);
         return;
     }
     if (!areaContains(GILLIES_FIELD, position)) {

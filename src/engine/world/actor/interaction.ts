@@ -6,7 +6,7 @@ import { isNpc, isPlayer } from '@engine/world/actor/util';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import { objectFootprint } from '@engine/world/map/object-footprint';
-import { reachesEntity, reachesObject } from '@engine/world/map/reach';
+import { reachesEntity, reachesGroundItem, reachesObject } from '@engine/world/map/reach';
 import { Position } from '@engine/world/position';
 import { slowTicks } from '@engine/world/slow-ticks';
 import { logger } from '@runejs/common';
@@ -290,11 +290,14 @@ export class Interaction {
             return;
         }
 
+        // An NPC that steps off its target does nothing else that turn, though one that walks up acts as it arrives: 42 of 43 and 664 of
+        // 1,092 first blows in OSRS's recordings, and Count Draynor on film (67aR5-_INcU, 28 November 2006, 1:16.2 and 1:16.8)
+        const stepsOff = current.target.kind === 'actor' && current.pursuit === 'direct' && this.standsOn(current.target.actor);
         this.reached = false;
         this.keepWalking(current);
         this.stopIfHeld(current);
         this.actor.walkingQueue.process();
-        if (this.current === current && this.withinReach()) {
+        if (this.current === current && !stepsOff && this.withinReach()) {
             this.arrive(current);
         }
     }
@@ -408,6 +411,9 @@ export class Interaction {
         if (target.kind === 'item' && current.approachRange !== undefined) {
             return this.seesTile(target.item.position, this.actor.position, current.approachRange);
         }
+        if (target.kind === 'item' && distance === 1) {
+            return this.reachesItem(target.item);
+        }
         if (target.kind === 'actor' && distance === 1) {
             return this.reachesActor(target.actor);
         }
@@ -424,6 +430,16 @@ export class Interaction {
             return false;
         }
         return reachesEntity((x, y) => pathfinding.tileFlags(x, y, position.level), position, this.actor.size, other.position, other.size);
+    }
+
+    /** Whether the actor stands where they take an item off the ground, or off the table it lies on. */
+    private reachesItem({ position: at }: WorldItem): boolean {
+        const { position, pathfinding, delayManager } = this.actor;
+        if (position.level !== at.level) {
+            return false;
+        }
+        const held = this.actor.isFrozen() || delayManager.holdsFeet();
+        return reachesGroundItem((x, y) => pathfinding.tileFlags(x, y, position.level), position, at, held);
     }
 
     /** Whether another can be used from a tile across what does not block sight, or from right beside them. */
@@ -654,6 +670,12 @@ export class Interaction {
             );
             return;
         }
+        if (target.kind === 'item' && current.distance === 1) {
+            // Onto its tile; to the nearest one beside it where it lies on a table
+            const { x, y } = destination;
+            this.actor.pathfinding.walkToReach((toX, toY) => toX === x && toY === y, searchRadius, { x, y, width: 1, length: 1 });
+            return;
+        }
         this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius });
     }
 
@@ -668,6 +690,17 @@ export class Interaction {
             return false;
         }
         return reachesObject((x, y) => pathfinding.tileFlags(x, y, level), position, object);
+    }
+
+    /** Whether the actor's footprint, from a tile, lies on any of another's. */
+    private standsOn(other: Actor, from: Position = this.actor.position): boolean {
+        const { x, y } = other.position;
+        return (
+            from.x <= x + other.size - 1 &&
+            x <= from.x + this.actor.size - 1 &&
+            from.y <= y + other.size - 1 &&
+            y <= from.y + this.actor.size - 1
+        );
     }
 
     /**
@@ -689,8 +722,6 @@ export class Interaction {
         const gapX = dx > 0 ? to.x - (from.x + size - 1) : dx < 0 ? from.x - (to.x + targetSize - 1) : 0;
         const gapY = dy > 0 ? to.y - (from.y + size - 1) : dy < 0 ? from.y - (to.y + targetSize - 1) : 0;
         const besideOnDiagonal = gapX === 1 && gapY === 1;
-        const onTop = (x: number, y: number): boolean =>
-            x <= to.x + targetSize - 1 && to.x <= x + size - 1 && y <= to.y + targetSize - 1 && to.y <= y + size - 1;
 
         const steps: [number, number][] = [];
         if (dx === 0 && dy === 0) {
@@ -711,7 +742,7 @@ export class Interaction {
         this.actor.walkingQueue.clear();
         for (const [stepX, stepY] of steps) {
             const step = new Position(from.x + stepX, from.y + stepY, from.level);
-            if ((onTop(step.x, step.y) && !onTop(from.x, from.y)) || !this.actor.pathfinding.canStep(from, step)) {
+            if ((this.standsOn(target, step) && !this.standsOn(target)) || !this.actor.pathfinding.canStep(from, step)) {
                 continue;
             }
             this.actor.walkingQueue.valid = true;

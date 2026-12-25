@@ -189,7 +189,7 @@ const scout: npcInitActionHandler = ({ npc }) => {
             } catch {
                 return;
             }
-            if (random() >= 0.25 || npc.metadata.faceActor) {
+            if (random() >= 0.25 || npc.mindsSomebody || npc.metadata.faceActor) {
                 continue;
             }
             const { x, y, level } = npc.position;

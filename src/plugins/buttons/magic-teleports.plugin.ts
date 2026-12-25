@@ -264,7 +264,9 @@ const HOME_TELEPORT_STAGES: { at: number; animation: number; graphic?: number; h
     { at: 21, animation: animationIds.homeTeleport, graphic: gfxIds.homeTeleport },
 ];
 const HOME_TELEPORT_TICKS = 24;
-/** Its sounds are heard this many tiles around (45 of 45 recorded). */
+/** Its sounds are heard this many tiles around (45 of 45 recorded in OSRS). */
+// UNVERIFIED (MT-60): that others heard them in 2006. OSRS made the sounds of teleports carry at some time since. A film with the
+// game's sound, of somebody else going home beside its player, would settle it.
 const HOME_TELEPORT_SOUND_RADIUS = 4;
 
 const insufficient = 'You do not have enough runes to cast this spell.';

@@ -23,13 +23,15 @@ const BREATH_HEIGHT = 92;
 // 2004scape's `dragonbreath`, matched to the cache by content
 const BREATH_SOUND = 585;
 
-// Elvarg's breath from afar: the fire blast's flight and impact. 2004scape plays `fire_wave_all`, which matches
-// no sound in this cache; the fire wave's cast sound stands in
-// UNVERIFIED (CB-36): that sound, for her and for the metal dragons. OSRS plays `dragonslayer_dragonball` (3749, recorded), which came
-// after the 435. A film with sound of either breathing from afar before 2007 would settle it.
+// Elvarg's breath from afar: the fire blast's flight and impact, and its impact's sound as it lands, once each breath and none as it
+// leaves: heard some thirty times on a film of 23 March 2013 (3eX72hQ7-PU, 35:48 to 37:04), the game of August 2007
+// UNVERIFIED (CB-36): that sound in 2006, as the film is of after her lair was made anew; and the metal dragons', for whom the fire
+// wave's cast sound stands in. OSRS plays `dragonslayer_dragonball` (3749, recorded), which came after the 435. A film with sound of
+// either breathing from afar before 2007 would settle it.
 const FIREBLAST_TRAVEL = 130;
 const FIREBLAST_IMPACT = 131;
-const FAR_BREATH_SOUND = 162;
+const FIREBLAST_HIT_SOUND = 'rs:sound/fireblast_hit';
+const METAL_BREATH_SOUND = 162;
 
 /**
  * An antifire potion lasts six minutes (`%dragonresist = map_clock + 600`).
@@ -46,6 +48,15 @@ export const drinkAntifire = (player: Player): void => {
 const wearsShield = (player: Player): boolean => player.getEquippedItem('off_hand')?.itemId === ANTI_DRAGON_SHIELD;
 
 /**
+ * What a dragon's fire says of each protection, as the breath leaves it and the shield's before the potion's: a green dragon on a video
+ * of 20 September 2006 (lSV2whAirvY, 0:40, Protect from Magic and no shield), black ones on another of 2 January 2007 (EyrELRk80sI, from
+ * 0:09, the shield and an antifire potion), and the potion's words at the King Black Dragon on 14 September 2006 (7nY0kuIooZk, 0:18).
+ */
+const SHIELD_ABSORBS = 'Your shield absorbs most of the dragon fire!';
+const PRAYERS_RESIST = 'Your prayers resist some of the dragon fire!';
+const POTION_PROTECTS = "Your potion protects you from the heat of the dragon's breath!";
+
+/**
  * The breath of a dragon of the world: thirty at most, fifty when its magic roll beats the player's defence; the
  * anti-dragon shield holds it to five and Protect from Magic to ten; an antifire potion takes fifteen off.
  */
@@ -53,9 +64,10 @@ const chromaticMaxHit = (npc: Npc, player: Player): number => {
     let maxHit = 30;
     if (wearsShield(player)) {
         maxHit = 5;
-        player.sendMessage('Your shield absorbs most of the dragon fire!');
+        player.sendMessage(SHIELD_ABSORBS);
     } else if (isPraying(player, 'protect_from_magic')) {
         maxHit = 10;
+        player.sendMessage(PRAYERS_RESIST);
     } else {
         const attackType = npcDetailsOf(npc)?.combat?.attackType ?? 'slash';
         const attackRoll = roll(npcEffectiveLevel(npc.skills.magic.level), 0);
@@ -68,6 +80,7 @@ const chromaticMaxHit = (npc: Npc, player: Player): number => {
     }
     if (antifireActive(player)) {
         maxHit -= 15;
+        player.sendMessage(POTION_PROTECTS);
     }
     return maxHit;
 };
@@ -76,18 +89,21 @@ const chromaticMaxHit = (npc: Npc, player: Player): number => {
  * Elvarg's breath: seventy at most. The shield takes sixty off, and with it the prayer and the potion three each;
  * without it they take fifteen each.
  */
+// UNVERIFIED (CB-56): that she says nothing of how a player without the shield took her fire, and says both the shield's line and the
+// prayer's to one with both, as Lost City 377 has it (elvarg.rs2). The one film of a player without it at her hides the chatbox
+// (2TJp-tnFyxc, 27 June 2006). A film of her fire on such a player with the chat in view would settle it.
 const elvargMaxHit = (player: Player): number => {
     let maxHit = 70;
     if (wearsShield(player)) {
-        player.sendMessage('Your shield absorbs most of the dragon fire!');
+        player.sendMessage(SHIELD_ABSORBS);
         maxHit -= 60;
         if (isPraying(player, 'protect_from_magic')) {
             maxHit -= 3;
-            player.sendMessage('Your prayers resist some of the dragon fire!');
+            player.sendMessage(PRAYERS_RESIST);
         }
         if (antifireActive(player)) {
             maxHit -= 3;
-            player.sendMessage('Your potion protects you from the heat of the dragon fire!');
+            player.sendMessage(POTION_PROTECTS);
         }
     } else {
         if (isPraying(player, 'protect_from_magic')) {
@@ -157,9 +173,13 @@ export const breatheFromAfar = (npc: Npc, player: Player): void => {
     if (far?.launch !== undefined) {
         npc.playGraphics({ id: far.launch, delay: 0, height: BREATH_HEIGHT });
     }
-    player.playSound(FAR_BREATH_SOUND);
     const distance = flightDistance(npc, player);
     const cycles = fireProjectile(npc, player, far?.travel ?? FIREBLAST_TRAVEL, distance, far?.profile ?? DRAGONFIRE);
+    if (far) {
+        player.playSound(METAL_BREATH_SOUND);
+    } else {
+        player.playSound(FIREBLAST_HIT_SOUND, 1, cycles);
+    }
     const impact = far ? far.impact : FIREBLAST_IMPACT;
     if (impact !== undefined) {
         player.playGraphics({ id: impact, delay: cycles, height: BREATH_HEIGHT });

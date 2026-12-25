@@ -12,15 +12,32 @@ jest.mock('@engine/world', () => ({ activeWorld: {} }));
 describe('sending a composed map', () => {
     const at = new Position(6452, 6452, 0);
     const compose = (): ComposedMap => ({ pieceAt: () => ({ from: { x: 1856, y: 5064, level: 0 }, turn: 1 }) }) as unknown as ComposedMap;
-    let player: { position: Position; lastMapRegionUpdatePosition: Position };
+    let player: {
+        position: Position;
+        lastMapRegionUpdatePosition: Position;
+        linkDead: boolean;
+    };
     let handler: OutboundPacketHandler;
     let centres: number[];
+    let worldCentres: number[];
 
     beforeEach(() => {
-        player = { position: at, lastMapRegionUpdatePosition: new Position(2953, 3224, 0) };
+        player = {
+            position: at,
+            lastMapRegionUpdatePosition: new Position(2953, 3224, 0),
+            linkDead: false,
+        };
         handler = new OutboundPacketHandler(player as unknown as Player);
         centres = [];
-        handler.queue = (packet: Packet) => void centres.push(Buffer.from(packet as unknown as Uint8Array).readUInt16BE(4));
+        worldCentres = [];
+        handler.queue = (packet: Packet) => {
+            const bytes = Buffer.from(packet as unknown as Uint8Array);
+            if (packet.packetId === 166) {
+                worldCentres.push(bytes.readUInt16LE(2));
+            } else {
+                centres.push(bytes.readUInt16BE(4));
+            }
+        };
     });
 
     it('sends it once, around the player', () => {
@@ -37,5 +54,26 @@ describe('sending a composed map', () => {
         centres = [];
         handler.sendComposedMap(compose());
         expect(centres).toEqual([(at.x >> 3) - 1, at.x >> 3]);
+    });
+
+    it('sends the world again on the spot of a map of pieces a piece aside first, and only then', () => {
+        handler.updateCurrentMapChunk();
+        handler.updateCurrentMapChunk();
+        expect(worldCentres).toEqual([at.x >> 3, at.x >> 3]);
+        worldCentres = [];
+        handler.sendComposedMap(compose());
+        handler.updateCurrentMapChunk();
+        expect(worldCentres).toEqual([(at.x >> 3) - 1, at.x >> 3]);
+    });
+
+    it('sends a client that comes back its map a piece aside first when that changed while it was gone, and once', () => {
+        handler.sendComposedMap(compose());
+        player.linkDead = true;
+        handler.updateCurrentMapChunk();
+        player.linkDead = false;
+        worldCentres = [];
+        handler.updateCurrentMapChunk();
+        handler.updateCurrentMapChunk();
+        expect(worldCentres).toEqual([(at.x >> 3) - 1, at.x >> 3, at.x >> 3]);
     });
 });

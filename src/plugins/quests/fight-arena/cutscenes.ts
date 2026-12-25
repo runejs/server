@@ -19,11 +19,12 @@ import { BOUNCER, JEREMY, JUSTIN, LEAD_GUARD, OGRE, SCORPION } from './stages';
  *
  * The open leaf is put down and the shut door taken away, and the map's own door is put back when they shut. Lost City's
  * invisible wall in the doorway (inviswall) is left out: nothing walks the stage but what the steps move. Sounds by the
- * 435's synth ids: door_open 62, grate_open 69.
+ * 435's synth ids: door_open 62, and iron_door_open 71 for the cells, as heard on Oltfw1gvWjQ (17 March 2013) at Jeremy's cell (5:50.3),
+ * as the player is locked up (7:35.0) and fetched (8:11.9); Lost City has grate_open there.
  */
 
 const DOOR_OPEN_SOUND = 62;
-const GRATE_OPEN_SOUND = 69;
+const CELL_DOOR_SOUND = 71;
 /**
  * 377's human_closedoorl and human_closedoorr. The guard does reach for the cell's door on film, as he shuts it
  * (Y6eWjQnV4Mo at 2:27) and before he opens it (NHsQfeSPUb0 at 3:10).
@@ -47,10 +48,11 @@ const ARENA_DOOR_AT = rsCoord('0_40_49_46_16');
 /** ~door_open of a diagonal door facing west: one tile north, turned a quarter. */
 const ARENA_DOOR_LEAF_AT = rsCoord('0_40_49_46_17');
 
-/** The cells' doors (377's arena_prisondoor, arena_jeremydoor) and the gate leaf they swing to (ctratgatea). */
+/** The cells' doors (377's arena_prisondoor, arena_jeremydoor), and the gate leaf they swing to. */
 export const PRISON_DOOR = 79;
 export const JEREMYS_DOOR = 80;
-const GATE_LEAF = 37;
+/** Lost City's ctratgatea (37) without its Open: no leaf OSRS records at a door walked through can be clicked. */
+const GATE_LEAF = 1541;
 /** The player's cell, which Hengrad shares: its door faces south, and swings one tile south, facing west. */
 const CELL_DOOR_AT = rsCoord('0_40_49_40_6');
 const CELL_DOOR_LEAF_AT = rsCoord('0_40_49_40_5');
@@ -137,7 +139,7 @@ export const jeremySetFree = (player: Tile, withJeremy: boolean): Cutscene => {
             // p_delay($delay): the gate opens
             { at: later + 2, actor: 'player', face: { x: BESIDE_THE_GATE.x, y: BESIDE_THE_GATE.y - 1 } },
             ...swing(later + 2, JEREMYS_DOOR, JEREMYS_DOOR_AT, GATE_LEAF, JEREMYS_DOOR_LEAF_AT, WALL, 1),
-            { at: later + 2, sound: { id: GRATE_OPEN_SOUND } },
+            { at: later + 2, sound: { id: CELL_DOOR_SOUND } },
             // ai_queue11, $delay + 1 ticks on: npc_tele(movecoord(0_40_49_56_31, 1, 0, 0))
             ...jeremys({ at: later + 2, actor: 'jeremy', teleport: JEREMYS_DOOR_AT }),
             // ai_queue12
@@ -239,6 +241,9 @@ export const ogreAttacksJustin = (player: Tile, ogreAt: Tile, withJustin: boolea
     });
 };
 
+/** Where the guard who takes the player to the cells comes from; he outlasts the cutscene (arena.ts). */
+export const LEAD_GUARD_COMES = { at: rsCoord('0_40_49_47_5'), face: 'WEST' } as const;
+
 /**
  * The player taken to the cells, after General Khazard's "Guards! Take him to the cells."
  *
@@ -255,8 +260,7 @@ export const TO_THE_CELLS: Cutscene = Cutscene.parse({
     stage: 'shared',
     player: { at: at(rsCoord('0_40_49_45_5')), face: 'WEST' },
     actors: {
-        // npc_add(0_40_49_47_5, arena_leadguard, 30): "30t in old videos"
-        guard: { npc: LEAD_GUARD, at: rsCoord('0_40_49_47_5'), face: 'WEST' },
+        guard: { npc: LEAD_GUARD, ...LEAD_GUARD_COMES },
     },
     fade: false,
     steps: [
@@ -267,7 +271,7 @@ export const TO_THE_CELLS: Cutscene = Cutscene.parse({
         // ~forcemove(0_40_49_40_5)
         { at: 1, actor: 'player', walk: [rsCoord('0_40_49_40_5')], ticks: 5 },
         ...swing(6, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 0),
-        { at: 6, sound: { id: GRATE_OPEN_SOUND } },
+        { at: 6, sound: { id: CELL_DOOR_SOUND } },
         // ~forcemove(movecoord(coord, 0, 0, 1)): into the cell
         { at: 6, actor: 'player', walk: [CELL_DOOR_AT], ticks: 1 },
         // p_delay(0): "looks right?"
@@ -295,9 +299,10 @@ export const TO_THE_CELLS: Cutscene = Cutscene.parse({
 /**
  * The guard comes for the player in the cell and takes them out to the arena: hengrad.rs2 `[apnpc1,hengrad]` after
  * Hengrad's last line. No camera. The guard walks from the cells' west end ("the guard can get stuck at any point,
- * doesnt interrupt anything", Lost City's note): thirteen tiles, which the script gives ten ticks before he speaks,
- * so he speaks on the way. The player stands at the cell door as the script puts them ($delay_diff 0). In Y6eWjQnV4Mo, from
- * 2:44, the cell opens and the arena's door twenty ticks after it as here, and each stands open for two ticks, not Lost City's three.
+ * doesnt interrupt anything", Lost City's note): thirteen tiles, and he speaks after eight of them, nine ticks after Hengrad's box
+ * is gone; the cell opens at fifteen, and the arena's door twenty ticks after it. So on Y6eWjQnV4Mo (3 June 2007) from 2:45.3 and on
+ * Oltfw1gvWjQ (17 March 2013) from 8:02.6; Lost City has two ticks more before he speaks. Each door stands open for two ticks, not
+ * its three. The player stands at the cell door as the script puts them ($delay_diff 0).
  */
 export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
     id: 'fight_arena_out_to_fight',
@@ -311,31 +316,30 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
     steps: [
         // p_delay(0); npc_walk(0_40_49_39_5)
         { at: 1, actor: 'guard', walk: [rsCoord('0_40_49_39_5')], ticks: 13 },
-        // p_delay(9)
-        { at: 11, actor: 'guard', say: 'Right you, move it.' },
+        { at: 9, actor: 'guard', say: 'Right you, move it.' },
         // p_delay(4 - $delay_diff)
-        { at: 16, actor: 'guard', anim: CLOSE_DOOR_RIGHT },
+        { at: 14, actor: 'guard', anim: CLOSE_DOOR_RIGHT },
         // p_delay(0): the cell door opens, and the player is put out
-        ...swing(17, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 0),
-        { at: 17, sound: { id: GRATE_OPEN_SOUND } },
-        { at: 17, actor: 'player', teleport: CELL_DOOR_LEAF_AT },
+        ...swing(15, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 0),
+        { at: 15, sound: { id: CELL_DOOR_SOUND } },
+        { at: 15, actor: 'player', teleport: CELL_DOOR_LEAF_AT },
         // p_delay(1)
-        { at: 19, actor: 'guard', walk: [rsCoord('0_40_49_46_6')], ticks: 7 },
-        { at: 19, actor: 'player', walk: [rsCoord('0_40_49_42_5'), rsCoord('0_40_49_47_6')], ticks: 7 },
-        ...shut(19, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 3),
-        { at: 26, actor: 'guard', walk: [rsCoord('0_40_49_48_14')], ticks: 8 },
-        { at: 26, actor: 'player', walk: [rsCoord('0_40_49_47_15')], ticks: 9 },
+        { at: 17, actor: 'guard', walk: [rsCoord('0_40_49_46_6')], ticks: 7 },
+        { at: 17, actor: 'player', walk: [rsCoord('0_40_49_42_5'), rsCoord('0_40_49_47_6')], ticks: 7 },
+        ...shut(17, PRISON_DOOR, CELL_DOOR_AT, GATE_LEAF, CELL_DOOR_LEAF_AT, WALL, 3),
+        { at: 24, actor: 'guard', walk: [rsCoord('0_40_49_48_14')], ticks: 8 },
+        { at: 24, actor: 'player', walk: [rsCoord('0_40_49_47_15')], ticks: 9 },
         // p_delay(1)
-        { at: 37, actor: 'guard', say: 'Get out there!' },
-        ...swing(37, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 1),
-        { at: 37, sound: { id: DOOR_OPEN_SOUND } },
+        { at: 35, actor: 'guard', say: 'Get out there!' },
+        ...swing(35, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 1),
+        { at: 35, sound: { id: DOOR_OPEN_SOUND } },
         // ~forcemove(movecoord(coord, -4, 0, 4))
-        { at: 37, actor: 'player', walk: [INSIDE_THE_ARENA], ticks: 4 },
-        ...shut(39, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 0),
+        { at: 35, actor: 'player', walk: [INSIDE_THE_ARENA], ticks: 4 },
+        ...shut(37, ARENA_DOOR, ARENA_DOOR_AT, ARENA_DOOR_LEAF, ARENA_DOOR_LEAF_AT, DIAGONAL_WALL, 0),
         // npc_del
-        { at: 41, actor: 'guard', despawn: true },
+        { at: 39, actor: 'guard', despawn: true },
     ],
-    length: 42,
+    length: 40,
     end: 'stay',
 });
 
@@ -352,10 +356,10 @@ export const OUT_TO_FIGHT: Cutscene = Cutscene.parse({
  * moves it at once, and the camera is back two ticks later. Four films from 23 May 2007 on hold the scorpion's for five: it had
  * a new, bigger model since 8 May 2007, and the 435 has the old one.
  *
- * UNVERIFIED (FAR-2): that the wait for the gates is the creature's walk is read from the ogre's script. It does differ from film
- * to film; one that shows where the creature starts would settle it.
+ * The wait for the gates is the creature's walk to them: on Oltfw1gvWjQ (17 March 2013) Bouncer stands behind his gate, seen before
+ * the camera takes over (9:56 to 10:02.4), and it opens a tick later; the scorpion, further in, takes two (8:34.9).
  */
-const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile): Cutscene => {
+const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: Tile, sound?: number): Cutscene => {
     const delay = Math.max(Math.abs(creatureAt.x - cage.x), Math.abs(creatureAt.y - cage.y));
     const opens = delay + 1;
     return Cutscene.parse({
@@ -370,6 +374,7 @@ const release = (id: string, npc: string, cage: Tile, player: Tile, creatureAt: 
             camMoveTo(0, { x: cage.x - 6, y: cage.y }, 400, 2, 6),
             ...(delay > 0 ? [{ at: 0, actor: 'creature', walk: [cage], ticks: opens }] : []),
             ...openCage(opens, { x: cage.x - 1, y: cage.y }),
+            ...(sound === undefined ? [] : [{ at: opens, sound: { id: sound } }]),
             { at: opens, actor: 'creature', walk: [outOfCage(cage)], ticks: 2 },
             camReset(opens + 2),
         ],
@@ -384,5 +389,6 @@ export const outOfCage = (cage: Tile): Tile => ({ x: cage.x - 2, y: cage.y });
 export const releaseScorpion = (player: Tile, creatureAt: Tile): Cutscene =>
     release('fight_arena_release_scorpion', SCORPION, SCORPION_CAGE, player, creatureAt);
 
+/** His cage alone is heard as it opens: Oltfw1gvWjQ (17 March 2013) 10:03.0, where the ogre's and the scorpion's open in silence. */
 export const releaseBouncer = (player: Tile, creatureAt: Tile): Cutscene =>
-    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt);
+    release('fight_arena_release_bouncer', BOUNCER, BOUNCER_CAGE, player, creatureAt, CELL_DOOR_SOUND);

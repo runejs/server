@@ -9,10 +9,23 @@ import { standsFor } from '@engine/world/script-length';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
 import { Mood } from '@plugins/quests/mesanim';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
-import { PHOENIX_CROSSBOW, PHOENIX_HALF, Phoenix, STRAVEN, WEAPONSMASTER, gangsOf, isBlackArm, isPhoenix, npcNear, owns } from './stages';
+import {
+    GANG_DOOR,
+    PHOENIX_CROSSBOW,
+    PHOENIX_HALF,
+    Phoenix,
+    STRAVEN,
+    WEAPONSMASTER,
+    gangsOf,
+    isBlackArm,
+    isPhoenix,
+    npcNear,
+    owns,
+} from './stages';
 import { blackArmDog, cantEnter, mission, talkWithStraven } from './straven';
 
 /**
@@ -25,8 +38,8 @@ import { blackArmDog, cantEnter, mission, talkWithStraven } from './straven';
  * door's own row (inside) steps out, one outside is put on the door's tile, which is inside.
  */
 
-/** The swung-open door 377 shows (its loc_1535). */
-const OPEN_DOOR = 1535;
+/** The doors standing open in their own look, as the Black Arm Gang's is recorded; 377 hangs another. */
+const OPEN_DOOR = 1532;
 /** How near the door Straven stops a player (377's npc_find distance). */
 const STRAVEN_GUARDS = 1;
 /** How near the Weaponsmaster sees a crossbow taken. */
@@ -51,7 +64,7 @@ export const openHideoutDoor: objectInteractionActionHandler = async ({ player, 
     const leaving = onDoorAxis(player, object);
     if (isPhoenix(player) || leaving) {
         player.sendMessage('The door automatically opens for you.');
-        await walkThroughDoor(player, object, OPEN_DOOR, leaving);
+        await walkThroughDoor(player, object, OPEN_DOOR, leaving, GANG_DOOR);
         return;
     }
     const straven = npcNear(player, STRAVEN, STRAVEN_GUARDS);
@@ -67,17 +80,15 @@ export const openHideoutDoor: objectInteractionActionHandler = async ({ player, 
     player.sendMessage('The door is securely locked.');
 };
 
-export const openChest: objectInteractionActionHandler = ({ player, object }) => {
-    player.playAnimation(OPEN_ANIMATION);
-    player.playSound(CHEST_OPEN_SOUND);
-    showLocAs(player, { ...object, objectId: SHUT_CHEST } as LandscapeObject, OPEN_CHEST, CHEST_OPEN_TICKS);
-};
+export const openChest: objectInteractionActionHandler = ({ player, object }) =>
+    afterTheGesture(player, { animation: OPEN_ANIMATION, sound: CHEST_OPEN_SOUND }, () =>
+        showLocAs(player, { ...object, objectId: SHUT_CHEST } as LandscapeObject, OPEN_CHEST, CHEST_OPEN_TICKS),
+    );
 
-export const closeChest: objectInteractionActionHandler = ({ player, object }) => {
-    player.playAnimation(CLOSE_ANIMATION);
-    player.playSound(CHEST_CLOSE_SOUND);
-    showLocAs(player, { ...object, objectId: SHUT_CHEST } as LandscapeObject, SHUT_CHEST);
-};
+export const closeChest: objectInteractionActionHandler = ({ player, object }) =>
+    afterTheGesture(player, { animation: CLOSE_ANIMATION, sound: CHEST_CLOSE_SOUND }, () =>
+        showLocAs(player, { ...object, objectId: SHUT_CHEST } as LandscapeObject, SHUT_CHEST),
+    );
 
 /** The chest's half of the shield, once: never to a player who has it (carried or banked) or has finished as a Phoenix. */
 export const searchChest: objectInteractionActionHandler = async ({ player }) => {
@@ -106,7 +117,7 @@ const throughWeaponStoreDoor = async (player: Player, door: LandscapeObject, key
         return;
     }
     player.sendMessage(keyUsed ? 'You unlock the door.' : 'You slip out through the door.');
-    await walkThroughDoor(player, door, OPEN_DOOR, leaving);
+    await walkThroughDoor(player, door, OPEN_DOOR, leaving, GANG_DOOR);
 };
 
 export const openWeaponStoreDoor: objectInteractionActionHandler = ({ player, object }) => throughWeaponStoreDoor(player, object, false);

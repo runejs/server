@@ -209,6 +209,10 @@
     },
     "rs:gnomeball": {
         "examine": "A ball used in Gnomeball.",
+        "equippable": true,
+        "equipment_data": {
+            "equipment_slot": "main_hand"
+        },
         "tradable": true,
         "weight": 0.5,
         "metadata": {

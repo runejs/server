@@ -10,6 +10,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
+import { waitsThere } from '@plugins/quests/waits-there';
 import {
     BANANA,
     CrateRum,
@@ -39,9 +40,13 @@ const OPEN_DOOR_LEAF = 2070;
 /** How far from his door Wydin still minds it (npc_find, 10). */
 const WYDIN_WATCHES = 10;
 const PICK = 'rs:sound/pick2';
-/** p_delay(3) searching the crate, and p_delay(1) after finding the rum. */
+/**
+ * Searching the crate, p_delay(3), and as long again after finding the rum: SInMQzx1K1I (15 May 2007) 4:27.8, 4:30.3 and 4:32.7.
+ *
+ * UNVERIFIED (CW-109): Lost City 377 has p_delay(1) after the rum. A film of 2006 would settle it.
+ */
 const SEARCHING = 3;
-const FOUND_RUM = 1;
+const FOUND_RUM = 3;
 
 type Label = 'shop' | 'no' | 'recommend' | 'tryOne' | 'notForMe' | 'job';
 
@@ -50,6 +55,24 @@ const openShop = (player: Player): void => {
 };
 
 const ownsApron = (player: Player): boolean => player.inventory.has(WHITE_APRON) || player.isItemEquipped(WHITE_APRON);
+
+const askForJob = (player: Player): DialogueTree => [
+    player => [Mood.quiz, `Can I get a job here?`],
+    wydin => [Mood.neutral, `Well, you're keen, I'll give you that. Okay, I'll give you a go. Have you got your own white apron?`],
+    ...(ownsApron(player)
+        ? [
+              player => [Mood.happy, `Yes, I have one right here.`],
+              execute(() => employ(player, Employer.foodStore)),
+              wydin => [Mood.happy, `Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please.`],
+          ]
+        : [
+              player => [Mood.sad, `No, I haven't.`],
+              wydin => [
+                  Mood.neutral,
+                  `Well, you can't work here unless you have a white apron. Health and safety regulations, you understand.`,
+              ],
+          ]),
+];
 
 const parts = (player: Player, shopping: () => void): Parts<Label> => ({
     shop: (): DialogueTree => [player => [Mood.happy, `Yes please.`], execute(shopping)],
@@ -68,23 +91,7 @@ const parts = (player: Player, shopping: () => void): Parts<Label> => ({
         player => [Mood.neutral, `I don't like the sound of that.`],
         wydin => [Mood.neutral, `Well, it's your choice, but I do recommend them.`],
     ],
-    job: (): DialogueTree => [
-        player => [Mood.quiz, `Can I get a job here?`],
-        wydin => [Mood.neutral, `Well, you're keen, I'll give you that. Okay, I'll give you a go. Have you got your own white apron?`],
-        ...(ownsApron(player)
-            ? [
-                  player => [Mood.happy, `Yes, I have one right here.`],
-                  execute(() => employ(player, Employer.foodStore)),
-                  wydin => [Mood.happy, `Wow - you are well prepared! You're hired. Go through to the back and tidy up for me, please.`],
-              ]
-            : [
-                  player => [Mood.sad, `No, I haven't.`],
-                  wydin => [
-                      Mood.neutral,
-                      `Well, you can't work here unless you have a white apron. Health and safety regulations, you understand.`,
-                  ],
-              ]),
-    ],
+    job: (): DialogueTree => askForJob(player),
 });
 
 /**
@@ -138,6 +145,8 @@ export const talkToWydin: npcInteractionActionHandler = async ({ player, npc }) 
     }
 };
 
+const sorry: DialogueTree = [player => [Mood.neutral, `Sorry, I didn't realise.`]];
+
 const wydinNear = (player: Player): Npc | undefined =>
     activeWorld
         .findNpcsByKey(WYDIN, player.instance.instanceId)
@@ -157,7 +166,11 @@ export const openBackRoomDoor: objectInteractionActionHandler = async ({ player,
         if (!worksFor(stateOf(player), Employer.foodStore)) {
             await dialogue(participants, [
                 wydin => [Mood.neutral, `Hey, you can't go in there. Only employees of the grocery store can go in.`],
-                player => [Mood.neutral, `Sorry, I didn't realise.`],
+                // UNVERIFIED (CW-115): the choice, on film while the rum is wanted (vR0OxHCkSeg, 18 November 2007, 2:55.5); Lost City 377 has them
+                // say sorry, as for anybody else here. A film of 2006 would settle it.
+                ...(stageOf(player) === Stage.fetchRum
+                    ? [options => [`Well, can I get a job here?`, askForJob(player), `Sorry, I didn't realise.`, sorry]]
+                    : sorry),
             ]);
             return;
         }
@@ -172,21 +185,21 @@ export const openBackRoomDoor: objectInteractionActionHandler = async ({ player,
 /** The crate in the back room (2071): the rum shipped from Karamja, then a banana if the player wants one. */
 export const searchBackRoomCrate: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('There are a lot of bananas in the crate.');
-    try {
-        await player.delayManager.scriptDelay(SEARCHING);
-        if (stateOf(player).crateRum === CrateRum.shipped) {
-            player.sendMessage('You find your bottle of rum amongst the bananas.');
-            player.playAnimation(PICKUP_TABLE);
-            updateState(player, { crateRum: CrateRum.none });
-            giveOrDrop(player, { itemId: gameId(KARAMJAN_RUM), amount: 1 });
-            player.playSound(PICK);
-            await player.delayManager.scriptDelay(FOUND_RUM);
-        }
-    } catch {
+    if (!(await waitsThere(player, SEARCHING))) {
         return;
     }
+    if (stateOf(player).crateRum === CrateRum.shipped) {
+        player.sendMessage('You find your bottle of rum in amongst the bananas.');
+        player.playAnimation(PICKUP_TABLE);
+        updateState(player, { crateRum: CrateRum.none });
+        giveOrDrop(player, { itemId: gameId(KARAMJAN_RUM), amount: 1 });
+        player.playSound(PICK);
+        if (!(await waitsThere(player, FOUND_RUM))) {
+            return;
+        }
+    }
     let takes = false;
-    await dialogue([player], [options => titled(`Do you want to take a banana?`, [`Yes.`, [execute(() => (takes = true))], `No`, []])]);
+    await dialogue([player], [options => titled(`Do you want to take a banana?`, [`Yes.`, [execute(() => (takes = true))], `No.`, []])]);
     if (takes) {
         player.sendMessage('You take a banana.');
         player.playAnimation(PICKUP_TABLE);

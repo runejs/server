@@ -111,6 +111,8 @@ export class World {
     public readonly npcList: Npc[] = new Array(World.MAX_NPCS).fill(null);
     private lastPlayerSlot = -1;
     private lastNpcSlot = -1;
+    /** Those who joined the world since the tick's turns began, raised in the turn of a player or an NPC. */
+    private raisedThisTick: Npc[] = [];
     public readonly chunkManager: ChunkManager = new ChunkManager();
     public readonly examine: ExamineCache = new ExamineCache();
     public readonly scenerySpawns: LandscapeObject[];
@@ -602,6 +604,7 @@ export class World {
         } catch (error) {
             failed('scheduled work', error);
         }
+        this.raisedThisTick = [];
 
         if (activePlayers.length !== 0) {
             // An NPC nobody is near, with nothing to do but wander, skips its turn: thousands of them across the map
@@ -643,8 +646,11 @@ export class World {
             }
 
             slowTicks.stage('updates to clients');
+            const raised = this.raisedThisTick;
+            this.raisedThisTick = [];
             await forEach(activePlayers, player => player.update());
-            await forEach([...activePlayers, ...activeNpcs], actor => actor.reset());
+            // With the NPCs raised during the turns: they have been seen too, and would play their first animation twice
+            await forEach([...activePlayers, ...activeNpcs, ...raised], actor => actor.reset());
             // A paused NPC something marked for an update anyway (a world event): cleared, so no one later sees it late
             await forEach(
                 pausedNpcs.filter(npc => npc.updateFlags.updateBlockRequired || npc.metadata.teleporting),
@@ -793,6 +799,7 @@ export class World {
         this.lastNpcSlot = index;
         npc.worldIndex = index;
         this.npcList[index] = npc;
+        this.raisedThisTick.push(npc);
         npc.enterMap(this.npcTree);
         await npc.init();
         return true;

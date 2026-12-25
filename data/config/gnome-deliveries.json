@@ -1,0 +1,262 @@
+{
+    "___source": "The customers of Gianne jnr.'s food deliveries (Jagex's manual of 2006, article 2745: easy ones in the Stronghold, hard ones across the lands), where he says each is and how each takes the food: the OSRS wiki's Transcript:Gianne jnr. (rev 15096122) and each customer's own, with Runescape for Gielinor; Captain Klemfoodle's and Ambassador Gimblewap's are on film (14 July 2007, YouTube fi-4akB9dW8). `noWayYet`: nobody can walk there yet, so nobody is sent.",
+    "easy": [
+        {
+            "npc": "rs:burkor",
+            "name": "Burkor",
+            "hint": "Burkor keeps guard in the tower just south east of the Gnomeball field.",
+            "thanks": "Thank you. Can't talk now I'm on duty."
+        },
+        {
+            "npc": "rs:brimstail",
+            "name": "Brimstail",
+            "hint": "Brimstail has a cave in the Western side of the Stronghold.",
+            "thanks": "You have my gratitude, young delivery person!"
+        },
+        {
+            "npc": "rs:captain_errdo",
+            "name": "Captain Errdo",
+            "hint": "Captain Errdo is the gnome pilot stationed upstairs.",
+            "thanks": "An excellent delivery. Thank you."
+        },
+        {
+            "npc": "rs:coach",
+            "name": "Coach",
+            "hint": "You'll find Coach by the Gnomeball pitch, unsurprisingly.",
+            "thanks": "Ah, sustenance! Thanks."
+        },
+        {
+            "npc": "rs:dalila",
+            "name": "Dalila",
+            "hint": "Dalila is sitting in the gnome restaurant with her long- suffering husband.",
+            "thanks": "Ah my order. At last...."
+        },
+        {
+            "npc": "rs:damwin",
+            "name": "Damwin",
+            "hint": "Damwin likes to have a drink with the Gnomeball fans after the match.",
+            "thanks": "Ooh, thanks a lot dearie."
+        },
+        {
+            "npc": "rs:eebel",
+            "name": "Eebel",
+            "hint": "Eebel lives in a hut in the southern end of the stronghold, near to Brimstail's cave.",
+            "thanks": "I didn't expect a human to deliver my order! Thank you very much."
+        },
+        {
+            "npc": "rs:ermin",
+            "name": "Ermin",
+            "hint": "Ermin is one of the flax spinners in the South East of the Stronghold.",
+            "thanks": "Ahhh. Thank you, I'll take few minutes from spinning to enjoy this."
+        },
+        {
+            "npc": "rs:femi",
+            "name": "Femi",
+            "hint": "Femi delivers goods to the Stronghold, she can usually be found just outside the Stronghold gates.",
+            "thanks": "Thanks. Yummy."
+        },
+        {
+            "npc": "rs:froono",
+            "name": "Froono",
+            "hint": "Froono likes to look down on the Magic trees in the South of the Stronghold.",
+            "thanks": "Hee Hee Hee. It worked! Thanks mister."
+        },
+        {
+            "npc": "rs:guard_vemmeldo",
+            "name": "Guard Vemmeldo",
+            "hint": "Guard Vemmeldo is in charge of bank security at the bank in the main part of the Stronghold.",
+            "thanks": "Thank you. Be vigilant."
+        },
+        {
+            "npc": "rs:gulluck",
+            "name": "Gulluck",
+            "hint": "Gulluck is the local armourer, he's upstairs in the Grand Tree.",
+            "thanks": "Thanks. Hmph."
+        },
+        {
+            "npc": "rs:heckel_funch",
+            "name": "Heckel Funch",
+            "hint": "Heckel Funch runs the cocktail ingredient shop on the other side of the Grand Tree,",
+            "thanks": "Hey! Thanks a lot mate. You're a diamond."
+        },
+        {
+            "npc": "rs:king_narnode_shareen",
+            "name": "King Narnode Shareen",
+            "hint": "The King has a throne in the base of the Grand tree.",
+            "thanks": "Thank you my son.",
+            "called": "His Royal Highness King Narnode",
+            "to": "King Narnode"
+        },
+        {
+            "npc": "rs:meegle",
+            "name": "Meegle",
+            "hint": "Meegle breeds Terrorbirds, in the big Terrorbird pen to the West of the Village.",
+            "thanks": "Ah, just in time for a break. Thank you."
+        },
+        {
+            "npc": "rs:perrdur",
+            "name": "Perrdur",
+            "hint": "Perrdur is sitting in the gnome restaurant with his domineering wife Dalila.",
+            "thanks": "Thank you dear, This looks as if it might be edible for a change!"
+        },
+        {
+            "npc": "rs:rometti",
+            "name": "Rometti",
+            "hint": "Rometti is the gnome Master Tailor. His shop of beautiful pastel robes can be found in the North East Corner of the Grand Tree.",
+            "thanks": "Ooh, Thank you darling."
+        },
+        {
+            "npc": "rs:sarble",
+            "name": "Sarble",
+            "hint": "Sarble keeps an eye on the toads and the worms near the pond.",
+            "thanks": "Thank you kindly, you might want to grab some toads and worms while you are here."
+        },
+        {
+            "npc": "rs:trainer_nacklepen",
+            "name": "Trainer Nacklepen",
+            "hint": "Nacklepen is the giant tortoise trainer, he hangs around the tortoise training pen north west of the Grand Tree.",
+            "thanks": "Huzzah!"
+        },
+        {
+            "npc": "rs:wurbel",
+            "name": "Wurbel",
+            "hint": "Wurbel likes to watch the Gnomeball. He always tries to get a good view.",
+            "thanks": "Come on guys, I've got a blurberry special riding on this one. Oh my order? Thanks."
+        }
+    ],
+    "hard": [
+        {
+            "npc": "rs:ambassador_ferrnook",
+            "name": "Ambassador Ferrnook",
+            "hint": "Ambassador Ferrnook is attempting to get an audience with the King in Varrock.",
+            "thanks": "Excellent. A taste of home."
+        },
+        {
+            "npc": "rs:ambassador_gimblewap",
+            "name": "Ambassador Gimblewap",
+            "hint": "Ambassador Gimblewap is conducting negotiations in Ardougne Castle.",
+            "thanks": "Many thanks. This will help wile away the time whilst I'm waiting for an audience."
+        },
+        {
+            "npc": "rs:ambassador_spanfipple",
+            "name": "Ambassador Spanfipple",
+            "hint": "Ambassador Spanfipple is conducting negotiations in the White Knight Castle in Falador.",
+            "thanks": "Thank you kindly. I haven't got used to this human food and drink yet."
+        },
+        {
+            "npc": "rs:brambickle",
+            "name": "Brambickle",
+            "hint": "Brave Brambickle is off exploring the Northern peaks of Trollweiss Mountain.",
+            "thanks": "Brrrr. This will warm me up, I'm bored of snow and Troll food.",
+            "tips": "explorer",
+            "noWayYet": "Trollweiss"
+        },
+        {
+            "npc": "rs:captain_bleemadge",
+            "name": "Captain Bleemadge",
+            "hint": "Captain Bleemadge has the misfortune to be stationed on the top of White Wolf Mountain.",
+            "thanks": "Aahh, the smell of home, there's nothing like it. Thanks."
+        },
+        {
+            "npc": "rs:captain_daerkin",
+            "name": "Captain Daerkin",
+            "hint": "Captain Daerkin is a gnome pilot, though currently off duty. You should find him somewhere in Al Kharid, he likes to watch a good fight.",
+            "thanks": "Excellent. Just what I need whilst watching the duels.",
+            "tips": "pilot"
+        },
+        {
+            "npc": "rs:captain_dalbur",
+            "name": "Captain Dalbur",
+            "hint": "Captain Dalbur is stationed in Al Kharid.",
+            "thanks": "Good show old chap, nothing like a reminder of home."
+        },
+        {
+            "npc": "rs:captain_klemfoodle",
+            "name": "Captain Klemfoodle",
+            "hint": "Captain Klemfoodle is stationed on the eastern coast of Karamja.",
+            "thanks": "Very good, very good. Its good to taste real gnomish flavours."
+        },
+        {
+            "npc": "rs:captain_ninto",
+            "name": "Captain Ninto",
+            "hint": "Captain Ninto is an off duty gnome pilot usually stationed on White Wolf Mountain, he should be found somewhere nearby - probably the closest place that sells beer.",
+            "thanks": "Aaa shomefing ter go wiv my beer. Thish dwarf beerz quite shtrong you know...",
+            "tips": "pilot",
+            "noWayYet": "under White Wolf Mountain, past Fishing Contest"
+        },
+        {
+            "npc": "rs:g_l_o_caranock",
+            "name": "G.L.O. Caranock",
+            "hint": "G.L.O Caranock? I'm not sure where he is I'm afraid.",
+            "thanks": "Just hand over the order human.",
+            "noWayYet": "the shipyard"
+        },
+        {
+            "npc": "rs:garkor",
+            "name": "Garkor",
+            "hint": "Garkor. How interesting. I thought he was missing after a gnome glider incident. I'm sure I heard some monkeys in the background when he called.",
+            "thanks": "You found me. Excellent. I wasn't sure the order would get here.",
+            "noWayYet": "Ape Atoll"
+        },
+        {
+            "npc": "rs:gnormadium_avlafrim",
+            "name": "Gnormadium Avlafrim",
+            "hint": "Gnormadium is all the way south in the Feldips.",
+            "thanks": "Oh my! I've had nothing to eat or drink but chompy birds and smelly water for days. Thank you."
+        },
+        {
+            "npc": "rs:hazelmere",
+            "name": "Hazelmere",
+            "hint": "I believe Hazelmere has a hut on an Island East of Yanille.",
+            "thanks": "*Hazelmere nods his thanks*"
+        },
+        {
+            "npc": "rs:king_bolren",
+            "name": "King Bolren",
+            "hint": "King Bolren rules the Gnome Tree Village, inside the maze.",
+            "thanks": "Thank you. I don't have any gnome cooks here. I should really do something about that."
+        },
+        {
+            "npc": "rs:lieutenant_schepbur",
+            "name": "Lieutenant Schepbur",
+            "hint": "Lieutenant Schepbur commands the Battle Tortoises on the Khazard Battlefield.",
+            "thanks": "Soon Gnome Cuisine will take over the world! Thanks."
+        },
+        {
+            "npc": "rs:penwie",
+            "name": "Penwie",
+            "hint": "Penwie the explorer is investigating the Island of Karamja.",
+            "thanks": "At last a taste of home!",
+            "tips": "explorer"
+        },
+        {
+            "npc": "rs:professor_imblewyn",
+            "name": "Professor Imblewyn",
+            "hint": "Professor Imblewyn is studying human magic in the Mages Guild in Yanille.",
+            "thanks": "Hmmm, I wonder... Oh. My order. Thank you - mind you don't get any food or drink on the books.",
+            "tips": "wizard"
+        },
+        {
+            "npc": "rs:professor_manglethorp",
+            "name": "Professor Manglethorp",
+            "hint": "Professor Manglethorp is visiting some engineers in Keldagrim.",
+            "thanks": "Just what I need. Dwarven cuisine is a bit ... solid for my tastes.",
+            "tips": "inventor",
+            "noWayYet": "Keldagrim"
+        },
+        {
+            "npc": "rs:professor_onglewip",
+            "name": "Professor Onglewip",
+            "hint": "Professor Onglewip is visiting the Wizards in the Wizards Tower.",
+            "thanks": "Ah, now that's a familiar smell. Thank you.",
+            "tips": "wizard"
+        },
+        {
+            "npc": "rs:wingstone",
+            "name": "Wingstone",
+            "hint": "Wingstone the explorer is surveying the Southern half of the Kharidian Desert.",
+            "thanks": "This will hit the spot. Oh yes. Thanks.",
+            "tips": "explorer"
+        }
+    ]
+}

@@ -149,8 +149,8 @@ export const searchBookcase: objectInteractionActionHandler = async ({ player, o
 };
 
 /**
- * The lever inside the passage opens the bookcases from behind: pulled down for three ticks, the player steps north two
- * ticks after the pull and goes through to the library two after that (OSRS recording 3209, t11747 to 11753).
+ * The lever inside the passage opens the bookcases from behind: pulled down for three ticks, the player walks a tile north two
+ * ticks after the pull and runs through to the library two after that (OSRS recording 3209, t11747 to 11753).
  */
 const PASSAGE_LEVER_DOWN = 161;
 const PASSAGE_LEVER_DOWN_TICKS = 3;
@@ -164,10 +164,13 @@ export const pullPassageLever: objectInteractionActionHandler = async ({ player,
     void player.instance.replaceGameObject(PASSAGE_LEVER_DOWN, object, PASSAGE_LEVER_DOWN_TICKS);
     await pDelay(player, 1);
     const stepNorth = new Position(player.position.x, player.position.y + 1, 0);
-    player.teleport(stepNorth);
+    stepThrough(player, stepNorth);
     await pDelay(player, 1);
     openBookcases(player, BOOKCASE_LEVER_SOUND);
-    player.teleport(new Position(stepNorth.x + 2, stepNorth.y, 0));
+    const inTheLibrary = new Position(stepNorth.x + 2, stepNorth.y, 0);
+    if (!player.walkingQueue.runOnto(inTheLibrary)) {
+        player.jumpTo(inTheLibrary);
+    }
 };
 
 /**

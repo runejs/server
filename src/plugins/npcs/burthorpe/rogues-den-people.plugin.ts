@@ -1,5 +1,4 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -15,14 +14,10 @@ import { Mood } from '@plugins/quests/mesanim';
  * words are the OSRS wiki's transcripts, without what came after 2006 (the talk of the cape and its perk, the Grand Exchange, bank
  * space); no face is given for any, so all are neutral. A master thief finds Martin's cape in his shop. Emerald's Bank option is
  * the bank plugin's.
- *
- * Brian O'Richard speaks here only to stop those who try his maze's doorway unasked; his own talk belongs to the maze, which
- * is not built.
+ * Brian O'Richard is his maze's (minigames/rogues-maze).
  */
 const MARTIN = 'rs:martin_thwait';
 const EMERALD = 'rs:emerald_benedict';
-const BRIAN = 'rs:brian_o_richard';
-const MAZE_DOORWAY = 'rs:object/7256';
 const SHOP = 'rs:shop/roguesden_shop';
 const SHOP_LEVEL = 50;
 
@@ -90,26 +85,12 @@ const talkToEmerald: npcInteractionActionHandler = async ({ player, npc }) => {
     }
 };
 
-/** Until the maze is built nobody has been let into it, so Brian stops everyone. */
-const tryMaze: objectInteractionActionHandler = async ({ player }) => {
-    await dialogue(
-        [player, { npc: BRIAN, key: 'brian' }],
-        [
-            brian => [
-                Mood.neutral,
-                `And where do you think you're going? A little too eager I think. Come and talk to me before you go wandering around in there.`,
-            ],
-        ],
-    );
-};
-
 const plugin: ContentPlugin = {
     pluginId: 'rs:rogues_den_people',
     hooks: [
         { type: 'npc_interaction', npcs: MARTIN, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: talkToMartin },
         { type: 'npc_interaction', npcs: MARTIN, options: 'trade', walkTo: true, handler: ({ player, npc }) => openShop(player, npc) },
         { type: 'npc_interaction', npcs: EMERALD, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: talkToEmerald },
-        { type: 'object_interaction', objectIds: MAZE_DOORWAY, options: 'open', walkTo: true, handler: tryMaze },
     ],
 };
 
