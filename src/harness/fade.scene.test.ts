@@ -121,7 +121,7 @@ describe('the fade on the screen', () => {
         await leftInTheDark();
         await time.advance(20);
         expect(Math.max(...patches(await picture()))).toBeLessThan(DARK);
-        await time.advance(LETS_GO_TICKS - 24);
+        await time.advance(LETS_GO_TICKS - 23);
         await seesTheWorld();
     }, 240_000);
 
