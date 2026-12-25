@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { wrapDialogueText } from '@engine/world/actor/dialogue';
+import { wrapDialogueText } from '@engine/world/actor/dialogue-lines';
 import { FILMED } from './filmed-lines';
 
 // The client's own fonts: where a line breaks is what is tested
