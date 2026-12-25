@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
 import { drainStat } from '@plugins/combat/core/effects';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { evenIfTheyLeave } from '@plugins/quests/even-if-they-leave';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { type BarId, hasSigned, offersBarcrawl, sign, underWay } from './stages';
@@ -353,6 +354,8 @@ export const orderBarcrawlDrink = async (player: Player, npc: Npc, bar: BarId): 
     }
     player.interfaceState.closeAllSlots();
     payCoins(player, drink.price);
+    // It is paid for: a player who leaves the world with the drink half down has the card signed all the same
+    const signed = evenIfTheyLeave(player, () => sign(player, bar));
     try {
         for (const step of drink.drinking) {
             await runStep(player, drink, step);
@@ -362,6 +365,8 @@ export const orderBarcrawlDrink = async (player: Player, npc: Npc, bar: BarId): 
         if (error !== 'Actor destroyed') {
             throw error;
         }
+    } finally {
+        signed();
     }
 };
 

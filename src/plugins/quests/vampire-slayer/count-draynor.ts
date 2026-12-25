@@ -11,6 +11,7 @@ import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf, setHitpoints, topDamageDealer } from '@plugins/combat/core/combat-state';
 import { die } from '@plugins/combat/core/death';
 import { drainStat } from '@plugins/combat/core/effects';
+import { evenIfTheyLeave } from '@plugins/quests/even-if-they-leave';
 import { COUNT, GARLIC, HAMMER, QUEST_ID, STAKE, carries, stageOf } from './stages';
 
 /**
@@ -179,14 +180,12 @@ const driveStakeIn = async (count: Npc, player: Player): Promise<void> => {
     player.playAnimation(STAKE_ANIMATION);
     void die(count, player);
     // The stake is gone, so the quest is done though they leave the world before the scroll
-    const complete = (): void => {
+    const complete = evenIfTheyLeave(player, () => {
         if (stageOf(player) !== 'complete') {
             player.setQuestProgress(QUEST_ID, 'complete');
         }
-    };
-    const stay = player.onLogout(complete);
+    });
     await activeWorld.ticks(COMPLETE_DELAY_TICKS);
-    stay();
     complete();
 };
 

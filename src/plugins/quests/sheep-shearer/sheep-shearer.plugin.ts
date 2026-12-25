@@ -12,6 +12,7 @@ import { animationIds } from '@engine/world/config/animation-ids';
 import { schedule } from '@engine/world/task';
 import { callOffRetreat, retreat } from '@plugins/combat/core/retreat';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { evenIfTheyLeave } from '@plugins/quests/even-if-they-leave';
 import { SHEEP_SHEARER_JOURNAL } from './journal';
 
 /**
@@ -227,14 +228,12 @@ const handOver = async (player: Player, npc: Npc, stage: number): Promise<void> 
     }
     if (remaining === 0) {
         // He has their wool from here on, so one who logs out over his last words is paid all the same, before they are saved
-        const pay = () => player.setQuestProgress(QUEST_ID, 'complete');
-        const stopListening = player.onLogout(pay);
+        const pay = evenIfTheyLeave(player, () => player.setQuestProgress(QUEST_ID, 'complete'));
         // No box for the last of them (the OSRS wiki's transcript, 2009scape)
         await dialogue(
             [player, { npc, key: 'fred' }],
             [player => [Emote.HAPPY, `That's the last of them.`], fred => [Emote.SAD, `I guess I'd better pay you then.`]],
         );
-        stopListening();
         pay();
         return;
     }

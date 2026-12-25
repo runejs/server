@@ -5,6 +5,7 @@ import { combatStateOf, hitpointsOf, isDying } from '@plugins/combat/core/combat
 import { dealDamage } from '@plugins/combat/core/hits';
 import type { EntityView, PlayerChannel } from '../player';
 import type { Scene } from '../scene';
+import { dialogueLine } from '../talk';
 import type { Lockstep } from '../time';
 
 const MAGIC_TAB = 6;
@@ -126,6 +127,24 @@ export class Fighter {
     /** Clicks an option of an object or NPC, once it is in reach. */
     public async clicks(option: string, wanted: (entity: EntityView) => boolean): Promise<void> {
         await this.channel.click(await this.inReach(option, wanted), option);
+    }
+
+    /** Clicks a conversation on, picking `choices` where they are offered, only until `done`: the box then up is left there. */
+    public async talksUntil(done: () => boolean, choices: string[] = []): Promise<void> {
+        for (let tick = 0, previous = ''; tick < 120 && !done(); tick++) {
+            const shown = await this.channel.interfaces();
+            const text = JSON.stringify(shown.widgets);
+            const next = [...choices, 'Click here to continue'].map(line => dialogueLine(shown, line)).find(Boolean);
+            // A box that has just changed is clicked only once drawn again
+            if (next && text === previous) {
+                await this.channel.click(next.ref);
+            }
+            previous = text;
+            await this.time.advance(1);
+        }
+        if (!done()) {
+            throw new Error('The conversation never came that far.');
+        }
     }
 
     /** Whole again: the fights here are about how they end, not about who is stronger. */
