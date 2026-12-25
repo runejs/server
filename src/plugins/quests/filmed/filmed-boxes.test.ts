@@ -1,0 +1,58 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { wrapDialogueText } from '@engine/world/actor/dialogue-lines';
+import ts from 'typescript';
+import { GOBLIN_DIPLOMACY } from './goblin-diplomacy';
+import { PIRATES_TREASURE } from './pirates-treasure';
+import { ROMEO_AND_JULIET } from './romeo-and-juliet';
+import { THE_KNIGHTS_SWORD } from './the-knights-sword';
+
+// The client's own fonts: where a line breaks is what is tested
+jest.mock('@server/game/game-server', () => {
+    const { Filestore } = jest.requireActual('@runejs/filestore');
+    return { filestore: new Filestore('cache', { xteas: {} }) };
+});
+
+const PLUGINS = join(__dirname, '..', '..');
+
+/** Every piece of text in these folders of the plugins, as it is written there, by its words alone. */
+const writtenIn = (folders: string[]): Map<string, string[]> => {
+    const written = new Map<string, string[]>();
+    for (const folder of folders) {
+        const files = readdirSync(join(PLUGINS, folder), { recursive: true, encoding: 'utf-8' });
+        for (const file of files.filter(name => name.endsWith('.ts') && !name.endsWith('.test.ts'))) {
+            const read = (node: ts.Node): void => {
+                if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+                    const words = node.text.replace(/\n/g, ' ');
+                    written.set(words, [...(written.get(words) ?? []), node.text]);
+                }
+                ts.forEachChild(node, read);
+            };
+            read(ts.createSourceFile(file, readFileSync(join(PLUGINS, folder, file), 'utf-8'), ts.ScriptTarget.Latest));
+        }
+    }
+    return written;
+};
+
+describe.each([
+    ['Romeo & Juliet', ROMEO_AND_JULIET, ['quests/romeo-and-juliet']],
+    ["Pirate's Treasure", PIRATES_TREASURE, ['quests/pirates-treasure']],
+    ["The Knight's Sword", THE_KNIGHTS_SWORD, ['quests/the-knights-sword', 'npcs/varrock']],
+    ['Goblin Diplomacy', GOBLIN_DIPLOMACY, ['quests/goblin-diplomacy']],
+] as const)('%s, as filmed', (_, boxes, folders) => {
+    const written = writtenIn([...folders]);
+
+    it('has every box of the film word for word', () => {
+        expect(boxes.filter(([, box]) => !written.has(box.replace(/\|/g, ' ')))).toEqual([]);
+    });
+
+    it('breaks them where the film does', () => {
+        const otherwise = boxes.flatMap(([time, box]) => {
+            const lines = written.get(box.replace(/\|/g, ' ')) ?? [];
+            // Beside a head or an item, or without either, where a line may run further
+            const ours = lines.flatMap(line => (['ACTOR', 'TEXT'] as const).map(type => wrapDialogueText(line, type).join('|')));
+            return ours.includes(box) ? [] : [{ time, film: box, ours }];
+        });
+        expect(otherwise).toEqual([]);
+    });
+});

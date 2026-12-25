@@ -118,13 +118,13 @@ describe('Goblin Diplomacy as it was', () => {
         await q.goTo({ x: 2958, y: 3513 });
         await toTheGeneral(['Do you want me to pick an armour colour for you?', 'What about a different colour?']);
         expect(stage()).toBe(3);
-        const orange = await toTheGeneral(['I have some orange armour here.']);
+        const orange = await toTheGeneral(['I have some orange armour here']);
         expect(orange).toContain("No I don't like that much.");
         expect(orange).toContain('We need darker colour, like blue.');
-        const blue = await toTheGeneral(['I have some blue armour here.']);
+        const blue = await toTheGeneral(['I have some blue armour here']);
         expect(blue).toContain('That not right. Not goblin colour at all.');
         expect(blue).toContain('I thought that was the armour you were changing from. Never mind, anything is worth a try.');
-        const brown = await toTheGeneral(['I have some brown armour here.']);
+        const brown = await toTheGeneral(['I have some brown armour here']);
         expect(brown).toContain('Thank you for sorting out our argument. Take this gold bar as reward!');
         expect(q.me().getQuest(QUEST).complete).toBe(true);
         expect(q.me().getQuestPoints()).toBe(5);

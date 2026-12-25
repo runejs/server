@@ -1,8 +1,7 @@
-/**
- * What the boxes of Romeo & Juliet read on aY_iTO5mqSo (26 February 2013, the game of August 2007), read off the pictures one by one, each with
- * its time and a `|` where the box begins a new line. Left out are the one with the player's name in it and menus.
- */
-export const FILMED: readonly [string, string][] = [
+import type { FilmedBox } from './filmed-box';
+
+/** aY_iTO5mqSo (26 February 2013). Left out: the box with the player's name in it. */
+export const ROMEO_AND_JULIET: readonly FilmedBox[] = [
     ['0:16', 'At least, I think it was her... Blonde? A bit stressed?'],
     ['0:17', 'Golly...yes, yes...you make her sound very interesting!'],
     ['0:18', "And I'll bet she's a bit of a fox!"],
