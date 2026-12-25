@@ -31,7 +31,7 @@ const HELD_UP_TICKS = 5;
 const TURNED_AWAY_TICKS = 10;
 const ROT_CHANCE = 3 / 10;
 const ATTACK = 1093;
-/** Both the player's own, in the tick of the blow, the rot's with its line: 95 recorded blows in OSRS (rsprox 101, 1108, 1149, 1638, 1875). */
+/** Both the player's own, in the tick of the blow, the rot's with its line: all 111 blows and 20 rotten foods in 16 of OSRS's recordings (rsprox 1149, 1638, 1875). */
 const ATTACK_SOUND = 'rs:sound/ghast_attack';
 const ROT_SOUND = 'rs:sound/food_rot';
 const ROTTEN_FOOD = 'rs:rotten_food';
