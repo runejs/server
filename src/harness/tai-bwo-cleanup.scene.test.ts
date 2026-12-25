@@ -299,7 +299,8 @@ describe("Tai Bwo Wannai's cleanup", () => {
         expect(said).toContain('Nothing interesting happens.');
         said.length = 0;
         await offer(0);
-        expect(said.slice(0, 2)).toEqual([
+        // Its own spell may fall between
+        expect(said.filter(line => !line.startsWith('You feel')).slice(0, 2)).toEqual([
             'You offer the disease cure to the Broodoo Victim...',
             'The entity snatches the potion and drinks some.',
         ]);
