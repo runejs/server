@@ -4,7 +4,7 @@ import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { takeItems } from '@plugins/travel/fare';
-import { pasteIngredients } from './recipes';
+import { PASTE_DRY, pasteIngredients, pasteWater } from './recipes';
 import { BLONDE_WIG, PASTE, Stage, stageBetween } from './stages';
 
 /**
@@ -12,13 +12,23 @@ import { BLONDE_WIG, PASTE, Stage, stageBetween } from './stages';
  * being rescued) and the wig dyed blonde (quest_prince.rs2).
  */
 
+/**
+ * The water goes as they are handed over, the rest as she hands over the paste: gfWdQJH2Pmc (15 January 2008), 6:00 to 6:06, and Lost
+ * City 377's aggie.rs2.
+ */
+const handWater = (player: Player): void => {
+    const water = pasteWater(player.inventory);
+    if (water) {
+        takeItems(player, gameId(water), 1);
+    }
+};
 const mixPaste = (player: Player): void => {
-    const ingredients = pasteIngredients(player.inventory);
-    if (!ingredients) {
+    // Dropped meanwhile, there is nothing to have made it of
+    if (PASTE_DRY.some(key => player.inventory.amount(key) === 0)) {
         return;
     }
-    for (const ingredient of ingredients) {
-        takeItems(player, gameId(ingredient), 1);
+    for (const key of PASTE_DRY) {
+        takeItems(player, gameId(key), 1);
     }
     player.giveItem(PASTE);
 };
@@ -33,11 +43,11 @@ const askAboutPaste = (player: Player): DialogueTree => [
                   [
                       player => [Mood.happy, `Yes please. Mix me some skin paste.`],
                       aggie => [Mood.happy, `That should be simple. Hand the things to Aggie then.`],
-                      // Taken and made at once, so a player who walks off mid-spell keeps what they brought
-                      execute(() => mixPaste(player)),
+                      execute(() => handWater(player)),
                       text =>
-                          `You hand the ash, flour, water and redberries to Aggie. Aggie tips the ingredients into a cauldron and mutters some words.`,
-                      aggie => [Mood.confused, `Tourniquet, Fenderbaum, Tottenham, Marshmallow, Marblearch.`],
+                          `You hand the ash, flour, water and redberries to Aggie.\nAggie tips the ingredients into a cauldron\nand mutters some words.`,
+                      aggie => [Mood.confused, `Tourniquet, Fenderbaum, Tottenham, Marshmallow, MarbleArch.`],
+                      execute(() => mixPaste(player)),
                       text => `Aggie hands you the skin paste.`,
                       aggie => [Mood.happy, `There you go dearie, your skin potion. That will make you look good at the Varrock dances.`],
                   ],

@@ -501,7 +501,8 @@ describe('six quests, cut short', () => {
         it('has Sir Vyvin look the other way while a friend talks to him, and back once they have done', async () => {
             const vyvin = npcOf('rs:sir_vyvin', 2)!;
             vyvin.haltRandomMovement();
-            vyvin.teleport(new Position(2982, 3333, 2));
+            // Beside whoever searches the cupboard
+            vyvin.teleport(new Position(2983, 3334, 2));
             await besides(them(), vyvin);
             set(SWORD, 5);
             carry([]);
@@ -516,9 +517,9 @@ describe('six quests, cut short', () => {
             await clickInView(other, time, `npc:${vyvin.worldIndex}`, 'Talk-to');
             await readsTo('Greetings traveller.', [], other);
             await hero.clicks('Search', cupboard);
-            await until('the box', () => hero.player.interfaceState.chatboxWidget !== null, 10);
-            await time.advance(1);
-            expect([held('rs:portrait'), await box()]).toEqual([1, expect.stringContaining('You find a small portrait')]);
+            await readsTo('You find a small portrait');
+            await readsOut();
+            expect(held('rs:portrait')).toBe(1);
             // The friend has walked off from it, or shut the window
             them().interfaceState.closeAllSlots();
             await readsOut();

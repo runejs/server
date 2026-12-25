@@ -218,8 +218,10 @@ const parts = (player: Player) => ({
         text => `Keli shows you a small key on a strong looking chain.`,
         ...(stageOf(player) === Stage.spokenOsman && carries(player, SOFT_CLAY)
             ? [
+                  // UNVERIFIED (CW-114): "please", which is on film (gfWdQJH2Pmc, 15 January 2008, 8:06) and not in Lost City 377. A film of
+                  // 2006 or early 2007 would settle it.
                   options => [
-                      `Could I touch the key for a moment?`,
+                      `Could I touch the key for a moment please?`,
                       [goTo('touchKey')],
                       `I should not disturb someone as tough as you.`,
                       [goTo('notDisturb')],

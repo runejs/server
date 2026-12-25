@@ -25,6 +25,7 @@ describe("The Knight's Sword", () => {
     const BY_THURGO = { x: 3000, y: 3143, level: 0 };
     const CUPBOARD = { x: 2984, y: 3336 };
     const BY_CUPBOARD = { x: 2984, y: 3335, level: 2 };
+    const BESIDE_THE_SEARCHER = { x: 2983, y: 3334, level: 2 };
     const ACROSS_THE_BEDROOM = { x: 2981, y: 3335, level: 2 };
     /** Out by the stairs, the other side of the wall. */
     const AWAY_FROM_CUPBOARD = { x: 2979, y: 3338, level: 2 };
@@ -152,7 +153,7 @@ describe("The Knight's Sword", () => {
         expect(stage()).toBe(5);
     }, 180_000);
 
-    it('is stopped by Sir Vyvin from across his bedroom, and takes the portrait once he is out of it', async () => {
+    it('is stopped by Sir Vyvin beside them, and takes the portrait with him across the bedroom', async () => {
         await goTo(BY_CUPBOARD);
         expect(await talkTo('Sir Vyvin', ['Can I distract you for a minute?'])).toContain('... ...you are very odd.');
         vyvin().teleport(new Position(AWAY_FROM_CUPBOARD.x, AWAY_FROM_CUPBOARD.y, AWAY_FROM_CUPBOARD.level));
@@ -169,26 +170,31 @@ describe("The Knight's Sword", () => {
         // In silence: 0FDhKi2PoLk (12 March 2013) 6:26.8
         expect(heard.map(({ id }) => id)).toEqual([]);
 
-        // "Sir Vyvin will stop you if he is in the room": the RuneScape wiki, 1 November 2006
-        // Two tiles serve the cupboard, and not both are in his sight from there: which was walked to hangs on where he was talked to
+        // Beside the player he catches them, and only there: Lost City 377
         await goTo(BY_CUPBOARD);
         vyvin().haltRandomMovement();
-        vyvin().teleport(new Position(ACROSS_THE_BEDROOM.x, ACROSS_THE_BEDROOM.y, ACROSS_THE_BEDROOM.level));
+        vyvin().teleport(new Position(BESIDE_THE_SEARCHER.x, BESIDE_THE_SEARCHER.y, BESIDE_THE_SEARCHER.level));
         await time.advance(1);
         await player.click(cupboard(2272), 'Search');
         let said = await talkThrough(player, time, [], 40);
-        expect([vyvin(), server()].map(({ position: { x, y } }) => [x, y])).toEqual([
-            [ACROSS_THE_BEDROOM.x, ACROSS_THE_BEDROOM.y],
-            [BY_CUPBOARD.x, BY_CUPBOARD.y],
-        ]);
         expect(said).toContain('HEY! Just WHAT do you THINK you are DOING???');
         expect(said).toContain('Maybe you need to get Sir Vyvin further away from his cupboard...');
         expect(held('rs:portrait')).toBe(0);
 
-        // While a friend talks to him, too: six-quests-cut-short.scene, which has a second player
-        vyvin().teleport(new Position(AWAY_FROM_CUPBOARD.x, AWAY_FROM_CUPBOARD.y, AWAY_FROM_CUPBOARD.level));
+        // In plain sight across his bedroom he lets them: Y5Gicoto9ss (22 December 2007), 2:03 to 2:05.6, where the portrait is in the pack
+        // once the box is read
+        vyvin().teleport(new Position(ACROSS_THE_BEDROOM.x, ACROSS_THE_BEDROOM.y, ACROSS_THE_BEDROOM.level));
         await time.advance(1);
         await player.click(cupboard(2272), 'Search');
+        for (let tick = 0; tick < 10 && server().interfaceState.chatboxWidget === null; tick++) {
+            await time.advance(1);
+        }
+        await time.advance(1);
+        expect([vyvin(), server()].map(({ position: { x, y } }) => [x, y])).toEqual([
+            [ACROSS_THE_BEDROOM.x, ACROSS_THE_BEDROOM.y],
+            [BY_CUPBOARD.x, BY_CUPBOARD.y],
+        ]);
+        expect(held('rs:portrait')).toBe(0);
         said = await talkThrough(player, time, [], 40);
         expect(said).toContain('You find a small portrait in here which you take.');
         expect(held('rs:portrait')).toBe(1);

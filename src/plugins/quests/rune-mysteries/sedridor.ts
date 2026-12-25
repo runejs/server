@@ -171,7 +171,7 @@ const handOverTalisman = (player: Player): DialogueTree => {
 
 const lookingForTheHeadWizard = (player: Player): DialogueTree => [
     player => [Mood.quiz, `I'm looking for the head wizard.`],
-    wizard => [Mood.quiz, `Oh you are, are you? And just why would you be doing that?`],
+    wizard => [Mood.quiz, `Oh you are, are you?\nAnd just why would you be doing that?`],
     player => [
         Mood.neutral,
         `The Duke of Lumbridge sent me to find him. I have this weird talisman he found. He said the head wizard would be very interested in it.`,
@@ -372,7 +372,7 @@ const notesBack = (player: Player): { tree: DialogueTree; completes: () => boole
     let handedOver = false;
     const asked: DialogueTree = [
         ...deliveredYet(player),
-        player => [Mood.neutral, `Yes, I have. He gave me some research notes to pass on to you.`],
+        player => [Mood.neutral, `Yes, I have. He gave me some research notes\nto pass on to you.`],
         wizard => [Mood.neutral, `May I have his notes then?`],
     ];
     if (!ownsAnywhere(player, NOTES)) {
@@ -410,7 +410,7 @@ const notesBack = (player: Player): { tree: DialogueTree; completes: () => boole
 export const talkToSedridor: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = stageOf(player);
     const greeting: DialogueTree = [
-        wizard => [Mood.neutral, `Welcome adventurer, to the world renowned Wizards' Tower. How may I help you?`],
+        wizard => [Mood.neutral, `Welcome adventurer, to the world renowned\nWizards' Tower. How may I help you?`],
     ];
     let completes = () => false;
     let teleport = false;

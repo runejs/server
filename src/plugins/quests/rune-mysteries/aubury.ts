@@ -54,7 +54,7 @@ const thePackage = (player: Player): DialogueTree => {
         }),
         aubury => [
             Mood.neutral,
-            `This... is incredible. Please, give me a few moments to quickly look over this, and then talk to me again.`,
+            `This... this is incredible. Please, give me a few moments to quickly look over this, and then talk to me again.`,
         ],
     ];
 };
