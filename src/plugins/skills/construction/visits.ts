@@ -1,6 +1,7 @@
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import type { Player } from '@engine/world/actor/player/player';
 import { openArena } from '@engine/world/arena';
+import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
 import { Home, homeOf } from './home';
 import { type OwnedHouse, houseOf, kindOf } from './owned-house';
@@ -61,6 +62,10 @@ interface HouseWatcher {
     /** The owner, who is out of the house by now. */
     ownerOut?: (home: Home) => void;
     guestIn?: (home: Home, guest: Player) => void;
+    /** Anybody who was in a house, owner or guest, as they leave it by whatever way: a log out too, before they are saved. */
+    out?: (player: Player) => void;
+    /** The house is about to be put together anew round its owner. */
+    anew?: (owner: Player) => void;
 }
 const watchers: HouseWatcher[] = [];
 export const watchHouses = (watcher: HouseWatcher): void => void watchers.push(watcher);
@@ -84,7 +89,7 @@ export const arriveHome = (player: Player, building: boolean, returnTo?: Positio
         returnTo: returnTo ?? townOf(houseOf(player)!).outside,
     });
     arena.onClose(() => {
-        leaveBehind(player);
+        isOut(player);
         expelGuests(home);
         watchers.forEach(({ ownerOut }) => ownerOut?.(home));
     });
@@ -110,7 +115,7 @@ export const visit = (player: Player, home: Home, mayVisit: () => boolean): Prom
         () => {
             if (mayVisit()) {
                 const arena = openArena(player, { around: arrivalIn(home), instance: home.instance, returnTo: outside });
-                arena.onClose(() => leaveBehind(player));
+                arena.onClose(() => isOut(player));
                 watchers.forEach(({ guestIn }) => guestIn?.(home, player));
             }
         },
@@ -119,16 +124,29 @@ export const visit = (player: Player, home: Home, mayVisit: () => boolean): Prom
 };
 
 /**
- * The tea things and the drinks of a house's kitchen, poh_kettle_empty to poh_chefs_delight by Jagex's names, stay in it: whoever goes out has none of
- * them left, logging out included (the OSRS wiki; 2009scape has the same span of items).
+ * What stays in a house: the combat room's gloves, wooden sword and shield and pugel, poh_boxing_gloves_red to poh_pugel by Jagex's names, and the tea things
+ * and drinks of the kitchen, poh_kettle_empty to poh_chefs_delight. Whoever goes out has none of them left, in the pack or on, logging out included
+ * (the OSRS wiki; 2009scape has the kitchen's span of items).
  */
-const STAYS = { from: 7688, to: 7755 };
-const leaveBehind = ({ inventory }: Player): void =>
-    inventory.items.forEach((item, slot) => {
-        if (item && item.itemId >= STAYS.from && item.itemId <= STAYS.to) {
-            inventory.set(slot, null);
-        }
-    });
+const STAY = [
+    { from: 7671, to: 7680 },
+    { from: 7688, to: 7755 },
+];
+const stays = (item: Item | null): boolean => item !== null && STAY.some(({ from, to }) => item.itemId >= from && item.itemId <= to);
+const leaveBehind = (player: Player): void => {
+    const { inventory, equipment } = player;
+    inventory.items.forEach((item, slot) => stays(item) && inventory.set(slot, null));
+    const worn = [...equipment.items.keys()].filter(slot => stays(equipment.items[slot]));
+    if (worn.length > 0) {
+        worn.forEach(slot => equipment.remove(slot));
+        player.equipmentChanged();
+    }
+};
+
+const isOut = (player: Player): void => {
+    watchers.forEach(({ out }) => out?.(player));
+    leaveBehind(player);
+};
 
 export const townOf = ({ town }: OwnedHouse): Town => towns[town];
 
@@ -152,6 +170,7 @@ export const setBuildingMode = (player: Player, home: Home, building: boolean): 
         expelGuests(home);
     }
     return whileLoading(player, () => {
+        watchers.forEach(({ anew }) => anew?.(player));
         home.building = building;
         home.compose();
         player.teleport(arrivalIn(home), true, true);

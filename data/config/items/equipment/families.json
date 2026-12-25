@@ -2337,12 +2337,15 @@
                 },
                 "weapon_info": {
                     "style": "claws",
+                    "attack_sound": "rs:sound/boxing_glove",
                     "animations": {
                         "attack": {
-                            "slash": 393,
-                            "stab": 1067
+                            "slash": 3678,
+                            "stab": 3678
                         },
-                        "block": 424
+                        "block": 3679,
+                        "stand": 3677,
+                        "walk": 3680
                     }
                 }
             }

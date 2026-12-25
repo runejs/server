@@ -42,7 +42,7 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
     // packet read round a death would settle it.
     player.setRunEnergy(FULL_RUN_ENERGY);
     revive(player);
-    player.teleport(rules.respawnAt);
+    player.teleport(rules.respawnAt, true, rules.staysInArena);
     // The death animation has no end of its own: the client keeps the pose until told otherwise
     player.stopAnimation();
 };

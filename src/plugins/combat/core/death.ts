@@ -4,6 +4,7 @@ import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action'
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Hold } from '@engine/world/actor/player/lock';
+import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
@@ -46,9 +47,27 @@ const deathTicksFor = (actor: Actor): number => {
 /** How long after the last blow the actor still stands before they fall. */
 const fallsAfter = (actor: Actor): number => (isNpc(actor) ? (npcDetailsOf(actor)?.combat?.fallsAfter ?? 0) : PLAYER_FALLS_AFTER);
 
+/** Content's own fall for a player who dies where they are, or undefined for the usual one (off a balance beam). */
+export type Fall = (player: Player) => number | undefined;
+
+const falls = new Map<string, Fall>();
+
+/** Sets the fall kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setFall = (name: string, fall: Fall): void => {
+    falls.set(name, fall);
+};
+
 const deathAnimationFor = (actor: Actor): number => {
     if (isNpc(actor)) {
         return npcDetailsOf(actor)?.combatAnimations?.death ?? PLAYER_DEATH_ANIMATION;
+    }
+    if (isPlayer(actor)) {
+        for (const own of falls.values()) {
+            const animation = own(actor);
+            if (animation !== undefined) {
+                return animation;
+            }
+        }
     }
     return PLAYER_DEATH_ANIMATION;
 };

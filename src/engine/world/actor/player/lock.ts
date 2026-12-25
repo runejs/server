@@ -19,7 +19,7 @@ export interface HoldOptions {
     bounds?: Area;
     /** What the player is told when they try to leave or log out. */
     message?: string;
-    /** What they are told when they try to log out, when it is not that. */
+    /** What they are told when they try to log out, when it is not that; an empty line lets them. */
     logoutMessage?: string;
     /**
      * Whether a blow already on its way to the player, a missile in the air, comes to nothing while the hold is up. A
