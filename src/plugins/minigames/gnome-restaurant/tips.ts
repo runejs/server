@@ -101,8 +101,8 @@ const total = (table: Table): number => table.reduce((sum, [weight]) => sum + we
 const scaled = (table: Table, to: number): Table => table.map(([weight, each]) => [(weight * to) / total(table), each]);
 
 /** A hard customer's whole table, its weights of 128. */
-export const tipsOf = ({ npc, tips = 'other' }: Pick<Customer, 'npc' | 'tips'>): Table => {
-    const own = tips === 'explorer' ? [...OWN.explorer, [1, FOUND[npc]] as Table[number]] : OWN[tips];
+export const tipsOf = ({ npc, tips }: Pick<Customer, 'npc' | 'tips'>): Table => {
+    const own = tips === 'explorer' ? [...OWN.explorer, [1, FOUND[npc]] as Table[number]] : OWN[tips ?? 'other'];
     return [...scaled(own, 23), [5, NEST], ...SHARED.map((each): Table[number] => [10, each])];
 };
 
