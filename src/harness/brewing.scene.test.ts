@@ -103,7 +103,7 @@ describe('brewing', () => {
         await until(() => brewery().barrel?.holds === 'ale', 15);
         expect(me().skills.cooking.exp - before).toBeCloseTo(248, 0);
         await time.advance(2);
-        expect((await player.menuFor(BARREL)).menu.map(({ option }) => option).join()).toContain('Asgarnian Ale');
+        expect((await player.menuFor(BARREL)).menu.map(({ target }) => target).join()).toContain('Asgarnian Ale');
 
         await uses('rs:beer_glass', BARREL);
         await until(() => held('rs:asgarnian_ale') === 1, 15);
