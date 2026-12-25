@@ -149,7 +149,7 @@ describe("The Knight's Sword", () => {
         expect(stage()).toBe(5);
     }, 180_000);
 
-    it('is stopped by Sir Vyvin from across his bedroom, and takes the portrait while another has his ear', async () => {
+    it('is stopped by Sir Vyvin from across his bedroom, and takes the portrait once he is out of it', async () => {
         await goTo(BY_CUPBOARD);
         expect(await talkTo('Sir Vyvin', ['Can I distract you for a minute?'])).toContain('... ...you are very odd.');
         vyvin().teleport(new Position(AWAY_FROM_CUPBOARD.x, AWAY_FROM_CUPBOARD.y, AWAY_FROM_CUPBOARD.level));
@@ -173,17 +173,14 @@ describe("The Knight's Sword", () => {
         expect(said).toContain('Maybe you need to get Sir Vyvin further away from his cupboard...');
         expect(held('rs:portrait')).toBe(0);
 
-        // Whoever is talked to looks at them
-        const friend = scene.world.npcList.find(npc => npc && npc !== vyvin() && npc.position.level === 2)!;
-        vyvin().face(friend, false, false);
+        // While a friend talks to him, too: six-quests-cut-short.scene, which has a second player
+        vyvin().teleport(new Position(AWAY_FROM_CUPBOARD.x, AWAY_FROM_CUPBOARD.y, AWAY_FROM_CUPBOARD.level));
+        await time.advance(1);
         await player.click(cupboard(2272), 'Search');
         said = await talkThrough(player, time, [], 40);
         expect(said).toContain('You find a small portrait in here which you take.');
         expect(held('rs:portrait')).toBe(1);
 
-        vyvin().clearFaceActor();
-        vyvin().teleport(new Position(AWAY_FROM_CUPBOARD.x, AWAY_FROM_CUPBOARD.y, AWAY_FROM_CUPBOARD.level));
-        await time.advance(1);
         await player.click(cupboard(2272), 'Search');
         expect(await talkThrough(player, time, [], 40)).toContain('There is just a load of junk in here.');
         vyvin().resumeWandering();
