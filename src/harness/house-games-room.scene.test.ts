@@ -114,8 +114,11 @@ describe("a house's games room", () => {
                 (one, other) => fits.filter(each => each.includes(other)).length - fits.filter(each => each.includes(one)).length,
             )[0];
             await openBoard(turn);
-            await press(turn, best);
-            if ((await word(host)) === shown) {
+            const heard = (await turn.hears(() => press(turn, best))).map(({ id }) => id);
+            const now = await word(host);
+            // poh_select for every guess but the one that has the word, which has its jingle alone
+            expect(heard.filter(id => id === 970)).toHaveLength(now.includes('_') ? 1 : 0);
+            if (now === shown) {
                 wrong.add(best);
             }
             if (guesses === 1 && (await word(host)).includes('_')) {
