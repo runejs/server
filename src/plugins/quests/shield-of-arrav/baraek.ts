@@ -4,6 +4,7 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { waitsThere } from '@plugins/quests/waits-there';
 import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
 import { COINS, Phoenix, carried, gangsOf, setPhoenix } from './stages';
 
@@ -79,11 +80,13 @@ interface Business {
 }
 
 /** Takes every one of a kind of fur the player carries at a price each, one a tick (377's while loop and its p_delay(0)). */
-const buyAll = async (player: Player, itemKey: string, price: number): Promise<void> => {
-    while (takeItems(player, gameId(itemKey), 1) === 1) {
+const buyAll = async (player: Player, itemKey: string, price: number): Promise<boolean> => {
+    let stays = true;
+    while (stays && takeItems(player, gameId(itemKey), 1) === 1) {
         giveOrDrop(player, { itemId: gameId(COINS), amount: price });
-        await player.delayManager.scriptDelay(0);
+        stays = await waitsThere(player, 0);
     }
+    return stays;
 };
 
 const buyFur = (business: Business): DialogueTree => [
@@ -189,19 +192,18 @@ const menu = (player: Player, business: Business): DialogueTree => {
 export const talkToBaraek: npcInteractionActionHandler = async ({ player, npc }) => {
     const participants = [player, { npc, key: 'baraek' }];
     const business: Business = {};
-    try {
-        await dialogue(participants, menu(player, business));
-        if (business.looksAtFur) {
-            player.interfaceState.closeAllSlots();
-            await player.delayManager.scriptDelay(LOOKING_AT_FUR);
-            await dialogue(participants, offer(business));
+    await dialogue(participants, menu(player, business));
+    if (business.looksAtFur) {
+        player.interfaceState.closeAllSlots();
+        if (!(await waitsThere(player, LOOKING_AT_FUR))) {
+            return;
         }
-        if (business.buys) {
-            player.interfaceState.closeAllSlots();
-            await buyAll(player, business.buys.fur, business.buys.price);
+        await dialogue(participants, offer(business));
+    }
+    if (business.buys) {
+        player.interfaceState.closeAllSlots();
+        if (await buyAll(player, business.buys.fur, business.buys.price)) {
             await dialogue(participants, [player => [Mood.happy, `Thanks!`]]);
         }
-    } catch {
-        // Gone before the furs were
     }
 };

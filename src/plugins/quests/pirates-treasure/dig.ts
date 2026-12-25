@@ -8,6 +8,7 @@ import { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { waitsThere } from '@plugins/quests/waits-there';
 import { CASKET, COINS, EMERALD, GARDENER, GOLD_RING, QUEST_ID, Stage, stageOf, stateOf, tilesApart, updateState } from './stages';
 
 /**
@@ -100,12 +101,7 @@ const gardenerComes = async (player: Player): Promise<void> => {
 const findTreasure = async (player: Player): Promise<void> => {
     swingSpade(player);
     player.sendMessage('You dig a hole in the ground...');
-    try {
-        await player.delayManager.scriptDelay(DIGGING);
-    } catch {
-        return;
-    }
-    if (stageOf(player) !== Stage.readNote) {
+    if (!(await waitsThere(player, DIGGING)) || stageOf(player) !== Stage.readNote) {
         return;
     }
     // The 22 May 2006 rework's ending (OSRS transcript; 2009scape's TreasureDigPlugin and finish): a little chest,

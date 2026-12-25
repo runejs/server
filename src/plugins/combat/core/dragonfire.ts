@@ -46,6 +46,15 @@ export const drinkAntifire = (player: Player): void => {
 const wearsShield = (player: Player): boolean => player.getEquippedItem('off_hand')?.itemId === ANTI_DRAGON_SHIELD;
 
 /**
+ * What a dragon's fire says of each protection, as the breath leaves it and the shield's before the potion's: a green dragon on a video
+ * of 20 September 2006 (lSV2whAirvY, 0:40, Protect from Magic and no shield), black ones on another of 2 January 2007 (EyrELRk80sI, from
+ * 0:09, the shield and an antifire potion), and the potion's words at the King Black Dragon on 14 September 2006 (7nY0kuIooZk, 0:18).
+ */
+const SHIELD_ABSORBS = 'Your shield absorbs most of the dragon fire!';
+const PRAYERS_RESIST = 'Your prayers resist some of the dragon fire!';
+const POTION_PROTECTS = "Your potion protects you from the heat of the dragon's breath!";
+
+/**
  * The breath of a dragon of the world: thirty at most, fifty when its magic roll beats the player's defence; the
  * anti-dragon shield holds it to five and Protect from Magic to ten; an antifire potion takes fifteen off.
  */
@@ -53,9 +62,10 @@ const chromaticMaxHit = (npc: Npc, player: Player): number => {
     let maxHit = 30;
     if (wearsShield(player)) {
         maxHit = 5;
-        player.sendMessage('Your shield absorbs most of the dragon fire!');
+        player.sendMessage(SHIELD_ABSORBS);
     } else if (isPraying(player, 'protect_from_magic')) {
         maxHit = 10;
+        player.sendMessage(PRAYERS_RESIST);
     } else {
         const attackType = npcDetailsOf(npc)?.combat?.attackType ?? 'slash';
         const attackRoll = roll(npcEffectiveLevel(npc.skills.magic.level), 0);
@@ -68,6 +78,7 @@ const chromaticMaxHit = (npc: Npc, player: Player): number => {
     }
     if (antifireActive(player)) {
         maxHit -= 15;
+        player.sendMessage(POTION_PROTECTS);
     }
     return maxHit;
 };
@@ -76,18 +87,21 @@ const chromaticMaxHit = (npc: Npc, player: Player): number => {
  * Elvarg's breath: seventy at most. The shield takes sixty off, and with it the prayer and the potion three each;
  * without it they take fifteen each.
  */
+// UNVERIFIED (CB-56): that she says nothing of how a player without the shield took her fire, and says both the shield's line and the
+// prayer's to one with both, as Lost City 377 has it (elvarg.rs2). The one film of a player without it at her hides the chatbox
+// (2TJp-tnFyxc, 27 June 2006). A film of her fire on such a player with the chat in view would settle it.
 const elvargMaxHit = (player: Player): number => {
     let maxHit = 70;
     if (wearsShield(player)) {
-        player.sendMessage('Your shield absorbs most of the dragon fire!');
+        player.sendMessage(SHIELD_ABSORBS);
         maxHit -= 60;
         if (isPraying(player, 'protect_from_magic')) {
             maxHit -= 3;
-            player.sendMessage('Your prayers resist some of the dragon fire!');
+            player.sendMessage(PRAYERS_RESIST);
         }
         if (antifireActive(player)) {
             maxHit -= 3;
-            player.sendMessage('Your potion protects you from the heat of the dragon fire!');
+            player.sendMessage(POTION_PROTECTS);
         }
     } else {
         if (isPraying(player, 'protect_from_magic')) {

@@ -103,7 +103,7 @@ describe('a fight in the Wilderness', () => {
 
         expect(scene.truthOf(scene.secondUsername).player.position).toEqual(RESPAWN);
         const loser = (await second.look(1)).chat;
-        expect(loser.some(line => line.text === 'Oh dear you are dead!')).toBe(true);
+        expect(loser.some(line => line.text === 'Oh dear, you are dead!')).toBe(true);
         const winner = (await player.look(3)).chat;
         expect(winner.some(line => /harness2/i.test(line.text))).toBe(true);
         const ground = (await player.look(3)).groundItems;

@@ -47,6 +47,11 @@ export interface CutsceneOptions {
      * the sounds and the words are the watching player's alone all the same.
      */
     openly?: boolean;
+    /**
+     * Called once its last step is over, with the player still on the stage under its camera; they are put back, and freed, when
+     * it is done. For a quest whose scroll stands over the scene until it is closed. Not when the cutscene was cut short.
+     */
+    atEnd?: () => Promise<void>;
 }
 
 /** The NPCs of the world that are playing a part right now. */
@@ -173,6 +178,9 @@ class CutsceneRun {
             }
             if (!this.abortedBy) {
                 await this.playSteps();
+            }
+            if (!this.abortedBy && this.options.atEnd) {
+                await Promise.race([this.options.atEnd(), this.aborted]);
             }
             if (!this.abortedBy && this.fades) {
                 await this.fadeFully('out');

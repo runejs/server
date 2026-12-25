@@ -384,13 +384,13 @@ describe('Romeo & Juliet', () => {
 
     it('takes Romeo to the crypt, where he meets Phillipa, and completes the quest', async () => {
         await goTo(BESIDE_ROMEO);
-        const from = observed.length;
         // What darkens the picture after each tick, and whether the quest's scroll is open
         const light: [number | null, boolean][] = [];
         const { interfaceState } = server();
         const watch = scene.world.tickComplete.subscribe(() =>
             setImmediate(() => light.push([interfaceState.screenOverlayWidget, interfaceState.widgetOpen('screen', QUEST_SCROLL)])),
         );
+        const from = observed.length;
         const said = await talkTo('Romeo');
         watch.unsubscribe();
         expect(said).toContain("Romeo, it's all set.");

@@ -77,14 +77,19 @@ describe("Alfred Grimhand's Barcrawl", () => {
         await time.advance(1);
         return said;
     };
-    /** Waits out a drink: the card signed for this bar, and the player free of the drink's delays. */
-    const drunkAt = async (bar: string) => {
+    /** Waits out a drink: the card signed for this bar, and the player free of the drink's delays. Returns what a box then says. */
+    const drunkAt = async (bar: string): Promise<string[]> => {
         for (let tick = 0; tick < 40 && (!signed().includes(bar) || server().delayManager.isDelayed()); tick++) {
             await time.advance(1);
         }
         await time.advance(2);
+        const { widgets } = await player.interfaces();
+        const box = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])]
+            .filter(widget => widget.visible && widget.text)
+            .map(widget => widget.text!);
         server().interfaceState.closeAllSlots();
         await time.advance(1);
+        return box;
     };
     /** Uses the card on a barkeeper, as a player does. */
     const useCardOn = async (npcId: number): Promise<string> => {
@@ -147,7 +152,7 @@ describe("Alfred Grimhand's Barcrawl", () => {
         const said = await talkTo(384, ['I want to come through this gate.', 'Looks can be deceiving, I am in fact a barbarian.']);
         expect(said).toContain('Oi, whaddya want?');
         expect(said).toContain("Barbarians only. Are you a barbarian? You don't look like one.");
-        expect(said).toContain('The Alfred Grimhand Barcrawl!');
+        expect(said).toContain('I have the perfect challange for you... The Alfred Grimhand Barcrawl!');
         expect(said).toContain('The guard hands you a Barcrawl card');
         expect(said).toContain("When you've done all that, we'll be happy to let you in.");
         expect(quest().progress).toBe(1);
@@ -239,7 +244,8 @@ describe("Alfred Grimhand's Barcrawl", () => {
         expect(sent).toContain('Um... thanks?!');
         expect(signed()).not.toContain('blurberry');
         expect(await useCardOn(BARS.blurberry.npc)).toContain("I'll give you my famous Fire Toad Blast! It'll cost you 10 coins.");
-        await drunkAt('blurberry');
+        // On film nothing is said after his drink
+        expect(await drunkAt('blurberry')).toEqual([]);
         expect(await chat()).toContain('Blurberry signs your card.');
     }, 180_000);
 

@@ -203,13 +203,22 @@ describe('The Restless Ghost', () => {
         expect(server().inventory.has(id('rs:ghosts_skull'))).toBe(true);
         expect(await varbit(2130)).toBe(1);
         expect(await varbit(2128)).toBe(1);
-        // It gets up (restless_skeleton_get_up, RG_skeleton_awake) before it swings at the player
+        // It gets up (restless_skeleton_get_up, RG_skeleton_awake) in the tick of the line, before it swings at the player
+        const told = seen.find(o => messages([o]).includes('The skeleton in the corner suddenly comes to life!'))!.tick;
         expect(npcAnimations(seen, SKELETON_ID)[0]).toBe(SKELETON_GET_UP);
+        expect(seen.find(o => npcAnimations([o], SKELETON_ID).includes(SKELETON_GET_UP))!.tick).toBe(told);
         expect(sounds(seen)).toContain(RG_SKELETON_AWAKE);
         expect((await player.look(6)).entities.some(seen => seen.type === 'npc' && seen.name === 'Skeleton')).toBe(true);
-        // Its attacks sound as its own, RG_skeleton_attack
-        const swung = await time.until({ observation: 'message.PlaySound', where: { soundId: ARMED_SKELETON }, maxTicks: 20 });
-        expect(swung.matched).toBe(true);
+        // Its blows sound as any armed skeleton's
+        if (!sounds(seen).includes(ARMED_SKELETON)) {
+            const until = { observation: 'message.PlaySound', where: { soundId: ARMED_SKELETON }, maxTicks: 20 };
+            seen.push(...(await time.until(until)).observations);
+        }
+        const swung = seen.find(o => sounds([o]).includes(ARMED_SKELETON));
+        expect(swung).toBeDefined();
+        // The fourth tick after the line on film (7_wYkNHq8rs, 12 December 2006, 6:30.3 and 6:32.7), read to a tenth of a second
+        expect(swung!.tick - told).toBeGreaterThanOrEqual(3);
+        expect(swung!.tick - told).toBeLessThanOrEqual(5);
     }, 120_000);
 
     it('leaves the skeleton behind, and is asked before the skull is dropped, in a menu of its own title', async () => {
