@@ -1,7 +1,7 @@
 import type { AreaLeaveAction } from '@engine/action/pipe/area-leave.action';
 import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/config-handler';
-import { setDarkness } from '@engine/interface/fade';
+import { fadeOut, setDarkness } from '@engine/interface/fade';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
@@ -151,10 +151,7 @@ const throwOut = async (player: Player): Promise<void> => {
     try {
         await activeWorld.ticks(2);
         player.playAnimation(UNCONSCIOUS);
-        for (const level of [1, 2, 3, 4] as const) {
-            setDarkness(player, level);
-            await activeWorld.ticks(1);
-        }
+        await fadeOut(player);
         player.teleport(randomBetween(1, 4) <= JAILED_IN_FOUR ? JAIL : OUTSIDE[randomBetween(0, OUTSIDE.length - 1)]);
         await activeWorld.ticks(1);
         player.stopAnimation();

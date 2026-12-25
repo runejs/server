@@ -4,7 +4,7 @@ import type { NpcInteractionAction } from '@engine/action/pipe/npc-interaction.a
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { findShop, widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
-import { setDarkness } from '@engine/interface/fade';
+import { hideInTheDark } from '@engine/interface/fade';
 import { activeWorld } from '@engine/world';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
@@ -41,14 +41,10 @@ const SHIP_MODEL_OFFSET = 18;
 /** How near a dock a player must be to count as at that port. */
 const PORT_RADIUS = 30;
 const SAILING_JINGLE = 'rs:sailing_journey_short';
-/**
- * The voyage tick by tick, as OSRS has it: the darkness each tick shows (fade.ts's levels, 4 black), and the tick the
- * player lands on, in the dark.
- */
 // UNVERIFIED (NS-3): that a fade stands for the voyage is OSRS's. The 2007 wiki has a map with a moving ship for "all
 // nautical travel", but the 435 cache's ship map has no charter ports. A 2006-07 video of a charter would settle it.
-const VOYAGE_DARKNESS = [1, 3, 4, 3, 1, 0] as const;
-const LANDING_TICK = 2;
+/** How long the voyage goes on once the light starts to come back over the other port. */
+const LANDING_TICKS = 2;
 const COINS = 'rs:coins';
 const RING_OF_CHAROS_A = 'rs:ring_of_charos_a';
 const CABIN_FEVER = 'rs:cabin_fever';
@@ -129,20 +125,13 @@ const sail = async (player: Player, to: Port, fare: number): Promise<void> => {
     player.music.jingle(SAILING_JINGLE);
     // The fare is paid: whoever leaves the world on the way has landed when they come back
     const lands = evenIfTheyLeave(player, () => player.teleport(to.dock));
-    for (const [tick, darkness] of VOYAGE_DARKNESS.entries()) {
-        setDarkness(player, darkness);
-        if (tick === LANDING_TICK) {
-            player.sendMessage(`You pay ${fare.toLocaleString('en-US')} coins and sail to ${to.name}.`);
-            lands();
-        }
-        if (tick === VOYAGE_DARKNESS.length - 1) {
-            break;
-        }
+    const landed = await hideInTheDark(player, () => {
+        player.sendMessage(`You pay ${fare.toLocaleString('en-US')} coins and sail to ${to.name}.`);
+        lands();
+    });
+    if (landed) {
         // On the world's clock, as fade.ts paces a fade: a delay run from the dialogue would hold a tick more
-        await activeWorld.ticks(1);
-        if (!activeWorld.playerOnline(player)) {
-            return;
-        }
+        await activeWorld.ticks(LANDING_TICKS);
     }
 };
 

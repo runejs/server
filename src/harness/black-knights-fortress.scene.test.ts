@@ -13,6 +13,8 @@ import { clickInView } from './util/click-in-view';
 
 /** The fade's last cover, solid black. */
 const FULL_BLACK = 317;
+/** What the fade is played in (fade.ts). */
+const FADE = 120;
 
 /**
  * Black Knights' Fortress, as the 7 August 2006 rework has it, played through the client: Sir Amik turning away a
@@ -439,10 +441,10 @@ describe("Black Knights' Fortress", () => {
         expect(await cauldron()).toBe(0);
         const minimap = jest.spyOn(server().outgoingPackets, 'setMinimapState');
         const tabs = jest.spyOn(server().outgoingPackets, 'sendTabWidget');
-        const covers: { tick: number; black: boolean }[] = [];
+        const covers: { tick: number; widget: number }[] = [];
         const coverScreen = server().interfaceState.coverScreen.bind(server().interfaceState);
         jest.spyOn(server().interfaceState, 'coverScreen').mockImplementation((widget, fill) => {
-            covers.push({ tick: scene.world.currentTick, black: widget === FULL_BLACK });
+            covers.push({ tick: scene.world.currentTick, widget });
             return coverScreen(widget, fill);
         });
         const { result: lines, seen } = await observing(async () => {
@@ -455,17 +457,18 @@ describe("Black Knights' Fortress", () => {
         });
         // Black between the throw and the scene, and again at the end; the minimap black and the tabs gone from the throw
         // to the end, not back for a moment in between: three videos of 2007
-        const blacks: number[] = [];
-        covers.forEach((cover, index) => {
-            const lasts = (covers[index + 1]?.tick ?? cover.tick) - cover.tick;
-            if (cover.black && covers[index - 1]?.black) {
-                blacks[blacks.length - 1] += lasts;
-            } else if (cover.black) {
-                blacks.push(lasts);
-            }
-        });
-        // Black from the seventh tick after the throw to the fourteenth (RVpmQL_ZljY, 12 March 2013, 7:13 to 7:18.6; a recording the same)
-        expect(blacks).toEqual([7, 1]);
+        const course = covers.map(({ tick, widget }) => [tick - covers[0].tick, widget]);
+        // The scene is there two ticks into the dark, which runs on over it; the light comes back eight ticks after it began to go
+        // (RVpmQL_ZljY, 12 March 2013, 7:13.6 to 7:18.6), and at the end as soon as the hole is there again (7:40.4)
+        expect(course.slice(0, 3)).toEqual([
+            [0, FADE],
+            [3, FULL_BLACK],
+            [8, FADE],
+        ]);
+        expect(course.slice(3).map(([tick, widget]) => [tick - course[3][0], widget])).toEqual([
+            [0, FADE],
+            [2, FADE],
+        ]);
         expect(minimap.mock.calls.map(([state]) => state)).toEqual([MinimapState.BLACK, MinimapState.BLACK, MinimapState.NORMAL]);
         const tabsBack = tabs.mock.calls.findIndex(([, widget]) => widget !== null);
         expect(tabsBack).toBe(2 * Object.values(tabIndex).length);

@@ -53,45 +53,49 @@ export const darken = async (player: Player): Promise<void> => {
 /** Brings the game view back evenly from black, and takes the overlay away. Settles when it is light. */
 export const lighten = (player: Player): Promise<void> => takeOffAfter(player, coverWithFade(player, FROM_BLACK), FADE_TICKS);
 
-/**
- * Full-screen black overlays in the 435 cache, lightest first: widgets 97, 98 and 96 are a black rectangle over the
- * game view at transparency 200, 150 and 50 (255 is clear), and 317 is solid black. Shown one after another as the
- * walkable screen overlay, they fade the game view out; backwards, they fade it in.
- */
-const FADE_STEPS = [97, 98, 96];
-const BLACK = 317;
+/** Darkens the game view, and settles a tick after it is black: time to change what is behind it. */
+export const fadeOut = async (player: Player): Promise<void> => {
+    await darken(player);
+    await activeWorld.ticks(1);
+};
+
+/** Brings the game view back from black. */
+export const fadeIn = lighten;
+
+/** From the view's starting to go dark until what is behind it changes, and from there until it starts to lighten. */
+const HIDDEN = { AFTER_TICKS: 2, FOR_TICKS: 1 } as const;
 
 /**
- * Fades the game view to black over the next few ticks, one step a tick, and leaves it black. The player can still
- * act; it is a picture, not a modal interface. Paced by the world's clock, so a delay or an open dialogue does not
- * hold it up.
+ * Hides a change, a move to somewhere else say, behind a short dark: it is made two ticks into the darkening, which runs on to black
+ * over it, and a tick later the light comes back. Settles as it starts to. Says whether it was made: a player who has left the world
+ * meanwhile has nothing more happen to them here.
  */
-export const fadeOut = async (player: Player, ticksPerStep: number = 1): Promise<void> => {
-    for (const step of [...FADE_STEPS, BLACK]) {
-        player.interfaceState.coverScreen(step);
-        await activeWorld.ticks(ticksPerStep);
+export const hideInTheDark = async (player: Player, change: () => void): Promise<boolean> => {
+    void darken(player);
+    await activeWorld.ticks(HIDDEN.AFTER_TICKS);
+    if (!activeWorld.playerOnline(player)) {
+        return false;
     }
+    change();
+    await activeWorld.ticks(HIDDEN.FOR_TICKS);
+    void lighten(player);
+    return true;
 };
 
 /**
- * Fades the game view back in from black, one step a tick, and removes the overlay.
+ * Full-screen black overlays in the 435 cache, for a darkness that lasts, lightest first: widgets 97, 98 and 96 are a black
+ * rectangle over the game view at transparency 200, 150 and 50 (255 is clear), and 317 is solid black.
  */
-export const fadeIn = async (player: Player, ticksPerStep: number = 1): Promise<void> => {
-    for (const step of [...FADE_STEPS].reverse()) {
-        player.interfaceState.coverScreen(step);
-        await activeWorld.ticks(ticksPerStep);
-    }
-    player.interfaceState.uncoverScreen();
-};
+const DARKNESS = [97, 98, 96, 317] as const;
 
 /**
  * Leaves the game view darkened at a level, for darkness that lasts (a cave, a snuffed candle): 0 is none, 1 to 3
- * are the fade's steps from lightest, and 4 is black.
+ * are ever darker, and 4 is black.
  */
 export const setDarkness = (player: Player, level: 0 | 1 | 2 | 3 | 4): void => {
     if (level === 0) {
         player.interfaceState.uncoverScreen();
         return;
     }
-    player.interfaceState.coverScreen([...FADE_STEPS, BLACK][level - 1]);
+    player.interfaceState.coverScreen(DARKNESS[level - 1]);
 };

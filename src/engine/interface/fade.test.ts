@@ -1,11 +1,13 @@
 import type { Player } from '@engine/world/actor/player/player';
-import { darken, lighten, setDarkness } from './fade';
+import { darken, hideInTheDark, lighten, setDarkness } from './fade';
 import { InterfaceState } from './interface-state';
 
 /** The world's clock, moved by the tests: each `ticks` waits for so many a `tick()`. */
 const mockWaiting: { ticks: number; resolve: () => void }[] = [];
+let mockOnline = true;
 jest.mock('@engine/world', () => ({
     activeWorld: {
+        playerOnline: () => mockOnline,
         ticks: (ticks: number) => new Promise<void>(resolve => mockWaiting.push({ ticks, resolve })),
     },
 }));
@@ -37,6 +39,7 @@ describe('the fade', () => {
 
     beforeEach(() => {
         mockWaiting.splice(0);
+        mockOnline = true;
         sent = [];
         const outgoingPackets = {
             showScreenOverlayWidget: (widget: number) => sent.push(widget),
@@ -99,5 +102,25 @@ describe('the fade', () => {
         expect(sent).toEqual([...FROM_BLACK, ...TO_BLACK]);
         await tick();
         expect(sent).toEqual([...FROM_BLACK, ...TO_BLACK, NOTHING]);
+    });
+
+    it('hides a change two ticks into it, runs on over it, and starts to come back a tick later', async () => {
+        const hidden = hideInTheDark(player, () => sent.push('changed'));
+        await tick(2);
+        expect(sent).toEqual([...TO_BLACK, 'changed']);
+        await tick();
+        await expect(hidden).resolves.toBe(true);
+        expect(sent).toEqual([...TO_BLACK, 'changed', ...FROM_BLACK]);
+        await tick(3);
+        expect(sent).toEqual([...TO_BLACK, 'changed', ...FROM_BLACK, NOTHING]);
+    });
+
+    it('changes nothing for a player who has left', async () => {
+        const change = jest.fn();
+        const hidden = hideInTheDark(player, change);
+        mockOnline = false;
+        await tick(5);
+        await expect(hidden).resolves.toBe(false);
+        expect(change).not.toHaveBeenCalled();
     });
 });
