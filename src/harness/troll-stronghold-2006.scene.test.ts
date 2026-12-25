@@ -318,26 +318,30 @@ describe('the trolls, as they were in 2006', () => {
         expect(left).toContain(gameId('rs:cell_key_1'));
     });
 
-    it('19: stands up to arrows and spells, and is weak against blows', async () => {
+    it('19: stands up to arrows, and is weak against blows', async () => {
         const troll = npcOf('rs:mountain_troll:1138');
         // Alone with it: another that strikes first would keep the player from it
         scene.world.npcList
             .filter(npc => npc?.exists && npc !== troll && npc.position.level === troll.position.level && npc.key.includes('troll'))
             .forEach(npc => scene.world.deregisterNpc(npc!));
+        /** Of a hundred attacks with what is worn, how many hurt it: by the attack, for a bow is quicker than a sword. */
         const landed = async (hold: () => Promise<void>): Promise<number> => {
             await getAway();
             await hold();
             const { x, y, level } = troll.position;
             await goTo([x + 2, y, level]);
             await player.click(`npc:${troll.worldIndex}`, 'Attack');
-            let hits = 0;
-            for (let tick = 0; tick < 150; tick++) {
+            let [attacks, hits] = [0, 0];
+            for (let tick = 0, due = combatStateOf(self()).nextAttackTick; tick < 300; tick++) {
                 self().skills.setLevel('hitpoints', STURDY);
                 setHitpoints(troll, 90);
                 await time.advance(1);
                 hits += hitpointsOf(troll) < 90 ? 1 : 0;
+                attacks += combatStateOf(self()).nextAttackTick === due ? 0 : 1;
+                due = combatStateOf(self()).nextAttackTick;
             }
-            return hits;
+            expect(attacks).toBeGreaterThan(60);
+            return (hits / attacks) * 100;
         };
         const wear =
             (...items: [string, number][]) =>
@@ -355,9 +359,10 @@ describe('the trolls, as they were in 2006', () => {
             };
         const blows = await landed(wear(['rs:rune_scimitar', 1]));
         const arrows = await landed(wear(['rs:shortbow', 1], ['rs:iron_arrow', 500]));
-        expect(blows).toBeGreaterThan(15);
+        // By their numbers some 87 and 30 of a hundred, before those that land for nothing
+        expect(blows).toBeGreaterThan(65);
         expect(arrows).toBeLessThan(blows / 2);
-    }, 240_000);
+    }, 400_000);
 
     it.each([
         ['Burntmeat in the kitchen, where the drawers are', [2846, 10054, 1], ['Burntmeat'], 3816],
