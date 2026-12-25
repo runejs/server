@@ -35,11 +35,12 @@
     },
     "opens": {
         "___note": "What opens, can be searched and shuts again, by its pair of objects.",
-        "chests": [{ "closed": 375, "open": 378 }, { "closed": 376, "open": 379 }],
+        "chests": [{ "closed": 375, "open": 378 }, { "closed": 376, "open": 379 }, { "closed": 3193, "open": 3194 }],
         "drawers": [
             { "closed": 348, "open": 349 },
             { "closed": 350, "open": 351 },
             { "closed": 352, "open": 353 },
+            { "closed": 3190, "open": 3191 },
             { "closed": 5618, "open": 5619 }
         ],
         "cupboards": [
