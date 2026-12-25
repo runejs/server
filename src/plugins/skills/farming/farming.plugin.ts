@@ -129,6 +129,8 @@ export default {
                 objectIds: PATCHES,
                 itemIds: item,
                 walkTo: true,
+                // Two ticks after the last step, at once from beside it: all of 21 recorded in OSRS
+                scriptArriveDelay: true,
                 handler: used(act, item),
             })),
         ),

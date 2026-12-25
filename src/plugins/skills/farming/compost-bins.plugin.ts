@@ -117,8 +117,8 @@ const takesTomato: objectInteractionActionHandler = ({ player, object }) =>
 export default {
     pluginId: 'rs:compost_bins',
     hooks: [
-        { type: 'item_on_object', objectIds: BINS, itemIds: ROTS, walkTo: true, handler: throwsIn },
-        { type: 'item_on_object', objectIds: BINS, itemIds: 'rs:bucket', walkTo: true, handler: fillsBucket },
+        { type: 'item_on_object', objectIds: BINS, itemIds: ROTS, walkTo: true, scriptArriveDelay: true, handler: throwsIn },
+        { type: 'item_on_object', objectIds: BINS, itemIds: 'rs:bucket', walkTo: true, scriptArriveDelay: true, handler: fillsBucket },
         { type: 'object_interaction', objectIds: BINS, options: 'close', walkTo: true, handler: shuts },
         { type: 'object_interaction', objectIds: BINS, options: 'open', walkTo: true, handler: opens },
         { type: 'object_interaction', objectIds: BINS, options: 'take-tomato', walkTo: true, handler: takesTomato },

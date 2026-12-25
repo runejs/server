@@ -68,7 +68,7 @@ const rubbed: itemInteractionActionHandler = async ({ player }) => {
 export default {
     pluginId: 'rs:amulet_of_nature',
     hooks: [
-        { type: 'item_on_object', objectIds: [...places.keys()], itemIds: AMULET, walkTo: true, handler: attunes },
+        { type: 'item_on_object', objectIds: [...places.keys()], itemIds: AMULET, walkTo: true, scriptArriveDelay: true, handler: attunes },
         { type: 'item_interaction', itemIds: AMULET, options: 'rub', handler: rubbed },
     ],
 } satisfies ContentPlugin;
