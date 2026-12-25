@@ -23,7 +23,10 @@
         "The Khazard prison and its arena: whoever wears a guard's armour, and the cells with the keys (Fight Arena)": [79, 80, 81, 82],
         "The Rogues' Den's maze: Brian O'Richard lets in whoever brings nothing but his jewel": [7256],
         "The temple on the Salve, its cell and the mausoleum's gates: as Priest in Peril goes on": [3444, 3445, 3463, 3489, 3490],
-        "Zanaris' market: a diamond for its keepers": [12045, 12047]
+        "Zanaris' market: a diamond for its keepers": [12045, 12047],
+        "Molly's room with the claw: into it once she has said what is wanted, and out of it once the claw has caught somebody (a random event)": [
+            14982
+        ]
     },
     "stays shut": {
         "Necrovarus' tomb over the Ectofuntus, until Ghosts Ahoy, which is not built": [5244],
@@ -36,6 +39,8 @@
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "Keep Le Faye's front door, from outside: whoever is in can let themselves out": [71, 72],
         "The trolls' stronghold: its storeroom, whose keys a quest gives, and its secret door, until one has come out by it": [3762, 3810],
-        "The Gift of Peace in the Stronghold of Security: a chest, which gives its reward and lets nobody through": [16135]
+        "The Gift of Peace in the Stronghold of Security: a chest, which gives its reward and lets nobody through": [16135],
+        "The plain walls of the Mysterious Old Man's maze, which the cache gives an Open like its doors": [3626],
+        "Prison Pete's: he has the player out by another way once three keys were right": [10818, 10819]
     }
 }

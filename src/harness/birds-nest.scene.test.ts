@@ -1,6 +1,12 @@
 import { findItem } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
-import { RING_NEST_CONTENTS, SEARCHABLE_NESTS, SEED_NEST_CONTENTS, SEED_TAKEN } from '@plugins/skills/woodcutting/birds-nest.constants';
+import {
+    RING_NEST_CONTENTS,
+    SEARCHABLE_NESTS,
+    SEED_NEST_CONTENTS,
+    SEED_TAKEN,
+    WYSONS_NEST_CONTENTS,
+} from '@plugins/skills/woodcutting/birds-nest.constants';
 import { dropNest } from '@plugins/skills/woodcutting/woodcutting.plugin';
 import type { Observation, Until } from './clock';
 import { PlayerChannel } from './player';
@@ -69,6 +75,7 @@ describe("bird's nests", () => {
     describe.each([
         ['a red egg', 'rs:birds_nest_red_egg', ['rs:birds_egg_red']],
         ['seeds', 'rs:birds_nest_seeds', SEED_NEST_CONTENTS.map(entry => entry.item)],
+        ["Wyson's seeds", 'rs:bird_nest', WYSONS_NEST_CONTENTS.map(entry => entry.item)],
         ['a ring', 'rs:birds_nest_ring', RING_NEST_CONTENTS.map(entry => entry.item)],
     ] as const)('a nest holding %s', (_, nestTag, possibleContents) => {
         let scene: Scene;
