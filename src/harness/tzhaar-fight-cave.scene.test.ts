@@ -190,6 +190,7 @@ describe('the TzHaar Fight Cave', () => {
         await goIn();
         await fightTo(1);
         await player.openTab(LOGOUT_TAB);
+        await time.advance(1);
         await player.click(LOGOUT);
         await time.advance(1);
         expect(self()).toBeTruthy();

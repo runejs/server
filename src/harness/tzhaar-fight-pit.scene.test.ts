@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { combatStateOf, hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { currentChampion, isInPitFight } from '@plugins/minigames/tzhaar/fight-pit';
@@ -12,7 +13,8 @@ import type { Lockstep } from './time';
 
 /**
  * The TzHaar Fight Pit (minigames/tzhaar/fight-pit.ts) between two clients: Jagex's manual, article 1990, and two films of March 2007.
- * Each comes in by the vent door from the city; what the screens say is read off the clients.
+ * Each comes in by the vent door from the city; what the screens say is read off the clients. One world for all of it, as the pit is one
+ * for everybody: its round, its pause and its champion go on from one test to the next.
  */
 const BY_THE_DOOR = [
     { x: 2399, y: 5178 },
@@ -22,6 +24,9 @@ const [DOOR_TO_PIT, DOOR_TO_CITY] = [9368, 9369];
 const [ORB, ORB_SCREEN, STOP_VIEWING, ROCK] = [9391, 374, 5, 2626];
 const SWORD = 1277;
 const OVERLAY = 373;
+/** The count of foes as the overlay has it: the client puts the number in as it draws, and "You're the Winner!" at none. */
+const FOES = 'Foes Remaining: %1';
+const FOES_VARP = 560;
 const RED_SKULL = 1;
 const SIGNAL_AFTER = 51;
 const PAUSE = 50;
@@ -44,6 +49,8 @@ describe('the TzHaar Fight Pit', () => {
             .flatMap(widgets => widgets ?? [])
             .filter(({ text, visible, id }) => text && visible && (where === 'chatbox' || id >> 16 === where))
             .map(({ text }) => text!);
+
+    const foes = async (channel: PlayerChannel): Promise<number> => (await channel.varp(FOES_VARP)).value;
 
     const pass = async (channel: PlayerChannel, door: number, done: () => boolean): Promise<void> => {
         const vent = (await channel.look(8)).entities.find(({ type, id }) => type === 'object' && id === door)!;
@@ -79,9 +86,9 @@ describe('the TzHaar Fight Pit', () => {
         await time.advance(2);
     };
 
-    beforeEach(async () => {
+    beforeAll(async () => {
         scene = await Scene.create({ seed: 973 });
-        const placement = { skills: SKILLS, inventory: [SWORD], settings: { autoRetaliateEnabled: false } };
+        const placement = { skills: SKILLS, settings: { autoRetaliateEnabled: false } };
         scene.placePlayer({ at: BY_THE_DOOR[0], ...placement });
         scene.placeSecondPlayer({ at: BY_THE_DOOR[1], ...placement });
         const begun = await scene.begin();
@@ -89,8 +96,23 @@ describe('the TzHaar Fight Pit', () => {
         second = begun.second!;
     }, 240_000);
 
-    afterEach(async () => {
-        await scene.destroy();
+    /** Both back in the city with a sword and no more, whatever became of them, and the pause after a round over. */
+    beforeEach(async () => {
+        for (const [index, player] of [one(), two()].entries()) {
+            const { x, y } = BY_THE_DOOR[index];
+            player.teleport(new Position(x, y, 0));
+        }
+        await time.advance(PAUSE + 2);
+        for (const player of [one(), two()]) {
+            player.inventory.items.forEach((_, slot) => player.inventory.set(slot, slot === 0 ? { itemId: SWORD, amount: 1 } : null));
+            player.skills.setLevel('hitpoints', SKILLS.hitpoints);
+        }
+        await time.advance(1);
+        expect([isInPitFight(one()), isInPitFight(two())]).toEqual([false, false]);
+    }, 120_000);
+
+    afterAll(async () => {
+        await scene?.destroy();
     });
 
     it('takes in two who wait, holds them to the signal, and crowns the last who stands', async () => {
@@ -117,7 +139,8 @@ describe('the TzHaar Fight Pit', () => {
 
         await time.advance(gathered + SIGNAL_AFTER - scene.world.currentTick + 1);
         expect((await shown(second, 'chatbox')).join(' ')).toContain('FIGHT!');
-        expect(await shown(second, OVERLAY)).toEqual(['Current Champion: TzHaar-Xil-Huz', 'Foes Remaining: 1']);
+        expect(await shown(second, OVERLAY)).toEqual(['Current Champion: TzHaar-Xil-Huz', FOES]);
+        expect(await foes(second)).toBe(1);
 
         await first.click((await first.look(3)).entities.find(({ type, name }) => type === 'player' && name)!.ref, 'Attack');
         await time.advance(3);
@@ -135,7 +158,8 @@ describe('the TzHaar Fight Pit', () => {
         expect(await shown(second, OVERLAY)).toEqual([]);
 
         expect(currentChampion()).toMatch(/^JalYt-Ket-/);
-        expect(await shown(first, OVERLAY)).toEqual([`Current Champion: ${currentChampion()}`, "You're the Winner!"]);
+        expect(await shown(first, OVERLAY)).toEqual([`Current Champion: ${currentChampion()}`, FOES]);
+        expect(await foes(first)).toBe(0);
         expect(one().skullIcon).toBe(RED_SKULL);
         expect(tokkul(one())).toBe(0);
 
@@ -169,7 +193,7 @@ describe('the TzHaar Fight Pit', () => {
         await time.advance(2);
         await pass(second, DOOR_TO_PIT, () => inWaitingRoom(two()));
         await time.advance(1);
-        expect((await shown(first, OVERLAY)).at(-1)).toBe("You're the Winner!");
+        expect([(await shown(first, OVERLAY)).at(-1), await foes(first)]).toEqual([FOES, 0]);
 
         one().teleport(one().position.copy().setX(2399).setY(5166));
         await time.advance(2);
