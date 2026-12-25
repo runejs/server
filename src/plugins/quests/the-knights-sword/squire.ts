@@ -1,8 +1,10 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
+import { takeItems } from '@plugins/travel/fare';
 import { BLURITE_SWORD, PORTRAIT, QUEST_ID, Stage, carries, setStage, stageOf } from './stages';
 
 /**
@@ -140,17 +142,12 @@ const start = (player: Player): Parts<Label> => ({
     ],
 });
 
-/** @squire_status_report, at the blurite stage: the new sword banked, carried, worn, or still to be made. */
+/**
+ * @squire_status_report, at the blurite stage: the new sword carried, banked, worn, or still to be made. He takes every one that is in the pack,
+ * and one that is worn, banked or dropped stays the player's: tip.it (31 July 2006, "Getting a second sword") and the RuneScape wiki (21 August
+ * 2006). Lost City 377 has him take a single one, and first send the player to the bank for one that lies there.
+ */
 const swordReport = (player: Player): DialogueTree => {
-    if (player.bank.has(BLURITE_SWORD)) {
-        return [
-            player => [Mood.neutral, `I got a replacement sword made.`],
-            squire => [Mood.happy, `Thank you! Can I have it?`],
-            player => [Mood.neutral, `It's in my bank.`],
-            squire => [Mood.angry, `Well could you go and get it for me then please? Quickly?`],
-            player => [Mood.neutral, `Yeah, okay.`],
-        ];
-    }
     if (carries(player, BLURITE_SWORD)) {
         return [
             player => [Mood.happy, `I have retrieved your sword for you.`],
@@ -158,10 +155,19 @@ const swordReport = (player: Player): DialogueTree => {
             text => `You give the sword to the squire.`,
             execute(() => {
                 // Held still once the box is closed: the dialogue waited on the player
-                if (player.removeFirstItem(BLURITE_SWORD) !== -1) {
+                if (takeItems(player, gameId(BLURITE_SWORD), player.inventory.amount(BLURITE_SWORD)) > 0) {
                     player.setQuestProgress(QUEST_ID, 'complete');
                 }
             }),
+        ];
+    }
+    if (player.bank.has(BLURITE_SWORD)) {
+        return [
+            player => [Mood.neutral, `I got a replacement sword made.`],
+            squire => [Mood.happy, `Thank you! Can I have it?`],
+            player => [Mood.neutral, `It's in my bank.`],
+            squire => [Mood.angry, `Well could you go and get it for me then please? Quickly?`],
+            player => [Mood.neutral, `Yeah, okay.`],
         ];
     }
     if (player.isItemEquipped(BLURITE_SWORD)) {
