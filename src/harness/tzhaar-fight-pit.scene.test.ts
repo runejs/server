@@ -231,6 +231,8 @@ describe('the TzHaar Fight Pit', () => {
 
         await to(755);
         sent().forEach(npc => npc.despawn());
+        // What they had in the air comes in first
+        await time.advance(5);
         one().skills.setLevel('hitpoints', 50);
         await time.advance(5);
         expect(hitpointsOf(one())).toBe(45);
