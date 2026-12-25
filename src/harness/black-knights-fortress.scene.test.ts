@@ -438,9 +438,9 @@ describe("Black Knights' Fortress", () => {
         const tabs = jest.spyOn(server().outgoingPackets, 'sendTabWidget');
         const covers: { tick: number; black: boolean }[] = [];
         const coverScreen = server().interfaceState.coverScreen.bind(server().interfaceState);
-        jest.spyOn(server().interfaceState, 'coverScreen').mockImplementation(widget => {
+        jest.spyOn(server().interfaceState, 'coverScreen').mockImplementation((widget, fill) => {
             covers.push({ tick: scene.world.currentTick, black: widget === FULL_BLACK });
-            coverScreen(widget);
+            return coverScreen(widget, fill);
         });
         const { result: lines, seen } = await observing(async () => {
             await useOn('rs:cabbage', 'Hole', { x: 3031, y: 3507 });
