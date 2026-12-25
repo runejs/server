@@ -106,7 +106,7 @@
             "songId": 27,
             "songName": "Attack 4",
             "musicTabButtonId": 38,
-            "regionIds": [10289]
+            "regionIds": [10289, 10389]
         },
         {
             "songId": 28,
@@ -298,7 +298,7 @@
             "songId": 68,
             "songName": "Cavern",
             "musicTabButtonId": 51,
-            "regionIds": [10388, 10389, 12193]
+            "regionIds": [10388, 12193]
         },
         {
             "songId": 330,
@@ -646,7 +646,7 @@
             "songId": 106,
             "songName": "Expanse",
             "musicTabButtonId": 64,
-            "regionIds": [12852, 12605, 12952]
+            "regionIds": [12852, 12605]
         },
         {
             "songId": 41,
@@ -820,7 +820,7 @@
             "songId": 125,
             "songName": "Garden",
             "musicTabButtonId": 74,
-            "regionIds": [12853, 12953]
+            "regionIds": [12853, 12953, 12952]
         },
         {
             "songId": 22,
@@ -935,7 +935,7 @@
             "songId": 612,
             "songName": "Head To Head",
             "musicTabButtonId": 421,
-            "regionIds": [0]
+            "regionIds": [7504]
         },
         {
             "songId": 190,
@@ -1193,7 +1193,7 @@
             "songId": 66,
             "songName": "Legion",
             "musicTabButtonId": 96,
-            "regionIds": [10039, 10295, 12089]
+            "regionIds": [10039, 10295, 12089, 10139]
         },
         {
             "songId": 631,
@@ -1266,7 +1266,7 @@
             "songId": 13,
             "songName": "Mage Arena",
             "musicTabButtonId": 103,
-            "regionIds": [12348, 12349, 10057]
+            "regionIds": [12349, 10057]
         },
         {
             "songId": 185,
@@ -1471,7 +1471,7 @@
             "songId": 646,
             "songName": "Night of The Vampyre",
             "musicTabButtonId": 454,
-            "regionIds": [14132]
+            "regionIds": [14132, 14385, 14386, 14387]
         },
         {
             "songId": 127,

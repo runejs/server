@@ -319,10 +319,7 @@ describe('the crossbow grapple crossings', () => {
             expect(since(moved.slice(reached + 1))).toEqual(crossing.moves);
             expect(since(all('self.animation', 'id').filter(([, seq]) => Number(seq) > 0))).toEqual(crossing.animations);
             expect(since(all('message.PlaySound', 'soundId'))).toEqual(crossing.sounds);
-            const messages = all('message.ReceiveChatboxMessage', 'message').filter(
-                ([, text]) => !String(text).includes('new music track'),
-            );
-            expect(since(messages)).toEqual(crossing.messages);
+            expect(since(all('message.ReceiveChatboxMessage', 'message'))).toEqual(crossing.messages);
             const roped = crossing.roped.map((r, n) => {
                 const up = ticks.findIndex(t => t.up[n]);
                 return { ...r, up: up - first, down: ticks.findIndex((t, i) => i > up && !t.up[n]) - first };
