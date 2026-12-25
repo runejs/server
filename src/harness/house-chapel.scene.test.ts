@@ -57,10 +57,8 @@ describe("a house's chapel", () => {
         expect(await home.see(Altar.saradomin)).toHaveLength(1);
         expect((await home.see(13259)).length).toBeGreaterThan(0);
         await home.use(15269, 'Build');
-        await home.until(async () => (await home.screen()) === 396);
-        const shown = (await player.interfaces()).widgets.screen!.find(({ id }) => id === ((396 << 16) | 132))!;
         // The third row's picture is the fifth place
-        await player.click(shown.items!.find(({ slot }) => slot === 4)!.ref, 'Build');
+        await home.pick(396, 4);
         await home.until(() => house().rooms[1].pieces.icon === 'guthix_symbol');
         await time.advance(3);
         expect(await home.see(Altar.guthix)).toHaveLength(1);

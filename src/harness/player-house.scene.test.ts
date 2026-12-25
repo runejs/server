@@ -8,6 +8,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { pickPicture } from './util/pick-picture';
 import { SentToPlayer } from './util/sent';
 import { standBeside } from './util/stand-beside';
 
@@ -76,11 +77,6 @@ describe("a player's own house", () => {
         await time.advance(3);
         await use(PORTAL, 'Enter');
         await choose(option);
-    };
-    /** Chooses the picture on this place of the menu that is open. */
-    const pick = async (menu: number, pictures: number, place: number): Promise<void> => {
-        const shown = (await player.interfaces()).widgets.screen!.find(({ id }) => id === ((menu << 16) | pictures))!;
-        await player.click(shown.items!.find(({ slot }) => slot === place)!.ref, 'Build');
     };
     const texts = async (): Promise<string[]> => (await player.interfaces()).widgets.screen!.flatMap(({ text }) => text ?? []);
 
@@ -154,7 +150,7 @@ describe("a player's own house", () => {
         );
         const [planks, nails] = [held(PLANK), held(NAILS)];
         const place = self().inventory;
-        await pick(Screen.pieces, 132, 0);
+        await pickPicture(player, 396, 0);
         await until(() => xp('construction') > 0, 60);
         expect(xp('construction')).toBe(58);
         expect(place.amount(PLANK)).toBe(planks - 2);
@@ -173,12 +169,12 @@ describe("a player's own house", () => {
         await use(15410, 'Build');
         await until(async () => (await screen()) === Screen.pieces);
         // The second row's picture is the third place
-        await pick(Screen.pieces, 132, 2);
+        await pickPicture(player, 396, 2);
         await time.advance(3);
         expect(await chat()).toContain('You need to have a Construction level of 8 to build that.');
         await use(15410, 'Build');
         await until(async () => (await screen()) === Screen.pieces);
-        await pick(Screen.pieces, 132, 0);
+        await pickPicture(player, 396, 0);
         await time.advance(3);
         expect(await chat()).toContain("You don't have the right materials.");
         expect(self().inventory.items).toEqual(before);
@@ -197,13 +193,13 @@ describe("a player's own house", () => {
         await use(15413, 'Build');
         await until(async () => (await screen()) === Screen.fewPieces);
         expect(await texts()).toEqual(expect.arrayContaining(['Brown rug', 'Bolt of cloth: 4', 'Level 65']));
-        await pick(Screen.fewPieces, 106, 1);
+        await pickPicture(player, 394, 1);
         await time.advance(3);
         expect(await objects(13591, 13592, 13593)).toHaveLength(16);
         expect(held(gameId('rs:bolt_of_cloth'))).toBe(3);
         await use(15419, 'Build');
         await until(async () => (await screen()) === Screen.fewPieces);
-        await pick(Screen.fewPieces, 106, 1);
+        await pickPicture(player, 394, 1);
         await time.advance(3);
         expect(await objects(13604)).toHaveLength(8);
         expect([held(gameId('rs:bolt_of_cloth')), held(gameId('rs:oak_plank'))]).toEqual([0, 0]);
@@ -263,12 +259,16 @@ describe("a player's own house", () => {
     });
 
     it('is lived in out of building mode: no hotspots, and doors that open between the garden and the parlour', async () => {
+        const told = jest.spyOn(self().outgoingPackets, 'updateClientConfig');
         await player.openTab(11);
         await time.advance(1);
         await player.click(`widget:${(261 << 16) | 5}`);
         await time.advance(1);
         const tab = (await player.interfaces()).widgets.tabArea ?? [];
-        expect(tab.filter(({ visible, text }) => visible && text).map(({ text }) => text)).toContain('Number Of Rooms: 2');
+        // The client puts the number in by itself, from this varp
+        expect(tab.filter(({ visible, text }) => visible && text).map(({ text }) => text)).toContain('Number Of Rooms: %1');
+        expect(told.mock.calls).toContainEqual([262, 2]);
+        told.mockRestore();
         await player.click(`widget:${(Screen.options << 16) | 1}`);
         await time.advance(5);
         expect(await chat()).toContain('Building mode is now off.');

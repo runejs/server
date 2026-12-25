@@ -12,7 +12,7 @@ describe("a house's workshop", () => {
     const WORKSHOP = { x: 0, y: 1 };
     const PARLOUR = { x: 0, y: 2 };
     const Bench = { work: 13705, clock: 13711, tools: 13699, moreTools: 13700, armour: 13715 };
-    const Screen = { kinds: 397, pieces: 396, chairs: 111, pictures: 132 };
+    const Screen = { kinds: 397, chairs: 111 };
     const SEATED = 4107;
     const WORN_HELM = gameId('rs:dharoks_helm_50');
 
@@ -29,12 +29,7 @@ describe("a house's workshop", () => {
         }
     };
     const bySpot = async (tile: { x: number; y: number }): Promise<void> => home.standIn(WORKSHOP, tile);
-    /** Chooses the picture on this place of the furniture menu. */
-    const pick = async (place: number): Promise<void> => {
-        await home.until(async () => (await home.screen()) === Screen.pieces);
-        const shown = (await player.interfaces()).widgets.screen!.find(({ id }) => id === ((Screen.pieces << 16) | Screen.pictures))!;
-        await player.click(shown.items!.find(({ slot }) => slot === place)!.ref, 'Build');
-    };
+    const pick = (place: number): Promise<void> => home.pick(396, place);
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1911 });
