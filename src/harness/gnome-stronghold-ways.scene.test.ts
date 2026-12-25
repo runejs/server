@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { Conversation } from './util/conversation';
 import { leadsTo } from './util/leads-to';
 
 /**
@@ -89,5 +90,17 @@ describe("the Tree Gnome Stronghold's ways", () => {
         await put([2407, 9813]);
         await click(17222, 'Exit');
         expect(where()).toEqual([2402, 3419]);
+    });
+
+    it.each([
+        ['here', 1293, [2461, 3442]],
+        ['in the Tree Gnome Village', 1294, [2543, 3166]],
+        ['north of Varrock', 1317, [3178, 3504]],
+        ['by the Battlefield of Khazard', 1317, [2554, 3258]],
+    ] as [string, number, Tile][])('has the spirit tree %s turn away whoever has done nothing for the gnomes', async (_, tree, near) => {
+        await put(near);
+        const { ref } = (await player.look(10)).entities.find(e => e.type === 'object' && e.id === tree)!;
+        await clickInView(player, time, ref, 'Talk-to');
+        expect(await new Conversation(player, time).through([])).toContain("The tree doesn't feel like talking.");
     });
 });
