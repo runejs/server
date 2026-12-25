@@ -36,6 +36,7 @@ describe('The Golem', () => {
     const BEFORE_THE_THRONE = { x: 2719, y: 4911 };
     /** Six more stand beside it, and hold nothing. */
     const BOOKCASE = { x: 3366, y: 3332 };
+    const OTHER_SHELF = { x: 3364, y: 3332 };
     const CURATOR = { x: 3257, y: 3449 };
     const DISPLAY_CASE = { x: 3261, y: 3450 };
 
@@ -228,6 +229,11 @@ describe('The Golem', () => {
             await walker.go(BOOKCASE.x, BOOKCASE.y, 1);
             await walker.use('Bookcase', 'Search', { near: BOOKCASE });
             expect(heard('You find nothing of interest.')).toBe(true);
+            // The shelf beside it, which has nothing to do with him
+            expect(await walker.use('Bookcase', 'Search', { near: OTHER_SHELF })).toEqual([
+                "The label on this shelf reads 'Earth Sciences'; however, the helpful books have been taken. It looks like the other students got to them first.",
+            ]);
+            expect(heard('You search through the bookcase...')).toBe(true);
 
             await walker.go(3376, 3429, 4);
             expect(await walker.talk('Elissa', ['I found a letter in the desert with your name on.'])).toEqual([
