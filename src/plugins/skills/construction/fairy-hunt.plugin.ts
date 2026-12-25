@@ -9,6 +9,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { isFree } from '@plugins/combat/core/squares';
+import { besideOf } from './beside';
 import { feelOf, tilesTo } from './fairy-hunt';
 import { type Home, homeOf } from './home';
 import { endGame, offerPrize } from './prizes';
@@ -34,16 +35,6 @@ const When = { SPEAKS: 2, GIVES: 7, HIDES: 11 };
 const STANDS_TICKS = 10;
 
 const ROOM_TILES = 8;
-/** Beside the mushroom, and as near to it as there is room. */
-const besideOf = (player: Player, { x, y, level }: Position): Position => {
-    const near = Array.from({ length: 49 }, (_, i) => new Position(x - 2 + (i % 7), y - 2 + Math.floor(i / 7), level));
-    const free = near.filter(tile => isFree(player, tile));
-    return (
-        free.sort((one, other) => one.distanceBetween(new Position(x, y, level)) - other.distanceBetween(new Position(x, y, level)))[0] ??
-        player.position
-    );
-};
-
 interface Hunt {
     hides?: Position;
     /** How far each was from her when they last felt their stone, or got it. */
@@ -122,7 +113,7 @@ const activate: objectInteractionActionHandler = async ({ player, object }) => {
         callOff(home);
         return;
     }
-    const at = besideOf(player, new Position(object.x, object.y, object.level));
+    const at = besideOf(player, home, object);
     const fairy = await activeWorld.spawnNpc(FAIRY, at, 'SOUTH', 0, home.instance, { respawn: false });
     hunt.fairy = fairy;
     activeWorld.playLocationSound(at, home.instance.instanceId, APPEARS, 1, HEARD);
@@ -165,7 +156,9 @@ const feel: itemInteractionActionHandler = async ({ player }) => {
     player.playAnimation(DANCE);
     takeStones(home);
     endGame(home, 'treasure_hunt', player);
-    const fairy = await activeWorld.spawnNpc(FAIRY, besideOf(player, player.position), 'SOUTH', 0, home.instance, { respawn: false });
+    const fairy = await activeWorld.spawnNpc(FAIRY, besideOf(player, home, player.position, 1), 'SOUTH', 0, home.instance, {
+        respawn: false,
+    });
     await schedule(1);
     fairy.say(`${player.displayName} has found me!`);
     await schedule(STANDS_TICKS);

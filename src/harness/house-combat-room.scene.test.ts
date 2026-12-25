@@ -10,6 +10,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { AtHome, GARDEN } from './util/at-home';
+import { clickInView } from './util/click-in-view';
 
 /** Two players in a house's combat room, each with a client: into each kind of ring and out of it, what it refuses, and a fight to the end. */
 describe("a house's combat room", () => {
@@ -209,11 +210,14 @@ describe("a house's combat room", () => {
         ]);
         // Along it, from either end, until they stand side by side
         const apart = (): number => spot(guest.self)[0] - spot(host.self)[0];
-        for (const who of [host, guest, host, guest]) {
-            if (apart() > 1) {
-                await who.use(Id.beam, 'Stand-on');
-                await time.advance(4);
-            }
+        for (const [who, channel, step] of [
+            [host, player, 1],
+            [guest, friend, -1],
+        ] as const) {
+            const { x, y } = who.self.position;
+            const next = (await who.see(Id.beam)).find(({ at }) => at.x === x + step && at.y === y)!;
+            await clickInView(channel, time, next.ref, 'Stand-on');
+            await time.advance(4);
         }
         expect(apart()).toBe(1);
         host.self.settings.autoRetaliateEnabled = true;

@@ -156,7 +156,7 @@ const guess = async (player: Player, home: Home, now: Played, letters: string[])
     }
     if (game.won) {
         tellAll(home, `Hangman word: ${game.word}! ${player.displayName} is the winner!`);
-        player.music.jingle('game_win');
+        player.music.jingle('rs:game_win');
         endGame(home, 'hangman', player);
         putBack(home);
     } else if (game.lost) {
