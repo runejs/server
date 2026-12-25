@@ -1,5 +1,5 @@
 import { activeWorld } from '@engine/world';
-import { LINK_DEAD_TICKS, Player } from './player';
+import { FINISHED_BY_TICKS, LINK_DEAD_TICKS, Player, holdLostPlayers } from './player';
 
 jest.mock('@engine/world', () => ({ activeWorld: { ticks: jest.fn(() => Promise.resolve()) } }));
 
@@ -35,5 +35,78 @@ describe('a player who is leaving', () => {
         ticks.mockClear();
         await player(Number.POSITIVE_INFINITY).comesToAnEnd();
         expect(ticks).toHaveBeenCalledTimes(LINK_DEAD_TICKS);
+    });
+
+    it('is let go though shutting the box fails', async () => {
+        closeAllSlots.mockImplementationOnce(() => {
+            throw new Error('a listener');
+        });
+        await expect(player(0, true).comesToAnEnd()).resolves.toBeUndefined();
+    });
+});
+
+/** Whatever holds a player whose window was shut, it does not hold them for good. */
+describe('a player whose connection is lost', () => {
+    const ticks = jest.mocked(activeWorld.ticks);
+    const logout = jest.fn();
+    let closes: jest.Mock;
+    const lost = async (is: { delayed?: boolean; box?: boolean; encounter?: boolean }): Promise<void> => {
+        const player: Player = Object.assign(Object.create(Player.prototype), {
+            active: true,
+            _linkDead: false,
+            username: 'somebody',
+            lock: { has: () => is.encounter === true },
+            delayManager: { isDelayed: () => is.delayed === true },
+            interfaceState: { hasModalOpen: () => false, widgetOpen: () => is.box === true, closeAllSlots: closes },
+            logout,
+        });
+        player.connectionLost();
+        for (let turn = 0; turn < 10 * FINISHED_BY_TICKS && logout.mock.calls.length === 0; turn++) {
+            await Promise.resolve();
+        }
+    };
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+        closes = jest.fn();
+    });
+    afterEach(() => holdLostPlayers('test', { keeps: () => false }));
+
+    it('is gone at once when nothing goes on with them', async () => {
+        await lost({});
+        expect(logout).toHaveBeenCalledTimes(1);
+        expect(ticks).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['a script that never lets go', { delayed: true }],
+        ['an encounter without an end', { encounter: true }],
+    ])('is gone after a minute of %s', async (_name, is) => {
+        await lost(is);
+        expect(logout).toHaveBeenCalledTimes(1);
+        expect(ticks).toHaveBeenCalledTimes(LINK_DEAD_TICKS);
+    });
+
+    it('is gone in the end from a death that never finishes', async () => {
+        holdLostPlayers('test', { keeps: () => false, finishes: () => true });
+        await lost({});
+        expect(logout).toHaveBeenCalledTimes(1);
+        expect(ticks).toHaveBeenCalledTimes(FINISHED_BY_TICKS);
+    });
+
+    it('is gone though shutting their box, or what holds them, fails', async () => {
+        closes.mockImplementationOnce(() => {
+            throw new Error('a listener');
+        });
+        await lost({ box: true });
+        expect(logout).toHaveBeenCalledTimes(1);
+        logout.mockClear();
+        holdLostPlayers('test', {
+            keeps: () => {
+                throw new Error('a hold');
+            },
+        });
+        await lost({});
+        expect(logout).toHaveBeenCalledTimes(1);
     });
 });
