@@ -54,6 +54,18 @@ describe('farming', () => {
         hasten(farmOf(me()), minutes);
         await time.advance(12);
     };
+    /** Grown in its four stages of so many minutes, cured whenever it falls ill. */
+    const grows = async ({ object, ref }: typeof HERB, minutes: number): Promise<void> => {
+        for (let stages = 0; stages < 12 && patch(object).stage < 4; stages++) {
+            await later(minutes);
+            if (patch(object).health === 'ill') {
+                await uses('rs:plant_cure', ref);
+                await until(() => patch(object).health === undefined, 12);
+            }
+            expect(patch(object).health).toBeUndefined();
+        }
+        expect(patch(object).stage).toBe(4);
+    };
     const give = (items: Record<string, number>): void =>
         Object.entries(items).forEach(([key, amount]) => me().giveItem({ itemId: gameId(key), amount }));
     /** Raked, whatever has grown on it. */
@@ -119,14 +131,7 @@ describe('farming', () => {
         expect(held('rs:watering_can_1')).toBe(1);
         await time.advance(3);
 
-        for (let stages = 0; stages < 12 && patch(object).stage < 4; stages++) {
-            await later(10);
-            if (patch(object).health === 'ill') {
-                await uses('rs:plant_cure', ref);
-                await until(() => patch(object).health === undefined, 12);
-            }
-            expect(patch(object).health).toBeUndefined();
-        }
+        await grows(ALLOTMENT, 10);
         const experience = me().skills.farming.exp;
         await clickInView(player, time, ref, 'Harvest');
         const harvest = await until(() => patch(object).crop === undefined, 160);
@@ -163,7 +168,7 @@ describe('farming', () => {
 
     it("is a gout tuber planted in a herb patch, and its goutweed picked with a spade at one's side", async () => {
         const { object, ref } = HERB;
-        give({ 'rs:gout_tuber': 1, 'rs:seed_dibber': 1 });
+        give({ 'rs:gout_tuber': 1, 'rs:seed_dibber': 1, 'rs:plant_cure': 4 });
         weeded(object);
         const before = me().skills.farming.exp;
         await uses('rs:gout_tuber', ref);
@@ -173,8 +178,7 @@ describe('farming', () => {
         expect(me().skills.farming.exp - before).toBeCloseTo(105, 0);
         expect(await called(ref)).toContain('Goutweed');
 
-        Object.assign(patch(object), { stage: 4 });
-        await later(0);
+        await grows(HERB, 20);
         await clickInView(player, time, ref, 'Pick');
         expect(said((await time.advance(6)).observations)).toContain('You need a spade to do that.');
         expect(held('rs:goutweed')).toBe(0);
