@@ -204,7 +204,7 @@ describe('a guard outside the jail', () => {
         expect(said).toContain('having your mouth stitched up.');
     });
 
-    // AYgahiNzRkw (18 February 2007) 3:22 and 4:29; ySB0cdJs83U (19 April 2008) 4:17, half a minute of the same fight after it
+    // AYgahiNzRkw (18 February 2007) 3:18 and 4:29; ySB0cdJs83U (19 April 2008) 4:21, half a minute of the same fight after it
     it('shouts at the blow that starts his fight, and not again in it', async () => {
         const shouts: number[] = [];
         const blows: number[] = [];

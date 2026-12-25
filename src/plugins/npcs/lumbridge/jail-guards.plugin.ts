@@ -44,7 +44,7 @@ const struckAt = new WeakMap<Npc, number>();
 
 /**
  * "You will suffer for this!", over a guard's head as the blow that starts his fight lands, and never again in it:
- * AYgahiNzRkw (18 February 2007) 3:22 and 4:29, aCLYSayRErw (29 November 2007) 4:56, and ySB0cdJs83U (19 April 2008) 4:17,
+ * AYgahiNzRkw (18 February 2007) 3:18 and 4:29, aCLYSayRErw (29 November 2007) 4:58, and ySB0cdJs83U (19 April 2008) 4:21,
  * where the fight goes on for half a minute after.
  *
  * UNVERIFIED (CW-108): the films show a blow that hurt each time, and no guard who had struck first; here any blow that finds
