@@ -28,6 +28,11 @@ jest.mock('@engine/config/config-handler', () => ({
     ...jest.requireActual('@engine/config/config-handler'),
     findNpc: (key: string) => mockDetails.get(key) ?? null,
 }));
+// Open ground
+jest.mock('@engine/world/map/line-of-sight', () => ({
+    ...jest.requireActual('@engine/world/map/line-of-sight'),
+    hasLineOfSight: () => true,
+}));
 jest.mock('./projectiles', () => ({ ...jest.requireActual('./projectiles'), fireProjectile: (...shot: unknown[]) => mockFlown(shot[2]) }));
 jest.mock('./hits', () => ({ ...jest.requireActual('./hits'), queueHit: (_: unknown, hit: unknown) => mockHits(hit) }));
 jest.mock('./rolls', () => {
@@ -66,7 +71,14 @@ const fight = (key: string, { away = 1, stats = {} }: { away?: number; stats?: P
     const instance = { instanceId: 'global' };
     const npc = createCombatActor('npc', key).actor;
     const shown = { npc: jest.fn(), player: jest.fn() };
-    Object.assign(npc, { position: HOME.copy(), instance, initialPosition: HOME, playGraphics: shown.npc, isFrozen: () => false });
+    Object.assign(npc, {
+        position: HOME.copy(),
+        instance,
+        initialPosition: HOME,
+        playGraphics: shown.npc,
+        isFrozen: () => false,
+        pathfinding: { canMoveTo: () => true },
+    });
     const player = createCombatActor('player').actor;
     const freeze = jest.fn();
     Object.assign(player, {
@@ -106,7 +118,7 @@ describe('a curse, at one whose stat is lowered already', () => {
     const lowered = { attack: 30, strength: 30, defence: 30 };
 
     it('is held back by a dark wizard, who strikes instead', async () => {
-        const { turn, cast } = fight('rs:dark_wizard:0', { stats: lowered });
+        const { turn, cast } = fight('rs:dark_wizard:4658', { stats: lowered });
         await turn(0.99);
         expect(cast()).toEqual([711]);
     });
@@ -138,7 +150,7 @@ it('is one turn in four of Ahrim’s, whichever of the three', async () => {
 });
 
 it('tells the confused so', async () => {
-    const { turn, told, player } = fight('rs:dark_wizard:0');
+    const { turn, told, player } = fight('rs:dark_wizard:4658');
     await turn(0.99);
     expect([player.skills.get('attack').level, told()]).toEqual([37, ['You feel confused.']]);
 });
@@ -222,8 +234,10 @@ it('cast Weaken as well as their element, the four wizards at the altars', async
 
 /** The import took the reach of a shooter or a caster for one who strikes by hand, and punches flew eight tiles. */
 it('strikes by hand from beside, or two tiles off with a halberd', () => {
+    // One another config stands in for never comes into the world (the Mage Arena's battle mages)
+    const stoodInFor = Object.values(all).map(config => (config as { as?: string }).as);
     const far = Object.keys(all)
-        .filter(key => key.startsWith('rs:'))
+        .filter(key => key.startsWith('rs:') && !stoodInFor.includes(key))
         .flatMap(
             key =>
                 translateNpcServerConfig(key, resolveNpcExtends(all[key], presets)).combat?.attacks?.map(attack => ({ key, ...attack })) ??
