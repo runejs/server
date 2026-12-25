@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { hasRoomForSuit, losesHeart, metalOf, suitOf, suitsKept } from './animator';
 import { SHOTS } from './catapult';
+import { DEFENDERS, bestDefenderOf, nextDefender } from './cyclopes';
 import { isRightFor } from './dummies';
 import { isWarrior, strengthOfAPush } from './entrance';
 import { steadiness } from './kegs';
@@ -155,5 +156,17 @@ describe('the shot put', () => {
 describe("Jimmy's kegs", () => {
     it('stay up the less, the more there are and the more tired one is', () => {
         expect([steadiness(100, 1), steadiness(100, 5), steadiness(20, 5)]).toEqual([95, 75, -5]);
+    });
+});
+
+describe("Kamfreena's cyclopes", () => {
+    const having = (...held: number[]): Player =>
+        ({
+            hasItemInInventory: (id: number) => held.some(place => gameId(DEFENDERS[place]) === id),
+            isItemEquipped: () => false,
+        }) as unknown as Player;
+
+    it('drop the defender after the best one had, bronze to somebody without, and rune again after rune', () => {
+        expect([having(), having(0), having(2, 0), having(6)].map(player => nextDefender(bestDefenderOf(player)))).toEqual([0, 1, 3, 6]);
     });
 });

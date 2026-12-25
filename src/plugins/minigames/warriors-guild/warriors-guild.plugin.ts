@@ -15,6 +15,17 @@ import {
     seesCatapult,
     shieldUp,
 } from './catapult';
+import {
+    CYCLOPES,
+    DEFENDERS,
+    ENCLOSURE,
+    cyclopsDied,
+    goThroughCyclopesDoors,
+    leavesEnclosure,
+    logsInAmongCyclopes,
+    onlyMelee,
+    showDefender,
+} from './cyclopes';
 import { DUMMY_OBJECTS, POSTER, SEEN_FROM, hitDummy, logsInBeside, readPoster, seesDummies } from './dummies';
 import {
     ANIMATION_ROOM_DOORS,
@@ -79,7 +90,8 @@ export default {
             objectIds: ANIMATION_ROOM_DOORS,
             options: 'open',
             walkTo: true,
-            handler: goThroughAnimationRoomDoors,
+            // Two pairs of the same doors: the animation room's, and Kamfreena's on the top floor
+            handler: details => (details.object.level === 0 ? goThroughAnimationRoomDoors(details) : goThroughCyclopesDoors(details)),
         },
         {
             type: 'object_interaction',
@@ -133,5 +145,10 @@ export default {
         { type: 'area_leave', areas: STORE_ROOM, handler: leavesStoreRoom },
         { type: 'player_death_rules', handler: diesUnderKegs },
         { type: 'player_init', handler: logsInBalancing },
+        { type: 'item_on_npc', npcs: 'rs:kamfreena', itemIds: DEFENDERS, walkTo: true, handler: showDefender },
+        { type: 'area_leave', areas: ENCLOSURE, handler: leavesEnclosure },
+        { type: 'player_init', handler: logsInAmongCyclopes },
+        { type: 'npc_death', npcs: CYCLOPES, handler: cyclopsDied },
+        { type: 'combat_modifier', stages: 'maxHit', combatTypes: ['ranged', 'magic'], handler: onlyMelee },
     ],
 } satisfies ContentPlugin;

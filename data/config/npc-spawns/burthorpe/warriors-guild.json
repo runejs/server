@@ -92,5 +92,113 @@
         "movement_radius": 3,
         "face": "WEST",
         "___unverified": "UNVERIFIED (WG-54): the tile. He is in the store room with the kegs (Jagex's manual, 2626), and no recording goes in. A film of 2006-07 or a recording of the room would settle it."
+    },
+    {
+        "npc": "rs:cyclops:4292",
+        "spawn_x": 2851,
+        "spawn_y": 3540,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4292",
+        "spawn_x": 2842,
+        "spawn_y": 3550,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4291",
+        "spawn_x": 2848,
+        "spawn_y": 3551,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4292",
+        "spawn_x": 2854,
+        "spawn_y": 3542,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4291",
+        "spawn_x": 2858,
+        "spawn_y": 3550,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4291",
+        "spawn_x": 2851,
+        "spawn_y": 3535,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4291",
+        "spawn_x": 2855,
+        "spawn_y": 3535,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4292",
+        "spawn_x": 2862,
+        "spawn_y": 3550,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4291",
+        "spawn_x": 2866,
+        "spawn_y": 3544,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___source": "OSRS recording 3276: the tile it came back on after every death"
+    },
+    {
+        "npc": "rs:cyclops:4291",
+        "spawn_x": 2866,
+        "spawn_y": 3552,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (WG-50): the tile. One of the twelve in OSRS recording 3276 by its number, but seen only in passing and never coming back: the middle of where it was seen. A recording of the east end of the floor would settle it."
+    },
+    {
+        "npc": "rs:cyclops:4292",
+        "spawn_x": 2867,
+        "spawn_y": 3543,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (WG-50): the tile. One of the twelve in OSRS recording 3276 by its number, but seen only in passing and never coming back: the middle of where it was seen. A recording of the east end of the floor would settle it."
+    },
+    {
+        "npc": "rs:cyclops:4292",
+        "spawn_x": 2870,
+        "spawn_y": 3553,
+        "spawn_level": 2,
+        "movement_radius": 4,
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (WG-50): the tile. One of the twelve in OSRS recording 3276 by its number, but seen only in passing and never coming back: the middle of where it was seen. A recording of the east end of the floor would settle it."
     }
 ]
