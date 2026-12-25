@@ -2,10 +2,10 @@ import type { playerDeathActionHandler } from '@engine/action/pipe/player-death.
 import { jingleEvents } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { FULL_RUN_ENERGY } from '@engine/world/actor/player/player';
-import { Skill } from '@engine/world/actor/skills';
 import { isPlayer } from '@engine/world/actor/util';
 import { revive } from './core/death';
 import { dropOnDeath } from './core/death-drops';
+import { restoreStats } from './core/effects';
 import { defeatMessage } from './core/pvp';
 import { clearSkull, isSkulled } from './core/skull';
 
@@ -23,7 +23,9 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
         player.music.jingle(jingle);
     }
     const winner = killer && isPlayer(killer) ? killer : undefined;
-    winner?.sendMessage(defeatMessage(player));
+    if (rules.tellKiller !== false) {
+        winner?.sendMessage(defeatMessage(player));
+    }
     if (rules.dropItems) {
         dropOnDeath(player, player.position.copy(), {
             skulled: isSkulled(player),
@@ -34,16 +36,7 @@ const respawn: playerDeathActionHandler = ({ player, killer, rules }) => {
     }
     clearSkull(player);
 
-    player.skills.values.forEach((value, skillId) => {
-        if (!value || skillId === Skill.HITPOINTS) {
-            return;
-        }
-        const level = player.skills.getLevelForExp(value.exp);
-        if (value.level !== level) {
-            player.skills.setLevel(skillId, level);
-            player.outgoingPackets.updateSkill(skillId, level, value.exp);
-        }
-    });
+    restoreStats(player);
 
     // UNVERIFIED (CB-44): the run energy, which is Lost City 377's (player/scripts/death.rs2, healenergy(10000)). A recording with that
     // packet read round a death would settle it.

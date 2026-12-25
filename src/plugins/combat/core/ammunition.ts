@@ -2,6 +2,7 @@ import { findItem } from '@engine/config/config-handler';
 import { type ItemDetails, equipmentIndex, getEquipmentSlot } from '@engine/config/item-config';
 import { random } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import type { Item } from '@engine/world/items/item';
 import type { Position } from '@engine/world/position';
 import { isThrownWeapon } from './weapons';
 
@@ -84,6 +85,16 @@ export const spendAmmunition = (player: Player, ammunition: ItemDetails): number
     return left;
 };
 
+/** Takes over a spent arrow that did not break: true when it dealt with it, and it does not fall (a duel's go back to the archer). */
+export type SpentAmmunitionRule = (player: Player, item: Item) => boolean;
+
+const spentRules = new Map<string, SpentAmmunitionRule>();
+
+/** Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again). */
+export const setSpentAmmunitionRule = (name: string, rule: SpentAmmunitionRule): void => {
+    spentRules.set(name, rule);
+};
+
 /**
  * Where the arrow struck, it may fall for the archer to take back; one in five breaks instead.
  */
@@ -92,5 +103,9 @@ export const dropSpentAmmunition = (player: Player, ammunition: ItemDetails, whe
     if (ammunition.metadata?.breaks === 'always' || random() < BREAK_CHANCE) {
         return;
     }
-    player.instance.spawnWorldItem({ itemId: ammunition.gameId, amount: 1 }, where, { owner: player, expires: SPENT_AMMUNITION_TICKS });
+    const spent: Item = { itemId: ammunition.gameId, amount: 1 };
+    if ([...spentRules.values()].some(rule => rule(player, spent))) {
+        return;
+    }
+    player.instance.spawnWorldItem(spent, where, { owner: player, expires: SPENT_AMMUNITION_TICKS });
 };
