@@ -8795,8 +8795,13 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/512"
             }
-        ]
+        ],
+        "drop_source": "Its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 512 is OSRS's of today); the rest of what it leaves is not written yet"
     },
     "rs:hill_giant": {
         "cache": {

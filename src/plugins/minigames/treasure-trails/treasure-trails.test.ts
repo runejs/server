@@ -136,14 +136,14 @@ describe('who drops them', () => {
         .map(String)
         .filter(name => name.endsWith('.json'));
 
-    it('are the creatures of tip.it, October 2006, and those like them', () => {
+    const droppersOf = (level: string): Set<string> => {
         const droppers = new Set<string>();
         const visit = (node: unknown, key: string): void => {
             if (Array.isArray(node)) {
                 node.forEach(each => visit(each, key));
             } else if (node && typeof node === 'object') {
                 for (const [name, value] of Object.entries(node)) {
-                    if (name === 'drop_table' && (value as { maker?: string }[]).some(({ maker }) => maker === 'rs:clue_scroll_easy')) {
+                    if (name === 'drop_table' && (value as { maker?: string }[]).some(({ maker }) => maker === `rs:clue_scroll_${level}`)) {
                         droppers.add(key);
                     }
                     visit(value, name.startsWith('rs:') ? name : key);
@@ -151,20 +151,21 @@ describe('who drops them', () => {
             }
         };
         files.forEach(name => visit(JSON.parse(readFileSync(join(root, name), 'utf8')), name));
-        const some = [
-            'man',
-            'goblin',
-            'barbarian_woman',
-            'al_kharid_warrior',
-            'thug',
-            'rogue',
-            'farmer',
-            'rock_crab',
-            'h_a_m_guard',
-            'banshee',
-        ];
-        expect(some.filter(name => !droppers.has(`rs:${name}`))).toEqual([]);
-        expect(['guard', 'chicken', 'green_dragon', 'cow'].filter(name => droppers.has(`rs:${name}`))).toEqual([]);
+        return droppers;
+    };
+    const EASY =
+        'man goblin barbarian_woman al_kharid_warrior thug rogue farmer rock_crab h_a_m_guard banshee minotaur minotaur:4406 goblin:4409';
+    const MEDIUM = 'guard guard:678 tribesman jogre ice_warrior paladin catablepon catablepon:4398 catablepon:4399';
+    const HARD = 'green_dragon blue_dragon red_dragon black_dragon greater_demon hellhound jelly ankou cyclops cyclops:4291';
+
+    it.each([
+        ['easy', EASY, `${MEDIUM} ${HARD} chicken cow`],
+        ['medium', MEDIUM, `${EASY} ${HARD} chicken cow`],
+        ['hard', HARD, `${EASY} ${MEDIUM} chicken cow`],
+    ])('are the creatures of tip.it, October 2006, and those like them: %s', (level, some, others) => {
+        const droppers = droppersOf(level);
+        expect(some.split(' ').filter(name => !droppers.has(`rs:${name}`))).toEqual([]);
+        expect(others.split(' ').filter(name => droppers.has(`rs:${name}`))).toEqual([]);
     });
 });
 

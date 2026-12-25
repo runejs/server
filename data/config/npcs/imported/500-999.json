@@ -3545,8 +3545,13 @@
                 "itemKey": "rs:bones",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/128"
             }
-        ]
+        ],
+        "drop_source": "Its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today); the rest of what it leaves is not written yet"
     },
     "rs:ranging_guild_doorman": {
         "cache": {

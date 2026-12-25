@@ -6757,8 +6757,13 @@
                 "itemKey": "rs:bones_big",
                 "frequency": "always",
                 "amount": 1
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/512"
             }
-        ]
+        ],
+        "drop_source": "Its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 512 is OSRS's of today); the rest of what it leaves is not written yet"
     },
     "rs:cyclops:4292": {
         "cache": {
@@ -14184,7 +14189,7 @@
             }
         },
         "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
-        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its medium clue scroll left out: there are no treasure trails. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 101 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {
                 "itemKey": "rs:bones",
@@ -14304,6 +14309,10 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/101",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/101"
             }
         ]
     },
@@ -14375,7 +14384,7 @@
             }
         },
         "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
-        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its medium clue scroll left out: there are no treasure trails. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 101 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {
                 "itemKey": "rs:bones",
@@ -14495,6 +14504,10 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/101",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/101"
             }
         ]
     },
@@ -14566,7 +14579,7 @@
             }
         },
         "___unverified": "UNVERIFIED (SOS-23): how often it casts rather than bites. Weaken itself, from as far as ten tiles, is recorded (OSRS), and that it weakens is tip.it's of 12 October 2006. A film of a long fight would settle it.",
-        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its medium clue scroll left out: there are no treasure trails. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006 have these items; the rates are the OSRS wiki's; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 101 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {
                 "itemKey": "rs:bones",
@@ -14686,6 +14699,10 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "2/101",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_medium",
+                "frequency": "1/101"
             }
         ]
     },
@@ -14963,7 +14980,7 @@
                 "death": 627
             }
         },
-        "drop_source": "tip.it's page of 12 October 2006 has these items, with 5 to 15 iron arrows; the rates are the OSRS wiki's; its easy clue scroll left out: there are no treasure trails. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_source": "tip.it's page of 12 October 2006 has these items, with 5 to 15 iron arrows; the rates are the OSRS wiki's; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 101 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {
                 "itemKey": "rs:bones",
@@ -15060,6 +15077,10 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/101",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/101"
             }
         ],
         "___unverified": "UNVERIFIED (SOS-21): that it does not attack first. tip.it's guide to the Stronghold and the RuneScape wiki of December 2007 say so, tip.it's list of monsters says it does. A film of a low level walking the floor would settle it."
@@ -15127,7 +15148,7 @@
                 "death": 627
             }
         },
-        "drop_source": "tip.it's page of 12 October 2006 has these items, with 5 to 15 iron arrows; the rates are the OSRS wiki's; its easy clue scroll left out: there are no treasure trails. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_source": "tip.it's page of 12 October 2006 has these items, with 5 to 15 iron arrows; the rates are the OSRS wiki's; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 101 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {
                 "itemKey": "rs:bones",
@@ -15224,6 +15245,10 @@
                 "table": "rs:gem_drop_table",
                 "frequency": "1/101",
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/101"
             }
         ],
         "___unverified": "UNVERIFIED (SOS-21): that it does not attack first. tip.it's guide to the Stronghold and the RuneScape wiki of December 2007 say so, tip.it's list of monsters says it does. A film of a low level walking the floor would settle it."
@@ -15618,7 +15643,7 @@
                 "death": 471
             }
         },
-        "drop_source": "tip.it's pages of 12 October 2006 have these items on the level 11, 16 and 25 goblins; the rates are Jagex's own, on the RuneScape wiki. UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
+        "drop_source": "tip.it's pages of 12 October 2006 have these items on the level 11, 16 and 25 goblins; the rates are Jagex's own, on the RuneScape wiki; its clue scroll is one of level 1 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today). UNVERIFIED (SOS-24): that the rates of 2006 were the same. Jagex's word would settle it.",
         "drop_table": [
             {
                 "itemKey": "rs:bones",
@@ -15656,6 +15681,10 @@
                 "frequency": "10/101",
                 "amount": 1,
                 "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_easy",
+                "frequency": "1/128"
             }
         ],
         "___unverified": "UNVERIFIED (SOS-21): that it attacks first is tip.it's of 12 October 2006; the RuneScape wiki of December 2007 has nobody on this floor do so. A film of a low level walking the floor would settle it."
