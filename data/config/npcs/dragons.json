@@ -418,6 +418,7 @@
     },
     "rs:elvarg": {
         "extends": "rs:dragon_base",
+        "___source": "Her 80 hitpoints: tip.it (8 November 2006) and OSRS; Lost City 377 has 120. Counted on zmYEl97Smxs (21 July 2006), 1:46 to 3:44: 52 off her and 0.35 of her bar left, and later 0.25 left and just 20 more to her death.",
         "respawn_time": 100,
         "skills": {
             "hitpoints": 80,
