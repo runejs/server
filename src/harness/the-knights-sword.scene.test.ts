@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { type Heard, listen } from './util/listen';
 
 /**
  * The Knight's Sword played through the client: the squire in Falador's courtyard, Reldo in Varrock's library (the
@@ -33,6 +34,7 @@ describe("The Knight's Sword", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
 
     const server = () => scene.world.findPlayer(scene.username)!;
     const id = (key: string) => findItem(key)!.gameId;
@@ -93,6 +95,7 @@ describe("The Knight's Sword", () => {
         // The White Knights wandering the castle's top floor (level 3) once crashed pathfinding, which looked for a
         // bridge on a level 4 the map does not have; they stay, so the scene shows that is fixed
         ({ player, time } = await scene.begin());
+        heard = listen(time);
         expect(scene.world.npcList.some(npc => npc?.position.level === 3 && npc.name === 'White Knight')).toBe(true);
     }, 240_000);
 
@@ -154,6 +157,7 @@ describe("The Knight's Sword", () => {
         expect(await talkTo('Sir Vyvin', ['Can I distract you for a minute?'])).toContain('... ...you are very odd.');
         vyvin().teleport(new Position(AWAY_FROM_CUPBOARD.x, AWAY_FROM_CUPBOARD.y, AWAY_FROM_CUPBOARD.level));
         await time.advance(1);
+        heard.splice(0);
         await player.click(cupboard(2271), 'Open');
         // The walk round the furniture and 2004scape's arrive delay take a few ticks: until the open cupboard shows
         const searchable = async () =>
@@ -162,6 +166,8 @@ describe("The Knight's Sword", () => {
             await time.advance(1);
         }
         expect(await searchable()).toBe(true);
+        // In silence: 0FDhKi2PoLk (12 March 2013) 6:26.8
+        expect(heard.map(({ id }) => id)).toEqual([]);
 
         // "Sir Vyvin will stop you if he is in the room": the RuneScape wiki, 1 November 2006
         vyvin().haltRandomMovement();
