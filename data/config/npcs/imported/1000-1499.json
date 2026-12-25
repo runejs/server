@@ -7559,36 +7559,33 @@
         "killable": true,
         "respawn_time": 50,
         "skills": {
-            "hitpoints": 50,
-            "attack": 20,
-            "strength": 20,
-            "defence": 20,
-            "ranged": 40
+            "hitpoints": 40,
+            "attack": 30,
+            "strength": 30,
+            "defence": 30
         },
         "offensive_stats": {
             "speed": 6,
-            "attack": 19,
-            "strength": 8,
-            "ranged": 8
+            "attack": 18,
+            "strength": 16
         },
         "defensive_stats": {
-            "stab": 18,
-            "slash": 23,
-            "crush": 27,
-            "magic": 10,
-            "ranged": 19
+            "stab": 36,
+            "slash": 48,
+            "crush": 50,
+            "magic": -4,
+            "ranged": 38
         },
         "animations": {
-            "attack": 426,
-            "defend": 425,
+            "attack": 401,
+            "defend": 404,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 10,
-            "max_range": 20,
+            "max_range": 5,
             "sounds": {
                 "attack": 2567,
                 "defend": 22,
@@ -7756,36 +7753,33 @@
         "killable": true,
         "respawn_time": 50,
         "skills": {
-            "hitpoints": 50,
-            "attack": 20,
-            "strength": 20,
-            "defence": 20,
-            "ranged": 40
+            "hitpoints": 40,
+            "attack": 30,
+            "strength": 30,
+            "defence": 30
         },
         "offensive_stats": {
             "speed": 6,
-            "attack": 19,
-            "strength": 8,
-            "ranged": 8
+            "attack": 18,
+            "strength": 16
         },
         "defensive_stats": {
-            "stab": 18,
-            "slash": 23,
-            "crush": 27,
-            "magic": 10,
-            "ranged": 19
+            "stab": 36,
+            "slash": 48,
+            "crush": 50,
+            "magic": -4,
+            "ranged": 38
         },
         "animations": {
-            "attack": 426,
-            "defend": 425,
+            "attack": 401,
+            "defend": 404,
             "death": 836
         },
         "___unverified": "UNVERIFIED (MT-61): its block's sound is by Lost City 289 alone. A recording, or a film with the game's sound, of somebody fighting one would settle it",
         "combat": {
             "type": "melee",
             "attack_type": "crush",
-            "attack_range": 10,
-            "max_range": 20,
+            "max_range": 5,
             "sounds": {
                 "attack": 2567,
                 "defend": 28,
