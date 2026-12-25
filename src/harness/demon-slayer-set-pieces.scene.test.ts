@@ -742,13 +742,23 @@ describe('Weakened Delrith left too long', () => {
                 npc.despawn();
             }
         }
-        dealDamage(inFight('rs:delrith')!, { damage: 50, source: owner() });
-        await time.advance(3);
+        const brought = inFight('rs:delrith')!;
+        const down = brought.position.copy();
+        dealDamage(brought, { damage: 50, source: owner() });
+        const tiles = new Set<boolean>();
+        for (let tick = 0; tick < 3; tick++) {
+            await time.advance(1);
+            tiles.add(brought.position.equals(down));
+        }
         const weakenedAt = scene.world.currentTick;
         seen.weakened = Boolean(inFight('rs:weakened_delrith'));
         // Unanswered: still weakened a tick short of the hundred, himself again after them
-        await time.advance(Math.max(0, weakenedAt + 96 - scene.world.currentTick));
+        while (scene.world.currentTick < weakenedAt + 96) {
+            await time.advance(1);
+            tiles.add(brought.position.equals(down));
+        }
         seen.stillWeakened = Boolean(inFight('rs:weakened_delrith'));
+        seen.whereHeFell = !tiles.has(false);
         await time.advance(6);
         const risen = inFight('rs:delrith');
         seen.risen = {
@@ -763,7 +773,13 @@ describe('Weakened Delrith left too long', () => {
     });
 
     it("is himself again after a hundred ticks (Lost City's note on OSRS), at full hitpoints and waiting to be struck", () => {
-        expect(seen).toEqual({ weakened: true, stillWeakened: true, risen: { risen: true, full: true, onPlayer: false } });
+        // On the tile he was brought down on all the while (cap1843 t10167 to t10209)
+        expect(seen).toEqual({
+            weakened: true,
+            stillWeakened: true,
+            whereHeFell: true,
+            risen: { risen: true, full: true, onPlayer: false },
+        });
     });
 });
 

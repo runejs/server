@@ -43,6 +43,8 @@ export interface CombatState {
     // A fight content started (turnOn): where it began and how far from there the NPC follows its target, in
     // place of the leash its spawn gives it
     leash?: { x: number; y: number; range: number };
+    // Brought to nothing and not dead (a boss weakened): its fight over, it stays where it is and does not go back to wandering
+    laidLow?: boolean;
     // Who last hit the actor, by name: a player's or an NPC's, who may have left since
     lastHitBy?: string;
     // A player's teleports, which blows in the air do not follow them through

@@ -62,7 +62,7 @@ const box = (player: Player, message: string, held = false): Promise<boolean> =>
 
 /**
  * Weakens a boss brought to nothing: nobody fights it from now on, and the tick after the blow it becomes its weakened form, is heard to,
- * and the player is asked (OSRS recording 1843, t10167 and t10168).
+ * and the player is asked. It does not stir from its tile until it is finished or rises (OSRS recording 1843, t10167 to t10209).
  */
 export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
     for (const actor of [npc, player]) {
@@ -71,6 +71,9 @@ export const weaken = (npc: Npc, player: Player, step: WeakenedStep): void => {
             state.target = null;
         }
     }
+    combatStateOf(npc).laidLow = true;
+    npc.haltRandomMovement();
+    npc.walkingQueue.clear();
     const state: Weakened = { player, boss: npc.key, step, asking: true };
     weakened.set(npc, state);
     void sink(npc, state);
@@ -133,6 +136,8 @@ export const askAgain = async (npc: Npc, player: Player): Promise<void> => {
 /** The boss itself again, at full hitpoints. */
 const healed = (npc: Npc, boss: string): void => {
     npc.changeType(boss);
+    delete combatStateOf(npc).laidLow;
+    npc.resumeWandering();
     combatStateOf(npc).maxHitpoints = npc.skills.hitpoints.level;
     setHitpoints(npc, maxHitpointsOf(npc));
 };
