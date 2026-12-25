@@ -146,7 +146,9 @@ describe("a house's workshop", () => {
         give('rs:broken_arrow', 3);
         const before = xp('fletching');
         for (let left = 2; left >= 0; left--) {
-            await home.useOn('rs:broken_arrow', Bench.armour);
+            // hammering_3
+            expect(await home.hears(() => home.useOn('rs:broken_arrow', Bench.armour))).toEqual([{ id: 2104, delay: 0 }]);
+            expect(await home.box()).toMatch(/You repair the arrow and find it is an? \w+ arrow\.|The arrow breaks beyond repair\./);
             expect(home.held('rs:broken_arrow')).toBe(left);
         }
         const mended = ARROWS.reduce((sum, key) => sum + home.held(key), 0);
