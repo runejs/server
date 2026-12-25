@@ -88,15 +88,26 @@ const gathered = (dye: Dye): string => (dye.colour === 'red' ? 'redberries' : dy
  * (OSRS recordings 90, t5341 to 5342, and 549, t3355 to 3357 and t3360).
  */
 const stirTheCauldron = async (npc: Npc): Promise<void> => {
-    const [place] = [...BY_THE_CAULDRON].sort((a, b) => npc.position.distanceBetween(a) - npc.position.distanceBetween(b));
-    if (!npc.position.equals(place)) {
+    const places = [...BY_THE_CAULDRON].sort((a, b) => npc.position.distanceBetween(a) - npc.position.distanceBetween(b));
+    const isThere = (): boolean => places.some(place => npc.position.equals(place));
+    if (!isThere()) {
         npc.haltRandomMovement();
         npc.face(null);
         npc.walkingQueue.clear();
-        npc.pathfinding.walkTo(place, { pathingSearchRadius: WALK_TICKS });
+        npc.pathfinding.walkTo(places[0], { pathingSearchRadius: WALK_TICKS });
         try {
-            for (let tick = 0; tick < WALK_TICKS && !npc.position.equals(place); tick++) {
+            let inTheWay = false;
+            for (let tick = 0; tick < WALK_TICKS && !isThere(); tick++) {
+                const from = npc.position.copy();
                 await npc.tickQueue.requestTicks({ ticks: 1 });
+                // Somebody stands where she would step, as whoever asked her may: she goes round them, to whichever side is free
+                inTheWay ||= npc.position.equals(from);
+                const step = places.map(place => npc.pathfinding.naiveStep(npc.position, place)).find(step => step !== null);
+                if (inTheWay && !isThere() && step) {
+                    npc.walkingQueue.clear();
+                    npc.walkingQueue.valid = true;
+                    npc.walkingQueue.add(step.x, step.y);
+                }
             }
             await npc.tickQueue.requestTicks({ ticks: 1 });
         } catch {

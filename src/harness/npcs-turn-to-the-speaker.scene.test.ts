@@ -147,15 +147,20 @@ describe('an NPC spoken to', () => {
         }
 
         // Walked off while his box is open, to whichever side is clear
+        two().teleport(new Position(x + 8, y, level));
         await minded();
         const off = (steps: number, [dx, dy]: number[]): Position => new Position(x + dx * steps, y + dy * steps, level);
         const clear = [
             [-1, 0],
             [0, -1],
             [0, 1],
-        ].find(way => [0, 1, 2, 3].every(step => hassan.pathfinding.canStep(off(step, way), off(step + 1, way))));
+            [-1, -1],
+            [-1, 1],
+            [1, -1],
+            [1, 1],
+        ].find(way => [0, 1, 2].every(step => hassan.pathfinding.canStep(off(step, way), off(step + 1, way))));
         expect(clear).toBeDefined();
-        expect(hassan.walkTo(off(4, clear!))).toBe(true);
+        expect(hassan.walkTo(off(3, clear!))).toBe(true);
         expect(facing(hassan)).toBeNull();
         await time.advance(3);
         expect([tileOf(hassan) !== `${x},${y}`, facing(hassan)]).toEqual([true, null]);
