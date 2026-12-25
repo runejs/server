@@ -1,5 +1,6 @@
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
+import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
@@ -7,7 +8,9 @@ import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { statRandom } from '@engine/world/skill-util/stat-random';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { showStage, stageStillThere } from '@plugins/objects/staged-object';
+import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import type { LandscapeObject } from '@runejs/filestore';
 import { SURROUNDINGS, addFavour, cleanupOf, hideFavour, isAbout, keepVillage, showFavour } from './favour';
 import { wieldedMachete } from './machetes';
@@ -150,12 +153,15 @@ const hack = async (player: Player, object: LandscapeObject, kind: Jungle): Prom
             player.playSound('rs:sound/machete_fail');
             player.skills.addExp('woodcutting', FAILED_XP);
         }
+        // Theirs, whether or not they have turned to something else meanwhile, or left
+        const earned = evenIfTheyLeave(player, () => {
+            if (cut) {
+                giveOrDrop(player, { itemId: gameId(kind.spar), amount: 1 });
+                addFavour(player, kind.favour);
+            }
+        });
         const stayed = await nextTick(player, AFTER_THE_BLOW);
-        if (cut) {
-            // Theirs, whether or not they have turned to something else meanwhile
-            player.giveItem(kind.spar);
-            addFavour(player, kind.favour);
-        }
+        earned();
         if (!stayed) {
             return;
         }

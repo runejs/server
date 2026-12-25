@@ -5,7 +5,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
-import { onDoorAxis, walkThroughDoubleDoor } from '@plugins/objects/doors/walk-through-door';
+import { onDoorAxis, onTheirTurn, walkThroughDoubleDoor } from '@plugins/objects/doors/walk-through-door';
 import { cleanupOf } from './favour';
 import { asks, choose, say, says } from './talk';
 
@@ -32,6 +32,12 @@ const goThrough = ({ player, object }: ObjectInteractionAction): Promise<void> =
 
 const payAndGoIn = async (action: ObjectInteractionAction): Promise<void> => {
     const { player } = action;
+    // A box is answered between two ticks: paid as they step in, so that nobody pays who has left meanwhile
+    try {
+        await onTheirTurn(player);
+    } catch {
+        return;
+    }
     const purse = player.inventory.findIndex(gameId(STICKS));
     const held = purse === -1 ? 0 : player.inventory.amountInStack(purse);
     if (held < PRICE) {

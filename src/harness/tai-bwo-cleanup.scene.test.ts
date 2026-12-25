@@ -18,6 +18,7 @@ type Tile = [x: number, y: number];
 const FAVOUR = 377;
 const BUSH: Tile = [2807, 3075];
 const FENCE: Tile = [2806, 3074];
+const SPARS = ['rs:thatch_spar_light', 'rs:thatch_spar_med', 'rs:thatch_spar_dense'].map(key => gameId(key));
 
 describe("Tai Bwo Wannai's cleanup", () => {
     let scene: Scene;
@@ -304,5 +305,25 @@ describe("Tai Bwo Wannai's cleanup", () => {
         ]);
         expect(self().inventory.has(gameId('rs:relicym_s_balm_1'))).toBe(true);
         victim.despawn();
+    });
+
+    it('has the spar and the favour of a section cut saved with a player who leaves the world in that very tick', async () => {
+        await equip('rs:machete');
+        await goTo(2808, 3076);
+        const me = self();
+        cleanupOf(me).points = 0;
+        const { exp } = me.skills.woodcutting;
+        const roll = jest.requireActual<typeof import('@engine/world/skill-util/stat-random')>('@engine/world/skill-util/stat-random');
+        jest.spyOn(roll, 'statRandom').mockReturnValue(true);
+        // Any of the light jungle that is not cut to the ground, for the first bush may still be
+        const standing = (await player.look(6)).entities.find(
+            ({ type, id }) => type === 'object' && id !== undefined && id >= 9010 && id < 9014,
+        );
+        await click(standing!.id!, [standing!.at.x, standing!.at.y], 'Hack');
+        await until('the cut', () => me.skills.woodcutting.exp > exp);
+        const spars = (): number => me.inventory.items.filter(item => item && SPARS.includes(item.itemId)).length;
+        expect([spars(), cleanupOf(me).points]).toEqual([0, 0]);
+        me.logout();
+        expect([spars(), cleanupOf(me).points]).toEqual([1, 3]);
     });
 });
