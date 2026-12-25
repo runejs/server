@@ -202,7 +202,8 @@ describe('Farming and Brewing, click by click', () => {
     it('makes a scarecrow, from the sack to the flower patch, and fills a can', async () => {
         const { x, y } = { x: 3014, y: 3296 };
         q.give({ 'rs:empty_sack': 1, 'rs:bronze_spear': 1, 'rs:watermelon': 1 });
-        await q.goTo(freeTileAround(q.me(), new Position(x, y, 0), 1, 2)!);
+        // On the bale's side of the fence: from the tiles beyond it there is no way to the bale
+        await q.goTo({ x, y: y - 2 });
         await q.uses('rs:empty_sack', `object:8713@${x},${y}`);
         await until(() => q.held('rs:hay_sack') === 1, 15);
         await q.uses('rs:bronze_spear', itemRef('rs:hay_sack'));
