@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Stage as Ali, QUEST_ID as PRINCE_ALI } from '@plugins/quests/prince-ali-rescue/stages';
 import { QUEST_ID as ROMEO_AND_JULIET, Stage as Romeo } from '@plugins/quests/romeo-and-juliet/stages';
 import { QUEST_ID as VAMPIRE_SLAYER, Stage as Vampire } from '@plugins/quests/vampire-slayer/stages';
+import { QUEST_ID as IMP_CATCHER, talkToGrayzag } from './imp-catcher/imp-catcher.plugin';
 import { talkToLeela } from './prince-ali-rescue/leela';
 import { talkToFatherLawrence } from './romeo-and-juliet/father-lawrence';
 import { talkToDraul, talkToPhillipa } from './romeo-and-juliet/juliets-house';
@@ -107,6 +108,14 @@ const PEOPLE: Record<string, Line[]> = {
             },
         ].map(line => ({ who: 'Phillipa', talk: talkToPhillipa, ...line })),
     ],
+    [IMP_CATCHER]: [
+        { stage: 0, says: "grayzag: Not now, I'm trying to concentrate on a very difficult spell!" },
+        {
+            stage: 1,
+            says: "grayzag: You're a fool, Harness. Do you really think you'll find four imps out of thousands? Good luck. Ha!",
+        },
+        { stage: 'complete' as const, says: 'grayzag: So you think finding those beads makes you clever, do you?' },
+    ].map(line => ({ who: 'Wizard Grayzag', talk: talkToGrayzag, ...line })),
     [VAMPIRE_SLAYER]: [
         {
             who: 'Dr Harlow',
