@@ -24,14 +24,18 @@ import { farPlace } from './core/thrown';
  * player is on film (HpmsgVshwxg, 23 June 2007, at 4:27: "Ah, ..., just the person I need!", from one in a brown hat, which of all who
  * come is his).
  *
- * UNVERIFIED (MR-64): his words there for 2006, that he says nothing to one with the wrong meat, what one with the whole outfit gets
- * (the mime's 500 coins; the RuneScape wiki of 2007 has coins or gems), and that a pheasant is back at once. A film of 1 February 2007
- * (X6OcjbMRVdw) would settle most.
+ * What he asks for, his thanks and the box at the end are on a film of 1 February 2007 (X6OcjbMRVdw), where one who logs in there is asked
+ * again.
+ *
+ * UNVERIFIED (MR-64): what he says besides, which is OSRS's; that he says nothing to one with the wrong meat; what the box calls the hat and
+ * the top; what one with the whole outfit gets (the mime's 500 coins; the RuneScape wiki of 2007 has coins or gems); and that a pheasant is
+ * back at once.
  */
 const KEY = 'forester';
 const FORESTER = 'rs:freaky_forester';
 const PORTAL = 'rs:object/8972';
-const LEDERHOSEN = ['hat', 'top', 'shorts'];
+/** Each piece, and what it is in the box that goes with it. */
+const LEDERHOSEN: Record<string, string> = { hat: 'a lederhosen hat', top: 'a lederhosen top', shorts: 'lederhosen legs' };
 /** The meat of the bird he asked for, and of another. */
 const RIGHT = 'rs:raw_pheasant';
 const WRONG = 'rs:raw_pheasant:6179';
@@ -39,6 +43,7 @@ const WRONG = 'rs:raw_pheasant:6179';
 const TAILS: Record<string, number> = { 'rs:pheasant': 1, 'rs:pheasant:2460': 2, 'rs:pheasant:2461': 3, 'rs:pheasant:2462': 4 };
 const PHEASANTS = Object.keys(TAILS);
 const isPheasant = (actor: Actor): actor is Npc => isNpc(actor) && PHEASANTS.includes(actor.key);
+const NUMBERS = ['no', 'one', 'two', 'three', 'four'];
 const FEWEST_ASKED = 2;
 const HITPOINTS = 5;
 const ROAMS = 5;
@@ -74,14 +79,9 @@ const huntOf = (player: Player): Hunt | undefined => {
 
 const newHunt = (player: Player): Hunt => {
     const tails = FEWEST_ASKED + Math.floor(random() * (PHEASANTS.length - FEWEST_ASKED + 1));
-    const which = oneOf([
-        `Could you kill the pheasant with ${tails} tails, please?`,
-        `Can you kill the ${tails}-tailed pheasant please.`,
-        `I need you to kill a pheasant that has ${tails} tails.`,
-    ]);
     return {
         tails,
-        asks: `Hey there, ${player.displayName}. ${which} Bring me the raw pheasant when you're done.`,
+        asks: `Hey there ${player.displayName}. Can you kill the ${NUMBERS[tails]} tailed pheasant please. Bring me the raw pheasant when you're done.`,
         killed: false,
         done: false,
     };
@@ -114,11 +114,11 @@ addRandomEvent(
                 stay.goesTo(farPlace());
                 return () => undefined;
             }
-            const missing = LEDERHOSEN.filter(piece => !owns(player, `rs:lederhosen_${piece}`));
+            const missing = Object.keys(LEDERHOSEN).filter(piece => !owns(player, `rs:lederhosen_${piece}`));
             const piece = missing.length > 0 ? oneOf(missing) : undefined;
             return back => {
                 things(piece ? single(`rs:lederhosen_${piece}`) : FOR_ONE_WHO_HAS_ALL)(back);
-                void says(back, Mood.happy, `You get ${piece ? `a lederhosen ${piece}` : 'some coins'} for your help, many thanks!`);
+                void says(back, Mood.happy, `You get ${piece ? LEDERHOSEN[piece] : 'some coins'} for your help, many thanks!`);
             };
         },
     }),
@@ -146,7 +146,7 @@ const talksTo = (player: Player): Promise<boolean> | undefined => {
     }
     if (hunt.killed && take(player, RIGHT)) {
         hunt.done = true;
-        return says(player, Mood.happy, `Thanks, ${player.displayName}, you may use the portal to leave the area now.`);
+        return says(player, Mood.happy, `Thanks, ${player.displayName}, you may leave the area now.`);
     }
     if (take(player, WRONG)) {
         leaves.does(player, KEY, 'wrong');

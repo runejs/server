@@ -80,7 +80,7 @@ describe('the forester and the frogs', () => {
         expect(lines(await until(() => !inTheWorld(), 12))).toEqual(['Ah, Harness, just the person I need!']);
         const asked = (await talk.until("Bring me the raw pheasant when you're done.", 8)).join(' ');
         await talk.click('Click here to continue');
-        return Number(/(\d)[ -]tail/.exec(asked)![1]);
+        return ['one', 'two', 'three', 'four'].indexOf(/(\w+) tailed/.exec(asked)![1]) + 1;
     };
     /** One blow, which is all it takes, and its meat picked up. */
     const kill = async (tails: number): Promise<void> => {
@@ -115,7 +115,7 @@ describe('the forester and the frogs', () => {
         await kill(tails);
         expect(held('rs:raw_pheasant')).toBe(1);
         await clickNpc(forester(), 'Talk-to');
-        await talk.until('you may use the portal to leave the area now.', 20);
+        await talk.until('you may leave the area now.', 20);
         expect(held('rs:raw_pheasant')).toBe(0);
         await clickInView(player, time, `object:${PORTAL}`, 'Enter');
         await until(inTheWorld, 30);
