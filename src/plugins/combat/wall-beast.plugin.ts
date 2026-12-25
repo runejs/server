@@ -18,10 +18,10 @@ import { npcStrategy } from './core/strategies/npc';
  *
  * Recorded (r227, two repels by research's own player and five kills by another; research/SLAYER-FAMILIES.md): the
  * trigger on the end-of-tick tile and the dropped route, the repel two ticks later with its message, 1805 and the
- * foiled sound 895, the beast's first claw two ticks after that, its return to the wall 18 ticks after the repel or its
+ * foiled sound 895 (the player's own, 3 of 3), the beast's first claw two ticks after that, its return to the wall 18 ticks after the repel or its
  * last swing (1801), that it never leaves the wall (its config's max_range of 0), and the hole back two ticks after the beast falls (its death_ticks and the hole's respawn_time).
  *
- * The grab is recorded once (rsprox 1441 ticks 1235 to 1247): two ticks after the player ends one on the tile, with its line and 893;
+ * The grab is recorded once (rsprox 1441 ticks 1235 to 1247): two ticks after the player ends one on the tile, with its line and 893, which they alone hear;
  * the hold from the next tick, and the ninth after the grab it lets go with the damage, 15 there. The damage is the wiki's 18 at most as
  * 2009scape rolls it (1 to 18). A hole reaches for a player who arrives on its tile, not one already standing there when it came
  * back (no source settles it; otherwise a player without a helmet would be caught again as soon as they were let go).
@@ -86,7 +86,7 @@ const grab = async (hole: Npc, player: Player): Promise<void> => {
     hole.face(player, false);
     player.sendMessage(GRABBED);
     hole.playAnimation(GRAB.beast);
-    hole.playSound(GRAB.sound);
+    player.playSound(GRAB.sound);
     player.playAnimation(GRAB.player);
     player.delayManager.applyDelay(HELD_TICKS).catch(() => undefined);
     if (!(await wait(hole, 1))) return;
@@ -106,7 +106,7 @@ const drawnOut = async (hole: Npc, player: Player): Promise<void> => {
     combatStateOf(hole).maxHitpoints = hole.skills.hitpoints.level;
     hole.face(player, false);
     hole.playAnimation(FOILED);
-    hole.playSound(FOILED_SOUND);
+    player.playSound(FOILED_SOUND);
     // On the beast's own count of turns, which is what its fights are marked by (combat-state.ts)
     const out = hole.tickQueue.currentTick;
     // A fight started from a wait swings in that same turn: an actor's queue lands before it acts

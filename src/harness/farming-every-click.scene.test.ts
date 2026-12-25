@@ -67,6 +67,8 @@ describe('Farming and Brewing, click by click', () => {
         scene.placePlayer({ at: FARM, skills: { farming: 99, cooking: 99, hitpoints: 99, woodcutting: 60 } });
         ({ player, time } = await scene.begin());
         q = quester(scene, player, time);
+        // By the calquat, and whoever is bitten fights back and picks no more
+        scene.world.npcList.filter(npc => npc?.key === 'rs:jungle_spider').forEach(npc => npc?.despawn());
         await time.advance(2);
     }, 300_000);
 

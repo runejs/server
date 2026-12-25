@@ -9,8 +9,8 @@ import { Scene } from './scene';
  * tile and on. Recorded (r227): the route ends there, and two ticks later a spiny helmet repels the beast, which comes
  * out (1805, the foiled sound 895), claws two ticks after that at a player still in reach, goes back into the wall
  * (1801) 18 ticks after the repel if nobody fights it, and is a hole again two ticks after it falls. Without the helmet
- * (not recorded; 2009scape's numbers): the player is caught and held for 8 ticks, can't walk away, and is let go with
- * up to 18 damage; the hole stays a hole.
+ * (recorded once, rsprox 1441 ticks 1235 to 1247): the player is caught, told so, and held for 9 ticks, can't walk away, and is let go with up to 18
+ * damage; the hole stays a hole.
  */
 const FRONT = { x: 3222, y: 3218 };
 const HOLE_AT = { x: FRONT.x, y: FRONT.y + 1 };
@@ -84,7 +84,7 @@ describe('a wall beast, a player with a spiny helmet who walks on', () => {
     it('is repelled two ticks after the player stops there, and comes out of the wall', () => {
         expect(repelled - arrived).toBe(2);
         expect(of(seen, 'npc.animation').find(o => o.animation === FOILED)?.tick).toBe(repelled);
-        expect(of(seen, 'message.PlaySoundAtPosition').some(o => o.soundId === FOILED_SOUND && o.tick === repelled)).toBe(true);
+        expect(of(seen, 'message.PlaySound').some(o => o.soundId === FOILED_SOUND && o.tick === repelled)).toBe(true);
         expect(namesOut).toContain('Wall Beast');
         expect(namesOut).not.toContain('Hole in the wall');
     });
