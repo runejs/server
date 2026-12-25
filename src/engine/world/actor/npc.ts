@@ -209,7 +209,9 @@ export class Npc extends Actor {
             this.mindsNobody();
             return;
         }
-        const near = player.inWorld && player.position.level === this.position.level;
+        // One in the player's own instance is with them wherever they are; any other only in the same copy of the place
+        const together = this.instance === player.instance || this.instance === player.personalInstance;
+        const near = player.inWorld && together && player.position.level === this.position.level;
         if (near && look === null) {
             // Over a counter this look is all there is: the distance ends it in the next turn
             super.face(player, false, false, false);
