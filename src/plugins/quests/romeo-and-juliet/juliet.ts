@@ -190,12 +190,19 @@ const drinksThePotion = async (player: Player): Promise<void> => {
     }
 };
 
+/** Once the quest is done: Lost City 377's juliet_postquest, and Old School's transcript. */
+const leftInTheCrypt: DialogueTree = [
+    juliet => [Mood.angry, `I sat in that cold crypt for ages waiting for Romeo.`],
+    juliet => [Mood.angry, `That useless fool never showed up.`],
+    juliet => [Mood.angry, `And all I got was indigestion.\nI am done with men like him.`],
+    juliet => [Mood.angry, `Now go away before I call my father!`],
+];
+
 export const talkToJuliet: npcInteractionActionHandler = async ({ player, npc }) => {
     const stage = stageOf(player);
     const talk = (tree: DialogueTree) => dialogue([player, { npc, key: 'juliet' }], tree);
     if (stage === 'complete') {
-        // UNVERIFIED (MR-94): 2009scape's words alone. A film would settle it.
-        await talk([juliet => [Mood.angry, `Oh, Romeo, that no good scoundrel!`]]);
+        await talk(leftInTheCrypt);
     } else if (stage === Stage.notStarted) {
         await talk(notStarted(player, npc));
     } else if (stage === Stage.spokenRomeo) {

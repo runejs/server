@@ -469,4 +469,15 @@ describe('Romeo & Juliet', () => {
         expect(await julietHidden()).toBe(0);
         expect(server().position.distanceBetween(new Position(BESIDE_ROMEO.x, BESIDE_ROMEO.y, 0))).toBeLessThan(10);
     }, 240_000);
+
+    it('leaves Juliet done with Romeo, and with men like him', async () => {
+        server().interfaceState.closeAllSlots();
+        await time.advance(2);
+        await goToNpc(JULIETS);
+        const said = await talkTo('Juliet');
+        expect(said).toContain('I sat in that cold crypt for ages waiting for Romeo.');
+        expect(said).toContain('That useless fool never showed up.');
+        expect(said).toContain('And all I got was indigestion. I am done with men like him.');
+        expect(said).toContain('Now go away before I call my father!');
+    }, 120_000);
 });
