@@ -12,10 +12,7 @@ import { Stage, setStage, stageOf } from './stages';
  */
 const LEAVES = { left: 3489, right: 3490, leftOpen: 3491, rightOpen: 3492 };
 
-/**
- * UNVERIFIED (CQ-69): that a knock is heard. The cache has a knock_knock, made for this quest by its place among the sounds; Lost
- * City plays none, and all five films have talk or music over it. A film with the game's own sound would settle it.
- */
+/** Heard on SkUOcFQUtMo (3 March 2013), 3:23 and 6:19. */
 const KNOCK = 'rs:sound/knock_knock';
 
 const blue = (text: string): string => `<col=000080>${text}</col>`;
