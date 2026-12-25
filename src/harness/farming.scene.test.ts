@@ -47,7 +47,8 @@ describe('farming', () => {
         await player.click(ref, menu.find(({ option }) => option.startsWith('Use'))!.option);
     };
     /** What the player's own client has the patch called. */
-    const called = async (ref: string): Promise<string> => (await player.menuFor(ref)).menu.map(({ option }) => option).join(' | ');
+    const called = async (ref: string): Promise<string> =>
+        (await player.menuFor(ref)).menu.map(({ option, target }) => `${option} ${target}`).join(' | ');
     /** So much later, by the world's clock. */
     const later = async (minutes: number): Promise<void> => {
         hasten(farmOf(me()), minutes);
