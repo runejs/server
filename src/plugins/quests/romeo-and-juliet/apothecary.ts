@@ -92,7 +92,10 @@ const brewsPotions = (player: Player): DialogueTree => [
 
 /**
  * What he is asked about the berries: the menu is on three films (LoKzbkkwbfM, 30 July 2007, 8:19; VjKTYp7oDaY, 12 November 2007, 0:56;
- * 2ITKaS_a2Qg, 26 November 2007, 2:01), his answers in the OSRS wiki's transcript.
+ * 2ITKaS_a2Qg, 26 November 2007, 2:01).
+ *
+ * UNVERIFIED (CQ-93): his three answers, and that the menu comes back after each. They are the OSRS wiki's transcript alone; on the films
+ * nobody asks. A film before 2008 of somebody who does would settle them.
  */
 const aboutTheBerries: DialogueTree = [
     (options, tag_BERRY_QUESTIONS) => [
