@@ -10,9 +10,9 @@ import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialog
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
-import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { asItFalls } from '@plugins/combat/core/death';
 import { canAffordSkillcape, hasRoomForSkillcape, isMaster, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
@@ -367,17 +367,10 @@ const count = (npc: Npc, slayers: Player[]): void => {
  * It counts as the monster falls, not with the blow: 75 of 76 recorded kills in OSRS's ordinary worlds, the fall one or two ticks after
  * the blow; and the last of a task says so in that tick too, with the jingle of a Slayer level (1445).
  */
-const kill: npcDyingActionHandler = ({ npc, killer, fallsIn }) => {
+const kill: npcDyingActionHandler = dying => {
+    const { npc, killer } = dying;
     const slayers = [...new Set([killer, finalBlows.get(npc) ?? null])].filter((actor): actor is Player => !!actor && isPlayer(actor));
-    if (fallsIn === 0) {
-        count(npc, slayers);
-        return;
-    }
-    // On the monster's own queue, where its fall waits; not awaited, or the fall would wait for it
-    npc.tickQueue.requestTicks({ ticks: fallsIn, type: QueueType.SOFT }).then(
-        () => count(npc, slayers),
-        () => undefined,
-    );
+    asItFalls(dying, () => count(npc, slayers));
 };
 
 /**

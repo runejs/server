@@ -159,6 +159,18 @@ export const die = async (actor: Actor, killer: Actor | null, { atOnce = false }
 };
 
 /**
+ * Does this as a dying NPC falls, for content told of it with the blow (`npc_dying`): what is counted then rather than as it is gone. Waited
+ * for on the NPC's own queue, where its fall waits too, and not awaited by the handler, or the fall would wait for it.
+ */
+export const asItFalls = ({ npc, fallsIn }: NpcDyingAction, then: () => void): void => {
+    if (fallsIn === 0) {
+        then();
+        return;
+    }
+    npc.tickQueue.requestTicks({ ticks: fallsIn, type: QueueType.SOFT }).then(then, () => undefined);
+};
+
+/**
  * Brings the actor back with full hitpoints and a clean slate of attackers.
  */
 export const revive = (actor: Actor): void => {
