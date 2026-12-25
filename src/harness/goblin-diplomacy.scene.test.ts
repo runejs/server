@@ -329,8 +329,13 @@ describe('Goblin Diplomacy', () => {
 
     it('mixes orange dye and dyes two of the goblin mails', async () => {
         expect(await useOnItem('rs:red_dye', 'rs:yellow_dye')).toContain('You mix the two dyes and make an orange one.');
-        expect(await useOnItem('rs:orange_dye', 'rs:goblin_mail')).toContain('You dye the goblin armour orange.');
-        expect(await useOnItem('rs:blue_dye', 'rs:goblin_mail')).toContain('You dye the goblin armour blue.');
+        // The dyed mail lies where the plain one lay, and the dye's place is empty (wsmyzUKOY14, 2:48 and 2:51)
+        const slotOf = (key: string) => server().inventory.findIndex(id(key));
+        for (const colour of ['orange', 'blue']) {
+            const [dye, mail] = [slotOf(`rs:${colour}_dye`), slotOf('rs:goblin_mail')];
+            expect(await useOnItem(`rs:${colour}_dye`, 'rs:goblin_mail')).toContain(`You dye the goblin armour ${colour}.`);
+            expect([slotOf(`rs:${colour}_goblin_mail`), server().inventory.items[dye]]).toEqual([mail, null]);
+        }
         expect([held('rs:goblin_mail'), held('rs:orange_goblin_mail'), held('rs:blue_goblin_mail')]).toEqual([1, 1, 1]);
         expect([held('rs:red_dye'), held('rs:yellow_dye'), held('rs:orange_dye'), held('rs:blue_dye')]).toEqual([0, 0, 0, 0]);
         await player.click(`item:${server().inventory.findIndex(id('rs:goblin_mail'))}`, 'Wear');

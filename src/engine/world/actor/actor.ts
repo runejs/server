@@ -39,7 +39,7 @@ export type ActorType = 'player' | 'npc';
  * Handles an entity within the game world.
  */
 /** Lets the promise work a queue's resolutions started run to its end: everything already queued, and its own. */
-const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
+export const queueSettled = (): Promise<void> => new Promise(resolve => setImmediate(resolve));
 
 export abstract class Actor {
     public readonly type: ActorType;

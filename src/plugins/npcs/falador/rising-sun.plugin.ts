@@ -17,6 +17,13 @@ import { coinsHeld, payCoins, takeItems } from '@plugins/travel/fare';
  * that transcript. Not here: news of a full drop chest (the Party Room's) and the treasure trails.
  */
 const BARMAIDS = ['rs:emily', 'rs:kaylee', 'rs:tina'];
+/**
+ * They serve across the bar, as Lost City 377's have it ([apnpc1] and [apnpcu]): Emily never leaves the far side of it.
+ *
+ * UNVERIFIED (CW-116): from how far. Lost City names no distance for these two, and three tiles for Tostig and Sam behind bars of
+ * their own. A film of 2006 of somebody who orders from further off would settle it.
+ */
+export const ACROSS_THE_BAR = 3;
 const ALE_PRICE = 3;
 const GLASS = 'rs:beer_glass';
 const GLASS_PRICE = 2;
@@ -121,8 +128,17 @@ const tipped: itemOnNpcActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:rising_sun',
     hooks: [
-        { type: 'npc_interaction', npcs: BARMAIDS, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talk },
-        { type: 'item_on_npc', npcs: BARMAIDS, itemIds: GLASS, walkTo: true, handler: givenGlass },
-        { type: 'item_on_npc', npcs: BARMAIDS, itemIds: 'rs:coins', walkTo: true, handler: tipped },
+        {
+            type: 'npc_interaction',
+            npcs: BARMAIDS,
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            approachRange: ACROSS_THE_BAR,
+            handler: talk,
+        },
+        { type: 'item_on_npc', npcs: BARMAIDS, itemIds: GLASS, walkTo: true, approachRange: ACROSS_THE_BAR, handler: givenGlass },
+        { type: 'item_on_npc', npcs: BARMAIDS, itemIds: 'rs:coins', walkTo: true, approachRange: ACROSS_THE_BAR, handler: tipped },
     ],
 };

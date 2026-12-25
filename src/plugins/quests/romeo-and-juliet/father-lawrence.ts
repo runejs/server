@@ -10,8 +10,8 @@ import { CADAVA_POTION, QUEST_ID, Stage, carries, stageOf } from './stages';
 /**
  * Father Lawrence in north-east Varrock's church: 2009scape's FatherLawrenceDialogue, 2004scape's moods where it has
  * the line. With the potion carried he says the OSRS transcript's and 2004scape's line, which 2009scape lacks: its
- * berry hint reads wrong to a player holding the potion. The berry hint itself is kept as written, though in 435
- * cadava berries come from imps, not from bushes by the mine.
+ * berry hint reads wrong to a player holding the potion. In 435 the berries by the mine lie on the ground: the bushes one picks
+ * them from came after its cache.
  *
  * The sermon's words are the OSRS transcript's; how it plays is on four videos of 2007 (research/CUTSCENES-ON-FILM.md 3;
  * LoKzbkkwbfM, 30 July, 5:18 to 5:33, for the camera and the ticks): the view cuts to the congregation asleep in the pews
