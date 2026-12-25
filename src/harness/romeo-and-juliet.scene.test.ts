@@ -439,13 +439,13 @@ describe('Romeo & Juliet', () => {
             ),
         ).toBe(true);
         expect(server().getQuest(QUEST)).toMatchObject({ progress: 'complete', complete: true });
-        // Dark for three ticks, and then the client has the light and the scroll at once: both come up together on film (aY_iTO5mqSo, 15:20.95)
+        // Three ticks into the dark he is back, two more it stays black; then the light and the scroll come up at once (aY_iTO5mqSo, 15:17.75 to 15:20.95)
         const opened = observedSince(from).find(o => o.type === 'message.ShowScreenWidget' && o.widgetId === QUEST_SCROLL)!.tick;
         const fades = observedSince(from)
             .filter(o => o.type === 'message.AnimateWidgetModel' && o.widgetId === FADE)
             .map(o => [Number(o.animationId), o.tick - opened]);
         expect(fades.slice(-2)).toEqual([
-            [TO_BLACK, -3],
+            [TO_BLACK, -5],
             [FROM_BLACK, 0],
         ]);
         expect(await julietHidden()).toBe(0);
