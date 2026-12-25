@@ -66,17 +66,17 @@ describe('a rotten tomato', () => {
 
     it('is kept by one who throws again too soon', async () => {
         const threw: number[] = [];
-        const left = [q.held(TOMATO)];
-        for (let tries = 0; tries < 12 && left[left.length - 1] > 0; tries++) {
+        const gesture = jest.spyOn(q.me(), 'playAnimation').mockImplementation(() => void threw.push(q.me().tickQueue.currentTick));
+        let clicks = 0;
+        for (; clicks < 12 && q.held(TOMATO) > 0; clicks++) {
             await throwsOne();
             await time.advance(1);
-            const now = q.held(TOMATO);
-            if (now < left[left.length - 1]) {
-                threw.push(scene.world.currentTick);
-                left.push(now);
-            }
+            // As many are gone as were thrown, however often they click
+            expect(q.held(TOMATO)).toBe(2 - threw.length);
         }
-        expect(left).toEqual([2, 1, 0]);
+        gesture.mockRestore();
+        expect(threw).toHaveLength(2);
         expect(threw[1] - threw[0]).toBeGreaterThanOrEqual(5);
+        expect(clicks).toBeGreaterThan(2);
     }, 180_000);
 });
