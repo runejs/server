@@ -735,8 +735,9 @@ describe('an interaction', () => {
             const beside = (actor: { position: Position }, target: InteractionTarget) =>
                 target.kind === 'actor' &&
                 Math.abs(actor.position.x - target.actor.position.x) + Math.abs(actor.position.y - target.actor.position.y) === 1;
+            const asInAFight = { pursuit: 'direct', repeat: true, arriveDelay: false, reach: beside } as const;
             const under = { position: new Position(3200, 3200, 0), size: 1 } as Actor;
-            const run = harness.start({ target: { kind: 'actor', actor: under }, pursuit: 'direct', repeat: true, reach: beside });
+            const run = harness.start({ ...asInAFight, target: { kind: 'actor', actor: under } });
 
             await harness.advance(1);
             expect(run).not.toHaveBeenCalled();
@@ -745,7 +746,7 @@ describe('an interaction', () => {
 
             const { x, y } = harness.actor.position;
             const twoOff = { position: new Position(x + 2, y, 0), size: 1 } as Actor;
-            const walkedUp = harness.start({ target: { kind: 'actor', actor: twoOff }, pursuit: 'direct', repeat: true, reach: beside });
+            const walkedUp = harness.start({ ...asInAFight, target: { kind: 'actor', actor: twoOff } });
 
             await harness.advance(1);
             expect(walkedUp).toHaveBeenCalledTimes(1);
