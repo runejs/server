@@ -36,7 +36,7 @@ describe("the Void Knights' Outpost", () => {
     };
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 105 });
+        scene = await Scene.create({ seed: 105, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: { x: 3041, y: 3203 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
