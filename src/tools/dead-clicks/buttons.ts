@@ -17,6 +17,8 @@ const SENT = [1, 4, 5];
 const NOTHING_TO_DO: Record<number, readonly number[]> = {
     // "You are in Lumbridge." and the other three, on the canoes' map
     53: [56, 57, 58, 59],
+    // The claw's panel in the Evil Twin's room: a lit lamp in a layer that is hidden, and that nothing shows
+    240: [34],
     // The rooms' pictures, each under the box of its room, which takes the click
     402: Array.from({ length: 27 }, (_, picture) => 80 + picture),
 };

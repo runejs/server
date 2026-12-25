@@ -133,6 +133,8 @@ describe('the graveyard and the pinball table', () => {
             expect(signs).toHaveLength(1);
             const [sign] = signs;
             await talk.answer('Click here to continue');
+            await time.advance(1);
+            expect(me().interfaceState.widgetOpen('chatbox', 175)).toBe(false);
             return OWNERS.findIndex(([shown]) => shown === sign);
         };
         const ownerOfCoffin = async (coffin: number): Promise<number> => {
