@@ -1,8 +1,10 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
-import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { isSpecialArmed } from '@plugins/combat/core/specials';
+import { activePrayers } from '@plugins/combat/prayer/prayers';
 import { HOSPITAL, OBSTACLE_RINGS, PLAIN_RINGS } from '@plugins/minigames/duel-arena/arenas';
 import type { PlayerChannel, WidgetView } from './player';
 import type { PlayerPlacement } from './save';
@@ -37,6 +39,18 @@ const RUNE_HELM = 1163;
 const SHORTBOW = 841;
 const BRONZE_ARROW = 882;
 const DRAGON_DAGGER = 1215;
+const RUNE_KITESHIELD = 1201;
+const RUBBER_CHICKEN = 4566;
+const WATER_RUNE = 555;
+const EARTH_RUNE = 557;
+const NATURE_RUNE = 561;
+const SPELLBOOK = 192;
+const BIND = 420;
+const PRAYER_TAB = 271;
+const THICK_SKIN = 0;
+const DAGGER_TAB = 89;
+const SPECIAL_BUTTON = 10;
+const ONLY_FUN = "This is a 'fun weapon' duel. You can only use flowers or a rubber chicken.";
 
 const widget = (screen: number, child: number): string => `widget:${(screen << 16) | child}`;
 const FIGHTER: PlayerPlacement['skills'] = { attack: 99, strength: 99, defence: 1, hitpoints: 99, prayer: 43, ranged: 60 };
@@ -334,6 +348,113 @@ describe('duels at the Duel Arena', () => {
             expect(said).toContain(line);
         }
         expect(player.lock.logoutRefusal()).toBe("You can't log out during a duel.");
+    }, 400_000);
+
+    /** Two duellists whose rules are clicked and agreed on, in the ring with the countdown over. */
+    const enterWith = async (rules: number[]): Promise<void> => {
+        await challenge();
+        for (const rule of rules) {
+            await click(first, RULES_SCREEN, rule);
+        }
+        await agree();
+        await time.advance(COUNTDOWN_TICKS);
+    };
+
+    it('holds both to the rest of its rules: no prayer, no special attack, no hold spell, nothing in the left hand; and there is no trade', async () => {
+        const runes = [WATER_RUNE, EARTH_RUNE, NATURE_RUNE].map(itemId => ({ itemId, amount: 40 }));
+        await begin(
+            508,
+            { skills: { ...FIGHTER, magic: 25 }, inventory: [RUNE_KITESHIELD, ...runes], equipment: { main_hand: DRAGON_DAGGER } },
+            {},
+        );
+        const [player, other] = [one(), two()];
+        // No movement, no prayer, no special attacks, and the place of the shield
+        await enterWith([145, 153, 158, 206]);
+        expect((await first.varp(RULES_VARP)).value).toBe((1 << 1) | (1 << 9) | (1 << 13) | (1 << 19));
+
+        const before = held(player);
+        await first.click('item:0', 'Wield');
+        await time.advance(2);
+        await first.openTab(5);
+        await time.advance(1);
+        await first.click(widget(PRAYER_TAB, THICK_SKIN));
+        await time.advance(2);
+        await first.openTab(0);
+        await time.advance(1);
+        await first.click(widget(DAGGER_TAB, SPECIAL_BUTTON));
+        await time.advance(2);
+        await first.openTab(6);
+        await time.advance(1);
+        await first.click(widget(SPELLBOOK, BIND));
+        await first.click((await seen(first, scene.secondUsername)).ref, 'Cast');
+        await time.advance(4);
+        await first.click((await seen(first, scene.secondUsername)).ref, 'Trade with');
+        await time.advance(2);
+
+        const said = await chat(first);
+        for (const line of [
+            "You can't equip that during this duel.",
+            'Use of prayer has been turned off for this duel.',
+            'Use of special attacks has been turned off for this duel.',
+            'You can not use a hold spell in a no movement duel.',
+            "You can't trade in a duel arena.",
+        ]) {
+            expect(said).toContain(line);
+        }
+        expect(held(player)).toEqual(before);
+        expect(activePrayers(player)).toEqual([]);
+        expect(isSpecialArmed(player)).toBe(false);
+        expect(player.getEquippedItem('off_hand')).toBeNull();
+        expect(hitpointsOf(other)).toBe(maxHitpointsOf(other));
+    }, 400_000);
+
+    it('lets one fight with a rubber chicken where only fun weapons are allowed, and with nothing else', async () => {
+        const runes = [WATER_RUNE, EARTH_RUNE, NATURE_RUNE].map(itemId => ({ itemId, amount: 40 }));
+        await begin(
+            509,
+            { skills: { ...FIGHTER, magic: 25 }, inventory: [RUNE_SCIMITAR, ...runes], equipment: { main_hand: RUBBER_CHICKEN } },
+            { equipment: { main_hand: RUNE_SCIMITAR } },
+        );
+        const [player, other] = [one(), two()];
+        // Fun weapons, and no magic
+        await enterWith([157, 150]);
+        await bringTogether();
+        await second.click((await seen(second, scene.username)).ref, 'Fight');
+        await time.advance(3);
+        expect(await chat(second)).toContain(ONLY_FUN);
+        expect(combatStateOf(other).target).toBeNull();
+
+        await first.click('item:0', 'Wield');
+        await time.advance(2);
+        expect(await chat(first)).toContain(ONLY_FUN);
+        expect(player.getEquippedItem('main_hand')?.itemId).toBe(RUBBER_CHICKEN);
+        await first.openTab(6);
+        await time.advance(1);
+        await first.click(widget(SPELLBOOK, BIND));
+        await first.click((await seen(first, scene.secondUsername)).ref, 'Cast');
+        await time.advance(3);
+        expect(await chat(first)).toContain('Magic has been turned off for this duel.');
+        await first.click((await seen(first, scene.secondUsername)).ref, 'Fight');
+        await time.advance(3);
+        expect(combatStateOf(player).target).toBe(other);
+    }, 400_000);
+
+    it('leaves no arrow on the ground, and gives the archer back those that did not break', async () => {
+        await begin(510, { equipment: { main_hand: SHORTBOW, quiver: { itemId: BRONZE_ARROW, amount: 50 } } }, {});
+        const [archer, target] = [one(), two()];
+        await enterWith([]);
+        await bringTogether();
+        await first.click((await seen(first, scene.secondUsername)).ref, 'Fight');
+        await time.advance(40);
+        expect((await first.look(20)).groundItems).toEqual([]);
+        expect(held(archer)).toEqual({});
+        setHitpoints(target, 1);
+        await fightOut(target);
+        const shot = 50 - archer.getEquippedItem('quiver')!.amount;
+        const back = held(archer)[BRONZE_ARROW];
+        expect(shot).toBeGreaterThan(5);
+        expect(back).toBeGreaterThan(shot / 2);
+        expect(back).toBeLessThan(shot);
     }, 400_000);
 
     it('has no winner when one is gone for good, and each has their own back', async () => {
