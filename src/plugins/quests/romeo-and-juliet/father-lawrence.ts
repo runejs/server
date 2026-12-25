@@ -20,15 +20,16 @@ import { CADAVA_POTION, QUEST_ID, Stage, carries, stageOf } from './stages';
 
 /** The bald man in the pews, Jeremy Clerksin, whose head the videos show over the name "Congregation". */
 const CONGREGATION = 'rs:jeremy_clerksin';
-/** From the altar over the open book: worked out from where five things of the church stand in the picture. */
-const PEWS_CAMERA = { moveTo: { x: 3254, y: 3486, height: 315 }, lookAt: { x: 3255, y: 3481, height: 50 } };
+/**
+ * From the altar over the open book. The camera and the ticks are a recording's (OSRS, revision 240), as the TSPS project wrote them down
+ * (RomeoAndJuliet.Quest.js at d9d9433); the films show the same.
+ */
+const PEWS_CAMERA = { moveTo: { x: 3254, y: 3486, height: 325 }, lookAt: { x: 3256, y: 3476, height: 25 } };
 const ASLEEP_TICKS = 5;
 const CAPTIVE_TICKS = 9;
 
 /** The player's line over their head, in the transcript's three parts. */
 const CAPTIVE_AUDIENCE = [`Yes, well, it certainly seems`, `like you have a captive`, `audience!`];
-// UNVERIFIED (CQ-2): the first part comes with the chatbox line and the others follow in one or two ticks each on the
-// videos of 20 November and 24 December 2007 (AJU5eVg5Zls, 1grrZMIsT88), whose speed is uneven. A steadier one would tell.
 const OVERHEAD_TICKS = 2;
 
 const sayOverhead = async (player: Player, parts: string[]): Promise<void> => {

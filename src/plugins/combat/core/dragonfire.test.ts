@@ -41,6 +41,22 @@ describe("Elvarg's breath, as 2004scape weighs it", () => {
     });
 });
 
+describe("what a dragon's breath says of each protection", () => {
+    const told = (who: Player): string[] => {
+        dragonfireMaxHit(elvarg, who);
+        return jest.mocked(who.sendMessage).mock.calls.map(call => String(call[0]));
+    };
+
+    it('names the shield first, then the prayer, then the potion', () => {
+        praying = true;
+        expect(told(player(true, true))).toEqual([
+            'Your shield absorbs most of the dragon fire!',
+            'Your prayers resist some of the dragon fire!',
+            "Your potion protects you from the heat of the dragon's breath!",
+        ]);
+    });
+});
+
 describe('a breath beside the player', () => {
     it('burns them the tick after, where a bite lands at once', () => {
         const npc = Object.assign(createCombatActor('npc').actor, { playGraphics: jest.fn() });

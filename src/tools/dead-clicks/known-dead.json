@@ -1127,7 +1127,6 @@
         "Bandit: knock-out": ["rs:unnamed_1879","rs:unnamed_1882"],
         "Bandit: lure": ["rs:unnamed_1879","rs:unnamed_1882"],
         "Bandit: talk-to": ["rs:bandit:1926","rs:bandit:1927","rs:bandit:1928","rs:bandit:1929","rs:bandit:1930","rs:bandit:1931","rs:unnamed_1879","rs:unnamed_1882"],
-        "Bank guard: talk-to": ["rs:bank_guard"],
         "Barbarian guard: talk-to": ["rs:barbarian_guard:384"],
         "Bardur: talk-to": ["rs:bardur"],
         "Barmaid: talk-to": ["rs:barmaid"],

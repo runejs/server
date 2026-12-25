@@ -617,7 +617,20 @@ export abstract class Actor {
         await queueSettled();
 
         // The turn's movement is the interaction's to take: it checks reach, steps, and checks again
+        this.actedIn = turnClock.tick;
         this.interaction.tick();
+    }
+
+    /** The world tick the actor's own doings (what was clicked) last had their turn in. */
+    private actedIn: number | null = null;
+
+    /**
+     * Whether what runs now is the actor's script gone on from its pause (`p_delay`): in the actor's turn, ahead of what was clicked.
+     * What such a script queues for no ticks on is still this tick's: the game goes on with a script first, plays the queue after it,
+     * and the click last (Lost City 377's engine, World.processPlayers). What a click queues is the next tick's.
+     */
+    protected get goesOnFromPause(): boolean {
+        return turnClock.inProgress && this.tickQueue.hadTurn && this.actedIn !== turnClock.tick;
     }
 
     /**

@@ -1,4 +1,4 @@
-import { SongKeySchema, type Song } from '@engine/config/song-registry';
+import { type Song, SongKeySchema } from '@engine/config/song-registry';
 import { z } from 'zod';
 
 /**
