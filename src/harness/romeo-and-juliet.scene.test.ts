@@ -111,6 +111,8 @@ describe('Romeo & Juliet', () => {
         await time.advance(2);
         return said.join(' ');
     };
+    /** He mixes the potion with the chat bare for three ticks, and then the talk goes on. */
+    const hasPotionMade = async (): Promise<string> => `${await talkTo('Apothecary')} ${await talkThrough(player, time)}`;
     /**
      * Every place the client saw each NPC and object during a cutscene, and where the player stood then. A name may
      * be seen twice: the world's own Phillipa stands in Juliet's house beside the cutscene's.
@@ -199,6 +201,8 @@ describe('Romeo & Juliet', () => {
     }, 180_000);
 
     it('has a second message waved at him, and wonders why', async () => {
+        // Used on him where he is: he strolls
+        await goToNpc('rs:romeo');
         server().giveItem(id('rs:message'));
         await time.advance(1);
         await player.openTab(3);
@@ -279,8 +283,7 @@ describe('Romeo & Juliet', () => {
         await time.advance(1);
         const smoke = jest.spyOn(scene.world.npcList.find(npc => npc?.key === 'rs:apothecary') as Npc, 'playGraphics');
         const from = observed.length;
-        // He mixes it with the chat bare for three ticks, and the talk goes on
-        const said = `${await talkTo('Apothecary')} ${await talkThrough(player, time)}`;
+        const said = await hasPotionMade();
         expect(saidInBox(said, 'You hand over the berries, which the Apothecary shakes up in a vial of strange liquid.')).toBe(true);
         expect(said).toContain('The Apothecary gives you a Cadava potion.');
         // human_apothecary_create_potion
@@ -344,7 +347,7 @@ describe('Romeo & Juliet', () => {
 
         server().giveItem(id('rs:cadava_berries'));
         await time.advance(1);
-        expect(await talkTo('Apothecary')).toContain('The Apothecary gives you a Cadava potion.');
+        expect(await hasPotionMade()).toContain('The Apothecary gives you a Cadava potion.');
         expect(server().inventory.has(id('rs:cadava_potion'))).toBe(true);
     }, 180_000);
 
