@@ -14,6 +14,7 @@ const traderAt = (position: Position, { busy = false } = {}) => {
         position,
         interfaceState: { hasModalOpen: () => busy },
         lock: { has: () => false },
+        metadata: {},
         sendMessage: (text: string) => said.push(text),
     } as unknown as Player;
     return { player, said };
