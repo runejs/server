@@ -331,6 +331,8 @@ export class Player extends Actor {
         playerChunk.addPlayer(this);
 
         this.outgoingPackets.updateCurrentMapChunk();
+        // The client keeps a script's camera, and any swaying, over a logout. The game sends this at login too (147 of 501 OSRS recordings)
+        this.outgoingPackets.resetCamera();
         this.outgoingPackets.chatboxMessage(this.savedMetadata.welcome ?? 'Welcome to RuneJS.');
 
         for (const item of this.equipment.items) {
@@ -461,6 +463,7 @@ export class Player extends Actor {
                 // A tick at least for what waited on the box about to be shut, which may hold them from then on
                 ((tick === 0 && answering) ||
                     this.lock.has('encounter') ||
+                    this.lock.playingOut ||
                     this.delayManager.isDelayed() ||
                     holds.some(hold => hold.keeps(this))));
         const failed = (error: unknown): void => {
@@ -521,7 +524,7 @@ export class Player extends Actor {
      */
     public async comesToAnEnd(): Promise<void> {
         const answering = this.hasBoxOpen();
-        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.delayManager.isDelayed();
+        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.lock.playingOut || this.delayManager.isDelayed();
         try {
             if (answering) {
                 this.interfaceState.closeAllSlots();
@@ -545,7 +548,7 @@ export class Player extends Actor {
         const holds = [...lostPlayerHolds.values()];
         const goesOn = (tick: number): boolean =>
             (tick < FINISHED_BY_TICKS && holds.some(hold => hold.finishes?.(this))) ||
-            (tick < LINK_DEAD_TICKS && this.delayManager.isDelayed());
+            (tick < LINK_DEAD_TICKS && (this.lock.playingOut || this.delayManager.isDelayed()));
         for (let tick = 0; this._linkDead && goesOn(tick); tick++) {
             await activeWorld.ticks(1);
         }
