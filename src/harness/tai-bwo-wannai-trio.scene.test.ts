@@ -1,8 +1,11 @@
+import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { Bones, stateOf } from '@plugins/quests/tai-bwo-wannai-trio/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickThin } from './util/click-in-view';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
 
@@ -22,7 +25,6 @@ describe('Tai Bwo Wannai Trio', () => {
     const LUBUFU = { x: 2770, y: 3171 };
     const TIADECHE = { x: 2911, y: 3116 };
     const TAMAYU = { x: 2844, y: 3043 };
-    const LOG = 2332;
     const JINGLES = { tinsay: 188, tiadeche: 189, tamayu: 190, done: 153 };
     const Sound = { spear: 2556, beastStrikes: 1262, beastDies: 1263, beastHit: 1264 };
     const Seq = { eats: 829, drinksRum: 1194, wretches: 1196, thinks: 857, lowersPot: 1193 };
@@ -33,10 +35,19 @@ describe('Tai Bwo Wannai Trio', () => {
     let walker: Walker;
     let journal: Entry[];
 
-    const now = (): number => walker.me.tickQueue.currentTick;
+    /** As the journal counts them: what a script does between two ticks is seen in the coming one. */
+    const now = (): number => walker.me.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
     const stage = async () => (await player.varp(VARP)).value;
     const gives = (key: string, amount = 1): void => {
-        walker.me.giveItem({ itemId: gameId(key), amount });
+        const itemId = gameId(key);
+        if (findItem(itemId)?.stackable) {
+            walker.me.giveItem({ itemId, amount });
+            return;
+        }
+        // Karambwanji do not stack in the 435, as they do today
+        for (let given = 0; given < amount; given++) {
+            walker.me.giveItem({ itemId, amount: 1 });
+        }
     };
     const toHut = async () => {
         await walker.go(HUT.x, HUT.y, 1);
@@ -51,7 +62,9 @@ describe('Tai Bwo Wannai Trio', () => {
         const isOver = () => (east ? walker.at.x >= 2909 : walker.at.x <= 2907);
         for (let tries = 0; tries < 10 && !isOver(); tries++) {
             await walker.go(east ? 2906 : 2910, 3049, 0);
-            await walker.use(LOG, 'Cross', { near: { x: east ? 2907 : 2909, y: 3049 }, quiet: 8 });
+            // It lies low in the water: pointed at by its own tile it is not found from the west
+            await clickThin(player, time, { x: east ? 2907 : 2909, y: 3049 }, 'Cross');
+            await walker.outcome([], 8);
         }
         expect(isOver()).toBe(true);
     };
@@ -62,13 +75,31 @@ describe('Tai Bwo Wannai Trio', () => {
         }
         expect(isOver(walker.at)).toBe(true);
     };
+    /** They come and go among the leaves, and are not always to be pointed at. */
+    const atMonkey = async (strike: () => Promise<unknown>) => {
+        for (let tries = 0; ; tries++) {
+            const near = await walker.seen('Monkey', 'npc');
+            try {
+                if (near) {
+                    await walker.go(near.at.x, near.at.y, 2);
+                }
+                await strike();
+                return;
+            } catch (error) {
+                if (tries === 5) {
+                    throw error;
+                }
+                await walker.step(5);
+            }
+        }
+    };
     /** Every movement of somebody's, with its tick, from now on. */
     const watches = (key: string): { tick: number; movement: number }[] => {
         const seen: { tick: number; movement: number }[] = [];
         for (const npc of scene.world.npcList.filter(each => each?.exists && each.key === key)) {
             const plays = npc.playAnimation.bind(npc);
             npc.playAnimation = ((animation: number | { id: number }) => {
-                seen.push({ tick: scene.world.currentTick, movement: typeof animation === 'object' ? animation.id : animation });
+                seen.push({ tick: now(), movement: typeof animation === 'object' ? animation.id : animation });
                 return plays(animation as never);
             }) as typeof npc.playAnimation;
         }
@@ -168,8 +199,9 @@ describe('Tai Bwo Wannai Trio', () => {
             expect(said.join(' ')).toContain('You again! I thought I told you to go away!');
             expect(said.join(' ')).toContain('as soon as you have caught 20 Karambwanji.');
             // However many he caught, he brings six
-            const bait = gameId(BAIT);
-            walker.me.inventory.set(walker.me.inventory.findIndex(bait), { itemId: bait, amount: 6 });
+            while (walker.count(BAIT) > 6) {
+                walker.me.removeFirstItem(BAIT);
+            }
             const caught = walker.count(BAIT);
             expect((await walker.talk('Lubufu')).join(' ')).toContain(`I still need ${20 - caught} more.`);
             gives(BAIT, 20 - caught + 5);
@@ -334,13 +366,13 @@ describe('Tai Bwo Wannai Trio', () => {
         async () => {
             await walker.talk('Tamayu');
             journal.splice(0);
-            await walker.useNpc('Monkey', 'Attack', { quiet: 8 });
+            await atMonkey(() => walker.useNpc('Monkey', 'Attack', { quiet: 8 }));
             expect(ticksOf(journal, 'line', 'The monkey deftly avoids your melee attack!')).toHaveLength(1);
             gives('rs:shortbow');
             gives('rs:bronze_arrow', 60);
             await walker.item('rs:shortbow', 'Wield');
             await walker.item('rs:bronze_arrow', 'Wield');
-            await walker.fight('Monkey');
+            await atMonkey(() => walker.fight('Monkey'));
             await walker.take('rs:monkey_corpse');
             await walker.go(TAMAYU.x, TAMAYU.y, 4);
             const said = await walker.useOn('rs:monkey_corpse', 'Tamayu', 'npc', { quiet: 6 });
