@@ -14,7 +14,7 @@ import { turnOn } from '@plugins/combat/core/turn-on';
 import { update as updateGolem } from '@plugins/quests/the-golem/stages';
 import { choosesSkill } from './reward';
 import { type Room, onFloor, roomOf } from './room';
-import { CIRCLE, COMES_OR_GOES, DEMON } from './scenes';
+import { AGRITH_NAAR, CIRCLE, COMES_OR_GOES } from './scenes';
 import { songOfTheStorm } from './song';
 import { DARKLIGHT, GolemsClay, Stage, setStage, stageOf } from './stages';
 
@@ -30,7 +30,7 @@ import { DARKLIGHT, GolemsClay, Stage, setStage, stageOf } from './stages';
 const COMES = 4623;
 
 export const risesInRoom = async (room: Room): Promise<Npc> => {
-    const demon = await activeWorld.spawnNpc(DEMON, onFloor(CIRCLE.at), 'NORTHWEST', 0, room.arena.instance, { respawn: false });
+    const demon = await activeWorld.spawnNpc(AGRITH_NAAR, onFloor(CIRCLE.at), 'NORTHWEST', 0, room.arena.instance, { respawn: false });
     demon.playAnimation(COMES);
     demon.playGraphics({ id: COMES_OR_GOES, height: 0, delay: 0 });
     room.demon = demon;

@@ -53,7 +53,7 @@ export const armsRise = (tick: number, names: readonly string[], places: Record<
     ]),
 ];
 
-export const PORTAL = { id: 6282, at: { x: 2720, y: 4883 } };
+export const PORTAL = { id: 6282, at: { x: 2719, y: 4883 } };
 export const CLOSING_PORTAL = 10251;
 export const CIRCLE = { id: 10252, at: { x: 2719, y: 4899 } };
 const CIRCLE_SOUND = 1313;
@@ -228,10 +228,10 @@ export const tanyasEnd: Cutscene = Cutscene.parse({
     fade: false,
 });
 
-export const DEMON = 'rs:agrith_naar';
+export const AGRITH_NAAR = 'rs:agrith_naar';
 /** In which tick of the first scene he stands there. */
 export const DEMON_STANDS = 3;
-const demonSays = (tick: number, text: string) => ({ at: tick, dialogue: [{ who: 'npc', npc: DEMON, emote: 'ANGRY', text }] });
+const demonSays = (tick: number, text: string) => ({ at: tick, dialogue: [{ who: 'npc', npc: AGRITH_NAAR, emote: 'ANGRY', text }] });
 const FROM_THE_DOOR: [Point, Point] = [
     [2719, 4906, 500],
     [2720, 4899, 500],
@@ -262,7 +262,8 @@ export const demonComes: Cutscene = Cutscene.parse({
 export const matthewDies: Cutscene = Cutscene.parse({
     id: 'storm_matthew_dies',
     stage: 'shared',
-    actors: { matthew: { npc: LOOKS.matthew[1], at: SECOND_PLACES.matthew }, demon: { npc: DEMON, at: CIRCLE.at } },
+    // The others stand and watch until it is over (572 t1385)
+    actors: { ...actorsOf(SECOND_PLACES), demon: { npc: AGRITH_NAAR, at: CIRCLE.at } },
     hides: { minimap: 'black', tabs: 'all' },
     steps: [
         ...picture(0, ...FROM_THE_DOOR),

@@ -19,7 +19,7 @@ import { talkToReen } from './reen';
 import { REWARD_XP, choosesSkill, chosenIn, rewardLines } from './reward';
 import { chant } from './ritual';
 import { inRoom } from './room';
-import { CLOSING_PORTAL, DEMON, LOOKS, type Name, PORTAL } from './scenes';
+import { AGRITH_NAAR, CLOSING_PORTAL, LOOKS, type Name, PORTAL } from './scenes';
 import { songOfTheStorm } from './song';
 import { BLACK_SILVERLIGHT, BOOK, DARKLIGHT, QUEST_ID, SIGIL, SILVERLIGHT, Stage, stageOf, stormVarps } from './stages';
 import { haveArrived } from './walks-off';
@@ -133,8 +133,8 @@ export default {
         { type: 'item_on_item', items: [{ item1: MUSHROOM, item2: SILVERLIGHT }], handler: stainsSword },
         { type: 'item_on_item', items: [{ item1: INK, item2: 'rs:desert_shirt' }], handler: dyes('rs:desert_shirt') },
         { type: 'item_on_item', items: [{ item1: INK, item2: 'rs:desert_robe' }], handler: dyes('rs:desert_robe') },
-        { type: 'npc_attack', npcs: DEMON, handler: demonsTurn },
-        { type: 'npc_dying', npcs: DEMON, handler: demonDies },
+        { type: 'npc_attack', npcs: AGRITH_NAAR, handler: demonsTurn },
+        { type: 'npc_dying', npcs: AGRITH_NAAR, handler: demonDies },
         { type: 'area_enter', areas: TEMPLE, handler: ({ player }: { player: Player }) => void isInTemple(player) },
         { type: 'area_enter', areas: UZER, handler: ({ player }: { player: Player }) => void isInUzer(player) },
         { type: 'player_init', handler: ({ player }: { player: Player }) => loggedIn(player) },
