@@ -8,7 +8,7 @@ import { serverConfig } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { type Entry, keepJournal, lastOf, ticksOf } from './util/journal';
+import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -338,7 +338,8 @@ describe("Shades of Mort'ton", () => {
             const [unlocked] = heard('You use your Shade key to unlock the door.');
             expect(ticksOf(journal, 'sound', Sound.locked)).toEqual([unlocked]);
             expect(ticksOf(journal, 'sound', Sound.doors)).toEqual([unlocked + 1]);
-            expect(lastOf(journal, 'step')).toBeLessThan(unlocked + 1);
+            await walker.use('Solid steel door', 'Open', { near: { x: 3493, y: 9712 } });
+            expect(heard('You need a key to open this door.')).toHaveLength(1);
             const stands = watchesOpenChest();
             await walker.use('Bronze Chest', 'Open', { near: { x: 3475, y: 9726 } });
             await walker.step(5);
