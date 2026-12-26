@@ -1,5 +1,6 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import { widgets } from '@engine/config/config-handler';
+import { unequipRefusals } from '@engine/world/actor/player/equip-rules';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 import { equipSound } from './equip-sounds';
 
@@ -17,6 +18,12 @@ export const handler: itemInteractionActionHandler = details => {
     if (!itemDetails) {
         // The item is not yet configured on the server.
         player.sendMessage(`Item ${itemId} is not yet configured on the server.`);
+        return;
+    }
+
+    const refusals = unequipRefusals(player, itemId);
+    if (refusals) {
+        refusals.forEach(line => player.sendMessage(line));
         return;
     }
 

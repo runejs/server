@@ -81,7 +81,7 @@
     "To be turned into coins in the Mage Training Arena, not worn": {
         "items": ["rs:leather_boots:6893", "rs:adamant_kiteshield:6894", "rs:adamant_med_helm:6895", "rs:rune_longsword:6897"]
     },
-    "Worn in one place only, for what is not built yet to put on: the Warriors' Guild's catapult, Death to the Dorgeshuun": {
-        "items": ["rs:defensive_shield", "rs:crate_with_zanik"]
+    "Worn in one place only, for what is not built yet to put on: Death to the Dorgeshuun": {
+        "items": ["rs:crate_with_zanik"]
     }
 }

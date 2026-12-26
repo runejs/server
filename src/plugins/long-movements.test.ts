@@ -47,8 +47,6 @@ const ENDS: Record<string, Record<number, string>> = {
     },
     'plugins/npcs/draynor/bank-robbery/market-fight.ts': { 836: CUTSCENE },
     'plugins/npcs/draynor/bank-robbery/tape.ts': { 836: CUTSCENE, 1816: CUTSCENE },
-    'plugins/npcs/falador/megan.plugin.ts': { 784: 'itself: a dance of 36 ticks, danced once' },
-    'plugins/npcs/falador/party-pete.plugin.ts': { 784: NOT_ON_A_PLAYER },
     'plugins/objects/levers/lever-teleport.ts': { 714: ENDED_AS_THEY_LAND },
     'plugins/objects/obelisks/wilderness-obelisks.ts': { 3945: ENDED_AS_THEY_LAND },
     'plugins/quests/black-knights-fortress/potion.ts': { 4195: 'the listening itself, two ticks on, which a step ends' },
@@ -82,6 +80,8 @@ const ENDS: Record<string, Record<number, string>> = {
     'plugins/travel/magic-carpets.ts': { 2261: STANCE },
     'plugins/world/mage-arena/gods.plugin.ts': { 804: 'the script, as they land' },
     'plugins/world/mage-arena/kolodion.ts': { 714: 'the script, as they land; and Kolodion himself, who goes' },
+    'plugins/world/party-room/megan.plugin.ts': { 784: 'itself: a dance of 36 ticks, danced once' },
+    'plugins/world/party-room/party-pete.plugin.ts': { 784: NOT_ON_A_PLAYER },
 };
 
 /**

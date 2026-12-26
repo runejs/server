@@ -9,4 +9,5 @@ describePlayedTalks(955, [
     'family-crest',
     'waterfall-quest',
     'jungle-potion',
+    'scorpion-catcher',
 ]);
