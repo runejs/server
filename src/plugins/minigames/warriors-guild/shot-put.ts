@@ -117,7 +117,8 @@ const goesWrong = (player: Player, pile: Pile): void => {
         return;
     }
     player.sendMessage('You fumble and drop the shot on your toe. Ow!');
-    dealDamage(player, { damage: 1 });
+    // With its line, and not a tick after it
+    dealDamage(player, { damage: 1, atOnce: true });
     lands(player, player.position.copy(), pile);
 };
 

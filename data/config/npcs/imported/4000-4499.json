@@ -6805,7 +6805,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 16,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 75,
             "attack": 47,
@@ -7121,7 +7121,7 @@
             "render_priority": true
         },
         "killable": true,
-        "respawn_time": 16,
+        "respawn_time": 60,
         "skills": {
             "hitpoints": 100,
             "attack": 65,
