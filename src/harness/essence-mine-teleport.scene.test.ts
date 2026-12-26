@@ -18,6 +18,9 @@ const ESSENCE_MINE = { minX: 2880, maxX: 2943, minY: 4800, maxY: 4863 };
 const inMine = (p: { x: number; y: number }) =>
     p.x >= ESSENCE_MINE.minX && p.x <= ESSENCE_MINE.maxX && p.y >= ESSENCE_MINE.minY && p.y <= ESSENCE_MINE.maxY;
 
+/** A wizard who strolls keeps ahead of who walks after him, a tile a tick, until he stops; and his spell takes four ticks more. */
+const CAUGHT_UP_WITHIN = 40;
+
 const ofType = (observations: Observation[], type: string) => observations.filter(o => o.type === type);
 
 describe('the essence mine teleport', () => {
@@ -60,7 +63,7 @@ describe('the essence mine teleport', () => {
         expect(wizard).toBeDefined();
         await player.click(wizard.ref, 'Teleport');
         const seen: Observation[] = [];
-        for (let tick = 0; tick < 12 && !inMine(at()); tick++) {
+        for (let tick = 0; tick < CAUGHT_UP_WITHIN && !inMine(at()); tick++) {
             seen.push(...(await time.advance(1)).observations);
         }
         return seen;

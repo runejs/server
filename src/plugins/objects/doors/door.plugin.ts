@@ -42,7 +42,7 @@ const CREAKY_DOOR = { open: 56, close: 49 };
 /**
  * nicedoor_open and nicedoor_close, as OSRS records the Goblin Village's double doors, both ways (3243 t3608, t3610), and the "nicely
  * fitted" doors (poshdoor) opened wherever they still stand (1441, 1694, 3247, 3252). Varrock's palace had them too in 2006; it has been
- * given doors of its own since, with a sound of their own.
+ * given doors of its own since, with a sound of their own. Fenkenstrain's castle has it too, both ways (369 t1603, t1659).
  */
 const NICE_DOOR = { open: 81, close: 80 };
 
@@ -270,6 +270,38 @@ export const doors: DoorConfig[] = [
         open: 5245,
         hinge: 'RIGHT',
         sounds: CREAKY_DOOR,
+    },
+    {
+        // Fenkenstrain's castle, five of its doors as recorded (OSRS cap369 t1597 to t1714). They open before his quest too: he can be
+        // pickpocketed inside by who has not begun it (the wiki's Transcript:Creature of Fenkenstrain, rev 15407230)
+        closed: 5183,
+        open: 5187,
+        hinge: 'LEFT',
+        sounds: NICE_DOOR,
+    },
+    {
+        closed: 5186,
+        open: 5188,
+        hinge: 'RIGHT',
+        sounds: NICE_DOOR,
+    },
+    {
+        // The outpost by West Ardougne, as recorded (OSRS cap1034 t2334, t2844). Making History begins with Jorral, who is inside
+        closed: 10262,
+        open: 10263,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 10264,
+        open: 10265,
+        hinge: 'RIGHT',
+    },
+    {
+        // The outpost's inner door
+        // UNVERIFIED (CW-126): its swing and sound, the ordinary door's, as it is in no recording. A recording of it opened would settle it
+        closed: 10260,
+        open: 10261,
+        hinge: 'RIGHT',
     },
     {
         // Draynor Manor's panelled doors (the 2006 rework's; 2004Scape has none). As an OSRS recording has five of
@@ -511,6 +543,8 @@ export default {
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
+                'rs:object/10260',
+                'rs:object/10261',
                 'rs:object/5126',
                 'rs:object/5128',
                 'rs:object/11470',

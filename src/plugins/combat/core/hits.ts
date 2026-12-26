@@ -105,6 +105,9 @@ export interface DamageOptions {
     delay?: number;
     // A ring of recoil's return blow, which no ring recoils from in turn
     recoil?: boolean;
+    // It strikes though nobody does (a cart, a crane, a thing thrown by itself), so the shield or the armour is heard when it does nothing.
+    // Not for what hurts without a blow: a fall, a burn, poison
+    unowned?: boolean;
     // Lands now and not on the target's queue: Lost City's ~damage_self, a script hurting its own player. A script that goes on after
     // a wait does so behind that turn's queue, so a hit put on it would come a tick after the script's own lines
     atOnce?: boolean;
@@ -116,9 +119,9 @@ export interface DamageOptions {
  */
 export const dealDamage = (
     target: Actor,
-    { damage, source = null, kind = 'hit', delay = 0, recoil, atOnce = false }: DamageOptions,
+    { damage, source = null, kind = 'hit', delay = 0, recoil, unowned, atOnce = false }: DamageOptions,
 ): void => {
-    const hit: PendingHit = { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil };
+    const hit: PendingHit = { source, damage: Math.max(0, damage), kind: damage > 0 ? kind : 'miss', delay, recoil, unowned };
     if (!atOnce) {
         queueHit(target, hit);
         return;

@@ -1,0 +1,119 @@
+{
+    "quest": "rs:haunted_mine",
+    "people": [
+        {
+            "npc": "rs:zealot",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: State thy allegiance stranger.",
+                            "MENU I follow the path of Saradomin. | I serve only Zamorak. | My beliefs are in accord with the teachings of Guthix. | I have no particular allegiance."
+                        ]
+                    ],
+                    "faces": {
+                        "player: Hello there.": "neutral",
+                        "npc: State thy allegiance stranger.": "angry"
+                    }
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?",
+                            "MENU Can you explain the history of these mines again? | Is there any other way into the mines? | How does a lost artefact that was only legendary help? | Why was everyone in the mines slaughtered?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "state": {
+                        "heardOfKey": true
+                    },
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?",
+                            "MENU Can you explain the history of these mines again? | Where is the second entrance to the mines? | Can I borrow your key? | How does a lost artefact that was only legendary help? | Why was everyone in the mines slaughtered?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3, 5, 7],
+                    "state": {
+                        "heardOfKey": true
+                    },
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?",
+                            "MENU Can you explain the history of these mines again? | I've found the second entrance to the mine."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "state": {
+                        "heardOfKey": true
+                    },
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?",
+                            "MENU Can you explain the history of these mines again? | I've found the second entrance to the mine."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "state": {
+                        "heardOfKey": true
+                    },
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?",
+                            "MENU Can you explain the history of these mines again? | I've made it in to the mines."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [8],
+                    "state": {
+                        "heardOfKey": true
+                    },
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?",
+                            "player: G... g... g... ghost! Scary ghost! Machinery flying everywhere.",
+                            "npc: I warned you not to enter those mines. It sounds like you've met Dayth. You must not go back down there.",
+                            "MENU Who did you say Dayth was again? | Nonsense, he'll be no match for me."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 10],
+                    "state": {
+                        "heardOfKey": true
+                    },
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Hello again. I'm afraid I'm rather preoccupied. What was it you wanted?",
+                            "player: I met that Dayth character you talked about. He wasn't as tough as all that.",
+                            "npc: I was afraid this would happen. The fear you must have experienced within those mines has left you delusional. There's no way you could have survived had you actually fought Dayth."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [["MENU I've done it, I've managed to recreate the salve amulet! | What powers does the salve amulet have?"]]
+                }
+            ]
+        }
+    ]
+}
