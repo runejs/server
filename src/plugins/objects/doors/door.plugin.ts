@@ -44,6 +44,11 @@ const CREAKY_DOOR = { open: 56, close: 49 };
  */
 export const DOOR_RESET_TICKS = standsFor(500);
 
+/**
+ * nicedoor_open and nicedoor_close: Fenkenstrain's castle, both as recorded (OSRS cap369 t1603, t1659).
+ */
+const NICE_DOOR = { open: 81, close: 80 };
+
 // @TODO move to yaml config
 /** Every door that swings, each hooked below or as a leaf of a double door (doors.test.ts holds the two to each other). */
 export const doors: DoorConfig[] = [
@@ -256,6 +261,33 @@ export const doors: DoorConfig[] = [
         open: 5245,
         hinge: 'RIGHT',
         sounds: CREAKY_DOOR,
+    },
+    {
+        // Fenkenstrain's castle, five of its doors as recorded (OSRS cap369 t1597 to t1714)
+        // UNVERIFIED (CW-125): that they open to whoever has not read his notice yet, and the outpost's below before Making History. No
+        // source has a word for them shut, and both quests' first talk is inside. A film of 2006 of somebody at either door who has not
+        // begun would settle it
+        closed: 5183,
+        open: 5187,
+        hinge: 'LEFT',
+        sounds: NICE_DOOR,
+    },
+    {
+        closed: 5186,
+        open: 5188,
+        hinge: 'RIGHT',
+        sounds: NICE_DOOR,
+    },
+    {
+        // The outpost west of Ardougne, where Making History begins (OSRS cap1034 t2334, t2844)
+        closed: 10262,
+        open: 10263,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 10264,
+        open: 10265,
+        hinge: 'RIGHT',
     },
     {
         // Draynor Manor's panelled doors (the 2006 rework's; 2004Scape has none). As an OSRS recording has five of

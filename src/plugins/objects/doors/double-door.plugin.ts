@@ -80,6 +80,16 @@ const doubleDoors = [
         closed: [12446, 12448],
         open: [12447, 12449],
     },
+    {
+        // Fenkenstrain's castle (door.plugin.ts)
+        closed: [5183, 5186],
+        open: [5187, 5188],
+    },
+    {
+        // The outpost west of Ardougne (door.plugin.ts)
+        closed: [10262, 10264],
+        open: [10263, 10265],
+    },
 ];
 
 const closingDelta = {
@@ -205,6 +215,14 @@ export default {
                 'rs:object/1507',
                 'rs:object/1508',
                 'rs:object/1511',
+                'rs:object/5183',
+                'rs:object/5186',
+                'rs:object/5187',
+                'rs:object/5188',
+                'rs:object/10262',
+                'rs:object/10263',
+                'rs:object/10264',
+                'rs:object/10265',
                 'rs:object/12446',
                 'rs:object/12447',
                 'rs:object/12448',
