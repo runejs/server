@@ -87,6 +87,28 @@ describe('the windows the server has open, held against those the client shows',
         }
     });
 
+    it('leaves alone a box that a conversation ends with, though the player clicks on before the client has heard', async () => {
+        const { state, shows, ticks } = player();
+        state.openWidget(210, { slot: 'chatbox' });
+        shows({ chatbox: 210 });
+        await ticks(4);
+        // The click on its last page, between two ticks, and the next click after it
+        state.closeWidget('chatbox');
+        state.closeAllSlots();
+        await ticks(1);
+        state.closeAllSlots();
+        shows({});
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
+        // It is named all the same if the client never takes it away
+        state.openWidget(210, { slot: 'chatbox' });
+        shows({ chatbox: 210 });
+        await ticks(4);
+        state.closeAllSlots();
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: ['210 in chatbox'], lost: [] });
+    });
+
     it("asks the client nothing while the server's windows stay as they are", async () => {
         const { state, asked, ticks } = player();
         await ticks(50);

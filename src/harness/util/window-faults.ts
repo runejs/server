@@ -10,7 +10,9 @@ import type { Look } from '../player';
  *
  * The client is asked only in the tick the server shuts one, in the tick after any change, and at a scene's end. A window that is gone from
  * the client a tick later was in the way of nobody, if the server took it away in its own tick. If the scene did, with its closeAllSlots
- * between two ticks, or the player's next click, then it stood there until they did, and is counted.
+ * between two ticks, or the player's next click, then it stood there until they did, and is counted. But not when what shut it, a
+ * conversation read to its end by a click, had already told the client to clear its screen: that is on its way, and the next click
+ * takes nothing away.
  */
 type Place = 'fullscreen' | 'screen' | 'tabarea' | 'chatbox' | 'dialogue' | 'overlay';
 export type Windows = Record<Place, number | null>;
@@ -127,7 +129,8 @@ export class WindowWatch {
             this.before = now;
             this.still = 0;
             // An overlay and a dialogue are not what a clearing of the screen takes away
-            this.standing = isShut ? (await this.compare(now)).left.filter(window => !/ in (overlay|dialogue)$/.test(window)) : [];
+            this.standing =
+                isShut && !cleared ? (await this.compare(now)).left.filter(window => !/ in (overlay|dialogue)$/.test(window)) : [];
             this.missing = [];
             return;
         }
