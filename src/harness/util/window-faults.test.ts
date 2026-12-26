@@ -129,13 +129,21 @@ describe('the windows the server has open, held against those the client shows',
 
     it('waits for the post: a box opened and shut between two looks, and one a blow shuts that the scene then clears by hand', async () => {
         const { state, shows, ticks, posts } = player();
+        state.openWidget(249, { slot: 'chatbox' });
+        posts();
+        shows({ chatbox: 249 });
         await ticks(4);
-        // Opened in a tick, sent with it, and shut by the next click before anybody looked
+        state.closeAllSlots();
+        posts();
+        shows({});
+        await ticks(1);
+        // In the next tick another is opened, sent with it, and shut by a click before anybody looked: nothing open, twice running
         state.openWidget(166, { slot: 'chatbox', multi: true });
         posts();
         shows({ dialogue: 166 });
         state.closeAllSlots();
         await ticks(1);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
         posts();
         shows({});
         await ticks(3);
