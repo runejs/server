@@ -17,7 +17,7 @@ import { GROUNDS, RINGS } from './arenas';
  * two of its eight places as guesses. The film XeLm7FRoYIA (25 June 2007) has "Lean against" clicked at 1:09: what it shows next would
  * settle the camera.
  */
-const WALLS = [3077, 3078, 3079, 3082, 3083];
+const WALLS = ['rs:object/3077', 'rs:object/3078', 'rs:object/3079', 'rs:object/3082', 'rs:object/3083'];
 const DIAGONAL = 9;
 const LEANS = 915;
 const LEANING = scriptedStance(916, 916);
