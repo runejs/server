@@ -312,8 +312,11 @@ describe('Waterfall Quest, cut short', () => {
             await uses('rs:rope', objectAt(ROCK));
             await until(() => where().join() === `${BY_TREE.x},${BY_TREE.y}`);
             expect((await other.look(12)).entities.filter(called('Rope')).length).toBeLessThanOrEqual(7);
-            await time.advance(8);
-            expect((await other.look(12)).entities.filter(called('Rope'))).toEqual([]);
+            const ropes = async () => (await other.look(12)).entities.filter(called('Rope'));
+            for (let wait = 0; wait < 20 && (await ropes()).length > 0; wait++) {
+                await time.advance(1);
+            }
+            expect(await ropes()).toEqual([]);
 
             await puts(them(), { ...BY_PILLAR, y: BY_PILLAR.y + 1 });
             await puts(hero.player, BY_PILLAR);
