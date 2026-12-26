@@ -3,6 +3,7 @@ import type { ItemDetails } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import type { Shop } from '@engine/config/shop-config';
 import type { Player } from '@engine/world/actor/player/player';
+import { MAX_STACK } from '@engine/world/items/item';
 
 /**
  * Trading with a shop as Lost City's shop.rs2 does it (the review's M10-M18): every unit priced at the stock as it
@@ -72,9 +73,10 @@ export const buyFromShop = (player: Player, shop: Shop, slot: number, itemId: nu
             player.sendMessage('The shop has run out of stock.');
             break;
         }
-        const wanted = (item.stackable && inventory.has(itemId) ? 0 : 1) + (along ? 1 : 0);
+        const held = item.stackable ? inventory.amount(itemId) : 0;
+        const wanted = (held > 0 ? 0 : 1) + (along ? 1 : 0);
         const room = inventory.getOpenSlotCount() + (spent + price === purse ? 1 : 0);
-        if (room < wanted) {
+        if (room < wanted || held >= MAX_STACK) {
             player.sendMessage("You don't have enough inventory space.");
             break;
         }
@@ -142,6 +144,10 @@ export const sellToShop = (player: Player, shop: Shop, itemId: number, amount: n
     let earned = 0;
     for (let unit = 0; unit < selling; unit++) {
         earned += shop.getSellToShopPrice(real, stock + unit);
+    }
+    if (inventory.amount(currencyOf(shop)) + earned > MAX_STACK) {
+        player.sendMessage("You don't have enough inventory space.");
+        return;
     }
     let left = selling;
     for (const slot of inventory.findAll(itemId)) {

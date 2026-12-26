@@ -9,6 +9,7 @@ import { randomBetween } from '@engine/util/rng';
  */
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import {
     altars,
     combinationRunes,
@@ -89,7 +90,7 @@ const craftRune = (player: Player, objectId: number): void => {
     player.inventory.findAll(essence.id).forEach(index => player.inventory.remove(index));
     player.skills.addExp(Skill.RUNECRAFTING, rune.xp * essence.count);
     player.sendMessage(craftMessage(runeDetails.name));
-    player.inventory.add({ itemId: rune.id, amount: runeMultiplier(rune.id, level) * essence.count });
+    giveOrDrop(player, { itemId: rune.id, amount: runeMultiplier(rune.id, level) * essence.count });
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
 };
 
@@ -244,7 +245,7 @@ const craftCombinationRune: itemOnObjectActionHandler = (details: ItemOnObjectAc
     // One talisman a craft (OSRS wiki: Runecraft)
     player.inventory.remove(talismanSlot, false);
     if (crafted > 0) {
-        player.inventory.add({ itemId: rune.id, amount: crafted });
+        giveOrDrop(player, { itemId: rune.id, amount: crafted });
         player.skills.addExp(Skill.RUNECRAFTING, rune.xp[here] * crafted);
     }
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
