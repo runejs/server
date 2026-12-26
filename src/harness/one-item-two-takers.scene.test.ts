@@ -8,7 +8,7 @@ import type { Lockstep } from './time';
 /** One thing on the ground and two who come for it in the same tick, from either side: one has it, and there is one of it. */
 describe('one item and two takers', () => {
     const SWORD = gameId('rs:rune_scimitar');
-    const AT = { x: 3236, y: 3230 };
+    const AT = { x: 3230, y: 3218 };
     const STEPS = 3;
 
     let scene: Scene;
