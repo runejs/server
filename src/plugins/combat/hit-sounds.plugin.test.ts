@@ -11,7 +11,7 @@ describe('the sound of a blow on a player', () => {
     const [{ handler }] = plugin.hooks as unknown as { handler: (action: CombatHitAction) => void }[];
 
     const heard = (hit: Partial<CombatHit>, source: Actor | null = null): unknown[] => {
-        const target = createCombatActor('player') as unknown as Player;
+        const target = createCombatActor('player').actor as unknown as Player;
         const played: unknown[] = [];
         Object.assign(target, { playSound: (sound: unknown) => played.push(sound), appearance: { gender: 0 } });
         handler({ hit: { damage: 0, kind: 'miss', ...hit }, source, target });
@@ -19,7 +19,7 @@ describe('the sound of a blow on a player', () => {
     };
 
     it('is on the armour for a blow that does nothing, whether somebody strikes it or a cart does', () => {
-        expect(heard({}, createCombatActor('npc') as unknown as Actor)).toEqual(['on the armour']);
+        expect(heard({}, createCombatActor('npc').actor as unknown as Actor)).toEqual(['on the armour']);
         expect(heard({ unowned: true })).toEqual(['on the armour']);
     });
 
