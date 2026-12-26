@@ -187,7 +187,7 @@ describe('the dwarf multicannon', () => {
         for (let tick = 0; tick < 42; tick++) {
             for (const giant of giants.filter(({ exists }) => exists)) {
                 setHitpoints(giant, 35);
-                // Held where they stand: they would walk up to the player, who stepped back to a tile of chance, and out of the cannon's squares
+                // Held where they stand: the player stepped back to a tile of chance, and struck from beyond their range they run off, out of the squares it sees
                 giant.freeze(2);
             }
             self().skills.setLevel('hitpoints', 99);
