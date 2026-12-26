@@ -4,6 +4,7 @@ import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
+import { addSkullUse } from '@plugins/quests/the-golem/golem';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { Golem, SIGIL, Stage, carries, isDone, stageOf, stateOf, update } from './stages';
 import { handsSigil, talkToHelper } from './walks-off';
@@ -146,9 +147,9 @@ export const talkToGolem: npcInteractionActionHandler = ({ player, npc }) => {
 };
 
 /** Whether the implement opens his head for the scroll in it, and not for The Golem's program. */
-export const wantsScrollOut = (player: Player): boolean => stageOf(player) >= Stage.denathGone && stateOf(player).golem === Golem.refused;
+const wantsScrollOut = (player: Player): boolean => stageOf(player) >= Stage.denathGone && stateOf(player).golem === Golem.refused;
 
-export const takesScrollOut: itemOnNpcActionHandler = async ({ player }) => {
+const takesScrollOut: itemOnNpcActionHandler = async ({ player }) => {
     const looks = dialogue([player], [text => `You open the golem's head and search through the dusty scrolls inside...`], { held: true });
     if (!(await looks) || !(await waitsThere(player, SEARCHES))) {
         return;
@@ -160,3 +161,11 @@ export const takesScrollOut: itemOnNpcActionHandler = async ({ player }) => {
         [text => `You find one that says <col=800000>'THOU SHALT NOT ENTER THE PORTAL OF THAMMARON'</col>, and remove it.`],
     );
 };
+
+addSkullUse(action => {
+    if (!wantsScrollOut(action.player)) {
+        return false;
+    }
+    void takesScrollOut(action);
+    return true;
+});

@@ -5,12 +5,12 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
-import { IMPLEMENT, INK, MUSHROOM } from '@plugins/quests/the-golem/stages';
+import { INK, MUSHROOM } from '@plugins/quests/the-golem/stages';
 import { talkToBadden } from './badden';
 import { talkToDaveAtDoor, talkToDaveInPassage } from './dave';
 import { demonDies, demonsTurn } from './demon';
 import { demonGoesHome, enterDoor, leavesRoom } from './entrance';
-import { takesScrollOut, talkToGolem, wantsScrollOut } from './golem';
+import { talkToGolem } from './golem';
 import { STORM_JOURNAL } from './journal';
 import { KILNS, lookInKiln, readBook } from './kilns';
 import { talkToMatthew } from './matthew';
@@ -25,7 +25,15 @@ import { BLACK_SILVERLIGHT, BOOK, DARKLIGHT, QUEST_ID, SIGIL, SILVERLIGHT, Stage
 import { haveArrived } from './walks-off';
 import { talkInRoom } from './wizards';
 
-const GOLEM = 'rs:unnamed_1907';
+/**
+ * Whoever comes and goes by the quest's varbits is clicked on by the key he then has, and stands in the world by another: Reen in Al Kharid and
+ * in Uzer, Dave at the door and in the passage.
+ */
+const REEN = ['rs:unnamed_2897', 'rs:unnamed_2898', 'rs:father_reen'];
+const BADDEN = ['rs:unnamed_2901', 'rs:father_badden'];
+const DAVE = ['rs:unnamed_2908', 'rs:unnamed_2922', 'rs:evil_dave:2910'];
+const IN_THE_PASSAGE = 'rs:unnamed_2922';
+const GOLEM = ['rs:unnamed_1907', 'rs:clay_golem'];
 const DOOR = 'rs:object/6310';
 
 /** What the black ink of the mushrooms dyes. */
@@ -98,12 +106,12 @@ export default {
         }),
     ],
     hooks: [
-        ...classicTalkHooks(['rs:unnamed_2897', 'rs:unnamed_2898'], QUEST_ID, talkToReen),
-        ...classicTalkHooks('rs:unnamed_2901', QUEST_ID, talkToBadden),
-        ...classicTalkHooks('rs:unnamed_2908', QUEST_ID, talkToDaveAtDoor),
-        ...classicTalkHooks('rs:unnamed_2922', QUEST_ID, talkToDaveInPassage),
+        ...classicTalkHooks(REEN, QUEST_ID, talkToReen),
+        ...classicTalkHooks(BADDEN, QUEST_ID, talkToBadden),
+        ...classicTalkHooks(DAVE, QUEST_ID, action =>
+            action.npc.key === IN_THE_PASSAGE ? talkToDaveInPassage(action) : talkToDaveAtDoor(action),
+        ),
         { type: 'npc_interaction', npcs: GOLEM, options: 'talk-to', walkTo: true, first: true, handler: talkToGolem },
-        { type: 'item_on_npc', npcs: GOLEM, itemIds: IMPLEMENT, walkTo: true, handler: takesScrollOut },
         ...(Object.keys(LOOKS) as Name[]).map(name => ({
             type: 'npc_interaction',
             npcs: [...LOOKS[name]],
