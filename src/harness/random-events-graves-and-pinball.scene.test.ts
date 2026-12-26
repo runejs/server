@@ -26,11 +26,11 @@ const GRAVES = [
 ];
 /** One thing of each owner's, by the sign on their stone. */
 const OWNERS: [sign: number, thing: string][] = [
-    [13398, 'rs:item:7603'],
-    [13400, 'rs:item:7604'],
-    [13401, 'rs:item:7607'],
-    [13402, 'rs:item:7610'],
-    [13403, 'rs:item:7608'],
+    [7614, 'rs:item:7603'],
+    [7615, 'rs:item:7604'],
+    [7616, 'rs:item:7607'],
+    [7617, 'rs:item:7610'],
+    [7618, 'rs:item:7608'],
 ];
 const POSTS: Record<number, [x: number, y: number]> = {
     15001: [1967, 5046],
@@ -39,6 +39,7 @@ const POSTS: Record<number, [x: number, y: number]> = {
     15007: [1975, 5049],
     15009: [1977, 5046],
 };
+const STONE = 143;
 const FLASHES = 4005;
 
 describe('the graveyard and the pinball table', () => {
@@ -129,13 +130,15 @@ describe('the graveyard and the pinball table', () => {
             const signs: number[] = [];
             for (let tick = 0; tick < 25 && signs.length === 0; tick++) {
                 const { observations } = await time.advance(1);
-                signs.push(...observations.filter(o => o.type === 'message.SetWidgetModel').map(o => Number(o.modelId)));
+                signs.push(...observations.filter(o => o.type === 'message.SetWidgetItemModel').map(o => Number(o.itemId)));
             }
             expect(signs).toHaveLength(1);
             const [sign] = signs;
-            await talk.answer('Click here to continue');
-            await time.advance(1);
-            expect(me().interfaceState.widgetOpen('chatbox', 175)).toBe(false);
+            // The stone fills the view, and is shut by its own cross
+            expect(me().interfaceState.widgetOpen('screen', STONE)).toBe(true);
+            await player.click(`widget:${(STONE << 16) | 3}`);
+            await time.advance(2);
+            expect(me().interfaceState.widgetOpen('screen', STONE)).toBe(false);
             return OWNERS.findIndex(([shown]) => shown === sign);
         };
         const ownerOfCoffin = async (coffin: number): Promise<number> => {
