@@ -34,7 +34,7 @@ export class PlayerSyncTask extends SyncTask<void> {
             if (updateFlags.mapRegionUpdateRequired || this.player.metadata.teleporting) {
                 playerUpdatePacket.putBits(1, 1); // Update Required
                 playerUpdatePacket.putBits(2, 3); // Map Region changed (movement type - 0=nomove, 1=walk, 2=run, 3=mapchange
-                playerUpdatePacket.putBits(1, this.player.metadata.teleporting ? 1 : 0); // Whether or not the client should discard the current walking queue (1 if teleporting, 0 if not)
+                playerUpdatePacket.putBits(1, this.player.appearsAnew ? 1 : 0); // Whether or not the client should discard the current walking queue: 0 has it walk to the tile
                 playerUpdatePacket.putBits(2, this.player.position.level); // Player Height
                 playerUpdatePacket.putBits(1, updateFlags.updateBlockRequired ? 1 : 0); // Whether or not an update flag block follows
                 // The tile in the region the client will have: the new one with a region update, else the one it has
@@ -67,6 +67,7 @@ export class PlayerSyncTask extends SyncTask<void> {
                 });
             }
 
+            const seenBefore = new Set(this.player.trackedPlayers);
             this.player.trackedPlayers = syncTrackedActors(
                 playerUpdatePacket,
                 this.player.position,
@@ -90,7 +91,9 @@ export class PlayerSyncTask extends SyncTask<void> {
                 playerUpdatePacket.putBits(5, positionOffsetY); // World Position Y axis offset relative to the main player
                 playerUpdatePacket.putBits(3, newPlayer.faceDirection);
                 playerUpdatePacket.putBits(1, 1); // Update is required
-                playerUpdatePacket.putBits(1, 1); // Discard client walking queues
+                // Discard client walking queues, but for one whom a script has put a step further: taken off the list and put on it again
+                // in one update, they are still where the client last had them, and it walks them
+                playerUpdatePacket.putBits(1, seenBefore.has(newPlayer) && !newPlayer.appearsAnew ? 0 : 1);
 
                 this.appendUpdateMaskData(newPlayer, updateMaskData, true);
             });

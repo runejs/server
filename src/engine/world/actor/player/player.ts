@@ -85,6 +85,7 @@ import type { PlayerMetadata } from './metadata';
 import type { SendMessageOptions } from './model';
 import { NpcSyncTask } from './sync/npc-sync-task';
 import { PlayerSyncTask } from './sync/player-sync-task';
+import { type Standing, isShortStep } from './sync/short-step';
 
 /**
  * Run energy is kept in hundredths of a percent, as the game keeps it.
@@ -292,6 +293,8 @@ export class Player extends Actor {
     private _nearbyChunks: Chunk[];
     /** The map put together from pieces that the client has just been sent, and is yet to hear of the changes on its other floors. */
     private floorsToTell: ComposedMap | null = null;
+    /** Where the clients have the player since the last tick was sent. */
+    private lastSeen: Standing | null = null;
     /** The client was sent a map in this tick. */
     private mapMoved = false;
     private _arena: PrivateArena | null = null;
@@ -933,9 +936,18 @@ export class Player extends Actor {
             if (this.metadata.teleporting) {
                 this.metadata.teleporting = undefined;
             }
+            this.lastSeen = { position: this.position.copy(), instance: this.instance };
 
             resolve();
         });
+    }
+
+    /**
+     * Whether the clients are to have the player appear where a teleport of this tick has put them. A short one they walk
+     * ({@link isShortStep}), unless it is the end of a glide, whose way the clients draw by itself.
+     */
+    public get appearsAnew(): boolean {
+        return !!this.metadata.teleporting && (!!this.updateFlags.exactMove || !isShortStep(this.lastSeen, this));
     }
 
     /**
