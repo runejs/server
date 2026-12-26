@@ -212,14 +212,18 @@ describe('a player who dies', () => {
             const { actor, advance, deaths, interfaceState, hold } = held();
             void die(actor, null);
             await advance(3);
+            expect(interfaceState.closeAllSlots).not.toHaveBeenCalled();
             // The script waits for this one, as a conversation does: shut, it is over
             interfaceState.box = true;
+            const found: boolean[] = [];
             interfaceState.closeAllSlots.mockImplementation(() => {
+                found.push(interfaceState.box);
                 interfaceState.box = false;
                 hold.release();
             });
             await advance(11);
-            expect(interfaceState.closeAllSlots).toHaveBeenCalledTimes(1);
+            // Shut by the wait, and then found shut by the queue, which shuts all there is with each of the death's own waits
+            expect([found[0], found.slice(1).some(Boolean)]).toEqual([true, false]);
             expect(deaths()).toHaveLength(1);
         });
 
