@@ -190,10 +190,10 @@ describe("the Warriors' Guild's first floor", () => {
             [15664, { x: 2861, y: 3554 }, LANE, 3],
             [15665, { x: 2861, y: 3548 }, { ...LANE, y: 3547 }, 1],
         ] as const) {
-            for (const [style, adds] of [
-                ['Standing throw', 30],
-                ['Step and throw', 20],
-                ['Spin and throw', 10],
+            for (const [style, adds, movement, leavesAfter] of [
+                ['Standing throw', 30, 4181, 4],
+                ['Step and throw', 20, 4182, 1],
+                ['Spin and throw', 10, 4183, 4],
             ] as const) {
                 let thrown = false;
                 for (let attempt = 0; attempt < 25 && !thrown; attempt++) {
@@ -202,9 +202,12 @@ describe("the Warriors' Guild's first floor", () => {
                     const before = { exp: exp('strength'), tokens: tokensEarned(q.me()) };
                     await q.clicks(pile, at, 'Throw');
                     await picks(style);
-                    await time.advance(14);
+                    const { observations } = await time.advance(14);
                     thrown = tokensEarned(q.me()) > before.tokens;
                     if (thrown) {
+                        const begins = observations.find(({ type, id }) => type === 'self.animation' && id === movement);
+                        const shot = observations.find(({ type, gfxId }) => type === 'message.CreateProjectile' && gfxId === 690);
+                        expect([style, Number(shot?.tick) - Number(begins?.tick)]).toEqual([style, leavesAfter]);
                         const worth = 99 + 100 + adds - (pile === 15664 ? 18 : 22);
                         const yards =
                             1 + [58, 71, 84, 97, 110, 124, 137, 150, 163, 176, 190, 203, 216].filter(from => worth >= from).length;

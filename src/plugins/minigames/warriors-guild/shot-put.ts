@@ -41,8 +41,14 @@ interface Throw {
     name: string;
     seq: number;
     sound: string;
-    /** Ticks until the shot leaves the hand. */
+    /**
+     * When the shot leaves the hand: so many ticks into the movement, and so many client cycles more.
+     *
+     * UNVERIFIED (WG-32): the frame with the hand furthest forward in the cache's own movements, at their cycles 129, 45 and 125, which the
+     * throwers' grunts agree with. A film of 2006-07 or a recording of a throw would settle it.
+     */
     takes: number;
+    leaves: number;
     adds: number;
     says: string;
 }
@@ -51,7 +57,8 @@ const THROWS: Throw[] = [
         name: 'Standing throw',
         seq: 4181,
         sound: 'rs:sound/shotput_throw',
-        takes: 5,
+        takes: 4,
+        leaves: 9,
         adds: 30,
         says: 'You throw the shot as hard as you can.',
     },
@@ -59,7 +66,8 @@ const THROWS: Throw[] = [
         name: 'Step and throw',
         seq: 4182,
         sound: 'rs:sound/shotput_step_throw',
-        takes: 2,
+        takes: 1,
+        leaves: 15,
         adds: 20,
         says: 'You take a step and throw the shot as hard as you can.',
     },
@@ -67,7 +75,8 @@ const THROWS: Throw[] = [
         name: 'Spin and throw',
         seq: 4183,
         sound: 'rs:sound/shotput_spin_throw',
-        takes: 5,
+        takes: 4,
+        leaves: 5,
         adds: 10,
         says: 'You spin around and release the shot.',
     },
@@ -92,7 +101,8 @@ const HITS_REFEREE_ONE_IN = 10;
 
 const Seq = { PICKS_UP: 827, DUCKS: 4184, DUSTS: 4185 };
 const DUST_CLOUD = { id: 689, height: 0, delay: 0 };
-const FLIES = { id: 690, from: 40, to: 0, leaves: 5, slope: 20, along: 11, atLeast: 30, aYard: 10 };
+/** From the hand, 138 to 142 units up, which the client counts in fours. */
+const FLIES = { id: 690, from: 35, to: 0, slope: 20, along: 11, atLeast: 30, aYard: 10 };
 const LANDS = 'rs:sound/shotput_land';
 const SOUND_REACHES = 10;
 const LOOKED_AT_AFTER = 2;
@@ -122,8 +132,9 @@ const goesWrong = (player: Player, pile: Pile): void => {
     lands(player, player.position.copy(), pile);
 };
 
-const fly = (player: Player, yards: number): number => {
-    const takes = FLIES.atLeast + yards * FLIES.aYard;
+/** Off it goes; gives the ticks until it lands. */
+const fly = (player: Player, yards: number, leaves: number): number => {
+    const landsAt = leaves + FLIES.atLeast + yards * FLIES.aYard;
     for (const viewer of activeWorld.findNearbyPlayers(player.position, 31, player.instance.instanceId)) {
         viewer.outgoingPackets.sendProjectile(
             player.position,
@@ -132,14 +143,14 @@ const fly = (player: Player, yards: number): number => {
             FLIES.id,
             FLIES.from,
             FLIES.to,
-            takes,
+            landsAt,
             0,
-            FLIES.leaves,
+            leaves,
             FLIES.slope,
             FLIES.along,
         );
     }
-    return Math.ceil(takes / 30);
+    return Math.ceil(landsAt / 30);
 };
 
 const throws = async (player: Player, pile: Pile, style: Throw): Promise<void> => {
@@ -163,7 +174,7 @@ const throws = async (player: Player, pile: Pile, style: Throw): Promise<void> =
     }
     const yards = yardsFor(worth);
     const { x, y, level } = player.position;
-    await player.delayManager.scriptDelay(fly(player, yards) - 1);
+    await player.delayManager.scriptDelay(fly(player, yards, style.leaves) - 1);
     lands(player, new Position(x + yards, y, level), pile);
     player.skills.addExp('strength', worth * EXPERIENCE);
     earnTokens(player, yards + pile.more);
