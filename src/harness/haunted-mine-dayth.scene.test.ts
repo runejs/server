@@ -144,6 +144,14 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
         'has him flee through the room when he is struck, and fall in the end',
         async () => {
             const from = scene.world.currentTick;
+            // A death is heard at its place, by everybody near
+            const cries: { id: number; tick: number }[] = [];
+            const packets = walker.me.outgoingPackets;
+            const { playSoundAtPosition } = packets;
+            packets.playSoundAtPosition = (id, ...rest) => {
+                cries.push({ id, tick: scene.world.currentTick });
+                playSoundAtPosition.call(packets, id, ...rest);
+            };
             let fled = 0;
             let faded = false;
             let chased = 0;
@@ -180,11 +188,11 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             expect(flights.length).toBeGreaterThanOrEqual(3);
             expect(flights.filter(ticks => ticks < 11 || ticks > 18)).toEqual([]);
             // The blow, and a tick on his fall and the box together (t6008, 6009): he does not wait for it to be read
-            for (let wait = 0; wait < 4 && !(await walker.isTalking()); wait++) {
-                await walker.step();
-            }
-            expect(since(from, [Sound.falls])).toHaveLength(1);
-            expect(await walker.outcome()).toContain('As you make the killing strike, the machinery within the room falls silent.');
+            const said = await walker.outcome();
+            const boxes = sent.strings.filter(({ text }) => text.includes('killing strike')).map(({ tick }) => tick);
+            expect(boxes).toHaveLength(1);
+            expect(cries.filter(({ id }) => id === Sound.falls)).toEqual([{ id: Sound.falls, tick: boxes[0] }]);
+            expect(said).toContain('As you make the killing strike, the machinery within the room falls silent.');
             expect(await stage()).toBe(9);
             const silent = scene.world.currentTick;
             await walker.step(15);
