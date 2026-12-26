@@ -28,6 +28,7 @@ const ENDS: Record<string, Record<number, string>> = {
     'plugins/buttons/teleother.plugin.ts': { 1816: ENDED_AS_THEY_LAND },
     'plugins/combat/core/death.ts': { 836: 'player-death.plugin.ts, as they stand again' },
     'plugins/combat/wall-beast.plugin.ts': { 1810: 'its letting go, three ticks on' },
+    'plugins/minigames/games-room/match.ts': { 1354: 'the match, as they get up from the board' },
     'plugins/minigames/rogues-maze/maze-traps.ts': { 1113: MAZE_OUT, 2239: MAZE_OUT, 2241: MAZE_OUT, 2242: MAZE_OUT },
     'plugins/minigames/rogues-maze/maze-ways.plugin.ts': {
         1117: ARENA_WAY,
