@@ -146,7 +146,7 @@ const throws = async (player: Player, pile: Pile, style: Throw): Promise<void> =
     player.sendMessage('You take a deep breath and prepare yourself.');
     player.playAnimation(style.seq);
     player.playSound(style.sound);
-    await player.delayManager.applyDelay(style.takes);
+    await player.delayManager.scriptDelay(style.takes - 1);
     player.sendMessage(style.says);
     const worth = worthOf(
         player.skills.getLevel('strength', true),
@@ -162,7 +162,7 @@ const throws = async (player: Player, pile: Pile, style: Throw): Promise<void> =
     }
     const yards = yardsFor(worth);
     const { x, y, level } = player.position;
-    await player.delayManager.applyDelay(fly(player, yards));
+    await player.delayManager.scriptDelay(fly(player, yards) - 1);
     lands(player, new Position(x + yards, y, level), pile);
     player.skills.addExp('strength', worth * EXPERIENCE);
     earnTokens(player, yards + pile.more);
@@ -184,7 +184,7 @@ export const throwShot: objectInteractionActionHandler = async ({ player, object
     }
     player.playAnimation(Seq.PICKS_UP);
     player.playSound('rs:sound/take_shotput');
-    await player.delayManager.applyDelay(LOOKED_AT_AFTER);
+    await player.delayManager.scriptDelay(LOOKED_AT_AFTER - 1);
     player.face(new Position(player.position.x + 1, player.position.y, player.position.level));
     let chosen: Throw | undefined;
     await dialogue([player], [options => THROWS.flatMap(style => [style.name, [execute(() => (chosen = style))]])], {

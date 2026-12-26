@@ -21,7 +21,7 @@ describe("the Warriors' Guild's house", () => {
         ['Shanomi', 'rs:shanomi', { x: 2856, y: 3542 }],
         ['Ajjat', 'rs:ajjat', { x: 2852, y: 3551 }],
         ['Gamfred', 'rs:gamfred', { x: 2839, y: 3541, level: 1 }],
-        ['Sloane', 'rs:sloane', { x: 2852, y: 3550, level: 1 }],
+        ['Sloane', 'rs:sloane', { x: 2855, y: 3551, level: 1 }],
         ['the northern referee', 'rs:ref', { x: 2868, y: 3555, level: 1 }],
         ['the southern referee', 'rs:ref:4300', { x: 2866, y: 3545, level: 1 }],
         ['Kamfreena', 'rs:kamfreena', { x: 2844, y: 3540, level: 2 }],
@@ -176,7 +176,7 @@ describe("the Warriors' Guild's house", () => {
             ],
             [
                 'rs:sloane',
-                { x: 2852, y: 3550, level: 1 },
+                { x: 2855, y: 3551, level: 1 },
                 ['Can you tell me a bit about skillcapes?', 'What can I do here?', "That's a big axe!", 'Bye!'],
                 ['I personally prefer ground ashes', 'I won the axe and let the poor creature go!', 'Be well, warrior'],
             ],
@@ -290,7 +290,7 @@ describe("the Warriors' Guild's house", () => {
                 { x: 2852, y: 3551 },
                 ['May I buy a Skillcape of Attack, please?', 'I would gladly pay such a paltry sum for a splendid cape.'],
             ],
-            ['rs:sloane', 'strength', { x: 2852, y: 3550, level: 1 }, ['May I buy a Skillcape of Strength, please?', 'Sure.']],
+            ['rs:sloane', 'strength', { x: 2855, y: 3551, level: 1 }, ['May I buy a Skillcape of Strength, please?', 'Sure.']],
         ] as const) {
             setTo(skill, 99);
             q.me().inventory.clear();

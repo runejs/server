@@ -95,11 +95,11 @@ export const pushHeavyDoor: objectInteractionActionHandler = async ({ player, ob
     await onTheirTurn(player);
     if (entering && !player.position.equals(doorTile)) {
         stepThrough(player, doorTile);
-        await player.delayManager.applyDelay(TO_THE_PUSH);
+        await player.delayManager.scriptDelay(TO_THE_PUSH - 1);
     }
     player.playAnimation(PUSH);
     player.playSound(PUSH_SOUND);
-    await player.delayManager.applyDelay(TO_THE_STEP);
+    await player.delayManager.scriptDelay(TO_THE_STEP - 1);
     player.sendMessage('The door creaks slowly open - you rush through before it closes behind you.');
     player.skills.addExp('strength', strengthOfAPush(object.objectId === 15658));
     await walkThroughDoor(player, object, HEAVY_LEAVES[object.objectId], entering, { sound: IRON_DOOR });

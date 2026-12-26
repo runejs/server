@@ -128,7 +128,7 @@ export const pickUpKeg: objectInteractionActionHandler = async ({ player, object
     player.playSound('rs:sound/warguild_take_barrel_grunt');
     player.sendMessage('You pick up the keg and balance it on your head carefully.');
     const before = kegsOf(player);
-    await player.delayManager.applyDelay(PICKED_UP_AFTER);
+    await player.delayManager.scriptDelay(PICKED_UP_AFTER - 1);
     if (kegsOf(player) !== before) {
         // Those up already came down meanwhile
         return;
