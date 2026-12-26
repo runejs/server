@@ -2,6 +2,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
+import { showLocAs } from '@plugins/quests/personal-locs';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type CrestState, isDone, stateOf, update } from './stages';
 
@@ -28,11 +29,11 @@ const LEVERS: Record<number, Lever> = {
 const LEVER_TYPE = 4;
 export const LEVER_IDS = Object.entries(LEVERS).flatMap(([down, { up }]) => [Number(down), up]);
 
-const leverUp = ({ at, orientation, up }: Lever): LandscapeObject =>
-    ({ objectId: up, x: at.x, y: at.y, level: 0, type: LEVER_TYPE, orientation }) as LandscapeObject;
-
-/** Which of them this player sees up: each has their own. */
-const shown = new WeakMap<Player, Set<Lever>>();
+/** Each as the map has it: down. */
+const onTheMap = (id: number): LandscapeObject => {
+    const { at, orientation } = LEVERS[id];
+    return { objectId: id, x: at.x, y: at.y, level: 0, type: LEVER_TYPE, orientation } as LandscapeObject;
+};
 
 /**
  * Has the player see each lever as it stands for them.
@@ -41,16 +42,8 @@ const shown = new WeakMap<Player, Set<Lever>>();
 // back, while the doors go on as if it had not. Tried in Old School; how it was in 2006 nobody shows
 export const showLevers = (player: Player): void => {
     const state = stateOf(player);
-    const seen = shown.get(player) ?? new Set<Lever>();
-    shown.set(player, seen);
-    for (const lever of Object.values(LEVERS)) {
-        if (state[lever.name] && !seen.has(lever)) {
-            player.personalInstance.spawnGameObject(leverUp(lever));
-            seen.add(lever);
-        } else if (!state[lever.name] && seen.has(lever)) {
-            player.personalInstance.despawnGameObject(leverUp(lever));
-            seen.delete(lever);
-        }
+    for (const [down, { name, up }] of Object.entries(LEVERS)) {
+        showLocAs(player, onTheMap(Number(down)), state[name] ? up : Number(down));
     }
 };
 

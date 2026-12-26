@@ -306,6 +306,7 @@ describe('Family Crest', () => {
                     setHitpoints(demon, maxHitpointsOf(demon));
                     const seen = await walker.seen('Chronozon', 'npc');
                     await player.openTab(MAGIC_TAB);
+                    await walker.step();
                     await player.click(`widget:${(SPELLBOOK << 16) | button}`);
                     await clickInView(player, time, seen!.ref, 'Cast');
                     await walker.step(5);

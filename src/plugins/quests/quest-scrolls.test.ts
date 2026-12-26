@@ -23,6 +23,12 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Not among those screenshots: films of 22 July 2006 (n8RIbXtW5V4) and 26 January 2007 (9EeOugrcGhA)
     'rs:druidic_ritual': ['You have completed the Druidic Ritual Quest!', '4 Quest Points', '250 Herblore XP', 'Access to Herblore skill'],
     'rs:ernest_the_chicken': ['You have completed the Ernest The Chicken Quest!', '4 Quest Points', '300 coins'],
+    'rs:family_crest': [
+        'You have completed the Family Crest Quest!',
+        '1 Quest Point',
+        'Steel Gauntlets',
+        'A skill imbue for the gauntlets',
+    ],
     'rs:fight_arena': [
         'You have completed the Fight Arena Quest!',
         '2 Quest Points',
@@ -65,6 +71,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:dragon_slayer': 220,
     'rs:druidic_ritual': 200,
     'rs:ernest_the_chicken': 260,
+    'rs:family_crest': 260,
     'rs:fight_arena': 260,
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
@@ -101,6 +108,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:dragon_slayer',
         'rs:druidic_ritual',
         'rs:ernest_the_chicken',
+        // UNVERIFIED (CQ-105): nobody has heard it
+        'rs:family_crest',
         'rs:fight_arena',
         'rs:haunted_mine',
         'rs:imp_catcher',

@@ -40,8 +40,8 @@ export default {
                     // salmoneus.net's screenshot, kept 8 November 2007; Lost City has "Some Steel Gauntlets" and "Gauntlet Skill Imbues"
                     rewardText: ['Steel Gauntlets', 'A skill imbue for the gauntlets'],
                     itemId: gameId(STEEL_GAUNTLETS),
-                    // UNVERIFIED (CQ-105): the size, Lost City's; and the jingle, one of the game's three
-                    modelZoom: 250,
+                    modelZoom: 260,
+                    // UNVERIFIED (CQ-105): which of the game's three it is
                     jingle: 'rs:quest_complete_1',
                 },
                 giveRewards: (player: Player): void => {
