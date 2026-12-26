@@ -1,7 +1,9 @@
 import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { dialogue } from '@engine/world/actor/dialogue';
 import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import { Position } from '@engine/world/position';
+import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
 
 const planes = { min: 0, max: 3 };
@@ -232,6 +234,15 @@ export default {
             ...hook([BROKEN_ID], false),
             // OSRS's words, as Lost City 377 has them (melzars_maze.rs2)
             handler: (({ player }) => void player.sendMessage("The ladder is broken, I can't climb it.")) as objectInteractionActionHandler,
+        },
+        {
+            // ship_laddertop_noclimb, on the decks of the Void Knights' ship: the words are on film (Fac7VhMvGIM, 4:16), by way of Lost City 377's dock_ladder.rs2
+            ...hook(['rs:object/287'], false),
+            handler: (({ player }) =>
+                void dialogue(
+                    [player],
+                    [player => [Mood.neutral, `Hmmm... I don't trust that ladder. I'm not going to climb down it.`]],
+                )) as objectInteractionActionHandler,
         },
         // UNVERIFIED (CW-23): the way down over Falador's west bank can be used from its west side alone, by the cache's own
         // rule, and a wall stands there: nobody up there could come down. Used from beside it instead. How a player of 2006 got

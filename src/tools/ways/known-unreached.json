@@ -73,6 +73,7 @@
         "45_73 Burthorpe": ["object 1281","rs:bartender:739","rs:soldier"]
     },
     "not traced: nobody has found out what leads there": {
+        "41_41 beside the Void Knights' Outpost": ["rs:warrior:1318"],
         "30_83": ["object 3863"],
         "36_150": ["object 4008"],
         "36_161": ["object 16998","object 16999","object 17000","object 17001","object 17002","object 17003","object 17004","object 17005","object 17006"],

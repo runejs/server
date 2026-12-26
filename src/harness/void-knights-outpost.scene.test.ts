@@ -59,6 +59,12 @@ describe("the Void Knights' Outpost", () => {
         expect(said).toContain("It's a small island just off Karamja.");
         await lands('The ship arrives at the Void Knight outpost.');
         expect(at()).toBe('2662,2676,1');
+        const hatch = (await player.look(4)).entities.find(({ type, id }) => type === 'object' && id === 287)!;
+        await clickInView(player, time, hatch.ref, 'Climb-down');
+        const chat = new Conversation(player, time);
+        await chat.until("I don't trust that ladder.", 10);
+        await chat.answer('Click here to continue');
+        expect(self().position.level).toBe(1);
     });
 
     it('is walked onto, and the ship back on board, over its gangplank', async () => {
