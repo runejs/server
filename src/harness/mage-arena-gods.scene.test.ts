@@ -6,6 +6,7 @@ import type { Interfaces, PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { hearsOfTeleports } from './util/put-there';
 
 /**
  * The gods' chamber, from 2004scape's scripts and OSRS recordings: the sparkling pool only wets the boots of a
@@ -110,6 +111,7 @@ describe("the gods' chamber", () => {
         const { widgets } = await player.interfaces();
         const box = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].filter(({ visible }) => visible).map(({ text }) => text);
         expect(box.join(' ')).toContain('You step into the pool of sparkling water. You feel energy rush');
+        const { told, stop } = hearsOfTeleports(self());
         await player.click((await next())!.ref);
         const seen: Observation[] = [];
         const stood: Record<number, string> = {};
@@ -123,6 +125,9 @@ describe("the gods' chamber", () => {
         // OSRS 3344 t3892, 3893, 3896 and 3897
         expect(ticks).toEqual(['2542,4718', '2542,4720', '2542,4720', '2509,4689']);
         expect(tickOf(804)).toBe(leaps + 2);
+        // The leap is no step: the client has them in the middle at once
+        expect(told).toEqual(['appears on 2542,4720,0', 'appears on 2509,4689,0']);
+        stop();
         expect(at()).toEqual({ x: 2509, y: 4689, level: 0 });
     });
 

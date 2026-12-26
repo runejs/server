@@ -16,7 +16,7 @@ const WALKED_WITHIN = 2;
  * two tiles in one tick at walking speed at 309 places, which nobody walks by themselves. On the log by Shilo Village they come in the two ticks in
  * which Lost City's script has such a teleport (cap1106 t2140), under Brimhaven's arena it is the step aside after a fall (cap1863 t1979).
  *
- * The scripts' other word, `p_telejump`, appears however near. No place of ours is known to want one on its own floor within two tiles.
+ * The scripts' other word, `p_telejump`, which appears however near, is `Player.appearAt`.
  */
 export const isShortStep = (seen: Standing | null, { position, instance }: Standing): boolean =>
     seen !== null &&

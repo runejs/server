@@ -9,6 +9,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
+import { hearsOfTeleports } from './util/put-there';
 import { SentToPlayer } from './util/sent';
 
 const id = (key: string) => findItem(key)!.gameId;
@@ -418,28 +419,19 @@ describe("Brimhaven's Agility Arena", () => {
             self().skills.setLevel('hitpoints', 99);
             const plank = (await player.look(5)).entities.find(e => e.type === 'object' && e.at.x === 2769 && e.at.y === y)!;
             await clickInView(player, time, plank.ref, 'Walk-on');
-            const { outgoingPackets } = self();
-            const queue = outgoingPackets.queue.bind(outgoingPackets);
-            const moves: string[] = [];
-            const sent = jest.spyOn(outgoingPackets, 'queue').mockImplementation((packet, updateTask) => {
-                // The update of the players begins with the player's own move: 1, two bits for "put on a tile", and whether they appear there
-                if (packet.packetId === 92 && packet[0] >> 5 === 0b111) {
-                    moves.push(`${(packet[0] >> 4) & 1 ? 'appears on' : 'walks to'} ${where()}`);
-                }
-                queue(packet, updateTask);
-            });
+            const { told, stop } = hearsOfTeleports(self());
             const seen: Observation[] = [];
             for (let tick = 0; tick < 20 && !seen.some(({ type }) => type === 'self.hit'); tick++) {
                 seen.push(...(await time.advance(1)).observations);
             }
-            sent.mockRestore();
+            stop();
             const ticksOf = (wanted: (o: Observation) => boolean) => seen.filter(wanted).map(({ tick }) => tick);
             const [breaks] = ticksOf(o => o.type === 'self.animation' && o.id === 768);
             const [line] = ticksOf(o => o.message === 'You stepped on a broken piece of plank!');
             const [hit] = ticksOf(o => o.type === 'self.hit');
             // Recorded twice: cap1863 t1977 to t1980 and t1993 to t1996
             expect({ line: line - breaks, hit: hit - breaks }).toEqual({ line: 2, hit: 3 });
-            expect(moves).toEqual([`appears on 2768,${y},0`, `walks to 2769,${y},0`]);
+            expect(told).toEqual([`appears on 2768,${y},0`, `walks to 2769,${y},0`]);
             expect(ticksOf(o => o.type === 'message.PlaySound' && [514, 515, 516, 506, 508].includes(Number(o.soundId)))).toContain(hit);
         });
     });

@@ -76,9 +76,8 @@ const sidesOf = (player: Player, { x, y, level }: LandscapeObject): Record<'outs
     const from = (tiles: number): Position => new Position(middle.x + dx * tiles, middle.y + dy * tiles, level);
     return { outside: from(2), inside: from(1), middle };
 };
-const wayFrom = (from: Position, to: Position) => directionOf(to.x - from.x, to.y - from.y);
 
-const LEAPS_IN = { animation: { id: 741, delay: 5 }, from: 20, to: 35 };
+const LEAPS_IN = { id: 741, delay: 5 };
 const WADES = { animation: 819, from: 20, to: 40 };
 
 /**
@@ -86,8 +85,10 @@ const WADES = { animation: 819, from: 20, to: 40 };
  * recorded four times (OSRS 4155 t1693 to t1701, 3344 t3887, t3973 and t4029): a box, a step to the middle of the pool's side as it is clicked
  * away, two ticks on the leap, two more the splash, and two more they are there.
  *
- * UNVERIFIED (SQ-14): when in its tick the leap goes, and all of the wading before the duel is won: Lost City 377's (mage_arena.rs2). The recordings
- * have the player in the middle in the tick of the leap and no more. A film of 2006 or 2007 would settle both.
+ * The leap has no glide in any of the four, and the player is in the middle in its own tick; Lost City 377 has one there.
+ *
+ * UNVERIFIED (SQ-14): the wading of whoever has not won the duel, which is Lost City 377's alone (mage_arena.rs2). A film of 2006 or 2007 would
+ * settle it.
  */
 const stepIntoPool = async (player: Player, pool: LandscapeObject): Promise<void> => {
     const isCarried = arenaStageOf(player) >= ArenaStage.Complete;
@@ -107,15 +108,15 @@ const stepIntoPool = async (player: Player, pool: LandscapeObject): Promise<void
             player.sendMessage('You step into the pool.');
             await pDelay(0);
             player.playAnimation(WADES.animation);
-            player.exactMove(outside, WADES.to, wayFrom(outside, inside), false, WADES.from, inside);
+            player.exactMove(outside, WADES.to, directionOf(inside.x - outside.x, inside.y - outside.y), false, WADES.from, inside);
             await pDelay(0);
             player.sendMessage('Your boots get wet.');
             await pDelay(0);
             return;
         }
         await pDelay(0);
-        player.playAnimation(LEAPS_IN.animation);
-        player.exactMove(middle, LEAPS_IN.to, wayFrom(outside, middle), false, LEAPS_IN.from);
+        player.playAnimation(LEAPS_IN);
+        player.appearAt(middle);
         await pDelay(1);
         player.playAnimation(SMOKEPUFF_DISAPPEAR);
         player.playGraphics({ id: WATER_SPLASH, height: 0, delay: 20 });
