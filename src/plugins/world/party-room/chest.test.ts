@@ -6,7 +6,7 @@ import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import { holdItems, itemsHeldBy, keepersOf } from '@plugins/world/held-items';
 import { logger } from '@runejs/common';
-import { giveOffer, hasPickedUp, recoverGift } from './chest';
+import { CHEST_WINDOW, deposits, giveOffer, hasPickedUp, recoverGift, withdraws } from './chest';
 import { CHEST_SIZE, PartyChest } from './chest-file';
 
 /**
@@ -212,6 +212,26 @@ describe('the Party Drop Chest', () => {
         players[0].inventory.set(0, null);
         saved(players[0]);
         expect(sum(startsAgain('giver').players[0].inventory.items, SWORD)).toBe(2);
+    });
+
+    it("moves as many as fit the offer's row of eight, and back, by the options of the window", () => {
+        const told: string[] = [];
+        const player = Object.assign(someone('ann', [...Array(9).fill(SWORD_ITEM), { itemId: COINS, amount: 5_000 }]), {
+            sendMessage: (line: string) => told.push(line),
+            interfaceState: { widgetOpen: (_: string, widgetId: number) => widgetId === CHEST_WINDOW.widgetId },
+            outgoingPackets: { sendUpdateAllWidgetItems: () => undefined },
+        }) as unknown as Player;
+        const picks = (handler: typeof deposits, itemSlot: number, itemId: number, option: string): void =>
+            void handler({ player, itemSlot, itemId, option } as Parameters<typeof deposits>[0]);
+        const lie = (): number[] => [sum(player.inventory.items, SWORD), itemsHeldBy(player, OFFER).length];
+        picks(deposits, 0, SWORD, 'deposit-all');
+        expect(lie()).toEqual([1, 8]);
+        picks(deposits, 9, COINS, 'deposit-all');
+        expect([told, sum(player.inventory.items, COINS)]).toEqual([['You must accept the current items before adding any more.'], 5_000]);
+        picks(withdraws, 2, SWORD, 'withdraw-5');
+        expect(lie()).toEqual([6, 3]);
+        picks(deposits, 9, COINS, 'deposit-all');
+        expect(sum(itemsHeldBy(player, OFFER), COINS)).toBe(5_000);
     });
 
     it('takes what it has room for, up to 216, and leaves the rest an offer', () => {

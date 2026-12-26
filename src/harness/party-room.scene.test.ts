@@ -44,8 +44,8 @@ describe('the Party Room', () => {
         return [...found];
     };
     const offered = (): number => itemsHeldBy(giver.me(), 'party:offer').length;
-    /** Chooses from the menu of a slot of the pack beside the chest. */
-    const picks = async (channel: PlayerChannel, slot: number, option: string): Promise<void> => {
+    /** The giver chooses from the menu of a slot of the pack beside the chest; gives what came of it, for a test that fails. */
+    const picks = async (channel: PlayerChannel, slot: number, option: string): Promise<string> => {
         const { widgets } = await channel.interfaces();
         const pack = Object.values(widgets)
             .flat()
@@ -53,8 +53,13 @@ describe('the Party Room', () => {
         if (!pack) {
             throw new Error(`No pack beside the chest: ${JSON.stringify(Object.keys(widgets))}`);
         }
-        await channel.menuPick(pack.x + (slot % 4) * 42 + 16, pack.y + Math.floor(slot / 4) * 36 + 16, option);
-        await time.advance(CLICK_TICKS);
+        const { clicked } = await channel.menuPick(pack.x + (slot % 4) * 42 + 16, pack.y + Math.floor(slot / 4) * 36 + 16, option);
+        const { interfaceState } = giver.me();
+        const wasOpen = interfaceState.widgetOpen('screen', CHEST_WINDOW.widgetId);
+        const [, theirs] = await time.advanceAll(CLICK_TICKS);
+        const told = theirs.filter(({ type }) => type === 'message.ReceiveChatboxMessage').map(({ message }) => String(message));
+        const isOpen = interfaceState.widgetOpen('screen', CHEST_WINDOW.widgetId);
+        return `${clicked.text}; told [${told.join(' | ')}]; the chest open before ${wasOpen}, after ${isOpen}`;
     };
     const knights = () => scene.world.findNpcsByKey(KNIGHT).filter(npc => npc.exists);
     const pulls = async (...choices: string[]): Promise<string> => {
@@ -134,10 +139,10 @@ describe('the Party Room', () => {
         await time.advance(3);
 
         // All nine swords, of which eight fit the row; then nothing more does
-        await picks(second, 0, 'Deposit-All');
-        expect([giver.held(SWORD), offered()]).toEqual([1, 8]);
-        await picks(second, 9, 'Deposit-All');
-        expect([giver.held(COINS), offered()]).toEqual([5000, 8]);
+        const swords = await picks(second, 0, 'Deposit-All');
+        expect([swords, giver.held(SWORD), offered()]).toEqual([swords, 1, 8]);
+        const coins = await picks(second, 9, 'Deposit-All');
+        expect([coins, giver.held(COINS), offered()]).toEqual([coins, 5000, 8]);
         await second.click(`widget:${(CHEST_WINDOW.widgetId << 16) | CHEST_WINDOW.accept}`);
         await time.advance(CLICK_TICKS);
         expect([offered(), partyChest().count, giver.held(SWORD)]).toEqual([0, 8, 1]);
