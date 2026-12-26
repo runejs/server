@@ -30377,6 +30377,7 @@
             "aggressive": true,
             "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30508,6 +30509,7 @@
             "aggressive": true,
             "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30626,6 +30628,7 @@
             "aggressive": true,
             "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30744,6 +30747,7 @@
             "aggressive": true,
             "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30861,6 +30865,7 @@
             "aggressive": true,
             "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
