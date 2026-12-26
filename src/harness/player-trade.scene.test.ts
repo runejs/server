@@ -1,3 +1,4 @@
+import { loadPlayerSave } from '@engine/world/actor/player/player-data';
 import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -390,5 +391,86 @@ describe('a trade asked for at the edge of the Wilderness', () => {
             expect(said).toContain(WARNING);
             expect(said.indexOf(WARNING)).toBe(said.lastIndexOf('Sending trade offer...') + 1);
         }
+    });
+});
+
+/** What the two have after the trade is in two saves, and the server stops between them: they are written in a row, and the second decides. */
+describe.each([
+    {
+        writes: 1,
+        name: 'before it was decided',
+        told: 'The trade could not be saved, so it was not made. You still have what was yours.',
+        first: [
+            [COINS, 500],
+            [BRONZE_SWORD, 1],
+        ],
+        second: [[LOBSTER, 1]],
+    },
+    {
+        writes: 2,
+        name: 'once it was decided',
+        told: 'Accepted trade.',
+        first: [
+            [COINS, 500],
+            [LOBSTER, 1],
+        ],
+        second: [[BRONZE_SWORD, 1]],
+    },
+])('a trade the server stops in, $name', ({ writes, told, first, second }) => {
+    let pair: Pair;
+    const chats: string[][] = [];
+    const savedOf = (username: string): [number, number][] =>
+        loadPlayerSave(username)!
+            .inventory.filter(item => item !== null)
+            .map(item => [item!.itemId, item!.amount]);
+
+    beforeAll(async () => {
+        pair = await begin(93 + writes, [{ itemId: COINS, amount: 500 }, BRONZE_SWORD], [LOBSTER]);
+        const { scene, player, second: channel } = pair;
+        const [one, other] = [scene.username, scene.secondUsername].map(name => scene.world.findPlayer(name)!);
+        [one, other].forEach(who => who.save());
+        await startTrade(pair);
+        await clickSlot(pair, player, PANEL, 1, 'Offer 1');
+        await clickSlot(pair, channel, PANEL, 0, 'Offer 1');
+        for (const [who, ref] of [
+            [player, OFFER_ACCEPT],
+            [channel, OFFER_ACCEPT],
+            [player, CONFIRM_ACCEPT],
+        ] as const) {
+            await click(pair, who, ref);
+        }
+        // From here on the disk takes so many saves more, and then none: the server has stopped
+        const fs: typeof import('fs') = jest.requireActual('fs');
+        const rename = fs.renameSync;
+        let left = writes;
+        const disk = jest.spyOn(fs, 'renameSync').mockImplementation((from, to) => {
+            if (left-- <= 0) {
+                throw new Error('the server has stopped');
+            }
+            rename(from, to);
+        });
+        await click(pair, channel, CONFIRM_ACCEPT);
+        chats.push(await chatOf(player), await chatOf(channel));
+        other.logout();
+        one.logout();
+        disk.mockRestore();
+        // It starts again, and the one who was saved first comes back
+        await scene.login(pair.time);
+        await pair.time.advance(2);
+    }, 600_000);
+
+    afterAll(async () => {
+        jest.restoreAllMocks();
+        await pair?.scene.destroy();
+    });
+
+    it('is said to both to have been made, or not', () => {
+        expect(chats.map(lines => lines.includes(told))).toEqual([true, true]);
+    });
+
+    it('leaves each thing with one of them', () => {
+        expect(held(pair, pair.scene.username)).toEqual(first);
+        expect(savedOf(pair.scene.username)).toEqual(first);
+        expect(savedOf(pair.scene.secondUsername)).toEqual(second);
     });
 });
