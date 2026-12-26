@@ -1,4 +1,6 @@
 import { Position } from '@engine/world/position';
+import { Glide } from '@plugins/skills/agility/obstacles';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -58,6 +60,29 @@ describe('agility shortcuts', () => {
         expect(await shortcut([2936, 3355], 11844, [2935, 3355], 'Climb-over', [2934, 3355])).toBeCloseTo(0.5);
         // Without a word, as OSRS records the crossing
         expect((await player.look(0)).chat.map(line => line.text)).not.toContain('You climb over the wall.');
+    });
+
+    it('clambers over it as recorded: two ticks after walking up, heard at once and paid for three ticks on', async () => {
+        self().teleport(new Position(2939, 3355, 0));
+        await time.advance(3);
+        const wall = (await player.look(8)).entities.find(({ type, id }) => type === 'object' && id === 11844)!;
+        const glides = jest.spyOn(self(), 'exactMove');
+        await clickInView(player, time, wall.ref, 'Climb-over');
+        const before = xp();
+        const seen: Observation[] = [];
+        const ticks: { beside?: number; paid?: number } = {};
+        for (let tick = 0; tick < 14 && ticks.paid === undefined; tick++) {
+            seen.push(...(await time.advance(1)).observations);
+            ticks.beside ??= where() === '2936,3355,0' ? time.tick : undefined;
+            ticks.paid ??= xp() > before ? time.tick : undefined;
+        }
+        const climbs = seen.find(({ type, id }) => type === 'self.animation' && id === 840)!.tick;
+        const heard = seen.filter(({ type, soundId }) => type === 'message.PlaySound' && Number(soundId) === 2453);
+        // OSRS 358 t1337 to t1342
+        expect([climbs - ticks.beside!, ticks.paid! - climbs]).toEqual([2, 3]);
+        expect(heard.map(({ tick, delay }) => [tick - climbs, Number(delay)])).toEqual([[0, 40]]);
+        expect(glides.mock.calls).toEqual([[expect.objectContaining({ x: 2934, y: 3355 }), 100, Glide.WEST, false, 30]]);
+        glides.mockRestore();
     });
 
     it('climbs over a stile and steps on', async () => {

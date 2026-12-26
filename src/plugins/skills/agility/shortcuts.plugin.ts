@@ -76,7 +76,11 @@ const inUse = (player: Player, what: string, ticks: number): boolean => {
     return false;
 };
 
-/** Falador's crumbling wall by the west bank, crossed either way since September 2005 (Lost City 377's script). */
+/**
+ * Falador's crumbling wall by the west bank, crossed either way since September 2005: ten crossings recorded, all alike (OSRS 347, 358, 1437, 1551,
+ * 1702, 3279, 4001). Clambering and its sound come in one tick, two after a player has walked up to it and at once for one who stands there; three
+ * more and it is paid for. Nothing is said of it. Lost City 377 has the glide it gives to every hole in a wall, and the sound at the end.
+ */
 const faladorWall = ({ player, position }: ObjectInteractionAction) => {
     if (tooLow(player, data.faladorWall.level, `You need an Agility level of ${data.faladorWall.level} to climb the wall.`)) {
         return;
@@ -84,10 +88,9 @@ const faladorWall = ({ player, position }: ObjectInteractionAction) => {
     return onObstacle(player, async () => {
         const west = player.position.x > position.x;
         const end = new Position(position.x + (west ? -1 : 1), position.y, position.level);
-        await glide(player, CRUMBLED_WALL, 20, end, 45, 70, west ? Glide.WEST : Glide.EAST, 0);
+        player.playSound(Sound.CLIMB_WALL, 1, 40);
+        await glide(player, CRUMBLED_WALL, 30, end, 30, 100, west ? Glide.WEST : Glide.EAST, 2);
         player.skills.addExp('agility', data.faladorWall.xp);
-        // No message: OSRS records none on the crossing (cap1437, cap1551, cap3279)
-        player.playSound(Sound.CLIMB_WALL);
     });
 };
 
@@ -432,7 +435,7 @@ const hook = (objectIds: string | string[], options: string, handler: (action: O
 export default {
     pluginId: 'rs:agility_shortcuts',
     hooks: [
-        hook('rs:object/11844', 'climb-over', faladorWall),
+        { ...hook('rs:object/11844', 'climb-over', faladorWall), arriveDelay: true },
         hook(['rs:object/993', 'rs:object/7527', 'rs:object/12982', 'rs:object/3730'], 'climb-over', stile),
         hook('rs:object/2298', 'climb-up', yanilleRocks),
         hook('rs:object/2296', 'walk-across', coalTrucksLog),
