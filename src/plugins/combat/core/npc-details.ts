@@ -18,3 +18,6 @@ export const npcDetailsOf = (npc: Npc): NpcDetails | null => {
 
 /** Whether the actor is an NPC whose blows put nobody in combat (its combat config's `unnoticed`). */
 export const goesUnnoticed = (actor: Actor): boolean => isNpc(actor) && (npcDetailsOf(actor)?.combat?.unnoticed ?? false);
+
+/** Whether the actor is an NPC whose swing alone is no attack yet: only a blow that strikes true is (its combat config's `misses_unnoticed`). */
+export const missesUnnoticed = (actor: Actor): boolean => isNpc(actor) && (npcDetailsOf(actor)?.combat?.missesUnnoticed ?? false);

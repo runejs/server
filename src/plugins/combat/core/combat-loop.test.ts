@@ -7,7 +7,8 @@ import type { AttackStrategy } from './strategy';
 
 jest.mock('@engine/config/config-handler', () => ({
     findItem: jest.fn(),
-    findNpc: (key: string) => (key === 'rs:death_spawn' ? { combat: { unnoticed: true } } : undefined),
+    findNpc: (key: string) =>
+        ({ 'rs:death_spawn': { combat: { unnoticed: true } }, 'rs:loar_shade': { combat: { missesUnnoticed: true } } })[key],
 }));
 
 describe('the combat loop', () => {
@@ -40,6 +41,7 @@ describe('the combat loop', () => {
     it.each([
         ['rs:goblin', 1],
         ['rs:death_spawn', 0],
+        ['rs:loar_shade', 0],
     ])('should count %s against its target as %i attackers', async (key, attackers) => {
         const monster = createCombatActor('npc', key);
         startCombat(monster.actor, attacker.actor, strategy);
