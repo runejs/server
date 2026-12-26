@@ -164,7 +164,7 @@ describe("a player's own house", () => {
         const said = await chat();
         const count = (line: string): number => said.filter(text => text === line).length;
         expect(count('You use a nail.')).toBe(2);
-        expect(held(NAILS)).toBe(nails - 2 - count('You accidently bend a nail.'));
+        expect(held(NAILS)).toBe(nails - 2 - count('You accidentally bend a nail.'));
         await time.advance(2);
         expect(await objects(13581)).toHaveLength(1);
         expect(await objects(15411)).toEqual([]);
