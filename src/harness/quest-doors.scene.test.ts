@@ -148,6 +148,17 @@ describe('a door that a quest opens', () => {
         expect(heard('coffin_open')).toBe(true);
     });
 
+    it("leads into Fenkenstrain's castle, up its stairs and down, and to its books", async () => {
+        await stand([3559, 3550]);
+        await click(5206, [3559, 3551], 'Climb-up');
+        expect(at()).toEqual([3559, 3554, 1]);
+        await stand([3538, 3554, 1]);
+        await click(5207, [3537, 3552], 'Climb-down');
+        expect(at()).toEqual([3537, 3549, 0]);
+        await stand([3541, 3550]);
+        expect(await click(5166, [3541, 3551], 'Search')).toEqual(['It is a bookcase full of books.']);
+    });
+
     it("tells what the gates of the Legends' Guild are made of", async () => {
         await stand([2728, 3347]);
         expect(await click(2391, [2728, 3349], 'Search')).toEqual(['These gates seem to be made of pure mithril!']);

@@ -1,6 +1,6 @@
-import type { ObjectInteractionAction, ObjectInteractionActionHook } from '@engine/action/pipe/object-interaction.action';
+import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import type { CacheRef } from '@engine/config/cache-refs';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { soundIds } from '@engine/world/config/sound-ids';
@@ -250,12 +250,12 @@ const tryDoor = async (action: ObjectInteractionAction, { refuses, opens }: Ques
     }
 };
 
-const hookOf = (door: QuestDoor): ObjectInteractionActionHook => ({
+const hookOf = (door: QuestDoor): PluginHook => ({
     type: 'object_interaction',
     objectIds: door.objects,
     options: door.option ?? 'open',
     walkTo: true,
-    handler: action => tryDoor(action, door),
+    handler: (action: ObjectInteractionAction) => tryDoor(action, door),
 });
 
 /** Walls that turn for anybody: one under the zoo of Ardougne and one in the dungeon of Ikov, and the odd looking one under Edgeville. */
@@ -271,7 +271,7 @@ export default {
             objectIds: [TURNING_WALL.closed],
             options: 'push',
             walkTo: true,
-            handler: ({ player, object }) =>
+            handler: ({ player, object }: ObjectInteractionAction) =>
                 walkThroughDoor(player, object, TURNING_WALL.open, onDoorAxis(player, object), { sound: WALL_TURNS }),
         },
         {
@@ -279,7 +279,8 @@ export default {
             objectIds: [ODD_WALL.left, ODD_WALL.right],
             options: 'push',
             walkTo: true,
-            handler: ({ player, object }) => walkThroughDoubleDoor(player, object, ODD_WALL, onDoorAxis(player, object), WALL_TURNS),
+            handler: ({ player, object }: ObjectInteractionAction) =>
+                walkThroughDoubleDoor(player, object, ODD_WALL, onDoorAxis(player, object), WALL_TURNS),
         },
     ],
 } satisfies ContentPlugin;

@@ -288,6 +288,13 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
+        // The outpost's inner door
+        // UNVERIFIED (CW-126): its swing and sound, the ordinary door's, as it is in no recording. A recording of it opened would settle it
+        closed: 10260,
+        open: 10261,
+        hinge: 'RIGHT',
+    },
+    {
         // Draynor Manor's panelled doors (the 2006 rework's; 2004Scape has none). As an OSRS recording has five of
         // them open (rune-js-research, MOVEMENT.md): the open leaf one tile across the edge, turned clockwise
         closed: 11470,
@@ -527,6 +534,8 @@ export default {
                 'rs:object/11994',
                 'rs:object/13001',
                 'rs:object/13002',
+                'rs:object/10260',
+                'rs:object/10261',
                 'rs:object/5126',
                 'rs:object/5128',
                 'rs:object/11470',
