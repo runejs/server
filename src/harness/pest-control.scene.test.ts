@@ -24,8 +24,8 @@ import { walkOnFoot } from './util/walk-on-foot';
  * comes out of its portals, a gate, a blow, a repair, a tower, a death, the portals destroyed for a point and coins, a game that ends over
  * a fallen player, and one lost with the Void Knight.
  *
- * What comes out of the portals is spinners, who stay beside them, until something is to be fought: a gate that a ravager has torn down
- * opens for nobody.
+ * What comes out of the portals is spinners, who stay beside them, until something is to be fought, for a gate that a ravager has torn down
+ * opens for nobody; and ravagers from the first portal's fall on, for two shooters that hunt a player of 70 hitpoints without armour kill them.
  *
  * By hand is what would take minutes: a portal's or the knight's hitpoints brought down, a barricade broken, and the player struck dead; and
  * the knight is kept whole while other things are looked at, for one player does not keep the creatures from him.
@@ -237,6 +237,7 @@ describe('Pest Control', () => {
 
     it('is won with the last portal, for a point and coins', async () => {
         const coins = held('rs:coins');
+        lets('ravager', 'rs:ravager');
         keepTheKnight();
         const [first] = game().portalsLeft();
         await walkOnFoot(player, time, { x: first.position.x + 1, y: first.position.y + 1 }, 4);
@@ -321,6 +322,7 @@ describe('Pest Control', () => {
         expect(hitpointsOf(self())).toBe(whole);
         await readOn("We've awarded you one Void Knight Commendation point.");
         expect(pointsOf(self())).toBe(points + 1);
+        lets('ravager', 'rs:ravager');
     }, 300_000);
 
     it('is lost with the Void Knight', async () => {

@@ -74,23 +74,28 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
     const departures = departuresOf(target);
-    target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT }).then(
+    const isVoid = (): boolean => isLost(target, hit, departures);
+    target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT, isVoid }).then(
         () => arrive(target, hit, departures).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );
 };
 
+/** Whether a blow comes to nothing: its target has teleported from under it, or is about to. */
+const isLost = (target: Actor, { source }: PendingHit, departures: number): boolean =>
+    !!source && (departures !== departuresOf(target) || isOutOfReach(target));
+
 /**
  * Lands a hit that has come due, unless its target has teleported from under it; damage no one dealt waits for them.
  */
 const arrive = async (target: Actor, hit: PendingHit, departures: number): Promise<void> => {
-    if (hit.source && departures !== departuresOf(target)) {
+    if (isLost(target, hit, departures)) {
         return;
     }
-    if (!isOutOfReach(target)) {
-        await land(target, hit);
-    } else if (!hit.source) {
+    if (isOutOfReach(target)) {
         queueHit(target, { ...hit, delay: 1 });
+    } else {
+        await land(target, hit);
     }
 };
 
