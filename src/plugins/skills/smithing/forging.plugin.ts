@@ -55,10 +55,13 @@ const barsHeld = (player: Player, smithable: Smithable): number => player.invent
 
 const barName = (smithable: Smithable): string => `${(findItem(smithable.ingredient.itemId)?.name ?? 'bar').toLowerCase()}s`;
 
-/** Swings the hammer with the anvil's sound. */
+/**
+ * Swings the hammer with the anvil's sound, which begins with the movement, however late that begins: by the 435 cache its blows lie 0.34, 0.74,
+ * 1.24 and 1.60 s into the sound, and the hammer is down at 0.40, 0.82, 1.24 and 1.66 s of the movement.
+ */
 const swing = (player: Player, delay = 0): void => {
     player.playAnimation({ id: HAMMER_ANIMATION, delay });
-    player.outgoingPackets.playSound(ANVIL_SOUND);
+    player.outgoingPackets.playSound(ANVIL_SOUND, 1, delay);
 };
 
 /**
