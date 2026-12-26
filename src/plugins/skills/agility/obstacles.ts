@@ -31,8 +31,9 @@ export const Sound = {
     SWING_ACROSS: 2494,
     BALANCING_LEDGE: 2451,
     CLIMB_WALL: 2453,
-    // UNVERIFIED (MT-64), heard in no recording and on no film: jump_no_land, sizzle by Lost City 377 alone.
+    // UNVERIFIED (MT-64), heard in no recording and on no film: jump_no_land by Lost City 377 alone.
     JUMP_NO_LAND: 2467,
+    /** As one lands who fell into lava (OSRS cap449 t365). */
     SIZZLE: 2412,
     CLIMBING_LOOP: 2454,
     STUMBLE_LOOP: 2493,
