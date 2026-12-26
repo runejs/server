@@ -58,7 +58,7 @@ describe('the Ancient Magicks', () => {
                 if (struck?.id !== impact) continue;
                 expect(struck.height).toBe(height);
                 expect(seen.filter(o => o.type === 'message.CreateProjectile').map(o => o.gfxId)).toEqual(flies ? [flies] : []);
-                expect(seen.filter(o => o.type === 'message.PlaySound').map(o => o.soundId)).toContain(sound);
+                expect(seen.filter(o => o.type.startsWith('message.PlaySound')).map(o => o.soundId)).toContain(sound);
                 return;
             }
             throw new Error(`${name} never struck with ${impact}`);

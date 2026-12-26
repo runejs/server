@@ -9,7 +9,7 @@ import { Mood } from '@plugins/quests/mesanim';
  * 18 Oct 2006; the middle one (2732) only welcomes; the youngest (2733) would rather not talk at all. The words are the
  * OSRS wiki's Transcript:Master Crafter (rev 15341869) less the cape's teleport, a later perk: there the answers are
  * 2009scape's (2009 game) and, on what the cape is, the RS3 wiki's, which both lack it. The youngest's moods are Lost City
- * 377's crafting_guild.rs2, the others' 2009scape's (community).
+ * 377's crafting_guild.rs2, the others' as recorded (OSRS 3131 t488 to t679), else 2009scape's (community).
  */
 const WELCOME = `Hello, and welcome to the Crafting Guild. Accomplished crafters from all over the land come here to use our top notch workshops.`;
 
@@ -48,7 +48,7 @@ const eldest: npcInteractionActionHandler = async ({ player, npc }) => {
             [
                 player => [Mood.quiz, `99000 gold! Are you mad?`],
                 crafter => [
-                    Mood.happy,
+                    Mood.neutral,
                     `Not at all; there are many other adventurers who would love the opportunity to purchase such a prestigious item! You can find me here if you change your mind.`,
                 ],
             ],
@@ -57,8 +57,8 @@ const eldest: npcInteractionActionHandler = async ({ player, npc }) => {
         ],
     ];
     const hood: DialogueTree = [
-        player => [Mood.neutral, `May I have another hood for my cape, please?`],
-        crafter => [Mood.happy, `Most certainly, and free of charge!`],
+        player => [Mood.quiz, `May I have another hood for my cape, please?`],
+        crafter => [Mood.neutral, `Most certainly, and free of charge!`],
         execute(() => (wants = 'hood')),
     ];
     await dialogue(participants, [
@@ -72,8 +72,8 @@ const eldest: npcInteractionActionHandler = async ({ player, npc }) => {
     } else if (wants === 'cape') {
         if (!canAffordSkillcape(player)) {
             await dialogue(participants, [
-                player => [Mood.neutral, `But, unfortunately, I don't have enough money with me.`],
-                crafter => [Mood.happy, `Well, come back and see me when you do.`],
+                player => [Mood.sad, `But, unfortunately, I don't have enough money with me.`],
+                crafter => [Mood.neutral, `Well, come back and see me when you do.`],
             ]);
             return;
         }

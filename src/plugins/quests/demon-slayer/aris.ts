@@ -159,10 +159,10 @@ const startParts = (player: Player, npc: Npc, onVision: () => void): Parts<Start
                         [
                             player => [Mood.neutral, `Ok, but how old are you?`],
                             aris => [
-                                Mood.quiz,
+                                Mood.neutral,
                                 `Count the number of legs on the stools in the Blue Moon inn, and multiply that number by seven.`,
                             ],
-                            player => [Mood.confused, `Er, yeah, whatever.`],
+                            player => [Mood.neutral, `Er, yeah, whatever.`],
                         ],
                         `Go on then, what's my future?`,
                         [player => [Mood.neutral, `Go on then, what's my future?`], goTo('crossMyPalm')],
@@ -203,9 +203,9 @@ const startParts = (player: Player, npc: Npc, onVision: () => void): Parts<Start
                 aris => [Mood.confused, `There is a big dark shadow appearing now.`],
                 useBall(player, npc, 'returning'),
                 aris => [Mood.scared, `Aaargh!`],
-                player => [Mood.confused, `Are you all right?`],
+                player => [Mood.quiz, `Are you all right?`],
                 aris => [Mood.scared, `It's Delrith! Delrith is coming!`],
-                player => [Mood.confused, `Who's Delrith?`],
+                player => [Mood.scared, `Who's Delrith?`],
                 aris => [Mood.sad, `Delrith...`],
                 aris => [Mood.neutral, `Delrith is a powerful demon.`],
                 aris => [Mood.scared, `Oh! I really hope he didn't see me looking at him through my crystal ball!`],
@@ -301,23 +301,23 @@ const afterVision = (player: Player): Parts<'foresee' | 'ask'> => ({
     ],
 });
 
-const pressOn: DialogueTree = [player => [Mood.quiz, `Well I'd better press on with it.`], aris => [Mood.happy, `See you anon.`]];
+const pressOn: DialogueTree = [player => [Mood.neutral, `Well I'd better press on with it.`], aris => [Mood.happy, `See you anon.`]];
 
 /** Her age, from "Stop calling me that!" (the OSRS transcript; 2004scape's moods). */
 const stopCallingMeThat: DialogueTree = [
     player => [Mood.angry, `Stop calling me that!`],
-    aris => [Mood.laugh, `In the scheme of things you are very young.`],
+    aris => [Mood.neutral, `In the scheme of things you are very young.`],
     options => [
         `Ok but how old are you?`,
         [
             player => [Mood.neutral, `Ok, but how old are you?`],
-            aris => [Mood.quiz, `Count the number of legs on the stools in the Blue Moon inn, and multiply that number by seven.`],
-            player => [Mood.confused, `Er, yeah, whatever.`],
+            aris => [Mood.neutral, `Count the number of legs on the stools in the Blue Moon inn, and multiply that number by seven.`],
+            player => [Mood.neutral, `Er, yeah, whatever.`],
         ],
         `Oh if it's in the scheme of things that's ok.`,
         [
-            player => [Mood.confused, `Oh if it's in the scheme of things that's ok.`],
-            aris => [Mood.laugh, `You show wisdom for one so young.`],
+            player => [Mood.happy, `Oh if it's in the scheme of things that's ok.`],
+            aris => [Mood.happy, `You show wisdom for one so young.`],
         ],
     ],
 ];
@@ -347,7 +347,7 @@ const stillWorking = (player: Player): DialogueTree => [
 
 const foundPrysin = (player: Player): DialogueTree => [
     aris => [Mood.neutral, `How goes the quest?`],
-    player => [Mood.happy, `I found Sir Prysin. Unfortunately I haven't got the sword yet. He's made it complicated for me.`],
+    player => [Mood.sad, `I found Sir Prysin. Unfortunately I haven't got the sword yet. He's made it complicated for me.`],
     aris => [Mood.neutral, `Ok, hurry, we haven't much time.`],
     options => ['What is the magical incantation?', incantationAgain(player), "Well I'd better press on with it.", pressOn],
 ];
@@ -376,7 +376,7 @@ const hero: DialogueTree = [
         'How do you know I killed it?',
         [player => [Mood.confused, `How do you know I killed it?`], aris => [Mood.neutral, `You forget. I'm good at knowing things.`]],
         'Thanks.',
-        [player => [Mood.neutral, `Thanks.`]],
+        [player => [Mood.happy, `Thanks.`]],
         'Stop calling me that!',
         stopCallingMeThat,
     ],

@@ -295,6 +295,7 @@ const deathslide = async ({ player }: ObjectInteractionAction): Promise<void> =>
         }
         player.exactMove(new Position(player.position.x, SLIDE_END, player.position.level), 15, Glide.SOUTH);
         await tick();
+        player.stopAnimation();
         player.sendMessage('... and land safely on your feet.');
         player.skills.addExp('agility', course.xp.deathslide);
     });

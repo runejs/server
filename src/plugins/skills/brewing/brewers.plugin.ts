@@ -12,7 +12,7 @@ import { takeItems } from '@plugins/travel/fare';
  * 15079255), who has Metarialus say Blandebir's.
  *
  * UNVERIFIED (MR-89): that they are the words of 2006; how Metarialus' yeast is agreed to and turned down, which no page has and is after
- * Blandebir's; and the moods. A film of either would settle it.
+ * Blandebir's; and the moods past the first two lines (OSRS 378 t3506, Metarialus). A film of either would settle it.
  */
 const YEAST = 'rs:ale_yeast';
 const POT = 'rs:pot';
@@ -136,7 +136,7 @@ const asksOn = async (action: Parameters<npcInteractionActionHandler>[0], begins
     return goesOn;
 };
 
-const ASKS_FOR_HELP: DialogueTree = [player => [Mood.happy, `Hello, I wonder if you could help me on this whole brewing thing...`]];
+const ASKS_FOR_HELP: DialogueTree = [player => [Mood.quiz, `Hello, I wonder if you could help me on this whole brewing thing...`]];
 
 const talksTo: npcInteractionActionHandler = async action => {
     const { player, npc } = action;
@@ -144,7 +144,7 @@ const talksTo: npcInteractionActionHandler = async action => {
         await dialogue([player, { npc, key: 'brewer' }], [...ASKS_FOR_HELP, brewer => [Mood.neutral, `Woooo wooo wooooo woooo.`]]);
         return;
     }
-    let begins: DialogueTree = [...ASKS_FOR_HELP, brewer => [Mood.quiz, `I might be able to - what do you need to know?`]];
+    let begins: DialogueTree = [...ASKS_FOR_HELP, brewer => [Mood.neutral, `I might be able to - what do you need to know?`]];
     while (await asksOn(action, begins)) {
         begins = [];
     }

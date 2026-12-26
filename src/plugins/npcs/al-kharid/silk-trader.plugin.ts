@@ -3,14 +3,14 @@ import { gameId } from '@engine/config/item-keys';
 import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { HAS_NOT_SEEN_HIM, asksForAvan } from '@plugins/quests/family-crest/asked-of-avan';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
  * The silk trader at Al Kharid's market. His talk is the OSRS wiki's Transcript:Silk trader (rev 14994666), standard
  * dialogue, which Lost City 377's silk_trader.rs2 (289's) matches line for line: silk for 3 gp, or 2 gp after a
- * haggle. The moods and the item box are silk_trader.rs2's. Family Crest's question about Avan is the quest's, not
- * built.
+ * haggle. The moods and the item box are silk_trader.rs2's.
  */
 const SILK = 'rs:silk';
 
@@ -63,6 +63,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             ],
             `No. Silk doesn't suit me.`,
             [player => [Mood.neutral, `No. Silk doesn't suit me.`]],
+            ...asksForAvan(player, [trader => [Mood.neutral, HAS_NOT_SEEN_HIM]]),
         ],
     ]);
     if (price !== null) {

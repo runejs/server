@@ -9,7 +9,7 @@
             ],
             "equipment_data": {
                 "equipment_slot": "feet",
-                "worn_weight": -4.5,
+                "worn_weight": -4,
                 "offensive_bonuses": {
                     "stab": 0,
                     "slash": 0,

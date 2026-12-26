@@ -17,6 +17,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { addRandomEvent } from './core/events';
 import { FOR_ONE_WHO_HAS_ALL, owns, single } from './core/rewards';
 import { type Gift, type Stay, awaited, roomEvent, stayIn, things } from './core/rooms';
+import { tumbles } from './core/turning';
 
 /**
  * Leo the gravedigger, who has put five coffins into the wrong graves and takes one who buries bones to his graveyard to have them put
@@ -37,17 +38,17 @@ const LEO = 'rs:leo';
 
 interface Dead {
     coffin: string;
-    /** The sign on the gravestone, a model. */
-    sign: number;
+    /** The sign on the gravestone, a small slab with it. */
+    sign: string;
     things: string[];
 }
 /** The lumberjack, the cook, the miner, the farmer and the potter. */
 const DEAD: Dead[] = [
-    { coffin: 'rs:coffin', sign: 13398, things: ['rs:item:7603', 'rs:item:7605', 'rs:item:7612'] },
-    { coffin: 'rs:coffin:7588', sign: 13400, things: ['rs:item:7604', 'rs:item:7601', 'rs:item:7600'] },
-    { coffin: 'rs:coffin:7589', sign: 13401, things: ['rs:item:7606', 'rs:item:7607', 'rs:item'] },
-    { coffin: 'rs:coffin:7590', sign: 13402, things: ['rs:item:7610', 'rs:item:7609', 'rs:item:7602'] },
-    { coffin: 'rs:coffin:7591', sign: 13403, things: ['rs:item:7613', 'rs:item:7599', 'rs:item:7608'] },
+    { coffin: 'rs:coffin', sign: 'rs:item:7614', things: ['rs:item:7603', 'rs:item:7605', 'rs:item:7612'] },
+    { coffin: 'rs:coffin:7588', sign: 'rs:item:7615', things: ['rs:item:7604', 'rs:item:7601', 'rs:item:7600'] },
+    { coffin: 'rs:coffin:7589', sign: 'rs:item:7616', things: ['rs:item:7606', 'rs:item:7607', 'rs:item'] },
+    { coffin: 'rs:coffin:7590', sign: 'rs:item:7617', things: ['rs:item:7610', 'rs:item:7609', 'rs:item:7602'] },
+    { coffin: 'rs:coffin:7591', sign: 'rs:item:7618', things: ['rs:item:7613', 'rs:item:7599', 'rs:item:7608'] },
 ];
 const COFFINS = DEAD.map(({ coffin }) => coffin);
 const SKULL = 'rs:item:7611';
@@ -64,8 +65,16 @@ const placeIn = (row: string[], { objectId }: LandscapeObject): number => row.fi
 const COFFIN_WINDOW = 141;
 const FIRST_HELD = 3;
 const HELD_ZOOM = 200;
-const STONE_WINDOW = 175;
-const STONE_SIGN = 3;
+/**
+ * The bare stone, in all of the view, with its sign tumbling before it (the film of 27 July 2006, 1:18 to 1:30 and 2:00 to 2:06).
+ *
+ * UNVERIFIED (MR-69): the sign's size, measured on four stills of that film by the slab's corners (within some four parts in a hundred),
+ * and that it turns as fast as the strange box, which fits the two of them that are six seconds apart. A film at a higher rate would
+ * settle both.
+ */
+const STONE_WINDOW = 143;
+const STONE_SIGN = 2;
+const SIGN_ZOOM = 550;
 const PAGE = 220;
 const PAGE_LINES = 12;
 const FIRST_LINE = 4;
@@ -129,7 +138,7 @@ const emote = (name: string, shown: string) => ({
     has: (player: Player): boolean => (player.savedMetadata.unlockedEmotes ?? []).includes(name),
     gives: ((player: Player) => {
         unlockEmote(player, name);
-        void dialogue([player], [text => `You can now use the ${shown} emote!`]);
+        return () => void dialogue([player], [text => `You can now use the ${shown} emote!`]);
     }) satisfies Gift,
 });
 const clothes = (...pieces: string[]) => ({
@@ -151,6 +160,7 @@ addRandomEvent(
         comesOf: turn => turn.work === 'burying',
         taker: { npc: LEO, says: player => `I need your help, ${player.displayName}!` },
         lands: new Position(1928, 5002, 0),
+        landsInSilence: true,
         bounds: { x: 1921, y: 4993, w: 14, h: 14, level: 0 },
         cast: [{ npc: LEO, at: new Position(1928, 5003, 0), face: 'SOUTH' }],
         // The coffins are carried, and what the pack has no room for is put into the mausoleum
@@ -265,11 +275,9 @@ const readsStone: objectInteractionActionHandler = ({ player, object }) => {
     }
     const { sign } = DEAD[graveyard.stones[placeIn(STONES, object)]];
     player.sendMessage('You examine the gravestone. It shows...');
-    player.interfaceState.openWidget(STONE_WINDOW, { slot: 'chatbox' });
-    const { outgoingPackets: client } = player;
-    client.updateWidgetString(STONE_WINDOW, 0, 'You examine the gravestone.');
-    client.updateWidgetString(STONE_WINDOW, 1, 'It shows...');
-    client.updateWidgetModel1(STONE_WINDOW, STONE_SIGN, sign);
+    player.interfaceState.openWidget(STONE_WINDOW, { slot: 'screen' });
+    player.outgoingPackets.setItemOnWidget(STONE_WINDOW, STONE_SIGN, gameId(sign), SIGN_ZOOM);
+    tumbles(player, STONE_WINDOW, [STONE_SIGN]);
 };
 
 // Neither into the mausoleum nor into coins: he needs them all
@@ -320,12 +328,5 @@ export default {
         { type: 'object_interaction', objectIds: STONES, options: 'read', walkTo: true, handler: readsStone },
         { type: 'object_interaction', objectIds: 'rs:object/12731', options: 'deposit', walkTo: true, handler: openDepositBoxInterface },
         { type: 'item_interaction', itemIds: COFFINS, options: 'check', handler: checksCoffin },
-        // The stone's own "Click here to continue"
-        {
-            type: 'widget_interaction',
-            widgetIds: STONE_WINDOW,
-            childIds: 2,
-            handler: ({ player }) => player.interfaceState.closeAllSlots(),
-        },
     ],
 } satisfies ContentPlugin;

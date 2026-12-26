@@ -12,7 +12,7 @@ import { leaveByTeleport } from '@plugins/buttons/magic-teleports.plugin';
 import { wildernessLevel } from '@plugins/combat/core/areas';
 import { depart } from '@plugins/combat/core/departure';
 import { setStat } from '@plugins/combat/core/effects';
-import { freeTileAround } from '@plugins/combat/core/squares';
+import { landingBy } from '@plugins/combat/core/squares';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { take } from '@plugins/skills/cooking/by-hand';
 import { landByTeleport } from './crossing';
@@ -154,11 +154,15 @@ const comesFor = async (player: Player): Promise<void> => {
     }
     player.sendMessage('A pilot will be with you shortly.');
     await schedule(PILOT_AFTER);
-    const at = isOnline(player) ? freeTileAround(player, player.position, PILOT_LANDS.from, PILOT_LANDS.to) : null;
-    const pilot = at && (await activeWorld.spawnNpc(PILOT, at, 'SOUTH', 0, player.instance, { respawn: false }));
-    if (!pilot) {
+    if (!isOnline(player)) {
         return;
     }
+    // The pod is spent: where there is no room to walk up from, he comes down where the player stands
+    const at =
+        landingBy(player, player.position, PILOT_LANDS.from, PILOT_LANDS.to) ??
+        landingBy(player, player.position, 0, 1) ??
+        player.position.copy();
+    const pilot = await activeWorld.spawnNpc(PILOT, at, 'SOUTH', 0, player.instance, { respawn: false });
     player.sendMessage('Your glider has arrived.');
     try {
         await waitsFor(player, pilot);

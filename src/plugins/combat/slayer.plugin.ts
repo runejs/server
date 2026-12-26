@@ -57,7 +57,9 @@ setAttackRule('slayer', (player, target) => {
     if (needed === undefined || player.skills.slayer.level >= needed) {
         return undefined;
     }
-    // Recorded (OSRS, 3014), sent as the attack is chosen; no 2006 source quotes it, and OSRS's 2007 base has no change
+    // Recorded (OSRS, 3014), sent as the attack is chosen.
+    // UNVERIFIED (CB-86): the wording, recorded after June 2025 alone (3014, revision 231). No source of 2006 quotes it; a film of a player
+    // turned away by a Slayer monster would settle it.
     return 'You need a higher Slayer level to know how to wound this monster.';
 });
 
@@ -367,7 +369,11 @@ const refillSpray: itemOnItemActionHandler = ({ player, usedItem, usedWithItem }
 /**
  * A fever spider at a player without Slayer gloves: every bite takes an eighth of their Hitpoints level, rounded down,
  * whatever it rolled (recorded, OSRS 3034: 12 of 99; the RuneScape wiki of September 2007: 9, "regardless of what you
- * wear"). The disease it gives with it is not built: the game has no disease yet.
+ * wear"). With them on it bites as any spider does (73 bites in 83, revision 227: 0 to 4, no disease). The disease it gives
+ * without them is not built: the game has no disease yet.
+ *
+ * UNVERIFIED (CB-86): the eighth, one bite recorded after June 2025 alone (3034, revision 231). A film of 2006 of a bite without gloves, with
+ * the player's Hitpoints level in view, would settle it.
  */
 const FEVER_SPIDERS = keysOf('rs:fever_spider');
 const feverTurn: npcAttackActionHandler = ({ npc, target, replace }) => {

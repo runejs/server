@@ -910,6 +910,36 @@
         "drop_source": "OSRS wiki \"Skeletal miner\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 42; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its clue scroll is one of level 2 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 128 is OSRS's of today)"
     },
     "rs:treus_dayth": {
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 70,
+            "strength": 70,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 1
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 5,
+            "magic": -5,
+            "ranged": 5
+        },
+        "animations": {
+            "defend": 124,
+            "death": 126
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "retaliates": false,
+            "undead": true,
+            "sounds": {
+                "defend": 1599,
+                "death": 1597
+            }
+        },
         "cache": {
             "name": "Treus Dayth",
             "models": [4919, 4920, 4921],
@@ -926,6 +956,36 @@
         }
     },
     "rs:ghost:1541": {
+        "killable": true,
+        "skills": {
+            "hitpoints": 100,
+            "attack": 70,
+            "strength": 70,
+            "defence": 100,
+            "ranged": 1,
+            "magic": 1
+        },
+        "defensive_stats": {
+            "stab": 5,
+            "slash": 5,
+            "crush": 5,
+            "magic": -5,
+            "ranged": 5
+        },
+        "animations": {
+            "defend": 124,
+            "death": 126
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "retaliates": false,
+            "undead": true,
+            "sounds": {
+                "defend": 1599,
+                "death": 1597
+            }
+        },
         "cache": {
             "name": "Ghost",
             "models": [4919, 4920, 4921],
@@ -10581,6 +10641,7 @@
             ],
             "aggressive": true,
             "aggression_radius": 3,
+            "death_heard": 4,
             "sounds": {
                 "attack": 428,
                 "defend": 430,
@@ -31245,6 +31306,10 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 15,
+            "ignores_tolerance": true,
+            "hunts_any_level": true,
             "sounds": {
                 "attack": 2566,
                 "defend": 513,
@@ -31451,6 +31516,10 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 15,
+            "ignores_tolerance": true,
+            "hunts_any_level": true,
             "sounds": {
                 "attack": 2566,
                 "defend": 513,

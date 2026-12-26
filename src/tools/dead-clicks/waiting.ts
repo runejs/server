@@ -10,7 +10,13 @@ export const WAITING_ITEMS = join('src', 'tools', 'dead-clicks', 'waiting-items.
 /** The same for the NPCs that stand in the world (waiting-npcs.json), `rs:zealot pickpocket`: all their options but Talk-to. */
 export const WAITING_NPCS = join('src', 'tools', 'dead-clicks', 'waiting-npcs.json');
 
-/** Talk-to, as the cache spells it for one NPC or another: who has nothing to say yet is a list of its own (npc-talk-coverage.md). */
+/**
+ * And their Talk-to (waiting-talk.json), a list of its own, since so many wait for their quest. Two monks of three once stood silent on
+ * Entrana's quay, on the way of a quest that was built, and nothing asked why.
+ */
+export const WAITING_TALK = join('src', 'tools', 'dead-clicks', 'waiting-talk.json');
+
+/** Talk-to, as the cache spells it for one NPC or another. */
 const TALKING = ['talk-to', 'talk to', 'talk'];
 export const isTalk = (option: string): boolean => TALKING.includes(option);
 

@@ -39,6 +39,7 @@ const createSmelter = (items: string[], level = 99, worn: { [slot: string]: stri
     Object.assign(harness.player, {
         inventory: {
             findAll: (itemId: number) => harness.carried().flatMap((id, index) => (id === itemId ? [index] : [])),
+            has: (itemId: number) => harness.carried().includes(itemId),
         },
         quests: [],
         outgoingPackets: { playSound: jest.fn() },

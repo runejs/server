@@ -421,7 +421,7 @@
     },
     "polestaff": {
         "widget": 85,
-        "sounds": {"crush": 2560},
+        "sounds": {"crush": 2555},
         "retaliateButton": 24,
         "special": {
             "button": 8,
@@ -494,7 +494,7 @@
     },
     "spear": {
         "widget": 87,
-        "sounds": {"stab": 2562, "slash": 2560, "crush": 2560},
+        "sounds": {"stab": 2562, "slash": 2555, "crush": 2555},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -537,7 +537,7 @@
     },
     "banner": {
         "widget": 87,
-        "sounds": {"stab": 2562, "slash": 2560, "crush": 2560},
+        "sounds": {"stab": 2562, "slash": 2555, "crush": 2555},
         "retaliateButton": 26,
         "special": {
             "button": 10,
@@ -666,7 +666,7 @@
     },
     "magical_staff": {
         "widget": 90,
-        "sounds": {"crush": 2560},
+        "sounds": {"crush": 2555},
         "retaliateButton": 9,
         "special": {
             "button": 85,

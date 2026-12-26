@@ -33,6 +33,12 @@ const CHEST_SOUNDS = { open: 'rs:sound/chest_open', close: 'rs:sound/chest_close
 // UNVERIFIED (SO-2): that the other spooky wardrobe, 388, sounds the same is by likeness. A recording of it would settle it.
 const WARDROBE_SOUNDS = { open: 'rs:sound/wardrobe_open', close: 'rs:sound/wardrobe_close' };
 const CUPBOARD_SOUNDS = { open: 'rs:sound/cupboard_open', close: 'rs:sound/cupboard_close' };
+/**
+ * drawer_open and drawer_close, as OSRS records them: 350 both ways (3170 t5643, t5648), 5618 opened (1885 t8196). Lost City has them silent.
+ *
+ * UNVERIFIED (MT-75): 348 and 352 are taken for the same: nobody opens one in a recording but for a trail's clue. A recording would settle it.
+ */
+const DRAWER_SOUNDS = { open: 'rs:sound/drawer_open', close: 'rs:sound/drawer_close' };
 /** Three cupboards say it otherwise: the Sorcerer's Tower's, the Fight Arena's and the Ranging Guild's (cupboards.rs2). */
 const CUPBOARDS_SEARCHED = [
     { x: 2698, y: 3404, level: 0 },
@@ -188,11 +194,11 @@ export default {
             hook(
                 refs([drawers.closed]),
                 'open',
-                open(() => drawers.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS),
+                open(() => drawers.open, OPEN_CHEST_ANIMATION, STAYS_OPEN_TICKS, DRAWER_SOUNDS.open),
                 'arrive-delay',
             ),
+            hook(refs([drawers.open]), 'shut', shut(drawers.closed, DRAWER_SOUNDS.close), 'arrive-delay'),
             hook(refs([drawers.open]), 'search', say('The drawers are empty.')),
-            hook(refs([drawers.open]), 'shut', shut(drawers.closed), 'arrive-delay'),
         ]),
 
         // UNVERIFIED (SO-6): what a cupboard says is Lost City 377's (cupboards.rs2); no recording has one of these. The two

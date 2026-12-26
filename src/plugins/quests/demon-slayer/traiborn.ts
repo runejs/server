@@ -54,7 +54,7 @@ const parts = (player: Player): Parts<Label> => {
     const askingForKey = stageOf(player) === Stage.keyHunt;
     return {
         menu: goTo => [
-            traiborn => [Mood.shock, `Ello young thingummywut.`],
+            traiborn => [Mood.confused, `Ello young thingummywut.`],
             options => [
                 `What's a thingummywut?`,
                 [goTo('thingummywut')],
@@ -332,7 +332,7 @@ export const talkToTraiborn: npcInteractionActionHandler = async ({ player, npc 
         await dialogue(
             [player, { npc, key: 'traiborn' }],
             [
-                traiborn => [Mood.shock, `Ello young thingummywut.`],
+                traiborn => [Mood.confused, `Ello young thingummywut.`],
                 player => [Mood.sad, `I've lost the key you gave to me.`],
                 traiborn => [
                     Mood.confused,

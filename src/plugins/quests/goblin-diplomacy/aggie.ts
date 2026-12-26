@@ -204,7 +204,7 @@ const dyeMenu = (player: Player, npc: Npc): DialogueTree => [
         `No thanks, I am happy the colour I am.`,
         [
             player => [Mood.neutral, `No thanks, I am happy the colour I am.`],
-            aggie => [Mood.neutral, `You are easily pleased with yourself then. When you need dyes, come to me.`],
+            aggie => [Mood.shifty, `You are easily pleased with yourself then. When you need dyes, come to me.`],
         ],
     ],
 ];

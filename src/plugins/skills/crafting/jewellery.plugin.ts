@@ -17,7 +17,8 @@ import { makeInBatches } from './batch';
  *
  * Both go at the rhythm of Crafting's other batches: the furnace's animation and sound on the tick of the choice, again two
  * ticks on, then every three (OSRS: gold cap1150 t17598 and twelve more, silver cap1846 t8851). A piece comes with each
- * from the second on, as the wheel's and the needle's do. Lost City 377 has the first at three (`p_delay(2)`).
+ * from the second on, as the wheel's and the needle's do. Lost City 377 has the first at three (`p_delay(2)`), and tells of levels after
+ * the last, which is followed.
  */
 
 const screen = data.jewellery;
@@ -68,15 +69,32 @@ const atFurnace = (player: Player): void => {
     player.playSound(data.sounds.furnace);
 };
 
-const canCast = (player: Player, row: Row, piece: Piece): boolean =>
-    holds(player, row.mould) && holds(player, piece.gem) && player.inventory.has(gameId('rs:gold_bar'));
+const GOLD_BAR = 'rs:gold_bar';
+/** Family Crest's gold, and the two pieces that are made of it. */
+const PERFECT_GOLD_BAR = 'rs:perfect_gold_bar';
+const OF_PERFECT_GOLD: Record<string, string> = { 'rs:ruby_ring': 'rs:perfect_ring', 'rs:ruby_necklace': 'rs:perfect_necklace' };
 
-/** One piece: a gold bar and its gem into it, or false when the bar, the gem or the mould has run out. */
+const canCast = (player: Player, row: Row, piece: Piece): boolean =>
+    holds(player, row.mould) && holds(player, piece.gem) && (holds(player, GOLD_BAR) || holds(player, PERFECT_GOLD_BAR));
+
+/**
+ * One piece: a gold bar and its gem into it, or false when the bar, the gem or the mould has run out, and after one of perfect gold. A bar of
+ * that goes before an ordinary one, whatever was clicked, and nothing is said of the piece (Lost City 377, crafting_gold, tried in Old School).
+ */
 const castOnce = (player: Player, row: Row, piece: Piece): boolean => {
     if (!canCast(player, row, piece)) {
         return false;
     }
-    player.removeFirstItem(gameId('rs:gold_bar'));
+    if (holds(player, PERFECT_GOLD_BAR)) {
+        player.removeFirstItem(gameId(PERFECT_GOLD_BAR));
+        if (piece.gem) {
+            player.removeFirstItem(gameId(piece.gem));
+        }
+        player.giveItem(OF_PERFECT_GOLD[piece.product] ?? piece.product);
+        player.skills.addExp('crafting', piece.xp);
+        return false;
+    }
+    player.removeFirstItem(gameId(GOLD_BAR));
     if (piece.gem) {
         player.removeFirstItem(gameId(piece.gem));
     }
@@ -84,6 +102,15 @@ const castOnce = (player: Player, row: Row, piece: Piece): boolean => {
     player.skills.addExp('crafting', piece.xp);
     player.sendMessage(`You make ${article((findItem(gameId(piece.product))?.name ?? 'jewellery').toLowerCase())}.`);
     return true;
+};
+
+/** Lost City 377's jewellery.rs2: the bar first, then the gem; neither when it was something else that ended the batch. */
+const saysWhatRanOut = (player: Player, piece: Piece): void => {
+    const gone = ['rs:gold_bar', piece.gem].find(key => key !== null && !player.inventory.has(gameId(key)));
+    const item = gone && findItem(gameId(gone));
+    if (item) {
+        void player.sendMessage(`You don't have enough ${item.name.toLowerCase()}s to make any more.`, true);
+    }
 };
 
 /** A link on the screen: which row and piece, how many, then the casting at the furnace. */
@@ -110,11 +137,14 @@ const pickPiece = async ({ player, childId }: { player: Player; childId: number 
     } catch {
         return;
     }
-    await makeInBatches(player, amount, {
-        ready: () => canCast(player, row, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
-        start: () => atFurnace(player),
-        make: () => castOnce(player, row, piece),
-    });
+    await player.tellsLevelsAfter(() =>
+        makeInBatches(player, amount, {
+            ready: () => canCast(player, row, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
+            start: () => atFurnace(player),
+            make: () => castOnce(player, row, piece),
+            ranOut: () => saysWhatRanOut(player, piece),
+        }),
+    );
 };
 
 const silver = data.silver;
@@ -173,11 +203,19 @@ const pickSilver = async ({ player, childId }: { player: Player; childId: number
     } catch {
         return;
     }
-    await makeInBatches(player, amount, {
-        ready: () => canCastSilver(player, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
-        start: () => atFurnace(player),
-        make: () => castSilver(player, piece),
-    });
+    await player.tellsLevelsAfter(() =>
+        makeInBatches(player, amount, {
+            ready: () => canCastSilver(player, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
+            start: () => atFurnace(player),
+            make: () => castSilver(player, piece),
+            // UNVERIFIED (MF-74): on film, WJ2gW6dx_vo at 1:58, but of 10 April 2007. One of 2006 would settle it
+            ranOut: () => {
+                if (!player.inventory.has(gameId('rs:silver_bar'))) {
+                    player.sendMessage('You have run out of silver bars.');
+                }
+            },
+        }),
+    );
 };
 
 const silverLinks = silver.items.flatMap(piece => silver.amounts.map((_, offset) => piece.links + offset));
@@ -192,7 +230,7 @@ export default {
         {
             type: 'item_on_object',
             objectIds: furnacesToUse,
-            itemIds: 'rs:gold_bar',
+            itemIds: [GOLD_BAR, PERFECT_GOLD_BAR],
             walkTo: true,
             handler: openJewellery,
         },

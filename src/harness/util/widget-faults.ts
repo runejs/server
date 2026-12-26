@@ -1,6 +1,7 @@
 import { childrenOf } from '@engine/interface/children';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import { filestore } from '@server/game/game-server';
+import { whoCalled } from './who-called';
 
 /** What a child of an interface is, by the cache's number for it. */
 const LAYER = 0;
@@ -27,7 +28,8 @@ const NEEDS = {
 } as const;
 type Method = keyof typeof NEEDS;
 
-const faults = new Set<string>();
+/** Each fault, with who told the child so the first time. */
+const faults = new Map<string, string>();
 const types = new Map<number, Record<string, { type: number }>>();
 
 const typeOf = (widgetId: number, childId: number): number | undefined => {
@@ -42,7 +44,10 @@ const typeOf = (widgetId: number, childId: number): number | undefined => {
 const check = (what: string, needs: readonly number[], widgetId: number, childId: number): void => {
     const type = typeOf(widgetId, childId);
     if (type === undefined || !needs.includes(type)) {
-        faults.add(`${what} for ${widgetId}:${childId}, ${type === undefined ? 'which is not there' : `of type ${type}`}`);
+        const fault = `${what} for ${widgetId}:${childId}, ${type === undefined ? 'which is not there' : `of type ${type}`}`;
+        if (!faults.has(fault)) {
+            faults.set(fault, whoCalled());
+        }
     }
 };
 
@@ -71,20 +76,21 @@ export const watchWidgets = (): void => {
 };
 
 /** What was sent to a child that can make nothing of it, each once. */
-export const widgetFaults = (): string[] => [...faults];
+export const widgetFaults = (): string[] => [...faults.keys()];
 
-/** Set to `red`, it has a scene fail for its faults. */
+/** A scene fails for its faults, unless this is set to `line`: then they are but a line of its log. */
 const HOW_LOUD = 'RUNEJS_WIDGET_FAULTS';
 
-/** At a scene's end: its faults on one line of its log, "WIDGET FAULT: ...", to be looked for over all scenes; or a red scene, if asked for. */
+/** At a scene's end: its faults on one line of its log, "WIDGET FAULT: ...", to be looked for over all scenes, and a red scene, which says who told what. */
 export const tellWidgetFaults = (): void => {
     if (!faults.size) {
         return;
     }
-    if (process.env[HOW_LOUD] === 'red') {
+    process.stdout.write(`WIDGET FAULT: ${widgetFaults().join('; ')}\n`);
+    if (process.env[HOW_LOUD] !== 'line') {
+        const told = [...faults].map(([fault, who]) => `${fault}; told by ${who}`);
         throw new Error(
-            `The server told children of interfaces what they cannot do, and the client leaves them as they were:\n${widgetFaults().join('\n')}`,
+            `The server told children of interfaces what they cannot do, and the client leaves them as they were:\n${told.join('\n')}`,
         );
     }
-    process.stdout.write(`WIDGET FAULT: ${widgetFaults().join('; ')}\n`);
 };

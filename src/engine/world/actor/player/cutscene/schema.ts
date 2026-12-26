@@ -410,6 +410,8 @@ export const Cutscene = z.strictObject({
      * and with what the quest has to follow (its scroll). None when absent.
      */
     darkWhenBack: z.int().min(1).max(5).optional(),
+    /** Their minimap and tabs are there again as soon as they are, before that dark lifts. */
+    dressedInTheDark: z.literal(true).optional(),
     /**
      * The player's own place comes back out of the dark afterwards, though the cutscene never went dark
      * before it. With `fade` it does so anyway.

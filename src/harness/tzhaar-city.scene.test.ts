@@ -2,6 +2,8 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { Conversation } from './util/conversation';
+import { standBeside } from './util/stand-beside';
 
 type Tile = [number, number];
 
@@ -12,6 +14,7 @@ type Tile = [number, number];
 describe("the TzHaar's city", () => {
     const [ROCKS, ROPE, CAVE_IN, CAVE_OUT] = [492, 1764, 9358, 9359];
     const RIM: Tile = [2856, 3166];
+    const [SHOP, BANK] = [300, 12];
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -110,6 +113,42 @@ describe("the TzHaar's city", () => {
         }
         expect(reached).toEqual(spots.map(([key]) => key));
     }, 300_000);
+
+    it('answers whoever talks to its shopkeepers, its banker and its guards', async () => {
+        const talkTo = async (key: string, ...answers: string[]) => {
+            const npc = scene.world.npcList.find(other => other?.key === key)!;
+            await standBeside(scene, time, npc);
+            // Not by the name: the guards who fight have it too, and nothing to say
+            await clickInView(player, time, `npc:${npc.worldIndex}`, 'Talk-to');
+            return (await new Conversation(player, time).through(answers)).join(' ');
+        };
+        const screen = async () => {
+            await time.advance(2);
+            const { screen: shown } = (await player.look(0)).interfaces;
+            self().interfaceState.closeAllSlots();
+            await time.advance(1);
+            return shown;
+        };
+        const called = `JalYt-Ket-${self().displayName}`;
+        const NAME = ['What did you call me?', `What's a 'JalYt-Ket'?`, 'What are you then?'];
+
+        for (const [keeper, caste] of [
+            ['rs:tzhaar_hur_tel', 'Silly JalYt, I am TzHaar-Hur, one of the crafters for this city.'],
+            ['rs:tzhaar_hur_lek', 'Silly JalYt, I am TzHaar-Hur, one of the crafters for this city.'],
+        ]) {
+            const said = await talkTo(keeper, ...NAME);
+            expect(said).toContain(`Can I help you ${called}?`);
+            expect(said).toContain('That what you are... you tough and strong no?');
+            expect(said).toContain(caste);
+            await talkTo(keeper, 'What do you have to trade?');
+            expect(await screen()).toBe(SHOP);
+        }
+        expect(await talkTo('rs:tzhaar_mej_roh', ...NAME, 'Ah ok then.')).toContain('one of the mystics of this city.');
+        expect(await talkTo('rs:tzhaar_ket_zuh', ...NAME)).toContain('Daft JalYt, I am TzHaar-Ket, one of the guardians of our city.');
+        await talkTo('rs:tzhaar_ket_zuh', "I'd like to access my bank account please.");
+        expect(await screen()).toBe(BANK);
+        expect(await talkTo('rs:tzhaar_ket:2624', ...NAME)).toContain(`You need help ${called}?`);
+    }, 600_000);
 
     it('lets the player out as recorded, also one who logged off inside, and up to the rim again', async () => {
         await scene.relog(time);

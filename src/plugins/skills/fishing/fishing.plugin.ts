@@ -19,6 +19,7 @@ import { Position } from '@engine/world/position';
 import { statRandom } from '@engine/world/skill-util/stat-random';
 import { Mood } from '@plugins/quests/mesanim';
 import * as data from '../../../../data/config/fishing.json';
+import { FULL_PACK_SOUND } from '../full-pack';
 import { type BigFish, landed } from './big-fish';
 
 /**
@@ -91,6 +92,7 @@ const ready = (player: Player, method: Method): boolean => {
     // The last of the bait leaves its slot to the fish it catches
     if (player.inventory.isFull() && !(tool.bait && player.inventory.amount(gameId(tool.bait)) === 1)) {
         player.sendMessage(method.full ?? data.full, true);
+        player.playSound(FULL_PACK_SOUND);
         return false;
     }
     return true;
@@ -194,7 +196,7 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
         return true;
     }
     try {
-        await player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
+        await player.tickQueue.requestTicks({ ticks, type: QueueType.BATCH });
         return true;
     } catch {
         return false;
@@ -274,6 +276,9 @@ const fishAt = async (player: Player, method: Method, stillThere: () => boolean,
             if (!(await cast(now))) {
                 return;
             }
+        } else if (!(await until(now + 1))) {
+            // The rest is counted from the tick after the try, as in Lost City's scripts: from when it is read, if a level's box holds it
+            break;
         }
     }
     player.stopAnimation();

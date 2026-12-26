@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { Position } from '@engine/world/position';
 import { forbiddenOnEntrana } from '../plugins/travel/entrana-search';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -11,6 +12,9 @@ import { Conversation } from './util/conversation';
  */
 const MONK = 657;
 const MONK_ON_ENTRANA = 658;
+/** Two more on the quay and two more on the island, Jagex's shipmonk1_b and _c, and shipmonk2_b and _c. */
+const THE_OTHERS = [2728, 2729];
+const THE_OTHERS_ON_ENTRANA = [2730, 2731];
 
 const talkTo = async (player: PlayerChannel, npcId: number): Promise<void> => {
     const npc = (await player.look(10)).entities.find(entity => entity.type === 'npc' && entity.id === npcId);
@@ -31,6 +35,10 @@ describe('the ship to Entrana', () => {
         scene = await Scene.create({ seed: 37 });
         await scene.spawnNpc('rs:monk_of_entrana', { x: 3045, y: 3236 });
         await scene.spawnNpc('rs:monk_of_entrana:658', { x: 2834, y: 3335 });
+        await scene.spawnNpc('rs:monk_of_entrana:2728', { x: 3048, y: 3236 });
+        await scene.spawnNpc('rs:monk_of_entrana:2729', { x: 3050, y: 3235 });
+        await scene.spawnNpc('rs:monk_of_entrana:2730', { x: 2836, y: 3336 });
+        await scene.spawnNpc('rs:monk_of_entrana:2731', { x: 2832, y: 3336 });
         scene.placePlayer({ at: { x: 3046, y: 3235 }, inventory: [{ itemId: gameId('rs:bronze_sword'), amount: 1 }] });
         ({ player, time } = await scene.begin());
         await time.advance(2);
@@ -122,5 +130,33 @@ describe('the ship to Entrana', () => {
         }
         expect(at()).toBe('3048,3231,1');
         await chat.until('The ship arrives at Port Sarim.');
+        await time.advance(1);
+        await chat.click('Click here to continue');
+    });
+
+    const sails = async (monk: number, yes: string, ashore: string, arrives: string): Promise<void> => {
+        await talkTo(player, monk);
+        const chat = new Conversation(player, time);
+        await chat.through([yes]);
+        for (let tick = 0; tick < 20 && at() !== ashore; tick++) {
+            await time.advance(1);
+        }
+        expect(at()).toBe(ashore);
+        await chat.until(arrives);
+        await time.advance(1);
+        await chat.click('Click here to continue');
+    };
+
+    it.each(THE_OTHERS)('sails with the monk %i on the quay as with the first', async monk => {
+        self().inventory.clear();
+        self().teleport(new Position(3048, 3235, 0));
+        await time.advance(2);
+        await sails(monk, "Yes, okay, I'm ready to go.", '2834,3331,1', 'The ship arrives at Entrana.');
+    });
+
+    it.each(THE_OTHERS_ON_ENTRANA)('sails back with the monk %i on the island', async monk => {
+        self().teleport(new Position(2834, 3336, 0));
+        await time.advance(2);
+        await sails(monk, "Yes, I'm ready to go.", '3048,3231,1', 'The ship arrives at Port Sarim.');
     });
 });

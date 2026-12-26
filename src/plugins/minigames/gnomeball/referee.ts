@@ -9,7 +9,8 @@ import { throwBall } from './throw';
 
 /**
  * The gnome ball referee, who tells the rules and throws the ball in. His words are the OSRS wiki's Transcript:Gnome ball referee
- * (rev 15081182), the first talk recorded too (OSRS 3275, t10268 to t10281); the moods Lost City 377's gnomeball_referee.rs2.
+ * (rev 15081182), the first talk recorded too (OSRS 3275, t10268 to t10281); its moods too; the others'
+ * Lost City 377's gnomeball_referee.rs2.
  */
 const WHISTLE = 'rs:sound/whistle';
 const GIVES_BALL = 'rs:sound/gnomeball_referee_gives_ball';
@@ -79,7 +80,7 @@ export const talkToRef = async ({ player, npc: ref }: NpcInteractionAction): Pro
     if (!game.knows) {
         tree = [
             ref => [Mood.happy, `Hi, welcome to Gnomeball. It's pretty simple really: ${CHARGE}`],
-            ref => [Mood.quiz, `It's a rough game but great fun. It's also great for improving agility. So do you fancy a game?`],
+            ref => [Mood.neutral, `It's a rough game but great fun. It's also great for improving agility. So do you fancy a game?`],
             options => [
                 `Looks too dangerous for me!`,
                 [

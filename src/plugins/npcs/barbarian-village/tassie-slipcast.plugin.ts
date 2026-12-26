@@ -6,7 +6,7 @@ import { Mood } from '@plugins/quests/mesanim';
  * Tassie Slipcast, the potter of the Barbarian Village, since 28 Feb 2005. The words are the OSRS wiki's Transcript:Tassie
  * Slipcast (rev 15095389); her part in One Small Favour is that quest's.
  *
- * UNVERIFIED (MT-20): no source gives her face, so it is neutral. A recording would settle it.
+ * Her two faces are recorded (OSRS 3211 t269).
  */
 const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
@@ -16,7 +16,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                 Mood.neutral,
                 `Please feel free to use the pottery wheel, I won't be using it all the time. Put your pots in the kiln when you've made one.`,
             ],
-            tassie => [Mood.neutral, `And make sure you tidy up after yourself!`],
+            tassie => [Mood.angry, `And make sure you tidy up after yourself!`],
         ],
     );
 };

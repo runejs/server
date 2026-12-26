@@ -107,6 +107,8 @@ const howTheyDid = (player: Player, run: Run): string => {
 
 /** Puts the player out by the way in, pays them, and has Brian say how they did. */
 export const putOut = async (player: Player): Promise<void> => {
+    // The spring's fall, the gas and the blast hold their last picture, on which the player is gone from sight, until somebody ends them
+    player.stopAnimation();
     const run = runOf(player);
     if (!run) {
         // Up in the viewing gallery, with no run left to pay for

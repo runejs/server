@@ -538,6 +538,8 @@ parked: kept, but in no list or queue but `dq_frontiers` with `parked`, until th
 A frontier a game master gives back (`dq_defer`) is queued again, and wakes a game master, when one of these comes
 first:
 
+- A phase that turns the boss into another NPC (`as`) ends the player's own attack, as any such change does: they click on it again,
+  unless its next blow has auto-retaliate turn them back.
 - Its wait is over. The wait backs off each time the frontier is given back again: 30 minutes, 2 hours, 8 hours,
   then a day each time (`DEFER_BACKOFF_MS`). The record counts the deferrals (`deferrals`).
 - Something it may have waited for happened, which queues it at once and starts the backoff over: in its quest a

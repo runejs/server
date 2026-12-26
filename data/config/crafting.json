@@ -203,6 +203,7 @@
     },
     "sounds": {
         "chisel": "rs:sound/chisel",
+        "smash": "rs:sound/smash_gem",
         "pottery": "rs:sound/pottery",
         "furnace": "rs:sound/furnace",
         "glassblowing": "rs:sound/glassblowing"

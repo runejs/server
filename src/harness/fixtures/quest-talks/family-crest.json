@@ -1,0 +1,332 @@
+{
+    "quest": "rs:family_crest",
+    "people": [
+        {
+            "npc": "rs:dimintheis",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello. My name is Dimintheis, of the noble family Fitzharmon.",
+                            "MENU Why would a nobleman live in a dump like this? | You're rich then? Can I have some money? | Hi, I am a bold adventurer."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Where did you say I could find your son Caleb again?",
+                            "npc: The only thing I have heard of my son Caleb is that he is trying to earn his fortune as a great chef in the lands beyond White Wolf Mountain."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+                    "says": [["npc: Have you any news on my crest yet?", "player: I'm still looking for it."]]
+                },
+                {
+                    "stages": ["complete"],
+                    "carried": ["rs:steel_gauntlets"],
+                    "says": [
+                        [
+                            "npc: You have my eternal gratitude adventurer, for all you have done in saving my family's honour. Perhaps some day my sons will overcome their differences."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: You have my eternal gratitude adventurer, for all you have done in saving my family's honour. Perhaps some day my sons will overcome their differences. Your steel gauntlets returned to me through their magic power recently. Would you like them back?",
+                            "MENU Yes please. | Not right now."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "state": {
+                        "gauntlets": "cooking"
+                    },
+                    "says": [
+                        [
+                            "npc: You have my eternal gratitude adventurer, for all you have done in saving my family's honour. Perhaps some day my sons will overcome their differences. Your cooking gauntlets returned to me through their magic power recently. Would you like them back?",
+                            "MENU Yes please. | Not right now."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:caleb",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Who are you? What are you after?",
+                            "MENU Nothing, I will be on my way. | I see you are a chef, will you cook me anything?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Who are you? What are you after?",
+                            "MENU Are you Caleb Fitzharmon? | Nothing, I will be on my way. | I see you are a chef, will you cook me anything?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "npc: How is the fish collecting going?",
+                            "player: I didn't manage to get them all yet...",
+                            "npc: Remember, I want the following cooked fish: Swordfish, Bass, Tuna, Salmon, and Shrimp."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "carried": ["rs:swordfish", "rs:bass", "rs:tuna", "rs:salmon", "rs:shrimps"],
+                    "says": [
+                        [
+                            "npc: How is the fish collecting going?",
+                            "player: Got them all with me.",
+                            "box: You exchange the fish for Caleb's piece of the crest.",
+                            "MENU Uh... what happened to the rest of it? | Thank you very much!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "npc: Hello again. I'm just putting the finishing touches to my masterful salad.",
+                            "MENU Uh... what happened to the rest of it? | Good luck with that then."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "carried": ["rs:crest_part"],
+                    "says": [
+                        [
+                            "player: Where did you say I could find Avan again?",
+                            "npc: Last I heard he was on some stupid treasure hunt out in the desert somewhere. Your best bet is asking around there. How are you doing getting the crest pieces?",
+                            "player: I am still working on it.",
+                            "npc: Then why are you wasting your time here?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5, 6, 7, 8, 9, 10],
+                    "carried": ["rs:crest_part"],
+                    "says": [
+                        [
+                            "npc: How are you doing getting the crest pieces?",
+                            "player: I am still working on it.",
+                            "npc: Then why are you wasting your time here?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5, 10],
+                    "says": [
+                        [
+                            "npc: How are you doing getting the crest pieces?",
+                            "MENU I am still working on it. | I have lost the piece you gave me."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "carried": ["rs:family_crest"],
+                    "says": [
+                        [
+                            "npc: How are you doing getting the crest pieces?",
+                            "player: I've got it right here!",
+                            "npc: Excellent work! Please take it to my father immediately."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "carried": ["rs:steel_gauntlets"],
+                    "says": [
+                        [
+                            "npc: I hear you brought the completed crest to my father. I must say, that was awfully impressive work.",
+                            "player: I believe your father mentioned you would be able to improve these gauntlets for me...",
+                            "npc: Yes, that is correct. I can slightly alter these gauntlets to allow you some of my skill at preparing seafood by making them cooking gauntlets. When you wear them you will burn lobsters, sharks and swordfish a lot less. It will be a permanent modification however, so make sure this is what you want.",
+                            "MENU Yes, please do that for me. | I'll see what your brothers have to offer first."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: I hear you brought the completed crest to my father. I must say, that was awfully impressive work.",
+                            "player: I believe your father mentioned you would be able to improve some gauntlets for me...",
+                            "npc: Bring them to me, and I'll see what I can do."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:man:663",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4],
+                    "says": [["npc: What? Can't you see I'm busy?", "player: Well, sooooorry..."]]
+                },
+                {
+                    "stages": [5],
+                    "says": [["MENU Why are you hanging around in a scorpion pit? | I'm looking for a man named Avan Fitzharmon."]]
+                },
+                {
+                    "stages": [6],
+                    "says": [
+                        [
+                            "npc: So how are you doing getting me my perfect gold jewelry?",
+                            "player: I'm still after that 'perfect gold'.",
+                            "npc: I know how you feel... for such a long time I have searched and searched for the elusive perfect gold... I thought I had gotten a good lead on finding it when I heard talk of a dwarven expert on gold named Boot some time back, but unfortunately for me, he has returned to his mountain home, which I cannot find."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [7],
+                    "says": [
+                        [
+                            "npc: So how are you doing getting me my perfect gold jewelry?",
+                            "player: I have spoken to Boot the dwarf about the location of 'perfect gold' but haven't managed to make you your jewelry yet.",
+                            "npc: Well, I won't entrust you with my piece of the crest until you have brought me a necklace of perfect gold with a red precious stone, and a perfect gold ring to match."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [8],
+                    "says": [
+                        [
+                            "player: Where did you say I could find your brother Johnathon again?",
+                            "npc: Well, the last I heard of my brother Johnathon, he was studying the magical arts, and trying to hunt some demon or other out in The Wilderness. Unsurprisingly, I do not believe he is doing a particularly good job of things, and spends most of his time recovering from his injuries in some tavern or other near the edge of The Wilderness. You'll probably find him still there.",
+                            "player: Thanks Avan."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 10],
+                    "carried": ["rs:crest_part:780"],
+                    "says": [
+                        [
+                            "npc: Greetings again, adventurer. How are you doing on retrieving the crest pieces?",
+                            "player: I am still working on it.",
+                            "npc: I hope you succeed for my father's sake."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9, 10],
+                    "says": [
+                        [
+                            "npc: Greetings again, adventurer. How are you doing on retrieving the crest pieces?",
+                            "MENU I am still working on it. | I have lost the fragment you gave me."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "carried": ["rs:family_crest"],
+                    "says": [
+                        [
+                            "npc: Greetings again, adventurer. How are you doing on retrieving the crest pieces?",
+                            "player: I have assembled all of the pieces!",
+                            "npc: Very well done adventurer! Now please return it to my father!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: I have received word from my father of your assistance to our family in this matter. You have my thanks for restoring our honour.",
+                            "player: Your father mentioned that you could improve some gauntlets for me.",
+                            "npc: Bring them to me, and I'll see what I can do."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:boot",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 5, 8, 9, 10, "complete"],
+                    "says": [["npc: Hello tall person.", "MENU Hello short person. | Why are you called boot?"]]
+                },
+                {
+                    "stages": [6, 7],
+                    "says": [
+                        [
+                            "npc: Hello tall person.",
+                            "MENU Hello. I'm in search of very high quality gold. | Hello short person. | Why are you called boot?"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:johnathon",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, 3, 4, 5, 6, 7],
+                    "says": [["npc: I am so very tired... Leave me be... to rest..."]]
+                },
+                {
+                    "stages": [8],
+                    "says": [
+                        [
+                            "player: Greetings. Would you happen to be Johnathon Fitzharmon?",
+                            "npc: That... I am...",
+                            "player: I am here to retrieve your fragment of the Fitzharmon family crest.",
+                            "npc: The.. poison.. it is all.. too much... My head... will not... stop spinning...",
+                            "box: Sweat is pouring down Johnathons' face."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [9],
+                    "says": [["npc: What... what did that spider... DO to me? I... I feel so weak... I can hardly... think at all..."]]
+                },
+                {
+                    "stages": [10],
+                    "says": [
+                        [
+                            "player: I'm trying to kill this demon Chronozon that you mentioned...",
+                            "MENU So is this Chronozon hard to defeat? | Where can I find Chronozon? | Wish me luck."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [10],
+                    "carried": ["rs:crest_part:781"],
+                    "says": [["player: I have your piece of the crest!", "npc: Well done! Now return it to my father!"]]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "npc: Hello again. My family now considers you a hero.",
+                            "player: Your father told me you could improve some gauntlets for me.",
+                            "npc: Bring them to me, and I'll see what I can do."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

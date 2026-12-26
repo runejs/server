@@ -215,7 +215,7 @@ const aboutCape = (player: Player, bargain: (what: Bargain) => void): [string, D
     return [
         `May I buy a Herblore skillcape, please?`,
         [
-            player => [Mood.neutral, `May I buy a Herblore skillcape, please?`],
+            player => [Mood.quiz, `May I buy a Herblore skillcape, please?`],
             kaqemeex => [
                 Mood.neutral,
                 `Most certainly; it has been a pleasure to watch you grow as a herbalist. I am privileged to have been instrumental in your learning, but I must ask for a donation of 99,000 coins to cover the expense of the cape.`,
@@ -223,14 +223,14 @@ const aboutCape = (player: Player, bargain: (what: Bargain) => void): [string, D
             options => [
                 `I'm afraid that's too much money for me.`,
                 [
-                    player => [Mood.neutral, `I'm afraid that's too much money for me.`],
+                    player => [Mood.sad, `I'm afraid that's too much money for me.`],
                     kaqemeex => [
                         Mood.neutral,
                         `Not at all; there are many other adventurers who would love the opportunity to purchase such a prestigious item. You can find me here if you change your mind.`,
                     ],
                 ],
                 `Okay, here's 99,000 coins.`,
-                [player => [Mood.neutral, `Okay, here's 99,000 coins.`], execute(() => bargain('cape'))],
+                [player => [Mood.happy, `Okay, here's 99,000 coins.`], execute(() => bargain('cape'))],
             ],
         ],
     ];
@@ -239,7 +239,7 @@ const aboutCape = (player: Player, bargain: (what: Bargain) => void): [string, D
 const sellCape = async (player: Player, participants: Parameters<typeof dialogue>[0]): Promise<void> => {
     if (!canAffordSkillcape(player)) {
         await dialogue(participants, [
-            player => [Mood.neutral, `But, unfortunately, I don't have enough money with me.`],
+            player => [Mood.sad, `But, unfortunately, I don't have enough money with me.`],
             kaqemeex => [Mood.neutral, `Well, come back and see me when you do.`],
         ]);
         return;
@@ -254,7 +254,7 @@ const sellCape = async (player: Player, participants: Parameters<typeof dialogue
         return;
     }
     sellSkillcape(player, 'herblore', HOOD);
-    await dialogue(participants, [kaqemeex => [Mood.neutral, `Good luck to you, ${player.displayName}.`]]);
+    await dialogue(participants, [kaqemeex => [Mood.happy, `Good luck to you, ${player.displayName}.`]]);
 };
 
 /** After the quest: Lost City 377's lines (RuneScape Classic's), which OSRS still has (recording 3131), and the cape. */

@@ -69,6 +69,7 @@ const npcInteractionPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
+    player.begins();
     player.actionPipeline.call('npc_interaction', player, npc, position, optionName.toLowerCase());
 };
 

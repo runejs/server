@@ -106,12 +106,20 @@ const GANGPLANKS: Gangplank[] = [
     { object: 'rs:object/2415', boarding: false },
 ];
 
+/**
+ * Three stand on the quay and three on the island, alike but for their looks: Jagex's shipmonk, shipmonk1_b and _c, and shipmonk2, _b and
+ * _c. "By talking to the monks on the dock" (the RuneScape wiki, 14 November 2006); the third of the quay's is recorded searching a player
+ * and taking them over (OSRS 312 t5467 to t5482).
+ */
+const AT_PORT_SARIM = ['rs:monk_of_entrana', 'rs:monk_of_entrana:2728', 'rs:monk_of_entrana:2729'];
+const ON_ENTRANA = ['rs:monk_of_entrana:658', 'rs:monk_of_entrana:2730', 'rs:monk_of_entrana:2731'];
+
 export default {
     pluginId: 'rs:entrana_ship',
     hooks: [
         {
             type: 'npc_interaction',
-            npcs: 'rs:monk_of_entrana',
+            npcs: AT_PORT_SARIM,
             options: 'talk-to',
             priority: -20,
             mayPass: true,
@@ -120,7 +128,7 @@ export default {
         },
         {
             type: 'npc_interaction',
-            npcs: 'rs:monk_of_entrana:658',
+            npcs: ON_ENTRANA,
             options: 'talk-to',
             priority: -20,
             mayPass: true,

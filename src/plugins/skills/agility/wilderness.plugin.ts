@@ -77,7 +77,10 @@ const tooLow = (player: Player, level: number, message: string): boolean => {
     return true;
 };
 
-/** Over the ridge's last stretch, or into the wolf pit (2004Scape's fail_ridge). */
+/**
+ * Over the ridge's last stretch, or into the wolf pit (2004Scape's fail_ridge): there at once a tick after the stumble, as recorded
+ * (OSRS cap451 t15 and t16), where 2004Scape slides them down.
+ */
 const ridge = async (player: Player, dy: number): Promise<boolean> => {
     if (keepsFooting(player, 200, 250)) {
         await walkOver(player, 0, dy);
@@ -92,7 +95,7 @@ const ridge = async (player: Player, dy: number): Promise<boolean> => {
     await pDelay(0);
     player.overrideStance(null);
     const { x, y, level } = player.position;
-    player.exactMove(new Position(x + 3, y - 1, level), 25, Glide.EAST);
+    player.teleport(new Position(x + 3, y - 1, level));
     return false;
 };
 
@@ -225,8 +228,8 @@ const steppingStones = ({ player, position }: ObjectInteractionAction) =>
                 new Position(position.x + 1, position.y + 3, position.level),
                 fallDamage(player, 0.2),
                 '...You lose your footing and fall into the lava.',
+                Sound.SIZZLE,
             );
-            player.playSound(Sound.SIZZLE);
             return;
         }
         for (const stones of [3, 4, 5]) {

@@ -221,16 +221,16 @@ describe('mining, as the review checks it', () => {
             expect(held('rs:tin_ore')).toBe(0);
         });
 
-        it('refuses a full inventory in a mesbox, without a sound', async () => {
+        it('refuses a full inventory in a mesbox, with the sound of a wrong answer (OSRS 1637 t4074)', async () => {
             self().inventory.add(BRONZE_PICKAXE);
             while (self().inventory.hasSpace()) {
                 self().inventory.add(findItem('rs:copper_ore')!.gameId);
             }
             const sentBefore = sent.length;
             await player.click(ref(TIN), 'Mine');
-            await time.advance(3);
+            const { observations } = await time.advance(3);
             expect(await mesbox()).toContain('Your inventory is too full to hold any more tin.');
-            expect(sentSince(sentBefore).filter(entry => entry.kind === 'sound')).toEqual([]);
+            expect(observations.filter(({ type }) => type === 'message.PlaySound').map(({ soundId }) => soundId)).toEqual([2277]);
             expect(sentSince(sentBefore).filter(entry => entry.kind === 'message')).toEqual([]);
         });
     });

@@ -6,7 +6,6 @@ import { Emote, dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Skill } from '@engine/world/actor/skills';
-import { soundIds } from '@engine/world/config/sound-ids';
 import { Position } from '@engine/world/position';
 import {
     type DoubleDoorLeaves,
@@ -34,12 +33,14 @@ const CHAMPIONS_GUILD_DOOR = 'rs:object/1805';
 /**
  * How the Champions' and the Magic Guild's great doors sound, as OSRS records them (3219 t1382 and t2754; 3275 t24783 and t26951,
  * where the Magic Guild's leaves have other numbers). The Cooks' and the Fishing Guild's knock like any door (3213 t2935, 3131 t7037),
- * and so do the others by their model; the Mining Guild's sound of today (3285 t28290) goes with the door it has been given since.
+ * and so does the Crafting Guild's by its model; the Mining Guild's sound of today (3285 t28290) goes with the door it has been given since.
  */
 const GREAT_DOOR_SOUND = 'rs:sound/bigdoor_open';
 const MINING_GUILD_DOOR = 'rs:object/2112';
 const MINING_GUILD_LADDER = 'rs:object/2113';
 const RANGING_GUILD_DOOR = 'rs:object/2514';
+/** As OSRS records it (2601 t65). */
+const RANGING_GUILD_SOUND = 'rs:sound/gate_open';
 /** The Magic Guild's double doors, and the leaves they swing open to (opencastledoubledoorl, doubledoorhingel). */
 const MAGIC_GUILD_LEFT = 'rs:object/1600';
 const MAGIC_GUILD_RIGHT = 'rs:object/1601';
@@ -245,7 +246,7 @@ const rangingGuild: objectInteractionActionHandler = async ({ player, object }) 
         return;
     }
     const across = leaving ? -2 : 2;
-    player.playSound(soundIds.openDoor);
+    player.playSound(RANGING_GUILD_SOUND);
     await stepTo(player, new Position(object.x - across / 2, object.y + across / 2, object.level));
     void swingDoor(player.instance, object, DESERT_DOOR_LEAF);
     const { x, y, level } = player.position;

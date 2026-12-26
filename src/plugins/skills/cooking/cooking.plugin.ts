@@ -43,7 +43,7 @@ const COOKING_GAUNTLETS = 'rs:cooking_gauntlets';
 
 const wait = async (player: Player, ticks: number): Promise<boolean> => {
     try {
-        await player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
+        await player.tickQueue.requestTicks({ ticks, type: QueueType.BATCH });
         return true;
     } catch {
         return false;

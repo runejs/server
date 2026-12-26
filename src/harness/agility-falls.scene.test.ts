@@ -9,7 +9,7 @@ import { shortcutUser } from './util/use-shortcut';
 /**
  * The shortcuts that can go wrong, with the dice against the player: the stuck pipe and Cairn Isle's slide as OSRS records
  * them (cap1437 t146, cap73 t2811 to t2817), the Brimhaven Dungeon stones as Lost City 289 has them, and the logs
- * over rivers with the fall Lost City 377 gives Shilo Village's.
+ * over rivers with the fall Lost City 377 gives Shilo Village's. The Wilderness course's stones and ridge too (cap449 t363, cap451 t15).
  */
 type Tile = [number, number];
 const SHILO_LOG = 2332;
@@ -17,6 +17,9 @@ const SHILO_LOG = 2332;
 const LANTERN = 4550;
 /** Taverley's pipe needs it, the highest of them. */
 const LEVEL = 70;
+/** human_walk_logbalance_stumble, and its line. */
+const STUMBLE = 764;
+const LAVA = '...You lose your footing and fall into the lava.';
 /** human_hit2 to _4, female_hit and _hit2 (hit-sounds.plugin.ts): one for each hit, and no more. */
 const CRIES = [514, 515, 516, 506, 508];
 /** The stones are sure from 70 up. */
@@ -117,7 +120,10 @@ describe('falling off agility shortcuts', () => {
             self().skills.setLevel('agility', STONES_LEVEL);
             const fell = await unlucky(from, id, at, 'Jump-from');
             self().skills.setLevel('agility', LEVEL);
-            expect(fell.messages.map(([, text]) => text)).toContain('...You lose your footing and fall into the lava.');
+            // Told so as they stumble, two ticks before the landing (cap449 t363)
+            const line = fell.messages.find(([, text]) => text === LAVA)![0];
+            expect(fell.animations).toContainEqual([line, STUMBLE]);
+            expect(fell.moves.at(-1)![0]).toBe(line + 2);
             // The hurt in the landing's own tick (WR-18, cap449 t365)
             expect(fell.hits.map(([tick]) => tick)).toEqual([fell.moves.at(-1)![0]]);
             expect(fell.cries.map(([tick]) => tick)).toEqual([fell.moves.at(-1)![0]]);
@@ -135,7 +141,10 @@ describe('falling off agility shortcuts', () => {
             self().skills.setLevel('agility', STONES_LEVEL);
             const fell = await unlucky(from, id, at, 'Walk-across');
             self().skills.setLevel('agility', LEVEL);
-            expect(fell.messages.map(([, text]) => text)).toContain('...You lose your footing and fall into the lava.');
+            // Told so as they stumble, two ticks before the landing (cap449 t363)
+            const line = fell.messages.find(([, text]) => text === LAVA)![0];
+            expect(fell.animations).toContainEqual([line, STUMBLE]);
+            expect(fell.moves.at(-1)![0]).toBe(line + 2);
             // The hurt in the landing's own tick (WR-18, cap449 t365)
             expect(fell.hits.map(([tick]) => tick)).toEqual([fell.moves.at(-1)![0]]);
             expect(fell.cries.map(([tick]) => tick)).toEqual([fell.moves.at(-1)![0]]);
@@ -144,6 +153,26 @@ describe('falling off agility shortcuts', () => {
             expect(canStandAt(self().instance, self().position)).toBe(true);
         },
     );
+
+    it("falls into the lava off the Wilderness course's stones, told so as they stumble", async () => {
+        const fell = await unlucky([3002, 3960], 2311, [3001, 3960], 'Cross');
+        const line = fell.messages.find(([, text]) => text === LAVA)![0];
+        expect(fell.animations).toContainEqual([line, STUMBLE]);
+        expect(fell.moves.find(([tick]) => tick > line)).toEqual([line + 2, [3002, 3963]]);
+        // A skeleton may strike there as well
+        expect(fell.hits[0][0]).toBe(line + 2);
+        expect(fell.sounds).toContainEqual([line + 2, 2412]);
+    });
+
+    it("falls off the Wilderness course's ridge, in the wolf pit a tick after the stumble", async () => {
+        const glides = jest.spyOn(self(), 'exactMove');
+        const fell = await unlucky([2998, 3916], 2309, [2998, 3917], 'Open');
+        const line = fell.messages.find(([, text]) => text === 'You lose your footing and fall into the wolf pit.')![0];
+        expect(fell.animations).toContainEqual([line, STUMBLE]);
+        expect(fell.moves.find(([tick]) => tick > line)).toEqual([line + 1, [3001, 3923]]);
+        expect(glides).not.toHaveBeenCalled();
+        glides.mockRestore();
+    });
 
     it.each([
         ["East Ardougne's, going east", [2598, 3336], 9328, [2599, 3336], [2603, 3330], 6],

@@ -1,6 +1,7 @@
 import { findItem } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
 import { currentPillar, movePillar } from '@plugins/skills/agility/brimhaven-arena.plugin';
+import * as obstacles from '@plugins/skills/agility/obstacles';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -251,6 +252,37 @@ describe("Brimhaven's Agility Arena", () => {
             // From end to end as OSRS records it
             expect(await cross([2759, 9566, 3], 3583, [2759, 9566], 'Climb-across', [2759, 9559, 3])).toBeCloseTo(22);
         });
+
+        it.each([
+            ['the rope', [2806, 9588, 3], 3566, [2806, 9585], 'Swing-on', 1105],
+            ['a hand hold', [2759, 9566, 3], 3583, [2759, 9566], 'Climb-across', 1119],
+        ] as [string, [number, number, number], number, [number, number], string, number][])(
+            'has whoever misses %s fall once, and lie there no longer',
+            async (_what, from, objectId, tile, option, fall) => {
+                await put(...from);
+                const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(false);
+                await clickInView(player, time, await object(objectId, ...tile), option);
+                const moved: { id: number; tick: number }[] = [];
+                for (let tick = 0; tick < 20; tick++) {
+                    const { observations } = await time.advance(1);
+                    moved.push(
+                        ...observations
+                            .filter(({ type }) => type === 'self.animation')
+                            .map(o => ({ id: Number(o.id), tick: Number(o.tick) })),
+                    );
+                }
+                footing.mockRestore();
+                self().skills.setLevel('hitpoints', 99);
+                expect(self().position.level).toBe(0);
+                // Either way round the wall, the fall is the piece after the hold's own
+                const falls = moved.findIndex(({ id }) => id === fall || (fall === 1119 && id === 1123));
+                expect(falls).toBeGreaterThanOrEqual(0);
+                // Over as they are below: two ticks after it began where one is recorded (1723, t12659), Lost City's three here
+                expect(moved[falls + 1].id).toBe(-1);
+                expect(moved[falls + 1].tick - moved[falls].tick).toBeLessThanOrEqual(3);
+            },
+            60_000,
+        );
 
         it('climbs a rope up from the floor below', async () => {
             expect(await cross([2760, 9558, 0], 3610, [2760, 9557], 'Climb', [2760, 9557, 3])).toBe(0);

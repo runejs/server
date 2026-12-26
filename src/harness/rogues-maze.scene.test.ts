@@ -4,6 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { beginRun, endRun, isInMaze, runOf } from '@plugins/minigames/rogues-maze/maze-run';
 import { watch } from '@plugins/minigames/rogues-maze/maze-traps';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -349,8 +350,17 @@ describe("the Rogues' Den's maze", () => {
     ] as [string, Tile, Tile, string][])('throws out whoever stands on or before %s', async (_trap, from, onto, line) => {
         await midRun(from);
         await walkOn(...onto);
-        await until('the lobby', isOut);
+        const seen: Observation[] = [];
+        for (let tick = 0; tick < LONGEST_LEG && !isOut(); tick++) {
+            seen.push(...(await time.advance(1)).observations);
+        }
+        seen.push(...(await time.advance(1)).observations);
+        expect(isOut()).toBe(true);
         expect(said).toEqual([line]);
+        // What the trap did to them is over: some of these movements hold a last picture with nobody on it
+        const moved = seen.filter(({ type }) => type === 'self.animation').map(({ id }) => Number(id));
+        expect(moved[0]).toBeGreaterThan(0);
+        expect(moved[moved.length - 1]).toBe(-1);
         expect(await talk.through([])).toContain("Oh dear, you really didn't get very far did you?");
         expect(self().inventory.items.filter(Boolean)).toEqual([]);
     });

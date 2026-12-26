@@ -1436,7 +1436,7 @@
         },
         "examine": "Magic boots that make you lighter than normal.",
         "tradable": false,
-        "weight": -4.5,
+        "weight": -4,
         "metadata": {
             "wikiId": "Boots_of_lightness"
         }

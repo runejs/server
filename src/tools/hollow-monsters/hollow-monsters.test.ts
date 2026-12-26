@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import * as configHandler from '@engine/config/config-handler';
-import { type Monster, missingOf, monsterOf } from './monsters';
+import { type Monster, missingOf, monsterOf, offItsLevel } from './monsters';
 import { Origins } from './origins';
 import { Monsters377 } from './source-377';
 
@@ -92,6 +92,17 @@ describe('a monster', () => {
 
     it('that offers Attack without a combat config cannot fight', () => {
         expect(read({}).fights).toBe(false);
+    });
+});
+
+describe('a monster off its level', () => {
+    it.each([
+        ['one whose numbers make another level than the cache shows', { fights: true, level: 94, statsMake: 90 }, true],
+        ['not one whose numbers make it', { fights: true, level: 94, statsMake: 94 }, false],
+        ['not one that shows no level', { fights: true, level: 0, statsMake: 3 }, false],
+        ['not one that does not fight', { fights: false, level: 94, statsMake: 3 }, false],
+    ])('is %s', (_which, monster, off) => {
+        expect(offItsLevel(monster)).toBe(off);
     });
 });
 

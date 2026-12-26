@@ -78,8 +78,8 @@ describe('the boots of lightness', () => {
         await player.click('item:0', 'Wear');
         await time.advance(2);
         expect(self.getEquippedItem('feet')).not.toBeNull();
-        expect(self.carryWeight).toBe(Math.round(body - 4.5));
-        expect(told).toHaveBeenLastCalledWith(Math.round(body - 4.5));
+        expect(self.carryWeight).toBe(Math.round(body - 4));
+        expect(told).toHaveBeenLastCalledWith(Math.round(body - 4));
         self.unequipItem('feet');
         await time.advance(1);
         expect(self.carryWeight).toBe(Math.round(body + 0.34));

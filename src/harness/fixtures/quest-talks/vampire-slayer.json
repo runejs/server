@@ -13,7 +13,11 @@
                             "npc: Our little village has been dreadfully ravaged by an evil vampire! He lives in the basement of the manor to the north, we need someone to get rid of him once and for all!",
                             "MENU No, vampires are scary! | Ok, I'm up for an adventure. | Have you got any tips on killing the vampire?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Please please help us, bold adventurer!": "shock",
+                        "player: What's the problem?": "quiz"
+                    }
                 },
                 {
                     "stages": [1, 2, 3],
@@ -23,7 +27,10 @@
                             "player: I'm still working on it.",
                             "npc: Please hurry! Every day we live in fear that we will be the vampire's next victim!"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: How are you doing with the quest?": "quiz"
+                    }
                 },
                 {
                     "stages": ["complete"],
@@ -66,7 +73,13 @@
                             "npc: always liked garlic, you should try his house. But remember, a vampire is still a dangerous foe!",
                             "player: Thank you very much!"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Buy me a drrink pleassh...": "confused",
+                        "player: Here you go.": "happy",
+                        "npc: Cheersh matey...": "confused",
+                        "player: Thank you very much!": "happy"
+                    }
                 },
                 {
                     "stages": [2, 3],

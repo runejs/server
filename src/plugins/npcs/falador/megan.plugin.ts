@@ -7,7 +7,7 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 
 /**
  * Megan, the Party Room's barmaid, Falador. Her talk is the OSRS wiki's Transcript:Megan (rev 15127546), which Lost City
- * 377's partyroom_megan.rs2 (289's) matches but for "Coming right up!" (the script's adds "sir"/"ma'am"); the moods,
+ * 377's partyroom_megan.rs2 (289's) matches but for the "sir" and "ma'am", which OSRS had too until it dropped them; the moods,
  * the beer's item box and the dance (partyroom_dance, 784, by both at once) are the script's.
  */
 const BEER_PRICE = 2;
@@ -22,7 +22,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             `One beer please Megan!`,
             [
                 player => [Mood.happy, `One beer please Megan!`],
-                megan => [Mood.happy, `Coming right up! That's two gold please.`],
+                megan => [Mood.happy, `Coming right up ${player.appearance.gender === 0 ? 'sir' : `ma'am`}! That's two gold please.`],
                 execute(() => (next = 'beer')),
             ],
             `Can you dance, Megan?`,

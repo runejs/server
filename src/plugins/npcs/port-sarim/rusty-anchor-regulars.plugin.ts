@@ -116,7 +116,7 @@ const ASK_ALONE: Record<string, string> = {
 
 const benAndJack: npcInteractionActionHandler = async ({ player, npc }) => {
     const mate = npc.key === BEN ? JACK : BEN;
-    const other = activeWorld.findNearbyNpcs(npc.position, EARSHOT, npc.instance.instanceId).find(({ key }) => key === mate);
+    const other = activeWorld.findNearbyNpcs(npc.position, EARSHOT * 2 + 1, npc.instance.instanceId).find(({ key }) => key === mate);
     // UNVERIFIED (MT-21): the wiki has their quarrel as an alternative and does not say how often; half the time here.
     // Recordings of a few talks with either would settle it.
     if (other && randomBetween(0, 1) === 0) {

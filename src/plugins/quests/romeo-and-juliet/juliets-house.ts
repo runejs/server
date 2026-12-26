@@ -189,7 +189,7 @@ export const talkToPhillipa: npcInteractionActionHandler = ({ player, npc }) => 
     if (stage === 'complete') {
         tree = [
             phillipa => [
-                Mood.happy,
+                Mood.neutral,
                 `Hello, I seem to be getting on really well with that dashing lovely dovely, Romeo. Pity about poor Juliet - she missed out there I reckon!`,
             ],
         ];

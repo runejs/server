@@ -5,6 +5,7 @@ import { cookingTutor } from './cooking-tutor';
 import { craftingTutor } from './crafting-tutor';
 import { fishingTutor } from './fishing-tutor';
 import { glassblower } from './glassblower';
+import { lumbridgeGuide } from './lumbridge-guide';
 import { claimFromMagicTutor, magicTutor } from './magic-tutor';
 import { meleeTutor } from './melee-tutor';
 import { miningTutor } from './mining-tutor';
@@ -14,7 +15,7 @@ import { smithingApprentice } from './smithing-apprentice';
 import { type Talk, conversation } from './talk';
 import { woodsmanTutor } from './woodsman-tutor';
 
-/** The skill tutors of 27 September 2006 and Fritz the Glassblower: who says what is in each one's own file. */
+/** The Lumbridge Guide, the skill tutors of 27 September 2006 and Fritz the Glassblower: who says what is in each one's own file. */
 
 const talkTo = (npc: string, script: (talk: Talk) => Promise<void>) =>
     ({
@@ -32,6 +33,7 @@ const claimFrom = (npc: string, script: (talk: Talk) => Promise<void>) =>
 export default {
     pluginId: 'rs:skill_tutors',
     hooks: [
+        talkTo('rs:lumbridge_guide', lumbridgeGuide),
         talkTo('rs:melee_combat_tutor', meleeTutor),
         talkTo('rs:ranged_combat_tutor', rangedTutor),
         claimFrom('rs:ranged_combat_tutor', claimFromRangedTutor),

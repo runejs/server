@@ -209,7 +209,11 @@ describe('the Werewolf agility course', () => {
         await time.advance(1);
         await chat.click('Click here to continue');
         self().equipment.remove(equipmentIndex('head'));
+        const moved = jest.spyOn(self(), 'stopAnimation');
         expect(await cross([3529, 9911], 5139, [3528, 9911], 'Teeth-grip', [3529, 9873])).toBeCloseTo(200);
+        // Off the line as they land, or they would hang on it for as long as it goes round: 80 ticks (OSRS recording 1858, t16005)
+        expect(moved).toHaveBeenCalledTimes(1);
+        moved.mockRestore();
     });
 
     it('hears the trainer by the ladder on every twelfth tick, of the stick and the bonus', async () => {

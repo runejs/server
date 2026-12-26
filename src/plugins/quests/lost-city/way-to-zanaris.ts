@@ -22,7 +22,8 @@ const APPEAR = 3266;
 /** From the message, or the step onto the ring, to the fading; from there to the other side; and from there to the scroll. */
 const Ticks = { TO_FADE: 1, AWAY: 1, TO_SCROLL: 3 } as const;
 
-const crossTo = async (player: Player, landing: Position): Promise<boolean> => {
+/** Fades the player out where they stand, and in again there. */
+export const crossTo = async (player: Player, landing: Position): Promise<boolean> => {
     await player.delayManager.applyDelay(Ticks.TO_FADE);
     player.playAnimation(VANISH);
     await player.delayManager.applyDelay(Ticks.AWAY);

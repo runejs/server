@@ -153,17 +153,19 @@ addRandomEvent(
             return back => {
                 back.sendMessage('Welcome back to RuneScape.');
                 back.skills.addExp(isMagic ? 'magic' : 'fishing', EXPERIENCE);
-                void dialogue(
-                    [back],
-                    [
-                        player => [Mood.quiz, 'Now what was that all about? Did any of that really happen?'],
-                        text => `You feel somehow that you've become better at ${isMagic ? 'magic' : 'fishing'}.`,
-                    ],
-                );
+                return () =>
+                    void dialogue(
+                        [back],
+                        [
+                            player => [Mood.quiz, 'Now what was that all about? Did any of that really happen?'],
+                            text => `You feel somehow that you've become better at ${isMagic ? 'magic' : 'fishing'}.`,
+                        ],
+                    );
             };
         },
         // They arrive as by any teleport
         backInSilence: true,
+        landsInSilence: true,
     }),
 );
 

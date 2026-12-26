@@ -218,6 +218,10 @@ export class WorldInstance {
      * @param worldItem The world item to de-spawn.
      */
     public despawnWorldItem(worldItem: WorldItem): void {
+        if (worldItem.removed) {
+            // Once only: one that comes back would else come back twice, for good
+            return;
+        }
         const chunkMap = this.getInstancedChunk(worldItem.position);
 
         const chunkMod = chunkMap.mods.get(worldItem.position.key);

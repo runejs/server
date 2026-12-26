@@ -101,19 +101,19 @@ const bendTo = async (player: Player, sound: number, animation?: number, arriveD
 
 /**
  * Open for a trapdoor: the open one swapped in for {@link TRAPDOOR_OPEN_TICKS}, unless shut before, with its line and
- * its sound. The plain trapdoor's and others' (the Werewolf course's) share it, each with its own open id and sound, and
+ * its sound. The plain trapdoor's and others' (the Werewolf course's) share it, each with its own open id, line and sound, and
  * some with an animation: the player bends to it once the line is said, and it swings the tick after (OSRS 376 t6277 to
  * t6280).
  */
 export const openTrapdoor =
-    (openId: string, sound: number, animation?: number): objectInteractionActionHandler =>
+    (openId: string, sound: number, animation?: number, line = 'The trapdoor opens...'): objectInteractionActionHandler =>
     async ({ player, object, cacheOriginal, arriveDelay }) => {
         const instance = player.instance;
         const key = keyOf(instance, object);
         if (!cacheOriginal || opened.has(key)) {
             return;
         }
-        player.sendMessage('The trapdoor opens...');
+        player.sendMessage(line);
         await bendTo(player, sound, animation, arriveDelay);
         // Somebody else's may have swung it meanwhile
         if (opened.has(key)) {
@@ -158,9 +158,12 @@ const climbOut: objectInteractionActionHandler = async ({ player }) => {
     player.teleport(OUT_BY_THE_BANK.copy());
 };
 
-/** A trapdoor's three clicks, for one that opens and shuts as the plain one does. */
-const trapdoor = (shutId: string, openId: string, scriptArriveDelay = false) => [
-    { type: 'object_interaction', objectIds: shutId, options: 'open', walkTo: true, handler: openTrapdoor(openId, soundIds.openDoor) },
+/** How Draynor's two are opened: the line, the hand to it with trapdoor_open, and it swings the tick after (OSRS 321 t3159 to t3161, 1843 t5235). */
+const SEWER_OPENS = openTrapdoor(SEWER_OPEN, 91, 536, 'You open the trapdoor.');
+
+/** A trapdoor's three clicks, for one that shuts as the plain one does, and opens so unless told otherwise. */
+const trapdoor = (shutId: string, openId: string, scriptArriveDelay = false, opens = openTrapdoor(openId, soundIds.openDoor)) => [
+    { type: 'object_interaction', objectIds: shutId, options: 'open', walkTo: true, handler: opens },
     { type: 'object_interaction', objectIds: openId, options: 'climb-down', walkTo: true, scriptArriveDelay, handler: climbDown },
     { type: 'object_interaction', objectIds: openId, options: 'close', walkTo: true, handler: closeTrapdoor(soundIds.closeDoor) },
 ];
@@ -170,7 +173,7 @@ export default {
     hooks: [
         ...trapdoor(TRAPDOOR, TRAPDOOR_OPEN),
         ...trapdoor(CASTLE, CASTLE_OPEN, true),
-        ...trapdoor(SEWER, SEWER_OPEN),
+        ...trapdoor(SEWER, SEWER_OPEN, false, SEWER_OPENS),
         ...trapdoor(BREWERY, BREWERY_OPEN),
         { type: 'object_interaction', objectIds: [ICE_DUNGEON, DWARVEN_MINE], options: 'climb-down', walkTo: true, handler: climbDown },
         {

@@ -47,7 +47,7 @@ describe('a spell on a skeleton four tiles off', () => {
     });
 
     const sounds = (seen: Observation[]) =>
-        seen.filter(o => o.type === 'message.PlaySound').map(o => [Number(o.soundId), Number(o.delay)] as [number, number]);
+        seen.filter(o => o.type.startsWith('message.PlaySound')).map(o => [Number(o.soundId), Number(o.delay)] as [number, number]);
 
     /** Casts until the spell has both landed and splashed; what each looked and sounded like. */
     const watch = async (key: string) => {

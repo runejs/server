@@ -260,7 +260,18 @@ describe('ScapeRune', () => {
         );
         wentHome();
         expect(held('rs:prison_key:6966')).toBe(0);
+        // The line as the way out begins, and home after the dark
+        const heard = (words: string): number =>
+            seen.filter(o => o.type === 'message.ReceiveChatboxMessage' && String(o.message).startsWith(words)).at(-1)!.tick;
+        expect(heard('Welcome back to RuneScape.') - heard('You quickly escape')).toBe(7);
         await talk.until('Here, have a present!', 5);
+        // It is theirs as his box closes, and he goes
+        const pocket = JSON.stringify(me().inventory.items);
+        expect(held('rs:coins')).toBe(700);
+        await talk.answer('Click here to continue');
+        await talk.until('Thanks! See you around!', 3);
+        expect(JSON.stringify(me().inventory.items)).not.toBe(pocket);
+        expect(about('rs:prison_pete')).toEqual([]);
         await talk.through([]);
         const got = me().inventory.items.filter(item => item && item.itemId !== gameId('rs:coins'));
         expect(got.length === 1 || held('rs:coins') === 1200).toBe(true);

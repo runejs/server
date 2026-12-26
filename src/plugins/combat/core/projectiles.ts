@@ -59,8 +59,11 @@ export const spellProfile = (spellKey: string | undefined): ProjectileProfile =>
  * sizes, and for even ones the tile south-west of it, as live captures put Graardor's (size 4) at +(1, 1) in 58 smashes
  * of 62 (435's projectile starts on a tile). `centre_toward_target` is `floor(size / 2)` in, and from there one tile
  * toward the target on each axis it is off: the King Black Dragon's script (377 king_black_dragon.rs2:54-76), and every
- * recorded breath of the steel and iron dragons (59) and skeletal wyverns (19).
+ * recorded breath of the steel and iron dragons (59) and skeletal wyverns (20).
  */
+// UNVERIFIED (CB-85): the skeletal wyverns', the Chaos Elemental's and General Graardor's. OSRS moved where a shot at a big monster ends in
+// June 2025 (revision 231), and these three are recorded after that alone (20, 9 and 83 shots). Where one starts did not move for any of the
+// seven kinds recorded on both sides (5,953 shots before, 2,393 after). A recording of one of the three from before June 2025, or a film, settles it.
 export const projectileOrigin = (attacker: Actor, target: Actor): Position => {
     const from = attacker.position;
     const origin = isNpc(attacker) ? npcDetailsOf(attacker)?.combat?.projectileOrigin : undefined;
@@ -109,20 +112,18 @@ export const PLAYER_RANGED_EXTRA_TICKS = 1;
 export const playerShotTicks = (profile: ProjectileProfile, distance: number): number =>
     flightTicks(flightCycles(profile, distance)) + PLAYER_RANGED_EXTRA_TICKS;
 
-/**
- * Shows every player in view a projectile flying from the attacker's origin to the target as the profile says,
- * locked on to the target so the client follows it if it moves. Returns the cycles until it lands, which the impact
- * graphic waits for and the hit's delay is counted from.
- */
-export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, distance: number, profile: ProjectileProfile): number => {
-    const from = projectileOrigin(attacker, target);
-    const lockon = projectileLockOn(target);
-    const duration = flightCycles(profile, distance);
-    for (const viewer of activeWorld.findNearbyPlayers(from, VIEW_DISTANCE * 2 + 1, attacker.instance.instanceId)) {
+/** Shows every player in view a projectile flying from one tile to another, on to whatever it is locked on, landing in so many cycles. */
+export const showProjectile = (
+    { from, to, lockon, instanceId }: { from: Position; to: Position; lockon: number; instanceId: string },
+    graphic: number,
+    duration: number,
+    profile: ProjectileProfile,
+): void => {
+    for (const viewer of activeWorld.findNearbyPlayers(from, VIEW_DISTANCE * 2 + 1, instanceId)) {
         viewer.outgoingPackets.sendProjectile(
             from,
-            target.position.x - from.x,
-            target.position.y - from.y,
+            to.x - from.x,
+            to.y - from.y,
             graphic,
             profile.startHeight,
             profile.endHeight,
@@ -133,5 +134,21 @@ export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, 
             profile.offset,
         );
     }
+};
+
+/**
+ * Shows every player in view a projectile flying from the attacker's origin to the target as the profile says,
+ * locked on to the target so the client follows it if it moves. Returns the cycles until it lands, which the impact
+ * graphic waits for and the hit's delay is counted from.
+ */
+export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, distance: number, profile: ProjectileProfile): number => {
+    const from = projectileOrigin(attacker, target);
+    const duration = flightCycles(profile, distance);
+    showProjectile(
+        { from, to: target.position, lockon: projectileLockOn(target), instanceId: attacker.instance.instanceId },
+        graphic,
+        duration,
+        profile,
+    );
     return duration;
 };

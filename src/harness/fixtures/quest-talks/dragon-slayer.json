@@ -123,7 +123,12 @@
                         ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: When in Asgarnia, do as the Asgarnians do."],
                         ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Who guards the guardsmen?"],
                         ["player: Can you impart your wise knowledge to me, O Oracle?", "npc: Yes, I can. But I'm not going to."]
-                    ]
+                    ],
+                    "faces": {
+                        "player: Can you impart your wise knowledge to me, O Oracle?": "quiz",
+                        "npc: An answer is unimportant; it is the question that matters.": "neutral",
+                        "npc: Pies...they're great, aren't they?": "neutral"
+                    }
                 }
             ]
         },
@@ -254,7 +259,10 @@
             "talks": [
                 {
                     "stages": [0, 1, 2, 3, 7, 8, 9],
-                    "says": [["npc: Greetings. Welcome to my castle.", "MENU Have you any quests for me? | Where can I find money?"]]
+                    "says": [["npc: Greetings. Welcome to my castle.", "MENU Have you any quests for me? | Where can I find money?"]],
+                    "faces": {
+                        "npc: Greetings. Welcome to my castle.": "neutral"
+                    }
                 },
                 {
                     "stages": ["complete"],
@@ -263,7 +271,10 @@
                             "npc: Greetings. Welcome to my castle.",
                             "MENU I seek a shield that will protect me from the dragon's breath. | Have you any quests for me? | Where can I find money?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Greetings. Welcome to my castle.": "neutral"
+                    }
                 }
             ]
         }

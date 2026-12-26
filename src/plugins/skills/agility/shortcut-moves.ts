@@ -138,8 +138,8 @@ export const hopStones = async (player: Player, path: readonly Position[]): Prom
 };
 
 /** Going under and swimming (human_falling, human_swim_ready and human_swim), and the splash (watersplash). */
-const GOING_UNDER = scriptedStance(766, 766);
-const SWIMMING = scriptedStance(773, 772, 773);
+export const GOING_UNDER = scriptedStance(766, 766);
+export const SWIMMING = scriptedStance(773, 772, 773);
 export const WATERSPLASH = 68;
 
 /** The way a river takes a player who falls off a log over it. */

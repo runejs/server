@@ -129,7 +129,11 @@ export const loadSettings = ({ settings }: Pick<PlayerSave, 'settings'>): Player
     return others;
 };
 
-export const loadSocial = ({ friendsList, ignoreList, settings }: Pick<PlayerSave, 'friendsList' | 'ignoreList' | 'settings'>): SavedSocial => ({
+export const loadSocial = ({
+    friendsList,
+    ignoreList,
+    settings,
+}: Pick<PlayerSave, 'friendsList' | 'ignoreList' | 'settings'>): SavedSocial => ({
     friends: friendsList,
     ignored: ignoreList,
     chatMode: settings?.privateChatMode,
@@ -137,14 +141,15 @@ export const loadSocial = ({ friendsList, ignoreList, settings }: Pick<PlayerSav
 
 export function savePlayerData(player: Player): boolean {
     const filePath = saveFilePath(player.username);
+    const position = player.savedPosition;
 
     const playerSave: PlayerSave = {
         username: player.username,
         passwordHash: player.passwordHash,
         position: {
-            x: player.position.x,
-            y: player.position.y,
-            level: player.position.level > 3 ? 0 : player.position.level,
+            x: position.x,
+            y: position.y,
+            level: position.level > 3 ? 0 : position.level,
         },
         lastLogin: {
             date: player.loginDate,
@@ -188,7 +193,8 @@ const TUTORIAL_QUEST_ID = 'tyn:goblin_diplomacy';
 /**
  * Brings a save written by an older server up to date. Moves the mini tutorial's old quest entry into the saved metadata
  * it had after that (`tutorialProgress`, `tutorialComplete`), keeping whatever is there already, and drops it from the
- * quest list. Nothing has read either since Tutorial Island replaced it (its own step is `tutorialIslandStep`). A save already current comes back unchanged.
+ * quest list. Nothing has read either since Tutorial Island replaced it (its own step is `tutorialIslandStep`). Nobody comes back looking like an NPC
+ * either: whatever gave them the look was over when the server stopped. A save already current comes back unchanged.
  */
 export function migrateSave(playerSave: PlayerSave): PlayerSave {
     const questList = playerSave.questList ?? [];
@@ -202,6 +208,7 @@ export function migrateSave(playerSave: PlayerSave): PlayerSave {
         }
         playerSave.questList = questList.filter(quest => quest.questId !== TUTORIAL_QUEST_ID);
     }
+    delete playerSave.savedMetadata?.npcTransformation;
     return playerSave;
 }
 

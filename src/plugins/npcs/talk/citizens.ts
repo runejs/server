@@ -3,8 +3,8 @@ import { type DialogueTree, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { turnOn } from '@plugins/combat/core/turn-on';
-import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * What a man or a woman in the street says: one of 23 conversations, at random, each opened by the player's "Hello,
@@ -64,14 +64,13 @@ export const citizenTalk = (player: Player, npc: Npc): DialogueTree[] => {
     ];
 };
 
-/** The men and women of the towns: every Man and Woman the cache gives Talk-to, by id. */
+/** The men and women of the towns: every Man and Woman the cache gives Talk-to, by id, but for 663, who is Avan (Family Crest). */
 export const CITIZENS = [
     'rs:man',
     'rs:man:0',
     'rs:man:1',
     'rs:man:24',
     'rs:man:351',
-    'rs:man:663',
     'rs:man:726',
     'rs:man:727',
     'rs:man:728',

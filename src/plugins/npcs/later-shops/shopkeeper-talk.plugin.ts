@@ -10,7 +10,8 @@ import { shopkeeperTalk } from '../shops/shopkeeper-talk-to';
  * The shopkeepers who opened between May and November 2006, spoken to: the OSRS wiki's transcripts, standard dialogue. What
  * the Warriors' Guild's three call out now and then is not built, nor is Nardok's special technique, which Zanik teaches.
  *
- * UNVERIFIED (MF-61): the moods are ours; the transcripts give none. Recordings of them would settle them.
+ * UNVERIFIED (MF-61): the moods are ours, but for what Hura and Hirko say of crossbows and the bank, recorded (OSRS 3241 t9295 to
+ * t9953, 3250 t5910). Recordings of the others would settle them.
  */
 /** The wave emote (its seq 863, as in the player's emote tab). */
 const WAVE = 863;
@@ -192,9 +193,9 @@ const nardok = (shop: DialogueTree): DialogueTree => [
 ];
 
 const findHirko: DialogueTree = [
-    player => [Mood.sad, `Oh my poor bank, how will I store all those?!`],
+    player => [Mood.quiz, `Oh my poor bank, how will I store all those?!`],
     keeper => [
-        Mood.neutral,
+        Mood.happy,
         `Find Hirko in Keldagrim, he also sells crossbow parts and I'm sure he has something you can use to store bolts in.`,
     ],
     player => [Mood.happy, `Thanks for the info.`],
@@ -202,11 +203,11 @@ const findHirko: DialogueTree = [
 
 // Transcript:Hura (rev 14287621)
 const hura = (_shop: DialogueTree, player: Player): DialogueTree => [
-    keeper => [Mood.happy, `'Ello ${player.username}.`],
+    keeper => [Mood.neutral, `'Ello ${player.username}.`],
     player => [Mood.quiz, `Hello, what's that you've got there?`],
-    keeper => [Mood.quiz, `A crossbow, are you interested?`],
-    player => [Mood.quiz, `Maybe, are they any good?`],
-    keeper => [Mood.shock, `Are they any good?! They're dwarven engineering at its best!`],
+    keeper => [Mood.neutral, `A crossbow, are you interested?`],
+    player => [Mood.neutral, `Maybe, are they any good?`],
+    keeper => [Mood.laugh, `Are they any good?! They're dwarven engineering at its best!`],
     ...crossbowQuestions(findHirko),
 ];
 
@@ -214,9 +215,9 @@ const hura = (_shop: DialogueTree, player: Player): DialogueTree => [
 const holoy = (): DialogueTree => [
     keeper => [Mood.neutral, `Oh, hello.`],
     player => [Mood.quiz, `Hello, what's in those boxes?`],
-    keeper => [Mood.quiz, `Crossbows, are you interested?`],
-    player => [Mood.quiz, `Maybe, are they any good?`],
-    keeper => [Mood.shock, `Are they any good?! They're dwarven engineering at its best!`],
+    keeper => [Mood.neutral, `Crossbows, are you interested?`],
+    player => [Mood.neutral, `Maybe, are they any good?`],
+    keeper => [Mood.laugh, `Are they any good?! They're dwarven engineering at its best!`],
     ...crossbowQuestions(findHirko),
 ];
 

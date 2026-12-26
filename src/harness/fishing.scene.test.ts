@@ -7,6 +7,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { fishAtNearest } from './util/fish-at';
+import { listen } from './util/listen';
 
 const NET = 303;
 const FISHING_ROD = 307;
@@ -122,6 +123,19 @@ describe('fishing', () => {
         // A bait went with each fish; one more may have gone with a catch made since
         expect(bait).toBeLessThanOrEqual(20 - caught);
         expect(await chat()).toEqual(expect.arrayContaining(['You cast out your line...', 'You attempt to catch a fish.']));
+    });
+
+    it('says so when the pack is full, with the sound of a wrong answer', async () => {
+        give(NET);
+        while (self().inventory.hasSpace()) {
+            self().giveItem(SHRIMPS);
+        }
+        await put(2988, 3176);
+        const heard = listen(time);
+        await fishAt(325, 'Net');
+        await time.advance(3);
+        expect(await dialogueText()).toContain("You can't carry any more fish.");
+        expect(heard.map(({ id }) => id)).toEqual([2277]);
     });
 
     it('will not bait without bait', async () => {

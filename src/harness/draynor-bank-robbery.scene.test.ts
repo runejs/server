@@ -6,6 +6,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { leftOnPurpose } from './util/window-faults';
 
 /**
  * The bank guard in Draynor and the recording of the robbery he shows: the whole of it the first time, free, checked against
@@ -96,6 +97,8 @@ describe("the recording of Draynor's bank robbery", () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 23805 });
+        // The tape's last line stays until the next takes its place, as filmed (cutscene/runner.ts)
+        leftOnPurpose('215 in chatbox');
         scene.placePlayer({ at: STARTED });
         await scene.spawnNpc(GUARD, { x: 3087, y: 3247 });
         ({ player, time } = await scene.begin());
@@ -253,7 +256,9 @@ describe("the recording of Draynor's bank robbery", () => {
         });
 
         it('has its view standing still from the first light on, over a stage without roofs', () => {
-            const light = Object.keys(overlays).map(Number).find(tick => overlays[tick] === FADE)!;
+            const light = Object.keys(overlays)
+                .map(Number)
+                .find(tick => overlays[tick] === FADE)!;
             expect(new Set([0, 1, 2, 3, 4].map(after => views[light + after])).size).toBe(1);
             expect(JSON.parse(views[light])[0]).toMatchObject({ x: 2139, y: 4910, heightAboveFloor: 900 });
             expect(during.stage).toEqual([true, true, false, true, false]);

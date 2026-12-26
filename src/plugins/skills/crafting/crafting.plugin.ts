@@ -19,7 +19,7 @@ import { makeInBatches } from './batch';
 
 const level = (player: Player): number => player.skills.getLevel('crafting');
 const nameOf = (key: string): string => findItem(gameId(key))?.name ?? key;
-const wait = (player: Player, ticks: number) => player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
+const wait = (player: Player, ticks: number) => player.tickQueue.requestTicks({ ticks, type: QueueType.BATCH });
 
 type Gem = (typeof data.gems)[number] & { slip?: { low: number; high: number }; name?: string; plural?: string };
 
@@ -35,6 +35,8 @@ const cutOnce = (player: Player, gem: Gem): boolean => {
     if (gem.slip && !statRandom(level(player), gem.slip.low, gem.slip.high)) {
         player.skills.addExp('crafting', Math.floor((gem.xp * 10 + 2) / 4) / 10);
         player.giveItem('rs:crushed_gemstone');
+        // After the chisel, in its tick (OSRS, 18 of 18: 1846 t8529)
+        player.playSound(data.sounds.smash);
         player.sendMessage(`You mis-hit the chisel and smash the ${name} to pieces!`);
         return true;
     }

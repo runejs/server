@@ -108,6 +108,7 @@ describe("the beekeeper's hive", () => {
         expect(moves.mock.calls.map(([animation]) => animation)).toContain(714);
         moves.mockRestore();
         expect(me().position.equals(FIELD)).toBe(true);
+        await time.advance(1);
         expect(me().inventory.amount(gameId('rs:flax'))).toBe(20);
         expect(eventWith(me())).toBeUndefined();
     }, 300_000);

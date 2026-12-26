@@ -8,7 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { type GoTo, type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
-import { hasWatchedTape, hearOfRobbery, knowsOfRobbery, watchedTape } from './robbery-state';
+import { hasConfession, hasWatchedTape, hearOfRobbery, knowsOfRobbery, watchedTape } from './robbery-state';
 import { robberyTape } from './tape';
 
 /**
@@ -16,7 +16,7 @@ import { robberyTape } from './tape';
  * 50 coins after (23 August 2005). His first talk, its faces, and when he counts the player as told and as having watched are
  * OSRS recording 321's; the talk of who has watched is on a film of 20 November 2006 (Er2y_i9yTYw) as far as the 50 coins,
  * and the rest is the OSRS wiki's Transcript:Bank guard (rev 14395608), whose words are the recording's wherever both have
- * them. The transcript also has the player tell him that the Wise Old Man owned up to it; here he has no talk to do so in.
+ * them. The Wise Old Man owns up to it when he is asked about his telescope (telescope.plugin.ts).
  */
 // UNVERIFIED (MT-38): the faces of the lines only the transcript has, and the title over the choice to pay from the bank,
 // which is the film's for coins in hand. A recording of each would settle them.
@@ -134,8 +134,15 @@ const talk = async (player: Player, npc: Parameters<npcInteractionActionHandler>
         familiar: () => [
             player => [Mood.neutral, `The robber in the recording looked familiar.`],
             guard => [Mood.quiz, `Oh, you recognised him too?`],
-            player => [Mood.neutral, `Yes, and I can tell you where he lives.`],
-            guard => [Mood.neutral, `Thanks, but we already know where to find our suspect.`],
+            ...(hasConfession(player)
+                ? [
+                      player => [Mood.neutral, `Yes, and he's admitted that he did the robbery!`],
+                      guard => [Mood.neutral, `The amount of evidence against him makes that almost unnecessary.`],
+                  ]
+                : [
+                      player => [Mood.neutral, `Yes, and I can tell you where he lives.`],
+                      guard => [Mood.neutral, `Thanks, but we already know where to find our suspect.`],
+                  ]),
             player => [Mood.quiz, `So are you going to have him arrested?`],
             guard => [Mood.neutral, `We're certainly keeping an eye on him. I'm afraid I can't give you any more details about the case.`],
             player => [Mood.neutral, `Fair enough.`],

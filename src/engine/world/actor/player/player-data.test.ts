@@ -24,6 +24,11 @@ describe('loading a save from before the tutorial left the quest list', () => {
         expect(save.questList).toEqual([cook]);
     });
 
+    it('has nobody come back looking like an NPC, as a server that stopped in a cutscene left them', () => {
+        const save = migrateSave(saveWith([], { npcTransformation: 2626, tutorialComplete: true }));
+        expect(save.savedMetadata).toEqual({ tutorialComplete: true });
+    });
+
     it('leaves a current save alone', () => {
         const cook = { questId: 'rs:cooks_assistant', progress: 50, complete: false, metadata: {} };
         const save = migrateSave(saveWith([cook], { tutorialComplete: true }));

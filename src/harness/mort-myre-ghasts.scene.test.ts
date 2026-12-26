@@ -17,6 +17,9 @@ describe('Mort Myre', () => {
     let time: Lockstep;
     let ghast: Npc;
     const said: { tick: number; line: string }[] = [];
+    /** What the client is told while a ghast is waited for: of each tick its sounds and its lines. */
+    const told = new Map<number, (number | string)[]>();
+    const [GHAST_ATTACK, FOOD_ROT] = [433, 1494];
     const self = () => scene.world.findPlayer(scene.username)!;
     const held = () => self().inventory.items.flatMap(item => (item ? [item.itemId] : []));
 
@@ -24,7 +27,13 @@ describe('Mort Myre', () => {
     const until = async (line: string): Promise<number[]> => {
         const from = said.length;
         for (let tick = 0; tick < 1500 && !said.slice(from).some(each => each.line === line); tick++) {
-            await time.advance(1);
+            for (const { tick, type, soundId, message } of (await time.advance(1)).observations) {
+                const what =
+                    type === 'message.PlaySound' ? Number(soundId) : type === 'message.ReceiveChatboxMessage' ? String(message) : undefined;
+                if (what !== undefined) {
+                    told.set(tick, [...(told.get(tick) ?? []), what]);
+                }
+            }
         }
         const heard = said.slice(from).filter(each => [MISS, ROT, DRAIN].includes(each.line));
         expect(heard.at(-1)?.line).toBe(line);
@@ -72,6 +81,17 @@ describe('Mort Myre', () => {
         await until(ROT);
         expect(held().sort()).toEqual([gameId('rs:pie_dish'), gameId('rs:rotten_food')].sort());
     }, 300_000);
+
+    it("is heard in the blow's own tick, and the food as it rots", () => {
+        const blows = [...told.values()].filter(tick => [MISS, ROT].some(line => tick.includes(line)));
+        expect(blows.length).toBeGreaterThanOrEqual(2);
+        for (const blow of blows) {
+            const sounds = blow.filter(what => typeof what === 'number');
+            expect(sounds).toEqual(blow.includes(ROT) ? [GHAST_ATTACK, FOOD_ROT] : [GHAST_ATTACK]);
+        }
+        // And at no other time
+        expect([...told.values()].filter(tick => tick.includes(GHAST_ATTACK))).toHaveLength(blows.length);
+    });
 
     it('takes 1 to 3 hitpoints from a player with no food', async () => {
         self().inventory.clear();

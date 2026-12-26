@@ -104,6 +104,31 @@ describe('the TzHaar Fight Cave', () => {
         expect(monsters().map(({ key }) => key)).toEqual(['rs:tz_kih:2734']);
     }, 120_000);
 
+    it('is run into by the way recorded, across and round the rocks', async () => {
+        self().settings.runEnabled = true;
+        await goIn();
+        const way: string[] = [];
+        for (let tick = 0; tick < 11; tick++) {
+            way.push(at().join());
+            await time.advance(1);
+        }
+        // OSRS recording 3276, t19677 to 19685, nobody's click among them; the ten others alike until theirs
+        const recorded = [
+            '2411,5114',
+            '2409,5112',
+            '2407,5110',
+            '2405,5108',
+            '2404,5106',
+            '2404,5104',
+            '2402,5102',
+            '2400,5100',
+            '2400,5098',
+        ];
+        const sets = way.indexOf(recorded[0]);
+        expect([0, 1]).toContain(sets);
+        expect(way.slice(sets, sets + recorded.length)).toEqual(recorded);
+    }, 120_000);
+
     it('sends its 63 waves, and TzTok-Jad dead pays the cape and 8,032 TokKul', async () => {
         await goIn();
         const { start } = caveRunOf(self())!;

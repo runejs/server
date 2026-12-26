@@ -2,8 +2,8 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import { canAffordSkillcape, hasRoomForSkillcape, isMaster, ownsSkillcape, sellSkillcape } from '@plugins/items/capes/skillcape-sale';
-import { Mood } from '@plugins/quests/mesanim';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * The head chef of the Cooking Guild (847), the Skillcape of Cooking's seller from 18 Oct 2006. His talk is the OSRS
@@ -37,8 +37,9 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         return;
     }
 
-    // UNVERIFIED (MT-2): the sale's faces are 2009scape's, or neutral where it has none, and the asking line is its own. A
-    // 2006-07 screenshot or a recording would settle them.
+    // UNVERIFIED (MT-2): the sale's faces are 2009scape's, or neutral where it has none, but for two that others who sell a
+    // cape are recorded with (OSRS 3129 t295 and t462); and the asking line is its own. A 2006-07 screenshot or a recording of
+    // him would settle them.
     let buying = false;
     let hood = false;
     const buy: DialogueTree = [
@@ -67,7 +68,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                           buy,
                           `Hood`,
                           [
-                              player => [Mood.neutral, `May I have another hood for my cape, please?`],
+                              player => [Mood.quiz, `May I have another hood for my cape, please?`],
                               chef => [Mood.neutral, `Most certainly, and free of charge!`],
                               execute(() => (hood = true)),
                           ],
@@ -84,7 +85,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     } else if (buying) {
         if (!canAffordSkillcape(player)) {
             await dialogue(participants, [
-                player => [Mood.neutral, `But, unfortunately, I don't have enough money with me.`],
+                player => [Mood.sad, `But, unfortunately, I don't have enough money with me.`],
                 chef => [Mood.neutral, `Well, come back and see me when you do.`],
             ]);
             return;

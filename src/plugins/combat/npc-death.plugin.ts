@@ -44,6 +44,9 @@ const eligible = (drop: DropTable, killer: Player): boolean => {
     return drop.ground === undefined || (drop.ground === 'below') === killer.position.y > NORTHMOST_ABOVE_GROUND;
 };
 
+/** What the game's drop tables are rolled out of. */
+const PARTS = 128;
+
 // Shared tables may name shared tables (the rare drop table names the gem table); a loop among them stops here
 const MAX_TABLE_DEPTH = 4;
 
@@ -58,6 +61,8 @@ export const rollDrops = (
     roll: () => number = random,
     tables: () => Record<string, SharedDropTable> = sharedDropTables,
     depth = 0,
+    // How much likelier than written each share of a group's roll is
+    denser = 1,
 ): DropTable[] => {
     const landed: DropTable[] = [];
     const groups = new Map<string, DropTable[]>();
@@ -74,7 +79,7 @@ export const rollDrops = (
     for (const drops of groups.values()) {
         let at = roll();
         for (const drop of drops) {
-            at -= chanceOf(drop.frequency);
+            at -= chanceOf(drop.frequency) * denser;
             if (at < 0) {
                 landed.push(drop);
                 break;
@@ -90,7 +95,9 @@ export const rollDrops = (
             logger.error(`Drop table ${drop.table} is ${shared ? 'nested too deep' : 'not a shared table'}`);
             return [];
         }
-        return rollDrops(shared.drops, killer, roll, tables, depth + 1);
+        const { denserFor } = shared;
+        const worn = denserFor !== undefined && killer.isItemEquipped(denserFor.worn);
+        return rollDrops(shared.drops, killer, roll, tables, depth + 1, worn ? PARTS / denserFor.outOf : 1);
     });
 };
 

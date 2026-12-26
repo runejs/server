@@ -9,7 +9,8 @@ import { Mood } from '@plugins/quests/mesanim';
  * Brother Jered, upstairs in the Edgeville monastery: he blesses a strung silver star, which makes it a holy symbol, and
  * since 18 Oct 2006 sells the Skillcape of Prayer. The words are the OSRS wiki's Transcript:Brother Jered (rev 15230884)
  * and, where that has the cape's later perk or leaves 99 Prayer with a star open, the RS3 wiki's (rev 36767123). The
- * blessing's box (after a picture of 2006), the word on a star without a string and the moods are Lost City 377's
+ * blessing's box (after a picture of 2006), the word on a star without a string and the moods, but for the cape's sale
+ * as recorded (OSRS 3131 t14245 to t14673), are Lost City 377's
  * brother_jered.rs2; it has no cape, so the cape's lines are neutral.
  */
 const UNSTRUNG = 'rs:unstrung_symbol';
@@ -69,13 +70,13 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
         jered => [Mood.neutral, `Well, seeing as you are so devout in praising the gods, I could sell you a Skillcape of Prayer.`],
         options => {
             const cantAfford = [
-                player => [Mood.neutral, `No thanks, I can't afford one of those.`],
+                player => [Mood.sad, `No thanks, I can't afford one of those.`],
                 jered => [Mood.neutral, `I am sorry to hear that. If you should find yourself in wealthier times come back and see me.`],
             ];
             return [
                 `Yes, please. So few people have Skillcapes of Prayer!`,
                 [
-                    player => [Mood.neutral, `Yes, please. So few people have Skillcapes of Prayer!`],
+                    player => [Mood.happy, `Yes, please. So few people have Skillcapes of Prayer!`],
                     jered => [
                         Mood.neutral,
                         `One as pious as you has certainly earned the right to wear one, but the monastery requires a donation of 99000 coins for the privilege.`,
@@ -85,7 +86,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                         cantAfford,
                         `I am always happy to contribute towards the monastery's upkeep.`,
                         [
-                            player => [Mood.neutral, `I am always happy to contribute towards the monastery's upkeep.`],
+                            player => [Mood.happy, `I am always happy to contribute towards the monastery's upkeep.`],
                             execute(() => (wants = 'cape')),
                         ],
                     ],
@@ -141,7 +142,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     } else if (wants === 'cape') {
         if (!canAffordSkillcape(player)) {
             await dialogue(participants, [
-                player => [Mood.neutral, `But, unfortunately, I don't have enough money with me.`],
+                player => [Mood.sad, `But, unfortunately, I don't have enough money with me.`],
                 jered => [Mood.neutral, `Well, come back and see me when you do.`],
             ]);
             return;
@@ -156,7 +157,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
             return;
         }
         sellSkillcape(player, 'prayer', HOOD);
-        await dialogue(participants, [jered => [Mood.neutral, `Excellent! Wear that cape with pride my friend.`]]);
+        await dialogue(participants, [jered => [Mood.happy, `Excellent! Wear that cape with pride my friend.`]]);
     }
 };
 

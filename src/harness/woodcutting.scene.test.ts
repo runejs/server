@@ -513,15 +513,16 @@ describe('woodcutting', () => {
             const { player, time } = await scene.begin();
             const found = PlayerChannel.find(await player.look(), 'Tree');
             await player.click(found!.ref, 'Chop down');
-            refusal = await time.until({ observation: 'message.ReceiveChatboxMessage', maxTicks: 6 });
+            refusal = await time.until({ observation: 'message.PlaySound', maxTicks: 6 });
         });
 
         afterAll(async () => {
             await scene.destroy();
         });
 
-        it('is told the inventory is full, in terms of the logs', () => {
+        it('is told the inventory is full, in terms of the logs, with the sound of a wrong answer (OSRS 1723 t201)', () => {
             expect(messages(refusal.observations)).toEqual(['Your inventory is too full to hold any more logs.']);
+            expect(ofType(refusal.observations, 'message.PlaySound').map(({ soundId }) => soundId)).toEqual([2277]);
         });
 
         it('never swings', () => {

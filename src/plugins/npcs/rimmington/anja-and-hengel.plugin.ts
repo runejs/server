@@ -29,7 +29,7 @@ const threatened = (npc: Npc): void => {
     npc.say(SCREAMS[npc.key]);
     const other = npc.key === ANJA ? HENGEL : ANJA;
     activeWorld
-        .findNearbyNpcs(npc.position, AT_HOME, npc.instance.instanceId)
+        .findNearbyNpcs(npc.position, AT_HOME * 2 + 1, npc.instance.instanceId)
         .find(({ key }) => key === other)
         ?.say(SCREAMS[other]);
 };

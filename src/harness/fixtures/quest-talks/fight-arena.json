@@ -275,7 +275,11 @@
                             "npc: Hi, what can I get you? We have a range of quality brews.",
                             "MENU I'll have a beer please. | Got any news?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "player: Hello.": "neutral",
+                        "npc: Hi, what can I get you? We have a range of quality brews.": "happy"
+                    }
                 },
                 {
                     "stages": [3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, "complete"],
@@ -285,7 +289,11 @@
                             "npc: Hi, what can I get you? We have a range of quality brews.",
                             "MENU I'll have a beer please. | I'd like a Khali brew please. | Got any news?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "player: Hello.": "neutral",
+                        "npc: Hi, what can I get you? We have a range of quality brews.": "happy"
+                    }
                 }
             ]
         },

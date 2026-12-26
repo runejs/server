@@ -38,8 +38,8 @@ const machineOrHouse: DialogueTree = [options => [`What does this machine do?`, 
  * After the quest his machine has a rift in it, and he answers for that: the OSRS wiki's Transcript:Professor Oddenstein,
  * which like 2009scape has him wait for the question, without the greeting.
  */
-// UNVERIFIED (CQ-35): the words, OSRS's alone; that they were there in 2006 follows from the rift, which the 435 cache has
-// and the killerwatts of 20 February 2006 came with. The faces have no source. A film of 2006 would settle both.
+// The words and faces are as recorded (OSRS 3209, t10460 and t10546 to 10549), and no film of 2006 has them; that he spoke of it in 2006
+// follows from the rift, which the 435 cache has and the killerwatts of 20 February 2006 came with.
 const portalOrHouse: DialogueTree = [
     options => [
         `What does the portal machine do?`,
@@ -49,8 +49,8 @@ const portalOrHouse: DialogueTree = [
                 Mood.happy,
                 `Ah, an interesting question! I believe it should create a rift in the very fabric of space! Opening a portal to some, hitherto undiscovered plane that exists parallel to our own.`,
             ],
-            player => [Mood.confused, `Huh?`],
-            oddenstein => [Mood.neutral, `It's a teleport machine.`],
+            player => [Mood.quiz, `Huh?`],
+            oddenstein => [Mood.happy, `It's a teleport machine.`],
         ],
         `Is this your house?`,
         isThisYourHouse,

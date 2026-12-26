@@ -83,6 +83,17 @@ const FORTRESS_CRATES = [
     { x: 3020, y: 3515, level: 2 },
 ];
 
+/**
+ * What is said of things one can only look at: the crates by the farm east of Lumbridge's river, recorded (OSRS 3179 t13286 and t13359), and
+ * the piles of sand in Shilo Village and by the Crafting Guild (Lost City 377's shilo_sandpit.rs2).
+ */
+const LOOKED_AT: { object: `rs:object/${number}`; option: string; line: string }[] = [
+    { object: 'rs:object/15704', option: 'search', line: 'The crate is empty.' },
+    { object: 'rs:object/15701', option: 'search', line: 'The crate is full of machine parts.' },
+    { object: 'rs:object/2977', option: 'look', line: 'This looks like a large pile of sand.' },
+    { object: 'rs:object/2978', option: 'look', line: 'This looks like a medium pile of sand.' },
+];
+
 const plugin: ContentPlugin = {
     pluginId: 'rs:odd_objects',
     hooks: [
@@ -106,6 +117,13 @@ const plugin: ContentPlugin = {
             walkTo: true,
             handler: ({ player }) => player.sendMessage('Nothing interesting happens.'),
         },
+        ...LOOKED_AT.map(({ object, option, line }) => ({
+            type: 'object_interaction' as const,
+            objectIds: object,
+            options: option,
+            walkTo: true,
+            handler: ({ player }: { player: Player }) => player.sendMessage(line),
+        })),
     ],
 };
 

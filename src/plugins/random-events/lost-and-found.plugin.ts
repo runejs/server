@@ -91,6 +91,7 @@ const office = addRoom({
     },
     // They arrive as by the teleport they began with
     backInSilence: true,
+    givesAtOnce: true,
 });
 
 addRandomEvent({

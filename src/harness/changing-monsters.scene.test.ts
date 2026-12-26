@@ -1,7 +1,8 @@
+import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { combatStateOf, hitpointsOf, maxHitpointsOf } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { queueHit } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
@@ -77,6 +78,34 @@ describe('monsters that change', () => {
         expect(hitpointsOf(shadow)).toBe(33);
         expect(animations(seen, shadow).map(([, id]) => id)).toEqual([1288]);
         expect(combatStateOf(shadow).target).toBe(me());
+    }, 240_000);
+
+    it('has who shoots at a shadow leave off as it rises, until they click on the shade', async () => {
+        await start('rs:shortbow');
+        const begun = await scene.begin();
+        time = begun.time;
+        me().equipment.set(equipmentIndex('quiver'), { itemId: gameId('rs:iron_arrow'), amount: 100 });
+        me().skills.setLevel('hitpoints', 5000);
+        const shadow = await shadowAt(4);
+        const shots = (seen: Observation[]) => seen.filter(o => o.type === 'message.CreateProjectile').length;
+        const ref = `npc:${shadow.worldIndex}`;
+        // A shadow lies flat on the ground: from above, and once the client has drawn it
+        const attack = async () => {
+            for (let tries = 0; !(await begun.player.menuFor(ref).catch(() => null)) && tries < 5; tries++) await time.advance(1);
+            await begun.player.click(ref, 'Attack');
+        };
+
+        await begun.player.camera('up', 45);
+        await attack();
+        const before: Observation[] = [];
+        for (let tick = 0; tick < 20 && shadow.key === 'rs:loar_shadow'; tick++) before.push(...(await time.advance(1)).observations);
+        expect(shadow.key).toBe('rs:loar_shade');
+        expect(shots(before)).toBeGreaterThan(0);
+        setHitpoints(shadow, 38);
+        expect(shots((await time.advance(12)).observations)).toBe(0);
+
+        await attack();
+        expect(shots((await time.advance(8)).observations)).toBeGreaterThan(0);
     }, 240_000);
 
     it('has one struck from beyond its range stay risen a while before it sinks', async () => {

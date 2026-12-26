@@ -106,8 +106,10 @@ addRandomEvent(
         taker: { npc: OLD_MAN, says: player => `Aha, you'll do ${player.displayName}!` },
         lands: CORNERS,
         bounds: { x: 2885, y: 4549, w: 55, h: 55, level: 0 },
-        // OSRS, rsprox 1764 tick 9145
+        // OSRS, rsprox 1764 ticks 9011 and 9145
+        beginsAfter: 0,
         backInSilence: true,
+        givesAtOnce: true,
         plays: async stay => {
             const { player } = stay;
             const { interfaceState } = player;
@@ -162,7 +164,10 @@ const opensChest = ({ player, object }: { player: Player; object: LandscapeObjec
         leave(stay, percent - 1);
     }
     const name = findItem(gameId(found))?.name.toLowerCase() ?? '';
-    void dialogue([player], [item => [found, `You find ${amount > 1 ? `${amount} ${name}s` : `a ${name}`} in the chest.`]]);
+    void dialogue(
+        [player],
+        [item => [found, `You find ${amount > 1 ? `${amount} ${name}s` : `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`} in the chest.`]],
+    );
 };
 
 export default {

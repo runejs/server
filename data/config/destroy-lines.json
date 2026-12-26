@@ -166,14 +166,14 @@
         "rs:training_arrows": "You can get more Training arrows by talking to the Ranged Combat skill tutor north of Lumbridge Castle.",
         "rs:goutweedy_lump": "There's probably another one in the cooking pot on Death Plateau.",
         "rs:hardy_gout_tubers": "Murcaily will probably give me some more.",
-        "rs:farming_manual": "The troll by the goutweed patch will probably have a spare copy."
-    },
-    "___withheld": "Not shown: players can come by the item, and the line promises a replacement nobody here gives yet. Whoever builds that (Family Crest's gauntlets, Diango's holiday items, the rest) moves its line up.",
-    "withheld": {
+        "rs:farming_manual": "The troll by the goutweed patch will probably have a spare copy.",
         "rs:cooking_gauntlets": "You can obtain another set of cooking gauntlets from Dimintheis.",
         "rs:goldsmith_gauntlet": "You can obtain another set of goldsmithing gauntlets from Dimintheis.",
         "rs:chaos_gauntlets": "You can obtain another set of chaos gauntlets from Dimintheis.",
-        "rs:steel_gauntlets": "You can obtain another set of steel gauntlets from Dimintheis.",
+        "rs:steel_gauntlets": "You can obtain another set of steel gauntlets from Dimintheis."
+    },
+    "___withheld": "Not shown: players can come by the item, and the line promises a replacement nobody here gives yet. Whoever builds that (Diango's holiday items, the rest) moves its line up.",
+    "withheld": {
         "rs:ring_of_charos_a": "You can obtain another Ring of Charos by pickpocketing Fenkenstrain.",
         "rs:trolley": "You can get another from Queen Ellamaria in Varrock.",
         "rs:puppet_box:6854": "You can obtain an empty box from Rosie the Pixie in Diango's workshop.",

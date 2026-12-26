@@ -7,6 +7,8 @@ import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import type { WorldItem } from '@engine/world/items/world-item';
+import type { Position } from '@engine/world/position';
 import { standsFor } from '@engine/world/script-length';
 import { schedule } from '@engine/world/task';
 import { ASHES_TICKS, canLightFireAt, stepOffTheLogs } from '@plugins/skills/firemaking/light-fire';
@@ -38,7 +40,8 @@ const SMALL_NET = 621;
 const COOK_ON_FIRE = 897;
 /** As at the game's other ranges (cooking.plugin.ts). */
 export const COOK_ON_RANGE = 896;
-// UNVERIFIED (MT-64), heard in no recording and on no film: tinderbox_strike, woodchop_4 by Lost City 377 alone.
+// UNVERIFIED (MT-64), heard in no recording and on no film: woodchop_4 by Lost City 377 alone; every other tree has woodchop. The
+// tinderbox as at any fire (light-attempt.ts)
 const CHOP = 'rs:sound/woodchop_4';
 const STRIKE = 'rs:sound/tinderbox_strike';
 const CAST = 'rs:sound/fishing_cast';
@@ -127,20 +130,25 @@ export const chopOak: objectInteractionActionHandler = async ({ player }) => {
     );
 };
 
-export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, usedSlot, usedWithSlot }) => {
-    if (!inTutorial(player)) {
-        return;
-    }
-    const tile = player.position.copy();
+/** Whether the island's logs may be lit on a tile, telling why not (Lost City's tut_light_logs_inv and tut_light_logs_ground). */
+const mayLightLogs = (player: Player, tile: Position): boolean => {
     if (!canLightFireAt(player, tile)) {
         player.sendMessage(`You can't light a fire here.`);
-        return;
+        return false;
     }
-    player.removeItem(usedItem.itemId === gameId(LOGS) ? usedSlot : usedWithSlot);
+    if (!player.inventory.has(TINDERBOX)) {
+        player.sendMessage('You need a tinderbox to light a fire.');
+        return false;
+    }
+    return true;
+};
+
+/** Lights the logs that lie on a tile, or that `lays` puts there as the player bends down to them. */
+const lightOnGround = async (player: Player, tile: Position, lays: () => WorldItem): Promise<void> => {
     await wait(player, 0);
     player.playAnimation(CREATE_FIRE);
     player.playSound(STRIKE);
-    const logs = player.instance.spawnWorldItem(gameId(LOGS), tile, { owner: player, expires: LOGS_LIE_TICKS });
+    const logs = lays();
     showInstruction(player, 'Please wait.', [
         '',
         `Your character is now attempting to light the fire.`,
@@ -149,6 +157,12 @@ export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, use
     await wait(player, 3);
     player.playSound(STRIKE);
     await wait(player, 2);
+    if (logs.removed) {
+        // They had lain there too long, or somebody took them
+        player.stopAnimation();
+        showTutorialStep(player);
+        return;
+    }
     player.instance.despawnWorldItem(logs);
     stepOffTheLogs(player);
     player.skills.addExp('firemaking', 40);
@@ -167,6 +181,24 @@ export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, use
         await schedule(1);
         player.instance.spawnWorldItem(gameId('rs:ashes'), tile, { expires: ASHES_TICKS });
     });
+};
+
+/** The tinderbox on logs in the pack, which are laid down where the player stands. */
+export const lightLogs: itemOnItemActionHandler = async ({ player, usedItem, usedSlot, usedWithSlot }) => {
+    const tile = player.position.copy();
+    if (!inTutorial(player) || !mayLightLogs(player, tile)) {
+        return;
+    }
+    player.removeItem(usedItem.itemId === gameId(LOGS) ? usedSlot : usedWithSlot);
+    await lightOnGround(player, tile, () => player.instance.spawnWorldItem(gameId(LOGS), tile, { owner: player, expires: LOGS_LIE_TICKS }));
+};
+
+/** Logs somebody has dropped: "Light", or the tinderbox used on them. */
+export const lightDroppedLogs = async (player: Player, logs: WorldItem): Promise<void> => {
+    const tile = logs.position.copy();
+    if (inTutorial(player) && mayLightLogs(player, tile)) {
+        await lightOnGround(player, tile, () => logs);
+    }
 };
 
 export const catchShrimp: npcInteractionActionHandler = async ({ player }) => {

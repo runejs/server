@@ -498,6 +498,8 @@ describe('Shield of Arrav', () => {
 
         await second.goTo(OUTSIDE_WEAPON_STORE);
         expect(await second.clickAndSee(WEAPON_STORE_DOOR, 'Open')).toContain('The door is securely locked.');
+        // OSRS 3218 t1367
+        expect(second.sounds).toEqual([2402]);
         expect(await second.useOn('rs:key:759', WEAPON_STORE_DOOR)).toContain('You unlock the door.');
         expect(second.server().position.y).toBe(3385);
 

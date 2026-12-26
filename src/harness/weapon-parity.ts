@@ -56,7 +56,7 @@ export const weaponCases: Array<[string, WeaponCase]> = [
     ['dragon spear', { weapon: 1249, tab: 87, animation: 381, speed: 5, sound: 2562 }],
     ['rune claws', { weapon: 3101, tab: 78, animation: 393, speed: 4, sound: 2548 }],
     ['abyssal whip', { weapon: 4151, tab: 93, animation: 1658, speed: 4, sound: 2720 }],
-    ['fire battlestaff', { weapon: 1393, tab: 90, animation: 419, speed: 5, sound: 2560 }],
+    ['fire battlestaff', { weapon: 1393, tab: 90, animation: 419, speed: 5, sound: 2555 }],
     ['shortbow', { weapon: 841, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 4, sound: 2693 }],
     ['longbow', { weapon: 839, ammunition: BRONZE_ARROWS, tab: 77, animation: 426, speed: 6, sound: 2700 }],
     // Eight ticks in Jagex's manual of 2 November 2006 (article 2010), as in OSRS
@@ -67,7 +67,7 @@ export const weaponCases: Array<[string, WeaponCase]> = [
         'rune crossbow, runite bolts',
         { weapon: 9185, ammunition: { itemId: 9144, amount: 50 }, tab: 79, animation: 4230, speed: 6, sound: 2695 },
     ],
-    ['mystic fire staff', { weapon: 1401, tab: 90, animation: 419, speed: 5, sound: 2560 }],
+    ['mystic fire staff', { weapon: 1401, tab: 90, animation: 419, speed: 5, sound: 2555 }],
     ['rune knives', { weapon: 868, tab: 91, animation: 929, speed: 3, sound: 2707 }],
     ['rune thrownaxes', { weapon: 805, tab: 91, animation: 929, speed: 5, sound: 2706 }],
     ['bronze darts', { weapon: 806, tab: 91, animation: 929, speed: 3, sound: 2696 }],

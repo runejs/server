@@ -45,10 +45,11 @@ const BEFORE_THE_BLOCKAGE: Position[] = [
 ];
 
 /**
- * UNVERIFIED (RC-27): a player lands "directly in front of the blockage" (OSRS wiki: Abyss), and the two recorded arrivals
- * are three and four tiles from the nearest place, so within four; more recordings would settle how far.
+ * UNVERIFIED (RC-27): a player lands "directly in front of the blockage" (OSRS wiki: Abyss), and the three landings that can be
+ * measured are three and four tiles from the nearest place (OSRS 1636) and five (film i6M9tXO5u9o, 19 June 2006, 2:26), so within
+ * five; more of them would settle how far.
  */
-const LANDS_WITHIN = 4;
+const LANDS_WITHIN = 5;
 /** A tile no one stands on, and the wall on the side a step comes in by, as the collision map marks them. */
 const NO_STANDING = 0x1280100;
 const STEPS: [number, number, number][] = [

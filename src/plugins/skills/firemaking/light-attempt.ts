@@ -9,7 +9,12 @@ import type { Burnable } from './types';
 
 /** human_createfire, with tinderbox_strike: each attempt at the logs. */
 const CREATE_FIRE = 733;
-// UNVERIFIED (MT-64), heard in no recording and on no film: tinderbox_strike by Lost City 377 alone.
+/**
+ * The sound OSRS hangs on that very movement: its `flint` (2597) is this one to the bit, under another number.
+ *
+ * UNVERIFIED (MT-64): that it comes once and as the movement begins, which is Lost City 377's; OSRS has it at each of the movement's two
+ * strokes, since it hangs sounds on movements (2013). A film of 2006 with its sound would settle it.
+ */
 const TINDERBOX_STRIKE = 'rs:sound/tinderbox_strike';
 /** Lost City's stat_random(firemaking, 64, 512). */
 const ROLL_LOW = 64;

@@ -68,7 +68,10 @@
                             "npc: Hello I'm Luthas, I run the banana plantation here.",
                             "MENU Could you offer me employment on your plantation? | That customs officer is annoying isn't she?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Hello I'm Luthas, I run the banana plantation here.": "happy"
+                    }
                 }
             ]
         },

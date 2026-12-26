@@ -103,7 +103,12 @@ describe('the Shantay Pass', () => {
         await player.click(GATE, 'Go-through');
         const warning = await readOn();
         expect(warning).toContain('There is a large poster on the wall near the gateway. It reads:');
-        expect(warning).toContain('Beware of high temperatures, sand storms, robbers, and slavers.');
+        expect(warning).toContain(
+            'Do not enter if you are afraid of dying. Beware of high temperatures, sand storms, robbers, and slavers.',
+        );
+        expect(warning).toContain(
+            'No responsibility is taken by Shantay if anything bad should happen to you in any circumstances whatsoever.',
+        );
         // The menu under its own heading
         expect(warning).toContain('Go into Desert?');
         await chat.click(BRAVE);

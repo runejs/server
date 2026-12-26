@@ -41,7 +41,13 @@
                             "npc: So anyway, what have you found out? Where is the fabled Zanaris? Is it all the legends say it is?",
                             "player: You know.... I think I'll keep that to myself."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "player: Hey, thanks for all the information. It REALLY helped me out in finding the lost city of Zanaris and all.": "happy",
+                        "npc: Oh please don't say that anymore! If the rest of my party knew I'd helped you they'd probably throw me out and make me walk home by myself!": "sad",
+                        "npc: So anyway, what have you found out? Where is the fabled Zanaris? Is it all the legends say it is?": "quiz",
+                        "player: You know.... I think I'll keep that to myself.": "happy"
+                    }
                 }
             ]
         },
@@ -79,7 +85,14 @@
                             "npc: ...I cannot believe that someone like YOU could find the portal where experienced adventurers such as ourselves could not.",
                             "player: Believe what you want. Enjoy your little camp fire."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "player: So you didn't find the entrance to Zanaris yet, huh?": "quiz",
+                        "npc: Don't tell me a novice like YOU has found it!": "angry",
+                        "player: Yep. Found it REALLY easily too.": "neutral",
+                        "npc: ...I cannot believe that someone like YOU could find the portal where experienced adventurers such as ourselves could not.": "confused",
+                        "player: Believe what you want. Enjoy your little camp fire.": "happy"
+                    }
                 }
             ]
         },
@@ -103,7 +116,10 @@
                 },
                 {
                     "stages": [2, 3, 4, 5, "complete"],
-                    "says": [["npc: I already told you. I'm not talking to you anymore."]]
+                    "says": [["npc: I already told you. I'm not talking to you anymore."]],
+                    "faces": {
+                        "npc: I already told you. I'm not talking to you anymore.": "neutral"
+                    }
                 }
             ]
         },
@@ -134,7 +150,12 @@
                     "stages": [2, 3, 4, 5, "complete"],
                     "says": [
                         ["npc: Hahaha you're such an amateur!", "npc: Go away and play with some cabbage amateur!", "player: ...right."]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Hahaha you're such an amateur!": "happy",
+                        "npc: Go away and play with some cabbage amateur!": "happy",
+                        "player: ...right.": "neutral"
+                    }
                 }
             ]
         },

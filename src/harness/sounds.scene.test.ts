@@ -6,7 +6,7 @@ import type { Lockstep } from './time';
 
 /**
  * The sounds of a fight reach the client: the dagger's stab as the player swings, the goblin's block as it is
- * struck, and the goblin's death cry, placed in the world, as it falls.
+ * struck, and the goblin's death cry, for who struck it down alone, as it falls (MT-69).
  */
 describe('a dagger fight with a goblin', () => {
     const SEED = 53;
@@ -47,10 +47,8 @@ describe('a dagger fight with a goblin', () => {
         expect(heard.some(observation => observation.type === 'message.PlaySound' && observation.soundId === GOBLIN_HIT)).toBe(true);
     });
 
-    it('places the death cry in the world as the goblin falls', () => {
+    it('plays the death cry to who struck it down as the goblin falls', () => {
         expect(scene.truth().npcs.find(npc => npc.index === goblin.worldIndex)?.dying ?? true).toBe(true);
-        expect(heard.some(observation => observation.type === 'message.PlaySoundAtPosition' && observation.soundId === GOBLIN_DEATH)).toBe(
-            true,
-        );
+        expect(heard.filter(({ soundId }) => soundId === GOBLIN_DEATH).map(({ type }) => type)).toEqual(['message.PlaySound']);
     });
 });

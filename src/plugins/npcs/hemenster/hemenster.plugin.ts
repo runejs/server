@@ -12,8 +12,8 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
  * (14430581); the moods and the forester's silence are Lost City 377's, where it has the line. The contest's own gate, and what
  * Grandpa Jack says of the contest to a player in it, come with the quest.
  *
- * UNVERIFIED (MT-20): no source gives the faces for Morris or for the sale of the rod, so they are neutral. A recording would
- * settle them.
+ * UNVERIFIED (MT-20): the faces for the sale of the rod and for what Morris says past his first answer (OSRS 1441 t33554), which
+ * are neutral. A recording would settle them.
  */
 const FORESTER = 'rs:forester:231';
 const ROD = 'rs:fishing_rod';
@@ -23,7 +23,7 @@ const talkToMorris: npcInteractionActionHandler = async ({ player, npc }) => {
     await dialogue(
         [player, { npc, key: 'morris' }],
         [
-            player => [Mood.neutral, `What are you sitting around here for?`],
+            player => [Mood.confused, `What are you sitting around here for?`],
             morris => [Mood.neutral, `I'm making sure only those with a competition pass enter the fishing contest.`],
         ],
     );

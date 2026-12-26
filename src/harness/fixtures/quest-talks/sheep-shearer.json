@@ -11,7 +11,10 @@
                             "npc: What are you doing on my land? You're not the one who keeps leaving all my gates open and letting out all my sheep, are you?",
                             "MENU I'm looking for a quest. | I'm looking for something to kill. | I'm lost."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: What are you doing on my land? You're not the one who keeps leaving all my gates open and letting out all my sheep, are you?": "angry"
+                    }
                 },
                 {
                     "stages": [1],
@@ -51,11 +54,18 @@
                             "player: That's the last of them.",
                             "npc: I guess I'd better pay you then."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "player: That's the last of them.": "happy",
+                        "npc: I guess I'd better pay you then.": "sad"
+                    }
                 },
                 {
                     "stages": ["complete"],
-                    "says": [["npc: What are you doing on my land?", "MENU I'm looking for something to kill. | I'm lost."]]
+                    "says": [["npc: What are you doing on my land?", "MENU I'm looking for something to kill. | I'm lost."]],
+                    "faces": {
+                        "npc: What are you doing on my land?": "angry"
+                    }
                 }
             ]
         }

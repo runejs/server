@@ -124,7 +124,7 @@ const board =
     async ({ player, position }: ObjectInteractionAction): Promise<void> => {
         await dialogue([player], [text => `This looks like a sturdy travelling cart.\nA nearby man walks over to you.`]);
         const driver = activeWorld
-            .findNearbyNpcs(position, CALLING_RANGE, player.instance.instanceId)
+            .findNearbyNpcs(position, CALLING_RANGE * 2 + 1, player.instance.instanceId)
             .find(({ key }) => key === cart.driver);
         if (driver) {
             await offerRide(player, driver, cart);

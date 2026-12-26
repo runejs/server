@@ -71,7 +71,11 @@
                             "npc: You're not even wearing proper guards uniform!",
                             "MENU Oh pleeeaaase let me in! | So what is this uniform?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Get lost. This is private property.": "angry",
+                        "player: Yes, but I work here!": "angry"
+                    }
                 }
             ]
         }

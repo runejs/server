@@ -66,7 +66,10 @@
                             "player: I'm looking for a new quest.",
                             "npc: Sorry, I only had the one quest."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!": "happy"
+                    }
                 }
             ]
         },

@@ -32,6 +32,8 @@ const OPEN_WALL = 1588;
 /** The gates swung open: the right gate's leaf (loc_1563) and the left's (loc_1562). */
 const RIGHT_GATE_OPEN = 1563;
 const LEFT_GATE_OPEN = 1562;
+// UNVERIFIED (MT-71): Lost City's, and in no recording or film with sound; OSRS records iron_door_open at many gates where Lost City has this. A
+// recording cannot settle it, as the lair was rebuilt in 2007 without its gates: a film of 2006 with sound would
 const GATE_SOUND = 'rs:sound/grate_open';
 /** p_delay(1) on the gate's tile before going through. */
 const ONTO_GATE_TICKS = 1;

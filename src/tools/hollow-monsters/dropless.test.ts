@@ -20,7 +20,7 @@ describe('the monsters that drop nothing', () => {
         expect(text.split('\n')).toHaveLength(5);
         expect(JSON.parse(text)).toEqual(known);
         expect(JSON.parse(writtenDropless({}))).toEqual({});
-        for (const name of ['known-dropless.json', 'known-bones-only.json']) {
+        for (const name of ['known-dropless.json', 'known-bones-only.json', 'known-levels.json']) {
             const file = readFileSync(join(__dirname, name), 'utf8');
             expect(writtenDropless(JSON.parse(file))).toBe(file);
         }

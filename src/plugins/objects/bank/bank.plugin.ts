@@ -426,6 +426,14 @@ export default {
             walkTo: true,
             handler: openBankInterface,
         },
+        // The Duel Arena's hospital has one that is opened first, as any chest is (Lost City 377's misc_locs.rs2)
+        {
+            type: 'object_interaction',
+            objectIds: 'rs:object/3194',
+            options: ['bank'],
+            walkTo: true,
+            handler: openBankInterface,
+        },
         {
             type: 'object_interaction',
             objectIds: objectIds.bankBooth,

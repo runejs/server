@@ -41,7 +41,11 @@
                             "npc: Hello again. How is the Herblore going?",
                             "MENU Very well, thank you. | I need more practice at it. | Can you explain the fundamentals again? | What must I do to wear a Herblore skillcape?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "player: Hello there.": "neutral",
+                        "npc: Hello again. How is the Herblore going?": "neutral"
+                    }
                 }
             ]
         },
@@ -55,7 +59,10 @@
                             "npc: What can I do for you young 'un?",
                             "MENU I've heard you druids might be able to teach me herblore. | Actually, I don't need to speak to you."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: What can I do for you young 'un?": "quiz"
+                    }
                 },
                 {
                     "stages": [1],
@@ -64,7 +71,10 @@
                             "npc: What can I do for you young 'un?",
                             "MENU I've been sent to help purify the Varrock stone circle. | Actually, I don't need to speak to you."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: What can I do for you young 'un?": "quiz"
+                    }
                 },
                 {
                     "stages": [2],
@@ -97,7 +107,10 @@
                             "npc: What can I do for you young 'un?",
                             "MENU Have you any more work for me, to help reclaim the circle? | Actually, I don't need to speak to you."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: What can I do for you young 'un?": "quiz"
+                    }
                 }
             ]
         }

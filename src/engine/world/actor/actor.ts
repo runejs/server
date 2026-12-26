@@ -271,7 +271,13 @@ export abstract class Actor {
         this.stopFacing = null;
     }
 
+    /** Plays a movement in the coming update; null ends the one being played, as {@link stopAnimation} does. */
     public playAnimation(animation: number | Animation | null): void {
+        if (animation === null) {
+            this.stopAnimation();
+            return;
+        }
+
         if (typeof animation === 'number') {
             animation = { id: animation, delay: 0 };
         }
@@ -279,6 +285,10 @@ export abstract class Actor {
         this.updateFlags.animation = animation;
     }
 
+    /**
+     * Ends the movement being played. One whose last picture is held, or that goes round, needs it: the client leaves it only for another
+     * of at least its priority.
+     */
     public stopAnimation(): void {
         this.updateFlags.animation = { id: -1, delay: 0 };
     }

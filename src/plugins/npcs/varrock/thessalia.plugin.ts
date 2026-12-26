@@ -189,7 +189,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                     options => [
                         `Tell me more about this makeover.`,
                         [
-                            player => [Mood.neutral, `Tell me more about this makeover.`],
+                            player => [Mood.quiz, `Tell me more about this makeover.`],
                             thessalia => [Mood.happy, `Certainly!`],
                             thessalia => [
                                 Mood.happy,

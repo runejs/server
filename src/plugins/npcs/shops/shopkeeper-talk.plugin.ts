@@ -2,6 +2,7 @@ import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interacti
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { HAS_NOT_SEEN_HIM, asksForAvan } from '@plugins/quests/family-crest/asked-of-avan';
 import { Mood } from '@plugins/quests/mesanim';
 import { hasBrokenPickaxe } from './mending.plugin';
 import { openShopOf } from './shops.plugin';
@@ -48,7 +49,11 @@ const SHOPKEEPERS: Shopkeeper[] = [
             keeper => [Mood.happy, `A thousand greetings, sir.`],
             options => [
                 `Do you want to trade?`,
-                [player => [Mood.quiz, `Do you want to trade?`], keeper => [Mood.happy, `Yes, certainly. I deal in scimitars.`], ...shop],
+                [
+                    player => [Mood.neutral, `Do you want to trade?`],
+                    keeper => [Mood.happy, `Yes, certainly. I deal in scimitars.`],
+                    ...shop,
+                ],
                 `Nice cloak.`,
                 [player => [Mood.neutral, `Nice cloak.`], keeper => [Mood.neutral, `Thank you.`]],
                 `Could you sell me a dragon scimitar?`,
@@ -66,6 +71,7 @@ const SHOPKEEPERS: Shopkeeper[] = [
                     keeper => [Mood.neutral, `Perhaps you'd like to take a look at my stock?`],
                     options => [`Yes please, Zeke.`, shop, `Not today, thank you.`, []],
                 ],
+                ...asksForAvan(player, [keeper => [Mood.neutral, HAS_NOT_SEEN_HIM]]),
             ],
         ],
     },

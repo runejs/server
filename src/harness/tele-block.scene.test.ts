@@ -92,7 +92,9 @@ describe('Tele Block on another player in the Wilderness', () => {
 
     it('casts with its own animation and sounds as it is cast and as it lands', () => {
         expect(seen.some(observation => observation.type === 'self.animation' && Number(observation.id) === CAST_ANIMATION)).toBe(true);
-        const sounds = seen.filter(observation => observation.type === 'message.PlaySound').map(observation => Number(observation.soundId));
+        const sounds = seen
+            .filter(observation => observation.type.startsWith('message.PlaySound'))
+            .map(observation => Number(observation.soundId));
         expect(sounds).toEqual(expect.arrayContaining([CAST_SOUND, IMPACT_SOUND]));
     });
 

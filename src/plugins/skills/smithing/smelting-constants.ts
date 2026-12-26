@@ -8,8 +8,8 @@ import type { Bar, Smeltable } from '@plugins/skills/smithing/smelting-types';
  * same where they have them.
  *
  * UNVERIFIED (MF-74): `outOfOre`, said when a batch outlasts the ore, is on film for silver (video WJ2gW6dx_vo, 10 April 2007,
- * at 1:24) and gold (a6NobmSGBYw, 16 September 2007), after our time, and Lost City has no such line. The other bars say
- * nothing, as no film shows them. A video of 2006 would settle it.
+ * at 1:24), gold (a6NobmSGBYw, 16 September 2007) and mithril (August 2007), after our time, and Lost City has no such line. The
+ * other bars say nothing, as no film shows them. A video of 2006 would settle it.
  */
 
 const BRONZE: Bar = {
@@ -106,6 +106,7 @@ const MITHRIL: Bar = {
     processFailure: 'You need at least 1 Mithril ore and 4 Coal to smelt a mithril bar.',
     processMessage: 'You place the mithril and four heaps of coal into the furnace.',
     productMessage: 'You retrieve a bar of mithril.',
+    outOfOre: 'You have run out of mithril ore to smelt.',
 };
 
 const ADAMANTITE: Bar = {

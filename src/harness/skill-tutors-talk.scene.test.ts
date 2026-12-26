@@ -54,6 +54,7 @@ describe('a new player and the skill tutors', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 114 });
+        await scene.spawnNpc('rs:lumbridge_guide', { x: 3232, y: 3233 });
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         ({ player, time } = await scene.begin());
         conversation = new Conversation(player, time);
@@ -62,6 +63,26 @@ describe('a new player and the skill tutors', () => {
 
     afterAll(async () => {
         await scene.destroy();
+    });
+
+    it('Phileas, whom Tutorial Island sends everyone to, says where to begin, and hands out his book once', async () => {
+        const quest = ['Where can I find a quest to go on?', 'No thank you.'];
+        const said = await talk('rs:lumbridge_guide', quest);
+        expect(said).toContain('I am Phileas, the Lumbridge Guide.');
+        expect(said).toContain('my friend the cook is in need of a spot of help');
+        expect(
+            await talk('rs:lumbridge_guide', [
+                'What monsters should I fight?',
+                'How can I get a weapon?',
+                'Where can I find a weapon?',
+                'No thank you.',
+            ]),
+        ).toContain('you can get an iron dagger if you cross the bridge');
+        const stronghold = ["I'd like to know more about security.", "I'd like to know about the Stronghold of Security.", 'No thank you.'];
+        expect(await talk('rs:lumbridge_guide', stronghold)).toContain('The guide hands you a book.');
+        expect(await talk('rs:lumbridge_guide', stronghold)).not.toContain('The guide hands you a book.');
+        expect(amount('rs:security_book')).toBe(1);
+        lose('rs:security_book');
     });
 
     it('Finlay gives a net, another when it is lost, and none to who has one', async () => {

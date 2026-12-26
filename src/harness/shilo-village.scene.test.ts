@@ -8,6 +8,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { listen } from './util/listen';
 
 /**
  * A stay in Shilo Village: in by Hajedy's cart, a night at the inn, an hour at the furnace, and out by every way there is,
@@ -155,12 +156,16 @@ describe('a stay in Shilo Village', () => {
     });
 
     it('lets one without a coin walk out by the gates and over the cart, and back in', async () => {
+        // gate_open and iron_door_open, as OSRS records the two (355 t6112, t6117; 1102)
+        const [WOODEN, METAL] = [67, 71];
+        const heard = listen(time);
         self().inventory.clear();
         await go(2865, 2952);
         await use(2262, 'Open', [], 10);
         await arrive('2868,2952,0', 5);
         await use(2259, 'Open', [], 12);
         await arrive('2875,2952,0', 10);
+        expect(heard.splice(0).map(({ id }) => id)).toEqual([WOODEN, METAL]);
         await use(2216, 'Search', [], 12);
         await arrive('2880,2952,0', 10);
         expect((await player.look(0)).chat.slice(-3).map(({ text }) => text)).toEqual([
@@ -174,6 +179,12 @@ describe('a stay in Shilo Village', () => {
         await arrive('2874,2952,0', 10);
         await use(2262, 'Open', [], 12);
         await arrive('2867,2952,0', 10);
+        expect(
+            heard
+                .splice(0)
+                .map(({ id }) => id)
+                .slice(-2),
+        ).toEqual([METAL, WOODEN]);
         // And the gates stand shut again behind them
         await time.advance(5);
         const gates = (await player.look(12)).entities.filter(({ id }) => [2259, 2260, 2261, 2262].includes(id ?? -1));

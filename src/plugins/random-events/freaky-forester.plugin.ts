@@ -120,7 +120,7 @@ addRandomEvent(
             const piece = missing.length > 0 ? oneOf(missing) : undefined;
             return back => {
                 things(piece ? single(`rs:lederhosen_${piece}`) : FOR_ONE_WHO_HAS_ALL)(back);
-                void says(back, Mood.happy, `You get ${piece ? LEDERHOSEN[piece] : 'some coins'} for your help, many thanks!`);
+                return () => void says(back, Mood.happy, `You get ${piece ? LEDERHOSEN[piece] : 'some coins'} for your help, many thanks!`);
             };
         },
     }),

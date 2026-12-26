@@ -103,7 +103,7 @@ const talkToSbott: npcInteractionActionHandler = async ({ player, npc }) => {
     await talkWith(player, npc, [
         tanner => [Mood.neutral, 'Hello stranger. Would you like me to tan any hides for you?'],
         tanner => [
-            Mood.neutral,
+            Mood.happy,
             'Soft leather - 2 gp per hide\nHard leather - 5 gp per hide\nSnakeskins - 25 gp per hide\nDragon leather - 45 gp per hide.',
         ],
         options =>

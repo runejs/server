@@ -53,6 +53,8 @@ const OPEN_ANIMATION = 536;
 const CLOSE_ANIMATION = 535;
 const CHEST_OPEN_SOUND = 'rs:sound/chest_open';
 const CHEST_CLOSE_SOUND = 'rs:sound/chest_close';
+/** With the weapon store's refusal, as OSRS records it at this very door (3218 t1367). */
+const LOCKED_SOUND = 'rs:sound/locked';
 
 /** Where the ladder up from the hideout lands (377's 0_50_52_44_54), and its reach-up animation. */
 const LADDER_TOP = new Position(3244, 3382, 0);
@@ -114,6 +116,7 @@ const throughWeaponStoreDoor = async (player: Player, door: LandscapeObject, key
     const leaving = onDoorAxis(player, door);
     if (!leaving && !keyUsed) {
         player.sendMessage('The door is securely locked.');
+        player.playSound(LOCKED_SOUND);
         return;
     }
     player.sendMessage(keyUsed ? 'You unlock the door.' : 'You slip out through the door.');

@@ -166,7 +166,8 @@ describe.each([
             await player.click(target.ref, 'Cast');
             const seen = (await time.advance(7)).observations;
             damage.push(...seen.filter(o => o.type === 'npc.hit' && o.index === turoth.worldIndex).map(o => Number(o.damage)));
-            heard.push(...seen.filter(o => o.type === 'message.PlaySound').map(o => Number(o.soundId)));
+            // The cast is the caster's own; the landing is placed on the target
+            heard.push(...seen.filter(o => o.type.startsWith('message.PlaySound')).map(o => Number(o.soundId)));
         }
     }, 300_000);
 

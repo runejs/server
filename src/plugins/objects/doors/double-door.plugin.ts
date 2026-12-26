@@ -70,15 +70,26 @@ const doubleDoors = [
         open: [1511, 1507],
     },
     {
-        // The Dark Knights' Fortress's, and the Goblin Village's
-        // UNVERIFIED (CW-28): their sound, and that of the village's single doors, the ordinary door's, as no recording or script
-        // of theirs is known. A recording of one opening would settle it
+        // The Dark Knights' Fortress's
+        // UNVERIFIED (CW-28): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of one
+        // opening would settle it
         closed: [14751, 14752],
         open: [14753, 14754],
     },
     {
+        // The Goblin Village's (door.plugin.ts)
         closed: [12446, 12448],
         open: [12447, 12449],
+    },
+    {
+        // Fenkenstrain's castle (door.plugin.ts)
+        closed: [5183, 5186],
+        open: [5187, 5188],
+    },
+    {
+        // The outpost west of Ardougne (door.plugin.ts)
+        closed: [10262, 10264],
+        open: [10263, 10265],
     },
 ];
 
@@ -205,6 +216,14 @@ export default {
                 'rs:object/1507',
                 'rs:object/1508',
                 'rs:object/1511',
+                'rs:object/5183',
+                'rs:object/5186',
+                'rs:object/5187',
+                'rs:object/5188',
+                'rs:object/10262',
+                'rs:object/10263',
+                'rs:object/10264',
+                'rs:object/10265',
                 'rs:object/12446',
                 'rs:object/12447',
                 'rs:object/12448',

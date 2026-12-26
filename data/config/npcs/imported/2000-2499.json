@@ -699,6 +699,8 @@
                     "attack_type": "magic",
                     "animation": 1167,
                     "spell": "rs:fire_wave",
+                    "sound_radius": 10,
+                    "impact_sound_radius": 10,
                     "attack_range": 10,
                     "weight": 9,
                     "max_hit": 20
@@ -708,6 +710,8 @@
                     "attack_type": "magic",
                     "animation": 1163,
                     "spell": "rs:confuse",
+                    "sound_radius": 10,
+                    "impact_sound_radius": 10,
                     "attack_range": 10,
                     "weight": 1,
                     "when_lowered": "splashes"
@@ -717,6 +721,8 @@
                     "attack_type": "magic",
                     "animation": 1165,
                     "spell": "rs:curse",
+                    "sound_radius": 10,
+                    "impact_sound_radius": 10,
                     "attack_range": 10,
                     "weight": 1,
                     "when_lowered": "splashes"
@@ -726,6 +732,8 @@
                     "attack_type": "magic",
                     "animation": 1164,
                     "spell": "rs:weaken",
+                    "sound_radius": 10,
+                    "impact_sound_radius": 10,
                     "attack_range": 10,
                     "weight": 1,
                     "when_lowered": "splashes"
@@ -17587,8 +17595,10 @@
                     },
                     "impact": 163,
                     "sound": 213,
+                    "sound_radius": 10,
                     "impact_sound": 214,
                     "miss_sound": 227,
+                    "impact_sound_radius": 10,
                     "weight": 1,
                     "max_hit": 30
                 }
@@ -19747,7 +19757,8 @@
             "aggression_radius": 1,
             "sounds": {
                 "attack": 151,
-                "defend": 1266
+                "defend": 1266,
+                "death": 512
             }
         },
         "drop_table": [

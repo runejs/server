@@ -1,7 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { dialogue } from '@engine/world/actor/dialogue';
 import { activeWorld } from '@engine/world';
+import { dialogue } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
 
 /** Lumbridge Castle's, the Wilderness's and the Fishing Trawler's winches, which do nothing (Lost City 377, OSRS wiki). */
@@ -18,7 +18,7 @@ const WORKMAN = 613;
  * workman steps in, or the sign says it (Lost City 377's `digworkman1_intervene_winch`).
  */
 const privateWinch: objectInteractionActionHandler = async ({ player }) => {
-    const [workman] = activeWorld.findNearbyNpcsById(player.position, WORKMAN, WORKMAN_SEES * 2, player.instance.instanceId);
+    const [workman] = activeWorld.findNearbyNpcsById(player.position, WORKMAN, WORKMAN_SEES * 2 + 1, player.instance.instanceId);
     if (workman) {
         await dialogue(
             [player, { npc: workman, key: 'workman' }],

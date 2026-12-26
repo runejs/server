@@ -72,20 +72,34 @@ interface Court {
 }
 const courts = new WeakMap<Npc, Court>();
 
-/** All of them at once, the crier's leaving too, which has this done again. */
+/**
+ * The royal one in a puff of smoke of its own, the crier with it, and a tick later the others, in a puff where the crier stood: he is gone
+ * before it, so in OSRS too (rsprox 75 tick 5466, 1134 tick 8547, 1702 tick 2039 and 1723 tick 11045; the two puffs in a fifth, 1723 tick
+ * 1126).
+ */
 const goAway = (court: Court): void => {
     if (court.isGone) {
         return;
     }
     court.isGone = true;
     const { visit, frogs } = court;
-    for (const frog of frogs.filter(({ exists, hasLeft }) => exists && !hasLeft)) {
-        puffOfSmoke(frog.instance, frog.position);
-        frog.despawn();
+    const { player, npc: crier } = visit;
+    const puffs = (at: Npc, delay: number): void => {
+        puffOfSmoke(at.instance, at.position);
+        if (!player.hasLeft && player.instance === at.instance) {
+            player.playSound(SMOKE_SOUND.comes, 1, delay);
+        }
+    };
+    const there = ({ exists, hasLeft }: Npc): boolean => exists && !hasLeft;
+    const royal = frogs.find(({ key }) => key !== CRIER && key !== COURTIER);
+    if (royal && there(royal)) {
+        puffs(royal, 3);
+        royal.despawn();
     }
-    if (!visit.player.hasLeft) {
-        visit.player.playSound(SMOKE_SOUND.goes);
-    }
+    void activeWorld.ticks(1).then(() => {
+        puffs(crier, 0);
+        frogs.filter(there).forEach(frog => frog.despawn());
+    });
 };
 
 /** Tiles about the crier that a player could walk to from there. */
@@ -182,6 +196,8 @@ const frogland = addRoom({
         ...FROGLAND_FROGS.map(([x, y]) => ({ npc: COURTIER, at: new Position(x, y, 0), face: 'SOUTH' as const, roams: 5 })),
     ],
     looks: 'rs:frog:2473',
+    // In the same second, on the film
+    givesAtOnce: true,
     // Friends, ignores, logout and music are all a frog has
     shuts: [...SHUT.filter(tab => tab !== SidebarTab.MUSIC), SidebarTab.SETTINGS],
     plays: async stay => {
@@ -211,8 +227,8 @@ const makesAFrogOf = async (visit: Visit): Promise<void> => {
         if (mayBeVisited(player)) {
             player.playGraphics({ ...CHANGED, delay: 0 });
             player.playSound(SMOKE_SOUND.comes);
-            crier.despawn();
             sendTo(player, frogland, back);
+            crier.despawn();
             return;
         }
     }

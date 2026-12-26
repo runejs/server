@@ -237,8 +237,9 @@
         "rs:mama": "The Other Inn."
     },
     "questFirst": {
-        "___source": "Keepers who sell to nobody before a quest is done, and what they tell a player who tries: the OSRS wiki's transcripts, 'Attempting to trade before the trials' and the like. Sigmund's page has no line for it. The traders of Mos Le'Harmless talk pirate to a player without a Book o' Piracy (their transcripts; The Other Inn.'s page has it for trading).",
+        "___source": "Keepers who sell to nobody before a quest is done, and what they tell a player who tries: the OSRS wiki's transcripts, 'Attempting to trade before the trials' and the like. Sigmund's page has no line for it. The traders of Mos Le'Harmless talk pirate to a player without a Book o' Piracy (their transcripts; The Other Inn.'s page has it for trading). Nulodion's is Lost City 377's nulodion.rs2; he sells to nobody while the server has no such quest (shutWithoutIt), as nobody can use what he sells.",
         "___unverified": "UNVERIFIED (MF-62): Sigmund the Merchant's refusal is the pattern of Rellekka's others. A recording from before the trials would settle it. UNVERIFIED (MF-63): that Mos Le'Harmless' traders use their slang for Trade too is on one page, for one of them. A recording would settle it.",
+        "rs:nulodion": { "quest": "rs:dwarf_cannon", "message": "The dwarf doesn't seem interested in trading.", "shutWithoutIt": true },
         "rs:fish_monger": { "quest": "rs:the_fremennik_trials", "message": "Only Fremenniks may purchase fish here." },
         "rs:fur_trader:1316": { "quest": "rs:the_fremennik_trials", "message": "Only Fremenniks may purchase furs here." },
         "rs:thora_the_barkeep": { "quest": "rs:the_fremennik_trials", "message": "Only Fremenniks may buy drinks here." },

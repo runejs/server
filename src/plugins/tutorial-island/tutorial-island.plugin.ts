@@ -69,6 +69,7 @@ import {
     chopOak,
     chopTree,
     cookShrimp,
+    lightDroppedLogs,
     lightLogs,
     survivalGate,
 } from './survival-tasks';
@@ -202,6 +203,18 @@ export default {
         { type: 'item_on_object', objectIds: objects(Object.keys(TREES)), itemIds: AXE, walkTo: true, ...FIRST, handler: chopTree },
         { type: 'object_interaction', objectIds: objects([OAK]), options: 'chop down', walkTo: true, ...FIRST, handler: chopOak },
         { type: 'item_on_item', items: [{ item1: gameId(TINDERBOX), item2: gameId(LOGS) }], handler: lightLogs },
+        {
+            type: 'item_on_world_item',
+            items: [{ item: TINDERBOX, worldItem: LOGS }],
+            handler: ({ player, usedWithItem }) => lightDroppedLogs(player, usedWithItem),
+        },
+        {
+            type: 'spawned_item_interaction',
+            itemIds: LOGS,
+            options: 'light',
+            walkTo: true,
+            handler: ({ player, worldItem }) => lightDroppedLogs(player, worldItem),
+        },
         { type: 'npc_interaction', npcs: 'rs:fishing_spot:952', options: 'net', walkTo: true, ...FIRST, handler: catchShrimp },
         { type: 'item_on_npc', npcs: 'rs:fishing_spot:952', itemIds: NET, walkTo: true, ...FIRST, handler: catchShrimp },
         {

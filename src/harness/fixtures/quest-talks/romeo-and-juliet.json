@@ -239,7 +239,13 @@
                             "npc: And all I got was indigestion. I am done with men like him.",
                             "npc: Now go away before I call my father!"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: I sat in that cold crypt for ages waiting for Romeo.": "angry",
+                        "npc: That useless fool never showed up.": "angry",
+                        "npc: And all I got was indigestion. I am done with men like him.": "angry",
+                        "npc: Now go away before I call my father!": "angry"
+                    }
                 }
             ]
         },
@@ -455,7 +461,10 @@
                 },
                 {
                     "stages": ["complete"],
-                    "says": [["npc: I suppose you're quite pleased with yourself now..."]]
+                    "says": [["npc: I suppose you're quite pleased with yourself now..."]],
+                    "faces": {
+                        "npc: I suppose you're quite pleased with yourself now...": "angry"
+                    }
                 }
             ]
         },
@@ -514,7 +523,10 @@
                         [
                             "npc: Hello, I seem to be getting on really well with that dashing lovely dovely, Romeo. Pity about poor Juliet - she missed out there I reckon!"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Hello, I seem to be getting on really well with that dashing lovely dovely, Romeo. Pity about poor Juliet - she missed out there I reckon!": "neutral"
+                    }
                 }
             ]
         }

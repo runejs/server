@@ -27,6 +27,8 @@ interface Obstacle {
     kind: Kind;
     from: number[];
     to: number[];
+    /** The animation a ledge is left with, where it is not the others'. */
+    off?: number;
 }
 
 const PYRAMID_TOP = 'rs:pyramid_top';
@@ -36,12 +38,16 @@ const TOP_TAKEN = 'agility:pyramid_top_taken';
 
 /** Animations and gaits (OSRS's, recorded; 2004Scape's names where it has them). */
 const LOW_WALL = 840;
-const LEDGE_ON = 753;
-const LEDGE_OFF = 759;
-const SIDESTEP = scriptedStance(757, 756, 757);
-const GAP_ON = 3057;
-const GAP_OFF = 3058;
-const GAP_HANG = scriptedStance(3060, 3060);
+/** Sidestepping to the left, as the lap goes, and to the right, back again (human_into_sidestepl and human_into_sidestep, and so on). */
+const LEDGE = { on: 753, off: 759, stance: scriptedStance(757, 756, 757) };
+/**
+ * UNVERIFIED (CW-123): the way back over an obstacle: both recorded laps go one way. The other hand's animations are there for it
+ * (agility_pyramid_ledge_on_left, _walk_left and _off_left for the gaps); that it pays as the way there does is 2009scape's. A recording or a
+ * film of somebody going back would settle it.
+ */
+const LEDGE_BACK = { on: 752, off: 758, stance: scriptedStance(755, 754, 755) };
+const GAP = { on: 3057, off: 3058, stance: scriptedStance(3060, 3060) };
+const GAP_BACK = { on: 3053, off: 3054, stance: scriptedStance(3059, 3059) };
 const GAP_JUMP = 3067;
 const STONE_BLOCK = 1115;
 const TOP_CLIMB = 3063;
@@ -73,6 +79,12 @@ const towards = (from: Position, to: Position): number => {
 
 const pay = (player: Player, kind: keyof typeof data.xp): void => player.skills.addExp('agility', data.xp[kind]);
 
+/** How an obstacle is taken: back again or not, and what else is its own. */
+interface Way {
+    isBack: boolean;
+    off?: number;
+}
+
 /** A low wall: over it two ticks after arriving, on the far side three ticks later. */
 const lowWall = async (player: Player, to: Position): Promise<void> => {
     await pDelay(1);
@@ -86,16 +98,17 @@ const lowWall = async (player: Player, to: Position): Promise<void> => {
 };
 
 /** A ledge: sidestepped a tile a tick, and done two ticks after the last. */
-const ledge = async (player: Player, to: Position): Promise<void> => {
+const ledge = async (player: Player, to: Position, { off, isBack }: Way): Promise<void> => {
+    const step = isBack ? LEDGE_BACK : LEDGE;
     await pDelay(0);
     player.sendMessage('You put your foot on the ledge and try to edge across...');
-    player.playAnimation(LEDGE_ON);
+    player.playAnimation(step.on);
     player.playSound(Sound.BALANCING_LEDGE, 5);
-    player.overrideStance(SIDESTEP);
+    player.overrideStance(step.stance);
     await walkOverTo(player, to);
     await pDelay(1);
     player.sendMessage('You skillfully edge across the gap.');
-    player.playAnimation(LEDGE_OFF);
+    player.playAnimation((!isBack && off) || step.off);
     player.overrideStance(null);
     pay(player, 'ledge');
 };
@@ -113,13 +126,14 @@ const plank = async (player: Player, to: Position): Promise<void> => {
 };
 
 /** A gap crossed hanging by the hands from the wall. */
-const gapCross = async (player: Player, to: Position): Promise<void> => {
+const gapCross = async (player: Player, to: Position, { isBack }: Way): Promise<void> => {
+    const hang = isBack ? GAP_BACK : GAP;
     await pDelay(0);
-    player.playAnimation(GAP_ON);
+    player.playAnimation(hang.on);
     player.playSound(PyramidSound.HANDHOLDS);
-    player.overrideStance(GAP_HANG);
+    player.overrideStance(hang.stance);
     await walkOverTo(player, to);
-    player.playAnimation(GAP_OFF);
+    player.playAnimation(hang.off);
     player.playSound(PyramidSound.FALL_LAND);
     player.overrideStance(null);
     pay(player, 'gapCross');
@@ -135,7 +149,7 @@ const gapJump = async (player: Player, to: Position): Promise<void> => {
     pay(player, 'gapJump');
 };
 
-const CROSSINGS: Record<Kind, (player: Player, to: Position) => Promise<void>> = { lowWall, ledge, plank, gapCross, gapJump };
+const CROSSINGS: Record<Kind, (player: Player, to: Position, way: Way) => Promise<void>> = { lowWall, ledge, plank, gapCross, gapJump };
 
 /**
  * The climbing rocks either side of the hollow the pyramid stands in, up in one long scramble and down in the climbing gait.
@@ -190,20 +204,40 @@ const climbingRocks = ({ player, object }: ObjectInteractionAction) => {
     });
 };
 
-/** An obstacle the route names by its tile: from the tile the lap reaches it on, across. */
-const obstacle = ({ player, position }: ObjectInteractionAction) => {
-    const found = (data.obstacles as Record<string, Obstacle>)[key(position.x, position.y, position.level)];
-    if (!found) {
-        return;
-    }
-    return onObstacle(player, async () => {
-        const from = tile(found.from, position.level);
-        if (!player.position.equals(from)) {
-            await walkOverTo(player, from);
-        }
-        await CROSSINGS[found.kind](player, tile(found.to, position.level));
-    });
+const OBSTACLES = Object.entries(data.obstacles as Record<string, Obstacle>).map(([at, obstacle]) => ({
+    ...obstacle,
+    level: Number(at.split(',')[2]),
+}));
+const apart = (x: number, y: number, [toX, toY]: number[]): number => Math.max(Math.abs(x - toX), Math.abs(y - toY));
+
+/**
+ * The obstacle an object belongs to: each has objects at both of its ends, and some along it, all with the same option. The nearest of
+ * its kind, by whichever end is nearer.
+ */
+export const obstacleAt = (kind: Kind, { x, y, level }: { x: number; y: number; level: number }): Obstacle | undefined => {
+    const toIt = ({ from, to }: Obstacle): number => Math.min(apart(x, y, from), apart(x, y, to));
+    return OBSTACLES.filter(obstacle => obstacle.kind === kind && obstacle.level === level).sort((a, b) => toIt(a) - toIt(b))[0];
 };
+
+/** Across an obstacle from the end the player stands at: as the lap goes, or back. */
+const obstacle =
+    (kind: Kind) =>
+    ({ player, position }: ObjectInteractionAction) => {
+        const found = obstacleAt(kind, position);
+        if (!found) {
+            return;
+        }
+        const { x, y } = player.position;
+        const isBack = apart(x, y, found.to) < apart(x, y, found.from);
+        const [from, to] = isBack ? [found.to, found.from] : [found.from, found.to];
+        return onObstacle(player, async () => {
+            const start = tile(from, position.level);
+            if (!player.position.equals(start)) {
+                await walkOverTo(player, start);
+            }
+            await CROSSINGS[kind](player, tile(to, position.level), { isBack, off: found.off });
+        });
+    };
 
 /** The steps up a level, the last of them into the upper area; the ground floor's only at 30 Agility. */
 const stepsUp = ({ player, position }: ObjectInteractionAction) => {
@@ -466,6 +500,15 @@ const topOnSimon = async ({ player, npc }: ItemOnNpcAction): Promise<void> => {
     await sellTops(player, npc as Npc);
 };
 
+/** The objects of each kind of obstacle, start, end and between (Jagex's names, agility_pyramid_…_start_hotspot and …_end_hotspot). */
+export const PARTS: Record<Kind, { option: string; objects: number[] }> = {
+    lowWall: { option: 'climb-over', objects: [10865] },
+    ledge: { option: 'cross', objects: [10860, 10886, 10887, 10888, 10889] },
+    plank: { option: 'cross', objects: [10867, 10868] },
+    gapCross: { option: 'cross', objects: [10861, 10862, 10863, 10864, 10882, 10883, 10884, 10885] },
+    gapJump: { option: 'jump', objects: [10859] },
+};
+
 const hook = (objectIds: string | string[], options: string, handler: (action: ObjectInteractionAction) => unknown) => ({
     type: 'object_interaction',
     objectIds,
@@ -479,11 +522,13 @@ export default {
     pluginId: 'rs:agility_pyramid',
     hooks: [
         hook(['rs:object/16535', 'rs:object/16536'], 'climb', climbingRocks),
-        hook(['rs:object/10865'], 'climb-over', obstacle),
-        hook(['rs:object/10860', 'rs:object/10886', 'rs:object/10888'], 'cross', obstacle),
-        hook(['rs:object/10868'], 'cross', obstacle),
-        hook(['rs:object/10882', 'rs:object/10884', 'rs:object/10861'], 'cross', obstacle),
-        hook(['rs:object/10859'], 'jump', obstacle),
+        ...Object.entries(PARTS).map(([kind, { option, objects }]) =>
+            hook(
+                objects.map(id => `rs:object/${id}`),
+                option,
+                obstacle(kind as Kind),
+            ),
+        ),
         hook(['rs:object/10857'], 'climb-up', stepsUp),
         hook(['rs:object/10858'], 'climb-down', stepsDown),
         hook(['rs:object/10851'], 'climb', topRocks),

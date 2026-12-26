@@ -85,10 +85,12 @@
             "rs:guthix_cape",
             "rs:ham_cloak",
             "rs:infinity_boots",
+            "rs:insulated_boots",
             "rs:iron_defender",
             "rs:leather_boots",
             "rs:leather_gloves",
             "rs:lederhosen_hat",
+            "rs:lederhosen_top",
             "rs:magic_cape_t",
             "rs:mime_mask",
             "rs:mime_top",
@@ -146,7 +148,7 @@
             "rs:zamorak_robe",
             "rs:zamorak_robe:1035"
         ],
-        "rs:sound/equip_hands": ["rs:gloves:7462", "rs:ice_gloves", "rs:slayer_gloves:6720"],
+        "rs:sound/equip_hands": ["rs:boxing_gloves", "rs:boxing_gloves:7673", "rs:gloves:7462", "rs:ice_gloves", "rs:slayer_gloves:6720"],
         "rs:sound/equip_helmet": [
             "rs:adamant_full_helm",
             "rs:ahrims_hood",

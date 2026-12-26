@@ -11,14 +11,15 @@ import type { Npc } from '@engine/world/actor/npc';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { Position } from '@engine/world/position';
+import { STANDARD_LOOK, type TeleportLook } from '@plugins/buttons/magic-teleports.plugin';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import * as data from '../../../data/config/random-events.json';
 import { addRandomEvent } from './core/events';
 import { Gesture, gesture } from './core/manners';
 import { oneOf } from './core/rewards';
-import { type Gift, type Stay, roomEvent, stayIn } from './core/rooms';
-import { appears, tileBeside, vanish, visitorTicks, whileThere } from './core/visitors';
+import { type Gift, type Stay, owes, roomEvent, stayIn } from './core/rooms';
+import { appears, tileBeside, whileThere } from './core/visitors';
 
 /**
  * The prison of ScapeRune, where Evil Bob leaves the player with Prison Pete: a lever shows an animal made of balloons, popping one of
@@ -81,6 +82,10 @@ const BLACK = 4;
 const FREEDOM = 'rs:jingle_150';
 
 const Seq = { PULLS: 798, LEVER: 450, POPS: 794, PICKS_UP: 827, TRIES_KEY: { id: 881, delay: 15 } };
+/** teleport_reverse, where Evil Bob's island has the spells' own sound. */
+const SWEEPS: TeleportLook = { ...STANDARD_LOOK, sound: player => player.playSound('rs:sound/teleport_reverse') };
+const SPEAKS_AFTER = 3;
+const GOES = { graphic: 188, height: 124 };
 const BURSTS = { graphic: 524, sound: 'rs:sound/burst', radius: 10 };
 
 interface Sentence {
@@ -128,25 +133,35 @@ export const presentFor = (roll: number): Item => {
     throw new Error(`The presents add up to less than ${roll + 1}.`);
 };
 
-/** He comes after them, and has something for them. It is theirs whether they hear him out or not. */
+/**
+ * He is there as they are back, and speaks three ticks later. He gives as his box closes, whichever way it does, or as they log out before
+ * it has, and is gone in the same tick (OSRS, rsprox 555 ticks 6175 to 6181 and 4067 ticks 5188 to 5193; on the film of 13 July 2006 the
+ * pack has it only after his box).
+ */
 const givesPresent: Gift = player => {
-    const present = presentFor(randomBetween(0, outOf - 1));
+    const gives = owes(player, back => giveOrDrop(back, presentFor(randomBetween(0, outOf - 1))));
     const beside = tileBeside(player);
-    giveOrDrop(player, present);
     if (!beside) {
+        gives();
         return;
     }
     whileThere(
         appears(player, beside, PETE, false).then(async visit => {
             visit.over = true;
             visit.done = true;
-            gesture(visit.npc, Gesture.wave);
-            await talks(player, [
-                pete => [Mood.happy, 'Thanks a lot for your help! Here, have a present!'],
-                player => [Mood.happy, 'Thanks! See you around!'],
-            ]);
-            await visitorTicks(visit.npc, 2);
-            vanish(visit);
+            const { npc } = visit;
+            try {
+                await activeWorld.ticks(SPEAKS_AFTER);
+                gesture(npc, Gesture.wave);
+                await talks(player, [pete => [Mood.happy, 'Thanks a lot for your help! Here, have a present!']]);
+            } finally {
+                gives();
+            }
+            npc.instance.playGraphic(npc.position.copy(), GOES.graphic, GOES.height);
+            npc.despawn();
+            if (!player.hasLeft) {
+                await talks(player, [player => [Mood.happy, 'Thanks! See you around!']]);
+            }
         }),
     );
 };
@@ -157,6 +172,7 @@ const escapes = async (stay: Stay): Promise<void> => {
     const hold = player.lock.hold('cutscene');
     try {
         player.walkingQueue.clear();
+        player.sendMessage('You quickly escape the prison with Pete...');
         player.music.jingle(FREEDOM);
         for (let tick = 0; tick < WAY_OUT_TICKS; tick++) {
             if (tick % 2 === 0) {
@@ -168,7 +184,7 @@ const escapes = async (stay: Stay): Promise<void> => {
             }
             await stay.ticks(1);
         }
-        player.sendMessage(['You quickly escape the prison with Pete...', '', 'Welcome back to RuneScape.']);
+        player.sendMessage(['', 'Welcome back to RuneScape.']);
     } finally {
         setDarkness(player, 0);
         hold.release();
@@ -178,7 +194,7 @@ const escapes = async (stay: Stay): Promise<void> => {
 addRandomEvent(
     roomEvent({
         key: KEY,
-        taker: { npc: 'rs:evil_bob', says: () => 'Meow!', sound: 'rs:sound/cat_attack', cry: 'Aaaarrrrgh!' },
+        taker: { npc: 'rs:evil_bob', says: () => 'Meow!', sound: 'rs:sound/cat_attack', cry: 'Aaaarrrrgh!', sweeps: SWEEPS },
         lands: new Position(2089, 4429, 0),
         shared: true,
         bounds: { x: 2076, y: 4419, w: 34, h: 21, level: 0 },
@@ -189,6 +205,9 @@ addRandomEvent(
         // There has to be room for a key
         shuts: [SidebarTab.SETTINGS, SidebarTab.EMOTES, SidebarTab.MUSIC],
         takenBack: [PRISON_KEY],
+        // OSRS, rsprox 555 tick 6023 and 4067 tick 5051
+        beginsAfter: 0,
+        landsInSilence: true,
         plays: async stay => {
             const { player } = stay;
             const sentence: Sentence = { pulled: false, keyFits: false, opened: 0, busy: false };
@@ -203,6 +222,8 @@ addRandomEvent(
             return givesPresent;
         },
         backInSilence: true,
+        // His own way of giving
+        givesAtOnce: true,
     }),
 );
 
@@ -288,7 +309,7 @@ const pops: npcInteractionActionHandler = async ({ player, npc }) => {
     player.playSound('rs:sound/pick2', 1, 30);
     player.giveItem(gameId(PRISON_KEY));
     void stay.adds(kind, home, 'SOUTH', ROAMS);
-    await talks(player, [pete => [Mood.laugh, "Great, now you've got a key! Bring it to me so I can try it on the doors."]]);
+    await talks(player, [pete => [Mood.happy, "Great, now you've got a key! Bring it to me so I can try it on the doors."]]);
 };
 
 /** He tries the key they carry. */
@@ -320,9 +341,9 @@ const triesKey = async (stay: Stay, sentence: Sentence, pete: Npc): Promise<void
     await talks(
         player,
         sentence.opened < BARRIERS
-            ? [pete => [Mood.laugh, "Hooray - you got the right one! Now pull the lever again and let's get the next portal unlocked!"]]
+            ? [pete => [Mood.happy, "Hooray - you got the right one! Now pull the lever again and let's get the next portal unlocked!"]]
             : [
-                  pete => [Mood.laugh, "You did it - you got all the keys right! THANK YOU! YOU'RE MY FRIEND FOREVER!"],
+                  pete => [Mood.happy, "You did it - you got all the keys right! THANK YOU! YOU'RE MY FRIEND FOREVER!"],
                   player => [Mood.happy, "Let's get out of here before that cat notices."],
               ],
     );

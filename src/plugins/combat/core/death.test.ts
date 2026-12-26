@@ -1,10 +1,11 @@
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { flushPromises } from '@engine/world/actor/utils/_testing';
 import { createCombatActor } from './_testing';
 import { PLAYER_DEATH_ANIMATION, die } from './death';
 
 const FALL = 4642;
-const config: { deathTicks?: number; fallsAfter?: number } = {};
+const config: { deathTicks?: number; fallsAfter?: number; deathHeard?: number; sounds?: { death: number } } = {};
 const animations = { death: FALL };
 jest.mock('@engine/world', () => ({ activeWorld: { playLocationSound: jest.fn() } }));
 jest.mock('./npc-details', () => ({ npcDetailsOf: () => ({ combat: config, combatAnimations: animations }) }));
@@ -66,6 +67,42 @@ describe('an NPC that dies', () => {
 
     it('falls at once for a script that has waited already', async () => {
         expect(await death({ deathTicks: 3 }, { walked: true, atOnce: true })).toEqual({ falls: 0, gone: 3 + LATE });
+    });
+});
+
+describe('the sound of a death', () => {
+    const DEATH = 471;
+    const heard = async ({ deathHeard, struckBy }: { deathHeard?: number; struckBy?: 'player' | 'npc' | 'nobody' }) => {
+        jest.mocked(activeWorld.playLocationSound).mockClear();
+        Object.assign(config, { sounds: { death: DEATH }, deathHeard });
+        const [most, last] = [createCombatActor('player'), createCombatActor(struckBy === 'npc' ? 'npc' : 'player')];
+        const sounds = [most, last].map(({ actor }) => Object.assign(actor, { playSound: jest.fn() }).playSound);
+        const npc = createCombatActor('npc');
+        Object.assign(npc.actor, { instance: { instanceId: 'global' } });
+        void die(npc.actor, struckBy === 'nobody' ? null : most.actor, {
+            atOnce: true,
+            ...(struckBy === 'player' || struckBy === 'npc' ? { struckBy: last.actor } : {}),
+        });
+        await flushPromises();
+        Object.assign(config, { sounds: undefined, deathHeard: undefined });
+        const around = jest
+            .mocked(activeWorld.playLocationSound)
+            .mock.calls.map(([, , sound, , tiles, falloff]) => [sound, tiles, falloff]);
+        return { most: sounds[0].mock.calls.flat(), last: sounds[1].mock.calls.flat(), around };
+    };
+
+    it.each([
+        ['who struck the last blow, not who did the most', { struckBy: 'player' as const }, { most: [], last: [DEATH], around: [] }],
+        ['who gets the kill, where nobody is named', {}, { most: [DEATH], last: [], around: [] }],
+        ['everybody near, where a monster struck it down', { struckBy: 'npc' as const }, { most: [], last: [], around: [[DEATH, 10, 10]] }],
+        ['everybody near, where nobody did', { struckBy: 'nobody' as const }, { most: [], last: [], around: [[DEATH, 10, 10]] }],
+        [
+            'everybody near, for the few whose config says so, as far as the client carries it',
+            { struckBy: 'player' as const, deathHeard: 20 },
+            { most: [], last: [], around: [[DEATH, 20, 15]] },
+        ],
+    ])('is heard by %s', async (_, how, wanted) => {
+        expect(await heard(how)).toEqual(wanted);
     });
 });
 

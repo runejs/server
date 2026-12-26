@@ -72,10 +72,10 @@ export const visitorTicks = (npc: Npc, ticks: number): Promise<void> => {
 
 const smokeAt = (npc: Npc): void => puffOfSmoke(npc.instance, npc.position);
 
-/** Gone, with a puff of smoke for all who see it and its sound for the player it came to. */
-export const vanish = ({ npc, player }: Visit): void => {
+/** Gone, with a puff of smoke for all who see it and its sound for the player it came to: unless it takes them along, and what they hear is of where they land. */
+export const vanish = ({ npc, player }: Visit, isHeard = true): void => {
     smokeAt(npc);
-    if (!player.hasLeft) {
+    if (isHeard && !player.hasLeft) {
         player.playSound(SMOKE_SOUND.goes);
     }
     npc.despawn();

@@ -15,7 +15,7 @@ import { blockSoundsOf } from './block-sounds';
  * A blow that takes nothing, shot or prayed away too, is heard on the shield or the armour instead, as late (block-sounds.ts, whose
  * data has the film of 30 September 2006 that shows it; Lost City 289 has it as `combat_defend_sound`). Each blow of a tick has its
  * own. OSRS, 21,600 recorded: nobody but the one struck hears it, and there is none for poison, nor for a spell that splashes, which
- * has its own.
+ * has its own. One that nobody strikes is heard as well: the Haunted Mine's carts, cranes and pickaxes, 16 of 16 (OSRS 1768, 1846).
  *
  * UNVERIFIED (CB-14): which cries are Lost City 377's. Films of 2013 and OSRS have human_hit_1 to _4; one of 2005-07 with the
  * game's sound would settle it.
@@ -42,7 +42,7 @@ const struck: combatHitActionHandler = ({ hit, source, target }) => {
     }
     if (hit.damage > 0) {
         cry(target);
-    } else if (source && !hit.recoil && !hit.unseen) {
+    } else if ((source || hit.unowned) && !hit.recoil && !hit.unseen) {
         hears(target, blockSoundsOf(target), pickBlock);
     }
 };

@@ -80,6 +80,7 @@ export default PACKETS.map(({ opcode, option, fields }) => ({
         const worldItem = worldItemFor(player, new Position(read.x, read.y, player.position.level), read.itemId);
         const named = groundOption(findItem(read.itemId)?.groundOptions ?? [], option);
         if (worldItem && named) {
+            player.begins();
             player.actionPipeline.call('spawned_item_interaction', player, worldItem, named);
         }
     },

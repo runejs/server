@@ -148,18 +148,16 @@ describe('treasure trails, level 2', () => {
         await clickItem(gameId('rs:sextant'), 'Look through');
         await time.advance(2);
         expect(await screen()).toBe(SEXTANT_SCREEN);
-        const press = async (child: number): Promise<void> => {
+        /** Presses it, and says what the chatbox is told: the client shows its last fifteen lines, and a long way to the sun is more. */
+        const press = async (child: number): Promise<string[]> => {
             await player.click(`widget:${(SEXTANT_SCREEN << 16) | child}`);
             // One for the server to hear it, and one for the answer to be read
-            await time.advance(2);
+            const { observations } = await time.advance(2);
+            return observations.filter(({ type }) => type === 'message.ReceiveChatboxMessage').map(({ message }) => String(message));
         };
         // The horizon up or down until the server has it level, and the sun after it
         const set = async (up: number, down: number, line: string): Promise<void> => {
-            const complains = async (): Promise<boolean> => {
-                const before = (await chat()).filter(text => text.includes(line)).length;
-                await press(11);
-                return (await screen()) === SEXTANT_SCREEN && (await chat()).filter(text => text.includes(line)).length > before;
-            };
+            const complains = async (): Promise<boolean> => (await press(11)).some(told => told.includes(line));
             for (const child of [up, down]) {
                 for (let presses = 0; presses < 50; presses++) {
                     if (!(await complains())) {

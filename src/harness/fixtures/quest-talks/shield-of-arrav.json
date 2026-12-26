@@ -92,7 +92,10 @@
                             "npc: I need two crossbows stolen from the Phoenix Gang weapons stash, which if you head east for a bit, is a building on the south side of the road.",
                             "npc: Come back when you got 'em."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Have you got those crossbows for me yet?": "quiz"
+                    }
                 },
                 {
                     "stages": [200],
@@ -104,7 +107,11 @@
                             "box: You give the crossbows to Katrine.",
                             "npc: Ok. You can join our gang now. Feel free to enter any of the rooms of the ganghouse."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Have you got those crossbows for me yet?": "quiz",
+                        "player: Yes, I have.": "happy"
+                    }
                 },
                 {
                     "stages": [300],
@@ -211,7 +218,10 @@
                             "npc: Welcome to the museum of Varrock.",
                             "MENU Have you any interesting news? | Do you know where I could find any treasure?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Welcome to the museum of Varrock.": "neutral"
+                    }
                 },
                 {
                     "stages": [9, 300],
@@ -223,7 +233,10 @@
                             "npc: Well it might be worth a small reward. The entire shield would be worth much more.",
                             "player: Ok, I'll hang onto it. And see if I can find the other half."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Welcome to the museum of Varrock.": "neutral"
+                    }
                 },
                 {
                     "stages": [9, 300],
@@ -235,7 +248,10 @@
                             "npc: Well it might be worth a small reward. The entire shield would be worth much more.",
                             "player: Ok, I'll hang onto it. And see if I can find the other half."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Welcome to the museum of Varrock.": "neutral"
+                    }
                 }
             ]
         },
