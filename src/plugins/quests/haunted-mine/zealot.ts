@@ -269,7 +269,7 @@ const theHistory = (player: Player): DialogueTree => [
         `As with many things, this changed when Misthalin was finally able to push the minions of Morytania back, and Saradomin himself blessed the river Salve.`,
     ],
     zealot => [
-        Mood.happy,
+        Mood.neutral,
         `The mines are also the site where the legendary artefact, the salve amulet, was thought to have been carved from the crystals that grow in the lower levels of the mine.`,
     ],
     zealot => [
@@ -280,7 +280,7 @@ const theHistory = (player: Player): DialogueTree => [
         Mood.neutral,
         `It is not known what happened to the salve amulet, but it is generally believed that by encapsulating within it some of the goodness of Saradomin himself, it afforded the bearer power over evil.`,
     ],
-    zealot => [Mood.angry, `Saradomin has entrusted me alone with the task of regaining access to the mines, whatever the dangers.`],
+    zealot => [Mood.neutral, `Saradomin has entrusted me alone with the task of regaining access to the mines, whatever the dangers.`],
     player => [Mood.quiz, `How can an abandoned mine be dangerous?`],
     zealot => [
         Mood.neutral,
@@ -295,7 +295,7 @@ const theHistory = (player: Player): DialogueTree => [
         `Zamorak, furious at his mage, condemned Dayth's soul indefinitely to an existence of turmoil in the mines. Dayth's soul is bound to prevent the crystals from ever being reached again.`,
     ],
     zealot => [
-        Mood.sad,
+        Mood.neutral,
         `Further, Zamorak's then ruler upon the land ordered the slaughter of anyone within the mines and that the mines be sealed.`,
     ],
     execute(() => {

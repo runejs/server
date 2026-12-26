@@ -5,9 +5,7 @@
             "npc": "rs:zealot",
             "talks": [
                 {
-                    "stages": [
-                        0
-                    ],
+                    "stages": [0],
                     "says": [
                         [
                             "player: Hello there.",
@@ -21,9 +19,7 @@
                     }
                 },
                 {
-                    "stages": [
-                        1
-                    ],
+                    "stages": [1],
                     "says": [
                         [
                             "player: Hello there.",
@@ -33,9 +29,7 @@
                     ]
                 },
                 {
-                    "stages": [
-                        1
-                    ],
+                    "stages": [1],
                     "state": {
                         "heardOfKey": true
                     },
@@ -48,11 +42,7 @@
                     ]
                 },
                 {
-                    "stages": [
-                        3,
-                        5,
-                        7
-                    ],
+                    "stages": [3, 5, 7],
                     "state": {
                         "heardOfKey": true
                     },
@@ -65,9 +55,7 @@
                     ]
                 },
                 {
-                    "stages": [
-                        4
-                    ],
+                    "stages": [4],
                     "state": {
                         "heardOfKey": true
                     },
@@ -80,9 +68,7 @@
                     ]
                 },
                 {
-                    "stages": [
-                        6
-                    ],
+                    "stages": [6],
                     "state": {
                         "heardOfKey": true
                     },
@@ -95,9 +81,7 @@
                     ]
                 },
                 {
-                    "stages": [
-                        8
-                    ],
+                    "stages": [8],
                     "state": {
                         "heardOfKey": true
                     },
@@ -112,10 +96,7 @@
                     ]
                 },
                 {
-                    "stages": [
-                        9,
-                        10
-                    ],
+                    "stages": [9, 10],
                     "state": {
                         "heardOfKey": true
                     },
@@ -129,14 +110,8 @@
                     ]
                 },
                 {
-                    "stages": [
-                        "complete"
-                    ],
-                    "says": [
-                        [
-                            "MENU I've done it, I've managed to recreate the salve amulet! | What powers does the salve amulet have?"
-                        ]
-                    ]
+                    "stages": ["complete"],
+                    "says": [["MENU I've done it, I've managed to recreate the salve amulet! | What powers does the salve amulet have?"]]
                 }
             ]
         }
