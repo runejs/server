@@ -51,6 +51,8 @@ export default {
             npcs: KNIGHT,
             options: 'talk-to',
             walkTo: true,
+            mayPass: true,
+            priority: -20,
             handler: ({ player }) => dialogue([player], [text => 'He is too busy dancing to talk!']),
         },
     ],
