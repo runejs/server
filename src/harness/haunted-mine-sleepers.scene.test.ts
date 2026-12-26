@@ -118,6 +118,7 @@ describe('what moves in the Haunted Mine by itself', () => {
             const pushed: number[] = [];
             const blows: number[] = [];
             const sounds: number[] = [];
+            const onThePlayer: number[] = [];
             const steps: [number, number][] = [];
             // Up or down, by where the cart comes from
             const isPushedOff = () => me().position.y < RAILS.from || me().position.y > RAILS.to;
@@ -132,6 +133,8 @@ describe('what moves in the Haunted Mine by itself', () => {
                         blows.push(now);
                     } else if (type === 'message.PlaySound' && soundId === CART_HIT) {
                         sounds.push(now);
+                    } else if (type === 'message.PlaySound') {
+                        onThePlayer.push(now);
                     }
                 }
                 steps.push([me().position.x, me().position.y]);
@@ -144,6 +147,8 @@ describe('what moves in the Haunted Mine by itself', () => {
             expect(steps.every(([x]) => x === RAILS.x)).toBe(true);
             // Some of them hurt, and only those are heard
             expect(sounds).toEqual(blows);
+            // Each on the player too, by a cry or on what they wear, though it does nothing (1768, t5151, t5152)
+            expect(onThePlayer).toEqual(blows);
             expect(blows.length).toBeGreaterThan(0);
             expect(blows.length).toBeLessThan(pushed.length);
         },

@@ -53,7 +53,7 @@ const push = (player: Player, dx: number, dy: number): void => {
     player.exactMove(new Position(x + dx, y + dy, level), PUSH.to, directionOf(-dx, -dy), false, PUSH.from);
     if (randomBetween(1, HURTS_IN) === 1) {
         player.playSound(HIT_SOUND);
-        dealDamage(player, { damage: randomBetween(0, MOST_HURT), atOnce: true });
+        dealDamage(player, { damage: randomBetween(0, MOST_HURT), unowned: true, atOnce: true });
     }
 };
 

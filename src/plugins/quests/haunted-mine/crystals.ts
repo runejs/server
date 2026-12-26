@@ -19,7 +19,8 @@ export const throughDaythsDoor: objectInteractionActionHandler = ({ player, obje
 
 const LARGE_DOOR = { left: 4963, right: 4964, leftOpen: 1522, rightOpen: 1523 };
 const LARGE_DOOR_SOUND = 'rs:sound/nicedoor_open';
-const LOCKED_SOUND = 'rs:sound/lockeddoor';
+/** At this very door in OSRS recording 1846, t5216; Lost City has `lockeddoor`, which no recording has. */
+const LOCKED_SOUND = 'rs:sound/locked';
 /** Where one stands to open the crystals' own; the same doors shut the mine's proper entrance off. */
 const BEFORE_CRYSTALS = { x: 2772, y: 4449, w: 2, h: 2, level: 0 };
 
