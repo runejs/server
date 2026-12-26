@@ -1,7 +1,9 @@
 import { Position } from '@engine/world/position';
 import { queueHit } from '@plugins/combat/core/hits';
+import { COCOONS, bursts } from '@plugins/world/kalphite-lair/cocoons';
 import type { Observation } from './clock';
 import { Scene } from './scene';
+import type { Lockstep } from './time';
 import { SentToPlayer } from './util/sent';
 
 /**
@@ -19,6 +21,7 @@ describe('a blow at the Kalphite Queen that sets off the cocoons', () => {
     let blowAt: number;
     let seen: Observation[];
     let where: Record<number, string[]>;
+    let time: Lockstep;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 556, leaveOutNpcSpawns: [] });
@@ -27,7 +30,7 @@ describe('a blow at the Kalphite Queen that sets off the cocoons', () => {
             skills: { hitpoints: 99, defence: 99 },
             settings: { autoRetaliateEnabled: false },
         });
-        const { time } = await scene.begin();
+        ({ time } = await scene.begin());
         const me = scene.world.findPlayer(scene.username)!;
         me.skills.setLevel('hitpoints', 5000);
         const her = scene.world.npcList.find(npc => npc?.key === 'rs:kalphite_queen')!;
@@ -75,4 +78,26 @@ describe('a blow at the Kalphite Queen that sets off the cocoons', () => {
         // 96 t4019: the one that opens to the east
         expect([first + 1, first + 2].flatMap(tick => where[tick] ?? [])).toContain('3474,9508');
     });
+
+    it('has every worker, of all thirteen, come out where it can walk up to a player', async () => {
+        const { instance } = scene.world.findPlayer(scene.username)!;
+        const stands = () => scene.world.npcList.filter(npc => npc?.exists && npc.key === WORKER);
+        const outcomes: string[] = [];
+        for (const cocoon of COCOONS) {
+            const before = new Set(stands());
+            void bursts(instance, cocoon);
+            await time.advance(3);
+            const worker = stands().find(npc => !before.has(npc))!;
+            const { x, y } = worker.position;
+            const steps = [
+                [1, 0],
+                [-1, 0],
+                [0, 1],
+                [0, -1],
+            ].filter(([dx, dy]) => worker.pathfinding.canMoveTo(worker.position, new Position(x + dx, y + dy, 0)));
+            outcomes.push(`${cocoon.x},${cocoon.y}: ${Math.max(Math.abs(x - cocoon.x), Math.abs(y - cocoon.y)) >= 2} ${steps.length > 1}`);
+            worker.despawn();
+        }
+        expect(outcomes).toEqual(COCOONS.map(({ x, y }) => `${x},${y}: true true`));
+    }, 120_000);
 });
