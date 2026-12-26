@@ -323,6 +323,16 @@ describe('the dwarf multicannon', () => {
         expect([cannonOf(self()), partsOut(self())]).toEqual([undefined, 4]);
     }, 400_000);
 
+    it('is not set up by who is killed as they step back from its place', async () => {
+        await begin(BEACH, PARTS);
+        await clickItem(BASE, 'Set-up');
+        const stood = String(at());
+        await until(() => String(at()) !== stood, 4);
+        dealDamage(self(), { damage: 200, atOnce: true });
+        await time.advance(3);
+        expect([partsOut(self()), cannonOf(self())]).toEqual([0, undefined]);
+    }, 240_000);
+
     it('may not be set up in the Slayer Tower, nor against a wall', async () => {
         await begin({ x: 3429, y: 3545 }, [BASE]);
         await clickItem(BASE, 'Set-up');
