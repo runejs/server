@@ -16,8 +16,9 @@ const TEMPLE = { x: 2934, y: 3516, reach: 5 };
 /** The stronger monk first: he is the one who shouts. */
 const MONKS = ['rs:monk_of_zamorak:189', 'rs:monk_of_zamorak'];
 const DRAINED = ['attack', 'strength', 'defence', 'ranged', 'magic'] as const;
-/** Jagex's zamorak_flame. */
+/** Jagex's zamorak_flame, and the sound of that name, as OSRS records the two (3243 t5175, 6 of 6). */
 const FLAME = 78;
+const FLAME_SOUND = 'rs:sound/zamorak_flame';
 
 const monksAround = (player: Player): Npc[] => {
     const apart = (npc: Npc) => Math.max(Math.abs(npc.position.x - TEMPLE.x), Math.abs(npc.position.y - TEMPLE.y));
@@ -40,7 +41,7 @@ export const wineGuarded = (player: Player, _itemId: number, { itemId, position 
     }
     player.sendMessage('STOP STEALING MY WINE! GAH!');
     player.playGraphics({ id: FLAME, height: 0 });
-    player.playSound('rs:sound/flames_of_zamorak');
+    player.playSound(FLAME_SOUND);
     dealDamage(player, { damage: Math.floor(player.skills.hitpoints.level / 20) + 1 });
     for (const skill of DRAINED) {
         drainStat(player, skill, 1, 5);

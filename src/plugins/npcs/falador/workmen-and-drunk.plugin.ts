@@ -27,7 +27,9 @@ const talkToWorkman: npcInteractionActionHandler = async ({ player, npc }) => {
 
 const talkToApprentice: npcInteractionActionHandler = async ({ player, npc }) => {
     const face = Mood.neutral;
-    const workman = activeWorld.findNearbyNpcs(npc.position, IN_THE_WORKSHOP, npc.instance.instanceId).find(({ key }) => key === WORKMAN);
+    const workman = activeWorld
+        .findNearbyNpcs(npc.position, IN_THE_WORKSHOP * 2 + 1, npc.instance.instanceId)
+        .find(({ key }) => key === WORKMAN);
     await dialogue(
         [player, { npc, key: 'apprentice' }, { npc: workman ?? WORKMAN, key: 'workman' }],
         [

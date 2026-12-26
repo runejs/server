@@ -794,7 +794,8 @@ class CutsceneRun {
             }
         };
         const darkWhenBack = (reason === null && this.fades && this.cutscene.darkWhenBack) || 0;
-        if (darkWhenBack === 0) {
+        const dressesAtOnce = darkWhenBack === 0 || !!this.cutscene.dressedInTheDark;
+        if (dressesAtOnce) {
             undress();
         }
         if (this.pictured) {
@@ -865,7 +866,9 @@ class CutsceneRun {
                     for (let tick = 0; tick < darkWhenBack && !this.abortedBy; tick++) {
                         await this.tick();
                     }
-                    undress();
+                    if (!dressesAtOnce) {
+                        undress();
+                    }
                 }
                 this.payOwed();
             }

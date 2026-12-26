@@ -326,8 +326,7 @@ const brimhavenStones = ({ player }: ObjectInteractionAction) => {
             const { x, y, level } = player.position;
             const ashore = new Position(2648, south ? 9562 : 9557, 0);
             const line = '...You lose your footing and fall into the lava.';
-            await stumbleAndFall(player, new Position(x, y + (south ? 1 : -1), level), ashore, fallDamage(player, 0.1), line);
-            player.playSound(Sound.SIZZLE);
+            await stumbleAndFall(player, new Position(x, y + (south ? 1 : -1), level), ashore, fallDamage(player, 0.1), line, Sound.SIZZLE);
             return;
         }
         await hopStones(player, path.slice(3));
@@ -364,9 +363,8 @@ const brimhavenLog = ({ player, object, position }: ObjectInteractionAction) => 
             const { x, y, level } = player.position;
             const ashore = eastwards ? BRIMHAVEN_LOG.ashore.west : BRIMHAVEN_LOG.ashore.east;
             const line = '...You lose your footing and fall into the lava.';
-            await stumbleAndFall(player, new Position(x, y + way, level), ashore, fallDamage(player, 0.1), line);
+            await stumbleAndFall(player, new Position(x, y + way, level), ashore, fallDamage(player, 0.1), line, Sound.SIZZLE);
             player.overrideStance(null);
-            player.playSound(Sound.SIZZLE);
             return;
         }
         player.playSound(Sound.LOG_BALANCE, 2);
@@ -474,7 +472,8 @@ const crevice = ({ player, position }: ObjectInteractionAction) => {
 
 /**
  * Cairn Isle's rock slide (15): four tiles in the climbing gait. A fall halfway slides the player back where they started,
- * hurt twice by the same amount, and pays nothing (recorded, cap73 t2811 to t2817).
+ * hurt twice by the same amount, and pays nothing (recorded, cap73 t2811 to t2817). The cry is Lost City's: no recording shows what
+ * players are made to say.
  */
 const rockSlide = ({ player }: ObjectInteractionAction) => {
     if (!hasAgility(player, 15)) {
@@ -493,6 +492,7 @@ const rockSlide = ({ player }: ObjectInteractionAction) => {
             await pDelay(1);
             player.overrideStance(null);
             player.sendMessage('You fall and hurt yourself.');
+            player.forceChat('Ouch');
             const damage = Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1;
             hurtBy(player, damage);
             hurtBy(player, damage);

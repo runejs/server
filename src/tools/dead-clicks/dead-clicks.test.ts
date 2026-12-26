@@ -4,11 +4,12 @@ import { join } from 'path';
 import type { ActionHook } from '@engine/action/hook/action-hook';
 import { unhandledActions } from '@engine/action/unhandled';
 import * as configHandler from '@engine/config/config-handler';
+import type { ItemDetails } from '@engine/config/item-config';
 import type { NpcDetails } from '@engine/config/npc-config';
 import { actionHookMap } from '@engine/plugins/loader';
 import { Position } from '@engine/world/position';
 import type { LandscapeObject, ObjectConfig } from '@runejs/filestore';
-import { keepOutOfTheCatalogue, npcAnswer, objectAnswer, pinnedObjectIds } from './answers';
+import { groundItemAnswer, keepOutOfTheCatalogue, npcAnswer, objectAnswer, pinnedObjectIds } from './answers';
 import { extended, notKnown, trimmed, written } from './known';
 import { Places } from './places';
 import { type DeadClick, groupClicks, groupLaterForms, workOf } from './register';
@@ -134,6 +135,20 @@ describe('whether a click is answered', () => {
         const lookup = jest.spyOn(configHandler, 'findNpc').mockReturnValue(multi);
         expect(npcAnswer(multi, reldo, HERE, 'talk-to')).toBe('always');
         expect(npcAnswer(multi, null, HERE, 'talk-to')).toBe('never');
+        lookup.mockRestore();
+    });
+
+    it('is asked of an item on the ground by its own words there, and not of the same word in the pack', () => {
+        withHooks([
+            { type: 'spawned_item_interaction', itemIds: 1511, options: 'light', walkTo: true, handler } as ActionHook,
+            { type: 'item_interaction', itemIds: 1511, options: 'reset', handler } as ActionHook,
+        ]);
+        const lookup = jest
+            .spyOn(configHandler, 'findItem')
+            .mockReturnValue({ groundOptions: [null, null, 'Take', 'Light', 'Reset'] } as unknown as ItemDetails);
+        expect(groundItemAnswer(1511, 4)).toEqual({ option: 'light (on the ground)', answer: 'always' });
+        expect(groundItemAnswer(1511, 5)).toEqual({ option: 'reset (on the ground)', answer: 'never' });
+        expect(groundItemAnswer(1511, 1)).toBeUndefined();
         lookup.mockRestore();
     });
 });

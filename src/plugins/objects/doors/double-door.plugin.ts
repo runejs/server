@@ -70,13 +70,14 @@ const doubleDoors = [
         open: [1511, 1507],
     },
     {
-        // The Dark Knights' Fortress's, and the Goblin Village's
-        // UNVERIFIED (CW-28): their sound, and that of the village's single doors, the ordinary door's, as no recording or script
-        // of theirs is known. A recording of one opening would settle it
+        // The Dark Knights' Fortress's
+        // UNVERIFIED (CW-28): their sound, the ordinary door's, as no recording or script of theirs is known. A recording of one
+        // opening would settle it
         closed: [14751, 14752],
         open: [14753, 14754],
     },
     {
+        // The Goblin Village's (door.plugin.ts)
         closed: [12446, 12448],
         open: [12447, 12449],
     },

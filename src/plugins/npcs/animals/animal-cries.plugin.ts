@@ -1,0 +1,85 @@
+import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
+import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { randomBetween } from '@engine/util/rng';
+import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
+import { isDying } from '@plugins/combat/core/combat-state';
+
+/**
+ * What cows and ducks say by themselves, each at its own rhythm, evenly spread: 437 of the 446 waits between two of a cow's lie from 70 to
+ * 89 ticks, and 336 of a duck's 369 from 50 to 99 (OSRS, 39 recordings of cows and 67 of ducks; the longer ones have one between that was
+ * not seen). A duckling answers its mother two ticks after she asks. The sounds are in the 435 cache; Lost City 289 and 377 have the
+ * same words. A sheep's bleat is with its wool, in sheep-plugin.plugin.ts.
+ *
+ * UNVERIFIED (SQ-10): that the rhythms were these in 2006; and a cow says it without a movement here, as OSRS's, `cow_update_graze`,
+ * is of a later cow's than ours. A film of 2006 with cows or ducks in it would settle the rhythm.
+ */
+interface Cry {
+    says: string;
+    sound: number;
+    /** How many tiles away it is heard. */
+    heard: number;
+}
+const QUACK: Cry = { says: 'Quack!', sound: 413, heard: 5 };
+const CALLS_DUCKLINGS: Cry = { ...QUACK, says: 'Quack?' };
+const EEP: Cry = { says: 'Eep!', sound: 412, heard: 5 };
+const MOO: Cry = { says: 'Moo', sound: 3044, heard: 10 };
+
+const DUCK_WAITS = [50, 99] as const;
+const COW_WAITS = [70, 89] as const;
+
+const DUCKS = ['rs:duck', 'rs:duck:45'];
+const MOTHER = 'rs:duck:45';
+const DUCKLING = 'rs:duckling';
+const COWS = ['rs:cow', 'rs:cow:397', 'rs:cow:1767', 'rs:cow:3309', 'rs:cow_calf', 'rs:cow_calf:1768', 'rs:cow_calf:2310'];
+
+const cries = (npc: Npc, { says, sound, heard }: Cry): void => {
+    npc.say(says);
+    activeWorld.playLocationSound(npc.position, npc.instance.instanceId, sound, 1, heard, heard);
+};
+
+/** Waits on the animal's own queue, so that it ends with the animal; and may wait while nobody is near. */
+const waits = (npc: Npc, ticks: number): Promise<void> => npc.tickQueue.requestTicks({ ticks, pausable: true });
+
+const byItself =
+    ([least, most]: readonly [number, number], comes: (npc: Npc) => void | Promise<void>): npcInitActionHandler =>
+    async ({ npc }) => {
+        try {
+            for (;;) {
+                await waits(npc, randomBetween(least, most));
+                if (!isDying(npc)) {
+                    await comes(npc);
+                }
+            }
+        } catch {
+            // The animal is gone
+        }
+    };
+
+const MOTHER_WITHIN = 10;
+const ANSWERS_AFTER = 2;
+
+/** Its mother asks after a duckling, and it answers. */
+const answersMother = async (duckling: Npc): Promise<void> => {
+    const mother = activeWorld
+        // The side of the square they are looked for in
+        .findNearbyNpcs(duckling.position, MOTHER_WITHIN * 2 + 1, duckling.instance.instanceId)
+        .find(npc => npc.key === MOTHER && !isDying(npc));
+    if (!mother) {
+        return;
+    }
+    cries(mother, CALLS_DUCKLINGS);
+    await waits(duckling, ANSWERS_AFTER);
+    if (!isDying(duckling)) {
+        cries(duckling, EEP);
+    }
+};
+
+export default {
+    pluginId: 'rs:animal_cries',
+    hooks: [
+        { type: 'npc_init', npcs: DUCKS, handler: byItself(DUCK_WAITS, duck => cries(duck, QUACK)) },
+        { type: 'npc_init', npcs: DUCKLING, handler: byItself(DUCK_WAITS, answersMother) },
+        { type: 'npc_init', npcs: COWS, handler: byItself(COW_WAITS, cow => cries(cow, MOO)) },
+    ],
+} as ContentPlugin;

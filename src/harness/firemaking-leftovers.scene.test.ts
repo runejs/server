@@ -69,6 +69,22 @@ describe('firemaking, the second reading', () => {
         await time.advance(205);
     });
 
+    it('lights logs that lie on the ground by their own option', async () => {
+        await start([3226, 3228], ['rs:tinderbox']);
+        self().instance.spawnWorldItem({ itemId: gameId('rs:logs'), amount: 1 }, self().position.copy(), { owner: self() });
+        await time.advance(2);
+        const logs = (await player.look(2)).groundItems.find(({ id }) => id === gameId('rs:logs'));
+        const roll = jest.spyOn(statRandom, 'statRandom').mockReturnValue(true);
+        await player.click(logs!.ref, 'Light');
+        await time.advance(6);
+        roll.mockRestore();
+        expect(lines()).toContain('You attempt to light the logs.');
+        expect(lines()).toContain('The fire catches and the logs begin to burn.');
+        expect((await player.look(5)).groundItems.some(({ id }) => id === gameId('rs:logs'))).toBe(false);
+        // Out before the next
+        await time.advance(205);
+    });
+
     it('lights fire arrows one at a time, with a tinderbox', async () => {
         await start([3226, 3228], ['rs:tinderbox'], ['rs:bronze_fire_arrows', 3]);
         await useOn('item:0', 'item:1');

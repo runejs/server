@@ -144,6 +144,7 @@ describe('the evil twin', () => {
         await talk.through([]);
         await talksToMollyAgain("Well, I've managed to get her into the cage.");
         await until(inTheWorld, 6);
+        await time.advance(1);
         expect(me().position.equals(FIELD)).toBe(true);
         expect(eventWith(me())).toBeUndefined();
         const gems = ['sapphire', 'emerald', 'ruby', 'diamond'].map(gem => me().inventory.amount(gameId(`rs:uncut_${gem}:noted`)));
@@ -153,10 +154,13 @@ describe('the evil twin', () => {
 
     it('gets away when two others are caught, and the player is thrown far off with all they had', async () => {
         const { twin, others } = await goesToThePanel();
+        const { key } = others[0];
         await grabs(others[0]);
-        await until(() => !others[0].exists, 18);
+        // The panel shuts in the same moment, and an innocent goes into the cage as she would (the film of 29 September 2006)
         expect(me().interfaceState.widgetOpen('tabarea', PANEL)).toBe(false);
-        await time.advance(1);
+        await time.advance(16);
+        const caged = there('rs:suspect').filter(({ position }) => position.equals(CAGE));
+        expect(caged.map(npc => npc.key)).toEqual([key]);
         await usesClaw();
         await grabs(others[1]);
         await talk.until('Well, you tried your best I suppose.', 26);

@@ -324,37 +324,38 @@ export class World {
         delay: number = 0,
     ): void {
         const id = soundId(sound);
-        // findNearbyPlayers takes a square's side, twice the distance and one, and counts a tile more to the west and south
         for (const player of this.findNearbyPlayers(position, distance * 2 + 1, instanceId)) {
-            const { x, y, level } = player.position;
-            if (level === position.level && Math.max(Math.abs(x - position.x), Math.abs(y - position.y)) <= distance) {
-                player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays, radius, delay);
-            }
+            player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays, radius, delay);
         }
     }
 
     /**
-     * Finds all NPCs within the given distance from the given position that have the specified Npc ID.
-     * @param position The center position to search from.
-     * @param npcId The ID of the NPCs to find.
-     * @param distance The maximum distance to search for NPCs.
+     * The actors who stand in a square of tiles about a position, on its floor: so many tiles a side, half of them, rounded down, to its west and
+     * south. An odd side, twice a distance and one, has the position in the middle; of an even one the last tile east and north is
+     * missing, and 32 is what a client can be shown: from sixteen tiles west and south to fifteen east and north.
+     */
+    private standingAbout<Kind extends Actor>(actors: Quadtree<QuadtreeKey>, { x, y, level }: Position, side: number): Kind[] {
+        const half = Math.floor(side / 2);
+        return actors
+            .colliding({ x: x - half, y: y - half, width: side, height: side })
+            .map(({ actor }) => actor as Kind)
+            .filter(({ position }) => position.level === level);
+    }
+
+    /**
+     * Finds the NPCs with a number who stand about a position, on its floor.
+     * @param position The middle of the square that is searched.
+     * @param npcId The number of the NPCs to find.
+     * @param side The square's side, in tiles: twice the farthest distance searched, plus one ({@link standingAbout}).
      * @param instanceId The NPC's active instance.
      */
     public findNearbyNpcsById(
         position: Position,
         npcId: number,
-        distance: number,
+        side: number,
         instanceId: string = activeWorld.globalInstance.instanceId,
     ): Npc[] {
-        return this.npcTree
-            .colliding({
-                x: position.x - distance / 2,
-                y: position.y - distance / 2,
-                width: distance,
-                height: distance,
-            })
-            .map(quadree => quadree.actor as Npc)
-            .filter(npc => npc.id === npcId && npc.instanceId === instanceId);
+        return this.findNearbyNpcs(position, side, instanceId).filter(npc => npc.id === npcId);
     }
 
     /**
@@ -384,55 +385,33 @@ export class World {
     }
 
     /**
-     * Finds all NPCs within the given distance from the given position.
-     * @param position The center position to search from.
-     * @param distance The maximum distance to search for NPCs.
+     * Finds the NPCs who stand about a position, on its floor.
+     * @param position The middle of the square that is searched.
+     * @param side The square's side, in tiles: twice the farthest distance searched, plus one ({@link standingAbout}).
      * @param instanceId The NPC's active instance.
      */
-    public findNearbyNpcs(position: Position, distance: number, instanceId: string = activeWorld.globalInstance.instanceId): Npc[] {
-        return this.npcTree
-            .colliding({
-                x: position.x - distance / 2,
-                y: position.y - distance / 2,
-                width: distance,
-                height: distance,
-            })
-            .map(quadree => quadree.actor as Npc)
-            .filter(npc => npc.instanceId === instanceId);
+    public findNearbyNpcs(position: Position, side: number, instanceId: string = activeWorld.globalInstance.instanceId): Npc[] {
+        return this.standingAbout<Npc>(this.npcTree, position, side).filter(npc => npc.instanceId === instanceId);
     }
 
     /**
-     * Finds the NPCs within the given distance of a player that the player can see: those of the player's instance
-     * and those spawned into the player's personal instance.
+     * Finds the NPCs about a player whom the player can see: those of the player's floor and instance and those spawned into the player's
+     * personal instance.
      */
-    public findNpcsVisibleTo(player: Player, distance: number): Npc[] {
-        return this.npcTree
-            .colliding({
-                x: player.position.x - distance / 2,
-                y: player.position.y - distance / 2,
-                width: distance,
-                height: distance,
-            })
-            .map(quadree => quadree.actor as Npc)
-            .filter(npc => npc.visibleTo(player));
+    public findNpcsVisibleTo(player: Player, side: number): Npc[] {
+        return this.standingAbout<Npc>(this.npcTree, player.position, side).filter(npc => npc.visibleTo(player));
     }
 
     /**
-     * Finds all Players in a square centred on the given position.
-     * @param position The center position to search from.
-     * @param distance The square's side, in tiles: twice the farthest distance searched, plus one.
-     * @param instanceId The player's active instance.
+     * Finds the players who stand about a position, on its floor.
+     * @param position The middle of the square that is searched.
+     * @param side The square's side, in tiles: twice the farthest distance searched, plus one ({@link standingAbout}).
+     * @param instanceId The player's active instance, or one of their own.
      */
-    public findNearbyPlayers(position: Position, distance: number, instanceId: string): Player[] {
-        return this.playerTree
-            .colliding({
-                x: position.x - distance / 2,
-                y: position.y - distance / 2,
-                width: distance,
-                height: distance,
-            })
-            .map(quadree => quadree.actor as Player)
-            .filter(player => player.personalInstance.instanceId === instanceId || player.instance?.instanceId === instanceId);
+    public findNearbyPlayers(position: Position, side: number, instanceId: string): Player[] {
+        return this.standingAbout<Player>(this.playerTree, position, side).filter(
+            player => player.personalInstance.instanceId === instanceId || player.instance?.instanceId === instanceId,
+        );
     }
 
     /**
