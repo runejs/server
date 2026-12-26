@@ -14,6 +14,7 @@ import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { setPhase } from '@plugins/combat/core/boss';
 import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { isPraying } from '@plugins/combat/prayer/prayers';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { directionOf } from '@plugins/skills/agility/shortcut-moves';
 import { BY_THE_DOOR, CORNERS, FIRST_CORNER, MIDDLE, ROOM, type Strikes, cornersFrom, whatStrikesAt } from './room';
@@ -50,9 +51,11 @@ const EVERY = 5;
 /**
  * UNVERIFIED (CQ-104): how often it hurts and how much: one in three, by up to 10, a pickaxe by up to 15. Lost City's, which marks them as
  * guesses. In the recording three of ten pickaxes hurt and none of five cranes, a player in armour of today.
+ * Protect from Missiles helps against the pickaxes alone, as it is when they rise: tip.it's page on him of 12 October 2006 ("protect from range
+ * helps"), by as much as Lost City has it. Its guide to the quest, of 22 July 2006, still says that no prayer does.
  */
 const HURTS_IN = 3;
-const MOST = { crane: 10, cart: 10, pickaxe: 15 };
+const MOST = { crane: 10, cart: 10, pickaxe: 15, pickaxeWithPrayer: 10 };
 /** As far from the player as a pickaxe rises: the farthest of the ten recorded. */
 const PICKAXE_WITHIN = 5;
 /** One blow in two has him flee, even one that does nothing (7Y4lFp9fcSk, 12 October 2006, 6:44, as Lost City read it). */
@@ -282,7 +285,10 @@ class Fight {
             0,
         );
         player.playSound(Sound.pickaxe);
-        this.blows.push({ at: this.tick + 1 + Math.floor(lands / CYCLES), most: MOST.pickaxe });
+        this.blows.push({
+            at: this.tick + 1 + Math.floor(lands / CYCLES),
+            most: isPraying(player, 'protect_from_missiles') ? MOST.pickaxeWithPrayer : MOST.pickaxe,
+        });
     }
 
     /** What is on its way lands, though he has fallen meanwhile (t6010); not on somebody who has left the room. */
@@ -292,7 +298,6 @@ class Fight {
         for (const { most } of now) {
             if (areaContains(ROOM, this.player.position) && !isDying(this.player)) {
                 const damage = randomBetween(1, HURTS_IN) === 1 ? randomBetween(0, most) : 0;
-                // Prayers do not help: tip.it's guide of 22 July 2006. Lost City has Protect from Missiles take the pickaxe's most to 10
                 dealDamage(this.player, { damage, atOnce: true });
             }
         }
