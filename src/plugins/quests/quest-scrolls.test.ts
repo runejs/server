@@ -1,5 +1,6 @@
 import { readdirSync } from 'fs';
 import { join } from 'path';
+import type { Player } from '@engine/world/actor/player/player';
 import { type Quest, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 
 /**
