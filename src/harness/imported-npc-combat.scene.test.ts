@@ -204,9 +204,8 @@ describe.each([
     ['a Ket-Zek', 'rs:ket_zek', 2647, 99],
     // Weak enough to be set upon by a level-23 wizard (an aggressive NPC leaves alone players over twice its level)
     ['a later dark wizard', 'rs:dark_wizard:3242', 711, 40],
-    // Pest Control's two shooters are after the Void Knight, and turn on a player who strikes them
-    ['a Torcher', 'rs:torcher', 3882, 99, 'Torcher'],
-    ['a Defiler', 'rs:defiler', 3920, 99, 'Defiler'],
+    ['a Torcher', 'rs:torcher', 3882, 99],
+    ['a Defiler', 'rs:defiler', 3920, 99],
     // Not aggressive: the player strikes first, and it fights back
     ['a pyrefiend', 'rs:pyrefiend', 1582, 99, 'Pyrefiend'],
     // r231: a ranged blow from beside the player, nothing flying
