@@ -78,3 +78,43 @@ describe('Karil shooting at a player four tiles off', () => {
         expect(seen.some(o => o.type === 'message.PlaySound' && o.soundId === SHOT)).toBe(false);
     });
 });
+
+/** A battle mage's god spell, hit and missed, as OSRS records the Mage Arena's (3344 t4258, t4192, t4824; 4155 t1869): heard at once, seen after 64 cycles. */
+describe.each([
+    ['Zamorak', 'rs:battle_mage_zamorak', { id: 78, height: 0 }, 1655, 1654],
+    ['Saradomin', 'rs:battle_mage_saradomin', { id: 76, height: 128 }, 1659, 1656],
+    ['Guthix', 'rs:battle_mage_guthix', { id: 77, height: 96 }, 1653, 1652],
+])('a battle mage of %s', (_, key, impact, hits, misses) => {
+    const SPLASH = { id: 85, height: 124 };
+    let scene: Scene;
+    /** Each spell on the player as told in its tick: the graphic with the sounds of the gods. */
+    const spells = new Set<string>();
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 1654 });
+        scene.placePlayer({ at: AT, skills: { hitpoints: 99, defence: 60, magic: 60 }, settings: { autoRetaliateEnabled: false } });
+        scene.removeNpcsInView(AT);
+        const mage = (await scene.spawnNpc(key, { x: AT.x + 4, y: AT.y }, 'WEST', { respawn: false })) as Npc;
+        const { time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        turnOn(mage, me);
+        for (let tick = 0; tick < 400 && spells.size < 2; tick++) {
+            me.skills.setHitpoints(99);
+            const { observations } = await time.advance(1);
+            const heard = observations.filter(
+                ({ type, soundId }) => type === 'message.PlaySound' && [227, hits, misses].includes(Number(soundId)),
+            );
+            for (const { id, height, delay } of observations.filter(({ type }) => type === 'self.graphic')) {
+                spells.add(JSON.stringify([{ id, height }, delay, heard.map(sound => [sound.soundId, sound.delay])]));
+            }
+        }
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it("is heard as it casts, a miss with its god's own sound", () => {
+        expect(spells).toEqual(new Set([JSON.stringify([impact, 64, [[hits, 0]]]), JSON.stringify([SPLASH, 64, [[misses, 0]]])]));
+    });
+});

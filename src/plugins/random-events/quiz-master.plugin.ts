@@ -157,6 +157,7 @@ addRandomEvent(
             const { player } = stay;
             // It ends with the stay
             sits(stay).catch(() => undefined);
+            await stay.ticks(1);
             player.sendMessage('Answer four questions correctly in a row to be teleported back where you came from.');
             await stay.ticks(3);
             await says(stay, 'WELCOME to the GREATEST QUIZ SHOW in the entire of Gielinor!', 3);

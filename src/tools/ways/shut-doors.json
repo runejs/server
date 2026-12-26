@@ -42,6 +42,11 @@
         "Merlin's workshop, until the Holy Grail, which is not built": [24],
         "Rellekka's mine, until The Fremennik Trials, which is not built": [4311, 4312],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
+        "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
+            3, 37, 47, 48, 89, 90, 94, 95, 99, 102, 166, 167, 1991, 2032, 2054, 2058, 2060, 2184, 2446, 2526, 2624, 2625, 2626, 2627, 2628,
+            2673, 2674, 2706, 2861, 3390, 3391, 3743, 3745, 3746, 3747, 5172, 5174, 12816, 12817
+        ],
+        "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "Keep Le Faye's front door, from outside: whoever is in can let themselves out": [71, 72],
         "The trolls' stronghold: its storeroom, whose keys a quest gives, and its secret door, until one has come out by it": [3762, 3810],
         "The Gift of Peace in the Stronghold of Security: a chest, which gives its reward and lets nobody through": [16135],

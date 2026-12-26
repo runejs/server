@@ -93,9 +93,7 @@ const talkToAbbot: npcInteractionActionHandler = async ({ player, npc }) => {
 };
 
 const inSight = (player: Player, keys: string[]): Npc | undefined =>
-    activeWorld
-        .findNearbyNpcs(player.position, IN_SIGHT, player.instance.instanceId)
-        .find(npc => keys.includes(npc.key) && npc.position.level === player.position.level);
+    activeWorld.findNearbyNpcs(player.position, IN_SIGHT * 2 + 1, player.instance.instanceId).find(npc => keys.includes(npc.key));
 
 const climb: objectInteractionActionHandler = async ({ player }) => {
     if (isOfTheOrder(player)) {

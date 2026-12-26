@@ -9,7 +9,16 @@ const nearby: Player[] = [];
 
 // A boss four tiles across, as General Graardor is
 jest.mock('@engine/config/config-handler', () => ({ findItem: jest.fn(), findNpc: jest.fn(() => ({ rendering: { boundary: 4 } })) }));
-jest.mock('@engine/world', () => ({ activeWorld: { findNearbyPlayers: () => nearby } }));
+jest.mock('@engine/world', () => ({
+    activeWorld: {
+        findNearbyPlayers: ({ x, y, level }: Position, side: number) =>
+            nearby.filter(
+                ({ position }) =>
+                    position.level === level &&
+                    [position.x - x, position.y - y].every(off => off >= -Math.floor(side / 2) && off < side - Math.floor(side / 2)),
+            ),
+    },
+}));
 
 describe("an NPC's area attack", () => {
     const boss = () => {
