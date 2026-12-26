@@ -6186,9 +6186,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6196,11 +6196,34 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:warrior_guild_token",
+                "frequency": "always",
+                "amount": 5
+            },
+            {
+                "itemKey": "rs:bronze_full_helm",
+                "frequency": "9/10",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_platebody",
+                "frequency": "9/10",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:bronze_platelegs",
+                "frequency": "9/10",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it, 12 October 2006 (the tokens); OSRS wiki \"Animated Bronze Armour\" of today (what is lost, and how often)"
     },
     "rs:animated_iron_armour": {
         "cache": {
@@ -6241,9 +6264,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6251,8 +6274,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6320,9 +6343,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6330,8 +6353,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6399,9 +6422,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6409,8 +6432,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6477,9 +6500,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6487,8 +6510,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6529,7 +6552,67 @@
             "options": [null, "Attack", null, null, null],
             "colours": [[61, 21662], [41, 21776], [24, 22026], [37, 21776], [7110, 21660], [6550, 22406]],
             "render_priority": true
-        }
+        },
+        "killable": true,
+        "skills": {
+            "hitpoints": 99,
+            "attack": 99,
+            "strength": 99,
+            "defence": 99,
+            "ranged": 1,
+            "magic": 1
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 4,
+            "strength": 5
+        },
+        "defensive_stats": {
+            "stab": 50,
+            "slash": 25,
+            "crush": 19,
+            "magic": 400,
+            "ranged": 400
+        },
+        "animations": {
+            "attack": 406,
+            "defend": 410,
+            "death": 4167
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 1,
+            "sounds": {
+                "attack": 2502,
+                "defend": 1979,
+                "death": 512
+            }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:warrior_guild_token",
+                "frequency": "always",
+                "amount": 30
+            },
+            {
+                "itemKey": "rs:adamant_full_helm",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:adamant_platebody",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:adamant_platelegs",
+                "frequency": "always",
+                "amount": 1
+            }
+        ],
+        "drop_source": "tip.it, 12 October 2006 (the tokens); OSRS wiki \"Animated Adamant Armour\" of today (what is lost, and how often)"
     },
     "rs:animated_rune_armour": {
         "cache": {
@@ -6570,9 +6653,9 @@
             "ranged": 400
         },
         "animations": {
-            "attack": 422,
-            "defend": 425,
-            "death": 836
+            "attack": 386,
+            "defend": 388,
+            "death": 4167
         },
         "combat": {
             "type": "melee",
@@ -6580,8 +6663,8 @@
             "aggressive": true,
             "aggression_radius": 1,
             "sounds": {
-                "attack": 2566,
-                "defend": 513,
+                "attack": 2549,
+                "defend": 1979,
                 "death": 512
             }
         },
@@ -6767,11 +6850,270 @@
                 "amount": 1
             },
             {
+                "itemKey": "rs:black_knife",
+                "frequency": "16/100",
+                "amount": 4,
+                "amountMax": 13,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_chainbody",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_2h_sword",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_chainbody",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_dagger",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_mace",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_sword",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_2h_sword",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_med_helm",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_2h_sword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_dagger",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_longsword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_mace",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_sword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_longsword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_dagger",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_2h_sword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "31/100",
+                "amount": 3,
+                "amountMax": 102,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/100",
+                "amount": 5,
+                "amountMax": 204,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "3/100",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/100",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/765",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/800",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/1139.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/1663.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/3082.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/3613.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/8061.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/838.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/1232.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/1871.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/2687.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/3881.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/5822.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/8733.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/11644.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/20960",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/26200",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/34933.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/52400",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/104800",
+                "amount": 1,
+                "group": "main"
+            },
+            {
                 "maker": "rs:clue_scroll_hard",
                 "frequency": "1/512"
             }
         ],
-        "drop_source": "Its clue scroll is one of level 3 (by tip.it, 12 October 2006; UNVERIFIED (MF-95): 1 in 512 is OSRS's of today); the rest of what it leaves is not written yet"
+        "drop_source": "What: tip.it, 12 October 2006, monsters 758 and 759; how often: OSRS wiki \"Cyclops\" of today, one table for both levels (UNVERIFIED (WG-48, MF-95): a count of 2006-07 would settle it). Tip.it's iron full helm, water and mind runes and steel arrows of the smaller one have no rate anywhere and are left out, and so are the wiki's seeds that tip.it does not name. The defenders are the guild's plugin's"
     },
     "rs:cyclops:4292": {
         "cache": {
@@ -6824,7 +7166,278 @@
                 "defend": 451,
                 "death": 450
             }
-        }
+        },
+        "drop_table": [
+            {
+                "itemKey": "rs:bones_big",
+                "frequency": "always",
+                "amount": 1
+            },
+            {
+                "itemKey": "rs:black_knife",
+                "frequency": "16/100",
+                "amount": 4,
+                "amountMax": 13,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_chainbody",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_2h_sword",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:iron_chainbody",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_dagger",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_mace",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_sword",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_battleaxe",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_2h_sword",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_longsword",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:steel_med_helm",
+                "frequency": "2/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_2h_sword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_dagger",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mithril_longsword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_mace",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_sword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_longsword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:black_dagger",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:adamant_2h_sword",
+                "frequency": "1/100",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "31/100",
+                "amount": 3,
+                "amountMax": 102,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:coins",
+                "frequency": "10/100",
+                "amount": 5,
+                "amountMax": 204,
+                "group": "main"
+            },
+            {
+                "table": "rs:herb_drop_table",
+                "frequency": "3/100",
+                "group": "main"
+            },
+            {
+                "table": "rs:gem_drop_table",
+                "frequency": "2/100",
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:limpwurt_seed",
+                "frequency": "1/765",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:strawberry_seed",
+                "frequency": "1/800",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:jangerberry_seed",
+                "frequency": "1/1139.1",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:watermelon_seed",
+                "frequency": "1/1663.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:whiteberry_seed",
+                "frequency": "1/3082.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:mushroom_spore",
+                "frequency": "1/3613.8",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:poison_ivy_seed",
+                "frequency": "1/8061.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:marrentill_seed",
+                "frequency": "1/838.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:tarromin_seed",
+                "frequency": "1/1232.9",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:harralander_seed",
+                "frequency": "1/1871.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:ranarr_seed",
+                "frequency": "1/2687.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:toadflax_seed",
+                "frequency": "1/3881.5",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:irit_seed",
+                "frequency": "1/5822.2",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:avantoe_seed",
+                "frequency": "1/8733.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:kwuarm_seed",
+                "frequency": "1/11644.4",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:snapdragon_seed",
+                "frequency": "1/20960",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:cadantine_seed",
+                "frequency": "1/26200",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:lantadyme_seed",
+                "frequency": "1/34933.3",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:dwarf_weed_seed",
+                "frequency": "1/52400",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "itemKey": "rs:torstol_seed",
+                "frequency": "1/104800",
+                "amount": 1,
+                "group": "main"
+            },
+            {
+                "maker": "rs:clue_scroll_hard",
+                "frequency": "1/512"
+            }
+        ],
+        "drop_source": "What: tip.it, 12 October 2006, monsters 758 and 759; how often: OSRS wiki \"Cyclops\" of today, one table for both levels (UNVERIFIED (WG-48, MF-95): a count of 2006-07 would settle it). Tip.it's iron full helm, water and mind runes and steel arrows of the smaller one have no rate anywhere and are left out, and so are the wiki's seeds that tip.it does not name. The defenders are the guild's plugin's"
     },
     "rs:lidio": {
         "cache": {

@@ -676,7 +676,6 @@
         "rs:zombie_swab:2847 talk-to",
         "rs:zombie_swab:2848 talk-to"
     ],
-    "Scorpion Catcher, which is not built": ["rs:thormac talk-to"],
     "Sea Slug, which is not built": [
         "rs:bailey talk-to",
         "rs:caroline talk-to",

@@ -372,6 +372,7 @@ const telegrab =
         if (added) {
             worldItem.instance.despawnWorldItem(worldItem);
             player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, added.slot, added.item);
+            worldItem.onTaken?.(player);
         }
         pause(player, 1);
     };

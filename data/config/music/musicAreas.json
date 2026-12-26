@@ -204,6 +204,28 @@
             ]
         },
         {
+            "name": "Warriors' Guild, floor 1: its rooms reach a row farther south than the ground floor's walls",
+            "song": "rs:warriors_guild",
+            "box": {
+                "x": 2838,
+                "y": 3536,
+                "w": 40,
+                "h": 21
+            },
+            "level": 1
+        },
+        {
+            "name": "Warriors' Guild, floor 2: its rooms reach a row farther south than the ground floor's walls",
+            "song": "rs:warriors_guild",
+            "box": {
+                "x": 2838,
+                "y": 3536,
+                "w": 40,
+                "h": 21
+            },
+            "level": 2
+        },
+        {
             "name": "Witchaven",
             "song": "rs:the_mollusc_menace",
             "polygon": [

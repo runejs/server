@@ -21,6 +21,15 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [9038, 9040],
         [9039, 9041],
     ],
+    'minigames/warriors-guild/entrance.ts': [
+        [15653, 15655],
+        [15647, 15649],
+        [15650, 15652],
+        [15641, 15643],
+        [15644, 15646],
+        [15658, 15659],
+        [15660, 15661],
+    ],
     'npcs/al-kharid/shantay-pass.plugin.ts': [[2692, 1541]],
     'npcs/legends-guild/guards.plugin.ts': [
         [2391, 1562],
@@ -124,6 +133,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [3490, 3492],
     ],
     'quests/prince-ali-rescue/jail-door.ts': [[2881, 1541]],
+    'quests/scorpion-catcher/scorpions.ts': [[2117, 1631]],
     'quests/shield-of-arrav/black-arm-hideout.ts': [[2399, 1532]],
     'quests/shield-of-arrav/phoenix-hideout.ts': [
         [2397, 1532],
