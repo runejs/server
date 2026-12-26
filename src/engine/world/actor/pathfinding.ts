@@ -448,10 +448,20 @@ export class Pathfinding {
         const corner2 = this.findLocalCornerChunk(initialX, initialY + offsetY, origin);
 
         return (
+            !this.isBlockedFloor(initialX + offsetX, initialY, origin.level) &&
+            !this.isBlockedFloor(initialX, initialY + offsetY, origin.level) &&
             this.movementPermitted(instance, destinationGlobalChunk, destinationLocalX, destinationLocalY, destMask) &&
             this.movementPermitted(instance, corner1.chunk, corner1.localX, corner1.localY, cornerMask1) &&
             this.movementPermitted(instance, corner2.chunk, corner2.localX, corner2.localY, cornerMask2)
         );
+    }
+
+    /**
+     * Whether the floor itself (water, say) lets nobody onto it. A diagonal step is stopped by it on either corner, as by a wall: the client's
+     * map and rsmod's keep it among the flags that their masks test, ours does not.
+     */
+    private isBlockedFloor(x: number, y: number, level: number): boolean {
+        return activeWorld.chunkManager.getTile(new Position(x, y, level))?.blocked === true;
     }
 
     public findLocalCornerChunk(cornerX: number, cornerY: number, origin: Position): { localX: number; localY: number; chunk: Chunk } {
