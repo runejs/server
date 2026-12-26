@@ -17,6 +17,8 @@ describe('Family Crest', () => {
     const VARP = 148;
     const PLAY = 1_200_000;
     const LEVER_SOUND = 2400;
+    /** By its number: an empty one is "Rocks" to be mined as well. */
+    const GOLD_ROCK = 2099;
     const PULLS = 834;
     const JEWELLERY = 446;
     const SPELLBOOK = 192;
@@ -201,7 +203,7 @@ describe('Family Crest', () => {
             for (let mined = 0; mined < 2; mined++) {
                 for (let tries = 0; tries < 10 && walker.count('rs:perfect_gold_ore') <= mined; tries++) {
                     whole();
-                    await walker.use('Rocks', 'Mine');
+                    await walker.use(GOLD_ROCK, 'Mine');
                     await walker.step(12);
                 }
                 expect(walker.count('rs:perfect_gold_ore')).toBe(mined + 1);
