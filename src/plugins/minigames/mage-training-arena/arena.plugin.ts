@@ -1,10 +1,11 @@
+import type { areaEnterActionHandler } from '@engine/action/pipe/area-enter.action';
 import type { areaLeaveActionHandler } from '@engine/action/pipe/area-leave.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerDeathRulesActionHandler } from '@engine/action/pipe/player-death-rules.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import type { spawnedItemInteractionHandler } from '@engine/action/pipe/spawned-item-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
-import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
+import { dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
@@ -54,17 +55,11 @@ const enter: objectInteractionActionHandler = ({ player, object }) => {
 /**
  * Whether they go all the same, having been warned.
  *
- * UNVERIFIED (MTA-13): the words, which are ours; that one is warned is Jagex's (2334). A film of 2006-07 of it would settle them.
+ * UNVERIFIED (MTA-13): how they are asked, a box and then yes or no. A film of 2006-07 of it would settle it.
  */
 const goesAllTheSame = async (player: Player, warning: string): Promise<boolean> => {
     let goes = false;
-    await dialogue(
-        [player],
-        [
-            text => `${warning} You will lose them if you leave now.`,
-            options => titled('Leave the room?', ['Yes.', [execute(() => (goes = true))], 'No.', []]),
-        ],
-    );
+    await dialogue([player], [text => warning, options => ['Yes.', [execute(() => (goes = true))], 'No.', []]]);
     return goes;
 };
 
@@ -73,6 +68,23 @@ const exit: objectInteractionActionHandler = async ({ player }) => {
     const warning = room?.warnsOf?.(player);
     if (room && (!warning || (await goesAllTheSame(player, warning))) && roomAt(player.position) === room) {
         player.teleport(room.out.copy());
+    }
+};
+
+/** Puts one who is in a room, and has no part in it, at the entrance. */
+const toEntrance = (player: Player): void => {
+    if (!player.hasLeft && roomAt(player.position)?.has(player) === false) {
+        player.teleport(ENTRANCE.copy());
+    }
+};
+
+/**
+ * Somebody is in a room who did not come by its portal: a random event had taken them out of it, and has brought them back to where they stood.
+ * It is over for them, and they stand at the entrance.
+ */
+const strayed: areaEnterActionHandler = ({ player, to }) => {
+    if (roomAt(to)?.has(player) === false) {
+        void schedule(1).then(() => toEntrance(player));
     }
 };
 
@@ -102,13 +114,11 @@ const onLogin: playerInitActionHandler = ({ player }) => {
         return;
     }
     if (hitpointsOf(player) === 0) {
+        // They left the world as they died
+        roomAt(player.position)?.dies?.(player);
         revive(player);
     }
-    void schedule(1).then(() => {
-        if (roomAt(player.position)) {
-            player.teleport(ENTRANCE.copy());
-        }
-    });
+    void schedule(1).then(() => toEntrance(player));
 };
 
 const observes: spawnedItemInteractionHandler = ({ player, worldItem }) => void observe(player, worldItem);
@@ -137,6 +147,7 @@ export default {
             handler: enter,
         },
         { type: 'object_interaction', objectIds: EXIT_PORTAL, options: 'enter', walkTo: true, scriptArriveDelay: true, handler: exit },
+        { type: 'area_enter', areas: allRooms().flatMap(({ areas }) => areas), handler: strayed },
         { type: 'area_leave', areas: allRooms().flatMap(({ areas }) => areas), handler: left },
         { type: 'player_death_rules', handler: deathRules },
         { type: 'spawned_item_interaction', itemIds: STATUE, options: 'observe', walkTo: false, handler: observes },

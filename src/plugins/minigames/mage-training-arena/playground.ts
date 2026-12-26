@@ -55,7 +55,9 @@ const FREE_ONE_IN = 2;
 
 const FINDS = { movement: 3032, sound: 'rs:sound/cupboard_open' };
 const DEPOSITS = { movement: 832, sound: 'rs:sound/coins_jingle_1' };
-const COINS = 'rs:coins';
+/** The coins made in here are the 435's own for it (8890, Jagex's `magictraining_coins`), which cannot be traded; the bank pays in real ones. */
+const COINS = 'rs:coins:8890';
+const REAL_COINS = 'rs:coins';
 const COINS_A_POINT = 100;
 const EXPERIENCE_A_COIN = 2;
 const ONE_BACK_IN = 10;
@@ -141,8 +143,12 @@ export const searchCupboard = ({ player, object, position }: ObjectInteractionAc
 
 /** Low and High Level Alchemy in the playground: as many coins by either, and nothing of one's own (2334). */
 export const convertThing = (player: Player, { spell, item, slot, canCast, cast }: ItemSpell): boolean => {
-    if (!inside.has(player) || !['rs:low_alch', 'rs:high_alch'].includes(spell) || item.itemId === gameId(COINS)) {
+    if (!inside.has(player) || !['rs:low_alch', 'rs:high_alch'].includes(spell)) {
         return false;
+    }
+    if ([COINS, REAL_COINS].some(coins => gameId(coins) === item.itemId)) {
+        player.sendMessage('Coins are already made of gold.');
+        return true;
     }
     const thing = THINGS.find(each => gameId(each.item) === item.itemId);
     if (!thing) {
@@ -184,20 +190,21 @@ export const depositCoins = (player: Player): void => {
     player.removeFirstItem(COINS);
     player.playAnimation(DEPOSITS.movement);
     player.playSound(DEPOSITS.sound);
-    earn(player, 'alchemist', points);
+    // What a full hat has no room for is not earned
+    const earned = earn(player, 'alchemist', points);
     player.skills.addExp('magic', experience);
     kept.coins = Math.min(MOST_BACK, (kept.coins ?? 0) + back);
     const inWords = (amount: number): string => amount.toLocaleString('en-US');
-    player.sendMessage(
-        `You've just deposited ${inWords(coins)} coins, earning you ${points} Alchemist Pizazz Points and ${inWords(experience)} magic XP. So far you're taking ${inWords(kept.coins)} coins as a reward when you leave!`,
-    );
+    // A box, as recorded
+    const line = `You've just deposited ${inWords(coins)} coins, earning you ${earned} Alchemist Pizazz Points and ${inWords(experience)} magic XP. So far you're taking ${inWords(kept.coins)} coins as a reward when you leave!`;
+    void dialogue([player], [text => line]);
     showPanel(player);
 };
 
 /** Pays what the collector owes into the bank, once; what finds no room there stays owed. */
 const payBack = (player: Player): void => {
     const kept = keptOf(player);
-    if (kept.coins && player.bank.add({ itemId: gameId(COINS), amount: kept.coins })) {
+    if (kept.coins && player.bank.add({ itemId: gameId(REAL_COINS), amount: kept.coins })) {
         player.sendMessage(`You've been awarded ${kept.coins.toLocaleString('en-US')} coins straight into your bank as a reward!`);
         kept.coins = 0;
     }
@@ -211,9 +218,9 @@ export const PLAYGROUND: Room = {
     areas: [{ x: 3328, y: 9600, w: 64, h: 64, level: 2 }],
     out: new Position(3363, 3320, 0),
     leaves: [...THINGS.map(({ item }) => item), COINS],
-    notWith: { isOne: itemId => itemId === gameId(COINS), called: 'coins' },
-    /** "You will be warned when you try to exit too" (2334), with coins not deposited. */
-    warnsOf: player => (player.inventory.has(COINS) ? 'You have coins that you have not deposited.' : null),
+    notWith: { isOne: itemId => itemId === gameId(REAL_COINS), called: 'coins' },
+    /** "You will be warned when you try to exit too" (2334), in the words that the RuneScape wiki has on 24 November 2007. */
+    warnsOf: player => (player.inventory.has(COINS) ? 'You still have coins in your inventory, do you still want to leave?' : null),
     begin: player => {
         inside.add(player);
         player.teleport(new Position(3363, 9623, 2));
@@ -221,6 +228,7 @@ export const PLAYGROUND: Room = {
         showPanel(player);
         void keepChanging();
     },
+    has: player => inside.has(player),
     end: player => {
         inside.delete(player);
         payBack(player);

@@ -9,7 +9,9 @@ import { quester } from './util/quester';
 
 /** The Mage Training Arena's Alchemists' Playground: Jagex's manual, article 2334 (9 December 2006), and an OSRS recording (1757). */
 describe("the Alchemists' Playground", () => {
-    const COINS = 'rs:coins';
+    /** The arena's own, which cannot be traded; and those the bank pays in. */
+    const COINS = 'rs:coins:8890';
+    const REAL_COINS = 'rs:coins';
     const MAGIC_TAB = 6;
     const HIGH_ALCHEMY = (192 << 16) | 26;
     const PANEL = 194;
@@ -87,9 +89,9 @@ describe("the Alchemists' Playground", () => {
     });
 
     it('lets nobody in with coins', async () => {
-        q.give({ [COINS]: 10 });
+        q.give({ [REAL_COINS]: 10 });
         expect(await enters()).toEqual(["You can't take coins into the Alchemists' Playground."]);
-        q.me().removeFirstItem(COINS);
+        q.me().removeFirstItem(REAL_COINS);
         expect(await enters()).toContain("You've entered the Alchemists' Playground.");
         expect(at()).toEqual([3363, 9623, 2]);
         expect(await overlay()).toBe(PANEL);
@@ -159,30 +161,31 @@ describe("the Alchemists' Playground", () => {
     }, 120_000);
 
     it('pays for coins in the collector at once, and a tenth of them into the bank as one leaves', async () => {
-        const inBank = (): number => q.me().bank.amount(gameId(COINS));
+        const inBank = (): number => q.me().bank.amount(gameId(REAL_COINS));
         q.give({ [COINS]: 572 - q.held(COINS) });
         const before = { exp: exp(), bank: inBank(), points: pointsOf(q.me()).alchemist };
         await q.goTo({ x: 3364, y: 9649, level: 2 });
         await q.clicks(10734, { x: 3364, y: 9650 }, 'Deposit');
-        expect(await q.told(4)).toContain(
+        await q.until(() => q.me().interfaceState.widgetOpen('chatbox'), 6);
+        expect(await talkThrough(player, time)).toContain(
             "You've just deposited 572 coins, earning you 5 Alchemist Pizazz Points and 1,144 magic XP. So far you're taking 57 coins as a reward when you leave!",
         );
         expect(q.held(COINS)).toBe(0);
         expect(exp() - before.exp).toBe(1_144);
         expect(pointsOf(q.me()).alchemist - before.points).toBe(5);
-        // With more in hand one is warned, and may stay
-        q.give({ [COINS]: 40 });
+        // With more in hand one is warned, and may stay; coins of one's own, won in there, are not the room's
+        q.give({ [COINS]: 40, [REAL_COINS]: 25 });
         await q.goTo({ x: 3363, y: 9624, level: 2 });
         await q.clicks(10782, { x: 3362, y: 9623 }, 'Enter');
         await time.advance(4);
-        expect(await talkThrough(player, time, ['No.'])).toContain('You have coins that you have not deposited.');
+        expect(await talkThrough(player, time, ['No.'])).toContain('You still have coins in your inventory, do you still want to leave?');
         expect(at()[2]).toBe(2);
         await q.clicks(10782, { x: 3362, y: 9623 }, 'Enter');
         await time.advance(4);
         await talkThrough(player, time, ['Yes.']);
         await time.advance(2);
         expect(at()).toEqual([3363, 3320, 0]);
-        expect(q.held(COINS)).toBe(0);
+        expect([q.held(COINS), q.held(REAL_COINS)]).toEqual([0, 25]);
         expect(inBank() - before.bank).toBe(57);
         expect(await overlay()).toBe(-1);
     }, 300_000);

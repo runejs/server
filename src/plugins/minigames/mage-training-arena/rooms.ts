@@ -1,3 +1,4 @@
+import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
@@ -18,12 +19,16 @@ export interface Room {
     out: Position;
     /** What belongs to it and is not carried out, whichever way one goes. */
     leaves: string[];
+    /** Containers that would carry it out: what each is without it. */
+    empties?: Record<string, string>;
     /** What one may not bring into it, and what that is called. */
     notWith?: { isOne: (itemId: number) => boolean; called: string };
     /** What one is warned of who would leave now, or nothing. */
     warnsOf?: (player: Player) => string | null;
     /** Has them in it: brings them to where they stand, and begins. */
     begin: (player: Player) => void;
+    /** Whether they came in by its portal, and it goes on for them. */
+    has: (player: Player) => boolean;
     /** They are gone, or about to be. */
     end: (player: Player) => void;
     /** What dying in it costs, where it costs anything. */
@@ -70,7 +75,12 @@ export const refusalOf = (player: Player, room: Room): string | null => {
 };
 
 /** Takes from the player what belongs to the room. */
-export const leaveThingsBehind = (player: Player, { leaves }: Room): void => {
+export const leaveThingsBehind = (player: Player, { leaves, empties = {} }: Room): void => {
+    for (const [filled, empty] of Object.entries(empties)) {
+        for (let slot = player.inventory.findIndex(filled); slot !== -1; slot = player.inventory.findIndex(filled)) {
+            player.inventory.set(slot, { itemId: gameId(empty), amount: 1 });
+        }
+    }
     for (const thing of leaves) {
         while (player.removeFirstItem(thing) !== -1) {
             // The next one

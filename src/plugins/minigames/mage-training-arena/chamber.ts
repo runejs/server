@@ -15,9 +15,12 @@ import type { Room } from './rooms';
  * The Enchanting Chamber: shapes from the piles in its corners become orbs under any enchantment, and the orbs go down the hole in the middle
  * (Jagex's manual, article 2334, 9 December 2006; ticks, sounds and lines of an OSRS recording, 1757).
  *
- * UNVERIFIED (MTA-9): that the shapes towards each tenth and the orbs towards each twentieth are counted from one's coming in, a dragonstone
- * among them; and that nothing is said as the runes are given, which in OSRS come as one leaves since 8 May 2024. A film of 2006-07 of twenty
- * orbs put down the hole would settle it.
+ * "Dragonstones do not count as shapes, and the bonus for the tenth item will be given even if you enchant the incorrect shape" (the RuneScape
+ * wiki, 24 November 2007).
+ *
+ * UNVERIFIED (MTA-9): that the shapes towards each tenth and the orbs towards each twentieth are counted from one's coming in; and that
+ * nothing is said as the runes are given, which in OSRS come as one leaves since 8 May 2024. A film of 2006-07 of twenty orbs put down the
+ * hole would settle it.
  */
 export const ORB = 'rs:orb:6902';
 const DRAGONSTONE = 'rs:dragonstone:6903';
@@ -95,10 +98,10 @@ const keepChanging = async (): Promise<void> => {
 };
 
 /** The points for a shape: its own, the level's with every tenth, and one more for the shape that has the bonus (Jagex's table). */
-export const pointsFor = (
-    level: number,
-    { dragonstone, tenth, hasBonus }: { dragonstone: boolean; tenth: boolean; hasBonus: boolean },
-): number => (dragonstone ? 2 * level : 1) + (tenth ? level : 0) + (hasBonus ? FOR_BONUS_SHAPE : 0);
+export const pointsForShape = (level: number, { tenth, hasBonus }: { tenth: boolean; hasBonus: boolean }): number =>
+    1 + (tenth ? level : 0) + (hasBonus ? FOR_BONUS_SHAPE : 0);
+/** And for a dragonstone, whichever it is. */
+export const pointsForDragonstone = (level: number): number => 2 * level;
 
 /** An enchantment cast on something in the chamber: a shape or one of its dragonstones becomes an orb. */
 export const enchantShape = (player: Player, { spell, item, slot, canCast, cast }: ItemSpell): boolean => {
@@ -122,9 +125,14 @@ export const enchantShape = (player: Player, { spell, item, slot, canCast, cast 
     const { level, experience } = enchantment;
     player.inventory.set(slot, { itemId: gameId(ORB), amount: 1 });
     cast({ experience });
+    if (dragonstone) {
+        earn(player, 'enchantment', pointsForDragonstone(level));
+        showPoints(player);
+        return true;
+    }
     visit.shapes++;
     const hasBonus = shape === bonus;
-    earn(player, 'enchantment', pointsFor(level, { dragonstone, tenth: visit.shapes % BONUS_EVERY === 0, hasBonus }));
+    earn(player, 'enchantment', pointsForShape(level, { tenth: visit.shapes % BONUS_EVERY === 0, hasBonus }));
     if (hasBonus) {
         // UNVERIFIED (MTA-10): one point's wording: recorded is "You get 16 bonus points!", for the 2 of today in a world of eightfold points
         player.sendMessage(`You get ${FOR_BONUS_SHAPE} bonus point!`);
@@ -188,6 +196,7 @@ export const CHAMBER: Room = {
         showBonus(player);
         void keepChanging();
     },
+    has: player => visits.has(player),
     end: player => {
         visits.delete(player);
         player.interfaceState.closeScreenOverlayWidget(PANEL.widgetId);

@@ -100,17 +100,20 @@ describe('the Enchanting Chamber', () => {
         expect(q.held(ORB)).toBe(4);
     }, 240_000);
 
-    it("pays for a dragonstone twice the spell's level, and the level with every tenth", async () => {
-        q.give({ 'rs:dragonstone:6903': 6 });
-        const gained: number[] = [];
-        for (let gem = 0; gem < 6; gem++) {
+    it("pays for a dragonstone twice the spell's level, and the level more with every tenth shape, which it is none of", async () => {
+        q.give({ 'rs:dragonstone:6903': 6, [CUBE.item]: 6 });
+        const gains = async (key: string): Promise<number> => {
             const before = points();
-            await enchants('rs:dragonstone:6903');
-            gained.push(points() - before);
+            const said = await enchants(key);
+            return points() - before - (said.includes('You get 1 bonus point!') ? 1 : 0);
+        };
+        const gained: number[] = [];
+        for (const key of [...Array(6).fill('rs:dragonstone:6903'), ...Array(6).fill(CUBE.item)]) {
+            gained.push(await gains(key));
         }
-        // Four shapes before them: the last is the tenth
-        expect(gained).toEqual([2, 2, 2, 2, 2, 3]);
-    }, 240_000);
+        // Four shapes were enchanted before: the sixth of these is the tenth
+        expect(gained).toEqual([2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 2]);
+    }, 400_000);
 
     it('casts no oftener than every three ticks', async () => {
         q.give({ [CUBE.item]: 1 });
@@ -126,11 +129,11 @@ describe('the Enchanting Chamber', () => {
         await q.goTo({ x: 3365, y: 9640 });
         const runes = (): number => RUNES.reduce((sum, key) => sum + q.held(key), 0);
         const before = { runes: runes(), exp: exp() };
-        expect(q.held(ORB)).toBe(11);
+        expect(q.held(ORB)).toBe(17);
         await q.uses(ORB, 'object:10803@3363,9640');
         await time.advance(4);
-        expect(q.held(ORB)).toBe(10);
-        q.give({ [ORB]: 9 });
+        expect(q.held(ORB)).toBe(16);
+        q.give({ [ORB]: 3 });
         await q.clicks(10803, { x: 3363, y: 9640 }, 'Deposit');
         await time.advance(4);
         expect(q.held(ORB)).toBe(0);

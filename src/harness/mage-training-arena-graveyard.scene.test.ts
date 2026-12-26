@@ -55,7 +55,7 @@ describe('the Creature Graveyard', () => {
     });
 
     it('lets nobody in with bones or with fruit', async () => {
-        for (const key of [BANANA, 'rs:bones', 'rs:big_bones']) {
+        for (const key of [BANANA, 'rs:bones', 'rs:big_bones', 'rs:bananas_5']) {
             q.give({ [key]: 1 });
             expect(await enters()).toEqual(["You can't take any bones, bananas or peaches into the Creature Graveyard."]);
             q.me().removeFirstItem(key);

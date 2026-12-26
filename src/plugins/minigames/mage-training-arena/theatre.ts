@@ -116,16 +116,17 @@ export const bringToMaze = (player: Player): void => {
 const solved = async (player: Player, game: Game, at: Position): Promise<void> => {
     const kept = keptOf(player);
     kept.mazes = (kept.mazes ?? 0) + 1;
-    earn(player, 'telekinetic', POINTS_A_MAZE);
-    player.sendMessage(`Congratulations! You have received ${POINTS_A_MAZE} Telekinetic Pizazz Points!`);
+    // What a full hat has no room for is not received
+    const received = earn(player, 'telekinetic', POINTS_A_MAZE);
+    player.sendMessage(`Congratulations! You have received ${received} Telekinetic Pizazz Points!`);
     if (kept.mazes >= IN_A_ROW) {
         const { points, experience, runes } = FOR_FIVE;
         kept.mazes = 0;
-        earn(player, 'telekinetic', points);
+        const bonus = earn(player, 'telekinetic', points);
         player.skills.addExp('magic', experience);
         giveOrDrop(player, { itemId: gameId(runes.itemId), amount: runes.amount });
         player.sendMessage(
-            `Congratulations on solving five mazes in a row, have ${points} bonus points, ${runes.amount} law runes and extra magic XP!`,
+            `Congratulations on solving five mazes in a row, have ${bonus} bonus points, ${runes.amount} law runes and extra magic XP!`,
         );
     }
     showPanel(player);
@@ -227,6 +228,7 @@ export const THEATRE: Room = {
     out: new Position(3363, 3316, 0),
     leaves: [],
     begin: bringToMaze,
+    has: player => games.has(player),
     end: player => {
         putAway(player);
         player.interfaceState.closeScreenOverlayWidget(PANEL.widgetId);

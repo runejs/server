@@ -22,6 +22,8 @@ import type { Room } from './rooms';
  */
 const BANANA = 'rs:banana';
 const PEACH = 'rs:peach';
+/** Bananas in a basket, one to five. */
+const BASKETS = [1, 2, 3, 4, 5].map(held => `rs:bananas_${held}`);
 const FRUIT: Record<string, string> = { 'rs:bones_to_bananas': BANANA, 'rs:bones_to_peaches': PEACH };
 
 /** The four kinds of bones, and the fruit each becomes (the 435's own window, 196, has the same numbers). */
@@ -255,9 +257,12 @@ export const GRAVEYARD: Room = {
     areas: [{ x: 3328, y: 9600, w: 64, h: 64, level: LEVEL }],
     out: new Position(3365, 3318, 0),
     leaves: [...BONES.map(({ item }) => item), BANANA, PEACH],
+    empties: Object.fromEntries(BASKETS.map(filled => [filled, 'rs:basket'])),
     notWith: {
-        // Whatever can be buried is a bone
-        isOne: itemId => [gameId(BANANA), gameId(PEACH)].includes(itemId) || (findItem(itemId)?.metadata?.prayerBuryXp ?? null) !== null,
+        // Whatever can be buried is a bone; and bananas in a basket are bananas
+        isOne: itemId =>
+            [BANANA, PEACH, ...BASKETS].some(fruit => gameId(fruit) === itemId) ||
+            (findItem(itemId)?.metadata?.prayerBuryXp ?? null) !== null,
         called: 'any bones, bananas or peaches',
     },
     begin: player => {
@@ -267,6 +272,7 @@ export const GRAVEYARD: Room = {
         showPoints(player);
         void keepFalling();
     },
+    has: player => inside.has(player),
     end: player => {
         inside.delete(player);
         player.interfaceState.closeScreenOverlayWidget(PANEL.widgetId);

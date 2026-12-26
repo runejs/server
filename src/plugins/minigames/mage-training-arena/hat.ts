@@ -28,15 +28,17 @@ export const hasHat = (player: Player): boolean => HATS.some(hat => player.hasIt
 /** Whether they have one anywhere at all. */
 export const ownsHat = (player: Player): boolean => hasHat(player) || HATS.some(hat => player.bank.has(hat));
 
-/** Has the hat they wear or carry show what it holds. */
+/** Has their hat show what it holds, wherever it is: worn, carried or in the bank. */
 export const refreshHat = (player: Player, points: Readonly<Points>): void => {
     const right = gameId(hatFor(points));
     const wrong = HATS.map(gameId).filter(id => id !== right);
-    player.inventory.items.forEach((item, slot) => {
-        if (item && wrong.includes(item.itemId)) {
-            player.inventory.set(slot, { itemId: right, amount: 1 });
-        }
-    });
+    for (const container of [player.inventory, player.bank]) {
+        container.items.forEach((item, slot) => {
+            if (item && wrong.includes(item.itemId)) {
+                container.set(slot, { ...item, itemId: right });
+            }
+        });
+    }
     const worn = player.equipment.items[HEAD];
     if (worn && wrong.includes(worn.itemId)) {
         player.equipment.set(HEAD, { itemId: right, amount: 1 });
