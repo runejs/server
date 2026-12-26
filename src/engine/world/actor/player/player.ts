@@ -985,6 +985,13 @@ export class Player extends Actor {
 
     /** How much work is under way that levels are told after. */
     private levelsWaitFor = 0;
+    /** How many levels have been gained whose box has not come yet. */
+    private levelsToTell = 0;
+
+    /** Whether a level's box stands, or is about to: two gained at once are told one after the other. */
+    public get hearsOfALevel(): boolean {
+        return this.interfaceState.tellsOfALevel || (this.levelsToTell > 0 && this.levelsWaitFor === 0);
+    }
 
     /**
      * Work whose levels are told when all of it is over: the bars hammered at one choosing, and jewellery, for which Lost City's scripts
@@ -1024,6 +1031,9 @@ export class Player extends Actor {
         const closings = this.interfaceState.closed.subscribe(() => {
             closedIn = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
         });
+        if (isOfALevel) {
+            this.levelsToTell++;
+        }
         try {
             if (wait === 0 && this.goesOnFromPause) {
                 // The rest of the script's step first
@@ -1048,6 +1058,9 @@ export class Player extends Actor {
             return;
         } finally {
             closings.unsubscribe();
+            if (isOfALevel) {
+                this.levelsToTell--;
+            }
         }
         show();
     }

@@ -263,6 +263,7 @@ describe('TickQueue', () => {
         };
         const levelBox = (isOpen: boolean): void => {
             Object.assign((actor as Player).interfaceState, { tellsOfALevel: isOpen });
+            Object.assign(actor, { hearsOfALevel: isOpen });
         };
 
         it('should have the batch wait while the box stands, and take its turn as soon as it is read', async () => {

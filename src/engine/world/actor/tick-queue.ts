@@ -17,13 +17,13 @@ export enum QueueType {
     WEAK = 'weak',
 
     /**
-     * A turn of a batch, several made at one choosing: weak, but a level gained does not end it. It waits while the level's box stands, and
-     * the box of what the level opens after it, with its time running on, so that it is taken as soon as they are read. A step or another
-     * click ends it as it ends all weak work.
+     * A turn of a batch, several made at one choosing, or of gathering: weak, but a level gained does not end it. It waits while the level's
+     * box stands, and the box of what the level opens after it, and for the box of a second level, with its time running on, so that it is
+     * taken as soon as they are read. A step or another click ends it as it ends all weak work.
      *
      * UNVERIFIED (CW-124): that it waits under the box, Lost City 377's cooking alone; two films (Pa_BfSX1qmI, 4 November 2006; WJ2gW6dx_vo,
      * 10 April 2007) show that a batch outlives the level, and would fit a batch that goes on underneath too. The picture of the first of
-     * them, from 1:34 to 1:46, would settle it.
+     * them, from 1:34 to 1:46, would settle it; for gathering, which no film shows, that of ghfKpXe7N5s (3 July 2007) from 2:59 to 3:15.
      */
     BATCH = 'batch',
 
@@ -334,7 +334,7 @@ export class TickQueue {
                 return false;
             }
 
-            if (task.type === QueueType.BATCH && this.actor.interfaceState.tellsOfALevel) {
+            if (task.type === QueueType.BATCH && this.actor.hearsOfALevel) {
                 return false;
             }
 

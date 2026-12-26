@@ -194,7 +194,7 @@ const wait = async (player: Player, ticks: number): Promise<boolean> => {
         return true;
     }
     try {
-        await player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
+        await player.tickQueue.requestTicks({ ticks, type: QueueType.BATCH });
         return true;
     } catch {
         return false;
@@ -274,6 +274,9 @@ const fishAt = async (player: Player, method: Method, stillThere: () => boolean,
             if (!(await cast(now))) {
                 return;
             }
+        } else if (!(await until(now + 1))) {
+            // The rest is counted from the tick after the try, as in Lost City's scripts: from when it is read, if a level's box holds it
+            break;
         }
     }
     player.stopAnimation();
