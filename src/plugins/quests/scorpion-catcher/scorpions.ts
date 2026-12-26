@@ -12,7 +12,7 @@ const WALL_SWUNG = 1631;
 
 export const pickUp: npcInteractionActionHandler = ({ player }) => {
     player.sendMessage('The scorpion stings you!');
-    dealDamage(player, STING);
+    dealDamage(player, { damage: STING });
 };
 
 /** Into the cage, whatever is in it already; Lost City's list for the first forgets the cage of the first and the third. */

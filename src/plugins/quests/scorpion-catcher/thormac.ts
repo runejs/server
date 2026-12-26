@@ -121,7 +121,7 @@ const howGoes = (player: Player): DialogueTree => {
     }
     return hasACage(player)
         ? [...asked, ...notYet()]
-        : [asked, options => [`I've lost my cage.`, [leadTo(lostCage)], `I've not caught all the scorpions yet.`, [leadTo(notYet)]]];
+        : [...asked, options => [`I've lost my cage.`, [leadTo(lostCage)], `I've not caught all the scorpions yet.`, [leadTo(notYet)]]];
 };
 
 const thankful = (player: Player): DialogueTree => [
