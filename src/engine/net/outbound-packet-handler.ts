@@ -1,6 +1,7 @@
 import type { Socket } from 'net';
 import { xteaRegions } from '@engine/config/config-handler';
 import { Packet, PacketType } from '@engine/net/packet';
+import { nextMessageNumber } from '@engine/net/private-message-number';
 import { keyedMapSquares } from '@engine/net/region-keys';
 import type { SocialPlayer } from '@engine/social/social';
 import { stringToLong } from '@engine/util/strings';
@@ -58,8 +59,6 @@ const soundsBeyond = new Set<number>();
  * A helper class for sending various network packets back to the game client.
  */
 export class OutboundPacketHandler {
-    private static privateMessageCounter: number = Math.floor(Math.random() * 100000000);
-
     private readonly player: Player;
     private socket: Socket;
     private updatingQueue: Buffer[];
@@ -140,7 +139,7 @@ export class OutboundPacketHandler {
         const packet = new Packet(51, PacketType.DYNAMIC_SMALL);
         packet.put(stringToLong(sender.username.toLowerCase()), 'LONG');
         packet.put(32767, 'SHORT');
-        packet.put(OutboundPacketHandler.privateMessageCounter++, 'INT24');
+        packet.put(nextMessageNumber(), 'INT24');
         packet.put(sender.rights);
         packet.putBytes(Buffer.from(message));
         this.queue(packet);
