@@ -9,13 +9,14 @@ import { coinsHeld, payCoins } from '@plugins/travel/fare';
 import { plainTalk } from './plain-talk';
 
 /**
- * People at their posts, by the OSRS wiki's transcripts but for the first: the dwarves' guards at the mine, before Dwarf Cannon, which is
- * not built (Lost City 377's mcannonguard.rs2); the lookout on the roof of Port Sarim's jail (Guard (Port Sarim), rev 14898704); the Black
- * Knight Captain in his fortress (rev 15366336); Ruantun under Draynor Manor (rev 15095302, and recorded where one asks for his anvil, OSRS
- * 321 t3826 to t3832; the server of 2009 has all of it); the fighters of the Bedabin camp (rev 14289177); Lucy, who serves upstairs of
- * Seers' Village's Party Room (rev 15127544).
+ * People at their posts, by the OSRS wiki's transcripts but for two: the dwarves' guards at the mine, before Dwarf Cannon, which is not
+ * built (Lost City 377's mcannonguard.rs2), and Lucy, who serves over the bar upstairs of Seers' Village's Party Room (its
+ * partyroom_lucy.rs2, faces too; OSRS had the same words until it dropped the "sir" and "ma'am"). The others: the lookout on the roof of
+ * Port Sarim's jail (Guard (Port Sarim), rev 14898704); the Black Knight Captain in his fortress (rev 15366336); Ruantun under Draynor Manor
+ * (rev 15095302, and recorded where one asks for his anvil, OSRS 321 t3826 to t3832; the server of 2009 has all of it); the fighters of the
+ * Bedabin camp (rev 14289177).
  *
- * UNVERIFIED (CW-122): that the lookout, the captain, the fighters and Lucy said this in 2006, and every face but Ruantun's. A film of 2005
+ * UNVERIFIED (CW-122): that the lookout, the captain and the fighters said this in 2006, and their faces. A film of 2005
  * to 2007 would settle it.
  */
 const mineGuard: DialogueTree = [
@@ -157,10 +158,11 @@ const serveBeer = async ({ player, npc }: NpcInteractionAction): Promise<void> =
     payCoins(player, BEER_PRICE);
     giveOrDrop(player, { itemId: gameId(BEER), amount: 1 });
 };
-const lucy: DialogueTree = [
+const OVER_THE_BAR = 2;
+const lucy = ({ appearance }: Player): DialogueTree => [
     npc => [Mood.happy, `Hi! I'm Lucy. Welcome to the Party Room!`],
     player => [Mood.happy, `One beer please Lucy!`],
-    npc => [Mood.happy, `Coming right up! That's two gold please.`],
+    npc => [Mood.happy, `Coming right up ${appearance.gender === 0 ? 'sir' : `ma'am`}! That's two gold please.`],
 ];
 
 export default {
@@ -171,6 +173,6 @@ export default {
         plainTalk('rs:black_knight_captain', captain),
         plainTalk('rs:ruantun', ruantun),
         { ...plainTalk('rs:bedabin_nomad_fighter', []), handler: bedabinFighter },
-        plainTalk('rs:lucy', lucy, serveBeer),
+        { ...plainTalk('rs:lucy', lucy, serveBeer), approachRange: OVER_THE_BAR },
     ],
 } as ContentPlugin;

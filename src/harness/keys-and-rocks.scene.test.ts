@@ -190,4 +190,16 @@ describe('keys and rocks', () => {
             expect(path.find(([, at]) => at.join() === end.join())![0] - first).toBe(8);
         }
     });
+
+    it.each([
+        [15704, 'Search', 3226, 3281, 'The crate is empty.'],
+        [15701, 'Search', 3224, 3286, 'The crate is full of machine parts.'],
+        [2977, 'Look', 2846, 2992, 'This looks like a large pile of sand.'],
+        [2978, 'Look', 2906, 3293, 'This looks like a medium pile of sand.'],
+    ])('says what there is to say of %i', async (id, option, x, y, line) => {
+        await put(x, y);
+        await clickInView(player, time, (await objectOf(id)).ref, option);
+        await ticks(8);
+        expect(said()).toEqual([line]);
+    });
 });
