@@ -70,12 +70,18 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
  * show every hit that lands closing the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1), and
  * a shot closing it as it is made, never in flight or as it lands (21 of 21).
  *
- * A player who teleports leaves the blow behind (departure.ts).
+ * A player who teleports leaves the blow behind (departure.ts), and so does one who is taken into a place of their own or out of it, whatever
+ * it was: out of the Fight Cave, off Pest Control's island.
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
     const departures = departuresOf(target);
+    const { instance } = target;
     target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT }).then(
-        () => arrive(target, hit, departures).catch(error => logger.error('Error landing a hit', error)),
+        async () => {
+            if (target.instance === instance) {
+                await arrive(target, hit, departures).catch(error => logger.error('Error landing a hit', error));
+            }
+        },
         () => undefined,
     );
 };
