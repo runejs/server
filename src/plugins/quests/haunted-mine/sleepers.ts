@@ -26,17 +26,19 @@ interface Sleeper {
     liesDown: number;
     /** How far it strays, once up: Lost City's `wanderrange`. */
     strays: number;
+    /** From the tick it wakes in to the one it lies down in: Old School's, by the ticks written down in Lost City (1434 to 1487, 6845 to 6898, 1677 to 1729). */
+    staysUp: number;
     /** Whether it stays up for as long as it fights. */
     fightsOn?: true;
 }
 
 export const SLEEPERS: Record<string, Sleeper> = {
     // pickaxe_summon, and what Lost City saw it lie down with
-    'rs:iron_pickaxe': { awake: 'rs:possessed_pickaxe', level: 50, wakes: 1446, liesDown: 1448, strays: 10 },
+    'rs:iron_pickaxe': { awake: 'rs:possessed_pickaxe', level: 50, wakes: 1446, liesDown: 1448, strays: 10, staysUp: 53 },
     // skeleton_summon and skeleton_sitdown
-    'rs:corpse': { awake: 'rs:skeletal_miner', level: 42, wakes: 1443, liesDown: 1444, strays: 5, fightsOn: true },
+    'rs:corpse': { awake: 'rs:skeletal_miner', level: 42, wakes: 1443, liesDown: 1444, strays: 5, staysUp: 53, fightsOn: true },
     // bossghost_fade_in and bossghost_fade_out
-    'rs:haze': { awake: 'rs:ghost:1549', level: 29, wakes: 1438, liesDown: 1439, strays: 8 },
+    'rs:haze': { awake: 'rs:ghost:1549', level: 29, wakes: 1438, liesDown: 1439, strays: 8, staysUp: 52 },
 };
 const ASLEEP = Object.keys(SLEEPERS);
 
@@ -44,8 +46,8 @@ const NOTICES_WITHIN = 2;
 /** The movement it gets up with is broken off two ticks on, and it strikes from the next (Old School's own, by the ticks written down in Lost City). */
 const IS_UP_AFTER = 2;
 const STRIKES_AFTER = 1;
-// UNVERIFIED (CQ-104): the time, Lost City's; nobody recorded one awake
-const STAYS_UP = 50;
+// UNVERIFIED (CQ-104): how long one that still fights then stays up before it is asked again, Lost City's timer; nobody recorded one awake
+const ASKED_AGAIN_AFTER = 50;
 
 /** The galleries with the corpses and the glowing pools, the level above them, and the flooded one. */
 export const SLEEPERS_LEVELS: Area[] = [
@@ -74,14 +76,14 @@ const lieDown = (npc: Npc, asleep: string): void => {
     npc.playAnimation(liesDown);
 };
 
-const staysUpAWhile = (npc: Npc, asleep: string): void => {
-    npc.tickQueue.requestTicks({ ticks: STAYS_UP, type: QueueType.SOFT }).then(
+const staysUpAWhile = (npc: Npc, asleep: string, ticks: number = SLEEPERS[asleep].staysUp): void => {
+    npc.tickQueue.requestTicks({ ticks, type: QueueType.SOFT }).then(
         () => {
             if (isDying(npc) || npc.key !== SLEEPERS[asleep].awake) {
                 return;
             }
             if (SLEEPERS[asleep].fightsOn && inCombat(npc)) {
-                staysUpAWhile(npc, asleep);
+                staysUpAWhile(npc, asleep, ASKED_AGAIN_AFTER);
             } else {
                 lieDown(npc, asleep);
             }
