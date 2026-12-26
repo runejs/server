@@ -247,7 +247,7 @@ class OpenStay implements Stay {
     private readonly hold: Hold;
     private readonly tabs = new Map<SidebarTab, number | null>();
     private readonly notAtLogout: () => void;
-    private end: (reason: string) => void = () => undefined;
+    private end: (reason: unknown) => void = () => undefined;
     private readonly ended: Promise<never>;
     private open = true;
 
@@ -341,6 +341,9 @@ class OpenStay implements Stay {
         const isFilled = this.place.fill(room, player);
         if (this.isBack || beginsAfter > 0) {
             await isFilled;
+        } else {
+            // Begun before its people stand there: that they fail to come ends the stay all the same
+            isFilled.catch(this.end);
         }
         if (!this.open) {
             return;

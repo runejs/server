@@ -3,6 +3,7 @@ import { SidebarTab } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { setHitpoints } from '@plugins/combat/core/combat-state';
 import { bringEvent, eventOver } from '@plugins/random-events/core/events';
+import { logger } from '@runejs/common';
 import type { Observation } from './clock';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -99,4 +100,26 @@ describe("the landing in a random event's room", () => {
         },
         120_000,
     );
+
+    it('tells of it when nobody can come to a room that begins at once, and lets the player out', async () => {
+        const told = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+        const { spawnNpc } = scene.world;
+        const spawns = jest
+            .spyOn(scene.world, 'spawnNpc')
+            .mockImplementation((...asked: Parameters<typeof spawnNpc>) =>
+                me().instance === scene.world.globalInstance
+                    ? spawnNpc.apply(scene.world, asked)
+                    : Promise.reject(new Error('nobody comes')),
+            );
+        expect(bringEvent(me(), 'mime')).toBe(true);
+        for (let tick = 0; tick < 14 && me().instance === scene.world.globalInstance; tick++) {
+            await time.advance(1);
+        }
+        await time.advance(3);
+        spawns.mockRestore();
+        expect(told).toHaveBeenCalledWith("A random event's script failed", expect.objectContaining({ message: 'nobody comes' }));
+        told.mockRestore();
+        await leaveRoom(me(), time);
+        expect(me().instance).toBe(scene.world.globalInstance);
+    }, 120_000);
 });
