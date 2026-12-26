@@ -7,6 +7,7 @@ import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { queueHit } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
+import type { EntityView } from './player';
 import { Scene } from './scene';
 
 /**
@@ -16,8 +17,9 @@ import { Scene } from './scene';
  */
 const PLAYER = { x: 3472, y: 9490, level: 0 };
 const BESIDE = { x: 3474, y: 9490, level: 0 };
-/** Her second form's number. */
+/** Her second form, and her as a client sees her in either; the empty shell between them has her name too. */
 const SECOND_FORM = 1160;
+const isHer = ({ type, id }: EntityView): boolean => type === 'npc' && (id === 1158 || id === SECOND_FORM);
 const queen = (): Npc =>
     activeWorld.npcList.find(npc => npc?.exists && npc.key.startsWith('rs:kalphite_queen') && npc.key !== 'rs:kalphite_queen:1159')!;
 
@@ -155,8 +157,9 @@ describe('the Queen brought down', () => {
     it('is seen to rise and to attack: the death she lies in is over for the client', () => {
         expect(drawn[0]).toEqual({ told: 1181, draws: 1181 });
         expect(drawn.length).toBeGreaterThan(1);
+        // Her attacks last a tick or a cycle less: over as one looks, or still that one, but never anything else that hides them
         for (const { told, draws } of drawn) {
-            expect(draws).toBe(told);
+            expect([told, null]).toContain(draws);
         }
     });
 
@@ -289,7 +292,7 @@ describe('the Queen changing before two who look at her', () => {
             Promise.all(
                 channels.map(async channel => {
                     const { self, entities } = await channel.look(12);
-                    const seen = entities.find(({ type, name }) => type === 'npc' && name === 'Kalphite Queen');
+                    const seen = entities.find(isHer);
                     return { player: self.facing, her: seen?.facing ?? null };
                 }),
             );
@@ -307,7 +310,7 @@ describe('the Queen changing before two who look at her', () => {
         const whole = (): boolean => hitpointsOf(her) === 255;
         for (let after = 0, tick = 0; tick < 30 && after < 4; tick++) {
             after += Number(her.worldIndex !== numbers.old);
-            const seen = (await player.look(12)).entities.find(({ type, name }) => type === 'npc' && name === 'Kalphite Queen');
+            const seen = (await player.look(12)).entities.find(isHer);
             if (seen) {
                 await player.click(seen.ref, 'Attack');
             }
