@@ -205,6 +205,8 @@ describe('the desert heat', () => {
         ].map(([x, y]) => ({ x, y }));
         expect(recorded.filter(at => !felt(at))).toEqual([]);
         expect(felt(NORTH_OF_THE_PASS)).toBe(false);
+        // Before the gate, where its guard asks for the pass
+        expect(felt({ x: 3304, y: 3117 })).toBe(false);
         expect(felt({ x: 3293, y: 3180 })).toBe(false);
     });
 });
