@@ -687,13 +687,6 @@
         "rs:kent talk-to",
         "rs:unnamed_697 talk-to"
     ],
-    "Shadow of the Storm, which is not built": [
-        "rs:unnamed_2897 talk-to",
-        "rs:unnamed_2898 talk-to",
-        "rs:unnamed_2901 talk-to",
-        "rs:unnamed_2908 talk-to",
-        "rs:unnamed_2922 talk-to"
-    ],
     "Sheep Herder, which is not built": ["rs:councillor_halgrive talk-to", "rs:farmer_brumty talk-to"],
     "Shilo Village, which is not built": ["rs:mosol_rei talk-to"],
     "Skippy and the Mogres, which is not built": ["rs:unnamed_2795 talk-to"],

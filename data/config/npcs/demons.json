@@ -58,5 +58,83 @@
             "render_priority": true
         },
         "drop_source": "hand-written: Demon Slayer's design, kept out of the drop imports"
+    },
+    "rs:agrith_naar": {
+        "killable": true,
+        "respawn_time": 0,
+        "skills": {
+            "hitpoints": 95,
+            "attack": 83,
+            "strength": 90,
+            "defence": 82,
+            "magic": 100,
+            "ranged": 100
+        },
+        "offensive_stats": {
+            "speed": 4,
+            "attack": 0,
+            "strength": 0
+        },
+        "defensive_stats": {
+            "stab": 0,
+            "slash": 0,
+            "crush": 0,
+            "magic": 0,
+            "ranged": 0
+        },
+        "combat": {
+            "type": "melee",
+            "attack_type": "crush",
+            "demon": true,
+            "ignores_tolerance": true,
+            "attack_range": 10,
+            "max_range": 20,
+            "death_requires": {
+                "weapons": ["rs:silverlight", "rs:silverlight:6745"]
+            },
+            "attacks": [
+                {
+                    "type": "melee",
+                    "attack_type": "crush",
+                    "weight": 1
+                },
+                {
+                    "type": "magic",
+                    "spell": "rs:fire_blast",
+                    "animation": 69,
+                    "max_hit": 14,
+                    "weight": 1
+                }
+            ],
+            "sounds": {
+                "attack": 397,
+                "defend": 399,
+                "death": 398
+            }
+        },
+        "animations": {
+            "attack": 4679,
+            "defend": 4676,
+            "death": 4677
+        },
+        "metadata": {
+            "level": 100,
+            "wikiId": "Agrith-Naar"
+        },
+        "cache": {
+            "name": "Agrith Naar",
+            "models": [17380, 17397, 17384, 17401],
+            "head_models": [17547],
+            "size": 3,
+            "combat_level": 100,
+            "animations": {
+                "stand": 4675,
+                "walk": 4674
+            },
+            "options": [null, "Attack", null, null, null],
+            "scale_x": 95,
+            "scale_y": 95
+        },
+        "drop_source": "hand-written: Shadow of the Storm's demon leaves nothing (572 t1424, 3333 t2495; tip.it, 12 October 2006, lists nothing)"
     }
 }

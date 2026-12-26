@@ -30,7 +30,8 @@ export interface QuestCompletion {
         title?: string;
         /** The points' line, for a scroll that does not say the usual one (questScrollPoints). */
         pointsText?: string;
-        rewardText?: string[];
+        /** By the player where they had a choice of what they were given. */
+        rewardText?: string[] | ((player: Player) => string[]);
         modelId?: number;
         itemId?: number;
         modelRotationX?: number;

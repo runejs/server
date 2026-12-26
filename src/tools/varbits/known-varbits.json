@@ -57,7 +57,6 @@
         "Royal Trouble": [2141, 2146, 2147],
         "Rum Deal": [1354, 1355, 1366],
         "Sea Slug Quest": ["varp 159"],
-        "Shadow of the Storm": [1372, 1380, 1381, 1382],
         "Sheep Herder": [2231, 2232, 2233, 2234],
         "Skippy and the Mogres": [1344],
         "Slug Menace": [2610, 2614, 2618],
@@ -96,7 +95,6 @@
         "Demon Slayer: the key is in the sewer once its player has washed it down": ["object 17431 as 17429"],
         "Ernest the Chicken: a second hidden rift like the one in Draynor Manor (11355), which the map of 2006 does not use": ["object 11359"],
         "Ernest the Chicken: spawned for his player alone as he is himself again; none stands there after the quest (OSRS recording 3209)": ["NPC 3289"],
-        "The Golem: he comes along to the throne room in Shadow of the Storm (agrith_golem_throneroom), which is not built": ["NPC 2926"],
         "The Restless Ghost: the coffin opened, in the shut one's place for as long as it is open": ["object 15061"]
     }
 }
