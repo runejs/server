@@ -6,6 +6,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { onObstacle, walkOver } from '@plugins/skills/agility/obstacles';
@@ -75,6 +76,7 @@ const SWIMS = scriptedStance(773, 772);
 const DROWNS = scriptedStance(773, 765);
 const WADES = scriptedStance(777, 776);
 
+// UNVERIFIED (CQ-106): the swim, its lines too, has no source but Lost City, which names a film for it (fMODzckAC48, 2:27, not on this disk)
 export const swimToRock: objectInteractionActionHandler = async ({ player, object }) => {
     if (player.position.y <= object.y) {
         player.sendMessage("You don't see that being any help.");
@@ -88,8 +90,10 @@ export const swimToRock: objectInteractionActionHandler = async ({ player, objec
     await onTheBankIfTheyLeave(player, () =>
         onObstacle(player, async () => {
             player.overrideStance(SWIMS);
+            // One step of the way in the swimmer's gait, and they are in the water from wherever they stood
             const { x, y } = player.position;
-            await walkOver(player, object.x - x, object.y + 8 - y);
+            const [dx, dy] = [Math.sign(object.x - x), Math.sign(object.y + 8 - y)];
+            await (dx || dy ? walkOver(player, dx, dy) : activeWorld.ticks(1));
             player.teleport(at(object.x, object.y + 7));
             player.instance.playGraphic(player.position, SPLASH, 0, 0);
             await activeWorld.ticks(1);
@@ -114,9 +118,8 @@ const ROPE_FLIES = { id: 67, delay: 3 };
 const ROPED_ROCK = 1997;
 const ROPE_IN_THE_WATER = 1998;
 const PIECES = 7;
-const ROPED_FOR = 8;
 
-/** The rope comes home with the player, piece by piece behind them. */
+/** The rope comes home with the player, piece by piece behind them, the first a tick after it is there and the last with the rock's own. */
 export const ropeOnRock: itemOnObjectActionHandler = async ({ player, object }) => {
     if (player.position.y <= object.y) {
         player.sendMessage("You don't see that being any help.");
@@ -135,12 +138,12 @@ export const ropeOnRock: itemOnObjectActionHandler = async ({ player, object }) 
             player.instance.playGraphic(at(object.x, object.y + 6), ROPE_FLIES.id, 0, ROPE_FLIES.delay);
             await activeWorld.ticks(1);
             player.overrideStance(WADES);
-            void player.instance.replaceGameObject(ROPED_ROCK, object, ROPED_FOR);
+            void player.instance.replaceGameObject(ROPED_ROCK, object, standsFor(PIECES + 1));
             for (let piece = 1; piece <= PIECES; piece++) {
                 const rope = { ...object, objectId: ROPE_IN_THE_WATER, y: object.y + piece } as LandscapeObject;
                 player.instance.spawnGameObject(rope);
                 const { instance } = player;
-                void activeWorld.ticks(PIECES + 2 - piece).then(() => instance.despawnGameObject(rope));
+                void activeWorld.ticks(standsFor(PIECES + 2 - piece)).then(() => instance.despawnGameObject(rope));
             }
             await walkOver(player, 0, object.y + 1 - player.position.y);
             const { position } = player;
@@ -156,6 +159,7 @@ const fallsDown = async (player: Player): Promise<void> => {
     player.teleport(WASHED_UP.copy());
 };
 
+// UNVERIFIED (CQ-106): the fall from the tree has no source but Lost City. A film of one who climbs it would settle it
 export const climbTree: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('You slip and tumble over the water fall.');
     await fallsDown(player);
@@ -186,6 +190,7 @@ export const getInBarrel: objectInteractionActionHandler = async ({ player }) =>
 };
 
 /** Nobody comes in without Glarial's amulet, on or about them. */
+// UNVERIFIED (CQ-106): the door, and the flood behind it, have no source but Lost City. A film of either would settle it
 export const openLedgeDoor: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage('The door begins to open.');
     if (!(await waitsThere(player, 2))) {

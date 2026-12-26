@@ -85,7 +85,8 @@ export const pebbleOnTombstone: itemOnObjectActionHandler = async ({ player }) =
     if (stageOf(player) === Stage.readBook) {
         reach(player, Stage.enteredTomb);
     }
-    player.sendMessage('You climb down to an undergound passage.');
+    // The film's, read three times (5:40 to 6:01); Lost City has "undergound"
+    player.sendMessage('You climb down to an underground passage.');
 };
 
 export const searchCoffin: objectInteractionActionHandler = async ({ player }) => {
