@@ -208,7 +208,7 @@ describe('Waterfall Quest, cut short', () => {
         async () => {
             await puts(hero.player, BY_TREE);
             hero.player.skills.setHitpoints(5);
-            const tree = (await hero.channel.look(12)).entities.find(called('Dead tree'))!;
+            const tree = (await hero.channel.look(12)).entities.find(objectAt({ x: 2512, y: 3465 }))!;
             await clickInView(hero.channel, time, tree.ref, 'Climb');
             await until(() => hero.player.position.withinInteractionDistance(new Position(LUMBRIDGE.x, LUMBRIDGE.y, 0), 10));
             expect(hero.stands().held).toBe(false);
