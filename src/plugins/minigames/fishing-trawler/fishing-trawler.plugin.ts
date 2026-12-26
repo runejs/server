@@ -21,7 +21,15 @@ const plugin: ContentPlugin = {
     hooks: [
         ...planks,
         plainTalk(Murphy.ashore, onThePier),
-        { type: 'npc_interaction', npcs: [Murphy.dry, Murphy.flooded], options: 'talk-to', walkTo: true, handler: atTheHelm },
+        {
+            type: 'npc_interaction',
+            npcs: [Murphy.dry, Murphy.flooded],
+            options: 'talk-to',
+            priority: -20,
+            mayPass: true,
+            walkTo: true,
+            handler: atTheHelm,
+        },
         {
             type: 'object_interaction',
             objectIds: objects(Thing.ladderUp, Thing.ladderDown),

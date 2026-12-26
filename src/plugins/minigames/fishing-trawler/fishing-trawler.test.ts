@@ -10,7 +10,11 @@ jest.mock('@engine/util/rng', () => ({ randomBetween: jest.fn() }));
 jest.mock('@engine/config/config-handler', () => ({ widgets: {}, findItem: () => null }));
 jest.mock('@engine/world', () => ({ activeWorld: {} }));
 const mockConfig: { fishingTrawlerMostLeaks?: number } = {};
-jest.mock('@server/game/game-server', () => ({ serverConfig: mockConfig }));
+jest.mock('@server/game/game-server', () => ({
+    get serverConfig() {
+        return mockConfig;
+    },
+}));
 
 /** Every die as this fraction of its range. */
 const dice = (...at: number[]): void => {
