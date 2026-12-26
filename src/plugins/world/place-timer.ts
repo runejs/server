@@ -19,6 +19,9 @@ export interface PlaceTimer {
  * Waits so many ticks, and then for as long as anything is open in front of the player, a talk's box too: so do Lost City's timers (its
  * engine's canAccess), and the desert's heat in OSRS comes in the very tick the last box of a talk is clicked away (101 t8917, nine ticks
  * late; 1757 t22309; 1788 t7858), and in none of 132 beats while one stands.
+ *
+ * UNVERIFIED (CW-128): recorded for the heat alone. That Mort Myre's decay, Draynor Manor's vines and the cairn bridge wait as well is Lost
+ * City 377's, whose timers they are; a recording of any of them with a talk open when it falls due would settle it.
  */
 export const timerTicks = async (player: Player, ticks: number): Promise<void> => {
     await player.tickQueue.requestTicks({ ticks });
