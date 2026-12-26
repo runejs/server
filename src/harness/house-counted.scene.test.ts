@@ -167,19 +167,20 @@ describe('what is kept in a house, counted in every tick', () => {
     it('planks a servant fetches, and is still carrying as their employer goes', async () => {
         await home.goHome();
         await home.standIn(BEDS[1], { x: 4, y: 5 });
-        const send = async (): Promise<void> => {
+        const send = async (...choices: string[]): Promise<void> => {
             await clickInView(player, time, (await cook())!.ref, 'Talk-to');
-            await talkThrough(player, time, ['Go to the bank...', 'Bring something from the bank', 'Oak planks'], 40);
+            await talkThrough(player, time, choices, 40);
             await amount(10);
             await talkThrough(player, time, [], 6);
             expect(house().servant!.carrying).toEqual({ item: 'rs:oak_plank', amount: 10 });
         };
-        await send();
+        await send('Go to the bank...', 'Bring something from the bank', 'Oak planks');
         await time.advance(28);
         await talkThrough(player, time, [], 10);
         expect(home.held(OAK_PLANK)).toBe(10);
         await time.advance(2);
-        await send();
+        // She offers what she did last first
+        await send('Bring oak plank from the bank');
         home.self.teleport(new Position(2953, 3224, 0));
         await time.advance(3);
         expect([house().servant!.carrying, home.self.bank.amount(OAK_PLANK)]).toEqual([undefined, planks - 10]);
