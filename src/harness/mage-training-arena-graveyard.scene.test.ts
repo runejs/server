@@ -122,10 +122,15 @@ describe('the Creature Graveyard', () => {
         const hits: number[] = [];
         for (let tick = 0; tick < 130; tick++) {
             const [health, seen] = [hitpoints(), graphics.mock.calls.length];
-            await time.advance(1);
+            const { observations } = await time.advance(1);
             const fell = graphics.mock.calls.slice(seen).filter(([, id]) => id >= 520 && id <= 523);
             if (fell.length > 0) {
                 expect(fell).toHaveLength(40);
+                // Heard from four places, as far as the packet can say: one that says too much is dropped by the client without a word
+                const heard = observations.filter(
+                    ({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === 1661,
+                );
+                expect(heard.map(({ radius, volume }) => [Number(radius), Number(volume)])).toEqual(Array(4).fill([15, 1]));
                 falls.push({ tick, onThem: fell.some(([where]) => (where as Position).equals(q.me().position)) });
             }
             if (hitpoints() < health) {

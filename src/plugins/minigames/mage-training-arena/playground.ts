@@ -8,6 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
 import { oneOf } from '@plugins/random-events/core/rewards';
 import type { ItemSpell } from '@plugins/skills/magic/item-spell-rules';
 import { earn, keptOf, pointsOf } from './points';
@@ -53,7 +54,7 @@ const RING = [30, 15, 8, 5, 1];
 const CHANGES_EVERY = 50;
 const FREE_ONE_IN = 2;
 
-const FINDS = { movement: 3032, sound: 'rs:sound/cupboard_open' };
+const OPENS = { animation: 3032, sound: 'rs:sound/cupboard_open' };
 const DEPOSITS = { movement: 832, sound: 'rs:sound/coins_jingle_1' };
 /** The coins made in here are the 435's own for it (8890, Jagex's `magictraining_coins`), which cannot be traded; the bank pays in real ones. */
 const COINS = 'rs:coins:8890';
@@ -116,19 +117,28 @@ const keepChanging = async (): Promise<void> => {
 /**
  * Searches a cupboard, a thing for each click.
  *
- * UNVERIFIED (MTA-12): that a shut one is opened and searched in one, and stays open until the things change places: in OSRS they stand open
- * since 8 May 2024. And the words for an empty one. A film of 2006-07 of the room would settle both.
+ * UNVERIFIED (MTA-12): that a shut one is opened and searched in one, like any other cupboard first the hand and then the door, and stays
+ * open until the things change places: in OSRS they stand open since 8 May 2024. And the words for an empty one. A film of 2006-07 of the
+ * room would settle both.
  */
-export const searchCupboard = ({ player, object, position }: ObjectInteractionAction): void => {
+export const searchCupboard = async ({ player, object }: ObjectInteractionAction): Promise<void> => {
     if (!inside.has(player)) {
         return;
     }
     const index = CUPBOARDS.findIndex(shut => object.objectId === shut || object.objectId === shut + 1);
     if (object.objectId === CUPBOARDS[index]) {
-        player.playAnimation(FINDS.movement);
-        activeWorld.playLocationSound(position, player.instance.instanceId, FINDS.sound);
-        void player.instance.replaceGameObject(object.objectId + 1, object, Math.max(1, changesAt - activeWorld.currentTick));
+        await afterTheGesture(player, OPENS, () => {
+            void player.instance.replaceGameObject(object.objectId + 1, object, Math.max(1, changesAt - activeWorld.currentTick));
+            if (inside.has(player)) {
+                find(player, index);
+            }
+        });
+        return;
     }
+    find(player, index);
+};
+
+const find = (player: Player, index: number): void => {
     const thing = thingIn(index, first);
     if (!thing) {
         player.sendMessage('The cupboard is empty.');

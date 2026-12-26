@@ -61,6 +61,7 @@ const FALLS_AT_ONCE = 40;
 const FALLS_WITHIN = { x: 3344, y: 9620, across: 40 };
 const FALLS_ON_ONE_IN = 4;
 const FALLING = { first: 520, last: 523, delay: 10 };
+/** From four places, as recorded (OSRS 1757). There each reaches twenty tiles; the 435's packet has four bits for it, and a greater number silences it. */
 const FALL_HEARD = {
     sound: 'rs:sound/mta_bonefall',
     at: [
@@ -69,7 +70,7 @@ const FALL_HEARD = {
         [3374, 9631],
         [3374, 9650],
     ],
-    radius: 20,
+    radius: 15,
 } as const;
 const HITS_IF_THERE_AFTER = 2;
 const DAMAGE = 2;
