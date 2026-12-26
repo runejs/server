@@ -1,0 +1,547 @@
+{
+    "___source": "Lost City 289's mortton_catacombs.rs2, made there from Jagex's list of what lies in each kind of chest (article 2379, 17 July 2006), Old School's and RuneScape 3's tables and one leaked list; `below` is of the roll, from 1. What it calls a steel spear for want of the black one of 2005 is a black spear.",
+    "bronze": {
+        "rolls": 102,
+        "loot": [
+            {
+                "below": 102,
+                "item": "rs:steel_axe"
+            },
+            {
+                "below": 96,
+                "item": "rs:magic_staff"
+            },
+            {
+                "below": 90,
+                "item": "rs:steel_mace"
+            },
+            {
+                "below": 87,
+                "item": "rs:silver_bar",
+                "amount": [3, 3]
+            },
+            {
+                "below": 81,
+                "item": "rs:amulet_of_defence"
+            },
+            {
+                "below": 74,
+                "above": 71,
+                "clue": "easy",
+                "orBelow": 72
+            },
+            {
+                "below": 72,
+                "item": "rs:black_dagger"
+            },
+            {
+                "below": 66,
+                "item": "rs:black_dagger:p"
+            },
+            {
+                "below": 61,
+                "item": "rs:mithril_dagger"
+            },
+            {
+                "below": 56,
+                "item": "rs:mithril_dagger:p"
+            },
+            {
+                "below": 52,
+                "item": "rs:steel_spear"
+            },
+            {
+                "below": 48,
+                "item": "rs:steel_spear:p"
+            },
+            {
+                "below": 44,
+                "item": "rs:steel_sword"
+            },
+            {
+                "below": 40,
+                "item": "rs:steel_scimitar"
+            },
+            {
+                "below": 37,
+                "item": "rs:black_mace"
+            },
+            {
+                "below": 35,
+                "item": "rs:black_axe"
+            },
+            {
+                "below": 34,
+                "item": "rs:steel_longsword"
+            },
+            {
+                "below": 33,
+                "item": "rs:black_spear"
+            },
+            {
+                "below": 32,
+                "item": "rs:chaos_rune",
+                "amount": [10, 29]
+            },
+            {
+                "below": 17,
+                "item": "rs:steel_med_helm"
+            },
+            {
+                "below": 12,
+                "item": "rs:gold_bar",
+                "amount": [3, 3]
+            },
+            {
+                "below": 7,
+                "item": "rs:mithril_bar",
+                "amount": [3, 3]
+            },
+            {
+                "below": 2,
+                "item": "rs:sapphire_ring"
+            }
+        ]
+    },
+    "steel": {
+        "rolls": 135,
+        "loot": [
+            {
+                "below": 135,
+                "item": "rs:willow_logs:noted",
+                "amount": [5, 14]
+            },
+            {
+                "below": 125,
+                "items": [
+                    {
+                        "item": "rs:chaos_rune",
+                        "amount": [10, 29],
+                        "of10": 6
+                    },
+                    {
+                        "item": "rs:nature_rune",
+                        "amount": [10, 29]
+                    }
+                ]
+            },
+            {
+                "below": 104,
+                "item": "rs:mithril_mace"
+            },
+            {
+                "below": 97,
+                "item": "rs:black_sword"
+            },
+            {
+                "below": 93,
+                "item": "rs:steel_kiteshield"
+            },
+            {
+                "below": 91,
+                "item": "rs:amulet_of_strength"
+            },
+            {
+                "below": 85,
+                "above": 81,
+                "clue": "medium",
+                "orBelow": 81
+            },
+            {
+                "below": 81,
+                "item": "rs:black_scimitar"
+            },
+            {
+                "below": 71,
+                "item": "rs:steel_warhammer"
+            },
+            {
+                "below": 64,
+                "item": "rs:black_warhammer"
+            },
+            {
+                "below": 57,
+                "item": "rs:steel_battleaxe"
+            },
+            {
+                "below": 51,
+                "item": "rs:mithril_spear"
+            },
+            {
+                "below": 47,
+                "item": "rs:mithril_spear:p"
+            },
+            {
+                "below": 43,
+                "item": "rs:adamant_dagger"
+            },
+            {
+                "below": 39,
+                "item": "rs:mithril_sword"
+            },
+            {
+                "below": 36,
+                "item": "rs:black_longsword"
+            },
+            {
+                "below": 34,
+                "item": "rs:steel_2h_sword"
+            },
+            {
+                "below": 33,
+                "item": "rs:black_spear"
+            },
+            {
+                "below": 32,
+                "item": "rs:black_spear"
+            },
+            {
+                "below": 31,
+                "item": "rs:adamant_dagger:p"
+            },
+            {
+                "below": 30,
+                "item": "rs:black_med_helm"
+            },
+            {
+                "below": 23,
+                "item": "rs:studded_chaps"
+            },
+            {
+                "below": 18,
+                "item": "rs:steel_chainbody"
+            },
+            {
+                "below": 13,
+                "item": "rs:mithril_med_helm"
+            },
+            {
+                "below": 10,
+                "item": "rs:adamantite_bar",
+                "amount": [3, 3]
+            },
+            {
+                "below": 4,
+                "item": "rs:emerald_ring"
+            },
+            {
+                "below": 2,
+                "item": "rs:fine_cloth"
+            }
+        ]
+    },
+    "black": {
+        "rolls": 142,
+        "loot": [
+            {
+                "below": 142,
+                "items": [
+                    {
+                        "item": "rs:willow_logs:noted",
+                        "amount": [10, 10],
+                        "of10": 6
+                    },
+                    {
+                        "item": "rs:yew_logs:noted",
+                        "amount": [10, 10]
+                    }
+                ]
+            },
+            {
+                "below": 126,
+                "items": [
+                    {
+                        "item": "rs:nature_rune",
+                        "amount": [10, 29],
+                        "of10": 6
+                    },
+                    {
+                        "item": "rs:death_rune",
+                        "amount": [10, 29]
+                    }
+                ]
+            },
+            {
+                "below": 120,
+                "item": "rs:steel_plateskirt"
+            },
+            {
+                "below": 114,
+                "item": "rs:ruby_ring"
+            },
+            {
+                "below": 107,
+                "item": "rs:mithril_longsword"
+            },
+            {
+                "below": 101,
+                "item": "rs:adamant_axe"
+            },
+            {
+                "below": 91,
+                "item": "rs:black_battleaxe"
+            },
+            {
+                "below": 88,
+                "item": "rs:mithril_scimitar"
+            },
+            {
+                "below": 86,
+                "item": "rs:black_sq_shield"
+            },
+            {
+                "below": 79,
+                "item": "rs:black_full_helm"
+            },
+            {
+                "below": 77,
+                "item": "rs:amulet_of_magic"
+            },
+            {
+                "below": 75,
+                "item": "rs:flamtaer_hammer"
+            },
+            {
+                "below": 74,
+                "above": 69,
+                "clue": "medium",
+                "orBelow": 64
+            },
+            {
+                "below": 64,
+                "item": "rs:mithril_mace"
+            },
+            {
+                "below": 58,
+                "item": "rs:mithril_2h_sword"
+            },
+            {
+                "below": 56,
+                "item": "rs:mithril_warhammer"
+            },
+            {
+                "below": 54,
+                "item": "rs:mithril_battleaxe"
+            },
+            {
+                "below": 52,
+                "item": "rs:adamant_scimitar"
+            },
+            {
+                "below": 50,
+                "item": "rs:adamant_sword"
+            },
+            {
+                "below": 48,
+                "item": "rs:black_2h_sword"
+            },
+            {
+                "below": 46,
+                "item": "rs:black_kiteshield"
+            },
+            {
+                "below": 40,
+                "item": "rs:mithril_full_helm"
+            },
+            {
+                "below": 34,
+                "item": "rs:black_chainbody"
+            },
+            {
+                "below": 29,
+                "item": "rs:mithril_sq_shield"
+            },
+            {
+                "below": 23,
+                "item": "rs:black_platelegs"
+            },
+            {
+                "below": 19,
+                "item": "rs:mithril_kiteshield"
+            },
+            {
+                "below": 17,
+                "item": "rs:mithril_platelegs"
+            },
+            {
+                "below": 15,
+                "item": "rs:mithril_chainbody"
+            },
+            {
+                "below": 13,
+                "item": "rs:adamant_med_helm"
+            },
+            {
+                "below": 11,
+                "item": "rs:staff_of_air"
+            },
+            {
+                "below": 10,
+                "item": "rs:staff_of_water"
+            },
+            {
+                "below": 9,
+                "item": "rs:staff_of_earth"
+            },
+            {
+                "below": 8,
+                "item": "rs:staff_of_fire"
+            },
+            {
+                "below": 7,
+                "item": "rs:fine_cloth"
+            }
+        ]
+    },
+    "silver": {
+        "rolls": 153,
+        "loot": [
+            {
+                "below": 153,
+                "items": [
+                    {
+                        "item": "rs:yew_logs:noted",
+                        "amount": [5, 14],
+                        "of10": 6
+                    },
+                    {
+                        "item": "rs:magic_logs:noted",
+                        "amount": [5, 14]
+                    }
+                ]
+            },
+            {
+                "below": 148,
+                "item": "rs:black_spear"
+            },
+            {
+                "below": 141,
+                "item": "rs:adamant_spear"
+            },
+            {
+                "below": 130,
+                "item": "rs:adamant_spear:p"
+            },
+            {
+                "below": 119,
+                "item": "rs:mithril_plateskirt"
+            },
+            {
+                "below": 115,
+                "items": [
+                    {
+                        "item": "rs:death_rune",
+                        "amount": [10, 29],
+                        "of10": 6
+                    },
+                    {
+                        "item": "rs:blood_rune",
+                        "amount": [10, 29]
+                    }
+                ]
+            },
+            {
+                "below": 100,
+                "item": "rs:adamant_longsword"
+            },
+            {
+                "below": 97,
+                "item": "rs:flamtaer_hammer"
+            },
+            {
+                "below": 93,
+                "item": "rs:adamant_full_helm"
+            },
+            {
+                "below": 86,
+                "item": "rs:diamond_ring"
+            },
+            {
+                "below": 82,
+                "above": 79,
+                "clue": "hard",
+                "orBelow": 80
+            },
+            {
+                "below": 80,
+                "item": "rs:amulet_of_power"
+            },
+            {
+                "below": 78,
+                "item": "rs:adamant_sq_shield"
+            },
+            {
+                "below": 76,
+                "item": "rs:black_platebody"
+            },
+            {
+                "below": 72,
+                "item": "rs:adamant_warhammer"
+            },
+            {
+                "below": 69,
+                "item": "rs:adamant_battleaxe"
+            },
+            {
+                "below": 66,
+                "item": "rs:adamant_chainbody"
+            },
+            {
+                "below": 63,
+                "item": "rs:mithril_platebody"
+            },
+            {
+                "below": 61,
+                "item": "rs:adamant_kiteshield"
+            },
+            {
+                "below": 58,
+                "item": "rs:adamant_2h_sword"
+            },
+            {
+                "below": 55,
+                "item": "rs:adamant_platelegs"
+            },
+            {
+                "below": 52,
+                "item": "rs:adamant_plateskirt"
+            },
+            {
+                "below": 49,
+                "item": "rs:battlestaff"
+            },
+            {
+                "below": 40,
+                "item": "rs:adamant_full_helm"
+            },
+            {
+                "below": 30,
+                "item": "rs:adamant_platebody"
+            },
+            {
+                "below": 28,
+                "item": "rs:rune_med_helm"
+            },
+            {
+                "below": 25,
+                "item": "rs:rune_sword"
+            },
+            {
+                "below": 22,
+                "item": "rs:rune_scimitar"
+            },
+            {
+                "below": 20,
+                "item": "rs:rune_longsword"
+            },
+            {
+                "below": 19,
+                "item": "rs:rune_chainbody"
+            },
+            {
+                "below": 18,
+                "item": "rs:fine_cloth"
+            }
+        ]
+    }
+}

@@ -334,6 +334,19 @@ export class Npc extends Actor {
         }
     }
 
+    /** Whether a script has sent it where it is wandering to: it goes there seen or not. */
+    private sent = false;
+
+    /**
+     * Has it wander over to a tile, however far from its home: the game's `npc_walk` on one that goes its own ways. It goes as it
+     * wanders, straight on and held where something is in the way, and may think better of it, so whoever wants it there says so again.
+     */
+    public wanderTowards(tile: Position): void {
+        this.wanderTo = tile.copy();
+        this.sent = true;
+        this.initiateRandomMovement();
+    }
+
     /**
      * Whether it takes its steps: with a player near enough to see them, to spare the map's thousands the rest. In an instance always, where
      * there are few, and one that stood still would be in the others' way: Pest Control's brawlers shut the portals nobody was at.
@@ -341,6 +354,7 @@ export class Npc extends Actor {
     private get wandersNow(): boolean {
         const { instanceId } = this.instance;
         return (
+            this.sent ||
             instanceId !== activeWorld.globalInstance.instanceId ||
             activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, instanceId).length !== 0
         );
@@ -377,6 +391,7 @@ export class Npc extends Actor {
         if (this.wandersNow) {
             if (random() < WANDER_CHANCE) {
                 this.wanderTo = this.somewhereToWander();
+                this.sent = false;
             }
             const step = this.wanderTo ? this.pathfinding.naiveStep(this.position, this.wanderTo) : null;
             if (step) {
@@ -385,6 +400,7 @@ export class Npc extends Actor {
                 this.walkingQueue.add(step.x, step.y);
             } else if (this.wanderTo?.equals(this.position)) {
                 this.wanderTo = null;
+                this.sent = false;
             }
         }
 

@@ -31,6 +31,11 @@ export interface GameServerConfig {
      * OSRS always has, for its rocks and trees twice as quick. Unset, or 0: by those who are on alone, as in 2006.
      */
     respawnsAsWith?: number;
+    /**
+     * How many hands one builder of Mort'ton's temple counts for (src/plugins/quests/shades-of-mortton/temple). Unset, or 1: for one, as in
+     * 2006, when it took a team. A small server sets more, for a player who has nobody to build with.
+     */
+    templeBuilderHands?: number;
     adminDropsEnabled: boolean;
     bypassTeleportRequirements?: boolean;
     playerSavePath?: string;

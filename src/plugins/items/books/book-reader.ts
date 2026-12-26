@@ -37,10 +37,10 @@ export const layOut = (pages: string[], wrap: (line: string) => string[]): strin
     });
 
 /** The book each reader has open, and the left one of the two pages it is open at. */
-const openBooks = new WeakMap<Player, { pages: string[][]; left: number }>();
+const openBooks = new WeakMap<Player, { pages: string[][]; left: number; readToEnd?: () => void }>();
 
-const showSpread = (player: Player, pages: string[][], left: number): void => {
-    openBooks.set(player, { pages, left });
+const showSpread = (player: Player, pages: string[][], left: number, readToEnd?: () => void): void => {
+    openBooks.set(player, { pages, left, readToEnd });
     [LEFT_LINES, RIGHT_LINES].forEach((children, side) => {
         const lines = pages[left + side] ?? [];
         children.forEach((childId, line) => player.modifyWidget(BOOK_INTERFACE, { childId, text: lines[line] ?? '' }));
@@ -50,17 +50,28 @@ const showSpread = (player: Player, pages: string[][], left: number): void => {
     // Opened anew for every spread: the arrows are "Continue" buttons, which the client locks once one is clicked until an
     // interface opens
     player.interfaceState.openWidget(BOOK_INTERFACE, { slot: 'screen', multi: false });
+    if (left + 2 >= pages.length) {
+        readToEnd?.();
+    }
 };
 
+interface BookOptions {
+    /** Called when the last page is turned to. */
+    readToEnd?: () => void;
+    /** Each of its texts begins an opening of its own, on the left and on to the right: a diary, two of whose days never face each other. */
+    byOpening?: boolean;
+}
+
+/** Fills up with an empty page what would have the next text begin on the right. */
+const toOpenings = (pages: string[][]): string[][] => (pages.length % 2 === 0 ? pages : [...pages, []]);
+
 /** Opens a book at its first page. */
-export const openBook = (player: Player, title: string, text: string[]): void => {
+export const openBook = (player: Player, title: string, text: string[], { readToEnd, byOpening = false }: BookOptions = {}): void => {
     player.modifyWidget(BOOK_INTERFACE, { childId: TITLE, text: title });
     PAGE_NUMBERS.forEach(childId => player.modifyWidget(BOOK_INTERFACE, { childId, text: '' }));
-    showSpread(
-        player,
-        layOut(text, line => wrapText(line, LINE_WIDTH, BOOK_FONT)),
-        0,
-    );
+    const wrap = (line: string): string[] => wrapText(line, LINE_WIDTH, BOOK_FONT);
+    const pages = byOpening ? text.flatMap(each => toOpenings(layOut([each], wrap))) : layOut(text, wrap);
+    showSpread(player, pages, 0, readToEnd);
 };
 
 /** The arrows at the foot of the pages. */
@@ -71,6 +82,6 @@ export const turnPage: widgetInteractionActionHandler = ({ player, childId }) =>
     }
     const turnedTo = childId === NEXT_PAGE ? open.left + 2 : open.left - 2;
     if (turnedTo >= 0 && turnedTo < open.pages.length) {
-        showSpread(player, open.pages, turnedTo);
+        showSpread(player, open.pages, turnedTo, open.readToEnd);
     }
 };

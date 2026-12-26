@@ -84,10 +84,13 @@ const grind =
         player.playSound(data.sound);
     };
 
-/** Every potion's doses, four down to one (data/config/potions.json). */
-const doseLists = Object.entries(potions)
-    .filter(([key, value]) => key.startsWith('rs:') && Array.isArray((value as { doses?: number[] }).doses))
-    .map(([, value]) => (value as { doses: number[] }).doses);
+/** Every potion's doses, four down to one (data/config/potions.json), and those of what is not drunk. */
+const doseLists = [
+    ...Object.entries(potions)
+        .filter(([key, value]) => key.startsWith('rs:') && Array.isArray((value as { doses?: number[] }).doses))
+        .map(([, value]) => (value as { doses: number[] }).doses),
+    ...data.pours.of.map(doses => doses.map(key => gameId(key))),
+];
 const EMPTY_VIAL = gameId('rs:vial');
 
 /** Two of the same potion, neither full: one takes up to four doses, the other keeps the rest or empties. */
