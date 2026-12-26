@@ -47,8 +47,9 @@ const showWork = (player: Player, { way }: Spot): void => {
 /**
  * Hammers the nails in, one by one; false when the player has run out of them, or has gone.
  *
- * UNVERIFIED (MF-113): what is said of a nail, and that each takes three ticks: 2009scape's. A film of 2006-07 of a wooden chair being built would
- * settle it.
+ * What is said of each is recorded (OSRS, rsprox 1106 and 1723).
+ *
+ * UNVERIFIED (MF-113): that each takes three ticks: 2009scape's; OSRS has one a tick. A film of 2006-07 of a wooden chair being built would settle it.
  */
 const hammerIn = async (player: Player, spot: Spot, nails: number): Promise<boolean> => {
     for (let left = nails; left > 0; ) {
@@ -63,7 +64,7 @@ const hammerIn = async (player: Player, spot: Spot, nails: number): Promise<bool
             player.sendMessage("You don't have the right materials.");
             return false;
         }
-        player.sendMessage(nail === 'used' ? 'You use a nail.' : 'You accidently bend a nail.');
+        player.sendMessage(nail === 'used' ? 'You use a nail.' : 'You accidentally bend a nail.');
         left -= nail === 'used' ? 1 : 0;
     }
     return true;
