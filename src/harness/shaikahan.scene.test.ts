@@ -38,7 +38,12 @@ describe('the Shaikahan', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1172 });
-        scene.placePlayer({ at: HERO, skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 } });
+        // Not to strike back by themselves: it sets upon them, and only the blows that were clicked for are to count
+        scene.placePlayer({
+            at: HERO,
+            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 },
+            settings: { autoRetaliateEnabled: false },
+        });
         beast = await scene.spawnNpc('rs:the_shaikahan', { x: HERO.x + 2, y: HERO.y }, 'WEST', { respawn: false });
         ({ player, time } = await scene.begin());
     }, 180_000);
