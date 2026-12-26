@@ -371,7 +371,13 @@ describe('Tai Bwo Wannai Trio', () => {
         async () => {
             await walker.talk('Tamayu');
             journal.splice(0);
-            await atMonkey(() => walker.useNpc('Monkey', 'Attack', { quiet: 8 }));
+            await atMonkey(async () => {
+                await walker.useNpc('Monkey', 'Attack', { quiet: 8 });
+                if (!ticksOf(journal, 'line', 'The monkey deftly avoids your melee attack!').length) {
+                    const to = await walker.seen('Monkey', 'npc');
+                    throw new Error(`Nothing came of it at ${JSON.stringify([walker.at, to?.at])}: ${walker.chat.slice(-3).join(' / ')}`);
+                }
+            });
             expect(ticksOf(journal, 'line', 'The monkey deftly avoids your melee attack!')).toHaveLength(1);
             gives('rs:shortbow');
             gives('rs:bronze_arrow', 60);
