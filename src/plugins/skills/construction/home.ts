@@ -31,6 +31,12 @@ const PLOT_ROOMS = 13;
 const MIDDLE = 6;
 /** What lies around the rooms: grass, or sand or snow by the style. */
 const GROUND = { x: 1864, y: 5056 };
+/**
+ * What lies below them where there is no dungeon: a storey of nothing, for the client has each floor stand so high above the one below it, and one with
+ * nothing below it stands a storey too low beside a room over the dungeon. Recorded below every such place, 3,182 of them in 85 maps of houses, never
+ * turned (OSRS, zone 252,713 on level 2: this piece). Its lowest level alone has a floor, which would be seen.
+ */
+const EARTH: MapPiece = { from: { x: 1888, y: 5064, level: 2 }, turn: 0, shut: true };
 
 /** Whose a chapel is, by its icon; Saradomin's without one, as Bob's altar is too. */
 const godOf = (room: OwnedRoom): string =>
@@ -89,6 +95,28 @@ export const standsFor = (
     return hasDoorway(kindOf(next), next.turn, opposite(orientation)) ? null : style.wall;
 };
 
+/** The pieces a house's map is put together from, by plane and place on the plot. */
+export const piecesFor = (house: OwnedHouse): (MapPiece | null)[][][] => {
+    const style = styles[house.style];
+    const around: (MapPiece | null)[] = [];
+    around[GROUND_PLANE - 1] = EARTH;
+    around[GROUND_PLANE] = { from: inStyle(style, GROUND), turn: 0 };
+    const pieces = Array.from({ length: LEVELS }, (_, plane) =>
+        Array.from({ length: PLOT_ROOMS }, () => Array.from({ length: PLOT_ROOMS }, () => around[plane] ?? null)),
+    );
+    for (const room of house.rooms) {
+        pieces[planeOf(room)][MIDDLE + room.x][MIDDLE + room.y] = {
+            from: inStyle(style, mapCornerOf(kindOf(room), leadsDown(house, room))),
+            turn: room.turn,
+        };
+        const roof = roofOver(house, room);
+        if (roof) {
+            pieces[planeOf(room) + 1][MIDDLE + room.x][MIDDLE + room.y] = { from: inStyle(style, roof.from), turn: roof.turn };
+        }
+    }
+    return pieces;
+};
+
 const homes = new WeakMap<WorldInstance, Home>();
 
 export class Home {
@@ -111,24 +139,7 @@ export class Home {
 
     /** Puts the house together as it is now, for everybody in it. What lies on the floor stays. */
     public compose(): void {
-        const { house } = this;
-        const style = styles[house.style];
-        const pieces: (MapPiece | null)[][][] = Array.from({ length: LEVELS }, (_, floor) =>
-            Array.from({ length: PLOT_ROOMS }, () =>
-                Array.from({ length: PLOT_ROOMS }, () => (floor === GROUND_PLANE ? { from: inStyle(style, GROUND), turn: 0 } : null)),
-            ),
-        );
-        for (const room of house.rooms) {
-            pieces[planeOf(room)][MIDDLE + room.x][MIDDLE + room.y] = {
-                from: inStyle(style, mapCornerOf(kindOf(room), leadsDown(house, room))),
-                turn: room.turn,
-            };
-            const roof = roofOver(house, room);
-            if (roof) {
-                pieces[planeOf(room) + 1][MIDDLE + room.x][MIDDLE + room.y] = { from: inStyle(style, roof.from), turn: roof.turn };
-            }
-        }
-        const map = new ComposedMap(PLOT, pieces);
+        const map = new ComposedMap(PLOT, piecesFor(this.house));
         this.instance.composeMap(map);
         map.allObjects.forEach(object => this.stand(object));
     }

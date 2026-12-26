@@ -23,6 +23,8 @@ export interface MapPiece {
     from: { x: number; y: number; level: number };
     /** Quarter turns to the right. */
     turn: number;
+    /** It is drawn, and nobody walks there: what only holds up the floor above it, say. */
+    shut?: true;
 }
 
 /** A map as a client is sent it, piece by piece: what has none is black. */
@@ -173,7 +175,10 @@ export class ComposedMap implements MapOfPieces {
             for (let x = 0; x < PIECE; x++) {
                 for (let y = 0; y < PIECE; y++) {
                     const tile = turnedTile(x, y, piece?.turn ?? 0);
-                    const shut = !piece || activeWorld.chunkManager.getTile(new Position(fromX + x, fromY + y, piece.from.level)).blocked;
+                    const shut =
+                        !piece ||
+                        piece.shut ||
+                        activeWorld.chunkManager.getTile(new Position(fromX + x, fromY + y, piece.from.level)).blocked;
                     floor.adjacency[tile.x][tile.y] = 0;
                     if (shut) {
                         floor.markBlocked(corner.x + tile.x, corner.y + tile.y, true);

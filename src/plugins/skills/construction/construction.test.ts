@@ -1,7 +1,8 @@
 import { gameId } from '@engine/config/item-keys';
 import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
-import { standsFor } from './home';
+import { piecesFor, standsFor } from './home';
 import {
+    GROUND_PLANE,
     type OwnedHouse,
     type OwnedRoom,
     STAIRS,
@@ -339,6 +340,33 @@ describe('what stands in a house', () => {
         const beside = parlour(1, 1);
         const all = house(below, above, beside, dungeon);
         expect([below, above, beside, dungeon].map(room => roofOver(all, room)?.turn)).toEqual([undefined, 0, 0, undefined]);
+    });
+
+    it('stands on something everywhere: a dungeon room, or a storey of nothing, which nobody walks on', async () => {
+        const [over, dungeon] = [parlour(0, 1), { ...parlour(0, 1), kind: 'dungeon_stairs', level: -1 }];
+        for (const style of Object.keys(styles)) {
+            const pieces = piecesFor({ ...house(over, dungeon), style });
+            const below = pieces[GROUND_PLANE - 1].flat();
+            expect(pieces[GROUND_PLANE].flat().filter(piece => !piece)).toEqual([]);
+            expect(below.filter(piece => !piece)).toEqual([]);
+            // The first garden is in the middle of the plot
+            const middle = (pieces[0].length - 1) / 2;
+            const { x, y } = rooms.get('dungeon_stairs')!.from;
+            expect(pieces[GROUND_PLANE - 1][middle][middle + 1]).toEqual({ from: inStyle(styles[style], { x, y }), turn: 0 });
+            const nothing = new Set(below.filter(piece => piece!.shut));
+            expect([nothing.size, below.filter(piece => nothing.has(piece)).length]).toEqual([1, below.length - 1]);
+        }
+        const { x, y, level } = piecesFor(house())[GROUND_PLANE - 1][0][0]!.from;
+        const store = new Filestore('cache', { xteas: await loadXteaRegionFiles('data/config/xteas') });
+        const map = store.regionStore.getMapFile(x >> 6, y >> 6)!;
+        const across = Array.from({ length: 8 }, (_, i) => i);
+        const ofAll = (of: ArrayLike<number>[][]): number[] => [
+            ...new Set(across.flatMap(dx => across.map(dy => of[level][(x & 63) + dx][(y & 63) + dy]))),
+        ];
+        const STOREY = 30;
+        expect([map.tileHeights, map.tileUnderlayIds, map.tileOverlayIds].map(ofAll)).toEqual([[STOREY], [0], [0]]);
+        const { landscapeObjects } = store.regionStore.getLandscapeFile(x >> 6, y >> 6)!;
+        expect(landscapeObjects.filter(o => o.x >> 3 === x >> 3 && o.y >> 3 === y >> 3 && o.level === level)).toEqual([]);
     });
 
     it('counts its ways out', () => {

@@ -1,4 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
+import { Position } from '@engine/world/position';
+import { isFree } from '@plugins/combat/core/squares';
 import { GROUND_PLANE, type OwnedHouse, type OwnedRoom } from '@plugins/skills/construction/owned-house';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -98,6 +100,19 @@ describe('the dungeon under a house', () => {
         await time.advance(2);
         expect(Math.abs(home.self.position.x - x) + Math.abs(home.self.position.y - y)).toBeLessThanOrEqual(1);
         expect(await home.see(Id.floor)).not.toEqual([]);
+        // Beside it lies what holds up the ground floor, and no one walks out onto that: a doorway in building mode is no wall
+        const { map } = home.self.instance;
+        const [x0, y0] = [home.self.position.x & ~7, home.self.position.y & ~7];
+        for (const [dx, dy] of [
+            [-8, 0],
+            [8, 0],
+            [0, 8],
+            [0, -8],
+        ]) {
+            const tiles = Array.from({ length: 64 }, (_, i) => new Position(x0 + dx + (i >> 3), y0 + dy + (i & 7), GROUND_PLANE - 1));
+            expect(map!.pieceAt(tiles[0])).toMatchObject({ shut: true });
+            expect(tiles.filter(tile => isFree(home.self, tile))).toEqual([]);
+        }
     });
 
     it('has nothing put in the cage before there is a cage, and then through its bars, and out again', async () => {
