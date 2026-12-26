@@ -151,7 +151,10 @@ addRandomEvent(
             await stay.until(
                 dialogue([player, { npc: OLD_MAN, key: 'man' }], [man => [Mood.neutral, `${wanted} be returned to where you were.`]]),
             );
-            player.pathfinding.walkTo(ON_STAGE, {});
+            // Both tiles in the one tick, whatever their pace: four recordings of four. The stage is a bridge nobody walks on by themselves
+            if (!player.walkingQueue.runOnto(ON_STAGE)) {
+                player.jumpTo(ON_STAGE);
+            }
             for (let right = 0; ; ) {
                 const { right: wasRight, took } = await round(stay);
                 right += wasRight ? 1 : 0;
