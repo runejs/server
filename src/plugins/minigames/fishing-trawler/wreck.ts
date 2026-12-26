@@ -59,6 +59,7 @@ const isDry = (player: Player): void => {
         offLogout();
         swimmers.delete(player);
         player.awayFrom = null;
+        player.walkingQueue.speed = null;
         player.overrideStance(null);
     }
 };
@@ -79,6 +80,8 @@ export const swims = (player: Player, where: Position): void => {
     player.walkingQueue.clear();
     player.teleport(where);
     player.overrideStance(SWIMS);
+    // Nobody runs in it, whatever their setting (trawler_sink.rs2: "disable running")
+    player.walkingQueue.speed = 'walk';
     player.awayFrom = ASHORE.copy();
     swimmers.set(
         player,

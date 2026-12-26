@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { SeededRandomSource } from '@engine/util/rng';
+import { FULL_RUN_ENERGY } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { Trip } from '@plugins/minigames/fishing-trawler/trip';
 import type { Observation } from './clock';
@@ -266,6 +267,18 @@ describe('a trip on the Fishing Trawler', () => {
         await until('the wreck', () => self().position.x < 1984 && self().position.x >= 1920, 300);
         dice.mockReturnValue(0.9999);
         expect([Trip.underWay, self().interfaceState.screenOverlayWidget]).toEqual([null, null]);
+        // Swimming is a tile a tick, for one who runs everywhere else too
+        self().settings.runEnabled = true;
+        self().setRunEnergy(FULL_RUN_ENERGY);
+        const { x, y } = self().position;
+        await player.walkTo(x - 4, y);
+        const swum: number[] = [];
+        for (let tick = 0; tick < 8; tick++) {
+            const from = self().position.copy();
+            await time.advance(1);
+            swum.push(Math.max(Math.abs(self().position.x - from.x), Math.abs(self().position.y - from.y)));
+        }
+        expect(Math.max(...swum)).toBe(1);
         const { hitpoints } = self().skills;
         const before = hitpoints.level;
         // Two of these float inside the hull; of the others some are out of a swimmer's reach
@@ -276,6 +289,9 @@ describe('a trip on the Fishing Trawler', () => {
         expect((await player.look(1)).chat.map(({ text }) => text)).toContain('You make it to the shore tired and weary.');
         await time.advance(2);
         expect(before - self().skills.hitpoints.level).toBe(2);
+        // Ashore they run again
+        expect(self().walkingQueue.speed).toBeNull();
+        self().settings.runEnabled = false;
     }, 600_000);
 
     it('puts who logs out at sea or in the water ashore as they come back', async () => {
