@@ -60,7 +60,7 @@ describe('Shadow of the Storm', () => {
     };
     const goesIn = async () => {
         await walker.go(2721, 4909, 1);
-        await walker.use(/portal/i, 'Enter');
+        await walker.use(/door|portal/i, 'Enter', { near: { x: 2720, y: 4912 } });
     };
     const goesOut = async () => {
         await walker.go(2720, 4886, 1);
