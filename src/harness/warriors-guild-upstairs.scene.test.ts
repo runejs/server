@@ -23,6 +23,7 @@ describe("the Warriors' Guild's first floor", () => {
     const SHIELD = 'rs:defensive_shield';
     const TARGET = { x: 2842, y: 3545, level: 1 };
     const BESIDE_IT = { x: 2842, y: 3543, level: 1 };
+    const ROUND_IT = { x: 2844, y: 3547 };
     const LANE = { x: 2861, y: 3553, level: 1 };
     const STORE_ROOM = { x: 2870, y: 3540, level: 1 };
     const SHIELD_WINDOW = 411;
@@ -113,6 +114,10 @@ describe("the Warriors' Guild's first floor", () => {
         expect(at()).toEqual([2843, 3546]);
         expect(lines(seen)).toContain('You dodge out of the way of the missile.');
         expect(await box()).toContain("Watch out! You'll need to equip the shield as soon as you're on the target spot");
+        // Nobody can walk to where they land, but off it (recorded)
+        await player.clickTile(ROUND_IT.x, ROUND_IT.y);
+        await q.until(() => at()[1] === ROUND_IT.y, 6);
+        expect(at()).toEqual([ROUND_IT.x, ROUND_IT.y]);
     }, 180_000);
 
     it('lets the shield be put on nowhere but on the target, and with a free sword hand', async () => {
@@ -166,8 +171,8 @@ describe("the Warriors' Guild's first floor", () => {
         expect([parried.size, failed.size]).toEqual([4, 4]);
 
         // Off the target it comes down by itself, and the pack is back
-        // To the north, where the camera looks
-        await player.clickTile(TARGET.x + 1, TARGET.y + 1);
+        // The target is walled in but for the south: round to a tile the camera looks at
+        await player.clickTile(ROUND_IT.x, ROUND_IT.y);
         await q.until(() => at()[1] !== TARGET.y, 6);
         expect([q.me().isItemEquipped(gameId(SHIELD)), q.held(SHIELD)]).toEqual([false, 1]);
         await player.openTab(3);
