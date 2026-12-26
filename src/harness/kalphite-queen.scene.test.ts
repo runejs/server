@@ -1,4 +1,5 @@
 import { findNpc } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
@@ -197,5 +198,49 @@ describe('the Queen clicked on as she rises', () => {
 
     it('takes no step meanwhile', () => {
         expect(steps).toBe(0);
+    });
+});
+
+describe('the Queen rising before one who shot her down', () => {
+    let scene: Scene;
+    let byThemselves: number;
+    let clicked: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 566, leaveOutNpcSpawns: [] });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { hitpoints: 99, defence: 99, ranged: 99 },
+            equipment: {
+                main_hand: { itemId: gameId('rs:shortbow'), amount: 1 },
+                quiver: { itemId: gameId('rs:iron_arrow'), amount: 200 },
+            },
+            settings: { autoRetaliateEnabled: false },
+        });
+        const { player, time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 3000);
+        const her = queen();
+        const HERS = [280, 288, 289];
+        const shots = (seen: Observation[]) =>
+            seen.filter(o => o.type === 'message.CreateProjectile' && !HERS.includes(Number(o.gfxId))).length;
+        const attack = () => player.click(`npc:${her.worldIndex}`, 'Attack');
+
+        await attack();
+        for (let tick = 0; tick < 20 && shots((await time.advance(1)).observations) === 0; tick++);
+        queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
+        while (hitpointsOf(her) > 0) await time.advance(1);
+        byThemselves = shots((await time.advance(40)).observations);
+        await attack();
+        clicked = shots((await time.advance(10)).observations);
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is shot at no more until they click on her', () => {
+        expect(byThemselves).toBe(0);
+        expect(clicked).toBeGreaterThan(0);
     });
 });

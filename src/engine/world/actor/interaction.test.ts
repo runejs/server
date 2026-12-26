@@ -440,6 +440,27 @@ describe('an interaction', () => {
         });
     });
 
+    describe('with an NPC that becomes another', () => {
+        it('should be let go of, and the actor stand still', async () => {
+            const npc = { type: 'npc', id: 1276, position: new Position(3200, 3210, 0), exists: true } as unknown as Actor;
+            const lost = jest.fn();
+            const run = harness.start({ target: { kind: 'actor', actor: npc }, lost });
+            await harness.advance(1);
+            expect(harness.interaction.active).toBe(true);
+            const stoodAt = harness.actor.position;
+
+            Object.assign(npc, { id: 1277 });
+            await harness.advance(1);
+
+            expect(harness.interaction.active).toBe(false);
+            expect(lost).toHaveBeenCalledTimes(1);
+            expect(run).not.toHaveBeenCalled();
+
+            await harness.advance(3);
+            expect(harness.actor.position).toEqual(stoodAt);
+        });
+    });
+
     describe('of a player held where they stand', () => {
         const HELD = "You're frozen and can't move!";
 
