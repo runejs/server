@@ -1,4 +1,7 @@
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import type { WorldInstance } from '@engine/world/instances';
+import { hitChance, maxHit, npcEffectiveLevel, roll } from '@plugins/combat/core/formulas';
 import type { LandscapeObject } from '@runejs/filestore';
 import { CREATURES, PORTALS, kindOf } from './data';
 import { Defences } from './defences';
@@ -70,6 +73,30 @@ describe('Pest Control', () => {
             const [nearest] = defences.standing({ x: 2676, y: 2584 });
             expect(Math.max(Math.abs(nearest.x - 2676), Math.abs(nearest.y - 2584))).toBeLessThanOrEqual(1);
         });
+    });
+});
+
+describe('the Void Knight', () => {
+    const { skills, defensive_stats: worn } = JSON.parse(
+        readFileSync(join(process.cwd(), 'data/config/npcs/imported/3500-3999.json'), 'utf-8'),
+    )['rs:void_knight'];
+    /** Of so many blows by monsters of a level, the share that does harm: one that lands may still be for nothing. */
+    const harms = (level: number, most: number, defence: number, bonus: number): number =>
+        (hitChance(roll(npcEffectiveLevel(level), 0), roll(npcEffectiveLevel(defence), bonus)) * most) / (most + 1);
+
+    it.each([
+        // By the two strengths of each kind there were in the game recorded (rsprox 4041), and how many of each
+        ['defilers', [46, 66], [37, 36], 'ranged', 0.167, 102],
+        ['shifters', [47, 67], [177, 57], 'stab', 0.194, 288],
+    ] as const)('is hurt by as many blows of the %s as recorded', (_who, levels, numbers, style, recorded, blows) => {
+        const total = numbers[0] + numbers[1];
+        const share = levels.reduce(
+            (sum, level, at) =>
+                sum + (harms(level, maxHit(npcEffectiveLevel(level), 0), skills.defence, worn[style]) * numbers[at]) / total,
+            0,
+        );
+        const spread = Math.sqrt((recorded * (1 - recorded)) / blows);
+        expect(Math.abs(share - recorded)).toBeLessThan(1.5 * spread);
     });
 });
 

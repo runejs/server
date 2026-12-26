@@ -9487,13 +9487,14 @@
             "turn_speed": 0
         },
         "killable": true,
+        "___source": "His defences, and those of the three after him: 785 blows on him recorded in OSRS (rsprox 4041 and 4029), of which 17 in 100 of the defilers' did harm, 16 of the torchers' and 19 of the shifters'; 140 against each gives that, by the levels of who struck",
         "skills": {
             "hitpoints": 200,
             "attack": 1,
             "strength": 1,
-            "defence": 1,
+            "defence": 140,
             "ranged": 1,
-            "magic": 1
+            "magic": 140
         },
         "offensive_stats": {
             "speed": 4,
@@ -9531,9 +9532,9 @@
             "hitpoints": 200,
             "attack": 1,
             "strength": 1,
-            "defence": 1,
+            "defence": 140,
             "ranged": 1,
-            "magic": 1
+            "magic": 140
         },
         "offensive_stats": {
             "speed": 4,
@@ -9571,9 +9572,9 @@
             "hitpoints": 200,
             "attack": 1,
             "strength": 1,
-            "defence": 1,
+            "defence": 140,
             "ranged": 1,
-            "magic": 1
+            "magic": 140
         },
         "offensive_stats": {
             "speed": 4,
@@ -9611,9 +9612,9 @@
             "hitpoints": 200,
             "attack": 1,
             "strength": 1,
-            "defence": 1,
+            "defence": 140,
             "ranged": 1,
-            "magic": 1
+            "magic": 140
         },
         "offensive_stats": {
             "speed": 4,
