@@ -163,8 +163,14 @@ export const CARVING: Record<number, { animation: number; low: number; high: num
 
 /** canoeing_pushing_into_water, canoeing_rowing (which loops), canoeing_station_animations. */
 export const Seq = { PUSH: 3301, PADDLE: 3302, STATION: 3304 };
-/** canoe_paddle_loop, canoe_roll, canoe_sink. */
-export const CanoeSound = { PADDLE: 2728, ROLL: 2731, SINK: 2732 };
+/** canoe_paddle_loop, build_canoe, canoe_roll, canoe_sink. */
+export const CanoeSound = { PADDLE: 2728, BUILD: 2729, ROLL: 2731, SINK: 2732 };
+/**
+ * UNVERIFIED (MT-81): how often the carving was heard, and when in its movement. build_canoe is a chop and, half a second on, the axe
+ * pulled free; OSRS hangs that pair on the movement itself, whose recordings are therefore silent. Its chop falls here where OSRS's
+ * does, once each time the movement begins. A film of 2005-07 with its sound would settle it.
+ */
+export const BUILD_SOUND_DELAY = 39;
 export const PADDLE_SOUND_PLAYS = 16;
 export const SINKING_CANOE = 12162;
 
