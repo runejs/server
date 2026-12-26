@@ -371,14 +371,8 @@ describe('Shadow of the Storm', () => {
                 "Oh, don't be so simple-minded!",
             ]);
             // His three choices lead round in a circle, and the talk is left there
-            const round = await walker
-                .talk(/clay golem/i, ['Why is it forbidden?', 'I could just reprogram you again.', 'But I really need you to.'])
-                .then(said, String);
-            // What was heard, and what befell them meanwhile, if it is not so
-            const befell = journal.filter(({ what }) => ['hurt', 'opens', 'shuts', 'line'].includes(what)).slice(-14);
-            expect(
-                `${stateOf(walker.me).golem} ${round} ${befell.map(({ tick, what, detail }) => `${tick} ${what} ${detail}`).join('; ')}`,
-            ).toMatch(/^1 /);
+            await walker.talk(/clay golem/i, ['Why is it forbidden?', 'I could just reprogram you again.', 'But I really need you to.']);
+            expect(stateOf(walker.me).golem).toBe(1);
             walker.me.interfaceState.closeAllSlots();
             await walker.step(2);
             const opened = await walker.useOn('rs:strange_implement', /clay golem/i, 'npc');
