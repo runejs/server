@@ -1,8 +1,11 @@
 import { findItem, findQuest } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
 import { questMap } from '@engine/plugins/loader';
+import type { Player } from '@engine/world/actor/player/player';
 import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
+import { PLAYER_DEATH_ANIMATION, PLAYER_RESPAWN } from '@plugins/combat/core/death';
+import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -251,4 +254,36 @@ describe('the Werewolf agility course', () => {
         expect(xp() - before).toBeCloseTo(190);
         expect(self().inventory.has(id('rs:stick'))).toBe(false);
     });
+
+    it('lets nobody die on the slide: they land, fall, and stay where they come back', async () => {
+        await put(3529, 9911);
+        await clickInView(player, time, await object(5139, 3528, 9911), 'Teeth-grip');
+        for (let tick = 0; tick < 12 && self().position.y === 9911; tick++) {
+            await time.advance(1);
+        }
+        expect(self().position.y).toBe(9905);
+        const falls: string[] = [];
+        const { playAnimation } = self();
+        const played = jest.spyOn(self(), 'playAnimation').mockImplementation(function (this: Player, animation) {
+            if ((typeof animation === 'object' ? animation?.id : animation) === PLAYER_DEATH_ANIMATION) {
+                falls.push(where());
+            }
+            return playAnimation.call(this, animation);
+        });
+        // As poison would
+        dealDamage(self(), { damage: 99, atOnce: true });
+        const way: string[] = [];
+        for (let tick = 0; tick < 30; tick++) {
+            await time.advance(1);
+            way.push(where());
+        }
+        played.mockRestore();
+        // Not on the line, three ticks after the blow, but once, at the end of it
+        expect(falls).toEqual([expect.stringMatching(/^352[89],9873,0$/)]);
+        // Lying there for four; then where the dead come back, and nowhere else for the rest of it
+        const landed = way.lastIndexOf(falls[0]);
+        const after = new Set(way.slice(landed + 1));
+        expect(after.size).toBe(1);
+        expect([...after][0]).toBe([PLAYER_RESPAWN.x, PLAYER_RESPAWN.y, PLAYER_RESPAWN.level].join());
+    }, 60_000);
 });

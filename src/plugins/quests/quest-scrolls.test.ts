@@ -41,6 +41,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     // Without the picture's last line, "Access to Tarn's lair", which is younger than our cache (14 March 2007)
     'rs:haunted_mine': ['You have completed the Haunted Mine Quest!', '2 Quest Points', '22,000 Strength XP'],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
+    // Kept 5 February 2007
+    'rs:jungle_potion': ['You have completed the Jungle Potion Quest!', '1 Quest Point', '775 Herblore XP'],
     'rs:black_knights_fortress': ["You have completed Black Knights' Fortress!", '3 Quest Points', '2500 Coins'],
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
     // Not among those screenshots: ycZSArj7FPE (26 June 2013, 8:26)
@@ -61,6 +63,14 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
+    'rs:waterfall_quest': [
+        'You have completed the Waterfall Quest!',
+        '1 Quest Point',
+        '13,750 Strength XP',
+        '13,750 Attack XP',
+        '2 diamonds',
+        '2 gold bars',
+    ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
 };
 
@@ -76,6 +86,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:goblin_diplomacy': 260,
     'rs:haunted_mine': 260,
     'rs:imp_catcher': 200,
+    'rs:jungle_potion': 200,
     'rs:the_golem': 260,
     'rs:black_knights_fortress': 260,
     'rs:the_knights_sword': 200,
@@ -89,6 +100,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:vampire_slayer': 260,
+    'rs:waterfall_quest': 260,
     'rs:witchs_potion': 400,
 };
 
@@ -113,6 +125,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:fight_arena',
         'rs:haunted_mine',
         'rs:imp_catcher',
+        // UNVERIFIED (CQ-107): nobody has heard it
+        'rs:jungle_potion',
         'rs:the_golem',
         'rs:the_restless_ghost',
     ],
@@ -130,6 +144,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:sheep_shearer',
         'rs:shield_of_arrav',
         'rs:vampire_slayer',
+        // What TSPS wrote down of its own recording
+        'rs:waterfall_quest',
         'rs:witchs_potion',
     ],
 };

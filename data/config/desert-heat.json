@@ -4,7 +4,7 @@
     "desert": [
         { "place": "west, with the Bandit and Bedabin Camps", "x": 3136, "y": 2752, "w": 64, "h": 320 },
         { "place": "west of the pass, and all south of it", "x": 3200, "y": 2752, "w": 95, "h": 384 },
-        { "place": "south of the pass", "x": 3295, "y": 2752, "w": 22, "h": 366 },
+        { "place": "south of the pass, whose gate stands on y 3116", "x": 3295, "y": 2752, "w": 22, "h": 365 },
         { "place": "east of the pass, to Uzer", "x": 3317, "y": 2752, "w": 203, "h": 384 }
     ],
     "towns": [

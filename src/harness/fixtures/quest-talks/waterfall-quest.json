@@ -1,0 +1,245 @@
+{
+    "quest": "rs:waterfall_quest",
+    "people": [
+        {
+            "npc": "rs:almera",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Ah, hello there. Nice to see an outsider for a change. Are you busy? I have a problem.",
+                            "MENU I'm afraid I'm in a rush. | How can I help?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Hello Almera.",
+                            "npc: Hello brave adventurer, have you seen my boy yet?",
+                            "player: I'm afraid not, but I'm sure he hasn't gone far.",
+                            "npc: I do hope so, you can't be too careful these days."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [
+                        [
+                            "player: Hello again.",
+                            "npc: Well hello, you're still around then.",
+                            "player: I saw Hudon by the river but he refused to come back with me.",
+                            "npc: Yes he told me, the foolish lad came in drenched to the bone, he had fallen into the waterfall, lucky he wasn't killed! Now he can spend the rest of the summer in his room.",
+                            "player: Any ideas on what I could do while I'm here?",
+                            "npc: Why don't you visit the tourist centre south of the waterfall?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "player: Hello again Almera.",
+                            "npc: Well hello again brave adventurer, are you enjoying the tranquil scenery of these parts?",
+                            "player: Yes, very relaxing.",
+                            "npc: Well I'm glad to hear it The authorities wanted to dig up this whole area for a mine, but the few locals who lived here wouldn't budge and they gave up.",
+                            "player: Good for you.",
+                            "npc: Good for all of us!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4, 5, 6, 8, "complete"],
+                    "says": [
+                        [
+                            "player: Hello Almera.",
+                            "npc: Hello adventurer, how's your treasure hunt going?",
+                            "player: Oh, I'm just sight seeing.",
+                            "npc: No adventurer stays here this long just to sight see. But your business is yours alone, if you need to use the raft go ahead. But please try not crash it this time!",
+                            "player: Thanks Almera."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:hudon",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [["player: Hello there.", "npc: What do you want?", "player: Nothing, just passing by."]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Hello son, are you okay?",
+                            "npc: Don't play nice with me, I know you're looking for the treasure too.",
+                            "player: Your mum sent me to find you.",
+                            "npc: I'll go home when I've found the treasure. I'm going to be a rich man.",
+                            "player: Where is this treasure you talk of?",
+                            "npc: Just because I'm small doesn't mean I'm dumb! If I told you, you would take it all for yourself.",
+                            "player: Maybe I could help.",
+                            "npc: I'm fine alone.",
+                            "player: Ok, I'll leave you to it."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [["player: So you're still here.", "npc: I'll find that treasure soon, just you wait and see."]]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "player: Hello Hudon.",
+                            "npc: Oh it's you, trying to find my treasure again are you?",
+                            "player: I didn't know it belonged to you.",
+                            "npc: It will do when I find it. I just need to get into this blasted waterfall I've been washed downstream three times already."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4],
+                    "says": [
+                        [
+                            "player: Hello again.",
+                            "npc: Not you still, why don't you give up?",
+                            "player: And miss all the fun!",
+                            "npc: You do understand that anything you find you have to share with me.",
+                            "player: Why's that?",
+                            "npc: Because I told you about the treasure.",
+                            "player: Well, I wouldn't count on it.",
+                            "npc: That's not fair.",
+                            "player: Neither is life kid."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5, 6, 8],
+                    "says": [
+                        [
+                            "player: How are you doing, Hudon?",
+                            "npc: No luck yet I'm afraid.",
+                            "player: Me neither. but I don't give up easily."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        [
+                            "player: Hello again.",
+                            "npc: You stole my treasure. I saw you!",
+                            "player: I'll make sure it goes to a good cause.",
+                            "npc: Hmmmm!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:gerald",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Good day to your traveller, are you here to fish or just looking around? I've caught some beauties down here.",
+                            "player: Really?",
+                            "npc: The last one was this big!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Hello there.",
+                            "player: Have you seen a small boy?",
+                            "npc: Nope, plenty of small fish though."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, 5, 6, 8, "complete"],
+                    "says": [
+                        [
+                            "player: Hello.",
+                            "npc: Hello traveller. Are you here to fish or to hunt for treasure?",
+                            "player: Why do you say that?",
+                            "npc: Adventurers pass through here every week, they never find anything though."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:hadley",
+            "talks": [
+                {
+                    "stages": [0, 1],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Well hello, come in, come in, my name's Hadley, I'm head of tourism here in Hemenster. There's some of the most unspoilt wildlife and scenery in RuneScape here. People come from miles around to fish in the clear lakes or to wander the beautiful hill sides",
+                            "player: It is quite pretty.",
+                            "npc: Surely pretty is an understatement kind Sir. Beautiful, amazing or possibly life-changing would be more suitable wording. Have you seen the Baxtorian Waterfall? Named after the elf king who was buried beneath.",
+                            "MENU What happened to the elf king? | Where else is worth visiting around here? | I don't like nature, it gives me a rash! | Thanks then, goodbye."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3, 4, 5, 6, 8, "complete"],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: Are you on holiday? If so you've come to the right place. I'm Hadley the tourist guide, anything you need to know just ask me. We have some of the most unspoilt wildlife and scenery in RuneScape. People come from miles around to fish in the clear lakes or to wander the beautiful hill sides",
+                            "player: It is quite pretty.",
+                            "npc: Surely pretty is an understatement kind Sir. Beautiful, amazing or possibly life-changing would be more suitable wording. Have you seen the Baxtorian Waterfall? Named after the elf king who was buried beneath.",
+                            "MENU Can you tell me what happened to the elf king? | Where else is worth visiting around here? | Is there treasure under the waterfall? | Thanks then, goodbye."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3],
+                    "carried": ["rs:book_on_baxtorian"],
+                    "says": [
+                        [
+                            "player: Hello there.",
+                            "npc: I hope you're enjoying your stay, there should be lots of useful infomation in that book you've got. Places to go, people to see.",
+                            "MENU Can you tell me what happened to the elf king? | Where else is worth visiting around here? | Is there treasure under the waterfall? | Thanks then, goodbye."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:golrie",
+            "talks": [
+                {
+                    "stages": [3, 4],
+                    "carried": ["rs:glarial_s_pebble"],
+                    "says": [
+                        [
+                            "player: Hello, is your name Golrie?",
+                            "npc: That's me. I've been stuck in here for weeks, those goblins are trying to steal my family's heirlooms. My Grandad gave me all sorts of old junk.",
+                            "player: Do you mind if I have a look?",
+                            "npc: No, of course not.",
+                            "chat: You look amongst the junk on the floor.",
+                            "chat: You find nothing of interest.",
+                            "npc: Thanks a lot for the key traveller. I think I'll wait in here until those goblins get bored and leave.",
+                            "player: OK... Take care Golrie."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

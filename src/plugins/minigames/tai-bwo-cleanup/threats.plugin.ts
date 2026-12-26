@@ -4,7 +4,7 @@ import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { randomBetween } from '@engine/util/rng';
 import { isPlayer } from '@engine/world/actor/util';
 import { combatStateOf } from '@plugins/combat/core/combat-state';
-import { addFavour, cleanupOf, isAbout } from './favour';
+import { addFavour, cleanupOf, isAbout, mayHelp } from './favour';
 
 /**
  * What the village owes one who kills what threatens it: the lines and the Agility are on film (BnpIKA5_dXQ, 13 March 2007) and
@@ -40,8 +40,8 @@ const thank: npcDeathActionHandler = ({ npc, killer }) => {
         killer.sendMessage('You gain experience in agility for defeating such an agile foe.');
         killer.skills.addExp('agility', agility);
     }
-    const { told, paid } = cleanupOf(killer);
-    if (told && (paid || !npc.respawns)) {
+    const { paid } = cleanupOf(killer);
+    if (mayHelp(killer) && (paid || !npc.respawns)) {
         addFavour(killer, randomBetween(...favour));
         killer.sendMessage('You get favour for killing a threat to the village.');
     }

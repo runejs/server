@@ -8,9 +8,14 @@ describe('a player who is leaving', () => {
     const ticks = jest.mocked(activeWorld.ticks);
     const closeAllSlots = jest.fn();
     /** A player held by a script for so many ticks, a box open or not. */
-    const player = (heldFor: number, box = false): Player =>
+    const player = (heldFor: number, box = false, playsFor = 0): Player =>
         Object.assign(Object.create(Player.prototype), {
             active: true,
+            lock: {
+                get playingOut() {
+                    return ticks.mock.calls.length < playsFor;
+                },
+            },
             delayManager: { isDelayed: () => ticks.mock.calls.length < heldFor },
             interfaceState: { hasModalOpen: () => false, widgetOpen: (slot: string) => box && slot === 'chatbox', closeAllSlots },
         });
@@ -34,6 +39,14 @@ describe('a player who is leaving', () => {
         expect(ticks).toHaveBeenCalledTimes(8);
         ticks.mockClear();
         await player(Number.POSITIVE_INFINITY).comesToAnEnd();
+        expect(ticks).toHaveBeenCalledTimes(LINK_DEAD_TICKS);
+    });
+
+    it('has an obstacle or a journey play out, and not for ever', async () => {
+        await player(0, false, 12).comesToAnEnd();
+        expect(ticks).toHaveBeenCalledTimes(12);
+        ticks.mockClear();
+        await player(0, false, Number.POSITIVE_INFINITY).comesToAnEnd();
         expect(ticks).toHaveBeenCalledTimes(LINK_DEAD_TICKS);
     });
 

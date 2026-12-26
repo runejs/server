@@ -217,6 +217,28 @@ describe('TickQueue', () => {
         });
     });
 
+    describe('when the task is BACKGROUND', () => {
+        it.each([
+            ['the actor is delayed', () => isDelayedMock.mockReturnValue(true)],
+            ['a modal interface is open', () => hasModalOpenMock.mockReturnValue(true)],
+            ['nothing has them', () => undefined],
+        ])('should be processed though %s, in its own time, and close nothing', async (_, given) => {
+            given();
+            const task = track(queue.requestTicks({ ticks: 2, type: QueueType.BACKGROUND }));
+
+            // Asked for between ticks, it counts from the coming one
+            queue.tick();
+            queue.tick();
+            await flushPromises();
+            expect(task.resolved).toBe(false);
+
+            queue.tick();
+            await flushPromises();
+            expect(task.resolved).toBe(true);
+            expect(closeAllSlotsMock).not.toHaveBeenCalled();
+        });
+    });
+
     describe('when a modal interface is open', () => {
         beforeEach(() => {
             hasModalOpenMock.mockReturnValue(true);

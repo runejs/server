@@ -247,8 +247,9 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "80 hitpoints: tip.it, 12 October 2006, and his own in Old School's cache; Lost City 377's 76 does not give his level",
         "skills": {
-            "hitpoints": 76,
+            "hitpoints": 80,
             "attack": 24,
             "strength": 24,
             "defence": 24,
@@ -42541,7 +42542,7 @@
         },
         "killable": true,
         "respawn_time": 200,
-        "___unverified": "UNVERIFIED (CB-87): 110 hitpoints. tip.it has 112 (12 October 2006), and counts one or two too many elsewhere (Tyras guard, Experiment); 107 to 110 give the cache's level 142 with the other three, which are Old School's. No recording has one. A film of one killed, its splats added up, would settle it",
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006: 110 hitpoints (tip.it, 12 October 2006, counted 112)",
         "skills": {
             "hitpoints": 110,
             "attack": 180,
@@ -42917,8 +42918,9 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 36,
+            "hitpoints": 35,
             "attack": 15,
             "strength": 25,
             "defence": 10,

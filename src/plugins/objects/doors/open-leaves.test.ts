@@ -60,7 +60,6 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [90, 1563],
         [2184, 1532],
         [2706, 1532],
-        [1991, 1541],
         [1586, 1588],
         [3211, 3212],
         [3209, 3210],
@@ -148,6 +147,8 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [2307, 1562],
         [2308, 1563],
     ],
+    'quests/waterfall/falls.ts': [[2002, 2003]],
+    'quests/waterfall/golrie.ts': [[1991, 1541]],
     'random-events/evil-twin.plugin.ts': [[14982, 14983]],
     'travel/al-kharid-toll-gate.plugin.ts': [
         [2882, 1562],

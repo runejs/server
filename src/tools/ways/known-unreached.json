@@ -10,12 +10,16 @@
         "37_55": ["object 1281"],
         "37_56": ["object 1281"],
         "37_75 round the nature altar": ["object 1281"],
+        "38_55 behind the wall north of the Gnome Stronghold": ["object 1281","object 1308"],
         "38_69 Zanaris": ["rs:fairy"],
+        "39_54 above the Baxtorian Falls": ["object 2027"],
+        "39_154 before the pillars' room as it is flooded": ["rs:rat"],
         "40_49 above the Fight Arena": ["rs:khazard_guard", "rs:khazard_guard:254"],
         "40_51 Ardougne Zoo and its walls": ["rs:archer","rs:monkey","rs:wolf"],
         "40_53": ["rs:duck","rs:duck:45"],
         "40_54": ["object 1308"],
         "40_148 Frumscone's cage, under the Wizards' Guild": ["rs:zombie:75"],
+        "40_154 before the pillars' room as it is raised": ["rs:rat"],
         "41_48": ["rs:jungle_spider"],
         "41_51 Ardougne Zoo": ["rs:grizzly_bear","rs:unicorn"],
         "42_53": ["object 1281"],
@@ -53,9 +57,6 @@
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
     },
-    "freeze: Pest Control": {
-        "41_41 Void Knights' Outpost": ["object 14367","rs:banker","rs:squire:3796","rs:squire:3798","rs:squire:3799","rs:warrior:1318"]
-    },
     "freeze: Temple Trekking": {
         "32_78": ["rs:zombie:3622"]
     },
@@ -76,6 +77,7 @@
         "45_73 Burthorpe": ["object 1281","rs:bartender:739","rs:soldier"]
     },
     "not traced: nobody has found out what leads there": {
+        "41_41 beside the Void Knights' Outpost": ["rs:warrior:1318"],
         "30_83": ["object 3863"],
         "36_150": ["object 4008"],
         "36_161": ["object 16998","object 16999","object 17000","object 17001","object 17002","object 17003","object 17004","object 17005","object 17006"],
@@ -158,9 +160,6 @@
     },
     "quest: In Search of the Myreque": {
         "54_153 the hollows' cave": ["rs:deadly_red_spider","rs:giant_rat","rs:Giant_rat","rs:goblin","rs:goblin_with_helmet","rs:goblin_with_spear","rs:hobgoblin","rs:hobgoblin:123","rs:poison_spider","rs:rat"]
-    },
-    "quest: Jungle Potion": {
-        "44_148 the pothole cave": ["rs:jogre"]
     },
     "quest: Legends' Quest": {
         "37_73": ["object 450","rs:irvig_senay","rs:lesser_demon","rs:ranalph_devere","rs:san_tojalon"],
@@ -319,12 +318,6 @@
         "39_147 skavid caves": ["object 450","object 452","object 453","rs:rat"],
         "40_47 Gorad's island": ["rs:gorad","rs:ogre:115"],
         "40_147 the ogre enclave": ["rs:blue_dragon","rs:giant_bat","rs:greater_demon","rs:ogre_chieftain","rs:ogre_shaman","rs:skeleton","rs:spider"]
-    },
-    "quest: Waterfall Quest": {
-        "39_54 Baxtorian Falls": ["object 2027"],
-        "39_153 Glarial's tomb": ["rs:moss_giant:1681","rs:skeleton","rs:skeleton:92","rs:zombie","rs:zombie:75"],
-        "39_154": ["rs:rat"],
-        "40_154 the falls' dungeon": ["rs:fire_giant","rs:giant_bat","rs:rat","rs:shadow_spider","rs:skeleton_mage","rs:skeleton:93"]
     },
     "quest: Zogre Flesh Eaters": {
         "38_47 Jiggig": ["rs:skogre","rs:skogre:2056","rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2051","rs:zogre:2052","rs:zogre:2053","rs:zogre:2054","rs:zogre:2055"],

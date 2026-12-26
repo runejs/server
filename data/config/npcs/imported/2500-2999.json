@@ -5936,11 +5936,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
             "hitpoints": 13,
             "attack": 2,
             "strength": 2,
-            "defence": 2
+            "defence": 4
         },
         "offensive_stats": {
             "speed": 4,
@@ -12128,8 +12129,9 @@
             "render_priority": true
         },
         "killable": true,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 42,
+            "hitpoints": 40,
             "attack": 25,
             "strength": 25,
             "defence": 25,
