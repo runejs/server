@@ -88,7 +88,9 @@ describe('the Mage Training Arena', () => {
         const [x, y] = maze().corner;
         const { position } = statues()[0];
         const side = (step: number, from: number, own: number): number => (step === 0 ? own : step < 0 ? from : from + 11);
-        await q.goTo({ x: side(dx, x, position.x), y: side(dy, y, position.y), level: maze().level });
+        // Within their private map: any other teleport takes them out of it
+        q.me().teleport(new Position(side(dx, x, position.x), side(dy, y, position.y), maze().level), true, true);
+        await time.advance(3);
     };
     /** Picks Telekinetic Grab and casts it on the statue, turning and tilting the camera until the client has it. */
     const castsAtStatue = async (): Promise<void> => {
