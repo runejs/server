@@ -296,6 +296,17 @@ export const ADDED_BY_2006: readonly {
         wander: 4,
         source: "Capes of Achievement, 18 October 2006: Ignatius Vulcan, Master of Firemaking, in the woods south of Seers' Village (the RuneScape wiki, 10 November 2006, rev 36528). The tile and how far he wanders are the OSRS wiki's (UNVERIFIED, MR-36)",
     },
+    // The gnomes who look after the three spirit tree patches of the 435 map, each home the middle of where they were seen
+    ...[
+        { id: 4560, at: { x: 3060, y: 3256, level: 0 }, seen: 'Frizzy Skernip, 65 times on x 3055 to 3065 and y 3251 to 3261' },
+        { id: 4561, at: { x: 2616, y: 3859, level: 0 }, seen: 'Yulf Squecks, 11 times on x 2613 to 2618 and y 3856 to 3863' },
+        { id: 4562, at: { x: 2800, y: 3202, level: 0 }, seen: 'Praistan Ebola, 21 times on x 2795 to 2804 and y 3198 to 3206' },
+    ].map(({ id, at, seen }) => ({
+        id,
+        at,
+        wander: 5,
+        source: `the spirit trees' gardeners, whom the source's map has not: ${seen} (OSRS recordings)`,
+    })),
     // UNVERIFIED (MR-33): which kind stands on which tile is OSRS's of 2024-25, no source of 2006 has it. The goat at 3366,3034 was in no
     // recording: its kind is a guess, that of the goat beside it. A film of the herds from 2006-07 would settle them
     ...herd('north of Pollnivneach', [
@@ -571,6 +582,7 @@ const AT_THEIR_POSTS = [
  * eggs (dagannoth-eggs.plugin.ts). And in the Haunted Mine, whose list has no word of it: the pickaxes and corpses that lie asleep, the cranes,
  * the key and the boss's carts, none of which took a step in three recordings (rsprox 1149, 1768, 1846), though a sleeper
  * once woken lies down again where it then is; and the four carts upstairs, which leave their end of the rails only along them, with the quest.
+ * And the supports that hold up the doors on the way under Waterbirth Island (door-supports.plugin.ts).
  */
 export const STANDS_STILL: ReadonlySet<number> = new Set([
     1266,
@@ -584,6 +596,9 @@ export const STANDS_STILL: ReadonlySet<number> = new Set([
     1546,
     1547,
     1548,
+    2440,
+    2443,
+    2446,
     2449,
     2453,
     2886,
