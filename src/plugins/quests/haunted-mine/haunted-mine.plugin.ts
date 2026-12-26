@@ -6,12 +6,15 @@ import { areaContains } from '@engine/world/map/area';
 import { setDropRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { CARTS_LEVEL, cartsRun } from './carts';
+import { WOOL, cutCrystal, keyInLargeDoor, onCrystal, openLargeDoor, stringShard, throughDaythsDoor } from './crystals';
+import { DAYTH, daythIsBeaten, daythIsHit } from './dayth';
 import { dropFungus, pickFungus, takenFromTheMine } from './fungus';
 import { HAUNTED_MINE_JOURNAL } from './journal';
+import { takeKey } from './key';
 import { GHOSTS_CORNER, ghostRises, goDown, goUp, keyInValve, turnValve } from './lift';
 import { BOARD, LEVER_IDS, checkBoard, fungusIntoCart, pullLever, searchCart, startCart } from './points';
 import { sleepersWake, takePickaxe } from './sleepers';
-import { GLOWING_FUNGUS, QUEST_ID, THE_MINE, ZEALOTS_KEY, inTheMine, mineVarps } from './stages';
+import { CRYSTAL_KEY, GLOWING_FUNGUS, QUEST_ID, SALVE_SHARD, THE_MINE, ZEALOTS_KEY, inTheMine, mineVarps } from './stages';
 import { LADDERS, TUNNELS, climbLadder, climbOverCart, crawl, walkDown, walkIn, walkOut, walkUp } from './ways';
 import { pickZealotsPocket, talkToZealot } from './zealot';
 
@@ -30,6 +33,9 @@ const Thing = {
     darkStairs: 4971,
     footOfStairs: [4972, 4973],
     cart: 4974,
+    daythsDoor: 4962,
+    largeDoors: [4963, 4964],
+    crystals: [4926, 4927, 4928],
 } as const;
 
 const refs = (ids: number | readonly number[]) => [ids].flat().map(id => `rs:object/${id}` as const);
@@ -70,6 +76,7 @@ export default {
             varps: mineVarps,
             onComplete: {
                 questCompleteWidget: {
+                    // salmoneus.net's screenshot of 14 March 2007 has a third line, "Access to Tarn's lair", which is younger than our cache
                     rewardText: ['22,000 Strength XP'],
                     itemId: gameId('rs:salve_amulet'),
                     modelZoom: 260,
@@ -128,5 +135,16 @@ export default {
         { type: 'area_enter', areas: GHOSTS_CORNER, handler: ghostRises },
         click(Thing.lift, 'go down in', goDown),
         click(Thing.floodedLift, 'go up in', goUp),
+        // Treus Dayth
+        click(Thing.daythsDoor, 'open', throughDaythsDoor),
+        { type: 'npc_interaction', npcs: 'rs:innocent_looking_key', options: 'take', walkTo: true, handler: takeKey },
+        { type: 'combat_hit', npcs: DAYTH, targets: 'npc', handler: daythIsHit },
+        { type: 'npc_defeat', npcs: DAYTH, handler: daythIsBeaten },
+        // The crystals
+        click(Thing.largeDoors, 'open', openLargeDoor),
+        { type: 'item_on_object', objectIds: refs(Thing.largeDoors), itemIds: CRYSTAL_KEY, walkTo: true, handler: keyInLargeDoor },
+        click(Thing.crystals, 'cut', cutCrystal),
+        { type: 'item_on_object', objectIds: refs(Thing.crystals), walkTo: true, handler: onCrystal },
+        { type: 'item_on_item', items: [{ item1: SALVE_SHARD, item2: WOOL }], handler: stringShard },
     ],
 };

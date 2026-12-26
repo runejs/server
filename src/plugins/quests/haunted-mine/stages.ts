@@ -95,3 +95,7 @@ export const THE_MINE: Area[] = [
 ];
 
 export const inTheMine = (position: Position): boolean => THE_MINE.some(area => areaContains(area, position));
+
+export const CRYSTAL_KEY = 'rs:crystal_mine_key';
+export const SALVE_SHARD = 'rs:salve_shard';
+export const SALVE_AMULET = 'rs:salve_amulet';

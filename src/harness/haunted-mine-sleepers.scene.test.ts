@@ -97,11 +97,14 @@ describe('what moves in the Haunted Mine by itself', () => {
         async () => {
             fightsAt(99);
             await puts(2772, 4540);
-            for (let tick = 0; tick < 130 && (await nameAt(/skeletal miner/i)).length; tick++) {
+            const isUp = () => scene.world.npcList.some(npc => npc?.exists && npc.key === 'rs:skeletal_miner');
+            expect(isUp()).toBe(true);
+            for (let tick = 0; tick < 130 && isUp(); tick++) {
                 await time.advance(1);
             }
+            expect(isUp()).toBe(false);
             await puts(...beside(CORPSE));
-            expect(await nameAt(/skeletal miner/i)).toEqual([]);
+            expect(await nameAt(/corpse|skeletal miner/i)).toContain('Corpse');
         },
         PLAY,
     );
@@ -118,7 +121,9 @@ describe('what moves in the Haunted Mine by itself', () => {
             const steps: [number, number][] = [];
             // Up or down, by where the cart comes from
             const isPushedOff = () => me().position.y < RAILS.from || me().position.y > RAILS.to;
-            for (let tick = 0; tick < 80 && !isPushedOff(); tick++) {
+            // Two ticks more, as the client hears of the last push after it
+            for (let tick = 0, after = 0; tick < 80 && after < 2; tick++) {
+                after += Number(isPushedOff());
                 const { observations } = await time.advance(1);
                 for (const { type, id, soundId, tick: now } of observations) {
                     if (type === 'self.animation' && id === STUMBLE) {
