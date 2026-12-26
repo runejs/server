@@ -13,7 +13,9 @@ jest.mock('@engine/config/config-handler', () => ({
             ? { combatAnimations: { defend: 312, death: 313 }, combat: { deathTicks: 3, sounds: { defend: 472 } } }
             : key === 'rs:death_spawn'
               ? { combat: { unnoticed: true } }
-              : undefined,
+              : key === 'rs:loar_shade'
+                ? { combat: { missesUnnoticed: true } }
+                : undefined,
     ),
 }));
 
@@ -31,6 +33,24 @@ describe('a blow of an NPC whose blows put nobody in combat', () => {
         expect(combatStateOf(player.actor).damageLog.get(monster.actor)).toBe(2);
         expect(inCombat(player.actor)).toBe(fighting);
         expect(combatStateOf(player.actor).attackers.has(monster.actor)).toBe(fighting);
+    });
+});
+
+describe('a blow of an NPC whose misses put nobody in combat', () => {
+    it.each([
+        ['rs:goblin', false, true],
+        ['rs:loar_shade', false, false],
+        // One that strikes true and takes nothing is a blow all the same
+        ['rs:loar_shade', true, true],
+    ])('%s, striking true %s: in combat %s, and told so to content', async (key, accurate, fighting) => {
+        const player = createCombatActor('player');
+        const monster = createCombatActor('npc', key);
+        await land(player.actor, { source: monster.actor, damage: 0, kind: 'miss', accurate, combatType: 'melee', delay: 0 });
+
+        expect(inCombat(player.actor)).toBe(fighting);
+        expect(combatStateOf(player.actor).attackers.has(monster.actor)).toBe(fighting);
+        const [[, { hit }]] = (player.actor.actionPipeline.call as jest.Mock).mock.calls.filter(([event]) => event === 'combat_hit');
+        expect(hit.unnoticed ?? false).toBe(!fighting);
     });
 });
 

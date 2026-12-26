@@ -30375,8 +30375,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30388,7 +30389,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:loar_shade": {
         "cache": {
@@ -30437,6 +30439,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30504,8 +30507,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30517,7 +30521,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:phrin_shade": {
         "cache": {
@@ -30566,6 +30571,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30620,8 +30626,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30633,7 +30640,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:riyl_shade": {
         "cache": {
@@ -30682,6 +30690,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30736,8 +30745,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30749,7 +30759,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:asyn_shade": {
         "cache": {
@@ -30798,6 +30809,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30851,8 +30863,9 @@
             "type": "melee",
             "attack_type": "crush",
             "aggressive": true,
-            "aggression_radius": 1,
+            "aggression_radius": 3,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,
@@ -30864,7 +30877,8 @@
             "blockAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "deathAnimation": "it rises as its shade to fight, and dies as it (shades.plugin.ts)",
             "drops": "it rises as its shade to fight, and dies as it (shades.plugin.ts)"
-        }
+        },
+        "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:fiyr_shade": {
         "cache": {
@@ -30913,6 +30927,7 @@
             "aggressive": true,
             "aggression_radius": 1,
             "undead": true,
+            "misses_unnoticed": true,
             "sounds": {
                 "attack": 745,
                 "defend": 747,

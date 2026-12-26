@@ -322,6 +322,9 @@ export interface NpcCombatServerConfig {
     // Its blows put nobody in combat: whoever it strikes does not fight back by themselves, may be fought by others and
     // may log out (a nechryael's death spawn)
     unnoticed?: boolean;
+    // Only a blow that strikes true puts whoever it is aimed at in combat; until then they are fought by others too and do not fight back by
+    // themselves (the shades of Mort'ton)
+    misses_unnoticed?: boolean;
     // Protection prayers do nothing against its blows (death spawns, goraks)
     ignores_protection_prayers?: boolean;
     // Lets go of a target more than this many tiles from it, besides its leash
@@ -375,6 +378,7 @@ export interface NpcCombatConfig {
     huntsAnyLevel: boolean;
     ignoresSingleWay: boolean;
     unnoticed: boolean;
+    missesUnnoticed: boolean;
     ignoresProtectionPrayers: boolean;
     losesInterestBeyond?: number;
     closesIn?: NpcClosesIn;
@@ -658,6 +662,7 @@ export function translateNpcServerConfig(
                   huntsAnyLevel: config.combat.hunts_any_level ?? false,
                   ignoresSingleWay: config.combat.ignores_single_way ?? false,
                   unnoticed: config.combat.unnoticed ?? false,
+                  missesUnnoticed: config.combat.misses_unnoticed ?? false,
                   ignoresProtectionPrayers: config.combat.ignores_protection_prayers ?? false,
                   losesInterestBeyond: config.combat.loses_interest_beyond,
                   closesIn: config.combat.closes_in,

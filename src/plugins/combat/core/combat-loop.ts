@@ -3,6 +3,7 @@ import { ambientOf } from '@engine/world/actor/ambient/runner';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
 import { combatStateOf, isDying, markInCombat, rememberAttack } from './combat-state';
+import { missesUnnoticed } from './npc-details';
 import { brokenOff } from './npc-rules';
 import { inOnePlace } from './one-place';
 import type { AttackStrategy } from './strategy';
@@ -94,7 +95,9 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             state.nextAttackTick = now + strategy.speed(attacker);
             markInCombat(attacker);
             // The target counts as attacked from the swing, hit or miss, which is what the single-way rules read
-            rememberAttack(target, attacker);
+            if (!missesUnnoticed(attacker)) {
+                rememberAttack(target, attacker);
+            }
             const outcome = strategy.perform(attacker, target);
             if (outcome instanceof Promise) {
                 return outcome.then(result => {

@@ -22,7 +22,7 @@ import {
 } from './combat-state';
 import { die } from './death';
 import { departuresOf, isOutOfReach } from './departure';
-import { goesUnnoticed, npcDetailsOf } from './npc-details';
+import { goesUnnoticed, missesUnnoticed, npcDetailsOf } from './npc-details';
 import { wieldsRequiredWeapon } from './npc-rules';
 import { npcSoundsOf, playFightSound } from './sounds';
 
@@ -251,8 +251,11 @@ export const land = async (target: Actor, hit: PendingHit): Promise<void> => {
     cryOut(target, hit);
 
     if (hit.source) {
-        rememberAttack(target, hit.source, hit.damage);
-        if (!goesUnnoticed(hit.source)) {
+        if (goesUnnoticed(hit.source) || (hit.accurate === false && missesUnnoticed(hit.source))) {
+            hit.unnoticed = true;
+        }
+        rememberAttack(target, hit.source, hit.damage, hit.unnoticed);
+        if (!hit.unnoticed) {
             markInCombat(target);
         }
         markInCombat(hit.source);
