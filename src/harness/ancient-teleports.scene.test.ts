@@ -82,12 +82,13 @@ describe('the Ancient teleports', () => {
                     arrived = tick;
                 }
             }
+            const gained = self().skills.magic.exp - before;
             trainedTo(self(), 'magic', 99);
             expect([shown !== -1, arrived - shown]).toEqual([true, 4]);
             expect(sounds.mock.calls[0].slice(0, 2)).toEqual([BLOCK_TELEPORT, 15]);
             sounds.mockRestore();
             expect(from(x, y)).toBeLessThanOrEqual(2);
-            expect(self().skills.magic.exp - before).toBeCloseTo(level + 10);
+            expect(gained).toBeCloseTo(level + 10);
             expect(self().inventory.items.filter(Boolean)).toEqual([]);
             await time.advance(2);
             expect((await player.look(0)).self.position).toEqual({ x: self().position.x, y: self().position.y });
