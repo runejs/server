@@ -85,6 +85,11 @@ describe('a trip on the Fishing Trawler', () => {
         await scene.destroy();
     });
 
+    /** Before the nearer of the two planks: the other is behind it. */
+    const toThePlank = async (): Promise<void> => {
+        self().teleport(new Position(2676, 3170, 0));
+        await time.advance(3);
+    };
     const talkToMurphy = async (...choices: string[]): Promise<string> => {
         const murphy = (await player.look(12)).entities.find(({ type, name }) => type === 'npc' && name === 'Murphy')!;
         await clickInView(player, time, murphy.ref, 'Talk-to');
@@ -99,8 +104,7 @@ describe('a trip on the Fishing Trawler', () => {
     });
 
     it('is boarded over the plank, and left over it again, while the minute runs', async () => {
-        self().teleport(new Position(2676, 3170, 0));
-        await time.advance(3);
+        await toThePlank();
         await bucket('rs:bailing_bucket', 'Bail-with');
         await hears("You don't really need to bail yet.");
         await nearest(Id.plank, 'Cross');
@@ -249,12 +253,11 @@ describe('a trip on the Fishing Trawler', () => {
     }, 600_000);
 
     it('goes down when it is full, and a barrel brings one ashore', async () => {
-        self().teleport(new Position(2676, 3170, 0));
-        await time.advance(3);
         // He knows them now
         const again = await talkToMurphy("Yes, let's do it!");
         expect(again).toContain('Hello again Murphy.');
         expect(again).toContain('Aye aye! Meet me on board the trawler.');
+        await toThePlank();
         await nearest(Id.plank, 'Cross');
         await until('the boat to sail', () => Trip.underWay !== null, 130);
         await until('the end of the journey', async () => (await screen()).screen === HOW_TO, 25);
