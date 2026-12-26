@@ -23,6 +23,18 @@ describe("Treus Dayth's room", () => {
         expect(RAILS.map(({ on }) => carts.filter(cart => areaContains(on, cart)).length)).toEqual(RAILS.map(() => 1));
     });
 
+    it('has every cart rest where recording 1768 has it, t5884 to 5899', () => {
+        const rests = [
+            [2783, 4453],
+            [2785, 4452],
+            [2791, 4452],
+            [2793, 4454],
+            [2795, 4462],
+        ];
+        const ends = RAILS.map(({ to }) => to.join());
+        expect(rests.filter(rest => !ends.includes(rest.join()))).toEqual([]);
+    });
+
     it('has its cranes', () => {
         const cranes = standing('rs:loading_crane').map(({ x, y }) => `${x},${y}`);
         expect(cranes.sort()).toEqual(CRANES.map(({ x, y }) => `${x},${y}`).sort());
