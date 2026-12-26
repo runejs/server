@@ -32,6 +32,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     ],
     'rs:the_golem': ['You have completed the Golem quest!', '1 quest point', '1000 Crafting XP', '1000 Thieving XP'],
     'rs:goblin_diplomacy': ['You have completed the Goblin Diplomacy Quest!', '5 Quest Points', '200 Crafting XP', 'A gold bar'],
+    // Without the picture's last line, "Access to Tarn's lair", which is younger than our cache (14 March 2007)
+    'rs:haunted_mine': ['You have completed the Haunted Mine Quest!', '2 Quest Points', '22,000 Strength XP'],
     'rs:imp_catcher': ['You have completed the Imp Catcher Quest!', '1 Quest Point', '875 Magic XP', 'Amulet of Accuracy'],
     'rs:black_knights_fortress': ["You have completed Black Knights' Fortress!", '3 Quest Points', '2500 Coins'],
     'rs:the_knights_sword': ["You have completed the Knight's Sword Quest!", '1 Quest Point', '12,725 Smithing XP'],
@@ -65,6 +67,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:ernest_the_chicken': 260,
     'rs:fight_arena': 260,
     'rs:goblin_diplomacy': 260,
+    'rs:haunted_mine': 260,
     'rs:imp_catcher': 200,
     'rs:the_golem': 260,
     'rs:black_knights_fortress': 260,
@@ -87,7 +90,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
  * "Old School Runescape Quests" for all of them, Goblin Diplomacy, Ernest and Fight Arena on others too), where one of the three
  * stands out at the scroll's second against the rest of the film (measured 25 December 2026, plans/server/review/quest-sounds.md).
  * Seventeen are on OSRS recordings as well: fourteen the same, and Ernest, Imp Catcher and Doric's Quest others since. The Golem's is on
- * no film: OSRS recordings 3333 (t1260) and 1788 (t4402), the same on both.
+ * no film: OSRS recordings 3333 (t1260) and 1788 (t4402), the same on both; nor is Haunted Mine's: recording 1768 (t6105).
  */
 const JINGLES: { [jingle: string]: string[] } = {
     'rs:quest_complete_1': [
@@ -99,6 +102,7 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:druidic_ritual',
         'rs:ernest_the_chicken',
         'rs:fight_arena',
+        'rs:haunted_mine',
         'rs:imp_catcher',
         'rs:the_golem',
         'rs:the_restless_ghost',

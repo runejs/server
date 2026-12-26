@@ -42541,8 +42541,9 @@
         },
         "killable": true,
         "respawn_time": 200,
+        "___unverified": "UNVERIFIED (CB-87): 110 hitpoints. tip.it has 112 (12 October 2006), and counts one or two too many elsewhere (Tyras guard, Experiment); 107 to 110 give the cache's level 142 with the other three, which are Old School's. No recording has one. A film of one killed, its splats added up, would settle it",
         "skills": {
-            "hitpoints": 77,
+            "hitpoints": 110,
             "attack": 180,
             "strength": 90,
             "defence": 110,
