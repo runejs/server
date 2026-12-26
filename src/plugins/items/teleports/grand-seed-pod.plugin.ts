@@ -24,15 +24,16 @@ import { landByTeleport } from './crossing';
  * squash is recorded as the royal seed pod's, its look and its landing (OSRS recording 2950, t5-t10); the launch's lines
  * are the RuneScape wiki's Transcript:Captain Lamdoo, his the OSRS wiki's (rev 15284215).
  */
-// UNVERIFIED (MT-53): that OSRS shows nobody from three ticks after the squash to two after the landing, which is left out; the
-// words of a pod kept from the Wilderness, those of the amulet of glory with the same limit, and of one launched under a roof;
+// UNVERIFIED (MT-53): the words of a pod kept from the Wilderness, those of the amulet of glory with the same limit, and of one launched
+// under a roof;
 // and the launch's times, how far off the pilot lands and what he does before he is beside the player. A recording of each would settle them.
 const POD = 'rs:grand_seed_pod';
 const WILDERNESS_LIMIT = 30;
 
-const ROOTS_TAKE = { animation: 4544, graphic: 767, arriveAt: 4 };
+/** They have shut over the player on the third tick, and let them be seen again two ticks after they have come up by the king. */
+const ROOTS_TAKE = { animation: 4544, graphic: 767, shutAfter: 3, arriveAt: 4 };
 /** They hold on to the player for three ticks more, and are gone then, before their movement is over (OSRS, 29 times in 9 recordings). */
-const ROOTS_GIVE_BACK = { animation: 4546, graphic: 769, freeAfter: 3 };
+const ROOTS_GIVE_BACK = { animation: 4546, graphic: 769, opensAfter: 2, freeAfter: 3 };
 const BY_THE_KING = new Position(2465, 3495, 0);
 const FARMING_LOST = 5;
 
@@ -70,20 +71,34 @@ const squash = async ({ player }: ItemInteractionAction): Promise<void> => {
     if (player.delayManager.isDelayed() || keptBack(player, BY_THE_KING) || !take(player, [POD])) {
         return;
     }
+    let isInside = true;
+    void schedule(ROOTS_TAKE.shutAfter).then(() => isInside && player.setUnseen(true));
+    try {
+        await rootsPullBack(player);
+    } finally {
+        // However it ended: nobody is left out of the picture
+        isInside = false;
+        if (player.unseen) {
+            player.setUnseen(false);
+        }
+    }
+};
+
+const rootsPullBack = async (player: Player): Promise<void> => {
     const { animation, graphic, arriveAt } = ROOTS_TAKE;
     const look = { animation, graphic: { id: graphic, height: 0 }, sound: () => undefined, arriveAt };
-    if (!(await leaveByTeleport(player, look))) {
-        return;
-    }
-    if (!landByTeleport(player, BY_THE_KING)) {
+    if (!(await leaveByTeleport(player, look)) || !landByTeleport(player, BY_THE_KING)) {
         return;
     }
     setStat(player, 'farming', Math.max(0, player.skills.getLevel(Skill.FARMING) - FARMING_LOST));
+    const { opensAfter, freeAfter } = ROOTS_GIVE_BACK;
     try {
         await player.delayManager.scriptDelay(0);
         player.playAnimation(ROOTS_GIVE_BACK.animation);
         player.playGraphics({ id: ROOTS_GIVE_BACK.graphic, delay: 0, height: 0 });
-        await player.delayManager.scriptDelay(ROOTS_GIVE_BACK.freeAfter - 1);
+        await player.delayManager.scriptDelay(opensAfter - 1);
+        player.setUnseen(false);
+        await player.delayManager.scriptDelay(freeAfter - opensAfter - 1);
     } catch {
         return;
     }

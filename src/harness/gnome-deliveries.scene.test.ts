@@ -220,6 +220,15 @@ describe("the gnome restaurant's deliveries", () => {
             [0, ROOTS_GIVE_BACK],
             [3, -1],
         ]);
+        // Shut in from the third tick after the squash until two after they come up, and never left out of the picture
+        const shown = journal.filter(({ what }) => what === 'picture').map(({ tick, detail }) => [tick - up()!.tick, detail]);
+        expect([shown, self().unseen]).toEqual([
+            [
+                [-2, 'out'],
+                [2, 'in'],
+            ],
+            false,
+        ]);
     }, 200_000);
 
     it('or whose burst brings a pilot, but not indoors', async () => {
