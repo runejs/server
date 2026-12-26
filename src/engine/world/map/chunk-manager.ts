@@ -30,8 +30,8 @@ export class Tile {
 
 /**
  * How many chunks either way of a player's own their client is kept in step with, as far as its map goes (Lost City 377,
- * BuildArea.rebuildZones: seven by seven zones). Jagex's client draws 25 tiles far, ours all of its map: what lies further off than this
- * is seen to change as one walks up to it.
+ * BuildArea.rebuildZones: seven by seven zones). Jagex's client draws 25 tiles far, ours by its GPU renderer all of its map: what lies
+ * further off than this is seen to change as one walks up to it.
  */
 export const SURROUNDING_CHUNK_RADIUS = 3;
 
