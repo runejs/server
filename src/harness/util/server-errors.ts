@@ -23,6 +23,8 @@ const said = (words: unknown[]): string =>
     words
         .map(word => (word instanceof Error ? `${word.name}: ${word.message}` : String(word)))
         .join(' ')
+        // On one line, as it is looked for
+        .replace(/\s+/g, ' ')
         .slice(0, LONGEST);
 
 export const watchServerErrors = (): void => {
