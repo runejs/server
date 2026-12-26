@@ -27,7 +27,7 @@ describe("the Rewards Guardian's shop", () => {
     const asks = async (item: string, option: 'Value' | 'Buy'): Promise<string[]> => {
         const { ref } = (await things()).find(({ id }) => id === gameId(item))!;
         await player.click(ref, option);
-        return q.told(2);
+        return q.told(3);
     };
 
     beforeAll(async () => {
