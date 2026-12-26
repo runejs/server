@@ -130,6 +130,11 @@
         "from": [[3440, 9887, 0]],
         "at": [[3423, 3485, 0]]
     },
+    "The Ice Queen's side of White Wolf Mountain, through its rock slide with a pickaxe": {
+        "in": "src/plugins/world/white-wolf-mountain/ice-queen-rocks.plugin.ts",
+        "from": [[2837, 3518, 0]],
+        "at": [[2840, 3517, 0]]
+    },
     "Zanaris, through the shed in Lumbridge Swamp with a Dramen staff": {
         "in": "src/plugins/quests/lost-city/way-to-zanaris.ts",
         "from": [[3202, 3169, 0]],

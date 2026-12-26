@@ -3,6 +3,7 @@ import type { Actor } from '@engine/world/actor/actor';
 import type { WorldInstance } from '@engine/world/instances';
 import type { Chunk } from '@engine/world/map/chunk';
 import type { Tile } from '@engine/world/map/chunk-manager';
+import { letsStep } from '@engine/world/map/move-restrict';
 import { SearchFlags } from '@engine/world/map/search-flags';
 import { tileFlagsIn } from '@engine/world/map/standing';
 import { logger } from '@runejs/common';
@@ -258,19 +259,28 @@ export class Pathfinding {
                 const edgeY = dy > 0 ? from.y + size - 1 : dy < 0 ? from.y : from.y + i;
                 const edge = new Position(dx !== 0 ? edgeX : from.x + i, dy !== 0 ? edgeY : from.y + i, from.level);
                 const beyond = new Position(edge.x + dx, edge.y + dy, from.level);
-                if (!this.canMoveTo(edge, beyond) || stopped(beyond.x, beyond.y)) {
+                if (!this.groundLets(edge, beyond) || stopped(beyond.x, beyond.y)) {
                     return false;
                 }
             }
             return true;
         }
 
-        if (!this.canMoveTo(from, to) || stopped(to.x, to.y)) {
+        if (!this.groundLets(from, to) || stopped(to.x, to.y)) {
             return false;
         }
         return dx === 0 || dy === 0 || (!stopped(to.x, from.y) && !stopped(from.x, to.y));
     }
 
+    /** Whether the ground lets the actor take the step, by where it walks: for a duck the water, for most the land. Who stands there is not asked. */
+    public groundLets(from: Position, to: Position): boolean {
+        const { moveRestrict } = this.actor;
+        return moveRestrict === undefined || moveRestrict === 'normal'
+            ? this.canMoveTo(from, to)
+            : letsStep(moveRestrict, this.instance, from, to);
+    }
+
+    /** Whether one on land could step from one tile onto the next: what stands between two who fight asks it too, wherever either of them walks. */
     public canMoveTo(origin: Position, destination: Position): boolean {
         const destinationChunk: Chunk = activeWorld.chunkManager.getChunkForWorldPosition(destination);
         const tile: Tile = activeWorld.chunkManager.getTile(destination);

@@ -17,6 +17,7 @@ import {
 } from '@engine/config/projectile-profiles';
 import { type ModSource, definedKeyProblem, namedKeyProblem } from '@engine/mods/content';
 import { ModError } from '@engine/mods/manifest';
+import type { MoveRestrict } from '@engine/world/map/move-restrict';
 import { FARTHEST_HEARD, LATEST_BEGUN } from '@engine/world/sound/placed-sound';
 import { logger } from '@runejs/common';
 import { loadConfigurationFiles } from '@runejs/common/fs';
@@ -398,6 +399,8 @@ export interface NpcServerConfig {
     extends?: string | string[];
     /** See {@link BlockWalk}. */
     block_walk?: BlockWalk;
+    /** Where it walks: on land by default. See {@link MoveRestrict}. */
+    move_restrict?: MoveRestrict;
     /** What the client is told of this NPC (docs/MODS.md#config): it owns an id, from the NPC registry. */
     cache?: NpcCacheBlock;
     /** Instead of a cache block: this NPC *is* the one with that key (same id, same look), with server facts of its own. */
@@ -439,6 +442,7 @@ export interface NpcServerConfig {
 export class NpcDetails extends NpcConfig {
     extends?: string | string[];
     blockWalk?: BlockWalk;
+    moveRestrict?: MoveRestrict;
     key?: string;
     /** The NPC whose config this is a variation of (`rs:man` for `rs:man:0`): its hooks answer for this one too. */
     variationOf?: string;
@@ -628,6 +632,7 @@ export function translateNpcServerConfig(
         key: npcKey,
         extends: config.extends || undefined,
         blockWalk: config.block_walk,
+        moveRestrict: config.move_restrict,
         skills: config.skills || {},
         killable: config.killable || false,
         respawnTime: config.respawn_time,

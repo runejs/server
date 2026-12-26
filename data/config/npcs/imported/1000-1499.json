@@ -5985,6 +5985,7 @@
         }
     },
     "rs:will_o_the_wisp": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Will o' the wisp",
             "models": [3558],
@@ -6394,6 +6395,7 @@
         }
     },
     "rs:ghast": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Ghast",
             "models": [3559],
@@ -6407,6 +6409,7 @@
         }
     },
     "rs:ghast:1053": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Ghast",
             "models": [3559],
@@ -28328,6 +28331,7 @@
         }
     },
     "rs:will_o_the_wisp:1211": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Will o' the wisp",
             "models": [3558],
@@ -28345,6 +28349,7 @@
         }
     },
     "rs:will_o_the_wisp:1212": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Will o' the wisp",
             "models": [3558],
@@ -30337,6 +30342,7 @@
         "drop_source": "OSRS wiki \"Bedabin Nomad Fighter\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 56; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:loar_shadow": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Loar Shadow",
             "models": [4143],
@@ -30393,6 +30399,7 @@
         "___unverified": "UNVERIFIED (CB-90): how far it looks for somebody, 3 tiles, is Lost City 289's (huntrange=3). A late recording (3275, revision 234) has one set out after a player eleven tiles off; a film of 2006 of somebody who walks up to one would settle it."
     },
     "rs:loar_shade": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Loar Shade",
             "models": [4140],
@@ -36508,6 +36515,7 @@
         "drop_source": "OSRS wiki \"Bunny\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 2; the herb, gem and rare drop tables flattened into one main roll at their overall rates; its Rabbit bone left out: it drops only for Rag and Bone Man"
     },
     "rs:gull:1322": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Gull",
             "models": [2850],
@@ -36522,6 +36530,7 @@
         }
     },
     "rs:gull:1323": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Gull",
             "models": [2850],
@@ -36536,6 +36545,7 @@
         }
     },
     "rs:gull:1324": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Gull",
             "models": [2850],
@@ -36550,6 +36560,7 @@
         }
     },
     "rs:gull:1325": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Gull",
             "models": [2850],

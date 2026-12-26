@@ -592,6 +592,7 @@
         }
     },
     "rs:light_creature": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Light creature",
             "models": [6541],
@@ -18988,6 +18989,7 @@
         }
     },
     "rs:giant_bat:2482": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Giant bat",
             "models": [18899],

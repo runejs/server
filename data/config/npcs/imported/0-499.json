@@ -2916,6 +2916,7 @@
         "drop_source": "OSRS wiki \"Shipyard worker\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 11; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:shark": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Shark",
             "models": [2848],
@@ -2927,6 +2928,7 @@
         }
     },
     "rs:duck": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Duck",
             "models": [2847],
@@ -2976,6 +2978,7 @@
         }
     },
     "rs:duck:45": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Duck",
             "models": [2847],
@@ -3026,6 +3029,7 @@
         }
     },
     "rs:duckling": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Duckling",
             "models": [2847],
@@ -11770,6 +11774,7 @@
         "drop_source": "2004scape \"drop tables/scripts/ice_warrior.rs2\" [ai_queue3,_ice_warrior]; members; its medium clue scroll (1/128); its bones left out: tip.it and the RuneScape wiki (October 2006) have no certain drop, nor has OSRS"
     },
     "rs:gull": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Gull",
             "models": [2850],
