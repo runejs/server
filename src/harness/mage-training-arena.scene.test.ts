@@ -10,6 +10,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { quester } from './util/quester';
 
 /**
@@ -89,25 +90,19 @@ describe('the Mage Training Arena', () => {
         const side = (step: number, from: number, own: number): number => (step === 0 ? own : step < 0 ? from : from + 11);
         await q.goTo({ x: side(dx, x, position.x), y: side(dy, y, position.y), level: maze().level });
     };
-    /** Picks Telekinetic Grab and casts it on the statue, turning about until the client has it. */
+    /** Picks Telekinetic Grab and casts it on the statue, turning and tilting the camera until the client has it. */
     const castsAtStatue = async (): Promise<void> => {
         await player.openTab(MAGIC_TAB);
         await time.advance(1);
         await player.click(`widget:${TELEGRAB_BUTTON}`);
         await time.advance(1);
-        await player.camera('up', 80);
-        for (let turned = 0; turned < 40; turned++) {
-            const ref = (await player.look(15)).groundItems.find(({ id }) => id === gameId(STATUE))?.ref;
-            const menu = ref ? await player.menuFor(ref).catch(() => null) : null;
-            const cast = menu?.menu.find(({ option }) => option.startsWith('Cast'));
-            if (ref && cast) {
-                await player.click(ref, cast.option);
-                return;
-            }
-            await player.camera('left', 15);
-            await time.advance(1);
+        const statue = (await player.look(15)).groundItems.find(({ id }) => id === gameId(STATUE));
+        if (!statue) {
+            throw new Error(
+                `The client shows no statue; the server has ${statues().map(({ position }) => position.key)}, the player at ${at()}`,
+            );
         }
-        throw new Error('The client offers no cast on the statue.');
+        await clickInView(player, time, statue.ref, 'Cast');
     };
     /** Whether the client shows the statue lying about. */
     const isSeen = async (): Promise<boolean> => (await player.look(15)).groundItems.some(({ id }) => id === gameId(STATUE));
@@ -246,7 +241,8 @@ describe('the Mage Training Arena', () => {
         expect(statues()[0].position.equals(begins.position)).toBe(false);
         const option = async (name: string): Promise<void> => {
             const { ref } = (await player.look(15)).groundItems.find(({ id }) => id === gameId(STATUE))!;
-            await player.click(ref, name);
+            // From above the game holds the camera, with the statue in the picture
+            await (q.me().camera.active ? player.click(ref, name) : clickInView(player, time, ref, name));
             await time.advance(2);
         };
         await option('Reset');
