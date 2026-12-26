@@ -66,7 +66,8 @@ describe('the ways of the mine', () => {
             const [dx, dy] = LADDERS[Number(id)];
             for (const [x, y] of places) {
                 const other = all.find(({ at }) => at === `${x + dx},${y + dy}`)!;
-                expect(LADDERS[other.id]).toEqual([-dx, -dy]);
+                const [backX, backY] = LADDERS[other.id];
+                expect([dx + backX, dy + backY]).toEqual([0, 0]);
             }
         }
     });
