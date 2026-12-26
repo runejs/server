@@ -6,6 +6,7 @@ import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /** A crowd about the player, small enough for each to be in the mouse's reach. */
 const crowd = (seed: number, spawns: Record<string, string>) => {
@@ -92,7 +93,7 @@ describe('people of the river and Lumbridge', () => {
             ['hari', 57, 'You will certainly be able to build a Waka.'],
         ];
         for (const [who, level, words] of taught) {
-            self().skills.setLevel('woodcutting', level);
+            trainedTo(self(), 'woodcutting', level);
             expect(await talkTo(npcs[who], teach)).toContain(words);
         }
         expect(await talkTo(npcs.sigurd, ['Who are you?', 'No'])).toContain('Smack the Tree?');

@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Herblore as a player does it: a herb identified, put into a vial of water, an eye of newt added, a horn ground,
@@ -115,7 +116,7 @@ describe('herblore', () => {
             gameId('rs:birds_nest_empty'),
             gameId('rs:unfinished_potion:3002'),
         );
-        self().skills.setLevel('herblore', 81);
+        trainedTo(self(), 'herblore', 81);
         await useOn(gameId('rs:pestle_and_mortar'), gameId('rs:chocolate_bar'));
         expect(count(gameId('rs:chocolate_dust'))).toBe(1);
         await useOn(gameId('rs:pestle_and_mortar'), gameId('rs:birds_nest_empty'));

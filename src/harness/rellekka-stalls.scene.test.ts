@@ -12,6 +12,7 @@ import * as thieving from '../../data/config/thieving.json';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Stealing from Rellekka market's fish and fur stalls, where they stand on the map (the wikis' Fish stall and Fur stall), with
@@ -74,13 +75,13 @@ describe("Rellekka's market stalls", () => {
     ] as const)(
         'takes one thing from a %s stall at its level, and leaves it bare a while',
         async (_, stall, level, xp, bare, x, y, attempt) => {
-            self().skills.setLevel('thieving', level - 1);
+            trainedTo(self(), 'thieving', level - 1);
             await stand(x, y);
             await stealFrom(stall);
             expect(total()).toBe(0);
             expect(await standsAs(stall)).toContain(stall.id);
 
-            self().skills.setLevel('thieving', level);
+            trainedTo(self(), 'thieving', level);
             await stand(x, y);
             const before = self().skills.thieving.exp;
             await player.click(`object:${stall.id}@${stall.x},${stall.y}`, 'Steal-from');
@@ -102,7 +103,7 @@ describe("Rellekka's market stalls", () => {
 
     it('is stopped by the owner and by a market guard, who comes for the thief, and the owner remembers', async () => {
         // Well above the stall's 42: the player's own level is 34, and a level set above it wears off
-        self().skills.setLevel('thieving', 50);
+        trainedTo(self(), 'thieving', 50);
         for (const watcher of [monger, guard]) {
             await bring(watcher, { x: 2642, y: 3673 });
             const cry = jest.spyOn(watcher, 'say');
@@ -137,7 +138,7 @@ describe("Rellekka's market stalls", () => {
         // Out of the fight with the guard, and at the level throughout, so that only the quest can stop it
         await time.advance(12);
         try {
-            self().skills.setLevel('thieving', 50);
+            trainedTo(self(), 'thieving', 50);
             await stand(2641, 3673);
             await stealFrom(FISH);
             expect(total()).toBe(0);

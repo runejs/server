@@ -4,6 +4,7 @@ import * as obstacles from '@plugins/skills/agility/obstacles';
 import type { Observation } from './clock';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 import { shortcutUser } from './util/use-shortcut';
 
 /**
@@ -117,9 +118,9 @@ describe('falling off agility shortcuts', () => {
     ] as [string, Tile, number, Tile, Tile][])(
         "falls into the lava off Brimhaven Dungeon's stones, back out where they came from: %s",
         async (_, from, id, at, out) => {
-            self().skills.setLevel('agility', STONES_LEVEL);
+            trainedTo(self(), 'agility', STONES_LEVEL);
             const fell = await unlucky(from, id, at, 'Jump-from');
-            self().skills.setLevel('agility', LEVEL);
+            trainedTo(self(), 'agility', LEVEL);
             // Told so as they stumble, two ticks before the landing (cap449 t363)
             const line = fell.messages.find(([, text]) => text === LAVA)![0];
             expect(fell.animations).toContainEqual([line, STUMBLE]);
@@ -138,9 +139,9 @@ describe('falling off agility shortcuts', () => {
     ] as [string, Tile, number, Tile, Tile][])(
         "falls into the lava off Brimhaven Dungeon's log, back out where they came from: going %s",
         async (_, from, id, at, out) => {
-            self().skills.setLevel('agility', STONES_LEVEL);
+            trainedTo(self(), 'agility', STONES_LEVEL);
             const fell = await unlucky(from, id, at, 'Walk-across');
-            self().skills.setLevel('agility', LEVEL);
+            trainedTo(self(), 'agility', LEVEL);
             // Told so as they stumble, two ticks before the landing (cap449 t363)
             const line = fell.messages.find(([, text]) => text === LAVA)![0];
             expect(fell.animations).toContainEqual([line, STUMBLE]);

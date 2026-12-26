@@ -3,6 +3,7 @@ import * as obstacles from '@plugins/skills/agility/obstacles';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { keepJournal } from './util/journal';
+import { trainedTo } from './util/trained-to';
 import { shortcutUser } from './util/use-shortcut';
 
 /**
@@ -102,7 +103,7 @@ describe('the 2005 and 2006 agility shortcuts', () => {
 
     it("walks Brimhaven Dungeon's log to the red dragons at 30, and back at any level", async () => {
         const me = scene.world.findPlayer(scene.username)!;
-        me.skills.setLevel('agility', 30);
+        trainedTo(me, 'agility', 30);
         const footing = jest.spyOn(obstacles, 'keepsFooting').mockReturnValue(true);
         const said = jest.spyOn(me, 'sendMessage');
         const stance = jest.spyOn(me, 'overrideStance');
@@ -116,17 +117,17 @@ describe('the 2005 and 2006 agility shortcuts', () => {
             expect(stance.mock.calls).toEqual([[obstacles.LOG_BALANCE], [null]]);
             expect(seen.sounds.filter(sound => sound === obstacles.Sound.LOG_BALANCE)).toHaveLength(2);
 
-            me.skills.setLevel('agility', 1);
+            trainedTo(me, 'agility', 1);
             expect(await shortcut([2687, 9506], 5090, [2686, 9506], 'Walk-across', [2682, 9506])).toBeCloseTo(10);
 
-            me.skills.setLevel('agility', 29);
+            trainedTo(me, 'agility', 29);
             said.mockClear();
             expect(await shortcut([2682, 9506], 5088, [2683, 9506], 'Walk-across', [2682, 9506])).toBe(0);
             expect(said).toHaveBeenCalledWith('You need an Agility level of 30 to cross the log.', true);
             me.interfaceState.closeAllSlots();
         } finally {
             [footing, said, stance].forEach(spy => spy.mockRestore());
-            me.skills.setLevel('agility', 99);
+            trainedTo(me, 'agility', 99);
         }
     });
 
@@ -169,27 +170,19 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         for (const list of Object.values(seen)) {
             list.length = 0;
         }
-        const { skills } = self();
-        const { exp } = skills.agility;
-        /** By the experience too: a level drained below one's own comes back by one a minute, between the setting and the click as well. */
-        const isOf = (level: number): void => {
-            skills.setExp('agility', skills.getExpForLevel(level));
-            skills.setLevel('agility', level);
-        };
         try {
-            isOf(80);
+            trainedTo(self(), 'agility', 80);
             await put([2777, 10003]);
             await use(9326, [2774, 10003], 'Jump-over');
             await time.advance(6);
             expect(seen.messages).toContain('You need an Agility level of 81 to use this shortcut.');
-            isOf(61);
+            trainedTo(self(), 'agility', 61);
             await put([2735, 10008]);
             await use(9321, [2734, 10008], 'Squeeze-through');
             await time.advance(6);
             expect(seen.messages).toContain('You need an Agility level of 62 to use this shortcut.');
         } finally {
-            skills.setExp('agility', exp);
-            skills.setLevel('agility', 99);
+            trainedTo(self(), 'agility', 99);
         }
     });
 
@@ -239,7 +232,7 @@ describe('the 2005 and 2006 agility shortcuts', () => {
     it('slips on a slimy swamp stone as recorded: into the water, out the far side, 1 XP', async () => {
         const { self, put, use, where } = user;
         // At level 1 a slip comes four times in five; leapt until one does
-        self().skills.setLevel('agility', 1);
+        trainedTo(self(), 'agility', 1);
         let slipped = false;
         for (let attempt = 0; attempt < 8 && !slipped; attempt++) {
             await put([3221, 9557]);
@@ -261,7 +254,7 @@ describe('the 2005 and 2006 agility shortcuts', () => {
                 expect(self().skills.agility.exp - before).toBeCloseTo(1);
             }
         }
-        self().skills.setLevel('agility', 99);
+        trainedTo(self(), 'agility', 99);
         expect(slipped).toBe(true);
     });
 

@@ -3,6 +3,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * What gets up in the Haunted Mine, and for whom: nothing does for players of more than twice its level, as OSRS recordings 1768 and 1846
@@ -28,8 +29,7 @@ describe('what moves in the Haunted Mine by itself', () => {
     /** By experience: whom a monster leaves alone goes by the level somebody has trained, not by what is left of it. */
     const fightsAt = (level: number) => {
         for (const skill of ['attack', 'strength', 'defence'] as SkillName[]) {
-            me().skills.setExp(skill, me().skills.getExpForLevel(level));
-            me().skills.setLevel(skill, level);
+            trainedTo(me(), skill, level);
         }
         me().skills.setHitpoints(99);
     };

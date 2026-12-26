@@ -5,6 +5,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
+import { trainedTo } from './util/trained-to';
 import { shortcutUser } from './util/use-shortcut';
 
 /**
@@ -123,12 +124,12 @@ describe('the crossbow grapple walls', () => {
             ['ranged', 18],
             ['strength', 36],
         ] as const) {
-            self().skills.setLevel(skill, level);
+            trainedTo(self(), skill, level);
             await user.use(17050, [3032, 3389], 'Grapple');
             const said = await new Conversation(player, time).through([]);
             expect(said.join(' ')).toContain('You need at least 11 Agility, 19 Ranged,');
             expect(user.where()).toBe('3032,3388,0');
-            self().skills.setLevel(skill, 40);
+            trainedTo(self(), skill, 40);
         }
 
         self().equipment.remove(equipmentIndex('quiver'));

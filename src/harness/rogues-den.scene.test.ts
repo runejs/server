@@ -5,6 +5,7 @@ import * as roll from '@engine/world/skill-util/stat-random';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * The Rogues' Den through the client: down the trapdoor as recorded (OSRS cap3247), through its door to the safes and back out,
@@ -36,7 +37,7 @@ describe("the Rogues' Den", () => {
     };
     const beside = async () => {
         self().inventory.clear();
-        self().skills.setLevel('thieving', 50);
+        trainedTo(self(), 'thieving', 50);
         self().skills.setLevel('hitpoints', 99);
         self().teleport(new Position(SAFE.x, SAFE.y + 1, 1));
         await time.advance(8);
@@ -146,7 +147,7 @@ describe("the Rogues' Den", () => {
         expect(opens.mock.calls.map(([, low, high]) => [low, high])).toEqual([[16, 192]]);
 
         await beside();
-        self().skills.setLevel('thieving', 49);
+        trainedTo(self(), 'thieving', 49);
         await player.click(CRACK, 'Crack');
         await time.advance(6);
         expect(lines()).toEqual(['You need to be level 50 thief to crack this safe.']);

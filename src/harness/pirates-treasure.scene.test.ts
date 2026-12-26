@@ -8,6 +8,7 @@ import { Scene } from './scene';
 import { readJournal, talkThrough } from './talk';
 import type { Lockstep } from './time';
 import { type Heard, listen } from './util/listen';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Pirate's Treasure played through the client: Redbeard Frank asks for Karamja rum; on Karamja Zambo's shop sells it
@@ -518,7 +519,7 @@ describe("Pirate's Treasure", () => {
         give('rs:law_rune');
         give('rs:air_rune', 3);
         give('rs:fire_rune');
-        server().skills.setLevel(Skill.MAGIC, 25);
+        trainedTo(server(), Skill.MAGIC, 25);
         await player.openTab(MAGIC_TAB);
         await time.advance(1);
         await player.click(`widget:${(SPELLBOOK << 16) | VARROCK_TELEPORT}`);

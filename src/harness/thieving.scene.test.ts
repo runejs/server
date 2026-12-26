@@ -12,6 +12,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { trainedTo } from './util/trained-to';
 
 /**
  * Thieving as a player does it: a man's pocket, a pocket too hard yet, Ardougne's baker's stalls with and without a
@@ -303,7 +304,7 @@ describe('thieving', () => {
     });
 
     it("disarms the ten-coin chest's trap and takes the coins; opening it unsearched springs the trap", async () => {
-        self().skills.setLevel('thieving', 13);
+        trainedTo(self(), 'thieving', 13);
         await put(2673, 3308);
         const coins = count('rs:coins');
         await clickObject(2566, 2673, 3307, 'Search for traps');
@@ -325,7 +326,7 @@ describe('thieving', () => {
     });
 
     it("picks the lock of East Ardougne's south door, and goes back out through it", async () => {
-        self().skills.setLevel('thieving', 10);
+        trainedTo(self(), 'thieving', 10);
         await put(2674, 3304);
         await clickObject(2551, 2674, 3304, 'Open');
         await time.advance(2);
@@ -336,7 +337,7 @@ describe('thieving', () => {
         expect(await dialogueText()).toContain('You need level 16 Thieving to pick this lock.');
         self().interfaceState.closeAllSlots();
 
-        self().skills.setLevel('thieving', 99);
+        trainedTo(self(), 'thieving', 99);
         const before = xp();
         for (let attempt = 0; attempt < 10 && self().position.y !== 3303; attempt++) {
             await clickObject(2551, 2674, 3304, 'Pick-lock');
@@ -355,7 +356,7 @@ describe('thieving', () => {
     });
 
     it("lets a player of level 1 out of Port Sarim's jail with one click on its lock, for 4 XP, the door open two ticks", async () => {
-        self().skills.setLevel('thieving', 1);
+        trainedTo(self(), 'thieving', 1);
         await put(3017, 3182);
         await clickObject(9565, 3018, 3182, 'Open');
         await time.advance(3);

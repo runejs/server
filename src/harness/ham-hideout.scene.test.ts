@@ -6,6 +6,7 @@ import * as roll from '@engine/world/skill-util/stat-random';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { trainedTo } from './util/trained-to';
 
 /**
  * The way into the H.A.M. hideout and out of it through the client, tick for tick as OSRS is recorded (cap1723, cap3275): the
@@ -37,7 +38,7 @@ describe('the H.A.M. hideout', () => {
 
     const stand = async (x = 3166, y = 3251) => {
         self().teleport(new Position(x, y, 0));
-        self().skills.setLevel('thieving', 5);
+        trainedTo(self(), 'thieving', 5);
         await time.advance(4);
         events.length = 0;
     };
