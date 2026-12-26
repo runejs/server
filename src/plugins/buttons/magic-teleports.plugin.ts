@@ -20,7 +20,8 @@ import { depart, onDeparture } from '@plugins/combat/core/departure';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
 import { breakRum, landByTeleport } from '@plugins/items/teleports/crossing';
-import { openHouse } from '@plugins/skills/construction/house';
+import { houseOf } from '@plugins/skills/construction/owned-house';
+import { arriveHome } from '@plugins/skills/construction/visits';
 import { serverConfig } from '@server/game/game-server';
 
 export enum Teleports {
@@ -224,6 +225,12 @@ const asSpell = (spell: Teleports): CombatSpell =>
         experience: 0,
         graphics: { impact: -1 },
     }) as CombatSpell;
+
+/** A teleport as it is put into a tablet: what it asks for, and its experience. */
+export const teleportForTablet = (spell: Teleports): { cast: CombatSpell; experience: number } => ({
+    cast: asSpell(spell),
+    experience: TeleportXP[spell],
+});
 
 const BANANA_TELEPORTS: number[] = [Teleports.Ape_atoll];
 
@@ -457,6 +464,13 @@ export const STANDARD_LOOK: TeleportLook = {
 };
 
 /**
+ * Said to a player without a house, before anything is spent on getting there.
+ *
+ * UNVERIFIED (MF-111): 2009scape's words. A film of 2006-07 would settle them.
+ */
+export const NO_HOUSE = 'You must have a house to teleport to before attempting that.';
+
+/**
  * Casts a teleport spell: the runes go and the experience comes, the player is held for the cast, then arrives.
  */
 const castTeleport = async (player: Player, spell: Teleports): Promise<void> => {
@@ -478,6 +492,10 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
     if (!landing && player.lock.confined) {
         player.sendMessage(player.lock.leaveRefusal);
+        return;
+    }
+    if (!landing && !houseOf(player)) {
+        player.sendMessage(NO_HOUSE);
         return;
     }
 
@@ -517,7 +535,7 @@ const castTeleport = async (player: Player, spell: Teleports): Promise<void> => 
     }
 
     if (!landing) {
-        openHouse(player);
+        arriveHome(player, false);
         return;
     }
 

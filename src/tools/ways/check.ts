@@ -5,6 +5,7 @@ import { SHUT_DOORS, type ShutDoors, WAITING_WAYS, deadWithoutReason, doorsIn, i
 import { everywhereFrom } from './journey';
 import { KNOWN_UNREACHED, type Known, count, extended, newOnes, questsBuilt, trimmed, written } from './known';
 import { landingsGone, readLandings } from './landings';
+import { NO_WAY_OUT, type ShutIn, reasonsGone, trapsOf, trapsWithoutReason } from './out';
 import { outOfReach, standingIn } from './standing';
 import { LEAST_TILES, loadWorld, runWithSaves } from './world';
 
@@ -27,6 +28,9 @@ import { LEAST_TILES, loadWorld, runWithSaves } from './world';
  * shut-doors.json: among those that open to a key, a lever or a second player, which are walked through, or those that open to
  * nobody. --doors lists them all, with what they said.
  *
+ * A place that a way leads into, or that the content sets a player down in, and from which nothing they can click leads back to Lumbridge,
+ * needs its reason in no-way-out.json, by one of its tiles (out.ts).
+ *
  * What it cannot see: a way in that takes more than one click, or a choice on a screen, or an item used on something (those are in landings.json, by hand); an
  * answer deep in a long conversation (traveller.ts tries twenty); and whether players can come by the level or fee asked for.
  *
@@ -46,7 +50,8 @@ const check = async (saves: string): Promise<number> => {
     const { world, driver } = await loadWorld(saves);
     // A click that fails says so in the world's own errors; here it is only a way that leads nowhere
     process.on('unhandledRejection', () => undefined);
-    const { reach, placed, dead, shut } = await everywhereFrom(world, driver, Object.values(landings), doorsIn(shutDoors.opens));
+    const journey = await everywhereFrom(world, driver, Object.values(landings), doorsIn(shutDoors.opens));
+    const { reach, placed, dead, shut } = journey;
     if (reach.size < LEAST_TILES) {
         throw new Error(`Only ${reach.size} tiles were reached: the map did not load, or the walk set out from nowhere.`);
     }
@@ -95,13 +100,26 @@ const check = async (saves: string): Promise<number> => {
         const lines = unexplained.map(line => `  ${line}`);
         console.log(`Ways a player stands before, that do nothing and have no reason in ${WAITING_WAYS}:\n${lines.join('\n')}`);
     }
+    const noWayOut: ShutIn = JSON.parse(readFileSync(NO_WAY_OUT, 'utf8'));
+    const traps = await trapsOf(world, driver, journey, Object.values(landings));
+    const shutIn = trapsWithoutReason(traps, noWayOut);
+    if (shutIn.length) {
+        const lines = shutIn.map(
+            ({ at, tiles, inBy }) => `  ${at.x}, ${at.y}, ${at.level} (${tiles} tiles), by ${inBy.slice(0, 3).join('; ')}`,
+        );
+        console.log(`Places a player gets into and never out of, with no reason in ${NO_WAY_OUT}:\n${lines.join('\n')}`);
+    }
+    const open = reasonsGone(traps, noWayOut);
+    if (open.length) {
+        console.log(`Places in ${NO_WAY_OUT} that have a way out, or that nobody gets into:\n${open.map(line => `  ${line}`).join('\n')}`);
+    }
     if (!added.length) {
         console.log('Ways: nothing new is out of reach.');
     } else {
         const lines = added.map(({ key, name, at }) => `  ${key} (${name}) at ${at.x}, ${at.y}, ${at.level}`);
         console.log(`Ways: ${added.length} new, which no player can get to:\n${lines.join('\n')}`);
     }
-    return moved.length || built.length || unexplained.length || unnamed.length || (added.length && !reason) ? 1 : 0;
+    return moved.length || built.length || unexplained.length || unnamed.length || shutIn.length || (added.length && !reason) ? 1 : 0;
 };
 
 runWithSaves(check);

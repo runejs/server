@@ -21,7 +21,7 @@ const STYLE_VARP = 261;
 const COLOUR_VARP = 262;
 const COLOURS = 12;
 
-interface Service {
+export interface Service {
     screen: PickerScreen;
     /** The part of the player it changes, and the kit behind each picture, in order. */
     part: 'head' | 'facialHair';
@@ -39,7 +39,8 @@ const screen = (widget: number, confirm: number, firstStyle: number, styles: num
     ],
 });
 
-const SERVICES = {
+/** What he does; a house's dresser has the same screens (skills/construction/bedroom.plugin.ts). */
+export const SERVICES = {
     mansHair: {
         screen: screen(204, 98, 134, 9, 122),
         part: 'head',

@@ -30,13 +30,19 @@ export const listen = (time: Lockstep): Heard[] => {
     return heard;
 };
 
-/** A line as a recording has it: '601:15' is sound 601 with a delay of fifteen, 'jingle 76', and 'moves 2292' the player's own movement. */
+/**
+ * A line as a recording has it: '601:15' is sound 601 with a delay of fifteen, '@2215' one placed on a tile, 'jingle 76', and 'moves 2292' the player's own
+ * movement.
+ */
 export type Line = [tick: number, what: string];
 
 const inWords = ({ type, soundId, delay, songId, id }: Observation): string | undefined => {
+    const late = Number(delay) ? `:${delay}` : '';
     switch (type) {
         case 'message.PlaySound':
-            return `${soundId}${Number(delay) ? `:${delay}` : ''}`;
+            return `${soundId}${late}`;
+        case 'message.PlaySoundAtPosition':
+            return `@${soundId}${late}`;
         case 'message.PlayQuickSong':
             return `jingle ${songId}`;
         case 'self.animation':
@@ -46,15 +52,32 @@ const inWords = ({ type, soundId, delay, songId, id }: Observation): string | un
     }
 };
 
-/** What the client is told in the next ticks, as a recording has it. */
-export const writesDown = async (time: Lockstep, ticks: number): Promise<Line[]> =>
-    (await time.advance(ticks)).observations.flatMap(o => {
-        const what = inWords(o);
-        return what ? [[Number(o.tick), what] as Line] : [];
-    });
+/** Writes down all the client is told while `during` lasts, or in so many ticks, as a recording has it. */
+export const writesDown = async (time: Lockstep, during: number | (() => Promise<unknown>)): Promise<Line[]> => {
+    const lines: Line[] = [];
+    const { advance } = time;
+    time.advance = async ticks => {
+        const passed = await advance.call(time, ticks);
+        for (const seen of passed.observations) {
+            const what = inWords(seen);
+            if (what) {
+                lines.push([Number(seen.tick), what]);
+            }
+        }
+        return passed;
+    };
+    try {
+        await (typeof during === 'number' ? time.advance(during) : during());
+    } finally {
+        time.advance = advance;
+    }
+    return lines;
+};
 
-/** Of these lines only those that say one of `only`, with their ticks counted from the first of them. */
+/** Of these lines only those that say one of `only`, with their ticks counted from the first of them; those of a tick by their words. */
 export const countedFromFirst = (lines: Line[], only: string[]): Line[] => {
     const wanted = lines.filter(([, what]) => only.includes(what));
-    return wanted.map(([tick, what]) => [tick - wanted[0][0], what]);
+    return wanted
+        .map(([tick, what]): Line => [tick - wanted[0][0], what])
+        .sort(([one, a], [other, b]) => one - other || a.localeCompare(b));
 };

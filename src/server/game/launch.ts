@@ -2,8 +2,8 @@ import { loadPackets } from '@engine/net/inbound-packet-handler';
 import { watchForChanges, watchSource } from '@engine/util/watch';
 import { activateGameWorld } from '@engine/world';
 import { startAdminServer } from '@server/admin/admin-server';
-import { watchForStall } from '@server/game/stall-watch';
 import { openGatewayServer, serverConfig, setupConfig } from '@server/game/game-server';
+import { watchForStall } from '@server/game/stall-watch';
 
 /**
  * Configures the game server, parses the asset file store, initializes the game world,
@@ -31,10 +31,10 @@ export async function launchGameServer(): Promise<void> {
     if (process.env.RUNEJS_RESTART_WHEN_STOPPED === '1') {
         watchForStall(
             () => world.currentTick,
-            () => world.saveOnlinePlayers(),
+            () => void world.saveEverybody(),
         );
     }
 
-    watchSource('src/').subscribe(() => world.saveOnlinePlayers());
+    watchSource('src/').subscribe(() => void world.saveEverybody());
     watchForChanges('dist/plugins/', /[/\\]plugins[/\\]/);
 }

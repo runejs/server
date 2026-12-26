@@ -2,11 +2,13 @@ import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
 import { isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
 import { startCombat } from '@plugins/combat/core/combat-loop';
 import { combatStateOf, hitpointsOf, inCombat, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { huntTargets } from '@plugins/combat/core/hunt';
 import { npcStrategy } from '@plugins/combat/core/strategies/npc';
 import { CREATURES, type CreatureKind, type PortalData, type Tile, tilesApart } from './data';
 import { Defences } from './defences';
@@ -26,6 +28,10 @@ export interface Creature {
     /** 0 for the weakest look of its kind, to 4. */
     strength: number;
     portal: { data: PortalData; npc: Npc };
+    /** Whether it is after the players, and not after the Void Knight. */
+    huntsPlayers: boolean;
+    /** Whom of them it goes for. */
+    prey?: Player;
     /** The tick it may do its next thing in. */
     ready: number;
 }
@@ -34,6 +40,8 @@ export interface Creature {
 const BEAT = 4;
 /** They go wherever on the island their business is. */
 const ANYWHERE = 64;
+/** How far one that hunts players sees them (recorded, OSRS: 103 of 117 turned to somebody within ten tiles, and mostly not to the nearest). */
+const SEES_PLAYERS = 10;
 
 const RAVAGER_ATTACK = 3915;
 /** Recorded (OSRS, 249 leaps): the graphic where it was and where it comes out, the sound where it was; gone 1 to 15 tiles, half of them four or fewer. */
@@ -60,13 +68,22 @@ const CHOICE = (Object.keys(CREATURES) as CreatureKind[]).flatMap(kind => Array<
  *
  * UNVERIFIED (PC-9): the shares, and that every strength is as likely. Levels 3x to 100 stand side by side in one game on film
  * (j4m5qRoFyy8, 18 October 2006); a film with enough of them to count would settle it.
+ *
+ * Of the kinds with two looks a strength, those of the first are after players and those of the second after the Void Knight, and turn on a
+ * player only when struck (recorded, OSRS 4014, 4028, 4029, 4041: torchers of the first look of the weakest strength shot 159 times at
+ * players who had not struck them, those of the second not once). Defilers "have the ability to attack you (or the Void Knight) from far
+ * away" (Jagex's guide).
+ *
+ * UNVERIFIED (PC-28): that it was so in 2006. The recordings are of 2026; the 435 has both looks of each strength. A film of a torcher beside a
+ * player who leaves it alone would settle it.
  */
-export const nextCreature = (): { kind: CreatureKind; strength: number; npc: string } => {
+export const nextCreature = (): { kind: CreatureKind; strength: number; npc: string; huntsPlayers: boolean } => {
     const kind = CHOICE[randomBetween(0, CHOICE.length - 1)];
     const { npcs } = CREATURES[kind];
     const strength = randomBetween(0, npcs.length - 1);
     const looks = [npcs[strength]].flat();
-    return { kind, strength, npc: looks[randomBetween(0, looks.length - 1)] };
+    const look = randomBetween(0, looks.length - 1);
+    return { kind, strength, npc: looks[look], huntsPlayers: looks.length > 1 && look === 0 };
 };
 
 const isHeard = ({ position, instance }: Npc, sound: `rs:sound/${string}`): void =>
@@ -83,6 +100,18 @@ const fights = (creature: Creature, target: Actor): void => {
 const isBusy = ({ npc }: Creature): boolean => {
     const { target } = combatStateOf(npc);
     return target !== null && target !== undefined && isPlayer(target) && inCombat(npc);
+};
+
+/** Whom it is after: the Void Knight, or for one that hunts players one of those it sees, for as long as it does. */
+const quarryOf = (creature: Creature, { knight }: Battlefield): Actor => {
+    if (!creature.huntsPlayers) {
+        return knight;
+    }
+    const seen = huntTargets(creature.npc, SEES_PLAYERS, { anyLevel: true });
+    if (!creature.prey || !seen.includes(creature.prey)) {
+        creature.prey = seen.length > 0 ? seen[randomBetween(0, seen.length - 1)] : undefined;
+    }
+    return creature.prey ?? knight;
 };
 
 const tearsDown = (creature: Creature, field: Battlefield, tick: number): void => {
@@ -136,10 +165,10 @@ const goesToBurst = (creature: Creature, field: Battlefield): void => {
 
 const leaps = (creature: Creature, field: Battlefield, tick: number): void => {
     const { npc } = creature;
-    const { knight } = field;
-    if (tilesApart(npc.position, knight.position) <= 1) {
-        if (combatStateOf(npc).target !== knight) {
-            fights(creature, knight);
+    const quarry = quarryOf(creature, field);
+    if (tilesApart(npc.position, quarry.position) <= 1) {
+        if (combatStateOf(npc).target !== quarry) {
+            fights(creature, quarry);
         }
         return;
     }
@@ -148,8 +177,8 @@ const leaps = (creature: Creature, field: Battlefield, tick: number): void => {
     for (let dx = -SHIFTER_LEAP; dx <= SHIFTER_LEAP; dx++) {
         for (let dy = -SHIFTER_LEAP; dy <= SHIFTER_LEAP; dy++) {
             const tile = new Position(x + dx, y + dy);
-            const gained = tilesApart(npc.position, knight.position) - tilesApart(tile, knight.position);
-            if (gained > 0 && !tile.equals(knight.position) && npc.pathfinding.tileFlags(tile.x, tile.y, 0) === 0) {
+            const gained = tilesApart(npc.position, quarry.position) - tilesApart(tile, quarry.position);
+            if (gained > 0 && !tile.equals(quarry.position) && npc.pathfinding.tileFlags(tile.x, tile.y, 0) === 0) {
                 nearer.push(tile);
             }
         }
@@ -193,11 +222,13 @@ export const act = (creature: Creature, field: Battlefield, tick: number): void 
     }
     switch (kind) {
         case 'torcher':
-        case 'defiler':
-            if (combatStateOf(npc).target !== field.knight) {
-                fights(creature, field.knight);
+        case 'defiler': {
+            const quarry = quarryOf(creature, field);
+            if (combatStateOf(npc).target !== quarry) {
+                fights(creature, quarry);
             }
             break;
+        }
         case 'ravager':
             tearsDown(creature, field, tick);
             break;

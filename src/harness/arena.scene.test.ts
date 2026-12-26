@@ -3,7 +3,7 @@ import { fadeIn, fadeOut } from '@engine/interface/fade';
 import { actionHookMap } from '@engine/plugins/loader';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
-import { loadPlayerSave, savePlayerData } from '@engine/world/actor/player/player-data';
+import { loadPlayerSave, saveAlone } from '@engine/world/actor/player/player-data';
 import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
 import { Position } from '@engine/world/position';
 import { queueHit } from '@plugins/combat/core/hits';
@@ -160,7 +160,7 @@ describe('a quest arena', () => {
         await time.advanceAll(2);
         // A save of the minute, after which the server might stop
         seen.movedInArena = owner.position.y !== before.y;
-        savePlayerData(owner);
+        saveAlone(owner);
         seen.savedMeanwhile = loadPlayerSave(owner.username)!.position;
         owner.logout();
         seen.savedAt = { x: owner.position.x, y: owner.position.y };

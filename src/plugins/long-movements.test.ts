@@ -84,15 +84,40 @@ const ENDS: Record<string, Record<number, string>> = {
     'plugins/world/mage-arena/kolodion.ts': { 714: 'the script, as they land; and Kolodion himself, who goes' },
 };
 
+/**
+ * A monster's movement that counts for more than its blows and lasts two ticks or longer hides the first of them: a client leaves it for
+ * none that counts for less, not even as the monster changes its form. The ghosts of the Haunted Mine struck twice, and the Kalphite Queen
+ * rose and struck for half a minute, with nothing of it to be seen. So here stands of each what ends it before anything else is to be seen.
+ */
+const BLOWS_COUNT_FOR = 6;
+const HIDES_A_BLOW_TICKS = 2;
+/** Below it such a movement is some monster's death, which its config names; in our code so small a number is a time or a tile's. */
+const FIRST_THAT_IS_NO_DEATH = 100;
+const ENDS_OF_MONSTERS: Record<string, Record<number, string>> = {
+    'plugins/items/wind-up-toys.plugin.ts': { 3714: 'none: the toy has fallen over, and lies there until it goes' },
+    'plugins/minigames/pest-control/creatures.ts': { 3888: 'none: a splatter bursts, and is dead' },
+    'plugins/npcs/draynor/bank-robbery/tape.ts': { 156: 'no movement: a tick of the tape' },
+    'plugins/quests/haunted-mine/dayth.ts': {
+        1438: 'as recorded (OSRS 1768, t5979 to t5983): his first call comes over it, and is hidden there too',
+        1439: 'the fading in: he has no blow while he is gone, and what he calls goes on without him',
+    },
+    'plugins/quests/haunted-mine/lift.ts': { 1438: 'a cutscene, whose ghost goes with it', 1439: 'a cutscene, whose ghost goes with it' },
+    'plugins/quests/haunted-mine/sleepers.ts': {
+        1438: 'getsUp: two ticks on, a tick before the first blow',
+        1439: 'the fading in, as it wakes again',
+    },
+    'plugins/world/kalphite-lair/kalphite-queen.plugin.ts': { 1190: 'the change: to the clients she comes anew' },
+};
+
 /** The names a movement's number goes by in our code: its own, or that of what it stands in. */
-const NAMES_A_MOVEMENT = /seq|anim|moves|hand_over|other_way|handholds|fall|swing|grab|^hold$|release|death/i;
+const NAMES_A_MOVEMENT = /wakes|liesdown|seq|anim|moves|hand_over|other_way|handholds|fall|swing|grab|^hold$|release|death/i;
 /** What has somebody move: whatever constant is handed to one of these is a movement, whatever its name. */
 const PLAYS = /^(playAnimation|glide)$/;
 /** What a cutscene's script calls to have an actor move. */
 const MOVES_AN_ACTOR = /^anim$/;
 const IS_A_CONSTANT = /^[A-Z]/;
-/** What else stands beside a movement in a table of what is played. */
-const NAMES_SOMETHING_ELSE = /^(object|graphic|gfx|sound|ticks)$/;
+/** What else stands beside a movement in a table of what is played, by itself or with numbers of its own. */
+const NAMES_SOMETHING_ELSE = /^(object|graphic|gfx|glow|sound|ticks|delay|height)$/;
 
 const SOURCE = join(__dirname, '..');
 const sourcesIn = (folder: string): string[] =>
@@ -152,11 +177,11 @@ const isExported = (node: ts.Node): boolean =>
 
 /** `here`: the constants played in its own file; `anywhere`: in any, which count for an exported one. */
 const namesAMovement = (literal: ts.NumericLiteral, here: Set<string>, anywhere: Set<string>): boolean => {
-    if (NAMES_SOMETHING_ELSE.test(nameOf(literal.parent))) {
-        return false;
-    }
     for (let node: ts.Node = literal.parent; node; node = node.parent) {
         const name = nameOf(node);
+        if (NAMES_SOMETHING_ELSE.test(name)) {
+            return false;
+        }
         const isPlayed = here.has(name) || (isExported(node) && anywhere.has(name));
         if (NAMES_A_MOVEMENT.test(name) || isPlayed || (ts.isCallExpression(node) && MOVES_AN_ACTOR.test(calledName(node)))) {
             return true;
@@ -202,7 +227,8 @@ describe('a movement that does not end by itself', () => {
         );
     };
 
-    it('has its end written down wherever our code names one', () => {
+    /** By file, whatever our code names that is `one`. */
+    const namedInOurCode = (one: (id: number) => boolean): Record<string, number[]> => {
         const named: Record<string, number[]> = {};
         const sources = [...sourcesIn(join(SOURCE, 'plugins')), ...sourcesIn(join(SOURCE, 'engine'))].map(path =>
             ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true),
@@ -212,7 +238,7 @@ describe('a movement that does not end by itself', () => {
         for (const source of sources) {
             const found = new Set<number>();
             const look = (node: ts.Node): void => {
-                if (ts.isNumericLiteral(node) && isLong(Number(node.text)) && namesAMovement(node, played.get(source)!, anywhere)) {
+                if (ts.isNumericLiteral(node) && one(Number(node.text)) && namesAMovement(node, played.get(source)!, anywhere)) {
                     found.add(Number(node.text));
                 }
                 ts.forEachChild(node, look);
@@ -222,11 +248,35 @@ describe('a movement that does not end by itself', () => {
                 named[relative(SOURCE, source.fileName)] = [...found].sort((a, b) => a - b);
             }
         }
-        const written = Object.fromEntries(Object.entries(ENDS).map(([file, ends]) => [file, Object.keys(ends).map(Number)]));
-        expect(named).toEqual(written);
+        return named;
+    };
+    const written = (ends: Record<string, Record<number, string>>): Record<string, number[]> =>
+        Object.fromEntries(Object.entries(ends).map(([file, theirs]) => [file, Object.keys(theirs).map(Number)]));
+
+    it('has its end written down wherever our code names one', () => {
+        expect(namedInOurCode(isLong)).toEqual(written(ENDS));
+    });
+
+    const hidesBlows = (id: number): boolean => {
+        const one = sequences.has(id) ? sequence(id) : undefined;
+        return (
+            id >= FIRST_THAT_IS_NO_DEATH &&
+            !!one?.frames?.length &&
+            (one.forcedPriority ?? 0) > BLOWS_COUNT_FOR &&
+            cyclesOf(one) >= HIDES_A_BLOW_TICKS * CYCLES_A_TICK &&
+            skeletonOf(one.frames[0].frame) !== human
+        );
+    };
+
+    it("has its end written down where it is a monster's and would hide its blows", () => {
+        expect(namedInOurCode(hidesBlows)).toEqual(written(ENDS_OF_MONSTERS));
     });
 
     it("knows the spring of the Rogues' Den for one, and a wave of the hand for none", () => {
         expect([isLong(2239), isLong(863)]).toEqual([true, false]);
+    });
+
+    it("knows a ghost's fading in and the Kalphite Queen's first death for such, and her rising for none", () => {
+        expect([1438, 1190, 1181].map(hidesBlows)).toEqual([true, true, false]);
     });
 });

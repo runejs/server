@@ -43,12 +43,16 @@ describe('the drinks', () => {
         const left = new Set(drinks.map(([, drink]) => drink.leaves).filter(Boolean) as string[]);
         expect([...left].map(key => itemStore.getItem(ids[key])?.name).sort()).toEqual([
             'Beer glass',
+            'Beer glass',
             'Bowl',
             'Bucket',
             'Cocktail glass',
             'Empty cup',
+            'Empty cup',
             'Empty wine bottle',
             'Jug',
+            'Porcelain cup',
+            'Porcelain cup',
             'Tankard',
         ]);
     });
@@ -58,8 +62,8 @@ describe('the drinks', () => {
             Object.values(config('potions.json') as Record<string, { doses?: string[] }>).flatMap(potion => potion.doses ?? []),
         );
         const known = new Set(drinks.map(([key]) => key));
-        // A calquat keg's (brewing), the mature ones, a potion's doses and a house's own are told by their names
-        const waiting = /_m?[1-4]$|:77\d\d$|:42\d\d$|^rs:(chef_s_delight|greenmans_ale)$/;
+        // A calquat keg's (brewing), the mature ones, a potion's doses and the mead no barrel of a house has are told by their names
+        const waiting = /_m?[1-4]$|:7750$|:42\d\d$/;
         const left = Object.entries(ids)
             .filter(([key, id]) => (itemStore.getItem(id)?.widgetOptions ?? []).includes('Drink') && !known.has(key))
             .filter(([key]) => !potions.has(key) && !waiting.test(key))

@@ -1,6 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
-import type { World } from '@engine/world/world';
 import type { Position } from '@engine/world/position';
+import type { World } from '@engine/world/world';
 import type { LandscapeObject } from '@runejs/filestore';
 
 /** A packet the server sent the player, with the world tick it was sent on. */

@@ -214,11 +214,11 @@ export class PestControlGame {
             if (portal.destroyed || this.creatures.size >= this.startedWith * CREATURES_A_PLAYER) {
                 continue;
             }
-            const { npc: key, kind, strength } = nextCreature();
+            const { npc: key, kind, strength, huntsPlayers } = nextCreature();
             const [dx, dy] = portal.data.spawns[randomBetween(0, portal.data.spawns.length - 1)];
             const tile = { x: portal.data.at.x + dx, y: portal.data.at.y + dy };
             const npc = await activeWorld.spawnNpc(key, at(tile), 'SOUTH', strollsOf(kind), this.instance, { respawn: false });
-            this.creatures.set(npc, { npc, kind, strength, portal, ready: this.tick + 1 });
+            this.creatures.set(npc, { npc, kind, strength, huntsPlayers, portal, ready: this.tick + 1 });
         }
     }
 

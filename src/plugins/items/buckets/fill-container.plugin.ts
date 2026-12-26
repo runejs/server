@@ -30,6 +30,8 @@ const FULL: Record<string, string> = {
     // UNVERIFIED (WA-5): that a fishbowl (October 2005) fills with the others' line, animation and sound, at anything but a
     // well. No source shows one filled; a guide to pet fish or a video of 2005-07 would settle it
     'rs:fishbowl': 'rs:fishbowl:6668',
+    // A house's, which never leaves it, at its sink. UNVERIFIED (MF-123): with the others' line, animation and sound
+    'rs:kettle': 'rs:full_kettle',
 };
 /** Those that pour into one another: a vial does not, and nothing says a fishbowl does. */
 const POURS = ['rs:bucket', 'rs:jug', 'rs:bowl'];

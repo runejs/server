@@ -4,7 +4,7 @@ import { join } from 'path';
 import { findItem, widgets } from '@engine/config/config-handler';
 import { NATIVE_ITEM_COUNT } from '@engine/config/item-registry';
 import type { PlayerSave } from '@engine/world/actor/player/player-data';
-import { saveDirectory, savePlayerData } from '@engine/world/actor/player/player-data';
+import { saveAlone, saveDirectory } from '@engine/world/actor/player/player-data';
 import { cacheStale } from '@plugins/player/client-cache';
 import { handleAdminRequest } from '@server/admin/admin-server';
 import { builtCacheCrcs } from '@server/game/game-server';
@@ -294,7 +294,7 @@ describe('a static item added live', () => {
 
         it('is examined as its old key, and saved under it', async () => {
             expect(await examine()).toEqual(["Henning's own whip. It hums with a faint purple glow.", `Item: ${OLD}`]);
-            savePlayerData(self());
+            saveAlone(self());
             oldSave = JSON.parse(readFileSync(join(saveDirectory(), `${scene.username}.json`), 'utf8'));
             expect(oldSave.inventory.filter(Boolean)).toEqual([{ itemId: id, amount: 1, key: OLD }]);
         });

@@ -212,6 +212,7 @@ const veryEasyRocks = ({ player, position }: ObjectInteractionAction) => {
             player.playAnimation(Seq.CLIMB_FALL);
             player.exactMove(new Position(x - 2 * dx, y - 2 * dy, level), 50, facing);
             await pDelay(1);
+            player.playAnimation(-1);
             player.sendMessage('You fall and hurt yourself.');
             hurtBy(player, Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1);
             return;
@@ -504,12 +505,13 @@ const rockSlide = ({ player }: ObjectInteractionAction) => {
         player.overrideStance(CLIMBING);
         await walkOver(player, 2 * way, 0);
         if (!keepsFooting(player, 170, 253)) {
-            await tick();
+            // In the tick after the second step (cap73 t2814 and t2815)
             const { x, y, level } = player.position;
             player.playSound(Sound.STUMBLE_LOOP, 10);
             player.playAnimation(Seq.CLIMB_FALL);
             player.exactMove(new Position(x - 2 * way, y, level), 50, directionOf(way, 0));
             await pDelay(1);
+            player.playAnimation(-1);
             player.overrideStance(null);
             player.sendMessage('You fall and hurt yourself.');
             player.forceChat('Ouch');

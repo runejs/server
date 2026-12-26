@@ -141,7 +141,11 @@ describe("the Alchemists' Playground", () => {
             const before = { coins: q.held(COINS), natures: q.held('rs:nature_rune'), exp: exp() };
             const guardian = q.near('rs:alchemy_guardian');
             const called = jest.spyOn(guardian, 'say');
+            const heard = jest.spyOn(q.me().outgoingPackets, 'playSound');
             await casts(item);
+            // Seven cycles into the cast, here as anywhere (57 of the recorded castings are in this room, OSRS 1757)
+            expect(heard.mock.calls).toContainEqual([97, 1, 7]);
+            heard.mockRestore();
             if (called.mock.calls.length === 0) {
                 expect(q.held(COINS) - before.coins).toBe(price);
                 expect(before.natures - q.held('rs:nature_rune')).toBe(free ? 0 : 1);

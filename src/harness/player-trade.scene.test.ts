@@ -441,14 +441,17 @@ describe.each([
         ] as const) {
             await click(pair, who, ref);
         }
-        // From here on the disk takes so many saves more, and then none: the server has stopped
+        // From here on the disk takes so many saves of one player alone, which are the exchange's, and then nothing any more: the server has stopped. The one
+        // of everybody before it goes through: its files have a round's number, or are the world's
+        const isAlone = (file: string): boolean => /\/[a-z0-9_ ]+\.json\.new$/i.test(file) && !file.includes('/world/');
         const fs: typeof import('fs') = jest.requireActual('fs');
         const rename = fs.renameSync;
         let left = writes;
         const disk = jest.spyOn(fs, 'renameSync').mockImplementation((from, to) => {
-            if (left-- <= 0) {
+            if (left <= 0) {
                 throw new Error('the server has stopped');
             }
+            left -= isAlone(String(from)) ? 1 : 0;
             rename(from, to);
         });
         await click(pair, channel, CONFIRM_ACCEPT);

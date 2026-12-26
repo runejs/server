@@ -47,7 +47,8 @@ import {
     loadPlayerSave,
     loadSettings,
     loadSocial,
-    savePlayerData,
+    playerExists,
+    saveAlone,
 } from '@engine/world/actor/player/player-data';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { Rights } from '@engine/world/actor/player/rights';
@@ -62,6 +63,7 @@ import type { Item } from '@engine/world/items/item';
 import type { ContainerUpdateEvent } from '@engine/world/items/item-container';
 import { ItemContainer, getItemFromContainer } from '@engine/world/items/item-container';
 import type { Chunk, ChunkUpdateItem } from '@engine/world/map/chunk';
+import { type ComposedMap, LEVELS } from '@engine/world/map/composed-map';
 import { BLOCKS_PLAYERS, OCCUPIED_BY_ACTOR } from '@engine/world/map/occupancy';
 import { Position } from '@engine/world/position';
 import { MusicPlayerMode } from '@engine/world/sound/music';
@@ -217,6 +219,8 @@ export class Player extends Actor {
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
     public readonly numericInputEvent: Subject<number>;
+    /** The names typed into "Enter name:". */
+    public readonly nameInputEvent = new Subject<string>();
     public readonly personalInstance = new WorldInstance(v4());
     public readonly interfaceState = new InterfaceState(this);
     /** What holds the player in place: a cutscene playing for them, or an encounter they may not leave. */
@@ -286,6 +290,10 @@ export class Player extends Actor {
     private _carryWeight: number;
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
+    /** The map put together from pieces that the client has just been sent, and is yet to hear of the changes on its other floors. */
+    private floorsToTell: ComposedMap | null = null;
+    /** The client was sent a map in this tick. */
+    private mapMoved = false;
     private _arena: PrivateArena | null = null;
     /** Where the player belongs while something has them stand elsewhere in the shared world for a while: a cutscene, a view from afar. */
     public awayFrom: Position | null = null;
@@ -612,7 +620,16 @@ export class Player extends Actor {
         if (!this.active) {
             return;
         }
+        const goes = this.takesLeave();
+        this.saveForGood();
+        goes();
+    }
 
+    /**
+     * The first half of a log out: whatever held the player ends, and gives back or takes what it has to, while they are still in the world. Then they are to
+     * be saved, and the second half, which this gives back, has them gone. A server that stops has everybody take their leave, and saves them all once.
+     */
+    public takesLeave(): () => void {
         // Each step is on its own: one that fails must not keep the player's save from being written, nor their slot
         const attempt = (what: string, work: () => void): void => {
             try {
@@ -646,8 +663,10 @@ export class Player extends Actor {
             this.position.level = 0;
         }
 
-        attempt('saving', () => this.save());
+        return () => this.goes(chunk, attempt);
+    }
 
+    private goes(chunk: Chunk, attempt: (what: string, work: () => void) => void): void {
         // NPCs spawned for this player alone leave with them
         for (const npc of activeWorld.npcList) {
             if (npc && npc.instanceId === this.personalInstance.instanceId) {
@@ -677,8 +696,16 @@ export class Player extends Actor {
         this.trackedNpcs = [];
     }
 
-    public save(): void {
-        savePlayerData(this);
+    /** Saves the player, and with them everybody: what they have got of somebody is in both saves then, or in neither (save-files.ts). Whether they were. */
+    public save(): boolean {
+        return activeWorld.saveEverybody().has(this);
+    }
+
+    /** Before they go: there is no next minute for them, so they are saved alone if all of them cannot be. */
+    private saveForGood(): void {
+        if (!this.save()) {
+            saveAlone(this);
+        }
     }
 
     public onNpcKill(npc: Npc) {
@@ -757,14 +784,13 @@ export class Player extends Actor {
         }
     }
 
+    /**
+     * Tells the client of the chunks that have come near. One past the edge of its map is not among them: it is told of when the map has moved on and
+     * reaches it, and not taken for told before.
+     */
     public chunkChanged(chunk: Chunk): void {
-        const nearbyChunks = activeWorld.chunkManager.getSurroundingChunks(chunk);
-        if (this._nearbyChunks.length === 0) {
-            this.sendChunkUpdates(nearbyChunks);
-        } else {
-            const newChunks = nearbyChunks.filter(c1 => this._nearbyChunks.findIndex(c2 => c1.equals(c2)) === -1);
-            this.sendChunkUpdates(newChunks);
-        }
+        const nearbyChunks = activeWorld.chunkManager.getSurroundingChunks(chunk).filter(each => this.outgoingPackets.isOnMap(each));
+        this.sendChunkUpdates(nearbyChunks.filter(each => !this._nearbyChunks.some(known => known.equals(each))));
         this._nearbyChunks = nearbyChunks;
     }
 
@@ -860,9 +886,11 @@ export class Player extends Actor {
             this.metadata.configs?.forEach((value, configId) => this.outgoingPackets.updateClientConfig(configId, value));
         }
         const regionSent = this.updateFlags.mapRegionUpdateRequired;
+        this.mapMoved = regionSent;
         if (regionSent) {
             const { map, cutOut } = this.instance;
-            const pieces = map?.covers(this.position) ? map : cutOut?.pieceAt(this.position) ? cutOut : null;
+            this.floorsToTell = map?.covers(this.position) ? map : null;
+            const pieces = this.floorsToTell ?? (cutOut?.pieceAt(this.position) ? cutOut : null);
             if (pieces) {
                 this.outgoingPackets.sendComposedMap(pieces);
             } else {
@@ -885,13 +913,22 @@ export class Player extends Actor {
 
             this.outgoingPackets.flushQueue();
 
+            if (this.floorsToTell) {
+                this.tellOtherFloors(this.floorsToTell);
+                this.floorsToTell = null;
+            }
+
             if (this.metadata.updateChunk) {
                 const { newChunk, oldChunk } = this.metadata.updateChunk;
                 oldChunk.removePlayer(this);
                 newChunk.addPlayer(this);
                 this.chunkChanged(newChunk);
                 this.metadata.updateChunk = undefined;
+            } else if (this.mapMoved) {
+                // Another map around the same chunk may reach some that the last one did not
+                this.chunkChanged(activeWorld.chunkManager.getChunkForWorldPosition(this.position));
             }
+            this.mapMoved = false;
 
             if (this.metadata.teleporting) {
                 this.metadata.teleporting = undefined;
@@ -1288,7 +1325,9 @@ export class Player extends Actor {
     public teleport(newPosition: Position, updateRegion: boolean = true, withinArena: boolean = false): boolean {
         // An encounter the player may not leave refuses any teleport out of it: a spell, a ladder, a plugin's
         if (!this.lock.mayStandOn(newPosition)) {
-            this.sendMessage(this.lock.leaveRefusal);
+            if (this.lock.leaveRefusal) {
+                this.sendMessage(this.lock.leaveRefusal);
+            }
             return false;
         }
         // A teleport the arena did not make takes the player out of it, to wherever the teleport goes
@@ -1500,7 +1539,6 @@ export class Player extends Actor {
             2: { setting: 'splitPrivateChatEnabled', value: !this.settings['splitPrivateChatEnabled'] },
             3: { setting: 'twoMouseButtonsEnabled', value: !this.settings['twoMouseButtonsEnabled'] },
             4: { setting: 'acceptAidEnabled', value: !this.settings['acceptAidEnabled'] },
-            // 5 is house options
             // 6 is unknown, might not even exist
             7: { setting: 'screenBrightness', value: 1 },
             8: { setting: 'screenBrightness', value: 2 },
@@ -1899,6 +1937,21 @@ export class Player extends Actor {
     }
 
     /**
+     * Tells the client what has changed on every floor of a map but the one the player is on, all of it at once: seen from below, a house would else have
+     * its upper rooms as the game's map has them. OSRS does so in the tick after such a map (rsprox 2742 to 2752, eight houses). The client takes a
+     * change to be on the plane it last had the player on, so it is told they are on each, and at last where they are.
+     */
+    private tellOtherFloors(map: ComposedMap): void {
+        for (let level = 0; level < LEVELS; level++) {
+            if (level !== this.position.level) {
+                this.outgoingPackets.placeSelfOn(level);
+                this.sendChunkUpdates(map.cornersOn(level).map(corner => activeWorld.chunkManager.getChunkForWorldPosition(corner)));
+            }
+        }
+        this.outgoingPackets.placeSelfOn(this.position.level);
+    }
+
+    /**
      * Sends chunk updates to notify the client of added & removed location objects
      * @param chunks The chunks to update.
      */
@@ -2052,6 +2105,9 @@ export class Player extends Actor {
     private loadSaveData(): void {
         const playerSave = loadPlayerSave(this.username);
         const firstTimePlayer = playerSave === null;
+        if (firstTimePlayer && playerExists(this.username)) {
+            throw new Error(`${this.username} has a save that cannot be read: nobody new is made in its place.`);
+        }
         this.firstTimePlayer = firstTimePlayer;
 
         if (!firstTimePlayer) {
