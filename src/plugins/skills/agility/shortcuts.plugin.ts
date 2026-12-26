@@ -435,7 +435,7 @@ const hook = (objectIds: string | string[], options: string, handler: (action: O
 export default {
     pluginId: 'rs:agility_shortcuts',
     hooks: [
-        { ...hook('rs:object/11844', 'climb-over', faladorWall), arriveDelay: true },
+        { ...hook('rs:object/11844', 'climb-over', faladorWall), arriveDelay: true, scriptArriveDelay: true },
         hook(['rs:object/993', 'rs:object/7527', 'rs:object/12982', 'rs:object/3730'], 'climb-over', stile),
         hook('rs:object/2298', 'climb-up', yanilleRocks),
         hook('rs:object/2296', 'walk-across', coalTrucksLog),
