@@ -124,6 +124,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [3490, 3492],
     ],
     'quests/prince-ali-rescue/jail-door.ts': [[2881, 1541]],
+    'quests/scorpion-catcher/scorpions.ts': [[2117, 1631]],
     'quests/shield-of-arrav/black-arm-hideout.ts': [[2399, 1532]],
     'quests/shield-of-arrav/phoenix-hideout.ts': [
         [2397, 1532],
