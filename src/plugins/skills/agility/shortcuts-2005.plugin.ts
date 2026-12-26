@@ -504,7 +504,7 @@ const rockSlide = ({ player }: ObjectInteractionAction) => {
         player.overrideStance(CLIMBING);
         await walkOver(player, 2 * way, 0);
         if (!keepsFooting(player, 170, 253)) {
-            await tick();
+            // In the tick after the second step (cap73 t2814 and t2815)
             const { x, y, level } = player.position;
             player.playSound(Sound.STUMBLE_LOOP, 10);
             player.playAnimation(Seq.CLIMB_FALL);

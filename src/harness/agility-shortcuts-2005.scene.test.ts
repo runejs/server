@@ -292,7 +292,7 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         // OSRS 73 t2811 to t2817: two steps up, and back at the foot with the fall in the tick after
         const hurt = await slips([2795, 2979], 2231, [2794, 2979], '2795,2979,0');
         expect(hurt).toEqual(expect.arrayContaining(['-2 step 2794,2979', '-1 step 2793,2979', '0 sound 2493']));
-        expect(hurt.filter(each => / hurt /.test(each)).map(each => each.split(' ')[0])).toEqual(['2', '2']);
+        expect(hurt.filter(each => /^\S+ hurt /.test(each)).map(each => each.split(' ')[0])).toEqual(['2', '2']);
         expect(user.self().skills.agility.exp).toBe(exp);
     });
 
@@ -300,7 +300,7 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         const exp = user.self().skills.agility.exp;
         const hurt = await slips([2886, 3683], 3803, [2885, 3683], '2888,3683,0');
         expect(hurt).toContain('0 sound 2493');
-        expect(hurt.filter(each => / hurt /.test(each)).map(each => each.split(' ')[0])).toEqual(['2']);
+        expect(hurt.filter(each => /^\S+ hurt /.test(each)).map(each => each.split(' ')[0])).toEqual(['2']);
         expect(user.self().skills.agility.exp).toBe(exp);
     });
 
