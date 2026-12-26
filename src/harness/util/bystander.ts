@@ -12,6 +12,8 @@ const UNSENT = new Proxy({} as Player['outgoingPackets'], { get: () => () => und
 export const placeBystander = async (world: World, username: string, at: Position): Promise<{ player: Player; leave: () => void }> => {
     const player = new Player(null!, null!, null!, 0, username, '', false);
     Object.defineProperty(player, 'outgoingPackets', { value: UNSENT });
+    // Or the world turns them away some ticks on, as one whose client cannot show its newest items
+    player.metadata.clientFeatures = ~0;
     if (!world.registerPlayer(player)) {
         throw new Error('The world is full.');
     }

@@ -204,7 +204,7 @@ export class Match {
 
     private sitDown(seat: Seat): void {
         const { player, at } = this.chairs[seat];
-        player.jumpTo(at);
+        player.jumpTo(at.copy());
         player.face(this.table.seats[across(seat)], true, false);
         player.overrideStance(SITS);
         player.playAnimation(SIT);
