@@ -13,7 +13,7 @@ import { setNoEventsRule } from '@plugins/random-events/core/events';
 import { logger } from '@runejs/common';
 import type { Subscription } from 'rxjs';
 import { type Contestant, type Terms, setSeatedRule } from './challenge';
-import { type BoardGame, TIMES } from './games';
+import { type BoardGame, GAMES, TIMES } from './games';
 import { rankOf, settle } from './ranks';
 import { type Table, freeTable, isSeat, takeTable } from './tables';
 
@@ -464,12 +464,12 @@ const goesToTheRoomOf = (player: Player, { room: { x, y, w, h } }: BoardGame): v
     player.teleport(freeTileIn(player, { x: x + 1, y: y + 1, w: w - 2, h: h - 2, level: 0 }) ?? middle);
 };
 
-/** One who sat at a game when the server stopped is saved on a stool that nobody can sit on: they stand in a game's room again. */
-export const getUpFromTheTable = (player: Player, game: BoardGame): void => {
+/** One whom a server that fell over had saved on a stool, which nobody can sit on by themselves: they stand in a game's room again. */
+export const getUpFromTheTable = (player: Player): void => {
     if (isSeat(player.position)) {
         void schedule(1).then(() => {
             if (!player.hasLeft && !matchOf(player) && isSeat(player.position)) {
-                goesToTheRoomOf(player, game);
+                goesToTheRoomOf(player, GAMES.runelink);
             }
         });
     }

@@ -7,6 +7,7 @@ import { action as climb } from '@plugins/objects/ladders/ladder.plugin';
 import { OPTION_BUTTONS, OPTION_WINDOWS, SELECT_BUTTONS, SELECT_WINDOW, challenge, forgetChallenge, select, setOption } from './challenge';
 import { ALL_GAMES, type BoardGame, GAMES_ROOM, gameOfRoom, inGamesRoom } from './games';
 import { HALL_DOOR_IDS, swingHallDoors } from './hall-doors';
+import { getUpFromTheTable } from './match';
 import { rankOf, showRanks } from './ranks';
 
 /**
@@ -73,7 +74,13 @@ const goesThrough =
 const plugin: ContentPlugin = {
     pluginId: 'rs:games_room',
     hooks: [
-        { type: 'player_init', handler: ({ player }) => enters(player) },
+        {
+            type: 'player_init',
+            handler: ({ player }) => {
+                enters(player);
+                getUpFromTheTable(player);
+            },
+        },
         { type: 'area_enter', areas: [GAMES_ROOM], handler: ({ player }) => enters(player) },
         { type: 'area_leave', areas: [GAMES_ROOM], handler: ({ player }) => leaves(player) },
         ...ALL_GAMES.flatMap((game): ContentPlugin['hooks'] => [
