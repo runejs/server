@@ -69,6 +69,7 @@ interface Road {
 
 const at = (x: number, y: number): Position => new Position(x, y, 0);
 
+// UNVERIFIED (CQ-104): every road but the one to the far side, with its cameras, ticks and lines: Lost City's alone
 const Roads = {
     toTheFarSide: { bit: 14, layer: 259, ends: 'there' },
     straightOn: { bit: 15, layer: 245, ends: at(2790, 4522) },

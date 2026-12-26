@@ -16,7 +16,7 @@ import { npcsOf, whileWatched } from './while-watched';
  *
  * WHOM they wake for is not Lost City's, which has them wake for anybody. In both recordings of the mine their players, of combat levels 114
  * and 126, stood within two tiles of them dozens of times, and none woke (OSRS 1768 and 1846): more than twice the level of what each
- * becomes, 50, 42 and 29. So they go by the game's own rule, with whoever hunts.
+ * becomes, 50, 42 and 29. So they go by the game's own rule, with whoever hunts (CQ-104 g: settled, coordinator, 26 December 2026).
  */
 interface Sleeper {
     awake: string;

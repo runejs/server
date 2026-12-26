@@ -157,7 +157,7 @@ const getsWet = (player: Player): void => {
 
 export const goDown: objectInteractionActionHandler = async ({ player }) => {
     const isFirstRide = stageOf(player) < Stage.rodeLift;
-    // Lost City asks for the water at one stage alone, so that whoever never tried the valve would ride without; nobody could
+    // UNVERIFIED (CQ-104): Lost City asks for the water at one stage alone, so that whoever never tried the valve would ride without; nobody could
     if (isFirstRide && !stateOf(player).waterFlows) {
         await dialogue([player], [text => `The lift doesn't respond, it needs to be powered in some way.`]);
         return;
