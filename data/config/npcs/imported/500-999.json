@@ -6111,7 +6111,8 @@
             "scale_x": 30,
             "scale_y": 40,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:kitten:762": {
         "cache": {
@@ -6129,7 +6130,8 @@
             "scale_x": 30,
             "scale_y": 40,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:kitten:763": {
         "cache": {
@@ -6147,7 +6149,8 @@
             "scale_x": 30,
             "scale_y": 40,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:kitten:764": {
         "cache": {
@@ -6165,7 +6168,8 @@
             "scale_x": 30,
             "scale_y": 40,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:kitten:765": {
         "cache": {
@@ -6183,7 +6187,8 @@
             "scale_x": 30,
             "scale_y": 40,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:kitten:766": {
         "cache": {
@@ -6201,7 +6206,8 @@
             "scale_x": 30,
             "scale_y": 40,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:crate": {
         "cache": {
@@ -6227,7 +6233,8 @@
             "scale_x": 60,
             "scale_y": 60,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:cat:769": {
         "cache": {
@@ -6245,7 +6252,8 @@
             "scale_x": 60,
             "scale_y": 60,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:cat:770": {
         "cache": {
@@ -6263,7 +6271,8 @@
             "scale_x": 60,
             "scale_y": 60,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:cat:771": {
         "cache": {
@@ -6281,7 +6290,8 @@
             "scale_x": 60,
             "scale_y": 60,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:cat:772": {
         "cache": {
@@ -6299,7 +6309,8 @@
             "scale_x": 60,
             "scale_y": 60,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:cat:773": {
         "cache": {
@@ -6317,7 +6328,8 @@
             "scale_x": 60,
             "scale_y": 60,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:overgrown_cat": {
         "cache": {
@@ -6334,7 +6346,8 @@
             "scale_x": 80,
             "scale_y": 65,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:overgrown_cat:775": {
         "cache": {
@@ -6352,7 +6365,8 @@
             "scale_x": 80,
             "scale_y": 65,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:overgrown_cat:776": {
         "cache": {
@@ -6370,7 +6384,8 @@
             "scale_x": 80,
             "scale_y": 65,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:overgrown_cat:777": {
         "cache": {
@@ -6388,7 +6403,8 @@
             "scale_x": 80,
             "scale_y": 65,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:overgrown_cat:778": {
         "cache": {
@@ -6406,7 +6422,8 @@
             "scale_x": 80,
             "scale_y": 65,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:overgrown_cat:779": {
         "cache": {
@@ -6424,7 +6441,8 @@
             "scale_x": 80,
             "scale_y": 65,
             "minimap": false
-        }
+        },
+        "block_walk": "none"
     },
     "rs:gertrude": {
         "cache": {

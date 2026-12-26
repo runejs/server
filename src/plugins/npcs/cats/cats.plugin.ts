@@ -215,9 +215,7 @@ const comesBack: playerInitActionHandler = ({ player }) => {
 };
 
 /**
- * Whoever dies loses the cat at their heels.
- *
- * UNVERIFIED (GC-30): the OSRS wiki of 2 May 2013, and nothing older. A film of 2006 would settle it.
+ * Whoever dies loses the cat at their heels (Lost City 377, death.rs2; the OSRS wiki of 2 May 2013).
  */
 const diesWithCat: playerDeathRulesActionHandler = ({ player }) => {
     if (kindOfNpc(savedFollower(player))) {

@@ -8,7 +8,7 @@ import { logger } from '@runejs/common';
 /**
  * An NPC that belongs to one player and goes where they go: a cat, or whatever else content lets out of a pack. A player has one at most. It
  * walks after them, stands beside them again when it was left behind (a teleport, a stair, a house's own copy of the world), leaves the
- * world with them, and is there again when they come back.
+ * world with them, and is there again when they come back. Content that counts who is in an instance leaves one out ({@link ownerOf}).
  *
  * Fifteen tiles is as far as one lets itself be left, and it is put on a free tile next to its player (Lost City 377, pet.rs2).
  */
@@ -57,7 +57,9 @@ const keepsUp = async (it: Following): Promise<void> => {
                 it.npc.despawn();
                 return;
             }
-            if (isLeftBehind(it)) {
+            if (player.lock.has('cutscene')) {
+                // Where a script has them it has no place: it waits where it is, and is beside them again when that is over
+            } else if (isLeftBehind(it)) {
                 const left = it.npc;
                 const again = await stands(player, left.key);
                 left.despawn();

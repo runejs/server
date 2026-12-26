@@ -16,6 +16,7 @@ import { onLogoutAsked, tryLogout } from '@plugins/buttons/logout-asked';
 import { hitpointsOf, isDying, stillInTheFight } from '@plugins/combat/core/combat-state';
 import { revive } from '@plugins/combat/core/death';
 import { turnOn } from '@plugins/combat/core/turn-on';
+import { ownerOf } from '@plugins/npcs/followers/followers';
 import { comesIn } from './comes-in';
 import { DEFEATED } from './defeated';
 import { hasFireCape, owe, payDues } from './dues';
@@ -106,9 +107,9 @@ export const caveRunOf = (player: Player): CaveRun | undefined => runs.get(playe
 
 const outside = (): Position => landingAround(OUTSIDE, LANDS_WITHIN, activeWorld.globalInstance);
 
-/** The run's monsters still in the cave; a small Tz-Kek a dead one fell into among them. */
+/** The run's monsters still in the cave; a small Tz-Kek a dead one fell into among them, and not what follows the player. */
 const monstersLeft = (run: CaveRun, but: Npc): boolean =>
-    activeWorld.npcList.some(npc => npc?.exists && npc !== but && npc.instance === run.arena.instance);
+    activeWorld.npcList.some(npc => npc?.exists && npc !== but && npc.instance === run.arena.instance && !ownerOf(npc));
 
 /**
  * The cape of fire and the TokKul for all the waves. One who has a cape already gets as much TokKul again in its place: 16,064 (the
