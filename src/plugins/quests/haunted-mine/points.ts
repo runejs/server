@@ -17,7 +17,8 @@ import { GLOWING_FUNGUS, type MineState, stateOf, update } from './stages';
 /**
  * The mine's points: eight levers, the board that shows them, and the cart they send the fungus on its way in. hauntedmine_points.rs2 and
  * hauntedmine_fungus.rs2; the levers (t5266 to 5319) and the cart's run to the right place (t5353 to 5368) as in recording 1768. Where it
- * sinks or comes back nobody recorded it, and Lost City has it alone, whose other cameras are the recording's to the tile.
+ * sinks at 2789,4527 as in recording 1846 (t5037 to 5046); the other four places, and the way back, are Lost City's alone, whose recorded
+ * cameras are the recordings' to the tile.
  */
 type Lever = { [K in keyof MineState]: K extends `lever${string}` ? K : never }[keyof MineState];
 
@@ -69,7 +70,7 @@ interface Road {
 
 const at = (x: number, y: number): Position => new Position(x, y, 0);
 
-// UNVERIFIED (CQ-104): every road but the one to the far side, with its cameras, ticks and lines: Lost City's alone
+// UNVERIFIED (CQ-104): every road but the one to the far side and the middle one, with their cameras, ticks and lines: Lost City's alone
 const Roads = {
     toTheFarSide: { bit: 14, layer: 259, ends: 'there' },
     straightOn: { bit: 15, layer: 245, ends: at(2790, 4522) },
