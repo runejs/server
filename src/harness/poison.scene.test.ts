@@ -73,7 +73,16 @@ describe('stung by a poison scorpion', () => {
         expect(await chat.text()).toContain('A long story.');
         await chat.click('Click here to continue');
         await chat.answer('Click here to continue');
-        expect(strikes((await time.advance(1)).observations)).toBe(1);
+        const { interfaceState } = scene.world.findPlayer(scene.username)!;
+        // Whichever tick the click reaches the server in: it sees the poison's time come, and the one after shows it
+        const ticks: { isOpen: boolean; strikes: number }[] = [];
+        for (let tick = 0; tick < 6; tick++) {
+            const { observations } = await time.advance(1);
+            ticks.push({ isOpen: interfaceState.widgetOpen('chatbox'), strikes: strikes(observations) });
+        }
+        const shut = ticks.findIndex(({ isOpen }) => !isOpen);
+        expect(shut).toBeGreaterThanOrEqual(0);
+        expect(ticks.map(each => each.strikes)).toEqual(ticks.map((_, tick) => (tick === shut + 1 ? 1 : 0)));
     });
 
     it('holds the poison in the truth', () => {
