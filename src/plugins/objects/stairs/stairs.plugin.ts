@@ -4,7 +4,7 @@ import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { logger } from '@runejs/common';
-import { STAIRCASES, STAIRCASE_IDS, STRAIGHT_UP_OR_DOWN_IDS, type Staircase, spiralLanding } from './staircases';
+import { STAIRCASES, STAIRCASE_IDS, type Staircase, spiralLanding } from './staircases';
 
 /**
  * Staircases whose script waits the arrive delay itself, as 2004Scape's do for 1722 and 1723 (p_arrivedelay): a
@@ -87,15 +87,10 @@ export const action: objectInteractionActionHandler = async ({ player, object, o
     const name = (objectConfig.name || 'staircase').toLowerCase();
 
     const spiral = spiralLanding(object, 'up') ?? spiralLanding(object, 'down');
-    if (!stairs && !spiral && !STRAIGHT_UP_OR_DOWN_IDS.includes(object.objectId)) {
+    if (!stairs && !spiral) {
         logger.warn(`Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing.`);
         player.sendMessage('Nothing interesting happens.');
         return;
-    }
-    if (!stairs && !spiral) {
-        logger.warn(
-            `Staircase ${object.objectId} at ${position.x},${position.y},${position.level} has no landing; going straight up or down.`,
-        );
     }
 
     const landing = (way: Way): Position => {
