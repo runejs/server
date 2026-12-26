@@ -147,11 +147,12 @@ describe('a waka from Lumbridge to Edgeville, as recorded', () => {
         const before = trip.self.skills.woodcutting.exp;
         await trip.shape('waka');
         const carved = since(await trip.watch(20), 'self.animation');
-        // Five strokes, a tick's rest, five more, a rest, and four: done on the sixteenth tick
-        expect(carved).toEqual([
+        // Five strokes, a tick's rest, five more, a rest, and four: done on the sixteenth tick. Heard as each round begins
+        expect(carved.filter(([, what]) => what === 'self.animation')).toEqual([
             ...[0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13, 14, 15].map(tick => [tick, 'self.animation', 3289]),
             [16, 'self.animation', -1],
         ]);
+        expect(carved.filter(([, what]) => what === 'PlaySound')).toEqual([0, 6, 12].map(tick => [tick, 'PlaySound', [2729, 1]]));
         expect(trip.self.skills.woodcutting.exp - before).toBeCloseTo(150);
         expect((await trip.station()).options).toEqual(['Float Canoe']);
     });

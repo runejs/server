@@ -12296,6 +12296,8 @@
             "death": 836
         },
         "combat": {
+            "___unverified": "UNVERIFIED (MT-82): his sounds, those of every other man of ours who fights with his fists. He is gone from OSRS and younger than Lost City 377; a film of his fight with its sound would settle it",
+            "sounds": { "attack": 2566, "defend": 513, "death": 512 },
             "type": "melee",
             "attacks": [
                 {
