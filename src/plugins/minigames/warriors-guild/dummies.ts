@@ -154,9 +154,13 @@ export const isRightFor = (kind: Kind, { attackType, stance }: Pick<AttackStyle,
 
 const EXPERIENCE = 15;
 const TOKENS = 2;
-/** UNVERIFIED (WG-O2): how long a wrong blow stuns, and its stars, which are 2009scape's and the OSRS wiki's. A film would settle it. */
+/**
+ * UNVERIFIED (WG-O2): how long a wrong blow stuns, and its stars, which are 2009scape's and the OSRS wiki's; and its sound, which goes with
+ * those stars in 140 of 148 recorded cases, all of them of one recording and none at a dummy (OSRS 801). A film would settle it.
+ */
 const STUNNED_FOR = 3;
 const STARS = { id: 80, height: 96, delay: 0 };
+const STUNNED = 'rs:sound/stunned';
 
 /**
  * A blow at a dummy.
@@ -181,6 +185,7 @@ export const hitDummy: objectInteractionActionHandler = ({ player, object }) => 
     }
     if (!isRightFor(kind, style)) {
         player.playGraphics(STARS);
+        player.playSound(STUNNED);
         player.sendMessage('You whack the dummy with the wrong attack style.');
         holdStunned(player, STUNNED_FOR);
         return;

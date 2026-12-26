@@ -179,6 +179,8 @@ describe("the Warriors' Guild's ground floor", () => {
             const seen = await q.until(() => q.me().delayManager.holdsFeet(), 6);
             if (q.me().delayManager.holdsFeet()) {
                 expect(seen.some(({ message }) => String(message).includes('wrong attack style'))).toBe(true);
+                // Heard with its stars: Jagex's "stunned"
+                expect(seen.some(({ type, soundId }) => type.startsWith('message.PlaySound') && Number(soundId) === 2727)).toBe(true);
                 expect([q.me().skills.attack.exp, tokensEarned(q.me())]).toEqual(before);
                 return;
             }

@@ -104,7 +104,11 @@ const DUST_CLOUD = { id: 689, height: 0, delay: 0 };
 /** From the hand, 138 to 142 units up, which the client counts in fours. */
 const FLIES = { id: 690, from: 35, to: 0, slope: 20, along: 11, atLeast: 30, aYard: 10 };
 const LANDS = 'rs:sound/shotput_land';
-const SOUND_REACHES = 10;
+/**
+ * UNVERIFIED (WG-32): how far off its fall is heard. It comes down six to fourteen yards from the thrower, whom alone it concerns, so as far as
+ * a sound can reach. A recording of a throw would settle it.
+ */
+const SOUND_REACHES = 15;
 const LOOKED_AT_AFTER = 2;
 const LIES_FOR = 20;
 
@@ -114,7 +118,7 @@ const refereeOf = ({ referee }: Pile, player: Player): Npc | undefined =>
     activeWorld.findNpcsByKey(referee, player.instance.instanceId).find(npc => npc.exists);
 
 const lands = (player: Player, at: Position, { item }: Pile): void => {
-    activeWorld.playLocationSound(at, player.instance.instanceId, LANDS, 1, SOUND_REACHES);
+    activeWorld.playLocationSound(at, player.instance.instanceId, LANDS, 1, SOUND_REACHES, SOUND_REACHES);
     player.instance.spawnWorldItem({ itemId: gameId(item), amount: 1 }, at, { owner: player, expires: LIES_FOR });
 };
 
