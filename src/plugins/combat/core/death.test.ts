@@ -131,7 +131,7 @@ describe('a player who dies', () => {
         expect(actor.playAnimation.mock.calls).toEqual([[PLAYER_DEATH_ANIMATION]]);
     });
 
-    it('falls only once the script that has them is over, and in no way later for one over in the same tick', async () => {
+    it('falls only once the script that has them is over', async () => {
         const { actor, advance, deaths } = dying();
         const hold = (actor as unknown as Player).lock.hold('cutscene');
         void die(actor, null);
@@ -142,6 +142,18 @@ describe('a player who dies', () => {
         await advance(8);
         expect(actor.playAnimation.mock.calls).toEqual([[PLAYER_DEATH_ANIMATION]]);
         expect(deaths()).toHaveLength(1);
+    });
+
+    it("falls no later for a script's own last blow, which is over in the same tick", async () => {
+        const { actor, advance } = dying();
+        const hold = (actor as unknown as Player).lock.hold('cutscene');
+        void die(actor, null);
+        hold.release();
+        await flushPromises();
+        await advance(3);
+        expect(actor.playAnimation).not.toHaveBeenCalled();
+        await advance(1);
+        expect(actor.playAnimation.mock.calls).toEqual([[PLAYER_DEATH_ANIMATION]]);
     });
 
     it('is the kill of who struck the last blow, whoever strikes them as they stand', async () => {
