@@ -108,16 +108,12 @@ export const SEES_CATAPULT: Area = { x: 2825, y: 3530, w: 35, h: 42, level: FLOO
 
 export const SHIELD = 'rs:defensive_shield';
 const SHIELD_WINDOW = 411;
-/** The window's four rows, by the line of text and by the box it stands in. */
+/** The window's four rows, by their lines of text: the boxes about them are layers, and a client tells of no click on one. */
 const ROWS: Record<number, Defence> = {
     9: 'stab',
     10: 'blunt',
     11: 'slash',
     12: 'magic',
-    14: 'stab',
-    15: 'blunt',
-    16: 'slash',
-    17: 'magic',
 };
 export const DEFENCE_BUTTONS = { widgetId: SHIELD_WINDOW, buttonIds: Object.keys(ROWS).map(Number) };
 export const DEFENCE_POSTER = 'rs:object/15657';
