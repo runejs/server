@@ -6,8 +6,8 @@ import { turnClock } from '@engine/world/actor/tick-queue';
 /** Something a player did or was sent, and the tick it was played in. */
 export interface Entry {
     tick: number;
-    what: 'click' | 'step' | 'line' | 'gesture' | 'graphic' | 'sound' | 'jingle' | 'opens' | 'shuts' | 'experience' | 'hurt';
-    /** The packet's opcode, the tile, the line, the number of what is played, the interface, or the skill. */
+    what: 'click' | 'step' | 'line' | 'gesture' | 'picture' | 'graphic' | 'sound' | 'jingle' | 'opens' | 'shuts' | 'experience' | 'hurt';
+    /** The packet's opcode, the tile, the line, the number of what is played, the interface, the skill, or whether they are in the picture. */
     detail: number | string;
 }
 
@@ -41,6 +41,7 @@ export const keepJournal = (player: Player): Entry[] => {
         }
     });
     hear(player, 'stopAnimation', () => note('gesture', -1));
+    hear(player, 'setUnseen', (unseen: boolean) => note('picture', unseen ? 'out' : 'in'));
     hear(player, 'playGraphics', (graphic: number | { id: number }) => note('graphic', typeof graphic === 'object' ? graphic.id : graphic));
     hear(player.updateFlags, 'addDamage', (damage: number) => note('hurt', damage));
     hear(player.outgoingPackets, 'playSound', (sound: number) => note('sound', sound));
