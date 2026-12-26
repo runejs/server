@@ -166,17 +166,17 @@ export const glide = async (
 
 /**
  * 2004Scape's `~agility_delay_fail`: the stumble, facing the fall, and two ticks later the player is down where
- * they fell, hurt, and told how: all in one tick, the hurt with the landing (recorded on the Wilderness course's stones, OSRS cap449
- * t363 to t365).
+ * they fell, and hurt with the landing. The line comes with the stumble, where 2004Scape has it with the landing: so recorded on the
+ * Wilderness course's stones (OSRS cap449 t363 to t365), as are the words of every other stumble on record.
  */
 export const stumbleAndFall = async (player: Player, face: Position, landing: Position, damage: number, message: string): Promise<void> => {
     player.playAnimation(STUMBLE);
     player.playSound(Sound.STUMBLE_LOOP, 10);
+    player.sendMessage(message);
     player.face(face, false, false, false);
     await pDelay(1);
     player.teleport(landing);
     dealDamage(player, { damage, atOnce: true });
-    player.sendMessage(message);
     await pDelay(0);
 };
 
