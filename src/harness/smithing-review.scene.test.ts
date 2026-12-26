@@ -34,7 +34,7 @@ describe('smithing, as the review has it', () => {
     const xp = () => self().skills.get(Skill.SMITHING).exp;
 
     /** What the server sent, by the tick it sent it. */
-    let sounds: { tick: number; id: number }[] = [];
+    let sounds: { tick: number; id: number; delay?: number }[] = [];
     let animations: { tick: number; id: number; delay: number }[] = [];
     let messages: { tick: number; text: string }[] = [];
     let models: { childId: number; itemId: number }[] = [];
@@ -48,7 +48,7 @@ describe('smithing, as the review has it', () => {
         };
         const playSound = actor.outgoingPackets.playSound.bind(actor.outgoingPackets);
         actor.outgoingPackets.playSound = (id: number, plays?: number, delay?: number) => {
-            sounds.push({ tick: time.tick, id });
+            sounds.push({ tick: time.tick, id, delay });
             playSound(id, plays, delay);
         };
         const chatboxMessage = actor.outgoingPackets.chatboxMessage.bind(actor.outgoingPackets);
@@ -385,10 +385,11 @@ describe('smithing, as the review has it', () => {
                 [3, 898, 15],
                 [8, 898, 15],
             ]);
-            expect(sounds.map(({ tick, id }) => [tick - start, id])).toEqual([
-                [0, 2721],
-                [3, 2721],
-                [8, 2721],
+            // The blows with the hammer: as late as the movement
+            expect(sounds.map(({ tick, id, delay }) => [tick - start, id, delay])).toEqual([
+                [0, 2721, 0],
+                [3, 2721, 15],
+                [8, 2721, 15],
             ]);
             expect(messages.map(({ tick, text }) => [tick - start, text])).toEqual([
                 [3, 'You hammer the iron and make fifteen arrow heads.'],
