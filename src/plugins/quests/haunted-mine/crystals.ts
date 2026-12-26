@@ -45,9 +45,19 @@ export const WOOL = 'rs:ball_of_wool';
 const CUTS = { id: 832, delay: 5 };
 const CUT_SOUND = { name: 'rs:sound/mine1', delay: 5 };
 
+/**
+ * UNVERIFIED (CQ-112): where it is asked, and the words. That the quest takes it is Jagex's (article 1815, 2 November 2006) and tip.it's; Lost
+ * City 289 names it in the journal and asks it nowhere. A film or recording of somebody below it at the crystals would settle it.
+ */
+export const CRAFTING_LEVEL = 35;
+
 const cut = (player: Player): void => {
     if (!player.inventory.has(CHISEL)) {
         player.sendMessage("You don't have anything suitable for cutting the crystals");
+        return;
+    }
+    if (player.skills.getLevel('crafting') < CRAFTING_LEVEL) {
+        player.sendMessage(`You need a Crafting level of ${CRAFTING_LEVEL} to cut a shard from the crystal.`);
         return;
     }
     if (!player.inventory.hasSpace()) {
