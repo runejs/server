@@ -37,10 +37,10 @@ export default {
             varps: crestVarps,
             onComplete: {
                 questCompleteWidget: {
-                    title: 'You have completed the\nFamily Crest Quest!',
-                    rewardText: ['Some Steel Gauntlets', 'Gauntlet Skill Imbues'],
+                    // salmoneus.net's screenshot, kept 8 November 2007; Lost City has "Some Steel Gauntlets" and "Gauntlet Skill Imbues"
+                    rewardText: ['Steel Gauntlets', 'A skill imbue for the gauntlets'],
                     itemId: gameId(STEEL_GAUNTLETS),
-                    // UNVERIFIED (CQ-105): the lines and the size, Lost City's; and the jingle, one of the game's three
+                    // UNVERIFIED (CQ-105): the size, Lost City's; and the jingle, one of the game's three
                     modelZoom: 250,
                     jingle: 'rs:quest_complete_1',
                 },

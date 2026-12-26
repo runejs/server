@@ -30,7 +30,7 @@ describe('Family Crest', () => {
         varrock: { x: 3253, y: 3421, level: 0 },
         catherby: { x: 2809, y: 3438, level: 0 },
         alKharid: { x: 3276, y: 3170, level: 0 },
-        overDwarvenMine: { x: 3014, y: 3454, level: 0 },
+        overDwarvenMine: { x: 3020, y: 3445, level: 0 },
         eastOfArdougne: { x: 2690, y: 3290, level: 0 },
         jollyBoar: { x: 3275, y: 3485, level: 0 },
         edgeville: { x: 3094, y: 3475, level: 0 },
@@ -73,7 +73,11 @@ describe('Family Crest', () => {
     const whole = () => walker.me.skills.setHitpoints(99);
 
     beforeAll(async () => {
-        scene = await Scene.create({ seed: 148, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
+        scene = await Scene.create({
+            seed: 148, // The spiders by Chronozon's lair would take the fight for themselves: nobody fights two there
+            leaveOutNpcSpawns: ['rs:poison_spider'],
+            leaveOutItemSpawns: [],
+        });
         scene.placePlayer({
             at: Town.varrock,
             skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99, magic: 99, mining: 40, crafting: 40, smithing: 40, prayer: 70 },
@@ -167,7 +171,7 @@ describe('Family Crest', () => {
         async () => {
             ['rs:rune_pickaxe', 'rs:ring_mould', 'rs:necklace_mould', 'rs:ruby', 'rs:ruby'].forEach(item => walker.me.giveItem(item));
             await goesTo('eastOfArdougne');
-            await walker.climb('Climb-down', { x: 2696, y: 3283 });
+            await walker.use('Old ruin entrance', 'Climb-down');
             await walker.go(2728, 9690, 3);
             await isLocked('gold');
             await walker.go(2722, 9709, 1);
@@ -330,7 +334,7 @@ describe('Family Crest', () => {
             expect(heard('You hand the crest over to Dimintheis.')).toBe(1);
             expect(await stage()).toBe(11);
             expect(await walker.screen()).toEqual(
-                expect.arrayContaining(['1 Quest Point', 'Some Steel Gauntlets', 'Gauntlet Skill Imbues']),
+                expect.arrayContaining(['1 Quest Point', 'Steel Gauntlets', 'A skill imbue for the gauntlets']),
             );
             await walker.closeScreen();
             expect([walker.count('rs:family_crest'), walker.count('rs:steel_gauntlets')]).toEqual([0, 1]);
