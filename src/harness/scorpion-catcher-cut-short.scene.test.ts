@@ -9,6 +9,7 @@ import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { Fighter } from './util/cut-short';
 import { atFeet, fillPack } from './util/full-pack';
+import { told } from './util/told';
 
 /**
  * Scorpion Catcher cut short: a player gone at every stage, before the mirror and as the cage is given; a full pack; a cage lost; every cage on
@@ -57,19 +58,9 @@ describe('Scorpion Catcher, cut short', () => {
         (wanted: string) =>
         ({ name }: EntityView) =>
             name === wanted;
-    const boxSays = async () => (await new Conversation(hero.channel, time).text()).join(' ');
     const talkTo = async (name: string, ...choices: string[]) => {
         await hero.clicks('Talk-to', called(name));
         return (await new Conversation(hero.channel, time).through(choices)).join(' ');
-    };
-    const told = (who: Player): string[] => {
-        const lines: string[] = [];
-        const { sendMessage } = who;
-        who.sendMessage = ((line: string, ...rest: []) => {
-            lines.push(String(line));
-            return sendMessage.call(who, line, ...rest);
-        }) as never;
-        return lines;
     };
     const until = async (done: () => boolean, most = 40) => {
         for (let wait = 0; wait < most && !done(); wait++) {
@@ -163,6 +154,8 @@ describe('Scorpion Catcher, cut short', () => {
             await puts(them(), { x: 2553, y: 3569 });
             await useCage(other, them(), CAGES['']);
             await useCage(hero.channel, hero.player, CAGES['']).catch(() => undefined);
+            await until(() => held(CAGES.B) + held(CAGES.B, them()) > 0);
+            // And whoever was the slower gets there too
             await time.advance(8);
             expect(held(CAGES.B) + held(CAGES.B, them())).toBe(1);
             expect(held(CAGES['']) + held(CAGES[''], them())).toBe(1);
@@ -248,15 +241,15 @@ describe('Scorpion Catcher, cut short', () => {
             const opens = async () => {
                 await hero.clicks('Talk-to', called('Thormac'));
                 await new Conversation(hero.channel, time).through(["You said you'd enchant my battlestaff for me."]);
-                await time.advance(2);
+                await until(() => hero.player.interfaceState.widgetOpen('screen', STAFF_WINDOW));
+                await time.advance(1);
             };
             const press = () => hero.channel.click(`widget:${(STAFF_WINDOW << 16) | AIR}`);
             carry('rs:air_battlestaff', 'rs:air_battlestaff');
             hero.player.giveItem({ itemId: gameId('rs:coins'), amount: 39_999 });
             await opens();
             await press();
-            await time.advance(2);
-            expect(await boxSays()).toContain('You need 40,000 coins to pay Thormac.');
+            await new Conversation(hero.channel, time).until('You need 40,000 coins to pay Thormac.');
             expect([held('rs:air_battlestaff'), held('rs:mystic_air_staff')]).toEqual([2, 0]);
 
             hero.player.giveItem({ itemId: gameId('rs:coins'), amount: 1 });
