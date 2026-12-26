@@ -114,7 +114,8 @@ export class ItemContainer {
 
     public setAll(items: (Item | null)[], fireEvent: boolean = true): void {
         for (let i = 0; i < this._size; i++) {
-            this._items[i] = items[i];
+            // Fewer than there are slots, as a new player's few things are, leave the rest empty
+            this._items[i] = items[i] ?? null;
         }
 
         if (fireEvent) {
