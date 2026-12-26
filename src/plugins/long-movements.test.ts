@@ -6,8 +6,8 @@ import ts from 'typescript';
 
 /**
  * A movement that holds its last picture, or goes round, stays on a player until something ends it: a script's null, or another of at
- * least its priority. The spring of the Rogues' Den (2239) holds a picture with the body far under the ground, and whoever was thrown out by it was
- * not to be seen for minutes. So each one our code names needs its end written down here, looked up where it is played.
+ * least its priority. The spring of the Rogues' Den (2239) holds a picture with the body thrown far up out of sight, and whoever was thrown out by
+ * it was not to be seen for minutes. So each one our code names needs its end written down here, looked up where it is played.
  */
 const LONG_TICKS = 25;
 const CYCLES_A_TICK = 30;

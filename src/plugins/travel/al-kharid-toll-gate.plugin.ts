@@ -51,13 +51,18 @@ const distance = (a: Position, b: Position): number => Math.max(Math.abs(a.x - b
 
 const pDelay = (player: Player, n: number): Promise<void> => player.delayManager.scriptDelay(n);
 
-/** ~forcemove: the player walked a tile a tick, diagonally first, to `to`. */
-const forceMove = async (player: Player, to: Position): Promise<void> => {
+/** ~forcemove: the player walked a tile a tick, diagonally first, to `to`. Whether they got there: not one moved elsewhere on the way. */
+const forceMove = async (player: Player, to: Position): Promise<boolean> => {
     while (!player.position.equals(to)) {
         const { x, y } = player.position;
-        stepThrough(player, new Position(x + Math.sign(to.x - x), y + Math.sign(to.y - y), to.level));
+        const next = new Position(x + Math.sign(to.x - x), y + Math.sign(to.y - y), to.level);
+        stepThrough(player, next);
         await pDelay(player, 0);
+        if (!player.position.equals(next)) {
+            return false;
+        }
     }
+    return true;
 };
 
 /** Both leaves swung open for two ticks. A leaf already open for someone else is left to them. */
@@ -102,7 +107,9 @@ const passTollGate = async (player: Player, gate: Position | null): Promise<void
         return;
     }
     await pDelay(player, 0);
-    await forceMove(player, new Position(goingEast ? GATE_X - 1 : GATE_X, THROUGH_ROW, 0));
+    if (!(await forceMove(player, new Position(goingEast ? GATE_X - 1 : GATE_X, THROUGH_ROW, 0)))) {
+        return;
+    }
     await pDelay(player, 0);
     await enterThrough(player, goingEast, null);
 };

@@ -85,4 +85,19 @@ describe('a door walked through', () => {
             sounds: [-2],
         });
     });
+
+    it('does not fetch back one who has been moved elsewhere in the two ticks on its tile', async () => {
+        self().teleport(new Position(DOOR.x + 1, DOOR.y, 0));
+        await time.advance(3);
+        const door = (await player.look(6)).entities.find(({ type, id }) => type === 'object' && id === DOOR.id)!;
+        await player.click(door.ref, 'Open');
+        for (let tick = 0; tick < 5 && at() !== `${DOOR.x},${DOOR.y}`; tick++) {
+            await time.advance(1);
+        }
+        expect(at()).toBe(`${DOOR.x},${DOOR.y}`);
+
+        self().teleport(new Position(DOOR.x + 12, DOOR.y - 8, 0));
+        await time.advance(5);
+        expect(at()).toBe(`${DOOR.x + 12},${DOOR.y - 8}`);
+    });
 });
