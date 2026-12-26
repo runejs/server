@@ -24,6 +24,8 @@ const THROW = 929;
 const DARTS = 4;
 const CROSSBOW_GUARD = 'rs:guard:1';
 const GUARD_ID = 10;
+const LONGBOW = 2700;
+const GUARD_HIT = 1979;
 
 describe('shooting a goblin with a shortbow', () => {
     const SEED = 21;
@@ -251,6 +253,11 @@ describe('shot at by a guard', () => {
             observation => observation.type === 'npc.animation' && observation.id === GUARD_ID && observation.animation === SHOOT,
         );
         expect(shotBack.length).toBeGreaterThan(0);
+        // Heard as a longbow (OSRS recording 4101), and struck as the other guards are
+        const heardAt = (sound: number) =>
+            fight.filter(({ type, soundId }) => type === 'message.PlaySound' && soundId === sound).map(({ tick }) => tick);
+        expect(heardAt(LONGBOW)).toEqual(shotBack.map(({ tick }) => tick));
+        expect(heardAt(GUARD_HIT).length).toBeGreaterThan(0);
         expect(fight.some(observation => observation.type === 'self.hit')).toBe(true);
         expect(scene.truth().npcs.find(npc => npc.key === CROSSBOW_GUARD)?.position).toEqual({ ...GUARD_TILE, level: 0 });
     });
