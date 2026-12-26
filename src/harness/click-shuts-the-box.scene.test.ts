@@ -2,6 +2,7 @@ import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import itemSwap from '@engine/net/inbound-packets/item-swap.packet';
 import { Position } from '@engine/world/position';
+import { TREES } from '@plugins/skills/woodcutting/woodcutting.constants';
 import { ByteBuffer } from '@runejs/common';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -45,6 +46,8 @@ describe('a click with a level-up box open', () => {
     };
 
     beforeAll(async () => {
+        // It stands after the first log too
+        jest.replaceProperty(TREES.find(({ name }) => name === 'Tree')!, 'fallChance', 0);
         scene = await Scene.create({ seed: 177 });
         scene.spawnObject({ id: TREE, at: { x: AT.x, y: AT.y + 3 } });
         scene.placePlayer({ at: AT });
@@ -52,7 +55,10 @@ describe('a click with a level-up box open', () => {
         await time.advance(2);
         await player.openTab(3);
     }, 240_000);
-    afterAll(() => scene.destroy());
+    afterAll(() => {
+        jest.restoreAllMocks();
+        return scene.destroy();
+    });
     beforeEach(async () => {
         self().interfaceState.closeAllSlots();
         self().inventory.clear();
