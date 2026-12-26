@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { SeededRandomSource } from '@engine/util/rng';
+import { Player } from '@engine/world/actor/player/player';
 import { isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { homeOf } from '@plugins/skills/construction/home';
 import { GROUND_PLANE, type OwnedHouse } from '@plugins/skills/construction/owned-house';
@@ -181,34 +182,38 @@ describe("a house's challenge mode", () => {
         // Whoever fails every roll
         const dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.9999);
         self.skills.setLevel('agility', 1);
+        const { start, held, ends } = Anim.entwined;
+        // By the world's own clock, from the tick it springs in: that may be while they are still being put there
+        let sprang: number | undefined;
+        const since = (): number => scene.world.currentTick - sprang!;
         const did: string[] = [];
-        let tick = -1;
         const played = jest.spyOn(self, 'playAnimation').mockImplementation(animation => {
-            if (tick < 0 && animation === Anim.entwined.start) {
-                tick = 0;
+            if (animation === start) {
+                sprang ??= scene.world.currentTick;
             }
-            did.push(`${animation}@${tick}`);
+            if (sprang !== undefined) {
+                did.push(`${animation}@${since()}`);
+            }
         });
-        const stopped = jest.spyOn(self, 'stopAnimation').mockImplementation(() => void did.push(`ended@${tick}`));
+        const stopped = jest
+            .spyOn(self, 'stopAnimation')
+            .mockImplementation(() => void (sprang !== undefined && did.push(`ended@${since()}`)));
+        // Asked at the end of each tick, from the first on that they are held in
+        let free: number | undefined;
+        const ticked = jest.spyOn(self, 'reset').mockImplementation(async function (this: Player) {
+            if (sprang !== undefined && !self.delayManager.isDelayed()) {
+                free ??= since();
+            }
+            return Player.prototype.reset.call(self);
+        });
         try {
             pieces.trap_1 = 'tangle_vine';
             await guest.standIn(Below.corridor, { x: 3, y: 5 });
-            for (let waited = 0; tick < 0 && waited < 12; waited++) {
-                await time.advance(1);
-            }
-            expect(tick).toBe(0);
-            did.splice(0, did.length - 1);
-            let free: number | undefined;
-            while (tick < 12) {
-                tick++;
-                await time.advance(1);
-                free ??= self.delayManager.isDelayed() ? undefined : tick;
-            }
-            const { start, held, ends } = Anim.entwined;
+            await guest.until(() => sprang !== undefined && since() >= 12, 30);
             expect(did).toEqual([`${start}@0`, ...[1, 2, 3, 4].map(at => `${held}@${at}`), `${ends}@5`, 'ended@8', `${start}@12`]);
             expect(free).toBe(8);
         } finally {
-            [dice, played, stopped].forEach(spy => spy.mockRestore());
+            [dice, played, stopped, ticked].forEach(spy => spy.mockRestore());
             pieces.trap_1 = 'man_trap';
             self.skills.setLevel('agility', 99);
         }
