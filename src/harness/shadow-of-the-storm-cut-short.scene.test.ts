@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { roomOf } from '@plugins/quests/shadow-of-the-storm/room';
+import { PORTAL } from '@plugins/quests/shadow-of-the-storm/scenes';
 import { type StormState, WORDS, stateOf, update } from '@plugins/quests/shadow-of-the-storm/stages';
 import { update as updateGolem } from '@plugins/quests/the-golem/stages';
 import type { EntityView, PlayerChannel } from './player';
@@ -59,6 +60,8 @@ describe('Shadow of the Storm, cut short', () => {
         expect(done()).toBe(true);
     };
     const put = async (at: Position, who = hero.player) => {
+        // The scroll of the end, or what else is open, stands before all there is to click
+        who.interfaceState.closeAllSlots();
         // Within the room it is no way out of it; to the floor below it is
         who.teleport(at.copy(), true, at.level === HEAD_OF_THE_CIRCLE.level);
         await time.advance(3);
@@ -136,7 +139,7 @@ describe('Shadow of the Storm, cut short', () => {
     const slipsOut = async () => {
         for (let tries = 0; tries < 20 && roomOf(hero.player); tries++) {
             await put(new Position(2720, 4885, 2));
-            const { ref } = (await hero.channel.look(6)).entities.find(({ type, name }) => type === 'object' && name === 'Portal')!;
+            const ref = `object:${PORTAL.id}@${PORTAL.at.x},${PORTAL.at.y}`;
             await hero.channel.click(ref, 'Enter').catch(() => hero.channel.camera('left', 40));
             await time.advance(3);
         }
