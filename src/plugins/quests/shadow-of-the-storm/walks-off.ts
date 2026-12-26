@@ -4,7 +4,7 @@ import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { update as updateGolem } from '@plugins/quests/the-golem/stages';
 import { arrivesInRoom } from './room';
-import { Dave, Golem, GolemsClay, Priest, SIGIL, isDone, stateOf, update } from './stages';
+import { Dave, Golem, GolemsClay, Priest, SIGIL, Stage, stageOf, stateOf, update } from './stages';
 import { type Tile, walksBy } from './steps';
 
 /**
@@ -70,8 +70,14 @@ export const haveArrived = (player: Player): void => {
             arrives(player, helper);
         }
     }
-    if (state.golem === Golem.hasSigil && !isDone(player)) {
+    if (state.golem !== Golem.hasSigil) {
+        return;
+    }
+    if (stageOf(player) < Stage.demonDead) {
         arrives(player, 'golem');
+    } else {
+        // Home again since the demon fell; and for whoever has him nowhere, from before this asked for the stage
+        updateGolem(player, { clay: GolemsClay.inRuins });
     }
 };
 
