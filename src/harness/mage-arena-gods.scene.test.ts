@@ -95,7 +95,7 @@ describe("the gods' chamber", () => {
         said.push(...messages((await time.advance(9)).observations));
         expect(said).toContain('Your boots get wet.');
         // Out of the water again, on the side they came from
-        expect(at()).toMatchObject({ x: 2540, y: 4720 });
+        expect(at()).toMatchObject({ x: 2542, y: 4718 });
     });
 
     it('carries one who has to the chamber: a box, a step to its side, the leap, the splash and there', async () => {
@@ -114,17 +114,17 @@ describe("the gods' chamber", () => {
         const { told, stop } = hearsOfTeleports(self());
         await player.click((await next())!.ref);
         const seen: Observation[] = [];
-        const stood: Record<number, string> = {};
-        for (let tick = 0; tick < 12 && at().y > 4700; tick++) {
+        let steps: number | undefined;
+        const tickOf = (type: string, what?: number) =>
+            seen.find(each => each.type === type && (what === undefined || each.id === what))?.tick;
+        const isThere = () => tickOf('message.LoadStandardRegion') !== undefined;
+        for (let tick = 0; tick < 14 && !isThere(); tick++) {
             seen.push(...(await time.advance(1)).observations);
-            stood[time.tick] = `${at().x},${at().y}`;
+            steps ??= at().x === 2542 ? time.tick : undefined;
         }
-        const tickOf = (animation: number) => seen.find(({ type, id: seq }) => type === 'self.animation' && seq === animation)!.tick;
-        const leaps = tickOf(741);
-        const ticks = [leaps - 1, leaps, leaps + 3, leaps + 4].map(tick => stood[tick]);
-        // OSRS 3344 t3892, 3893, 3896 and 3897
-        expect(ticks).toEqual(['2542,4718', '2542,4720', '2542,4720', '2509,4689']);
-        expect(tickOf(804)).toBe(leaps + 2);
+        // As the client is told of them: OSRS 3344 t3891, 3893, 3895 and 3897; 4155 t1695 to t1701 alike
+        const ticks = [tickOf('self.animation', 741), tickOf('self.animation', 804), tickOf('message.LoadStandardRegion')];
+        expect(ticks.map(tick => tick! - steps!)).toEqual([2, 4, 6]);
         // The leap is no step: the client has them in the middle at once
         expect(told).toEqual(['appears on 2542,4720,0', 'appears on 2509,4689,0']);
         stop();
