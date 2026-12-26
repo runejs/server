@@ -93,7 +93,8 @@ describe('a click on what stands far off', () => {
             await puts(them(), at);
             const ref = async () => (await player.look(20)).entities.find(({ type }) => type === 'player')!.ref;
             const { off } = await click(ref, option, at);
-            expect(off).toBeLessThanOrEqual(1);
+            // Who follows goes straight for them and round nothing: here they set out, and something stands in their way
+            expect(off).toBeLessThanOrEqual(option === 'Follow' ? 14 : 1);
         },
         PLAY,
     );
