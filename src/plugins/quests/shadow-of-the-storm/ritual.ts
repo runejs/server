@@ -153,26 +153,29 @@ const chants = async (room: Room, { looksAt, begins, moves, shakes }: Ritual): P
         }
         // Held while a word is said, and not while one is chosen: from the menu they may walk away, or log out, and the ritual is broken off
         const hold = player.lock.hold('cutscene');
-        const line = `${WORDS[place]}${turn === moves.length - 1 ? '!' : '...'}`;
-        said.push(place);
-        if (turn === 0) {
-            sigilsOut(room, true);
+        try {
+            const line = `${WORDS[place]}${turn === moves.length - 1 ? '!' : '...'}`;
+            said.push(place);
+            if (turn === 0) {
+                sigilsOut(room, true);
+            }
+            player.playAnimation(CHANT);
+            for (const [name, npc] of room.everybody) {
+                npc.playAnimation(name === 'golem' ? GOLEMS_CHANT : CHANT);
+            }
+            camera.moveTo(from(move), SLOW);
+            if (shakes) {
+                camera.shake('height', turn + 1, 0, 0);
+            }
+            void dialogue([player], [(player: unknown) => [Emote.GENERIC, line]], { held: true });
+            await activeWorld.ticks(1);
+            for (const [, npc] of room.everybody) {
+                npc.say(line);
+            }
+            await activeWorld.ticks(WORD_TICKS - 1);
+        } finally {
+            hold.release();
         }
-        player.playAnimation(CHANT);
-        for (const [name, npc] of room.everybody) {
-            npc.playAnimation(name === 'golem' ? GOLEMS_CHANT : CHANT);
-        }
-        camera.moveTo(from(move), SLOW);
-        if (shakes) {
-            camera.shake('height', turn + 1, 0, 0);
-        }
-        void dialogue([player], [(player: unknown) => [Emote.GENERIC, line]], { held: true });
-        await activeWorld.ticks(1);
-        for (const [, npc] of room.everybody) {
-            npc.say(line);
-        }
-        await activeWorld.ticks(WORD_TICKS - 1);
-        hold.release();
         if (!room.isOpen) {
             return null;
         }
