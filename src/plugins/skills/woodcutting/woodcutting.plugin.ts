@@ -9,6 +9,7 @@ import { Position } from '@engine/world/position';
 import { rollBirdsNestType } from '@engine/world/skill-util/harvest-roll';
 import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
 import type { LandscapeObject } from '@runejs/filestore';
+import { FULL_PACK_SOUND } from '../full-pack';
 import { bestAxe } from './axes';
 import { rollChop } from './chance';
 import {
@@ -130,6 +131,7 @@ export const readyToSwing = (player: Player, treeData: Tree): Axe | null => {
     }
     if (treeData.logs && player.inventory.isFull()) {
         player.sendMessage(`Your inventory is too full to hold any more ${logsName(treeData)}.`);
+        player.playSound(FULL_PACK_SOUND);
         return null;
     }
     return bestTool(player, treeData);
