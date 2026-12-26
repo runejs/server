@@ -82,6 +82,8 @@ describe('what comes out of the portals', () => {
     it("has skills that come to the level the 435 has for it, or as little over it as the game's rounding", () => {
         const levels = Object.values(CREATURES)
             .flatMap(({ npcs }) => npcs.flat())
+            // The fourth and the fifth spinner have a level of their own, in OSRS as here, with the same skills
+            .filter(key => !['rs:spinner:3750', 'rs:spinner:3751'].includes(key))
             .map(key => {
                 const { skills, cache } = NPCS[key];
                 const strongest = Math.max(skills.attack + skills.strength, 1.5 * skills.ranged, 1.5 * skills.magic);

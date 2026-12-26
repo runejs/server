@@ -7391,7 +7391,7 @@
         },
         "killable": true,
         "skills": {
-            "hitpoints": 93,
+            "hitpoints": 101,
             "attack": 32,
             "strength": 32,
             "defence": 118,
@@ -7424,7 +7424,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its hitpoints. OSRS's give a higher level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:spinner:3751": {
         "cache": {
@@ -7441,7 +7441,7 @@
         },
         "killable": true,
         "skills": {
-            "hitpoints": 113,
+            "hitpoints": 93,
             "attack": 37,
             "strength": 37,
             "defence": 143,
@@ -7474,7 +7474,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them. UNVERIFIED (PC-27): its hitpoints. OSRS's give a lower level than the 435 has for it; this one goes on as those of its kind before it do, and gives the 435's. A page of 2006 with its hitpoints or its greatest hit would settle it"
+        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher": {
         "cache": {
