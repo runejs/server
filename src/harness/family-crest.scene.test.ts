@@ -84,6 +84,8 @@ describe('Family Crest', () => {
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
+        // The hounds and ogres of the mine, and Chronozon, are not what is tried here: nobody dies of them
+        scene.world.tickComplete.subscribe(whole);
     }, 240_000);
 
     afterAll(async () => {
@@ -299,19 +301,21 @@ describe('Family Crest', () => {
             ['rs:air_rune', 'rs:water_rune', 'rs:earth_rune', 'rs:fire_rune', 'rs:death_rune'].forEach(rune =>
                 walker.me.giveItem({ itemId: gameId(rune), amount: 1000 }),
             );
-            let weakened = 0;
             for (const [blast, button] of Object.entries(BLASTS)) {
-                for (let casts = 0; casts < 60 && heard('Chronozon weakens...') === weakened; casts++) {
-                    whole();
+                const hasHurt = () => ((walker.me.getQuest('rs:family_crest').metadata.blasts ?? []) as string[]).includes(blast);
+                for (let casts = 0; casts < 60 && !hasHurt(); casts++) {
                     setHitpoints(demon, maxHitpointsOf(demon));
+                    const said = heard('Chronozon weakens...');
                     const seen = await walker.seen('Chronozon', 'npc');
                     await player.openTab(MAGIC_TAB);
                     await walker.step();
                     await player.click(`widget:${(SPELLBOOK << 16) | button}`);
                     await clickInView(player, time, seen!.ref, 'Cast');
-                    await walker.step(5);
+                    // It flies, and he may shrug it off
+                    await walker.step(7);
+                    expect(heard('Chronozon weakens...') > said).toBe(hasHurt());
                 }
-                expect([blast, heard('Chronozon weakens...')]).toEqual([blast, ++weakened]);
+                expect([blast, hasHurt()]).toEqual([blast, true]);
             }
             await strikes(() => !demon.exists || demon.skills.hitpoints.level === 0);
             expect(heard('Chronozon regenerates...')).toBe(1);
