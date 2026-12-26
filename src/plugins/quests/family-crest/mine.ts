@@ -44,7 +44,11 @@ export const pullLever: objectInteractionActionHandler = ({ player, object }) =>
     player.sendMessage(`The lever is now ${isUp ? 'up' : 'down'}.`);
 };
 
-const DOOR_OPEN = 2428;
+/**
+ * Lost City swings them to 2428, which looks the same, but is a shut door by the cache itself: "This door is closed by an unknown mechanism",
+ * with an Open that nothing answers. This is the leaf of every other door of their look.
+ */
+const DOOR_OPEN = 1532;
 /** When each door opens, by its number. */
 export const DOORS: Record<number, (levers: Levers) => boolean> = {
     2431: ({ northUp, southUp }) => !northUp && southUp,
