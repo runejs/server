@@ -6,8 +6,8 @@ import { turnClock } from '@engine/world/actor/tick-queue';
 /** Something a player did or was sent, and the tick it was played in. */
 export interface Entry {
     tick: number;
-    what: 'click' | 'step' | 'line' | 'gesture' | 'graphic' | 'sound' | 'jingle' | 'opens' | 'shuts' | 'experience' | 'hurt';
-    /** The packet's opcode, the tile, the line, the number of what is played, the interface, or the skill. */
+    what: 'click' | 'step' | 'line' | 'gesture' | 'picture' | 'graphic' | 'sound' | 'jingle' | 'opens' | 'shuts' | 'experience' | 'hurt';
+    /** The packet's opcode, the tile, the line, the number of what is played, the interface, the skill, or whether they are in the picture. */
     detail: number | string;
 }
 
