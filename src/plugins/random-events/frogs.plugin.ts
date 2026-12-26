@@ -72,7 +72,11 @@ interface Court {
 }
 const courts = new WeakMap<Npc, Court>();
 
-/** The royal one in a puff of smoke of its own, and a tick later all others in the crier's (OSRS, each of five kisses). */
+/**
+ * The royal one in a puff of smoke of its own, the crier with it, and a tick later the others, in a puff where the crier stood: he is gone
+ * before it, so in OSRS too (rsprox 75 tick 5466, 1134 tick 8547, 1702 tick 2039 and 1723 tick 11045; the two puffs in a fifth, 1723 tick
+ * 1126).
+ */
 const goAway = (court: Court): void => {
     if (court.isGone) {
         return;

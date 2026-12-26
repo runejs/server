@@ -268,7 +268,13 @@ describe('the graveyard and the pinball table', () => {
         // The way out is not yet for them
         const hitpoints = hitpointsOf(me());
         await clickInView(player, time, 'object:15010@1971,5036', 'Exit');
-        await until(() => hitpointsOf(me()) < hitpoints, 25);
+        const blow = await until(() => hitpointsOf(me()) < hitpoints, 25);
+        // Each with the arm that is theirs, Flippa and Tilt: the old man, who has been and gone, is not one of them
+        const swung = blow.filter(o => o.type === 'npc.animation').map(o => [Number(o.id), Number(o.animation)]);
+        expect(swung.sort()).toEqual([
+            [3912, 4007],
+            [3913, 4008],
+        ]);
         await time.advance(3);
         expect(await score()).toBe('Score : 0');
         expect([inTheWorld(), me().position.y >= 5043]).toEqual([false, true]);
