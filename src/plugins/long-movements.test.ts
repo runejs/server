@@ -28,6 +28,7 @@ const ENDS: Record<string, Record<number, string>> = {
     'plugins/buttons/teleother.plugin.ts': { 1816: ENDED_AS_THEY_LAND },
     'plugins/combat/core/death.ts': { 836: 'player-death.plugin.ts, as they stand again' },
     'plugins/combat/wall-beast.plugin.ts': { 1810: 'its letting go, three ticks on' },
+    'plugins/items/toys.plugin.ts': { 1902: 'spun again, put down or fallen, two ticks on' },
     'plugins/minigames/rogues-maze/maze-traps.ts': { 1113: MAZE_OUT, 2239: MAZE_OUT, 2241: MAZE_OUT, 2242: MAZE_OUT },
     'plugins/minigames/rogues-maze/maze-ways.plugin.ts': {
         1117: ARENA_WAY,
@@ -39,12 +40,22 @@ const ENDS: Record<string, Record<number, string>> = {
     },
     'plugins/npcs/draynor/bank-robbery/market-fight.ts': { 836: CUTSCENE },
     'plugins/npcs/draynor/bank-robbery/tape.ts': { 836: CUTSCENE, 1816: CUTSCENE },
+    'plugins/npcs/falador/megan.plugin.ts': { 784: 'itself: a dance of 36 ticks, danced once' },
+    'plugins/npcs/falador/party-pete.plugin.ts': { 784: NOT_ON_A_PLAYER },
     'plugins/objects/levers/lever-teleport.ts': { 714: ENDED_AS_THEY_LAND },
     'plugins/objects/obelisks/wilderness-obelisks.ts': { 3945: ENDED_AS_THEY_LAND },
+    'plugins/quests/black-knights-fortress/potion.ts': { 4195: 'the listening itself, two ticks on, which a step ends' },
     'plugins/quests/demon-slayer/prysin.ts': { 4597: NOT_ON_A_PLAYER },
+    'plugins/quests/demon-slayer/set-pieces/delrith.ts': { 4617: CUTSCENE },
     'plugins/quests/romeo-and-juliet/cadava-potion.ts': { 836: 'the script, as they come to' },
     'plugins/quests/romeo-and-juliet/cutscenes.ts': { 836: CUTSCENE },
+    'plugins/quests/the-restless-ghost/animations.ts': { 4018: NOT_ON_A_PLAYER },
     'plugins/quests/vampire-slayer/coffin.ts': { 3114: NOT_ON_A_PLAYER },
+    'plugins/random-events/core/knock-out.ts': { 2304: 'the script, as they wake up' },
+    'plugins/random-events/core/rooms.ts': { 714: NOT_ON_A_PLAYER },
+    'plugins/random-events/core/visitors.ts': { 714: NOT_ON_A_PLAYER },
+    'plugins/random-events/quiz-master.plugin.ts': { 2378: 'goBack (rooms.ts), whatever takes them out of the room' },
+    'plugins/skills/agility/agility-pyramid.plugin.ts': { 740: 'the script, as they are up' },
     'plugins/skills/agility/brimhaven-arena-obstacles.plugin.ts': {
         1105: 'null, as they drop below',
         1117: ARENA_WAY,
@@ -55,18 +66,26 @@ const ENDS: Record<string, Record<number, string>> = {
         1123: 'null, as they drop below',
     },
     'plugins/skills/agility/shortcut-moves.ts': { 740: 'the two shortcuts that play it, as they are down' },
+    'plugins/skills/agility/shortcuts.plugin.ts': { 2589: 'the next piece of the way through, a tick on' },
     'plugins/skills/agility/werewolf-course.plugin.ts': { 1602: 'the script, as they land (OSRS recording 1858, t16005)' },
     'plugins/skills/runecrafting/abyss-teleport.plugin.ts': { 1816: ENDED_AS_THEY_LAND },
+    'plugins/skills/thieving/ham-members.plugin.ts': { 837: 'the script, as they wake up' },
     'plugins/skills/thieving/rogues-den.plugin.ts': { 1113: 'the script, as the spikes go down' },
     'plugins/skills/woodcutting/canoes/canoes.constants.ts': { 3302: 'the ride, as it is over' },
     'plugins/travel/magic-carpets.ts': { 2261: STANCE },
+    'plugins/world/mage-arena/gods.plugin.ts': { 804: 'the script, as they land' },
     'plugins/world/mage-arena/kolodion.ts': { 714: 'the script, as they land; and Kolodion himself, who goes' },
 };
 
 /** The names a movement's number goes by in our code: its own, or that of what it stands in. */
 const NAMES_A_MOVEMENT = /seq|anim|moves|hand_over|other_way|handholds|fall|swing|grab|^hold$|release|death/i;
+/** What has somebody move: whatever constant is handed to one of these is a movement, whatever its name. */
+const PLAYS = /^(playAnimation|glide)$/;
 /** What a cutscene's script calls to have an actor move. */
 const MOVES_AN_ACTOR = /^anim$/;
+const IS_A_CONSTANT = /^[A-Z]/;
+/** What else stands beside a movement in a table of what is played. */
+const NAMES_SOMETHING_ELSE = /^(object|graphic|gfx|sound|ticks)$/;
 
 const SOURCE = join(__dirname, '..');
 const sourcesIn = (folder: string): string[] =>
@@ -88,9 +107,51 @@ const nameOf = (node: ts.Node): string => {
     return ts.isEnumDeclaration(node) || ts.isEnumMember(node) ? node.name.getText() : '';
 };
 
-const namesAMovement = (literal: ts.NumericLiteral): boolean => {
+const calledName = ({ expression }: ts.CallExpression): string =>
+    ts.isPropertyAccessExpression(expression) ? expression.name.text : expression.getText();
+
+/** The constants a source hands to what has somebody move, and to a cutscene's `anim`. */
+const constantsPlayedIn = (source: ts.SourceFile): Set<string> => {
+    const constants = new Set<string>();
+    const take = (node: ts.Node): void => {
+        if (ts.isIdentifier(node) && IS_A_CONSTANT.test(node.text)) {
+            constants.add(node.text);
+        }
+        if (ts.isConditionalExpression(node)) {
+            // What it asks is no movement
+            [node.whenTrue, node.whenFalse].forEach(take);
+            return;
+        }
+        ts.forEachChild(node, take);
+    };
+    const look = (node: ts.Node): void => {
+        if (ts.isCallExpression(node) && PLAYS.test(calledName(node))) {
+            // Of a glide's arguments only the second is the movement
+            (calledName(node) === 'glide' ? node.arguments.slice(1, 2) : node.arguments).forEach(take);
+        } else if (ts.isPropertyAssignment(node) && MOVES_AN_ACTOR.test(node.name.getText())) {
+            take(node.initializer);
+        }
+        ts.forEachChild(node, look);
+    };
+    look(source);
+    return constants;
+};
+
+/** Whether other files can have it: a constant written `export`. */
+const isExported = (node: ts.Node): boolean =>
+    ts.isVariableDeclaration(node) &&
+    ts.isVariableStatement(node.parent.parent) &&
+    node.parent.parent.modifiers?.some(({ kind }) => kind === ts.SyntaxKind.ExportKeyword) === true;
+
+/** `here`: the constants played in its own file; `anywhere`: in any, which count for an exported one. */
+const namesAMovement = (literal: ts.NumericLiteral, here: Set<string>, anywhere: Set<string>): boolean => {
+    if (NAMES_SOMETHING_ELSE.test(nameOf(literal.parent))) {
+        return false;
+    }
     for (let node: ts.Node = literal.parent; node; node = node.parent) {
-        if (NAMES_A_MOVEMENT.test(nameOf(node)) || (ts.isCallExpression(node) && MOVES_AN_ACTOR.test(node.expression.getText()))) {
+        const name = nameOf(node);
+        const isPlayed = here.has(name) || (isExported(node) && anywhere.has(name));
+        if (NAMES_A_MOVEMENT.test(name) || isPlayed || (ts.isCallExpression(node) && MOVES_AN_ACTOR.test(calledName(node)))) {
             return true;
         }
     }
@@ -136,19 +197,22 @@ describe('a movement that does not end by itself', () => {
 
     it('has its end written down wherever our code names one', () => {
         const named: Record<string, number[]> = {};
-        for (const path of [...sourcesIn(join(SOURCE, 'plugins')), ...sourcesIn(join(SOURCE, 'engine'))]) {
-            const file = relative(SOURCE, path);
-            const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true);
+        const sources = [...sourcesIn(join(SOURCE, 'plugins')), ...sourcesIn(join(SOURCE, 'engine'))].map(path =>
+            ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true),
+        );
+        const played = new Map(sources.map(source => [source, constantsPlayedIn(source)]));
+        const anywhere = new Set([...played.values()].flatMap(constants => [...constants]));
+        for (const source of sources) {
             const found = new Set<number>();
             const look = (node: ts.Node): void => {
-                if (ts.isNumericLiteral(node) && isLong(Number(node.text)) && namesAMovement(node)) {
+                if (ts.isNumericLiteral(node) && isLong(Number(node.text)) && namesAMovement(node, played.get(source)!, anywhere)) {
                     found.add(Number(node.text));
                 }
                 ts.forEachChild(node, look);
             };
             look(source);
             if (found.size > 0) {
-                named[file] = [...found].sort((a, b) => a - b);
+                named[relative(SOURCE, source.fileName)] = [...found].sort((a, b) => a - b);
             }
         }
         const written = Object.fromEntries(Object.entries(ENDS).map(([file, ends]) => [file, Object.keys(ends).map(Number)]));
