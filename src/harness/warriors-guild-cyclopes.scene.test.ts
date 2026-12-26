@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import * as rng from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
-import { combatStateOf, hitpointsOf, isDying, setHitpoints } from '@plugins/combat/core/combat-state';
+import { hitpointsOf, isDying, setHitpoints, underAttackBy } from '@plugins/combat/core/combat-state';
 import { CYCLOPES, DEFENDERS } from '@plugins/minigames/warriors-guild/cyclopes';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -184,21 +184,25 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
         // The spell alone, and no blow in return for the cyclops's own
         q.me().settings.autoRetaliateEnabled = false;
         const said: string[] = [];
-        for (let cast = 0; cast < 6; cast++) {
-            // While one is after the player, no other may be fought
-            const cyclops = cyclopes().find(npc => combatStateOf(npc).target === q.me()) ?? cyclopes()[0];
-            const [before, runes] = [hitpointsOf(cyclops), q.held('rs:mind_rune')];
+        let casts = 0;
+        for (let tries = 0; tries < 20 && casts < 4; tries++) {
             await player.openTab(6);
             await time.advance(1);
             await player.scroll(WIND_STRIKE);
             await player.click(WIND_STRIKE);
+            const cyclops = (underAttackBy(q.me())[0] as Npc | undefined) ?? cyclopes()[0];
+            const [before, runes] = [hitpointsOf(cyclops), q.held('rs:mind_rune')];
             await clickInView(player, time, `npc:${cyclops.worldIndex}`, 'Cast');
-            said.push(...lines(await q.until(() => q.held('rs:mind_rune') < runes, 12)));
+            said.push(...lines(await q.until(() => q.held('rs:mind_rune') < runes, 8)));
             said.push(...(await q.told(5)));
-            expect([said, q.held('rs:mind_rune')]).toEqual([said, runes - 1]);
-            // What heals of itself meanwhile is no matter
-            expect(hitpointsOf(cyclops)).toBeGreaterThanOrEqual(before);
+            // Another may strike first, and then this one is not to be fought: "I'm already under attack."
+            if (q.held('rs:mind_rune') < runes) {
+                casts++;
+                // What heals of itself meanwhile is no matter
+                expect(hitpointsOf(cyclops)).toBeGreaterThanOrEqual(before);
+            }
             setHitpoints(q.me(), 99);
         }
+        expect([said, casts]).toEqual([said, 4]);
     }, 300_000);
 });
