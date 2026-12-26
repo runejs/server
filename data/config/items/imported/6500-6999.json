@@ -12170,7 +12170,7 @@
             "equipment_type": "one_handed",
             "requirements": {
                 "skills": {
-                    "magic": 50
+                    "magic": 55
                 }
             },
             "offensive_bonuses": {

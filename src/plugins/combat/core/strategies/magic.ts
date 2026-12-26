@@ -18,7 +18,7 @@ import { fireProjectile, flightCycles, flightTicks, spellProfile } from '../proj
 import { strikeFirst } from '../pvp-terms';
 import { distanceToFootprint, tilesOffTheTarget, withinReach } from '../reach';
 import { playerMagicRoll, resolveSwing } from '../rolls';
-import { playFightSound } from '../sounds';
+import { playFightSound, playSpellLanding } from '../sounds';
 import { spellbookOf } from '../spellbook';
 import { CAST_ANIMATION, type CombatSpell, SPLASH_GRAPHIC, canCast, consumeRunes, spellCast, spellDamages, spellMaxHit } from '../spells';
 import type { AttackStrategy } from '../strategy';
@@ -98,10 +98,10 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
         hit.splat = false;
         // 3,464 of the 3,468 splashes recorded on NPCs
         target.playGraphics({ id: SPLASH_GRAPHIC, delay: impactDelay, height: IMPACT_HEIGHT });
-        playFightSound([caster, target], spell.sounds?.fail, impactDelay);
+        playSpellLanding(target, spell.sounds?.fail, impactDelay);
     } else {
         target.playGraphics({ id: spell.graphics.impact, delay: impactDelay, height: spell.graphics.impactHeight ?? IMPACT_HEIGHT });
-        playFightSound([caster, target], spell.sounds?.hit, spell.sounds?.hitDelay ?? landingCycles);
+        playSpellLanding(target, spell.sounds?.hit, spell.sounds?.hitDelay ?? landingCycles);
         applySpellEffects(caster, target, spell);
         if (spell.teleblock && isPlayer(target)) {
             // It takes as it lands, and follows a target who teleports, as a blow does not (the RuneScape wiki)

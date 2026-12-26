@@ -48,8 +48,10 @@ const light: itemOnItemActionHandler = ({ player, usedItem, usedWithItem, usedSl
  * Nobody puts out, or drops, the one light they have in the dark: "at any time, unless it is the only light source in a dark area" (the
  * OSRS wiki's Light sources).
  *
- * UNVERIFIED (CW-81): the two lines, and that a drop is refused as well, which are 2009scape's; and the candle's line and the lamp's as
- * they are put out, after the torch's and the lantern's, which are recorded. A recording of each would settle it.
+ * Both lines are recorded, the drop's of a lantern, which it does not name (OSRS 3199 t10362, 3016 t4542).
+ *
+ * UNVERIFIED (CW-81): the candle's line and the lamp's as they are put out, after the torch's and the lantern's, which are recorded. A
+ * recording of each would settle it.
  */
 const WITHOUT = 'would leave you without a light source.';
 
@@ -72,7 +74,7 @@ setDropRule('only-light', (player, item) => {
     if (!source?.brightness || !isOnlyLight(player)) {
         return false;
     }
-    player.sendMessage(`Dropping the ${source.called} ${WITHOUT}`);
+    player.sendMessage(`Dropping that ${WITHOUT}`);
     return true;
 });
 

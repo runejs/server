@@ -4,7 +4,7 @@ jest.mock('@engine/config/config-handler', () => ({
         stackable: id === 995,
         bankNoteId: undefined,
         weight: id === 995 ? undefined : 2,
-        equipmentData: id === 88 ? { wornWeight: -4.5 } : undefined,
+        equipmentData: id === 88 ? { wornWeight: -4 } : undefined,
     }),
 }));
 
@@ -49,6 +49,6 @@ describe('what a container weighs', () => {
         for (const itemId of [88, 1127, 995]) {
             held.add({ itemId, amount: 1 });
         }
-        expect([held.weight(), held.weight(true)]).toEqual([4, -2.5]);
+        expect([held.weight(), held.weight(true)]).toEqual([4, -2]);
     });
 });

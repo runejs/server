@@ -25,7 +25,7 @@ const MEETING_DOOR_WATCH = 10;
 
 /** "Yes, but I work here!", from the door's menu or as the player's answer to "Get lost.". */
 const notAGuard: DialogueTree = [
-    player => [Mood.sad, `Yes, but I work here!`],
+    player => [Mood.angry, `Yes, but I work here!`],
     guard => [Mood.neutral, `Well, this is the guards' entrance. I might be new here but I can tell you're not a guard.`],
     player => [Mood.quiz, `How can you tell?`],
     guard => [Mood.angry, `You're not even wearing proper guards uniform!`],
@@ -36,9 +36,9 @@ const notAGuard: DialogueTree = [
         [
             player => [Mood.quiz, `So what is this uniform?`],
             guard => [Mood.neutral, `Well you can see me wearing it. It's an iron chainbody and a medium bronze helm.`],
-            player => [Mood.quiz, `Hmmm... I wonder if I can make that or get some in the local towns....`],
+            player => [Mood.neutral, `Hmmm... I wonder if I can make that or get some in the local towns....`],
             guard => [Mood.quiz, `What was that you muttered?`],
-            player => [Mood.shifty, `Oh, nothing important!`],
+            player => [Mood.happy, `Oh, nothing important!`],
         ],
     ],
 ];
@@ -66,12 +66,12 @@ const turnedAway = (player: Player, guard: Npc): Promise<boolean> => {
                 `Yes, but I work here!`,
                 notAGuard,
                 `Oh, sorry.`,
-                [player => [Mood.sad, `Oh, sorry.`], guard => [Mood.neutral, `Don't let it happen again.`]],
+                [player => [Mood.sad, `Oh, sorry.`], guard => [Mood.angry, `Don't let it happen again.`]],
                 `So who does it belong to?`,
                 [
                     player => [Mood.quiz, `So who does it belong to?`],
                     guard => [Mood.neutral, `This fortress belongs to the order of Black Knights known as the Kinshra.`],
-                    player => [Mood.happy, `Oh. Okay, thanks.`],
+                    player => [Mood.neutral, `Oh. Okay, thanks.`],
                 ],
             ],
         ],

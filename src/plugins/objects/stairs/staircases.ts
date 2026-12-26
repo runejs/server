@@ -288,10 +288,11 @@ export const STAIRCASES: Staircase[] = [
     { id: 1723, at: [2841, 5094, 1], to: [2841, 5092, 0], where: 'square 44_79, west - level 1' },
     { id: 1722, at: [2853, 5093, 0], to: [2853, 5096, 1], where: 'square 44_79, east - level 0' },
     { id: 1723, at: [2853, 5094, 1], to: [2853, 5092, 0], where: 'square 44_79, east - level 1' },
-    // UNVERIFIED (CW-31): the Black Knights' Fortress's spirals, beside the top as Port Sarim's of the same turn, and beside the
-    // foot below it; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
-    { id: 17143, at: [3010, 3515, 0], to: [3012, 3515, 1], where: "Black Knights' Fortress - level 0" },
+    // The Black Knights' Fortress's, up and down as recorded (OSRS 469 t4352 and t4514)
+    { id: 17143, at: [3010, 3515, 0], to: [3010, 3514, 1], where: "Black Knights' Fortress - level 0" },
     { id: 17155, at: [3011, 3515, 1], to: [3012, 3515, 0], where: "Black Knights' Fortress - level 1" },
+    // UNVERIFIED (CW-31): the fortress's other spirals, set down south of the stair as the recorded one up does, or as far off by its
+    // turn; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
     { id: 17143, at: [3010, 3516, 2], to: [3010, 3515, 3], where: "Black Knights' Fortress - level 2, west" },
     { id: 17155, at: [3010, 3516, 3], to: [3010, 3515, 2], where: "Black Knights' Fortress - level 3, west" },
     { id: 17143, at: [3029, 3506, 2], to: [3028, 3507, 3], where: "Black Knights' Fortress - level 2, east" },

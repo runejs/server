@@ -9,6 +9,7 @@ import { RANGED_POISON_CHANCE, RANGED_POISON_PENALTY, venomOf } from '../poison'
 import { ARROW, BOLT, type ProjectileProfile, THROWN, fireProjectile, flightCycles, playerShotTicks } from '../projectiles';
 import { distanceToFootprint, tilesOffTheTarget, withinReach } from '../reach';
 import { type MeleeRoll, playerRangedRoll, resolveSwing } from '../rolls';
+import { shotEffectOf } from '../shot-effects';
 import { playFightSound, swingSoundOf } from '../sounds';
 import { takeSpecial } from '../specials';
 import type { AttackStrategy } from '../strategy';
@@ -71,15 +72,26 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
     // The roll reads the worn bonuses, so it comes before the last dart leaves the hand
     const struck = target.position.copy();
     const plain = playerRangedRoll(attacker);
-    const hit = await resolveSwing(attacker, target, options.roll ? options.roll(plain) : plain, 'ranged', delay, {
-        guaranteed: options.guaranteed,
+    const effect = shotEffectOf(ammunition, attacker, target);
+    const roll = options.roll ?? effect?.roll;
+    const hit = await resolveSwing(attacker, target, roll ? roll(plain) : plain, 'ranged', delay, {
+        guaranteed: options.guaranteed || effect?.strikesHome,
     });
     hit.poison = venomOf(ammunition, RANGED_POISON_CHANCE, RANGED_POISON_PENALTY);
+    const works = effect && hit.accurate ? effect : undefined;
+    if (works) {
+        // With the shot, not as it lands, and after as many client CYCLES as the shot takes ticks: 1 or 2. So recorded in OSRS of the ruby, the onyx,
+        // the diamond and the pearl; the rest of those recordings, with 60, are of a bow only the Leagues have
+        target.playGraphics({ id: works.graphic, delay, height: 0 });
+        attacker.playSound(works.sound, 1, delay);
+        hit.poison = works.poison ?? hit.poison;
+    }
     const left = spendAmmunition(attacker, ammunition);
 
     hit.landed = () => {
         dropSpentAmmunition(attacker, ammunition, struck);
         options.onLanded?.(hit.damage);
+        works?.landed?.(hit.damage);
     };
     queueHit(target, hit);
     showBlock(target, landing);
