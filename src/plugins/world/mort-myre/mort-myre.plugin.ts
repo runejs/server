@@ -8,6 +8,7 @@ import { scriptedStance } from '@engine/world/actor/player/sync/stance';
 import { Position } from '@engine/world/position';
 import { onDoorAxis, walkThroughDoubleDoor } from '@plugins/objects/doors/walk-through-door';
 import { Glide, Sound, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from '@plugins/skills/agility/obstacles';
+import { ShortcutSound } from '@plugins/skills/agility/shortcut-moves';
 
 /** Mort Myre's gate and the broken bridge to the grotto, as Lost City 377 has them (quest_druidspirit.rs2). */
 const NATURE_SPIRIT = 'rs:nature_spirit';
@@ -82,7 +83,10 @@ const jumpGap = ({ player, object }: ObjectInteractionAction): Promise<void> =>
             player.skills.addExp('agility', XP.fallen);
             return;
         }
-        await glide(player, LEAP, 30, tile(way.lands), 58, 70, way.glide, 3);
+        await glide(player, LEAP, 30, tile(way.lands), 58, 70, way.glide, 1);
+        // `jump`, two ticks after the leap begins: 97 of 97 recorded (OSRS, 101 t24551)
+        player.playSound(ShortcutSound.JUMP);
+        await pDelay(1);
         player.skills.addExp('agility', XP.over);
     });
 
