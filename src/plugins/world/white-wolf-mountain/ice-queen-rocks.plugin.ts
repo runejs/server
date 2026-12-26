@@ -51,9 +51,7 @@ const mine = async ({ player, object }: ObjectInteractionAction | ItemOnObjectAc
             await tick();
             const isLast = swing === STAGES.length - 1;
             void showStage(instance, object, stage, isLast ? GONE_TICKS : BETWEEN_SWINGS + 1);
-            if (!isLast) {
-                await tick();
-            }
+            await tick();
         }
         await walkOverTo(player, new Position(from.through.x, from.through.y, level));
         await walkOverTo(player, new Position(to.outside.x, to.outside.y, level));

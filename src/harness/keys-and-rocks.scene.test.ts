@@ -127,7 +127,7 @@ describe('keys and rocks', () => {
     });
 
     it("banks at the chest in the Duel Arena's hospital, once it is opened, and shuts it", async () => {
-        await put(3381, 3271);
+        await put(3382, 3269);
         const chest = await objectOf(BANK_CHEST);
         await clickInView(player, time, chest.ref, 'Open');
         await ticks(8);

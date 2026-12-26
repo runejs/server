@@ -3,6 +3,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
+import { standBeside } from './util/stand-beside';
 
 type Tile = [number, number];
 
@@ -116,7 +117,7 @@ describe("the TzHaar's city", () => {
     it('answers whoever talks to its shopkeepers, its banker and its guards', async () => {
         const talkTo = async (key: string, ...answers: string[]) => {
             const npc = scene.world.npcList.find(other => other?.key === key)!;
-            await walk([npc.position.x, npc.position.y], 2);
+            await standBeside(scene, time, npc);
             const { ref } = (await player.look(6)).entities.find(({ type, name }) => type === 'npc' && name === npc.name)!;
             await clickInView(player, time, ref, 'Talk-to');
             return (await new Conversation(player, time).through(answers)).join(' ');
