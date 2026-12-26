@@ -394,8 +394,8 @@ const feverTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
  * often is recorded: without the icon 188 attacks of 190 were howls (OSRS 4053, 3279); with it 211 of 457 (75, 76), so
  * that then the howl is one of its attacks, half of them, and has to hit as a kick does: its config's. The next attack
  * comes four ticks on either way, and the harm in the tick of the howl. Whoever it hurts holds their head in that tick
- * (108 howls of 108: 1846, 4053, 3279); with the icon they cover their ears in place of a block (90 of 95 that brought a
- * hit: 75, 76; the config's `target_animation`).
+ * (181 of the 183 howls that brought a hit: 1846, 4053, 3279); with the icon they cover their ears in place of a block (119 of
+ * 126: 75, 76; the config's `target_animation`).
  *
  * UNVERIFIED (CB-94): that those beside the horror hold their heads as its target does: every recorder was the target. A
  * recording or a film of two players at one horror would settle it.
