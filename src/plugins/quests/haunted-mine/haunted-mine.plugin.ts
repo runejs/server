@@ -8,7 +8,7 @@ import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { CARTS_LEVEL, cartsRun } from './carts';
 import { searchChiselCrate } from './chisel-crate';
 import { WOOL, cutCrystal, keyInLargeDoor, onCrystal, openLargeDoor, stringShard, throughDaythsDoor } from './crystals';
-import { DAYTH, daythIsBeaten, daythIsHit } from './dayth';
+import { DAYTH, FADED, daythIsBeaten, daythIsHit } from './dayth';
 import { dropFungus, pickFungus, takenFromTheMine } from './fungus';
 import { HAUNTED_MINE_JOURNAL } from './journal';
 import { takeKey } from './key';
@@ -141,7 +141,8 @@ export default {
         click(Thing.daythsDoor, 'open', throughDaythsDoor),
         { type: 'npc_interaction', npcs: 'rs:innocent_looking_key', options: 'take', walkTo: true, handler: takeKey },
         { type: 'combat_hit', npcs: DAYTH, targets: 'npc', handler: daythIsHit },
-        { type: 'npc_defeat', npcs: DAYTH, handler: daythIsBeaten },
+        // An arrow that was on its way as he faded may be the last
+        { type: 'npc_defeat', npcs: [DAYTH, FADED], handler: daythIsBeaten },
         // The crystals
         click(Thing.chiselCrate, 'search', searchChiselCrate),
         click(Thing.largeDoors, 'open', openLargeDoor),

@@ -3,6 +3,7 @@ import { setHitpoints } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { SentToPlayer } from './util/sent';
 import { Walker } from './util/walker/walker';
@@ -24,6 +25,7 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
         cart: 1602,
         pickaxe: 1611,
         back: 1601,
+        fades: 1598,
         hurt: 1599,
         cut: 3220,
     } as const;
@@ -140,18 +142,28 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
     it(
         'has him flee through the room when he is struck, and fall in the end',
         async () => {
+            const from = scene.world.currentTick;
             let fled = 0;
             let faded = false;
-            for (let tick = 0; tick < 700 && his() && (await stage()) === 8; tick++) {
+            let chased = 0;
+            for (let turn = 0; turn < 1500 && his() && (await stage()) === 8; turn++) {
                 whole();
                 const ghost = his()!;
                 if (ghost.key !== DAYTH && !faded) {
                     fled++;
                 }
                 faded = ghost.key !== DAYTH;
-                const seen = await walker.seen('Treus Dayth', 'npc', { option: 'Attack' });
-                if (seen && walker.me.interaction.active === false) {
-                    await player.click(seen.ref, 'Attack').catch(() => null);
+                if (faded) {
+                    // Whoever struck him stands until they click again (t5945 to 5947)
+                    chased += Number(walker.me.interaction.active);
+                }
+                if (!faded && !walker.me.interaction.active) {
+                    // Up to him first: from across the room he may be out of the picture
+                    await walker.go(ghost.position.x, ghost.position.y, 4);
+                    const seen = await walker.seen('Treus Dayth', 'npc', { option: 'Attack' });
+                    if (seen) {
+                        await clickInView(player, time, seen.ref, 'Attack').catch(() => null);
+                    }
                 }
                 // So that the fight shows more than one flight, and still ends
                 if (fled < 3) {
@@ -160,6 +172,12 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
                 await walker.step();
             }
             expect(fled).toBeGreaterThanOrEqual(3);
+            expect(chased).toBe(0);
+            // Each flight from fading to coming back, by its way: 14 to 18 ticks recorded, 11 to 17 by the six places
+            const [fades, comes] = [since(from, [Sound.fades]), since(from, [Sound.back])];
+            const flights = fades.map(tick => comes.find(back => back > tick)! - tick);
+            expect(flights.length).toBeGreaterThanOrEqual(3);
+            expect(flights.filter(ticks => ticks < 11 || ticks > 18)).toEqual([]);
             expect(await stage()).toBe(9);
             expect(await walker.outcome()).toContain('As you make the killing strike, the machinery within the room falls silent.');
             const silent = scene.world.currentTick;

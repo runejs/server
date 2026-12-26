@@ -12,7 +12,7 @@ import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { setPhase } from '@plugins/combat/core/boss';
-import { isDying } from '@plugins/combat/core/combat-state';
+import { combatStateOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { directionOf } from '@plugins/skills/agility/shortcut-moves';
@@ -27,7 +27,7 @@ import { Stage, reach } from './stages';
  * Each player has their own of him, whom nobody else sees; the cranes and carts are everybody's.
  */
 export const DAYTH = 'rs:treus_dayth';
-const FADED = 'rs:ghost:1541';
+export const FADED = 'rs:ghost:1541';
 const CRANE = 'rs:loading_crane';
 const CART = 'rs:mine_cart:1544';
 
@@ -135,6 +135,16 @@ class Fight {
         this.player.playSound(Sound.fadesOut);
     }
 
+    /** Whoever was at him stands still until they click again (t5945 to 5947, 5995 to 5997), as with anybody who becomes someone else. */
+    private losesHim(): void {
+        const { player, ghost } = this;
+        if (combatStateOf(player).target === ghost) {
+            player.interrupt('interaction');
+            player.interaction.cancel();
+            player.walkingQueue.clear();
+        }
+    }
+
     /** What he does on a tick of his flight. */
     private flees({ began, inward, outward, corner }: Flight): void {
         const since = this.tick - began;
@@ -144,6 +154,7 @@ class Fight {
         if (since === 1) {
             this.ghost.face(null);
             setPhase(this.ghost, FADED);
+            this.losesHim();
         }
         if (since <= middle) {
             runsTo(this.ghost, inward[since - 1]);

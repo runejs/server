@@ -288,10 +288,10 @@ describe('Haunted Mine, cut short', () => {
                 hero.heal();
                 setHitpoints(ghost!, 1);
                 if (!hero.player.interaction.active) {
-                    const [seen] = await sees(hero.channel, 'Treus Dayth');
-                    if (seen) {
-                        await hero.channel.click(seen.ref, 'Attack').catch(() => undefined);
-                    }
+                    const { x, y } = ghost!.position;
+                    await hero.channel.walkTo(x, y - 2).catch(() => undefined);
+                    await time.advance(6);
+                    await hero.clicks('Attack', called('Treus Dayth')).catch(() => undefined);
                 }
                 await time.advance(1);
             }
