@@ -1,21 +1,23 @@
 import { gameId } from '@engine/config/item-keys';
+import type { Player } from '@engine/world/actor/player/player';
+import { Position } from '@engine/world/position';
 import { Stage, setStage, update } from '@plugins/quests/shades-of-mortton/stages';
-import { WHOLE } from '@plugins/quests/shades-of-mortton/temple/strength';
+import { repairs } from '@plugins/quests/shades-of-mortton/temple/builders';
 import { isWhole, repairStateOf, templeIn } from '@plugins/quests/shades-of-mortton/temple/temple';
 import { serverConfig } from '@server/game/game-server';
 import { Scene } from './scene';
-import { Walker } from './util/walker/walker';
+import { placeBystander } from './util/bystander';
 
 /**
- * What one builder alone comes to at Mort'ton's temple, with all its shades about: by the sources, for whom it takes a team (tip.it, 22 August
- * 2006), nothing; and with the hands the server's config can give them, all of it.
+ * What one builder alone, and two, come to at Mort'ton's temple with all its shades about: by the sources, for whom it takes a team (tip.it,
+ * 22 August 2006), and with the hands the server's config can give them. They build without a pause, always at the piece that stands lowest,
+ * with their things filled up and nobody to fight for them: more than players do. The clicks are shades-of-mortton's.
  */
-describe("Mort'ton's temple, by one alone", () => {
+describe("Mort'ton's temple, by one or two alone", () => {
     const PLAY = 1_800_000;
     /** Ten minutes and a half. */
     const TICKS = 1050;
-    /** Always whichever piece stands lowest, as somebody would who walks round it. */
-    const lowest = (heights: number[]): number => heights.indexOf(Math.min(...heights));
+    /** Each piece, by its place in the order of the temple's own list. */
     const PIECES = [
         [3505, 3314],
         [3504, 3315],
@@ -33,54 +35,84 @@ describe("Mort'ton's temple, by one alone", () => {
         [3508, 3318],
         [3508, 3314],
     ];
+    const HAMMER = 'rs:hammer';
+    const FLAMTAER = 'rs:flamtaer_hammer';
+    /** The tile outside a piece. */
+    const beside = ([x, y]: number[]): Position => new Position(x + Math.sign(x - 3506), y + Math.sign(y - 3316), 0);
 
     afterEach(() => {
         serverConfig.templeBuilderHands = undefined;
     });
 
     it.each([
-        { crafting: 20, hands: 1, isBuilt: false },
-        { crafting: 60, hands: 1, isBuilt: false },
-        { crafting: 20, hands: 15, isBuilt: true },
-        { crafting: 60, hands: 15, isBuilt: true },
+        { crafting: 20, hammer: HAMMER, builders: 1, hands: 1 },
+        { crafting: 60, hammer: HAMMER, builders: 1, hands: 1 },
+        { crafting: 84, hammer: FLAMTAER, builders: 1, hands: 1 },
+        { crafting: 60, hammer: HAMMER, builders: 2, hands: 1 },
+        { crafting: 84, hammer: FLAMTAER, builders: 2, hands: 1 },
+        { crafting: 20, hammer: HAMMER, builders: 1, hands: 15 },
+        { crafting: 60, hammer: HAMMER, builders: 1, hands: 15 },
     ])(
-        'at Crafting $crafting, counting for $hands: whole $isBuilt',
-        async ({ crafting, hands, isBuilt }) => {
+        '$builders at Crafting $crafting with $hammer, each counting for $hands',
+        async ({ crafting, hammer, builders, hands }) => {
             serverConfig.templeBuilderHands = hands;
-            const scene = await Scene.create({ seed: crafting + hands, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
+            const scene = await Scene.create({ seed: crafting, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
+            const [first] = PIECES.map(beside);
             scene.placePlayer({
-                at: { x: 3506, y: 3312 },
-                skills: { attack: 60, strength: 60, defence: 99, hitpoints: 99, crafting },
+                at: first,
+                skills: { defence: 99, hitpoints: 99, crafting },
                 settings: { autoRetaliateEnabled: false },
-                inventory: ['rs:hammer'].map(gameId),
+                inventory: [gameId(hammer)],
             });
-            const { player, time } = await scene.begin();
-            const walker = new Walker(scene, player, time);
-            const { instance } = walker.me;
-            setStage(walker.me, Stage.knowsOfTemple);
-            const from = walker.me.tickQueue.currentTick;
-            const ticks = (): number => walker.me.tickQueue.currentTick - from;
-            let best = 0;
-            let wholeAfter = 0;
-            while (ticks() < TICKS && !wholeAfter) {
-                const { heights } = templeIn(instance);
-                const place = heights.every(height => height === 0) ? 0 : lowest(heights);
-                const [x, y] = PIECES[place];
-                update(walker.me, { resources: 15_000 });
-                walker.me.skills.hitpoints.level = 99;
-                await walker.use(/wall/i, 'Repair', { near: { x, y }, quiet: 3 }).catch(() => walker.step());
-                for (let tick = 0; tick < 24 && templeIn(instance).heights[place] < WHOLE; tick++) {
-                    await walker.step();
-                    best = Math.max(best, repairStateOf(instance));
-                    if (isWhole(instance)) {
-                        wholeAfter = ticks();
-                        break;
-                    }
-                }
+            const { time } = await scene.begin();
+            const me = scene.world.findPlayer(scene.username)!;
+            const all: Player[] = [me];
+            if (builders === 2) {
+                const { player } = await placeBystander(scene.world, 'builder', first);
+                player.skills.setLevel('crafting', crafting);
+                player.giveItem({ itemId: gameId(hammer), amount: 1 });
+                all.push(player);
             }
-            process.stdout.write(`ALONE crafting ${crafting}, hands ${hands}: best ${best}%, whole after ${wholeAfter || 'never'}\n`);
+            all.forEach(builder => setStage(builder, Stage.knowsOfTemple));
+            const { instance } = me;
+            const at = new Map<Player, number>();
+            /** Has each go to the lowest piece that nobody else is at, once their own is as high as it will get. */
+            const sendThem = (): void => {
+                const { heights } = templeIn(instance);
+                for (const builder of all) {
+                    const others = all.filter(other => other !== builder).map(other => at.get(other));
+                    const free = heights.map((height, place) => ({ height, place })).filter(({ place }) => !others.includes(place));
+                    const { place, height } = free.reduce((low, each) => (each.height < low.height ? each : low));
+                    const mine = at.get(builder);
+                    if (mine === undefined || heights[mine] > height) {
+                        at.set(builder, place);
+                        builder.teleport(beside(PIECES[place]));
+                    }
+                    // Clicked anew: a try falls when it is due all the same
+                    builder.interrupt('interaction');
+                    const [x, y] = PIECES[at.get(builder)!];
+                    void repairs({ player: builder, object: { x, y, level: 0 } } as Parameters<typeof repairs>[0]);
+                }
+            };
+            let best = 0;
+            let tick = 0;
+            for (; tick < TICKS && !isWhole(instance); tick++) {
+                for (const builder of all) {
+                    update(builder, { resources: 15_000 });
+                    builder.skills.hitpoints.level = 99;
+                }
+                if (tick % 4 === 0) {
+                    sendThem();
+                }
+                await time.advance(1);
+                best = Math.max(best, repairStateOf(instance));
+            }
+            const whole = isWhole(instance);
+            process.stdout.write(
+                `TEMPLE ${builders} at ${crafting}, ${hammer}, hands ${hands}: best ${best}%, ${whole ? `whole after ${tick} ticks` : 'never whole'}\n`,
+            );
             await scene.destroy();
-            expect(wholeAfter > 0).toBe(isBuilt);
+            expect(whole).toBe(hands === 15);
         },
         PLAY,
     );
