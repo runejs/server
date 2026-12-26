@@ -129,6 +129,7 @@ setTelegrabRule('mage-training-arena', grabStatue);
 onDestroyed('mage-training-arena', (player, itemId) => {
     if (isHat(itemId)) {
         loseAll(player);
+        roomAt(player.position)?.showPoints(player);
     }
 });
 

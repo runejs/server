@@ -196,6 +196,7 @@ export const CHAMBER: Room = {
         showBonus(player);
         void keepChanging();
     },
+    showPoints,
     has: player => visits.has(player),
     end: player => {
         visits.delete(player);

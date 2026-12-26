@@ -228,6 +228,7 @@ export const THEATRE: Room = {
     out: new Position(3363, 3316, 0),
     leaves: [],
     begin: bringToMaze,
+    showPoints: showPanel,
     has: player => games.has(player),
     end: player => {
         putAway(player);
