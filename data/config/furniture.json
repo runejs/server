@@ -3,10 +3,10 @@
     "search": {
         "crate": {
             "___source": "'You search the crate but find nothing.' is recorded 11 times (OSRS cap3202), on 16564 and 16565 where our map has them in Draynor Village. Lost City 377 scripts 354 to 12963 so.",
-            "___unverified": "UNVERIFIED (SO-1): that the crates neither of them has say it too (10379, 11745, 15030 to 15032, 16250 to 16252, 4300, 4301, 10378, 12103) is by likeness. A 2005-07 video of one searched would settle it.",
+            "___unverified": "UNVERIFIED (SO-1): that the crates neither of them has say it too (10379, 11745, 16250 to 16252, 4300, 4301, 10378, 12103) is by likeness. A 2005-07 video of one searched would settle it.",
             "objects": [
                 354, 355, 356, 357, 358, 366, 9533, 9534, 9535, 10381, 11485, 11486, 11600, 12104, 12105, 12546, 12547, 12548, 12963, 16564,
-                16565, 4300, 4301, 10378, 10379, 11745, 12103, 15030, 15031, 15032, 16250, 16251, 16252
+                16565, 4300, 4301, 10378, 10379, 11745, 12103, 16250, 16251, 16252
             ]
         },
         "boxes": {
@@ -72,7 +72,7 @@
         },
         { "owner": "Nardah (Spirits of the Elid)", "objects": [10382, 10384] },
         { "owner": "Ernest the Chicken (built)", "objects": [155, 156] },
-        { "owner": "Pirate's Treasure (built)", "objects": [2071] },
+        { "owner": "Pirate's Treasure (built)", "objects": [2071, 15030, 15031, 15032] },
         { "owner": "Waterfall Quest (built)", "objects": [1989, 1990, 1999] },
         { "owner": "Biohazard", "objects": [2056, 2062, 2064] },
         { "owner": "The Dig Site", "objects": [2354, 2355, 2356, 2372, 2373, 17300, 17302, 17319] },
