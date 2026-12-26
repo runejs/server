@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { FULL_RUN_ENERGY } from '@engine/world/actor/player/player';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -248,6 +249,9 @@ describe('Haunted Mine', () => {
         async () => {
             journal.splice(0);
             sent.sounds.splice(0);
+            // Rested first, as tip.it's guide of 22 July 2006 has it ("Make sure you have 80%+ energy left"): at a walk the ghost wins
+            walker.me.setRunEnergy(FULL_RUN_ENERGY);
+            walker.me.settings.runEnabled = true;
             // Past the ghost's corner again, and straight on: sixteen ticks of its twenty-seven at a run, as the recording's player did it
             await walker.go(2807, 4493);
             expect(await has(Bit.water)).toBe(true);
