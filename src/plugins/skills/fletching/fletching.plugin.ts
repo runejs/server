@@ -142,6 +142,8 @@ const knifeOnLog = async ({ player, usedItem, usedWithItem }: ItemOnItemAction):
             }
         },
         make: () => cutOnce(player, log, product),
+        // On film of willow, 13 July 2006; the other logs by its likeness
+        ranOut: () => player.sendMessage(`You have run out of ${nameOf(log.log).toLowerCase()}.`),
     });
 };
 

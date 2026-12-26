@@ -60,6 +60,7 @@ const clicks = (opcode: number, id: number): unknown[] => {
     const heard: unknown[] = [];
     const player = {
         position: { level: 0 },
+        begins: () => heard.push('begins'),
         actionPipeline: { call: (_: string, __: unknown, item: unknown, option: string) => heard.push([item, option]) },
     } as unknown as Player;
     packets.find(packet => packet.opcode === opcode)!.handler(player, { buffer } as unknown as PacketData);
@@ -74,7 +75,8 @@ describe('a click on an item on the ground', () => {
         ['Observe, where others have Take', 85, STATUE, 'observe'],
         ['Reset', 65, STATUE, 'reset'],
     ])('%s', (_, opcode, id, option) => {
-        expect(clicks(opcode, id)).toEqual([[{ itemId: id, at: [X, Y] }, option]]);
+        // First what stands in the way is shut, a level-up's box
+        expect(clicks(opcode, id)).toEqual(['begins', [{ itemId: id, at: [X, Y] }, option]]);
     });
 
     it.each([244, 190, 65, 27])('is nothing where the item has no such option (%d)', opcode => {

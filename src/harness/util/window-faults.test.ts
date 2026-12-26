@@ -187,7 +187,9 @@ describe('the windows the server has open, held against those the client shows',
             tellWindowFaults();
             expect(said).not.toHaveBeenCalled();
             await found();
-            expect(tellWindowFaults).toThrow('399 in screen: opened by nobody, as the server has it');
+            expect(tellWindowFaults).toThrow(
+                '399 in screen: never opened by the server under that number; what it last put there: nothing',
+            );
             expect(said).toHaveBeenCalledWith('WINDOW LEFT: 399 in screen\n');
             process.env.RUNEJS_WINDOW_FAULTS = 'line';
             expect(tellWindowFaults).not.toThrow();
@@ -203,6 +205,17 @@ describe('the windows the server has open, held against those the client shows',
             await ticks(3);
             const here = 'src/harness/util/window-faults\\.test\\.ts:\\d+';
             expect(tellWindowFaults).toThrow(new RegExp(`94 in chatbox: opened by ${here}, shut by ${here}`));
+        });
+
+        it('say what the server last put there, where the client shows another number', async () => {
+            jest.spyOn(process.stdout, 'write').mockReturnValue(true);
+            const { state, shows, ticks } = player();
+            state.openWidget(undefined as never, { slot: 'tabarea', multi: true });
+            shows({ tabarea: 0 });
+            await ticks(4);
+            expect(tellWindowFaults).toThrow(
+                /0 in tabarea: never opened .*; what it last put there: undefined by src\/harness\/util\/window-faults\.test\.ts:\d+/,
+            );
         });
 
         it('are not told of one that is meant to stay', async () => {
