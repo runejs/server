@@ -493,7 +493,10 @@
                 {
                     "at": 1,
                     "message": "You lower the Karambwan vessel.",
-                    "animation": 1193
+                    "animation": 1193,
+                    "___unverified": "UNVERIFIED (MT-79): the sound, the lobster pot's, and as late: OSRS's cache hangs it on the same frame of both movements, which keep the same time in ours. A recording is never sent such a sound, and no film on our disk shows the vessel.",
+                    "sound": "rs:sound/fishing_cast",
+                    "soundDelay": 20
                 }
             ],
             "firstRoll": 5,
