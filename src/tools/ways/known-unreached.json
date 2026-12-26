@@ -19,6 +19,9 @@
         "41_48": ["rs:jungle_spider"],
         "41_51 Ardougne Zoo": ["rs:grizzly_bear","rs:unicorn"],
         "42_53": ["object 1281"],
+        "43_69 the crystals under Mort Ridge": ["object 4927","object 4928"],
+        "43_70 the pools of Mort Ridge's mine": ["object 4932","object 4933"],
+        "43_71 walled off in Mort Ridge's mine": ["rs:rat"],
         "44_52 Entrana's church tower": ["rs:monk"],
         "44_75 round the air altar": ["object 1281"],
         "45_50": ["object 1281"],
@@ -79,7 +82,10 @@
         "30_83": ["object 3863"],
         "36_150": ["object 4008"],
         "36_161": ["object 16998","object 16999","object 17000","object 17001","object 17002","object 17003","object 17004","object 17005","object 17006"],
+        "37_154": ["object 2634"],
+        "40_70": ["object 2634"],
         "40_152": ["object 453"],
+        "41_70": ["object 2634"],
         "45_46": ["object 452"],
         "47_73": ["object 2670"],
         "51_154": ["rs:rat"]
@@ -280,11 +286,6 @@
         "38_54 Grand Tree": ["rs:gnome_banker","rs:gnome_guard:164","rs:gnome:67"],
         "38_154 under the Grand Tree": ["object 2092","object 2093","object 2096","object 2097","object 2098","object 2100","object 2102","object 2103","object 2105","object 2108","object 2109","rs:giant_bat","rs:Giant_rat","rs:gnome_guard","rs:king_narnode_shareen","rs:rat"],
         "46_47 the shipyard": ["rs:foreman","rs:g_l_o_caranock","rs:shipyard_worker","rs:shipyard_worker:39","rs:trader_crewmember:4654"]
-    },
-    "quest: The Haunted Mine": {
-        "43_70 the abandoned mine": ["rs:bat","rs:giant_bat","rs:rat"],
-        "43_71 the abandoned mine": ["rs:rat"],
-        "53_150 the way behind the abandoned mine": ["rs:bat","rs:giant_bat"]
     },
     "quest: The Lost Tribe": {
         "51_150 the cave goblins' mines": ["object 6943","object 6944","object 6945","object 6946","rs:cave_goblin_guard","rs:cave_goblin_guard:2074","rs:cave_goblin_miner","rs:cave_goblin_miner:2070","rs:cave_goblin_miner:2071","rs:cave_goblin_miner:2072","rs:cave_goblin_miner:2076","rs:cave_goblin_miner:2078","rs:nardok"]

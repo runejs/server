@@ -15,7 +15,8 @@ import { Mood } from '@plugins/quests/mesanim';
  * monk (14289541), which Lost City 377's scripts match line for line but for Mazion, whom they lack; the moods, the ladder and
  * the door are Lost City's (cave_monk.rs2, entrana_dungeon.rs2). What the High Priest says for a quest comes with the quest.
  *
- * UNVERIFIED (MT-20): no source gives Mazion's faces, so they are neutral. A recording would settle them.
+ * UNVERIFIED (MT-20): Mazion's faces, but for "I'm beyond help", which is recorded with another (OSRS 3249 t2378). A recording of
+ * him would settle them.
  */
 const CAVE_MONK = 'rs:cave_monk';
 const SHOP = 'rs:shop/herbloreshop2';
@@ -35,7 +36,7 @@ const talkToFrincos: npcInteractionActionHandler = async ({ player, npc }) => {
                 `What are you selling?`,
                 [player => [Mood.neutral, `What are you selling?`], execute(() => (trades = true))],
                 `You can't; I'm beyond help.`,
-                [player => [Mood.neutral, `You can't; I'm beyond help.`]],
+                [player => [Mood.sad, `You can't; I'm beyond help.`]],
                 `I'm okay, thank you.`,
                 [player => [Mood.neutral, `I'm okay, thank you.`]],
             ],

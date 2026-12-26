@@ -88,6 +88,8 @@ const springTrap = async (player: Player): Promise<void> => {
     instance.animateGameObject(spikes, Seq.SPIKES_RISE);
     await schedule(SPIKES_TICKS);
     instance.despawnGameObject(spikes);
+    // It goes round until it is ended: a trap with the same movement ends it as it stops (OSRS recording 1698, t1557 to 1563)
+    player.stopAnimation();
 };
 
 const takeLoot = (player: Player, safe: LandscapeObject): void => {

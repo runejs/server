@@ -169,6 +169,9 @@ class CutsceneRun {
     ) {
         this.hidden = { ...hidden };
         this.start = player.position.copy();
+        if (cutscene.end !== 'stay') {
+            player.awayFrom = this.start.copy();
+        }
         // The floor the checks gave the cutscene's tiles; a shared stage plays where the player is when it names none
         this.level = stageLevel(cutscene) ?? player.position.level;
         this.fades = cutscene.fade ?? true;
@@ -776,6 +779,7 @@ class CutsceneRun {
         const { player } = this;
         const reason = this.abortedBy;
         const last = player.position.copy();
+        player.awayFrom = null;
 
         player.camera.reset();
         this.music?.release({ lingerTicks: MUSIC_LINGER_TICKS });
@@ -790,7 +794,8 @@ class CutsceneRun {
             }
         };
         const darkWhenBack = (reason === null && this.fades && this.cutscene.darkWhenBack) || 0;
-        if (darkWhenBack === 0) {
+        const dressesAtOnce = darkWhenBack === 0 || !!this.cutscene.dressedInTheDark;
+        if (dressesAtOnce) {
             undress();
         }
         if (this.pictured) {
@@ -861,7 +866,9 @@ class CutsceneRun {
                     for (let tick = 0; tick < darkWhenBack && !this.abortedBy; tick++) {
                         await this.tick();
                     }
-                    undress();
+                    if (!dressesAtOnce) {
+                        undress();
+                    }
                 }
                 this.payOwed();
             }

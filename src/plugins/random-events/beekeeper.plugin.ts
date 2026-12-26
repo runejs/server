@@ -123,6 +123,8 @@ addRandomEvent(
         cast: [{ npc: KEEPER, at: new Position(1924, 5043, 0), face: 'EAST' }],
         // OSRS, rsprox 1875 tick 12541
         backInSilence: true,
+        // OSRS, rsprox 1875 ticks 12508 and 12510
+        beginsAfter: 2,
         plays: async stay => {
             const { player } = stay;
             const hive = scattered();

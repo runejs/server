@@ -11,7 +11,10 @@
                             "npc: Hello young one. Cross my palm with silver and the future will be revealed to you.",
                             "MENU Ok, here you go. | Who are you calling young one?! | No, I don't believe in that stuff. | With silver?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Hello young one. Cross my palm with silver and the future will be revealed to you.": "neutral"
+                    }
                 },
                 {
                     "stages": [1],
@@ -33,7 +36,12 @@
                             "npc: Ok, hurry, we haven't much time.",
                             "MENU What is the magical incantation? | Well I'd better press on with it."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: How goes the quest?": "neutral",
+                        "player: I found Sir Prysin. Unfortunately I haven't got the sword yet. He's made it complicated for me.": "sad",
+                        "npc: Ok, hurry, we haven't much time.": "neutral"
+                    }
                 },
                 {
                     "stages": [29],
@@ -54,7 +62,11 @@
                             "npc: You're a hero now. That was a good bit of demonslaying.",
                             "MENU How do you know I killed it? | Thanks. | Stop calling me that!"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Greetings young one.": "neutral",
+                        "npc: You're a hero now. That was a good bit of demonslaying.": "happy"
+                    }
                 }
             ]
         },
@@ -87,7 +99,10 @@
                             "player: I haven't found any of them yet.",
                             "MENU Can you remind me where all the keys were again? | I'm still looking."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: So how are you doing with getting the keys?": "neutral"
+                    }
                 },
                 {
                     "stages": [29],
@@ -120,7 +135,10 @@
                             "npc: What are you doing up here? Only the palace guards are allowed up here.",
                             "MENU I am one of the palace guards. | What about the King?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: What are you doing up here? Only the palace guards are allowed up here.": "angry"
+                    }
                 },
                 {
                     "stages": [2, 3, 28],
@@ -129,7 +147,10 @@
                             "npc: What are you doing up here? Only the palace guards are allowed up here.",
                             "MENU I am one of the palace guards. | What about the King? | Yes I know, but this is important."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: What are you doing up here? Only the palace guards are allowed up here.": "angry"
+                    }
                 }
             ]
         },
@@ -159,7 +180,10 @@
                             "player: I haven't got any at the moment.",
                             "npc: Never mind. Keep working on it."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: How are you doing finding bones?": "confused"
+                    }
                 },
                 {
                     "stages": [3],
@@ -176,7 +200,16 @@
                             "player: Thank you very much.",
                             "npc: Not a problem for a friend of Sir What's-his-face."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: How are you doing finding bones?": "confused",
+                        "player: I have some bones.": "happy",
+                        "npc: Give 'em here then.": "confused",
+                        "npc: Hurrah! That's all 25 sets of bones.": "happy",
+                        "npc: Wings of dark and colour too, Spreading in the morning dew; Locked away I have a key; Return it now, please, unto me.": "confused",
+                        "player: Thank you very much.": "happy",
+                        "npc: Not a problem for a friend of Sir What's-his-face.": "happy"
+                    }
                 },
                 {
                     "stages": [28],

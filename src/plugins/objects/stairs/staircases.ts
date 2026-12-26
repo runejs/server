@@ -27,7 +27,7 @@ export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 4620, 4622, 4625, 4626, 1743, 1744, 1738, 1739,
     1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
     5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155, 4493, 4494, 4495, 4496, 10525, 10526,
-    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281,
+    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281, 5206, 5207,
 ];
 
 /**
@@ -40,6 +40,11 @@ export const STRAIGHT_UP_OR_DOWN_IDS = [1738, 1739, 1740];
 export const STAIRCASES: Staircase[] = [
     // The Ectofuntus: up to its bone grinder, and round and down to the pool of ectoplasm. Recorded (OSRS 1846 t6117 and t6171,
     // 377 t21, t57, t992 and t1009), but for the topmost flight, which is the Shortest Path data's, as are all of these
+    // OSRS recording 369 (t3400 up the eastern one, t3594 down the western)
+    { id: 5206, at: [3537, 3551, 0], to: [3537, 3554, 1], where: "Fenkenstrain's castle, west" },
+    { id: 5206, at: [3559, 3551, 0], to: [3559, 3554, 1], where: "Fenkenstrain's castle, east" },
+    { id: 5207, at: [3537, 3552, 1], to: [3537, 3549, 0], where: "Fenkenstrain's castle, west" },
+    { id: 5207, at: [3559, 3552, 1], to: [3559, 3549, 0], where: "Fenkenstrain's castle, east" },
     { id: 5280, at: [3666, 3518, 0], by: { dx: 0, dy: 5, dlevel: 1 }, where: 'the Ectofuntus - level 0' },
     { id: 5281, at: [3666, 3520, 1], by: { dx: 0, dy: -5, dlevel: -1 }, where: 'the Ectofuntus - level 1' },
     { id: 5263, at: [3689, 9887, 3], to: [3688, 9888, 2], where: 'the pool of slime - level 3' },
@@ -288,10 +293,11 @@ export const STAIRCASES: Staircase[] = [
     { id: 1723, at: [2841, 5094, 1], to: [2841, 5092, 0], where: 'square 44_79, west - level 1' },
     { id: 1722, at: [2853, 5093, 0], to: [2853, 5096, 1], where: 'square 44_79, east - level 0' },
     { id: 1723, at: [2853, 5094, 1], to: [2853, 5092, 0], where: 'square 44_79, east - level 1' },
-    // UNVERIFIED (CW-31): the Black Knights' Fortress's spirals, beside the top as Port Sarim's of the same turn, and beside the
-    // foot below it; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
-    { id: 17143, at: [3010, 3515, 0], to: [3012, 3515, 1], where: "Black Knights' Fortress - level 0" },
+    // The Black Knights' Fortress's, up and down as recorded (OSRS 469 t4352 and t4514)
+    { id: 17143, at: [3010, 3515, 0], to: [3010, 3514, 1], where: "Black Knights' Fortress - level 0" },
     { id: 17155, at: [3011, 3515, 1], to: [3012, 3515, 0], where: "Black Knights' Fortress - level 1" },
+    // UNVERIFIED (CW-31): the fortress's other spirals, set down south of the stair as the recorded one up does, or as far off by its
+    // turn; neither OSRS's routes nor a recording has them. A recording of one climb would settle it
     { id: 17143, at: [3010, 3516, 2], to: [3010, 3515, 3], where: "Black Knights' Fortress - level 2, west" },
     { id: 17155, at: [3010, 3516, 3], to: [3010, 3515, 2], where: "Black Knights' Fortress - level 3, west" },
     { id: 17143, at: [3029, 3506, 2], to: [3028, 3507, 3], where: "Black Knights' Fortress - level 2, east" },

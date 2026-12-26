@@ -286,6 +286,8 @@ export class Player extends Actor {
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
     private _arena: PrivateArena | null = null;
+    /** Where the player belongs while something has them stand elsewhere in the shared world for a while: a cutscene, a view from afar. */
+    public awayFrom: Position | null = null;
 
     public constructor(
         socket: Socket,
@@ -688,6 +690,14 @@ export class Player extends Actor {
      */
     public get arena(): Arena | null {
         return this._arena;
+    }
+
+    /**
+     * Where a save puts the player: out of whatever would be gone by their next login. Not only a log out's save: the server writes one every minute, and
+     * may stop after any of them.
+     */
+    public get savedPosition(): Position {
+        return this._arena?.returnPosition ?? this.awayFrom ?? this.position;
     }
 
     public enteredArena(arena: PrivateArena): void {

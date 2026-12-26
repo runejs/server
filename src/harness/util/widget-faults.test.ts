@@ -67,7 +67,8 @@ describe('what an interface’s child is told, held against the 435’s own inte
             }
         });
 
-        it('are written on one line, and fail nothing', () => {
+        it('are written on one line, and fail nothing where only that is asked for', () => {
+            process.env.RUNEJS_WIDGET_FAULTS = 'line';
             packets.toggleWidgetVisibility(446, 67, true);
             packets.setItemOnWidget(438, 150, 1, 100);
             tellWidgetFaults();
@@ -76,14 +77,15 @@ describe('what an interface’s child is told, held against the 435’s own inte
             ]);
         });
 
-        it('fail the scene when that is asked for', () => {
-            process.env.RUNEJS_WIDGET_FAULTS = 'red';
+        it('fail the scene, which says who told what, and are written all the same', () => {
             packets.toggleWidgetVisibility(446, 67, true);
-            expect(tellWidgetFaults).toThrow('toggleWidgetVisibility for 446:67, of type 4');
+            expect(tellWidgetFaults).toThrow(
+                /toggleWidgetVisibility for 446:67, of type 4; told by src\/harness\/util\/widget-faults\.test\.ts:\d+/,
+            );
+            expect(written).toHaveBeenCalledWith('WIDGET FAULT: toggleWidgetVisibility for 446:67, of type 4\n');
         });
 
         it('say nothing where there are none', () => {
-            process.env.RUNEJS_WIDGET_FAULTS = 'red';
             tellWidgetFaults();
             expect(written).not.toHaveBeenCalled();
         });

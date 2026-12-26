@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -449,6 +450,30 @@ describe('crafting', () => {
         // r227/cap1875 t18→19, 83→84 (every click that reached the server in its own tick), agility/cap1102 t1442→1443
         expect(cuts[0] - chosen).toBe(1);
         expect([cuts[1] - cuts[0], cuts[2] - cuts[1]]).toEqual([2, 2]);
+    });
+
+    it('hears a gem smash with the chisel that smashes it, and only then', async () => {
+        const { skills } = self();
+        const { level, exp } = skills.crafting;
+        Object.assign(skills.crafting, { level: 1, exp: 0 });
+        const seen: Observation[] = [];
+        const ticks = (type: string, fits: (seen: Observation) => boolean): number[] =>
+            seen.filter(each => each.type === type && fits(each)).map(({ tick }) => Number(tick));
+        const smashes = () =>
+            ticks('message.ReceiveChatboxMessage', ({ message }) =>
+                String(message).startsWith('You mis-hit the chisel and smash the opal'),
+            );
+        for (let batch = 0; batch < 5 && !smashes().length; batch++) {
+            give('rs:chisel', ...Array.from({ length: 5 }, () => 'rs:uncut_opal'));
+            await useOn('rs:chisel', 'rs:uncut_opal');
+            await player.click(`widget:${(309 << 16) | 5}`);
+            seen.push(...(await time.advance(14)).observations);
+        }
+        Object.assign(skills.crafting, { level, exp });
+        expect(smashes().length).toBeGreaterThan(0);
+        // chisel and smash_gem in one tick (OSRS 1846 t8529)
+        expect(ticks('message.PlaySound', ({ soundId }) => soundId === 2589)).toEqual(smashes());
+        expect(ticks('message.PlaySound', ({ soundId }) => soundId === 2586)).toEqual(expect.arrayContaining(smashes()));
     });
 
     it('spins willow roots into a crossbow string', async () => {

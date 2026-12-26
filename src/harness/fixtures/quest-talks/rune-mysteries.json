@@ -6,7 +6,10 @@
             "talks": [
                 {
                     "stages": [0, 1, 2, 3, 4, 5, "complete"],
-                    "says": [["npc: Greetings. Welcome to my castle.", "MENU Have you any quests for me? | Where can I find money?"]]
+                    "says": [["npc: Greetings. Welcome to my castle.", "MENU Have you any quests for me? | Where can I find money?"]],
+                    "faces": {
+                        "npc: Greetings. Welcome to my castle.": "neutral"
+                    }
                 }
             ]
         },
@@ -139,7 +142,10 @@
             "talks": [
                 {
                     "stages": [0, 1, 2, 3],
-                    "says": [["npc: Do you want to buy some runes?", "MENU Yes please! | Oh, it's a rune shop. No thank you, then."]]
+                    "says": [["npc: Do you want to buy some runes?", "MENU Yes please! | Oh, it's a rune shop. No thank you, then."]],
+                    "faces": {
+                        "npc: Do you want to buy some runes?": "happy"
+                    }
                 },
                 {
                     "stages": [3],
@@ -149,7 +155,10 @@
                             "npc: Do you want to buy some runes?",
                             "MENU Yes please! | Oh, it's a rune shop. No thank you, then. | I have been sent here with a package for you."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Do you want to buy some runes?": "happy"
+                    }
                 },
                 {
                     "stages": [4],
@@ -179,7 +188,10 @@
                             "npc: Do you want to buy some runes?",
                             "MENU Yes please! | Oh, it's a rune shop. No thank you, then. | Can you teleport me to the Rune Essence?"
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: Do you want to buy some runes?": "happy"
+                    }
                 }
             ]
         }

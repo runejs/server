@@ -22,15 +22,15 @@
     },
     {
         "npc": "rs:mine_cart:1544",
-        "spawn_x": 2785,
-        "spawn_y": 4447,
+        "spawn_x": 2783,
+        "spawn_y": 4456,
         "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:mine_cart:1544",
         "spawn_x": 2785,
-        "spawn_y": 4456,
+        "spawn_y": 4447,
         "movement_radius": 0,
         "face": "SOUTH"
     },
