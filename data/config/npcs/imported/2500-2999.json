@@ -20652,6 +20652,9 @@
                     "animation": 2854,
                     "sound": 213,
                     "sound_radius": 10,
+                    "impact_sound": 214,
+                    "miss_sound": 227,
+                    "impact_sound_radius": 10,
                     "attack_range": 10,
                     "projectile": {
                         "travel": 162,
@@ -21726,8 +21729,10 @@
                     },
                     "impact": 163,
                     "sound": 213,
+                    "sound_radius": 10,
                     "impact_sound": 214,
                     "miss_sound": 227,
+                    "impact_sound_radius": 10,
                     "weight": 1,
                     "max_hit": 30
                 }

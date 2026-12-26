@@ -223,7 +223,7 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
         fireProjectile(npc, target, travel, distance, profile);
     }
     // The spell's sounds, as a player's cast plays them: the cast now, the hit or the fail as it lands, but for the gods' below
-    playFightSound([target], spell.sounds?.cast);
+    playAttackSound(npc, target, spell.sounds?.cast, attack.soundRadius);
 
     // An attack's own max hit over its spell's (the Bandos spiritual mage's Earth Wave hits up to 17, not 15)
     const hit = await resolveSwing(npc, target, withOwnHits(npcMagicRoll(npc, spell.maxHit ?? 0), attack), 'magic', delay, {
@@ -236,9 +236,11 @@ const castSpell = async (npc: Npc, target: Actor, attack: NpcAttackConfig): Prom
     // of the Mage Arena's mages (3344, 4155) and Zamorak's (1463): 207 misses and 23 hits, every one
     const heardAtOnce = spell.sounds?.monsterFail !== undefined;
     const impactDelay = spell.graphics.impactDelay ?? landingCycles;
-    playFightSound(
-        [target],
+    playAttackSound(
+        target,
+        target,
         hit.accurate ? spell.sounds?.hit : (spell.sounds?.monsterFail ?? spell.sounds?.fail),
+        attack.impactSoundRadius,
         heardAtOnce ? 0 : landingCycles,
     );
     if (!hit.accurate) {
