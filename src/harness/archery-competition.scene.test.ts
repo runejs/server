@@ -13,7 +13,7 @@ import { clickInView } from './util/click-in-view';
  */
 describe('the archery competition', () => {
     const RANGE = { x: 2673, y: 3420 };
-    const AT_THE_MERCHANTS = { x: 2659, y: 3428 };
+    const AT_THE_MERCHANTS = { x: 2658, y: 3428 };
     const TARGET = 2513;
     const TARGET_WINDOW = { id: 325, close: 88 };
     const EXCHANGE = 278;
@@ -64,6 +64,19 @@ describe('the archery competition', () => {
             await time.advance(12);
         }
         expect(self().position).toMatchObject({ x, y });
+    };
+    /** The cross has its button only while the mouse is on it, so that is where it goes first. */
+    const closeTheTarget = async (): Promise<void> => {
+        const cross = ((await player.interfaces()).widgets.screen ?? []).find(
+            ({ id }) => id === ((TARGET_WINDOW.id << 16) | TARGET_WINDOW.close),
+        )!;
+        const [x, y] = [cross.x + cross.width / 2, cross.y + cross.height / 2].map(Math.floor);
+        for (let looks = 0; looks < 3 && (await player.menuAt(x, y)).menu[0]?.option !== 'Close'; looks++) {
+            await time.advance(1);
+        }
+        await player.press(x, y);
+        await time.advance(1);
+        expect(await screen()).toBeNull();
     };
     const shown = async (window: number): Promise<void> => {
         for (let tick = 0; tick < 12 && (await screen()) !== window; tick++) {
@@ -135,9 +148,7 @@ describe('the archery competition', () => {
             expect(entry()).toEqual({ count: shot + 1, score });
             // The window draws the arrows left and the score from these
             expect([(await player.varp(156)).value, (await player.varp(157)).value]).toEqual([shot + 1, score]);
-            await player.click(`widget:${(TARGET_WINDOW.id << 16) | TARGET_WINDOW.close}`);
-            await time.advance(1);
-            expect(await screen()).toBeNull();
+            await closeTheTarget();
         }
         expect(score).toBeGreaterThan(0);
         expect(self().skills.ranged.exp - before).toBe(experience);
