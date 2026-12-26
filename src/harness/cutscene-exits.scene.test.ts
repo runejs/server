@@ -1,6 +1,7 @@
 import { activeWorld } from '@engine/world';
 import { type CutsceneOutcome, playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import { Cutscene } from '@engine/world/actor/player/cutscene/schema';
+import { loadPlayerSave, saveAlone } from '@engine/world/actor/player/player-data';
 import { Position } from '@engine/world/position';
 import { queueHit } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
@@ -99,6 +100,9 @@ describe('a cutscene cut short', () => {
         const loggingOut = await startAndReach(long('harness_logout', 'shared', { x: 2760, y: 3500, level: 0 }), 4);
         seen.logout.movedTo = { x: owner().position.x, y: owner().position.y };
         seen.logout.knightsDuring = knightsOnStage();
+        // A save of the minute, after which the server might stop
+        saveAlone(owner());
+        seen.logout.savedMeanwhile = loadPlayerSave(scene.username)!.position;
         const leaving = owner();
         leaving.logout();
         seen.logout.savedAt = { x: leaving.position.x, y: leaving.position.y };
@@ -138,6 +142,7 @@ describe('a cutscene cut short', () => {
         expect(seen.logout.movedTo).toEqual({ x: 2760, y: 3500 });
         expect(seen.logout.knightsDuring).toBe(1);
         expect(seen.logout.savedAt).toEqual(START);
+        expect(seen.logout.savedMeanwhile).toMatchObject(START);
         expect(seen.logout.held).toBe(false);
         expect(seen.logout.outcome).toBe('aborted');
         expect(seen.logout.knights).toBe(0);

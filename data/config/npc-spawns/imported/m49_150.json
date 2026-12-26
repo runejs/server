@@ -38,7 +38,7 @@
         "npc": "rs:h_a_m_member:1716",
         "spawn_x": 3151,
         "spawn_y": 9625,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -59,7 +59,7 @@
         "npc": "rs:h_a_m_member:1716",
         "spawn_x": 3153,
         "spawn_y": 9625,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -402,14 +402,14 @@
         "npc": "rs:h_a_m_member:1716",
         "spawn_x": 3180,
         "spawn_y": 9630,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:h_a_m_member:1716",
         "spawn_x": 3181,
         "spawn_y": 9632,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -430,7 +430,7 @@
         "npc": "rs:h_a_m_member:1716",
         "spawn_x": 3182,
         "spawn_y": 9631,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

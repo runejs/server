@@ -46,7 +46,8 @@ import {
     loadPlayerSave,
     loadSettings,
     loadSocial,
-    savePlayerData,
+    playerExists,
+    saveAlone,
 } from '@engine/world/actor/player/player-data';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
 import { Rights } from '@engine/world/actor/player/rights';
@@ -288,6 +289,8 @@ export class Player extends Actor {
     /** The map put together from pieces that the client has just been sent, and is yet to hear of the changes on its other floors. */
     private floorsToTell: ComposedMap | null = null;
     private _arena: PrivateArena | null = null;
+    /** Where the player belongs while something has them stand elsewhere in the shared world for a while: a cutscene, a view from afar. */
+    public awayFrom: Position | null = null;
 
     public constructor(
         socket: Socket,
@@ -608,7 +611,16 @@ export class Player extends Actor {
         if (!this.active) {
             return;
         }
+        const goes = this.takesLeave();
+        this.saveForGood();
+        goes();
+    }
 
+    /**
+     * The first half of a log out: whatever held the player ends, and gives back or takes what it has to, while they are still in the world. Then they are to
+     * be saved, and the second half, which this gives back, has them gone. A server that stops has everybody take their leave, and saves them all once.
+     */
+    public takesLeave(): () => void {
         // Each step is on its own: one that fails must not keep the player's save from being written, nor their slot
         const attempt = (what: string, work: () => void): void => {
             try {
@@ -642,8 +654,10 @@ export class Player extends Actor {
             this.position.level = 0;
         }
 
-        attempt('saving', () => this.save());
+        return () => this.goes(chunk, attempt);
+    }
 
+    private goes(chunk: Chunk, attempt: (what: string, work: () => void) => void): void {
         // NPCs spawned for this player alone leave with them
         for (const npc of activeWorld.npcList) {
             if (npc && npc.instanceId === this.personalInstance.instanceId) {
@@ -673,8 +687,16 @@ export class Player extends Actor {
         this.trackedNpcs = [];
     }
 
-    public save(): void {
-        savePlayerData(this);
+    /** Saves the player, and with them everybody: what they have got of somebody is in both saves then, or in neither (save-files.ts). Whether they were. */
+    public save(): boolean {
+        return activeWorld.saveEverybody().has(this);
+    }
+
+    /** Before they go: there is no next minute for them, so they are saved alone if all of them cannot be. */
+    private saveForGood(): void {
+        if (!this.save()) {
+            saveAlone(this);
+        }
     }
 
     public onNpcKill(npc: Npc) {
@@ -690,6 +712,14 @@ export class Player extends Actor {
      */
     public get arena(): Arena | null {
         return this._arena;
+    }
+
+    /**
+     * Where a save puts the player: out of whatever would be gone by their next login. Not only a log out's save: the server writes one every minute, and
+     * may stop after any of them.
+     */
+    public get savedPosition(): Position {
+        return this._arena?.returnPosition ?? this.awayFrom ?? this.position;
     }
 
     public enteredArena(arena: PrivateArena): void {
@@ -2000,6 +2030,9 @@ export class Player extends Actor {
     private loadSaveData(): void {
         const playerSave = loadPlayerSave(this.username);
         const firstTimePlayer = playerSave === null;
+        if (firstTimePlayer && playerExists(this.username)) {
+            throw new Error(`${this.username} has a save that cannot be read: nobody new is made in its place.`);
+        }
         this.firstTimePlayer = firstTimePlayer;
 
         if (!firstTimePlayer) {

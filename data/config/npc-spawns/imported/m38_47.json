@@ -17,7 +17,7 @@
         "npc": "rs:pilg",
         "spawn_x": 2443,
         "spawn_y": 3046,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -31,7 +31,7 @@
         "npc": "rs:grug",
         "spawn_x": 2446,
         "spawn_y": 3049,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

@@ -16,12 +16,5 @@
         "spawn_x": 2608,
         "spawn_y": 3397,
         "respawn": 100
-    },
-    {
-        "item": "rs:dwarf_remains",
-        "spawn_x": 2567,
-        "spawn_y": 3444,
-        "spawn_level": 2,
-        "respawn": 100
     }
 ]

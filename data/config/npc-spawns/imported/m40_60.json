@@ -24,7 +24,7 @@
         "npc": "rs:fisherman_frodi",
         "spawn_x": 2576,
         "spawn_y": 3852,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
@@ -227,7 +227,7 @@
         "npc": "rs:banker:1360",
         "spawn_x": 2620,
         "spawn_y": 3895,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

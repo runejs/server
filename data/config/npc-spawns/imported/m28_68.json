@@ -148,7 +148,7 @@
         "spawn_x": 1850,
         "spawn_y": 4392,
         "spawn_level": 1,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {

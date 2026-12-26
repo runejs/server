@@ -7,7 +7,6 @@ import type { Player } from '@engine/world/actor/player/player';
 import { setDropRule } from '@plugins/items/item-rules';
 import { type Home, homeOf, ownHomeOf } from './home';
 import { houseOf } from './owned-house';
-import { recoverCoins } from './purses';
 import { expelGuests, guestsOf, leaveBehind, leaveHouse, setBuildingMode } from './visits';
 
 /**
@@ -95,16 +94,13 @@ setDropRule('house-in-building-mode', player => {
     return building;
 });
 
-/** What a server that stopped with the player in a house has left undone: they are out of it, and so are its things; its coins are in one place. */
-const settle: playerInitActionHandler = ({ player }) => {
-    leaveBehind(player);
-    recoverCoins(player);
-};
+/** A server that stopped with the player in a house has left its things on them. */
+const comesBack: playerInitActionHandler = ({ player }) => leaveBehind(player);
 
 export default {
     pluginId: 'rs:house_options',
     hooks: [
-        { type: 'player_init', handler: settle },
+        { type: 'player_init', handler: comesBack },
         { type: 'button', widgetId: widgets.settingsTab, buttonIds: OPEN_BUTTON, handler: open },
         { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: [Button.on, Button.off], handler: toggle },
         { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: Button.leave, handler: leave },

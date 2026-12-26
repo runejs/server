@@ -11,6 +11,7 @@
         "src/plugins/skills/woodcutting/canoes/ride.ts": [1843]
     },
     "byDeed": {
+        "The Golem": [348, 349, 350, 351, 352, 354, 355],
         "Demon Slayer": [2569],
         "Ernest the Chicken": [1788, 1789, 1790, 1791, 1792, 1793, 1794, 1795, 1796, 1797, 1798, 1799, 1800, 1801, 1802]
     },
@@ -66,7 +67,6 @@
         "The Eyes of Glouphrie": [2502, 2503, 2504, 2505, 2506, 2507, 2508, 2509],
         "The Feud": [334, 335, 336, 338, 340, 344],
         "The Giant Dwarf": [575, 576, 577, 579, 581, 582],
-        "The Golem": [346, 348, 349, 350, 351, 352, 354, 355],
         "The Hand in the Sand": [1535, 1536, 1537],
         "The Lost Tribe": [532, 538, 540],
         "The Tourist Trap": [2801, 2803, 2805, 2807, 2808, 2809],
@@ -97,6 +97,7 @@
         "Demon Slayer: the key is in the sewer once its player has washed it down": ["object 17431 as 17429"],
         "Ernest the Chicken: a second hidden rift like the one in Draynor Manor (11355), which the map of 2006 does not use": ["object 11359"],
         "Ernest the Chicken: spawned for his player alone as he is himself again; none stands there after the quest (OSRS recording 3209)": ["NPC 3289"],
+        "The Golem: he comes along to the throne room in Shadow of the Storm (agrith_golem_throneroom), which is not built": ["NPC 2926"],
         "The Restless Ghost: the coffin opened, in the shut one's place for as long as it is open": ["object 15061"]
     }
 }

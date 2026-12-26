@@ -3,56 +3,56 @@
         "npc": "rs:iron_pickaxe",
         "spawn_x": 2713,
         "spawn_y": 4438,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:iron_pickaxe",
         "spawn_x": 2716,
         "spawn_y": 4443,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:iron_pickaxe",
         "spawn_x": 2719,
         "spawn_y": 4442,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:iron_pickaxe",
         "spawn_x": 2724,
         "spawn_y": 4442,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:iron_pickaxe",
         "spawn_x": 2728,
         "spawn_y": 4445,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:iron_pickaxe",
         "spawn_x": 2729,
         "spawn_y": 4447,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:iron_pickaxe",
         "spawn_x": 2735,
         "spawn_y": 4435,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     },
     {
         "npc": "rs:iron_pickaxe",
         "spawn_x": 2738,
         "spawn_y": 4439,
-        "movement_radius": 5,
+        "movement_radius": 0,
         "face": "SOUTH"
     }
 ]

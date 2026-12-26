@@ -35,16 +35,19 @@ jest.mock('fs', () => {
     };
 });
 
-jest.mock('@engine/world/actor/player/player-data', () => ({
-    saveDirectory: () => mockDisk.folder,
-    savePlayerData: ({ username, inventory, savedMetadata }: Player) => {
-        if (!mockWrites()) {
-            return false;
-        }
+/** Who is in the world; their saves are one write (save-files.ts). */
+const mockWorld = new Map<string, Player>();
+const mockSaveEverybody = (): Set<Player> => {
+    if (!mockWrites()) {
+        return new Set();
+    }
+    for (const { username, inventory, savedMetadata } of mockWorld.values()) {
         mockDisk.saves[username] = JSON.stringify({ inventory: inventory.items, savedMetadata });
-        return true;
-    },
-}));
+    }
+    return new Set(mockWorld.values());
+};
+jest.mock('@engine/world', () => ({ activeWorld: { saveEverybody: () => mockSaveEverybody() } }));
+jest.mock('@engine/world/actor/player/player-data', () => ({ saveDirectory: () => mockDisk.folder }));
 
 const COINS = 995;
 const SWORD = 1277;
@@ -73,7 +76,7 @@ const someone = (username: string, items: (Item | null)[], savedMetadata = {}): 
     const floor: Item[] = [];
     const inventory = new ItemContainer(28);
     inventory.setAll([...items, ...Array(28 - items.length).fill(null)], false);
-    const player = {
+    const player: Player = {
         username,
         displayName: username,
         inventory,
@@ -82,7 +85,9 @@ const someone = (username: string, items: (Item | null)[], savedMetadata = {}): 
         position: {},
         instance: { spawnWorldItem: (item: Item) => floor.push(item) },
         outgoingPackets: { sendUpdateAllWidgetItems: jest.fn() },
+        save: () => mockSaveEverybody().has(player),
     } as unknown as Player;
+    mockWorld.set(username, player);
     return { player, floor };
 };
 
@@ -136,6 +141,7 @@ beforeEach(() => {
     mockDisk.folder = mkdtempSync(join(tmpdir(), 'duel-'));
     mockDisk.left = Number.POSITIVE_INFINITY;
     mockDisk.saves = {};
+    mockWorld.clear();
 });
 
 afterEach(() => rmSync(mockDisk.folder, { recursive: true, force: true }));
@@ -174,21 +180,23 @@ describe('the stakes of a duel', () => {
 });
 
 /**
- * The writes of a whole duel, in order: both saves as it begins; the outcome, both saves and the outcome struck out for each as it
- * ends; the winner's claim. The server stops after each of them, and both log in again, in either order.
+ * The writes of a whole duel, in order: everybody's saves as it begins; the outcome, the saves and the outcome struck out for each as it
+ * ends; the winner's claim. The server stops after each of them, and all log in again, in either order.
  */
 describe('a server that stops in the middle of a duel', () => {
-    const WRITES = 8;
-    const DECIDED_AFTER = 3;
+    const WRITES = 6;
+    const DECIDED_AFTER = 2;
 
     const play = (): void => {
-        const { savePlayerData } = jest.requireMock('@engine/world/actor/player/player-data');
         const [winner, loser] = duel();
-        savePlayerData(winner.player);
-        savePlayerData(loser.player);
+        winner.player.save();
         settle('a-duel', winner.player, loser.player);
         claimSpoils(winner.player);
-        savePlayerData(winner.player);
+        winner.player.save();
+    };
+    const startsAgain = (): void => {
+        mockDisk.left = Number.POSITIVE_INFINITY;
+        mockWorld.clear();
     };
 
     it('makes that many writes', () => {
@@ -203,7 +211,7 @@ describe('a server that stops in the middle of a duel', () => {
         (writes, order) => {
             mockDisk.left = writes;
             play();
-            mockDisk.left = Number.POSITIVE_INFINITY;
+            startsAgain();
 
             const back = Object.fromEntries(order.map(name => [name, loggedIn(name)]));
             order.forEach(name => recover(back[name].player));
@@ -216,10 +224,32 @@ describe('a server that stops in the middle of a duel', () => {
         },
     );
 
+    it.each(stops)("after write %i has what the winner had just got of a third player once, and it is not the third's any more", writes => {
+        const FOUND = 50;
+        mockDisk.left = writes;
+        const passer = someone('passer', [item(COINS, FOUND)]);
+        mockDisk.saves.passer = JSON.stringify({ inventory: passer.player.inventory.items, savedMetadata: {} });
+        const [winner, loser] = duel();
+        // Dropped by the one and picked up by the other, since the last save
+        passer.player.inventory.set(0, null);
+        winner.player.inventory.add(item(COINS, FOUND));
+        winner.player.save();
+        settle('a-duel', winner.player, loser.player);
+        claimSpoils(winner.player);
+        winner.player.save();
+        startsAgain();
+        const all = ['winner', 'passer', 'loser'].map(name => {
+            const back = loggedIn(name);
+            recover(back.player);
+            return hasInAll(back)[COINS] ?? 0;
+        });
+        expect(all.reduce((sum, coins) => sum + coins, 0)).toBe(1000 + 500 + FOUND);
+    });
+
     it('gives nothing back while what was decided cannot be read, and loses nothing by it', () => {
         mockDisk.left = DECIDED_AFTER;
         play();
-        mockDisk.left = Number.POSITIVE_INFINITY;
+        startsAgain();
         const written = readFileSync(ledger(), 'utf8');
         const { writeFileSync } = jest.requireActual('fs');
         writeFileSync(ledger(), written.slice(0, 20));

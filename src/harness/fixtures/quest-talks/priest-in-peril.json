@@ -240,6 +240,16 @@
                 },
                 {
                     "stages": ["complete"],
+                    "carried": ["rs:jug*28"],
+                    "says": [
+                        [
+                            "player: I've lost my wolfbane dagger.",
+                            "npc: Yes I know, but you have no space for a it at the moment so I can't return it to you."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
                     "says": [
                         [
                             "player: I've lost my wolfbane dagger.",

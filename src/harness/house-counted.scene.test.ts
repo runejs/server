@@ -1,7 +1,7 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
 import { gameId } from '@engine/config/item-keys';
-import { type PlayerSave, loadPlayerSave, saveDirectory, savePlayerData } from '@engine/world/actor/player/player-data';
+import { type PlayerSave, loadPlayerSave, saveAlone, saveDirectory } from '@engine/world/actor/player/player-data';
 import { Position } from '@engine/world/position';
 import type { OwnedHouse, OwnedRoom } from '@plugins/skills/construction/owned-house';
 import { rooms } from '@plugins/skills/construction/rooms';
@@ -70,7 +70,7 @@ describe('what is kept in a house, counted in every tick', () => {
             return;
         }
         ticks++;
-        expect(savePlayerData(home.self)).toBe(true);
+        expect(saveAlone(home.self)).toBe(true);
         const save = loadPlayerSave(home.self.username)!;
         const counted = Object.fromEntries(Object.keys(expected()).map(key => [key, inSave(save, key)]));
         if (JSON.stringify(counted) !== JSON.stringify(expected()) || save.position.x > 6000) {

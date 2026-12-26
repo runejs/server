@@ -3,6 +3,7 @@ import { fadeIn, fadeOut } from '@engine/interface/fade';
 import { actionHookMap } from '@engine/plugins/loader';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
+import { loadPlayerSave, saveAlone } from '@engine/world/actor/player/player-data';
 import { type Arena, type ArenaCloseReason, openArena } from '@engine/world/arena';
 import { Position } from '@engine/world/position';
 import { queueHit } from '@plugins/combat/core/hits';
@@ -157,6 +158,10 @@ describe('a quest arena', () => {
         const before = owner.position.copy();
         heard(openArena(owner, { around: new Position(before.x, before.y + 2, 0) }));
         await time.advanceAll(2);
+        // A save of the minute, after which the server might stop
+        seen.movedInArena = owner.position.y !== before.y;
+        saveAlone(owner);
+        seen.savedMeanwhile = loadPlayerSave(owner.username)!.position;
         owner.logout();
         seen.savedAt = { x: owner.position.x, y: owner.position.y };
         seen.startedAt = { x: before.x, y: before.y };
@@ -235,5 +240,7 @@ describe('a quest arena', () => {
 
     it('saves a player who logs out in an arena where they stood before it', () => {
         expect(seen.savedAt).toEqual(seen.startedAt);
+        expect(seen.movedInArena).toBe(true);
+        expect(seen.savedMeanwhile).toMatchObject(seen.startedAt as object);
     });
 });

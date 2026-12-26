@@ -18,7 +18,7 @@ import { BEER, QUEST_ID, STAKE, Stage, carries, stageOf } from './stages';
 /** The player hands the beer over (Jagex's vampireslayer_give_beer), as the box shows it. */
 const GIVE_BEER_ANIMATION = 3116;
 
-const declined: DialogueTree = [player => [Mood.quiz, `No, you've had enough.`]];
+const declined: DialogueTree = [player => [Mood.neutral, `No, you've had enough.`]];
 
 const morganNeedsHelp = (player: Player): DialogueTree => [
     options => [

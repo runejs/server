@@ -306,6 +306,19 @@ export class Walker {
         await this.client.click(held.ref, option);
     }
 
+    /** Uses something carried on another thing carried. */
+    public async combine(item: string, onItem: string, { choices = [], quiet }: Using = {}): Promise<string[]> {
+        await this.item(item, 'Use');
+        await this.step();
+        const { gameId } = findItem(onItem)!;
+        const target = (await this.client.look(0)).inventory.find(({ id }) => id === gameId);
+        if (!target) {
+            throw new Error(`No ${onItem} is carried`);
+        }
+        await this.click(target.ref, 'Use');
+        return this.outcome(choices, quiet);
+    }
+
     /** Waits until the player stands still with nothing said for so long; talks through what is said. */
     public async outcome(choices: string[] = [], quiet = 4): Promise<string[]> {
         const said: string[] = [];
