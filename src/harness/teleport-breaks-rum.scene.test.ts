@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { OBELISKS, STONE_REACH } from '@plugins/objects/obelisks/wilderness-obelisks';
+import { giveHouse } from '@plugins/skills/construction/owned-house';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -30,6 +31,8 @@ describe('Karamjan rum and teleports', () => {
         scene = await Scene.create({ seed: 491 });
         scene.placePlayer({ at: MUSA_POINT, skills: { magic: 60 } });
         ({ player, time } = await scene.begin());
+        // The spell home takes nobody anywhere who has no house
+        giveHouse(self());
         await time.advance(2);
     }, 180_000);
 
