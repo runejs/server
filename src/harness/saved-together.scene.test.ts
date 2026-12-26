@@ -9,6 +9,7 @@ import { buyFromShop, sellToShop } from '@plugins/items/shopping/shop-trade';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { expectServerError } from './util/server-errors';
 
 /**
  * What goes from one player to another is in one of their saves and in one alone, by whatever way it went, when the one who has it now logs out and the server
@@ -60,6 +61,7 @@ describe('a thing that goes from one player to another, and the server killed af
         };
         const disk = [jest.spyOn(fs, 'writeFileSync'), jest.spyOn(fs, 'renameSync')];
         disk.forEach(spy => spy.mockImplementation(refused));
+        expectServerError(/the server has been killed/, /^Error saving player data for /, /saves could not be written together/);
         one().logout();
         disk.forEach(spy => spy.mockRestore());
         expect([scene.username, scene.secondUsername].map(savedSwords)).toEqual([0, 1]);
