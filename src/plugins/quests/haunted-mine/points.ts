@@ -204,7 +204,7 @@ export const startCart: buttonActionHandler = async ({ player }) => {
         cutTo(player, NEAR_CART);
 
         await seen(1);
-        player.interfaceState.closeWidget('screen');
+        player.interfaceState.closeAllSlots();
         light(player, CART_SETS_OFF, false);
         player.playSound(CART_SOUND);
         glideTo(player, DOWN_THE_TRACK);
@@ -228,7 +228,7 @@ export const startCart: buttonActionHandler = async ({ player }) => {
             await seen(2);
         }
 
-        player.interfaceState.closeWidget('screen');
+        player.interfaceState.closeAllSlots();
         light(player, road.bit, false);
         if (road.ends === 'there') {
             player.playSound(CART_SOUND);
