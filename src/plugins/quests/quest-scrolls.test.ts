@@ -61,6 +61,14 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
+    'rs:waterfall_quest': [
+        'You have completed the Waterfall Quest!',
+        '1 Quest Point',
+        '13,750 Strength XP',
+        '13,750 Attack XP',
+        '2 diamonds',
+        '2 gold bars',
+    ],
     'rs:witchs_potion': ["You have completed the Witch's Potion Quest!", '1 Quest Point', '325 Magic XP'],
 };
 
@@ -89,6 +97,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:vampire_slayer': 260,
+    'rs:waterfall_quest': 260,
     'rs:witchs_potion': 400,
 };
 
@@ -130,6 +139,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:sheep_shearer',
         'rs:shield_of_arrav',
         'rs:vampire_slayer',
+        // What TSPS wrote down of its own recording
+        'rs:waterfall_quest',
         'rs:witchs_potion',
     ],
 };

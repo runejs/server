@@ -11,11 +11,14 @@
         "37_56": ["object 1281"],
         "37_75 round the nature altar": ["object 1281"],
         "38_69 Zanaris": ["rs:fairy"],
+        "39_54 above the Baxtorian Falls": ["object 2027"],
+        "39_154 before the pillars' room as it is flooded": ["rs:rat"],
         "40_49 above the Fight Arena": ["rs:khazard_guard", "rs:khazard_guard:254"],
         "40_51 Ardougne Zoo and its walls": ["rs:archer","rs:monkey","rs:wolf"],
         "40_53": ["rs:duck","rs:duck:45"],
         "40_54": ["object 1308"],
         "40_148 Frumscone's cage, under the Wizards' Guild": ["rs:zombie:75"],
+        "40_154 before the pillars' room as it is raised": ["rs:rat"],
         "41_48": ["rs:jungle_spider"],
         "41_51 Ardougne Zoo": ["rs:grizzly_bear","rs:unicorn"],
         "42_53": ["object 1281"],
@@ -322,12 +325,6 @@
         "39_147 skavid caves": ["object 450","object 452","object 453","rs:rat"],
         "40_47 Gorad's island": ["rs:gorad","rs:ogre:115"],
         "40_147 the ogre enclave": ["rs:blue_dragon","rs:giant_bat","rs:greater_demon","rs:ogre_chieftain","rs:ogre_shaman","rs:skeleton","rs:spider"]
-    },
-    "quest: Waterfall Quest": {
-        "39_54 Baxtorian Falls": ["object 2027"],
-        "39_153 Glarial's tomb": ["rs:moss_giant:1681","rs:skeleton","rs:skeleton:92","rs:zombie","rs:zombie:75"],
-        "39_154": ["rs:rat"],
-        "40_154 the falls' dungeon": ["rs:fire_giant","rs:giant_bat","rs:rat","rs:shadow_spider","rs:skeleton_mage","rs:skeleton:93"]
     },
     "quest: Zogre Flesh Eaters": {
         "38_47 Jiggig": ["rs:skogre","rs:skogre:2056","rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2051","rs:zogre:2052","rs:zogre:2053","rs:zogre:2054","rs:zogre:2055"],

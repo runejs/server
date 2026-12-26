@@ -952,7 +952,6 @@
         "rs:toban talk-to",
         "rs:watchtower_wizard talk-to"
     ],
-    "Waterfall Quest, which is not built": ["rs:almera talk-to", "rs:golrie talk-to", "rs:hudon talk-to"],
     "Witch's House, which is not built": ["rs:boy talk-to"],
     "Zogre Flesh Eaters, which is not built": [
         "rs:grish talk-to",
