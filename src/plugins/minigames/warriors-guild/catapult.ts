@@ -19,6 +19,7 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { onTheirTurn, stepThrough } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
+import { oneOf } from '@plugins/random-events/core/rewards';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import { earnTokens } from './tokens';
@@ -261,8 +262,12 @@ const shoots = async (shot: Shot): Promise<void> => {
     near(TARGET).forEach(player => isMet(player, shot));
 };
 
+/** What comes after a shot: any of the other three. Recorded, 462 shots follow another and none is the same again (OSRS 3150, 2262 and 1698). */
+export const shotAfter = (last: Shot | null): Shot => oneOf(SHOTS.filter(shot => shot !== last));
+
 /** It goes on for as long as there is anybody to see it. */
 let shooting = false;
+let lastShot: Shot | null = null;
 const play = async (): Promise<void> => {
     if (shooting) {
         return;
@@ -270,7 +275,8 @@ const play = async (): Promise<void> => {
     shooting = true;
     try {
         while (near(SEES_CATAPULT).length > 0) {
-            await shoots(SHOTS[randomBetween(0, SHOTS.length - 1)]);
+            lastShot = shotAfter(lastShot);
+            await shoots(lastShot);
         }
     } catch (error) {
         logger.error("Error in the Warriors' Guild's catapult", error);

@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { hasRoomForSuit, losesHeart, metalOf, suitOf, suitsKept } from './animator';
-import { SHOTS } from './catapult';
+import { SHOTS, shotAfter } from './catapult';
 import { DEFENDERS, bestDefenderOf, nextDefender } from './cyclopes';
 import { isRightFor } from './dummies';
 import { isWarrior, strengthOfAPush } from './entrance';
@@ -123,6 +123,18 @@ describe('the magical animators', () => {
 });
 
 describe("Gamfred's catapult", () => {
+    it('throws each of the other three after a shot, and never the same again', () => {
+        for (const last of SHOTS) {
+            const next = new Set(Array.from({ length: 200 }, () => shotAfter(last)));
+            expect([...next].map(({ name }) => name).sort()).toEqual(
+                SHOTS.filter(shot => shot !== last)
+                    .map(({ name }) => name)
+                    .sort(),
+            );
+        }
+        expect(new Set(Array.from({ length: 200 }, () => shotAfter(null))).size).toBe(4);
+    });
+
     it('has a defence for each shot, as the poster on the wall says', () => {
         expect(Object.fromEntries(SHOTS.map(({ name, by }) => [name, by]))).toEqual({
             'spiky ball': 'stab',
