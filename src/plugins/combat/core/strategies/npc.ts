@@ -277,14 +277,8 @@ export const areaTargets = (npc: Npc, target: Actor, attack: NpcAttackConfig): A
     }
     const radius = attack.area;
     const around = activeWorld
-        .findNearbyPlayers(npc.position, radius * 2 + footprintOf(npc) + 1, npc.instance.instanceId)
-        .filter(
-            player =>
-                player !== target &&
-                player.position.level === npc.position.level &&
-                !isDying(player) &&
-                distanceToFootprint(player, npc) <= radius,
-        );
+        .findNearbyPlayers(npc.position, (radius + footprintOf(npc)) * 2 + 1, npc.instance.instanceId)
+        .filter(player => player !== target && !isDying(player) && distanceToFootprint(player, npc) <= radius);
     return [target, ...around];
 };
 
