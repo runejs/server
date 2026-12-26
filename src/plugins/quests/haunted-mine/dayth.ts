@@ -295,7 +295,7 @@ class Fight {
         for (const { most } of now) {
             if (areaContains(ROOM, this.player.position) && !isDying(this.player)) {
                 const damage = randomBetween(1, HURTS_IN) === 1 ? randomBetween(0, most) : 0;
-                dealDamage(this.player, { damage, atOnce: true });
+                dealDamage(this.player, { damage, unowned: true, atOnce: true });
             }
         }
     }
@@ -372,7 +372,7 @@ export const daythRises = async (player: Player): Promise<void> => {
 
         outgoingPackets.resetCamera();
         hold.release();
-        dealDamage(player, { damage: randomBetween(1, HURTS_IN) === 1 ? randomBetween(0, MOST.crane) : 0, atOnce: true });
+        dealDamage(player, { damage: randomBetween(1, HURTS_IN) === 1 ? randomBetween(0, MOST.crane) : 0, unowned: true, atOnce: true });
         ghost.playAnimation(Seq.fadesOut);
         outgoingPackets.showNpcHintIcon(ghost);
         const fight = new Fight(player, ghost);
