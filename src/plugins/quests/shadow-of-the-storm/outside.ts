@@ -26,7 +26,12 @@ const isOut = (player: Player, area: Area): boolean => !activeWorld.playerOnline
  */
 const ONCE_IN = { rocks: 40, sand: 50 };
 const isTime = (once: number): boolean => randomBetween(1, once) === 1;
-const isBusy = (player: Player): boolean => player.lock.has('cutscene') || isDying(player);
+/**
+ * Neither falls on somebody who is in a talk or has a window open, which it would shut: the two hits of 3333 come in the tick before a talk
+ * begins and in the one after another has ended (t2270 and t2282), as the game holds its timers back.
+ */
+const isBusy = ({ lock, interfaceState }: Player): boolean =>
+    lock.has('cutscene') || !!interfaceState.widgetOpen('chatbox') || !!interfaceState.widgetOpen('screen');
 
 const ROCKS = { graphic: 271, height: 128, shake: 10, sound: 'rs:sound/roof_collapse' };
 
@@ -65,7 +70,7 @@ export const isInTemple = async (player: Player): Promise<void> => {
         }
         laysTanyasSigil(player);
         while (isFree(player) && !isOut(player, TEMPLE)) {
-            if (!isBusy(player) && isTime(ONCE_IN.rocks)) {
+            if (!isBusy(player) && !isDying(player) && isTime(ONCE_IN.rocks)) {
                 await rocksFall(player);
             }
             await activeWorld.ticks(1);
@@ -97,7 +102,7 @@ export const isInUzer = async (player: Player): Promise<void> => {
             player.sendMessage('You must fight your way against a sandstorm!');
         }
         while (isFree(player) && !isOut(player, UZER)) {
-            if (!isBusy(player) && isTime(ONCE_IN.sand)) {
+            if (!isBusy(player) && !isDying(player) && isTime(ONCE_IN.sand)) {
                 dealDamage(player, { damage: 1, atOnce: true });
             }
             await activeWorld.ticks(1);
