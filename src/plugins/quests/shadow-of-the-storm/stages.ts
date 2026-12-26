@@ -1,3 +1,4 @@
+import { questProgressOf } from '@engine/action/hook/hook-filters';
 import type { QuestVarps } from '@engine/config/quest-config';
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
@@ -108,6 +109,13 @@ export const stageOf = (player: Player): number => {
     const quest = player.getQuest(QUEST_ID);
     return quest.complete ? COMPLETE : Number(quest.progress);
 };
+
+/** What it takes to begin: Jagex's manual (article 2141, 2 November 2006) and tip.it (22 September 2006). */
+export const NEEDS = [
+    { what: 'Demon Slayer', has: (player: Player) => questProgressOf(player, 'rs:demon_slayer') === 'complete' },
+    { what: 'The Golem', has: (player: Player) => questProgressOf(player, 'rs:the_golem') === 'complete' },
+    { what: 'Level 30 Crafting', has: (player: Player) => player.skills.getLevel('crafting', true) >= 30 },
+] as const;
 
 export const isDone = (player: Player): boolean => stageOf(player) === COMPLETE;
 export const isBetween = (player: Player, first: number, last: number): boolean => stageOf(player) >= first && stageOf(player) <= last;
