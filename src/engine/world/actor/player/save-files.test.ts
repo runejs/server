@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync } 
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { logger } from '@runejs/common';
-import { finishSaves, readSave, saveExists, tidySaves, writeSave, writeTogether } from './save-files';
+import { finishSaves, readFileOfWorld, readSave, saveExists, tidySaves, writeSave, writeTogether } from './save-files';
 
 /** A disk that takes so many changes more and then none, as a server that is killed; or fails one of them; or never lets one file be replaced. */
 const mockDisk = { folder: '', left: Number.POSITIVE_INFINITY, fails: -1, never: '' };
@@ -170,6 +170,56 @@ describe('the saves of everybody, written together', () => {
             works();
             oldServerSaves(['Newcomer'], 'since');
             expect([say(['Newcomer']), say(['Another'])]).toEqual([['since'], ['after']]);
+        });
+    });
+
+    describe("with a file of the world's among them", () => {
+        const CHEST = 'party-chest.json';
+        const chest = (said: string): Map<string, string> => new Map([[CHEST, `chest ${said}`]]);
+        const inWorld = (): string[] => readdirSync(join(mockDisk.folder, 'world'));
+        beforeEach(() => {
+            expect(writeTogether(saves('before'), chest('before'))).toBe(true);
+        });
+
+        // One more to write beside its place, and one more to put into it
+        it.each(Array.from({ length: CHANGES + 3 }, (_, left) => left))(
+            'have it of the same round as every save, if the server is killed after %d changes',
+            left => {
+                mockDisk.left = left;
+                writeTogether(saves('after'), chest('after'));
+                works();
+                const round = left < PLAYERS.length + 3 ? 'before' : 'after';
+                expect([say(), readFileOfWorld(CHEST)]).toEqual([[round], `chest ${round}`]);
+                tidySaves();
+                expect([say(), readFileOfWorld(CHEST)]).toEqual([[round], `chest ${round}`]);
+                expect([lyingAbout(), inWorld()]).toEqual([[], [CHEST]]);
+            },
+        );
+
+        it('are written without it, and it without them', () => {
+            expect(writeTogether(saves('alone'))).toBe(true);
+            expect([say(), readFileOfWorld(CHEST)]).toEqual([['alone'], 'chest before']);
+            expect(writeTogether(new Map(), chest('alone'))).toBe(true);
+            expect([say(), readFileOfWorld(CHEST)]).toEqual([['alone'], 'chest alone']);
+            expect(readFileOfWorld('nobodys.json')).toBeNull();
+        });
+
+        it('never have it lie over what somebody has written there since', () => {
+            mockDisk.left = PLAYERS.length + 3;
+            writeTogether(saves('after'), chest('after'));
+            works();
+            jest.requireActual('fs').writeFileSync(join(mockDisk.folder, 'world', CHEST), 'chest since');
+            tidySaves();
+            expect([say(), readFileOfWorld(CHEST)]).toEqual([['after'], 'chest since']);
+            expect(inWorld().filter(file => file.endsWith('.passed-over'))).toHaveLength(1);
+        });
+
+        it('can be finished by a server that knows of no such files: the saves are, and it is left', () => {
+            mockDisk.left = PLAYERS.length + 3;
+            writeTogether(saves('after'), chest('after'));
+            works();
+            const [{ names }] = JSON.parse(readFileSync(join(mockDisk.folder, 'world', 'saves-together.json'), 'utf8'));
+            expect(names).toEqual(PLAYERS.map(name => name.toLowerCase()));
         });
     });
 
