@@ -17,7 +17,7 @@ import { rankOf, showRanks } from './ranks';
  * November 2006). The games themselves are plugins of their own (setBoardGame).
  */
 const CHALLENGE = 'Challenge';
-/** Lost City 377, for Draughts and Runelink; for the other two it is taken to be the same. */
+/** Lost City 377, for Draughts and Runelink. UNVERIFIED (GR-6): that it is the same for the other two. A film of 2006 or 2007 of one of their ladders would settle it. */
 const EXPERIENCED = 1500;
 const LOCKED_DOORS = ['rs:object/4631', 'rs:object/4632', 'rs:object/4640'] as const;
 
