@@ -34,6 +34,8 @@ const NEAR_RANGE = 10;
  * monster, 6,400 tiles away, when it lands. A search that far goes through 160 million tiles while the world stands still.
  */
 const MOST_SEARCHED = 64;
+/** More than the world has tiles in a row, for a tile's own number. */
+const TILES_ALONG = 1 << 16;
 
 export class Pathfinding {
     public stopped = false;
@@ -85,6 +87,40 @@ export class Pathfinding {
             walkingQueue.add(step.x, step.y);
         }
         return walkingQueue.moving();
+    }
+
+    /**
+     * Walks to the first of the tiles that can be reached, in their own order and not by how near they are; whether a walk was set. One
+     * search finds out for all of them: asked for one after another, each that is shut off would cost a search of the whole square.
+     */
+    public walkToFirstOf(tiles: readonly Position[], searchRadius: number): boolean {
+        const orders = new Map<number, number>();
+        const keyOf = (x: number, y: number): number => x * TILES_ALONG + y;
+        tiles.forEach(({ x, y }, order) => {
+            const key = keyOf(x, y);
+            if (!orders.has(key)) {
+                orders.set(key, order);
+            }
+        });
+        if (orders.size === 0) {
+            return false;
+        }
+        let first = Number.POSITIVE_INFINITY;
+        const isBest = (x: number, y: number): boolean => {
+            const order = orders.get(keyOf(x, y));
+            if (order !== undefined && order < first) {
+                first = order;
+            }
+            return order === 0;
+        };
+        if (this.walkToReach(isBest, searchRadius)) {
+            return true;
+        }
+        if (first === Number.POSITIVE_INFINITY) {
+            return false;
+        }
+        const { x, y } = tiles[first];
+        return this.walkToReach((toX, toY) => toX === x && toY === y, searchRadius);
     }
 
     /**

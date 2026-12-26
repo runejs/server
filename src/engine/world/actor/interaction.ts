@@ -575,14 +575,10 @@ export class Interaction {
      * Routes to the first of the tiles a way can be found to.
      */
     private walkToOneOf(tiles: Position[], searchRadius: number): boolean {
-        for (const tile of tiles) {
+        if (tiles.length) {
             this.actor.walkingQueue.clear();
-            this.actor.pathfinding.walkTo(tile, { pathingSearchRadius: searchRadius });
-            if (this.actor.walkingQueue.moving()) {
-                return true;
-            }
         }
-        return false;
+        return this.actor.pathfinding.walkToFirstOf(tiles, searchRadius);
     }
 
     private giveUp(): void {
@@ -608,7 +604,8 @@ export class Interaction {
         }
 
         const distance = Math.floor(this.actor.position.distanceBetween(destination));
-        const searchRadius = Math.max(16, distance + 2);
+        // A player's way to somebody goes round as far as one to an object does, a monster's own only as far as they are off
+        const searchRadius = isPlayer(this.actor) ? OBJECT_SEARCH_RADIUS : Math.max(16, distance + 2);
 
         if (target.kind === 'actor') {
             this.plannedFor = destination.copy();

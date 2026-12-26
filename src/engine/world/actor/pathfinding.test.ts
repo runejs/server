@@ -57,4 +57,29 @@ describe('a search for a route', () => {
         expect(steps).toHaveLength(52);
         expect(steps[51]).toEqual([FROM.x + 52, FROM.y - 52]);
     });
+
+    describe('to the first of several tiles', () => {
+        const at = (dx: number, dy: number) => new Position(FROM.x + dx, FROM.y + dy, 0);
+        const SHUT_OFF = at(0, 200);
+
+        it('takes the first of them, though another is nearer', () => {
+            expect(pathfinding.walkToFirstOf([at(9, 0), at(2, 0)], 64)).toBe(true);
+            expect(steps.at(-1)).toEqual([FROM.x + 9, FROM.y]);
+            expect(mockSearches).toHaveLength(1);
+        });
+
+        it('passes over those that are shut off, however many, for one search more', () => {
+            expect(pathfinding.walkToFirstOf([SHUT_OFF, at(0, 201), at(0, 202), at(7, 0), at(2, 0)], 64)).toBe(true);
+            expect(steps.at(-1)).toEqual([FROM.x + 7, FROM.y]);
+            expect(mockSearches).toHaveLength(2);
+        });
+
+        it('stays where it is with none to be reached, after one search, and without any after none', () => {
+            expect(pathfinding.walkToFirstOf([SHUT_OFF, at(0, 201)], 64)).toBe(false);
+            expect(mockSearches).toHaveLength(1);
+            expect(pathfinding.walkToFirstOf([], 64)).toBe(false);
+            expect(mockSearches).toHaveLength(1);
+            expect(steps).toEqual([]);
+        });
+    });
 });
