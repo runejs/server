@@ -23,8 +23,6 @@ describe('Scorpion Catcher, cut short', () => {
     const STAFF_WINDOW = 332;
     const AIR = 98;
     type Tile = { x: number; y: number; level?: number };
-    const BY_THORMAC: Tile = { x: 2701, y: 3405, level: 3 };
-    const BY_SEER: Tile = { x: 2703, y: 3474 };
     const BEHIND_WALL: Tile = { x: 2875, y: 9798 };
     const IN_OUTPOST: Tile = { x: 2552, y: 3569 };
     const OVER_MONASTERY: Tile = { x: 3057, y: 3487, level: 1 };
@@ -54,12 +52,29 @@ describe('Scorpion Catcher, cut short', () => {
         who.teleport(new Position(x, y, level));
         await time.advance(3);
     };
+    /** Beside somebody who strolls about, and has them stay there. */
+    const besides = async (key: string) => {
+        const npc = someone(key)!;
+        npc.haltRandomMovement();
+        npc.walkingQueue.clear();
+        const { position, pathfinding } = npc;
+        const beside = [
+            [0, -1],
+            [1, 0],
+            [0, 1],
+            [-1, 0],
+        ]
+            .map(([dx, dy]) => new Position(position.x + dx, position.y + dy, position.level))
+            .find(tile => pathfinding.canMoveTo(position, tile))!;
+        await puts(hero.player, beside);
+    };
     const called =
         (wanted: string) =>
         ({ name }: EntityView) =>
             name === wanted;
-    const talkTo = async (name: string, ...choices: string[]) => {
-        await hero.clicks('Talk-to', called(name));
+    const talkToThormac = async (...choices: string[]) => {
+        await besides('rs:thormac');
+        await hero.clicks('Talk-to', called('Thormac'));
         return (await new Conversation(hero.channel, time).through(choices)).join(' ');
     };
     const until = async (done: () => boolean, most = 40) => {
@@ -82,7 +97,8 @@ describe('Scorpion Catcher, cut short', () => {
         await hero.comesBack();
         expect(hero.stands().held).toBe(false);
     };
-    const scorpion = (key: string) => scene.world.npcList.find(npc => npc?.exists && npc.key === key);
+    /** One of them that stands in the world. */
+    const someone = (key: string) => scene.world.npcList.find(npc => npc?.exists && npc.key === key);
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 760, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
@@ -123,7 +139,7 @@ describe('Scorpion Catcher, cut short', () => {
             for (const [letter, [home, key]] of Object.entries(HOME)) {
                 await puts(hero.player, home);
                 for (const [inIt, cage] of Object.entries(CAGES)) {
-                    await until(() => !!scorpion(key), 130);
+                    await until(() => !!someone(key), 130);
                     carry(cage);
                     const lines = told(hero.player);
                     await useCage(hero.channel, hero.player, cage);
@@ -135,7 +151,7 @@ describe('Scorpion Catcher, cut short', () => {
                         caught ? 'You catch a scorpion!' : "You've already caught this scorpion",
                     ]);
                     expect(held(CAGES[caught ? [...inIt, letter].sort().join('') : inIt])).toBe(1);
-                    expect(!!scorpion(key)).toBe(!caught);
+                    expect(!!someone(key)).toBe(!caught);
                 }
             }
         },
@@ -146,7 +162,7 @@ describe('Scorpion Catcher, cut short', () => {
         'has one of two players at one scorpion catch it',
         async () => {
             const [home, key] = HOME.B;
-            await until(() => !!scorpion(key), 130);
+            await until(() => !!someone(key), 130);
             carry(CAGES['']);
             them().inventory.clear();
             them().giveItem(CAGES['']);
@@ -168,7 +184,7 @@ describe('Scorpion Catcher, cut short', () => {
         async () => {
             const HOW = 'So how would I go about catching them then?';
             set(0);
-            await puts(hero.player, BY_THORMAC);
+            await besides('rs:thormac');
             fillPack(hero.player);
             const lines = told(hero.player);
             await hero.clicks('Talk-to', called('Thormac'));
@@ -184,7 +200,7 @@ describe('Scorpion Catcher, cut short', () => {
 
             carry(CAGES['']);
             await time.advance(1);
-            const said = await talkTo('Thormac', 'What do you need assistance with?', HOW, 'Ok, I will do it then');
+            const said = await talkToThormac('What do you need assistance with?', HOW, 'Ok, I will do it then');
             expect(said).toContain('Well you have the scorpion cage I gave you');
             expect([stage(), held(CAGES[''])]).toEqual([1, 1]);
         },
@@ -197,15 +213,15 @@ describe('Scorpion Catcher, cut short', () => {
             set(3);
             fillPack(hero.player);
             await time.advance(1);
-            expect(await talkTo('Thormac', "I've lost my cage.")).toContain('Then you had better free some space and come back!');
+            expect(await talkToThormac("I've lost my cage.")).toContain('Then you had better free some space and come back!');
             carry();
             await time.advance(1);
-            expect(await talkTo('Thormac', "I've lost my cage.")).toContain("You're almost as bad at losing things as me.");
+            expect(await talkToThormac("I've lost my cage.")).toContain("You're almost as bad at losing things as me.");
             expect(held(CAGES[''])).toBe(1);
             carry();
             hero.player.bank.add(gameId(CAGES.ABC));
             await time.advance(1);
-            expect(await talkTo('Thormac')).toContain('Well go and fetch them then.');
+            expect(await talkToThormac()).toContain('Well go and fetch them then.');
             hero.player.bank.clear();
         },
         PLAY,
@@ -216,7 +232,7 @@ describe('Scorpion Catcher, cut short', () => {
         async () => {
             set(1);
             carry(CAGES['']);
-            await puts(hero.player, BY_SEER);
+            await besides('rs:seer');
             const lines = told(hero.player);
             const talk = new Conversation(hero.channel, time);
             await hero.clicks('Talk-to', called('Seer'));
@@ -237,8 +253,8 @@ describe('Scorpion Catcher, cut short', () => {
         'has a staff cost 40,000 coins once, and nothing without them',
         async () => {
             set('complete');
-            await puts(hero.player, BY_THORMAC);
             const opens = async () => {
+                await besides('rs:thormac');
                 await hero.clicks('Talk-to', called('Thormac'));
                 await new Conversation(hero.channel, time).through(["You said you'd enchant my battlestaff for me."]);
                 await until(() => hero.player.interfaceState.widgetOpen('screen', STAFF_WINDOW));

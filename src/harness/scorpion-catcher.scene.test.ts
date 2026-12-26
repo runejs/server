@@ -82,8 +82,13 @@ describe('Scorpion Catcher', () => {
             await walker.climb('Climb-up', { x: 2704, y: 3403 });
             await walker.climb('Climb-up', { x: 2699, y: 3405 });
             journal.splice(0);
-            await walker.talk('Thormac', ['What do you need assistance with?', 'So how would I go about catching them then?']);
-            const said = await walker.outcome(["What's in it for me?", 'Ok, I will do it then.'], 8);
+            // He goes on five ticks after the cage, before the talk is taken for over
+            const said = await walker.talk('Thormac', [
+                'What do you need assistance with?',
+                'So how would I go about catching them then?',
+                "What's in it for me?",
+                'Ok, I will do it then.',
+            ]);
             expect(said.join(' ')).toContain('Ok, I will do it then.');
             expect(heard('Thormac gives you a cage.')).toBe(1);
             expect([await stage(), walker.count(CAGE.empty)]).toEqual([1, 1]);
@@ -102,7 +107,7 @@ describe('Scorpion Catcher', () => {
             await goesTo('seers');
             journal.splice(0);
             await walker.talk('Seer', ['Your friend Thormac sent me to speak to you.']);
-            const said = await walker.outcome([], 8);
+            const said = await walker.outcome([], 14);
             expect(said.join(' ')).toContain("I'll try and get you some information on the others.");
             const [produces] = ticksOf(journal, 'line', 'The seer produces a small mirror');
             expect(ticksOf(journal, 'line', 'The seer ')).toEqual([produces, produces + 4, produces + 8]);
@@ -170,6 +175,8 @@ describe('Scorpion Catcher', () => {
             expect([strength.exp - before, walker.me.getQuestPoints() - points]).toEqual([6625, 1]);
             expect(ticksOf(journal, 'opens', SCROLL)).toHaveLength(1);
             await walker.closeScreen();
+            // And the levels of Strength it brought
+            await walker.outcome([], 3);
         },
         PLAY,
     );
