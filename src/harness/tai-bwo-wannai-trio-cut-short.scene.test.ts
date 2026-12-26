@@ -28,6 +28,7 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
     const MANUAL = 'rs:crafting_manual';
     const COOKED_PASTE = 'rs:pasty_jogre_bones:3132';
     const FIRE = 2732;
+    const CLEAR_TO_THE_WEST = { x: 2772, y: 3169 };
     const PUTS_OVER_FIRE = 896;
     const SMOKE = 86;
     const Sound = { fries: 2577, explodes: 1487 };
@@ -357,8 +358,15 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
         async () => {
             set(0);
             await besides('rs:lubufu');
+            // Where nothing stands in the way for four tiles: his crates are all about
+            const { x, y } = CLEAR_TO_THE_WEST;
+            const lubufu = someone('rs:lubufu');
+            lubufu.haltRandomMovement();
+            lubufu.teleport(new Position(x, y + 1, 0));
+            hero.player.teleport(new Position(x, y, 0));
+            await time.advance(3);
             await talksTo('Lubufu', "What's a whippersnapper?");
-            const { x, y } = hero.player.position;
+            expect(hero.player.position).toEqual(expect.objectContaining({ x, y }));
             const steps: number[][] = [];
             const walks = hero.player.walkingQueue.movementEvent$.subscribe(step => steps.push([step.x, step.y]));
             // Up to four, by chance: the most
