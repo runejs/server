@@ -1,6 +1,7 @@
 import { SongKeySchema } from '@engine/config/song-registry';
 import { tabIndex } from '@engine/interface/interface-state';
 import { Emote } from '@engine/world/actor/dialogue';
+import { FARTHEST_HEARD, LATEST_BEGUN } from '@engine/world/sound/placed-sound';
 import { z } from 'zod';
 
 /**
@@ -274,14 +275,14 @@ export const WorldStep = z.union([
                 id: z.int().min(0).max(65535),
                 delay: z.int().min(0).max(65535).optional(),
                 from: Tile.optional(),
-                radius: z.int().min(1).max(15).optional(),
+                radius: z.int().min(1).max(FARTHEST_HEARD).optional(),
             })
             .refine(sound => (sound.from === undefined) === (sound.radius === undefined), {
                 message: 'a sound from a tile says how far it is heard, and only such a sound does',
                 path: ['radius'],
             })
-            .refine(sound => sound.from === undefined || (sound.delay ?? 0) <= 255, {
-                message: 'the delay of a sound from a tile is 255 at most',
+            .refine(sound => sound.from === undefined || (sound.delay ?? 0) <= LATEST_BEGUN, {
+                message: `the delay of a sound from a tile is ${LATEST_BEGUN} at most`,
                 path: ['delay'],
             }),
     }),
