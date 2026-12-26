@@ -58,6 +58,7 @@ export const lookIntoOrb = (player: Player): void => {
         return;
     }
     const stood = player.position.copy();
+    player.awayFrom = stood.copy();
     player.interfaceState.openWidget(PANEL, { slot: 'tabarea' });
     const closed = player.interfaceState.closed
         .pipe(
@@ -75,6 +76,7 @@ export const lookIntoOrb = (player: Player): void => {
         }
         showNoView(player);
         player.transformInto(null);
+        player.awayFrom = null;
         player.teleport(stood);
     });
     player.interaction.cancel();

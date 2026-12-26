@@ -59,7 +59,7 @@ export const pourIntoDrain: itemOnObjectActionHandler = async ({ player, item })
     player.sendQuestVarps(QUEST_ID);
     await dialogue(
         [player],
-        [player => [Mood.neutral, `OK, I think I've washed the key down into the sewer. I'd better go down and get it!`]],
+        [player => [Mood.happy, `OK, I think I've washed the key down into the sewer. I'd better go down and get it!`]],
     );
 };
 

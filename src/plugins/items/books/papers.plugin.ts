@@ -26,7 +26,7 @@ const BLACK = '000000';
 const LETTER = [
     '',
     'Dearest Varmen,',
-    'I hope this finds you well. Here are the books you asked for',
+    'I hope this finds you well. Here are the books you asked for.',
     'There has been an exciting development closer to home --',
     'another city from the same period has been discovered east',
     'of Varrock, and we are starting a huge excavation project',

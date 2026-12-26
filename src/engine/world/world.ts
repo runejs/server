@@ -306,7 +306,7 @@ export class World {
     }
 
     /**
-     * Players a sound at a specific position for all players within range of that position.
+     * Plays a sound at a specific position for all players within range of that position, on its own floor.
      * @param position The position to play the sound at.
      * @param sound The sound effect: the 435's by number, a mod's by key.
      * @param plays How many times it plays back to back (the client has no volume for it): once by default.
@@ -324,10 +324,13 @@ export class World {
         delay: number = 0,
     ): void {
         const id = soundId(sound);
-        // findNearbyPlayers takes a square's side: this many tiles each way is twice it and one
-        this.findNearbyPlayers(position, distance * 2 + 1, instanceId).forEach(player => {
-            player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays, radius, delay);
-        });
+        // findNearbyPlayers takes a square's side, twice the distance and one, and counts a tile more to the west and south
+        for (const player of this.findNearbyPlayers(position, distance * 2 + 1, instanceId)) {
+            const { x, y, level } = player.position;
+            if (level === position.level && Math.max(Math.abs(x - position.x), Math.abs(y - position.y)) <= distance) {
+                player.outgoingPackets.playSoundAtPosition(id, position.x, position.y, plays, radius, delay);
+            }
+        }
     }
 
     /**

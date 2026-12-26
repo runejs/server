@@ -138,6 +138,8 @@ describe('the dark', () => {
         const seen = (await time.advance(36)).observations;
         expect(tickOf(seen, SWARM) - tickOf(seen, HEARD)).toBe(15);
         expect([heard(seen, 1582), heard(seen, 1581)]).toEqual([true, true]);
+        // The first bite two ticks after the line (OSRS 3199 t10419 and t10421), and one a tick from then on
+        expect(Number(hurts(seen)[0].tick) - tickOf(seen, SWARM)).toBe(2);
         expect(hurts(seen).length).toBeGreaterThan(3);
         expect(hurts(seen).every(({ damage }) => damage === 1)).toBe(true);
         await light(gameId('rs:candle'));
@@ -151,7 +153,7 @@ describe('the dark', () => {
         await player.click(`item:${slot}`, 'Extinguish');
         expect(lines((await time.advance(2)).observations)).toEqual(['Extinguishing the candle would leave you without a light source.']);
         await player.click(`item:${slot}`, 'Drop');
-        expect(lines((await time.advance(2)).observations)).toEqual(['Dropping the candle would leave you without a light source.']);
+        expect(lines((await time.advance(2)).observations)).toEqual(['Dropping that would leave you without a light source.']);
         expect(self().inventory.has(gameId('rs:lit_candle'))).toBe(true);
     });
 
