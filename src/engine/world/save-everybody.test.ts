@@ -1,5 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
 import { logger } from '@runejs/common';
+import { isKept, keepWithSaves, readKeptFiles } from './kept-files';
 import { ManualTickDriver } from './tick-driver';
 import { World } from './world';
 
@@ -8,7 +9,9 @@ const mockAlone: string[] = [];
 let mockWrites = true;
 jest.mock('@engine/world/actor/player/save-files', () => ({
     tidySaves: jest.fn(),
-    writeTogether: (saves: Map<string, string>) => mockWrites && Boolean(mockWritten.push(Object.fromEntries(saves))),
+    writeTogether: (saves: Map<string, string>, files: Map<string, string>) =>
+        mockWrites && Boolean(mockWritten.push({ ...Object.fromEntries(saves), ...Object.fromEntries(files) })),
+    readFileOfWorld: () => null,
 }));
 jest.mock('@engine/world/actor/player/player-data', () => ({
     playerExists: () => true,
@@ -70,6 +73,24 @@ describe("everybody's save", () => {
     it('is nothing to write where nobody is', () => {
         expect(world.saveEverybody().size).toBe(0);
         expect(mockWritten).toEqual([]);
+    });
+
+    it("has the world's own files with it, by themselves where nobody is, and says so to who keeps them when it failed", () => {
+        let holds = 'a cake';
+        keepWithSaves('party-chest.json', { read: () => undefined, write: () => holds });
+        readKeptFiles();
+        comes('ann', 'a sword');
+        world.saveEverybody();
+        expect(mockWritten).toEqual([{ ann: 'ann with a sword', 'party-chest.json': 'a cake' }]);
+        world.playerList.fill(null!);
+        holds = 'nothing';
+        mockWrites = false;
+        world.saveEverybody();
+        expect(isKept('party-chest.json')).toBe(false);
+        mockWrites = true;
+        world.saveEverybody();
+        expect(mockWritten.slice(1)).toEqual([{ 'party-chest.json': 'nothing' }]);
+        expect(isKept('party-chest.json')).toBe(true);
     });
 
     it('is of nobody when it cannot be written', () => {

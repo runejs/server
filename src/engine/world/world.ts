@@ -26,6 +26,7 @@ import { parseScenerySpawns } from '@engine/world/config/scenery-spawns';
 import { TravelLocations } from '@engine/world/config/travel-locations';
 import type { Direction } from '@engine/world/direction';
 import { WorldInstance } from '@engine/world/instances';
+import { filesToWrite, filesWere, readKeptFiles } from '@engine/world/kept-files';
 import { ChunkManager } from '@engine/world/map/chunk-manager';
 import { Position } from '@engine/world/position';
 import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
@@ -166,6 +167,7 @@ export class World {
     public async startup(): Promise<void> {
         tidySaves();
         await loadPlugins();
+        readKeptFiles();
         await loadActionFiles();
         this.spawnGlobalNpcs();
         this.spawnWorldItems();
@@ -299,7 +301,8 @@ export class World {
     /**
      * Saves everybody in the world in one turn, all of them or none, so that whatever went from one to another is in one of the saves and in one alone
      * (save-files.ts). Every save of the world's is this one: each minute's, a log out's, a stopping server's. One whose save cannot be made is left out, and
-     * keeps the one they had. Gives back who has been saved: nobody, when it could not be written, and then all keep theirs.
+     * keeps the one they had. Gives back who has been saved: nobody, when it could not be written, and then all keep theirs. The files that content keeps go with
+     * them (kept-files.ts), and by themselves where nobody is.
      */
     public saveEverybody(): ReadonlySet<Player> {
         const saves = new Map<string, string>();
@@ -314,7 +317,13 @@ export class World {
                 );
             }
         }
-        return saved.size === 0 || writeTogether(saves) ? saved : new Set();
+        const files = filesToWrite();
+        if (saves.size === 0 && files.size === 0) {
+            return saved;
+        }
+        const written = writeTogether(saves, files);
+        filesWere(files, written);
+        return written ? saved : new Set();
     }
 
     /**
