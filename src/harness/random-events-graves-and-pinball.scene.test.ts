@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/config-handler';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { bringEvent, eventOver, eventWith } from '@plugins/random-events/core/events';
@@ -223,10 +224,11 @@ describe('the graveyard and the pinball table', () => {
     }, 300_000);
 
     it('is a pinball table, and ten posts in a row', async () => {
+        // Before they set off: the first post is lit as the room is made ready for them
+        const lit = jest.spyOn(WorldInstance.prototype, 'animateGameObject');
         expect(bringEvent(me(), 'pinball')).toBe(true);
         let flashing = 0;
         await until(() => !inTheWorld(), 14);
-        const lit = jest.spyOn(me().instance, 'animateGameObject');
         const follow = (): void => {
             for (const [{ objectId }, animation] of lit.mock.calls.splice(0)) {
                 if (animation === FLASHES) {
@@ -259,7 +261,7 @@ describe('the graveyard and the pinball table', () => {
         const tag = async (post: number): Promise<void> => {
             const [x, y] = POSTS[post];
             await clickInView(player, time, `object:${post}@${x},${y}`, 'Tag');
-            await until(() => lit.mock.calls.some(([, animation]) => animation !== FLASHES), 25);
+            await until(() => lit.mock.calls.some(([{ objectId }, animation]) => objectId in POSTS && animation !== FLASHES), 25);
             await time.advance(1);
             follow();
         };
