@@ -36,10 +36,10 @@ describe('Haunted Mine: the points wrong', () => {
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
         const { sendMessage } = walker.me;
-        walker.me.sendMessage = (said, ...rest) => {
+        walker.me.sendMessage = ((said: string | string[], ...rest: []) => {
             [said].flat().forEach(line => lines.push({ tick: scene.world.currentTick, line }));
             return sendMessage.call(walker.me, said, ...rest);
-        };
+        }) as never;
         sent = new SentToPlayer(walker.me, scene.world);
     }, 240_000);
 
