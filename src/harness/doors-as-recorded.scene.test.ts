@@ -20,6 +20,10 @@ interface Recorded {
 const DOORS: [string, Recorded][] = [
     // nicedoor_open and nicedoor_close: 3243 t3608, t3610
     ["the Goblin Village's double doors", { shut: 12446, open: 12447, at: [2957, 3509], sounds: [81, 80] }],
+    // nicedoor_open: 1441; its shutting by the Goblin Village's
+    ["a nicely fitted door in Seers' Village", { shut: 1533, open: 1534, at: [2642, 3432], sounds: [81, 80] }],
+    // iron_door_open: 3250 t1866; its shutting not recorded and taken to be a cell's
+    ['the barred doors under Taverley', { shut: 1542, open: 1543, at: [2892, 9826], sounds: [71, 70] }],
     // iron_door_open and grate_close: 469 t1485, t1489
     ["the members' gate south of Taverley", { shut: 1597, open: 1561, at: [2933, 3320], sounds: [71, 68] }],
     // curtain_open: 1788 t9173, t8903; the fur door 102 t5800, its shutting not recorded and taken to be a curtain's
@@ -51,7 +55,7 @@ describe('doors as recorded', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 8180 });
-        scene.placePlayer({ at: { x: 3222, y: 3222 }, settings: { autoRetaliateEnabled: false } });
+        scene.placePlayer({ at: { x: 3222, y: 3222 }, skills: { ranged: 40 }, settings: { autoRetaliateEnabled: false } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
         heard = listen(time);
@@ -70,4 +74,12 @@ describe('doors as recorded', () => {
         },
         120_000,
     );
+
+    // 2601 t65
+    it("the Ranging Guild's door, gone in and out by", async () => {
+        const door: [number, number] = [2658, 3438];
+        scene.world.findPlayer(scene.username)!.teleport(new Position(2657, 3439, 0));
+        await time.advance(3);
+        expect([await use(2514, door, 'Open'), await use(2514, door, 'Open')]).toEqual([[67], [67]]);
+    }, 120_000);
 });

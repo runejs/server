@@ -39,7 +39,11 @@ const BIG_DOOR = { open: 46, close: 45 };
 /** creakydoor_open, as OSRS records Port Phasmatys' kind of door, and creakydoor_close (376 t5199, 378 t1879). */
 const CREAKY_DOOR = { open: 56, close: 49 };
 
-/** nicedoor_open and nicedoor_close, as OSRS records the Goblin Village's double doors, both ways (3243 t3608, t3610). */
+/**
+ * nicedoor_open and nicedoor_close, as OSRS records the Goblin Village's double doors, both ways (3243 t3608, t3610), and the "nicely
+ * fitted" doors (poshdoor) opened wherever they still stand (1441, 1694, 3247, 3252). Varrock's palace had them too in 2006; it has been
+ * given doors of its own since, with a sound of their own.
+ */
 const NICE_DOOR = { open: 81, close: 80 };
 
 /**
@@ -66,6 +70,7 @@ export const doors: DoorConfig[] = [
         closed: 1533,
         open: 1534,
         hinge: 'RIGHT',
+        sounds: NICE_DOOR,
     },
     {
         closed: 1516,
@@ -123,17 +128,20 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
     },
     {
-        // The barred double doors by the Barbarian Outpost and under the Heroes' Guild, and West Ardougne's double doors
+        // The barred double doors by the Barbarian Outpost and under the Heroes' Guild, and West Ardougne's double doors (prisondoor):
+        // iron_door_open, as OSRS records them under Taverley (3250 t1866). Lost City has them grate
+        // UNVERIFIED (MT-72): shutting them is not recorded; iron_door_close is the pair, as at the trolls' cells. A recording of one
+        // shut would settle it
         closed: 1544,
         open: 1545,
         hinge: 'LEFT',
-        sounds: GRATE,
+        sounds: IRON_DOOR,
     },
     {
         closed: 1542,
         open: 1543,
         hinge: 'RIGHT',
-        sounds: GRATE,
+        sounds: IRON_DOOR,
     },
     {
         closed: 2546,
