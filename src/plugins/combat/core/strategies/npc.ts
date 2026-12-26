@@ -447,7 +447,7 @@ export const npcStrategy = (npc: Npc): AttackStrategy => {
             const hit = await resolveMelee(attacker, target, npcMeleeRoll(npc, attack.attackType));
             hit.poison = details?.combat?.poisonSeverity;
             sendHit(target, hit);
-            showBlock(target);
+            showBlock(target, 0, attack.targetAnimation);
             if (attack.along && random() < attack.along.chance) {
                 attacker.playAnimation(attack.along.animation ?? CAST_ANIMATION);
                 await castSpell(npc, target, attack.along);
