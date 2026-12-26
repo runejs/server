@@ -69,8 +69,8 @@ describe('the essence mine teleport', () => {
     it('casts as the recordings show: the line, the graphics, the two area sounds once each, no wizard animation', async () => {
         const seen = await teleportedBy('Aubury');
         expect(inMine(at())).toBe(true);
-        // Lost City's p_delay(4)
-        expect(gone - cursed).toBe(5);
+        // OSRS 70, t855 to t859
+        expect(gone - cursed).toBe(4);
         expect(ofType(seen, 'npc.chat').map(o => o.text)).toContain('Senventior Disthine Molenko!');
         expect(ofType(seen, 'npc.animation').filter(o => o.animation !== -1 && o.animation !== 65535)).toEqual([]);
         const area = ofType(seen, 'message.PlaySoundAtPosition');
@@ -84,7 +84,7 @@ describe('the essence mine teleport', () => {
         expect(ofType(seen, 'self.graphic')).toContainEqual(expect.objectContaining({ id: 110, height: 124, delay: 100 }));
     });
 
-    it("plays the portal's sound once", async () => {
+    it('sends the player out by the portal as recorded: the line with the curse, and out with one sound the tick after', async () => {
         await time.advance(2);
         const portal = (await player.look(30)).entities
             .filter(e => e.type === 'object' && e.name === 'Portal')
@@ -99,9 +99,12 @@ describe('the essence mine teleport', () => {
             seen.push(...(await time.advance(1)).observations);
         }
         expect(inMine(at())).toBe(false);
+        seen.push(...(await time.advance(1)).observations);
         expect(ofType(seen, 'message.PlaySound').filter(o => o.soundId === 200)).toEqual([expect.objectContaining({ volume: 1 })]);
-        // And its p_delay(1)
-        expect(gone - cursed).toBe(2);
+        expect(ofType(seen, 'message.ReceiveChatboxMessage').map(o => o.message)).toContain('You step through the portal...');
+        // OSRS 70, t1029 and t1030: back in Aubury's shop
+        expect(gone - cursed).toBe(1);
+        expect(Math.max(Math.abs(at().x - 3253), Math.abs(at().y - 3401))).toBeLessThanOrEqual(2);
     });
 
     it.each([
@@ -134,7 +137,12 @@ describe('the essence mine teleport', () => {
         await time.advance(3);
         const wizard = (await player.look(8)).entities.find(e => e.type === 'npc' && e.name === 'Wizard Cromperty')!;
         await player.click(wizard.ref, 'Talk-to');
-        const said = await talkThrough(player, time, ['So what have you invented?', 'Can I be teleported please?', 'Yes, that sounds good. Teleport me!'], 80);
+        const said = await talkThrough(
+            player,
+            time,
+            ['So what have you invented?', 'Can I be teleported please?', 'Yes, that sounds good. Teleport me!'],
+            80,
+        );
         expect(said).toContain('teleportation block');
         for (let tick = 0; tick < 10 && at().x !== 2649; tick++) {
             await time.advance(1);
