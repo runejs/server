@@ -4,6 +4,8 @@ import type { playerDeathRulesActionHandler } from '@engine/action/pipe/player-d
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import type { spawnedItemInteractionHandler } from '@engine/action/pipe/spawned-item-interaction.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
@@ -12,6 +14,7 @@ import { onDestroyed } from '@plugins/items/item-rules';
 import { setTelegrabRule } from '@plugins/skills/magic/telegrab-rules';
 import { CHAMBER } from './chamber';
 import { isHat } from './hat';
+import { PLAYGROUND } from './playground';
 import { loseAll } from './points';
 import { ENTRANCE, EXIT_PORTAL, addRoom, allRooms, leaveThingsBehind, refusalOf, roomAt } from './rooms';
 import { STATUE, THEATRE, grabStatue, observe, resetStatue } from './theatre';
@@ -24,7 +27,7 @@ const DOORWAY = 'rs:object/10721';
 const DOORWAY_LIGHT = 3024;
 const DOORWAY_SOUND = 'rs:sound/light_beam_start';
 
-[THEATRE, CHAMBER].forEach(addRoom);
+[THEATRE, CHAMBER, PLAYGROUND].forEach(addRoom);
 
 const throughDoorway: objectInteractionActionHandler = ({ player, object, position: { x, y, level } }) => {
     // Two tiles in the one tick, from one side to the other
@@ -47,9 +50,27 @@ const enter: objectInteractionActionHandler = ({ player, object }) => {
     room.begin(player);
 };
 
-const exit: objectInteractionActionHandler = ({ player }) => {
+/**
+ * Whether they go all the same, having been warned.
+ *
+ * UNVERIFIED (MTA-13): the words, which are ours; that one is warned is Jagex's (2334). A film of 2006-07 of it would settle them.
+ */
+const goesAllTheSame = async (player: Player, warning: string): Promise<boolean> => {
+    let goes = false;
+    await dialogue(
+        [player],
+        [
+            text => `${warning} You will lose them if you leave now.`,
+            options => titled('Leave the room?', ['Yes.', [execute(() => (goes = true))], 'No.', []]),
+        ],
+    );
+    return goes;
+};
+
+const exit: objectInteractionActionHandler = async ({ player }) => {
     const room = roomAt(player.position);
-    if (room) {
+    const warning = room?.warnsOf?.(player);
+    if (room && (!warning || (await goesAllTheSame(player, warning))) && roomAt(player.position) === room) {
         player.teleport(room.out.copy());
     }
 };

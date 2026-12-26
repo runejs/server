@@ -17,6 +17,8 @@ interface Kept {
     mazes?: number;
     /** The maze they had last, which is not the one they get next. */
     lastMaze?: number;
+    /** Coins the Alchemists' Playground owes them, for as long as they have not been paid. */
+    coins?: number;
 }
 
 const KEY = 'mageTrainingArena';

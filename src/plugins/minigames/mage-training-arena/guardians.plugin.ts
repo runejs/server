@@ -278,17 +278,19 @@ interface Lesson {
     greeting: string;
     how: string[];
     rewards: string[];
+    /** What the player asks for them with, where it is not "What are the rewards?". */
+    asksRewards?: string;
     tips: string[];
     /** What more is said after the tips. */
     more?: Line[];
 }
 
 const teaches =
-    ({ hello, greeting, how, rewards, tips, more = [] }: Lesson): npcInteractionActionHandler =>
+    ({ hello, greeting, how, rewards, asksRewards = `What are the rewards?`, tips, more = [] }: Lesson): npcInteractionActionHandler =>
     async ({ player, npc }) => {
         const answers: [asked: string, boxes: string[], more: Line[]][] = [
             [`What do I have to do in this room?`, how, []],
-            [`What are the rewards?`, rewards, []],
+            [asksRewards, rewards, []],
             [`Got any tips that may help me?`, tips, more],
         ];
         const says =
@@ -357,6 +359,27 @@ const talkToEnchantmentGuardian = teaches({
     tips: [
         `Try to guess or keep track of the time between the changes of the best shape to enchant. This means you can be ready to run to a different shape when you know it is about to change.`,
         `Look out for the dragon gems, as these will get you more Pizazz Points!`,
+    ],
+    more: WARNING,
+});
+
+/** The transcript's last words, that the coins and points one has earned would be granted, are not Jagex's of 2006: they are left out. */
+const talkToAlchemyGuardian = teaches({
+    hello: `Hi.`,
+    greeting: `Greetings young one. What wisdom do you seek?`,
+    how: [
+        `In this room you will see various cupboards. It is your task to search the cupboards to find items to turn into gold using your low or high alchemy spells. You can deposit the money in the receptacle at the end of the`,
+        `hall in order to receive your Alchemist Pizazz Points. This money is used for the upkeep of the training arena as well as magic shops all around Gielinor. Keep an eye on the costs of each item as these will change`,
+        `from time-to-time, as will the location of the items. Occasionally one of the items will be indicated as costing no runestones to convert to money.`,
+    ],
+    asksRewards: `How will I be rewarded?`,
+    rewards: [
+        `You will get magic experience from casting the alchemist spells, as well as 1 Alchemist Pizazz Point for every 100 coins you deposit, and 10% of the coins you deposit will be given to you as you leave. Keep in mind that you`,
+        `will not be able to take more than 1000 coins back out with you.`,
+    ],
+    tips: [
+        `You must remember to keep an eye on the various costs of the items. If you watch the movements of the other players, you might be able to guess which are the best places to visit. You will get 1 Pizazz Point for`,
+        `every 100 coins, so if you have 190 coins, why not get an extra 10?`,
     ],
     more: WARNING,
 });
@@ -448,6 +471,7 @@ export default {
         { type: 'npc_interaction', npcs: 'rs:entrance_guardian', options: 'talk-to', walkTo: true, handler: talkToEntranceGuardian },
         { type: 'npc_interaction', npcs: 'rs:telekinetic_guardian', options: 'talk-to', walkTo: true, handler: talkToTelekineticGuardian },
         { type: 'npc_interaction', npcs: 'rs:enchantment_guardian', options: 'talk-to', walkTo: true, handler: talkToEnchantmentGuardian },
+        { type: 'npc_interaction', npcs: 'rs:alchemy_guardian', options: 'talk-to', walkTo: true, handler: talkToAlchemyGuardian },
         { type: 'npc_interaction', npcs: GUARDIAN, options: 'talk-to', walkTo: true, handler: talkToMazeGuardian },
         { type: 'npc_interaction', npcs: WARRIORS, options: 'talk-to', walkTo: true, handler: talkToWarrior },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: HATS, options: 'talk-to', handler: talkToHat },

@@ -18,6 +18,10 @@ export interface Room {
     out: Position;
     /** What belongs to it and is not carried out, whichever way one goes. */
     leaves: string[];
+    /** What one may not bring into it, and what that is called. */
+    notWith?: { items: string[]; called: string };
+    /** What one is warned of who would leave now, or nothing. */
+    warnsOf?: (player: Player) => string | null;
     /** Has them in it: brings them to where they stand, and begins. */
     begin: (player: Player) => void;
     /** They are gone, or about to be. */
@@ -46,7 +50,9 @@ export const roomAt = (position: Position): Room | undefined => rooms.find(({ ar
  * Whether the portal lets them through, which "you will need the Pizazz Progress Hat in your inventory or on your head" for (2334), and the
  * level for the spell of the room.
  *
- * UNVERIFIED (MTA-3): the words of both refusals, which are ours: no source has any. A film or a recording of somebody without would settle them.
+ * "You cannot bring coins into the alchemist room, or you cannot bring bananas or peaches into the graveyard room" (2334), either.
+ *
+ * UNVERIFIED (MTA-3): the words of the refusals, which are ours: no source has any. A film or a recording of somebody refused would settle them.
  */
 export const refusalOf = (player: Player, room: Room): string | null => {
     if (!hasHat(player)) {
@@ -54,6 +60,9 @@ export const refusalOf = (player: Player, room: Room): string | null => {
     }
     if (player.skills.getLevel('magic') < room.level) {
         return `You need a Magic level of ${room.level} to enter the ${room.name}.`;
+    }
+    if (room.notWith?.items.some(item => player.inventory.has(item))) {
+        return `You can't take ${room.notWith.called} into the ${room.name}.`;
     }
     return null;
 };
