@@ -32,6 +32,17 @@ export const setDropRule = (name: string, rule: DropRule): void => {
     dropRules.set(name, rule);
 };
 
+/** Told of an item a player has destroyed, for what goes with it. */
+export type DestroyListener = (player: Player, itemId: number) => void;
+
+const destroyListeners = new Map<string, DestroyListener>();
+
+export const onDestroyed = (name: string, listener: DestroyListener): void => {
+    destroyListeners.set(name, listener);
+};
+
+export const itemDestroyed = (player: Player, itemId: number): void => destroyListeners.forEach(listener => listener(player, itemId));
+
 /** What a player is told as they lose the item in death, or nothing. */
 export type DeathLine = (item: Item) => string | undefined;
 

@@ -158,7 +158,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:maze_guardian",
+        "npc": "rs:telekinetic_guardian",
         "spawn_x": 3354,
         "spawn_y": 9679,
         "spawn_level": 2,
@@ -166,7 +166,7 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:maze_guardian",
+        "npc": "rs:telekinetic_guardian",
         "spawn_x": 3357,
         "spawn_y": 9707,
         "spawn_level": 2,

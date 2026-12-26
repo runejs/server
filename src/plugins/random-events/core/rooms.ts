@@ -496,9 +496,32 @@ export const awaited = <T>() => {
 
 const enter = (player: Player, room: Room, isBack = false): void => whileThere(new OpenStay(player, room, isBack).run());
 
+/** Another place to bring somebody back to than the tile they were taken from, or nothing where that tile will do. */
+export type WayBackRule = (player: Player, from: Position) => Position | undefined;
+const wayBackRules = new Map<string, WayBackRule>();
+
+/**
+ * Sets the rule kept under this name, replacing any earlier one of that name (a plugin loaded again): for a place that goes on without
+ * whoever is taken out of it. What an event gives, and what they had put down there, comes to where they are brought back.
+ */
+export const setWayBackRule = (name: string, rule: WayBackRule): void => {
+    wayBackRules.set(name, rule);
+};
+
+const wayBack = (player: Player, from: Position): Position => {
+    for (const rule of wayBackRules.values()) {
+        const elsewhere = rule(player, from);
+        if (elsewhere) {
+            return elsewhere;
+        }
+    }
+    return from;
+};
+
 /** Puts the player in a room now; `backTo` is where they go when they are done with it, and the rest what the save keeps with it. */
 export const sendTo = (player: Player, room: Room, backTo: Position, keeps: Pick<Away, 'owed' | 'work'> = {}): void => {
-    const away: Away = { room: room.key, from: [backTo.x, backTo.y, backTo.level], ...keeps };
+    const { x, y, level } = wayBack(player, backTo);
+    const away: Away = { room: room.key, from: [x, y, level], ...keeps };
     player.savedMetadata[SAVED] = away;
     eventStays(player, room.key);
     enter(player, room);
