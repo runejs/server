@@ -24,6 +24,7 @@ describe('Tai Bwo Wannai Trio', () => {
     const HUT = { x: 2782, y: 3085 };
     const LUBUFU = { x: 2770, y: 3171 };
     const TIADECHE = { x: 2911, y: 3116 };
+    const LOG = 2332;
     const TAMAYU = { x: 2844, y: 3043 };
     const JINGLES = { tinsay: 188, tiadeche: 189, tamayu: 190, done: 153 };
     const Sound = { spear: 2556, beastStrikes: 1262, beastDies: 1263, beastHit: 1264 };
@@ -62,9 +63,13 @@ describe('Tai Bwo Wannai Trio', () => {
         const isOver = () => (east ? walker.at.x >= 2909 : walker.at.x <= 2907);
         for (let tries = 0; tries < 10 && !isOver(); tries++) {
             await walker.go(east ? 2906 : 2910, 3049, 0);
-            // It lies low in the water: pointed at by its own tile it is not found from the west
-            await clickThin(player, time, { x: east ? 2907 : 2909, y: 3049 }, 'Cross');
-            await walker.outcome([], 8);
+            if (east) {
+                // It lies low in the water: pointed at by its own tile it is not found from the west
+                await clickThin(player, time, { x: 2907, y: 3049 }, 'Cross');
+                await walker.outcome([], 8);
+            } else {
+                await walker.use(LOG, 'Cross', { near: { x: 2909, y: 3049 }, quiet: 8 });
+            }
         }
         expect(isOver()).toBe(true);
     };
@@ -366,7 +371,13 @@ describe('Tai Bwo Wannai Trio', () => {
         async () => {
             await walker.talk('Tamayu');
             journal.splice(0);
-            await atMonkey(() => walker.useNpc('Monkey', 'Attack', { quiet: 8 }));
+            await atMonkey(async () => {
+                await walker.useNpc('Monkey', 'Attack', { quiet: 8 });
+                if (!ticksOf(journal, 'line', 'The monkey deftly avoids your melee attack!').length) {
+                    const to = await walker.seen('Monkey', 'npc');
+                    throw new Error(`Nothing came of it at ${JSON.stringify([walker.at, to?.at])}: ${walker.chat.slice(-3).join(' / ')}`);
+                }
+            });
             expect(ticksOf(journal, 'line', 'The monkey deftly avoids your melee attack!')).toHaveLength(1);
             gives('rs:shortbow');
             gives('rs:bronze_arrow', 60);
