@@ -222,6 +222,10 @@ const OTHERWISE = new Map<string, string>([
     ['3209 3210', TURNED_WALL],
     ['2607 1563', `${NO_SUCH_COLOUR}; hung on the outer post, as on zmYEl97Smxs (21 July 2006), 1:42`],
     ['2608 1562', `${NO_SUCH_COLOUR}; hung on the outer post, as its other leaf on zmYEl97Smxs`],
+    ...[4107, 4108, 4109].map((door): [string, string] => [
+        `${door} 4110`,
+        "the cache has one open leaf for the shades' catacombs (shadelair_doorinac), which is their bronze door's",
+    ]),
     ['3783 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
     ['3786 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],
 ]);
