@@ -175,6 +175,8 @@ describe('Scorpion Catcher, cut short', () => {
             await time.advance(8);
             expect(held(CAGES.B) + held(CAGES.B, them())).toBe(1);
             expect(held(CAGES['']) + held(CAGES[''], them())).toBe(1);
+            // The slower's cage is still in their hand, and would be offered to whoever is clicked next
+            await leavesAndComesBack();
         },
         PLAY,
     );
@@ -191,7 +193,7 @@ describe('Scorpion Catcher, cut short', () => {
             const talk = new Conversation(hero.channel, time);
             for (let step = 0; step < 60 && !lines.includes('Thormac gives you a cage.'); step++) {
                 const shown = await talk.text();
-                const next = ['What do you need assistance with?', HOW, 'Click here to continue'].find(each => shown.includes(each));
+                const next = ['Click here to continue', 'What do you need assistance with?', HOW].find(each => shown.includes(each));
                 await (next ? talk.click(next).catch(() => time.advance(1)) : time.advance(1));
             }
             expect(atFeet(hero.player, CAGES[''])).toBe(1);
@@ -238,7 +240,7 @@ describe('Scorpion Catcher, cut short', () => {
             await hero.clicks('Talk-to', called('Seer'));
             for (let step = 0; step < 60 && lines.length === 0; step++) {
                 const shown = await talk.text();
-                const next = ['I need to locate some scorpions.', 'Click here to continue'].find(each => shown.includes(each));
+                const next = ['Click here to continue', 'I need to locate some scorpions.'].find(each => shown.includes(each));
                 await (next ? talk.click(next).catch(() => time.advance(1)) : time.advance(1));
             }
             expect(lines).toEqual(['The seer produces a small mirror']);
