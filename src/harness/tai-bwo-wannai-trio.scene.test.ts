@@ -22,6 +22,7 @@ describe('Tai Bwo Wannai Trio', () => {
     const LUBUFU = { x: 2770, y: 3171 };
     const TIADECHE = { x: 2911, y: 3116 };
     const TAMAYU = { x: 2844, y: 3043 };
+    const LOG = 2332;
     const JINGLES = { tinsay: 188, tiadeche: 189, tamayu: 190, done: 153 };
     const Sound = { spear: 2556, beastStrikes: 1262, beastDies: 1263, beastHit: 1264 };
     const Seq = { eats: 829, drinksRum: 1194, wretches: 1196, thinks: 857, lowersPot: 1193 };
@@ -40,6 +41,19 @@ describe('Tai Bwo Wannai Trio', () => {
     const toHut = async () => {
         await walker.go(HUT.x, HUT.y, 1);
         await walker.climb('Climb-up', { x: 2782, y: 3087 });
+    };
+    /** The river between the village and Tiadeche's shore is crossed on a log, from which one may fall: washed ashore on the side one came from or beyond it. */
+    const toTiadeche = async () => {
+        await overTheLog(true);
+        await walker.go(TIADECHE.x, TIADECHE.y, 2);
+    };
+    const overTheLog = async (east: boolean) => {
+        const isOver = () => (east ? walker.at.x >= 2909 : walker.at.x <= 2907);
+        for (let tries = 0; tries < 10 && !isOver(); tries++) {
+            await walker.go(east ? 2906 : 2910, 3049, 0);
+            await walker.use(LOG, 'Cross', { near: { x: east ? 2907 : 2909, y: 3049 }, quiet: 8 });
+        }
+        expect(isOver()).toBe(true);
     };
     /** One may slip on them. */
     const overTheRocks = async (isOver: (at: { x: number }) => boolean) => {
@@ -153,6 +167,9 @@ describe('Tai Bwo Wannai Trio', () => {
             ]);
             expect(said.join(' ')).toContain('You again! I thought I told you to go away!');
             expect(said.join(' ')).toContain('as soon as you have caught 20 Karambwanji.');
+            // However many he caught, he brings six
+            const bait = gameId(BAIT);
+            walker.me.inventory.set(walker.me.inventory.findIndex(bait), { itemId: bait, amount: 6 });
             const caught = walker.count(BAIT);
             expect((await walker.talk('Lubufu')).join(' ')).toContain(`I still need ${20 - caught} more.`);
             gives(BAIT, 20 - caught + 5);
@@ -196,7 +213,7 @@ describe('Tai Bwo Wannai Trio', () => {
     it(
         'has Tiadeche catch his first karambwan with the baited vessel, twelve ticks after the box has shut',
         async () => {
-            await walker.go(TIADECHE.x, TIADECHE.y, 2);
+            await toTiadeche();
             const said = await walker.talk('Tiadeche', ['Is there anything I can do to help?']);
             expect(said.join(' ')).toContain('I will return only when I have caught a Karambwan.');
             const moves = watches('rs:unnamed_2483');
@@ -261,6 +278,7 @@ describe('Tai Bwo Wannai Trio', () => {
     it(
         'has Tamayu take one along to a hunt that fails: six pictures, and twenty-five ticks away',
         async () => {
+            await overTheLog(false);
             await walker.go(TAMAYU.x, TAMAYU.y, 3);
             expect((await walker.talk('Tamayu')).join(' ')).toContain('till I have slain the Shaikahan.');
             const pictures: number[] = [];
@@ -367,11 +385,12 @@ describe('Tai Bwo Wannai Trio', () => {
     it(
         'ends with the manual, their father, two thousand coins and the scroll',
         async () => {
-            await walker.go(TIADECHE.x, TIADECHE.y, 2);
+            await toTiadeche();
             journal.splice(0);
             expect((await walker.talk('Tiadeche')).join(' ')).toContain('You hand over the crafting manual to Tiadeche.');
             expect(ticksOf(journal, 'jingle', JINGLES.tiadeche)).toHaveLength(1);
             expect(await stage()).toBe(4);
+            await overTheLog(false);
             await toHut();
             const [coins, points] = [walker.count('rs:coins'), walker.me.getQuestPoints()];
             const said = await walker.talk('Timfraku', ['Oh it was nothing really.']);
