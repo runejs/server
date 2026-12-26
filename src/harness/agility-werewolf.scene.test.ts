@@ -1,9 +1,10 @@
 import { findItem, findQuest } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
 import { questMap } from '@engine/plugins/loader';
+import type { Player } from '@engine/world/actor/player/player';
 import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
-import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
+import { PLAYER_DEATH_ANIMATION, PLAYER_RESPAWN } from '@plugins/combat/core/death';
 import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -261,6 +262,14 @@ describe('the Werewolf agility course', () => {
             await time.advance(1);
         }
         expect(self().position.y).toBe(9905);
+        const falls: string[] = [];
+        const { playAnimation } = self();
+        const played = jest.spyOn(self(), 'playAnimation').mockImplementation(function (this: Player, animation) {
+            if ((typeof animation === 'object' ? animation?.id : animation) === PLAYER_DEATH_ANIMATION) {
+                falls.push(where());
+            }
+            return playAnimation.call(this, animation);
+        });
         // As poison would
         dealDamage(self(), { damage: 99, atOnce: true });
         const way: string[] = [];
@@ -268,9 +277,11 @@ describe('the Werewolf agility course', () => {
             await time.advance(1);
             way.push(where());
         }
-        const landed = way.lastIndexOf('3528,9873,0') === -1 ? way.lastIndexOf('3529,9873,0') : way.lastIndexOf('3528,9873,0');
-        expect(landed).toBeGreaterThanOrEqual(0);
-        // Three ticks standing, four lying; then where the dead come back, and nowhere else for the rest of it
+        played.mockRestore();
+        // Not on the line, three ticks after the blow, but once, at the end of it
+        expect(falls).toEqual([expect.stringMatching(/^352[89],9873,0$/)]);
+        // Lying there for four; then where the dead come back, and nowhere else for the rest of it
+        const landed = way.lastIndexOf(falls[0]);
         const after = new Set(way.slice(landed + 1));
         expect(after.size).toBe(1);
         expect([...after][0]).toBe([PLAYER_RESPAWN.x, PLAYER_RESPAWN.y, PLAYER_RESPAWN.level].join());
