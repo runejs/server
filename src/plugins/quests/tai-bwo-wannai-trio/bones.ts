@@ -18,8 +18,7 @@ import { Bones } from './stages';
  * of their cooking is the cook's (data/config/cooking.json), and Superheat Item's (utility-spells.json).
  */
 /** In the open: OSRS 75, t3789 to 3837, which burnt for 44 ticks. */
-const IN_THE_OPEN: Burnable = {
-    logItem: findItem(Bones.raw)!,
+const IN_THE_OPEN: Omit<Burnable, 'logItem'> = {
     requiredLevel: 30,
     experienceGained: 90,
     burnsAs: {
@@ -37,8 +36,9 @@ export const lightBones: itemOnItemActionHandler = ({ player, usedItem, usedSlot
         player.sendMessage('You could find some other way of burning them.');
         return;
     }
-    if (mayLight(player, IN_THE_OPEN, player.position)) {
-        lightWhereTheyStand(player, usedItem.itemId === gameId(TINDERBOX) ? usedWithSlot : usedSlot, IN_THE_OPEN);
+    const bones = { ...IN_THE_OPEN, logItem: findItem(Bones.raw)! };
+    if (mayLight(player, bones, player.position)) {
+        lightWhereTheyStand(player, usedItem.itemId === gameId(TINDERBOX) ? usedWithSlot : usedSlot, bones);
     }
 };
 
