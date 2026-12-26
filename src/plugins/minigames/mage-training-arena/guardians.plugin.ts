@@ -384,6 +384,26 @@ const talkToAlchemyGuardian = teaches({
     more: WARNING,
 });
 
+const talkToGraveyardGuardian = teaches({
+    hello: `Hello.`,
+    greeting: `Greetings young one. What knowledge do you seek?`,
+    how: [
+        `Have you noticed all the bones around the room? These are teleported here from all over Gielinor to help clean up the landscape of countless bones left behind from combat.`,
+        `What better use for these bones than to convert them to nutritious fruit to be eaten by you mortals? You have to use your Bones to Bananas spell to convert the bones and then place them in the holes on the walls to earn Graveyard Pizazz Points.`,
+        `Unluckily for you, your health will constantly decrease from getting hit by these dropping bones so you will probably want to eat some of the bananas yourself to increase your stay here.`,
+    ],
+    rewards: [
+        `You will get experience from casting your bones to bananas spell and you will get Graveyard Pizazz Points when you put the bananas through the wall.`,
+        `Occasionally you will also be credited with a runestone to help you in your future spell casting.`,
+    ],
+    tips: [
+        `Different bones will provide you with different numbers of bananas, so try to find the best type.`,
+        `Collect enough points and you will be able to buy a 'Bones to Peaches' spell from my fellow guardian above the entrance hall.`,
+        `This spell can be used here just like the bones to bananas spell, except this spell will give you even more experience and the peaches will restore more health!`,
+    ],
+    more: WARNING,
+});
+
 /** The statue that was: he brings one on to the next maze. */
 const talkToMazeGuardian: npcInteractionActionHandler = async ({ player, npc }) => {
     let another = false;
@@ -472,6 +492,7 @@ export default {
         { type: 'npc_interaction', npcs: 'rs:telekinetic_guardian', options: 'talk-to', walkTo: true, handler: talkToTelekineticGuardian },
         { type: 'npc_interaction', npcs: 'rs:enchantment_guardian', options: 'talk-to', walkTo: true, handler: talkToEnchantmentGuardian },
         { type: 'npc_interaction', npcs: 'rs:alchemy_guardian', options: 'talk-to', walkTo: true, handler: talkToAlchemyGuardian },
+        { type: 'npc_interaction', npcs: 'rs:graveyard_guardian', options: 'talk-to', walkTo: true, handler: talkToGraveyardGuardian },
         { type: 'npc_interaction', npcs: GUARDIAN, options: 'talk-to', walkTo: true, handler: talkToMazeGuardian },
         { type: 'npc_interaction', npcs: WARRIORS, options: 'talk-to', walkTo: true, handler: talkToWarrior },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: HATS, options: 'talk-to', handler: talkToHat },

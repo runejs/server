@@ -30,3 +30,18 @@ export const setItemSpellRule = (name: string, rule: ItemSpellRule): void => {
 
 export const itemSpellTakenOver = (player: Player, itemSpell: ItemSpell): boolean =>
     [...rules.values()].some(rule => rule(player, itemSpell));
+
+/** Bones to Bananas or Peaches, which is cast on whatever bones one has. */
+export type BonesSpell = Pick<ItemSpell, 'spell' | 'canCast' | 'cast'>;
+
+/** Takes the spell over: true when it has dealt with it. */
+export type BonesSpellRule = (player: Player, bonesSpell: BonesSpell) => boolean;
+
+const bonesRules = new Map<string, BonesSpellRule>();
+
+export const setBonesSpellRule = (name: string, rule: BonesSpellRule): void => {
+    bonesRules.set(name, rule);
+};
+
+export const bonesSpellTakenOver = (player: Player, bonesSpell: BonesSpell): boolean =>
+    [...bonesRules.values()].some(rule => rule(player, bonesSpell));

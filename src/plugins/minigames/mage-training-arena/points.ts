@@ -37,6 +37,13 @@ export const earn = (player: Player, kind: Kind, amount: number): number => {
     return points[kind] - before;
 };
 
+/** Takes points away, as many as there are. */
+export const lose = (player: Player, kind: Kind, amount: number): void => {
+    const { points } = keptOf(player);
+    points[kind] = Math.max(0, points[kind] - amount);
+    refreshHat(player, points);
+};
+
 /** "If you should choose to destroy your Pizazz Progress Hat, you will also lose all your Pizazz Points" (2334). */
 export const loseAll = (player: Player): void => {
     keptOf(player).points = none();

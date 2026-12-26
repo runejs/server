@@ -15,7 +15,7 @@ import { pickupRefused, staysWithPlayer } from '@plugins/items/item-rules';
 import { isTrailItem } from '@plugins/minigames/treasure-trails/scrolls';
 import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
 import * as data from '../../../../data/config/utility-spells.json';
-import { type CastAs, itemSpellTakenOver } from './item-spell-rules';
+import { type CastAs, type ItemSpell, bonesSpellTakenOver, itemSpellTakenOver } from './item-spell-rules';
 import { type Grab, grabTakenOver } from './telegrab-rules';
 
 /**
@@ -100,24 +100,29 @@ const castAs = (spell: UtilitySpell, { experience = spell.experience, runeless =
     runes: runeless ? {} : spell.runes,
 });
 
+/** The spell as a rule is given it: to ask for, and to cast with its look. */
+const forRule = (
+    player: Player,
+    spell: UtilitySpell,
+    look: { animation: number; graphic: number; sound: string | number },
+    pDelay: number,
+): Pick<ItemSpell, 'spell' | 'canCast' | 'cast'> => ({
+    spell: spell.key,
+    canCast: as => canCast(player, asCast(castAs(spell, as))),
+    cast: as => {
+        cast(player, castAs(spell, as), look.animation, look.graphic, look.sound);
+        skillTurnTaken(player, { work: 'spells' });
+        pause(player, pDelay);
+    },
+});
+
 /** Whether content deals with the spell on this item itself. */
 const takenOver = (
     { player, item, itemSlot }: MagicOnItemAction,
     spell: UtilitySpell,
     look: { animation: number; graphic: number; sound: string | number },
     pDelay: number,
-): boolean =>
-    itemSpellTakenOver(player, {
-        spell: spell.key,
-        item,
-        slot: itemSlot,
-        canCast: as => canCast(player, asCast(castAs(spell, as))),
-        cast: as => {
-            cast(player, castAs(spell, as), look.animation, look.graphic, look.sound);
-            skillTurnTaken(player, { work: 'spells' });
-            pause(player, pDelay);
-        },
-    });
+): boolean => itemSpellTakenOver(player, { ...forRule(player, spell, look, pDelay), item, slot: itemSlot });
 
 const keyOf = (itemId: number): string => findItem(itemId)?.key ?? '';
 
@@ -398,6 +403,9 @@ const chargeOrb =
         pause(player, 2);
     };
 
+/** Bones to Bananas' p_delay. */
+const BONES_DELAY = 2;
+
 /** Bones to Bananas: every bone held into a banana. */
 const bonesToBananas =
     (spell: UtilitySpell): buttonActionHandler =>
@@ -406,13 +414,14 @@ const bonesToBananas =
         if (player.delayManager.isDelayed()) {
             return;
         }
-        // Bones to Peaches is bought at the Mage Training Arena, which is not built.
+        // Bones to Peaches is bought at the Mage Training Arena.
         // UNVERIFIED (MF-17): until it is bought nothing is said; no source has the refusal
         const unlock = (spell as UtilitySpell & { unlock?: string }).unlock;
         if (unlock && !player.savedMetadata[unlock]) {
             return;
         }
-        if (!canCast(player, asCast(spell))) {
+        const convert = spell.converts![0];
+        if (bonesSpellTakenOver(player, forRule(player, spell, convert, BONES_DELAY)) || !canCast(player, asCast(spell))) {
             return;
         }
         const bones = gameId('rs:bones');
@@ -424,12 +433,11 @@ const bonesToBananas =
         if (skillTurnTaken(player, { work: 'spells' })) {
             return;
         }
-        const convert = spell.converts![0];
         for (const slot of slots) {
             player.inventory.set(slot, { itemId: gameId(convert.to), amount: 1 });
         }
         cast(player, spell, convert.animation, convert.graphic, convert.sound);
-        pause(player, 2);
+        pause(player, BONES_DELAY);
     };
 
 type BoltEnchantment = (typeof data.enchantBolts.bolts)[number];

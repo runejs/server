@@ -26,6 +26,8 @@ export interface Room {
     begin: (player: Player) => void;
     /** They are gone, or about to be. */
     end: (player: Player) => void;
+    /** What dying in it costs, where it costs anything. */
+    dies?: (player: Player) => void;
 }
 
 export const EXIT_PORTAL = 'rs:object/10782';

@@ -13,6 +13,7 @@ import { revive } from '@plugins/combat/core/death';
 import { onDestroyed } from '@plugins/items/item-rules';
 import { setTelegrabRule } from '@plugins/skills/magic/telegrab-rules';
 import { CHAMBER } from './chamber';
+import { GRAVEYARD } from './graveyard';
 import { isHat } from './hat';
 import { PLAYGROUND } from './playground';
 import { loseAll } from './points';
@@ -27,7 +28,7 @@ const DOORWAY = 'rs:object/10721';
 const DOORWAY_LIGHT = 3024;
 const DOORWAY_SOUND = 'rs:sound/light_beam_start';
 
-[THEATRE, CHAMBER, PLAYGROUND].forEach(addRoom);
+[THEATRE, CHAMBER, PLAYGROUND, GRAVEYARD].forEach(addRoom);
 
 const throughDoorway: objectInteractionActionHandler = ({ player, object, position: { x, y, level } }) => {
     // Two tiles in the one tick, from one side to the other
@@ -86,7 +87,9 @@ const left: areaLeaveActionHandler = ({ player, from }) => {
 
 /** "You will be teleported to the entrance and retain all the items you entered with" (2334). */
 const deathRules: playerDeathRulesActionHandler = ({ player, rules }) => {
-    if (roomAt(player.position)) {
+    const room = roomAt(player.position);
+    if (room) {
+        room.dies?.(player);
         rules.dropItems = false;
         rules.respawnAt = ENTRANCE.copy();
     }
