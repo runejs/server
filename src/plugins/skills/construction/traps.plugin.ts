@@ -97,7 +97,12 @@ const leapAside = (player: Player, { room, tile }: Laid): void => {
     }
 };
 
-/** human_plant_trap_hit_start, _loop and _end, and poh_plant_trap's pictures of the same. */
+/**
+ * human_plant_trap_hit_start, _loop and _end, and poh_plant_trap's pictures of the same (OSRS, rsprox 2885, five times): eight ticks, and at the last the movement is ended.
+ *
+ * UNVERIFIED (MF-176): that it is always four of the loop. Once of the five it was six (tick 2342), free at ten and tried again at fourteen; what makes it so is not to be
+ * seen there. More recordings of somebody caught would settle it.
+ */
 const VINE = { holds: 3636, held: 619, times: 4, ends: 3635, withers: 618, freeAfter: 8 };
 const entangle = async (player: Player, set: Laid): Promise<void> => {
     const { home } = set;
@@ -114,9 +119,14 @@ const entangle = async (player: Player, set: Laid): Promise<void> => {
         show(VINE.holds, VINE.held);
     }
     await activeWorld.ticks(1);
+    if (homeOf(player) !== home) {
+        return;
+    }
+    show(VINE.ends, VINE.withers);
+    heard(set, TRAPS.tangle_vine.avoided.sound);
+    await activeWorld.ticks(VINE.freeAfter - VINE.times - 1);
     if (homeOf(player) === home) {
-        show(VINE.ends, VINE.withers);
-        heard(set, TRAPS.tangle_vine.avoided.sound);
+        player.stopAnimation();
     }
 };
 
@@ -200,8 +210,10 @@ watchDungeons({
             if (!set || isDying(player) || player.lock.locked || now < (due.get(player) ?? 0)) {
                 continue;
             }
-            due.set(player, now + TRAPS[set.kind].again);
-            (statRandom(player.skills.getLevel('agility'), ...AVOIDED_OF_256) ? avoid : spring)(player, set);
+            const { again, sprung } = TRAPS[set.kind];
+            const avoids = statRandom(player.skills.getLevel('agility'), ...AVOIDED_OF_256);
+            due.set(player, now + (avoids ? again : (sprung.again ?? again)));
+            (avoids ? avoid : spring)(player, set);
         }
     },
 });

@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { SeededRandomSource } from '@engine/util/rng';
 import { isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { homeOf } from '@plugins/skills/construction/home';
 import { GROUND_PLANE, type OwnedHouse } from '@plugins/skills/construction/owned-house';
@@ -27,7 +28,7 @@ describe("a house's challenge mode", () => {
         demon: { thing: 13378, npc: 3593 },
         skeleton: { thing: 13366, npc: 3581 },
     };
-    const Anim = { pulls: 3611, falls: 1950, lands: 3640, leaps: 3627, caught: 3630 };
+    const Anim = { pulls: 3611, falls: 1950, lands: 3640, leaps: 3627, caught: 3630, entwined: { start: 3634, held: 3636, ends: 3635 } };
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -172,6 +173,48 @@ describe("a house's challenge mode", () => {
             expect(did(wanted)).toBe(true);
         }
         played.mockRestore();
+    }, 600_000);
+
+    it('has a vine that holds whom it catches for eight ticks, and tries them again four later', async () => {
+        const { pieces } = house().rooms.find(({ kind }) => kind === 'corridor')!;
+        const { self } = guest;
+        // Whoever fails every roll
+        const dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.9999);
+        self.skills.setLevel('agility', 1);
+        const did: string[] = [];
+        let tick = -1;
+        const played = jest.spyOn(self, 'playAnimation').mockImplementation(animation => {
+            if (tick < 0 && animation === Anim.entwined.start) {
+                tick = 0;
+            }
+            did.push(`${animation}@${tick}`);
+        });
+        const stopped = jest.spyOn(self, 'stopAnimation').mockImplementation(() => void did.push(`ended@${tick}`));
+        try {
+            pieces.trap_1 = 'tangle_vine';
+            await guest.standIn(Below.corridor, { x: 3, y: 5 });
+            for (let waited = 0; tick < 0 && waited < 12; waited++) {
+                await time.advance(1);
+            }
+            expect(tick).toBe(0);
+            did.splice(0, did.length - 1);
+            let free: number | undefined;
+            while (tick < 12) {
+                tick++;
+                await time.advance(1);
+                free ??= self.delayManager.isDelayed() ? undefined : tick;
+            }
+            const { start, held, ends } = Anim.entwined;
+            expect(did).toEqual([`${start}@0`, ...[1, 2, 3, 4].map(at => `${held}@${at}`), `${ends}@5`, 'ended@8', `${start}@12`]);
+            expect(free).toBe(8);
+        } finally {
+            [dice, played, stopped].forEach(spy => spy.mockRestore());
+            pieces.trap_1 = 'man_trap';
+            self.skills.setLevel('agility', 99);
+        }
+        // Off it, and out of what it began last
+        await guest.standIn(Below.corridor, { x: 3, y: 6 });
+        await time.advance(10);
     }, 600_000);
 
     it('has a door that is locked to a guest till they force it, and open to its owner', async () => {
