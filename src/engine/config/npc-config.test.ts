@@ -2,10 +2,17 @@ import { mkdtempSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { ModError } from '@engine/mods/manifest';
-import { type NpcPresetConfiguration, type NpcServerConfig, loadNpcConfigurations, resolveNpcExtends } from './npc-config';
-import { NATIVE_NPC_COUNT, NpcRegistry } from './npc-registry';
 import { kindRefResolver } from './cache-refs';
 import { KindRegistry } from './kind-registries';
+import {
+    type NpcCombatServerConfig,
+    type NpcPresetConfiguration,
+    type NpcServerConfig,
+    loadNpcConfigurations,
+    npcSoundProblems,
+    resolveNpcExtends,
+} from './npc-config';
+import { NATIVE_NPC_COUNT, NpcRegistry } from './npc-registry';
 
 const presets: NpcPresetConfiguration = {
     'rs:knight_base': {
@@ -54,6 +61,22 @@ describe('resolveNpcExtends', () => {
     it('survives a preset that extends itself', () => {
         const looping: NpcPresetConfiguration = { 'rs:loop': { extends: 'rs:loop', killable: true, metadata: {} } };
         expect(resolveNpcExtends({ extends: 'rs:loop', metadata: {} }, looping).killable).toBe(true);
+    });
+});
+
+describe('npcSoundProblems', () => {
+    const problemsOf = (combat: object): string[] => npcSoundProblems('rs:goblin', combat as NpcCombatServerConfig);
+
+    it('finds nothing wrong with sounds heard 1 to 15 tiles off, 255 cycles late at most', () => {
+        expect(problemsOf({ death_heard: 15, attacks: [{ sound_radius: 1, sound_delay: 255 }, { impact_sound_radius: 10 }] })).toEqual([]);
+        // The target's own sound is no sound at a tile, and may be later
+        expect(problemsOf({ attacks: [{ sound_delay: 300 }] })).toEqual([]);
+    });
+
+    it('refuses what the packet cannot say, of an attack, of the one that comes with it, and of a death', () => {
+        expect(problemsOf({ death_heard: 16 })).toHaveLength(1);
+        expect(problemsOf({ attacks: [{ sound_radius: 20 }, { along: { impact_sound_radius: 0 } }] })).toHaveLength(2);
+        expect(problemsOf({ attacks: [{ sound_radius: 10, sound_delay: 256 }] })).toHaveLength(1);
     });
 });
 

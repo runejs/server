@@ -1,9 +1,12 @@
 import { gameId } from '@engine/config/item-keys';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
+import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
-import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { Position } from '@engine/world/position';
+import { combatStateOf, hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { tilesApart } from '@plugins/minigames/pest-control/data';
+import * as creatures from '@plugins/minigames/pest-control/creatures';
+import { type CreatureKind, tilesApart } from '@plugins/minigames/pest-control/data';
 import { type PestControlGame, gameOf } from '@plugins/minigames/pest-control/game';
 import { pointsOf } from '@plugins/minigames/pest-control/points';
 import { serverConfig } from '@server/game/game-server';
@@ -21,10 +24,14 @@ import { walkOnFoot } from './util/walk-on-foot';
  * comes out of its portals, a gate, a blow, a repair, a tower, a death, the portals destroyed for a point and coins, a game that ends over
  * a fallen player, and one lost with the Void Knight.
  *
+ * What comes out of the portals is spinners, who stay beside them, until something is to be fought, for a gate that a ravager has torn down
+ * opens for nobody; and ravagers from the first portal's fall on, for two shooters that hunt a player of 70 hitpoints without armour kill them.
+ *
  * By hand is what would take minutes: a portal's or the knight's hitpoints brought down, a barricade broken, and the player struck dead; and
  * the knight is kept whole while other things are looked at, for one player does not keep the creatures from him.
  */
 describe('Pest Control', () => {
+    const anyCreature = creatures.nextCreature;
     const OUTSIDE = { x: 2657, y: 2639 };
     const LANDER = '2661,2639';
     const DEPARTURE = 500;
@@ -82,6 +89,17 @@ describe('Pest Control', () => {
         await until('sailing', () => gameOf(self()) !== undefined, DEPARTURE + 5);
         await readOn('You must defend the Void Knight while the portals are unsummoned.');
     };
+    const next = jest.spyOn(creatures, 'nextCreature');
+    /** Has nothing but this come out of the portals, and what is on the island gone. */
+    const lets = (kind: CreatureKind, npc: string, huntsPlayers = false): void => {
+        next.mockReturnValue({ kind, strength: 0, npc, huntsPlayers });
+        clearTheIsland();
+    };
+    const clearTheIsland = (): void => {
+        for (const { npc } of gameOf(self())?.living() ?? []) {
+            dealDamage(npc, { damage: hitpointsOf(npc) });
+        }
+    };
     const destroyPortals = (): void => {
         for (const portal of game().portalsLeft()) {
             dealDamage(portal, { damage: hitpointsOf(portal), source: self() });
@@ -109,6 +127,7 @@ describe('Pest Control', () => {
     }, 180_000);
 
     afterAll(async () => {
+        next.mockRestore();
         await scene.destroy();
     });
 
@@ -136,6 +155,7 @@ describe('Pest Control', () => {
     }, 120_000);
 
     it('sails after five minutes, and the Squire says what is wanted', async () => {
+        lets('spinner', 'rs:spinner');
         await sail();
         expect(self().position.x).toBeGreaterThanOrEqual(2656);
         expect(self().position.x).toBeLessThanOrEqual(2659);
@@ -162,6 +182,10 @@ describe('Pest Control', () => {
     }, 200_000);
 
     it('has portals that let out no more than five creatures for the one player, and blows on them count', async () => {
+        clearTheIsland();
+        next.mockReset();
+        next.mockImplementation(anyCreature);
+        await time.advance(2);
         await until('something to fight', () => game().living().length > 0);
         expect(game().living().length).toBeLessThanOrEqual(5);
         for (let tries = 0; tries < 8 && game().damageOf(self()) === 0; tries++) {
@@ -213,6 +237,7 @@ describe('Pest Control', () => {
 
     it('is won with the last portal, for a point and coins', async () => {
         const coins = held('rs:coins');
+        lets('ravager', 'rs:ravager');
         keepTheKnight();
         const [first] = game().portalsLeft();
         await walkOnFoot(player, time, { x: first.position.x + 1, y: first.position.y + 1 }, 4);
@@ -261,12 +286,52 @@ describe('Pest Control', () => {
         expect(self().position).toMatchObject(OUTSIDE);
     }, 300_000);
 
+    it('has shooters of two looks: the one is after players who never struck it, the other after the Void Knight', async () => {
+        const NEAR = 6;
+        const near = (key: string): Npc[] =>
+            game()
+                .living()
+                .map(({ npc }) => npc)
+                .filter(npc => npc.key === key && tilesApart(npc.position, self().position) <= NEAR);
+        const isAfter = (npc: Npc, whom: Actor): boolean => combatStateOf(npc).target === whom;
+        lets('torcher', 'rs:torcher:3753');
+        await sail();
+        // By hand: to a portal is a walk of half a minute, and they are not to be met on the way
+        const [{ position }] = game().portalsLeft();
+        self().teleport(new Position(position.x + 5, position.y + 1), true, true);
+        await until('one of the second look', () => near('rs:torcher:3753').length > 0, 60);
+        const [passer] = near('rs:torcher:3753');
+        await until('it is after the knight', () => isAfter(passer, game().voidKnight), 4);
+        for (let tick = 0; tick < 6; tick++) {
+            keepTheKnight();
+            expect(isAfter(passer, self())).toBe(false);
+            await time.advance(1);
+        }
+        lets('torcher', 'rs:torcher', true);
+        await until('one of the first look', () => near('rs:torcher').length > 0, 60);
+        const [hunter] = near('rs:torcher');
+        await until('it is after the player', () => isAfter(hunter, self()), 4);
+        expect(game().damageOf(self())).toBe(0);
+
+        // The game ends with a bolt of its in the air: it is lost, and the Squire's words stay until they are read
+        const [points, whole] = [pointsOf(self()), maxHitpointsOf(self())];
+        dealDamage(self(), { damage: 5, source: hunter, delay: 4 });
+        destroyPortals();
+        await time.advance(6);
+        expect(gameOf(self())).toBeUndefined();
+        expect(hitpointsOf(self())).toBe(whole);
+        await readOn("We've awarded you one Void Knight Commendation point.");
+        expect(pointsOf(self())).toBe(points + 1);
+        lets('ravager', 'rs:ravager');
+    }, 300_000);
+
     it('is lost with the Void Knight', async () => {
+        const points = pointsOf(self());
         await sail();
         dealDamage(game().voidKnight, { damage: 200 });
         await time.advance(4);
         expect(self().position).toMatchObject(OUTSIDE);
         await readOn('The Void Knight was killed, another of our Order has fallen and that Island is lost.');
-        expect(pointsOf(self())).toBe(2);
+        expect(pointsOf(self())).toBe(points);
     }, 300_000);
 });

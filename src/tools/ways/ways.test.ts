@@ -8,7 +8,7 @@ import { type Landing, landingsGone } from './landings';
 import { isDoor, isPassage, isWay } from './options';
 import { type ShutIn, leadsFromEach, neverHome, reasonsGone, together, trapsWithoutReason } from './out';
 import { type Standing, isResource } from './standing';
-import { otherAnswers } from './traveller';
+import { maySetOut, otherAnswers } from './traveller';
 
 const at = (key: string, x: number, y: number): Standing => ({ key, name: key, at: { x, y, level: 0 } });
 const LAIR = '35_73 The lair';
@@ -89,6 +89,18 @@ describe('the ways', () => {
     it('are tried from each side of an object, but from no corner', () => {
         const around = [0, 1, 2].flatMap(x => [0, 1, 2].map(y => ({ x, y, level: 0 })));
         expect(sidesOf(around).map(side => side.map(({ x, y }) => [x, y]))).toEqual([[[1, 0]], [[1, 2]], [[0, 1]], [[2, 1]], [[1, 1]]]);
+    });
+});
+
+describe('who sets out', () => {
+    const LUMBRIDGE = { x: 3222, y: 3222, level: 0 };
+    const [ROOM, CITY_SIDE] = [5175, 5177].map(y => ({ x: 2399, y, level: 0 }));
+
+    it('goes with any number of others, but alone to the Fight Pit, where two are a round', () => {
+        expect(maySetOut(LUMBRIDGE, [LUMBRIDGE, ROOM])).toBe(true);
+        expect(maySetOut(CITY_SIDE, [LUMBRIDGE])).toBe(true);
+        expect(maySetOut(CITY_SIDE, [LUMBRIDGE, ROOM])).toBe(false);
+        expect(maySetOut(ROOM, [CITY_SIDE])).toBe(false);
     });
 });
 

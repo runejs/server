@@ -18,11 +18,13 @@ jest.mock('@engine/world', () => ({ activeWorld: { findNearbyPlayers: () => near
 jest.mock('@engine/world/map/line-of-sight', () => ({ hasLineOfSight: (...args: unknown[]) => mockSight(...args) }));
 jest.mock('@engine/util/rng', () => ({ random: () => 0, randomBetween: (min: number) => min }));
 
+const WORLD = { instanceId: 'global' };
+
 const scorpion = () => {
     const built = createCombatActor('npc', 'rs:scorpion');
     Object.assign(built.actor, {
         combatLevel: 14,
-        instance: { instanceId: 'global' },
+        instance: WORLD,
         exists: true,
         initialPosition: new Position(3200, 3200, 0),
     });
@@ -33,6 +35,7 @@ const player = (x: number, y: number, combatLevel = 3) => {
     const built = createCombatActor('player');
     built.actor.position = new Position(x, y, 0);
     Object.assign(built.actor.skills, { getCombatLevel: () => combatLevel });
+    Object.assign(built.actor, { instance: WORLD });
     return built;
 };
 
@@ -65,7 +68,7 @@ describe('a scorpion hunting', () => {
         mockSight.mockReturnValueOnce(false);
 
         expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(0);
-        expect(mockSight).toHaveBeenLastCalledWith(behindWall.position, npc.actor.position, 1, 1, { instanceId: 'global' });
+        expect(mockSight).toHaveBeenLastCalledWith(behindWall.position, npc.actor.position, 1, 1, WORLD);
         expect(huntTargets(npc.actor as unknown as Npc, 3)).toHaveLength(1);
     });
 

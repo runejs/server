@@ -1,4 +1,4 @@
-import { randomUUID } from 'crypto';
+import { createHash, randomUUID } from 'crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { logger } from '@runejs/common';
@@ -14,8 +14,9 @@ import { serverConfig } from '@server/game/game-server';
  * 2. a small file with the round and its names is put in place. From here on the new ones count, and before it the old ones, all of them;
  * 3. each new one takes the old one's place, and the small file goes.
  *
- * Who finds the small file, at a start or before anything is read or written here, finishes 3 first ({@link finishSaves}). All of it happens in one turn of the
- * server, so within it nobody sees anything between. Nothing is forced onto the disk (no fsync), as it never was: this is for a server that stops, not for
+ * Who finds the small file, at a start or before anything is read or written here, finishes 3 first ({@link finishSaves}), but never over a save that is not the
+ * one it was to replace: a server of before these rounds may have run in between, and knows nothing of them, or somebody has put a save back by hand. All
+ * of it happens in one turn of the server, so within it nobody sees anything between. Nothing is forced onto the disk (no fsync), as it never was: this is for a server that stops, not for
  * the power going.
  */
 
@@ -28,7 +29,20 @@ const saveFile = (username: string): string => join(saveDirectory(), `${username
 interface Round {
     round: string;
     names: string[];
+    /**
+     * What stood in each one's place as the round was written ({@link printOf}): only that may be replaced. By what is in it, and not by a time or a count: a
+     * backup put back has a new time, and an older server counts nothing. One that could not be read is not in it, nor is any of a round of before this.
+     */
+    over?: Record<string, string>;
 }
+const NO_SAVE = 'none';
+/** What tells one state of a player's save from another. */
+const printOf = (username: string): string => {
+    const file = saveFile(username);
+    return existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : NO_SAVE;
+};
+/** Whether somebody has written this player's save since the round was: another server, or a person. */
+const writtenSince = (username: string, { over }: Round): boolean => over?.[username] !== undefined && over[username] !== printOf(username);
 const besideIt = (username: string, { round }: Round): string => `${saveFile(username)}.${round}.new`;
 const LEFT_BESIDE = /\.json\.[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\.new$/;
 /** In the folder of the world's own files, for beside the saves every name is a player's. */
@@ -56,8 +70,12 @@ const putInPlace = (file: string, content: string): void => {
     renameSync(`${file}.new`, file);
 };
 
-/** Puts the saves of a decided round in their places, those that are not there yet. What cannot be is still to be done, and counts all the same. */
-export const finishSaves = (): void => {
+/**
+ * Puts the saves of the decided rounds in their places, those that are not there yet. What cannot be is still to be done, and counts all the same. One
+ * whose place has been written since is put aside.
+ * @param justDecided The round that was decided in this very turn: nobody can have written since.
+ */
+const finish = (justDecided?: string): void => {
     const rounds = unfinished();
     if (!rounds.length) {
         return;
@@ -71,6 +89,14 @@ export const finishSaves = (): void => {
                 continue;
             }
             try {
+                if (round.round !== justDecided && writtenSince(username, round)) {
+                    const aside = `${saveFile(username)}.${round.round}.passed-over`;
+                    renameSync(from, aside);
+                    logger.error(
+                        `${username}'s save has been written since the one that was to replace it, which is put aside in ${aside}: an older server has run in between, or somebody has put a save back. Whatever they gave or got in the minute before that may be with both, or with neither.`,
+                    );
+                    continue;
+                }
                 renameSync(from, saveFile(username));
             } catch (error) {
                 whole = false;
@@ -85,12 +111,15 @@ export const finishSaves = (): void => {
     }
 };
 
+export const finishSaves = (): void => finish();
+
 /** Where a player's save is: in its place, or beside it still if that could not be had. */
 const placeOf = (username: string): string => {
     finishSaves();
     const name = username.toLowerCase();
     const waiting = unfinished().filter(({ names }) => names.includes(name));
-    return waiting.map(round => besideIt(name, round)).findLast(existsSync) ?? saveFile(name);
+    const beside = waiting.findLast(round => existsSync(besideIt(name, round)) && !writtenSince(name, round));
+    return beside ? besideIt(name, beside) : saveFile(name);
 };
 
 export const saveExists = (username: string): boolean => existsSync(placeOf(username));
@@ -120,18 +149,23 @@ export const writeSave = (username: string, content: string): boolean => {
 /** Writes these saves, by name, all of them or none. */
 export const writeTogether = (saves: Map<string, string>): boolean => {
     const names = [...saves.keys()].map(username => username.toLowerCase());
-    const round: Round = { round: randomUUID(), names };
+    const round: Round = { round: randomUUID(), names, over: {} };
     try {
         finishSaves();
+        for (const name of names) {
+            try {
+                round.over![name] = printOf(name);
+            } catch (error) {
+                logger.error(`${saveFile(name)} cannot be read, and will be replaced by whatever it is then.`);
+                logger.error(error);
+            }
+        }
         mkdirSync(dirname(deciding()), { recursive: true });
         for (const [username, content] of saves) {
             writeFileSync(besideIt(username, round), content);
         }
         // Of an older round only those count still that are not in this one
-        const older = unfinished().map(({ round: number, names: before }) => ({
-            round: number,
-            names: before.filter(name => !names.includes(name)),
-        }));
+        const older = unfinished().map(each => ({ ...each, names: each.names.filter(name => !names.includes(name)) }));
         putInPlace(deciding(), JSON.stringify([...older.filter(({ names: left }) => left.length), round], null, 4));
     } catch (error) {
         logger.error(`${names.length} saves could not be written together: the ones before them stay.`);
@@ -142,7 +176,7 @@ export const writeTogether = (saves: Map<string, string>): boolean => {
         return false;
     }
     try {
-        finishSaves();
+        finish(round.round);
     } catch (error) {
         // Decided all the same: whoever comes next finishes it
         logger.error(error);

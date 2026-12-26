@@ -3,6 +3,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { World } from '@engine/world/world';
 import { logger } from '@runejs/common';
+import { isOutOfSight } from './out-of-sight';
 
 const playerInteractionPacket = (player: Player, packet: PacketData) => {
     const { buffer, packetId } = packet;
@@ -26,10 +27,8 @@ const playerInteractionPacket = (player: Player, packet: PacketData) => {
     }
 
     const position = otherPlayer.position;
-    const distance = Math.floor(position.distanceBetween(player.position));
 
-    // Too far away
-    if (distance > 16) {
+    if (isOutOfSight(player, position)) {
         return;
     }
 

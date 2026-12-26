@@ -3,6 +3,8 @@ export const isWay = (option: string, name = ''): boolean =>
     (/^chop/.test(option) && /vine/i.test(name)) ||
     // Draynor Manor's: some bookcase is a door
     (option === 'search' && name === 'Bookcase') ||
+    // Under Taverley a wall is one (Scorpion Catcher)
+    (option === 'search' && name === 'Old wall') ||
     /^(climb|go|walk|jump|swing|squeeze|crawl|step|pass|cross|enter|exit|leave|board|ascend|descend|slide|balance|dive|push|pull|operate|use-(ladder|stairs|lift|lever)|teleport|travel|sail)\b/.test(
         option,
     );
