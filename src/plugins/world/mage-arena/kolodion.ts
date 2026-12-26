@@ -127,6 +127,17 @@ const appear = (npc: Npc, form: Form): void => {
     }
 };
 
+/** What he appears with is broken off two ticks on, and he speaks and strikes from the next (OSRS 3344, his four forms, t3837 to t3867). */
+const IS_UP_AFTER = 2;
+const STRIKES_AFTER = 1;
+
+/** It has to be ended, and in a tick of its own: the client leaves it for no cast, which counts for less, and would show none until it is over. */
+const standsUp = async (npc: Npc): Promise<void> => {
+    await schedule(IS_UP_AFTER);
+    npc.stopAnimation();
+    await schedule(STRIKES_AFTER);
+};
+
 const fight = (npc: Npc, player: Player): void => {
     npc.face(player, false, false, false);
     turnOn(npc, player, { leash: 20 });
@@ -158,10 +169,15 @@ export const startDuel = async (player: Player, kolodion: Npc): Promise<void> =>
     await schedule(2);
     const npc = await activeWorld.spawnNpc(form.key, FORM_SPAWN.clone(), 'WEST', 0, player.instance, { respawn: false });
     duels.set(player, npc);
-    if (stage !== ArenaStage.Started) {
+    if (stage === ArenaStage.Started) {
+        await schedule(2);
+    } else {
         appear(npc, form);
+        await standsUp(npc);
     }
-    await schedule(2);
+    if (duels.get(player) !== npc) {
+        return;
+    }
     npc.say(stage === ArenaStage.Started ? form.line : RETURN_LINE);
     fight(npc, player);
 };
@@ -203,7 +219,10 @@ export const formBeaten = async (npc: Npc, player: Player): Promise<void> => {
     }
     duels.set(player, current);
     appear(current, next);
-    await schedule(1);
+    await standsUp(current);
+    if (duels.get(player) !== current) {
+        return;
+    }
     current.say(next.line);
     fight(current, player);
 };
