@@ -861,7 +861,8 @@ export class OutboundPacketHandler {
 
     public updateSkill(skillId: number, level: number, exp: number): void {
         const packet = new Packet(34);
-        packet.put(level);
+        // One byte: a scene's player with thousands of hitpoints is shown 255
+        packet.put(Math.min(level, 255));
         packet.put(skillId);
         // Experience is kept to the fraction (a hit gives a third of a point to hitpoints); the client shows whole points
         packet.put(Math.floor(exp), 'INT', 'LITTLE_ENDIAN');
