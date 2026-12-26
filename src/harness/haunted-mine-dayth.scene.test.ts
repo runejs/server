@@ -26,6 +26,7 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
         pickaxe: 1611,
         back: 1601,
         fades: 1598,
+        falls: 1597,
         hurt: 1599,
         cut: 3220,
     } as const;
@@ -146,7 +147,6 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             let fled = 0;
             let faded = false;
             let chased = 0;
-            // Not a click more once he falls: it would shut the box that comes of it
             for (let turn = 0; turn < 1500 && his() && !isDying(his()!); turn++) {
                 whole();
                 const ghost = his()!;
@@ -179,6 +179,11 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             const flights = fades.map(tick => comes.find(back => back > tick)! - tick);
             expect(flights.length).toBeGreaterThanOrEqual(3);
             expect(flights.filter(ticks => ticks < 11 || ticks > 18)).toEqual([]);
+            // The blow, and a tick on his fall and the box together (t6008, 6009): he does not wait for it to be read
+            for (let wait = 0; wait < 4 && !(await walker.isTalking()); wait++) {
+                await walker.step();
+            }
+            expect(since(from, [Sound.falls])).toHaveLength(1);
             expect(await walker.outcome()).toContain('As you make the killing strike, the machinery within the room falls silent.');
             expect(await stage()).toBe(9);
             const silent = scene.world.currentTick;

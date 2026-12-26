@@ -412,18 +412,21 @@ export const daythIsHit: combatHitActionHandler = ({ target }) => {
     }
 };
 
-export const daythIsBeaten: npcDefeatActionHandler = async ({ npc }) => {
-    const fight = fightOf(npc);
-    if (!fight || fight.isOver) {
-        return;
-    }
-    fight.isOver = true;
-    const { player } = fight;
+const fallsSilent = async (player: Player): Promise<void> => {
     const isDone = evenIfTheyLeave(player, () => reach(player, Stage.beatDayth));
     await activeWorld.ticks(1);
     isDone();
     if (isOnline(player)) {
         await dialogue([player], [text => 'As you make the killing strike, the machinery within the room falls silent.']);
+    }
+};
+
+/** He falls in the tick the box opens (t6009): nothing here is waited for, or he would stand until it is read. */
+export const daythIsBeaten: npcDefeatActionHandler = ({ npc }) => {
+    const fight = fightOf(npc);
+    if (fight && !fight.isOver) {
+        fight.isOver = true;
+        void fallsSilent(fight.player);
     }
 };
 
