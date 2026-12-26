@@ -87,8 +87,24 @@ const talkToLunderwin = async ({ player, npc }: NpcInteractionAction): Promise<v
 export default {
     pluginId: 'rs:zanaris_market_folk',
     hooks: [
-        { type: 'npc_interaction', npcs: RING_FAIRY, options: 'talk-to', walkTo: true, handler: ({ player }) => askToLeave(player) },
+        {
+            type: 'npc_interaction',
+            npcs: RING_FAIRY,
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
+            handler: ({ player }) => askToLeave(player),
+        },
         { type: 'object_interaction', objectIds: RING, options: 'use', walkTo: true, handler: ({ player }) => askToLeave(player) },
-        { type: 'npc_interaction', npcs: 'rs:lunderwin', options: 'talk-to', walkTo: true, handler: talkToLunderwin },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:lunderwin',
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
+            handler: talkToLunderwin,
+        },
     ],
 } satisfies ContentPlugin;

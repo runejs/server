@@ -78,7 +78,16 @@ export default {
         shopkeeperTalk('rs:tzhaar_hur_tel', trades(HUR_EXPLAINS)),
         shopkeeperTalk('rs:tzhaar_hur_lek', trades(HUR_EXPLAINS)),
         shopkeeperTalk('rs:tzhaar_mej_roh', trades(MEJ_EXPLAINS)),
-        { type: 'npc_interaction', npcs: BANKER, options: 'talk-to', walkTo: true, approachRange: ACROSS_THE_BOOTH, handler: banks },
-        { type: 'npc_interaction', npcs: GUARDS, options: 'talk-to', walkTo: true, handler: guards },
+        {
+            type: 'npc_interaction',
+            npcs: BANKER,
+            options: 'talk-to',
+            walkTo: true,
+            approachRange: ACROSS_THE_BOOTH,
+            priority: -20,
+            mayPass: true,
+            handler: banks,
+        },
+        { type: 'npc_interaction', npcs: GUARDS, options: 'talk-to', walkTo: true, priority: -20, mayPass: true, handler: guards },
     ],
 } satisfies ContentPlugin;

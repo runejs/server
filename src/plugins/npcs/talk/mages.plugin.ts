@@ -271,9 +271,25 @@ const malignius = async ({ player, npc }: NpcInteractionAction): Promise<void> =
 export default {
     pluginId: 'rs:mages_talk',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:zandar_horfyre', options: 'talk-to', walkTo: true, handler: zandar },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:zandar_horfyre',
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
+            handler: zandar,
+        },
         plainTalk('rs:wizard:1263', armourMaker),
-        { type: 'npc_interaction', npcs: 'rs:malignius_mortifer', options: 'talk-to', walkTo: true, handler: malignius },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:malignius_mortifer',
+            options: 'talk-to',
+            walkTo: true,
+            priority: -20,
+            mayPass: true,
+            handler: malignius,
+        },
         {
             type: 'item_on_npc',
             npcs: 'rs:malignius_mortifer',
