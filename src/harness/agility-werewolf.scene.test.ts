@@ -3,6 +3,8 @@ import { equipmentIndex } from '@engine/config/item-config';
 import { questMap } from '@engine/plugins/loader';
 import type { Quest } from '@engine/world/actor/player/quest';
 import { Position } from '@engine/world/position';
+import { PLAYER_RESPAWN } from '@plugins/combat/core/death';
+import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -251,4 +253,26 @@ describe('the Werewolf agility course', () => {
         expect(xp() - before).toBeCloseTo(190);
         expect(self().inventory.has(id('rs:stick'))).toBe(false);
     });
+
+    it('lets nobody die on the slide: they land, fall, and stay where they come back', async () => {
+        await put(3529, 9911);
+        await clickInView(player, time, await object(5139, 3528, 9911), 'Teeth-grip');
+        for (let tick = 0; tick < 12 && self().position.y === 9911; tick++) {
+            await time.advance(1);
+        }
+        expect(self().position.y).toBe(9905);
+        // As poison would
+        dealDamage(self(), { damage: 99, atOnce: true });
+        const way: string[] = [];
+        for (let tick = 0; tick < 30; tick++) {
+            await time.advance(1);
+            way.push(where());
+        }
+        const landed = way.lastIndexOf('3528,9873,0') === -1 ? way.lastIndexOf('3529,9873,0') : way.lastIndexOf('3528,9873,0');
+        expect(landed).toBeGreaterThanOrEqual(0);
+        // Three ticks standing, four lying; then where the dead come back, and nowhere else for the rest of it
+        const after = new Set(way.slice(landed + 1));
+        expect(after.size).toBe(1);
+        expect([...after][0]).toBe([PLAYER_RESPAWN.x, PLAYER_RESPAWN.y, PLAYER_RESPAWN.level].join());
+    }, 60_000);
 });

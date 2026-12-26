@@ -101,6 +101,12 @@ export const die = async (
     }
     state.dying = true;
     state.target = null;
+    if (isPlayer(actor) && actor.lock.holdsOffDeath) {
+        await actor.lock.whenDeathMay();
+        if (actor.hasLeft) {
+            return;
+        }
+    }
     // A cutscene or encounter holding a dying player lets go, so that the respawn can take them away; and nothing they carry can be
     // eaten, put away or dropped until it has
     let hold: Hold | undefined;

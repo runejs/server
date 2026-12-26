@@ -330,6 +330,8 @@ export class Player extends Actor {
         playerChunk.addPlayer(this);
 
         this.outgoingPackets.updateCurrentMapChunk();
+        // The client keeps a script's camera, and any swaying, over a logout. The game sends this at login too (147 of 501 OSRS recordings)
+        this.outgoingPackets.resetCamera();
         this.outgoingPackets.chatboxMessage(this.savedMetadata.welcome ?? 'Welcome to RuneJS.');
 
         for (const item of this.equipment.items) {

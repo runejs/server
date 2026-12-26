@@ -28,6 +28,12 @@ export interface HoldOptions {
      * spell's drain or freeze is applied as it is cast, not as it lands, so this does not stop it.
      */
     unhurt?: boolean;
+    /**
+     * Whether a death waits until the hold is let go. A cutscene's does unless told otherwise: the script that has the player goes on moving
+     * them, wherever they are by then, so they fall once it is over, as Lost City's engine runs a death only for a player no script has
+     * (Player.canAccess). One that stops by itself when it is broken says no.
+     */
+    deathWaits?: boolean;
 }
 
 /** Why a hold was broken rather than released by whoever put it up. */
@@ -98,6 +104,7 @@ export interface InboundRequest {
 }
 
 interface BreakableHold extends Hold {
+    readonly deathWaits: boolean;
     break(reason: HoldBreak): void;
 }
 
@@ -107,6 +114,8 @@ interface BreakableHold extends Hold {
  */
 export class PlayerLock {
     private readonly holds = new Set<BreakableHold>();
+    /** Deaths that wait for the last hold in their way. */
+    private waiting: (() => void)[] = [];
 
     public hold(kind: HoldKind, options: HoldOptions = {}): Hold {
         const holds = this.holds;
@@ -118,12 +127,18 @@ export class PlayerLock {
             message: options.message ?? DEFAULT_MESSAGES[kind],
             logoutMessage: options.logoutMessage ?? options.message ?? DEFAULT_MESSAGES[kind],
             unhurt: options.unhurt ?? false,
+            deathWaits: options.deathWaits ?? kind === 'cutscene',
             get held() {
                 return held;
             },
             release: () => {
                 held = false;
                 holds.delete(hold);
+                if (!this.holdsOffDeath) {
+                    for (const goesOn of this.waiting.splice(0)) {
+                        goesOn();
+                    }
+                }
             },
             onBroken: listener => {
                 listeners.push(listener);
@@ -149,6 +164,16 @@ export class PlayerLock {
         for (const hold of [...this.holds]) {
             hold.break(reason);
         }
+    }
+
+    /** Whether a script has the player that a death waits for. */
+    public get holdsOffDeath(): boolean {
+        return [...this.holds].some(hold => hold.deathWaits);
+    }
+
+    /** Resolves as the last such script lets go, or as the player leaves the world: ask {@link holdsOffDeath} first. */
+    public whenDeathMay(): Promise<void> {
+        return new Promise(resolve => this.waiting.push(resolve));
     }
 
     public has(kind: HoldKind): boolean {

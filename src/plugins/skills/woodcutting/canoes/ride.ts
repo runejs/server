@@ -98,6 +98,8 @@ export const ride = async (player: Player, { seat, ticks, scenery }: Ride, type:
             // The landing is seen half lit first (7nkqivu7CmY, 0:57, and l3pv7PYFCrk, both of 2007; recording 1710, tick 6887)
             void lighten(player);
         } else {
+            player.stopAnimation();
+            player.camera.reset();
             setDarkness(player, 0);
         }
         player.outgoingPackets.setMinimapState(MinimapState.NORMAL);

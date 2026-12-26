@@ -132,4 +132,31 @@ describe('PlayerLock', () => {
         expect(lock.confined).toBe(false);
         expect(lock.mayStandOn(new Position(15, 12, 0))).toBe(true);
     });
+
+    it("keeps a death waiting for the last cutscene's hold, but for one that stops by itself", async () => {
+        const lock = new PlayerLock();
+        const [first, second] = [lock.hold('cutscene'), lock.hold('cutscene')];
+        const waited = jest.fn();
+        void lock.whenDeathMay().then(waited);
+        first.release();
+        await Promise.resolve();
+        expect([lock.holdsOffDeath, waited.mock.calls.length]).toEqual([true, 0]);
+        second.release();
+        await Promise.resolve();
+        expect([lock.holdsOffDeath, waited.mock.calls.length]).toEqual([false, 1]);
+        lock.hold('cutscene', { deathWaits: false });
+        lock.hold('encounter');
+        lock.hold('room');
+        expect(lock.holdsOffDeath).toBe(false);
+    });
+
+    it('lets go of what waits as the player leaves the world', async () => {
+        const lock = new PlayerLock();
+        lock.hold('cutscene');
+        const waited = jest.fn();
+        void lock.whenDeathMay().then(waited);
+        lock.breakAll('logout');
+        await Promise.resolve();
+        expect(waited).toHaveBeenCalledTimes(1);
+    });
 });
