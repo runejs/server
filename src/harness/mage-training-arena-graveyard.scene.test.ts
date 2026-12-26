@@ -2,6 +2,7 @@ import { Position } from '@engine/world/position';
 import { AXE_OVERLAY } from '@plugins/minigames/duel-arena/screens';
 import { BONES } from '@plugins/minigames/mage-training-arena/graveyard';
 import { earn, pointsOf } from '@plugins/minigames/mage-training-arena/points';
+import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
@@ -120,17 +121,14 @@ describe('the Creature Graveyard', () => {
         const graphics = jest.spyOn(q.me().outgoingPackets, 'sendStationaryGraphic');
         const falls: { tick: number; onThem: boolean }[] = [];
         const hits: number[] = [];
+        const heard: Observation[] = [];
         for (let tick = 0; tick < 130; tick++) {
             const [health, seen] = [hitpoints(), graphics.mock.calls.length];
             const { observations } = await time.advance(1);
+            heard.push(...observations.filter(({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === 1661));
             const fell = graphics.mock.calls.slice(seen).filter(([, id]) => id >= 520 && id <= 523);
             if (fell.length > 0) {
                 expect(fell).toHaveLength(40);
-                // Heard from four places, as far as the packet can say: one that says too much is dropped by the client without a word
-                const heard = observations.filter(
-                    ({ type, soundId }) => type === 'message.PlaySoundAtPosition' && Number(soundId) === 1661,
-                );
-                expect(heard.map(({ radius, volume }) => [Number(radius), Number(volume)])).toEqual(Array(4).fill([15, 1]));
                 falls.push({ tick, onThem: fell.some(([where]) => (where as Position).equals(q.me().position)) });
             }
             if (hitpoints() < health) {
@@ -140,6 +138,9 @@ describe('the Creature Graveyard', () => {
         }
         graphics.mockRestore();
         expect(falls.length).toBeGreaterThanOrEqual(12);
+        // Each is heard from four places, the tick after it is decided, as far as the packet can say: one that says too much the client drops
+        expect([falls.length, falls.length - 1]).toContain(heard.length / 4);
+        expect(new Set(heard.map(({ radius, volume }) => `${radius} tiles, ${volume} time`))).toEqual(new Set(['15 tiles, 1 time']));
         expect(falls.slice(1).map(({ tick }, index) => tick - falls[index].tick)).toEqual(falls.slice(1).map(() => 10));
         const due = falls.filter(({ onThem, tick }) => onThem && tick + 3 < 130).map(({ tick }) => tick + 3);
         expect(due.length).toBeGreaterThan(0);
