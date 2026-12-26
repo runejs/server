@@ -34,7 +34,7 @@ describe('Waterfall Quest', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let walker: Walker;
-    const IRON_DOOR = 71;
+    const DOOR = 62;
     let journal: Entry[];
     let sent: SentToPlayer;
 
@@ -183,7 +183,7 @@ describe('Waterfall Quest', () => {
             listens();
             await walker.useOn('rs:a_key', 'Door', 'object', { near: { x: 2515, y: 9575 }, quiet: 12 });
             expect(walker.at.y).toBeGreaterThan(9575);
-            expect(ticksOf(journal, 'sound', IRON_DOOR)).toHaveLength(1);
+            expect(ticksOf(journal, 'sound', DOOR)).toHaveLength(1);
             // He speaks again once the junk has been looked through and the key given back, three ticks each
             const said = [...(await walker.talk('Golrie')), ...(await walker.outcome([], 12))];
             expect(said).toContain('Harness Could I take this old pebble?');
