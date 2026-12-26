@@ -186,6 +186,8 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             const said = await walker.outcome();
             const boxes = sent.strings.filter(({ text }) => text.includes('killing strike')).map(({ tick }) => tick);
             expect(boxes).toHaveLength(1);
+            // He does not fade at the blow that kills him, a tick before the box
+            expect(sent.sounds.filter(({ id, tick }) => id === Sound.fades && tick >= boxes[0] - 1)).toEqual([]);
             expect(sent.sounds.filter(({ id }) => id === Sound.falls).map(({ tick }) => tick)).toEqual(boxes);
             expect(said).toContain('As you make the killing strike, the machinery within the room falls silent.');
             expect(await stage()).toBe(9);
