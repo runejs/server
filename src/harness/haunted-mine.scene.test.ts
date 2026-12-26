@@ -273,6 +273,9 @@ describe('Haunted Mine', () => {
                 [4, '2725,4453'],
                 [5, '2725,4452'],
             ]);
+            expect(
+                ticksOf(journal, 'line', "It's unlikely any of your light sources will dry off until you leave this dank cave."),
+            ).toEqual([fell + 5]);
             expect(heard('The water soaks your tinderbox!')).toBe(true);
             expect([walker.count('rs:tinderbox'), walker.count('rs:damp_tinderbox')]).toEqual([0, 1]);
         },

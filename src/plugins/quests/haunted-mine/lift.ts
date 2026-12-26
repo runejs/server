@@ -149,6 +149,7 @@ const getsWet = (player: Player): void => {
         player.giveItem('rs:damp_tinderbox');
         soaked = true;
     }
+    // UNVERIFIED (CQ-104): that a tinderbox is soaked too, and the line: Lost City's alone, neither recording has it
     if (soaked) {
         player.sendMessage('The water soaks your tinderbox!');
     }
@@ -178,6 +179,8 @@ export const goDown: objectInteractionActionHandler = async ({ player }) => {
         await activeWorld.ticks(OUT_OF_THE_WATER - 1);
         if (activeWorld.playerOnline(player)) {
             player.overrideStance(null);
+            // On every ride, whatever one carries: 1768 t5815 with no light, 1846 t5355 with one that goes out
+            player.sendMessage(`It's unlikely any of your light sources will dry off until you leave this dank cave.`);
             getsWet(player);
         }
         await wading;
