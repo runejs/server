@@ -239,8 +239,13 @@ describe('the graveyard and the pinball table', () => {
             scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:mysterious_old_man' && npc.instance === me().instance);
         expect(oldMan()?.position.distanceBetween(me().position)).toBe(1);
         await talk.through([]);
-        await time.advance(1);
+        // The camera is theirs until he has gone, and then somewhere else about the table every ten ticks (the film of 26 December 2006)
+        const { observations } = await time.advance(32);
         expect(oldMan()).toBeUndefined();
+        const jumps = observations.filter(o => o.type === 'message.CutsceneCameraMoveTo' && Number(o.speedScale) === 100).map(o => o.tick);
+        expect(jumps.length).toBeGreaterThanOrEqual(3);
+        expect(new Set(jumps.slice(1).map((tick, index) => tick - jumps[index]))).toEqual(new Set([10]));
+        expect((await player.cutsceneCamera())?.active).toBe(true);
         follow();
         expect(flashing).not.toBe(0);
         const score = async (): Promise<string> =>
@@ -270,6 +275,7 @@ describe('the graveyard and the pinball table', () => {
         for (let tagged = 0; tagged < 10; tagged++) {
             await tag(flashing);
         }
+        expect((await player.cutsceneCamera())?.active ?? false).toBe(false);
         await clickInView(player, time, 'object:15010@1971,5036', 'Exit');
         await until(inTheWorld, 25);
         await time.advance(1);
