@@ -3,6 +3,7 @@ import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
@@ -174,8 +175,8 @@ export const depositCoins = (player: Player): void => {
     }
     const coins = player.inventory.amount(gameId(COINS));
     if (coins === 0) {
-        // UNVERIFIED (MTA-13): in the pattern of the graveyard's own line, which is recorded; this one is not
-        player.sendMessage("You don't have any coins to deposit.");
+        // UNVERIFIED (MTA-13): in the pattern of the graveyard's own box, which is recorded; this one is not
+        void dialogue([player], [text => `You don't have any coins to deposit.`]);
         return;
     }
     const kept = keptOf(player);
@@ -210,7 +211,7 @@ export const PLAYGROUND: Room = {
     areas: [{ x: 3328, y: 9600, w: 64, h: 64, level: 2 }],
     out: new Position(3363, 3320, 0),
     leaves: [...THINGS.map(({ item }) => item), COINS],
-    notWith: { items: [COINS], called: 'coins' },
+    notWith: { isOne: itemId => itemId === gameId(COINS), called: 'coins' },
     /** "You will be warned when you try to exit too" (2334), with coins not deposited. */
     warnsOf: player => (player.inventory.has(COINS) ? 'You have coins that you have not deposited.' : null),
     begin: player => {

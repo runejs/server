@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
+import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
@@ -157,8 +158,8 @@ export const depositOrbs = (player: Player, atMost: number = Number.POSITIVE_INF
         put++;
     }
     if (put === 0) {
-        // UNVERIFIED (MTA-10): in the pattern of the graveyard's own line, which is recorded; this one is not
-        player.sendMessage("You don't have any orbs to deposit.");
+        // UNVERIFIED (MTA-10): in the pattern of the graveyard's own box, which is recorded; this one is not
+        void dialogue([player], [text => `You don't have any orbs to deposit.`]);
         return;
     }
     player.playAnimation(DEPOSITS.animation);

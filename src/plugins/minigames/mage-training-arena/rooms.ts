@@ -19,7 +19,7 @@ export interface Room {
     /** What belongs to it and is not carried out, whichever way one goes. */
     leaves: string[];
     /** What one may not bring into it, and what that is called. */
-    notWith?: { items: string[]; called: string };
+    notWith?: { isOne: (itemId: number) => boolean; called: string };
     /** What one is warned of who would leave now, or nothing. */
     warnsOf?: (player: Player) => string | null;
     /** Has them in it: brings them to where they stand, and begins. */
@@ -61,7 +61,7 @@ export const refusalOf = (player: Player, room: Room): string | null => {
     if (player.skills.getLevel('magic') < room.level) {
         return `You need a Magic level of ${room.level} to enter the ${room.name}.`;
     }
-    if (room.notWith?.items.some(item => player.inventory.has(item))) {
+    if (room.notWith && player.inventory.items.some(item => item && room.notWith!.isOne(item.itemId))) {
         return `You can't take ${room.notWith.called} into the ${room.name}.`;
     }
     return null;
