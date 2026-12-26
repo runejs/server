@@ -4,15 +4,21 @@ import { join } from 'path';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
-import { holdItems, itemsHeldBy } from '@plugins/world/held-items';
+import { holdItems, itemsHeldBy, keepersOf } from '@plugins/world/held-items';
 import { logger } from '@runejs/common';
 import { giveOffer, hasPickedUp, recoverGift } from './chest';
 import { CHEST_SIZE, PartyChest } from './chest-file';
 
-/** The disk of a server that can stop between any two writes: after the last that gets through nothing is written any more. */
-const mockDisk = { folder: '', left: Number.POSITIVE_INFINITY, saves: {} as Record<string, string> };
+/**
+ * The disk of a server that can stop between any two writes: after the last that gets through nothing is written any more. Or one write
+ * alone fails, the `fails`th from now, and those behind it get through. Or the world's files are `shut` and only the saves get through.
+ */
+const mockDisk = { folder: '', left: Number.POSITIVE_INFINITY, fails: -1, shut: false, saves: {} as Record<string, string> };
 
 const mockWrites = (): boolean => {
+    if (mockDisk.fails-- === 0) {
+        return false;
+    }
     if (mockDisk.left <= 0) {
         return false;
     }
@@ -25,7 +31,7 @@ jest.mock('fs', () => {
     return {
         ...fs,
         renameSync: (from: string, to: string) => {
-            if (!mockWrites()) {
+            if (mockDisk.shut || !mockWrites()) {
                 throw new Error('the server has stopped');
             }
             fs.renameSync(from, to);
@@ -68,6 +74,7 @@ jest.mock('@runejs/common', () => ({
     logger: { info: jest.fn(), error: jest.fn(), warn: jest.fn() },
 }));
 
+const SWORD_ITEM: Item = { itemId: SWORD, amount: 1 };
 const PACK = 28;
 const OFFER = 'party:offer';
 const FILE = () => join(mockDisk.folder, 'world', 'party-room.json');
@@ -84,6 +91,7 @@ const offers = (player: Player, ...items: Item[]): Player => {
 /** The server starts again: the chest as its file has it, and the player as their save does. */
 const startsAgain = (...usernames: string[]): { chest: PartyChest; players: Player[] } => {
     mockDisk.left = Number.POSITIVE_INFINITY;
+    mockDisk.fails = -1;
     const chest = new PartyChest();
     const players = usernames.map(username => {
         const { inventory, savedMetadata } = JSON.parse(mockDisk.saves[username]);
@@ -96,13 +104,14 @@ const startsAgain = (...usernames: string[]): { chest: PartyChest; players: Play
 const sum = (items: readonly (Item | null)[], id: number): number =>
     items.reduce((total, item) => total + (item?.itemId === id ? item.amount : 0), 0);
 const has = (player: Player, id: number): number =>
-    sum(player.inventory.items, id) +
-    ['party:offer', 'party:gift'].reduce((total, keeper) => total + sum(itemsHeldBy(player, keeper), id), 0);
+    sum(player.inventory.items, id) + keepersOf(player).reduce((total, keeper) => total + sum(itemsHeldBy(player, keeper), id), 0);
 
 describe('the Party Drop Chest', () => {
     beforeEach(() => {
         mockDisk.folder = mkdtempSync(join(tmpdir(), 'party-chest-'));
         mockDisk.left = Number.POSITIVE_INFINITY;
+        mockDisk.fails = -1;
+        mockDisk.shut = false;
         mockDisk.saves = {};
         jest.mocked(logger.error).mockClear();
     });
@@ -258,9 +267,156 @@ describe('the Party Drop Chest', () => {
         expect(readFileSync(join(mockDisk.folder, 'world', aside[0]), 'utf8')).toBe(content);
         expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('THE PARTY DROP CHEST CANNOT BE READ'));
         // Neither lost nor doubled: held for them until somebody has read the old one
-        expect([sum(players[0].inventory.items, SWORD), itemsHeldBy(players[0], 'party:gift')]).toEqual([
+        expect([sum(players[0].inventory.items, SWORD), has(players[0], SWORD)]).toEqual([0, 1]);
+    });
+
+    it('keeps a gift that found no room in the pack through the next gift of the same visit', () => {
+        const pack = Array(PACK - 1).fill({ itemId: LOBSTER, amount: 1 });
+        const giver = offers(someone('giver', pack), SWORD_ITEM, SWORD_ITEM, SWORD_ITEM);
+        const before = new PartyChest();
+        // The giver is saved, the chest is not
+        mockDisk.left = 1;
+        giveOffer(giver, before);
+        const { chest, players } = startsAgain('giver');
+        const [back] = players;
+        expect([sum(back.inventory.items, SWORD), has(back, SWORD)]).toEqual([1, 3]);
+        // Seen in the window's row, and given for good now
+        expect(sum(itemsHeldBy(back, OFFER), SWORD)).toBe(2);
+        expect(giveOffer(back, chest)).toBe(true);
+        expect([sum(chest.items, SWORD), has(back, SWORD)]).toEqual([2, 1]);
+    });
+
+    it('neither takes nor gives while its file cannot be written', () => {
+        const chest = new PartyChest();
+        chest.receive([{ itemId: COINS, amount: 500 }], chest.number(), 'another');
+        const giver = saved(offers(someone('giver'), SWORD_ITEM));
+        mockDisk.shut = true;
+        expect(giveOffer(giver, chest)).toBe(false);
+        expect(chest.letFall(0, 100, 'finder')).toBeNull();
+        expect([has(giver, SWORD), itemsHeldBy(giver, OFFER), sum(chest.items, SWORD), sum(chest.items, COINS)]).toEqual([
+            1,
+            [SWORD_ITEM],
             0,
-            [{ itemId: SWORD, amount: 1 }],
+            500,
         ]);
+        mockDisk.shut = false;
+        const { chest: after, players } = startsAgain('giver');
+        expect([has(players[0], SWORD), sum(after.items, SWORD), sum(after.items, COINS)]).toEqual([1, 0, 500]);
+    });
+
+    it('begins no gift over one that is not settled', () => {
+        const chest = new PartyChest();
+        const giver = offers(someone('giver'), SWORD_ITEM);
+        holdItems(giver, 'party:gift', [{ itemId: COINS, amount: 5 }]);
+        expect(giveOffer(giver, chest)).toBe(false);
+        expect([has(giver, SWORD), has(giver, COINS), chest.count]).toEqual([1, 5, 0]);
+    });
+
+    describe('a gift in doubt, of a chest that was put aside', () => {
+        const inDoubt = (writes: number): { old: string; giver: Player; chest: PartyChest } => {
+            const giver = offers(someone('giver'), SWORD_ITEM);
+            const before = new PartyChest();
+            before.receive([{ itemId: LOBSTER, amount: 1 }], before.number(), 'another');
+            mockDisk.left = writes;
+            giveOffer(giver, before);
+            mockDisk.left = Number.POSITIVE_INFINITY;
+            const old = readFileSync(FILE(), 'utf8');
+            writeFileSync(FILE(), old.slice(0, 40));
+            const { chest, players } = startsAgain('giver');
+            return { old, giver: players[0], chest };
+        };
+
+        it.each([1, 2])('stays held through gifts to the new one, and through logins (%d writes)', writes => {
+            const { giver, chest } = inDoubt(writes);
+            expect(has(giver, SWORD)).toBe(1);
+            for (const amount of [100, 200]) {
+                holdItems(giver, OFFER, [{ itemId: COINS, amount }]);
+                expect(giveOffer(giver, chest)).toBe(true);
+            }
+            expect([has(giver, SWORD), sum(giver.inventory.items, SWORD), sum(chest.items, COINS)]).toEqual([1, 0, 300]);
+            const [again] = startsAgain('giver').players;
+            expect([has(again, SWORD), sum(again.inventory.items, SWORD)]).toEqual([1, 0]);
+        });
+
+        // One write: the old chest never had it. Two: it did
+        it.each([
+            [1, 1, 0],
+            [2, 0, 1],
+        ])('is settled when the old file is put back (%d writes)', (writes, theirs, chests) => {
+            const { old, giver } = inDoubt(writes);
+            saved(giver);
+            writeFileSync(FILE(), old);
+            const { chest, players } = startsAgain('giver');
+            expect([sum(players[0].inventory.items, SWORD), has(players[0], SWORD), sum(chest.items, SWORD)]).toEqual([
+                theirs,
+                theirs,
+                chests,
+            ]);
+        });
+    });
+
+    describe('counted at every step', () => {
+        const ALL = 1_000;
+        /** Two gifts and two finds, one after the other, one write of them all failing, and the server started again after so many steps. */
+        const plays = (fails: number, steps: number): void => {
+            const giver = saved(someone('giver', [{ itemId: COINS, amount: ALL }]));
+            const finder = saved(someone('finder'));
+            const chest = new PartyChest();
+            /** What lies there, by the number it fell under. */
+            const floor = new Map<number, number>();
+            const counted = (): number =>
+                has(giver, COINS) + has(finder, COINS) + sum(chest.items, COINS) + [...floor.values()].reduce((a, b) => a + b, 0);
+            const offersCoins = (amount: number): void => {
+                const held = giver.inventory.items[0]!;
+                giver.inventory.set(0, { itemId: COINS, amount: held.amount - amount });
+                holdItems(giver, OFFER, [{ itemId: COINS, amount }]);
+            };
+            const falls = (amount: number): void => {
+                const slot = chest.items.findIndex(item => item?.itemId === COINS);
+                const there = chest.items[slot]?.amount ?? 0;
+                const number = slot === -1 ? null : chest.letFall(slot, amount, 'finder');
+                if (number !== null) {
+                    floor.set(number, Math.min(amount, there));
+                }
+            };
+            const picksUp = (): void => {
+                const [lying] = floor;
+                if (lying) {
+                    floor.delete(lying[0]);
+                    finder.inventory.set(0, { itemId: COINS, amount: (finder.inventory.items[0]?.amount ?? 0) + lying[1] });
+                    hasPickedUp(finder, chest, lying[0]);
+                }
+            };
+            const moves = [
+                () => offersCoins(300),
+                () => giveOffer(giver, chest),
+                () => falls(120),
+                () => picksUp(),
+                () => offersCoins(50),
+                () => giveOffer(giver, chest),
+                () => falls(70),
+                () => falls(10),
+                () => picksUp(),
+            ];
+            mockDisk.fails = fails;
+            for (const [step, move] of moves.slice(0, steps).entries()) {
+                move();
+                expect([`step ${step}`, counted()]).toEqual([`step ${step}`, ALL]);
+            }
+            const after = startsAgain('giver', 'finder');
+            const all = sum(after.chest.items, COINS) + after.players.reduce((total, player) => total + has(player, COINS), 0);
+            expect([`started after ${steps}`, all]).toEqual([`started after ${steps}`, ALL]);
+        };
+
+        it.each(Array.from({ length: 16 }, (_, fails) => fails))(
+            'nothing is lost and nothing is there twice when write %d fails',
+            fails => {
+                for (let steps = 1; steps <= 9; steps++) {
+                    rmSync(mockDisk.folder, { recursive: true, force: true });
+                    mockDisk.saves = {};
+                    plays(fails, steps);
+                }
+            },
+        );
     });
 });

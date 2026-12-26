@@ -13,7 +13,7 @@ import type { Position } from '@engine/world/position';
 import type { World } from '@engine/world/world';
 import { stacks } from '@plugins/player/trade/trade';
 import { receive } from '@plugins/player/trade/trade-offer';
-import { holdItems, itemsHeldBy, releaseItems } from '@plugins/world/held-items';
+import { holdItems, itemsHeldBy, keepersOf, releaseItems } from '@plugins/world/held-items';
 import { logger } from '@runejs/common';
 import { CHEST_SIZE, type GiftMark, PartyChest, TAKEN, isMark } from './chest-file';
 
@@ -44,6 +44,26 @@ export const partyChest = (): PartyChest => {
 };
 
 const offerOf = (player: Player): Item[] => itemsHeldBy(player, OFFER);
+/**
+ * Where a gift lies that went to a chest whose file could not be read since: the old file alone knows whether it had it. Its chest and its
+ * number are in the keeper's name, so that no other gift touches it, and it settles itself should that file ever be put back.
+ */
+const inDoubt = ({ chest, number }: GiftMark): string => `${GIFT}:${chest}:${number}`;
+const doubtsOf = (player: Player): GiftMark[] =>
+    keepersOf(player)
+        .filter(keeper => keeper.startsWith(`${GIFT}:`))
+        .map(keeper => {
+            const [chest, number] = keeper.slice(GIFT.length + 1).split(':');
+            return { chest, number: Number(number) };
+        });
+/** What a keeper holds, over to another one, beside what that one has. */
+const handOn = (player: Player, from: string, to: string): void => {
+    const items = releaseItems(player, from);
+    if (items.length > 0) {
+        holdItems(player, to, items);
+    }
+};
+
 const setHeld = (player: Player, keeper: string, items: Item[]): void => {
     releaseItems(player, keeper);
     if (items.length > 0) {
@@ -163,7 +183,9 @@ const moved = (
     const fuller = receive(to, pieces, stacks);
     return fuller && { from: takeFrom(from, slot, some), to: fuller };
 };
-const padded = (items: Item[]): (Item | null)[] => Array.from({ length: OFFER_SIZE }, (_, slot) => items[slot] ?? null);
+/** The offer's row with its free places; one that something came back to is never cut. */
+const padded = (items: Item[]): (Item | null)[] =>
+    Array.from({ length: Math.max(OFFER_SIZE, items.length) }, (_, slot) => items[slot] ?? null);
 
 const deposit = (player: Player, slot: number, itemId: number, amount: number): void => {
     const item = player.inventory.items[slot];
@@ -212,7 +234,7 @@ export const withdraws: itemInteractionActionHandler = ({ player, itemSlot, item
 export const giveOffer = (player: Player, chest: PartyChest): boolean => {
     const offer = offerOf(player);
     const gift = chest.roomFor(offer);
-    if (gift.length === 0) {
+    if (gift.length === 0 || itemsHeldBy(player, GIFT).length > 0) {
         return false;
     }
     const mark: GiftMark = { chest: chest.id, number: chest.number() };
@@ -254,25 +276,33 @@ export const accepts = ({ player }: { player: Player }): void => {
     showOffer(player);
 };
 
+/** A gift on its way when the server stopped: struck out where the chest has it, and else back in the pack, or in the offer's row where that is full. */
+const settleGift = (player: Player, chest: PartyChest, mark: GiftMark, keeper: string): void => {
+    if (chest.received(mark, player.username)) {
+        releaseItems(player, keeper);
+    } else {
+        handBack(player, keeper);
+        handOn(player, keeper, OFFER);
+    }
+};
+
 /** Somebody comes into the world whose save was written with an offer, or with a gift on its way. */
 export const recoverGift = (player: Player, chest: PartyChest): void => {
     const mark = player.savedMetadata[GIFT_MARK] as GiftMark | undefined;
-    if (mark && mark.chest !== chest.id) {
-        // Of a chest that could not be read since: whether it had them is written there, and nowhere else
-        logger.error(`${player.username}'s gift ${mark.number} to a Party Drop Chest that was put aside stays held for them.`);
-    } else if (mark) {
-        const isIn = chest.received(mark, player.username);
-        if (isIn) {
-            releaseItems(player, GIFT);
-        }
-        handBack(player, GIFT);
-        // While some of it finds no room it is theirs all the same: the chest never had it
-        delete player.savedMetadata[GIFT_MARK];
-        if (savePlayerData(player) && isIn) {
-            chest.giftSettled(mark.number);
-        }
-    } else {
-        handBack(player, GIFT);
+    delete player.savedMetadata[GIFT_MARK];
+    if (mark) {
+        handOn(player, GIFT, inDoubt(mark));
+    }
+    const doubts = doubtsOf(player);
+    const settled = doubts.filter(doubt => doubt.chest === chest.id);
+    settled.forEach(doubt => settleGift(player, chest, doubt, inDoubt(doubt)));
+    for (const doubt of doubts.filter(each => !settled.includes(each))) {
+        logger.error(
+            `${player.username}'s gift ${doubt.number} to the Party Drop Chest ${doubt.chest}, which was put aside, stays held for them.`,
+        );
+    }
+    if (settled.length > 0 && savePlayerData(player)) {
+        settled.forEach(({ number }) => chest.giftSettled(number));
     }
     handBack(player, OFFER);
     const taken = (player.savedMetadata[TAKEN] as GiftMark[] | undefined) ?? [];
@@ -282,7 +312,7 @@ export const recoverGift = (player: Player, chest: PartyChest): void => {
     );
 };
 export const comesBack: playerInitActionHandler = ({ player }) => {
-    if ([GIFT_MARK, TAKEN].some(key => player.savedMetadata[key]) || [GIFT, OFFER].some(keeper => itemsHeldBy(player, keeper).length > 0)) {
+    if ([GIFT_MARK, TAKEN].some(key => player.savedMetadata[key]) || keepersOf(player).some(keeper => keeper.startsWith('party:'))) {
         recoverGift(player, partyChest());
     }
 };

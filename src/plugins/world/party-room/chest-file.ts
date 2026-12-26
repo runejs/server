@@ -98,9 +98,8 @@ export class PartyChest {
         if (this.file.unplaced.length > 0) {
             logger.warn(`The Party Drop Chest keeps ${this.file.unplaced.length} items it cannot show.`);
         }
-        if (existsSync(worldFile(FILE))) {
-            this.write();
-        }
+        // Even an empty one: its id is what a gift on its way is asked for, and must be there before the first
+        this.write();
     }
 
     public get id(): string {
@@ -143,10 +142,15 @@ export class PartyChest {
     public received({ chest, number }: GiftMark, giver: string): boolean {
         return chest === this.file.id && this.file.given[number] === giver;
     }
-    /** The giver's save no longer has the gift: its number has done its work. */
+    /** The giver's save no longer has the gift: its number has done its work, and so has any older one of theirs. */
     public giftSettled(number: number): void {
-        if (this.file.given[number] !== undefined) {
-            delete this.file.given[number];
+        const giver = this.file.given[number];
+        if (giver !== undefined) {
+            for (const [older, whose] of Object.entries(this.file.given)) {
+                if (whose === giver && Number(older) <= number) {
+                    delete this.file.given[older];
+                }
+            }
             this.write();
         }
     }
