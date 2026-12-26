@@ -20,6 +20,8 @@ export interface CombatHit {
     stance?: Stance;
     // A ring of recoil's return blow, which no ring recoils from in turn
     recoil?: boolean;
+    // A blow with nobody behind it (a cart, a crane): for all else it is a hazard, but it is heard on the armour when it does nothing
+    unowned?: boolean;
     // No splat is shown of it: a spell that splashed, a shove
     unseen?: boolean;
 }
