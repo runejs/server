@@ -70,9 +70,12 @@ const FIGHTERS: [key: string, level: number, hitpoints: number, maxHit: number][
     ...['with_spear', 'green_with_sprear', 'red_with_sprear', 'red_with_shield', 'green_with_shield'].map(
         (name): [string, number, number, number] => [`rs:goblin_${name}`, 5, 12, 1],
     ),
-    ...[3264, 3265, 3266, 3267, ...Array.from({ length: 14 }, (_, i) => 4479 + i), 4499].map(
-        (id): [string, number, number, number] => [`rs:goblin:${id}`, 5, 12, 1],
-    ),
+    ...[3264, 3265, 3266, 3267, ...Array.from({ length: 14 }, (_, i) => 4479 + i), 4499].map((id): [string, number, number, number] => [
+        `rs:goblin:${id}`,
+        5,
+        12,
+        1,
+    ]),
     // The Vault of War's own, with fewer hitpoints than a village goblin
     ['rs:goblin:4407', 5, 5, 1],
     ['rs:goblin_with_helmet', 13, 16, 2],
