@@ -106,6 +106,14 @@ describe('the combat loop', () => {
             expect(attacker.actor.interact).not.toHaveBeenCalled();
         });
 
+        it('should not be begun by them either, struck by what was in the air', () => {
+            (watcher.actor as unknown as Player).lock.hold('cutscene');
+
+            startCombat(watcher.actor, target.actor, strategy);
+
+            expect(watcher.actor.interact).not.toHaveBeenCalled();
+        });
+
         it('should end when the cutscene starts mid-fight', async () => {
             startCombat(attacker.actor, watcher.actor, strategy);
             await attacker.advance(1);
@@ -115,6 +123,40 @@ describe('the combat loop', () => {
 
             expect(attacker.interaction.active).toBe(false);
             expect(strategy.ended).toHaveBeenCalledWith(attacker.actor);
+        });
+    });
+
+    describe('against somebody in another place', () => {
+        const [here, elsewhere] = ['here', 'elsewhere'].map(instanceId => ({ instanceId }));
+        const isIn = ({ actor }: ReturnType<typeof createCombatActor>, instance: object) =>
+            Object.defineProperty(actor, 'instance', { value: instance, configurable: true });
+
+        beforeEach(() => {
+            isIn(attacker, here);
+            isIn(target, here);
+            (target.actor as unknown as { visibleTo: () => boolean }).visibleTo = () => false;
+        });
+
+        it('should not start', () => {
+            isIn(target, elsewhere);
+            startCombat(attacker.actor, target.actor, strategy);
+            expect(attacker.actor.interact).not.toHaveBeenCalled();
+        });
+
+        it('should end when one of them is taken away', async () => {
+            startCombat(attacker.actor, target.actor, strategy);
+            await attacker.advance(1);
+            isIn(attacker, elsewhere);
+            await attacker.advance(1);
+            expect(attacker.interaction.active).toBe(false);
+            expect(strategy.ended).toHaveBeenCalledWith(attacker.actor);
+        });
+
+        it("should start all the same with one of the player's own, whom nobody else sees", () => {
+            isIn(target, elsewhere);
+            (target.actor as unknown as { visibleTo: () => boolean }).visibleTo = () => true;
+            startCombat(attacker.actor, target.actor, strategy);
+            expect(attacker.actor.interact).toHaveBeenCalled();
         });
     });
 

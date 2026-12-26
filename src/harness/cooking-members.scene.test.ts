@@ -74,7 +74,7 @@ describe("members' cooking", () => {
     });
 
     it('burns shrimps to a burnt shrimp', async () => {
-        // Low enough to burn some, and far enough from the next level that no level gained stops the batch
+        // Low enough to burn some, and far enough from the next level that the batch waits under no level's box
         kitchen.setLevel(20);
         await kitchen.carry(...Array(20).fill('rs:raw_shrimp'));
         await kitchen.cookMany('rs:raw_shrimp', 'All');
