@@ -48,7 +48,11 @@ const SHOPKEEPERS: Shopkeeper[] = [
             keeper => [Mood.happy, `A thousand greetings, sir.`],
             options => [
                 `Do you want to trade?`,
-                [player => [Mood.quiz, `Do you want to trade?`], keeper => [Mood.happy, `Yes, certainly. I deal in scimitars.`], ...shop],
+                [
+                    player => [Mood.neutral, `Do you want to trade?`],
+                    keeper => [Mood.happy, `Yes, certainly. I deal in scimitars.`],
+                    ...shop,
+                ],
                 `Nice cloak.`,
                 [player => [Mood.neutral, `Nice cloak.`], keeper => [Mood.neutral, `Thank you.`]],
                 `Could you sell me a dragon scimitar?`,

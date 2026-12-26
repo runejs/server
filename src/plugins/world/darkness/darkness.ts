@@ -14,7 +14,7 @@ import * as data from '../../../../data/config/dark-places.json';
  * The dark (data/config/dark-places.json): the client's black rectangles over the game view, thinner the more light one carries, and
  * none at all with the best (light-sources.ts). A torch shows 98 and a better light 97 (OSRS, captures 4053, 91 and 1858).
  *
- * One with no light at all cannot attack, and the insects come: a warning, and as long again after it bites that do not stop until
+ * One with no light at all cannot attack, and the insects come: a warning, and somewhat longer after it bites that do not stop until
  * there is light or they are out (the OSRS wiki's Darkness and Light sources). Teleports and every way out work in the dark, a
  * tinderbox lights what was put out, and near the rope out of the swamp's caves one finds the way without being asked.
  *
@@ -22,8 +22,10 @@ import * as data from '../../../../data/config/dark-places.json';
  * the player, dark at once, the hit a tick later; the minimap is black for as long as there is no light. There the insects are heard
  * twelve ticks or more after the light goes out.
  *
- * UNVERIFIED (CW-78): the insects' ticks, which the wiki has of today's game (9 seconds and 9 more), that the swarm is heard once,
- * which burst it is (firewave_impact is orange and as long as the film's), and how hard gas hits, for which the wiki has both a
+ * The insects come as recorded twice, tick for tick alike (OSRS 3199 t10389 to t10423, 3015 t1080 to t1115): heard after 15 ticks, all over
+ * one after 30, and the first bite two ticks later.
+ *
+ * UNVERIFIED (CW-78): which burst it is (firewave_impact is orange and as long as the film's), and how hard gas hits, for which the wiki has both a
  * quarter of the hitpoints level and 12. A film of the bites, or of somebody healthy at the gas, would settle them.
  */
 interface Place {
@@ -39,7 +41,8 @@ export const DARK_AREAS: Area[] = PLACES.flatMap(({ areas }) => areas);
 const OVERLAYS = [null, 97, 98, 96] as const;
 const PITCH_DARK = 3;
 const HEARD_AT = 15;
-export const BITTEN_AT = 30;
+const SWARMED_AT = 30;
+export const BITTEN_AT = 32;
 const BITE = 1;
 const FLARES_FOR = 6;
 /** firewave_impact, about waist high. */
@@ -119,7 +122,7 @@ const insects = (player: Player, place: Place, stay: Stay): void => {
     if (stay.unlit === HEARD_AT) {
         player.sendMessage('You hear tiny insects skittering over the ground...');
         player.playSound(Sound.SWARM);
-    } else if (stay.unlit === BITTEN_AT) {
+    } else if (stay.unlit === SWARMED_AT) {
         if (findTheWayOut(player, place)) {
             // Time to climb: one who turns back is bitten all the same
             stay.unlit = HEARD_AT;

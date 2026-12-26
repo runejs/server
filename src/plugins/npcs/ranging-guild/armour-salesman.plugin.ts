@@ -49,13 +49,13 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
                         salesman => [Mood.happy, `Indeed, cast your eyes on my wares, adventurer.`],
                         execute(() => (shop = true)),
                     ],
-                    // UNVERIFIED (NS-32): his cape talk is the OSRS wiki's, less its 2015 perk sentence, and its face neutral. A 2006-07
-                    // screenshot or guide would settle it.
+                    // UNVERIFIED (NS-32): his cape talk is the OSRS wiki's, less its 2015 perk sentence. Its first two
+                    // faces are recorded (OSRS 3131 t9872, Hickton). A 2006-07 screenshot or guide would settle it.
                     `Can you tell me about your cape?`,
                     [
-                        player => [Mood.neutral, `Can you tell me about your cape?`],
+                        player => [Mood.quiz, `Can you tell me about your cape?`],
                         salesman => [
-                            Mood.neutral,
+                            Mood.happy,
                             `Certainly! Skillcapes are a symbol of achievement. Only people who have mastered a skill and reached level 99 can get their hands on them and gain the benefits they carry.`,
                         ],
                         salesman => [Mood.neutral, `Is there anything else I can help you with?`],
