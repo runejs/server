@@ -10,6 +10,7 @@ import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { Fighter, LUMBRIDGE } from './util/cut-short';
 import { atFeet, fillPack } from './util/full-pack';
+import { told } from './util/told';
 
 /**
  * Haunted Mine cut short: a player gone at every stage and in the middle of what goes on (the cart, the lift, the ghost at the valve, the key
@@ -316,15 +317,16 @@ describe('Haunted Mine, cut short', () => {
             set(3, SENT);
             await puts(hero.player, BY_FUNGUS);
             fillPack(hero.player);
+            const lines = told(hero.player);
             await hero.clicks('Pick', objectAt(FUNGUS));
-            await time.advance(4);
+            await until(() => lines.includes("You don't have enough inventory space to hold the fungus."));
             expect([held('rs:glowing_fungus'), atFeet(hero.player, 'rs:glowing_fungus')]).toEqual([0, 0]);
             await puts(hero.player, BY_FAR_CART);
             await hero.clicks('Search', objectAt(FAR_CART));
             await readsTo('Take it.');
             await new Conversation(hero.channel, time).click('Take it.');
-            await time.advance(2);
-            expect(atFeet(hero.player, 'rs:glowing_fungus') + Number(state().fungusInFarCart)).toBe(1);
+            await until(() => atFeet(hero.player, 'rs:glowing_fungus') === 1);
+            expect(state().fungusInFarCart).toBe(false);
 
             set(9, UNLOCKED);
             await puts(hero.player, BY_KEY);
@@ -337,7 +339,7 @@ describe('Haunted Mine, cut short', () => {
             await puts(hero.player, BY_CRYSTAL);
             fillPack(hero.player, { 'rs:chisel': 1 });
             await hero.clicks('Cut', called('Crystal outcrop'));
-            await time.advance(4);
+            await until(() => lines.includes("You don't have enough inventory space to hold the crystal."));
             expect([stage(), held('rs:salve_shard'), atFeet(hero.player, 'rs:salve_shard')]).toEqual([10, 0, 0]);
         },
         PLAY,
@@ -396,15 +398,17 @@ describe('Haunted Mine, cut short', () => {
             hero.player.interfaceState.closeAllSlots();
             await puts(hero.player, BY_FAR_CART);
             await puts(them(), { ...BY_FAR_CART, y: BY_FAR_CART.y + 1 });
+            const theirLines = told(them());
             await other.click((await other.look(8)).entities.find(objectAt(FAR_CART))!.ref, 'Search');
-            await time.advance(5);
+            await until(() => theirLines.includes('The cart is empty.'));
             expect((await new Conversation(other, time).text()).join(' ')).not.toContain('Take it.');
             await hero.clicks('Search', objectAt(FAR_CART));
             await readsTo('Take it.');
             await puts(hero.player, BY_NEAR_CART);
             expect(state().fungusInFarCart).toBe(true);
+            const lines = told(hero.player);
             await hero.clicks('Search', objectAt(NEAR_CART));
-            await time.advance(3);
+            await until(() => lines.includes('The cart is empty.'));
             expect(await box()).toBe('');
         },
         PLAY,
@@ -427,6 +431,7 @@ describe('Haunted Mine, cut short', () => {
                 hero.heal();
                 await new Conversation(other, time).click(CONTINUE).catch(() => time.advance(1));
             }
+            // From his coming on: until he has faded, run his first way and is himself again
             await time.advance(18);
             hero.heal();
             expect(dayths()).toHaveLength(2);
