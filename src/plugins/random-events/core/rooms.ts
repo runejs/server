@@ -335,7 +335,22 @@ class OpenStay implements Stay {
         }
     }
 
+    /** The event from the landing to the way home. One that breaks down lets its player out, with what they were owed. */
     public async run(): Promise<void> {
+        try {
+            await this.plays();
+        } catch (reason) {
+            // In plain words it is somebody gone, not a fault
+            if (this.open && typeof reason !== 'string') {
+                const { player, owed } = this;
+                this.goBack();
+                owed.forEach(item => giveOrDrop(player, item));
+            }
+            throw reason;
+        }
+    }
+
+    private async plays(): Promise<void> {
         const { player, room } = this;
         const { beginsAfter = 1 } = room;
         const isFilled = this.place.fill(room, player);
