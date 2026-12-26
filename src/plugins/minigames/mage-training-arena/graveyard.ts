@@ -278,6 +278,7 @@ export const GRAVEYARD: Room = {
         showPoints(player);
         void keepFalling();
     },
+    showPoints,
     has: player => inside.has(player),
     end: player => {
         inside.delete(player);

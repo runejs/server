@@ -31,6 +31,8 @@ export interface Room {
     has: (player: Player) => boolean;
     /** They are gone, or about to be. */
     end: (player: Player) => void;
+    /** Writes their points on its strip along the top of the screen. */
+    showPoints: (player: Player) => void;
     /** What dying in it costs, where it costs anything. */
     dies?: (player: Player) => void;
 }

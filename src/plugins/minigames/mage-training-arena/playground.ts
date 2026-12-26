@@ -238,6 +238,7 @@ export const PLAYGROUND: Room = {
         showPanel(player);
         void keepChanging();
     },
+    showPoints: showPanel,
     has: player => inside.has(player),
     end: player => {
         inside.delete(player);
