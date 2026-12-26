@@ -1,4 +1,4 @@
-import { TickQueue, turnClock } from '@engine/world/actor/tick-queue';
+import { QueueType, TickQueue, turnClock } from '@engine/world/actor/tick-queue';
 import { createMockActor, flushPromises } from '@engine/world/actor/utils/_testing';
 import { Subject } from 'rxjs';
 import { Player } from './player';
@@ -221,5 +221,123 @@ describe('what is shown once the player is free', () => {
         modal = false;
         await turn(4);
         expect(show).toHaveBeenCalledTimes(1);
+    });
+});
+
+/** Someone gathering, or in the middle of a batch, as levels are gained: whose turn waits for which box. */
+describe('levels gained in the middle of a batch', () => {
+    let player: Player;
+    let queue: TickQueue;
+    let closed: Subject<unknown>;
+    let box: string | null;
+    let turns: string[];
+
+    const gains = (skill: string): void =>
+        void player.showWhenFree(
+            () => {
+                box = skill;
+                player.interrupt('interface');
+            },
+            { wait: 1, isOfALevel: true },
+        );
+    const reads = (): void => {
+        box = null;
+        closed.next({});
+    };
+    /** One turn a tick for as long as nothing ends it. */
+    const batch = async (): Promise<void> => {
+        try {
+            for (;;) {
+                await queue.requestTicks({ ticks: 1, type: QueueType.BATCH });
+                turns.push('made');
+            }
+        } catch {
+            turns.push('ended');
+        }
+    };
+    /** Plays the next tick: what was made in it, and the box that stands after it. */
+    const tick = async (): Promise<[string[], string | null]> => {
+        turns = [];
+        turnClock.tick++;
+        turnClock.inProgress = true;
+        queue.tick();
+        await flushPromises();
+        await flushPromises();
+        turnClock.inProgress = false;
+        return [turns, box];
+    };
+
+    beforeEach(async () => {
+        box = null;
+        turns = [];
+        closed = new Subject();
+        const { actor } = createMockActor('player');
+        const interfaceState = {
+            closed,
+            hasModalOpen: () => false,
+            widgetOpen: () => box !== null,
+            get tellsOfALevel() {
+                return box !== null;
+            },
+        };
+        // The player's own rules for what is shown when, on an actor with no world
+        const own = { ...actor, interfaceState, goesOnFromPause: false, levelsToTell: 0, levelsWaitFor: 0 };
+        player = Object.create(
+            Player.prototype,
+            Object.fromEntries(Object.entries(own).map(([name, value]) => [name, { value, writable: true, configurable: true }])),
+        );
+        queue = new TickQueue(player);
+        Object.defineProperty(player, 'tickQueue', { value: queue });
+        await tick();
+        void batch();
+        // Asked for between two ticks, it counts from the coming one
+        await tick();
+    });
+
+    afterEach(() => {
+        turnClock.inProgress = false;
+        queue.destroy();
+    });
+
+    it('has the second box wait for the first, and the batch for both', async () => {
+        expect(await tick()).toEqual([['made'], null]);
+        gains('attack');
+        gains('strength');
+        await tick();
+        expect(await tick()).toEqual([[], 'attack']);
+        expect(await tick()).toEqual([[], 'attack']);
+        reads();
+        // The tick between the two, in which nothing stands
+        expect(await tick()).toEqual([[], null]);
+        expect(await tick()).toEqual([[], 'strength']);
+        expect(await tick()).toEqual([[], 'strength']);
+        reads();
+        expect(await tick()).toEqual([['made'], null]);
+        expect(await tick()).toEqual([['made'], null]);
+    });
+
+    it('ends all of it when the player logs out, the box open', async () => {
+        gains('attack');
+        gains('strength');
+        await tick();
+        expect(await tick()).toEqual([[], 'attack']);
+        turns = [];
+        queue.destroy();
+        await flushPromises();
+        expect(turns).toEqual(['ended']);
+        reads();
+        expect(await tick()).toEqual([[], null]);
+        expect(player.hearsOfALevel).toBe(false);
+    });
+
+    it('goes on with the work whose levels are told after it', async () => {
+        await player.tellsLevelsAfter(async () => {
+            gains('smithing');
+            await tick();
+            expect(await tick()).toEqual([['made'], null]);
+            expect(await tick()).toEqual([['made'], null]);
+        });
+        await tick();
+        expect(box).toBe('smithing');
     });
 });

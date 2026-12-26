@@ -39,6 +39,7 @@ import { random } from '@engine/util/rng';
 import { daysSinceLastLogin } from '@engine/util/time';
 import { getVarbitMorphIndex, setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
+import type { Interruption } from '@engine/world/actor/interruption';
 import type { Appearance, PlayerSettings } from '@engine/world/actor/player/player-data';
 import {
     defaultAppearance,
@@ -283,6 +284,8 @@ export class Player extends Actor {
     private _settings: PlayerSettings;
     private _nearbyChunks: Chunk[];
     private _arena: PrivateArena | null = null;
+    /** Where the player belongs while something has them stand elsewhere in the shared world for a while: a cutscene, a view from afar. */
+    public awayFrom: Position | null = null;
 
     public constructor(
         socket: Socket,
@@ -687,6 +690,14 @@ export class Player extends Actor {
         return this._arena;
     }
 
+    /**
+     * Where a save puts the player: out of whatever would be gone by their next login. Not only a log out's save: the server writes one every minute, and
+     * may stop after any of them.
+     */
+    public get savedPosition(): Position {
+        return this._arena?.returnPosition ?? this.awayFrom ?? this.position;
+    }
+
     public enteredArena(arena: PrivateArena): void {
         this._arena = arena;
     }
@@ -967,6 +978,45 @@ export class Player extends Actor {
     }
 
     /**
+     * The player begins something, by a click of theirs: a box over the chat that waits for nothing, a level-up's, or asks what to make, is
+     * shut, as Lost City's engine shuts it (clearPendingAction, in the handler of each such click), and their weak work ends. Left standing,
+     * the box would have the client write the next line over it, "Click to continue", and over any box after it. Moving an item in the pack
+     * begins nothing, and nor does what the game has the player do by itself. What a thing or a person clicked on ends is said by `interact`,
+     * so such a click gives no reason.
+     */
+    public begins(by?: Interruption): void {
+        if (this.interfaceState.widgetSlots.chatbox?.multi && !this.delayManager.isDelayed()) {
+            this.interfaceState.closeWidget('chatbox');
+        }
+        if (by) {
+            this.interrupt(by);
+        }
+    }
+
+    /** How much work is under way that levels are told after. */
+    private levelsWaitFor = 0;
+    /** How many levels have been gained whose box has not come yet. */
+    private levelsToTell = 0;
+
+    /** Whether a level's box stands, or is about to: two gained at once are told one after the other. */
+    public get hearsOfALevel(): boolean {
+        return this.interfaceState.tellsOfALevel || (this.levelsToTell > 0 && this.levelsWaitFor === 0);
+    }
+
+    /**
+     * Work whose levels are told when all of it is over: the bars hammered at one choosing, and jewellery, for which Lost City's scripts
+     * hold the player fast, so that nothing opens before the last piece.
+     */
+    public async tellsLevelsAfter(work: () => Promise<void>): Promise<void> {
+        this.levelsWaitFor++;
+        try {
+            await work();
+        } finally {
+            this.levelsWaitFor--;
+        }
+    }
+
+    /**
      * Shows something once the player has nothing open in the chat area and no screen: a quest's scroll, a level-up. In
      * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
      * in the same step as the check: the tick queue lets everything due on a tick go at once, so what came second would
@@ -981,8 +1031,9 @@ export class Player extends Actor {
      * is closed: a quest's scroll is gone, the game behind it seen, before the level-up opens (FVdWI8uTVH8, 25 May 2007, 5:41). A blow
      * that shuts the scroll brings the level-up with it (zmYEl97Smxs, 21 July 2006, 3:45.4; FZZRg4PFBj8, 16 September 2006, 0:46.0).
      */
-    public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
-        const busy = (): boolean => this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen();
+    public async showWhenFree(show: () => void, { wait, isOfALevel = false }: { wait: 0 | 1; isOfALevel?: boolean }): Promise<void> {
+        const busy = (): boolean =>
+            this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen() || (isOfALevel && this.levelsWaitFor > 0);
         // The turn in which something was last closed: a click between two turns is played in the coming one, but a monster's blow comes
         // before the player's turn, and what it closed was gone by then. The tick queue holds what is due while a screen is open, so it
         // may come out of its wait in the very turn the screen is gone
@@ -990,6 +1041,9 @@ export class Player extends Actor {
         const closings = this.interfaceState.closed.subscribe(() => {
             closedIn = this.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
         });
+        if (isOfALevel) {
+            this.levelsToTell++;
+        }
         try {
             if (wait === 0 && this.goesOnFromPause) {
                 // The rest of the script's step first
@@ -1014,6 +1068,9 @@ export class Player extends Actor {
             return;
         } finally {
             closings.unsubscribe();
+            if (isOfALevel) {
+                this.levelsToTell--;
+            }
         }
         show();
     }

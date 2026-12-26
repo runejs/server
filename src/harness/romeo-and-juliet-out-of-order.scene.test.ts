@@ -195,6 +195,8 @@ describe('Romeo & Juliet, out of order', () => {
 
     it('has a way back to the potion for one who leaves in the middle of the balcony', async () => {
         await upToJuliet();
+        // Out to her through the balcony's door, the one way there: it shuts itself again while they are at the Apothecary's
+        await walker.go(3158, 3425);
         await talksUntil('Juliet', shown => inCutscene() && shown.includes('bottoms up'));
         await scene.relog(time);
         await walker.step(3);

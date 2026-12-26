@@ -59,6 +59,14 @@ describe("The free towns' ways", () => {
         expect(await thereAndBack(scene, player, time, stairs)).toEqual([]);
     }, 300_000);
 
+    it("lands south of the Black Knights' Fortress's stair, as recorded", async () => {
+        const [stair] = placedIn(TOWNS, [17143]).filter(({ level }) => level === 0);
+        self().teleport(new Position(3010, 3514));
+        await time.advance(1);
+        await use(stair, 'climb-up', 4);
+        expect(self().position).toMatchObject({ x: 3010, y: 3514, level: 1 });
+    });
+
     it("goes on up and down from the Wizards' Tower's middle floor", async () => {
         const [middle] = placedIn(TOWNS, [12537]);
         for (const [option, level] of [
@@ -85,7 +93,7 @@ describe("The free towns' ways", () => {
                 const open = { ...trapdoor, objectId: openId };
                 self().teleport(at(trapdoor));
                 await time.advance(1);
-                await use(trapdoor, 'open', 3);
+                await use(trapdoor, 'open', 5);
                 expect(seen(openId, at(trapdoor)).object).toBeTruthy();
                 expect(await thereAndBack(scene, player, time, [open])).toEqual([]);
                 self().teleport(at(trapdoor));

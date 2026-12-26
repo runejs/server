@@ -337,6 +337,22 @@ describe('an interaction', () => {
             expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
         });
+
+        it('should be left where another took it in the tick they both arrived in', async () => {
+            const item = { position: new Position(3200, 3201, 0), removed: false } as WorldItem;
+            const lost = jest.fn();
+            const run = harness.start({ target: { kind: 'item', item }, lost });
+            await harness.advance(1);
+            // On its tile, and waiting the arrive delay
+            expect(harness.actor.position).toEqual(item.position);
+            expect(run).not.toHaveBeenCalled();
+            item.removed = true;
+
+            await harness.advance(3);
+
+            expect(run).not.toHaveBeenCalled();
+            expect(lost).toHaveBeenCalledTimes(1);
+        });
     });
 
     describe('with no way to a target that does not move', () => {
@@ -437,6 +453,27 @@ describe('an interaction', () => {
 
             expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
+        });
+    });
+
+    describe('with an NPC that becomes another', () => {
+        it('should be let go of, and the actor stand still', async () => {
+            const npc = { type: 'npc', id: 1276, position: new Position(3200, 3210, 0), exists: true } as unknown as Actor;
+            const lost = jest.fn();
+            const run = harness.start({ target: { kind: 'actor', actor: npc }, lost });
+            await harness.advance(1);
+            expect(harness.interaction.active).toBe(true);
+            const stoodAt = harness.actor.position;
+
+            Object.assign(npc, { id: 1277 });
+            await harness.advance(1);
+
+            expect(harness.interaction.active).toBe(false);
+            expect(lost).toHaveBeenCalledTimes(1);
+            expect(run).not.toHaveBeenCalled();
+
+            await harness.advance(3);
+            expect(harness.actor.position).toEqual(stoodAt);
         });
     });
 

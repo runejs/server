@@ -102,7 +102,7 @@ const itemInteractionPacket = (player: Player, packet: PacketData) => {
     const option = getItemOption(itemId, packetDetails.optionNumber, { widgetId, containerId });
 
     // Using an item is on the player's own initiative and interrupts their weak scripts
-    player.interrupt('item');
+    player.begins('item');
     player.actionPipeline.call('item_interaction', player, itemId, slot, widgetId, containerId, option);
 };
 

@@ -250,7 +250,11 @@ const enter: objectInteractionActionHandler = ({ player }) => {
         return;
     }
     begin(player, ENTRANCE, FIRST_WAVE_AFTER);
-    player.pathfinding.walkTo(RUNS_TO, { pathingSearchRadius: REACHES_CHUNKS * 8 });
+    // Straight for it, round what stands in the way, and not by the shortest way: in all eleven recorded they are off across at once
+    const { walkingQueue } = player;
+    walkingQueue.clear();
+    walkingQueue.valid = true;
+    walkingQueue.add(RUNS_TO.x, RUNS_TO.y);
 };
 
 /** Three messages, broken into the chatbox's lines as on the film. */

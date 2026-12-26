@@ -5,13 +5,13 @@ import { Mood } from '@plugins/quests/mesanim';
 
 /**
  * Talking to a camel, which camels allow since 30 Oct 2006: the player says something about it, and it takes offence. The
- * words are the OSRS wiki's Transcript:Camel (rev 14668276), which the RS3 wiki's agrees with. A camulet, from Enakhra's
+ * words are the OSRS wiki's Transcript:Camel (rev 14668276), which the RS3 wiki's agrees with, and its Ugthanki's (rev 14788608). A camulet, from Enakhra's
  * Lament, lets the camels answer; the quest is not built, and nor is that.
  *
  * UNVERIFIED (MT-17): that the remark comes at once is RS3's and 2009scape's; OSRS puts a menu before it, with the camel's
  * dung in it. A recording from November 2006 would settle it, and the remark's face, which no source gives.
  */
-const CAMELS = ['rs:camel', 'rs:al_the_camel', 'rs:elly_the_camel', 'rs:ollie_the_camel', 'rs:cam_the_camel'];
+const CAMELS = ['rs:camel', 'rs:al_the_camel', 'rs:elly_the_camel', 'rs:ollie_the_camel', 'rs:cam_the_camel', 'rs:ugthanki'];
 
 const REMARKS = [
     `Mmm... looks like that camel would make a nice kebab.`,
