@@ -21,18 +21,19 @@ export const CRANES = [
 ] as const;
 const CRANE_SIZE = 3;
 
-/** The rails, from end to end, and how far the cart on them goes, in the order Lost City asks. */
 export interface Rail {
     on: Area;
     from: readonly [number, number];
     to: readonly [number, number];
 }
+/** The rails, from end to end, and how far the cart on them goes, in the order Lost City asks. */
 export const RAILS: Rail[] = [
     { on: area(2782, 4456, 2784, 4456), from: [2783, 4456], to: [2784, 4456] },
     { on: area(2783, 4446, 2783, 4453), from: [2783, 4446], to: [2783, 4453] },
     { on: area(2785, 4447, 2785, 4452), from: [2785, 4447], to: [2785, 4452] },
     { on: area(2791, 4447, 2791, 4452), from: [2791, 4447], to: [2791, 4452] },
-    { on: area(2793, 4446, 2793, 4453), from: [2793, 4446], to: [2793, 4453] },
+    // Lost City ends it at 4453. A cart stands on 4454 in recording 1768 (t5885), and in our map the straight rail goes that far
+    { on: area(2793, 4446, 2793, 4454), from: [2793, 4446], to: [2793, 4454] },
     { on: area(2791, 4456, 2794, 4456), from: [2792, 4456], to: [2794, 4456] },
     { on: area(2781, 4462, 2795, 4462), from: [2781, 4462], to: [2795, 4462] },
 ];
