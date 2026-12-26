@@ -1,7 +1,7 @@
 {
-    "___source": "Lost City 377 (May 2006), content-377 scripts/minigames/game_agilityarena: the entry fee, the flashing arrow moving to one of the 24 ticket pillars every 100 ticks, tickets for tagging pillars in a row, the exchange's prices and XP (agilityarena_tickettrader.rs2), the ladders' landings. The 435 cache's own numbers where its interfaces were renumbered after 377: the exchange is widget 6, the overlay widget 5, whose lights read varp 309. Cap'n Izzy's tile is 377's map's; Jackie's 2009scape's (377 does not place her).",
+    "___source": "Lost City 377 (May 2006), content-377 scripts/minigames/game_agilityarena: the entry fee, the flashing arrow moving to one of the 24 ticket pillars (every 98 ticks as OSRS records them, not its 100), tickets for tagging pillars in a row, the exchange's prices and XP (agilityarena_tickettrader.rs2), the ladders' landings. The 435 cache's own numbers where its interfaces were renumbered after 377: the exchange is widget 6, the overlay widget 5, whose lights read varp 309. Cap'n Izzy's tile is 377's map's; Jackie's 2009scape's (377 does not place her).",
     "fee": 200,
-    "pillarMoveTicks": 100,
+    "pillarMoveTicks": 98,
     "pillars": [
         [2761, 9546, 3],
         [2772, 9546, 3],
