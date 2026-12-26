@@ -25,6 +25,8 @@ describe('The Golem, cut short', () => {
 
     const BY_BOOKCASE: Tile = { x: 3365, y: 3333 };
     const BOOKCASE: Tile = { x: 3366, y: 3332 };
+    /** At the Exam Centre, north of the desert. */
+    const OUT_OF_THE_SUN: Tile = BY_BOOKCASE;
     const BY_CURATOR: Tile = { x: 3257, y: 3448 };
     const BY_CASE: Tile = { x: 3260, y: 3452, level: 1 };
     const CASE: Tile = { x: 3261, y: 3450 };
@@ -72,8 +74,12 @@ describe('The Golem, cut short', () => {
         who.teleport(new Position(x, y, level));
         await time.advance(3);
     };
-    /** Puts somebody beside the golem, who strolls about, and has him stay there. */
+    /**
+     * Puts somebody beside the golem, who strolls about, and has him stay there. They come out of the shade: the desert's thirst hurts who has no
+     * water every 150 ticks, and a blow shuts the box that is open, so its wait begins anew here and runs out in nobody's talk.
+     */
     const besidesGolem = async (who: Player) => {
+        await puts(who, OUT_OF_THE_SUN);
         const npc = scene.world.npcList.find(each => each?.exists && each.key === GOLEM)!;
         npc.haltRandomMovement();
         npc.walkingQueue.clear();

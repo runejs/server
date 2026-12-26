@@ -220,5 +220,11 @@ describe('music places', () => {
         );
         expect(problems).toEqual([]);
         expect(places.areas.length).toBeGreaterThan(0);
+
+        // The Warriors' Guild: as recorded at its doors on the ground (OSRS 3276 t1745, 3146 t155), and in every tile of its upper rooms
+        const guild = registry.find('rs:warriors_guild')?.id;
+        const heard = [at(2876, 3546), at(2828, 3543), at(2868, 3536, 1), at(2875, 3536, 1), at(2843, 3536, 2)];
+        expect(heard.map(tile => places.songIdAt(tile))).toEqual(heard.map(() => guild));
+        expect([at(2877, 3546), at(2827, 3543), at(2868, 3536)].map(tile => places.songIdAt(tile))).toEqual([null, null, null]);
     });
 });

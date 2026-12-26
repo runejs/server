@@ -11,6 +11,7 @@ import { isNpc, isPlayer, projectileLockOn } from '@engine/world/actor/util';
 import type { WorldInstance } from '@engine/world/instances';
 import { hasLineOfSight } from '@engine/world/map/line-of-sight';
 import type { Position } from '@engine/world/position';
+import { FARTHEST_HEARD } from '@engine/world/sound/placed-sound';
 import { schedule } from '@engine/world/task';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { setPhase } from '@plugins/combat/core/boss';
@@ -156,9 +157,6 @@ const CHANGE_SOUND_RADIUS = 20;
 
 const chebyshev = (a: Position, b: Position): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
-/** The most a 435 location sound's radius can be: four bits of its packet. */
-const MOST_SOUND_RADIUS = 15;
-
 /**
  * Plays a sound at a tile, as a location sound, to every player within the radius of it on its level. The recording's
  * radii of 16 and 20 go out as 15, the most the 435's packet carries.
@@ -166,7 +164,7 @@ const MOST_SOUND_RADIUS = 15;
 const soundAround = (at: Position, instance: WorldInstance, sound: number, radius: number, delay = 0): void => {
     for (const player of activeWorld.findNearbyPlayers(at, radius * 2 + 1, instance.instanceId)) {
         if (player.position.level === at.level && chebyshev(player.position, at) <= radius) {
-            player.outgoingPackets.playSoundAtPosition(sound, at.x, at.y, 1, Math.min(radius, MOST_SOUND_RADIUS), delay);
+            player.outgoingPackets.playSoundAtPosition(sound, at.x, at.y, 1, Math.min(radius, FARTHEST_HEARD), delay);
         }
     }
 };
@@ -307,6 +305,10 @@ const change = async (npc: Npc): Promise<void> => {
     soundAround(npc.position, npc.instance, CRACK_OPEN_SOUND, CHANGE_SOUND_RADIUS);
     setPhase(npc, FORM_2);
     setHitpoints(npc, maxHitpointsOf(npc));
+    // UNVERIFIED (SQ-13): how the client was brought to draw her rising, over a death that outranks it and holds its last picture for half a
+    // minute. Today she is the same NPC and no end is sent (51 changes: OSRS 96, 1757, 3276), but both movements are redrawn, and rank alike.
+    // A film of 2005 to 2007 with her change in it would settle it
+    npc.comesAnew();
     npc.playAnimation(RISING);
     // This runs as a world tick completes, so she shows rising on the next one
     const risesAt = npc.tickQueue.currentTick + 1;

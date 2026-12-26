@@ -77,6 +77,8 @@ const meant = new Set<string>();
 /** Who last opened and who last shut each interface, by its number. */
 const opened = new Map<string, string>();
 const shut = new Map<string, string>();
+/** What the server last put in each of its places, for a window on the client that it never opened by that number. */
+const lastPut = new Map<string, string>();
 
 /** A window that is left on the client on purpose, as the game leaves it: this scene is not to fail for it. */
 export const leftOnPurpose = (window: string): void => void meant.add(window);
@@ -96,7 +98,9 @@ const watchTheBooks = (): void => {
         return result;
     };
     books.openWidget = function (widgetId, options) {
-        opened.set(String(widgetId), whoCalled());
+        const who = whoCalled();
+        opened.set(String(widgetId), who);
+        lastPut.set(options.slot, `${widgetId} by ${who}`);
         return seen(this, () => openWidget.call(this, widgetId, options));
     };
     books.closeWidget = function (slot, widgetId, data) {
@@ -119,8 +123,12 @@ const watchTheBooks = (): void => {
 
 /** "215 in chatbox: opened by ..., shut by ...", as far as the server knows. */
 const withWho = (window: string): string => {
-    const [id] = window.split(' ');
-    return `${window}: opened by ${opened.get(id) ?? 'nobody, as the server has it'}, shut by ${shut.get(id) ?? 'nobody, as the server has it'}`;
+    const [id, , place] = window.split(' ');
+    if (!opened.has(id)) {
+        const slot = { fullscreen: 'full', dialogue: 'chatbox' }[place] ?? place;
+        return `${window}: never opened by the server under that number; what it last put there: ${lastPut.get(slot) ?? 'nothing'}`;
+    }
+    return `${window}: opened by ${opened.get(id)}, shut by ${shut.get(id) ?? 'nobody, as the server has it'}`;
 };
 
 /** The players whose windows were all taken away since the last tick, and not by the world's own work in one. */
@@ -139,7 +147,7 @@ export const asTheWorldsTick = async (tick: () => Promise<void>): Promise<void> 
 
 /** From now on the windows of this scene are counted. */
 export const watchWindows = (): void => {
-    [left, lost, meant, opened, shut, clearedBetweenTicks].forEach(kept => kept.clear());
+    [left, lost, meant, opened, shut, lastPut, clearedBetweenTicks].forEach(kept => kept.clear());
     const packets = OutboundPacketHandler.prototype;
     if (Object.hasOwn(packets, 'windowsWatched')) {
         return;
@@ -161,6 +169,15 @@ export const windowFaults = (): { left: string[]; lost: string[] } => ({
     lost: [...lost],
 });
 
+/** The packets that open a window or shut one: 180 shuts all, 185 a dialogue, 56 an overlay, the others open one. */
+const OF_WINDOWS = new Set([56, 84, 118, 180, 185, 195, 208, 237]);
+
+/** Whether the server has still to send the client something of its windows, as when a blow or a click shuts one after the tick's post has gone. */
+const hasToTell = (state: InterfaceState): boolean => {
+    const unsent: Buffer[] = state['player'].outgoingPackets['packetQueue'] ?? [];
+    return unsent.some(([opcode]) => OF_WINDOWS.has(opcode));
+};
+
 const shutOne = (before: Windows | null, now: Windows): boolean =>
     !!before && (Object.keys(now) as Place[]).some(place => before[place] !== null && now[place] === null);
 
@@ -178,6 +195,14 @@ export class WindowWatch {
     public async afterTick(state: InterfaceState | null): Promise<void> {
         const cleared = state && clearedBetweenTicks.delete(state['player'].outgoingPackets);
         const now = state && serverWindows(state);
+        if (now && hasToTell(state)) {
+            // The client cannot know yet, though the server's books be as before: opened and shut between two looks
+            this.before = now;
+            this.still = 0;
+            this.standing = [];
+            this.missing = [];
+            return;
+        }
         if (!now || !this.isAsBefore(now)) {
             const isShut = now && shutOne(this.before, now);
             this.before = now;
@@ -205,7 +230,7 @@ export class WindowWatch {
      */
     public async atTheEnd(state: InterfaceState | null): Promise<void> {
         const now = state && serverWindows(state);
-        if (now && this.still >= STILL_FOR && this.isAsBefore(now)) {
+        if (now && !hasToTell(state) && this.still >= STILL_FOR && this.isAsBefore(now)) {
             (await this.compare(now)).left.forEach(window => left.add(window));
         }
     }

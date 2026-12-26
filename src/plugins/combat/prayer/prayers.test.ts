@@ -219,17 +219,18 @@ describe('the drain', () => {
         expect(who.player.skills.prayer.level).toBe(52);
     });
 
-    it('should wait behind a modal interface, as a normal timer does', async () => {
+    it('should go on behind a window and in a delay, and shut nothing', async () => {
         activatePrayer(who.player, prayer('protect_from_melee'));
         await who.advance(6);
-        who.player.interfaceState.hasModalOpen = jest.fn(() => true);
+        const shut = jest.fn();
+        Object.assign(who.player.interfaceState, { hasModalOpen: () => true, closeAllSlots: shut });
+        void who.player.delayManager.applyDelay(8);
 
         await who.advance(8);
-        expect(who.player.skills.prayer.level).toBe(52);
 
-        who.player.interfaceState.hasModalOpen = jest.fn(() => false);
-        await who.advance(1);
-        expect(who.player.skills.prayer.level).toBe(51);
+        // Two points in fourteen ticks, as with nothing in the way
+        expect(who.player.skills.prayer.level).toBe(50);
+        expect(shut).not.toHaveBeenCalled();
     });
 });
 

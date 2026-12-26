@@ -552,6 +552,12 @@
             "item": "rs:karambwanji",
             "product": "rs:karambwanji_paste:3156",
             "message": "You grind the cooked Karambwanji to form a sticky paste."
+        },
+        {
+            "___source": "Jagex's manual, article 2626: ashes, a pestle and mortar. UNVERIFIED (WG-36): the message, made after the others here. A film or a recording of it would settle it.",
+            "item": "rs:ashes",
+            "product": "rs:ground_ashes",
+            "message": "You grind down the ashes."
         }
     ],
     "animations": {

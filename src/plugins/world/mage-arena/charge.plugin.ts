@@ -83,6 +83,9 @@ const followed = new WeakSet<World>();
 /**
  * Counts down every logged-in player's Charge at the end of each tick of the world; kept in the save, it waits out
  * a logout. It runs beside the players, not in their tick queues, where a task would hold up their dialogues.
+ *
+ * UNVERIFIED (CW-129): that its end is told in the middle of a talk or behind a window. Lost City 377's plain timer waits for them, as five others of
+ * its do that OSRS records going on. A recording of its end with either open would settle it.
  */
 const followCharges = (world: World): void => {
     if (followed.has(world)) {

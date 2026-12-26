@@ -16,7 +16,7 @@ describe('the windows the clock watches', () => {
     const world = { currentTick: 1 };
     const tickDriver = { advance: async () => undefined };
     const clock = (look: () => unknown) => {
-        const outgoingPackets = new Proxy({}, { get: () => () => undefined });
+        const outgoingPackets = new Proxy({ packetQueue: [] }, { get: (own, name) => Reflect.get(own, name) ?? (() => undefined) });
         const state = new InterfaceState({ outgoingPackets, interrupt: () => undefined } as never);
         const windows = jest.fn((): InterfaceState | null => state);
         const link: ClientLink = { client: clientThatShows(look), socket: () => null, windows };

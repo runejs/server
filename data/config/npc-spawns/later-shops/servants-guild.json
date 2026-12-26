@@ -1,0 +1,44 @@
+[
+    {
+        "npc": "rs:unnamed_4236",
+        "spawn_x": 2664,
+        "spawn_y": 3330,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-138): the tile. The OSRS wiki has all six wander the building, 2661 to 2673 by 3326 to 3338; Jagex names the place, not the tiles (the manual, article 2576, 2 November 2006). A film of 2006-07 of it would settle it."
+    },
+    {
+        "npc": "rs:unnamed_4238",
+        "spawn_x": 2665,
+        "spawn_y": 3331,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-138): the tile. The OSRS wiki has all six wander the building, 2661 to 2673 by 3326 to 3338; Jagex names the place, not the tiles (the manual, article 2576, 2 November 2006). A film of 2006-07 of it would settle it."
+    },
+    {
+        "npc": "rs:unnamed_4240",
+        "spawn_x": 2669,
+        "spawn_y": 3329,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-138): the tile. The OSRS wiki has all six wander the building, 2661 to 2673 by 3326 to 3338; Jagex names the place, not the tiles (the manual, article 2576, 2 November 2006). A film of 2006-07 of it would settle it."
+    },
+    {
+        "npc": "rs:unnamed_4242",
+        "spawn_x": 2669,
+        "spawn_y": 3331,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-138): the tile. The OSRS wiki has all six wander the building, 2661 to 2673 by 3326 to 3338; Jagex names the place, not the tiles (the manual, article 2576, 2 November 2006). A film of 2006-07 of it would settle it."
+    },
+    {
+        "npc": "rs:unnamed_4244",
+        "spawn_x": 2672,
+        "spawn_y": 3330,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-138): the tile. The OSRS wiki has all six wander the building, 2661 to 2673 by 3326 to 3338; Jagex names the place, not the tiles (the manual, article 2576, 2 November 2006). A film of 2006-07 of it would settle it."
+    },
+    {
+        "npc": "rs:chief_servant",
+        "spawn_x": 2667,
+        "spawn_y": 3332,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-138): the tile. The OSRS wiki has all six wander the building, 2661 to 2673 by 3326 to 3338; Jagex names the place, not the tiles (the manual, article 2576, 2 November 2006). A film of 2006-07 of it would settle it."
+    }
+]

@@ -18,6 +18,8 @@ describe('a headless client in lockstep with the server', () => {
         clientTickAfter: number;
         positionAfter: { x: number; y: number };
         observations: Observation[];
+        /** Which way the client looks: once in the game, and after going out and in again. */
+        looks: number[];
     }
 
     const play = async (): Promise<Run> => {
@@ -31,14 +33,20 @@ describe('a headless client in lockstep with the server', () => {
 
             const advanced = await time.advance(TICKS);
             const after = await player.look();
+            const positionAfter = after.self.position;
+            const ticksAfter = time.tick;
+            const looks = [(await player.camera('up', 1)).yaw];
+            await scene.relog(time);
+            looks.push((await player.camera('up', 1)).yaw);
 
             return {
                 ticksBefore,
                 clientTickBefore,
-                ticksAfter: time.tick,
+                ticksAfter,
                 clientTickAfter: advanced.tick,
-                positionAfter: after.self.position,
+                positionAfter,
                 observations: advanced.observations.map(({ tick, type }) => ({ tick, type })),
+                looks,
             };
         } finally {
             await scene.destroy();
@@ -87,6 +95,10 @@ describe('a headless client in lockstep with the server', () => {
 
         it('see the player on the same tile', () => {
             expect(second.positionAfter).toEqual(first.positionAfter);
+        });
+
+        it('look the same way: north, whatever chance the client gave its camera', () => {
+            expect([...first.looks, ...second.looks]).toEqual([0, 0, 0, 0]);
         });
 
         it('observe the same messages on the same ticks, in the same order', () => {

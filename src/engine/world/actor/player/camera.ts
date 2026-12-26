@@ -80,11 +80,18 @@ export class CameraDirector {
 
     /**
      * Sends what is waiting, after the region packet of the tick when there was one. A region sent while the camera
-     * is away from the player ended the client's cutscene camera, so the camera is first put back where it was.
+     * is away from the player ended the client's cutscene camera, so the camera is first put back where it was. But one that the new
+     * region does not reach has been left behind, by a player taken far off in the middle of a scene, and the client's own view stays: such a
+     * tile fits no byte, and went out as 0, a look at the corner of the map.
      */
     public flush(regionSent: boolean): void {
         const commands: CameraCommand[] = [];
+        const reached = (target: CameraTarget): boolean => this.player.outgoingPackets.reaches(target);
         if (regionSent) {
+            if ([this.standing, this.looking].some(target => target !== null && !reached(target))) {
+                this.standing = null;
+                this.looking = null;
+            }
             if (this.standing) {
                 commands.push({ kind: 'move', target: this.standing, speed: SNAP });
             }
@@ -92,7 +99,7 @@ export class CameraDirector {
                 commands.push({ kind: 'look', target: this.looking, speed: SNAP });
             }
         }
-        commands.push(...this.pending.splice(0));
+        commands.push(...this.pending.splice(0).filter(({ target }) => reached(target)));
 
         const level = this.player.position.level;
         for (const { kind, target, speed } of commands) {

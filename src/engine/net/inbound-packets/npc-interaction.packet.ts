@@ -3,6 +3,7 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { World } from '@engine/world/world';
 import { logger } from '@runejs/common';
+import { isOutOfSight } from './out-of-sight';
 
 const npcInteractionPacket = (player: Player, packet: PacketData) => {
     const { buffer, packetId } = packet;
@@ -28,10 +29,8 @@ const npcInteractionPacket = (player: Player, packet: PacketData) => {
     }
 
     const position = npc.position;
-    const distance = Math.floor(position.distanceBetween(player.position));
 
-    // Too far away
-    if (distance > 16) {
+    if (isOutOfSight(player, position)) {
         return;
     }
 
@@ -69,6 +68,7 @@ const npcInteractionPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
+    player.begins();
     player.actionPipeline.call('npc_interaction', player, npc, position, optionName.toLowerCase());
 };
 

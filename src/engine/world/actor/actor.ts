@@ -262,6 +262,11 @@ export abstract class Actor {
         }
     }
 
+    /** Tells the clients once more whom this one faces, if anybody: whom it is or whom it looks at has another number for them. */
+    public faceAgain(): void {
+        this.updateFlags.faceActor = this.metadata.faceActor ?? this.updateFlags.faceActor;
+    }
+
     public clearFaceActor(): void {
         if (this.metadata.faceActor) {
             this.updateFlags.faceActor = 'CLEAR';

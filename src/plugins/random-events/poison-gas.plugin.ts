@@ -54,6 +54,8 @@ const opens = async (player: Player, chest: LandscapeObject): Promise<void> => {
     } finally {
         eventOver(player);
     }
+    // UNVERIFIED (CW-129): that it hurts whoever has a talk or a window open. Lost City 377's plain timer waits for them, as five others of its do that
+    // OSRS records going on. A recording of the gas with a box open would settle it
     for (let ticks = 0; ticks < LASTS_TICKS; ticks += EVERY_TICKS) {
         hurtsThoseBeside(chest, player);
         await activeWorld.ticks(EVERY_TICKS);

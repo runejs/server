@@ -54,6 +54,7 @@ const createSmith = (items: string[], level = 99, quests: string[] = []) => {
         },
         interfaceState: { openWidget: jest.fn(), findWidget: jest.fn(), closeAllSlots: jest.fn() },
         hasItemInInventory: (itemId: number) => harness.carried().includes(itemId),
+        tellsLevelsAfter: (work: () => Promise<void>) => work(),
     });
     Object.assign(harness.player.skills, { getLevel: () => level, hasLevel: (_skill: unknown, required: number) => level >= required });
     const made = (key: string) =>

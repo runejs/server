@@ -152,6 +152,11 @@ export class Social {
         }
     }
 
+    /** Whether a player online shows as online to another: what their private chat and their two lists come to. */
+    public shows(other: SocialAccount, viewer: SocialAccount): boolean {
+        return visibleTo(viewer, other);
+    }
+
     /** Tells a player how one of their friends shows. */
     private tell(viewer: SocialAccount, friendName: string): void {
         const friend = this.online.get(friendName);

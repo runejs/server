@@ -5232,10 +5232,11 @@
         },
         "killable": true,
         "respawn_time": 60,
+        "___source": "Every giant rat's of level 3 (tip.it, 12 October 2006: 5 hitpoints; Old School the rest). Lost City 377 gives it those of level 6",
         "skills": {
-            "hitpoints": 10,
-            "attack": 6,
-            "strength": 5,
+            "hitpoints": 5,
+            "attack": 2,
+            "strength": 3,
             "defence": 2
         },
         "offensive_stats": {
@@ -5540,11 +5541,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Defence 16, as every zombie of level 24 in Old School; Lost City 377's 21 is that of level 25",
         "skills": {
             "hitpoints": 30,
             "attack": 19,
             "strength": 21,
-            "defence": 21
+            "defence": 16
         },
         "offensive_stats": {
             "speed": 4,

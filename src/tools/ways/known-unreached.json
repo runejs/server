@@ -10,6 +10,7 @@
         "37_55": ["object 1281"],
         "37_56": ["object 1281"],
         "37_75 round the nature altar": ["object 1281"],
+        "38_55 behind the wall north of the Gnome Stronghold": ["object 1281","object 1308"],
         "38_69 Zanaris": ["rs:fairy"],
         "39_54 above the Baxtorian Falls": ["object 2027"],
         "39_71 the shore behind Tamayu's hunt, which one only watches (Tai Bwo Wannai Trio)": ["rs:tiadeche"],
@@ -57,9 +58,6 @@
     "fault WC-17: the staircases 14735 to 14737 are dead": {
         "51_61 Rogues' Castle": ["rs:rogue"]
     },
-    "freeze: Pest Control": {
-        "41_41 Void Knights' Outpost": ["object 14367","rs:banker","rs:squire:3796","rs:squire:3798","rs:squire:3799","rs:warrior:1318"]
-    },
     "freeze: Temple Trekking": {
         "32_78": ["rs:zombie:3622"]
     },
@@ -68,9 +66,6 @@
     },
     "freeze: the Ranging Guild's tower, and Hemenster's contest": {
         "41_53 Ranging Guild": ["object 1308","rs:tower_advisor","rs:tower_advisor:685","rs:tower_advisor:686","rs:tower_advisor:687"]
-    },
-    "freeze: the Warriors' Guild": {
-        "44_55 Warriors' Guild": ["object 2213","rs:anton","rs:lidio","rs:lilly"]
     },
     "freeze: Trouble Brewing and its island": {
         "33_79": ["rs:fever_spider","rs:zombie_pirate","rs:zombie_pirate:2838","rs:zombie_pirate:2839","rs:zombie_pirate:2840","rs:zombie_pirate:2841","rs:zombie_pirate:2842","rs:zombie_swab","rs:zombie_swab:2844","rs:zombie_swab:2845","rs:zombie_swab:2846","rs:zombie_swab:2847","rs:zombie_swab:2848"]
@@ -83,6 +78,7 @@
         "45_73 Burthorpe": ["object 1281","rs:bartender:739","rs:soldier"]
     },
     "not traced: nobody has found out what leads there": {
+        "41_41 beside the Void Knights' Outpost": ["rs:warrior:1318"],
         "30_83": ["object 3863"],
         "36_150": ["object 4008"],
         "36_161": ["object 16998","object 16999","object 17000","object 17001","object 17002","object 17003","object 17004","object 17005","object 17006"],

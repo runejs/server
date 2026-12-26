@@ -1,3 +1,4 @@
+import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -43,7 +44,7 @@ describe('a camera shake on every axis', () => {
         self.outgoingPackets.resetCamera?.();
     });
 
-    it('keeps drawing through the vision\'s yaw sway, past half its period', async () => {
+    it("keeps drawing through the vision's yaw sway, past half its period", async () => {
         const self = scene.world.findPlayer(scene.username)!;
         // Recording 1723's sway: axis 3, amplitude 90, frequency 1; its sine turns negative after about 314 cycles
         self.outgoingPackets.shakeCamera(3, 0, 90, 1);
@@ -52,5 +53,17 @@ describe('a camera shake on every axis', () => {
         const after = await (player as any).client.call('status');
         expect(after.error).toBeNull();
         expect(after.frames).toBeGreaterThan(before.frames);
+    });
+
+    it('is over for one who logs out while it sways, and comes back', async () => {
+        const self = scene.world.findPlayer(scene.username)!;
+        self.outgoingPackets.shakeCamera(3, 0, 90, 1);
+        await time.advance(3);
+        // The client keeps the sway over a logout: only this packet ends it
+        const givenBack = jest.spyOn(OutboundPacketHandler.prototype, 'resetCamera');
+        await scene.relog(time);
+        await time.advance(2);
+        expect(givenBack).toHaveBeenCalledTimes(1);
+        givenBack.mockRestore();
     });
 });

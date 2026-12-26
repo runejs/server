@@ -122,6 +122,20 @@ export class Reach {
         return this.reached.has(keyOf(x, y, level));
     }
 
+    /** The map squares it comes to, or comes within so many tiles of: `50,50`. */
+    public squares(within = 0): Set<string> {
+        const squares = new Set<string>();
+        for (const key of this.reached) {
+            const [x, y] = [Math.floor(key / 16384) % 16384, key % 16384];
+            for (const dx of [-within, within]) {
+                for (const dy of [-within, within]) {
+                    squares.add(`${(x + dx) >> 6},${(y + dy) >> 6}`);
+                }
+            }
+        }
+        return squares;
+    }
+
     /** Goes on from these tiles too, and says whether that reached anything new. */
     public goOnFrom(tiles: Tile[]): boolean {
         return this.flood(tiles);

@@ -49,7 +49,7 @@ const FIGHTERS: [key: string, level: number, hitpoints: number, maxHit: number][
     ...barbarians(17, 24, 3, 3246, 3248, 3249, 3253, 3260),
     ...barbarians(10, 18, 2, 3247, 3250, 3251, 3252, 3255, 3256, 3257, 3258, 3261, 3262),
     ...barbarians(9, 20, 2, 3263),
-    ['rs:dwarf:3219', 11, 16, 2],
+    ['rs:dwarf:3219', 11, 14, 2],
     ['rs:dwarf:3268', 11, 16, 2],
     ['rs:dwarf:3269', 11, 16, 2],
     ['rs:dwarf:3270', 11, 16, 2],

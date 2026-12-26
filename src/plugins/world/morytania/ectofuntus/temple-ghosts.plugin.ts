@@ -7,6 +7,7 @@ import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, titled } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { understandsGhosts, understood, wail } from '@plugins/npcs/morytania/ghostspeak';
 import { type Parts, converse } from '@plugins/quests/conversation';
 import { Mood } from '@plugins/quests/mesanim';
@@ -47,7 +48,7 @@ const pay = async (player: Player, npc: Npc): Promise<void> => {
         return;
     }
     settlePower(player);
-    player.giveItem({ itemId: gameId(TOKEN), amount: tokens });
+    giveOrDrop(player, { itemId: gameId(TOKEN), amount: tokens });
     await dialogue([player, { npc, key: 'disciple' }], [disciple => [Mood.neutral, `Certainly, mortal. Here's ${tokens} ectotokens.`]]);
 };
 

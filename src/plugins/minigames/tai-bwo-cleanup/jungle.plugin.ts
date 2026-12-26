@@ -47,8 +47,8 @@ const JUNGLES: Jungle[] = [
     jungle(9020, { level: 35, xp: 80, favour: 10, spar: 'rs:thatch_spar_dense', odds: [16, 44] }),
 ];
 const FAILED_XP = 0.5;
-/** Recorded: from the last blow to the bush whole again. */
-const GROWS_BACK = 150;
+/** Recorded twenty times: how long the stump of a last blow stands before the bush is whole again (OSRS, 1858 from t17772; 1102 t15379). */
+export const GROWS_BACK = 149;
 
 const Seq = { HACK: 2382, STALL: 2383, CUT: 2387, FAILED: 2388, SHAKES: 2380 };
 const CHIPPINGS = 427;

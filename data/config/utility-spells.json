@@ -81,15 +81,18 @@
         ]
     },
     "presentation": {
+        "___alchemy": "soundDelay: 200 of 201 castings of high alchemy in 32 OSRS recordings (1757, 3275, 70 and others), early and late, and the one of low alchemy.",
         "lowAlchemy": {
             "animation": 712,
             "graphic": 112,
-            "sound": 98
+            "sound": 98,
+            "soundDelay": 7
         },
         "highAlchemy": {
             "animation": 713,
             "graphic": 113,
-            "sound": 97
+            "sound": 97,
+            "soundDelay": 7
         },
         "superheat": {
             "animation": 725,

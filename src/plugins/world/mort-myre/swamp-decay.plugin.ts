@@ -4,6 +4,7 @@ import type { playerInitActionHandler } from '@engine/action/pipe/player-init.ac
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { timerTicks } from '@engine/world/actor/player/timer';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { blockAnimationFor } from '@plugins/combat/core/attack-styles';
 import { dealDamage } from '@plugins/combat/core/hits';
@@ -66,7 +67,7 @@ const startCounting = async (player: Player): Promise<void> => {
     counting.set(player, run);
     try {
         do {
-            await player.tickQueue.requestTicks({ ticks: DECAY_TICKS });
+            await timerTicks(player, DECAY_TICKS, 'waits');
         } while (counting.get(player) === run && decay(player));
     } catch {
         // Logged out

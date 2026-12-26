@@ -74,6 +74,22 @@ describe("the world's slots", () => {
         expect(monster.leaveMap).toHaveBeenCalled();
     });
 
+    it('give an NPC another number and leave it on the map, and none to one that has left', async () => {
+        const [changes, stays] = [npc(), npc()];
+        await world.registerNpc(changes);
+        await world.registerNpc(stays);
+        const before = changes.worldIndex;
+        expect(world.renumberNpc(changes)).toBe(true);
+        expect([before, stays.worldIndex]).not.toContain(changes.worldIndex);
+        expect(world.npcList.filter(Boolean)).toEqual([stays, changes]);
+        expect(world.npcExists(Object.assign(changes, { equals: (other: unknown) => other === changes }))).toBe(true);
+        expect(changes.leaveMap).not.toHaveBeenCalled();
+
+        world.deregisterNpc(changes);
+        expect(world.renumberNpc(changes)).toBe(false);
+        expect(world.npcList.filter(Boolean)).toEqual([stays]);
+    });
+
     it('leave a slot alone as long as there are others', () => {
         const first = player('first');
         world.registerPlayer(first);

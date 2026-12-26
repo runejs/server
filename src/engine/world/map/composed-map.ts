@@ -23,6 +23,8 @@ export interface MapPiece {
     from: { x: number; y: number; level: number };
     /** Quarter turns to the right. */
     turn: number;
+    /** It is drawn, and nobody walks there: what only holds up the floor above it, say. */
+    shut?: true;
 }
 
 /** A map as a client is sent it, piece by piece: what has none is black. */
@@ -130,6 +132,13 @@ export class ComposedMap implements MapOfPieces {
         return x >= this.at.x && y >= this.at.y && x < this.at.x + this.width * PIECE && y < this.at.y + this.depth * PIECE;
     }
 
+    /** The south-west corner of each of its places on a level, those without a piece too. */
+    public cornersOn(level: number): Position[] {
+        return Array.from({ length: this.width }, (_, x) =>
+            Array.from({ length: this.depth }, (_, y) => new Position(this.at.x + x * PIECE, this.at.y + y * PIECE, level)),
+        ).flat();
+    }
+
     /** The piece a tile of the world lies on. */
     public pieceAt({ x, y, level }: { x: number; y: number; level: number }): MapPiece | null {
         return this.pieces[level]?.[(x - this.at.x) >> 3]?.[(y - this.at.y) >> 3] ?? null;
@@ -166,7 +175,10 @@ export class ComposedMap implements MapOfPieces {
             for (let x = 0; x < PIECE; x++) {
                 for (let y = 0; y < PIECE; y++) {
                     const tile = turnedTile(x, y, piece?.turn ?? 0);
-                    const shut = !piece || activeWorld.chunkManager.getTile(new Position(fromX + x, fromY + y, piece.from.level)).blocked;
+                    const shut =
+                        !piece ||
+                        piece.shut ||
+                        activeWorld.chunkManager.getTile(new Position(fromX + x, fromY + y, piece.from.level)).blocked;
                     floor.adjacency[tile.x][tile.y] = 0;
                     if (shut) {
                         floor.markBlocked(corner.x + tile.x, corner.y + tile.y, true);

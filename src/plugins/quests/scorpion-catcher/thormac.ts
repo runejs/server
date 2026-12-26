@@ -124,6 +124,9 @@ const howGoes = (player: Player): DialogueTree => {
         : [...asked, options => [`I've lost my cage.`, [leadTo(lostCage)], `I've not caught all the scorpions yet.`, [leadTo(notYet)]]];
 };
 
+/** Players his window is to be opened to: once the talk is over, whose end shuts whatever is open. */
+const asksForStaves = new WeakSet<Player>();
+
 const thankful = (player: Player): DialogueTree => [
     thormac => [Mood.happy, `Thank you for rescuing my scorpions.`],
     options => [
@@ -136,7 +139,7 @@ const thankful = (player: Player): DialogueTree => [
                 Mood.neutral,
                 `Yes, it'll cost you 40,000 coins for the materials needed though. Which sort of staff did you want enchanting?`,
             ],
-            execute(() => showStaves(player)),
+            execute(() => asksForStaves.add(player)),
         ],
     ],
 ];
@@ -150,14 +153,18 @@ const talkOf = (player: Player): DialogueTree => {
 
 export const talkToThormac: npcInteractionActionHandler = async ({ player, npc }) => {
     const both = [player, { npc, key: 'thormac' }];
-    let tree = talkOf(player);
+    asksForStaves.delete(player);
+    let isHeardOut = await dialogue(both, talkOf(player));
     // Asked for the cage as often as it is found missing, he goes on with it in the player's hand
-    while ((await dialogue(both, tree)) && handedACage.delete(player)) {
+    while (isHeardOut && handedACage.delete(player)) {
         giveCage(player);
         if (!(await waitsThere(player, CAGE_TICKS))) {
             return;
         }
-        tree = whereToAsk();
+        isHeardOut = await dialogue(both, whereToAsk());
     }
     handedACage.delete(player);
+    if (isHeardOut && asksForStaves.delete(player)) {
+        showStaves(player);
+    }
 };

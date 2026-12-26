@@ -1,6 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
+import { freeTileAround } from '@plugins/combat/core/squares';
 import { deliveriesOf } from '@plugins/minigames/gnome-restaurant/orders';
 import type { Observation } from './clock';
 import { FrameRecorder } from './frames';
@@ -8,6 +9,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { keepJournal } from './util/journal';
 import { standBeside } from './util/stand-beside';
 
 /**
@@ -17,6 +19,7 @@ import { standBeside } from './util/stand-beside';
 describe("the gnome restaurant's deliveries", () => {
     const TRAINED = { cooking: 7, cocktails: 6 };
     const MINUTE = 60_000;
+    const ROOTS_GIVE_BACK = 4546;
     const INVENTORY_TAB = 3;
     const VEGETABLE_BATTA_XP = 156;
     const HARD = 'The edge of the world is no limit for Aluft Aloft Food Deliveries!';
@@ -195,6 +198,30 @@ describe("the gnome restaurant's deliveries", () => {
         expect([where(), self().skills.farming.level, held('rs:grand_seed_pod')]).toEqual([[2465, 3495, 0], 15, 0]);
     }, 200_000);
 
+    it('and let go of one three ticks after they come up again, not before', async () => {
+        await carry('rs:grand_seed_pod');
+        self().teleport(new Position(3222, 3222, 0));
+        await time.advance(3);
+        const journal = keepJournal(self());
+        await choose('rs:grand_seed_pod', 'Squash', 0);
+        const up = () => journal.find(({ what, detail }) => what === 'gesture' && detail === ROOTS_GIVE_BACK);
+        await waitFor('the roots by the king', () => !!up(), 12);
+        const holds: boolean[] = [];
+        for (let tick = 0; tick < 4; tick++) {
+            holds.push(self().delayManager.isDelayed());
+            await time.advance(1);
+        }
+        // OSRS 2950 t5 to t13, and 28 more
+        expect(holds).toEqual([true, true, true, false]);
+        const gestures = journal.filter(({ what }) => what === 'gesture').map(({ tick, detail }) => [tick - up()!.tick, detail]);
+        expect(gestures).toEqual([
+            [-5, 4544],
+            [-1, -1],
+            [0, ROOTS_GIVE_BACK],
+            [3, -1],
+        ]);
+    }, 200_000);
+
     it('or whose burst brings a pilot, but not indoors', async () => {
         await carry('rs:grand_seed_pod');
         await choose('rs:grand_seed_pod', 'Launch', 3);
@@ -214,4 +241,18 @@ describe("the gnome restaurant's deliveries", () => {
         );
         expect([where(), self().skills.farming.exp - before]).toEqual([[2465, 3501, 3], 100]);
     }, 300_000);
+
+    it('have rider and pilot land where there is a way to the player, and not behind the castle wall', () => {
+        // West of the wall about Lumbridge Castle's yard, whose far side is five tiles off: a pilot who landed there stood and shouted till he gave up
+        const player = self();
+        player.teleport(new Position(3222, 3222, 0));
+        const landings = Array.from({ length: 400 }, () => freeTileAround(player, player.position, 2, 5)!);
+        const seen = new Set(landings.map(({ x, y }) => `${x},${y}`));
+        expect(['3227,3222', '3227,3223', '3227,3224'].filter(tile => seen.has(tile))).toEqual([]);
+        expect(seen.size).toBeGreaterThan(30);
+        for (const { x, y } of landings) {
+            const off = Math.max(Math.abs(x - 3222), Math.abs(y - 3222));
+            expect(off >= 2 && off <= 5).toBe(true);
+        }
+    });
 });

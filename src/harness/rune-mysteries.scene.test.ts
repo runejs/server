@@ -158,6 +158,7 @@ describe('Rune Mysteries', () => {
             await time.advance(1);
         }
         const at = scene.truth().player.position;
-        expect({ x: at.x, y: at.y }).toEqual({ x: 3253, y: 3401 });
+        // A tile or two off his own, as recorded (OSRS 70, t1030)
+        expect(Math.max(Math.abs(at.x - 3253), Math.abs(at.y - 3401))).toBeLessThanOrEqual(2);
     }, 180_000);
 });

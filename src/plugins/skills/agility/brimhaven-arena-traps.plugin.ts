@@ -3,6 +3,7 @@ import { rollBetween, streamOf } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import type { LandscapeObject } from '@runejs/filestore';
 import { Glide, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from './obstacles';
 
@@ -10,7 +11,7 @@ import { Glide, glide, hurt, keepsFooting, onObstacle, pDelay, walkOverTo } from
  * The traps of Brimhaven's Agility Arena, as Lost City's 377 scripts spring them (agilityarena_zones.rs2,
  * agilityarena_clerk.rs2): floor spikes, pressure pads that bring the roof down, spinning saw blades and poison darts,
  * each dodged (for XP) or taken (5% of hitpoints and 2) by the player's Agility; and, on the clerk's clock, the timed
- * blades that rise every 10 ticks and the plank bridges that change every 100.
+ * blades that rise every 7 ticks and the plank bridges that change every 98.
  */
 
 /** Trap animations, spot animations and sounds (377's; the same numbers in the 435 cache). */
@@ -310,15 +311,23 @@ const TIMED_BLADES: { floor: Position; dx: number; dy: number; orientation: numb
     { floor: tile(2761, 9584), dx: 0, dy: 1, orientation: 2 },
     { floor: tile(2788, 9579), dx: 1, dy: 0, orientation: 3 },
 ];
-const BLADE_UP_TICKS = 5;
+/** The two slits a timed blade rises from: the one on its own tile, and the one it leans over to. */
+const BLADE_SLITS = [3568, 3569];
+/** 343 of 349 recorded (OSRS cap75, cap1102, cap1863); Lost City's 5 counts the tick it rises in. */
+const BLADE_UP_TICKS = standsFor(5);
 
-/** Raises the timed blades for a few ticks and throws anyone on them aside. Called every 10 ticks by the clock. */
+/** Raises the timed blades for a few ticks, their slits gone from the floor meanwhile, and throws anyone on them aside. */
 export const raiseTimedBlades = (): void => {
     const instance = activeWorld.globalInstance;
     for (const { floor, dx, dy, orientation } of TIMED_BLADES) {
         const blade: LandscapeObject = { objectId: TIMED_BLADE, x: floor.x, y: floor.y, level: floor.level, type: 10, orientation };
+        const slits = BLADE_SLITS.map((objectId, on) => ({ ...blade, objectId, x: floor.x + on * dx, y: floor.y + on * dy, type: 22 }));
+        slits.forEach(slit => instance.hideGameObject(slit));
         instance.spawnGameObject(blade);
-        void activeWorld.ticks(BLADE_UP_TICKS).then(() => instance.despawnGameObject(blade));
+        void activeWorld.ticks(BLADE_UP_TICKS).then(() => {
+            instance.despawnGameObject(blade);
+            slits.forEach(slit => instance.showGameObject(slit));
+        });
         for (const player of activeWorld.findNearbyPlayers(floor, 4, instance.instanceId)) {
             player.playSound(TrapSound.SAW_RISE);
             const onFloor = player.position.equals(floor);
@@ -362,7 +371,7 @@ export const clockBetween = (min: number, max: number): number => rollBetween(cl
 
 const soundPlank = (): number => PLANKS[clockBetween(0, PLANKS.length - 1)];
 
-/** Lays the bridges' planks afresh (377's ~agilityarena_change_planks). Called every 100 ticks by the clock. */
+/** Lays the bridges' planks afresh (377's ~agilityarena_change_planks). Called every 98 ticks by the clock. */
 export const changePlanks = (): void => {
     const instance = activeWorld.globalInstance;
     for (const plank of spawnedPlanks.splice(0)) {

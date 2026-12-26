@@ -19,7 +19,7 @@ import { makeInBatches } from './batch';
 
 const level = (player: Player): number => player.skills.getLevel('crafting');
 const nameOf = (key: string): string => findItem(gameId(key))?.name ?? key;
-const wait = (player: Player, ticks: number) => player.tickQueue.requestTicks({ ticks, type: QueueType.WEAK });
+const wait = (player: Player, ticks: number) => player.tickQueue.requestTicks({ ticks, type: QueueType.BATCH });
 
 type Gem = (typeof data.gems)[number] & { slip?: { low: number; high: number }; name?: string; plural?: string };
 

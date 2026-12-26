@@ -139,9 +139,10 @@ const roll: Roll = (player, object, rock) => {
     return true;
 };
 
+/** A tick on, or when a level's box has been read, whether the mining still goes: the next roll is then a full turn on (QueueType.BATCH). */
 const nextTick = async (player: Player): Promise<boolean> => {
     try {
-        await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
+        await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.BATCH });
         return true;
     } catch {
         return false;

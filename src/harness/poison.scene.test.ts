@@ -1,8 +1,10 @@
+import { dialogue } from '@engine/world/actor/dialogue';
 import { POISON_INTERVAL_TICKS, poisonDamage } from '@plugins/combat/core/poison';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 
 /**
  * Poison: a poison scorpion's sting that draws blood leaves a poison of fifteen, said once, that hits for a
@@ -61,6 +63,26 @@ describe('stung by a poison scorpion', () => {
         for (let i = 1; i < hits.length; i++) {
             expect(Number(hits[i].tick) - Number(hits[i - 1].tick)).toBe(POISON_INTERVAL_TICKS);
         }
+    });
+
+    it('waits for a talk to be over, and strikes the tick after its last box is clicked away', async () => {
+        const chat = new Conversation(player, time);
+        const strikes = (seen: Observation[]) => seen.filter(o => o.type === 'self.hit' && Number(o.splat) === POISON_SPLAT).length;
+        void dialogue([scene.world.findPlayer(scene.username)!], [text => 'A long story.', text => 'And its end.']);
+        expect(strikes((await time.advance(POISON_INTERVAL_TICKS + 10)).observations)).toBe(0);
+        expect(await chat.text()).toContain('A long story.');
+        await chat.click('Click here to continue');
+        await chat.answer('Click here to continue');
+        const { interfaceState } = scene.world.findPlayer(scene.username)!;
+        // Whichever tick the click reaches the server in: it sees the poison's time come, and the one after shows it
+        const ticks: { isOpen: boolean; strikes: number }[] = [];
+        for (let tick = 0; tick < 6; tick++) {
+            const { observations } = await time.advance(1);
+            ticks.push({ isOpen: interfaceState.widgetOpen('chatbox'), strikes: strikes(observations) });
+        }
+        const shut = ticks.findIndex(({ isOpen }) => !isOpen);
+        expect(shut).toBeGreaterThanOrEqual(0);
+        expect(ticks.map(each => each.strikes)).toEqual(ticks.map((_, tick) => (tick === shut + 1 ? 1 : 0)));
     });
 
     it('holds the poison in the truth', () => {

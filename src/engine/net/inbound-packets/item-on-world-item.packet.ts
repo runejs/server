@@ -52,7 +52,7 @@ const itemOnWorldItemPacket = (player: Player, packet: PacketData) => {
         }
 
         // Using an item is on the player's own initiative and interrupts their weak scripts
-        player.interrupt('item');
+        player.begins('item');
         player.actionPipeline.call('item_on_world_item', player, usedItem, usedWithItem, usedWidgetId, usedContainerId, usedSlot);
     } else {
         logger.warn(`Unhandled item on world item case (C) using widgets ${usedWidgetId}:${usedContainerId} by ${player.username}`);

@@ -1,6 +1,7 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
+import { timerTicks } from '@engine/world/actor/player/timer';
 import { Skill, type SkillName } from '@engine/world/actor/skills';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { isPraying } from '../prayer/prayers';
@@ -41,12 +42,12 @@ const stateOf = (actor: Actor): RegenerationState => {
 };
 
 /**
- * Waits the ticks as a normal timer would: behind a modal interface and a delay, and never once the actor has
- * left the world. Resolves false when the wait ended for good.
+ * Waits the ticks: a player's go on whatever they are at (player/timer.ts), an NPC's wait behind a delay. Never once the
+ * actor has left the world: resolves false when the wait ended for good.
  */
 const wait = async (actor: Actor, ticks: number, pausable?: () => boolean): Promise<boolean> => {
     try {
-        await actor.tickQueue.requestTicks({ ticks, pausable });
+        await (isPlayer(actor) ? timerTicks(actor, ticks, 'goes on') : actor.tickQueue.requestTicks({ ticks, pausable }));
         return true;
     } catch {
         return false;
@@ -73,6 +74,7 @@ const regenerateHitpoints = async (actor: Actor, run: number): Promise<void> => 
         if (!(await wait(actor, ticks, isNpc(actor) ? npcWholeCheck(actor) : undefined))) {
             return;
         }
+        // The dying get none back, though the timer goes on: at 39 of 41 deaths recorded in OSRS they stay at 0, two of them with a point due
         if (state.hitpointsRun !== run || isDying(actor)) {
             continue;
         }

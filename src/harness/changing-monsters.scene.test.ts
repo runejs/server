@@ -2,7 +2,7 @@ import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
-import { combatStateOf, hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, maxHitpointsOf, setHitpoints, underAttackBy } from '@plugins/combat/core/combat-state';
 import { queueHit } from '@plugins/combat/core/hits';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import type { Observation } from './clock';
@@ -14,6 +14,11 @@ import type { Lockstep } from './time';
  * who are werewolves unless struck with Wolfbane.
  */
 const AT = { x: 3222, y: 3218 };
+/** A shade's: how it rises, strikes and sinks, and the graphic on whoever it hurts. */
+const RISES = 1288;
+const STRIKES = 1283;
+const SINKS = 1287;
+const HURTS = 293;
 
 describe('monsters that change', () => {
     let scene: Scene;
@@ -22,6 +27,12 @@ describe('monsters that change', () => {
     const strike = (npc: Npc, damage: number) => queueHit(npc, { source: me(), damage, kind: 'hit', combatType: 'melee', delay: 0 });
     const animations = (seen: Observation[], npc: Npc) =>
         seen.filter(o => o.type === 'npc.animation' && o.index === npc.worldIndex).map(o => [o.tick, Number(o.animation)]);
+    /** What was seen of it, in ticks from its rising (1288); the end of a movement as -1. */
+    const sinceItRose = (seen: Observation[], npc: Npc): number[][] => {
+        const told = animations(seen, npc);
+        const rose = told.find(([, id]) => id === RISES)?.[0] ?? Number.NaN;
+        return told.map(([tick, id]) => [tick - rose, id === 65535 ? -1 : id]);
+    };
 
     const start = async (weapon?: string) => {
         scene = await Scene.create({ seed: 797 });
@@ -44,23 +55,48 @@ describe('monsters that change', () => {
         await scene.destroy();
     });
 
-    it('has a shadow rise as it reaches a player, strike three ticks on, and sink back when left alone', async () => {
+    it('has a shadow rise as it reaches a player, strike two ticks on unseen, and sink the tick after it is left alone', async () => {
         await start();
         ({ time } = await scene.begin());
+        me().skills.setLevel('hitpoints', 5000);
         const shadow = await shadowAt(1);
         turnOn(shadow, me());
         const seen = (await time.advance(8)).observations;
         expect(shadow.key).toBe('rs:loar_shade');
-        const [[rose, first], [struck, second]] = animations(seen, shadow);
-        expect([first, second]).toEqual([1288, 1283]);
-        expect(struck - rose).toBe(3);
+        // Recorded (1846 t7259 to t7265): the blow of the second tick is heard, but the end of the rising is what is seen of it
+        const told = sinceItRose(seen, shadow);
+        expect(told.slice(0, 2)).toEqual([
+            [0, RISES],
+            [2, -1],
+        ]);
+        expect(told).toContainEqual([6, STRIKES]);
+        const rose = animations(seen, shadow)[0][0];
+        const heard = (type: string, sound: number) =>
+            seen.filter(o => o.type === type && Number(o.soundId) === sound).map(o => Number(o.tick) - rose);
+        expect(heard('message.PlaySoundAtPosition', 744)).toEqual([0]);
+        expect(heard('message.PlaySound', 745)).toEqual([2, 6]);
         expect(maxHitpointsOf(shadow)).toBe(38);
 
         me().teleport(new Position(AT.x, AT.y + 40, 0));
-        await time.advance(2);
-        expect(shadow.key).toBe('rs:loar_shade');
-        await time.advance(8);
+        while (combatStateOf(shadow).target !== null) {
+            expect(shadow.key).toBe('rs:loar_shade');
+            await time.advance(1);
+        }
+        // Let go of in one tick, a shadow in the next: turned behind the first's update, and so seen in the second
         expect(shadow.key).toBe('rs:loar_shadow');
+    }, 240_000);
+
+    it('has a shadow set out after somebody three tiles off by itself, and not four', async () => {
+        await start();
+        ({ time } = await scene.begin());
+        const far = await shadowAt(4);
+        await time.advance(5);
+        expect(far.key).toBe('rs:loar_shadow');
+        expect(combatStateOf(far).target).toBeNull();
+        far.kill(false);
+        const near = await shadowAt(3);
+        await time.advance(5);
+        expect(near.key).toBe('rs:loar_shade');
     }, 240_000);
 
     it('has a shadow struck from three tiles off rise the tick after, without a block, keeping the wound, and fight', async () => {
@@ -76,8 +112,14 @@ describe('monsters that change', () => {
         seen.push(...(await time.advance(1)).observations);
         expect(shadow.key).toBe('rs:loar_shade');
         expect(hitpointsOf(shadow)).toBe(33);
-        expect(animations(seen, shadow).map(([, id]) => id)).toEqual([1288]);
+        expect(animations(seen, shadow).map(([, id]) => id)).toEqual([RISES]);
         expect(combatStateOf(shadow).target).toBe(me());
+        // It stands still until it is up, two ticks on, and then comes
+        const from = shadow.position.copy();
+        await time.advance(1);
+        expect(shadow.position.equals(from)).toBe(true);
+        await time.advance(1);
+        expect(shadow.position.equals(from)).toBe(false);
     }, 240_000);
 
     it('has who shoots at a shadow leave off as it rises, until they click on the shade', async () => {
@@ -108,16 +150,96 @@ describe('monsters that change', () => {
         expect(shots((await time.advance(8)).observations)).toBeGreaterThan(0);
     }, 240_000);
 
-    it('has one struck from beyond its range stay risen a while before it sinks', async () => {
+    it('has one struck from beyond its range rise, and sink as soon as it is up, the Loar keeping its wound', async () => {
         await start();
         ({ time } = await scene.begin());
         const shadow = await shadowAt(6);
         strike(shadow, 5);
-        await time.advance(3);
+        const seen: Observation[] = [];
+        while (shadow.key === 'rs:loar_shadow') {
+            seen.push(...(await time.advance(1)).observations);
+        }
         expect(combatStateOf(shadow).target).toBeNull();
+        seen.push(...(await time.advance(1)).observations);
         expect(shadow.key).toBe('rs:loar_shade');
-        await time.advance(5);
+        seen.push(...(await time.advance(1)).observations);
         expect(shadow.key).toBe('rs:loar_shadow');
+        expect(hitpointsOf(shadow)).toBe(33);
+        expect(sinceItRose(seen, shadow)).toEqual([
+            [0, RISES],
+            [2, -1],
+        ]);
+    }, 240_000);
+
+    it.each([
+        ['as it rises', 1],
+        ['the tick before it is up', 2],
+        ['in the tick it is up', 3],
+    ])(
+        'has one struck dead %s fall when it is up, without sinking',
+        async (_, after) => {
+            await start();
+            ({ time } = await scene.begin());
+            const shadow = await shadowAt(3);
+            strike(shadow, 5);
+            const seen: Observation[] = [];
+            while (hitpointsOf(shadow) === 38) {
+                seen.push(...(await time.advance(1)).observations);
+            }
+            queueHit(shadow, { source: me(), damage: 33, kind: 'hit', combatType: 'melee', delay: after - 1 });
+            let gone = 0;
+            for (let tick = 1; tick < 12 && !gone; tick++) {
+                seen.push(...(await time.advance(1)).observations);
+                gone = shadow.exists ? 0 : tick;
+            }
+            // Recorded five times: up at two, gone at four
+            expect(sinceItRose(seen, shadow)).toEqual([
+                [0, RISES],
+                [2, -1],
+            ]);
+            expect(gone).toBe(5);
+            expect(seen.filter(o => o.type === 'message.PlaySound' && Number(o.soundId) === 746)).toHaveLength(1);
+        },
+        240_000,
+    );
+
+    it('has a shade show itself on whoever it hurts, and now and then take a point of Strength', async () => {
+        await start();
+        ({ time } = await scene.begin());
+        me().skills.setLevel('hitpoints', 50000);
+        me().skills.setLevel('defence', 1);
+        const shadow = await shadowAt(1);
+        turnOn(shadow, me());
+        const seen: Observation[] = [];
+        const told = () => seen.filter(o => o.type === 'message.ReceiveChatboxMessage' && o.message === 'You feel weakened.').length;
+        const strength = me().skills.strength.level;
+        for (let turn = 0; turn < 100 && told() === 0; turn++) {
+            seen.push(...(await time.advance(4)).observations);
+        }
+        const hurt = seen.filter(o => o.type === 'self.hit' && Number(o.damage) > 0);
+        const noughts = seen.filter(o => o.type === 'self.hit' && Number(o.damage) === 0);
+        const shown = seen.filter(o => o.type === 'self.graphic' && o.id === HURTS);
+        expect(noughts.length).toBeGreaterThan(0);
+        expect(shown.map(o => o.tick)).toEqual(hurt.map(o => o.tick));
+        expect(shown.every(o => Number(o.height) === 0)).toBe(true);
+        expect(told()).toBe(1);
+        expect(me().skills.strength.level).toBe(strength - 1);
+    }, 240_000);
+
+    it('has two shades strike at one player in turn for as long as they miss, and nobody fight back', async () => {
+        await start();
+        ({ time } = await scene.begin());
+        me().settings.autoRetaliateEnabled = true;
+        me().skills.setLevel('defence', 50000);
+        const both = [await shadowAt(1), await shadowAt(-1)];
+        both.forEach(shadow => turnOn(shadow, me()));
+        const seen = (await time.advance(16)).observations;
+        for (const shadow of both) {
+            expect(animations(seen, shadow).filter(([, id]) => id === STRIKES).length).toBeGreaterThanOrEqual(2);
+        }
+        expect(seen.filter(o => o.type === 'self.hit').every(o => Number(o.damage) === 0)).toBe(true);
+        expect(underAttackBy(me())).toEqual([]);
+        expect(combatStateOf(me()).target).toBeNull();
     }, 240_000);
 
     it('has a shadow struck dead by one blow die as its shade', async () => {
@@ -126,7 +248,7 @@ describe('monsters that change', () => {
         const shadow = await shadowAt(6);
         strike(shadow, 38);
         const seen = (await time.advance(6)).observations;
-        expect(animations(seen, shadow).map(([, id]) => id)).toEqual([1287]);
+        expect(animations(seen, shadow).map(([, id]) => id)).toEqual([SINKS]);
         expect(shadow.exists).toBe(false);
     }, 240_000);
 

@@ -19,15 +19,22 @@ export type HoldKind = 'cutscene' | 'encounter' | 'room' | 'death';
 export interface HoldOptions {
     /** The tiles an encounter or a room keeps the player on. Without bounds an encounter only refuses logging out. */
     bounds?: Area;
-    /** What the player is told when they try to leave or log out. */
+    /** What the player is told when they try to leave or log out; an empty line says nothing. */
     message?: string;
-    /** What they are told when they try to log out, when it is not that. */
+    /** What they are told when they try to log out, when it is not that; an empty line lets them. */
     logoutMessage?: string;
     /**
      * Whether a blow already on its way to the player, a missile in the air, comes to nothing while the hold is up. A
      * spell's drain or freeze is applied as it is cast, not as it lands, so this does not stop it.
      */
     unhurt?: boolean;
+    /**
+     * Whether the script that holds the player plays out before a death takes them, or before they leave the world with their connection
+     * lost: it goes on moving them, and would leave them hanging halfway, or drag them from where the dead come back. A cutscene's does
+     * unless told otherwise. Lost City's engine has it so for every script (Player.canAccess, asked by a death's queue and by a logout).
+     * One that stops by itself when its hold is broken says no.
+     */
+    playsOut?: boolean;
 }
 
 /** Why a hold was broken rather than released by whoever put it up. */
@@ -98,6 +105,7 @@ export interface InboundRequest {
 }
 
 interface BreakableHold extends Hold {
+    readonly playsOut: boolean;
     break(reason: HoldBreak): void;
 }
 
@@ -107,6 +115,8 @@ interface BreakableHold extends Hold {
  */
 export class PlayerLock {
     private readonly holds = new Set<BreakableHold>();
+    /** What waits for the last script to have played out. */
+    private waiting: (() => void)[] = [];
 
     public hold(kind: HoldKind, options: HoldOptions = {}): Hold {
         const holds = this.holds;
@@ -118,12 +128,18 @@ export class PlayerLock {
             message: options.message ?? DEFAULT_MESSAGES[kind],
             logoutMessage: options.logoutMessage ?? options.message ?? DEFAULT_MESSAGES[kind],
             unhurt: options.unhurt ?? false,
+            playsOut: options.playsOut ?? kind === 'cutscene',
             get held() {
                 return held;
             },
             release: () => {
                 held = false;
                 holds.delete(hold);
+                if (!this.playingOut) {
+                    for (const goesOn of this.waiting.splice(0)) {
+                        goesOn();
+                    }
+                }
             },
             onBroken: listener => {
                 listeners.push(listener);
@@ -149,6 +165,16 @@ export class PlayerLock {
         for (const hold of [...this.holds]) {
             hold.break(reason);
         }
+    }
+
+    /** Whether a script has the player that is to play out first. */
+    public get playingOut(): boolean {
+        return [...this.holds].some(hold => hold.playsOut);
+    }
+
+    /** Resolves as the last such script lets go, or as the player leaves the world: ask {@link playingOut} first. */
+    public whenPlayedOut(): Promise<void> {
+        return new Promise(resolve => this.waiting.push(resolve));
     }
 
     public has(kind: HoldKind): boolean {
@@ -216,7 +242,7 @@ export class PlayerLock {
     }
 
     /**
-     * The message for a refused step or teleport out of an encounter or a room.
+     * The message for a refused step or teleport out of an encounter or a room, an empty one for none.
      */
     public get leaveRefusal(): string {
         return (this.first('encounter') ?? this.first('room'))?.message ?? DEFAULT_MESSAGES.encounter;
