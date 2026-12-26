@@ -12,7 +12,7 @@ import type { Lockstep } from './time';
 describe('one item and two takers', () => {
     const SWORD = gameId('rs:rune_scimitar');
     const COINS = gameId('rs:coins');
-    const AT = { x: 3236, y: 3230 };
+    const AT = { x: 3230, y: 3218 };
     const STEPS = 3;
 
     let scene: Scene;
@@ -81,7 +81,7 @@ describe('one item and two takers', () => {
 
     it('a stack that would grow beyond the most there can be stays where it lies, and what is sold for coins that would, with its owner', async () => {
         const [player] = players();
-        const spot = new Position(3233, 3235, 0);
+        const spot = new Position(3228, 3219, 0);
         player.inventory.clear();
         player.teleport(spot);
         player.inventory.set(0, { itemId: COINS, amount: MAX_STACK - 1 });
