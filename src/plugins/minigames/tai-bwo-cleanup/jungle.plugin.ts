@@ -12,7 +12,7 @@ import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { showStage, stageStillThere } from '@plugins/objects/staged-object';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import type { LandscapeObject } from '@runejs/filestore';
-import { SURROUNDINGS, addFavour, cleanupOf, hideFavour, isAbout, keepVillage, showFavour } from './favour';
+import { SURROUNDINGS, addFavour, cleanupOf, hideFavour, isAbout, keepVillage, mayHelp, showFavour } from './favour';
 import { wieldedMachete } from './machetes';
 import { surprise } from './surprises';
 
@@ -72,7 +72,7 @@ const nextTick = async (player: Player, ticks = 1): Promise<boolean> => {
 };
 
 const mayHack = (player: Player, { level }: Jungle): boolean => {
-    if (!cleanupOf(player).told) {
+    if (!mayHelp(player)) {
         void dialogue(
             [player],
             [text => 'Perhaps you should check with the local villagers before you start hacking away at the local vegetation?'],

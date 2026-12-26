@@ -35,6 +35,11 @@
         "at": [[2555, 9844, 0]],
         "quest": "rs:waterfall_quest"
     },
+    "The pothole cave in Karamja's northern cliffs, whose rocks ask first": {
+        "in": "src/plugins/quests/jungle-potion/cave.ts",
+        "from": [[2823, 3120, 0]],
+        "at": [[2830, 9520, 0]]
+    },
     "Brimhaven Dungeon, once Saniboch is paid": {
         "in": "src/plugins/objects/dungeon-entrances/brimhaven-dungeon/entrance.plugin.ts",
         "from": [[2745, 3152, 0]],

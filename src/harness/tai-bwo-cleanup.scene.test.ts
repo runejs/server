@@ -98,6 +98,7 @@ describe("Tai Bwo Wannai's cleanup", () => {
                 mining: 60,
                 agility: 50,
             },
+            quests: { 'rs:jungle_potion': 'complete' },
             settings: { runEnabled: false },
         });
         await scene.spawnNpc('rs:unnamed_2528', { x: 2815, y: 3083 });

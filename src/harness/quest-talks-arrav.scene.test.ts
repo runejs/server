@@ -8,4 +8,5 @@ describePlayedTalks(955, [
     'haunted-mine',
     'family-crest',
     'waterfall-quest',
+    'jungle-potion',
 ]);
