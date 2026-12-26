@@ -70,26 +70,36 @@ const splatType = (kind: CombatHit['kind']): DamageType => {
  * show every hit that lands closing the player's open interface (85 of 85, plans/server/review/combat-hits.md UA-1), and
  * a shot closing it as it is made, never in flight or as it lands (21 of 21).
  *
- * A player who teleports leaves the blow behind (departure.ts).
+ * A player who teleports leaves the blow behind (departure.ts), and so does one who is taken into a place of their own or out of it, whatever
+ * it was: out of the Fight Cave, off Pest Control's island.
  */
 export const queueHit = (target: Actor, hit: PendingHit): void => {
-    const departures = departuresOf(target);
-    const isVoid = (): boolean => isLost(target, hit, departures);
+    const sentTo = whereaboutsOf(target);
+    // Lost, it shuts nothing as it comes due: what they have open by then is opened where they are now
+    const isVoid = (): boolean => isLost(target, hit, sentTo);
     target.tickQueue.requestTicks({ ticks: Math.max(0, hit.delay), type: QueueType.SOFT, isVoid }).then(
-        () => arrive(target, hit, departures).catch(error => logger.error('Error landing a hit', error)),
+        () => arrive(target, hit, sentTo).catch(error => logger.error('Error landing a hit', error)),
         () => undefined,
     );
 };
 
-/** Whether a blow comes to nothing: its target has teleported from under it, or is about to. */
-const isLost = (target: Actor, { source }: PendingHit, departures: number): boolean =>
-    !!source && (departures !== departuresOf(target) || isOutOfReach(target));
+/** Where a target is as a blow is sent at them: the place, and how many teleports they have made. */
+interface Whereabouts {
+    instance: Actor['instance'];
+    departures: number;
+}
+
+const whereaboutsOf = (target: Actor): Whereabouts => ({ instance: target.instance, departures: departuresOf(target) });
+
+/** Whether a blow comes to nothing: its target is in another place by now, or has teleported from under it, or is about to. */
+const isLost = (target: Actor, { source }: PendingHit, { instance, departures }: Whereabouts): boolean =>
+    target.instance !== instance || (!!source && (departures !== departuresOf(target) || isOutOfReach(target)));
 
 /**
- * Lands a hit that has come due, unless its target has teleported from under it; damage no one dealt waits for them.
+ * Lands a hit that has come due, unless it is lost; damage no one dealt waits for a target who teleports.
  */
-const arrive = async (target: Actor, hit: PendingHit, departures: number): Promise<void> => {
-    if (isLost(target, hit, departures)) {
+const arrive = async (target: Actor, hit: PendingHit, sentTo: Whereabouts): Promise<void> => {
+    if (isLost(target, hit, sentTo)) {
         return;
     }
     if (isOutOfReach(target)) {
@@ -134,7 +144,7 @@ export const dealDamage = (
     if (isPlayer(target)) {
         target.interfaceState.closeAllSlots();
     }
-    arrive(target, hit, departuresOf(target)).catch(error => logger.error('Error landing a hit', error));
+    arrive(target, hit, whereaboutsOf(target)).catch(error => logger.error('Error landing a hit', error));
 };
 
 /**

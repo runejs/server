@@ -9,7 +9,6 @@ import { FULL_RUN_ENERGY, type Player } from '@engine/world/actor/player/player'
 import { WorldInstance } from '@engine/world/instances';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
-import { loseBlowsOnTheWay } from '@plugins/combat/core/departure';
 import { FULL_SPECIAL_ENERGY, setSpecialEnergy } from '@plugins/combat/core/specials';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { logger } from '@runejs/common';
@@ -296,8 +295,6 @@ export class PestControlGame {
         record.offLogout();
         player.interfaceState.closeScreenOverlayWidget(STATUS);
         player.interaction.cancel();
-        // A bolt still in the air would strike them ashore, and they would strike back at nobody, which shuts the Squire's words
-        loseBlowsOnTheWay(player);
         player.instance = activeWorld.globalInstance;
         player.updateFlags.mapRegionUpdateRequired = true;
         player.refreshChunks();
