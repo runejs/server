@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { logger } from '@runejs/common';
@@ -100,6 +100,90 @@ describe('the saves of everybody, written together', () => {
             expect(lyingAbout()).toEqual([]);
         },
     );
+
+    describe('and a server of before that in between, which knows no rounds', () => {
+        const [PLAYED, STAYED_AWAY] = [PLAYERS.slice(2, 7), [...PLAYERS.slice(0, 2), ...PLAYERS.slice(7)]];
+        const DECIDED = PLAYERS.length + 2;
+        const passedOver = (): string[] => readdirSync(mockDisk.folder).filter(file => file.endsWith('.passed-over'));
+        /** Written as that server does it: beside the place under one name, and then into it. */
+        const oldServerSaves = (players: string[], said: string): void => {
+            const fs = jest.requireActual('fs');
+            for (const [name, content] of saves(said, players)) {
+                const file = join(mockDisk.folder, `${name.toLowerCase()}.json`);
+                fs.writeFileSync(`${file}.new`, content);
+                fs.renameSync(`${file}.new`, file);
+            }
+        };
+
+        // Killed before the decision, right after it, after each of the saves was put in its place, and at the end
+        it.each(Array.from({ length: CHANGES + 1 }, (_, left) => left))(
+            'never lie over what it has saved, if the first is killed after %d changes',
+            left => {
+                mockDisk.left = left;
+                writeTogether(saves('after'));
+                works();
+                oldServerSaves(PLAYED, 'since');
+                const theirs = left < DECIDED ? 'before' : 'after';
+                // Whoever reads first, before anything was tidied; and after it
+                for (const comesAgain of [() => undefined, tidySaves, tidySaves]) {
+                    comesAgain();
+                    expect([say(PLAYED), say(STAYED_AWAY)]).toEqual([['since'], [theirs]]);
+                }
+                // Those that were not in their places yet, none of them lost
+                const inPlace = Math.min(PLAYERS.length, left - DECIDED);
+                const waited = left < DECIDED ? [] : PLAYERS.slice(inPlace).filter(name => PLAYED.includes(name));
+                expect(passedOver().map(file => file.split('.')[0])).toEqual(waited.map(name => name.toLowerCase()));
+                expect(passedOver().map(file => readFileSync(join(mockDisk.folder, file), 'utf8'))).toEqual(
+                    waited.map(name => `${name} after`),
+                );
+                expect(jest.mocked(logger.error).mock.calls.filter(([said]) => String(said).includes('written since'))).toHaveLength(
+                    waited.length,
+                );
+                expect(lyingAbout()).toEqual([]);
+                expect(writeTogether(saves('later'))).toBe(true);
+                expect(say()).toEqual(['later']);
+            },
+        );
+
+        it('go by what is in a save, and not by any time: a clock that stands still, or a backup put back that is years old', () => {
+            for (const time of [undefined, new Date('2001-01-04')]) {
+                expect(writeTogether(saves('before'))).toBe(true);
+                mockDisk.left = DECIDED;
+                writeTogether(saves('after'));
+                works();
+                const beside = readdirSync(mockDisk.folder).find(file => file.startsWith('player_3') && file.endsWith('.new'))!;
+                oldServerSaves(PLAYED, 'since');
+                PLAYED.forEach(name => {
+                    const same = time ?? statSync(join(mockDisk.folder, beside)).mtime;
+                    utimesSync(join(mockDisk.folder, `${name.toLowerCase()}.json`), same, same);
+                });
+                tidySaves();
+                expect([say(PLAYED), say(STAYED_AWAY)]).toEqual([['since'], ['after']]);
+            }
+        });
+
+        it('leave a new player alone who came to it by a name that was new in the round too', () => {
+            const both = saves('after', ['Newcomer', 'Another']);
+            // Decided, and none in its place
+            mockDisk.left = both.size + 2;
+            writeTogether(both);
+            works();
+            oldServerSaves(['Newcomer'], 'since');
+            expect([say(['Newcomer']), say(['Another'])]).toEqual([['since'], ['after']]);
+        });
+    });
+
+    it('are put in their places from a round of before it was written down what they replace', () => {
+        mockDisk.left = PLAYERS.length + 2;
+        writeTogether(saves('after'));
+        works();
+        const small = join(mockDisk.folder, 'world', 'saves-together.json');
+        const [{ round, names, over }] = JSON.parse(readFileSync(small, 'utf8'));
+        expect(Object.keys(over)).toEqual(names);
+        jest.requireActual('fs').writeFileSync(small, JSON.stringify([{ round, names }]));
+        tidySaves();
+        expect([say(), lyingAbout()]).toEqual([['after'], []]);
+    });
 
     it('leave one whose own file cannot be replaced beside it, where it counts, and the others go on', () => {
         mockDisk.never = 'player_4.json';
