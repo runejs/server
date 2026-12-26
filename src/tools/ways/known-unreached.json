@@ -320,12 +320,6 @@
         "40_47 Gorad's island": ["rs:gorad","rs:ogre:115"],
         "40_147 the ogre enclave": ["rs:blue_dragon","rs:giant_bat","rs:greater_demon","rs:ogre_chieftain","rs:ogre_shaman","rs:skeleton","rs:spider"]
     },
-    "quest: Waterfall Quest": {
-        "39_54 Baxtorian Falls": ["object 2027"],
-        "39_153 Glarial's tomb": ["rs:moss_giant:1681","rs:skeleton","rs:skeleton:92","rs:zombie","rs:zombie:75"],
-        "39_154": ["rs:rat"],
-        "40_154 the falls' dungeon": ["rs:fire_giant","rs:giant_bat","rs:rat","rs:shadow_spider","rs:skeleton_mage","rs:skeleton:93"]
-    },
     "quest: Zogre Flesh Eaters": {
         "38_47 Jiggig": ["rs:skogre","rs:skogre:2056","rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2051","rs:zogre:2052","rs:zogre:2053","rs:zogre:2054","rs:zogre:2055"],
         "38_146 under Jiggig": ["rs:skogre:2057","rs:zogre","rs:zogre:2045","rs:zogre:2046","rs:zogre:2047","rs:zogre:2048"],
