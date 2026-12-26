@@ -68,7 +68,8 @@ const pictures = async (player: Player, isEndingWell: boolean): Promise<boolean>
         return false;
     }
     blowFalls();
-    player.teleport(SEES_END_FROM.copy());
+    // On the map that is loaded already (t4613 sends no other), or the old camera would be put back first
+    player.jumpTo(SEES_END_FROM.copy());
     looks(player, END_CAMERA, LOOKS_AT_END);
     void endBegins();
     await activeWorld.ticks(END_TICKS);

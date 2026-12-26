@@ -23,6 +23,8 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
     const VESSEL = 'rs:karambwan_vessel';
     const BAITED = 'rs:karambwan_vessel:3159';
     const MANUAL = 'rs:crafting_manual';
+    const COOKED_PASTE = 'rs:pasty_jogre_bones:3132';
+    const FIRE = 2732;
     const CONTINUE = 'Click here to continue';
     const INVENTORY_TAB = 3;
     const AT_FIRST: TrioState = {
@@ -340,6 +342,51 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
             expect(await talksTo('Tiadeche', 'No.')).toContain('Let me know if you change your mind.');
             expect((['attack', 'strength', 'cooking', 'fishing'] as const).map(skill => hero.player.skills[skill].exp)).toEqual(before);
             expect(held('rs:rune_spear_kp')).toBe(0);
+        },
+        PLAY,
+    );
+
+    it(
+        'has Lubufu send whoever comes straight back to him off again, up to four steps to the west',
+        async () => {
+            set(0);
+            await besides('rs:lubufu');
+            await talksTo('Lubufu', "What's a whippersnapper?");
+            const { x, y } = hero.player.position;
+            const steps: number[][] = [];
+            hero.player.walkingQueue.movementEvent$.subscribe(step => steps.push([step.x, step.y]));
+            expect(await talksTo('Lubufu')).toMatch(/I said go away!.*Ok, I'm going\.\.\./);
+            await time.advance(6);
+            expect(steps.length).toBeLessThanOrEqual(4);
+            expect(steps).toEqual(steps.map((_, nth) => [x - nth - 1, y]));
+            // Forgotten once he has calmed down
+            await time.advance(10);
+            await besides('rs:lubufu');
+            expect(await talksTo('Lubufu', 'Who are you?')).toContain("Watch where you're going, young whippersnapper!");
+        },
+        PLAY,
+    );
+
+    it(
+        'has bones in the wrong paste explode over a fire: three ticks, smoke and two of damage',
+        async () => {
+            set(3);
+            carry(COOKED_PASTE);
+            const { x, y } = hero.player.position;
+            hero.player.instance.spawnGameObject({ objectId: FIRE, x: x + 1, y, level: 0, type: 10, orientation: 0 } as never);
+            const lines = told(hero.player);
+            const hitpoints = () => hero.player.skills.hitpoints.level;
+            const before = hitpoints();
+            await time.advance(2);
+            await hero.channel.openTab(INVENTORY_TAB);
+            await time.advance(1);
+            await hero.channel.click(`item:${hero.player.inventory.findIndex(gameId(COOKED_PASTE))}`, 'Use');
+            await time.advance(1);
+            const { ref } = (await hero.channel.look(12)).entities.find(({ type, name }) => type === 'object' && name === 'Fire')!;
+            const row = (await hero.channel.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
+            await hero.channel.click(ref, row.option);
+            await until(() => lines.some(line => line.includes('catches fire and explodes')), 20);
+            expect([held(COOKED_PASTE), held('rs:ashes'), before - hitpoints()]).toEqual([0, 1, 2]);
         },
         PLAY,
     );
