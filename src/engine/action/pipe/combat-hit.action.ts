@@ -20,6 +20,8 @@ export interface CombatHit {
     stance?: Stance;
     // A ring of recoil's return blow, which no ring recoils from in turn
     recoil?: boolean;
+    // The combat spell of a player's that dealt it, by key
+    spell?: string;
     // No splat is shown of it: a spell that splashed, a shove
     unseen?: boolean;
 }

@@ -2,6 +2,8 @@ import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-intera
 import { widgets } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { Emote, dialogue, execute } from '@engine/world/actor/dialogue';
+import { HAS_NOT_SEEN_HIM, asksForAvan } from '@plugins/quests/family-crest/asked-of-avan';
+import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
 
 const talkToAction: npcInteractionActionHandler = details => {
@@ -54,6 +56,7 @@ const talkToAction: npcInteractionActionHandler = details => {
                         }
                     }),
                 ],
+                ...asksForAvan(player, [karim => [Mood.neutral, HAS_NOT_SEEN_HIM]]),
             ],
         ],
     );

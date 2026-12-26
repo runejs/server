@@ -202,21 +202,6 @@ export default {
                 [player => [Mood.neutral, `Good for the foremost heroes of the land.`], npc => [Mood.neutral, `Yes. Yes it is.`]],
             ],
         ]),
-        plainTalk('rs:caleb', [
-            npc => [Mood.quiz, `Who are you? What are you after?`],
-            options => [
-                `Nothing, I will be on my way.`,
-                [player => [Mood.neutral, `Nothing, I will be on my way.`]],
-                `I see you are a chef, will you cook me anything?`,
-                [
-                    player => [Mood.quiz, `I see you are a chef... Could you cook me something?`],
-                    npc => [
-                        Mood.neutral,
-                        `I would, but I am very busy. I am trying to increase my reknown as one of the worlds' leading chefs by preparing a special and unique fish salad.`,
-                    ],
-                ],
-            ],
-        ]),
         plainTalk('rs:lord_daquarius', [
             player => [Mood.neutral, `Hello.`],
             npc => [Mood.quiz, `What want you, with the Lord of the Kinshra? Speak!`],

@@ -2,6 +2,7 @@ import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interacti
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { HAS_NOT_SEEN_HIM, asksForAvan } from '@plugins/quests/family-crest/asked-of-avan';
 import { Mood } from '@plugins/quests/mesanim';
 import { hasBrokenPickaxe } from './mending.plugin';
 import { openShopOf } from './shops.plugin';
@@ -70,6 +71,7 @@ const SHOPKEEPERS: Shopkeeper[] = [
                     keeper => [Mood.neutral, `Perhaps you'd like to take a look at my stock?`],
                     options => [`Yes please, Zeke.`, shop, `Not today, thank you.`, []],
                 ],
+                ...asksForAvan(player, [keeper => [Mood.neutral, HAS_NOT_SEEN_HIM]]),
             ],
         ],
     },
