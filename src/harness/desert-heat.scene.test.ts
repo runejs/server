@@ -119,7 +119,7 @@ describe('the desert heat', () => {
         expect(lines()).toEqual(['Perhaps you should fill up one of your empty waterskins.', THIRST]);
     });
 
-    it('waits for a talk to be over, and comes in the tick its last box is clicked away', async () => {
+    it('waits for a talk to be over, and comes in the first tick after the click on its last box', async () => {
         self().skills.setLevel('hitpoints', 99);
         await time.advance(2);
         said = [];
@@ -132,6 +132,9 @@ describe('the desert heat', () => {
         await chat.click('Click here to continue');
         expect(lines()).toEqual([]);
         await chat.answer('Click here to continue');
+        // The click has only just come to the server, after the tick's turns
+        expect([self().interfaceState.widgetOpen('chatbox'), lines()]).toEqual([false, []]);
+        await time.advance(1);
         expect(lines()).toEqual(['Perhaps you should fill up one of your empty waterskins.', THIRST]);
         await time.advance(1);
         expect(self().skills.hitpoints.level).toBeLessThan(99);
