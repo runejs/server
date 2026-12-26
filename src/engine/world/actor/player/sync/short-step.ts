@@ -12,9 +12,11 @@ const WALKED_WITHIN = 2;
 
 /**
  * Whether a player whom a script has put on another tile is walked there by the clients, and does not appear on it: on the same floor, no more than
- * two tiles from where they last saw them. So Lost City's engine has it (PathingEntity's `jump`), and so it is recorded: of some 398,000 moves
- * of one or two tiles in 501 OSRS recordings not one is a jump, the step aside after a fall in Brimhaven's arena (cap1863 t1979, t1995) among them,
- * which is a script's teleport.
+ * two tiles from where they last saw them. So Lost City's engine has its `p_teleport` (PathingEntity's `jump`), and so it is recorded: OSRS sends
+ * two tiles in one tick at walking speed at 309 places, which nobody walks by themselves. On the log by Shilo Village they come in the two ticks in
+ * which Lost City's script has such a teleport (cap1106 t2140), under Brimhaven's arena it is the step aside after a fall (cap1863 t1979).
+ *
+ * The scripts' other word, `p_telejump`, appears however near. Those of its places that we have are all further off than that, or on another floor.
  */
 export const isShortStep = (seen: Standing | null, { position, instance }: Standing): boolean =>
     seen !== null &&
