@@ -4,6 +4,7 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { expectServerError } from './util/server-errors';
 
 /**
  * Two players trading through their clients, on the 435 trade screens: "Trade with", the request accepted from the
@@ -447,6 +448,7 @@ describe.each([
         const fs: typeof import('fs') = jest.requireActual('fs');
         const rename = fs.renameSync;
         let left = writes;
+        expectServerError(/the server has stopped/, /^Error saving player data for /, /saves could not be written together/);
         const disk = jest.spyOn(fs, 'renameSync').mockImplementation((from, to) => {
             if (left <= 0) {
                 throw new Error('the server has stopped');
