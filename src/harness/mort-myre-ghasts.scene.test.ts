@@ -118,11 +118,12 @@ describe('Mort Myre', () => {
         ghast.despawn();
     }, 300_000);
 
-    it('is blocked by the player, whether it misses, rots or hurts, and by nobody at another time', () => {
+    it('is blocked by the player, whether it misses, rots or hurts, as the swamp is as it decays them, and at no other time', () => {
         const blows = [...told.values()].filter(tick => tick.includes(GHAST_ATTACK));
         expect(blows.length).toBeGreaterThanOrEqual(3);
         expect(blows.filter(tick => !tick.includes(BLOCKS))).toEqual([]);
-        expect([...told.values()].filter(tick => tick.includes(BLOCKS))).toHaveLength(blows.length);
+        const others = [...told.values()].filter(tick => tick.includes(BLOCKS) && !tick.includes(GHAST_ATTACK));
+        expect(others.filter(tick => !tick.includes('The swamp decays you!'))).toEqual([]);
     });
 
     it('decays a player every two minutes, not one with a blessed sickle, and lets go of one who left by the gate', async () => {
@@ -139,8 +140,12 @@ describe('Mort Myre', () => {
         await time.advance(2);
         const entered = scene.world.currentTick;
         self().skills.setLevel('hitpoints', 50);
-        await time.advance(202);
+        const { observations } = await time.advance(202);
         expect(heard(decay)).toHaveLength(1);
+        // Recorded three times (1638 t1214, t1414, t3113): the line, the block and the stench, and the hitpoints a tick after
+        const line = observations.find(({ type, message }) => type === 'message.ReceiveChatboxMessage' && message === decay);
+        const hits = observations.filter(({ type }) => type === 'self.hit');
+        expect(hits.map(({ tick }) => tick - line!.tick)).toEqual([1]);
         expect(heard(decay)[0].tick - entered).toBeGreaterThanOrEqual(196);
         expect(self().skills.hitpoints.level).toBeLessThan(50);
 
