@@ -2943,7 +2943,7 @@
         },
         "animations": {
             "attack": 711,
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -3185,7 +3185,7 @@
         },
         "animations": {
             "attack": 711,
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -3427,7 +3427,7 @@
         },
         "animations": {
             "attack": 711,
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {
@@ -3669,7 +3669,7 @@
         },
         "animations": {
             "attack": 711,
-            "defend": 424,
+            "defend": 425,
             "death": 836
         },
         "combat": {

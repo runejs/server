@@ -14020,9 +14020,9 @@
             "aggressive": true,
             "aggression_radius": 5,
             "sounds": {
-                "attack": 537,
-                "defend": 539,
-                "death": 538
+                "attack": 541,
+                "defend": 543,
+                "death": 542
             }
         },
         "___nothing": {

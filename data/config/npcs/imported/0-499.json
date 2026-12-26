@@ -7792,7 +7792,7 @@
             "aggressive": true,
             "aggression_radius": 2,
             "sounds": {
-                "attack": 448,
+                "attack": 447,
                 "defend": 451,
                 "death": 450
             }
@@ -8174,7 +8174,7 @@
             "aggressive": true,
             "aggression_radius": 2,
             "sounds": {
-                "attack": 448,
+                "attack": 449,
                 "defend": 451,
                 "death": 450
             }
