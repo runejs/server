@@ -179,6 +179,8 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
         q.give({ [TOKEN]: 100, 'rs:air_rune': 50, 'rs:mind_rune': 50 });
         await goesIn();
         const cyclops = q.near(scene.world.npcList.find(npc => npc?.exists && CYCLOPES.includes(npc.key))!.key);
+        // The spell alone, and no blow in return for the cyclops's own
+        q.me().settings.autoRetaliateEnabled = false;
         const before = hitpointsOf(cyclops);
         for (let cast = 0; cast < 3; cast++) {
             await player.openTab(6);

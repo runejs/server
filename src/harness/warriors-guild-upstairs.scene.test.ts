@@ -166,7 +166,8 @@ describe("the Warriors' Guild's first floor", () => {
         expect([parried.size, failed.size]).toEqual([4, 4]);
 
         // Off the target it comes down by itself, and the pack is back
-        await player.clickTile(BESIDE_IT.x, BESIDE_IT.y);
+        // To the north, where the camera looks
+        await player.clickTile(TARGET.x + 1, TARGET.y + 1);
         await q.until(() => at()[1] !== TARGET.y, 6);
         expect([q.me().isItemEquipped(gameId(SHIELD)), q.held(SHIELD)]).toEqual([false, 1]);
         await player.openTab(3);
