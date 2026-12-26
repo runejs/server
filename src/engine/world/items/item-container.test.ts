@@ -8,6 +8,7 @@ jest.mock('@engine/config/config-handler', () => ({
     }),
 }));
 
+import { MAX_STACK } from './item';
 import { ItemContainer } from './item-container';
 
 describe('stacking in a container', () => {
@@ -40,6 +41,30 @@ describe('stacking in a container', () => {
             { itemId: 4716, amount: 2, data: { durability: 580 } },
             { itemId: 4716, amount: 1, data: { durability: 999 } },
         ]);
+    });
+});
+
+describe('the most a stack holds', () => {
+    const COINS = 995;
+
+    it.each(['add', 'addStacking'] as const)('is never gone beyond by %s: nothing is put in, and nothing lost', how => {
+        const pack = new ItemContainer(28);
+        pack.add({ itemId: COINS, amount: MAX_STACK - 5 });
+        expect(pack.canFit({ itemId: COINS, amount: 6 })).toBe(false);
+        expect(pack[how]({ itemId: COINS, amount: 6 })).toBeNull();
+        expect(pack.items.filter(Boolean)).toEqual([{ itemId: COINS, amount: MAX_STACK - 5 }]);
+        expect(pack.canFit({ itemId: COINS, amount: 5 })).toBe(true);
+        expect(pack[how]({ itemId: COINS, amount: 5 })?.item.amount).toBe(MAX_STACK);
+    });
+
+    it('is asked of the very stack an item would go on: with other data it wants a place of its own', () => {
+        const bank = new ItemContainer(2);
+        bank.addStacking({ itemId: 4716, amount: 1, data: { durability: 580 } });
+        bank.addStacking({ itemId: COINS, amount: 1 });
+        // A full bank: the fresh one does not go on the worn one's stack
+        expect(bank.canFit({ itemId: 4716, amount: 1 }, true)).toBe(false);
+        expect(bank.addStacking({ itemId: 4716, amount: 1 })).toBeNull();
+        expect(bank.canFit({ itemId: 4716, amount: 3, data: { durability: 580 } }, true)).toBe(true);
     });
 });
 

@@ -324,7 +324,7 @@ const sellTops = async (player: Player, npc: Npc): Promise<void> => {
     for (let taken = 0; taken < tops; taken++) {
         player.inventory.removeFirst(gameId(PYRAMID_TOP), false);
     }
-    player.giveItem({ itemId: gameId(COINS), amount: tops * data.coinsPerTop });
+    giveOrDrop(player, { itemId: gameId(COINS), amount: tops * data.coinsPerTop });
     player.outgoingPackets.sendUpdateAllWidgetItems(widgets.inventory, player.inventory);
     player.savedMetadata[SIMON_SOLD] = true;
     await dialogue(
