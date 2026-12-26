@@ -179,8 +179,8 @@ describe('Family Crest, cut short', () => {
             await hero.clicks('Talk-to', called('Dimintheis'));
             await readsTo('They can also be granted extra powers.');
             await readsOut();
-            await time.advance(2);
-            expect([stage(), held('rs:family_crest'), held('rs:steel_gauntlets')]).toEqual(['complete', 0, 1]);
+            await until(() => stage() === 'complete');
+            expect([held('rs:family_crest'), held('rs:steel_gauntlets')]).toEqual([0, 1]);
             hero.player.interfaceState.closeAllSlots();
         },
         PLAY,
