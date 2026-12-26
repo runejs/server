@@ -16755,6 +16755,7 @@
         }
     },
     "rs:swan": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Swan",
             "models": [11725],

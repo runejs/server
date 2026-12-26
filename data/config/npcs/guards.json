@@ -233,6 +233,8 @@
                     "ranged": 15
                 },
                 "combat": {
+                    "___sounds": "longbow: Falador's guard with a bow, OSRS recording 4101, ticks 8545, 8552 and 8558; the others' 2549 is a sword's",
+                    "sounds": { "attack": 2700 },
                     "type": "ranged",
                     "attack_type": "ranged",
                     "attack_range": 7,

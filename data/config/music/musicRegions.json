@@ -1093,7 +1093,7 @@
             "songId": 479,
             "songName": "Jungle Troubles",
             "musicTabButtonId": 363,
-            "regionIds": [11568, 10055]
+            "regionIds": [11568]
         },
         {
             "songId": 114,
@@ -1881,7 +1881,8 @@
             "songId": 129,
             "songName": "Spooky Jungle",
             "musicTabButtonId": 139,
-            "regionIds": [11053]
+            "___source": "10055, the arena of Tamayu's hunt: OSRS recording 75, tick 4600, the only one that has it. Jungle Troubles is a year younger than the quest.",
+            "regionIds": [11053, 10055]
         },
         {
             "songId": 333,

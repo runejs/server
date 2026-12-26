@@ -29,9 +29,8 @@ interface ChunkFlags {
  * for each. What a tile holds is what `Pathfinding.movementPermitted` reads: the instance's own flags where it has
  * set them, the world's otherwise, and no way in at all where the world holds none.
  *
- * Two readings of a tile: on the walker's level, where blocked floor (water) is refused as the walk refuses it, and
- * as the corner of a diagonal step, which reads the level above where that is a bridge
- * (`Pathfinding.findLocalCornerChunk`).
+ * Two readings of a tile, both of which refuse blocked floor (water) as the walk does: on the walker's level, and as the
+ * corner of a diagonal step, which reads the level above where that is a bridge (`Pathfinding.findLocalCornerChunk`).
  */
 export class SearchFlags {
     private readonly onLevel: Int32Array;
@@ -88,13 +87,18 @@ export class SearchFlags {
     private flagsAsCorner(x: number, y: number): number {
         const index = this.indexOf(x, y);
         if (index === -1) {
-            return this.readTile(x, y, this.cornerLevel(x, y));
+            return this.cornerFlags(x, y);
         }
         if ((this.read[index] & 2) === 0) {
-            this.asCorner[index] = this.readTile(x, y, this.cornerLevel(x, y));
+            this.asCorner[index] = this.cornerFlags(x, y);
             this.read[index] |= 2;
         }
         return this.asCorner[index];
+    }
+
+    /** A corner's flags, blocked floor among them: whoever steps diagonally past water would set a foot in it. */
+    private cornerFlags(x: number, y: number): number {
+        return this.readTile(x, y, this.cornerLevel(x, y)) | (this.blockedAt(x, y, this.level) ? BLOCKED_FLOOR : 0);
     }
 
     /** A bridge is mapped a level above where it is walked: its corners are read there. */

@@ -254,8 +254,14 @@ export class Walker {
         for (let turn = 0; turn < 40; turn++) {
             const menu = await this.client.menuFor(ref).catch(() => null);
             const row = menu?.options.find(each => sameOption(each, option) || (option === 'Use' && each.startsWith('Use')));
-            if (row) {
-                await this.client.click(ref, row);
+            // Whoever has moved out of the picture since the look is looked for again
+            if (
+                row &&
+                (await this.client.click(ref, row).then(
+                    () => true,
+                    () => false,
+                ))
+            ) {
                 return;
             }
             if (turn === 0) {

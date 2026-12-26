@@ -337,6 +337,15 @@ describe('Haunted Mine, cut short', () => {
 
             set(10, UNLOCKED);
             await puts(hero.player, BY_CRYSTAL);
+            const { crafting } = hero.player.skills;
+            const { level } = crafting;
+            crafting.level = 34;
+            hero.player.inventory.clear();
+            hero.player.giveItem('rs:chisel');
+            await hero.clicks('Cut', called('Crystal outcrop'));
+            await until(() => lines.includes('You need a Crafting level of 35 to cut a shard from the crystal.'));
+            expect([stage(), held('rs:salve_shard')]).toEqual([10, 0]);
+            crafting.level = level;
             fillPack(hero.player, { 'rs:chisel': 1 });
             await hero.clicks('Cut', called('Crystal outcrop'));
             await until(() => lines.includes("You don't have enough inventory space to hold the crystal."));

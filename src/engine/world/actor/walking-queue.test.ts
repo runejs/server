@@ -35,6 +35,7 @@ function createWalker() {
         isFrozen: () => false,
         pathfinding: {
             canMoveTo: (_from: Position, to: Position) => to.x !== WALL_X,
+            groundLets: (_from: Position, to: Position) => to.x !== WALL_X,
             canStep: (_from: Position, to: Position) => to.x !== WALL_X,
         },
     } as unknown as Actor & { position: Position };
@@ -171,7 +172,7 @@ describe('a walking queue', () => {
             const { actor, walk, queue } = createWalker();
             const allowed = (from: Position, at: Position) =>
                 ![`${at.x},${at.y}`, `${at.x},${from.y}`, `${from.x},${at.y}`].some(tile => blocked.includes(tile));
-            Object.assign(actor.pathfinding, { canMoveTo: allowed, canStep: allowed });
+            Object.assign(actor.pathfinding, { canMoveTo: allowed, groundLets: allowed, canStep: allowed });
             walk(to);
             const tiles: string[] = [];
             for (let turn = 0; turn < 8; turn++) {

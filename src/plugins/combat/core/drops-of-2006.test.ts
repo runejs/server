@@ -9,7 +9,8 @@ const npcs: Record<string, { drop_table?: { itemKey?: string; frequency: string 
 
 /** Who once left ordinary bones alone, and what the sources of their time have for certain; each is in the drop_source of its config. */
 it.each([
-    ['rs:monkey', ['rs:bones_monkey_normal']],
+    // Its corpse while Tai Bwo Wannai Trio runs
+    ['rs:monkey', ['rs:bones_monkey_normal', 'rs:monkey_corpse']],
     ['rs:iban_disciple', ['rs:bones', 'rs:zamorak_robe', 'rs:zamorak_robe:1035']],
     ['rs:dungeon_rat', ['rs:bones', 'rs:raw_rat_meat']],
     ['rs:dungeon_rat:224', ['rs:bones', 'rs:raw_rat_meat']],

@@ -7,6 +7,7 @@ import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/acto
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
+import { Stage as TrioStage, stageOf as trioStageOf } from '@plugins/quests/tai-bwo-wannai-trio/stages';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { HERBS, type HerbName, QUEST_ID, Stage, carries, foundAt, givenAt, isDone, setStage, stageOf, wantedHerb } from './stages';
 
@@ -321,7 +322,7 @@ const finishing = (player: Player): DialogueTree => [
 
 /**
  * Said again and again until Timfraku has asked for help himself, which begins Tai Bwo Wannai Trio: Lost City 289, whose last line is recorded
- * word for word (OSRS, 1102 t14739). That quest is not built, so it is all he says.
+ * word for word (OSRS, 1102 t14739).
  */
 const afterwards: DialogueTree = [
     trufitus => [Mood.neutral, `My greatest respects Bwana,\nI have communed with my gods and the future`],
@@ -333,9 +334,18 @@ const afterwards: DialogueTree = [
     ],
 ];
 
+/** Once Timfraku has: OSRS, 1102 t14859. */
+const noNews: DialogueTree = [
+    player => [Mood.neutral, `Hello Bwana!`],
+    trufitus => [
+        Mood.neutral,
+        `Greetings! I hope things are going well for you now. I have no new information since last we spoke. Needless to say, that if something does come up I will certainly get in touch directly.`,
+    ],
+];
+
 const talkOf = (player: Player): DialogueTree => {
     if (isDone(player)) {
-        return afterwards;
+        return trioStageOf(player) < TrioStage.askedForHelp ? afterwards : noNews;
     }
     const wanted = wantedHerb(player);
     if (wanted) {

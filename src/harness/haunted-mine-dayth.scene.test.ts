@@ -51,7 +51,7 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
         scene = await Scene.create({ seed: 1540, leaveOutNpcSpawns: [] });
         scene.placePlayer({
             at: { x: 2811, y: 4454 },
-            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 },
+            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99, crafting: 35 },
             settings: { runEnabled: true, autoRetaliateEnabled: false },
             equipment: { main_hand: gameId('rs:rune_scimitar') },
             quests: { 'rs:haunted_mine': 7 },
@@ -228,6 +228,7 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             journal.splice(0);
             await walker.use('Crystal outcrop', 'Cut', { near: { x: 2787, y: 4428 } });
             const [cut] = ticksOf(journal, 'line', 'You cut a shard from the crystal.');
+            expect(cut).toBeGreaterThan(0);
             expect(ticksOf(journal, 'sound', Sound.cut)).toEqual([cut]);
             expect(await stage()).toBe(11);
             expect(walker.me.skills.strength.exp - strength).toBe(22000);

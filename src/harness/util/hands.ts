@@ -7,15 +7,13 @@ import type { Scene } from '../scene';
 import { talkThrough } from '../talk';
 import type { Lockstep } from '../time';
 import { clickInView } from './click-in-view';
+import { clickInStock } from './stock';
 
 type Tile = { x: number; y: number };
 
 const INVENTORY_TAB = 3;
 /** The shop's stock, on the screen. */
 const SHOP_STOCK = (300 << 16) | 75;
-/** From one place of a shop's stock to the next, and the middle of the picture in it, in the client's dots. */
-const PLACE = 47;
-const MIDDLE_OF_PICTURE = 16;
 /** Longer than any talk. */
 const TALK_TICKS = 300;
 /** How far off somebody may stand, and how long to wait until they are in the mouse's reach: they wander. */
@@ -185,21 +183,12 @@ export const handsOf = (scene: Scene, player: PlayerChannel, time: Lockstep, { u
             if (!shown || !item) {
                 throw new Error(`${keeper} has no ${key} for sale.`);
             }
-            // Its width and height are in places, a picture and the gap after it each
-            for (let place = 0; place < shown.width * shown.height; place++) {
-                const x = shown.x + (place % shown.width) * PLACE + MIDDLE_OF_PICTURE;
-                const y = shown.y + Math.floor(place / shown.width) * PLACE + MIDDLE_OF_PICTURE;
-                const { menu } = await player.menuAt(x, y);
-                const buy = menu.find(({ option, target }) => option === 'Buy 1' && target.includes(item.name!));
-                if (buy) {
-                    await player.menuPick(x, y, buy.option);
-                    await time.advance(2);
-                    self().interfaceState.closeAllSlots();
-                    await time.advance(1);
-                    return;
-                }
+            if (!(await clickInStock(player, shown, item, 'Buy 1'))) {
+                throw new Error(`Nowhere on ${keeper}'s stock does the client offer to buy ${item.name}.`);
             }
-            throw new Error(`Nowhere on ${keeper}'s stock does the client offer to buy ${item.name}.`);
+            await time.advance(2);
+            self().interfaceState.closeAllSlots();
+            await time.advance(1);
         },
         /** Waits until the client's chat has this line. */
         reads: async (line: string, ticks = 20): Promise<void> => {

@@ -1,5 +1,6 @@
 {
     "rs:hetty": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Hetty",
             "models": [405, 462, 348, 353, 428, 361, 377],

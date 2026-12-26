@@ -51,6 +51,11 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/5263',
     'rs:object/5280',
     'rs:object/5281',
+    // The Mage Training Arena's, two ticks as recorded (OSRS 1757 t16786 to t16788, t16843 to t16845)
+    'rs:object/10771',
+    'rs:object/10773',
+    'rs:object/10775',
+    'rs:object/10776',
 ];
 
 /** Climbed, or walked: Draynor Manor's basement stairs say Walk-Down and Walk-up. */

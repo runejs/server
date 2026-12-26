@@ -3,18 +3,31 @@ import dyes from './dyes.plugin';
 
 const hooks = dyes.hooks as ItemOnItemActionHook[];
 
-/** Every "You dye the … cape …." the plugin can say, with the cape given. */
-const dyeings = hooks.flatMap(({ handler }) => {
+/** What comes of each of the plugin's pairs: the line, what is given, and the movement. */
+const outcomes = hooks.map(({ handler }) => {
     const said: string[] = [];
     const given: string[] = [];
+    const playAnimation = jest.fn();
     const player = {
         removeItem: jest.fn(),
         giveItem: (item: string) => given.push(item),
         skills: { addExp: jest.fn() },
         sendMessage: (text: string) => said.push(text),
+        playAnimation,
     };
     void handler!({ player, usedSlot: 0, usedWithSlot: 1 } as never);
-    return said[0].includes('cape') ? [{ line: said[0], cape: given[0] }] : [];
+    return { line: said[0], given: given[0], movements: playAnimation.mock.calls.flat() };
+});
+const dyeings = outcomes.filter(({ line }) => line.includes('cape')).map(({ line, given }) => ({ line, cape: given }));
+
+describe('mixing two dyes', () => {
+    it("has the player mix them, by the pair's own movement", () => {
+        expect(outcomes.filter(({ line }) => line.includes('mix')).map(({ given, movements }) => [given, ...movements])).toEqual([
+            ['rs:orange_dye', 4349],
+            ['rs:green_dye', 4350],
+            ['rs:purple_dye', 4348],
+        ]);
+    });
 });
 
 describe('dyeing capes', () => {
@@ -40,5 +53,9 @@ describe('dyeing capes', () => {
             purple: ['rs:cape:1029'],
             orange: ['rs:cape:1031'],
         });
+    });
+
+    it('is no movement, as recorded', () => {
+        expect(outcomes.filter(({ line }) => line.includes('cape')).flatMap(({ movements }) => movements)).toEqual([]);
     });
 });

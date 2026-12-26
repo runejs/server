@@ -1,5 +1,6 @@
 {
     "as the map has it: caged, in the water, or where nobody walks": {
+        "33_76 trees, a bank booth and a stall past the edge of the ground": ["object 1281","object 1308","object 2213","object 5551","object 5553","object 7053"],
         "36_48": ["object 2023"],
         "36_53": ["object 1281"],
         "36_55": ["object 1281","object 1309"],
@@ -13,6 +14,7 @@
         "38_55 behind the wall north of the Gnome Stronghold": ["object 1281","object 1308"],
         "38_69 Zanaris": ["rs:fairy"],
         "39_54 above the Baxtorian Falls": ["object 2027"],
+        "39_71 the shore behind Tamayu's hunt, which one only watches (Tai Bwo Wannai Trio)": ["rs:tiadeche"],
         "39_154 before the pillars' room as it is flooded": ["rs:rat"],
         "40_49 above the Fight Arena": ["rs:khazard_guard", "rs:khazard_guard:254"],
         "40_51 Ardougne Zoo and its walls": ["rs:archer","rs:monkey","rs:wolf"],
@@ -227,7 +229,8 @@
         "35_49 Isafdar": ["object 1306","object 2104","rs:dire_wolf","rs:grizzly_bear_cub","rs:grizzly_bear:1195","rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
         "35_50 Isafdar": ["rs:rabbit","rs:rabbit:1193","rs:rabbit:1194"],
         "35_52 Isafdar, by the wall": ["rs:mourner:2349"],
-        "36_51 Arandar": ["object 4027","object 4028","object 4029","rs:deadly_red_spider","rs:dire_wolf","rs:mourner:2350","rs:mourner:2351"]
+        "36_51 Arandar": ["object 4027","object 4028","object 4029","rs:deadly_red_spider","rs:dire_wolf","rs:mourner:2350","rs:mourner:2351"],
+        "37_52 Arandar, inside its gate": ["rs:goblin_with_spear","rs:wolf"]
     },
     "quest: Sea Slug": {
         "43_51 Fishing Platform": ["rs:fishing_spot:316"]

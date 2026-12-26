@@ -10,7 +10,7 @@ export const plainTalk = (
     npcs: string | string[],
     talk: DialogueTree | ((player: Player) => DialogueTree),
     afterwards?: (action: NpcInteractionAction) => unknown,
-): NpcInteractionActionHook => ({
+): NpcInteractionActionHook & { type: 'npc_interaction' } => ({
     type: 'npc_interaction',
     npcs,
     options: 'talk-to',

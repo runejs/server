@@ -138,7 +138,8 @@
         "spawn_y": 3255,
         "spawn_level": 1,
         "movement_radius": 8,
-        "face": "SOUTH"
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (CQ-52): which of the five it is. A film of them killed one after the other would settle it."
     },
     {
         "npc": "rs:ghost:104",
@@ -146,7 +147,8 @@
         "spawn_y": 3254,
         "spawn_level": 1,
         "movement_radius": 8,
-        "face": "SOUTH"
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (CQ-52): which of the five it is. A film of them killed one after the other would settle it."
     },
     {
         "npc": "rs:ghost:749",
@@ -162,7 +164,8 @@
         "spawn_y": 3249,
         "spawn_level": 1,
         "movement_radius": 8,
-        "face": "SOUTH"
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (CQ-52): which of the five it is. A film of them killed one after the other would settle it."
     },
     {
         "npc": "rs:ghost:104",
@@ -170,7 +173,8 @@
         "spawn_y": 3253,
         "spawn_level": 1,
         "movement_radius": 8,
-        "face": "SOUTH"
+        "face": "SOUTH",
+        "___unverified": "UNVERIFIED (CQ-52): which of the five it is. A film of them killed one after the other would settle it."
     },
     {
         "npc": "rs:rat",

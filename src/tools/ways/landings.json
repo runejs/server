@@ -23,6 +23,25 @@
         "from": [[2792, 3417, 1], [2998, 3032, 1], [2957, 3158, 1], [2763, 3238, 1], [2674, 3141, 1], [3038, 3189, 1]],
         "at": [[2792, 3417, 1], [2998, 3032, 1], [2957, 3158, 1], [2763, 3238, 1], [2674, 3141, 1], [3038, 3189, 1]]
     },
+    "The Mage Training Arena's rooms and mazes, through the portals in its hall": {
+        "in": "src/plugins/minigames/mage-training-arena",
+        "from": [[3363, 3316, 0]],
+        "at": [
+            [3373, 9640, 0],
+            [3363, 9623, 2],
+            [3363, 9639, 1],
+            [3354, 9690, 0],
+            [3336, 9717, 0],
+            [3379, 9716, 0],
+            [3374, 9696, 0],
+            [3364, 9713, 1],
+            [3356, 9692, 1],
+            [3378, 9706, 1],
+            [3382, 9698, 1],
+            [3368, 9680, 2],
+            [3359, 9701, 2]
+        ]
+    },
     "The river to the Baxtorian Falls: Almera's raft, a rope over the rock, another down the tree, and the ledge's door to Glarial's amulet": {
         "in": "src/plugins/quests/waterfall/river.ts",
         "from": [[2510, 3494, 0]],
@@ -34,6 +53,16 @@
         "from": [[2558, 3446, 0]],
         "at": [[2555, 9844, 0]],
         "quest": "rs:waterfall_quest"
+    },
+    "The Fishing Trawler at sea, dry and flooded, a minute after somebody is aboard; and its wreck": {
+        "in": "src/plugins/minigames/fishing-trawler",
+        "from": [[2673, 3170, 1]],
+        "at": [[1889, 4825, 0], [2017, 4825, 0], [1953, 4825, 0]]
+    },
+    "Home from sea on the Fishing Trawler, and ashore from its wreck on a barrel": {
+        "in": "src/plugins/minigames/fishing-trawler",
+        "from": [[1889, 4825, 0], [2017, 4825, 0], [1953, 4825, 0]],
+        "at": [[2668, 3162, 0], [3026, 3156, 0]]
     },
     "The pothole cave in Karamja's northern cliffs, whose rocks ask first": {
         "in": "src/plugins/quests/jungle-potion/cave.ts",
@@ -129,6 +158,11 @@
         "in": "src/plugins/quests/priest-in-peril/mausoleum.ts",
         "from": [[3440, 9887, 0]],
         "at": [[3423, 3485, 0]]
+    },
+    "The Ice Queen's side of White Wolf Mountain, through its rock slide with a pickaxe": {
+        "in": "src/plugins/world/white-wolf-mountain/ice-queen-rocks.plugin.ts",
+        "from": [[2837, 3518, 0]],
+        "at": [[2840, 3517, 0]]
     },
     "Zanaris, through the shed in Lumbridge Swamp with a Dramen staff": {
         "in": "src/plugins/quests/lost-city/way-to-zanaris.ts",

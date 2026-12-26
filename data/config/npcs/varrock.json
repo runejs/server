@@ -1,5 +1,6 @@
 {
     "rs:varrock_zaff": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Zaff",
             "models": [215, 181, 251, 292, 170, 176, 265, 553],
@@ -125,6 +126,7 @@
         }
     },
     "rs:varrock_horvic": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Horvik",
             "models": [215, 254, 246, 305, 159, 176, 181, 491],
@@ -207,6 +209,7 @@
         }
     },
     "rs:varrock_shop_assistant": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Shop assistant",
             "models": [235, 254, 246, 305, 151, 176, 181],

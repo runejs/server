@@ -28233,6 +28233,7 @@
         }
     },
     "rs:bald_headed_eagle": {
+        "move_restrict": "blocked",
         "cache": {
             "name": "Bald Headed Eagle",
             "models": [5728],
@@ -38453,6 +38454,7 @@
         }
     },
     "rs:crocodile": {
+        "move_restrict": "blocked+normal",
         "cache": {
             "name": "Crocodile",
             "models": [6454],

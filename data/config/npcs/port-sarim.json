@@ -54,6 +54,7 @@
         }
     },
     "rs:betty": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Betty",
             "models": [378, 446, 469, 332, 353, 421, 361],
