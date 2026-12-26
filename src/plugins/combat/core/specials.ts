@@ -1,6 +1,7 @@
 import type { ItemDetails } from '@engine/config/item-config';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
+import { timerTicks } from '@engine/world/actor/player/timer';
 import { attackStyleTables, weaponStyleOf } from './attack-styles';
 import { playFightSound } from './sounds';
 import { wieldedWeapon } from './weapons';
@@ -210,7 +211,7 @@ export const takeSpecial = (player: Player): SpecialAttackHandler | null => {
 const regenerating = new WeakSet<Player>();
 
 /**
- * Brings the energy back a tenth every fifty ticks, for as long as the player is in the world.
+ * Brings the energy back a tenth every fifty ticks, for as long as the player is in the world, whatever they are at.
  */
 export const regenerateSpecialEnergy = async (player: Player): Promise<void> => {
     if (regenerating.has(player)) {
@@ -220,7 +221,7 @@ export const regenerateSpecialEnergy = async (player: Player): Promise<void> => 
     try {
         while (true) {
             try {
-                await player.tickQueue.requestTicks({ ticks: SPECIAL_REGENERATION_TICKS });
+                await timerTicks(player, SPECIAL_REGENERATION_TICKS, 'goes on');
             } catch {
                 return;
             }
