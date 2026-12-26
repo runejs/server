@@ -14,6 +14,8 @@ interface Fault {
 }
 const faults = new Map<string, Fault>();
 let expected: RegExp[] = [];
+/** The line to a client that broke: the client's doing, or the scene's as it ends, and never the server's. */
+const NO_FAULT = [/^Socket destroyed due to error/];
 let watched = false;
 
 const LONGEST = 300;
@@ -33,7 +35,7 @@ export const watchServerErrors = (): void => {
     const write = logger.error;
     logger.error = function (this: typeof logger, ...words: unknown[]) {
         const line = said(words);
-        if (!expected.some(pattern => pattern.test(line))) {
+        if (![...NO_FAULT, ...expected].some(pattern => pattern.test(line))) {
             // The same fault again, whatever numbers are in it
             const kind = line.replace(/\d+/g, '#');
             const known = faults.get(kind);

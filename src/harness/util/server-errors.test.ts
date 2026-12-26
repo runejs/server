@@ -32,6 +32,11 @@ describe("the watch over the server's errors", () => {
         expect(out).toHaveBeenCalled();
     });
 
+    it('says nothing of a line to a client that broke', () => {
+        logger.error('Socket destroyed due to error: Socket closed unexpectedly!');
+        expect(serverErrors()).toEqual([]);
+    });
+
     it('says nothing of what a scene wants, nor of the scene before', () => {
         logger.error('of the scene before');
         watchServerErrors();
