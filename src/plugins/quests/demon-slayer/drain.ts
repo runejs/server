@@ -72,6 +72,8 @@ export const takeSewerKey: objectInteractionActionHandler = async ({ player }) =
         return;
     }
     player.giveItem(PRYSIN_KEY);
+    // OSRS, 1704 t547
+    player.playSound('rs:sound/pick2');
     delete player.getQuest(QUEST_ID).metadata.keyWashed;
     player.sendQuestVarps(QUEST_ID);
     await dialogue([player], [item => [PRYSIN_KEY, `You pick up an old rusty key.`]]);
