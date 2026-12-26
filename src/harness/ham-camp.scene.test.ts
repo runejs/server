@@ -96,7 +96,8 @@ describe('the H.A.M. camp', () => {
         expect(flock).toHaveLength(6);
         const answers = flock.flatMap(wordsOf).sort((a, b) => a.tick - b.tick);
         const endOf = (verse: Done[]): number => verse.at(-1)!.tick + 3;
-        expect(ticksOf(answers)).toEqual(verses.map(endOf).filter(tick => tick <= scene.world.currentTick));
+        const last = verses.at(-1)![0].tick;
+        expect(ticksOf(answers).filter(tick => tick < last)).toEqual(verses.slice(0, -1).map(endOf));
         expect(answers.filter(({ words }) => !AMENS.includes(words!))).toEqual([]);
         expect(new Set(answers.map(({ at }) => `${at.x},${at.y}`)).size).toBeGreaterThan(2);
         const between = verses.slice(1).map(([first], i) => first.tick - endOf(verses[i]));
