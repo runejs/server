@@ -1675,7 +1675,6 @@
         "Cadarn lineage: read": ["rs:cadarn_lineage"],
         "Camulet: check-charge": ["rs:camulet"],
         "Camulet: rub": ["rs:camulet"],
-        "Cannon base: set-up": ["rs:cannon_base"],
         "Casket: open": ["rs:casket:2715","rs:casket:2718","rs:casket:2721","rs:casket:2779","rs:casket:2830"],
         "Castle sketch 1: look-at": ["rs:castle_sketch_1"],
         "Castle sketch 2: look-at": ["rs:castle_sketch_2"],

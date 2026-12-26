@@ -132,7 +132,7 @@
         "rs:unnamed_1970 talk-to"
     ],
     "Devious Minds, which is not built": ["rs:unnamed_3074 talk-to"],
-    "Dwarf Cannon, which is not built": ["rs:captain_lawgof talk-to", "rs:nulodion talk-to"],
+    "Dwarf Cannon, which is not built": ["rs:captain_lawgof talk-to"],
     "Eadgar's Ruse, which is not built": ["rs:eadgar talk-to"],
     "Enakhra's Lament, which is not built": [
         "rs:aristarchus talk-to",
