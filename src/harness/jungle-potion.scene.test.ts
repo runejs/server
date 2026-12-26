@@ -160,6 +160,8 @@ describe('Jungle Potion', () => {
             expect([herblore.exp - before, walker.me.getQuestPoints() - points]).toEqual([775, 1]);
             expect(ticksOf(journal, 'opens', SCROLL)).toHaveLength(1);
             await walker.closeScreen();
+            // His levels of Herblore are told once the scroll is shut
+            await walker.outcome([], 3);
             expect((await player.varp(VILLAGERS_VARP)).value).not.toBe(0);
             expect((await walker.talk('Trufitus')).join(' ')).toContain('You should deliver the good news to Bwana Timfraku');
             await walker.go(2815, 3081, 2);

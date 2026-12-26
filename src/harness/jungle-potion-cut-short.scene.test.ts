@@ -67,6 +67,13 @@ describe('Jungle Potion, cut short', () => {
     const boxComesToSay = async (text: string) => {
         await new Conversation(hero.channel, time).until(text, 40);
     };
+    /** And the level it brought, which is told a tick later. */
+    const shutsTheScroll = async () => {
+        for (let shut = 0; shut < 2; shut++) {
+            hero.player.interfaceState.closeAllSlots();
+            await time.advance(3);
+        }
+    };
     const leavesAndComesBack = async () => {
         await hero.isTakenOut();
         await hero.comesBack();
@@ -246,8 +253,7 @@ describe('Jungle Potion, cut short', () => {
                 await hero.clicks('Talk-to', ({ name }) => name === 'Trufitus');
                 await new Conversation(hero.channel, time).through([]);
                 await until(() => stage() === 'complete');
-                hero.player.interfaceState.closeAllSlots();
-                await time.advance(1);
+                await shutsTheScroll();
             }
             expect([stage(), hero.player.skills.herblore.exp - before]).toEqual(['complete', 775]);
         },
@@ -281,7 +287,7 @@ describe('Jungle Potion, cut short', () => {
             await hero.clicks('Talk-to', ({ name }) => name === 'Trufitus');
             await new Conversation(hero.channel, time).through([]);
             await until(() => stage() === 'complete');
-            hero.player.interfaceState.closeAllSlots();
+            await shutsTheScroll();
             await puts(hero.player, { x: 2815, y: 3081 });
             expect(await seesMurcaily()).toBe(true);
             expect(cleanupOf(hero.player).points).toBe(420);
