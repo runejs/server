@@ -103,10 +103,13 @@ describe("Mort Myre's ways", () => {
                         .sort((a, b) => away(a.at.y) - away(b.at.y));
                     expect(side).toBeDefined();
                     await clickInView(player, time, side.ref, 'Jump');
+                    heard.splice(0);
                     await time.advance(14);
                 } finally {
                     dice.mockRestore();
                 }
+                // `jump`, over the gap alone (OSRS 101 t24551)
+                expect(heard.filter(({ id }) => id === 2461)).toHaveLength(roll ? 0 : 1);
                 expect(where()).toEqual(lands);
                 expect(canStandAt(self().instance, self().position)).toBe(true);
                 expect(self().skills.agility.exp - before).toBeCloseTo(paid);

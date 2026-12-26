@@ -6,7 +6,7 @@ import { clickInView } from './util/click-in-view';
 import { type Heard, listen } from './util/listen';
 
 /**
- * What doors, gates and curtains sound of as a player opens and shuts them, by OSRS's recordings of these very ones
+ * What doors, gates, curtains and drawers sound of as a player opens and shuts them, by OSRS's recordings of these very ones
  * (plans/server/review/sounds-outside-quests.md, "Doors and gates"): opened and shut by the mouse, and heard in the client.
  */
 interface Recorded {
@@ -15,6 +15,9 @@ interface Recorded {
     at: [x: number, y: number];
     open: number;
     sounds: [opening: number, shutting: number];
+    /** What the shutting is called, when not "Close", and from where it is clicked, when not from its own tile. */
+    shuts?: string;
+    from?: [x: number, y: number];
 }
 
 const DOORS: [string, Recorded][] = [
@@ -28,6 +31,10 @@ const DOORS: [string, Recorded][] = [
     ["the members' gate south of Taverley", { shut: 1597, open: 1561, at: [2933, 3320], sounds: [71, 68] }],
     // curtain_open: 1788 t9173, t8903; the fur door 102 t5800, its shutting not recorded and taken to be a curtain's
     ["a desert tent's curtain", { shut: 1528, open: 1529, at: [3364, 2999], sounds: [59, 59] }],
+    // drawer_open and drawer_close: 1858 t29984, 3170 t5643, t5648
+    ['drawers in Draynor Village', { shut: 350, open: 351, at: [3097, 3277], from: [3098, 3277], sounds: [64, 63], shuts: 'Shut' }],
+    // The other kind, taken to be the same
+    ["Falador's drawers", { shut: 348, open: 349, at: [3047, 3367], from: [3047, 3366], sounds: [64, 63], shuts: 'Shut' }],
     ["Rellekka's fur door", { shut: 4250, open: 4251, at: [2665, 3702], sounds: [59, 59] }],
 ];
 
@@ -67,13 +74,23 @@ describe('doors as recorded', () => {
 
     it.each(DOORS)(
         '%s, opened and shut',
-        async (_, { shut, open, at, sounds }) => {
-            scene.world.findPlayer(scene.username)!.teleport(new Position(...at, 0));
+        async (_, { shut, open, at, sounds, shuts = 'Close', from = at }) => {
+            scene.world.findPlayer(scene.username)!.teleport(new Position(...from, 0));
             await time.advance(3);
-            expect([await use(shut, at, 'Open'), await use(open, at, 'Close')]).toEqual(sounds.map(sound => [sound]));
+            expect([await use(shut, at, 'Open'), await use(open, at, shuts)]).toEqual(sounds.map(sound => [sound]));
         },
         120_000,
     );
+
+    // 321 t4012 to t4014
+    it("one of Draynor's trapdoors, opened", async () => {
+        const trapdoor: [number, number] = [3118, 3244];
+        scene.world.findPlayer(scene.username)!.teleport(new Position(3119, 3244, 0));
+        await time.advance(3);
+        expect(await use(6434, trapdoor, 'Open')).toEqual([91]);
+        expect((await player.look(0)).chat.map(({ text }) => text)).toContain('You open the trapdoor.');
+        await beside(6435, trapdoor);
+    }, 120_000);
 
     // 2601 t65
     it("the Ranging Guild's door, gone in and out by", async () => {
