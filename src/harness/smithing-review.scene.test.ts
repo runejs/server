@@ -84,7 +84,7 @@ describe('smithing, as the review has it', () => {
         for (const key of keys) {
             self().giveItem(gameId(key));
         }
-        // At the start of the level, so nothing made here levels up (a level-up ends a batch)
+        // At the start of the level, so nothing made here levels up (a level's box has a batch wait)
         const exp = self().skills.getExpForLevel(level);
         self().skills.setExp(Skill.SMITHING, exp);
         self().skills.setLevel(Skill.SMITHING, level);
@@ -398,6 +398,26 @@ describe('smithing, as the review has it', () => {
             expect(seen.some(o => o.type === 'self.animation' && o.id === 898)).toBe(true);
             expect((await player.look(0)).interfaces.screen).not.toBe(ANVIL_SCREEN);
             expect(await chatboxText()).toContain("You don't have enough iron bars to make any more.");
+        });
+
+        it('tells of a level gained at the first piece only after the last', async () => {
+            self().interfaceState.closeAllSlots();
+            give(30, 'rs:hammer', 'rs:iron_bar', 'rs:iron_bar', 'rs:iron_bar');
+            self().skills.setExp(Skill.SMITHING, self().skills.getExpForLevel(31) - 1);
+            await useOnAnvil('rs:iron_bar');
+            await runUntil(async () => (await player.look(0)).interfaces.screen === ANVIL_SCREEN, 15);
+            forget();
+            const box = child(anvil, ANVIL_SCREEN, 150)!;
+            await player.menuPick(box.x + 16, box.y + 54 + 16, 'Make 5 sets');
+            await runUntil(() => held('rs:iron_arrowtips') === 45, 30);
+            const congratulated = () => messages.some(({ text }) => text.startsWith('Congratulations'));
+            expect([held('rs:iron_arrowtips'), self().skills.getLevel(Skill.SMITHING), congratulated()]).toEqual([45, 31, false]);
+            // The box of the bars run out stands in its way first
+            await time.advance(2);
+            self().interfaceState.closeAllSlots();
+            await time.advance(3);
+            expect(congratulated()).toBe(true);
+            self().interfaceState.closeAllSlots();
         });
 
         it('refuses a bar above the level in a mesbox', async () => {

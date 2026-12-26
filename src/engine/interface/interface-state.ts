@@ -46,6 +46,8 @@ export interface WidgetOptions {
     fakeWidget?: number;
     metadata?: { [key: string]: any };
     doNotRegister?: boolean;
+    /** The box of a level gained, under which a batch waits (QueueType.BATCH). */
+    tellsOfALevel?: boolean;
 }
 
 export class Widget {
@@ -89,6 +91,9 @@ export interface ScreenCover {
 export class InterfaceState {
     public readonly tabs: { [key: string]: Widget | null };
     public readonly widgetSlots: { [key: string]: Widget | null };
+    /** The last level's box, open or gone. */
+    private levelBox: Widget | null = null;
+    private readsOn = false;
     public readonly closed: Subject<WidgetClosedEvent> = new Subject<WidgetClosedEvent>();
     private readonly player: Player;
     /** What the place the player is in shows over the game view: a run's count, the Wilderness level. */
@@ -280,6 +285,29 @@ export class InterfaceState {
         }
     }
 
+    /** Whether the player is being told of a level gained: its box stands, or what the level opens is being read after it. */
+    public get tellsOfALevel(): boolean {
+        return this.readsOn || (this.levelBox !== null && this.widgetSlots.chatbox === this.levelBox);
+    }
+
+    /**
+     * Has the player read on after a level's box, on their "Click here to continue": it goes, and `read` tells what the level opens. Their
+     * batch goes on once all is read, and ends if they turn to something else before that.
+     */
+    public async readOnAfterALevel(read: () => Promise<boolean>): Promise<void> {
+        this.readsOn = true;
+        this.dismissChatDialogue();
+        let isHeard = false;
+        try {
+            isHeard = await read();
+        } finally {
+            this.readsOn = false;
+        }
+        if (!isHeard) {
+            this.player.interrupt('interface');
+        }
+    }
+
     public openWidget(widgetId: number, options: WidgetOptions): Widget {
         // if(this.widgetOpen(options.slot, widgetId)) {
         //     return;
@@ -297,6 +325,9 @@ export class InterfaceState {
 
         if (!options.doNotRegister) {
             this.widgetSlots[widget.slot] = widget;
+        }
+        if (options.tellsOfALevel) {
+            this.levelBox = widget;
         }
         this.showChatOverlay();
         this.showWidget(widget);
