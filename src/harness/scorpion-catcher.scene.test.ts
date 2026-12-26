@@ -159,6 +159,7 @@ describe('Scorpion Catcher', () => {
             await goesTo('monastery');
             await walker.talk('Abbot Langley', ['How do I get further into the monastery?', 'Well can I join your order?']);
             await walker.climb('Climb-up', { x: 3057, y: 3483 });
+            await walker.go(3057, 3487, 0);
             await catches(CAGE.two, CAGE.full);
         },
         PLAY,

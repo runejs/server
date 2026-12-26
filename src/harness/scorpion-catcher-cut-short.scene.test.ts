@@ -92,6 +92,21 @@ describe('Scorpion Catcher, cut short', () => {
         const row = (await channel.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
         await channel.click(ref, row.option);
     };
+    /** Clicks a talk on, picking `choices` where they are offered, until something is so; says what was shown if it never is. */
+    const talksUntil = async (done: () => boolean, choices: string[]) => {
+        const talk = new Conversation(hero.channel, time);
+        const seen: string[] = [];
+        for (let step = 0; step < 90 && !done(); step++) {
+            const shown = await talk.text();
+            seen.push(shown.join(' / '));
+            // The player says the words of what was picked, so what goes on comes first
+            const next = ['Click here to continue', ...choices].find(each => shown.includes(each));
+            await (next ? talk.click(next).catch(() => time.advance(1)) : time.advance(1));
+        }
+        if (!done()) {
+            throw new Error(`It never came to that; shown: ${seen.filter((each, at) => each !== seen[at - 1]).join(' >> ')}`);
+        }
+    };
     const leavesAndComesBack = async () => {
         await hero.isTakenOut();
         await hero.comesBack();
@@ -190,12 +205,7 @@ describe('Scorpion Catcher, cut short', () => {
             fillPack(hero.player);
             const lines = told(hero.player);
             await hero.clicks('Talk-to', called('Thormac'));
-            const talk = new Conversation(hero.channel, time);
-            for (let step = 0; step < 60 && !lines.includes('Thormac gives you a cage.'); step++) {
-                const shown = await talk.text();
-                const next = ['Click here to continue', 'What do you need assistance with?', HOW].find(each => shown.includes(each));
-                await (next ? talk.click(next).catch(() => time.advance(1)) : time.advance(1));
-            }
+            await talksUntil(() => lines.includes('Thormac gives you a cage.'), ['What do you need assistance with?', HOW]);
             expect(atFeet(hero.player, CAGES[''])).toBe(1);
             await leavesAndComesBack();
             expect(stage()).toBe(0);
@@ -236,13 +246,8 @@ describe('Scorpion Catcher, cut short', () => {
             carry(CAGES['']);
             await besides('rs:seer');
             const lines = told(hero.player);
-            const talk = new Conversation(hero.channel, time);
             await hero.clicks('Talk-to', called('Seer'));
-            for (let step = 0; step < 60 && lines.length === 0; step++) {
-                const shown = await talk.text();
-                const next = ['Click here to continue', 'I need to locate some scorpions.'].find(each => shown.includes(each));
-                await (next ? talk.click(next).catch(() => time.advance(1)) : time.advance(1));
-            }
+            await talksUntil(() => lines.length > 0, ['I need to locate some scorpions.']);
             expect(lines).toEqual(['The seer produces a small mirror']);
             await leavesAndComesBack();
             await time.advance(14);
