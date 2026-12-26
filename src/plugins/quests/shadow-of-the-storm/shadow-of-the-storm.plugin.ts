@@ -21,7 +21,7 @@ import { chant } from './ritual';
 import { inRoom } from './room';
 import { AGRITH_NAAR, CLOSING_PORTAL, LOOKS, type Name, PORTAL } from './scenes';
 import { songOfTheStorm } from './song';
-import { BLACK_SILVERLIGHT, BOOK, DARKLIGHT, QUEST_ID, SIGIL, SILVERLIGHT, Stage, stageOf, stormVarps } from './stages';
+import { BLACK_SILVERLIGHT, BOOK, QUEST_ID, SIGIL, SILVERLIGHT, Stage, stageOf, stormVarps } from './stages';
 import { haveArrived } from './walks-off';
 import { talkInRoom } from './wizards';
 
@@ -97,7 +97,8 @@ export default {
                     title: 'You have completed Shadow of the Storm!',
                     pointsText: '1 quest point',
                     rewardText: rewardLines,
-                    itemId: gameId(DARKLIGHT),
+                    // As on salmoneus.net's screenshot, kept 11 March 2007, and OSRS 3333, t2499
+                    itemId: gameId(SIGIL),
                     modelZoom: 260,
                     // 572 t1434
                     jingle: 'rs:quest_complete_1',
