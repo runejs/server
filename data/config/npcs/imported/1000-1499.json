@@ -23445,7 +23445,7 @@
         }
     },
     "rs:kalphite_worker": {
-        "___unverified": "UNVERIFIED (CB-20): its respawn, 100 ticks on an empty world. One return is recorded (OSRS 3276: gone for 15 ticks in a world that has a third), and the Soldier's three are the same. A second would settle it.",
+        "___unverified": "UNVERIFIED (CB-20): its respawn, 100 ticks on an empty world. One return is recorded, after June 2025 (OSRS 3276, revision 234: gone for 15 ticks in a world that has a third), and the Soldier's three are the same. A second would settle it.",
         "cache": {
             "name": "Kalphite Worker",
             "models": [3852],
@@ -24504,7 +24504,7 @@
         "drop_source": "OSRS wiki \"Kalphite Guardian\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 141; the herb, gem and rare drop tables flattened into one main roll at their overall rates; left out, not in the 435 cache: Ensouled kalphite head, Brimstone key; the same items as tip.it's bestiary of late 2006, but for a few it lists and the wiki does not"
     },
     "rs:kalphite_worker:1156": {
-        "___unverified": "UNVERIFIED (CB-20): its respawn, 100 ticks on an empty world. One return is recorded (OSRS 3276: gone for 15 ticks in a world that has a third), and the Soldier's three are the same. A second would settle it.",
+        "___unverified": "UNVERIFIED (CB-20): its respawn, 100 ticks on an empty world. One return is recorded, after June 2025 (OSRS 3276, revision 234: gone for 15 ticks in a world that has a third), and the Soldier's three are the same. A second would settle it.",
         "cache": {
             "name": "Kalphite Worker",
             "models": [3852],
