@@ -13616,13 +13616,14 @@
         },
         "extends": "rs:barbarian_villager_l17",
         "animations": {
-            "attack": 395,
-            "defend": 397
+            "attack": 2067,
+            "defend": 3238
         },
         "combat": {
             "sounds": {
-                "attack": 2498,
-                "defend": 1977
+                "attack": 1316,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13646,12 +13647,13 @@
         "extends": "rs:barbarian_villager_l10",
         "animations": {
             "attack": 390,
-            "defend": 388
+            "defend": 3239
         },
         "combat": {
             "sounds": {
                 "attack": 2503,
-                "defend": 15
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13671,13 +13673,14 @@
         },
         "extends": "rs:barbarian_villager_l17",
         "animations": {
-            "attack": 395,
-            "defend": 397
+            "attack": 2067,
+            "defend": 3238
         },
         "combat": {
             "sounds": {
-                "attack": 2498,
-                "defend": 1977
+                "attack": 1316,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13700,13 +13703,14 @@
         },
         "extends": "rs:barbarian_villager_l17",
         "animations": {
-            "attack": 390,
-            "defend": 388
+            "attack": 401,
+            "defend": 3240
         },
         "combat": {
             "sounds": {
-                "attack": 2498,
-                "defend": 1977
+                "attack": 2567,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13726,13 +13730,14 @@
         },
         "extends": "rs:barbarian_villager_l10",
         "animations": {
-            "attack": 395,
-            "defend": 397
+            "attack": 2067,
+            "defend": 3238
         },
         "combat": {
             "sounds": {
-                "attack": 2503,
-                "defend": 15
+                "attack": 1316,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13756,12 +13761,13 @@
         "extends": "rs:barbarian_villager_l10",
         "animations": {
             "attack": 390,
-            "defend": 388
+            "defend": 3239
         },
         "combat": {
             "sounds": {
                 "attack": 2503,
-                "defend": 15
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13781,13 +13787,14 @@
         },
         "extends": "rs:barbarian_villager_l10",
         "animations": {
-            "attack": 395,
-            "defend": 397
+            "attack": 2067,
+            "defend": 3238
         },
         "combat": {
             "sounds": {
-                "attack": 2498,
-                "defend": 1977
+                "attack": 1316,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13810,13 +13817,14 @@
         },
         "extends": "rs:barbarian_villager_l17",
         "animations": {
-            "attack": 395,
-            "defend": 397
+            "attack": 401,
+            "defend": 3240
         },
         "combat": {
             "sounds": {
-                "attack": 2498,
-                "defend": 1977
+                "attack": 2567,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13857,13 +13865,14 @@
         },
         "extends": "rs:barbarian_villager_l10",
         "animations": {
-            "attack": 390,
-            "defend": 388
+            "attack": 401,
+            "defend": 3240
         },
         "combat": {
             "sounds": {
-                "attack": 2503,
-                "defend": 15
+                "attack": 2567,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13887,12 +13896,13 @@
         "extends": "rs:barbarian_villager_l10",
         "animations": {
             "attack": 390,
-            "defend": 388
+            "defend": 3239
         },
         "combat": {
             "sounds": {
                 "attack": 2503,
-                "defend": 15
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13912,13 +13922,14 @@
         },
         "extends": "rs:barbarian_villager_l10",
         "animations": {
-            "attack": 395,
-            "defend": 397
+            "attack": 2067,
+            "defend": 3238
         },
         "combat": {
             "sounds": {
-                "attack": 2503,
-                "defend": 15
+                "attack": 1316,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13941,13 +13952,14 @@
         },
         "extends": "rs:barbarian_villager_l10",
         "animations": {
-            "attack": 390,
-            "defend": 388
+            "attack": 401,
+            "defend": 3240
         },
         "combat": {
             "sounds": {
-                "attack": 2503,
-                "defend": 15
+                "attack": 2567,
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -13992,7 +14004,8 @@
             "ammunition": "rs:iron_arrow",
             "sounds": {
                 "attack": 2693,
-                "defend": 513
+                "defend": 504,
+                "death": 502
             }
         }
     },
@@ -14020,7 +14033,7 @@
         "combat": {
             "sounds": {
                 "attack": 2498,
-                "defend": 1977,
+                "defend": 501,
                 "death": 505
             }
         }
@@ -14049,7 +14062,7 @@
         "combat": {
             "sounds": {
                 "attack": 2503,
-                "defend": 15,
+                "defend": 501,
                 "death": 505
             }
         }
@@ -14078,7 +14091,7 @@
         "combat": {
             "sounds": {
                 "attack": 2503,
-                "defend": 15,
+                "defend": 501,
                 "death": 505
             }
         }
@@ -14119,13 +14132,13 @@
             "ranged": 5
         },
         "animations": {
-            "attack": 429,
-            "defend": 431
+            "attack": 428,
+            "defend": 430
         },
         "combat": {
             "sounds": {
                 "attack": 2503,
-                "defend": 15,
+                "defend": 501,
                 "death": 505
             }
         }

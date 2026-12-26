@@ -582,16 +582,17 @@ const teleportStruck = (player: Player, demon: Npc): void => {
 };
 
 /**
- * A nechryael's turn (LC 377 skill_slayer (#148), necharyael.rs2): three times in fifty it summons a death spawn rather
- * than striking ("18 times in 300 testing on OSRS", LC's note). It raises its arms (1529) with its attack sound, and the
- * spawn rises through its portal (333, at 92) on a free tile one or two from it that isn't the player's, sets upon the
+ * A nechryael's turn (LC 377 skill_slayer (#148), necharyael.rs2): one time in five it summons a death spawn rather than
+ * striking. It raises its arms (1529) with undead_appear (23 of 23 recorded at the recorder), and the spawn rises through its portal (333, at 92) on a free tile one or two from it that isn't the player's, sets upon the
  * player, and is gone after 100 ticks. Its next turn comes four ticks on. It has two at most ("up to two", the RuneScape
  * wiki of November 2007), and strikes instead while they last.
- * UNVERIFIED (MR-7): the odds, which rest on that note alone. A long recording of nechryaels would settle them.
+ * UNVERIFIED (MR-7): the odds: 151 calls in the 791 turns until a nechryael's first, by two recordings of OSRS that agree (90, revision 227,
+ * a league's world, 114 of 577; 4092, revision 237, 36 of 213). Lost City's note has "18 times in 300 testing on OSRS". A film would settle them.
  */
 const NECHRYAELS = keysOf('rs:nechryael');
-const SUMMON_CHANCE = 3 / 50;
+const SUMMON_CHANCE = 1 / 5;
 const BRING_DEAD = 1529;
+const DEAD_APPEAR = 2418;
 const SPAWN = 'rs:death_spawn';
 const SPAWN_PORTAL = 333;
 const SPAWN_LIFE_TICKS = 100;
@@ -610,8 +611,7 @@ const nechryaelTurn: npcAttackActionHandler = ({ npc, target, replace }) => {
                 at = freeTileAround(npc, npc.position, 1, 2);
             }
             npc.playAnimation(BRING_DEAD);
-            const sound = npcDetailsOf(npc)?.combat?.sounds?.attack;
-            if (sound !== undefined) npc.playSound(sound);
+            playFightSound([target], DEAD_APPEAR);
             if (!at || at.equals(target.position)) return;
             const spawn = await activeWorld.spawnNpc(SPAWN, at, 'SOUTH', 0, npc.instance, { respawn: false });
             if (!spawn) return;

@@ -50,6 +50,18 @@ describe('a monster has a voice and movements of its own, not its relative’s',
         }
     });
 
+    it.each<[weapon: string, who: number[], attack: number, defend: number]>([
+        ['great axe', [3246, 3248, 3250, 3252, 3257], 2067, 3238],
+        ['mace', [3249, 3253, 3255, 3258], 401, 3240],
+        ['sword', [3247, 3251, 3256], 390, 3239],
+    ])('has the barbarians of the village fight as the %s they hold is swung, and cry as barbarians', (_, who, attack, defend) => {
+        for (const id of who) {
+            const { animations, combat } = all[`rs:barbarian:${id}`];
+            expect([id, animations]).toEqual([id, { attack, defend }]);
+            expect(combat?.sounds).toMatchObject({ defend: 504, death: 502 });
+        }
+    });
+
     it('has Dagannoth Prime’s wave land with its own sound', () => {
         expect(all['rs:dagannoth_prime'].combat?.attacks?.map(({ impact_sound }) => impact_sound)).toEqual([1072]);
     });
