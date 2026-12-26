@@ -168,10 +168,14 @@ export class Interaction {
      */
     private plannedFor: Position | null = null;
     /**
-     * Whether the actor is being held facing another actor for the life of the interaction, as the game holds
-     * a combatant on its target, rather than facing it once on arrival and letting a step or time clear it.
+     * Whether the actor is being held facing another actor for the life of the interaction: from the click, on the way there and, where the
+     * interaction is over with the action, until the turn after it. So the game does it (168 of 168 talks recorded let go a tick after the first
+     * window, however long they went on; Lost City 377's engine, setFaceEntity). A look held any longer has the player reach for the next
+     * object with their back to it, as the client holds the look over any turn to a tile.
      */
     private holdingFace: boolean = false;
+    /** The tick in whose turn the look ends, once the action has run. */
+    private lookEnds: number | null = null;
     private readonly subscriptions: Subscription[];
 
     constructor(private readonly actor: Actor) {
@@ -208,15 +212,14 @@ export class Interaction {
         this.reached = false;
         this.plannedFor = null;
         this.lastRunTick = Number.NEGATIVE_INFINITY;
+        this.holdFace(request.target);
 
         if (this.withinReach()) {
             // Already there: whatever walk was under way is abandoned
             this.actor.walkingQueue.clear();
-            this.holdFace();
             return;
         }
 
-        this.holdFace();
         this.walkTowards();
         if (request.target.kind !== 'actor' && !this.actor.walkingQueue.moving()) {
             // No route to something that does not move: say so at once rather than trying again for ten ticks
@@ -262,6 +265,9 @@ export class Interaction {
     }
 
     private takeTurn(): void {
+        if (this.lookEnds !== null && this.actor.tickQueue.currentTick >= this.lookEnds) {
+            this.releaseFace();
+        }
         const current = this.current;
         if (!current) {
             this.actor.walkingQueue.process();
@@ -328,7 +334,7 @@ export class Interaction {
             this.current = null;
         }
         if (arriving) {
-            this.face(current.target);
+            this.turnTo(current.target);
         }
 
         const tick = this.actor.tickQueue.currentTick;
@@ -338,7 +344,10 @@ export class Interaction {
             // the same plain string a destroyed script's is, and is let go the same way
             this.actor.delayManager.applyArriveDelay(current.arriveDelayTicks).then(
                 () => this.run(current),
-                error => this.failed(error),
+                error => {
+                    this.endLook(current);
+                    this.failed(error);
+                },
             );
         } else {
             this.run(current);
@@ -362,6 +371,7 @@ export class Interaction {
             }
             this.lastRunTick = tick;
         }
+        this.endLook(request);
 
         // Another may have had it in the very tick this actor arrived, while they waited their arrive delay: one item, one taker
         if (request.target.kind === 'item' && request.target.item.removed) {
@@ -794,31 +804,35 @@ export class Interaction {
         }
     }
 
-    /**
-     * A repeating interaction with another actor keeps the actor facing them from the moment it starts until it
-     * ends: no clearing on a step, no clearing on a timer. The client holds the face-entity it was last sent.
-     */
-    private holdFace(): void {
-        const current = this.current;
-        if (!current?.repeat || current.target.kind !== 'actor') {
-            return;
+    /** Holds the actor's look on the one they are going for, through steps and time; on the way to anything else they look at nobody. */
+    private holdFace(target: InteractionTarget): void {
+        this.lookEnds = null;
+        this.holdingFace = target.kind === 'actor';
+        if (target.kind === 'actor') {
+            this.actor.face(target.actor, false, false, false);
+        } else {
+            this.actor.clearFaceActor();
         }
-        this.actor.face(current.target.actor, false, false, false);
-        this.holdingFace = true;
+    }
+
+    /** The action runs, and is all there is to the interaction: the look ends with the next turn, unless another holds one by then. */
+    private endLook({ repeat }: ActiveInteraction): void {
+        if (!repeat && this.current === null && this.holdingFace) {
+            this.lookEnds = this.actor.tickQueue.currentTick + 1;
+        }
     }
 
     private releaseFace(): void {
+        this.lookEnds = null;
         if (this.holdingFace) {
             this.holdingFace = false;
             this.actor.clearFaceActor();
         }
     }
 
-    private face(target: InteractionTarget): void {
+    /** Turns the actor to what they have come to; another actor they are looking at already. */
+    private turnTo(target: InteractionTarget): void {
         if (target.kind === 'actor') {
-            if (!this.holdingFace) {
-                this.actor.face(target.actor, false);
-            }
             return;
         }
 

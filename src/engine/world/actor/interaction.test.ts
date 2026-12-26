@@ -606,13 +606,58 @@ describe('an interaction', () => {
             expect(harness.walkTo).toHaveBeenCalledWith(new Position(3200, 3203, 0), expect.anything());
         });
 
-        it('should face them on arrival', async () => {
-            const other = { size: 1, position: new Position(3201, 3200, 0) } as Actor;
-            harness.start({ target: { kind: 'actor', actor: other } });
+        describe('looking at them', () => {
+            const other = { size: 1, position: new Position(3200, 3204, 0) } as Actor;
 
-            await harness.advance(1);
+            it('should begin with the click, last while walking up, and end the tick after the action', async () => {
+                const run = harness.start({ target: { kind: 'actor', actor: other }, arriveDelay: false });
+                harness.steps.splice(
+                    0,
+                    harness.steps.length,
+                    new Position(3200, 3201, 0),
+                    new Position(3200, 3202, 0),
+                    new Position(3200, 3203, 0),
+                );
+                expect(harness.face).toHaveBeenCalledWith(other, false, false, false);
 
-            expect(harness.face).toHaveBeenCalledWith(other, false);
+                await harness.advance(3);
+                expect(run).toHaveBeenCalledTimes(1);
+                expect(harness.clearFaceActor).not.toHaveBeenCalled();
+
+                await harness.advance(1);
+                expect(harness.clearFaceActor).toHaveBeenCalledTimes(1);
+                expect(harness.face).toHaveBeenCalledTimes(1);
+            });
+
+            it('should wait for the action through an arrive delay', async () => {
+                const run = harness.start({ target: { kind: 'actor', actor: other } });
+                harness.steps.splice(0, harness.steps.length, new Position(3200, 3203, 0));
+                await harness.advance(1);
+                expect(run).not.toHaveBeenCalled();
+                expect(harness.clearFaceActor).not.toHaveBeenCalled();
+
+                await harness.advance(3);
+                expect(run).toHaveBeenCalledTimes(1);
+                expect(harness.clearFaceActor).toHaveBeenCalledTimes(1);
+            });
+
+            it('should not end the look of an interaction that the action began', async () => {
+                const next = { size: 1, position: new Position(3201, 3200, 0) } as Actor;
+                const run = jest.fn(() => {
+                    harness.start({ target: { kind: 'actor', actor: next }, repeat: true, arriveDelay: false });
+                });
+                harness.interaction.start({ target: { kind: 'actor', actor: next }, arriveDelay: false, run });
+
+                await harness.advance(3);
+
+                expect(harness.clearFaceActor).not.toHaveBeenCalled();
+            });
+        });
+
+        it('should look at nobody on the way to an object', () => {
+            harness.start({ target: { kind: 'position', position: new Position(3201, 3200, 0) } });
+
+            expect(harness.clearFaceActor).toHaveBeenCalledTimes(1);
         });
     });
 
