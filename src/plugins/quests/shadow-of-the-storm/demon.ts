@@ -113,5 +113,9 @@ export const demonDies: npcDyingActionHandler = ({ npc, killer }) => {
     setStage(killer, Stage.demonDead);
     updateGolem(killer, { clay: GolemsClay.inRuins });
     songOfTheStorm(killer);
-    void choosesSkill(killer);
+    // On the player's own queue, behind a blow he struck in the turn he falls in: that lands in the player's, and would shut the box
+    killer.tickQueue.requestTicks({ ticks: 0 }).then(
+        () => choosesSkill(killer),
+        () => undefined,
+    );
 };

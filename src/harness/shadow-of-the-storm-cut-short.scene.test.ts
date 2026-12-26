@@ -3,6 +3,7 @@ import type { QuestKey } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
+import { queueHit } from '@plugins/combat/core/hits';
 import { roomOf } from '@plugins/quests/shadow-of-the-storm/room';
 import { PORTAL } from '@plugins/quests/shadow-of-the-storm/scenes';
 import { type StormState, WORDS, stateOf, update } from '@plugins/quests/shadow-of-the-storm/stages';
@@ -293,6 +294,25 @@ describe('Shadow of the Storm, cut short', () => {
             await talksUntil(() => stage() === 'complete', ['--- More ---', '* Ranged *']);
             expect(hero.player.skills.ranged.exp - before).toBe(10_000);
             expect(hero.player.equipment.has('rs:darklight')).toBe(true);
+        },
+        PLAY,
+    );
+
+    it(
+        'asks for the skill though the demon strikes in the very turn he falls in',
+        async () => {
+            set(110, ALL_BACK);
+            await arms();
+            await goesIn();
+            await callsDemon();
+            const falling = demon();
+            // His blow is on its way as he falls, and lands in the player's turn, which comes after his
+            queueHit(falling, { source: hero.player, damage: maxHitpointsOf(falling), kind: 'hit', combatType: 'melee', delay: 1 });
+            queueHit(hero.player, { source: falling, damage: 0, kind: 'miss', combatType: 'melee', delay: 1 });
+            await fightsUntil(() => stage() === 124);
+            await time.advance(1);
+            expect(hero.player.interfaceState.widgetOpen('chatbox')).toBeTruthy();
+            await talksUntil(() => stage() === 'complete', ['--- More ---', '* Ranged *']);
         },
         PLAY,
     );
