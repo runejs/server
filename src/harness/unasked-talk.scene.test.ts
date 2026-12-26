@@ -161,9 +161,9 @@ describe('those nobody had asked', () => {
             self().giveItem('rs:cabbage');
         }
         await click(565, 'npc', 'Talk-to');
-        expect((await conversation.through(['Yes, I will sell you all my cabbages.'], 60)).join(' ')).toContain(
-            'Business good doing with you!',
-        );
+        await conversation.through(['Yes, I will sell you all my cabbages.'], 60);
+        // Each cabbage takes its time, and then a last word
+        expect((await conversation.through([], 60)).join(' ')).toContain('Business good doing with you!');
         expect([has('rs:cabbage'), has('rs:coins')]).toEqual([0, 300]);
 
         await put(2484, 4470);
