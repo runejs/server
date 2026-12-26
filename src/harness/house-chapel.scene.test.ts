@@ -112,4 +112,18 @@ describe("a house's chapel", () => {
         expect(await home.see(Burner.lit)).toEqual([]);
         expect(await home.see(Burner.cold)).toHaveLength(2);
     });
+
+    it('has its organ played, for one of the two church pieces', async () => {
+        const ORGAN = 13216;
+        house().rooms[1].pieces.musical = 'organ';
+        await home.goHome();
+        await home.standIn(CHAPEL, { x: 3, y: 3 });
+        const before = (await player.music()).song;
+        expect([39, 40]).not.toContain(before);
+        const played = jest.spyOn(home.self, 'playAnimation');
+        await home.use(ORGAN, 'Play');
+        await home.until(async () => [39, 40].includes((await player.music()).song));
+        expect(played).toHaveBeenCalledWith(3675);
+        played.mockRestore();
+    });
 });
