@@ -16,6 +16,8 @@ describe('Runelink', () => {
     const { play, end } = RUNELINK;
     const TABLE = { inUse: 4653, empty: 4651 };
     const INVENTORY_TAB = 3;
+    /** Sitting, the two ways of pondering, and the hand that goes out: each stays on a player until it is ended. */
+    const AT_THE_BOARD = [1351, 1352, 1353, 1354];
     const d = boardGamers(RUNELINK);
 
     /** A rune into a column, by whoever's turn it is. */
@@ -30,6 +32,7 @@ describe('Runelink', () => {
         ((await d.open(channel)).find(({ id }) => id === ((widgetId << 16) | child))?.items ?? []).length;
     const tables = async (channel: PlayerChannel, id: number) =>
         (await channel.look(20)).entities.filter(each => each.type === 'object' && each.id === id);
+    const movement = async (channel: PlayerChannel): Promise<number | null> => (await channel.look(0)).self.animation;
     const standFree = async (): Promise<void> => {
         for (const [channel, player] of [
             [d.first, d.one()],
@@ -37,6 +40,7 @@ describe('Runelink', () => {
         ] as const) {
             expect(d.isInTheRoom(player)).toBe(true);
             expect(matchOf(player)).toBeUndefined();
+            expect(AT_THE_BOARD).not.toContain(await movement(channel));
             expect((await channel.look(0)).interfaces.tabs[INVENTORY_TAB]).toBeGreaterThan(0);
         }
     };
@@ -78,6 +82,7 @@ describe('Runelink', () => {
             expect(names).toEqual([`${d.two().displayName} (1000)`, `${d.one().displayName} (1000)`]);
             const { interfaces } = await channel.look(0);
             expect(interfaces.tabs[INVENTORY_TAB]).toBeLessThanOrEqual(0);
+            expect(AT_THE_BOARD).toContain(await movement(channel));
             expect(await tables(channel, TABLE.inUse)).toHaveLength(1);
         }
     }, 120_000);
@@ -126,6 +131,7 @@ describe('Runelink', () => {
             expect(await d.endOf(channel)).toEqual(["It's a draw!", 'A draw was agreed.', null]);
         }
         expect(d.ranks()).toEqual(before);
+        await standFree();
     }, 200_000);
 
     it('moves for one whose time is up', async () => {
@@ -159,6 +165,9 @@ describe('Runelink', () => {
         expect(await d.endOf(d.second)).toEqual(['You win!', 'Player resigned.', 'Rank change: +50']);
         expect(d.one().position).toMatchObject({ x: 3222, y: 3222 });
         expect((await d.first.look(0)).interfaces.tabs[INVENTORY_TAB]).toBeGreaterThan(0);
+        for (const channel of [d.first, d.second]) {
+            expect(AT_THE_BOARD).not.toContain(await movement(channel));
+        }
     }, 200_000);
 
     it('is looked on at by a click on its table', async () => {
