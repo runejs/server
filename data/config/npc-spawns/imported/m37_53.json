@@ -1,13 +1,13 @@
 [
     {
-        "npc": "rs:hill_giant",
+        "npc": "rs:hill_giant:4693",
         "spawn_x": 2369,
         "spawn_y": 3394,
         "movement_radius": 3,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:hill_giant",
+        "npc": "rs:hill_giant:4689",
         "spawn_x": 2369,
         "spawn_y": 3401,
         "movement_radius": 3,
@@ -21,21 +21,21 @@
         "face": "SOUTH"
     },
     {
-        "npc": "rs:hill_giant",
+        "npc": "rs:hill_giant:4690",
         "spawn_x": 2371,
         "spawn_y": 3398,
         "movement_radius": 3,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:hill_giant",
+        "npc": "rs:hill_giant:4692",
         "spawn_x": 2372,
         "spawn_y": 3395,
         "movement_radius": 3,
         "face": "SOUTH"
     },
     {
-        "npc": "rs:hill_giant",
+        "npc": "rs:hill_giant:4690",
         "spawn_x": 2372,
         "spawn_y": 3401,
         "movement_radius": 3,
