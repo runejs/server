@@ -99,7 +99,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:the_restless_ghost': 200,
     'rs:romeo_and_juliet': 200,
     'rs:rune_mysteries': 260,
-    'rs:scorpion_catcher': 250,
+    'rs:scorpion_catcher': 260,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:vampire_slayer': 260,

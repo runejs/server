@@ -26,7 +26,7 @@ export default {
                     // salmoneus.net's screenshot, kept 8 November 2007: no comma in the sum
                     rewardText: ['6625 Strength XP'],
                     itemId: gameId(FULL_CAGE),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     // UNVERIFIED (CQ-108): nobody has heard which of the three it is. A film of the scroll would settle it
                     jingle: 'rs:quest_complete_1',
                 },
