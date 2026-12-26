@@ -17,6 +17,7 @@ import { dealDamage } from '@plugins/combat/core/hits';
 import { isPraying } from '@plugins/combat/prayer/prayers';
 import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { directionOf } from '@plugins/skills/agility/shortcut-moves';
+import { RailCart } from './rail-cart';
 import { BY_THE_DOOR, CORNERS, FIRST_CORNER, MIDDLE, ROOM, type Strikes, cornersFrom, whatStrikesAt } from './room';
 import { Stage, reach } from './stages';
 
@@ -111,7 +112,7 @@ class Fight {
     private nextCall = EVERY - 1;
     private flight: Flight | null = null;
     private blows: { at: number; most: number }[] = [];
-    private carts: { npc: Npc; dx: number; dy: number; tiles: number }[] = [];
+    private carts: RailCart[] = [];
     public isOver = false;
     /** Once he has come back the first time: before it a blow has him flee no further. */
     private isOn = false;
@@ -220,19 +221,18 @@ class Fight {
             return;
         }
         this.player.playSound(Sound.cartAway);
-        const { x, y } = npc.position;
-        const [dx, dy] = [Math.sign(this.player.position.x - x), Math.sign(this.player.position.y - y)];
-        const [toX, toY] = dx + dy > 0 ? rail.to : rail.from;
-        this.carts = [...this.carts.filter(cart => cart.npc !== npc), { npc, dx, dy, tiles: Math.abs(toX - x) + Math.abs(toY - y) }];
+        const rolling = this.carts.find(cart => cart.npc === npc);
+        this.carts = [...this.carts.filter(cart => cart !== rolling), new RailCart(npc, rail, this.player.position, rolling)];
     }
 
-    private cartRolls(cart: { npc: Npc; dx: number; dy: number; tiles: number }): boolean {
-        const { npc, dx, dy } = cart;
-        if (cart.tiles-- <= 0 || (!dx && !dy)) {
+    /** False once it is at rest. */
+    private cartRolls(cart: RailCart): boolean {
+        const next = cart.next();
+        if (!next) {
             return false;
         }
-        const next = new Position(npc.position.x + dx, npc.position.y + dy, 0);
         if (this.player.position.equals(next)) {
+            const [dx, dy] = cart.way;
             this.player.interfaceState.closeAllSlots();
             this.player.walkingQueue.clear();
             this.player.playAnimation({ id: Seq.stumbles, delay: 25 });
@@ -240,10 +240,7 @@ class Fight {
             this.player.exactMove(new Position(next.x + dx, next.y + dy, 0), 45, directionOf(-dx, -dy), false, 25);
             this.blows.push({ at: this.tick, most: MOST.cart });
         }
-        npc.walkingQueue.clear();
-        npc.walkingQueue.valid = true;
-        npc.walkingQueue.forced = true;
-        npc.walkingQueue.add(next.x, next.y);
+        cart.rollsTo(next);
         return true;
     }
 
