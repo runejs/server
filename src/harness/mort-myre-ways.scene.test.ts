@@ -6,6 +6,7 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { type Heard, listen } from './util/listen';
 import { clickObject } from './util/object-user';
 import { type Area, placedIn } from './util/there-and-back';
 
@@ -20,6 +21,9 @@ describe("Mort Myre's ways", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let heard: Heard[];
+    /** iron_door_open, as OSRS records the gate (1638 t1005, 366). */
+    const GATE_OPENS = 71;
     const self = () => scene.world.findPlayer(scene.username)!;
     const where = (): Tile => [self().position.x, self().position.y];
     /** Uses the one of these nearest to the tile the player is put on. */
@@ -38,6 +42,7 @@ describe("Mort Myre's ways", () => {
         scene.placePlayer({ at: { x: 3443, y: 3460 }, skills: { agility: 50, hitpoints: 60 } });
         ({ player, time } = await scene.begin());
         await time.advance(2);
+        heard = listen(time);
     }, 180_000);
 
     afterAll(async () => {
@@ -48,15 +53,14 @@ describe("Mort Myre's ways", () => {
         [3506, 3444],
         [3507, 3443],
     ])('goes in by the gate %i, and out again, with its creak and its lines', async (id, x) => {
-        const heard = jest.spyOn(self(), 'playSound');
+        heard.splice(0);
         await from([x, 3458], id, 'open');
         expect(where()).toEqual([x, 3457]);
         expect(await told()).toContain('You walk into the gloomy atmosphere of Mort Myre.');
         await from([x, 3457], id, 'open');
         expect(where()).toEqual([x, 3458]);
         expect(await told()).toContain('You skip gladly out of murky Mort Myre.');
-        expect(heard.mock.calls.map(([sound]) => sound)).toEqual(['rs:sound/grate_open', 'rs:sound/grate_open']);
-        heard.mockRestore();
+        expect(heard.splice(0).map(sound => sound.id)).toEqual([GATE_OPENS, GATE_OPENS]);
     });
 
     it('reads the message on the gate once Nature Spirit is on the server and not begun, and still lets a player out', async () => {
