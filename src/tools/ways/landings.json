@@ -23,6 +23,25 @@
         "from": [[2792, 3417, 1], [2998, 3032, 1], [2957, 3158, 1], [2763, 3238, 1], [2674, 3141, 1], [3038, 3189, 1]],
         "at": [[2792, 3417, 1], [2998, 3032, 1], [2957, 3158, 1], [2763, 3238, 1], [2674, 3141, 1], [3038, 3189, 1]]
     },
+    "The Mage Training Arena's rooms and mazes, through the portals in its hall": {
+        "in": "src/plugins/minigames/mage-training-arena",
+        "from": [[3363, 3316, 0]],
+        "at": [
+            [3373, 9640, 0],
+            [3363, 9623, 2],
+            [3363, 9639, 1],
+            [3354, 9690, 0],
+            [3336, 9717, 0],
+            [3379, 9716, 0],
+            [3374, 9696, 0],
+            [3364, 9713, 1],
+            [3356, 9692, 1],
+            [3378, 9706, 1],
+            [3382, 9698, 1],
+            [3368, 9680, 2],
+            [3359, 9701, 2]
+        ]
+    },
     "Brimhaven Dungeon, once Saniboch is paid": {
         "in": "src/plugins/objects/dungeon-entrances/brimhaven-dungeon/entrance.plugin.ts",
         "from": [[2745, 3152, 0]],
