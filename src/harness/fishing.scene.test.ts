@@ -249,6 +249,10 @@ describe('fishing', () => {
         give(3159, 3150);
         await put(2998, 3155);
         await fishAt(1176, 'Fish');
+        // The lobster pot's sound, as late into the movement as there
+        const lowered = await time.until({ observation: 'message.PlaySound', where: { soundId: 2600, delay: 20 }, maxTicks: 10 });
+        expect(lowered.matched).toBe(true);
+        expect(lowered.observations).toContainEqual(expect.objectContaining({ type: 'self.animation', id: 1193 }));
         await until(() => count(3157) === 1, 30);
         // One try: the vessel comes back empty, caught or snatched (105 XP for a catch, 2006)
         expect(count(3159)).toBe(0);
