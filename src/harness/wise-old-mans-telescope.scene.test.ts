@@ -27,6 +27,11 @@ describe("the Wise Old Man's telescope", () => {
 
     const me = (): Player => scene.world.findPlayer(scene.username)!;
     const standsAt = (): number[] => [me().position.x, me().position.y, me().position.level];
+    /** Where the client has the player: a tick behind the server for what a script does after its own waits. */
+    const isShownAt = async (): Promise<number[]> => {
+        const { position, level } = (await player.look(0)).self;
+        return [position.x, position.y, level];
+    };
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 30892 });
@@ -63,7 +68,7 @@ describe("the Wise Old Man's telescope", () => {
         expect(begins).toBeGreaterThan(0);
         for (let tick = 1; tick <= ticks; tick++) {
             seen.push(...(await time.advance(1)).observations);
-            stood[tick] = standsAt();
+            stood[tick] = await isShownAt();
         }
         return { at: tick => seen.filter(o => o.tick - begins === tick), stood };
     };
