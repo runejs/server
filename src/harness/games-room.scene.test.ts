@@ -1,0 +1,90 @@
+import { Position } from '@engine/world/position';
+import { GAMES } from '@plugins/minigames/games-room/games';
+import type { PlayerChannel } from './player';
+import { clickInView } from './util/click-in-view';
+import { duellists } from './util/duellists';
+
+/**
+ * The Burthorpe Games Room without a game yet: its doors, its challenge rooms with one's rank, the ladder of the experienced, and the challenge with the four
+ * games to choose from (Jagex's manual, article 1978, 2 November 2006; films of October and November 2007).
+ */
+describe('the Burthorpe Games Room', () => {
+    const HALL = { x: 2207, y: 4941 };
+    const SELECT = 31;
+    const Child = { SELECT: 67, RUNEVERSI: 88, RANKS: [80, 81, 86, 89] };
+    const RUNELINK_OVERLAY = 38;
+    const LADDER_UP = 4643;
+    const LEFT_LEAF = 4629;
+    const d = duellists();
+
+    const settle = async (channel: PlayerChannel, x: number, y: number): Promise<void> => {
+        for (let clicks = 0; clicks < 5 && (await channel.look(0)).self.position.x !== x; clicks++) {
+            await channel.walkTo(x, y);
+            await d.time.advance(10);
+        }
+        expect((await channel.look(0)).self.position).toMatchObject({ x, y });
+    };
+    const use = async (id: number, option: string): Promise<void> => {
+        const thing = (await d.first.look(12)).entities.find(each => each.type === 'object' && each.id === id)!;
+        await clickInView(d.first, d.time, thing.ref, option);
+        await d.time.advance(6);
+    };
+    const overlay = async (channel: PlayerChannel) => ((await channel.interfaces()).widgets.walkable ?? []).map(({ id }) => id >> 16);
+
+    beforeAll(async () => {
+        await d.begin(1978, { at: HALL }, { at: { x: HALL.x + 1, y: HALL.y } });
+    }, 240_000);
+
+    afterAll(async () => {
+        await d.scene.destroy();
+    });
+
+    it('has large doors that open inwards to the tables', async () => {
+        await use(LEFT_LEAF, 'Open');
+        await settle(d.first, 2207, 4945);
+        await settle(d.first, 2207, 4941);
+    }, 120_000);
+
+    it('has players challenge each other, by their ranks in four games', async () => {
+        expect(await d.optionsOn(d.first, d.scene.secondUsername)).toContain('Challenge');
+        await d.first.click((await d.seen(d.first, d.scene.secondUsername)).ref, 'Challenge');
+        await d.time.advance(3);
+        expect(await d.screenOf(d.first)).toBe(SELECT);
+        for (const child of Child.RANKS) {
+            expect(await d.textOf(d.first, SELECT, child)).toBe('1000 vs 1000');
+        }
+        await d.click(d.first, SELECT, Child.RUNEVERSI);
+        expect((await d.first.varp(261)).value).toBe(GAMES.runeversi.place);
+        await d.click(d.first, SELECT, Child.SELECT);
+        expect(await d.chat(d.first)).toContain('Nothing interesting happens.');
+        expect(await d.screenOf(d.first)).toBe(SELECT);
+    }, 120_000);
+
+    it("shows one's rank in a game's own room, to oneself and on the player", async () => {
+        d.one().interfaceState.closeAllSlots();
+        await d.time.advance(1);
+        await settle(d.first, 2218, 4939);
+        expect(await overlay(d.first)).toContain(RUNELINK_OVERLAY);
+        expect(d.one().skillTotal).toBe(1000);
+        await settle(d.second, 2213, 4939);
+        const { menu } = await d.second.menuFor((await d.seen(d.second, d.scene.username)).ref);
+        expect(JSON.stringify(menu)).toContain('skill-1000');
+    }, 200_000);
+
+    it('keeps the room above to those of experience', async () => {
+        await use(LADDER_UP, 'Climb-up');
+        expect(await d.chat(d.first)).toContain('You need a Runelink rank of at least 1500 to climb this ladder.');
+        d.one().savedMetadata.boardGameRanks = { runelink: 1500 };
+        await use(LADDER_UP, 'Climb-up');
+        expect(d.one().position.level).toBe(1);
+        expect(await overlay(d.first)).toContain(RUNELINK_OVERLAY);
+    }, 200_000);
+
+    it('takes all of it back from one who leaves', async () => {
+        // By hand: the way out is the castle's stairs, which are another scene's
+        d.one().teleport(new Position(3222, 3222, 0));
+        await d.time.advance(3);
+        expect(d.one().skillTotal).toBe(0);
+        expect(await overlay(d.first)).not.toContain(RUNELINK_OVERLAY);
+    }, 120_000);
+});

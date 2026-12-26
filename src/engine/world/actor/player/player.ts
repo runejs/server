@@ -243,6 +243,8 @@ export class Player extends Actor {
     public stanceOverride: number[] | null = null;
     /** The item a script shows in the player's right hand, their weapon and shield hidden, by game id; null when none. */
     public shownInHand: number | null = null;
+    /** What the client shows in place of the combat level, as "(skill-N)": a rank in the Games Room; 0 for none. */
+    public skillTotal: number = 0;
     /** Nothing of the player is drawn, for them or anybody else: a script has them out of the picture where they stand. */
     public unseen: boolean = false;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
@@ -1310,6 +1312,14 @@ export class Player extends Actor {
     public overrideStance(stance: readonly number[] | null): void {
         this.stanceOverride = stance ? [...stance] : null;
         this.updateFlags.appearanceUpdateRequired = true;
+    }
+
+    /** Shows a number in place of the player's combat level, "(skill-N)", or with 0 the level again. */
+    public showSkillTotal(total: number): void {
+        if (this.skillTotal !== total) {
+            this.skillTotal = total;
+            this.updateFlags.appearanceUpdateRequired = true;
+        }
     }
 
     /** Takes the player out of the picture where they stand, or puts them back in it: the appearance is sent again. */
