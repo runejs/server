@@ -16,6 +16,8 @@ interface Talk {
     /** Item keys, each once or `key*amount`. */
     carried?: string[];
     worn?: string[];
+    /** What the quest holds of the player besides the stage, where somebody's words go by that too. */
+    state?: Record<string, unknown>;
     /** `npc: `, `player: ` and `box: ` lines, `over: ` for one shouted, `chat: ` for a message, `MENU a | b` for choices. */
     says: string[][];
 }
@@ -235,12 +237,20 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
                         server().quests = [];
                         done.forEach(each => setQuest(each, 'complete'));
                         setQuest(quest, stage);
+                        if (talk.state) {
+                            Object.assign(server().getQuest(quest).metadata, talk.state);
+                            server().sendQuestVarps(quest);
+                        }
                         const { boxes, beside } = await talkTo(person, talk, says);
                         const right = says.some(
                             wanted => sameBoxes(boxes, wanted) && wanted.filter(besideTheBoxes).every(line => beside.includes(line)),
                         );
                         if (!right) {
-                            const kit = [...(talk.carried ?? []), ...(talk.worn ?? [])].join(', ');
+                            const kit = [
+                                ...(talk.carried ?? []),
+                                ...(talk.worn ?? []),
+                                ...(talk.state ? [JSON.stringify(talk.state)] : []),
+                            ].join(', ');
                             wrong.push({
                                 at: `stage ${stage}${kit && ` with ${kit}`}`,
                                 heard: [...joined(boxes), ...beside],

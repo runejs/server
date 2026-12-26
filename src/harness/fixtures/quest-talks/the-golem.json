@@ -1,0 +1,234 @@
+{
+    "quest": "rs:the_golem",
+    "people": [
+        {
+            "npc": "rs:unnamed_1907",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Damage... severe... task... incomplete...",
+                            "MENU Shall I try to repair you? | I'm not going to find a conversation here!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1],
+                    "says": [["npc: Damage... severe..."]]
+                },
+                {
+                    "stages": [1],
+                    "state": {
+                        "clay": 3
+                    },
+                    "says": [["npc: Damage... severe..."]]
+                },
+                {
+                    "stages": [2, 3, 4],
+                    "state": {
+                        "clay": 4
+                    },
+                    "says": [
+                        [
+                            "npc: My task is incomplete. You must open the portal so I can defeat the great demon.",
+                            "MENU How do I open the portal? | What makes you think you can defeat the demon? | I'll get right on it."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [5],
+                    "state": {
+                        "clay": 4
+                    },
+                    "says": [
+                        [
+                            "npc: My task is incomplete. You must open the portal so I can defeat the great demon.",
+                            "player: I opened the portal.",
+                            "npc: Golems cannot pass through the portal. But the demon will soon emerge. I must ready myself for combat!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [6],
+                    "state": {
+                        "clay": 4
+                    },
+                    "says": [
+                        [
+                            "npc: My task is incomplete. You must open the portal so I can defeat the great demon.",
+                            "player: It's okay, the demon is dead!",
+                            "npc: The demon must be defeated...",
+                            "player: No, you don't understand. I saw the demon's skeleton. It must have died of its wounds.",
+                            "npc: Demon must be defeated! Task incomplete."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [7],
+                    "state": {
+                        "clay": 4
+                    },
+                    "says": [
+                        [
+                            "npc: My task is incomplete. You must open the portal so I can defeat the great demon.",
+                            "player: I already told you, he's dead!",
+                            "npc: Task incomplete.",
+                            "player: Oh, how am I going to convince you?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "state": {
+                        "clay": 4
+                    },
+                    "says": [
+                        [
+                            "npc: Thank you for helping me. A golem can have no greater satisfaction than knowing that its task is complete.",
+                            "player: But the whole city is destroyed! Doesn't that bother you?",
+                            "npc: I was never programmed to appreciate the city. My only purpose was the destruction of the demon, and that is achieved!"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:elissa",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, "complete"],
+                    "says": [["npc: Hello there.", "MENU What do you do here? | What is this place? | Sorry, I need to go."]]
+                },
+                {
+                    "stages": [0, 1, 2],
+                    "state": {
+                        "trail": 1
+                    },
+                    "says": [
+                        [
+                            "npc: Hello there.",
+                            "MENU What do you do here? | What is this place? | I found a letter in the desert with your name on. | Sorry, I need to go."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [0, 1, 2],
+                    "state": {
+                        "trail": 2
+                    },
+                    "says": [
+                        [
+                            "npc: Hello there.",
+                            "MENU What do you do here? | What is this place? | Where did you say the notes were? | Sorry, I need to go."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [0, 1],
+                    "state": {
+                        "trail": 3
+                    },
+                    "says": [["npc: Hello there.", "MENU What do you do here? | What is this place? | Sorry, I need to go."]]
+                },
+                {
+                    "stages": [2],
+                    "state": {
+                        "trail": 3
+                    },
+                    "says": [
+                        [
+                            "npc: Hello there.",
+                            "MENU What do you do here? | What is this place? | Where is the statuette that Varmen took back from Uzer? | Sorry, I need to go."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3, 4, 5, 6, 7, "complete"],
+                    "state": {
+                        "trail": 3
+                    },
+                    "says": [["npc: Hello there.", "MENU What do you do here? | What is this place? | Sorry, I need to go."]]
+                }
+            ]
+        },
+        {
+            "npc": "rs:curator",
+            "talks": [
+                {
+                    "stages": [0, 1, 2],
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "MENU Have you any interesting news? | Do you know where I could find any treasure?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "state": {
+                        "trail": 2
+                    },
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "MENU Have you any interesting news? | Do you know where I could find any treasure?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3],
+                    "state": {
+                        "trail": 3
+                    },
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "MENU I'm looking for a statuette recovered from the city of Uzer. | Have you any interesting news? | Do you know where I could find any treasure?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "state": {
+                        "trail": 3,
+                        "statuetteTaken": true
+                    },
+                    "carried": ["rs:statuette"],
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "MENU Have you any interesting news? | Do you know where I could find any treasure?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [3],
+                    "state": {
+                        "trail": 3,
+                        "statuetteTaken": true
+                    },
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "MENU I'm looking for a statuette recovered from the city of Uzer. | Have you any interesting news? | Do you know where I could find any treasure?"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [4, 5, 6, 7, "complete"],
+                    "state": {
+                        "trail": 3,
+                        "statuetteTaken": true
+                    },
+                    "says": [
+                        [
+                            "npc: Welcome to the museum of Varrock.",
+                            "MENU Have you any interesting news? | Do you know where I could find any treasure?"
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}
