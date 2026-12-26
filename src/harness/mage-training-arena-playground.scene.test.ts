@@ -161,7 +161,7 @@ describe("the Alchemists' Playground", () => {
         expect(q.held('rs:bronze_dagger')).toBe(1);
         q.give({ 'rs:leather_boots:6893': 1 });
         await q.clicksItem('rs:leather_boots:6893', 'Wear');
-        await time.advance(2);
+        expect(await q.told(3)).toEqual(["You can't wear the items found in this room."]);
         expect(q.held('rs:leather_boots:6893')).toBe(1);
     }, 120_000);
 
