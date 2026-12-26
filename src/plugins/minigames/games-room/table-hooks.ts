@@ -1,9 +1,9 @@
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { PluginHook } from '@engine/plugins/plugin.types';
 import { type GameSet, matchAt, matchOf } from './match';
 import { tableAt } from './tables';
 
 /** What every game's plugin has alike: a draw is offered, and a table in use is clicked. Resigning closes the window, which is the client's own doing. */
-export const tableHooks = ({ play, table }: GameSet): ContentPlugin['hooks'] => [
+export const tableHooks = ({ play, table }: GameSet): PluginHook[] => [
     {
         type: 'button',
         widgetId: play.widgetId,

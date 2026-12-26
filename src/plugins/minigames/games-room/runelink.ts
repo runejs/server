@@ -35,7 +35,7 @@ export const RUNELINK: GameSet = {
         move: 117,
         draw: 113,
         outcome: 125,
-        offerDraw: [95, 96],
+        offerDraw: 95,
     },
     end: { widgetId: 39, names: [67, 76], runes: [104, 105], board: 90, outcome: 95, why: 106, rank: 107 },
 };

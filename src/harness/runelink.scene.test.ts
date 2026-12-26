@@ -113,7 +113,7 @@ describe('Runelink', () => {
         await d.together();
         await d.sitDown([Option.RANKED]);
         const before = d.ranks();
-        const [offer] = play.offerDraw;
+        const offer = play.offerDraw;
         await d.click(d.first, play.widgetId, offer);
         expect(await d.textOf(d.first, play.widgetId, play.draw)).toBe('Asking opponent for a draw...');
         expect(await d.textOf(d.second, play.widgetId, play.draw)).toBe('Your opponent asked for a draw.');

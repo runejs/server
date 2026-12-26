@@ -3,6 +3,7 @@ import { GAMES } from '@plugins/minigames/games-room/games';
 import type { PlayerChannel } from './player';
 import { clickInView } from './util/click-in-view';
 import { duellists } from './util/duellists';
+import { walkOnFoot } from './util/walk-on-foot';
 
 /**
  * The Burthorpe Games Room without a game yet: its doors, its challenge rooms with one's rank, the ladder of the experienced, and the challenge with the four
@@ -14,16 +15,11 @@ describe('the Burthorpe Games Room', () => {
     const Child = { SELECT: 67, RUNEVERSI: 88, RANKS: [80, 81, 86, 89] };
     const RUNELINK_OVERLAY = 38;
     const LADDER_UP = 4643;
-    const LEFT_LEAF = 4629;
+    const LARGE_DOOR = 4629;
+    const INTO_RUNELINK = { x: 2217, y: 4943 };
+    const IN_RUNELINK = { x: 2218, y: 4939 };
     const d = duellists();
 
-    const settle = async (channel: PlayerChannel, x: number, y: number): Promise<void> => {
-        for (let clicks = 0; clicks < 5 && (await channel.look(0)).self.position.x !== x; clicks++) {
-            await channel.walkTo(x, y);
-            await d.time.advance(10);
-        }
-        expect((await channel.look(0)).self.position).toMatchObject({ x, y });
-    };
     const use = async (id: number, option: string): Promise<void> => {
         const thing = (await d.first.look(12)).entities.find(each => each.type === 'object' && each.id === id)!;
         await clickInView(d.first, d.time, thing.ref, option);
@@ -40,9 +36,13 @@ describe('the Burthorpe Games Room', () => {
     });
 
     it('has large doors that open inwards to the tables', async () => {
-        await use(LEFT_LEAF, 'Open');
-        await settle(d.first, 2207, 4945);
-        await settle(d.first, 2207, 4941);
+        await use(LARGE_DOOR, 'Open');
+        await d.first.walkTo(2207, 4945);
+        await d.time.advance(6);
+        expect(d.one().position).toMatchObject({ x: 2207, y: 4945 });
+        await d.first.walkTo(2207, 4941);
+        await d.time.advance(6);
+        expect(d.one().position).toMatchObject({ x: 2207, y: 4941 });
     }, 120_000);
 
     it('has players challenge each other, by their ranks in four games', async () => {
@@ -63,10 +63,12 @@ describe('the Burthorpe Games Room', () => {
     it("shows one's rank in a game's own room, to oneself and on the player", async () => {
         d.one().interfaceState.closeAllSlots();
         await d.time.advance(1);
-        await settle(d.first, 2218, 4939);
+        // Through both doorways to the tables, and by a single door into the room
+        const opened = await walkOnFoot(d.first, d.time, IN_RUNELINK);
+        expect(opened.map(({ at }) => at)).toContainEqual(expect.objectContaining(INTO_RUNELINK));
         expect(await overlay(d.first)).toContain(RUNELINK_OVERLAY);
         expect(d.one().skillTotal).toBe(1000);
-        await settle(d.second, 2213, 4939);
+        await walkOnFoot(d.second, d.time, { x: IN_RUNELINK.x + 1, y: IN_RUNELINK.y });
         const { menu } = await d.second.menuFor((await d.seen(d.second, d.scene.username)).ref);
         expect(JSON.stringify(menu)).toContain('skill-1000');
     }, 200_000);

@@ -3,8 +3,11 @@ import { Player, registerPlayerOption } from './player';
 describe('an option on other players that two places give', () => {
     registerPlayerOption({ option: 'Dare', index: 4, placement: 'BOTTOM', onlyWhenShown: true });
     const updatePlayerOption = jest.fn();
-    const player = new Player(null!, null!, null!, 0, 'somebody', '', false);
-    Object.defineProperty(player, 'outgoingPackets', { value: { updatePlayerOption } });
+    // No whole player, who would want a world and a save
+    const player: Player = Object.create(Player.prototype, {
+        shownPlayerOptions: { value: new Map() },
+        outgoingPackets: { value: { updatePlayerOption } },
+    });
 
     it('is there for as long as either gives it, whichever goes first', () => {
         player.showPlayerOption('Dare', true, 'one');

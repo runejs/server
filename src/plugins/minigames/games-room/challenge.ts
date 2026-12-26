@@ -14,7 +14,7 @@ import { rankOf } from './ranks';
  */
 const SELECT = {
     widgetId: 31,
-    select: [67, 68],
+    select: 67,
     ranks: [80, 81, 86, 89],
     buttons: { 76: 0, 78: 0, 77: 1, 79: 1, 84: 2, 85: 2, 87: 3, 88: 3 } as Record<number, number>,
 };
@@ -32,18 +32,18 @@ const Option = {
         ]),
     ) as Record<number, number>,
     RANKED: [111, 112],
-    CHALLENGE: [67, 68],
+    CHALLENGE: 67,
 };
 const Varbit = { TIME: 49, PIECE: 50, RANKED: 68 };
 
 export const SELECT_WINDOW = SELECT.widgetId;
-export const SELECT_BUTTONS = [...SELECT.select, ...Object.keys(SELECT.buttons).map(Number)];
+export const SELECT_BUTTONS = [SELECT.select, ...Object.keys(SELECT.buttons).map(Number)];
 export const OPTION_WINDOWS = ALL_GAMES.map(({ options }) => options);
 export const OPTION_BUTTONS = [
     ...Object.keys(Option.TIMES).map(Number),
     ...Object.keys(Option.PIECES).map(Number),
     ...Option.RANKED,
-    ...Option.CHALLENGE,
+    Option.CHALLENGE,
 ];
 
 export interface Terms {
@@ -213,7 +213,7 @@ export const setOption = (player: Player, widgetId: number, button: number): voi
     }
     const time = Option.TIMES[button];
     const piece = Option.PIECES[button];
-    if (Option.CHALLENGE.includes(button)) {
+    if (button === Option.CHALLENGE) {
         send(player, ask);
         return;
     }

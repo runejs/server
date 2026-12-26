@@ -37,7 +37,7 @@ export const DRAUGHTS: GameSet = {
         move: 117,
         draw: 111,
         outcome: 118,
-        offerDraw: [94, 95],
+        offerDraw: 94,
     },
     end: { widgetId: 35, names: [67, 76], runes: [105, 106], board: 92, outcome: 96, why: 107, rank: 108 },
 };

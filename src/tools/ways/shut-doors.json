@@ -27,9 +27,11 @@
         "Zanaris' market: a diamond for its keepers": [12045, 12047],
         "Molly's room with the claw: into it once she has said what is wanted, and out of it once the claw has caught somebody (a random event)": [
             14982
-        ]
+        ],
+        "The Games Room's upper rooms: whoever has a rank of 1500 in the room's game": [4636, 4637, 11196, 11197]
     },
     "stays shut": {
+        "The Games Room's empty rooms, for games that never came: \"This door is locked.\"": [4631, 4632, 4640],
         "Necrovarus' tomb over the Ectofuntus, until Ghosts Ahoy, which is not built": [5244],
         "The cage of Wizard Frumscone's practice zombies, under the Wizards' Guild": [2154, 2155],
         "The trapdoor to the H.A.M. hideout: it is picked, not opened": [5492],

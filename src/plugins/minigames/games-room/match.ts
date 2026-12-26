@@ -1,3 +1,4 @@
+import type { CacheRef } from '@engine/config/cache-refs';
 import { tabIndex } from '@engine/interface/interface-state';
 import { MinimapState } from '@engine/net/outbound-packet-handler';
 import { randomBetween } from '@engine/util/rng';
@@ -51,7 +52,7 @@ export interface PlayWindow extends BoardWindow {
     move: number;
     draw: number;
     outcome: number;
-    offerDraw: number[];
+    offerDraw: number;
 }
 export interface EndWindow extends BoardWindow {
     outcome: number;

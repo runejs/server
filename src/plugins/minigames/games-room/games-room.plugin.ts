@@ -1,12 +1,12 @@
 import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { ContentPlugin, PluginHook } from '@engine/plugins/plugin.types';
 import { type Player, registerPlayerOption } from '@engine/world/actor/player/player';
 import { isAcrossEdge, passThroughDoor } from '@plugins/objects/doors/pass-through';
 import { action as climb } from '@plugins/objects/ladders/ladder.plugin';
 import { OPTION_BUTTONS, OPTION_WINDOWS, SELECT_BUTTONS, SELECT_WINDOW, challenge, forgetChallenge, select, setOption } from './challenge';
 import { ALL_GAMES, type BoardGame, GAMES_ROOM, gameOfRoom, inGamesRoom } from './games';
-import { HALL_DOOR_IDS, swingHallDoors } from './hall-doors';
+import { INWARD_DOOR_IDS, swingInwards } from './inward-doors';
 import { getUpFromTheTable } from './match';
 import { rankOf, showRanks } from './ranks';
 
@@ -89,7 +89,7 @@ const plugin: ContentPlugin = {
         },
         { type: 'area_enter', areas: [GAMES_ROOM], handler: ({ player }) => enters(player) },
         { type: 'area_leave', areas: [GAMES_ROOM], handler: ({ player }) => leaves(player) },
-        ...ALL_GAMES.flatMap((game): ContentPlugin['hooks'] => [
+        ...ALL_GAMES.flatMap((game): PluginHook[] => [
             { type: 'area_enter', areas: [game.room], handler: ({ player }) => showRankHere(player) },
             { type: 'area_leave', areas: [game.room], handler: ({ player }) => showRankHere(player) },
             {
@@ -110,10 +110,10 @@ const plugin: ContentPlugin = {
         },
         {
             type: 'object_interaction',
-            objectIds: HALL_DOOR_IDS.map(objectOf),
+            objectIds: INWARD_DOOR_IDS.map(objectOf),
             options: ['open', 'close'],
             walkTo: true,
-            handler: swingHallDoors,
+            handler: swingInwards,
         },
         {
             type: 'player_interaction',
@@ -122,12 +122,14 @@ const plugin: ContentPlugin = {
             handler: ({ player, otherPlayer }) => challenge(player, otherPlayer),
         },
         { type: 'button', widgetId: SELECT_WINDOW, buttonIds: SELECT_BUTTONS, handler: ({ player, buttonId }) => select(player, buttonId) },
-        ...OPTION_WINDOWS.map((widgetId): ContentPlugin['hooks'][number] => ({
-            type: 'button',
-            widgetId,
-            buttonIds: OPTION_BUTTONS,
-            handler: ({ player, buttonId }) => setOption(player, widgetId, buttonId),
-        })),
+        ...OPTION_WINDOWS.map(
+            (widgetId): PluginHook => ({
+                type: 'button',
+                widgetId,
+                buttonIds: OPTION_BUTTONS,
+                handler: ({ player, buttonId }) => setOption(player, widgetId, buttonId),
+            }),
+        ),
     ],
 };
 
