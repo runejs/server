@@ -328,7 +328,10 @@ describe('Goblin Diplomacy', () => {
     }, 180_000);
 
     it('mixes orange dye and dyes two of the goblin mails', async () => {
+        const moves = jest.spyOn(server(), 'playAnimation');
         expect(await useOnItem('rs:red_dye', 'rs:yellow_dye')).toContain('You mix the two dyes and make an orange one.');
+        expect(moves.mock.calls).toEqual([[4349]]);
+        moves.mockRestore();
         // The dyed mail lies where the plain one lay, and the dye's place is empty (wsmyzUKOY14, 2:48 and 2:51)
         const slotOf = (key: string) => server().inventory.findIndex(id(key));
         for (const colour of ['orange', 'blue']) {

@@ -4,14 +4,18 @@ import type { ItemOnItemActionHook, itemOnItemActionHandler } from '@engine/acti
  * Dyes, as Lost City 377's skill_crafting/scripts/dye_cape/dye_cape.rs2 has them. Mixing two: red and yellow make
  * orange, yellow and blue green, red and blue purple, each "You mix the two dyes and make … one." (dye_cape.struct's
  * processmessage). On a cape: the cape in the dye's colour, below.
+ *
+ * The player mixes them, by a movement of its own for each pair (4348 to 4350, `mixing_dyes`): recorded for orange and green (OSRS 90 t5349,
+ * 3198 t6731), without a sound. The cache of May 2006 has none of the three; they came with Aggie's stirring (4352), of the same frames.
  */
 const mix =
-    (product: string, colour: string): itemOnItemActionHandler =>
+    (product: string, colour: string, animation: number): itemOnItemActionHandler =>
     ({ player, usedSlot, usedWithSlot }) => {
         player.removeItem(usedSlot);
         player.removeItem(usedWithSlot);
         player.giveItem(product);
         player.sendMessage(`You mix the two dyes and make ${colour} one.`);
+        player.playAnimation(animation);
     };
 
 const pair = (item1: string, item2: string, handler: itemOnItemActionHandler): ItemOnItemActionHook => ({
@@ -51,9 +55,9 @@ const dyeCapes: ItemOnItemActionHook[] = CAPES.flatMap(({ colour: to, cape: dyed
 export default {
     pluginId: 'rs:dye_mixing',
     hooks: [
-        pair('rs:red_dye', 'rs:yellow_dye', mix('rs:orange_dye', 'an orange')),
-        pair('rs:blue_dye', 'rs:yellow_dye', mix('rs:green_dye', 'a green')),
-        pair('rs:red_dye', 'rs:blue_dye', mix('rs:purple_dye', 'a purple')),
+        pair('rs:red_dye', 'rs:yellow_dye', mix('rs:orange_dye', 'an orange', 4349)),
+        pair('rs:blue_dye', 'rs:yellow_dye', mix('rs:green_dye', 'a green', 4350)),
+        pair('rs:red_dye', 'rs:blue_dye', mix('rs:purple_dye', 'a purple', 4348)),
         ...dyeCapes,
     ],
 };
