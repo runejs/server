@@ -136,7 +136,8 @@ export default {
         { type: 'item_on_object', objectIds: refs(Thing.valve), itemIds: ZEALOTS_KEY, walkTo: true, handler: keyInValve },
         { type: 'area_enter', areas: GHOSTS_CORNER, handler: ghostRises },
         click(Thing.lift, 'go down in', goDown),
-        click(Thing.floodedLift, 'go up in', goUp),
+        // It stands in the water, where nobody walks up to it: clicked from the bank (Lost City's aploc1)
+        { ...click(Thing.floodedLift, 'go up in', goUp), approachRange: 10 },
         // Treus Dayth
         click(Thing.daythsDoor, 'open', throughDaythsDoor),
         { type: 'npc_interaction', npcs: 'rs:innocent_looking_key', options: 'take', walkTo: true, handler: takeKey },
