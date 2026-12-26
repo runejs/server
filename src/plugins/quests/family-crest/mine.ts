@@ -1,9 +1,7 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
-import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
-import { showLocAs } from '@plugins/quests/personal-locs';
-import type { LandscapeObject } from '@runejs/filestore';
+import { showStage } from '@plugins/objects/staged-object';
 import { type CrestState, isDone, stateOf, update } from './stages';
 
 /**
@@ -12,56 +10,37 @@ import { type CrestState, isDone, stateOf, update } from './stages';
  */
 type Levers = Pick<CrestState, 'northRoomUp' | 'northUp' | 'southUp'>;
 
-interface Lever {
-    name: keyof Levers;
-    at: { x: number; y: number };
-    orientation: number;
-    /** What it is once it is up. */
-    up: number;
-}
-
-/** By what each is while it is down. */
-const LEVERS: Record<number, Lever> = {
-    2421: { name: 'northUp', at: { x: 2722, y: 9710 }, orientation: 1, up: 2422 },
-    2423: { name: 'southUp', at: { x: 2724, y: 9669 }, orientation: 2, up: 2424 },
-    2425: { name: 'northRoomUp', at: { x: 2722, y: 9718 }, orientation: 1, up: 2426 },
-};
-const LEVER_TYPE = 4;
-export const LEVER_IDS = Object.entries(LEVERS).flatMap(([down, { up }]) => [Number(down), up]);
-
-/** Each as the map has it: down. */
-const onTheMap = (id: number): LandscapeObject => {
-    const { at, orientation } = LEVERS[id];
-    return { objectId: id, x: at.x, y: at.y, level: 0, type: LEVER_TYPE, orientation } as LandscapeObject;
-};
-
-/**
- * Has the player see each lever as it stands for them.
- */
-// UNVERIFIED (CQ-105): that nobody else sees it, and that it stays up. Lost City has a lever seen by everybody for five minutes and then fall
-// back, while the doors go on as if it had not. Tried in Old School; how it was in 2006 nobody shows
-export const showLevers = (player: Player): void => {
-    const state = stateOf(player);
-    for (const [down, { name, up }] of Object.entries(LEVERS)) {
-        showLocAs(player, onTheMap(Number(down)), state[name] ? up : Number(down));
-    }
-};
+/** Each lever by what it is down and up. */
+const LEVERS: { name: keyof Levers; down: number; up: number }[] = [
+    { name: 'northUp', down: 2421, up: 2422 },
+    { name: 'southUp', down: 2423, up: 2424 },
+    { name: 'northRoomUp', down: 2425, up: 2426 },
+];
+export const LEVER_IDS = LEVERS.flatMap(({ down, up }) => [down, up]);
 
 /** human_leverdown. */
 const PULLS = 834;
 const LEVER_SOUND = 'rs:sound/lever';
+/** "Tested on OSRS, levers revert to original state after 5 mins" (Lost City). */
+const FALLS_BACK_AFTER = 500;
 
+/**
+ * The lever turns for everybody and falls back in time, while how it stands for the player goes on by itself, for their doors. So a pull is up
+ * or down by the lever they see: one that has fallen back is put up again by whoever has had it up all along.
+ *
+ * UNVERIFIED (CQ-105 c; settled, coordinator, 26 December 2026): Lost City's alone, tried in Old School; how it was in 2006 nobody shows.
+ */
 export const pullLever: objectInteractionActionHandler = ({ player, object }) => {
-    const lever = Object.values(LEVERS).find(({ at }) => at.x === object.x && at.y === object.y);
+    const lever = LEVERS.find(({ down, up }) => object.objectId === down || object.objectId === up);
     if (!lever) {
         return;
     }
-    const isUp = !stateOf(player)[lever.name];
+    const isUp = object.objectId === lever.down;
     player.face(new Position(object.x, object.y + 1, object.level));
     player.playAnimation(PULLS);
     player.playSound(LEVER_SOUND);
+    void showStage(player.instance, object, isUp ? lever.up : lever.down, FALLS_BACK_AFTER);
     update(player, { [lever.name]: isUp });
-    showLevers(player);
     player.sendMessage(`The lever is now ${isUp ? 'up' : 'down'}.`);
 };
 

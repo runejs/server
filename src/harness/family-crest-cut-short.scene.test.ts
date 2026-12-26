@@ -187,32 +187,48 @@ describe('Family Crest, cut short', () => {
     );
 
     it(
-        'has each player their own levers, and their own doors by them',
+        'turns a lever for everybody and lets it fall back, while each player keeps their own setting for the doors',
         async () => {
-            set(7);
+            const FALLS_BACK_AFTER = 500;
+            set(7, { southUp: true });
             set(7, { southUp: true }, them());
             await puts(them(), { ...BY_LEVER, x: BY_LEVER.x - 1 });
             await puts(hero.player, BY_LEVER);
             await hero.clicks('Pull', objectAt(LEVER));
             await until(() => state().northUp === true);
+            const pulled = scene.world.currentTick;
             await time.advance(1);
-            expect([await leverSeen(hero.channel), await leverSeen(other)]).toEqual([Id.leverUp, Id.leverDown]);
+            expect([await leverSeen(hero.channel), await leverSeen(other)]).toEqual([Id.leverUp, Id.leverUp]);
             expect(state(them()).northUp).toBeUndefined();
 
-            // The lever as it was left, for who comes back
-            await leavesAndComesBack();
-            expect(await leverSeen(hero.channel)).toBe(Id.leverUp);
+            // The door asks for it down: it is, for the one who has not touched it
             const lines = told(hero.player);
             await hero.clicks('Open', objectAt(NORTH_DOOR));
             await until(() => lines.includes('This door is locked.'));
             const { ref } = (await other.look(8)).entities.find(objectAt(NORTH_DOOR))!;
             await other.click(ref, 'Open');
             await until(() => them().position.y > LEVER.y);
+            await puts(them(), { ...BY_LEVER, x: BY_LEVER.x - 1 });
 
+            while (scene.world.currentTick < pulled + FALLS_BACK_AFTER - 3) {
+                await time.advance(1);
+            }
+            expect(await leverSeen(hero.channel)).toBe(Id.leverUp);
+            await time.advance(6);
+            expect([await leverSeen(hero.channel), await leverSeen(other)]).toEqual([Id.leverDown, Id.leverDown]);
+            expect(state().northUp).toBe(true);
+
+            // It was up for them all along, and is put up once more before it can be let down
+            lines.splice(0);
+            await leavesAndComesBack();
+            const after = told(hero.player);
             await hero.clicks('Pull', objectAt(LEVER));
-            await until(() => state().northUp === false);
+            await until(() => after.includes('The lever is now up.'));
             await time.advance(1);
-            expect(await leverSeen(hero.channel)).toBe(Id.leverDown);
+            await hero.clicks('Pull', objectAt(LEVER));
+            await until(() => after.includes('The lever is now down.'));
+            await time.advance(1);
+            expect([state().northUp, await leverSeen(hero.channel)]).toEqual([false, Id.leverDown]);
         },
         PLAY,
     );

@@ -12,7 +12,7 @@ import { joinPieces } from './crest';
 import { talkToDimintheis } from './dimintheis';
 import { ANTIPOISON, antipoisonOnJohnathon, talkToJohnathon } from './johnathon';
 import { FAMILY_CREST_JOURNAL } from './journal';
-import { DOORS, LEVER_IDS, openDoor, pullLever, showLevers } from './mine';
+import { DOORS, LEVER_IDS, openDoor, pullLever } from './mine';
 import { PIECES, QUEST_ID, STEEL_GAUNTLETS, crestVarps, update } from './stages';
 
 const JOHNATHON = 'rs:johnathon';
@@ -46,7 +46,6 @@ export default {
                 },
                 giveRewards: (player: Player): void => {
                     update(player, { blasts: [], northRoomUp: false, northUp: false, southUp: false });
-                    showLevers(player);
                     giveOrDrop(player, { itemId: gameId(STEEL_GAUNTLETS), amount: 1 });
                 },
             },
@@ -67,7 +66,6 @@ export default {
         // The mine
         click(LEVER_IDS, 'pull', pullLever),
         click(Object.keys(DOORS).map(Number), 'open', openDoor),
-        { type: 'player_init', handler: ({ player }: { player: Player }) => showLevers(player) },
         // Chronozon
         { type: 'combat_hit', npcs: CHRONOZON, targets: 'npc', handler: chronozonIsHit },
         { type: 'npc_defeat', npcs: CHRONOZON, handler: chronozonIsBeaten },
