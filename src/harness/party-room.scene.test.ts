@@ -18,6 +18,8 @@ import { quester } from './util/quester';
  * menu and price are.
  */
 describe('the Party Room', () => {
+    /** The server answers a click in a window a tick later, and two clients take a little longer to show it (as in the trade's scene). */
+    const CLICK_TICKS = 4;
     const LEVER = { x: 2729, y: 3469 };
     const BEFORE_IT = { x: 2731, y: 3469 };
     const CHEST = { x: 2729, y: 3470 };
@@ -52,7 +54,7 @@ describe('the Party Room', () => {
             throw new Error(`No pack beside the chest: ${JSON.stringify(Object.keys(widgets))}`);
         }
         await channel.menuPick(pack.x + (slot % 4) * 42 + 16, pack.y + Math.floor(slot / 4) * 36 + 16, option);
-        await time.advance(2);
+        await time.advance(CLICK_TICKS);
     };
     const knights = () => scene.world.findNpcsByKey(KNIGHT).filter(npc => npc.exists);
     const pulls = async (...choices: string[]): Promise<string> => {
@@ -137,7 +139,7 @@ describe('the Party Room', () => {
         await picks(second, 9, 'Deposit-All');
         expect([giver.held(COINS), offered()]).toEqual([5000, 8]);
         await second.click(`widget:${(CHEST_WINDOW.widgetId << 16) | CHEST_WINDOW.accept}`);
-        await time.advance(2);
+        await time.advance(CLICK_TICKS);
         expect([offered(), partyChest().count, giver.held(SWORD)]).toEqual([0, 8, 1]);
         const window = Object.values((await player.interfaces()).widgets).flat();
         const seen = window.find(widget => widget?.id === ((CHEST_WINDOW.widgetId << 16) | CHEST_WINDOW.chest))?.items ?? [];
