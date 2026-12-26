@@ -13,6 +13,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { Fighter } from './util/cut-short';
+import { told } from './util/told';
 
 /**
  * Shadow of the Storm cut short: gone at every stage, in the middle of its scenes and of the fight, and from the choice at the end; the
@@ -167,6 +168,42 @@ describe('Shadow of the Storm, cut short', () => {
     afterAll(async () => {
         await scene?.destroy();
     });
+
+    it(
+        'is not offered to who lacks Demon Slayer, The Golem or a Crafting of 30',
+        async () => {
+            const { player } = hero;
+            const asks = async (): Promise<string> => {
+                await put(new Position(3271, 3159, 0));
+                const reen = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:unnamed_2897')!;
+                reen.haltRandomMovement();
+                await put(new Position(reen.position.x, reen.position.y - 1, 0));
+                const lines = told(player);
+                await hero.clicks('Talk-to', called('Father Reen'));
+                const talk = (await new Conversation(hero.channel, time).through(['No.'], 60)).join(' ');
+                return `${talk} ${lines.join(' ')}`;
+            };
+            const lacks: [string, () => void, () => void][] = [
+                ...(['rs:the_golem', 'rs:demon_slayer'] as const).map((quest): [string, () => void, () => void] => [
+                    quest === 'rs:the_golem' ? 'The Golem' : 'Demon Slayer',
+                    () => Object.assign(player.getQuest(quest), { progress: 0, complete: false }),
+                    () => Object.assign(player.getQuest(quest), { progress: 'complete', complete: true }),
+                ]),
+                ['Level 30 Crafting', () => player.skills.setLevel('crafting', 29), () => player.skills.setLevel('crafting', 40)],
+            ];
+            set(0);
+            for (const [what, takeAway, giveBack] of lacks) {
+                takeAway();
+                const heard = await asks();
+                expect(heard).toContain(`you need: ${what}.`);
+                expect(heard).not.toContain('Start the Shadow of the Storm quest?');
+                expect(stage()).toBe(0);
+                giveBack();
+            }
+            expect(await asks()).toContain("I'll let you know if I see");
+        },
+        PLAY,
+    );
 
     it(
         'is as it was at every stage for who logs in again, but for the demon, who has gone home',

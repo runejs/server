@@ -4,7 +4,7 @@ import { type DialogueTree, execute, leadTo, titled } from '@engine/world/actor/
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { Priest, SIGIL, SILVERLIGHT, Stage, carries, hasAnySilverlight, isDone, setStage, stageOf, stateOf, update } from './stages';
+import { NEEDS, Priest, SIGIL, SILVERLIGHT, Stage, carries, hasAnySilverlight, isDone, setStage, stageOf, stateOf, update } from './stages';
 import { handsSigil, talkToHelper } from './walks-off';
 
 /**
@@ -51,6 +51,19 @@ const theJob = (player: Player): DialogueTree => [
         update(player, { badden: Priest.inUzer });
     }),
     reen => [Mood.neutral, `You should go to Uzer and find Badden at once. I'll follow once I've finished some business here.`],
+];
+
+/**
+ * UNVERIFIED (CQ-110 o): what one hears who may not begin yet. That it takes both quests and the level is Jagex's; no recording, film or transcript
+ * has anybody refused. He says his first line and offers nothing, and what is wanting is named in a message of our own words. A film of somebody
+ * without The Golem speaking to him would settle it.
+ */
+const isWanting = (player: Player): DialogueTree => [
+    reen => [Mood.confused, `Excuse me, I'm looking for ${player.displayName}. I have an urgent job for ${him(player)}.`],
+    execute(() => {
+        const wanting = NEEDS.filter(({ has }) => !has(player)).map(({ what }) => what);
+        player.sendMessage(`Before you can begin Shadow of the Storm you need: ${wanting.join(', ')}.`);
+    }),
 ];
 
 const looksForThem = (player: Player, whom = him(player)): DialogueTree => [
@@ -170,7 +183,7 @@ const inTheStorm = (player: Player): DialogueTree => [
 const treeFor = (player: Player): DialogueTree => {
     const stage = stageOf(player);
     if (stage === Stage.notStarted) {
-        return looksForThem(player);
+        return NEEDS.every(({ has }) => has(player)) ? looksForThem(player) : isWanting(player);
     }
     if (stage < Stage.demonDead && !hasAnySilverlight(player) && !player.bank.has(SILVERLIGHT)) {
         return foundTheSword(player);
