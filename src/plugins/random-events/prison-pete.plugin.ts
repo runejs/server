@@ -160,7 +160,7 @@ const givesPresent: Gift = player => {
             npc.instance.playGraphic(npc.position.copy(), GOES.graphic, GOES.height);
             npc.despawn();
             if (!player.hasLeft) {
-                await talks(player, [me => [Mood.happy, 'Thanks! See you around!']]);
+                await talks(player, [player => [Mood.happy, 'Thanks! See you around!']]);
             }
         }),
     );

@@ -136,7 +136,8 @@ describe('the graveyard and the pinball table', () => {
             const [sign] = signs;
             // The stone fills the view, and is shut by its own cross
             expect(me().interfaceState.widgetOpen('screen', STONE)).toBe(true);
-            await player.click(`widget:${(STONE << 16) | 3}`);
+            // The button of its cross is there only under the mouse
+            await player.click(`widget:${(STONE << 16) | 4}`, 'Close');
             await time.advance(2);
             expect(me().interfaceState.widgetOpen('screen', STONE)).toBe(false);
             return OWNERS.findIndex(([shown]) => shown === sign);
@@ -233,6 +234,9 @@ describe('the graveyard and the pinball table', () => {
                 }
             }
         };
+        // The first one flashes for the player, whose client has the room only a tick after they land
+        const { observations: first } = await time.advance(1);
+        expect(first.filter(o => o.type === 'message.RotateAnimateObject').map(o => o.animationId)).toEqual([FLASHES]);
         await talk.until('You have to score 10 points by tagging the flashing pillars.', 8);
         // The old man himself stands beside them for as long as he explains it
         const oldMan = (): Npc | undefined =>

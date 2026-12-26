@@ -119,7 +119,11 @@ addRandomEvent(
                 outgoingPackets.setMinimapState(MinimapState.BLACK);
                 interfaceState.openScreenOverlayWidget(WINDOW);
                 showsScore(player, game);
-                lightsAnother(player, game);
+                // The posts are not there for the player's client before the tick after the landing
+                stay.ticks(1).then(
+                    () => lightsAnother(player, game),
+                    () => undefined,
+                );
                 // He stands beside them as he explains it, and goes when he has (the film, 0:00 to 0:14)
                 const explains = stay.adds(OLD_MAN, BESIDE_START, 'WEST');
                 void dialogue(
