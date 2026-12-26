@@ -4,7 +4,23 @@ import { type DialogueTree, execute, leadTo, titled } from '@engine/world/actor/
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { NEEDS, Priest, SIGIL, SILVERLIGHT, Stage, carries, hasAnySilverlight, isDone, setStage, stageOf, stateOf, update } from './stages';
+import {
+    CRAFTING_LEVEL,
+    Priest,
+    SIGIL,
+    SILVERLIGHT,
+    Stage,
+    carries,
+    hasAnySilverlight,
+    hasCraft,
+    hasMendedGolem,
+    hasSlainDelrith,
+    isDone,
+    setStage,
+    stageOf,
+    stateOf,
+    update,
+} from './stages';
 import { handsSigil, talkToHelper } from './walks-off';
 
 /**
@@ -54,17 +70,38 @@ const theJob = (player: Player): DialogueTree => [
 ];
 
 /**
- * UNVERIFIED (CQ-110 o): what one hears who may not begin yet. That it takes both quests and the level is Jagex's; no recording, film or transcript
- * has anybody refused. He says his first line and offers nothing, and what is wanting is named in a message of our own words. A film of somebody
- * without The Golem speaking to him would settle it.
+ * UNVERIFIED (CQ-110 o): what one hears who may not begin yet. That it takes both quests and the level is Jagex's. The words before each quest are
+ * the RuneScape wiki's transcript of him by himself (revision 36850119, 20 October 2025), of a later game; the faces are ours. Below the level
+ * nobody has any: he says his first line and offers nothing, and a message in the game's form names it. A film of somebody without The Golem
+ * speaking to him would settle it.
  */
-const isWanting = (player: Player): DialogueTree => [
-    reen => [Mood.confused, `Excuse me, I'm looking for ${player.displayName}. I have an urgent job for ${him(player)}.`],
-    execute(() => {
-        const wanting = NEEDS.filter(({ has }) => !has(player)).map(({ what }) => what);
-        player.sendMessage(`Before you can begin Shadow of the Storm you need: ${wanting.join(', ')}.`);
-    }),
+const seesGreatThings: DialogueTree = [
+    reen => [Mood.happy, `May Saradomin bless you! I can see you have many mighty adventures ahead of you.`],
 ];
+const hasHeardOfThem = (player: Player): DialogueTree => [
+    reen => [Mood.quiz, `Are you ${player.displayName}?`],
+    player => [Mood.neutral, `Yes...`],
+    reen => [Mood.happy, `I've heard all about how you killed the demon Delrith!`],
+    reen => [
+        Mood.neutral,
+        `My partner Badden and I are observing another group of wizards, and we think they're planning to summon another demon.`,
+    ],
+    reen => [Mood.neutral, `They haven't found a place to perform their ritual yet, but when they do, we might need your help!`],
+];
+const lacksCraft = (player: Player): DialogueTree => [
+    reen => [Mood.confused, `Excuse me, I'm looking for ${player.displayName}. I have an urgent job for ${him(player)}.`],
+    execute(() => player.sendMessage(`You need a Crafting level of ${CRAFTING_LEVEL} to begin Shadow of the Storm.`)),
+];
+
+const firstTalk = (player: Player): DialogueTree => {
+    if (!hasSlainDelrith(player)) {
+        return seesGreatThings;
+    }
+    if (!hasMendedGolem(player)) {
+        return hasHeardOfThem(player);
+    }
+    return hasCraft(player) ? looksForThem(player) : lacksCraft(player);
+};
 
 const looksForThem = (player: Player, whom = him(player)): DialogueTree => [
     reen => [Mood.confused, `Excuse me, I'm looking for ${player.displayName}. I have an urgent job for ${whom}.`],
@@ -183,7 +220,7 @@ const inTheStorm = (player: Player): DialogueTree => [
 const treeFor = (player: Player): DialogueTree => {
     const stage = stageOf(player);
     if (stage === Stage.notStarted) {
-        return NEEDS.every(({ has }) => has(player)) ? looksForThem(player) : isWanting(player);
+        return firstTalk(player);
     }
     if (stage < Stage.demonDead && !hasAnySilverlight(player) && !player.bank.has(SILVERLIGHT)) {
         return foundTheSword(player);

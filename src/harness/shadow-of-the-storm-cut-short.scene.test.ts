@@ -183,22 +183,20 @@ describe('Shadow of the Storm, cut short', () => {
                 const talk = (await new Conversation(hero.channel, time).through(['No.'], 60)).join(' ');
                 return `${talk} ${lines.join(' ')}`;
             };
-            const lacks: [string, () => void, () => void][] = [
-                ...(['rs:the_golem', 'rs:demon_slayer'] as const).map((quest): [string, () => void, () => void] => [
-                    quest === 'rs:the_golem' ? 'The Golem' : 'Demon Slayer',
-                    () => Object.assign(player.getQuest(quest), { progress: 0, complete: false }),
-                    () => Object.assign(player.getQuest(quest), { progress: 'complete', complete: true }),
-                ]),
-                ['Level 30 Crafting', () => player.skills.setLevel('crafting', 29), () => player.skills.setLevel('crafting', 40)],
+            const without = (quest: 'rs:the_golem' | 'rs:demon_slayer') => (is: boolean) =>
+                Object.assign(player.getQuest(quest), { progress: is ? 0 : 'complete', complete: !is });
+            const lacks: [string, (is: boolean) => unknown][] = [
+                ['I can see you have many mighty adventures ahead of you.', without('rs:demon_slayer')],
+                ['when they do, we might need your help!', without('rs:the_golem')],
+                ['You need a Crafting level of 30 to begin Shadow of the Storm.', is => player.skills.setLevel('crafting', is ? 29 : 40)],
             ];
             set(0);
-            for (const [what, takeAway, giveBack] of lacks) {
-                takeAway();
+            for (const [words, lacking] of lacks) {
+                lacking(true);
                 const heard = await asks();
-                expect(heard).toContain(`you need: ${what}.`);
-                expect(heard).not.toContain('Start the Shadow of the Storm quest?');
+                expect(heard).toContain(words);
                 expect(stage()).toBe(0);
-                giveBack();
+                lacking(false);
             }
             expect(await asks()).toContain("I'll let you know if I see");
         },
