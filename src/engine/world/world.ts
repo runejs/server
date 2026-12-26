@@ -124,6 +124,7 @@ export class World {
     public readonly globalInstance = new WorldInstance(v4());
     public readonly tickComplete: Subject<void> = new Subject<void>();
     private readonly scheduler = new TaskScheduler();
+    private _closing = false;
     private readonly tickDriver: TickDriver;
     private readonly tickErrors = new TickErrors();
 
@@ -171,9 +172,15 @@ export class World {
     }
 
     public shutdown(): void {
+        this._closing = true;
         this.tickDriver.stop();
         this.kickAllPlayers();
         logger.info(`Shutting down world...`);
+    }
+
+    /** Whether the server is stopping: those it logs out have not left of their own will. */
+    public get closing(): boolean {
+        return this._closing;
     }
 
     /**

@@ -23,6 +23,7 @@ const SELECTED_VARP = 261;
 /** Alike in the options window of every game. */
 const Option = {
     TIMES: { 80: 0, 83: 0, 76: 1, 75: 1, 78: 2, 81: 2, 79: 3, 82: 3 } as Record<number, number>,
+    /** Fire, water, earth, air, mind, body, nature, chaos, law, cosmic, blood and soul, 1 to 12. */
     PIECES: Object.fromEntries(
         [86, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110].flatMap((circle, at) => [
             [circle, at + 1],

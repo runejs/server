@@ -86,6 +86,3 @@ export const TIMES = [
     { said: '1 minute', ticks: 100 },
     { said: '2 minutes', ticks: 200 },
 ] as const;
-
-/** The runes to play with, 1 to 12 in the options window: fire, water, earth, air, mind, body, nature, chaos, law, cosmic, blood, soul. */
-export const PIECES = 12;
