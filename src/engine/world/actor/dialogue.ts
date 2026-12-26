@@ -249,12 +249,13 @@ class DialogueFunction {
 }
 
 export const execute = (execute: Function): DialogueFunction => new DialogueFunction('execute', execute);
+/** On to a tag of the tree it stands in, or to the one a function names when it comes to that. */
+export const goto = (to: string | (() => string)): GoToAction => new GoToAction(to);
 /**
- * On to somewhere else in the conversation: a tag of the tree it stands in, or whatever a function answers when it comes to that, a tag or
- * a tree. As trees, answers can lead to each other from anywhere, and round in circles: `goto(theHistory)`, with
- * `const theHistory = (player: Player): DialogueTree => [...]`.
+ * On to an answer that is a tree of its own, made when it comes to that. So answers lead to each other from anywhere, and round in circles:
+ * `leadTo(theHistory)`, with `const theHistory = (player: Player): DialogueTree => [...]`.
  */
-export const goto = (to: string | ((player: Player) => string | DialogueTree)): GoToAction => new GoToAction(to);
+export const leadTo = (answer: (player: Player) => DialogueTree): GoToAction => new GoToAction(answer);
 
 type ParsedDialogueTree = (DialogueAction | DialogueFunction | string)[];
 

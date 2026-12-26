@@ -1,6 +1,6 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { type DialogueTree, dialogue, execute, goto } from '@engine/world/actor/dialogue';
+import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
@@ -24,13 +24,13 @@ const stateThyAllegiance: DialogueTree = [
     zealot => [Mood.angry, `State thy allegiance stranger.`],
     options => [
         `I follow the path of Saradomin.`,
-        [goto(servesSaradomin)],
+        [leadTo(servesSaradomin)],
         `I serve only Zamorak.`,
-        [goto(servesZamorak)],
+        [leadTo(servesZamorak)],
         `My beliefs are in accord with the teachings of Guthix.`,
-        [goto(followsGuthix)],
+        [leadTo(followsGuthix)],
         `I have no particular allegiance.`,
-        [goto(noAllegiance)],
+        [leadTo(noAllegiance)],
     ],
 ];
 
@@ -43,31 +43,31 @@ const askedAgain = (player: Player): DialogueTree => [
         stateOf(player).heardOfKey
             ? [
                   HISTORY_AGAIN,
-                  [goto(historyAgain)],
+                  [leadTo(historyAgain)],
                   `Where is the second entrance to the mines?`,
-                  [goto(whereIsTheEntrance)],
+                  [leadTo(whereIsTheEntrance)],
                   `Can I borrow your key?`,
-                  [goto(borrowTheKey)],
+                  [leadTo(borrowTheKey)],
                   `How does a lost artefact that was only legendary help?`,
-                  [goto(onlyLegendary)],
+                  [leadTo(onlyLegendary)],
                   `Why was everyone in the mines slaughtered?`,
-                  [goto(whySlaughtered)],
+                  [leadTo(whySlaughtered)],
               ]
             : [
                   HISTORY_AGAIN,
-                  [goto(historyAgain)],
+                  [leadTo(historyAgain)],
                   `Is there any other way into the mines?`,
-                  [goto(anotherWay)],
+                  [leadTo(anotherWay)],
                   `How does a lost artefact that was only legendary help?`,
-                  [goto(onlyLegendary)],
+                  [leadTo(onlyLegendary)],
                   `Why was everyone in the mines slaughtered?`,
-                  [goto(whySlaughtered)],
+                  [leadTo(whySlaughtered)],
               ],
 ];
 
 const hasNews = (news: string, answer: (player: Player) => DialogueTree): DialogueTree => [
     ...helloAgain,
-    options => [HISTORY_AGAIN, [goto(historyAgain)], news, [goto(answer)]],
+    options => [HISTORY_AGAIN, [leadTo(historyAgain)], news, [leadTo(answer)]],
 ];
 
 const FOUND_ENTRANCE = "I've found the second entrance to the mine.";
@@ -83,10 +83,10 @@ const opening = (player: Player): DialogueTree => {
         case Stage.foundDarkness:
             return hasNews("I've made it in to the mines.", tooDark);
         case Stage.metDayth:
-            return [...helloAgain, goto(metAGhost)];
+            return [...helloAgain, leadTo(metAGhost)];
         case Stage.beatDayth:
         case Stage.foundCrystals:
-            return [...helloAgain, goto(beatTheGhost)];
+            return [...helloAgain, leadTo(beatTheGhost)];
         default:
             return hasNews(FOUND_ENTRANCE, foundEntrance);
     }
@@ -95,9 +95,9 @@ const opening = (player: Player): DialogueTree => {
 const afterwards: DialogueTree = [
     options => [
         `I've done it, I've managed to recreate the salve amulet!`,
-        [goto(madeTheAmulet)],
+        [leadTo(madeTheAmulet)],
         `What powers does the salve amulet have?`,
-        [goto(whatPowers)],
+        [leadTo(whatPowers)],
     ],
 ];
 
@@ -119,11 +119,11 @@ const hasHisDoubts: DialogueTree = [
     ],
     options => [
         `I found another way down.`,
-        [goto(anotherWayDown)],
+        [leadTo(anotherWayDown)],
         `Correction, the key that was in your possession.`,
-        [goto(wasInYourPossession)],
+        [leadTo(wasInYourPossession)],
         `Fine, don't believe me.`,
-        [goto(dontBelieveMe)],
+        [leadTo(dontBelieveMe)],
     ],
 ];
 
@@ -135,9 +135,9 @@ const hasLostIt: DialogueTree = [
 const canReturnIt: DialogueTree = [
     options => [
         `Actually, maybe I'll just keep hold of it for now.`,
-        [goto(keepsTheKey)],
+        [leadTo(keepsTheKey)],
         `Ok, I've finished with it now anyway.`,
-        [goto(returnsTheKey)],
+        [leadTo(returnsTheKey)],
     ],
 ];
 
@@ -147,11 +147,11 @@ const servesSaradomin = (): DialogueTree => [
     zealot => [Mood.happy, `Ah, a wise choice my friend. But if you truly follow Saradomin, what brings you to these evil lands?`],
     options => [
         `I come seeking challenges and quests.`,
-        [goto(seeksQuests)],
+        [leadTo(seeksQuests)],
         `Ok I lied.`,
-        [goto(lied)],
+        [leadTo(lied)],
         `I could ask the same of you.`,
-        [goto(couldAskTheSame)],
+        [leadTo(couldAskTheSame)],
     ],
 ];
 
@@ -161,7 +161,7 @@ const seeksQuests = (): DialogueTree => [
         Mood.happy,
         `A noble cause indeed. One that I can sympathise with, for I myself am upon a quest.  One that will allow Saradomin to be glorified even in these dark lands.`,
     ],
-    goto(hisQuest),
+    leadTo(hisQuest),
 ];
 
 const lied = (): DialogueTree => [
@@ -176,7 +176,7 @@ const couldAskTheSame = (): DialogueTree => [
         `Saradomin has granted you wisdom. The evil creatures of this land are cunning and you are right to question anyone's purpose here.`,
     ],
     zealot => [Mood.neutral, `I am upon a quest. One that will allow Saradomin to be glorified even in these dark lands.`],
-    goto(hisQuest),
+    leadTo(hisQuest),
 ];
 
 const servesZamorak = (): DialogueTree => [
@@ -187,9 +187,9 @@ const servesZamorak = (): DialogueTree => [
     ],
     options => [
         `What is this quest of which you speak?`,
-        [goto(asksOfHisQuest)],
+        [leadTo(asksOfHisQuest)],
         `Fine, I didn't want to talk to you either.`,
-        [goto(didNotWantToTalk)],
+        [leadTo(didNotWantToTalk)],
     ],
 ];
 
@@ -211,14 +211,14 @@ const didNotWantToTalk = (): DialogueTree => [
 const followsGuthix = (): DialogueTree => [
     player => [Mood.neutral, `My beliefs are in accord with the teachings of Guthix. Balance is power.`],
     zealot => [Mood.neutral, `A wishy washy set of beliefs. You should follow Saradomin and find a real purpose in your life.`],
-    options => [`And what sort of purpose would that be?`, [goto(whatPurpose)], `I can make my own choices.`, [goto(ownChoices)]],
+    options => [`And what sort of purpose would that be?`, [leadTo(whatPurpose)], `I can make my own choices.`, [leadTo(ownChoices)]],
 ];
 
 const whatPurpose = (): DialogueTree => [
     player => [Mood.neutral, `And what sort of purpose would that be?`],
     zealot => [Mood.happy, `To further the glory of Saradomin of course.`],
     zealot => [Mood.neutral, `Take myself, I am upon a quest that will allow Saradomin to be glorified even in these dark lands.`],
-    goto(hisQuest),
+    leadTo(hisQuest),
 ];
 
 const ownChoices = (): DialogueTree => [
@@ -232,13 +232,13 @@ const noAllegiance = (): DialogueTree => [
         Mood.neutral,
         `Then your life is without reason or direction. I would talk to you further on the matter, but for now my attentions must be elsewhere.`,
     ],
-    options => [`Then I shall leave you to your business.`, [goto(leaveYouToIt)], `Why, what are you doing?`, [goto(whatAreYouDoing)]],
+    options => [`Then I shall leave you to your business.`, [leadTo(leaveYouToIt)], `Why, what are you doing?`, [leadTo(whatAreYouDoing)]],
 ];
 
 const whatAreYouDoing = (): DialogueTree => [
     player => [Mood.neutral, `Why, what are you doing?`],
     zealot => [Mood.neutral, `I am upon a quest. One that will allow Saradomin to be glorified even in these dark lands.`],
-    goto(hisQuest),
+    leadTo(hisQuest),
 ];
 
 const leaveYouToIt = (): DialogueTree => [
@@ -247,17 +247,17 @@ const leaveYouToIt = (): DialogueTree => [
 ];
 
 const hisQuest = (): DialogueTree => [
-    options => [`What quest is that then?`, [goto(whatQuest)], `I hope it goes well.  Goodbye.`, [goto(hopeItGoesWell)]],
+    options => [`What quest is that then?`, [leadTo(whatQuest)], `I hope it goes well.  Goodbye.`, [leadTo(hopeItGoesWell)]],
 ];
 
-const whatQuest = (): DialogueTree => [player => [Mood.quiz, `What quest is that then?`], goto(theHistory)];
+const whatQuest = (): DialogueTree => [player => [Mood.quiz, `What quest is that then?`], leadTo(theHistory)];
 
 const hopeItGoesWell = (): DialogueTree => [
     player => [Mood.neutral, `I hope it goes well.  Goodbye.`],
     zealot => [Mood.happy, `Goodbye, and may Saradomin give you strength through wisdom.`],
 ];
 
-const historyAgain = (): DialogueTree => [player => [Mood.quiz, `Can you explain the history of these mines again?`], goto(theHistory)];
+const historyAgain = (): DialogueTree => [player => [Mood.quiz, `Can you explain the history of these mines again?`], leadTo(theHistory)];
 
 const theHistory = (player: Player): DialogueTree => [
     zealot => [
@@ -305,13 +305,13 @@ const theHistory = (player: Player): DialogueTree => [
     }),
     options => [
         `Is there any other way into the mines?`,
-        [goto(anotherWay)],
+        [leadTo(anotherWay)],
         `How does a lost artefact that was only legendary help?`,
-        [goto(onlyLegendary)],
+        [leadTo(onlyLegendary)],
         `Why was everyone in the mines slaughtered?`,
-        [goto(whySlaughtered)],
+        [leadTo(whySlaughtered)],
         `I must be going now.`,
-        [goto(mustBeGoing)],
+        [leadTo(mustBeGoing)],
     ],
 ];
 
@@ -329,15 +329,15 @@ const anotherWay = (player: Player): DialogueTree => [
     execute(() => update(player, { heardOfKey: true })),
     options => [
         `Where is the second entrance to the mines?`,
-        [goto(whereIsTheEntrance)],
+        [leadTo(whereIsTheEntrance)],
         `How can you be discreet with THAT star emblazoned on your robes?`,
-        [goto(howDiscreet)],
+        [leadTo(howDiscreet)],
         `Can I borrow your key?`,
-        [goto(borrowTheKey)],
+        [leadTo(borrowTheKey)],
         `How does a lost artefact that was only legendary help?`,
-        [goto(onlyLegendary)],
+        [leadTo(onlyLegendary)],
         `Why was everyone in the mines slaughtered?`,
-        [goto(whySlaughtered)],
+        [leadTo(whySlaughtered)],
     ],
 ];
 
@@ -349,13 +349,13 @@ const whereIsTheEntrance = (): DialogueTree => [
     ],
     options => [
         `Can I borrow your key?`,
-        [goto(borrowTheKey)],
+        [leadTo(borrowTheKey)],
         `How does a lost artefact that was only legendary help?`,
-        [goto(onlyLegendary)],
+        [leadTo(onlyLegendary)],
         `Why was everyone in the mines slaughtered?`,
-        [goto(whySlaughtered)],
+        [leadTo(whySlaughtered)],
         `I must be going now.`,
-        [goto(mustBeGoing)],
+        [leadTo(mustBeGoing)],
     ],
 ];
 
@@ -365,7 +365,7 @@ const borrowTheKey = (): DialogueTree => [
         Mood.neutral,
         `I am afraid my task can be entrusted to nobody else. Saradomin has asked me alone to do this. I cannot take the slightest risk of losing this key. The stakes are too high.`,
     ],
-    options => [`Please? I'll be very careful with it.`, [goto(veryCareful)], `I didn't want that key anyway.`, [goto(keyNotWanted)]],
+    options => [`Please? I'll be very careful with it.`, [leadTo(veryCareful)], `I didn't want that key anyway.`, [leadTo(keyNotWanted)]],
 ];
 
 const veryCareful = (): DialogueTree => [
@@ -376,13 +376,13 @@ const veryCareful = (): DialogueTree => [
     ],
     options => [
         `And you think you'll be safer in the mine than me?`,
-        [goto(saferThanMe)],
+        [leadTo(saferThanMe)],
         `I'll trade for it.`,
-        [goto(tradeForIt)],
+        [leadTo(tradeForIt)],
         `Pretty pretty please?`,
-        [goto(prettyPlease)],
+        [leadTo(prettyPlease)],
         `I didn't want that key anyway.`,
-        [goto(keyNotWanted)],
+        [leadTo(keyNotWanted)],
     ],
 ];
 
@@ -411,11 +411,11 @@ const onlyLegendary = (): DialogueTree => [
     zealot => [Mood.shifty, `Although the amulet was lost, it is my hope that if I can make it into the mines I can craft another.`],
     options => [
         `Is there any other way into the mines?`,
-        [goto(anotherWay)],
+        [leadTo(anotherWay)],
         `Why was everyone in the mines slaughtered?`,
-        [goto(whySlaughtered)],
+        [leadTo(whySlaughtered)],
         `I must be going now.`,
-        [goto(mustBeGoing)],
+        [leadTo(mustBeGoing)],
     ],
 ];
 
@@ -433,11 +433,11 @@ const whySlaughtered = (): DialogueTree => [
     zealot => [Mood.sad, `The mines are now rumoured to be haunted by the souls of all those brutally and needlessly killed.`],
     options => [
         `Is there any other way into the mines?`,
-        [goto(anotherWay)],
+        [leadTo(anotherWay)],
         `How does a lost artefact that was only legendary help?`,
-        [goto(onlyLegendary)],
+        [leadTo(onlyLegendary)],
         `I must be going now.`,
-        [goto(mustBeGoing)],
+        [leadTo(mustBeGoing)],
     ],
 ];
 
@@ -453,15 +453,15 @@ const howDiscreet = (): DialogueTree => [
     zealot => [Mood.angry, `Saradomin will protect me. Even if I should fall there are many behind me who would stand in my place.`],
     options => [
         `Is that much consolation?`,
-        [goto(muchConsolation)],
+        [leadTo(muchConsolation)],
         `I can't see anyone behind you.`,
-        [goto(nobodyBehindYou)],
+        [leadTo(nobodyBehindYou)],
         `And I would be one of them. So, can I borrow that key?`,
-        [goto(oneOfThem)],
+        [leadTo(oneOfThem)],
         `You're right, I was wrong to doubt Saradomin.`,
-        [goto(wrongToDoubt)],
+        [leadTo(wrongToDoubt)],
         `You're nuts, goodbye.`,
-        [goto(youAreNuts)],
+        [leadTo(youAreNuts)],
     ],
 ];
 
@@ -514,7 +514,7 @@ const foundEntranceAndLift = (): DialogueTree => [
         Mood.neutral,
         `I am afraid my task can be entrusted to nobody else. Saradomin has asked me alone to do this. I cannot take the slightest risk of losing this key. The stakes are too high.`,
     ],
-    options => [`Please? I'll be very careful with it.`, [goto(veryCareful)], `I didn't want that key anyway.`, [goto(keyNotWanted)]],
+    options => [`Please? I'll be very careful with it.`, [leadTo(veryCareful)], `I didn't want that key anyway.`, [leadTo(keyNotWanted)]],
 ];
 
 const tooDark = (): DialogueTree => [
@@ -529,7 +529,7 @@ const tooDark = (): DialogueTree => [
 const metAGhost = (): DialogueTree => [
     player => [Mood.shock, `G... g... g... ghost!  Scary ghost! Machinery flying everywhere.`],
     zealot => [Mood.angry, `I warned you not to enter those mines. It sounds like you've met Dayth.  You must not go back down there.`],
-    options => [`Who did you say Dayth was again?`, [goto(whoWasDayth)], `Nonsense, he'll be no match for me.`, [goto(noMatchForMe)]],
+    options => [`Who did you say Dayth was again?`, [leadTo(whoWasDayth)], `Nonsense, he'll be no match for me.`, [leadTo(noMatchForMe)]],
 ];
 
 const whoWasDayth = (): DialogueTree => [
