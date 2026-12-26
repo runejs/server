@@ -129,7 +129,7 @@ const emote = (name: string, shown: string) => ({
     has: (player: Player): boolean => (player.savedMetadata.unlockedEmotes ?? []).includes(name),
     gives: ((player: Player) => {
         unlockEmote(player, name);
-        void dialogue([player], [text => `You can now use the ${shown} emote!`]);
+        return () => void dialogue([player], [text => `You can now use the ${shown} emote!`]);
     }) satisfies Gift,
 });
 const clothes = (...pieces: string[]) => ({
@@ -151,6 +151,7 @@ addRandomEvent(
         comesOf: turn => turn.work === 'burying',
         taker: { npc: LEO, says: player => `I need your help, ${player.displayName}!` },
         lands: new Position(1928, 5002, 0),
+        landsInSilence: true,
         bounds: { x: 1921, y: 4993, w: 14, h: 14, level: 0 },
         cast: [{ npc: LEO, at: new Position(1928, 5003, 0), face: 'SOUTH' }],
         // The coffins are carried, and what the pack has no room for is put into the mausoleum

@@ -13,6 +13,7 @@ import type { LandscapeObject } from '@runejs/filestore';
 import { addRandomEvent } from './core/events';
 import { oneOf } from './core/rewards';
 import { type Stay, awaited, roomEvent, stayIn, things } from './core/rooms';
+import { SMOKE_SOUND, puffOfSmoke } from './core/smoke';
 
 /**
  * The Mysterious Old Man's pinball table, with the player for a ball: ten posts to tag, always the one with the flashing rings. A wrong
@@ -52,6 +53,7 @@ const Seq = { FLASHES: 4005, STILL: 4006, TAGS: 832, FLIES_BACK: 1157, TILT_SWIN
 const NEXT_POST_TICKS = 2;
 
 const START = new Position(1972, 5046, 0);
+const BESIDE_START = new Position(1973, 5046, 0);
 const BEFORE_THE_TROLLS = new Position(1972, 5043, 0);
 const SOUTH = 2;
 const FLIGHT_CYCLES = 45;
@@ -101,6 +103,8 @@ addRandomEvent(
         key: KEY,
         taker: { npc: OLD_MAN, says: player => `Aha, you'll do ${player.displayName}!` },
         lands: START,
+        // As in the maze and at the mime's, his other two
+        beginsAfter: 0,
         bounds: { x: 1965, y: 5037, w: 16, h: 15, level: 0 },
         cast: [
             { npc: TILT, at: new Position(1971, 5041, 0), face: 'NORTH' },
@@ -116,6 +120,8 @@ addRandomEvent(
                 interfaceState.openScreenOverlayWidget(WINDOW);
                 showsScore(player, game);
                 lightsAnother(player, game);
+                // He stands beside them as he explains it, and goes when he has (the film, 0:00 to 0:14)
+                const explains = stay.adds(OLD_MAN, BESIDE_START, 'WEST');
                 void dialogue(
                     [player, { npc: OLD_MAN, key: 'man' }],
                     [
@@ -130,7 +136,15 @@ addRandomEvent(
                         player => [Mood.shock, 'Wait!'],
                         man => [Mood.happy, 'See you later!'],
                     ],
-                );
+                )
+                    .then(() => explains)
+                    .then(man => {
+                        if (man.exists) {
+                            puffOfSmoke(man.instance, man.position);
+                            player.playSound(SMOKE_SOUND.comes);
+                            man.despawn();
+                        }
+                    });
                 await leaves.next(stay);
             } finally {
                 interfaceState.closeScreenOverlayWidget(WINDOW);

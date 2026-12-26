@@ -104,6 +104,7 @@ describe("the beekeeper's hive", () => {
         await talk.through([]);
         await until(inTheWorld, 6);
         expect(me().position.equals(FIELD)).toBe(true);
+        await time.advance(1);
         expect(me().inventory.amount(gameId('rs:flax'))).toBe(20);
         expect(eventWith(me())).toBeUndefined();
     }, 300_000);

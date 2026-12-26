@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/config-handler';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
@@ -199,6 +200,7 @@ describe('the graveyard and the pinball table', () => {
         await finished();
         expect((await talk.through([])).join(' ')).toContain("Wonderful! That's taken care of all of them.");
         await until(inTheWorld, 10);
+        await time.advance(1);
         wentHome();
         expect(['rs:zombie_shirt', 'rs:zombie_boots', 'rs:coins'].map(held)).toEqual([1, 1, 900]);
         expect(coffins()).toEqual([]);
@@ -229,7 +231,13 @@ describe('the graveyard and the pinball table', () => {
             }
         };
         await talk.until('You have to score 10 points by tagging the flashing pillars.', 8);
+        // The old man himself stands beside them for as long as he explains it
+        const oldMan = (): Npc | undefined =>
+            scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:mysterious_old_man' && npc.instance === me().instance);
+        expect(oldMan()?.position.distanceBetween(me().position)).toBe(1);
         await talk.through([]);
+        await time.advance(1);
+        expect(oldMan()).toBeUndefined();
         follow();
         expect(flashing).not.toBe(0);
         const score = async (): Promise<string> =>
@@ -261,6 +269,7 @@ describe('the graveyard and the pinball table', () => {
         }
         await clickInView(player, time, 'object:15010@1971,5036', 'Exit');
         await until(inTheWorld, 25);
+        await time.advance(1);
         wentHome();
         const gems = ['sapphire', 'emerald', 'ruby', 'diamond'].reduce((sum, gem) => sum + held(`rs:${gem}:noted`), 0);
         expect([2, 5]).toContain(gems);
