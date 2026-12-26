@@ -81,8 +81,10 @@ export class Conversation {
             quiet = 0;
             seen.push(...shown.filter(line => !seen.includes(line)));
 
-            if (shown.includes('Select an Option')) {
-                const next = remaining[0];
+            const next = remaining[0];
+            // Or a menu with a title of its own: a quest offered
+            const isOffered = !!next && shown.includes(next) && !shown.includes('Click here to continue');
+            if (isOffered || shown.includes('Select an Option')) {
                 if (!next || !shown.includes(next)) {
                     throw new Error(`options ${JSON.stringify(shown)} do not offer the next choice ${JSON.stringify(next ?? null)}`);
                 }
