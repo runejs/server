@@ -103,7 +103,7 @@ describe('Shadow of the Storm, cut short', () => {
             }
             left.splice(left.indexOf(next), 1);
             // Five menus of the same words follow one another: the next word is for the next of them
-            for (let wait = 0; wait < 4 && !done() && (await talk.text()) === shown; wait++) {
+            for (let wait = 0; wait < 4 && !done() && (await talk.text()).join() === shown.join(); wait++) {
                 await time.advance(1);
             }
         }
@@ -121,6 +121,27 @@ describe('Shadow of the Storm, cut short', () => {
         expect(stage()).toBe(120);
     };
     const demon = () => roomOf(hero.player)!.demon!;
+    /** Strikes at him, and again whenever he has pulled the player to him, which ends what they were at. */
+    const fightsUntil = async (done: () => boolean) => {
+        for (let tries = 0; tries < 12 && !done(); tries++) {
+            await hero.clicks('Attack', called('Agrith Naar')).catch(() => time.advance(1));
+            for (let tick = 0; tick < 12 && !done(); tick++) {
+                hero.heal();
+                await time.advance(1);
+            }
+        }
+        expect(done()).toBe(true);
+    };
+    /** By the portal, between two of his pulls: "it's possible, however, if you run to the portal" (tip.it, 22 September 2006). */
+    const slipsOut = async () => {
+        for (let tries = 0; tries < 20 && roomOf(hero.player); tries++) {
+            await put(new Position(2720, 4885, 2));
+            const { ref } = (await hero.channel.look(6)).entities.find(({ type, name }) => type === 'object' && name === 'Portal')!;
+            await hero.channel.click(ref, 'Enter').catch(() => hero.channel.camera('left', 40));
+            await time.advance(3);
+        }
+        expect(roomOf(hero.player)).toBeUndefined();
+    };
     const names = () =>
         roomOf(hero.player)!
             .everybody.map(([name]) => name)
@@ -213,11 +234,7 @@ describe('Shadow of the Storm, cut short', () => {
 
             hero.player.equipment.set(3, { itemId: gameId('rs:rune_scimitar'), amount: 1 });
             setHitpoints(demon(), 1);
-            await hero.clicks('Attack', called('Agrith Naar'));
-            await until(() => {
-                hero.heal();
-                return hitpointsOf(demon()) === maxHitpointsOf(demon());
-            }, 90);
+            await fightsUntil(() => hitpointsOf(demon()) === maxHitpointsOf(demon()));
             expect([stage(), demon().exists]).toEqual([120, true]);
         },
         PLAY,
@@ -227,11 +244,7 @@ describe('Shadow of the Storm, cut short', () => {
         'has the demon gone for whoever leaves the fight, however they leave it, and the ritual to be said once more',
         async () => {
             const ways: Record<string, () => Promise<void>> = {
-                'by the portal': async () => {
-                    await put(new Position(2720, 4885, 2));
-                    await hero.clicks('Enter', ({ type, name }) => type === 'object' && name === 'Portal');
-                    await until(() => !roomOf(hero.player));
-                },
+                'by the portal': slipsOut,
                 'by a spell': () => hero.teleports(),
                 'by death': () => hero.dies(),
                 'out of the world': async () => {
@@ -267,11 +280,7 @@ describe('Shadow of the Storm, cut short', () => {
             await goesIn();
             await callsDemon();
             setHitpoints(demon(), 1);
-            await hero.clicks('Attack', called('Agrith Naar'));
-            await until(() => {
-                hero.heal();
-                return stage() === 124;
-            }, 90);
+            await fightsUntil(() => stage() === 124);
             expect(hero.player.equipment.has('rs:darklight')).toBe(true);
             await hero.isTakenOut();
             await hero.comesBack();
