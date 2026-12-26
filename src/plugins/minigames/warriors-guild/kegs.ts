@@ -57,8 +57,8 @@ const TOO_BUSY = ["You're too busy balancing barrels to do that!"];
 setEquipRule('warriors-guild-kegs', player => (kegsOf(player) > 0 ? TOO_BUSY : undefined));
 setUnequipRule('warriors-guild-kegs', player => (kegsOf(player) > 0 ? TOO_BUSY : undefined));
 
-const wears = (player: Player, item: string | null): void => {
-    player.equipment.set(equipmentIndex('head'), item ? { itemId: gameId(item), amount: 1 } : null);
+const wears = (player: Player, headgear: string | null): void => {
+    player.equipment.set(equipmentIndex('head'), headgear ? { itemId: gameId(headgear), amount: 1 } : null);
     player.equipmentChanged();
 };
 
