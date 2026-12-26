@@ -35,6 +35,12 @@
         "at": [[2555, 9844, 0]],
         "quest": "rs:waterfall_quest"
     },
+    "The shades' catacombs under Mort'ton, with a key left by a cremated shade": {
+        "in": "src/plugins/quests/shades-of-mortton/catacombs.ts",
+        "from": [[3485, 3322, 0]],
+        "at": [[3493, 9725, 0]],
+        "quest": "rs:shades_of_mortton"
+    },
     "The pothole cave in Karamja's northern cliffs, whose rocks ask first": {
         "in": "src/plugins/quests/jungle-potion/cave.ts",
         "from": [[2823, 3120, 0]],

@@ -135,6 +135,7 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     ],
     'quests/prince-ali-rescue/jail-door.ts': [[2881, 1541]],
     'quests/scorpion-catcher/scorpions.ts': [[2117, 1631]],
+    'quests/shades-of-mortton/catacombs.ts': [4106, 4107, 4108, 4109].map((door): Leaf => [door, 4110]),
     'quests/shield-of-arrav/black-arm-hideout.ts': [[2399, 1532]],
     'quests/shield-of-arrav/phoenix-hideout.ts': [
         [2397, 1532],

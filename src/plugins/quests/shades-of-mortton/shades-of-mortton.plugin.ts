@@ -118,8 +118,8 @@ export default {
         }),
     ],
     hooks: [
-        { type: 'object_interaction', objectIds: object(4062), options: 'search', walkTo: true, handler: searchesShelf },
-        { type: 'object_interaction', objectIds: object(4064), options: 'search', walkTo: true, handler: searchesTable },
+        { type: 'object_interaction', objectIds: 'rs:object/4062', options: 'search', walkTo: true, handler: searchesShelf },
+        { type: 'object_interaction', objectIds: 'rs:object/4064', options: 'search', walkTo: true, handler: searchesTable },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: DIARY, options: 'read', handler: readsDiary },
         { type: 'item_on_npc', npcs: 'rs:apothecary', itemIds: DIARY, walkTo: true, handler: showsDiary },
         { type: 'item_on_item', items: [{ item1: ASHES, item2: WATER }], handler: mixesAshes },
@@ -202,7 +202,7 @@ export default {
         { type: 'item_on_object', objectIds: ENTRANCES.map(object), itemIds: KEYS, walkTo: true, handler: goesIn },
         {
             type: 'object_interaction',
-            objectIds: DOORS.map(({ objectId }) => object(objectId)),
+            objectIds: DOORS.map(object),
             options: 'open',
             walkTo: true,
             handler: opensDoor,

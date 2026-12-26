@@ -19,8 +19,8 @@ const REACHES = 832;
 const INSIDE = new Position(3493, 9725, 0);
 const OUTSIDE = new Position(3485, 3322, 0);
 
-/** The doors by their metal; whoever has a key as good opens one on the way in, and anybody a bronze one. */
-export const DOORS = METALS.map((metal, kind) => ({ objectId: 4106 + kind, metal }));
+/** The doors by their metal, in the order of {@link METALS}; whoever has a key as good opens one on the way in, and anybody a bronze one. */
+export const DOORS = [4106, 4107, 4108, 4109];
 const LEAF = 4110;
 /** The bronze door by which one comes in leads out again. */
 const WAY_OUT = new Position(3493, 9726, 0);
@@ -71,7 +71,7 @@ export const opensDoor = async ({ player, object }: ObjectInteractionAction): Pr
         return;
     }
     const isEntering = onDoorAxis(player, object);
-    const kind = DOORS.findIndex(({ objectId }) => objectId === object.objectId);
+    const kind = DOORS.indexOf(object.objectId);
     if (isEntering && kind > 0 && !hasKeyFor(player, kind)) {
         player.sendMessage('You need a key to open this door.');
         return;
