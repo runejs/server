@@ -1,5 +1,6 @@
 import { randomUUID } from 'crypto';
 import { itemIdentity } from '@engine/config/config-handler';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
 import { type SavedItem, UNMAPPED, type UnmappedItem, fromSavedItems, toSavedItems } from '@engine/world/actor/player/saved-items';
@@ -83,6 +84,10 @@ export const exchange = (first: Player, second: Player, make: () => void, names:
     if (first === second) {
         make();
         return true;
+    }
+    // What either has got of a third since the last save is in its place first: these two are saved alone from here on
+    if (!activeWorld.saveEverybody()) {
+        return false;
     }
     const id = randomUUID();
     const [before, theirs] = [first, second].map(player => stateOf(player, names));

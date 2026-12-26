@@ -7,6 +7,9 @@ import { definePart, exchange, settleExchange } from './two-saves';
 /** The disk of a server that stops after so many writes, or on which one write alone fails, the `fails`th from now. */
 const mockDisk = { left: Number.POSITIVE_INFINITY, fails: -1, saves: {} as Record<string, string> };
 
+/** Whether everybody can be saved before an exchange. */
+let mockEverybody = true;
+jest.mock('@engine/world', () => ({ activeWorld: { saveEverybody: () => mockEverybody } }));
 jest.mock('@engine/world/actor/player/player-data', () => ({
     savePlayerData: ({ username, inventory, savedMetadata }: Player) => {
         if (mockDisk.fails-- === 0 || mockDisk.left <= 0) {
@@ -196,6 +199,14 @@ describe('an exchange between two players', () => {
                 }
             },
         );
+    });
+
+    it('is not begun where everybody cannot be saved before it', () => {
+        mockEverybody = false;
+        const [who, make] = trades[0];
+        expect(exchange(...who(), make)).toBe(false);
+        mockEverybody = true;
+        expect(both()).toEqual(AFTER[0]);
     });
 
     it('is undone where the making of it fails', () => {
