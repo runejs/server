@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
+import { PASS } from '@engine/action/hook/action-hook';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
@@ -232,6 +233,9 @@ describe('the Party Drop Chest', () => {
         expect(lie()).toEqual([6, 3]);
         picks(deposits, 9, COINS, 'deposit-all');
         expect(sum(itemsHeldBy(player, OFFER), COINS)).toBe(5_000);
+        // The pack beside the chest is the one beside the bank, too: with the chest shut the click is the bank's
+        player.interfaceState.widgetOpen = () => false;
+        expect(deposits({ player, itemSlot: 0, itemId: SWORD, option: 'deposit-all' } as Parameters<typeof deposits>[0])).toBe(PASS);
     });
 
     it('takes what it has room for, up to 216, and leaves the rest an offer', () => {

@@ -11,6 +11,7 @@ jest.mock('@engine/config/config-handler', () => ({
     },
 }));
 
+import { PASS } from '@engine/action/hook/action-hook';
 import { ItemContainer } from '@engine/world/items/item-container';
 import { depositItem, withdrawItem } from './bank.plugin';
 
@@ -46,6 +47,14 @@ describe('banking items that carry data', () => {
             { itemId: HELM, amount: 1, data: { durability: 520 } },
             { itemId: HELM, amount: 1, data: { durability: 701 } },
         ]);
+    });
+
+    it('leaves a deposit to others while the bank is not open, for the pack beside it is the one beside the Party Drop Chest', () => {
+        const who = { ...player(), interfaceState: { findWidget: () => null } };
+        who.inventory.add({ itemId: HELM, amount: 1 });
+        const details = { player: who, itemId: HELM, itemSlot: 0, option: 'deposit-all', itemDetails: { stackable: false } } as never;
+        expect(depositItem(details)).toBe(PASS);
+        expect([who.inventory.items.filter(Boolean).length, who.bank.items.filter(Boolean).length]).toEqual([1, 0]);
     });
 
     it('withdraws the clicked stack with its points, one slot each, never as a note', () => {

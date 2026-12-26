@@ -36,7 +36,7 @@ export default {
         { type: 'object_interaction', objectIds: CLOSED_CHEST, options: 'open', walkTo: true, scriptArriveDelay: true, handler: opensLid },
         { type: 'object_interaction', objectIds: OPEN_CHEST, options: 'shut', walkTo: true, scriptArriveDelay: true, handler: shutsLid },
         { type: 'object_interaction', objectIds: OPEN_CHEST, options: 'deposit', walkTo: true, handler: openWindow },
-        { type: 'item_interaction', widgets: CHEST_SIDE, options: amountOptions('deposit'), handler: deposits },
+        { type: 'item_interaction', widgets: CHEST_SIDE, options: amountOptions('deposit'), mayPass: true, handler: deposits },
         {
             type: 'item_interaction',
             widgets: { widgetId: CHEST_WINDOW.widgetId, containerId: CHEST_WINDOW.offer },

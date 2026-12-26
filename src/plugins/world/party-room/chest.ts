@@ -1,3 +1,4 @@
+import { PASS } from '@engine/action/hook/action-hook';
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
@@ -225,8 +226,9 @@ const withdraw = (player: Player, slot: number, itemId: number, amount: number):
         showOffer(player);
     }
 };
+/** Passes when the chest is not open: the pack beside it is the one beside the bank, too. */
 export const deposits: itemInteractionActionHandler = ({ player, itemSlot, itemId, option }) =>
-    withItemAmount(player, option, amount => deposit(player, itemSlot, itemId, amount));
+    isOpenFor(player) ? withItemAmount(player, option, amount => deposit(player, itemSlot, itemId, amount)) : PASS;
 export const withdraws: itemInteractionActionHandler = ({ player, itemSlot, itemId, option }) =>
     withItemAmount(player, option, amount => withdraw(player, itemSlot, itemId, amount));
 
