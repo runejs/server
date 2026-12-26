@@ -17,6 +17,7 @@ describe('the Shantay Pass', () => {
     const GATE = 'object:4031@3302,3116';
     const CELL_DOOR = 'object:2692@3297,3124';
     const BRAVE = "Yeah, that poster doesn't scare me!";
+    const OVER = 'Desert effect is now over.';
     const FINE = 'If you want to be let out, you have to pay a fine of five gold. Do you want to pay now?';
     let scene: Scene;
     let player: PlayerChannel;
@@ -103,7 +104,12 @@ describe('the Shantay Pass', () => {
         await player.click(GATE, 'Go-through');
         const warning = await readOn();
         expect(warning).toContain('There is a large poster on the wall near the gateway. It reads:');
-        expect(warning).toContain('Beware of high temperatures, sand storms, robbers, and slavers.');
+        expect(warning).toContain(
+            'Do not enter if you are afraid of dying. Beware of high temperatures, sand storms, robbers, and slavers.',
+        );
+        expect(warning).toContain(
+            'No responsibility is taken by Shantay if anything bad should happen to you in any circumstances whatsoever.',
+        );
         // The menu under its own heading
         expect(warning).toContain('Go into Desert?');
         await chat.click(BRAVE);
@@ -114,12 +120,15 @@ describe('the Shantay Pass', () => {
         await time.advance(4);
         expect(at()).toEqual([3304, 3115]);
         expect(said()).toContain('You go through the gate.');
+        // Lost City 377 begins the heat beyond the gate: it does not end on the way in
+        expect(said()).not.toContain(OVER);
         expect(count('rs:shantay_pass')).toBe(2);
         expect(count('rs:shantay_disclaimer')).toBe(1);
 
         await player.click(GATE, 'Go-through');
         await time.advance(5);
         expect(at()[1]).toBe(3118);
+        expect(said()).toContain(OVER);
         expect(count('rs:shantay_pass')).toBe(2);
 
         // Carrying the disclaimer, there is no poster to read

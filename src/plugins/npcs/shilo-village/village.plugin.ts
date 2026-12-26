@@ -186,7 +186,9 @@ const smithyDoor: objectInteractionActionHandler = async ({ player, object }) =>
         await walkThroughDoor(player, object, SMITHY_DOOR_OPEN, false);
         return;
     }
-    const keeper = activeWorld.findNearbyNpcs(player.position, MINDS_DOOR, player.instance.instanceId).find(({ key }) => key === YOHNUS);
+    const keeper = activeWorld
+        .findNearbyNpcs(player.position, MINDS_DOOR * 2 + 1, player.instance.instanceId)
+        .find(({ key }) => key === YOHNUS);
     if (!keeper) {
         return;
     }
@@ -333,7 +335,7 @@ const showYanni: itemOnNpcActionHandler = async ({ player, npc, item }) => {
         }
     }
     player.sendMessage(sale.sold);
-    player.giveItem({ itemId: gameId('rs:coins'), amount: sale.price });
+    giveOrDrop(player, { itemId: gameId('rs:coins'), amount: sale.price });
 };
 
 export default {

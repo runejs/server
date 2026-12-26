@@ -10,6 +10,7 @@ import { objectStillThere } from '@engine/world/map/object-presence';
 import { playersOnline, respawnTicks } from '@engine/world/skill-util/respawn';
 import { showStage, stageStillThere } from '@plugins/objects/staged-object';
 import type { LandscapeObject } from '@runejs/filestore';
+import { FULL_PACK_SOUND } from '../full-pack';
 import { rollForGem, rollGemRock, rollGemRockGem, rollMiningGem, rollOre } from './chance';
 import { MINING_MESSAGES, MINING_SOUNDS } from './mining.constants';
 import { type Pickaxe, bestPickaxe } from './pickaxes';
@@ -58,6 +59,7 @@ const refuse = (player: Player, message: string): null => {
  */
 const readyToSwing = (player: Player, rock: Rock): Pickaxe | null => {
     if (!player.inventory.hasSpace()) {
+        player.playSound(FULL_PACK_SOUND);
         return refuse(player, MINING_MESSAGES.inventoryFull(rock));
     }
     if (player.skills.getLevel(Skill.MINING) < rock.level) {
@@ -137,9 +139,10 @@ const roll: Roll = (player, object, rock) => {
     return true;
 };
 
+/** A tick on, or when a level's box has been read, whether the mining still goes: the next roll is then a full turn on (QueueType.BATCH). */
 const nextTick = async (player: Player): Promise<boolean> => {
     try {
-        await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.WEAK });
+        await player.tickQueue.requestTicks({ ticks: 1, type: QueueType.BATCH });
         return true;
     } catch {
         return false;

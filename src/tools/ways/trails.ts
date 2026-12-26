@@ -26,18 +26,20 @@ import { LEAST_TILES, loadWorld, runWithSaves } from './world';
 
 const at = ({ x, y, level }: Tile): string => `${x}, ${y}, ${level}`;
 
-/** Everybody in the world of that kind, its variations too. */
-const everybody = (world: World, kinds: string[]): Standing[] =>
-    world.npcList.flatMap(npc =>
-        npc && kinds.some(kind => npc.key === kind || findNpc(npc.key)?.variationOf === kind)
+/** Everybody in the world of that kind, its variations too, and an NPC that shows one of them to who has done no quest: its variable stands at nought. */
+const everybody = (world: World, kinds: string[]): Standing[] => {
+    const ids = kinds.map(kind => findNpc(kind).gameId);
+    return world.npcList.flatMap(npc =>
+        npc && (kinds.some(kind => npc.key === kind || findNpc(npc.key)?.variationOf === kind) || ids.includes(npc.childrenIds?.[0] ?? -1))
             ? [{ key: npc.key, name: npc.key, at: { x: npc.position.x, y: npc.position.y, level: npc.position.level } }]
             : [],
     );
+};
 
 /** What must be got to for a scroll, and any one of each will do. */
 const asksFor = (world: World, { scroll, search, dig, talk }: Scroll): { what: string; anyOf: Standing[] }[] => {
     const name = `clue scroll ${scroll}`;
-    const people = [talk && [talk.npc], search?.lock?.from].flatMap(kinds => (kinds ? [kinds] : []));
+    const people = [talk && [talk.npc].flat(), search?.lock?.from].flatMap(kinds => (kinds ? [kinds] : []));
     return [
         ...(dig ? [{ what: `the spot at ${at(dig)}`, anyOf: [{ key: name, name, at: dig, near: 1 }] }] : []),
         ...(search

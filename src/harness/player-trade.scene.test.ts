@@ -1,4 +1,6 @@
 import { loadPlayerSave } from '@engine/world/actor/player/player-data';
+import { hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
+import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -476,4 +478,42 @@ describe.each([
         expect(savedOf(pair.scene.username)).toEqual(first);
         expect(savedOf(pair.scene.secondUsername)).toEqual(second);
     });
+});
+
+describe('a trade in which one of the two is struck dead', () => {
+    let pair: Pair;
+
+    beforeAll(async () => {
+        pair = await begin(97, [{ itemId: COINS, amount: 500 }, BRONZE_SWORD], [LOBSTER]);
+    }, 240_000);
+
+    afterAll(async () => {
+        await pair?.scene.destroy();
+    });
+
+    it('is shut by the blow, before they can accept what the other has accepted, and gives nothing away', async () => {
+        const { scene, player, second, time } = pair;
+        const dying = scene.world.findPlayer(scene.username)!;
+        await startTrade(pair);
+        await clickSlot(pair, player, PANEL, 1, 'Offer 1');
+        for (const [who, ref] of [
+            [player, OFFER_ACCEPT],
+            [second, OFFER_ACCEPT],
+            [second, CONFIRM_ACCEPT],
+        ] as const) {
+            await click(pair, who, ref);
+        }
+        dealDamage(dying, { damage: hitpointsOf(dying) });
+        await time.advance(1);
+        const screens = async () => [(await player.look(0)).interfaces.screen, (await second.look(0)).interfaces.screen];
+        expect(await screens()).toEqual([null, null]);
+        expect(await chatOf(second)).toContain('Other player declined trade.');
+        await time.advance(1);
+        expect(isDying(dying)).toBe(true);
+        // Over the whole death, and after it
+        await time.advance(10);
+        expect(isDying(dying)).toBe(false);
+        expect(held(pair, scene.secondUsername)).toEqual([[LOBSTER, 1]]);
+        expect(await screens()).toEqual([null, null]);
+    }, 120_000);
 });

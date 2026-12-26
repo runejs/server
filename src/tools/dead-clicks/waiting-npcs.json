@@ -28,12 +28,6 @@
         "rs:unnamed_295 prod"
     ],
     "Castle Wars, which is not built": ["rs:lanthus trade-with"],
-    "Pest Control, which is not built": [
-        "rs:void_knight:3786 exchange",
-        "rs:void_knight:3787 exchange",
-        "rs:void_knight:3788 exchange",
-        "rs:void_knight:3789 exchange"
-    ],
     "The Mage Training Arena, which is not built": ["rs:rewards_guardian trade-with"],
     "The Wise Old Man's small tasks, which are not built: the thing under his bed": ["rs:bed kick"],
     "Fishing Contest, which is not built": [
@@ -55,7 +49,6 @@
     "Troll Stronghold, which is not built": ["rs:twig:1128 pickpocket", "rs:berry:1129 pickpocket"],
     "Eadgar's Ruse, which is not built": ["rs:thistle pick"],
     "Desert Treasure, which is not built": ["rs:unnamed_1943 smash-ice", "rs:unnamed_1945 smash-ice"],
-    "Haunted Mine, which is not built": ["rs:innocent_looking_key take", "rs:iron_pickaxe take"],
     "Devious Minds, which is not built": ["rs:unnamed_3076 search"],
     "Enakhra's Lament, which is not built": ["rs:unnamed_3132 melt", "rs:unnamed_3134 clear", "rs:unnamed_3128 climb-over"],
     "Spirits of the Elid, which is not built: the river under the desert": [

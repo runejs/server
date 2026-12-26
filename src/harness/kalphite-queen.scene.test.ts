@@ -1,4 +1,5 @@
 import { findNpc } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
@@ -10,7 +11,7 @@ import { Scene } from './scene';
 
 /**
  * The Kalphite Queen in her chamber (kalphite-queen.plugin.ts): her spines and lightning reach a second player beside
- * the one she fights; her first form's death is the change into her second, whole again, attacking thirteen ticks
+ * the one she fights; her first form's death is the change into her second, whole again, attacking fourteen ticks
  * after; her second form's death brings her back in her first.
  */
 const PLAYER = { x: 3472, y: 9490, level: 0 };
@@ -110,7 +111,7 @@ describe('the Queen brought down', () => {
         const drops = jest.spyOn(her.instance, 'spawnWorldItem');
         // A blow that empties her first form, as a player's would
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
-        seen = (await time.advance(28)).observations;
+        seen = (await time.advance(30)).observations;
         after = { key: her.key, hitpoints: hitpointsOf(her) };
         const first = drops.mock.calls.length;
         // And her second
@@ -138,10 +139,10 @@ describe('the Queen brought down', () => {
         expect(heard(552)).toBe(died + 4);
     });
 
-    it('attacks again thirteen ticks after rising', () => {
+    it('attacks again fourteen ticks after rising', () => {
         const rose = seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1181)!.tick;
         const next = seen.find(o => o.type === 'npc.animation' && [1177, 1178, 1170, 1250].includes(Number(o.animation)) && o.tick > rose)!;
-        expect(next.tick).toBe(rose + 13);
+        expect(next.tick).toBe(rose + 14);
     });
 
     it('leaves nothing as her first form falls, and something as her second does', () => {
@@ -151,5 +152,95 @@ describe('the Queen brought down', () => {
 
     it('comes back in her first form after her second dies', () => {
         expect(back).toBe('rs:kalphite_queen');
+    });
+});
+
+describe('the Queen clicked on as she rises', () => {
+    let scene: Scene;
+    let rose: number;
+    let struck: number[];
+    let steps: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 565, leaveOutNpcSpawns: [] });
+        scene.placePlayer({ at: PLAYER, skills: { hitpoints: 99, defence: 99, attack: 99 }, settings: { autoRetaliateEnabled: false } });
+        const { player, time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 3000);
+        const her = queen();
+        me.teleport(new Position(her.position.x + 2, her.position.y - 1, her.position.level));
+        turnOn(her, me);
+        await time.advance(2);
+        queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
+        const seen: Observation[] = [];
+        const rising = () => seen.find(o => o.type === 'npc.animation' && Number(o.animation) === 1181)?.tick;
+        while (rising() === undefined) seen.push(...(await time.advance(1)).observations);
+        rose = rising()!;
+        const at = her.position.copy();
+        steps = 0;
+        // As the players of the recordings did: a click on her every tick until one of them takes
+        for (let tick = 1; tick <= 18; tick++) {
+            await player.click(`npc:${her.worldIndex}`, 'Attack');
+            seen.push(...(await time.advance(1)).observations);
+            if (tick < 14 && !her.position.equals(at)) steps++;
+        }
+        // She throws up her guard (1179) at a blow
+        struck = seen.filter(o => o.type === 'npc.animation' && Number(o.animation) === 1179).map(o => o.tick);
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('cannot be struck before the fourteenth tick, and can be then', () => {
+        expect(struck[0]).toBe(rose + 14);
+    });
+
+    it('takes no step meanwhile', () => {
+        expect(steps).toBe(0);
+    });
+});
+
+describe('the Queen rising before one who shot her down', () => {
+    let scene: Scene;
+    let byThemselves: number;
+    let clicked: number;
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 566, leaveOutNpcSpawns: [] });
+        scene.placePlayer({
+            at: PLAYER,
+            skills: { hitpoints: 99, defence: 99, ranged: 99 },
+            equipment: {
+                main_hand: { itemId: gameId('rs:shortbow'), amount: 1 },
+                quiver: { itemId: gameId('rs:iron_arrow'), amount: 200 },
+            },
+            settings: { autoRetaliateEnabled: false },
+        });
+        const { player, time } = await scene.begin();
+        const me = scene.world.findPlayer(scene.username)!;
+        me.skills.setLevel('hitpoints', 3000);
+        const her = queen();
+        const HERS = [280, 288, 289];
+        const shots = (seen: Observation[]) =>
+            seen.filter(o => o.type === 'message.CreateProjectile' && !HERS.includes(Number(o.gfxId))).length;
+        const attack = () => player.click(`npc:${her.worldIndex}`, 'Attack');
+
+        await attack();
+        for (let tick = 0; tick < 20 && shots((await time.advance(1)).observations) === 0; tick++);
+        queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
+        while (hitpointsOf(her) > 0) await time.advance(1);
+        byThemselves = shots((await time.advance(40)).observations);
+        await attack();
+        clicked = shots((await time.advance(10)).observations);
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is shot at no more until they click on her', () => {
+        expect(byThemselves).toBe(0);
+        expect(clicked).toBeGreaterThan(0);
     });
 });

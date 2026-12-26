@@ -106,19 +106,23 @@ export const duellists = () => {
     const optionsOn = async (channel: PlayerChannel, username: string): Promise<(string | null)[]> =>
         (await channel.menuFor((await seen(channel, username)).ref)).menu.map(({ option }) => option);
 
-    const challenge = async (): Promise<void> => {
-        await d.first.click((await seen(d.first, d.scene.secondUsername)).ref, 'Challenge');
-        await d.time.advance(CLICK_TICKS);
+    /** The second takes up the first's challenge from the line in the chatbox. */
+    const takeUpChallenge = async (): Promise<void> => {
         for (let y = 330; y < 480; y += 6) {
             const { menu } = await d.second.menuAt(100, y);
             if (menu[0]?.option === 'Accept challenge') {
                 await d.second.press(100, y);
                 await d.time.advance(CLICK_TICKS);
-                expect([await screenOf(d.first), await screenOf(d.second)]).toEqual([RULES_SCREEN, RULES_SCREEN]);
                 return;
             }
         }
         throw new Error('No challenge in the chatbox');
+    };
+    const challenge = async (): Promise<void> => {
+        await d.first.click((await seen(d.first, d.scene.secondUsername)).ref, 'Challenge');
+        await d.time.advance(CLICK_TICKS);
+        await takeUpChallenge();
+        expect([await screenOf(d.first), await screenOf(d.second)]).toEqual([RULES_SCREEN, RULES_SCREEN]);
     };
 
     /** Both accept both screens, and are in a ring. */
@@ -174,6 +178,7 @@ export const duellists = () => {
         pick,
         seen,
         optionsOn,
+        takeUpChallenge,
         challenge,
         agree,
         bringTogether,

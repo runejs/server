@@ -1,5 +1,6 @@
 import type { CombatType } from '@engine/action/pipe/combat-modifier.action';
 import type { Player } from '@engine/world/actor/player/player';
+import { timerTicks } from '@engine/world/actor/player/timer';
 import { Skill } from '@engine/world/actor/skills';
 import * as table from '../../../../data/config/prayers.json';
 import { restartHitpointsRegeneration, restartStatRegeneration } from '../core/regeneration';
@@ -174,16 +175,14 @@ export const deactivateAllPrayers = (player: Player): void => {
  * Recorded, not in steps of five ticks as 2004scape and Lost City 377 have it: Protect from Magic against a resistance of
  * some 62 takes a point every 5 ticks and sometimes 6 (rsprox 83, 1,534 of them). Off and on again costs one tick's worth
  * and loses nothing (rsprox 4059, 85 times: 6.6 ticks to a point over the break, 5.5 without one), so a prayer flicked on
- * for one tick is free, and one held for longer is not.
- *
- * UNVERIFIED (CB-15): that it waits behind a modal interface and a delay is 2004scape's normal timer. A recording of a
- * bank opened under a prayer would settle it.
+ * for one tick is free, and one held for longer is not. It stops for nothing: not for a talk, an open bank, a teleport or their own
+ * death (player/timer.ts has the counts), where Lost City 377's waits.
  */
 const drain = async (player: Player, run: number): Promise<void> => {
     const state = prayerStateOf(player);
     while (state.drainRun === run) {
         try {
-            await player.tickQueue.requestTicks({ ticks: 1 });
+            await timerTicks(player, 1, 'goes on');
         } catch {
             return;
         }

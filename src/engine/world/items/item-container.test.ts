@@ -4,10 +4,11 @@ jest.mock('@engine/config/config-handler', () => ({
         stackable: id === 995,
         bankNoteId: undefined,
         weight: id === 995 ? undefined : 2,
-        equipmentData: id === 88 ? { wornWeight: -4.5 } : undefined,
+        equipmentData: id === 88 ? { wornWeight: -4 } : undefined,
     }),
 }));
 
+import { MAX_STACK } from './item';
 import { ItemContainer } from './item-container';
 
 describe('stacking in a container', () => {
@@ -43,12 +44,36 @@ describe('stacking in a container', () => {
     });
 });
 
+describe('the most a stack holds', () => {
+    const COINS = 995;
+
+    it.each(['add', 'addStacking'] as const)('is never gone beyond by %s: nothing is put in, and nothing lost', how => {
+        const pack = new ItemContainer(28);
+        pack.add({ itemId: COINS, amount: MAX_STACK - 5 });
+        expect(pack.canFit({ itemId: COINS, amount: 6 })).toBe(false);
+        expect(pack[how]({ itemId: COINS, amount: 6 })).toBeNull();
+        expect(pack.items.filter(Boolean)).toEqual([{ itemId: COINS, amount: MAX_STACK - 5 }]);
+        expect(pack.canFit({ itemId: COINS, amount: 5 })).toBe(true);
+        expect(pack[how]({ itemId: COINS, amount: 5 })?.item.amount).toBe(MAX_STACK);
+    });
+
+    it('is asked of the very stack an item would go on: with other data it wants a place of its own', () => {
+        const bank = new ItemContainer(2);
+        bank.addStacking({ itemId: 4716, amount: 1, data: { durability: 580 } });
+        bank.addStacking({ itemId: COINS, amount: 1 });
+        // A full bank: the fresh one does not go on the worn one's stack
+        expect(bank.canFit({ itemId: 4716, amount: 1 }, true)).toBe(false);
+        expect(bank.addStacking({ itemId: 4716, amount: 1 })).toBeNull();
+        expect(bank.canFit({ itemId: 4716, amount: 3, data: { durability: 580 } }, true)).toBe(true);
+    });
+});
+
 describe('what a container weighs', () => {
     it('counts a thing worn by its worn weight, where it has one', () => {
         const held = new ItemContainer(14);
         for (const itemId of [88, 1127, 995]) {
             held.add({ itemId, amount: 1 });
         }
-        expect([held.weight(), held.weight(true)]).toEqual([4, -2.5]);
+        expect([held.weight(), held.weight(true)]).toEqual([4, -2]);
     });
 });

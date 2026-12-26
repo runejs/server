@@ -3,7 +3,9 @@ import { join } from 'path';
 import { findItem, findNpc } from '@engine/config/config-handler';
 import { equipmentIndex } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
+import { Emote, emoteAnimation } from '@engine/world/actor/dialogue';
 import { Position } from '@engine/world/position';
+import { Mood, type MoodName } from '@plugins/quests/mesanim';
 import type { Interfaces, PlayerChannel, WidgetView } from '../player';
 import { Scene } from '../scene';
 import type { Lockstep } from '../time';
@@ -20,6 +22,17 @@ interface Talk {
     state?: Record<string, unknown>;
     /** `npc: `, `player: ` and `box: ` lines, `over: ` for one shouted, `chat: ` for a message, `MENU a | b` for choices. */
     says: string[][];
+    /**
+     * The faces that recordings prove, by the line they are made at: a mood, or `none` for a head that keeps still. Only those: a line without
+     * one here has no proof of its face. Filled by wt/quests-tools/faces-proven.py.
+     */
+    faces?: Record<string, MoodName | 'none'>;
+}
+
+/** A box that was read, and what the client was told its head should do. */
+interface HeardBox {
+    line: string;
+    animation: number | undefined;
 }
 
 interface QuestTalks {
@@ -52,6 +65,21 @@ const plain = (text: string): string =>
 
 const speakerOf = (line: string): string => line.slice(0, line.indexOf(' '));
 const wordsOf = (line: string): string => line.slice(line.indexOf(' ') + 1);
+/** Whether a head's movement is this mood's, over however many lines the client's font has made of the words. */
+const isFace = (face: MoodName | 'none', animation: number | undefined): boolean =>
+    [1, 2, 3, 4].some(lines => emoteAnimation(face === 'none' ? Emote.NONE : Mood[face], lines) === animation);
+
+/** The boxes that were said with another face than a recording has: a long line is spread over several, each with the same one. */
+const wrongFaces = (heard: HeardBox[], faces: NonNullable<Talk['faces']>): string[] =>
+    heard.flatMap(({ line, animation }) => {
+        const faced = Object.entries(faces);
+        const [, face] =
+            faced.find(([said]) => said === line) ??
+            faced.find(([said]) => speakerOf(said) === speakerOf(line) && wordsOf(said).includes(wordsOf(line))) ??
+            [];
+        return face && !isFace(face, animation) ? [`${line} [${animation}, and not ${face}]`] : [];
+    });
+
 const besideTheBoxes = (line: string): boolean => line.startsWith('over: ') || line.startsWith('chat: ');
 
 /**
@@ -103,6 +131,8 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
         let scene: Scene;
         let player: PlayerChannel;
         let time: Lockstep;
+        /** What the head of the box last opened was told to do. */
+        let headMoves: number | undefined;
 
         const server = () => scene.world.findPlayer(scene.username)!;
 
@@ -112,6 +142,12 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
             // Above level 52: the jail guards set upon whoever has no more than twice their level, before a word is said
             scene.placePlayer({ at: PLAYER, skills: { attack: 60, strength: 60, defence: 60, hitpoints: 60 } });
             ({ player, time } = await scene.begin());
+            const packets = server().outgoingPackets;
+            const { playWidgetAnimation } = packets;
+            packets.playWidgetAnimation = (widgetId, childId, animation) => {
+                headMoves = animation;
+                playWidgetAnimation.call(packets, widgetId, childId, animation);
+            };
         }, 240_000);
 
         afterAll(async () => {
@@ -148,8 +184,9 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
         };
 
         /** Reads on until one of the wordings has been heard whole, or nothing more comes. */
-        const hear = async (wordings: string[][]): Promise<{ boxes: string[]; beside: string[] }> => {
+        const hear = async (wordings: string[][]): Promise<{ boxes: string[]; beside: string[]; heads: HeardBox[] }> => {
             const boxes: string[] = [];
+            const heads: HeardBox[] = [];
             const beside: string[] = [];
             const whole = () =>
                 wordings.some(wanted => sameBoxes(boxes, wanted) && wanted.filter(besideTheBoxes).every(line => beside.includes(line)));
@@ -171,6 +208,7 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
                     up = box.line;
                     shown = 0;
                     boxes.push(box.line);
+                    heads.push({ line: box.line, animation: headMoves });
                     continue;
                 }
                 up = box?.line ?? null;
@@ -185,7 +223,7 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
                     shown = -1;
                 }
             }
-            return { boxes, beside };
+            return { boxes, beside, heads };
         };
 
         /** Shuts what the talk before has left behind: a level gained by its reward is told of only after it. */
@@ -230,7 +268,7 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
             '$quest: $person',
             async ({ quest, done, person, talks }) => {
                 expect(findNpc(person)).toBeTruthy();
-                const wrong: { at: string; heard: string[]; wanted: string[][] }[] = [];
+                const wrong: { at: string; heard: string[]; wanted: string[][]; faces: string[] }[] = [];
                 for (const talk of talks) {
                     const says = talk.says.map(lines => lines.map(line => line.split('{player}').join(server().displayName)));
                     for (const stage of talk.stages) {
@@ -241,11 +279,18 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
                             Object.assign(server().getQuest(quest).metadata, talk.state);
                             server().sendQuestVarps(quest);
                         }
-                        const { boxes, beside } = await talkTo(person, talk, says);
+                        const { boxes, beside, heads } = await talkTo(person, talk, says);
                         const right = says.some(
                             wanted => sameBoxes(boxes, wanted) && wanted.filter(besideTheBoxes).every(line => beside.includes(line)),
                         );
-                        if (!right) {
+                        const faces = Object.fromEntries(
+                            Object.entries(talk.faces ?? {}).map(([line, face]) => [
+                                line.split('{player}').join(server().displayName),
+                                face,
+                            ]),
+                        );
+                        const faulty = wrongFaces(heads, faces);
+                        if (!right || faulty.length) {
                             const kit = [
                                 ...(talk.carried ?? []),
                                 ...(talk.worn ?? []),
@@ -254,7 +299,8 @@ export const describePlayedTalks = (seed: number, quests: string[]): void => {
                             wrong.push({
                                 at: `stage ${stage}${kit && ` with ${kit}`}`,
                                 heard: [...joined(boxes), ...beside],
-                                wanted: says,
+                                wanted: right ? [] : says,
+                                faces: faulty,
                             });
                         }
                     }

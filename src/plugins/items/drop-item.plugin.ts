@@ -25,6 +25,9 @@ export const handler: itemInteractionActionHandler = ({ player, itemId, itemSlot
                     `Destroy the item!`,
                     [
                         execute(() => {
+                            if (inventory.items[itemSlot] !== item) {
+                                return;
+                            }
                             inventory.remove(itemSlot);
                             player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, itemSlot, null);
                         }),
@@ -32,8 +35,11 @@ export const handler: itemInteractionActionHandler = ({ player, itemId, itemSlot
                     `Bank the item!`,
                     [
                         execute(() => {
+                            if (inventory.items[itemSlot] !== item || !player.bank.canFit(item, true)) {
+                                return;
+                            }
                             inventory.remove(itemSlot);
-                            player.bank.add(item);
+                            player.bank.addStacking(item);
                             player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, itemSlot, null);
                         }),
                     ],

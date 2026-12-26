@@ -124,27 +124,47 @@ const pipe =
         });
     };
 
-/** The Gnome Stronghold's rocks (37): a scramble up onto the ledge and a climb of four tiles, or the same down. */
+/**
+ * The Gnome Stronghold's rocks (37), from the only tiles beside them. Up: a step onto the rock, a scramble to the ledge and a climb of four
+ * tiles (OSRS 1149 t8619 to t8629, twice more in it, and 358 t2944). Down: four tiles in a climber's gait, a step along the ledge, and over
+ * the lower rock (358 t3401 to t3410).
+ */
+const GNOME_ROCK = { x: 2487, y: 3515 };
 const gnomeRocks = ({ player, position }: ObjectInteractionAction) => {
     if (!hasAgility(player, 37)) {
         return;
     }
-    const up = position.y < 3518;
-    return onObstacle(player, async () => {
-        await pDelay(2);
-        const way = up ? 1 : -1;
-        const { x, y, level: z } = player.position;
-        player.playAnimation(Seq.CLIMB_ROCKS);
-        player.playSound(Sound.CLIMBING_LOOP, 2);
-        player.exactMove(new Position(x + way, y + way, z), 60, directionOf(0, way), false, 20);
-        await pDelay(3);
-        await walkOver(player, way, way);
+    const down = async (): Promise<void> => {
         await pDelay(1);
-        const here = player.position;
-        player.playAnimation(Seq.CLIMB_ROCKS);
+        player.overrideStance(CLIMBING);
         player.playSound(Sound.CLIMBING_LOOP, 5);
-        player.exactMove(new Position(here.x, here.y + 4 * way, z), 120, directionOf(0, way));
-    });
+        await walkOver(player, 0, -4);
+        player.overrideStance(null);
+        await walkOver(player, -1, -1);
+        await pDelay(0);
+        player.overrideStance(CLIMBING);
+        player.playSound(Sound.CLIMBING_LOOP, 2);
+        await walkOver(player, -1, -1);
+        player.overrideStance(null);
+        await walkOver(player, -1, -1);
+    };
+    const climbs = (dx: number, dy: number, from: number, cycles: number, loops: number): void => {
+        const { x, y, level } = player.position;
+        player.playAnimation(Seq.CLIMB_ROCKS);
+        player.playSound(Sound.CLIMBING_LOOP, loops, 10);
+        player.exactMove(new Position(x + dx, y + dy, level), cycles, directionOf(0, 1), false, from);
+    };
+    const up = async (): Promise<void> => {
+        // Without it they would come up a tile to the west, behind the wall, where no way leads out
+        await walkOverTo(player, new Position(GNOME_ROCK.x, GNOME_ROCK.y, player.position.level));
+        await pDelay(1);
+        climbs(1, 1, 20, 60, 2);
+        await pDelay(3);
+        await walkOver(player, 1, 1);
+        await pDelay(0);
+        climbs(0, 4, 0, 120, 5);
+    };
+    return onObstacle(player, position.y === GNOME_ROCK.y ? up : down);
 };
 
 /** Trollheim's easy scramble (41): three tiles across the rocks in one climb, done and paid four ticks later (recorded). */
@@ -326,8 +346,7 @@ const brimhavenStones = ({ player }: ObjectInteractionAction) => {
             const { x, y, level } = player.position;
             const ashore = new Position(2648, south ? 9562 : 9557, 0);
             const line = '...You lose your footing and fall into the lava.';
-            await stumbleAndFall(player, new Position(x, y + (south ? 1 : -1), level), ashore, fallDamage(player, 0.1), line);
-            player.playSound(Sound.SIZZLE);
+            await stumbleAndFall(player, new Position(x, y + (south ? 1 : -1), level), ashore, fallDamage(player, 0.1), line, Sound.SIZZLE);
             return;
         }
         await hopStones(player, path.slice(3));
@@ -364,9 +383,8 @@ const brimhavenLog = ({ player, object, position }: ObjectInteractionAction) => 
             const { x, y, level } = player.position;
             const ashore = eastwards ? BRIMHAVEN_LOG.ashore.west : BRIMHAVEN_LOG.ashore.east;
             const line = '...You lose your footing and fall into the lava.';
-            await stumbleAndFall(player, new Position(x, y + way, level), ashore, fallDamage(player, 0.1), line);
+            await stumbleAndFall(player, new Position(x, y + way, level), ashore, fallDamage(player, 0.1), line, Sound.SIZZLE);
             player.overrideStance(null);
-            player.playSound(Sound.SIZZLE);
             return;
         }
         player.playSound(Sound.LOG_BALANCE, 2);
@@ -474,7 +492,8 @@ const crevice = ({ player, position }: ObjectInteractionAction) => {
 
 /**
  * Cairn Isle's rock slide (15): four tiles in the climbing gait. A fall halfway slides the player back where they started,
- * hurt twice by the same amount, and pays nothing (recorded, cap73 t2811 to t2817).
+ * hurt twice by the same amount, and pays nothing (recorded, cap73 t2811 to t2817). The cry is Lost City's: no recording shows what
+ * players are made to say.
  */
 const rockSlide = ({ player }: ObjectInteractionAction) => {
     if (!hasAgility(player, 15)) {
@@ -493,6 +512,7 @@ const rockSlide = ({ player }: ObjectInteractionAction) => {
             await pDelay(1);
             player.overrideStance(null);
             player.sendMessage('You fall and hurt yourself.');
+            player.forceChat('Ouch');
             const damage = Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1;
             hurtBy(player, damage);
             hurtBy(player, damage);

@@ -1,9 +1,10 @@
 import type { combatModifierActionHandler } from '@engine/action/pipe/combat-modifier.action';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { Actor } from '@engine/world/actor/actor';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { npcDetailsOf } from './core/npc-details';
 
-const SALVE_AMULET = 'rs:salve_amulet';
+export const SALVE_AMULET = 'rs:salve_amulet';
 
 /**
  * "Increases the wearer's strength and accuracy by 15% when fighting the undead": Jagex's examine text of the amulet, and tip.it's of
@@ -11,8 +12,10 @@ const SALVE_AMULET = 'rs:salve_amulet';
  */
 export const SALVE_BONUS = 1.15;
 
+export const salveHelpsAgainst = (foe: Actor): boolean => isNpc(foe) && npcDetailsOf(foe)?.combat?.undead === true;
+
 const baneOfTheUndead: combatModifierActionHandler = ({ attacker, defender, multipliers }) => {
-    if (isPlayer(attacker) && isNpc(defender) && npcDetailsOf(defender)?.combat?.undead && attacker.isItemEquipped(SALVE_AMULET)) {
+    if (isPlayer(attacker) && salveHelpsAgainst(defender) && attacker.isItemEquipped(SALVE_AMULET)) {
         multipliers.push(SALVE_BONUS);
     }
 };

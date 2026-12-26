@@ -8,14 +8,25 @@ import { logger } from '@runejs/common';
 import { filestore, loadServerConfiguration } from '@server/game/game-server';
 import { keepOutOfTheCatalogue } from './answers';
 import { type Child, deadButtons } from './buttons';
-import { itemOptions, npcOptions, objectOptions } from './dead';
+import { groundItemOptions, itemOptions, npcOptions, objectOptions } from './dead';
 import { type Dead, KNOWN_DEAD, type Kind, type KnownDead, extended, notKnown, trimmed, written } from './known';
 import { MADE_BY, itemSources } from './report';
-import { type DeadOption, WAITING_ITEMS, WAITING_NPCS, type Waiting, isTalk, stillWaiting, withoutReason, writtenWaiting } from './waiting';
+import {
+    type DeadOption,
+    WAITING_ITEMS,
+    WAITING_NPCS,
+    WAITING_TALK,
+    type Waiting,
+    isTalk,
+    stillWaiting,
+    withoutReason,
+    writtenWaiting,
+} from './waiting';
 
 /**
  * `npm run clicks:check [-- --trim | --add]`, after `npm run build`: whether every option on the map's objects, the spawned
- * NPCs and the items is answered by some hook, or is one known-dead.json has. Prints the ones that are new and exits 1.
+ * NPCs and the items, in the pack and on the ground, is answered by some hook, or is one known-dead.json has. Prints the ones
+ * that are new and exits 1.
  * For the merge gate, not the unit tests: it loads the whole config, every plugin and the whole map, about 1.3 GB.
  *
  * The buttons of interfaces are looked at too (buttons.ts): none may be there that nothing answers, and no list excuses one.
@@ -25,8 +36,8 @@ import { type DeadOption, WAITING_ITEMS, WAITING_NPCS, type Waiting, isTalk, sti
  * file only when something goes.
  *
  * An option on an item players can come by (a shop, a drop, the ground, a plugin that names it, a skill that makes it) must work or have its reason in
- * waiting-items.json as well, and so must every option but Talk-to of an NPC that stands in the world, in waiting-npcs.json.
- * --trim shortens those two and nothing adds to them: the reason is for a person to write.
+ * waiting-items.json as well, and so must every option of an NPC that stands in the world, in waiting-npcs.json, or for Talk-to in
+ * waiting-talk.json. --trim shortens those three and nothing adds to them: the reason is for a person to write.
  *
  * --add puts the new ones in, for an NPC or item whose content comes later: say so in the merge. Then it exits 0.
  */
@@ -74,7 +85,7 @@ const deadOnes = (known: KnownDead): Dead[] => {
             }
         }
     }
-    for (const { key: id, name, option, answer } of itemOptions()) {
+    for (const { key: id, name, option, answer } of [...itemOptions(), ...groundItemOptions()]) {
         if (answer === 'never') {
             dead.push({ kind: 'items', id, name, option });
         }
@@ -143,6 +154,7 @@ const main = async (): Promise<number> => {
     const deadNpcs = deadOf('npcs');
     const waitingItems = reasonsOf(WAITING_ITEMS, deadItems);
     const waitingNpcs = reasonsOf(WAITING_NPCS, deadNpcs);
+    const waitingTalk = reasonsOf(WAITING_TALK, deadNpcs);
     const sources = itemSources({
         shop: files(join('data', 'config', 'shops'), '.json'),
         drop: files(join('data', 'config', 'npcs'), '.json'),
@@ -159,7 +171,11 @@ const main = async (): Promise<number> => {
         deadNpcs.filter(({ key, option }) => standing.has(key) && !isTalk(option)),
         waitingNpcs,
     );
-    const unexplained = [...itemsLeft, ...npcsLeft];
+    const talkLeft = withoutReason(
+        deadNpcs.filter(({ key, option }) => standing.has(key) && isTalk(option)),
+        waitingTalk,
+    );
+    const unexplained = [...itemsLeft, ...npcsLeft, ...talkLeft];
     if (process.argv.includes('--add')) {
         list = extended(list, dead);
     }
@@ -173,6 +189,7 @@ const main = async (): Promise<number> => {
     };
     tell(`Items players can come by, with an option that does nothing and no reason in ${WAITING_ITEMS}`, itemsLeft);
     tell(`NPCs in the world, with an option that does nothing and no reason in ${WAITING_NPCS}`, npcsLeft);
+    tell(`NPCs in the world who say nothing to Talk-to, with no reason in ${WAITING_TALK}`, talkLeft);
     const buttons = deadButtons(widgetId => childrenOf<Child>(filestore.widgetStore.decodeWidget(widgetId) as unknown as Child));
     tell('Buttons a player clicks for nothing, or that are answered and never sent', buttons);
     if (!added.length) {

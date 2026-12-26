@@ -23,6 +23,15 @@ export const showStage = async (instance: WorldInstance, object: LandscapeObject
     stages.set(instance, tiles);
     const before = tiles.get(tileOf(object)) ?? { original: object, shown: object };
     const { original } = before;
+    if (objectId === original.objectId) {
+        // Back to what the map has (a lever let down again): that itself, as a copy of a hidden object answers no click
+        if (before.shown !== original) {
+            instance.despawnGameObject(before.shown);
+            instance.showGameObject(original);
+            tiles.set(tileOf(object), { original, shown: original });
+        }
+        return;
+    }
     if (before.shown === original) {
         instance.hideGameObject(original);
     } else {

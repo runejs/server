@@ -16,17 +16,17 @@ export const crossbowQuestions = (afterAmmo: DialogueTree): DialogueTree => [
         [
             player => [Mood.quiz, `How do I make one for myself?`],
             keeper => [
-                Mood.neutral,
+                Mood.happy,
                 `Well, firstly you'll need to chop yourself some wood, then use a knife on the wood to whittle out a nice crossbow stock like these here.`,
             ],
-            player => [Mood.neutral, `Wood fletched into stock... check.`],
+            player => [Mood.happy, `Wood fletched into stock... check.`],
             keeper => [
                 Mood.neutral,
                 `Then get yourself some metal and a hammer and smith yourself some limbs for the bow, mind that you use the right metals and woods though as some wood is too light to use with some metal and vice versa.`,
             ],
             player => [Mood.quiz, `Which goes with which?`],
             keeper => [
-                Mood.neutral,
+                Mood.happy,
                 `Wood and Bronze as they're basic materials, Oak and Blurite, Willow and Iron, Steel and Teak, Mithril and Maple, Adamantite and Mahogany and finally Runite and Yew.`,
             ],
             player => [Mood.quiz, `Ok, so I have my stock and a pair of limbs... what now?`],

@@ -29,7 +29,6 @@ export interface BrotherData {
     sarcophagus: number;
     stairs: number;
     surface: Tile;
-    spawn: Tile;
     killedBit: number;
 }
 
@@ -55,7 +54,6 @@ export interface BarrowsData {
         /** The leaves a door swings to as the player goes through: the right leaves' and the left leaves'. */
         openLeaves: { right: number; left: number };
         chest: { loc: number; bit: number };
-        hiddenBrotherSpawn: Tile;
     };
     kills: { levelSumShift: number; levelSumBits: number; killCountShift: number; killCountBits: number };
     messages: Record<string, string>;

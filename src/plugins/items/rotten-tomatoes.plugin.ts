@@ -2,7 +2,6 @@ import type { itemOnPlayerActionHandler } from '@engine/action/pipe/item-on-play
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import { hasLineOfWalk } from '@engine/world/map/line-of-sight';
 import type { Position } from '@engine/world/position';
 import { freeTileAround } from '@plugins/combat/core/squares';
 import { fliesTo } from '@plugins/random-events/core/tools';
@@ -26,17 +25,8 @@ const HEARD_FROM = 5;
 
 const throwsAgain = new WeakMap<Player, number>();
 
-const BESIDE_TRIES = 10;
 /** One or two tiles from them, where they could walk straight to; at their feet when there is no such place. */
-const besideThem = (other: Player): Position => {
-    for (let tries = 0; tries < BESIDE_TRIES; tries++) {
-        const tile = freeTileAround(other, other.position, 1, 2);
-        if (tile && hasLineOfWalk(other.position, tile, other.instance)) {
-            return tile;
-        }
-    }
-    return other.position.copy();
-};
+const besideThem = (other: Player): Position => freeTileAround(other, other.position, 1, 2) ?? other.position.copy();
 
 const throwsAt = (player: Player, other: Player): void => {
     const now = player.tickQueue.currentTick;

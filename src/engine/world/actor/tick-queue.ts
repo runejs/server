@@ -17,6 +17,17 @@ export enum QueueType {
     WEAK = 'weak',
 
     /**
+     * A turn of a batch, several made at one choosing, or of gathering: weak, but a level gained does not end it. It waits while the level's
+     * box stands, and the box of what the level opens after it, and for the box of a second level, with its time running on, so that it is
+     * taken as soon as they are read. A step or another click ends it as it ends all weak work.
+     *
+     * UNVERIFIED (CW-124): that it waits under the box, Lost City 377's cooking alone; two films (Pa_BfSX1qmI, 4 November 2006; WJ2gW6dx_vo,
+     * 10 April 2007) show that a batch outlives the level, and would fit a batch that goes on underneath too. The picture of the first of
+     * them, from 1:34 to 1:46, would settle it; for gathering, which no film shows, that of ghfKpXe7N5s (3 July 2007) from 2:59 to 3:15.
+     */
+    BATCH = 'batch',
+
+    /**
      * Normal tasks are processed normally but skipped if a modal interface is open
      */
     NORMAL = 'normal',
@@ -31,6 +42,12 @@ export enum QueueType {
      * even during delays. Also forces modal interfaces closed.
      */
     SOFT = 'soft',
+
+    /**
+     * Background tasks execute when their time comes whatever is open and whatever holds the actor, and close nothing: a
+     * player's regeneration, their prayer's drain (player/timer.ts)
+     */
+    BACKGROUND = 'background',
 }
 
 /**
@@ -85,9 +102,11 @@ export interface TickTask {
  *
  * Implements OSRS-style task queuing with different task types:
  * - WEAK tasks are removed by interruptions or presence of STRONG tasks
+ * - BATCH tasks are weak ones that a level gained does not end: they wait until its box is read
  * - NORMAL tasks are processed normally but skip if modal interface is open
  * - STRONG tasks clear WEAK tasks and force close modal interfaces
  * - SOFT tasks cannot be interrupted and always execute
+ * - BACKGROUND tasks always execute as well, and leave modal interfaces open
  *
  * Tasks are processed in order and can be delayed by game ticks. Delayed actors
  * cannot process most tasks except for SOFT tasks.
@@ -120,17 +139,18 @@ export class TickQueue {
         // Anything the actor does on their own initiative clears their weak tasks. Movement scripted for
         // them, such as walking to the object an action is about to use, does not.
         this.interruptions = this.actor.interrupted$.subscribe(reason => {
-            this.clearWeakTasks(INTERRUPTION_REASONS[reason]);
+            const isOfALevel = reason === 'interface' && isPlayer(this.actor) && this.actor.interfaceState.tellsOfALevel;
+            this.clearWeakTasks(INTERRUPTION_REASONS[reason], isOfALevel ? [QueueType.WEAK] : undefined);
         });
     }
 
     /**
-     * Removes all WEAK tasks from the queue
+     * Removes all WEAK tasks from the queue, and those of a batch
      * @param reason The reason for clearing tasks, passed to reject()
      */
-    private clearWeakTasks(reason: string): void {
+    private clearWeakTasks(reason: string, types: QueueType[] = [QueueType.WEAK, QueueType.BATCH]): void {
         this.tasks = this.tasks.filter(task => {
-            if (task.type === QueueType.WEAK) {
+            if (types.includes(task.type)) {
                 task.reject(reason);
                 return false;
             }
@@ -242,9 +262,10 @@ export class TickQueue {
                 const isDelayed = this.actor.delayManager.isDelayed();
 
                 // Only process task if:
-                // 1. It's a SOFT task (these ignore delays)
+                // 1. It's a SOFT or a BACKGROUND task (these ignore delays)
                 // 2. OR actor is not delayed and task can be processed
-                if (task.type === QueueType.SOFT || (!isDelayed && this.canProcessTask(task))) {
+                const ignoresDelays = task.type === QueueType.SOFT || task.type === QueueType.BACKGROUND;
+                if (ignoresDelays || (!isDelayed && this.canProcessTask(task))) {
                     if (this.shouldCompleteTask(task)) {
                         // Handle modal interfaces for STRONG/SOFT tasks
                         if (isPlayer(this.actor) && (task.type === QueueType.STRONG || task.type === QueueType.SOFT)) {
@@ -321,6 +342,10 @@ export class TickQueue {
                 return false;
             }
 
+            if (task.type === QueueType.BATCH && this.actor.hearsOfALevel) {
+                return false;
+            }
+
             // STRONG/SOFT tasks force close interfaces before processing
             if (task.type === QueueType.STRONG || task.type === QueueType.SOFT) {
                 this.actor.interfaceState.closeAllSlots();
@@ -328,7 +353,7 @@ export class TickQueue {
         }
 
         // Weak tasks interrupted by strong tasks
-        if (task.type === QueueType.WEAK && this.hasStrongTask()) {
+        if ((task.type === QueueType.WEAK || task.type === QueueType.BATCH) && this.hasStrongTask()) {
             task.reject('Strong task present');
             task.rejected = true;
             return false;

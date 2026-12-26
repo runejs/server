@@ -8,7 +8,7 @@ import { ObjectUser } from './util/object-user';
 /**
  * The gates into the members' lands open and shut on a members' world, as Lost City 377 has them (doubledoors.rs2's
  * membergatel and membergater, paterdomus_members_gate.rs2): Taverley's, wrought iron, with the sound OSRS records
- * (cap1551 t97), and the fence gate on the road from Varrock to the Salve. A player walks through each and back.
+ * (469 t1485, t1489), and the fence gate on the road from Varrock to the Salve. A player walks through each and back.
  */
 
 interface Gate {
@@ -31,7 +31,7 @@ const GATES: Gate[] = [
         open: [1560, 1561],
         near: [2938, 3450],
         beyond: [2932, 3450],
-        sounds: { open: 71, close: 70 },
+        sounds: { open: 71, close: 68 },
     },
     {
         name: 'the one east of Varrock',

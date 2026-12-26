@@ -1,5 +1,6 @@
 import type { Actor } from '@engine/world/actor/actor';
 import type { Interruption } from '@engine/world/actor/interruption';
+import type { Player } from '@engine/world/actor/player/player';
 import { QueueType, TickQueue } from '@engine/world/actor/tick-queue';
 import { createMockActor, flushPromises, track } from '@engine/world/actor/utils/_testing';
 import type { Subject } from 'rxjs';
@@ -216,6 +217,28 @@ describe('TickQueue', () => {
         });
     });
 
+    describe('when the task is BACKGROUND', () => {
+        it.each([
+            ['the actor is delayed', () => isDelayedMock.mockReturnValue(true)],
+            ['a modal interface is open', () => hasModalOpenMock.mockReturnValue(true)],
+            ['nothing has them', () => undefined],
+        ])('should be processed though %s, in its own time, and close nothing', async (_, given) => {
+            given();
+            const task = track(queue.requestTicks({ ticks: 2, type: QueueType.BACKGROUND }));
+
+            // Asked for between ticks, it counts from the coming one
+            queue.tick();
+            queue.tick();
+            await flushPromises();
+            expect(task.resolved).toBe(false);
+
+            queue.tick();
+            await flushPromises();
+            expect(task.resolved).toBe(true);
+            expect(closeAllSlotsMock).not.toHaveBeenCalled();
+        });
+    });
+
     describe('when a modal interface is open', () => {
         beforeEach(() => {
             hasModalOpenMock.mockReturnValue(true);
@@ -252,6 +275,53 @@ describe('TickQueue', () => {
 
                 expect(task.resolved).toBe(true);
             });
+        });
+    });
+
+    describe('when a level is gained in the middle of a batch', () => {
+        const turn = async (): Promise<void> => {
+            queue.tick();
+            await flushPromises();
+        };
+        const levelBox = (isOpen: boolean): void => {
+            Object.assign((actor as Player).interfaceState, { tellsOfALevel: isOpen });
+            Object.assign(actor, { hearsOfALevel: isOpen });
+        };
+
+        it('should have the batch wait while the box stands, and take its turn as soon as it is read', async () => {
+            const next = track(queue.requestTicks({ ticks: 2, type: QueueType.BATCH }));
+            levelBox(true);
+            interrupted.next('interface');
+            for (let ticks = 0; ticks < 6; ticks++) {
+                await turn();
+            }
+            expect([next.resolved, next.rejected]).toEqual([false, false]);
+            levelBox(false);
+            await turn();
+            expect(next.resolved).toBe(true);
+        });
+
+        it('should end other weak work', async () => {
+            const weak = track(queue.requestTicks({ ticks: 2, type: QueueType.WEAK }));
+            levelBox(true);
+            interrupted.next('interface');
+            await flushPromises();
+            expect(weak.rejected).toBe(true);
+        });
+
+        it.each(['movement', 'interaction', 'item'] as const)('should end the batch too by %s, the box open', async reason => {
+            const next = track(queue.requestTicks({ ticks: 2, type: QueueType.BATCH }));
+            levelBox(true);
+            interrupted.next(reason);
+            await flushPromises();
+            expect(next.rejected).toBe(true);
+        });
+
+        it('should end the batch by any other box', async () => {
+            const next = track(queue.requestTicks({ ticks: 2, type: QueueType.BATCH }));
+            interrupted.next('interface');
+            await flushPromises();
+            expect(next.rejected).toBe(true);
         });
     });
 

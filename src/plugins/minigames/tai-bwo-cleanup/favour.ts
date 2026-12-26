@@ -1,5 +1,4 @@
 import { questProgressOf, questStageReached } from '@engine/action/hook/hook-filters';
-import { findQuest } from '@engine/config/config-handler';
 import { setVarbit } from '@engine/util/varbits';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
@@ -60,11 +59,19 @@ const showPoints = (player: Player): void => {
 };
 /** "For those who have completed Jungle Potion there's still plenty to do" (Jagex, 1987): before it the villagers have not come back. */
 const JUNGLE_POTION = 'rs:jungle_potion';
-const areBack = (player: Player): boolean =>
-    !findQuest(JUNGLE_POTION) || questStageReached(questProgressOf(player, JUNGLE_POTION), 'complete');
+export const areBack = (player: Player): boolean => questStageReached(questProgressOf(player, JUNGLE_POTION), 'complete');
+/** Whoever has done it, and has been told by Murcaily what there is to do. Favour won before the quest was asked for is kept until then. */
+export const mayHelp = (player: Player): boolean => areBack(player) && !!cleanupOf(player).told;
 const NOT_THERE = 0;
 const showVillager = (player: Player, villager: Villager): void =>
     setVarbit(player, VILLAGERS[villager], areBack(player) ? HAS_STICKS + (cleanupOf(player).spent[villager] ?? 0) : NOT_THERE);
+
+/** The ten as they are to this player; they come back as Trufitus has his potion. */
+export const villagersReturn = (player: Player): void => {
+    for (const villager of Object.keys(VILLAGERS) as Villager[]) {
+        showVillager(player, villager);
+    }
+};
 
 /** Those in whose client the counter is up. */
 const counting = new WeakSet<Player>();
@@ -108,9 +115,7 @@ export const hasSticks = (player: Player, villager: Villager): boolean => !clean
 const gathering = new WeakSet<Player>();
 /** Shows a player the village as it is to them, and lets the villagers gather sticks again for as long as they are in the world. */
 export const keepVillage = async (player: Player): Promise<void> => {
-    for (const villager of Object.keys(VILLAGERS) as Villager[]) {
-        showVillager(player, villager);
-    }
+    villagersReturn(player);
     if (gathering.has(player)) {
         return;
     }

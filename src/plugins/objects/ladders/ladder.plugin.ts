@@ -1,7 +1,9 @@
 import type { ObjectRef } from '@engine/action/hook/hook-refs';
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
+import { dialogue } from '@engine/world/actor/dialogue';
 import { dialogueAction } from '@engine/world/actor/player/dialogue-action';
 import { Position } from '@engine/world/position';
+import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
 
 const planes = { min: 0, max: 3 };
@@ -181,6 +183,10 @@ const SCRIPT_ARRIVE_DELAYED_IDS = [
     'rs:object/5264',
     // Out of Port Phasmatys' brewery. UNVERIFIED (MR-92): its two ticks, which are the other ladders'. A recording would settle it
     'rs:object/7433',
+    // boardgames_ladderup and boardgames_ladderdown, between the floors of the Games Room's two outer rooms. UNVERIFIED (GR-9): that they go straight up and
+    // down, as the others do: no script and no recording has them. A film of one climbed would settle it
+    'rs:object/4647',
+    'rs:object/4648',
     // ship_ladder and ship_laddertop, between a ship's hold and deck (Lost City 377, ladders.rs2), and the jeweller's
     'rs:object/272',
     'rs:object/273',
@@ -232,6 +238,15 @@ export default {
             ...hook([BROKEN_ID], false),
             // OSRS's words, as Lost City 377 has them (melzars_maze.rs2)
             handler: (({ player }) => void player.sendMessage("The ladder is broken, I can't climb it.")) as objectInteractionActionHandler,
+        },
+        {
+            // ship_laddertop_noclimb, on the decks of the Void Knights' ship: the words are on film (Fac7VhMvGIM, 4:16), by way of Lost City 377's dock_ladder.rs2
+            ...hook(['rs:object/287'], false),
+            handler: (({ player }) =>
+                void dialogue(
+                    [player],
+                    [player => [Mood.neutral, `Hmmm... I don't trust that ladder. I'm not going to climb down it.`]],
+                )) as objectInteractionActionHandler,
         },
         // UNVERIFIED (CW-23): the way down over Falador's west bank can be used from its west side alone, by the cache's own
         // rule, and a wall stands there: nobody up there could come down. Used from beside it instead. How a player of 2006 got

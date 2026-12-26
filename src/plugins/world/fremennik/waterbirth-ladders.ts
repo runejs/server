@@ -11,7 +11,7 @@ const ladder = (id: number, at: Tile, to: Tile): Ladder => ({ id, at, to });
 
 /**
  * The ladders of Waterbirth Island's dungeon, from the room behind its door-supports down to the Dagannoth Kings and back, where
- * each stands in the 435 map and where it sets the player down. These are recorded (OSRS, captures 86, 91, 1057, 1768, 1863 and
+ * each stands in the 435 map and where it sets the player down. These are recorded (OSRS, captures 86, 91, 1057, 1768, 1851, 1863 and
  * 3433).
  */
 const RECORDED: Ladder[] = [
@@ -31,6 +31,9 @@ const RECORDED: Ladder[] = [
     ladder(10221, [1838, 4376, 3], [1838, 4374, 2]),
     ladder(10222, [1838, 4375, 2], [1838, 4378, 3]),
     ladder(10223, [1850, 4386, 2], [1850, 4387, 1]),
+    ladder(10217, [1957, 4371, 0], [1957, 4374, 1]),
+    ladder(10226, [1932, 4378, 1], [1932, 4380, 2]),
+    ladder(10228, [1961, 4391, 2], [1961, 4393, 3]),
     ladder(10230, [1911, 4367, 0], [2900, 4449, 0]),
 ];
 
@@ -54,13 +57,10 @@ const BY_THE_RULE: Ladder[] = [
     ladder(10212, [1863, 4372, 2], [1863, 4370, 1]),
     ladder(10214, [1864, 4389, 1], [1864, 4386, 2]),
     ladder(10216, [1890, 4408, 0], [1890, 4406, 1]),
-    ladder(10217, [1957, 4371, 0], [1957, 4374, 1]),
     ladder(10218, [1957, 4372, 1], [1957, 4370, 0]),
     ladder(10224, [1850, 4385, 1], [1850, 4388, 2]),
     ladder(10225, [1932, 4379, 2], [1932, 4377, 1]),
-    ladder(10226, [1932, 4378, 1], [1932, 4381, 2]),
     ladder(10227, [1961, 4392, 3], [1960, 4391, 2]),
-    ladder(10228, [1961, 4391, 2], [1961, 4393, 3]),
     ladder(10229, [2899, 4449, 0], [1912, 4367, 0]),
 ];
 

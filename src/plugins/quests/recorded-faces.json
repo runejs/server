@@ -1,0 +1,520 @@
+{
+    "black-knights-fortress/fortress-guard.ts": {
+        "player: Yes, but I work here!": ["angry", "469 t3462"],
+        "player: Oh pleeeaaase let me in!": ["sad", "469 t3410"],
+        "npc: Go away. You're getting annoying.": ["angry", "469 t3411"],
+        "player: So what is this uniform?": ["quiz", "469 t3468"],
+        "npc: Well you can see me wearing it. It's an iron chainbody and a medium bronze helm.": ["neutral", "469 t3469"],
+        "player: Hmmm... I wonder if I can make that or get some in the local towns....": ["neutral", "469 t3470"],
+        "npc: What was that you muttered?": ["quiz", "469 t3471"],
+        "player: Oh, nothing important!": ["happy", "469 t3472"],
+        "npc: Get lost. This is private property.": ["angry", "469 t3832"],
+        "npc: Hey! You can't come in here! This is a high security military installation!": ["angry", "469 t2991"],
+        "player: Oh, sorry.": ["sad", "469 t3599"],
+        "npc: Don't let it happen again.": ["angry", "469 t3600"],
+        "player: So who does it belong to?": ["quiz", "469 t3642"],
+        "npc: This fortress belongs to the order of Black Knights known as the Kinshra.": ["neutral", "469 t3643"],
+        "player: Oh. Okay, thanks.": ["neutral", "469 t3644"],
+        "player: I don't care. I'm going in anyway.": ["neutral", "469 t4695"]
+    },
+    "black-knights-fortress/potion.ts": {
+        "npc: It's RUINED! All that work, FIVE years down the drain, who was it! I'll find them and when I do....": ["angry", "469 t6040"],
+        "npc: Erm.. maybe we can save some of it?": ["scared", "469 t6043"],
+        "npc: SAVE some of it? Are you mad!? That cabbage was a normal cabbage, it spoilt the whole thing and now I have to start all over again!": [
+            "angry",
+            "469 t6045"
+        ],
+        "npc: No need to... get upset... you're scaring the cat.": ["scared", "469 t6046"],
+        "npc: 'The CAT'? She's not 'THE CAT'!": ["angry", "469 t6048"],
+        "npc: She's Maemi... aren't you dear....": ["neutral", "469 t6049"],
+        "npc: Purrr....": ["happy", "469 t6050"]
+    },
+    "demon-slayer/aris.ts": {
+        "npc: Hello young one. Cross my palm with silver and the future will be revealed to you.": ["neutral", "1723 t10363"],
+        "player: Ok, but how old are you?": ["neutral", "3219 t10202"],
+        "npc: Count the number of legs on the stools in the Blue Moon inn, and multiply that number by seven.": ["neutral", "3219 t10203"],
+        "player: Er, yeah, whatever.": ["neutral", "3219 t10204"],
+        "npc: Come closer, and listen carefully to what the future holds for you, as I peer into the swirling mists of the crystal ball.": [
+            "happy",
+            "1723 t10369"
+        ],
+        "npc: I can see images forming. I can see you.": ["neutral", "1723 t10370"],
+        "npc: You are holding a very impressive looking sword. I'm sure I recognise that sword...": ["confused", "1723 t10371"],
+        "npc: There is a big dark shadow appearing now.": ["confused", "1723 t10372"],
+        "npc: Aaargh!": ["scared", "1723 t10373"],
+        "player: Are you all right?": ["quiz", "1723 t10374"],
+        "npc: It's Delrith! Delrith is coming!": ["scared", "1723 t10375"],
+        "player: Who's Delrith?": ["scared", "1723 t10376"],
+        "npc: Delrith...": ["sad", "1723 t10377"],
+        "npc: Delrith is a powerful demon.": ["neutral", "1723 t10378"],
+        "npc: Oh! I really hope he didn't see me looking at him through my crystal ball!": ["scared", "1723 t10379"],
+        "npc: He tried to destroy this city 150 years ago. He was stopped just in time by the great hero Wally.": ["sad", "1723 t10380"],
+        "npc: Using his magic sword Silverlight, Wally managed to trap the demon in the stone circle just south of this city.": [
+            "sad",
+            "1723 t10381"
+        ],
+        "npc: Ye gods! Silverlight was the sword you were holding in my vision! You are the one destined to stop the demon this time.": [
+            "shock",
+            "1723 t10382"
+        ],
+        "player: Wally doesn't sound a very heroic name.": ["happy", "1723 t10403"],
+        "npc: Yes I know. Maybe that is why history doesn't remember him. However he was a very great hero.": ["neutral", "1723 t10404"],
+        "npc: It looks like you are going to need to perform similar heroics.": ["neutral", "1723 t10405"],
+        "player: So how did Wally kill Delrith?": ["quiz", "1723 t10408"],
+        "player: How am I meant to fight a demon who can destroy cities?!": ["scared", "1723 t10395"],
+        "npc: If you face Delrith while he is still weak from being summoned, and use the correct weapon, you will not find the task too arduous.": [
+            "neutral",
+            "1723 t10396"
+        ],
+        "npc: Do not fear. If you follow the path of the great hero Wally, then you are sure to defeat the demon.": [
+            "neutral",
+            "1723 t10397"
+        ],
+        "player: Okay, where is he? I'll kill him for you!": ["happy", "1723 t10387"],
+        "npc: Ah, the overconfidence of the young!": ["laugh", "1723 t10388"],
+        "npc: Delrith can't be harmed by ordinary weapons. You must face him using the same weapon that Wally used.": [
+            "neutral",
+            "1723 t10389"
+        ],
+        "player: What is the magical incantation?": ["neutral", "1723 t10465"],
+        "npc: Oh yes, let me think a second...": ["neutral", "1723 t10466"],
+        "player: I think so, yes.": ["happy", "1723 t10474"],
+        "npc: Delrith will come forth from the stone circle again.": ["sad", "1723 t10446"],
+        "npc: I would imagine an evil sorcerer is already starting on the rituals to summon Delrith as we speak.": ["sad", "1723 t10448"],
+        "player: Well I'd better press on with it.": ["neutral", "1843 t9986"],
+        "player: Stop calling me that!": ["angry", "3219 t10129"],
+        "npc: In the scheme of things you are very young.": ["neutral", "3219 t10130"],
+        "player: Oh if it's in the scheme of things that's ok.": ["happy", "3219 t10273"],
+        "npc: You show wisdom for one so young.": ["happy", "3219 t10274"],
+        "npc: How goes the quest?": ["neutral", "1843 t9959"],
+        "player: I found Sir Prysin. Unfortunately I haven't got the sword yet. He's made it complicated for me.": ["sad", "1843 t9960"],
+        "npc: Ok, hurry, we haven't much time.": ["neutral", "1843 t9961"],
+        "npc: Greetings young one.": ["neutral", "3219 t9987"],
+        "npc: You're a hero now. That was a good bit of demonslaying.": ["happy", "3219 t9988"],
+        "player: How do you know I killed it?": ["confused", "3219 t10064"],
+        "npc: You forget. I'm good at knowing things.": ["neutral", "3219 t10065"],
+        "player: Thanks.": ["happy", "3219 t10109"]
+    },
+    "demon-slayer/drain.ts": {
+        "player: OK, I think I've washed the key down into the sewer. I'd better go down and get it!": ["happy", "1723 t10678"]
+    },
+    "demon-slayer/prysin.ts": {
+        "player: I need to find Silverlight.": ["neutral", "1723 t10579"],
+        "npc: What do you need to find that for?": ["neutral", "1723 t10580"],
+        "player: I need it to fight Delrith.": ["neutral", "1723 t10581"],
+        "npc: Delrith? I thought the world was rid of him, thanks to my great-grandfather.": ["neutral", "1723 t10582"],
+        "player: He's back and unfortunately I've got to deal with him.": ["sad", "1723 t10585"],
+        "npc: You don't look up to much. I suppose Silverlight may be good enough to carry you through though.": ["neutral", "1723 t10586"],
+        "npc: Oh I do have it, but it is so powerful that the king made me put it in a special box which needs three different keys to open it. That way it won't fall into the wrong hands.": [
+            "neutral",
+            "1723 t10588"
+        ],
+        "player: So give me the keys!": ["angry", "1723 t10591"],
+        "npc: Um, well, it's not so easy.": ["sad", "1723 t10592"],
+        "npc: I kept one of the keys. I gave the other two to other people for safe keeping.": ["neutral", "1723 t10593"],
+        "npc: I gave the other to the wizard Traiborn.": ["neutral", "1723 t10594"],
+        "npc: Hello, who are you?": ["neutral", "1723 t10572"],
+        "npc: So how are you doing with getting the keys?": ["neutral", "1843 t10046"],
+        "player: I've got all three keys!": ["happy", "1843 t10047"],
+        "npc: Excellent! Now I can give you Silverlight.": ["happy", "1843 t10048"],
+        "npc: That sword belonged to my great-grandfather. Make sure you treat it with respect!": ["neutral", "1843 t10069"],
+        "npc: Now go kill that demon!": ["happy", "1843 t10071"]
+    },
+    "demon-slayer/rovin.ts": {
+        "npc: What are you doing up here? Only the palace guards are allowed up here.": ["angry", "1723 t10619"],
+        "player: Yes, I know, but this is important.": ["neutral", "1723 t10623"],
+        "npc: Ok, I'm listening. Tell me what's so important.": ["neutral", "1723 t10624"],
+        "player: There's a demon who wants to invade the city.": ["neutral", "1723 t10627"],
+        "npc: Is it a powerful demon?": ["neutral", "1723 t10628"],
+        "player: Yes, very.": ["sad", "1723 t10631"],
+        "npc: As good as the palace guards are, I don't know if they're up to taking on a very powerful demon.": ["scared", "1723 t10632"],
+        "player: It's not them who are going to fight the demon, it's me.": ["neutral", "1723 t10635"],
+        "npc: What, all by yourself? How are you going to do that?": ["shock", "1723 t10636"],
+        "player: I'm going to use the powerful sword Silverlight, which I believe you have one of the keys for?": [
+            "neutral",
+            "1723 t10637"
+        ],
+        "npc: Yes, I do. But why should I give it to you?": ["quiz", "1723 t10638"],
+        "player: Sir Prysin said you would give me the key.": ["neutral", "1723 t10641"],
+        "npc: Oh, he did, did he? Well I don't report to Sir Prysin, I report directly to the king!": ["angry", "1723 t10642"],
+        "player: Why did he give you one of the keys then?": ["quiz", "1723 t10646"],
+        "npc: Only because the king ordered him to! The king couldn't get Sir Prysin to part with his precious ancestral sword, but he made him lock it up so he couldn't lose it.": [
+            "laugh",
+            "1723 t10647"
+        ],
+        "npc: I got one key and I think some wizard got another. Now what happened to the third one?": ["quiz", "1723 t10648"],
+        "player: Sir Prysin dropped it down a drain!": ["laugh", "1723 t10649"],
+        "npc: Ha ha ha! The idiot!": ["laugh", "1723 t10650"],
+        "npc: Okay, I'll give you the key, just so that it's you that kills the demon and not Sir Prysin!": ["happy", "1723 t10651"]
+    },
+    "demon-slayer/traiborn.ts": {
+        "npc: Ello young thingummywut.": ["confused", "1843 t9857"],
+        "player: I need to get a key given to you by Sir Prysin.": ["neutral", "1843 t9860"],
+        "npc: Sir Prysin? Who's that? What would I want his key for?": ["confused", "1843 t9861"],
+        "player: Thank you very much.": ["happy", "1843 t9890"],
+        "player: Well, have you got any keys knocking around?": ["neutral", "1843 t9864"],
+        "npc: Now you come to mention it, yes I do have a key. It's in my special closet of valuable stuff. Now how do I get into that?": [
+            "confused",
+            "1843 t9865"
+        ],
+        "npc: I sealed it using one of my magic rituals. So it would make sense that another ritual would open it again.": [
+            "confused",
+            "1843 t9866"
+        ],
+        "player: So do you know what ritual to use?": ["neutral", "1843 t9867"],
+        "npc: Let me think a second.": ["neutral", "1843 t9868"],
+        "npc: Yes a simple drazier style ritual should suffice. Hmm, main problem with that is I'll need 25 sets of bones. Now where am I going to get hold of something like that?": [
+            "confused",
+            "1843 t9869"
+        ],
+        "player: I'll help get the bones for you.": ["neutral", "1843 t9871"],
+        "npc: Ooh that would be very good of you.": ["happy", "1843 t9872"],
+        "player: Okay, I'll speak to you when I've got some bones.": ["neutral", "1843 t9873"],
+        "npc: How are you doing finding bones?": ["confused", "1843 t9878"],
+        "player: I have some bones.": ["happy", "1843 t9879"],
+        "npc: Give 'em here then.": ["confused", "1843 t9880"],
+        "npc: Wings of dark and colour too, Spreading in the morning dew; Locked away I have a key; Return it now, please, unto me.": [
+            "confused",
+            "1843 t9883"
+        ],
+        "npc: Not a problem for a friend of Sir What's-his-face.": ["happy", "1843 t9892"]
+    },
+    "druidic-ritual/kaqemeex.ts": {
+        "npc: Herblore is the skill of working with herbs and other ingredients, to make useful potions and poison.": [
+            "neutral",
+            "3131 t11258"
+        ],
+        "npc: First you will need a vial, which can be found or made with the crafting skill.": ["neutral", "3131 t11259"],
+        "npc: Then you must gather the herbs needed to make the potion you want.": ["neutral", "3131 t11260"],
+        "npc: You must fill your vial with water and add the ingredients you need. There are normally 2 ingredients to each type of potion.": [
+            "neutral",
+            "3131 t11261"
+        ],
+        "npc: Herbs can be found on the ground, and are also dropped by some monsters when you kill them.": ["neutral", "3131 t11264"],
+        "npc: Let's try an example Attack potion: The first ingredient is Guam leaf; the next is Eye of Newt.": ["neutral", "3131 t11265"],
+        "npc: Different potions also require different Herblore levels before you can make them.": ["neutral", "3131 t11267"],
+        "player: Thanks for your help.": ["happy", "3131 t11269"],
+        "player: May I buy a Herblore skillcape, please?": ["quiz", "3131 t11686"],
+        "player: I'm afraid that's too much money for me.": ["sad", "3131 t11802"],
+        "npc: Not at all; there are many other adventurers who would love the opportunity to purchase such a prestigious item. You can find me here if you change your mind.": [
+            "neutral",
+            "3131 t11804"
+        ],
+        "player: Okay, here's 99,000 coins.": ["happy", "3131 t12121"],
+        "player: But, unfortunately, I don't have enough money with me.": ["sad", "3129 t462"],
+        "npc: Well, come back and see me when you do.": ["neutral", "3129 t463"],
+        "npc: Hello again. How is the Herblore going?": ["neutral", "3131 t10468"],
+        "player: Very well, thank you.": ["neutral", "3131 t11148"],
+        "npc: That is good to hear.": ["neutral", "3131 t11149"],
+        "player: Can you explain the fundamentals again?": ["confused", "3131 t11256"],
+        "npc: Indeed I will...": ["neutral", "3131 t11257"],
+        "player: Hello there.": ["neutral", "3131 t10466"]
+    },
+    "druidic-ritual/sanfew.ts": {
+        "npc: What can I do for you young 'un?": ["quiz", "3249 t2421"],
+        "npc: Well, we all make mistakes sometimes.": ["neutral", "3249 t3073"],
+        "player: Have you any more work for me to help reclaim the stone circle?": ["quiz", "3249 t3008"],
+        "npc: Well, not right now I don't think young 'un. In fact, I need to make some more preparations myself for the ritual. Rest assured, if I need any more help I will ask you again.": [
+            "neutral",
+            "3249 t3009"
+        ]
+    },
+    "ernest-the-chicken/oddenstein.ts": {
+        "player: Is this your house?": ["quiz", "3209 t10635"],
+        "npc: No, I'm just one of the tenants. It belongs to the count who lives in the basement.": ["neutral", "3209 t10636"],
+        "player: What does the portal machine do?": ["quiz", "3209 t10546"],
+        "npc: Ah, an interesting question! I believe it should create a rift in the very fabric of space! Opening a portal to some, hitherto undiscovered plane that exists parallel to our own.": [
+            "happy",
+            "3209 t10547"
+        ],
+        "player: Huh?": ["quiz", "3209 t10548"],
+        "npc: It's a teleport machine.": ["happy", "3209 t10549"]
+    },
+    "family-crest/boot.ts": {
+        "player: Hello short person.": ["neutral", "3241 t8021"],
+        "player: Why are you called Boot?": ["quiz", "3241 t8026"],
+        "npc: I'm called Boot, because when I was very young, I used to sleep, in a large boot.": ["neutral", "3241 t8027"],
+        "player: Yeah, great, I didn't want your life story.": ["neutral", "3241 t8028"],
+        "npc: Hello tall person.": ["neutral", "3241 t8018"]
+    },
+    "fight-arena/khazard-barman.ts": {
+        "player: Hello.": ["neutral", "1694 t6292"],
+        "npc: Hi, what can I get you? We have a range of quality brews.": ["happy", "1694 t6294"]
+    },
+    "goblin-diplomacy/aggie.ts": {
+        "player: I don't think I have all the ingredients yet.": ["confused", "3198 t2955"],
+        "player: Thanks.": ["happy", "1694 t1385"],
+        "npc: You're welcome!": ["happy", "1694 t1386"],
+        "npc: You are easily pleased with yourself then. When you need dyes, come to me.": ["shifty", "3198 t4144"],
+        "npc: Oh, you like to call a witch names do you?": ["angry", "3198 t1754"],
+        "npc: That's a fine for insulting a witch. You should learn some respect.": ["neutral", "3198 t1761"],
+        "npc: You should be careful about insulting a witch. You never know what shape you could wake up in.": ["angry", "1718 t9440"],
+        "player: Cool, do you turn people into frogs?": ["happy", "3198 t1625"],
+        "npc: Oh, not for years, but if you meet a talking chicken, you have probably met the professor in the manor north of here. A few years ago it was flying fish. That machine is a menace.": [
+            "neutral",
+            "3198 t1626"
+        ],
+        "player: You mad old witch, you can't help me.": ["angry", "1718 t9439"],
+        "player: Can you make dyes for me please?": ["quiz", "1694 t1364"],
+        "npc: What sort of dye would you like? Red, yellow or blue?": ["quiz", "1694 t1365"],
+        "npc: What can I help you with?": ["happy", "1694 t1360"]
+    },
+    "haunted-mine/points.ts": {
+        "player: I wonder if that cart is anywhere useful now?": ["quiz", "1768 t5364"]
+    },
+    "haunted-mine/ways.ts": {
+        "player: It's kind of dark down here. I should probably find some form of light before going further.": ["neutral", "1846 t5394"]
+    },
+    "haunted-mine/zealot.ts": {
+        "npc: State thy allegiance stranger.": ["angry", "1768 t4972"],
+        "player: I follow the path of Saradomin. Strength through wisdom.": ["happy", "1768 t4993"],
+        "npc: Ah, a wise choice my friend. But if you truly follow Saradomin, what brings you to these evil lands?": [
+            "happy",
+            "1768 t4995"
+        ],
+        "player: I come seeking challenges and quests.": ["neutral", "1768 t4998"],
+        "npc: A noble cause indeed. One that I can sympathise with, for I myself am upon a quest. One that will allow Saradomin to be glorified even in these dark lands.": [
+            "happy",
+            "1768 t4999"
+        ],
+        "player: What quest is that then?": ["quiz", "1768 t5002"],
+        "npc: The mines are also the site where the legendary artefact, the salve amulet, was thought to have been carved from the crystals that grow in the lower levels of the mine.": [
+            "neutral",
+            "1768 t5005"
+        ],
+        "npc: These crystals are thought to be formed by the blessed water of the river Salve as it percolates through the rocks to the lower levels of the mine.": [
+            "happy",
+            "1768 t5006"
+        ],
+        "npc: Saradomin has entrusted me alone with the task of regaining access to the mines, whatever the dangers.": [
+            "neutral",
+            "1768 t5007"
+        ],
+        "player: How can an abandoned mine be dangerous?": ["quiz", "1768 t5008"],
+        "npc: Because the mines are said to be haunted. The crystals and the ridge used to be protected by Zamorak's mage, Treus Dayth.": [
+            "neutral",
+            "1768 t5009"
+        ],
+        "npc: Dayth failed and fell during an incursion by Saradominists, who then made it into the mines and were able to remove a shard of crystal.": [
+            "neutral",
+            "1768 t5010"
+        ],
+        "npc: Further, Zamorak's then ruler upon the land ordered the slaughter of anyone within the mines and that the mines be sealed.": [
+            "neutral",
+            "1768 t5011"
+        ],
+        "player: Is there any other way into the mines?": ["quiz", "1768 t5013"],
+        "npc: Indeed I have found hope that this may be so. By making discreet inquiries I have been led to believe that a second entrance may exist into the mines.": [
+            "happy",
+            "1768 t5014"
+        ],
+        "npc: Further, I have come into possession of a key that will apparently afford entrance to the lower levels of the mines once inside.": [
+            "neutral",
+            "1768 t5015"
+        ],
+        "player: Hello there.": ["neutral", "1768 t4970"]
+    },
+    "imp-catcher/imp-catcher.plugin.ts": {
+        "player: Got any more quests?": ["neutral", "3202 t2281"],
+        "npc: No, everything is good with the world today.": ["neutral", "3202 t2282"],
+        "npc: So you think finding those beads makes you clever, do you?": ["angry", "3202 t5431"],
+        "player: Well yes, actually.": ["happy", "3202 t5434"],
+        "npc: Well you'd better just watch your back, because when you least expect it I'll be there. You shouldn't go sticking your nose into other people's affairs, meddler.": [
+            "angry",
+            "3202 t5435"
+        ]
+    },
+    "jungle-potion/trufitus.ts": {
+        "npc: You should deliver the good news to Bwana Timfraku, Chief of Tai Bwo Wannai. He lives in a raised hut not far from here.": [
+            "neutral",
+            "1102 t14739"
+        ]
+    },
+    "lost-city/adventurers.ts": {
+        "player: Hey, thanks for all the information. It REALLY helped me out in finding the lost city of Zanaris and all.": [
+            "happy",
+            "3174 t2087"
+        ],
+        "npc: Oh please don't say that anymore! If the rest of my party knew I'd helped you they'd probably throw me out and make me walk home by myself!": [
+            "sad",
+            "3174 t2089"
+        ],
+        "npc: So anyway, what have you found out? Where is the fabled Zanaris? Is it all the legends say it is?": ["quiz", "3174 t2090"],
+        "player: You know.... I think I'll keep that to myself.": ["happy", "3174 t2091"],
+        "player: So you didn't find the entrance to Zanaris yet, huh?": ["quiz", "3174 t1952"],
+        "npc: Don't tell me a novice like YOU has found it!": ["angry", "3174 t1954"],
+        "player: Yep. Found it REALLY easily too.": ["neutral", "3174 t1955"],
+        "npc: ...I cannot believe that someone like YOU could find the portal where experienced adventurers such as ourselves could not.": [
+            "confused",
+            "3174 t1956"
+        ],
+        "player: Believe what you want. Enjoy your little camp fire.": ["happy", "3174 t1957"],
+        "npc: I already told you. I'm not talking to you anymore.": ["neutral", "3174 t2275"],
+        "player: ...right.": ["neutral", "3174 t1855"],
+        "npc: Hahaha you're such an amateur!": ["happy", "3174 t1853"],
+        "npc: Go away and play with some cabbage amateur!": ["happy", "3174 t1854"]
+    },
+    "pirates-treasure/luthas.ts": {
+        "npc: Yes, I can sort something out. There's a crate ready to be loaded onto the ship.": ["happy", "1102 t14495"],
+        "npc: You wouldn't believe the demand for bananas from Wydin's shop over in Port Sarim. I think this is the third crate I've shipped him this month..": [
+            "neutral",
+            "1710 t6238"
+        ],
+        "npc: Hello I'm Luthas, I run the banana plantation here.": ["happy", "1102 t14490"],
+        "player: I've filled a crate with bananas.": ["happy", "1710 t6253"],
+        "npc: Well done, here's your payment.": ["happy", "1710 t6254"]
+    },
+    "priest-in-peril/drezel-below.ts": {
+        "player: I've lost my wolfbane dagger.": ["none", "365 t4810"],
+        "npc: Yes I know, but you have no space for a it at the moment so I can't return it to you.": ["neutral", "365 t4812"],
+        "npc: Yes, I know! Luckily for you it washed up on the banks of the Salve earlier! Here, take it again, but please try and be more careful this time.": [
+            "neutral",
+            "365 t4931"
+        ],
+        "npc: It's a family heirloom after all!": ["neutral", "365 t4932"],
+        "player: Thanks for that!": ["neutral", "365 t4933"]
+    },
+    "prince-ali-rescue/ned.ts": {
+        "player: Yes, I would like some rope.": ["neutral", "1718 t8343"],
+        "player: Okay, please sell me some rope.": ["neutral", "1718 t8351"],
+        "player: I have some balls of wool. Could you make me some rope?": ["neutral", "1718 t8376"],
+        "npc: Sure I can.": ["happy", "1718 t8377"]
+    },
+    "romeo-and-juliet/juliet.ts": {
+        "npc: I sat in that cold crypt for ages waiting for Romeo.": ["angry", "3213 t1366"],
+        "npc: That useless fool never showed up.": ["angry", "3213 t1367"],
+        "npc: And all I got was indigestion. I am done with men like him.": ["angry", "3213 t1368"],
+        "npc: Now go away before I call my father!": ["angry", "3213 t1369"]
+    },
+    "romeo-and-juliet/juliets-house.ts": {
+        "npc: I suppose you're quite pleased with yourself now...": ["angry", "3213 t1063"],
+        "npc: Hello, I seem to be getting on really well with that dashing lovely dovely, Romeo. Pity about poor Juliet - she missed out there I reckon!": [
+            "neutral",
+            "3213 t1309"
+        ]
+    },
+    "rune-mysteries/aubury.ts": {
+        "npc: Do you want to buy some runes?": ["happy", "549 t2981"]
+    },
+    "rune-mysteries/duke-horacio.ts": {
+        "npc: Greetings. Welcome to my castle.": ["neutral", "1718 t475"]
+    },
+    "shield-of-arrav/curator.ts": {
+        "npc: Welcome to the museum of Varrock.": ["neutral", "1695 t7592"]
+    },
+    "shield-of-arrav/katrine.ts": {
+        "npc: Have you got those crossbows for me yet?": ["quiz", "1710 t213"],
+        "player: Yes, I have.": ["happy", "1710 t215"],
+        "player: Hey.": ["neutral", "3219 t3683"],
+        "npc: Hey.": ["neutral", "3219 t3684"],
+        "npc: They're just various rogues and thieves.": ["neutral", "3219 t3624"],
+        "player: They don't say a lot...": ["quiz", "3219 t3625"],
+        "npc: Nope.": ["neutral", "3219 t3626"],
+        "player: Teach me to be a top class criminal.": ["neutral", "3219 t3688"]
+    },
+    "the-golem/elissa.ts": {
+        "player: What do you do here?": ["neutral", "90 t7190"],
+        "npc: I'm helping with the dig. I'm an expert on Third Age architecture.": ["neutral", "90 t7191"],
+        "player: What is this place?": ["neutral", "90 t7166"],
+        "npc: In the Third Age, this was a great city. Look at these giant walls! They put Varrock to shame!": ["shifty", "90 t7167"],
+        "player: I don't know, Varrock palace is impressive.": ["neutral", "90 t7171"],
+        "npc: Hmph. I don't think it will look this good when it's been buried in the ground for three thousand years!": [
+            "angry",
+            "90 t7172"
+        ],
+        "player: What happened to the city?": ["quiz", "90 t7181"],
+        "npc: No one knows for sure.": ["shifty", "90 t7183"],
+        "npc: But the Third Age was a time of destruction, when the gods were violently at war.": ["neutral", "90 t7184"],
+        "npc: Many great civilizations were destroyed then.": ["sad", "90 t7185"],
+        "player: I found a letter in the desert with your name on.": ["quiz", "1788 t4122"],
+        "npc: Ah, so you've found the ruins of Uzer.": ["neutral", "1788 t4123"],
+        "npc: I wrote that letter to my late husband when he was exploring there.": ["sad", "3333 t542"],
+        "npc: That was a great city as well, but the museum could only fund one excavation and this one was closer to home.": [
+            "sad",
+            "1788 t4124"
+        ],
+        "npc: Hello there.": ["happy", "90 t7162"]
+    },
+    "the-golem/golem.ts": {
+        "npc: My task is incomplete. You must open the portal so I can defeat the great demon.": ["sad", "1788 t4052"],
+        "npc: Damage... severe... task... incomplete...": ["sad", "1788 t4029"],
+        "player: Shall I try to repair you?": ["quiz", "1788 t4035"],
+        "npc: Repairs... needed...": ["happy", "1788 t4036"],
+        "player: It's okay, the demon is dead!": ["happy", "1788 t4291"],
+        "npc: The demon must be defeated...": ["confused", "1788 t4292"],
+        "player: No, you don't understand. I saw the demon's skeleton. It must have died of its wounds.": ["quiz", "1788 t4293"],
+        "npc: Demon must be defeated! Task incomplete.": ["confused", "1788 t4294"],
+        "npc: Damage repaired...": ["confused", "3333 t379"],
+        "npc: Thank you. My body and mind are fully healed.": ["happy", "3333 t380"],
+        "npc: Now I must complete my task by defeating the great enemy.": ["neutral", "3333 t381"],
+        "player: What enemy?": ["quiz", "3333 t382"],
+        "npc: A great demon. It broke through from its dimension to attack the city.": ["neutral", "3333 t383"],
+        "npc: The golem army was created to fight it. Many were destroyed, but we drove the demon back!": ["neutral", "3333 t384"],
+        "npc: The demon is still wounded. You must open the portal so that I can strike the final blow and complete my task.": [
+            "neutral",
+            "3333 t385"
+        ],
+        "npc: New instructions... Updating program...": ["confused", "1788 t4398"],
+        "npc: Task complete!": ["happy", "1788 t4400"],
+        "npc: Thank you. Now my mind is at rest.": ["happy", "1788 t4401"]
+    },
+    "the-golem/museum.ts": {
+        "player: I'm looking for a statuette recovered from the city of Uzer.": ["neutral", "1788 t4203"],
+        "npc: Ah yes, a very impressive artefact. The people of that city were excellent sculptors.": ["happy", "1788 t4205"],
+        "npc: What do you want it for?": ["quiz", "1788 t4207"]
+    },
+    "the-knights-sword/cupboard.ts": {
+        "npc: HEY! Just WHAT do you THINK you are DOING??? STAY OUT of MY cupboard!": ["angry", "3241 t2180"]
+    },
+    "the-knights-sword/thurgo.ts": {
+        "player: Now that I am so skilled at Smithing, can I buy a Skillcape of Smithing from you?": ["quiz", "3131 t16548"],
+        "player: Sorry, that's too much money.": ["sad", "3131 t16739"],
+        "npc: Too much money? A smith of your calibre should be able to make that amount in an hour!": ["quiz", "3131 t16740"],
+        "player: Of course I'll pay you.": ["happy", "3131 t16830"]
+    },
+    "the-restless-ghost/aereck.ts": {
+        "npc: Thank you for getting rid of that awful ghost for me! May Saradomin always smile upon you!": ["happy", "1858 t32593"]
+    },
+    "the-restless-ghost/urhney.ts": {
+        "player: Well, that's friendly.": ["neutral", "3174 t754"],
+        "npc: I SAID go AWAY.": ["angry", "3174 t755"],
+        "player: Okay, okay... sheesh, what a grouch.": ["neutral", "3174 t756"],
+        "player: I've come to repossess your house.": ["neutral", "3174 t808"],
+        "npc: Under what grounds???": ["shock", "3174 t809"],
+        "player: Repeated failure on mortgage repayments.": ["neutral", "3174 t925"],
+        "npc: What?": ["angry", "3174 t926"],
+        "npc: But... I don't have a mortgage! I built this house myself!": ["angry", "3174 t927"],
+        "player: Sorry. I must have got the wrong address. All the houses look the same around here.": ["neutral", "3174 t928"],
+        "npc: What? What houses? What ARE you talking about???": ["angry", "3174 t929"],
+        "player: Never mind.": ["neutral", "3174 t930"],
+        "player: I don't know. I just wanted this house...": ["sad", "3174 t1039"],
+        "npc: Oh... go away and stop wasting my time!": ["angry", "3174 t1040"],
+        "player: I've lost the Amulet of Ghostspeak.": ["happy", "101 t22496"],
+        "npc: How careless can you get? Those things aren't easy to come by you know! It's a good job I've got a spare.": [
+            "angry",
+            "101 t22498"
+        ],
+        "npc: Be more careful this time.": ["angry", "101 t22500"],
+        "player: Okay, I'll try to be.": ["neutral", "3174 t1086"],
+        "npc: Go away! I'm meditating!": ["angry", "101 t22492"]
+    },
+    "vampire-slayer/harlow.ts": {
+        "player: No, you've had enough.": ["neutral", "1723 t12427"],
+        "player: Morgan needs your help!": ["shock", "1723 t12430"],
+        "npc: Morgan you shhay..?": ["confused", "1723 t12431"],
+        "npc: Buy me a beer... then I'll teash you what you need to know...": ["confused", "1723 t12433"],
+        "player: But this is your friend Morgan we're talking about!": ["shock", "1723 t12434"],
+        "npc: Buy ush a drink anyway...": ["confused", "1723 t12435"],
+        "player: Here you go.": ["happy", "1723 t12445"],
+        "npc: Cheersh matey...": ["confused", "1723 t12448"],
+        "player: Thank you very much!": ["happy", "1723 t12459"],
+        "npc: Buy me a drrink pleassh...": ["confused", "1723 t12424"]
+    },
+    "vampire-slayer/morgan.ts": {
+        "player: I'll look him up then.": ["neutral", "1718 t8089"],
+        "npc: Please please help us, bold adventurer!": ["shock", "1718 t8071"],
+        "player: What's the problem?": ["quiz", "1718 t8081"],
+        "player: Okay, I'm up for an adventure.": ["neutral", "1718 t8086"],
+        "npc: How are you doing with the quest?": ["quiz", "1718 t8230"]
+    }
+}

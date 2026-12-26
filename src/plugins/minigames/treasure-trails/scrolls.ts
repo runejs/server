@@ -57,7 +57,7 @@ export interface Scroll {
     /** What it says, line by line (a long one is wrapped), or the widget that is its map. */
     text?: string[];
     map?: number;
-    /** Where the next one is: in one object, under the ground (as this casket), or with somebody. */
+    /** Where the next one is: in one object, under the ground (as this casket). */
     search?: Tile & {
         object: number;
         lock?: Lock;
@@ -68,7 +68,8 @@ export interface Scroll {
     };
     dig?: Tile;
     casket?: number;
-    talk?: { npc: string; mood?: string; line?: string; box: string; challenge?: Challenge; puzzle?: Puzzle };
+    /** Or with somebody: by every form a player may see of them (Gabooty with his trading sticks, and without). */
+    talk?: { npc: string | string[]; mood?: string; line?: string; box: string; challenge?: Challenge; puzzle?: Puzzle };
     /** Coordinates: the spade finds nothing without sextant, watch and chart. */
     sextant?: boolean;
     /** Who comes when it is dug for, and must be beaten first. */
