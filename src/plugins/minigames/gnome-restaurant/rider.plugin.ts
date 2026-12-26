@@ -7,7 +7,7 @@ import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { schedule } from '@engine/world/task';
-import { landingBy } from '@plugins/combat/core/squares';
+import { freeTileAround } from '@plugins/combat/core/squares';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { plainTalk } from '@plugins/npcs/talk/plain-talk';
 import { Mood } from '@plugins/quests/mesanim';
@@ -87,7 +87,7 @@ const bring = async (player: Player): Promise<void> => {
     await schedule(FINDS_AFTER);
     const until = activeWorld.currentTick + GIVES_UP_AFTER;
     while (activeWorld.currentTick < until && isOnline(player)) {
-        const at = landingBy(player, player.position, COMES_IN.from, COMES_IN.to);
+        const at = freeTileAround(player, player.position, COMES_IN.from, COMES_IN.to);
         if (!at) {
             await schedule(1);
             continue;
