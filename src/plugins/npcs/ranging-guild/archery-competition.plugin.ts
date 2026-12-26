@@ -372,7 +372,7 @@ const talkToJudge: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:ranging_guild_archery_competition',
     hooks: [
-        { type: 'npc_interaction', npcs: JUDGE, options: 'talk-to', walkTo: true, handler: talkToJudge },
+        { type: 'npc_interaction', npcs: JUDGE, options: 'talk-to', priority: -20, mayPass: true, walkTo: true, handler: talkToJudge },
         {
             type: 'object_interaction',
             objectIds: TARGET,
