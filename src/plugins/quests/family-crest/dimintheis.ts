@@ -4,7 +4,7 @@ import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/acto
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
-import { CREST, GAUNTLETS, QUEST_ID, STEEL_GAUNTLETS, Stage, carries, isDone, setStage, stageOf, stateOf } from './stages';
+import { CREST, GAUNTLETS, QUEST_ID, STEEL_GAUNTLETS, Stage, carries, carriesOrBanks, isDone, setStage, stageOf, stateOf } from './stages';
 
 /**
  * Dimintheis Fitzharmon, in the slums of Varrock: crest_dimintheis.rs2.
@@ -172,7 +172,7 @@ const talkOf = (player: Player): DialogueTree => {
 const gratitude = (player: Player): DialogueTree => {
     const { gauntlets } = stateOf(player);
     const lost = gauntlets ? GAUNTLETS[gauntlets] : STEEL_GAUNTLETS;
-    const hasThem = carries(player, lost) || player.bank.some(item => item?.itemId === gameId(lost)) || player.isItemEquipped(lost);
+    const hasThem = carriesOrBanks(player, lost) || player.isItemEquipped(lost);
     const thanks: DialogueTree = [
         dimintheis => [
             Mood.happy,
