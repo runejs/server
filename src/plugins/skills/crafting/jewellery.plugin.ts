@@ -68,15 +68,32 @@ const atFurnace = (player: Player): void => {
     player.playSound(data.sounds.furnace);
 };
 
-const canCast = (player: Player, row: Row, piece: Piece): boolean =>
-    holds(player, row.mould) && holds(player, piece.gem) && player.inventory.has(gameId('rs:gold_bar'));
+const GOLD_BAR = 'rs:gold_bar';
+/** Family Crest's gold, and the two pieces that are made of it. */
+const PERFECT_GOLD_BAR = 'rs:perfect_gold_bar';
+const OF_PERFECT_GOLD: Record<string, string> = { 'rs:ruby_ring': 'rs:perfect_ring', 'rs:ruby_necklace': 'rs:perfect_necklace' };
 
-/** One piece: a gold bar and its gem into it, or false when the bar, the gem or the mould has run out. */
+const canCast = (player: Player, row: Row, piece: Piece): boolean =>
+    holds(player, row.mould) && holds(player, piece.gem) && (holds(player, GOLD_BAR) || holds(player, PERFECT_GOLD_BAR));
+
+/**
+ * One piece: a gold bar and its gem into it, or false when the bar, the gem or the mould has run out, and after one of perfect gold. A bar of
+ * that goes before an ordinary one, whatever was clicked, and nothing is said of the piece (Lost City 377, crafting_gold, tried in Old School).
+ */
 const castOnce = (player: Player, row: Row, piece: Piece): boolean => {
     if (!canCast(player, row, piece)) {
         return false;
     }
-    player.removeFirstItem(gameId('rs:gold_bar'));
+    if (holds(player, PERFECT_GOLD_BAR)) {
+        player.removeFirstItem(gameId(PERFECT_GOLD_BAR));
+        if (piece.gem) {
+            player.removeFirstItem(gameId(piece.gem));
+        }
+        player.giveItem(OF_PERFECT_GOLD[piece.product] ?? piece.product);
+        player.skills.addExp('crafting', piece.xp);
+        return false;
+    }
+    player.removeFirstItem(gameId(GOLD_BAR));
     if (piece.gem) {
         player.removeFirstItem(gameId(piece.gem));
     }
@@ -192,7 +209,7 @@ export default {
         {
             type: 'item_on_object',
             objectIds: furnacesToUse,
-            itemIds: 'rs:gold_bar',
+            itemIds: [GOLD_BAR, PERFECT_GOLD_BAR],
             walkTo: true,
             handler: openJewellery,
         },

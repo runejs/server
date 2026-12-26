@@ -121,8 +121,6 @@ const QUEST_DOORS: QuestDoor[] = [
         },
         opens: { from: 'beyond', leaf: { left: 3391, right: 3390, leftOpen: 3393, rightOpen: 3392 }, sound: WALL_TURNS },
     },
-    // Family Crest: the doors of the mine that its levers open
-    { objects: [2427, 2429, 2430, 2431], refuses: 'This door is locked.' },
     // Heroes' Quest: the guild, the Black Arm's house in Brimhaven, Scarface Pete's mansion and the kitchen beside it
     {
         objects: [2624, 2625],

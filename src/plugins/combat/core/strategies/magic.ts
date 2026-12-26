@@ -89,6 +89,7 @@ const strike = async (caster: Player, target: Actor, spell: CombatSpell): Promis
     const hit = await resolveSwing(caster, target, playerMagicRoll(caster, spellMaxHit(caster, spell)), 'magic', delay, {
         spell: spell.key,
     });
+    hit.spell = spell.key;
     // An NPC blocks as the spell comes in, whether it lands or splashes (recorded)
     if (isNpc(target)) {
         showBlock(target, landingCycles);

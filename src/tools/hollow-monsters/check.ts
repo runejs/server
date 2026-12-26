@@ -1,12 +1,12 @@
 import { readFileSync, writeFileSync } from 'fs';
 import { join, resolve } from 'path';
-import { findNpc, npcSpawns } from '@engine/config/config-handler';
+import { findNpc, npcMap, npcSpawns } from '@engine/config/config-handler';
 import { loadNpcSpawnConfigurations } from '@engine/config/npc-spawn-config';
 import { logger } from '@runejs/common';
 import { loadServerConfiguration } from '@server/game/game-server';
 import { type Dead, type KnownDead, extended, notKnown, trimmed, written } from '../dead-clicks/known';
 import { type KnownDropless, leavesBonesAlone, stillDropless, unexplained, writtenDropless } from './dropless';
-import { type Field, missingOf } from './monsters';
+import { type Field, isAttackable, missingOf, offItsLevel } from './monsters';
 import { attackable, monsterReader } from './spawned';
 
 /**
@@ -16,7 +16,8 @@ import { attackable, monsterReader } from './spawned';
  *
  * One that drops nothing at all needs a reason, written by a person: in its own config if that is right (___nothing), or in
  * known-dropless.json if its drops are still to come. One that leaves bones or ashes alone needs one in known-bones-only.json: so no
- * import loses a table unseen.
+ * import loses a table unseen. One whose numbers do not make the level our cache shows, spawned or not, needs one in known-levels.json: so none
+ * comes in with the numbers of a later year unseen.
  *
  * --trim takes out what is filled in by now. It can add nothing, keeps a monster this checkout does not spawn (a branch's,
  * before its merge) while it lacks it still, and writes the file only when something goes.
@@ -27,6 +28,7 @@ import { attackable, monsterReader } from './spawned';
 const KNOWN_HOLLOW = join('src', 'tools', 'hollow-monsters', 'known-hollow.json');
 const KNOWN_DROPLESS = join('src', 'tools', 'hollow-monsters', 'known-dropless.json');
 const KNOWN_BONES_ONLY = join('src', 'tools', 'hollow-monsters', 'known-bones-only.json');
+const KNOWN_LEVELS = join('src', 'tools', 'hollow-monsters', 'known-levels.json');
 const NO_FIGHT = 'fight';
 const NO_DROPS: Field = 'drops';
 
@@ -57,6 +59,15 @@ const main = async (): Promise<number> => {
     const bonesOnly: KnownDropless = JSON.parse(readFileSync(KNOWN_BONES_ONLY, 'utf8'));
     const leavesBones = (key: string): boolean => leavesBonesAlone(findNpc(key)?.dropTable ?? []);
 
+    const levels: KnownDropless = JSON.parse(readFileSync(KNOWN_LEVELS, 'utf8'));
+    const read = monsterReader();
+    const offLevel = new Map(
+        Object.keys(npcMap)
+            .filter(isAttackable)
+            .map(key => [key, read(key)] as const)
+            .filter(([, monster]) => monster && offItsLevel(monster)),
+    );
+
     let list = known;
     if (process.argv.includes('--trim')) {
         const keys = new Set(hollow.map(({ id, option }) => `${id}|${option}`));
@@ -72,6 +83,11 @@ const main = async (): Promise<number> => {
         console.log(`With bones alone: ${Object.values(bones).flat().length} left.`);
         if (writtenDropless(bones) !== writtenDropless(bonesOnly)) {
             writeFileSync(KNOWN_BONES_ONLY, writtenDropless(bones));
+        }
+        const off = stillDropless(levels, key => offLevel.has(key));
+        console.log(`Off their level: ${Object.values(off).flat().length} left.`);
+        if (writtenDropless(off) !== writtenDropless(levels)) {
+            writeFileSync(KNOWN_LEVELS, writtenDropless(off));
         }
     }
     const added = notKnown(hollow, known);
@@ -98,7 +114,17 @@ const main = async (): Promise<number> => {
             `Leave bones alone, and nobody says why: ${bare.length}. Give each its drops, or a reason (known-bones-only.json):\n${lines}`,
         );
     }
-    return silent.length || bare.length || (added.length && !process.argv.includes('--add')) ? 1 : 0;
+    const odd = unexplained(offLevel.keys(), levels);
+    if (odd.length) {
+        const lines = odd.map(
+            key =>
+                `  ${key} (${offLevel.get(key)!.name}): level ${offLevel.get(key)!.level}, its numbers make ${offLevel.get(key)!.statsMake}`,
+        );
+        console.log(
+            `Off the cache's level, and nobody says why: ${odd.length}. Give each the numbers of 2006, or a reason (known-levels.json):\n${lines.join('\n')}`,
+        );
+    }
+    return silent.length || bare.length || odd.length || (added.length && !process.argv.includes('--add')) ? 1 : 0;
 };
 
 main().then(
