@@ -117,9 +117,13 @@ describe('Deposit X and Withdraw X', () => {
 
     /** What the client has in the place of the side tabs, and in the tab chosen. */
     const side = async (tab: number): Promise<[number | null, number | null]> => {
-        await player.openTab(tab);
+        // The client has no tab to open where the server has put nothing
+        const opens = await player.openTab(tab).then(
+            () => true,
+            () => false,
+        );
         await time.advance(1);
-        const shown = ((await player.interfaces()).widgets.tabArea ?? []).filter(({ visible }) => visible);
+        const shown = opens ? ((await player.interfaces()).widgets.tabArea ?? []).filter(({ visible }) => visible) : [];
         return [(await player.look(0)).interfaces.tabArea, shown.length ? shown[0].id >> 16 : null];
     };
 
