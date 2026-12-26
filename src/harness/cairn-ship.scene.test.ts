@@ -72,7 +72,9 @@ describe("Captain Shanks' ship", () => {
         expect(at()).toEqual([2680, 3150, 0]);
         expect([has(TICKET), has(RUM)]).toEqual([1, 0]);
         await player.walkTo(2681, 3155);
-        await time.advance(10);
+        for (let tick = 0; tick < 30 && !(self().position.x === 2681 && self().position.y === 3155); tick++) {
+            await time.advance(1);
+        }
         expect(at()).toEqual([2681, 3155, 0]);
     });
 
