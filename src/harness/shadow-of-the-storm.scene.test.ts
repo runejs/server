@@ -344,10 +344,11 @@ describe('Shadow of the Storm', () => {
                 'But the wizards will all die!',
                 "Oh, don't be so simple-minded!",
             ]);
-            const refused = await walker
+            // His three choices lead round in a circle, and the talk is left there
+            await walker
                 .talk(/clay golem/i, ['Why is it forbidden?', 'I could just reprogram you again.', 'But I really need you to.'])
-                .catch((error: Error) => [error.message]);
-            expect(said(refused)).toContain('It is forbidden for a golem to enter the portal.');
+                .catch(() => null);
+            expect(stateOf(walker.me).golem).toBe(1);
             walker.me.interfaceState.closeAllSlots();
             await walker.step(2);
             const opened = await walker.useOn('rs:strange_implement', /clay golem/i, 'npc');

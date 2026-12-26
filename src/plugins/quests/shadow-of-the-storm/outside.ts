@@ -75,7 +75,7 @@ export const isInTemple = async (player: Player): Promise<void> => {
     }
 };
 
-const STORM = { overlay: 296, shake: 3, sound: 'rs:sound/sandstorm' };
+const STORM = { overlay: 296, shake: 3, sound: 'rs:sound/agrith_sandstorm' };
 const isUpThere = new WeakSet<Player>();
 
 /** For as long as the player is in Uzer: 572 t1239, 3333 t2237, a tick after they have come up. */
