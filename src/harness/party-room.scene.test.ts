@@ -3,7 +3,7 @@ import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { itemsHeldBy } from '@plugins/world/held-items';
 import { CHEST_SIDE, CHEST_WINDOW, partyChest } from '@plugins/world/party-room/chest';
-import { KNIGHT } from '@plugins/world/party-room/knights';
+import { KNIGHT, PETE } from '@plugins/world/party-room/knights';
 import { worldFile } from '@plugins/world/world-file';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Observation } from './clock';
@@ -208,5 +208,28 @@ describe('the Party Room', () => {
         await comesDown(480);
         expect(ever.size).toBe(200);
         expect(balloons()).toHaveLength(0);
+    }, 600_000);
+
+    it('has Pete go to the chest every ten minutes, lift its lid and throw out what is no good', async () => {
+        const chest = partyChest();
+        const rubbish = gameId('rs:bronze_dagger');
+        chest.receive([{ itemId: rubbish, amount: 1 }], chest.number(), 'the scene');
+        const [pete] = scene.world.findNpcsByKey(PETE);
+        await q.goTo({ x: 2733, y: 3472 });
+        const said: { tick: number; text: string; stood: string }[] = [];
+        for (let tick = 0; tick < 1_100 && said.length < 2; tick++) {
+            const { observations } = await time.advance(1);
+            const words = observations.filter(({ type, index }) => type === 'npc.chat' && index === pete.worldIndex);
+            said.push(...words.map(({ text }) => ({ tick, text: String(text), stood: `${pete.position.x},${pete.position.y}` })));
+        }
+        const [looks, judges] = said;
+        expect(looks).toMatchObject({ text: "Right, let's have a look.", stood: '2730,3470' });
+        expect([judges.tick - looks.tick, judges.stood]).toEqual([7, '2730,3470']);
+        expect(['No good!', 'Tut tut!', 'Reject!', 'Chaff!', 'Pfft!']).toContain(judges.text);
+        await time.advance(1);
+        const { entities, groundItems } = await player.look(8);
+        expect(entities.some(({ type, id, at }) => type === 'object' && id === 2418 && at.x === CHEST.x && at.y === CHEST.y)).toBe(true);
+        expect(groundItems.some(({ id }) => id === rubbish)).toBe(true);
+        expect(chest.items.some(item => item?.itemId === rubbish)).toBe(false);
     }, 600_000);
 });

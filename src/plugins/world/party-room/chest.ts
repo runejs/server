@@ -7,6 +7,7 @@ import { random, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { withItemAmount } from '@engine/world/actor/player/item-amount';
 import type { Player } from '@engine/world/actor/player/player';
+import type { WorldInstance } from '@engine/world/instances';
 import { type Item, sameData } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import type { Position } from '@engine/world/position';
@@ -132,6 +133,21 @@ const turnsLid =
     };
 export const opensLid = turnsLid(LID.open, OPENS);
 export const shutsLid = turnsLid(LID.shut, SHUTS);
+
+/** Lifts it for somebody who is no player, for so many ticks. Whether it was shut. */
+export const liftsLid = ({ instance }: { instance: WorldInstance }, at: Position, stays: number): boolean => {
+    if (instance.getTileModifications(at).mods.spawnedObjects.some(({ objectId }) => objectId === LID.open)) {
+        return false;
+    }
+    const { filestoreLandscapeObjects } = activeWorld.chunkManager.getChunkForWorldPosition(at);
+    const shut = [...filestoreLandscapeObjects.values()].find(
+        ({ objectId, x, y, level }) => objectId === LID.shut && x === at.x && y === at.y && level === at.level,
+    );
+    if (shut) {
+        void instance.replaceGameObject(LID.open, shut, stays);
+    }
+    return shut !== undefined;
+};
 
 export const openWindow: objectInteractionActionHandler = ({ player }) => {
     player.interfaceState.openWidget(CHEST_WINDOW.widgetId, { slot: 'screen', multi: true });
