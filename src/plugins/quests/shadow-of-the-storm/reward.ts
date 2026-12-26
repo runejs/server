@@ -1,6 +1,7 @@
 import { type DialogueTree, dialogue, execute, leadTo, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import { type Chosen, DARKLIGHT, QUEST_ID, Stage, stageOf, stateOf, update } from './stages';
+import { setLostSword } from '@plugins/quests/demon-slayer/stages';
+import { type Chosen, DARKLIGHT, QUEST_ID, Stage, isDone, stageOf, stateOf, update } from './stages';
 
 /**
  * The end: Silverlight has become Darklight, and its power goes into one skill (572 t1419 to 1434, 3333 t2490 to 2499). The skills are
@@ -64,3 +65,10 @@ export const choosesSkill = async (player: Player, isAskedAgain = false): Promis
     update(player, { skill: picked });
     player.setQuestProgress(QUEST_ID, 'complete');
 };
+
+/**
+ * "You can also buy the Darklight sword from Sir Prysin for 1k after the quest" (tip.it, 22 September 2006).
+ *
+ * UNVERIFIED (CQ-110 m): his words, which are those for a lost Silverlight with the other name; no source has them.
+ */
+setLostSword(player => (isDone(player) ? { itemKey: DARKLIGHT, name: 'Darklight', price: 1000 } : null));

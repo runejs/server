@@ -20,6 +20,7 @@ import {
     Stage,
     TRAIBORN_KEY,
     carries,
+    lostSwordOf,
     ownsSilverlight,
     setStage,
     stageOf,
@@ -55,8 +56,6 @@ const OPENING_DELAY = 19;
 const UNLOCK_SOUND = 'rs:sound/cupboard_open';
 const CASE_SOUND = 'rs:sound/casket_open';
 const SWORD_SOUND = 'rs:sound/equip_silverlight';
-/** 2004scape's price for another Silverlight, after the quest. */
-const SILVERLIGHT_PRICE = 500;
 
 type Label =
     | 'aris'
@@ -368,6 +367,7 @@ const sortedDemon = (player: Player): DialogueTree => {
 
 /** After the quest: 2004scape's lines, with its price for another Silverlight. */
 const wellDone = (player: Player): DialogueTree => {
+    const { itemKey, name, price } = lostSwordOf(player);
     const boast: DialogueTree = [
         player => [Mood.neutral, `Yes, that's right.`],
         prysin => [Mood.happy, `A good job well done.`],
@@ -381,12 +381,12 @@ const wellDone = (player: Player): DialogueTree => {
         options => [
             `Yes, that's right.`,
             boast,
-            `Yes, although I'm afraid I've lost Silverlight.`,
+            `Yes, although I'm afraid I've lost ${name}.`,
             [
-                player => [Mood.neutral, `Yes, although I'm afraid I've lost Silverlight.`],
+                player => [Mood.neutral, `Yes, although I'm afraid I've lost ${name}.`],
                 prysin => [
                     Mood.angry,
-                    `Yes, news of your carelessness is as widespread as news of your victory. Fortunately for you, Silverlight has come back into my possession.`,
+                    `Yes, news of your carelessness is as widespread as news of your victory. Fortunately for you, ${name} has come back into my possession.`,
                 ],
                 options => [
                     `Phew, that's a relief!`,
@@ -400,7 +400,7 @@ const wellDone = (player: Player): DialogueTree => {
                         ],
                         prysin => [
                             Mood.neutral,
-                            `If you wish to make use of Silverlight again, it will cost you 500 gold pieces. Maybe that will encourage you to look after it.`,
+                            `If you wish to make use of ${name} again, it will cost you ${price} gold pieces. Maybe that will encourage you to look after it.`,
                         ],
                         options => [
                             `No way, it's not worth that much.`,
@@ -408,12 +408,12 @@ const wellDone = (player: Player): DialogueTree => {
                             `Okay, I'll pay.`,
                             [
                                 player => [Mood.neutral, `Okay, I'll pay.`],
-                                ...(coinsHeld(player) >= SILVERLIGHT_PRICE
+                                ...(coinsHeld(player) >= price
                                     ? [
                                           execute(() => {
-                                              if (coinsHeld(player) >= SILVERLIGHT_PRICE && !ownsSilverlight(player)) {
-                                                  payCoins(player, SILVERLIGHT_PRICE);
-                                                  giveOrDrop(player, { itemId: gameId(SILVERLIGHT), amount: 1 });
+                                              if (coinsHeld(player) >= price && !ownsSilverlight(player)) {
+                                                  payCoins(player, price);
+                                                  giveOrDrop(player, { itemId: gameId(itemKey), amount: 1 });
                                               }
                                           }),
                                           prysin => [Mood.neutral, `May you make good use of it.`],
