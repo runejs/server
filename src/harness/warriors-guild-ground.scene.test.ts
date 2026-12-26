@@ -11,6 +11,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { quester } from './util/quester';
 
 /**
@@ -235,8 +236,12 @@ describe("the Warriors' Guild's ground floor", () => {
             expect(armour()?.key).toBe(`rs:animated_${metal}_armour`);
             const suit = armour()!;
             setHitpoints(suit, 1);
-            // It may run for the corner at a blow, and again at a later one: as long as that takes
-            await q.until(() => !armour(), 250);
+            await q.until(() => !armour(), 60);
+            // One that ran for the corner may come back to the other side of the animator, and stand there: then it is gone after
+            for (let blow = 0; blow < 10 && armour(); blow++) {
+                await clickInView(player, time, `npc:${suit.worldIndex}`, 'Attack');
+                await q.until(() => !armour(), 25);
+            }
             const { target, laidLow } = combatStateOf(suit);
             const how = `it is at ${suit.position.key}, after the player: ${target === q.me()}, running: ${laidLow}`;
             expect(armour() && how).toBeUndefined();

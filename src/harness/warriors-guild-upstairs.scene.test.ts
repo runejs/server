@@ -275,6 +275,8 @@ describe("the Warriors' Guild's first floor", () => {
         dice.mockRestore();
         q.me().setRunEnergy(1_000);
         const seen = await q.until(() => kegsOf(q.me()) === 0, 40);
+        // They come down between two ticks, and it is told in the next
+        seen.push(...(await time.advance(1)).observations);
         expect(lines(seen)).toContain('Some of the barrels hit you on their way to the floor.');
         await time.advance(1);
         const hurt = before.left - hitpointsOf(q.me());
