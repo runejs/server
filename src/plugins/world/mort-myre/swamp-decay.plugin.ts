@@ -7,6 +7,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
 import { blockAnimationFor } from '@plugins/combat/core/attack-styles';
 import { dealDamage } from '@plugins/combat/core/hits';
+import { timerTicks } from '@plugins/world/place-timer';
 
 /**
  * Mort Myre's decay (Lost City 377's swamp_decay.rs2, and the OSRS wiki's page on it, word for word the same): every two
@@ -66,7 +67,7 @@ const startCounting = async (player: Player): Promise<void> => {
     counting.set(player, run);
     try {
         do {
-            await player.tickQueue.requestTicks({ ticks: DECAY_TICKS });
+            await timerTicks(player, DECAY_TICKS);
         } while (counting.get(player) === run && decay(player));
     } catch {
         // Logged out
