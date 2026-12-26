@@ -84,7 +84,7 @@ describe('a farm, when the server is started anew', () => {
         const player = {
             username: 'farmer',
             passwordHash: '',
-            position: { x: 3052, y: 3304, level: 0 },
+            savedPosition: { x: 3052, y: 3304, level: 0 },
             loginDate: new Date(SUMMER),
             lastAddress: '',
             rights: 0,
