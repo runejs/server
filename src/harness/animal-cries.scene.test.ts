@@ -1,3 +1,4 @@
+import { SeededRandomSource } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -11,6 +12,7 @@ describe('animals by themselves', () => {
     let time: Lockstep;
     const said: Record<string, { tick: number; words: string }[]> = {};
     const sounds: { tick: number; id: unknown }[] = [];
+    let vulture: Npc;
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 76 });
@@ -28,6 +30,7 @@ describe('animals by themselves', () => {
                 return say(words);
             });
         }
+        vulture = await scene.spawnNpc('rs:vulture:3675', { x: FIELD.x + 3, y: FIELD.y + 3 });
         scene.placePlayer({ at: FIELD });
         ({ time } = await scene.begin());
         for (let tick = 0; tick < TICKS; tick++) {
@@ -70,5 +73,24 @@ describe('animals by themselves', () => {
 
     it('lets each be heard', () => {
         expect(new Set(sounds.map(({ id }) => id))).toEqual(new Set([3044, 413, 412]));
+    });
+
+    it('has a vulture take off and land, the other bird a tick after the movement', async () => {
+        const moves = jest.spyOn(vulture, 'playAnimation');
+        // Every look finds it is time
+        const dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0);
+        const seen: { moves: unknown[]; id: number }[] = [];
+        for (let tick = 0; tick < 60; tick++) {
+            moves.mockClear();
+            await time.advance(1);
+            seen.push({ moves: moves.mock.calls.map(([movement]) => (movement as { id: number }).id), id: vulture.id });
+        }
+        dice.mockRestore();
+        const up = seen.findIndex(({ moves: [first] }) => first === 2022);
+        expect(up).toBeGreaterThanOrEqual(0);
+        expect([seen[up].id, seen[up + 1].id]).toEqual([3675, 3676]);
+        const down = seen.findIndex(({ moves: [first] }, tick) => tick > up && first === 2023);
+        expect(down).toBeGreaterThan(up);
+        expect([seen[down].id, seen[down + 1].id]).toEqual([3676, 3675]);
     });
 });
