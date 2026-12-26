@@ -2,6 +2,7 @@ import type { npcInitActionHandler } from '@engine/action/pipe/npc-init.action';
 import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
+import type { TalkHook } from './talk/plain-talk';
 
 /** What the people of a camp have in common: they go on with what they do, whoever is there. */
 
@@ -24,7 +25,7 @@ export const byItself =
     };
 
 /** Talk-to with one who does not turn to the player; a quest that speaks through them answers alone. */
-export const unturned = (npcs: string | string[], handler: NpcInteractionActionHook['handler']): NpcInteractionActionHook => ({
+export const unturned = (npcs: string | string[], handler: NpcInteractionActionHook['handler']): TalkHook => ({
     type: 'npc_interaction',
     npcs,
     options: 'talk-to',
