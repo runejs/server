@@ -12,7 +12,7 @@ it.each([
 ])('a number typed is read with its sign: %d', (typed, read) => {
     const next = jest.fn();
     const buffer = new ByteBuffer(4);
-    buffer.writeInt32BE(typed);
+    buffer.put(typed, 'int');
     packet.handler({ numericInputEvent: { next } } as unknown as Player, { packetId: 238, packetSize: 4, buffer });
     expect(next).toHaveBeenCalledWith(read);
 });
