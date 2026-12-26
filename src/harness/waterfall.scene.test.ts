@@ -331,6 +331,7 @@ describe('Waterfall Quest', () => {
             await throughUpperDoor();
             await walker.step(4);
             expect(where()).toEqual([2604, 9901]);
+            await walker.go(2603, 9912, 1);
 
             const { attack, strength } = walker.me.skills;
             const before = [attack.exp, strength.exp];
@@ -350,6 +351,7 @@ describe('Waterfall Quest', () => {
             ).toEqual([2, 2, 40, 0, 1]);
             await walker.use('Chalice of Eternity', 'Take treasure');
             expect(heard('The chalice only contains some old ashes.')).toBe(true);
+            await walker.go(2604, 9902, 1);
             await walker.use('Door', 'Open', { near: { x: 2604, y: 9900 }, quiet: 12 });
             expect(where()).toEqual([2566, 9901]);
         },
