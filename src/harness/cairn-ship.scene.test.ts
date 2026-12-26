@@ -48,12 +48,12 @@ describe("Captain Shanks' ship", () => {
         await chat.answer('Click here to continue');
         await chat.answer(port);
         const isAtSea = async () => (await player.look(0)).interfaces.screen === SHIP_JOURNEY;
+        // A page that has only just come cannot be clicked yet
         for (let i = 0; i < 12 && !(await isAtSea()); i++) {
-            const more = (await chat.widgets()).find(({ text }) => text === 'Click here to continue');
-            if (more) {
-                await player.click(more.ref);
-            }
             await time.advance(1);
+            if ((await chat.text()).includes('Click here to continue')) {
+                await chat.click('Click here to continue');
+            }
         }
         expect(await isAtSea()).toBe(true);
         let ticks = 0;
