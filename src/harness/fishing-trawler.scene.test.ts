@@ -67,7 +67,7 @@ describe('a trip on the Fishing Trawler', () => {
                 gameId('rs:bailing_bucket'),
             ],
         });
-        await scene.spawnNpc('rs:murphy', { x: 2677, y: 3168 }, 'SOUTH', { respawn: false });
+        await scene.spawnNpc('rs:murphy', { x: 2668, y: 3162 }, 'SOUTH', { respawn: false });
         await scene.spawnNpc('rs:murphy:464', { x: 1885, y: 4825 }, 'SOUTH', { respawn: false });
         await scene.spawnNpc('rs:murphy:466', { x: 1947, y: 4827 }, 'SOUTH', { respawn: false });
         ({ player, time } = await scene.begin());
@@ -295,7 +295,7 @@ describe('two on the Fishing Trawler, one of whom has had enough', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2979 });
         scene.placePlayer({ at: PIER });
-        scene.placeSecondPlayer({ at: { x: PIER.x + 1, y: PIER.y } });
+        scene.placeSecondPlayer({ at: { x: PIER.x, y: PIER.y - 1 } });
         await scene.spawnNpc('rs:murphy:464', { x: 1888, y: 4825 }, 'SOUTH', { respawn: false });
         const begun = await scene.begin();
         ({ time, player: first } = begun);
@@ -313,7 +313,9 @@ describe('two on the Fishing Trawler, one of whom has had enough', () => {
             [first, one],
             [second, other],
         ] as const) {
-            const plank = (await channel.look(8)).entities.find(({ type, id }) => type === 'object' && id === PLANK)!;
+            const plank = (await channel.look(8)).entities.find(
+                ({ type, id, at }) => type === 'object' && id === PLANK && at.x === PIER.x - 1,
+            )!;
             await clickInView(channel, time, plank.ref, 'Cross');
             await until('the deck', () => who().position.level === 1, 10);
         }
