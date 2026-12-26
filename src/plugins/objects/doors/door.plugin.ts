@@ -263,10 +263,8 @@ export const doors: DoorConfig[] = [
         sounds: CREAKY_DOOR,
     },
     {
-        // Fenkenstrain's castle, five of its doors as recorded (OSRS cap369 t1597 to t1714)
-        // UNVERIFIED (CW-125): that they open to whoever has not read his notice yet, and the outpost's below before Making History. No
-        // source has a word for them shut, and both quests' first talk is inside. A film of 2006 of somebody at either door who has not
-        // begun would settle it
+        // Fenkenstrain's castle, five of its doors as recorded (OSRS cap369 t1597 to t1714). They open before his quest too: he can be
+        // pickpocketed inside by who has not begun it (the wiki's Transcript:Creature of Fenkenstrain, rev 15407230)
         closed: 5183,
         open: 5187,
         hinge: 'LEFT',
@@ -279,7 +277,7 @@ export const doors: DoorConfig[] = [
         sounds: NICE_DOOR,
     },
     {
-        // The outpost west of Ardougne, where Making History begins (OSRS cap1034 t2334, t2844)
+        // The outpost by West Ardougne, as recorded (OSRS cap1034 t2334, t2844). Making History begins with Jorral, who is inside
         closed: 10262,
         open: 10263,
         hinge: 'LEFT',
