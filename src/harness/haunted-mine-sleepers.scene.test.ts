@@ -1,0 +1,141 @@
+import type { SkillName } from '@engine/world/actor/skills';
+import { Position } from '@engine/world/position';
+import type { PlayerChannel } from './player';
+import { Scene } from './scene';
+import type { Lockstep } from './time';
+
+/**
+ * What gets up in the Haunted Mine, and for whom: nothing does for players of more than twice its level, as OSRS recordings 1768 and 1846
+ * show (combat levels 114 and 126, dozens of times within two tiles); and the carts that push whoever is on their rails (1768, t5150 to 5167).
+ */
+describe('what moves in the Haunted Mine by itself', () => {
+    const PLAY = 300_000;
+    const CORPSE = { x: 2767, y: 4523 };
+    const PICKAXE = { x: 2716, y: 4443 };
+    const RAILS = { x: 2727, from: 4491, to: 4509 };
+    const STUMBLE = 1441;
+    const CART_HIT = 1603;
+
+    let scene: Scene;
+    let player: PlayerChannel;
+    let time: Lockstep;
+
+    const me = () => scene.world.findPlayer(scene.username)!;
+    const puts = async (x: number, y: number) => {
+        me().teleport(new Position(x, y, 0));
+        await time.advance(3);
+    };
+    const fightsAt = (level: number) => {
+        for (const skill of ['attack', 'strength', 'defence'] as SkillName[]) {
+            me().skills.setLevel(skill, level);
+        }
+        me().skills.setHitpoints(99);
+    };
+    const nameAt = async (what: RegExp) =>
+        (await player.look(6)).entities.filter(({ type, name }) => type === 'npc' && what.test(name ?? '')).map(({ name }) => name);
+    /** A free tile beside something that lies there. */
+    const beside = ({ x, y }: { x: number; y: number }): [number, number] => {
+        const near = [
+            [1, 0],
+            [0, 1],
+            [-1, 0],
+            [0, -1],
+        ].map(([dx, dy]) => new Position(x + dx, y + dy, 0));
+        const free = near.find(tile => me().pathfinding.canMoveTo(tile, new Position(x, y, 0))) ?? near[0];
+        return [free.x, free.y];
+    };
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 1442, leaveOutNpcSpawns: [] });
+        scene.placePlayer({
+            at: { x: 2772, y: 4528 },
+            skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99 },
+            settings: { autoRetaliateEnabled: false },
+        });
+        ({ player, time } = await scene.begin());
+        await time.advance(2);
+    }, 240_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it(
+        'leaves the strong alone',
+        async () => {
+            await puts(...beside(CORPSE));
+            await time.advance(10);
+            expect(await nameAt(/corpse|skeletal miner/i)).toContain('Corpse');
+            expect(await nameAt(/skeletal miner/i)).toEqual([]);
+            await puts(...beside(PICKAXE));
+            await time.advance(10);
+            expect(await nameAt(/possessed/i)).toEqual([]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has a corpse get up for somebody weaker, and go for them',
+        async () => {
+            fightsAt(40);
+            await puts(...beside(CORPSE));
+            let struck = 0;
+            for (let tick = 0; tick < 20 && !struck; tick++) {
+                const { observations } = await time.advance(1);
+                struck += observations.filter(({ type }) => type === 'self.hit').length;
+            }
+            expect(await nameAt(/skeletal miner/i)).toContain('Skeletal miner');
+            expect(struck).toBeGreaterThan(0);
+        },
+        PLAY,
+    );
+
+    it(
+        'lets it lie down again once nobody is left to fight',
+        async () => {
+            fightsAt(99);
+            await puts(2772, 4540);
+            for (let tick = 0; tick < 130 && (await nameAt(/skeletal miner/i)).length; tick++) {
+                await time.advance(1);
+            }
+            await puts(...beside(CORPSE));
+            expect(await nameAt(/skeletal miner/i)).toEqual([]);
+        },
+        PLAY,
+    );
+
+    it(
+        'has a cart push whoever is on its rails, a tile a tick, to the end of them',
+        async () => {
+            fightsAt(99);
+            await puts(RAILS.x, RAILS.from + 1);
+            const pushed: number[] = [];
+            const blows: number[] = [];
+            const sounds: number[] = [];
+            const steps: [number, number][] = [];
+            for (let tick = 0; tick < 60 && me().position.y <= RAILS.to; tick++) {
+                const { observations } = await time.advance(1);
+                for (const { type, id, soundId, tick: now } of observations) {
+                    if (type === 'self.animation' && id === STUMBLE) {
+                        pushed.push(now);
+                    } else if (type === 'self.hit') {
+                        blows.push(now);
+                    } else if (type === 'message.PlaySound' && soundId === CART_HIT) {
+                        sounds.push(now);
+                    }
+                }
+                steps.push([me().position.x, me().position.y]);
+            }
+            // From where they stood to the tile beyond the last of the rails
+            expect([me().position.x, me().position.y]).toEqual([RAILS.x, RAILS.to + 1]);
+            expect(pushed).toHaveLength(RAILS.to - RAILS.from);
+            expect(pushed.at(-1)! - pushed[0]).toBe(RAILS.to - RAILS.from - 1);
+            expect(steps.every(([x]) => x === RAILS.x)).toBe(true);
+            // Some of them hurt, and only those are heard
+            expect(sounds).toEqual(blows);
+            expect(blows.length).toBeGreaterThan(0);
+            expect(blows.length).toBeLessThan(pushed.length);
+        },
+        PLAY,
+    );
+});

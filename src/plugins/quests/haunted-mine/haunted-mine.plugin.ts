@@ -4,10 +4,12 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Quest } from '@engine/world/actor/player/quest';
 import { setDropRule } from '@plugins/items/item-rules';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
+import { CARTS_LEVEL, cartsRun } from './carts';
 import { dropFungus, pickFungus, takenFromTheMine } from './fungus';
 import { HAUNTED_MINE_JOURNAL } from './journal';
 import { GHOSTS_CORNER, ghostRises, goDown, goUp, keyInValve, turnValve } from './lift';
 import { BOARD, LEVER_IDS, checkBoard, fungusIntoCart, pullLever, searchCart, startCart } from './points';
+import { sleepersWake, takePickaxe } from './sleepers';
 import { GLOWING_FUNGUS, QUEST_ID, THE_MINE, ZEALOTS_KEY, inTheMine, mineVarps } from './stages';
 import { LADDERS, TUNNELS, climbLadder, climbOverCart, crawl, walkDown, walkIn, walkOut, walkUp } from './ways';
 import { pickZealotsPocket, talkToZealot } from './zealot';
@@ -85,6 +87,9 @@ export default {
         click(Thing.exit, 'walk-up', walkOut),
         click(Thing.darkStairs, 'walk-down', walkDown),
         click(Thing.footOfStairs, 'walk-up', walkUp),
+        { type: 'area_enter', areas: CARTS_LEVEL, handler: cartsRun },
+        ...sleepersWake.map(({ area, watch }) => ({ type: 'area_enter' as const, areas: area, handler: watch })),
+        { type: 'npc_interaction', npcs: 'rs:iron_pickaxe', options: 'take', walkTo: true, handler: takePickaxe },
         // The fungus
         click(Thing.fungus, 'pick', pickFungus),
         {
