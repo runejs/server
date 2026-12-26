@@ -22,6 +22,9 @@
         "The Hardwood Grove in Tai Bwo Wannai: whoever pays its keeper a hundred trading sticks": [9038, 9039],
         "The Khazard prison and its arena: whoever wears a guard's armour, and the cells with the keys (Fight Arena)": [79, 80, 81, 82],
         "The temple under Uzer: its four statuettes, turned as they should be (The Golem)": [6310],
+        "Golrie's gate under the Tree Gnome Village, and the doors behind the Baxtorian Falls: each the large key of a crate near by (Waterfall Quest)": [
+            1991, 2002
+        ],
         "The mine east of Ardougne: its three levers, each door by its own order of them (Family Crest)": [2427, 2429, 2430, 2431],
         "Mort Ridge's mine: the key Treus Dayth keeps opens the crystals' doors, and those of the entrance beside them (Haunted Mine)": [
             4963, 4964
@@ -31,9 +34,11 @@
         "Zanaris' market: a diamond for its keepers": [12045, 12047],
         "Molly's room with the claw: into it once she has said what is wanted, and out of it once the claw has caught somebody (a random event)": [
             14982
-        ]
+        ],
+        "The Games Room's upper rooms: whoever has a rank of 1500 in the room's game": [4636, 4637, 11196, 11197]
     },
     "stays shut": {
+        "The Games Room's empty rooms, for games that never came: \"This door is locked.\"": [4631, 4632, 4640],
         "Necrovarus' tomb over the Ectofuntus, until Ghosts Ahoy, which is not built": [5244],
         "The cage of Wizard Frumscone's practice zombies, under the Wizards' Guild": [2154, 2155],
         "The trapdoor to the H.A.M. hideout: it is picked, not opened": [5492],
@@ -43,8 +48,8 @@
         "Rellekka's mine, until The Fremennik Trials, which is not built": [4311, 4312],
         "McGrubor's Wood: its forester sends everybody away, and a loose railing is the way in": [52, 53],
         "The doors of quests that are not built, which say so in the game's own words (quest-doors.plugin.ts); some let out whoever is in": [
-            3, 37, 47, 48, 89, 90, 94, 95, 99, 102, 166, 167, 1991, 2032, 2054, 2058, 2060, 2184, 2446, 2526, 2624, 2625, 2626, 2627, 2628,
-            2673, 2674, 2706, 2861, 3390, 3391, 3743, 3745, 3746, 3747, 5172, 5174, 12816, 12817
+            3, 37, 47, 48, 89, 90, 94, 95, 99, 102, 166, 167, 2032, 2054, 2058, 2060, 2184, 2446, 2526, 2624, 2625, 2626, 2627, 2628, 2673,
+            2674, 2706, 2861, 3390, 3391, 3743, 3745, 3746, 3747, 5172, 5174, 12816, 12817
         ],
         "The gates of the Legends' Guild, until Legends' Quest, which is not built": [2391, 2392],
         "Keep Le Faye's front door, from outside: whoever is in can let themselves out": [71, 72],

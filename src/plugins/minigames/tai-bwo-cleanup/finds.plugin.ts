@@ -8,6 +8,7 @@ import { QueueType } from '@engine/world/actor/tick-queue';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { takeOne } from '@plugins/items/take-one';
 import { showStage, stageStillThere } from '@plugins/objects/staged-object';
+import { GROWS_BACK } from './jungle.plugin';
 import { macheteAtHand } from './machetes';
 
 /**
@@ -19,7 +20,6 @@ import { macheteAtHand } from './machetes';
  */
 const PLANT = 'rs:object/9033';
 const STUMP = 9014;
-const STUMP_STAYS = 150;
 const TUBER = 'rs:gout_tuber';
 const DIG = { spade: 830, last: 827, sound: 1470 };
 
@@ -42,7 +42,7 @@ const digUp = async ({ player, object }: ItemOnObjectAction): Promise<void> => {
             return;
         }
     }
-    void showStage(player.instance, object, STUMP, STUMP_STAYS);
+    void showStage(player.instance, object, STUMP, GROWS_BACK);
     player.sendMessage('You dig up the plant and find a tuber.');
     giveOrDrop(player, { itemId: gameId(TUBER), amount: 1 });
 };

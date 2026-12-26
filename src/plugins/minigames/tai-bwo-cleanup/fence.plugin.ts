@@ -1,3 +1,4 @@
+import { NOTHING_INTERESTING } from '@engine/action/nothing-interesting';
 import type { ItemOnObjectAction } from '@engine/action/pipe/item-on-object.action';
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
 import { gameId } from '@engine/config/item-keys';
@@ -7,7 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { showStage, stageStillThere } from '@plugins/objects/staged-object';
 import type { LandscapeObject } from '@runejs/filestore';
-import { addFavour, cleanupOf } from './favour';
+import { addFavour, areBack, cleanupOf } from './favour';
 import { macheteAtHand } from './machetes';
 
 /**
@@ -95,7 +96,14 @@ const mend = async (player: Player, object: LandscapeObject): Promise<void> => {
     }
 };
 
-const start = ({ player, object }: ObjectInteractionAction | ItemOnObjectAction): void => void mend(player, object);
+const start = ({ player, object }: ObjectInteractionAction | ItemOnObjectAction): void => {
+    // UNVERIFIED (CQ-107): what one hears who has not done Jungle Potion, without which nobody takes part (Jagex, 1987). A film would settle it
+    if (!areBack(player)) {
+        player.sendMessage(NOTHING_INTERESTING);
+        return;
+    }
+    void mend(player, object);
+};
 const fences = STAGES.map(id => `rs:object/${id}` as const);
 
 const plugin: ContentPlugin = {

@@ -9,7 +9,7 @@ import { type Scroll, drawScroll, levels } from './scrolls';
 import { coordinatesOf, pickedUp, turned } from './sextant.plugin';
 import { drawRewards, endsAfter } from './trail';
 
-jest.mock('@engine/plugins/loader', () => ({ actionHookMap: {}, questMap: { 'rs:priest_in_peril': {} } }));
+jest.mock('@engine/plugins/loader', () => ({ actionHookMap: {}, questMap: { 'rs:priest_in_peril': {}, 'rs:jungle_potion': {} } }));
 jest.mock('@engine/config/config-handler', () => ({
     widgets: {},
     gameId: (key: string) => (jest.requireActual('../../../../data/config/item-registry.json').ids as Record<string, number>)[key],
@@ -76,7 +76,34 @@ describe('the scrolls', () => {
         expect(all.filter(({ text, map }) => (text === undefined) === (map === undefined))).toEqual([]);
         expect(all.filter(scroll => ways(scroll) !== 1)).toEqual([]);
         const known = npcs.ids as Record<string, number>;
-        expect(all.filter(({ talk }) => talk && known[talk.npc] === undefined)).toEqual([]);
+        expect(all.filter(({ talk }) => talk && [talk.npc].flat().some(key => known[key] === undefined))).toEqual([]);
+    });
+
+    it('send to somebody who is there: by every form the player may see of them, and never to one a quest has yet to bring without that quest', () => {
+        const known = npcs.ids as Record<string, number>;
+        const cache = new Map(store.configStore.npcStore.decodeNpcStore().map(npc => [npc.gameId, npc]));
+        const spawns = join('data', 'config', 'npc-spawns');
+        const placed = readdirSync(spawns, { recursive: true, encoding: 'utf8' })
+            .filter(file => file.endsWith('.json'))
+            .flatMap(file => JSON.parse(readFileSync(join(spawns, file), 'utf8')) as { npc: string }[])
+            .flatMap(spawn => (known[spawn.npc] === undefined ? [] : [known[spawn.npc]]));
+        const shifting = [...new Set(placed)].map(id => cache.get(id)?.childrenIds ?? []).filter(forms => forms.length);
+        const wrong = all.flatMap(({ scroll, talk, quest }) => {
+            if (!talk) {
+                return [];
+            }
+            const named = [talk.npc].flat().map(key => known[key]);
+            const shown = shifting.filter(forms => forms.some(form => named.includes(form)));
+            const namesake = (form: number): boolean => form > 0 && cache.get(form)?.name === cache.get(named[0])?.name;
+            const unnamed = shown.flat().filter(form => namesake(form) && !named.includes(form));
+            const always = named.some(id => placed.includes(id)) || shown.some(forms => forms.every(namesake));
+            return [
+                ...(shown.length || always ? [] : [`${scroll}: nobody`]),
+                ...(unnamed.length ? [`${scroll}: ${unnamed}`] : []),
+                ...(always || quest ? [] : [`${scroll}: not there for all`]),
+            ];
+        });
+        expect(wrong).toEqual([]);
     });
 
     it('send to something our map has there, that is searched or opened', () => {
@@ -98,6 +125,14 @@ describe('the scrolls', () => {
         });
         // 7303's, in the desert's mining camp, has no option before The Tourist Trap, which it waits for
         expect(wrong).toEqual([7303]);
+    });
+
+    it("keep Gabooty's from who has not done Jungle Potion", () => {
+        const drawn = (done: boolean): Set<number> => {
+            const player = { hasQuestRequirement: () => done } as never;
+            return new Set(medium.scrolls.map((_, i) => drawScroll(player, 'medium', () => i / medium.scrolls.length).scroll));
+        };
+        expect([drawn(false), drawn(true)].map(scrolls => scrolls.has(7276))).toEqual([false, true]);
     });
 
     it('keep the one in Canifis from who cannot get there', () => {

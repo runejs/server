@@ -30,7 +30,7 @@ import { isTeleblocked } from './core/teleblock';
 // of a wearer poisoned or blocked would settle each.
 const RING_OF_LIFE = 'rs:ring_of_life';
 const WILDERNESS_LIMIT = 30;
-const LANDS_WITHIN = 2;
+export const LANDS_WITHIN = 2;
 const ARRIVE_AT = 3;
 const TELEPORT_GRAPHIC_HEIGHT = 92;
 

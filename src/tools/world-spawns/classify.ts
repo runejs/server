@@ -126,6 +126,13 @@ export const MOVED_BY_2006: readonly {
         source: 'Ordan at the Blast Furnace stands still, taking the ores the miners bring him (OSRS recordings 1757 and 3278)',
     },
     {
+        id: 740,
+        from: { x: 2809, y: 3086, level: 0 },
+        to: { x: 2809, y: 3086, level: 0 },
+        wander: 3,
+        source: 'Trufitus never goes farther than three tiles, though his hut stands open to the west: 796 sightings in nine OSRS recordings (1858, 1102, 75 and others)',
+    },
+    {
         id: 3290,
         from: { x: 3110, y: 3366, level: 2 },
         to: { x: 3110, y: 3366, level: 2 },

@@ -38,6 +38,7 @@ export const keepJournal = (player: Player): Entry[] => {
         note('gesture', typeof animation === 'object' ? animation.id : animation),
     );
     hear(player, 'playGraphics', (graphic: number | { id: number }) => note('graphic', typeof graphic === 'object' ? graphic.id : graphic));
+    hear(player.updateFlags, 'addDamage', (damage: number) => note('hurt', damage));
     hear(player.outgoingPackets, 'playSound', (sound: number) => note('sound', sound));
     hear(player.outgoingPackets, 'playQuickSong', (jingle: number) => note('jingle', jingle));
     hear(player.interfaceState, 'openWidget', (widget: number) => note('opens', widget));

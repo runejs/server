@@ -1,6 +1,7 @@
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { stallOwnerCatchesThief } from '@plugins/skills/thieving/stall-memory';
 import { takeItems } from '@plugins/travel/fare';
@@ -75,7 +76,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
     ]);
     if (price > 0) {
         const pieces = takeItems(player, SILK, player.inventory.amount(SILK));
-        player.giveItem({ itemId: gameId('rs:coins'), amount: price * pieces });
+        giveOrDrop(player, { itemId: gameId('rs:coins'), amount: price * pieces });
     }
 };
 

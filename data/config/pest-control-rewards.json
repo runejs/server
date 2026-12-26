@@ -1,0 +1,166 @@
+{
+    "___source": "The prices are the 435 cache's own, on the rewards' screen (267); the names too.",
+    "___unverified": "UNVERIFIED (PC-20): what the three packs hold is the OSRS wiki's of today, without what came later, and so is the level of 25 in Herblore, Mining and Farming they want; in OSRS the herbs cost three times as many points. A film or a page of 2006 with a pack opened would settle them.",
+    "skills": ["attack", "strength", "defence", "ranged", "magic", "hitpoints", "prayer"],
+    "goods": [
+        {
+            "name": "Void Knight Mace",
+            "points": 250,
+            "children": [133, 146],
+            "item": "rs:void_knight_mace"
+        },
+        {
+            "name": "Void Knight Top",
+            "points": 250,
+            "children": [134, 147],
+            "item": "rs:void_knight_top"
+        },
+        {
+            "name": "Void Knight Robes",
+            "points": 250,
+            "children": [135, 148],
+            "item": "rs:void_knight_robe"
+        },
+        {
+            "name": "Void Knight Gloves",
+            "points": 150,
+            "children": [136, 149],
+            "item": "rs:void_knight_gloves"
+        },
+        {
+            "name": "Herb Pack",
+            "points": 10,
+            "children": [137, 150],
+            "skill": "herblore",
+            "always": [
+                {
+                    "item": "rs:grimy_harralander:noted",
+                    "from": 2,
+                    "to": 4
+                },
+                {
+                    "item": "rs:grimy_ranarr:noted",
+                    "from": 2,
+                    "to": 3
+                },
+                {
+                    "item": "rs:grimy_toadflax:noted",
+                    "from": 1,
+                    "to": 4
+                },
+                {
+                    "item": "rs:grimy_irit:noted",
+                    "from": 2,
+                    "to": 4
+                },
+                {
+                    "item": "rs:grimy_avantoe:noted",
+                    "from": 1,
+                    "to": 4
+                },
+                {
+                    "item": "rs:grimy_kwuarm:noted",
+                    "from": 1,
+                    "to": 5
+                }
+            ]
+        },
+        {
+            "name": "Mineral Pack",
+            "points": 5,
+            "children": [153, 151],
+            "skill": "mining",
+            "always": [
+                {
+                    "item": "rs:coal:noted",
+                    "from": 25,
+                    "to": 25
+                },
+                {
+                    "item": "rs:iron_ore:noted",
+                    "from": 18,
+                    "to": 18
+                }
+            ]
+        },
+        {
+            "name": "Seed Pack",
+            "points": 5,
+            "children": [138, 154],
+            "skill": "farming",
+            "rolls": 3,
+            "one_of": [
+                {
+                    "item": "rs:potato_seed",
+                    "amount": 14,
+                    "weight": 200
+                },
+                {
+                    "item": "rs:sweetcorn_seed",
+                    "amount": 3,
+                    "weight": 120
+                },
+                {
+                    "item": "rs:tomato_seed",
+                    "amount": 6,
+                    "weight": 110
+                },
+                {
+                    "item": "rs:cabbage_seed",
+                    "amount": 9,
+                    "weight": 100
+                },
+                {
+                    "item": "rs:onion_seed",
+                    "amount": 11,
+                    "weight": 100
+                },
+                {
+                    "item": "rs:limpwurt_seed",
+                    "amount": 2,
+                    "weight": 100
+                },
+                {
+                    "item": "rs:strawberry_seed",
+                    "amount": 2,
+                    "weight": 90
+                },
+                {
+                    "item": "rs:watermelon_seed",
+                    "amount": 2,
+                    "weight": 90
+                },
+                {
+                    "item": "rs:acorn",
+                    "amount": 1,
+                    "weight": 30
+                },
+                {
+                    "item": "rs:willow_seed",
+                    "amount": 1,
+                    "weight": 20
+                },
+                {
+                    "item": "rs:ranarr_seed",
+                    "amount": 1,
+                    "weight": 20
+                },
+                {
+                    "item": "rs:maple_seed",
+                    "amount": 1,
+                    "weight": 10
+                },
+                {
+                    "item": "rs:yew_seed",
+                    "amount": 1,
+                    "weight": 8
+                },
+                {
+                    "item": "rs:magic_seed",
+                    "amount": 1,
+                    "weight": 1
+                }
+            ]
+        }
+    ]
+}

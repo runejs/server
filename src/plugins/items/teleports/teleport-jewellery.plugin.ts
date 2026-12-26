@@ -120,7 +120,7 @@ const necklace: Jewel = {
     after: charges => (charges > 1 ? `Your Games Necklace has ${uses(charges - 1)} left.` : 'Your Games Necklace crumbles to dust.'),
 };
 
-const JEWELS = [glory, ring, necklace];
+export const JEWELS = [glory, ring, necklace];
 const jewelOf = (itemId: number): Jewel | undefined => JEWELS.find(jewel => jewel.charges.has(itemId));
 
 const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {

@@ -379,8 +379,8 @@ export const appearanceBlock = (player: Player): ByteBuffer => {
 
     appearanceData.put(stringToLong(player.username), 'LONG'); // Username
     appearanceData.put(player.skills.getCombatLevel()); // Combat Level
-    // A skill total here makes the client show "(skill-N)" in place of the combat level; the game sends none
-    appearanceData.put(0, 'SHORT');
+    // Anything here makes the client show "(skill-N)" in place of the combat level: the Games Room's ranks
+    appearanceData.put(player.skillTotal, 'SHORT');
 
     return appearanceData;
 };

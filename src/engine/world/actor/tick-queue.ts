@@ -42,6 +42,12 @@ export enum QueueType {
      * even during delays. Also forces modal interfaces closed.
      */
     SOFT = 'soft',
+
+    /**
+     * Background tasks execute when their time comes whatever is open and whatever holds the actor, and close nothing: a
+     * player's regeneration, their prayer's drain (player/timer.ts)
+     */
+    BACKGROUND = 'background',
 }
 
 /**
@@ -100,6 +106,7 @@ export interface TickTask {
  * - NORMAL tasks are processed normally but skip if modal interface is open
  * - STRONG tasks clear WEAK tasks and force close modal interfaces
  * - SOFT tasks cannot be interrupted and always execute
+ * - BACKGROUND tasks always execute as well, and leave modal interfaces open
  *
  * Tasks are processed in order and can be delayed by game ticks. Delayed actors
  * cannot process most tasks except for SOFT tasks.
@@ -255,9 +262,10 @@ export class TickQueue {
                 const isDelayed = this.actor.delayManager.isDelayed();
 
                 // Only process task if:
-                // 1. It's a SOFT task (these ignore delays)
+                // 1. It's a SOFT or a BACKGROUND task (these ignore delays)
                 // 2. OR actor is not delayed and task can be processed
-                if (task.type === QueueType.SOFT || (!isDelayed && this.canProcessTask(task))) {
+                const ignoresDelays = task.type === QueueType.SOFT || task.type === QueueType.BACKGROUND;
+                if (ignoresDelays || (!isDelayed && this.canProcessTask(task))) {
                     if (this.shouldCompleteTask(task)) {
                         // Handle modal interfaces for STRONG/SOFT tasks
                         if (isPlayer(this.actor) && (task.type === QueueType.STRONG || task.type === QueueType.SOFT)) {

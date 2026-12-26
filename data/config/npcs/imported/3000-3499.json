@@ -10011,11 +10011,12 @@
             "colours": [[11200, 61594]]
         },
         "extends": "rs:dwarf_l11",
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 16,
-            "attack": 12,
-            "strength": 5,
-            "defence": 8
+            "hitpoints": 14,
+            "attack": 8,
+            "strength": 8,
+            "defence": 10
         },
         "offensive_stats": {
             "speed": 5
@@ -10035,11 +10036,11 @@
             "colours": [[4550, 4657], [5784, 3767], [7054, 148], [4515, 148]]
         },
         "extends": "rs:dwarf_l11",
-        "___source": "Strength 8, as every dwarf of level 11 in Old School, this one by Jagex's name among them; 16 hitpoints by tip.it, 12 October 2006, where Old School has 18",
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
             "hitpoints": 16,
-            "attack": 8,
-            "strength": 8,
+            "attack": 12,
+            "strength": 5,
             "defence": 8
         },
         "offensive_stats": {
@@ -10068,11 +10069,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 16,
+            "hitpoints": 12,
             "attack": 8,
             "strength": 8,
-            "defence": 6
+            "defence": 10
         },
         "offensive_stats": {
             "speed": 5,
@@ -12468,11 +12470,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
-            "defence": 16
+            "defence": 18
         },
         "offensive_stats": {
             "speed": 6,
@@ -14923,11 +14926,12 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Its numbers are those of its own in Old School's cache, by Jagex's name, which shows it at the same level as ours of 2006",
         "skills": {
-            "hitpoints": 16,
+            "hitpoints": 12,
             "attack": 8,
             "strength": 8,
-            "defence": 6
+            "defence": 8
         },
         "offensive_stats": {
             "speed": 5,

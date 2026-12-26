@@ -136,7 +136,7 @@
         "npc": "rs:trufitus",
         "spawn_x": 2809,
         "spawn_y": 3086,
-        "movement_radius": 5,
+        "movement_radius": 3,
         "face": "SOUTH"
     },
     {

@@ -936,15 +936,7 @@
                     "sound_radius": 5,
                     "projectile": {
                         "travel": 27,
-                        "profile": {
-                            "start_height": 39,
-                            "end_height": 37,
-                            "delay": 41,
-                            "slope": 5,
-                            "length": 5,
-                            "offset": 11,
-                            "step": 5
-                        }
+                        "profile": "bolt"
                     },
                     "weight": 1,
                     "max_hit": 20

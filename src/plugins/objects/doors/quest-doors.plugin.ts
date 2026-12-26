@@ -184,19 +184,6 @@ const QUEST_DOORS: QuestDoor[] = [
     },
     // Tribal Totem: Lord Handelmort's mansion
     { objects: [2706], refuses: 'This door is securely locked.', opens: { from: 'beyond', leaf: 1532 } },
-    // Waterfall Quest: Golrie, who has locked himself in
-    {
-        objects: [1991],
-        refuses: ({ player }) =>
-            answers(
-                player,
-                ['rs:golrie', 'rs:golrie:1682'],
-                5,
-                [npc => [Mood.neutral, `What are you doing down here? Leave before you get yourself into trouble.`]],
-                'The gate is locked.',
-            ),
-        opens: { from: 'beyond', leaf: 1541 },
-    },
     // Fishing Contest: Hemenster's gate, and Morris who keeps it (OSRS recordings 1441 t33538 and 1694 t1453: his first words, five ticks
     // after a click from some way off). His last line to one without a pass is OSRS's (Transcript:Morris, rev 15030314)
     {

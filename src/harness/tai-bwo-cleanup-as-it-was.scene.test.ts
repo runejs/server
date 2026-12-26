@@ -11,8 +11,8 @@ import { type Hands, handsOf } from './util/hands';
 
 /**
  * Tai Bwo Wannai's cleanup held to research/SHOULD-BE-SO-2006.md, list 8, which was made without looking at our code: the rows that no other
- * scene shows, by their numbers there. 2, 9, 14, 15 and most of 6, 13 and 20 are in tai-bwo-cleanup.scene.test.ts. 1 cannot be played before
- * Jungle Potion is built, nor the planting of 17 before Farming is.
+ * scene shows, by their numbers there. 2, 9, 14, 15 and most of 6, 13 and 20 are in tai-bwo-cleanup.scene.test.ts. 1 is in
+ * jungle-potion-cut-short.scene.test.ts; the planting of 17 cannot be played before Farming is.
  */
 describe("Tai Bwo Wannai's cleanup, as it was", () => {
     const LIGHT = { x: 2811, y: 3076 };
@@ -68,7 +68,12 @@ describe("Tai Bwo Wannai's cleanup, as it was", () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 808 });
-        scene.placePlayer({ at: IN_THE_OPEN, skills: { hitpoints: 99, woodcutting: 99, cooking: 99 }, settings: { runEnabled: false } });
+        scene.placePlayer({
+            at: IN_THE_OPEN,
+            skills: { hitpoints: 99, woodcutting: 99, cooking: 99 },
+            quests: { 'rs:jungle_potion': 'complete' },
+            settings: { runEnabled: false },
+        });
         scene.spawnObject({ id: 9033, at: PLANT });
         scene.spawnObject({ id: 2732, at: FIRE });
         await scene.spawnNpc('rs:unnamed_2528', { x: 2815, y: 3083 });

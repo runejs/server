@@ -108,7 +108,7 @@
         "Woman (level 2): defence": ["rs:woman","rs:woman:25","rs:woman:3226","rs:woman:3227","rs:woman:5","rs:woman:6"],
         "Woman (level 2): maxHit": ["rs:woman","rs:woman:25","rs:woman:3226","rs:woman:3227","rs:woman:5","rs:woman:6"],
         "Woman (level 2): strength": ["rs:woman","rs:woman:25","rs:woman:3226","rs:woman:3227","rs:woman:5","rs:woman:6"],
-        "Woman (level 3): defence": ["rs:woman:352","rs:woman:354","rs:woman:362"],
+        "Woman (level 3): defence": ["rs:woman:352","rs:woman:354"],
         "Woman (level 3): maxHit": ["rs:woman:352","rs:woman:354","rs:woman:362"],
         "Woman (level 3): strength": ["rs:woman:352","rs:woman:354","rs:woman:362"],
         "Woman (level 4): defence": ["rs:woman:353","rs:woman:360"],

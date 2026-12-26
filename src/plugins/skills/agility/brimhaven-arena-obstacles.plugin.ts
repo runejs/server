@@ -341,7 +341,7 @@ const log = ({ player, position }: ObjectInteractionAction) =>
         player.skills.addExp('agility', XP.log);
     });
 
-/** A plank bridge: across, unless the plank two on is a broken one (the clerk changes them every 100 ticks). */
+/** A plank bridge: across, unless the plank two on is a broken one (the clerk changes them every 98 ticks). */
 const plank = ({ player, position }: ObjectInteractionAction) =>
     onObstacle(player, async () => {
         await pDelay(0);

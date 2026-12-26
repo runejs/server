@@ -51,7 +51,7 @@ const watch = async (guardian: Npc, player: Player): Promise<void> => {
 
 const comes = async (player: Player, kind: Guardian): Promise<void> => {
     const { npc, says } = GUARDIANS[kind];
-    const where = freeTileAround(player, player.position, 1, 1) ?? player.position.copy();
+    const where = freeTileAround(player, player.position, 1, 1, 'sight') ?? player.position.copy();
     const guardian = await activeWorld.spawnNpc(npc, where, 'SOUTH', 0, player.personalInstance, { respawn: false });
     guardians.set(player, guardian);
     wards.set(guardian, player);

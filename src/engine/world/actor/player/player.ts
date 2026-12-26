@@ -211,7 +211,8 @@ export const holdLostPlayers = (name: string, hold: LostPlayerHold): void => {
 export class Player extends Actor {
     public readonly clientUuid: number;
     public readonly username: string;
-    private readonly shownPlayerOptions = new Set<string>();
+    /** The options on other players that content has given them, each with who gives it. */
+    private readonly shownPlayerOptions = new Map<string, Set<string>>();
     public readonly passwordHash: string;
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
@@ -244,6 +245,8 @@ export class Player extends Actor {
     public stanceOverride: number[] | null = null;
     /** The item a script shows in the player's right hand, their weapon and shield hidden, by game id; null when none. */
     public shownInHand: number | null = null;
+    /** What the client shows in place of the combat level, as "(skill-N)": a rank in the Games Room; 0 for none. */
+    public skillTotal: number = 0;
     /** Nothing of the player is drawn, for them or anybody else: a script has them out of the picture where they stand. */
     public unseen: boolean = false;
     public musicTracks: Array<number> = [...SONGS_FROM_THE_START];
@@ -331,6 +334,8 @@ export class Player extends Actor {
         playerChunk.addPlayer(this);
 
         this.outgoingPackets.updateCurrentMapChunk();
+        // The client keeps a script's camera, and any swaying, over a logout. The game sends this at login too (147 of 501 OSRS recordings)
+        this.outgoingPackets.resetCamera();
         this.outgoingPackets.chatboxMessage(this.savedMetadata.welcome ?? 'Welcome to RuneJS.');
 
         for (const item of this.equipment.items) {
@@ -461,6 +466,7 @@ export class Player extends Actor {
                 // A tick at least for what waited on the box about to be shut, which may hold them from then on
                 ((tick === 0 && answering) ||
                     this.lock.has('encounter') ||
+                    this.lock.playingOut ||
                     this.delayManager.isDelayed() ||
                     holds.some(hold => hold.keeps(this))));
         const failed = (error: unknown): void => {
@@ -521,7 +527,7 @@ export class Player extends Actor {
      */
     public async comesToAnEnd(): Promise<void> {
         const answering = this.hasBoxOpen();
-        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.delayManager.isDelayed();
+        const goesOn = (tick: number): boolean => (tick === 0 && answering) || this.lock.playingOut || this.delayManager.isDelayed();
         try {
             if (answering) {
                 this.interfaceState.closeAllSlots();
@@ -545,7 +551,7 @@ export class Player extends Actor {
         const holds = [...lostPlayerHolds.values()];
         const goesOn = (tick: number): boolean =>
             (tick < FINISHED_BY_TICKS && holds.some(hold => hold.finishes?.(this))) ||
-            (tick < LINK_DEAD_TICKS && this.delayManager.isDelayed());
+            (tick < LINK_DEAD_TICKS && (this.lock.playingOut || this.delayManager.isDelayed()));
         for (let tick = 0; this._linkDead && goesOn(tick); tick++) {
             await activeWorld.ticks(1);
         }
@@ -1369,6 +1375,14 @@ export class Player extends Actor {
         this.updateFlags.appearanceUpdateRequired = true;
     }
 
+    /** Shows a number in place of the player's combat level, "(skill-N)", or with 0 the level again. */
+    public showSkillTotal(total: number): void {
+        if (this.skillTotal !== total) {
+            this.skillTotal = total;
+            this.updateFlags.appearanceUpdateRequired = true;
+        }
+    }
+
     /** Takes the player out of the picture where they stand, or puts them back in it: the appearance is sent again. */
     public setUnseen(unseen: boolean): void {
         this.unseen = unseen;
@@ -1387,21 +1401,29 @@ export class Player extends Actor {
         return here.find(({ option }) => this.shownPlayerOptions.has(option)) ?? here[0];
     }
 
-    /** Gives the player an option on other players that is not there from login, or takes it away. */
-    public showPlayerOption(option: string, shown: boolean): void {
+    /**
+     * Gives the player an option on other players that is not there from login, or takes it away. Two places may give the same one, each
+     * for itself (`by`): it is there for as long as either does.
+     */
+    public showPlayerOption(option: string, shown: boolean, by = option): void {
         const playerOption = playerOptions.find(({ option: name }) => name === option);
         if (!playerOption) {
             throw new Error(`There is no player option "${option}".`);
         }
-        if (this.shownPlayerOptions.has(option) === shown) {
-            return;
-        }
+        const givers = this.shownPlayerOptions.get(option) ?? new Set<string>();
+        const wasShown = givers.size > 0;
         if (shown) {
-            this.shownPlayerOptions.add(option);
+            givers.add(by);
+            this.shownPlayerOptions.set(option, givers);
         } else {
-            this.shownPlayerOptions.delete(option);
+            givers.delete(by);
+            if (givers.size === 0) {
+                this.shownPlayerOptions.delete(option);
+            }
         }
-        this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
+        if (wasShown !== givers.size > 0) {
+            this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
+        }
     }
 
     /**

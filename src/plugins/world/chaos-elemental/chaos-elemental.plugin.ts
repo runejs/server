@@ -117,7 +117,7 @@ const madness = (npc: Npc, player: Player): void => {
 
 const confusion = (npc: Npc, player: Player): void => {
     asItLands(player, cast(npc, player, CONFUSION), () => {
-        const to = npc.exists ? freeTileAround(player, npc.position, CONFUSED_AT_LEAST, CONFUSED_AT_MOST) : null;
+        const to = npc.exists ? freeTileAround(player, npc.position, CONFUSED_AT_LEAST, CONFUSED_AT_MOST, 'any') : null;
         if (to && player.lock.mayStandOn(to)) {
             player.teleport(to);
         }

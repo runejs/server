@@ -42,6 +42,9 @@ const isBrother = (actor: Actor | null, key: string): boolean => actor !== null 
 /** How much Strength Ahrim's own aura takes. */
 const AHRIM_TAKES = 5;
 
+/** Heard by whoever Karil's own effect is on, in the tick he shoots: 67 of 67 recorded in OSRS (20 of them of revision 227). */
+const TAINTED_SHOT = 'rs:sound/tainted_shot';
+
 /** Karil's tainted shot, his own or his set's: a fifth of the Agility they have. */
 const TAINT_PERCENT = 20;
 
@@ -176,6 +179,7 @@ export const brothersWeaken: combatModifierActionHandler = action => {
     if (isBrother(attacker, KARIL) && combatType === 'ranged' && procs()) {
         drainCurrentStat(defender, 'agility', 0, TAINT_PERCENT);
         action.shows = { id: KARIL_GRAPHIC, delay: 0, height: PROC_HEIGHT };
+        defender.playSound(TAINTED_SHOT);
     } else if (isBrother(attacker, AHRIM) && spell === 'rs:fire_wave' && procs()) {
         drainCurrentStat(defender, 'strength', AHRIM_TAKES, 0);
         // In place of the wave's own impact, in all 30 recorded where the tick shows both

@@ -142,3 +142,38 @@ describe('a duel that will not end', () => {
         expect(mockBack).toEqual([]);
     });
 });
+
+describe('the last accept', () => {
+    beforeEach(() => mockDying.clear());
+
+    const nearlyAccepted = () => {
+        const [one, two] = [duellist('one'), duellist('two')];
+        challenge(one.player, two.player);
+        challenge(two.player, one.player);
+        accept(one.player, 'rules');
+        accept(two.player, 'rules');
+        accept(one.player, 'confirm');
+        return [one, two];
+    };
+
+    it('takes both to the ring', () => {
+        const [one, two] = nearlyAccepted();
+        accept(two.player, 'confirm');
+        expect(duelInRing(one.player)?.stage).toBe('countdown');
+    });
+
+    it.each([0, 1])('takes nobody there where one of them is dying (%d)', who => {
+        const both = nearlyAccepted();
+        mockDying.add(both[who].player);
+        accept(both[1].player, 'confirm');
+        expect(both.map(({ player }) => duelInRing(player))).toEqual([undefined, undefined]);
+    });
+
+    it.each([0, 1])('takes nobody there who has teleported away with the screen open (%d)', who => {
+        const both = nearlyAccepted();
+        both[who].player.position = new Position(3222, 3218, 0);
+        accept(both[1].player, 'confirm');
+        expect(both[who].player.position).toEqual(new Position(3222, 3218, 0));
+        expect(both.map(({ player }) => duelInRing(player))).toEqual([undefined, undefined]);
+    });
+});

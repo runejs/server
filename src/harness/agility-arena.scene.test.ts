@@ -9,6 +9,7 @@ import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { atFeet, fillPack } from './util/full-pack';
+import { SentToPlayer } from './util/sent';
 
 const id = (key: string) => findItem(key)!.gameId;
 
@@ -344,6 +345,24 @@ describe("Brimhaven's Agility Arena", () => {
 
         it('ducks the poison darts', async () => {
             await spring([2779, 9568], [2778, 9568], [2776, 9568], [2779, 9568], 30);
+        });
+
+        it('has a timed blade up for four ticks of every seven, its slits gone from the floor meanwhile', async () => {
+            await put(2783, 9548, 3);
+            const sent = new SentToPlayer(self(), scene.world);
+            await time.advance(24);
+            const at = (y: number, type: number) => sent.locs.filter(loc => loc.x === 2783 && loc.y === y && loc.type === type);
+            const ticks = (kind: string, y: number, type: number) => at(y, type).flatMap(loc => (loc.kind === kind ? [loc.tick] : []));
+            const rises = ticks('set', 9551, 10);
+            expect(rises.length).toBeGreaterThanOrEqual(3);
+            for (const [n, rise] of rises.slice(1).entries()) {
+                expect(rise - rises[n]).toBe(7);
+                expect(ticks('remove', 9551, 10)).toContain(rises[n] + 4);
+                for (const y of [9551, 9552]) {
+                    expect(ticks('remove', y, 22)).toContain(rises[n]);
+                    expect(ticks('set', y, 22)).toContain(rises[n] + 4);
+                }
+            }
         });
 
         it('is thrown aside by a timed blade rising under them', async () => {

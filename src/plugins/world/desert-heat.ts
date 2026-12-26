@@ -2,6 +2,7 @@ import { findItem, gameId } from '@engine/config/config-handler';
 import { type EquipmentSlot, equipmentIndices } from '@engine/config/item-config';
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { timerTicks } from '@engine/world/actor/player/timer';
 import { areaContains } from '@engine/world/map/area';
 import type { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
@@ -11,7 +12,7 @@ import * as data from '../../../data/config/desert-heat.json';
 /**
  * The heat of the Kharidian Desert (data/config/desert-heat.json): every 150 ticks or so, less in armour and more in desert
  * clothes, a player out in it drinks from a waterskin, or without one is hurt by thirst, and the open water they carry dries
- * up. In a town nothing happens. The wait stands still behind an open interface, as the game's timers do.
+ * up. In a town nothing happens. It waits for a window or a talk to be over, as the game's timers do.
  *
  * Not here: choc-ices, which OSRS has a thirsty player eat after the waterskins; what it says then is not known.
  */
@@ -111,10 +112,10 @@ export const enterDesert = async (player: Player): Promise<void> => {
     spells.set(player, spell);
     try {
         for (;;) {
-            await player.tickQueue.requestTicks({ ticks: heatInterval(player) });
+            await timerTicks(player, heatInterval(player), 'waits');
             // A player a script holds is left alone until it lets go of them, as the game's timers have it
             while (player.lock.has('cutscene')) {
-                await player.tickQueue.requestTicks({ ticks: 1 });
+                await timerTicks(player, 1, 'waits');
             }
             if (spells.get(player) !== spell) {
                 return;
