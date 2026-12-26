@@ -31,7 +31,7 @@ const POD = 'rs:grand_seed_pod';
 const WILDERNESS_LIMIT = 30;
 
 const ROOTS_TAKE = { animation: 4544, graphic: 767, arriveAt: 4 };
-/** They hold on to the player for three ticks more, and are gone then, before their movement is over (OSRS, 28 times in 9 recordings). */
+/** They hold on to the player for three ticks more, and are gone then, before their movement is over (OSRS, 29 times in 9 recordings). */
 const ROOTS_GIVE_BACK = { animation: 4546, graphic: 769, freeAfter: 3 };
 const BY_THE_KING = new Position(2465, 3495, 0);
 const FARMING_LOST = 5;
