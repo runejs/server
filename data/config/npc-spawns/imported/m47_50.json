@@ -245,6 +245,13 @@
         "face": "SOUTH"
     },
     {
+        "npc": "rs:frizzy_skernip",
+        "spawn_x": 3060,
+        "spawn_y": 3256,
+        "movement_radius": 5,
+        "face": "SOUTH"
+    },
+    {
         "npc": "rs:tool_leprechaun",
         "spawn_x": 3064,
         "spawn_y": 3255,
@@ -256,13 +263,6 @@
         "spawn_x": 3046,
         "spawn_y": 3207,
         "spawn_level": 1,
-        "movement_radius": 5,
-        "face": "SOUTH"
-    },
-    {
-        "npc": "rs:frizzy_skernip",
-        "spawn_x": 3061,
-        "spawn_y": 3256,
         "movement_radius": 5,
         "face": "SOUTH"
     }

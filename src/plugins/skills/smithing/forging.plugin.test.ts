@@ -250,7 +250,7 @@ describe('forging iron arrowtips', () => {
 
     it('swings the hammer with the anvil sound on the click tick, nothing made yet', () => {
         expect(smith.player.playAnimation).toHaveBeenCalledWith({ id: HAMMER_ANIMATION, delay: 0 });
-        expect(smith.player.outgoingPackets.playSound).toHaveBeenCalledWith(ANVIL_SOUND);
+        expect(smith.player.outgoingPackets.playSound).toHaveBeenCalledWith(ANVIL_SOUND, 1, 0);
         expect(smith.made('rs:iron_arrowtips')).toBe(0);
     });
 

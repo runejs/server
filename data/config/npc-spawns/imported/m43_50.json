@@ -78,7 +78,7 @@
     },
     {
         "npc": "rs:praistan_ebola",
-        "spawn_x": 2803,
+        "spawn_x": 2800,
         "spawn_y": 3202,
         "movement_radius": 5,
         "face": "SOUTH"

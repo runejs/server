@@ -11,9 +11,11 @@ export interface Trap {
     /** What is seen of it, on the tile when it is avoided and on the player when it is not; the marbles are seen rolling, and a hole opens. */
     picture?: number;
     avoided: { sound: CacheRef; xp: number };
-    sprung: { sound?: CacheRef; gesture: number };
+    /** The vine alone waits longer once it has let go of whom it caught. */
+    sprung: { sound?: CacheRef; gesture: number; again?: number };
     /** What it takes, a tick after it springs. */
     hits?: [least: number, most: number];
+    /** How many ticks later whoever is still there is tried again, avoided or sprung. */
     again: number;
 }
 
@@ -35,7 +37,7 @@ export const TRAPS: Readonly<Record<TrapKind, Trap>> = {
     tangle_vine: {
         picture: 617,
         avoided: { sound: 'rs:sound/poh_tanglevine_dissappear', xp: 10 },
-        sprung: { sound: 'rs:sound/poh_tanglevine', gesture: 3634 },
+        sprung: { sound: 'rs:sound/poh_tanglevine', gesture: 3634, again: 12 },
         again: 6,
     },
     marble_trap: {

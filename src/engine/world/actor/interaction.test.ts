@@ -45,7 +45,7 @@ function createInteractionHarness() {
     /**
      * Routes to the nearest tile the reach test accepts, looking along the actor's row and column.
      */
-    const walkToReach = jest.fn((isReached: (x: number, y: number) => boolean) => {
+    const walkToReach = jest.fn((isReached: (x: number, y: number) => boolean, _searchRadius?: number, _near?: unknown) => {
         steps.length = 0;
         const from = actor.position;
         for (let distance = 1; distance <= 16; distance++) {
@@ -63,6 +63,38 @@ function createInteractionHarness() {
         }
         return false;
     });
+    /** One search asked for one thing after another: by the two above, whose steps are the route it gives. */
+    const search = jest.fn((searchRadius: number) => {
+        const route = (isFound: boolean): Position[] | null => (isFound && steps.length ? steps.splice(0) : null);
+        return {
+            toFirstOf: (tiles: readonly Position[]) => {
+                for (const tile of tiles) {
+                    walkTo(tile);
+                    if (steps.length) {
+                        return route(true);
+                    }
+                }
+                return null;
+            },
+            // Step by step to the tile the reach finds, as a route is
+            to: (isReached: (x: number, y: number) => boolean) => {
+                const [end] = route(walkToReach(isReached, searchRadius)) ?? [];
+                const { x: fromX, y: fromY, level } = actor.position;
+                return end
+                    ? Array.from(
+                          { length: Math.abs(end.x - fromX) + Math.abs(end.y - fromY) },
+                          (_, n) =>
+                              new Position(fromX + Math.sign(end.x - fromX) * (n + 1), fromY + Math.sign(end.y - fromY) * (n + 1), level),
+                      )
+                    : null;
+            },
+            near: (area: unknown) => route(walkToReach(() => false, searchRadius, area)),
+        };
+    });
+    const follow = jest.fn((route: Position[] | null) => {
+        steps.splice(0, steps.length, ...(route ?? []));
+        return steps.length > 0;
+    });
     const tileFlags = jest.fn((_x: number, _y: number, _level: number) => 0);
     const face = jest.fn();
     const clearFaceActor = jest.fn();
@@ -72,7 +104,7 @@ function createInteractionHarness() {
     const actor = Object.assign(harness.actor, {
         position: new Position(3200, 3200, 0),
         // Nobody stands in the way here: a step may be taken wherever the map lets it
-        pathfinding: { walkTo, walkToReach, tileFlags, canMoveTo, canStep: canMoveTo },
+        pathfinding: { walkTo, walkToReach, search, follow, tileFlags, canMoveTo, canStep: canMoveTo },
         face,
         clearFaceActor,
         sendMessage,
@@ -129,6 +161,7 @@ function createInteractionHarness() {
         start,
         walkTo,
         walkToReach,
+        search,
         tileFlags,
         canMoveTo,
         face,
@@ -374,6 +407,7 @@ describe('an interaction', () => {
 
         beforeEach(() => {
             harness.walkTo.mockImplementation(() => undefined);
+            harness.walkToReach.mockImplementation(() => false);
         });
 
         it('should give up on the first turn with no route and no step, and say so, as 2004Scape does', async () => {
@@ -384,6 +418,14 @@ describe('an interaction', () => {
             expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
             expect(harness.sendMessage).toHaveBeenCalledWith("I can't reach that!");
+        });
+
+        it('should have looked as far round as the game does, for all the tiles beside them at once', () => {
+            const beside = [new Position(3199, 3204, 0), new Position(3201, 3204, 0)];
+            harness.start({ target: { kind: 'actor', actor: other }, approach: () => beside });
+
+            expect(harness.search).toHaveBeenCalledTimes(1);
+            expect(harness.search).toHaveBeenCalledWith(64);
         });
 
         it('should look for the nearest tile it can get to before giving up', async () => {
@@ -555,7 +597,7 @@ describe('an interaction', () => {
             harness.start({ target: { kind: 'actor', actor: other } });
 
             expect(harness.walkToReach).toHaveBeenCalledTimes(1);
-            expect(harness.steps).toEqual([new Position(3200, 3203, 0)]);
+            expect(harness.steps.at(-1)).toEqual(new Position(3200, 3203, 0));
         });
 
         it('should walk again when the route runs out short of them', async () => {
@@ -587,7 +629,7 @@ describe('an interaction', () => {
             other.position = new Position(3196, 3204, 0);
             await harness.advance(1);
 
-            expect(harness.walkToReach).toHaveBeenCalledTimes(2);
+            expect(harness.search).toHaveBeenCalledTimes(2);
         });
 
         it('should not route again while they stand still', async () => {
@@ -596,14 +638,14 @@ describe('an interaction', () => {
 
             await harness.advance(2);
 
-            expect(harness.walkToReach).toHaveBeenCalledTimes(1);
+            expect(harness.search).toHaveBeenCalledTimes(1);
         });
 
         it('should route to an approach tile when given one, rather than to the actor', () => {
             const other = { size: 1, position: new Position(3200, 3204, 0) } as Actor;
             harness.start({ target: { kind: 'actor', actor: other }, approach: () => [new Position(3200, 3203, 0)] });
 
-            expect(harness.walkTo).toHaveBeenCalledWith(new Position(3200, 3203, 0), expect.anything());
+            expect(harness.walkTo).toHaveBeenCalledWith(new Position(3200, 3203, 0));
         });
 
         it('should face them on arrival', async () => {

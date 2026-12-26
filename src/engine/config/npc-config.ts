@@ -184,6 +184,8 @@ export interface NpcAttackServerConfig {
      * Monks of Zamorak).
      */
     at_once?: boolean;
+    /** What a player struck at hand to hand does as it comes, hit or miss, in place of their block (a cave horror's howl: hands over their ears). */
+    target_animation?: number;
     /** How many ticks a magic attack of its own (no spell) holds the target's feet when it lands. */
     freeze?: number;
     /** What the NPC casts in the same turn as this blow, by this chance (the catablepon's breath with its bite). */
@@ -233,6 +235,7 @@ export interface NpcAttackConfig {
     minRange?: number;
     whenLowered?: NpcCurseHabit;
     atOnce?: boolean;
+    targetAnimation?: number;
     freeze?: number;
     along?: NpcAttackConfig & { chance: number };
 }
@@ -562,6 +565,8 @@ const translateNpcAttacks = (combat: NpcCombatServerConfig, ref: RefResolver, wh
         minRange: attack.min_range,
         whenLowered: attack.when_lowered,
         atOnce: attack.at_once,
+        targetAnimation:
+            attack.target_animation === undefined ? undefined : ref('sequences', attack.target_animation, `${where}'s target's animation`),
         freeze: attack.freeze,
         along: attack.along && { ...translate(attack.along), chance: attack.along.chance },
     });

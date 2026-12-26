@@ -27,11 +27,11 @@ export class AutosaveTask extends Task {
     }
 
     public execute(): void {
+        this.world.saveEverybody();
+        // Once more after the last has gone, for what has become of the world's own files since
         if (!this.anybodyThere()) {
             this.stop();
-            return;
         }
-        this.world.saveEverybody();
     }
 }
 

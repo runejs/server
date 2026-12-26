@@ -97,11 +97,17 @@ const leapAside = (player: Player, { room, tile }: Laid): void => {
     }
 };
 
-/** human_plant_trap_hit_start, _loop and _end, and poh_plant_trap's pictures of the same. */
-const VINE = { holds: 3636, held: 619, times: 4, ends: 3635, withers: 618, freeAfter: 8 };
+/**
+ * human_plant_trap_hit_start, _loop and _end, and poh_plant_trap's pictures of the same (OSRS, rsprox 2885, five times): in the eighth tick the movement
+ * is ended, and a click made before that is lost: whoever clicked four times in it took their first step in the ninth (ticks 5050 to 5059).
+ *
+ * UNVERIFIED (MF-176): that it is always four of the loop. Once of the five it was six (tick 2342), free at ten and tried again at fourteen; what makes it so is not to be
+ * seen there. More recordings of somebody caught would settle it.
+ */
+const VINE = { holds: 3636, held: 619, times: 4, ends: 3635, withers: 618, letsGoIn: 8 };
 const entangle = async (player: Player, set: Laid): Promise<void> => {
     const { home } = set;
-    void player.delayManager.applyDelay(VINE.freeAfter);
+    void player.delayManager.applyDelay(VINE.letsGoIn + 1);
     const show = (gesture: number, id: number): void => {
         player.playAnimation(gesture);
         player.playGraphics({ id, delay: 0, height: 0 });
@@ -114,9 +120,14 @@ const entangle = async (player: Player, set: Laid): Promise<void> => {
         show(VINE.holds, VINE.held);
     }
     await activeWorld.ticks(1);
+    if (homeOf(player) !== home) {
+        return;
+    }
+    show(VINE.ends, VINE.withers);
+    heard(set, TRAPS.tangle_vine.avoided.sound);
+    await activeWorld.ticks(VINE.letsGoIn - VINE.times - 1);
     if (homeOf(player) === home) {
-        show(VINE.ends, VINE.withers);
-        heard(set, TRAPS.tangle_vine.avoided.sound);
+        player.stopAnimation();
     }
 };
 
@@ -145,7 +156,7 @@ const landingOf = (player: Player, home: Home): Position | undefined => {
     ).filter(tile => isFree(player, tile) && (!oubliette || isInCage(home, room, tile)));
     return tiles[randomBetween(0, tiles.length - 1)];
 };
-const TELEPORT = { down: 4, lies: 1 };
+const TELEPORT = { gone: 3, down: 4, lies: 1 };
 
 const spring = (player: Player, set: Laid): void => {
     const { picture, sprung, hits } = TRAPS[set.kind];
@@ -154,7 +165,7 @@ const spring = (player: Player, set: Laid): void => {
         const lands = landingOf(player, set.home);
         openHole(set);
         if (lands) {
-            void fall(player, lands, TELEPORT.down, TELEPORT.lies);
+            void fall(player, lands, TELEPORT);
         }
         return;
     }
@@ -200,8 +211,10 @@ watchDungeons({
             if (!set || isDying(player) || player.lock.locked || now < (due.get(player) ?? 0)) {
                 continue;
             }
-            due.set(player, now + TRAPS[set.kind].again);
-            (statRandom(player.skills.getLevel('agility'), ...AVOIDED_OF_256) ? avoid : spring)(player, set);
+            const { again, sprung } = TRAPS[set.kind];
+            const avoids = statRandom(player.skills.getLevel('agility'), ...AVOIDED_OF_256);
+            due.set(player, now + (avoids ? again : (sprung.again ?? again)));
+            (avoids ? avoid : spring)(player, set);
         }
     },
 });
