@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import type { QuestKey } from '@engine/config/quest-config';
+import * as rng from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { BANANA_RUM, Lubufu, Tamayu, Tiadeche, Tinsay, type TrioState, stateOf, update } from '@plugins/quests/tai-bwo-wannai-trio/stages';
@@ -9,6 +10,8 @@ import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { Fighter } from './util/cut-short';
 import { atFeet, fillPack } from './util/full-pack';
+import { keepJournal, ticksOf } from './util/journal';
+import { SentToPlayer } from './util/sent';
 import { told } from './util/told';
 
 /**
@@ -25,6 +28,9 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
     const MANUAL = 'rs:crafting_manual';
     const COOKED_PASTE = 'rs:pasty_jogre_bones:3132';
     const FIRE = 2732;
+    const PUTS_OVER_FIRE = 896;
+    const SMOKE = 86;
+    const Sound = { fries: 2577, explodes: 1487 };
     const CONTINUE = 'Click here to continue';
     const INVENTORY_TAB = 3;
     const AT_FIRST: TrioState = {
@@ -347,18 +353,24 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
     );
 
     it(
-        'has Lubufu send whoever comes straight back to him off again, up to four steps to the west',
+        'has Lubufu send whoever comes straight back to him off again, as far as four steps to the west',
         async () => {
             set(0);
             await besides('rs:lubufu');
             await talksTo('Lubufu', "What's a whippersnapper?");
             const { x, y } = hero.player.position;
             const steps: number[][] = [];
-            hero.player.walkingQueue.movementEvent$.subscribe(step => steps.push([step.x, step.y]));
+            const walks = hero.player.walkingQueue.movementEvent$.subscribe(step => steps.push([step.x, step.y]));
+            // Up to four, by chance: the most
+            const draw = rng.randomBetween;
+            const most = jest
+                .spyOn(rng, 'randomBetween')
+                .mockImplementation((low, high) => (low === 0 && high === 4 ? high : draw(low, high)));
             expect(await talksTo('Lubufu')).toMatch(/I said go away!.*Ok, I'm going\.\.\./);
             await time.advance(6);
-            expect(steps.length).toBeLessThanOrEqual(4);
-            expect(steps).toEqual(steps.map((_, nth) => [x - nth - 1, y]));
+            most.mockRestore();
+            walks.unsubscribe();
+            expect(steps).toEqual([1, 2, 3, 4].map(gone => [x - gone, y]));
             // Forgotten once he has calmed down
             await time.advance(10);
             await besides('rs:lubufu');
@@ -374,7 +386,8 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
             carry(COOKED_PASTE);
             const { x, y } = hero.player.position;
             hero.player.instance.spawnGameObject({ objectId: FIRE, x: x + 1, y, level: 0, type: 10, orientation: 0 } as never);
-            const lines = told(hero.player);
+            const journal = keepJournal(hero.player);
+            const sent = new SentToPlayer(hero.player, scene.world);
             const hitpoints = () => hero.player.skills.hitpoints.level;
             const before = hitpoints();
             await time.advance(2);
@@ -385,7 +398,15 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
             const { ref } = (await hero.channel.look(12)).entities.find(({ type, name }) => type === 'object' && name === 'Fire')!;
             const row = (await hero.channel.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
             await hero.channel.click(ref, row.option);
-            await until(() => lines.some(line => line.includes('catches fire and explodes')), 20);
+            const exploded = () => ticksOf(journal, 'line', 'The cooked karambwanji paste catches fire and explodes.');
+            await until(() => exploded().length > 0, 20);
+            await time.advance(2);
+            const [begun] = ticksOf(journal, 'gesture', PUTS_OVER_FIRE);
+            expect(ticksOf(journal, 'sound', Sound.fries)).toEqual([begun]);
+            expect(exploded()).toEqual([begun + 3]);
+            expect(ticksOf(journal, 'sound', Sound.explodes)).toEqual([begun + 3]);
+            const at = hero.player.position;
+            expect(sent.graphics.filter(({ id }) => id === SMOKE).map(({ x, y }) => [x, y])).toEqual([[at.x, at.y]]);
             expect([held(COOKED_PASTE), held('rs:ashes'), before - hitpoints()]).toEqual([0, 1, 2]);
         },
         PLAY,
