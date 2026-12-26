@@ -2,7 +2,6 @@ import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { NOBODY } from '@plugins/world/nobody';
 import { onObstacle } from '../agility/obstacles';
 import { type Home, homeOf } from './home';
 import { type OwnedRoom, kindOf } from './owned-house';
@@ -75,7 +74,7 @@ export const fall = (player: Player, to: Position, { down, lies, gone }: Fall): 
             if (gone !== undefined) {
                 await activeWorld.ticks(gone);
                 player.stopAnimation();
-                player.transformInto(NOBODY);
+                player.setUnseen(true);
             }
             await activeWorld.ticks(down - (gone ?? 0));
             if (!home || homeOf(player) !== home) {
@@ -85,7 +84,7 @@ export const fall = (player: Player, to: Position, { down, lies, gone }: Fall): 
             await activeWorld.ticks(lies);
         } finally {
             if (gone !== undefined) {
-                player.transformInto(null);
+                player.setUnseen(false);
             }
         }
         if (homeOf(player) === home) {

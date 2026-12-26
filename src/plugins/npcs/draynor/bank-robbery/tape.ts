@@ -1,6 +1,5 @@
 import { camLookAt, camMoveTo } from '@engine/world/actor/player/cutscene/runescript';
 import { type ActorStep, Cutscene, type Step, type Tile } from '@engine/world/actor/player/cutscene/schema';
-import { NOBODY } from '@plugins/world/nobody';
 import { MARKET_GUARD, THIEF, marketFight } from './market-fight';
 
 /**
@@ -27,6 +26,9 @@ const OLIVIA_BEFORE = 'olivia_before';
 const OLIVIA = 'olivia';
 
 const tile = (x: number, y: number): Tile => ({ x, y });
+
+/** `desert_treasure_invisible_npc`, whose look the watching player has: they are nobody on the tape. */
+const NOBODY = 'rs:unnamed_1957';
 
 const WALL = tile(2128, 4910);
 const ON_THE_RUG = tile(2132, 4908);
@@ -129,7 +131,6 @@ const cameras: Step[] = [
  * dark in the still before the words, and light in the one that has them (VoyR9OWoUOU at 4.5 seconds, Er2y_i9yTYw at 60.3).
  */
 const screen: Step[] = [
-    // The watching player is not on the tape
     { at: 0, actor: 'player', transform: NOBODY },
     { at: 0, darkness: 4 },
     { at: 6, fade: 'in' },

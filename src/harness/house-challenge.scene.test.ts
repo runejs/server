@@ -241,10 +241,10 @@ describe("a house's challenge mode", () => {
             does(String(animation));
         });
         const stopped = jest.spyOn(self, 'stopAnimation').mockImplementation(() => does('ended'));
-        const looks = jest.spyOn(self, 'transformInto');
-        looks.mockImplementation(look => {
-            does(look ? 'gone' : 'seen');
-            Player.prototype.transformInto.call(self, look);
+        const looks = jest.spyOn(self, 'setUnseen');
+        looks.mockImplementation(unseen => {
+            does(unseen ? 'gone' : 'seen');
+            Player.prototype.setUnseen.call(self, unseen);
         });
         try {
             pieces.trap_1 = 'teleport_trap';
@@ -257,7 +257,7 @@ describe("a house's challenge mode", () => {
             pieces.trap_1 = 'man_trap';
             self.skills.setLevel('agility', 99);
         }
-        expect(self.savedMetadata.npcTransformation).toBeUndefined();
+        expect(self.unseen).toBe(false);
         await guest.standIn(Below.corridor, { x: 3, y: 6 });
         heal();
         await time.advance(3);
