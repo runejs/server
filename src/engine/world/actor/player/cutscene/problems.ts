@@ -2,8 +2,11 @@ import { type Area, areaContains, chunksAround } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { type ActorStep, type Cutscene, PLAYER, type Step, type Tile } from './schema';
 
-/** How far a camera target may be from the middle of the stage: well inside the 104 tiles the client loads. */
-export const CAMERA_REACH = 32;
+/**
+ * How far a camera target may be from the middle of the stage: inside the 104 tiles the client loads, which reach 48 at least from the
+ * player's own chunk. The farthest recorded stands 34 off (Shadow of the Storm, OSRS 572 t856).
+ */
+export const CAMERA_REACH = 40;
 
 /**
  * The tiles a private stage covers: whole chunks around its middle, as an arena opens them.

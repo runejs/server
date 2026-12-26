@@ -293,7 +293,7 @@ Each world step is `{ "at": tick, "<kind>": ... }` with exactly one kind:
 
 A camera step has `moveTo`, `lookAt` or both. A target's `x` and `y` are a world tile (0 or more), and `height`
 (0 to 4000) is world units above the ground at that tile, 128 to a tile; the ground is taken on the player's own
-floor. Each target must be within 32 tiles (in x and in y) of the stage's middle.
+floor. Each target must be within 40 tiles (in x and in y) of the stage's middle.
 
 `speed`: every 20 ms (30 times a tick) the client moves the camera `base` units (0 to 255) plus `scale`
 thousandths (0 to 255) of the distance left. A `scale` of 100 or more puts it there at once, but the client keeps
@@ -519,7 +519,7 @@ Each problem is reported as `"<where>: <what>"`, `where` a path such as `steps.3
 | A tile is off a private stage: `player.at`, an actor's `at`, a step's `teleport`, `exactMove.to`, any `walk` or `run` tile, an `object`'s tile, a `groundItem`'s tile, a `spotAnim`'s tile, a `sound`'s `from`, a `projectile`'s tile end. A tile on another floor than the stage's is off it. | the field |
 | A step's `at` is below the step before it: steps are listed in the order they play. | `steps.<n>` |
 | A step's `at` is not below the cutscene's length. | `steps.<n>` |
-| A camera target is more than 32 tiles from the stage's middle. | `steps.<n>.camera` |
+| A camera target is more than 40 tiles from the stage's middle. | `steps.<n>.camera` |
 | A dialogue line's `actor` is not on stage at the step's tick (see below), or is `player`. | `steps.<n>.dialogue.<line>` |
 | A cutscene with a `caption` has a `dialogue` step. | `steps.<n>.dialogue` |
 | A projectile end names an actor that is not on stage at the step's tick. | `steps.<n>.projectile` |
