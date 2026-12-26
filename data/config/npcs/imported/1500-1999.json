@@ -31246,6 +31246,10 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 15,
+            "ignores_tolerance": true,
+            "hunts_any_level": true,
             "sounds": {
                 "attack": 2566,
                 "defend": 513,
@@ -31452,6 +31456,10 @@
         "combat": {
             "type": "melee",
             "attack_type": "crush",
+            "aggressive": true,
+            "aggression_radius": 15,
+            "ignores_tolerance": true,
+            "hunts_any_level": true,
             "sounds": {
                 "attack": 2566,
                 "defend": 513,
