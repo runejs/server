@@ -25,6 +25,7 @@ export const PARTY_BALLOONS = [...KINDS, 122].map(id => `rs:object/${id}`);
 /** Each burst one stands so many numbers on. */
 const TO_BURST = 8;
 const BURST_LIES_FOR = 6;
+/** UNVERIFIED (MT-77): that a balloon bursts without a sound. A film with sound of 2006-07 would settle it. */
 const STAMPS = 794;
 const CENTREPIECE = 10;
 
