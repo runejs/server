@@ -170,7 +170,8 @@ describe('Haunted Mine', () => {
             for (let tick = 0; tick < 11; tick++) {
                 await walker.step();
                 if ((await player.interfaces()).interfaces.screen === BOARD) {
-                    boards.push(scene.world.currentTick);
+                    // The clock has gone on by the time the client is asked
+                    boards.push(scene.world.currentTick - 1);
                 }
             }
             expect(await walker.outcome([], 3)).toEqual(['Harness I wonder if that cart is anywhere useful now?']);
