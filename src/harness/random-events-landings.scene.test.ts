@@ -101,25 +101,42 @@ describe("the landing in a random event's room", () => {
         120_000,
     );
 
-    it('tells of it when nobody can come to a room that begins at once, and lets the player out', async () => {
+    it('lets the player out when nobody can come to the room, and tells of it', async () => {
         const told = jest.spyOn(logger, 'error').mockImplementation(() => undefined);
         const { spawnNpc } = scene.world;
+        const isAway = () => me().instance !== scene.world.globalInstance;
         const spawns = jest
             .spyOn(scene.world, 'spawnNpc')
             .mockImplementation((...asked: Parameters<typeof spawnNpc>) =>
-                me().instance === scene.world.globalInstance
-                    ? spawnNpc.apply(scene.world, asked)
-                    : Promise.reject(new Error('nobody comes')),
+                isAway() && asked[4] === me().instance ? Promise.reject(new Error('nobody comes')) : spawnNpc.apply(scene.world, asked),
             );
-        expect(bringEvent(me(), 'mime')).toBe(true);
-        for (let tick = 0; tick < 14 && me().instance === scene.world.globalInstance; tick++) {
-            await time.advance(1);
+        const teleports = jest.spyOn(me(), 'teleport');
+        const magicTab = me().sidebarWidget(SidebarTab.MAGIC);
+        const failed = () => told.mock.calls.some(([, reason]) => (reason as Error | undefined)?.message === 'nobody comes');
+        try {
+            // One that begins with the landing, and one that waits for its people
+            for (const event of ['mime', 'drill demon']) {
+                me().teleport(FIELD.copy());
+                await time.advance(2);
+                teleports.mockClear();
+                told.mockClear();
+                expect(bringEvent(me(), event)).toBe(true);
+                for (let tick = 0; tick < 20 && !failed(); tick++) {
+                    await time.advance(1);
+                }
+                expect(failed()).toBe(true);
+                await time.advance(2);
+                // There, and back again
+                expect(teleports).toHaveBeenCalledTimes(2);
+                expect(isAway()).toBe(false);
+                expect([me().position.x, me().position.y]).toEqual([FIELD.x, FIELD.y]);
+                expect(me().sidebarWidget(SidebarTab.MAGIC)).toBe(magicTab);
+                expect(me().lock.has('room')).toBe(false);
+            }
+        } finally {
+            spawns.mockRestore();
+            teleports.mockRestore();
+            told.mockRestore();
         }
-        await time.advance(3);
-        spawns.mockRestore();
-        expect(told).toHaveBeenCalledWith("A random event's script failed", expect.objectContaining({ message: 'nobody comes' }));
-        told.mockRestore();
-        await leaveRoom(me(), time);
-        expect(me().instance).toBe(scene.world.globalInstance);
     }, 120_000);
 });
