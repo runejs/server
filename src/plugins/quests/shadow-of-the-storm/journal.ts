@@ -4,8 +4,9 @@ import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text
 import { SIGIL, Stage, missing, stageOf } from './stages';
 
 /**
- * UNVERIFIED (CQ-110 k): every line. No source has a page of this journal, not even of today: the words are ours, in the manner of The Golem's.
- * A film or picture of any page would settle it.
+ * UNVERIFIED (CQ-110 k): the wording of every line: no source has a page of this journal, not even of today. A page says no more than the recorded
+ * talk does at its stage, in the player's own voice as the other journals of 2006 have it (coordinator, 26 December 2026). A film or picture
+ * of any page would settle it.
  */
 const notBegun = journal(
     `I can start this quest by speaking to ${red('Father Reen')}, who is\nsouth of the bank in ${red('Al Kharid')}.`,
@@ -32,7 +33,7 @@ const BEHIND: [number, string][] = [
 
 const NEXT: Record<number, string> = {
     [Stage.started]: `I should meet ${red('Father Badden')} in the ruins of ${red('Uzer')}.`,
-    [Stage.infiltrates]: `I must find a way to join the ${red('dark wizards')} in the temple\nunder ${red('Uzer')}. They will only have somebody evil.`,
+    [Stage.infiltrates]: `I must find some way to convince the ${red('dark wizards')} in the\ntemple under ${red('Uzer')} that I am one of them.`,
     [Stage.inGroup]: `I should ask ${red('Denath')} what I have to do.`,
     [Stage.knowsWords]: `I need a ${red('demonic sigil')}, for which one of the wizards has the\nmould. I should also find out what became of ${red('Josef')}.`,
     [Stage.knowsOfBook]: `Josef has hidden a ${red('book')} somewhere in the ruins. Perhaps\nsomebody in ${red('Uzer')} saw him.`,
