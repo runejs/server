@@ -2,6 +2,7 @@ import { SeededRandomSource } from '@engine/util/rng';
 import * as obstacles from '@plugins/skills/agility/obstacles';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { keepJournal } from './util/journal';
 import { shortcutUser } from './util/use-shortcut';
 
 /**
@@ -48,8 +49,45 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         expect(await shortcut([3149, 9906], 9295, [3150, 9906], 'Squeeze-through', [3155, 9906])).toBeCloseTo(10);
     });
 
-    it("climbs the Gnome Stronghold's rocks", async () => {
-        expect(await shortcut([2487, 3515], 9316, [2487, 3515], 'Climb', [2489, 3521])).toBe(0);
+    it("climbs the Gnome Stronghold's rocks from the tile beside them, up and down, as recorded", async () => {
+        const journal = keepJournal(user.self());
+        const climbs = async (from: [number, number], rock: number, at: [number, number], to: string) => {
+            await user.put(from);
+            journal.splice(0);
+            await user.use(rock, at, 'Climb');
+            for (let tick = 0; tick < 25 && user.where() !== to; tick++) {
+                await time.advance(1);
+            }
+            await time.advance(4);
+            expect(user.where()).toBe(to);
+            const [{ tick: first }] = journal.filter(({ what }) => what === 'step');
+            return journal
+                .filter(({ what }) => ['step', 'sound', 'gesture'].includes(what))
+                .map(({ tick, what, detail }) => `${tick - first} ${what} ${detail}`);
+        };
+        const paid = user.self().skills.agility.exp;
+        // Nobody stands on the rock itself, 2487,3515. OSRS 1149 t8619 to t8629
+        expect(await climbs([2486, 3515], 9316, [2487, 3515], '2489,3521,0')).toEqual([
+            '0 step 2487,3515',
+            '3 gesture 1148',
+            '3 sound 2454',
+            '7 step 2489,3517',
+            '9 gesture 1148',
+            '9 sound 2454',
+        ]);
+        // OSRS 358 t3401 to t3410
+        expect(await climbs([2489, 3521], 9317, [2489, 3520], '2486,3514,0')).toEqual([
+            '0 sound 2454',
+            '0 step 2489,3520',
+            '1 step 2489,3519',
+            '2 step 2489,3518',
+            '3 step 2489,3517',
+            '4 step 2488,3516',
+            '6 sound 2454',
+            '6 step 2487,3515',
+            '7 step 2486,3514',
+        ]);
+        expect(user.self().skills.agility.exp).toBe(paid);
     });
 
     it("scrambles over Trollheim's easy rocks", async () => {
