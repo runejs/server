@@ -137,6 +137,10 @@ const SPLASH = 68;
 /** From where the lift goes down to dry ground. */
 const OUT_OF_THE_WATER = 4;
 
+/** Whoever is lost in the water is found beside it: nobody walks out of it by themselves. */
+const ashoreIfTheyLeave = (player: Player): (() => void) =>
+    player.onLogout(() => player.teleport(new Position(LANDING.x, LANDING.y - OUT_OF_THE_WATER, 0)));
+
 /** What the water does to whoever is dropped in it: lights first, tinderboxes after. */
 const getsWet = (player: Player): void => {
     if (putOut(player, () => true).length) {
@@ -168,6 +172,7 @@ export const goDown: objectInteractionActionHandler = async ({ player }) => {
             : 'The lift descends further into the mines...',
     );
     reach(player, Stage.rodeLift);
+    const stopListening = ashoreIfTheyLeave(player);
     await onObstacle(player, async () => {
         player.teleport(LANDING.copy());
         player.playSound(FALLS_SOUND);
@@ -185,6 +190,7 @@ export const goDown: objectInteractionActionHandler = async ({ player }) => {
         }
         await wading;
     });
+    stopListening();
 };
 
 export const goUp: objectInteractionActionHandler = async ({ player }) => {
@@ -192,6 +198,7 @@ export const goUp: objectInteractionActionHandler = async ({ player }) => {
     if (!player.position.withinInteractionDistance(LANDING, OUT_OF_THE_WATER)) {
         return;
     }
+    const stopListening = ashoreIfTheyLeave(player);
     await onObstacle(player, async () => {
         const { x, y } = player.position;
         await walkOver(player, LANDING.x - x, LANDING.y - OUT_OF_THE_WATER - y);
@@ -204,4 +211,5 @@ export const goUp: objectInteractionActionHandler = async ({ player }) => {
         player.teleport(LIFT_ABOVE.copy());
         player.overrideStance(null);
     });
+    stopListening();
 };

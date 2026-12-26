@@ -1,5 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
-import { setHitpoints } from '@plugins/combat/core/combat-state';
+import { isDying, setHitpoints } from '@plugins/combat/core/combat-state';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -146,7 +146,8 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             let fled = 0;
             let faded = false;
             let chased = 0;
-            for (let turn = 0; turn < 1500 && his() && (await stage()) === 8; turn++) {
+            // Not a click more once he falls: it would shut the box that comes of it
+            for (let turn = 0; turn < 1500 && his() && !isDying(his()!); turn++) {
                 whole();
                 const ghost = his()!;
                 if (ghost.key !== DAYTH && !faded) {
@@ -178,8 +179,8 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             const flights = fades.map(tick => comes.find(back => back > tick)! - tick);
             expect(flights.length).toBeGreaterThanOrEqual(3);
             expect(flights.filter(ticks => ticks < 11 || ticks > 18)).toEqual([]);
-            expect(await stage()).toBe(9);
             expect(await walker.outcome()).toContain('As you make the killing strike, the machinery within the room falls silent.');
+            expect(await stage()).toBe(9);
             const silent = scene.world.currentTick;
             await walker.step(15);
             expect(since(silent, CALLS)).toEqual([]);

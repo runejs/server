@@ -28,6 +28,7 @@ describe('Haunted Mine, cut short', () => {
 
     const BY_ZEALOT: Tile = { x: 3443, y: 3257 };
     const BY_FUNGUS: Tile = { x: 2793, y: 4495 };
+    const FUNGUS: Tile = { x: 2793, y: 4493 };
     const BY_NEAR_CART: Tile = { x: 2779, y: 4507 };
     const NEAR_CART: Tile = { x: 2778, y: 4506 };
     const BY_FAR_CART: Tile = { x: 2774, y: 4539 };
@@ -158,7 +159,7 @@ describe('Haunted Mine, cut short', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 383, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
-        const skills = { attack: 99, strength: 99, defence: 99, hitpoints: 99, agility: 40, crafting: 40 };
+        const skills = { attack: 99, strength: 99, defence: 99, hitpoints: 99, agility: 40, crafting: 40, magic: 30 };
         const settings = { autoRetaliateEnabled: false };
         const equipment = { main_hand: gameId('rs:rune_scimitar') };
         scene.placePlayer({ at: { x: 3444, y: 3258 }, skills, settings, equipment });
@@ -315,7 +316,7 @@ describe('Haunted Mine, cut short', () => {
             set(3, SENT);
             await puts(hero.player, BY_FUNGUS);
             fillPack(hero.player);
-            await hero.clicks('Pick', called('Glowing fungus'));
+            await hero.clicks('Pick', objectAt(FUNGUS));
             await time.advance(4);
             expect([held('rs:glowing_fungus'), atFeet(hero.player, 'rs:glowing_fungus')]).toEqual([0, 0]);
             await puts(hero.player, BY_FAR_CART);
@@ -358,7 +359,7 @@ describe('Haunted Mine, cut short', () => {
             await puts(hero.player, BY_ZEALOT);
             await twice(() => hero.clicks('Pickpocket', called('Zealot')), 'rs:zealot_s_key');
             await puts(hero.player, BY_FUNGUS);
-            await twice(() => hero.clicks('Pick', called('Glowing fungus')), 'rs:glowing_fungus');
+            await twice(() => hero.clicks('Pick', objectAt(FUNGUS)), 'rs:glowing_fungus');
             set(9, UNLOCKED);
             await puts(hero.player, BY_KEY);
             await twice(takesKey, 'rs:crystal_mine_key');
