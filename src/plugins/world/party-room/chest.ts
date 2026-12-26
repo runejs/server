@@ -336,7 +336,7 @@ export const dropFromChest = (player: Player, slot: number, amount: number, at: 
 const BALLOON_LIES_FOR = 100;
 /** With so many things in the chest there is one in every balloon. */
 const PLENTY = 100;
-/** UNVERIFIED (PR-3): "estimated off OSRS", says the script. A film of a drop, counted out, would settle it. */
+/** UNVERIFIED (PTY-3): "estimated off OSRS", says the script. A film of a drop, counted out, would settle it. */
 const ONE_IN = 4;
 
 /**

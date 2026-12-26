@@ -18,7 +18,7 @@ const STAY_AT_MOST = 100;
 /**
  * Each line, and after how many ticks.
  *
- * UNVERIFIED (PR-2): the ticks. The script counts 6, 5 and 3, which its authors' notes and its engine make 5, 4 and 2. A film of the whole song would settle
+ * UNVERIFIED (PTY-2): the ticks. The script counts 6, 5 and 3, which its authors' notes and its engine make 5, 4 and 2. A film of the whole song would settle
  * them.
  */
 const SONG: [after: number, line: string][] = [

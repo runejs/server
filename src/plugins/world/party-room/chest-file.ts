@@ -88,7 +88,7 @@ export class PartyChest {
         const back = read(this.file.unplaced);
         for (const [number, { item, player }] of Object.entries(this.file.lying)) {
             if (!hasTaken(player, { chest: this.file.id, number: Number(number) })) {
-                // UNVERIFIED: ours, not the game's, where what lies on a floor is lost with the server
+                // Ours (PTY-5), not the game's, where what lies on a floor is lost with the server
                 back.push(...read([item]));
             }
         }

@@ -12,7 +12,7 @@ import { dropFromChest, partyChest } from './chest';
 /**
  * Party Pete goes through the chest and throws out what is no good: Lost City 377's party_pete.rs2.
  *
- * UNVERIFIED (PR-4): the script names no source for it: every ten minutes, whatever neither stacks nor is noted and is worth less than a
+ * UNVERIFIED (PTY-4): the script names no source for it: every ten minutes, whatever neither stacks nor is noted and is worth less than a
  * hundred, but for pumpkins and Easter eggs. A film of a man at the chest for ten minutes would settle it.
  */
 const EVERY = 1000;

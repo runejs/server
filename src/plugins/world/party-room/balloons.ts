@@ -12,7 +12,7 @@ import { stepThrough } from '@plugins/objects/doors/walk-through-door';
  * The balloons that the lever brings down: Lost City 377's partyroom.rs2, whose authors held it against the films Ve5UF8B3BMw (16 August
  * 2006) and 2Yy0SAxsWxk (21 July 2007). "For this you get 200 balloons dropped across the whole of the party room", says Party Pete.
  *
- * UNVERIFIED (PR-1): four tries a tick, and how long a balloon lies there, are the script's; so is that the triple one (122) never falls,
+ * UNVERIFIED (PTY-1): four tries a tick, and how long a balloon lies there, are the script's; so is that the triple one (122) never falls,
  * though the cache has it whole. A film of a drop counted out would settle them.
  */
 const BALLOONS = 200;
