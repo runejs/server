@@ -18,6 +18,7 @@ const atFurnace = async (held: string[], widget: number, link: number, ticks: nu
     let tick = -1;
     Object.assign(player.actor, {
         interfaceState: { closeAllSlots: jest.fn() },
+        tellsLevelsAfter: (work: () => Promise<void>) => work(),
         inventory: { has: (id: number) => pack.includes(id) },
         removeFirstItem: (id: number) => pack.splice(pack.indexOf(id), 1),
         giveItem: () => seen.push(`${tick} piece`),

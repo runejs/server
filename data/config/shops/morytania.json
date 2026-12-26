@@ -159,8 +159,8 @@
         ]
     },
     "rs:shop/razmirebuildingstore": {
-        "___source": "stock: Lost City 377's razmirebuildingstore (scripts/_unpack/727/all.inv:2210)",
-        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; the stock is Lost City 377's. A dated price list or screenshot of 2006 would settle them.",
+        "___source": "stock: Lost City 377's razmirebuildingstore (scripts/_unpack/727/all.inv:2210), but for the timber beams in place of its planks: they came on 31 May 2006 (OSRS wiki), after its game. Jagex's manual (article 2379, 17 July 2006) has them from this shop, and tip.it's guide to the quest (22 August 2006) as well",
+        "___unverified": "UNVERIFIED (MF-60): its price multipliers and step are the OSRS wiki's; how much there is of each is Lost City 377's, and of the beams the OSRS wiki's, the same number. A dated price list or screenshot of 2006 would settle them.",
         "name": "Razmire Builders Merchants.",
         "general_store": false,
         "shop_sell_rate": 1.05,
@@ -168,7 +168,7 @@
         "rate_modifier": 0.04,
         "stock": [
             {
-                "itemKey": "rs:plank",
+                "itemKey": "rs:timber_beam",
                 "amount": 1000,
                 "restock": 10
             },

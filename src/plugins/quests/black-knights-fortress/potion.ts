@@ -65,9 +65,8 @@ const thePlan: DialogueTree = [
     greldo => [Mood.goblin, `Yeth, Mithtreth.`],
 ];
 
-/** After the cabbage: the transcript gives these no moods, so they are the words'. */
+/** After the cabbage, its faces as recorded: OSRS 469, t6040 to 6050. */
 const ruined: DialogueTree = [
-    // UNVERIFIED (CQ-7): the faces in this talk are read from the words; the OSRS transcript has none.
     witch => [Mood.angry, `It's RUINED! All that work, FIVE years down the drain, who was it! I'll find them and when I do....`],
     captain => [Mood.scared, `Erm.. maybe we can save some of it?`],
     witch => [
@@ -76,8 +75,8 @@ const ruined: DialogueTree = [
     ],
     captain => [Mood.scared, `No need to... get upset... you're scaring the cat.`],
     witch => [Mood.angry, `'The CAT'? She's not 'THE CAT'!`],
-    witch => [Mood.happy, `She's Maemi... aren't you dear....`],
-    cat => [Mood.neutral, `Purrr....`],
+    witch => [Mood.neutral, `She's Maemi... aren't you dear....`],
+    cat => [Mood.happy, `Purrr....`],
 ];
 
 /**

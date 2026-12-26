@@ -3,6 +3,7 @@ import { Position } from '@engine/world/position';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { listen } from './util/listen';
 
 const WINE = new Position(2930, 3515, 0);
 const MONKS = ['rs:monk_of_zamorak', 'rs:monk_of_zamorak:189'];
@@ -36,8 +37,11 @@ describe('taking what is guarded', () => {
         const said = jest.spyOn(self(), 'sendMessage');
         const monks = scene.world.npcList.filter(npc => npc && MONKS.includes(npc.key));
         const cries = monks.map(monk => jest.spyOn(monk!, 'say'));
+        const heard = listen(time);
         await take('rs:wine_of_zamorak', WINE);
         await time.advance(4);
+        // zamorak_flame (OSRS 3243 t5175)
+        expect(heard.map(({ id }) => id)).toContain(229);
         expect(said).toHaveBeenCalledWith('STOP STEALING MY WINE! GAH!');
         expect(cries.flatMap(cry => cry.mock.calls.map(([line]) => line))).toContain("Hands off Zamorak's wine!");
         expect(has('rs:wine_of_zamorak')).toBe(false);

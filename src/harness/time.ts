@@ -158,6 +158,7 @@ export class Lockstep implements Clock {
             await this.awaitServerReceived(this.links[index], result.bytesSent);
             this.lastObservations.push(result.observations);
         }
+        await this.watchAll();
         return { tick: this.world.currentTick, observations };
     }
 
@@ -196,10 +197,14 @@ export class Lockstep implements Clock {
             await this.awaitServerReceived(this.links[index], result.bytesSent);
             this.lastObservations.push(result.observations);
         }
+        await this.watchAll();
+        return this.lastObservations[0] ?? [];
+    }
+
+    private async watchAll(): Promise<void> {
         for (const link of this.links) {
             await this.watchOf(link)?.afterTick(link.windows!());
         }
-        return this.lastObservations[0] ?? [];
     }
 
     private watchOf(link: ClientLink): WindowWatch | null {
@@ -210,7 +215,8 @@ export class Lockstep implements Clock {
         if (!watch) {
             watch = new WindowWatch(() =>
                 link.client.call<Look>('look', { radius: 0 }).then(
-                    ({ interfaces }) => clientWindows(interfaces),
+                    // A client that is not in the game shows none, and tells of none
+                    ({ interfaces }: Partial<Look>) => (interfaces ? clientWindows(interfaces) : null),
                     () => null,
                 ),
             );

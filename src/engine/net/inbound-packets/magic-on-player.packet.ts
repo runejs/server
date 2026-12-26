@@ -25,6 +25,7 @@ const magicOnPlayerPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
+    player.begins();
     player.actionPipeline.call('magic_on_player', player, otherPlayer, packed >>> 16, packed & 0xffff);
 };
 

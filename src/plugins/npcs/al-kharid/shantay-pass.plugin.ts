@@ -19,8 +19,8 @@ import { askForFine, progress, scoldEscapee, takeFromStack } from './shantay.plu
  * The Shantay Pass itself: the gate into the desert (4031) and its guard (838), the cell's door (2692), Shantay's
  * chest (2693) and the disclaimer handed out at the gate. Lost City 377's shantay_pass.rs2, shantay_chest.rs2 and
  * thshantaydisc.rs2, every face theirs, neutral; where the OSRS wiki's transcripts (Shantay Guard, Shantay, Shantay
- * disclaimer) word a line differently, theirs. The poster keeps Lost City's words, which it took from a page of April
- * 2006. The 435 cache has no interface for the desert's warning, so it is the chatbox's.
+ * disclaimer) word a line differently, theirs. The poster's words are on films of 21 June 2006 (QzWqkSuYLDQ, 0:09 to 0:19) and 10 March
+ * 2007 (VXwMnz9tTUs, 0:11), and recorded alike, line for line (OSRS 321 t7861). The 435 cache has no interface for the desert's warning, so it is the chatbox's.
  */
 
 const PASS = 'rs:shantay_pass';
@@ -37,10 +37,12 @@ const THROUGH_GATE = 3;
 const CELL_DOOR_OPEN = 1541;
 const CELL_DOOR_SOUND = 'rs:sound/grate_open';
 
-// UNVERIFIED (MF-5): the poster's words here and below are Lost City 377's, which cites a 2006 video and a page of April
-// 2006 that nobody here has read. Either would settle them.
-const POSTER =
-    'The Desert is a VERY Dangerous place. Do not enter if\nyou are scared of dying. Beware of high temperatures,\nsand storms, robbers, and slavers.';
+const POSTER = [
+    'The Desert is a VERY Dangerous place. Do not enter if you are',
+    'afraid of dying. Beware of high temperatures, sand storms, robbers,',
+    'and slavers. No responsibility is taken by Shantay if anything bad',
+    'should happen to you in any circumstances whatsoever.',
+].join('\n');
 
 const npcNear = (player: Player, key: string, distance: number): Npc | undefined =>
     activeWorld.findNpcsByKey(key, player.instance.instanceId).find(npc => {

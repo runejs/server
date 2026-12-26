@@ -7707,12 +7707,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -7911,12 +7912,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -8115,12 +8117,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -8319,12 +8322,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -8523,12 +8527,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -9369,12 +9374,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,

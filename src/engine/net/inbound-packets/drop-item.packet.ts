@@ -18,7 +18,7 @@ const dropItemPacket = (player: Player, packet: PacketData) => {
     const option = own === UNNAMED ? 'drop' : own;
 
     // Using an item is on the player's own initiative and interrupts their weak scripts
-    player.interrupt('item');
+    player.begins('item');
     player.actionPipeline.call('item_interaction', player, itemId, slot, widgetId, containerId, option);
 };
 

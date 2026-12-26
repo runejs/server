@@ -3,6 +3,7 @@ import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
+import { listen } from './util/listen';
 
 /**
  * The bank PIN as a player goes through it (Jagex's Bank PIN FAQ, February 2006): its screens and the bank booth are
@@ -15,6 +16,8 @@ describe('a bank PIN', () => {
     const SETTINGS = widgets.bank.pinSettingsWidget.widgetId;
     const NUMBERS = 110;
     const GAME_SCREEN_HEIGHT = 338;
+    /** pillory_wrong and pillory_success, as recorded (OSRS 782 t15, 2746 t59). */
+    const [PIN_WRONG, PIN_RIGHT] = [2277, 2274];
     const DAY = 24 * 60 * 60 * 1000;
     const stills = process.env.RUNEJS_STILLS;
     let scene: Scene;
@@ -125,11 +128,15 @@ describe('a bank PIN', () => {
         await logInAgain();
         await useBooth();
         expect(await open()).toBe(KEYPAD);
+        const heard = listen(time);
         await enter('1111');
         expect(await open()).toBeNull();
+        expect(heard.splice(0).map(({ id }) => id)).toEqual([PIN_WRONG]);
         await useBooth();
+        heard.splice(0);
         await enter('2480');
         expect(await open()).toBe(BANK);
+        expect(heard.splice(0).map(({ id }) => id)).toEqual([PIN_RIGHT]);
         expect(await told()).toContain('You have correctly entered your PIN.');
         await useBooth();
         expect(await open()).toBe(BANK);

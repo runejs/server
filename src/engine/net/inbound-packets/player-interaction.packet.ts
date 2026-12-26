@@ -49,6 +49,7 @@ const playerInteractionPacket = (player: Player, packet: PacketData) => {
         return;
     }
 
+    player.begins();
     player.actionPipeline.call('player_interaction', player, otherPlayer, position, playerOption.option.toLowerCase());
 };
 

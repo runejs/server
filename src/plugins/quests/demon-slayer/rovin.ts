@@ -156,15 +156,15 @@ const parts = (player: Player): Parts<Label> => ({
         ],
     ],
     handOver: () => [
-        player => [Mood.neutral, `Why did he give you one of the keys then?`],
+        player => [Mood.quiz, `Why did he give you one of the keys then?`],
         rovin => [
-            Mood.neutral,
+            Mood.laugh,
             `Only because the king ordered him to! The king couldn't get Sir Prysin to part with his precious ancestral sword, but he made him lock it up so he couldn't lose it.`,
         ],
-        rovin => [Mood.neutral, `I got one key and I think some wizard got another. Now what happened to the third one?`],
-        player => [Mood.neutral, `Sir Prysin dropped it down a drain!`],
+        rovin => [Mood.quiz, `I got one key and I think some wizard got another. Now what happened to the third one?`],
+        player => [Mood.laugh, `Sir Prysin dropped it down a drain!`],
         rovin => [Mood.laugh, `Ha ha ha! The idiot!`],
-        rovin => [Mood.neutral, `Okay, I'll give you the key, just so that it's you that kills the demon and not Sir Prysin!`],
+        rovin => [Mood.happy, `Okay, I'll give you the key, just so that it's you that kills the demon and not Sir Prysin!`],
         ...(player.inventory.hasSpace()
             ? [execute(() => player.giveItem(ROVIN_KEY)), item => [ROVIN_KEY, `Captain Rovin hands you a key.`]]
             : // UNVERIFIED (MR-94): 2009scape's words alone. A film would settle it.

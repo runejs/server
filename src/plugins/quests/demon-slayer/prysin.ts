@@ -118,14 +118,14 @@ const parts = (player: Player): Parts<Label> => {
         ],
         problem: goTo => [
             prysin => [Mood.neutral, `The problem is getting Silverlight.`],
-            player => [Mood.sad, `You mean you don't have it?`],
+            player => [Mood.neutral, `You mean you don't have it?`],
             prysin => [
                 Mood.neutral,
                 `Oh I do have it, but it is so powerful that the king made me put it in a special box which needs three different keys to open it. That way it won't fall into the wrong hands.`,
             ],
             options => [
                 `So give me the keys!`,
-                [player => [Mood.quiz, `So give me the keys!`], prysin => [Mood.neutral, `Um, well, it's not so easy.`], goTo('keys')],
+                [player => [Mood.angry, `So give me the keys!`], prysin => [Mood.sad, `Um, well, it's not so easy.`], goTo('keys')],
                 `And why is this a problem?`,
                 [player => [Mood.neutral, `And why is this a problem?`], goTo('keys')],
             ],
