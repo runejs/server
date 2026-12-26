@@ -2,7 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Npc } from '@engine/world/actor/npc';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
-import { spendFavour, villagersReturn } from '@plugins/minigames/tai-bwo-cleanup/favour';
+import { spendFavour } from '@plugins/minigames/tai-bwo-cleanup/favour';
 import { type Scroll, isTrailItem, levels } from '@plugins/minigames/treasure-trails/scrolls';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -58,7 +58,8 @@ describe('treasure trails, level 2', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 1505 });
-        scene.placePlayer({ at: { x: 3222, y: 3218 } });
+        // Done before they come in: done later, its scroll would lie over everything there is to click
+        scene.placePlayer({ at: { x: 3222, y: 3218 }, quests: { 'rs:jungle_potion': 'complete' } });
         ({ player, time } = await scene.begin());
         await time.advance(3);
     }, 240_000);
@@ -139,8 +140,6 @@ describe('treasure trails, level 2', () => {
         expect(await talkThrough(player, time)).toContain('Edmond has given you a challenge scroll!');
         expect(held()).toContain(7283);
 
-        self().setQuestProgress('rs:jungle_potion', 'complete');
-        villagersReturn(self());
         const HUT = { x: 2794, y: 3065 };
         for (const hasPaid of [false, true]) {
             if (hasPaid) {
