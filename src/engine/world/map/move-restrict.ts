@@ -7,6 +7,9 @@ import { tileFlagsIn } from './standing';
  * Where an NPC walks, named and tested as Lost City 377's moverestrict (its engine's CollisionStrategy): `normal`, as everybody, never onto blocked
  * floor (water, say); `blocked` on such floor and nothing else, as a duck; `blocked+normal` over all of it, stopped only by what stops an arrow, as
  * a ghast or a gull; `indoors` under a roof, `outdoors` never under one; `nomove` nowhere.
+ *
+ * UNVERIFIED (CW-130): the 27 kinds that stand by or on blocked floor and that neither Lost City nor a recording tells of (gulls by numbers of
+ * their own, butterflies, a few bats, hobgoblins and others) are `normal`, as all were before. A recording of one of them walking would settle it.
  */
 export const MOVE_RESTRICTS = ['normal', 'blocked', 'blocked+normal', 'indoors', 'outdoors', 'nomove'] as const;
 export type MoveRestrict = (typeof MOVE_RESTRICTS)[number];
