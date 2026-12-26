@@ -103,8 +103,8 @@ describe('what is kept in a house, counted in every tick', () => {
             servant: { kind: 'cook', trips: 0 },
             rooms: [
                 { kind: 'garden', x: 0, y: 0, level: 0, turn: 1, pieces: { centrepiece: 'exit_portal' } },
-                { kind: 'quest_hall', ...HALL, level: 0, turn: 0, pieces: {} },
-                { kind: 'costume_room', ...COSTUMES, level: 0, turn: 1, pieces: { armour_case: 'oak_armour_case' } },
+                { kind: 'skill_hall', ...HALL, level: 0, turn: 0, pieces: {} },
+                { kind: 'costume_room', ...COSTUMES, level: 0, turn: 0, pieces: { armour_case: 'oak_armour_case' } },
                 ...BEDS.map(at => ({ kind: 'bedroom', ...at, level: 0, turn: 0, pieces: { bed: 'wooden_bed' } })),
                 { kind: 'games_room', x: 0, y: 2, level: 0, turn: 0, pieces: { storage: 'oak_prize_chest' } },
             ],
@@ -132,7 +132,7 @@ describe('what is kept in a house, counted in every tick', () => {
     });
 
     it('a set put away, taken out, and put away again', async () => {
-        await home.standIn(COSTUMES, { x: 4, y: 4 });
+        await home.standIn(COSTUMES, { x: 3, y: 5 });
         const [shut] = await home.see(Id.caseOpen - 1);
         await clickInView(player, time, shut.ref, 'Open');
         const line = async (): Promise<void> => {
