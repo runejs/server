@@ -219,14 +219,19 @@ describe('the Party Room', () => {
         const [pete] = scene.world.findNpcsByKey(PETE);
         await q.goTo({ x: 2733, y: 3472 });
         const said: { tick: number; text: string; stood: string }[] = [];
+        const places: string[] = [];
         for (let tick = 0; tick < 1_100 && said.length < 2; tick++) {
+            // Where he stands as the tick begins
+            places.push(`${pete.position.x},${pete.position.y}`);
             const { observations } = await time.advance(1);
             const words = observations.filter(({ type, index }) => type === 'npc.chat' && index === pete.worldIndex);
             said.push(...words.map(({ text }) => ({ tick, text: String(text), stood: `${pete.position.x},${pete.position.y}` })));
         }
         const [looks, judges] = said;
         expect(looks).toMatchObject({ text: "Right, let's have a look.", stood: '2730,3470' });
-        expect([judges.tick - looks.tick, judges.stood]).toEqual([7, '2730,3470']);
+        expect(judges.tick - looks.tick).toBe(7);
+        // He stays until he has judged, and may stroll off in that very tick
+        expect(new Set(places.slice(looks.tick + 1, judges.tick + 1))).toEqual(new Set(['2730,3470']));
         expect(['No good!', 'Tut tut!', 'Reject!', 'Chaff!', 'Pfft!']).toContain(judges.text);
         await time.advance(1);
         const { entities, groundItems } = await player.look(8);
