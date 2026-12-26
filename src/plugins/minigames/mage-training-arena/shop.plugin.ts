@@ -65,7 +65,7 @@ const talk: npcInteractionActionHandler = async ({ player, npc }) => {
 export default {
     pluginId: 'rs:mage_training_arena_shop',
     hooks: [
-        { type: 'npc_interaction', npcs: GUARDIAN, options: 'talk-to', walkTo: true, handler: talk },
+        { type: 'npc_interaction', npcs: GUARDIAN, options: 'talk-to', walkTo: true, mayPass: true, priority: -20, handler: talk },
         { type: 'npc_interaction', npcs: GUARDIAN, options: 'trade-with', walkTo: true, handler: trade },
         {
             type: 'item_interaction',

@@ -492,23 +492,62 @@ const talkToHat: itemInteractionActionHandler = async ({ player }) => {
     );
 };
 
+/** Their talk gives way to any quest that speaks through them. */
+const BEHIND_QUESTS = { mayPass: true, priority: -20 };
+
 export default {
     pluginId: 'rs:mage_training_arena_guardians',
     hooks: [
-        { type: 'npc_interaction', npcs: 'rs:entrance_guardian', options: 'talk-to', walkTo: true, handler: talkToEntranceGuardian },
-        { type: 'npc_interaction', npcs: 'rs:telekinetic_guardian', options: 'talk-to', walkTo: true, handler: talkToTelekineticGuardian },
-        { type: 'npc_interaction', npcs: 'rs:enchantment_guardian', options: 'talk-to', walkTo: true, handler: talkToEnchantmentGuardian },
-        { type: 'npc_interaction', npcs: 'rs:alchemy_guardian', options: 'talk-to', walkTo: true, handler: talkToAlchemyGuardian },
-        { type: 'npc_interaction', npcs: 'rs:graveyard_guardian', options: 'talk-to', walkTo: true, handler: talkToGraveyardGuardian },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:entrance_guardian',
+            options: 'talk-to',
+            walkTo: true,
+            ...BEHIND_QUESTS,
+            handler: talkToEntranceGuardian,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:telekinetic_guardian',
+            options: 'talk-to',
+            walkTo: true,
+            ...BEHIND_QUESTS,
+            handler: talkToTelekineticGuardian,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:enchantment_guardian',
+            options: 'talk-to',
+            walkTo: true,
+            ...BEHIND_QUESTS,
+            handler: talkToEnchantmentGuardian,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:alchemy_guardian',
+            options: 'talk-to',
+            walkTo: true,
+            ...BEHIND_QUESTS,
+            handler: talkToAlchemyGuardian,
+        },
+        {
+            type: 'npc_interaction',
+            npcs: 'rs:graveyard_guardian',
+            options: 'talk-to',
+            walkTo: true,
+            ...BEHIND_QUESTS,
+            handler: talkToGraveyardGuardian,
+        },
         {
             type: 'npc_interaction',
             npcs: GUARDIAN,
             options: 'talk-to',
             walkTo: true,
             approachRange: OVER_THE_WALLS,
+            ...BEHIND_QUESTS,
             handler: talkToMazeGuardian,
         },
-        { type: 'npc_interaction', npcs: WARRIORS, options: 'talk-to', walkTo: true, handler: talkToWarrior },
+        { type: 'npc_interaction', npcs: WARRIORS, options: 'talk-to', walkTo: true, ...BEHIND_QUESTS, handler: talkToWarrior },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: HATS, options: 'talk-to', handler: talkToHat },
     ],
 } satisfies ContentPlugin;
