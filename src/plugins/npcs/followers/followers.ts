@@ -1,0 +1,123 @@
+import { activeWorld } from '@engine/world';
+import type { Npc } from '@engine/world/actor/npc';
+import type { Player } from '@engine/world/actor/player/player';
+import { tileBeside } from '@plugins/random-events/core/visitors';
+import { logger } from '@runejs/common';
+
+/**
+ * An NPC that belongs to one player and goes where they go: a cat, or whatever else content lets out of a pack. A player has one at most. It
+ * walks after them, stands beside them again when it was left behind (a teleport, a stair, a house's own copy of the world), leaves the
+ * world with them, and is there again when they come back.
+ *
+ * Fifteen tiles is as far as one lets itself be left, and it is put on a free tile next to its player (Lost City 377, pet.rs2).
+ */
+const LEFT_BEHIND_FROM = 16;
+const SAVED = 'follower';
+
+interface Following {
+    player: Player;
+    npc: Npc;
+}
+const following = new WeakMap<Player, Following>();
+const owners = new WeakMap<Npc, Player>();
+
+export const followerOf = (player: Player): Npc | undefined => following.get(player)?.npc;
+export const ownerOf = (npc: Npc): Player | undefined => owners.get(npc);
+export const isTheirs = (player: Player, npc: Npc): boolean => followerOf(player) === npc;
+
+/** What followed them when they left the world, by its key. */
+export const savedFollower = (player: Player): string | undefined => player.savedMetadata[SAVED] as string | undefined;
+
+const apart = ({ position: a }: Npc, { position: b }: Player): number => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+
+const isLeftBehind = ({ player, npc }: Following): boolean =>
+    npc.instance !== player.instance || npc.position.level !== player.position.level || apart(npc, player) >= LEFT_BEHIND_FROM;
+
+const stands = async (player: Player, npcKey: string): Promise<Npc> => {
+    const npc = await activeWorld.spawnNpc(npcKey, tileBeside(player) ?? player.position.clone(), 'SOUTH', 0, player.instance, {
+        respawn: false,
+    });
+    owners.set(npc, player);
+    return npc;
+};
+
+/** For as long as it is theirs, a tick at a time. */
+const keepsUp = async (it: Following): Promise<void> => {
+    const { player } = it;
+    try {
+        while (following.get(player) === it) {
+            if (player.hasLeft) {
+                following.delete(player);
+                it.npc.despawn();
+                return;
+            }
+            if (isLeftBehind(it)) {
+                const left = it.npc;
+                const again = await stands(player, left.key);
+                left.despawn();
+                if (following.get(player) !== it) {
+                    // Parted with meanwhile
+                    again.despawn();
+                    return;
+                }
+                it.npc = again;
+                again.follow(player);
+            } else if (!it.npc.interaction.active && !it.npc.mindsSomebody && !busy.has(it.npc)) {
+                it.npc.follow(player);
+            }
+            await activeWorld.ticks(1);
+        }
+    } catch (error) {
+        logger.error('Error in a follower', error);
+    }
+};
+
+/** Followers that content has something else for just now: they are not called back to heel. */
+const busy = new WeakSet<Npc>();
+
+/** Has a follower do something of its own, and come back to its player after it. */
+export const doesItsOwn = async (npc: Npc, what: () => Promise<void>): Promise<void> => {
+    busy.add(npc);
+    try {
+        await what();
+    } finally {
+        busy.delete(npc);
+    }
+};
+
+/** Gives them a follower beside them. Undefined where they have one already. */
+export const letFollow = async (player: Player, npcKey: string): Promise<Npc | undefined> => {
+    if (following.has(player)) {
+        return undefined;
+    }
+    const it = { player } as Following;
+    // Taken before the first wait, so that two clicks in a tick let out one
+    following.set(player, it);
+    player.savedMetadata[SAVED] = npcKey;
+    const npc = await stands(player, npcKey);
+    if (following.get(player) !== it) {
+        npc.despawn();
+        return undefined;
+    }
+    it.npc = npc;
+    npc.follow(player);
+    void keepsUp(it);
+    return npc;
+};
+
+/** It becomes another where it stands, and stays theirs: a kitten that has grown up. */
+export const becomes = (player: Player, npcKey: string): void => {
+    const npc = followerOf(player);
+    if (npc) {
+        npc.changeType(npcKey);
+        player.savedMetadata[SAVED] = npcKey;
+    }
+};
+
+/** Theirs no more, and gone from the world: picked up, chased off or lost. */
+export const partWith = (player: Player): void => {
+    const npc = followerOf(player);
+    following.delete(player);
+    player.savedMetadata[SAVED] = undefined;
+    npc?.despawn();
+};
