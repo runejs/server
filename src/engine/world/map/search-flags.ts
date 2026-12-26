@@ -117,8 +117,8 @@ export class SearchFlags {
     }
 
     /**
-     * The tile's map settings as `ChunkManager.getTile` gives them: none where the tile above it is a bridge (it is
-     * then walkable ground). The region's settings are found once a search; one not loaded yet goes through getTile
+     * The tile's map settings as `ChunkManager.getTile` gives them: under a bridge its own floor's, blocked or not, in the
+     * place of what it goes over. The region's settings are found once a search; one not loaded yet goes through getTile
      * itself, which loads it.
      */
     private tileSettings(x: number, y: number, level: number): number {
@@ -136,7 +136,7 @@ export class SearchFlags {
         const localX = x - (regionX & 0xff) * 64;
         const localY = y - regionY * 64;
         if (level < TOP_LEVEL && (settings[level + 1][localX][localY] & BRIDGE) === BRIDGE) {
-            return 0;
+            return settings[level + 1][localX][localY] & BLOCKED;
         }
         return settings[level][localX][localY];
     }
