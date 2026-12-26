@@ -54,6 +54,16 @@
         "at": [[2555, 9844, 0]],
         "quest": "rs:waterfall_quest"
     },
+    "The Fishing Trawler at sea, dry and flooded, a minute after somebody is aboard; and its wreck": {
+        "in": "src/plugins/minigames/fishing-trawler",
+        "from": [[2673, 3170, 1]],
+        "at": [[1889, 4825, 0], [2017, 4825, 0], [1953, 4825, 0]]
+    },
+    "Home from sea on the Fishing Trawler, and ashore from its wreck on a barrel": {
+        "in": "src/plugins/minigames/fishing-trawler",
+        "from": [[1889, 4825, 0], [2017, 4825, 0], [1953, 4825, 0]],
+        "at": [[2668, 3162, 0], [3026, 3156, 0]]
+    },
     "The pothole cave in Karamja's northern cliffs, whose rocks ask first": {
         "in": "src/plugins/quests/jungle-potion/cave.ts",
         "from": [[2823, 3120, 0]],

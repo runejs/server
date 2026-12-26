@@ -501,6 +501,7 @@
         "rs:pierre talk-to",
         "rs:stanford talk-to"
     ],
+    "Murphy in the water by his wreck, for whom Lost City 377 has no talk either": ["rs:murphy:466 talk-to"],
     "Nature Spirit, which is not built": ["rs:ulizius talk-to"],
     "No source has a word of theirs: Lost City, the OSRS wiki and the recordings are searched": [
         "rs:cheerleader talk-to",
@@ -778,12 +779,6 @@
         "rs:unnamed_1895 talk-to",
         "rs:unnamed_1899 talk-to",
         "rs:unnamed_1903 talk-to"
-    ],
-    "The Fishing Trawler, which is not built": [
-        "rs:murphy talk-to",
-        "rs:murphy:464 talk-to",
-        "rs:murphy:465 talk-to",
-        "rs:murphy:466 talk-to"
     ],
     "The Fremennik Trials, which is not built": [
         "rs:agnar talk-to",
