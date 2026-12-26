@@ -1,9 +1,11 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
 import { earn, keptOf, pointsOf } from '@plugins/minigames/mage-training-arena/points';
+import { sendTo, things } from '@plugins/random-events/core/rooms';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { fillPack } from './util/full-pack';
 import { quester } from './util/quester';
 
 /**
@@ -89,12 +91,36 @@ describe("the ways out of the arena's rooms", () => {
         expect([q.held('rs:bananas_5'), q.held('rs:basket')]).toEqual([0, 1]);
     }, 200_000);
 
-    it('has one whom a random event took away, and brings back, at the entrance and not in a room that is over', async () => {
+    it('has a random event bring one back to the entrance, and its gift with them', async () => {
+        await enters(PORTALS.theatre);
+        fillPack(q.me());
+        // An event of the scene's own, for what the real ones give and ask is not this scene's
+        sendTo(
+            q.me(),
+            {
+                key: 'scene-room',
+                lands: new Position(3222, 3222, 0),
+                plays: async stay => {
+                    await stay.ticks(2);
+                    return things({ itemId: gameId('rs:bronze_dagger'), amount: 1 });
+                },
+            },
+            q.me().position,
+        );
+        await q.until(() => at()[1] === ENTRANCE[1], 20);
+        await time.advance(3);
+        expect(at()).toEqual(ENTRANCE);
+        expect(await overlay()).toBe(-1);
+        const { mods } = q.me().instance.getTileModifications(q.me().position);
+        expect(mods.worldItems.map(({ itemId }) => itemId)).toEqual([gameId('rs:bronze_dagger')]);
+        q.me().inventory.clear();
+        q.give({ 'rs:progress_hat': 1 });
+    }, 200_000);
+
+    it('has nobody stay in a room who did not come by its portal', async () => {
         await enters(PORTALS.theatre);
         const stood = q.me().position.copy();
-        // By hand: taken off, and set down again where they stood
-        q.me().teleport(new Position(3222, 3222, 0));
-        await time.advance(5);
+        await q.goTo(PORTALS.theatre.from);
         q.me().teleport(stood);
         await time.advance(3);
         expect(at()).toEqual(ENTRANCE);

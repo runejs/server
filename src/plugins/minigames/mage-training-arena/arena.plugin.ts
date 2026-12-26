@@ -12,6 +12,7 @@ import { schedule } from '@engine/world/task';
 import { hitpointsOf } from '@plugins/combat/core/combat-state';
 import { revive } from '@plugins/combat/core/death';
 import { onDestroyed } from '@plugins/items/item-rules';
+import { setWayBackRule } from '@plugins/random-events/core/rooms';
 import { setTelegrabRule } from '@plugins/skills/magic/telegrab-rules';
 import { CHAMBER } from './chamber';
 import { GRAVEYARD } from './graveyard';
@@ -78,10 +79,10 @@ const toEntrance = (player: Player): void => {
     }
 };
 
-/**
- * Somebody is in a room who did not come by its portal: a random event had taken them out of it, and has brought them back to where they stood.
- * It is over for them, and they stand at the entrance.
- */
+// Its room is over for one whom a random event takes away, and what it gives is not to lie there
+setWayBackRule('mage-training-arena', (_, from) => (roomAt(from) ? ENTRANCE.copy() : undefined));
+
+/** Somebody is in a room who did not come by its portal, whatever brought them there: it is not on for them, and they stand at the entrance. */
 const strayed: areaEnterActionHandler = ({ player, to }) => {
     if (roomAt(to)?.has(player) === false) {
         void schedule(1).then(() => toEntrance(player));
