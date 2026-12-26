@@ -9,7 +9,7 @@ import { evenIfTheyLeave } from '@plugins/player/even-if-they-leave';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { puffOfSmoke } from '@plugins/random-events/core/smoke';
 import { give, take } from '@plugins/skills/cooking/by-hand';
-import { lightWhereTheyStand, mayLight } from '@plugins/skills/firemaking';
+import { TINDERBOX, lightWhereTheyStand, mayLight } from '@plugins/skills/firemaking/light-carried';
 import type { Burnable } from '@plugins/skills/firemaking/types';
 import { Bones } from './stages';
 
@@ -17,7 +17,6 @@ import { Bones } from './stages';
  * A jogre's bones burnt, in the open or in a furnace, and what comes of them on a fire with the wrong paste on: tbwt_jogre_bones.rs2. The rest
  * of their cooking is the cook's (data/config/cooking.json), and Superheat Item's (utility-spells.json).
  */
-const TINDERBOX = 'rs:tinderbox';
 /** In the open: OSRS 75, t3789 to 3837, which burnt for 44 ticks. */
 const IN_THE_OPEN: Burnable = {
     logItem: findItem(Bones.raw)!,
@@ -69,6 +68,7 @@ export const burnInFurnace: itemOnObjectActionHandler = async ({ player, item })
 
 /** Bones in paste of cooked karambwanji, burnt or not, put over a fire. */
 export const VOLATILE = [Bones.inCookedPaste, Bones.burntInCookedPaste];
+// UNVERIFIED (CQ-109 g): Lost City 289 alone; a film of the mistake would settle its line, its ticks and its two of damage
 const EXPLODES = { animation: 896, fries: 'rs:sound/fry', sound: 'rs:sound/explosion', ticks: 2, damage: 2, cookingLevel: 30 } as const;
 
 export const explode: itemOnObjectActionHandler = async ({ player, item }) => {

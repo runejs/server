@@ -38,7 +38,8 @@ const Seq = { slicesBanana: 1192, stuffsBottle: 1195 };
 const BLADE_STYLES: WeaponStyle[] = ['dagger', 'slash_sword', 'halberd', 'spear'];
 const BLADES = [
     KNIFE,
-    ...Object.values(itemMap)
+    // There are none yet where the plugin is only looked at, by a test
+    ...Object.values(itemMap ?? {})
         .filter(({ equipmentData }) => BLADE_STYLES.includes(equipmentData?.weaponInfo?.style as WeaponStyle))
         .map(({ key }) => key),
 ];

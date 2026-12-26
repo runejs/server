@@ -103,7 +103,8 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
         const talk = new Conversation(hero.channel, time);
         for (let step = 0; step < 160 && !done(); step++) {
             const shown = await talk.text();
-            const next = [...choices, CONTINUE].find(each => shown.includes(each));
+            // The player says the words of what was picked, so what goes on comes first
+            const next = [CONTINUE, ...choices].find(each => shown.includes(each));
             await (next ? talk.click(next).catch(() => time.advance(1)) : time.advance(1));
         }
         expect(done()).toBe(true);
@@ -233,7 +234,7 @@ describe('Tai Bwo Wannai Trio, cut short', () => {
             for (let step = 0; step < 120 && !both.every(player => stateOf(player).tamayu === Tamayu.done); step++) {
                 for (const talk of [mine, second]) {
                     const shown = await talk.text();
-                    const next = ['Take me on your next hunt for the Shaikahan.', CONTINUE].find(each => shown.includes(each));
+                    const next = [CONTINUE, 'Take me on your next hunt for the Shaikahan.'].find(each => shown.includes(each));
                     if (next) {
                         await talk.click(next).catch(() => undefined);
                     }

@@ -18,6 +18,7 @@ const BAIT_WANTED = 20;
 const QUESTIONS_ANSWERED = 3;
 const THINKS = { animation: 857, ticks: 2 };
 const FISHING_XP = 1500;
+// UNVERIFIED (CQ-109 e): Lost City 289 alone; a film of him spoken to twice before the quest would settle it
 /** Whoever comes back within these ticks of being sent off is sent off again, and goes up to four tiles. */
 const SENT_OFF_TICKS = 10;
 const GOES_MOST = 4;

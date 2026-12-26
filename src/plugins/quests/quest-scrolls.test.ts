@@ -149,6 +149,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:pirates_treasure',
         'rs:priest_in_peril',
         'rs:prince_ali_rescue',
+        // OSRS recording 75, t5054
+        'rs:tai_bwo_wannai_trio',
         'rs:the_knights_sword',
     ],
     'rs:quest_complete_3': [

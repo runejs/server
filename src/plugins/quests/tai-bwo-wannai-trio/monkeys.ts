@@ -19,6 +19,8 @@ import { isUnderWay } from './stages';
 /**
  * The monkeys of the jungle while the quest runs: struck at by hand they dodge, call something and make off; an arrow, a spell or a halberd's
  * reach kills them, and they do not strike back. Lost City 289's monkey.rs2.
+ *
+ * UNVERIFIED (CQ-109 f): all of it, by Lost City alone, whose three ticks are marked as a guess. A film of the quest would settle it.
  */
 export const MONKEY = 'rs:monkey';
 const RUNS_TICKS = 3;
