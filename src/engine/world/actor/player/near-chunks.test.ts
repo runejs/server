@@ -4,7 +4,12 @@ import { ChunkManager, SURROUNDING_CHUNK_RADIUS } from '@engine/world/map/chunk-
 import { Position } from '@engine/world/position';
 
 const mockWorld: { chunkManager?: ChunkManager } = {};
-jest.mock('@engine/world', () => ({ activeWorld: mockWorld }));
+jest.mock('@engine/world', () => ({
+    // Asked for when it is used: the imports above come before it is there
+    get activeWorld() {
+        return mockWorld;
+    },
+}));
 jest.mock('@server/game/game-server', () => ({ serverConfig: { encryptionEnabled: false }, filestore: {} }));
 jest.mock('@engine/config/config-handler', () => ({ ...jest.requireActual('@engine/config/config-handler'), xteaRegions: {} }));
 
