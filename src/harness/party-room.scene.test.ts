@@ -156,6 +156,8 @@ describe('the Party Room', () => {
         giver.me().interfaceState.closeAllSlots();
         await time.advance(1);
         expect([giver.held(COINS), offered(), partyChest().count]).toEqual([5000, 0, 8]);
+        // Written with everybody's saves, and with nothing else
+        expect(giver.me().save()).toBe(true);
         expect(JSON.parse(readFileSync(worldFile('party-room.json'), 'utf8')).items.filter(Boolean)).toHaveLength(8);
     }, 240_000);
 
@@ -213,7 +215,7 @@ describe('the Party Room', () => {
     it('has Pete go to the chest every ten minutes, lift its lid and throw out what is no good', async () => {
         const chest = partyChest();
         const rubbish = gameId('rs:bronze_dagger');
-        chest.receive([{ itemId: rubbish, amount: 1 }], chest.number(), 'the scene');
+        chest.takesIn([{ itemId: rubbish, amount: 1 }]);
         const [pete] = scene.world.findNpcsByKey(PETE);
         await q.goTo({ x: 2733, y: 3472 });
         const said: { tick: number; text: string; stood: string }[] = [];
