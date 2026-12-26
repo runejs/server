@@ -129,7 +129,7 @@ describe('Waterfall Quest', () => {
             expect(heard('The current is too strong, you feel yourself being pulled under')).toBe(true);
             expect(heard('You are washed downstream but feel lucky to be alive.')).toBe(true);
             expect(where()).toEqual(WASHED_UP);
-            expect(journal.filter(({ what }) => what === 'hurt')).toEqual([]);
+            expect(ticksOf(journal, 'hurt')).toEqual([]);
         },
         PLAY,
     );
@@ -164,7 +164,8 @@ describe('Waterfall Quest', () => {
             await walker.go(2515, 9574, 1);
             await walker.useOn('rs:a_key', 'Door', 'object', { near: { x: 2515, y: 9575 }, quiet: 12 });
             expect(walker.at.y).toBeGreaterThan(9575);
-            const said = await walker.talk('Golrie');
+            // He speaks again once the junk has been looked through and the key given back, three ticks each
+            const said = [...(await walker.talk('Golrie')), ...(await walker.outcome([], 12))];
             expect(said).toContain('Harness Could I take this old pebble?');
             expect(said[said.length - 1]).toBe('Harness OK... Take care Golrie.');
             expect([walker.count('rs:glarial_s_pebble'), walker.count('rs:a_key')]).toEqual([1, 0]);
@@ -247,7 +248,7 @@ describe('Waterfall Quest', () => {
             await walker.use('Ledge', 'Open', { quiet: 12 });
             expect(where()).toEqual(WASHED_UP);
             expect(sent.sounds.filter(({ id }) => id === Sound.splash)).toHaveLength(1);
-            expect(journal.filter(({ what }) => what === 'hurt')).toHaveLength(1);
+            expect(journal.filter(({ what }) => what === 'hurt').map(({ detail }) => detail)).toEqual([8]);
 
             walker.me.giveItem('rs:glarial_s_amulet');
             await toTheLedge();
