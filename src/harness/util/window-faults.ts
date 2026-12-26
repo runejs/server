@@ -1,7 +1,8 @@
 import { widgets } from '@engine/config/config-handler';
-import type { InterfaceState } from '@engine/interface/interface-state';
+import { InterfaceState } from '@engine/interface/interface-state';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
 import type { Look } from '../player';
+import { whoCalled } from './who-called';
 
 /**
  * Whether the server and the client agree on what windows are open. `closeWidget` tells the client nothing but for a dialogue, so the server
@@ -70,6 +71,57 @@ export const compareWindows = (server: Windows, client: Windows): { left: string
 
 const left = new Set<string>();
 const lost = new Set<string>();
+/** Windows a scene knows to stay on the client for a reason, "215 in chatbox". */
+const meant = new Set<string>();
+
+/** Who last opened and who last shut each interface, by its number. */
+const opened = new Map<string, string>();
+const shut = new Map<string, string>();
+
+/** A window that is left on the client on purpose, as the game leaves it: this scene is not to fail for it. */
+export const leftOnPurpose = (window: string): void => void meant.add(window);
+
+const openIn = (state: InterfaceState): Set<string> =>
+    new Set(Object.values(state.widgetSlots).flatMap(widget => (widget ? [String(widget.widgetId)] : [])));
+
+/** Writes down who opens and who shuts what, from the server's own books. */
+const watchTheBooks = (): void => {
+    const books = InterfaceState.prototype;
+    const { openWidget, closeWidget } = books;
+    const seen = <Result>(state: InterfaceState, change: () => Result): Result => {
+        const before = openIn(state);
+        const result = change();
+        const after = openIn(state);
+        [...before].filter(id => !after.has(id)).forEach(id => shut.set(id, whoCalled()));
+        return result;
+    };
+    books.openWidget = function (widgetId, options) {
+        opened.set(String(widgetId), whoCalled());
+        return seen(this, () => openWidget.call(this, widgetId, options));
+    };
+    books.closeWidget = function (slot, widgetId, data) {
+        seen(this, () => closeWidget.call(this, slot, widgetId, data));
+    };
+    const packets = OutboundPacketHandler.prototype;
+    const { showScreenOverlayWidget } = packets;
+    let over: string | null = null;
+    packets.showScreenOverlayWidget = function (widgetId) {
+        if (over !== null) {
+            shut.set(over, whoCalled());
+        }
+        over = widgetId === -1 ? null : String(widgetId);
+        if (over !== null) {
+            opened.set(over, whoCalled());
+        }
+        showScreenOverlayWidget.call(this, widgetId);
+    };
+};
+
+/** "215 in chatbox: opened by ..., shut by ...", as far as the server knows. */
+const withWho = (window: string): string => {
+    const [id] = window.split(' ');
+    return `${window}: opened by ${opened.get(id) ?? 'nobody, as the server has it'}, shut by ${shut.get(id) ?? 'nobody, as the server has it'}`;
+};
 
 /** The players whose windows were all taken away since the last tick, and not by the world's own work in one. */
 const clearedBetweenTicks = new Set<OutboundPacketHandler>();
@@ -87,9 +139,7 @@ export const asTheWorldsTick = async (tick: () => Promise<void>): Promise<void> 
 
 /** From now on the windows of this scene are counted. */
 export const watchWindows = (): void => {
-    left.clear();
-    lost.clear();
-    clearedBetweenTicks.clear();
+    [left, lost, meant, opened, shut, clearedBetweenTicks].forEach(kept => kept.clear());
     const packets = OutboundPacketHandler.prototype;
     if (Object.hasOwn(packets, 'windowsWatched')) {
         return;
@@ -102,10 +152,14 @@ export const watchWindows = (): void => {
         }
         closeActiveWidgets.call(this);
     };
+    watchTheBooks();
 };
 
 /** What was left and what was lost, each once. */
-export const windowFaults = (): { left: string[]; lost: string[] } => ({ left: [...left], lost: [...lost] });
+export const windowFaults = (): { left: string[]; lost: string[] } => ({
+    left: [...left].filter(window => !meant.has(window)),
+    lost: [...lost],
+});
 
 const shutOne = (before: Windows | null, now: Windows): boolean =>
     !!before && (Object.keys(now) as Place[]).some(place => before[place] !== null && now[place] === null);
@@ -166,17 +220,28 @@ export class WindowWatch {
     }
 }
 
-/** Set to `red`, it has a scene fail for its windows. */
+/** A scene fails for its windows, unless this is set to `line`: then they are but lines of its log. */
 const HOW_LOUD = 'RUNEJS_WINDOW_FAULTS';
 
-/** At a scene's end: "WINDOW LEFT: 94 in chatbox" and "WINDOW LOST: ...", a line each in its log; or a red scene, if asked for. */
+/**
+ * At a scene's end: "WINDOW LEFT: 94 in chatbox" and "WINDOW LOST: ...", a line each in its log, and a red scene, which says of each who
+ * opened it and who shut it.
+ */
 export const tellWindowFaults = (): void => {
-    const lines = [
-        ...(left.size ? [`WINDOW LEFT: ${[...left].join('; ')}`] : []),
-        ...(lost.size ? [`WINDOW LOST: ${[...lost].join('; ')}`] : []),
-    ];
-    if (lines.length && process.env[HOW_LOUD] === 'red') {
-        throw new Error(`The server and the client do not have the same windows open:\n${lines.join('\n')}`);
+    const { left: stands, lost: missing } = windowFaults();
+    if (stands.length) {
+        process.stdout.write(`WINDOW LEFT: ${stands.join('; ')}\n`);
     }
-    lines.forEach(line => process.stdout.write(`${line}\n`));
+    if (missing.length) {
+        process.stdout.write(`WINDOW LOST: ${missing.join('; ')}\n`);
+    }
+    if ((stands.length || missing.length) && process.env[HOW_LOUD] !== 'line') {
+        throw new Error(
+            [
+                'The server and the client do not have the same windows open.',
+                ...stands.map(window => `WINDOW LEFT on the client, and shut on the server: ${withWho(window)}`),
+                ...missing.map(window => `WINDOW LOST from the client, and open on the server: ${withWho(window)}`),
+            ].join('\n'),
+        );
+    }
 };
