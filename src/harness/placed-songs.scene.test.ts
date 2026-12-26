@@ -1,6 +1,7 @@
 import { findMusicTrack } from '@engine/config/config-handler';
 import { Position } from '@engine/world/position';
-import { openHouse } from '@plugins/skills/construction/house';
+import { giveHouse } from '@plugins/skills/construction/owned-house';
+import { arriveHome } from '@plugins/skills/construction/visits';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -70,7 +71,8 @@ describe('songs placed by their unlock areas', () => {
                 unlocked: actor.musicTracks.map(id => findMusicTrack(id)?.songName ?? `#${id}`),
             });
         }
-        openHouse(actor);
+        giveHouse(actor);
+        arriveHome(actor, false);
         await time.advance(4);
         atHome = findMusicTrack(Number(actor.savedMetadata['currentSongIdPlaying']))?.songName;
         chat = (await player.look()).chat.map(line => line.text);

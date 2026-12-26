@@ -42,13 +42,6 @@ jest.mock('fs', () => {
 
 jest.mock('@engine/world/actor/player/player-data', () => ({
     saveDirectory: () => mockDisk.folder,
-    savePlayerData: ({ username, inventory, savedMetadata }: Player) => {
-        if (!mockWrites()) {
-            return false;
-        }
-        mockDisk.saves[username] = JSON.stringify({ inventory: inventory.items, savedMetadata });
-        return true;
-    },
     loadPlayerSave: (username: string) => (mockDisk.saves[username] ? JSON.parse(mockDisk.saves[username]) : null),
 }));
 
@@ -83,7 +76,17 @@ const FILE = () => join(mockDisk.folder, 'world', 'party-room.json');
 const someone = (username: string, pack: (Item | null)[] = [], savedMetadata: Record<string, unknown> = {}): Player => {
     const inventory = new ItemContainer(PACK);
     inventory.setAll(Array.from({ length: PACK }, (_, slot) => pack[slot] ?? null));
-    return { username, inventory, savedMetadata } as unknown as Player;
+    const player = { username, inventory, savedMetadata };
+    return Object.assign(player, {
+        // One write: everybody's saves are decided by one
+        save: () => {
+            if (!mockWrites()) {
+                return false;
+            }
+            mockDisk.saves[username] = JSON.stringify({ inventory: inventory.items, savedMetadata: player.savedMetadata });
+            return true;
+        },
+    }) as unknown as Player;
 };
 const offers = (player: Player, ...items: Item[]): Player => {
     holdItems(player, OFFER, items);
@@ -180,6 +183,25 @@ describe('the Party Drop Chest', () => {
 
         const { chest: after, players } = startsAgain('first', 'second');
         expect(sum(after.items, SWORD) + has(players[0], SWORD) + has(players[1], SWORD)).toBe(1);
+    });
+
+    it('has it once when its finder could not be saved, handed it on, and everybody was saved after', () => {
+        const chest = new PartyChest();
+        chest.receive([{ itemId: SWORD, amount: 1 }], chest.number(), 'giver');
+        const finder = saved(someone('finder'));
+        const friend = saved(someone('friend'));
+        const number = chest.letFall(0, 1, 'finder')!;
+        mockDisk.fails = 0;
+        finder.inventory.set(0, { itemId: SWORD, amount: 1 });
+        hasPickedUp(finder, chest, number);
+        expect(chest.isLying(number)).toBe(true);
+        finder.inventory.set(0, null);
+        friend.inventory.set(0, { itemId: SWORD, amount: 1 });
+        saved(finder);
+        saved(friend);
+
+        const { chest: after, players } = startsAgain('finder', 'friend');
+        expect([sum(after.items, SWORD), has(players[0], SWORD), has(players[1], SWORD)]).toEqual([0, 0, 1]);
     });
 
     it('takes back what lay on the floor as the server stopped, and forgets what nobody wanted', () => {

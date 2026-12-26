@@ -93,6 +93,8 @@ describe("Kolodion's duel", () => {
     const at = () => scene.truth().player.position;
     const lines: string[] = [];
     const graphicsOnPlayer: number[] = [];
+    /** What the client is told of him, by tick: the movements, and "says". */
+    const told: { tick: number; what: number | 'says' }[] = [];
     let introduction = '';
 
     const kolodionSeen = async (): Promise<EntityView | undefined> =>
@@ -103,10 +105,16 @@ describe("Kolodion's duel", () => {
         scene.world.npcList.find(
             npc => npc && npc.name === 'Kolodion' && Object.values(FORM_IDS).includes(npc.id) && npc.instance === self().instance,
         );
-    const overhead = (observations: Observation[]): string[] =>
-        observations
+    const overhead = (observations: Observation[]): string[] => {
+        for (const { type, tick, animation } of observations) {
+            if (type === 'npc.chat' || type === 'npc.animation') {
+                told.push({ tick: Number(tick), what: type === 'npc.chat' ? 'says' : Number(animation) });
+            }
+        }
+        return observations
             .filter(observation => observation.type === 'npc.chat')
             .map(observation => String(observation.message ?? observation.text));
+    };
 
     /** Casts Fire Blast at Kolodion until his form is not `form` any more, or the casts run out. */
     const castUntilChanged = async (form: string, maxCasts = 40): Promise<void> => {
@@ -200,6 +208,21 @@ describe("Kolodion's duel", () => {
             expect(lines).toContain(line);
         }
         expect(arenaStageOf(self())).toBe(ArenaStage.Demon);
+    });
+
+    it.each([
+        ['ogre', 134],
+        ['spider', 149],
+        ['ghost', 715],
+        ['demon', 4681],
+    ])('as the %s has done appearing two ticks on, and speaks and strikes from the third (OSRS 3344)', (_, appears) => {
+        const from = told.findIndex(({ what }) => what === appears);
+        const { tick } = told[from];
+        const after = told.slice(from + 1).filter(each => each.tick <= tick + 3);
+        expect(after[0]).toEqual({ tick: tick + 2, what: -1 });
+        // Nothing of his before it that the client would not draw
+        expect(after.slice(1).every(each => each.tick === tick + 3)).toBe(true);
+        expect(after).toContainEqual({ tick: tick + 3, what: 'says' });
     });
 
     it('sends the player back to the cave when the demon falls, a worthy battle mage', async () => {

@@ -39,6 +39,9 @@ const BIG_DOOR = { open: 46, close: 45 };
 /** creakydoor_open, as OSRS records Port Phasmatys' kind of door, and creakydoor_close (376 t5199, 378 t1879). */
 const CREAKY_DOOR = { open: 56, close: 49 };
 
+/** nicedoor_open. */
+const HOUSE_DUNGEON = { open: 81, close: 81 };
+
 /**
  * nicedoor_open and nicedoor_close, as OSRS records the Goblin Village's double doors, both ways (3243 t3608, t3610), and the "nicely
  * fitted" doors (poshdoor) opened wherever they still stand (1441, 1694, 3247, 3252). Varrock's palace had them too in 2006; it has been
@@ -415,11 +418,86 @@ export const doors: DoorConfig[] = [
         hinge: 'RIGHT',
         sounds: BIG_DOOR,
     },
+    {
+        // A player's house of basic wood's, which open on film (WeXMyY1Xn1s, 14 August 2006)
+        // UNVERIFIED (MF-122): their sound, the ordinary door's: the film has none. A recording of one opening would settle it.
+        closed: 13101,
+        open: 13103,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13100,
+        open: 13102,
+        hinge: 'RIGHT',
+    },
+    // And those of the other five styles, a left leaf and a right one of each by Jagex's names, taken to open and sound the same (MF-122)
+    {
+        closed: 13096,
+        open: 13097,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13094,
+        open: 13095,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 13007,
+        open: 13009,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13006,
+        open: 13008,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 13107,
+        open: 13108,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13109,
+        open: 13110,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 13015,
+        open: 13017,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13016,
+        open: 13018,
+        hinge: 'RIGHT',
+    },
+    {
+        closed: 13118,
+        open: 13120,
+        hinge: 'LEFT',
+    },
+    {
+        closed: 13119,
+        open: 13121,
+        hinge: 'RIGHT',
+    },
+    // The doors of a house's dungeon, of oak, of steel and of marble (dungeon-doors.plugin.ts), heard the same opening and shutting: OSRS, rsprox 2881 ticks 4220
+    // and 4540
+    ...[13344, 13346, 13348].flatMap((left): DoorConfig[] => [
+        { closed: left, open: left + 6, hinge: 'LEFT', sounds: HOUSE_DUNGEON },
+        { closed: left + 1, open: left + 7, hinge: 'RIGHT', sounds: HOUSE_DUNGEON },
+    ]),
 ];
 
 /** Whether the map itself has the object on the tile. */
 const onTheMap = (objectId: number, at: Position): boolean =>
     !!activeWorld.chunkManager.getChunkForWorldPosition(at).getFilestoreLandscapeObject(objectId, at);
+
+/** Whether the map's own object is out of sight there, for something that stands in its place. */
+const isHidden = (instance: WorldInstance, { objectId, type, orientation, x, y, level }: LandscapeObject): boolean =>
+    instance
+        .getTileModifications(new Position(x, y, level))
+        .mods.hiddenObjects.some(hidden => hidden.objectId === objectId && hidden.type === type && hidden.orientation === orientation);
 
 /**
  * The latest swing of each door that is not as the map has it, by the tile the map has it on, so that only the
@@ -505,11 +583,16 @@ export const swingDoor = ({ player, object: door, position, cacheOriginal }: Obj
     };
 
     const instance = player.instance;
-    instance.toggleGameObjects(replacementDoor, door, !cacheOriginal);
     if (cacheOriginal) {
         // Swung away from the way the map has it: it swings back by itself
+        instance.toggleGameObjects(replacementDoor, door, false);
         swingBackLater(instance, door, replacementDoor);
+    } else if (!isHidden(instance, replacementDoor)) {
+        // Content put the door there, the map having none (a house's): it stays as it is left
+        instance.despawnGameObject(door);
+        instance.spawnGameObject(replacementDoor);
     } else {
+        instance.toggleGameObjects(replacementDoor, door, true);
         // Swung back the way the map has it: any swing back still pending is moot
         swings.delete(swingKey(instance, replacementDoor));
     }

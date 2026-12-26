@@ -7,7 +7,6 @@ import { random, randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import { withItemAmount } from '@engine/world/actor/player/item-amount';
 import type { Player } from '@engine/world/actor/player/player';
-import { savePlayerData } from '@engine/world/actor/player/player-data';
 import { type Item, sameData } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import type { Position } from '@engine/world/position';
@@ -26,6 +25,10 @@ import { CHEST_SIZE, type GiftMark, PartyChest, TAKEN, isMark } from './chest-fi
  * in which nothing else of theirs can happen: it gets a number and they are saved; the chest is written with it and the number; it is
  * struck out and they are saved again; and the number is struck out of the chest. Wherever the server stops, the next login or start
  * finds from the number where the things are ({@link recoverGift}, chest-file.ts).
+ *
+ * They are saved with everybody, as always, so what they had just got of somebody is in both saves. The chest is in none of them: it is
+ * nobody's, a file of the world's, written before or after that round and never in it. So it keeps a number of its own, and an exchange
+ * between two players (two-saves.ts) cannot take its place.
  */
 export const CHEST_WINDOW = { widgetId: 265, chest: 115, offer: 116, accept: 89 };
 export const CHEST_SIDE = { widgetId: 266, containerId: 0 };
@@ -250,7 +253,7 @@ export const giveOffer = (player: Player, chest: PartyChest): boolean => {
     setHeld(player, OFFER, rest);
     setHeld(player, GIFT, gift);
     player.savedMetadata[GIFT_MARK] = mark;
-    if (!savePlayerData(player)) {
+    if (!player.save()) {
         return undone();
     }
     if (!chest.receive(gift, mark.number, player.username)) {
@@ -259,7 +262,7 @@ export const giveOffer = (player: Player, chest: PartyChest): boolean => {
     releaseItems(player, GIFT);
     delete player.savedMetadata[GIFT_MARK];
     // Not written, the number stays with the chest and speaks for it at their next login
-    if (savePlayerData(player)) {
+    if (player.save()) {
         chest.giftSettled(mark.number);
     }
     logger.info(`${player.username} put into the Party Drop Chest: ${JSON.stringify(gift)}.`);
@@ -303,7 +306,7 @@ export const recoverGift = (player: Player, chest: PartyChest): void => {
             `${player.username}'s gift ${doubt.number} to the Party Drop Chest ${doubt.chest}, which was put aside, stays held for them.`,
         );
     }
-    if (settled.length > 0 && savePlayerData(player)) {
+    if (settled.length > 0 && player.save()) {
         settled.forEach(({ number }) => chest.giftSettled(number));
     }
     handBack(player, OFFER);
@@ -333,7 +336,7 @@ export const hasPickedUp = (player: Player, chest: PartyChest, number: number): 
     const others = (player.savedMetadata[TAKEN] as GiftMark[] | undefined) ?? [];
     setTaken(player, [...others, mark]);
     chest.goesTo(number, player.username);
-    if (savePlayerData(player)) {
+    if (player.save()) {
         chest.noLongerLies(number);
         setTaken(
             player,

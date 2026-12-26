@@ -252,7 +252,7 @@ export class Traveller {
         player.interfaceState.closeAllSlots();
         // Nobody is watching their screen
         player.update = () => Promise.resolve();
-        player.save = () => undefined;
+        player.save = () => true;
         player.teleport(new Position(x, y, level));
         return player;
     }

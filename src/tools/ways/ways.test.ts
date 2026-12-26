@@ -6,6 +6,7 @@ import type { WayOf } from './journey';
 import { type Known, extended, newOnes, questsBuilt, trimmed, written } from './known';
 import { type Landing, landingsGone } from './landings';
 import { isDoor, isPassage, isWay } from './options';
+import { type ShutIn, leadsFromEach, neverHome, reasonsGone, together, trapsWithoutReason } from './out';
 import { type Standing, isResource } from './standing';
 import { otherAnswers } from './traveller';
 
@@ -152,5 +153,49 @@ describe('a way that does nothing where a player stands', () => {
         const known: ShutDoors = JSON.parse(readFileSync(SHUT_DOORS, 'utf8'));
         const opens = doorsIn(known.opens);
         expect([...doorsIn(known['stays shut'])].filter(id => opens.has(id))).toEqual([]);
+    });
+});
+
+describe('a place that nobody gets out of', () => {
+    // Home, a cave that leads back, a chamber whose lift goes down only, and two rooms beyond it that lead into one another
+    const WAYS = [
+        [0, 1],
+        [1, 0],
+        [0, 2],
+        [2, 3],
+        [3, 2],
+        [3, 4],
+    ] as const;
+
+    it('is one from which no chain of ways leads home, however many lead in', () => {
+        expect(neverHome(5, [...WAYS], 0)).toEqual([2, 3, 4]);
+        expect(neverHome(5, [...WAYS, [4, 1]], 0)).toEqual([]);
+        expect(neverHome(5, [...WAYS, [3, 1]], 0)).toEqual([4]);
+    });
+
+    it('is left by a way from any ground that has its tile, though two lie over one another', () => {
+        const [low, both, far] = [[1, 2], [2, 3], [9]].map(xs => ({ has: ({ x }: { x: number }) => xs.includes(x) }));
+        expect(leadsFromEach([low, both, far], { x: 2, y: 0, level: 0 }, 2)).toEqual([
+            [0, 2],
+            [1, 2],
+        ]);
+        expect(leadsFromEach([low, both, far], { x: 2, y: 0, level: 0 }, 1)).toEqual([[0, 1]]);
+    });
+
+    it('is told together with those it leads into', () => {
+        expect(together([2, 3, 4], [...WAYS])).toEqual([[2, 3, 4]]);
+        expect(together([2, 4], [...WAYS])).toEqual([[2], [4]]);
+    });
+
+    it('needs a reason by one of its tiles, which goes once there is a way out', () => {
+        const trap = (x: number) => ({
+            at: { x, y: 10, level: 0 },
+            tiles: 9,
+            inBy: [],
+            has: (tile: { x: number }) => Math.abs(tile.x - x) < 5,
+        });
+        const known: ShutIn = { 'left by its tutor': [[103, 10, 0]], 'left by a charter': [[300, 10, 0]] };
+        expect(trapsWithoutReason([trap(100), trap(200)], known).map(({ at }) => at.x)).toEqual([200]);
+        expect(reasonsGone([trap(100), trap(200)], known)).toEqual(['left by a charter: 300, 10, 0']);
     });
 });

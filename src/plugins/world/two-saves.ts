@@ -1,7 +1,8 @@
 import { randomUUID } from 'crypto';
 import { itemIdentity } from '@engine/config/config-handler';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import { loadPlayerSave, playerExists, savePlayerData } from '@engine/world/actor/player/player-data';
+import { loadPlayerSave, playerExists, saveAlone } from '@engine/world/actor/player/player-data';
 import { type SavedItem, UNMAPPED, type UnmappedItem, fromSavedItems, toSavedItems } from '@engine/world/actor/player/saved-items';
 import { logger } from '@runejs/common';
 
@@ -84,6 +85,11 @@ export const exchange = (first: Player, second: Player, make: () => void, names:
         make();
         return true;
     }
+    // What either has got of a third since the last save is in its place first: these two are saved alone from here on
+    const saved = activeWorld.saveEverybody();
+    if (!saved.has(first) || !saved.has(second)) {
+        return false;
+    }
     const id = randomUUID();
     const [before, theirs] = [first, second].map(player => stateOf(player, names));
     const undo = (): false => {
@@ -103,18 +109,18 @@ export const exchange = (first: Player, second: Player, make: () => void, names:
         throw error;
     }
     first.savedMetadata[MADE] = { id, with: second.username, before } satisfies Made;
-    if (!savePlayerData(first)) {
+    if (!saveAlone(first)) {
         return undo();
     }
     setHeard(second, [...heardBy(second.savedMetadata), { id, from: first.username }]);
-    if (!savePlayerData(second)) {
+    if (!saveAlone(second)) {
         undo();
         // Should this fail too, what their save has says itself that the exchange was not made
-        savePlayerData(first);
+        saveAlone(first);
         return false;
     }
     delete first.savedMetadata[MADE];
-    if (savePlayerData(first)) {
+    if (saveAlone(first)) {
         setHeard(
             second,
             heardBy(second.savedMetadata).filter(heard => heard.id !== id),
@@ -138,7 +144,7 @@ export const settleExchange = (player: Player): void => {
             putBack(player, made.before);
             logger.info(`${player.username} has back what was theirs: the server stopped in an exchange with ${made.with}.`);
         }
-        savePlayerData(player);
+        player.save();
     }
     const heard = heardBy(player.savedMetadata);
     // Until the other's save no longer asks for it

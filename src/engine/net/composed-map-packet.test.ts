@@ -76,4 +76,16 @@ describe('sending a composed map', () => {
         handler.updateCurrentMapChunk();
         expect(worldCentres).toEqual([(at.x >> 3) - 1, at.x >> 3, at.x >> 3]);
     });
+
+    it('has the player on another plane for the changes there, on the tile where they are', () => {
+        handler.sendComposedMap(compose());
+        const sent: Packet[] = [];
+        handler.queue = (packet: Packet) => void sent.push(packet);
+        player.position = new Position(at.x + 1, at.y + 2, 0);
+        handler.placeSelfOn(2);
+        // The client reads the plane above the lowest bit, then how far east on its map, then how far north
+        const local = (tile: number, from: number): number => tile - ((from >> 3) - 6) * 8;
+        expect(sent.map(({ packetId }) => packetId)).toEqual([129]);
+        expect([...Buffer.from(sent[0] as unknown as Uint8Array)].slice(0, 3)).toEqual([4, local(at.x + 1, at.x), local(at.y + 2, at.y)]);
+    });
 });

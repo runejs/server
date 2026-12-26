@@ -54,6 +54,32 @@ describe("damage that is nobody's", () => {
     });
 });
 
+describe('a shot in the air at one who is taken to another place', () => {
+    it.each([
+        ["a monster's", true],
+        ["nobody's", false],
+    ])('%s does not follow them there', async (_, owned) => {
+        const player = createCombatActor('player');
+        const monster = createCombatActor('npc');
+        const [cave, city] = [{}, {}];
+        const isIn = (instance: object) => Object.defineProperty(player.actor, 'instance', { value: instance, configurable: true });
+        player.actor.skills.setLevel('hitpoints', 5);
+        const shot = () => queueHit(player.actor, { source: owned ? monster.actor : null, damage: 2, kind: 'hit', delay: 2 });
+
+        isIn(cave);
+        shot();
+        await player.advance(1);
+        isIn(city);
+        await player.advance(4);
+        expect(hitpointsOf(player.actor)).toBe(5);
+
+        // One shot there lands there
+        shot();
+        await player.advance(4);
+        expect(hitpointsOf(player.actor)).toBe(3);
+    });
+});
+
 describe('the cry of a goblin struck by a player', () => {
     const heardOf = async (hit: Partial<PendingHit>): Promise<unknown[][]> => {
         const player = createCombatActor('player');

@@ -23,7 +23,7 @@ const FAMILIES: [name: string, key: string, hitpoints: number, attack: number, d
     ['a cow calf', 'rs:cow_calf:2310', 6, 59, 62],
     ['a giant rat', 'rs:giant_rat:446', 5, 4933, 4935],
     ['a Falador guard with an axe', 'rs:guard:3230', 22, 395, 836],
-    ['a dwarf', 'rs:dwarf:3219', 16, 99, 102],
+    ['a dwarf', 'rs:dwarf:3219', 14, 99, 102],
     ['a dwarf guard', 'rs:guard:3', 16, 99, 102],
     ['a man', 'rs:man:3223', 7, 422, 836],
     ['a drunken man', 'rs:drunken_man', 7, 422, 836],
@@ -42,6 +42,7 @@ describe("the free players' monsters", () => {
     let scene: Scene;
     let player: PlayerChannel;
     let time: Lockstep;
+    let foe: Npc | undefined;
     const self = () => scene.world.findPlayer(scene.username)!;
 
     const watch = async (ticks: number, until: (seen: Observation[]) => boolean): Promise<Observation[]> => {
@@ -60,6 +61,7 @@ describe("the free players' monsters", () => {
         self().teleport(new Position(AT.x, AT.y, 0));
         setHitpoints(self(), 99);
         const npc = await scene.world.spawnNpc(key, new Position(AT.x + 1, AT.y, 0), 'WEST', 0, null, { respawn: false });
+        foe = npc;
         await time.advance(2);
         const seen = (await player.look(5)).entities.find(({ type, index }) => type === 'npc' && index === npc.worldIndex)!;
         await player.click(seen.ref, 'Attack');
@@ -73,6 +75,14 @@ describe("the free players' monsters", () => {
         ({ player, time } = await scene.begin());
         await time.advance(2);
     }, 240_000);
+
+    // One left alive by a test that failed would fight on, and in single-way combat nobody else could be fought
+    afterEach(async () => {
+        if (foe?.exists) {
+            foe.despawn();
+        }
+        await time.advance(9);
+    });
 
     afterAll(async () => {
         await scene.destroy();

@@ -30,9 +30,8 @@ export const placeBystander = async (
     }
     await player.init();
     player.interfaceState.closeAllSlots();
-    // Nobody is watching their screen, and nothing of theirs is kept
+    // Nobody is watching their screen
     player.update = () => Promise.resolve();
-    player.save = () => undefined;
     player.settings.autoRetaliateEnabled = false;
     player.teleport(at);
     return {

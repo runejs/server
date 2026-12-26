@@ -6,10 +6,11 @@ import type { Player } from '@engine/world/actor/player/player';
 import { animationIds } from '@engine/world/config/animation-ids';
 import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
-import { Teleports, landingOf, teleportQuestLocked, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
+import { NO_HOUSE, Teleports, landingOf, teleportQuestLocked, tooDeepInTheWilderness } from '@plugins/buttons/magic-teleports.plugin';
 import { depart } from '@plugins/combat/core/departure';
 import { teleportBlocked } from '@plugins/combat/core/teleblock';
-import { openHouse } from '@plugins/skills/construction/house';
+import { houseOf } from '@plugins/skills/construction/owned-house';
+import { arriveHome } from '@plugins/skills/construction/visits';
 import { breakRum, landByTeleport } from './crossing';
 
 /**
@@ -72,6 +73,10 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
         player.sendMessage(player.lock.leaveRefusal);
         return;
     }
+    if (!landing && !houseOf(player)) {
+        player.sendMessage(NO_HOUSE);
+        return;
+    }
     player.removeItem(itemSlot);
     player.playAnimation(SMASH);
     player.playSound(SMASH_SOUND, 1, SMASH_SOUND_DELAY);
@@ -93,7 +98,7 @@ const breakTablet: itemInteractionActionHandler = async ({ player, itemId, itemS
 const arrive = (player: Player, landing: Position | null): void => {
     if (!landing) {
         breakRum(player);
-        openHouse(player);
+        arriveHome(player, false);
         return;
     }
     // UNVERIFIED (MG-4): that a tablet lands as its spell does. Three landings are recorded, one in Falador and two on

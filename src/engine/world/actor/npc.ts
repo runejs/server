@@ -335,6 +335,18 @@ export class Npc extends Actor {
     }
 
     /**
+     * Whether it takes its steps: with a player near enough to see them, to spare the map's thousands the rest. In an instance always, where
+     * there are few, and one that stood still would be in the others' way: Pest Control's brawlers shut the portals nobody was at.
+     */
+    private get wandersNow(): boolean {
+        const { instanceId } = this.instance;
+        return (
+            instanceId !== activeWorld.globalInstance.instanceId ||
+            activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, instanceId).length !== 0
+        );
+    }
+
+    /**
      * A wandering tick, as 2004Scape's wanderMode has it: a one-in-eight chance, even mid-walk, of setting off for a
      * random tile within the wander radius of the spawn (not of where the NPC stands), then a naive step towards
      * where it is going, held where something is in the way. An NPC that has gone 500 such ticks without a step,
@@ -362,7 +374,7 @@ export class Npc extends Actor {
             this.wanderLastAt = this.position.copy();
         }
 
-        if (activeWorld.findNearbyPlayers(this.position, WANDER_WITNESS_DISTANCE, this.instance.instanceId).length !== 0) {
+        if (this.wandersNow) {
             if (random() < WANDER_CHANCE) {
                 this.wanderTo = this.somewhereToWander();
             }
@@ -463,6 +475,25 @@ export class Npc extends Actor {
         if (from !== to && this.inWorld) {
             from.removeNpc(this);
             to.addNpc(this);
+        }
+    }
+
+    /**
+     * Has every client see it as another NPC, come in the coming tick to where this one was: with nothing left of a movement it was
+     * in, which a client keeps even through a change of form ({@link transformInto}) and leaves for none that counts for less. To the
+     * server it stays who it is, with its wounds, whoever gave them, and its respawn.
+     */
+    public comesAnew(): void {
+        if (!activeWorld.renumberNpc(this)) {
+            return;
+        }
+        // To a client one goes and one comes, as when it is moved
+        this.metadata.teleporting = true;
+        this.faceAgain();
+        for (const actor of [...activeWorld.playerList, ...activeWorld.npcList]) {
+            if (actor?.metadata.faceActor === this) {
+                actor.faceAgain();
+            }
         }
     }
 

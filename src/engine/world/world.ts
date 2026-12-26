@@ -18,7 +18,8 @@ import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import { Npc } from '@engine/world/actor/npc';
 import { Player } from '@engine/world/actor/player/player';
-import { playerExists } from '@engine/world/actor/player/player-data';
+import { playerExists, saveAlone, saveOf } from '@engine/world/actor/player/player-data';
+import { tidySaves, writeTogether } from '@engine/world/actor/player/save-files';
 import { turnClock } from '@engine/world/actor/tick-queue';
 import { ExamineCache } from '@engine/world/config/examine-data';
 import { parseScenerySpawns } from '@engine/world/config/scenery-spawns';
@@ -163,6 +164,7 @@ export class World {
     }
 
     public async startup(): Promise<void> {
+        tidySaves();
         await loadPlugins();
         await loadActionFiles();
         this.spawnGlobalNpcs();
@@ -275,8 +277,7 @@ export class World {
     }
 
     /**
-     * Saves player data for every active player within the game world before logging
-     * them out for a gentle game server shutdown.
+     * Logs everybody out, for a server that stops: all take their leave, are saved once, together, and go.
      */
     public kickAllPlayers(): void {
         if (!this.playerList) {
@@ -285,31 +286,35 @@ export class World {
 
         logger.info(`Kicking all players...`);
 
-        this.playerList.filter(player => player !== null).forEach(player => player.logout());
+        const everybody = this.playerList.filter(player => player?.inWorld);
+        const going = everybody.map(player => player.takesLeave());
+        const saved = this.saveEverybody();
+        // There is no next minute
+        everybody.filter(player => !saved.has(player)).forEach(saveAlone);
+        going.forEach(goes => goes());
 
         logger.info(`Player data save complete, world is now empty.`);
     }
 
     /**
-     * Saves player data for every active player within the game world.
+     * Saves everybody in the world in one turn, all of them or none, so that whatever went from one to another is in one of the saves and in one alone
+     * (save-files.ts). Every save of the world's is this one: each minute's, a log out's, a stopping server's. One whose save cannot be made is left out, and
+     * keeps the one they had. Gives back who has been saved: nobody, when it could not be written, and then all keep theirs.
      */
-    public saveOnlinePlayers(): void {
-        if (!this.playerList) {
-            return;
-        }
-
-        logger.info(`Saving player data...`);
-
-        for (const player of this.playerList.filter(each => each !== null)) {
+    public saveEverybody(): ReadonlySet<Player> {
+        const saves = new Map<string, string>();
+        const saved = new Set<Player>();
+        for (const player of (this.playerList ?? []).filter(each => each?.inWorld)) {
             try {
-                player.save();
+                saves.set(player.username, saveOf(player));
+                saved.add(player);
             } catch (error) {
-                // One save that fails must not cost the players after it theirs
-                logger.error(`${player.username} could not be saved: ${error instanceof Error ? error.stack : error}`);
+                logger.error(
+                    `THE SAVE OF ${player.username} CANNOT BE MADE: they keep the one they had, and what they gave or got since is not in it. ${error instanceof Error ? error.stack : error}`,
+                );
             }
         }
-
-        logger.info(`Player data saved.`);
+        return saved.size === 0 || writeTogether(saves) ? saved : new Set();
     }
 
     /**
@@ -797,6 +802,22 @@ export class World {
         this.raisedThisTick.push(npc);
         npc.enterMap(this.npcTree);
         await npc.init();
+        return true;
+    }
+
+    /**
+     * Gives an NPC another number and leaves everything else of it as it is. Clients know an NPC by its number alone: see
+     * {@link Npc.comesAnew}. Whether there was one to give.
+     */
+    public renumberNpc(npc: Npc): boolean {
+        const index = nextFreeSlot(this.npcList, this.lastNpcSlot);
+        if (index === -1 || this.npcList[npc.worldIndex] !== npc) {
+            return false;
+        }
+        this.npcList[npc.worldIndex] = null!;
+        this.lastNpcSlot = index;
+        npc.worldIndex = index;
+        this.npcList[index] = npc;
         return true;
     }
 

@@ -356,7 +356,7 @@ export class WalkingQueue {
 
     /**
      * Whether the actor may step onto a tile: a player held by an encounter may not leave its bounds. A refused step
-     * ends the walk there and tells the player why.
+     * ends the walk there and tells the player why, if there is anything to say.
      */
     private mayStepOnto(position: Position): boolean {
         if (!isPlayer(this.actor) || this.actor.lock.mayStandOn(position)) {
@@ -364,7 +364,10 @@ export class WalkingQueue {
         }
         this.clear();
         this.resetDirections();
-        this.actor.sendMessage(this.actor.lock.leaveRefusal);
+        const { leaveRefusal } = this.actor.lock;
+        if (leaveRefusal) {
+            this.actor.sendMessage(leaveRefusal);
+        }
         return false;
     }
 

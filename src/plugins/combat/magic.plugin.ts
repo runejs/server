@@ -7,6 +7,7 @@ import { npcDetailsOf } from './core/npc-details';
 import { mayAttackNpc } from './core/npc-rules';
 import { pvpStrategy } from './core/pvp';
 import { canAttackPlayer } from './core/pvp-terms';
+import { spellAnswerOf } from './core/spell-targets';
 import { spellbookOf } from './core/spellbook';
 import { ANCIENT_SPELLBOOK_WIDGET, SPELLBOOK_WIDGET, canCast, spellByButton } from './core/spells';
 import { magic } from './core/strategies/magic';
@@ -26,6 +27,11 @@ const cast: magiconnpcActionHandler = ({ player, npc, widgetId, buttonId }) => {
     // spell tried on a monster before 2007 would settle it.
     if (spell.playersOnly) {
         player.sendMessage("You can't use that against an NPC.");
+        return;
+    }
+    const answer = spellAnswerOf(npc);
+    if (answer) {
+        answer(player, npc, spell);
         return;
     }
     if (attackRefused(player, npc, 'magic') || !mayAttackNpc(player, npc) || !canCast(player, spell)) {
