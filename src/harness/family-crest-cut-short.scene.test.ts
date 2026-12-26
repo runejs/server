@@ -9,7 +9,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { Fighter } from './util/cut-short';
-import { atFeet, fillPack } from './util/full-pack';
+import { atFeet, fillPack, lyingAbout } from './util/full-pack';
 
 /**
  * Family Crest cut short: a player gone at every stage, with levers half pulled and blasts half done, and in the middle of the last talk; a pack
@@ -243,7 +243,7 @@ describe('Family Crest, cut short', () => {
                 await hero.clicks('Talk-to', called('Caleb'));
                 await readsTo('I suggest you be less careless', ['I have lost the piece you gave me.']);
                 // The one of the time before lies there still
-                expect(atFeet(hero.player, 'rs:crest_part')).toBe(before + 1);
+                expect(lyingAbout(hero.player, 'rs:crest_part')).toBe(before + 1);
                 await readsOut();
                 await puts(hero.player, BY_DIMINTHEIS);
             }
