@@ -120,7 +120,7 @@ export const runeOnPillar: itemOnObjectActionHandler = async ({ player, object, 
 const STRUCK = { id: 529, delay: 20 };
 const ROCK = { id: 74, height: 0, delay: 20 };
 const BOULDER_HURTS = 20;
-// UNVERIFIED (CQ-106): how it shakes: Lost City's guess
+// UNVERIFIED (CQ-106): the boulder has no source but Lost City, and how it shakes is its guess. A film of the amulet given too soon would settle it
 const SHAKE = [0, 0, 5, 100] as const;
 
 export const amuletOnGlarial: itemOnObjectActionHandler = async ({ player }) => {
@@ -166,6 +166,7 @@ const WHIRLS = scriptedStance(528, 528);
 const WHIRLS_FOR = 10;
 
 /** With nothing in return, the river comes for it. */
+// UNVERIFIED (CQ-106): the flood, its lines too, has no source but Lost City. A film of the treasure taken for nothing would settle it
 export const takeTreasure: objectInteractionActionHandler = async ({ player }) => {
     if (isDone(player)) {
         player.sendMessage(OLD_ASHES);

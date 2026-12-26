@@ -127,8 +127,20 @@ describe('Waterfall Quest', () => {
         async () => {
             listens();
             await walker.use('Rock', 'Swim to', { near: ROCK, quiet: 12 });
-            expect(heard('The current is too strong, you feel yourself being pulled under')).toBe(true);
-            expect(heard('You are washed downstream but feel lucky to be alive.')).toBe(true);
+            const [, under, ashore] = cameAt(
+                'It looks like a long distance, but you swim out into the water.',
+                'The current is too strong, you feel yourself being pulled under',
+                'You are washed downstream but feel lucky to be alive.',
+            );
+            expect(ashore - under).toBe(4);
+            // One step on the mound at the most, and then they are in the water, wherever they stood
+            const nth = (line: string) => journal.findIndex(({ what, detail }) => what === 'line' && String(detail).startsWith(line));
+            const swum = journal
+                .slice(nth('It looks like a long distance'), nth('The current is too strong'))
+                .filter(({ what }) => what === 'step')
+                .map(({ detail }) => detail);
+            expect(swum.slice(-3)).toEqual(['2512,3474', '2512,3473', '2512,3472']);
+            expect(swum.length).toBeLessThanOrEqual(4);
             expect(where()).toEqual(WASHED_UP);
             expect(ticksOf(journal, 'hurt')).toEqual([]);
         },
@@ -232,20 +244,29 @@ describe('Waterfall Quest', () => {
             walker.me.giveItem('rs:rope');
             await takesRaft();
             await walker.useOn('rs:rope', 'Rock', 'object', { near: ROCK, quiet: 12 });
-            // OSRS 1533, t3162 to 3170: thrown, a tick on the rock roped with seven pieces to the bank, then one gone each tick
+            // OSRS 1533, t3162 to 3170: thrown, a tick on the rock roped with seven pieces to the bank, one gone each tick from the
+            // next, and the rock bare again with the last
             const [thrown] = sent.graphics.filter(({ id }) => id === 67);
             expect([thrown.x, thrown.y]).toEqual([2512, 3474]);
             const pieces = sent.locs.filter(({ id, kind }) => id === 1998 && kind === 'set');
             expect(pieces.map(({ tick, y }) => [tick - thrown.tick, y])).toEqual([1, 2, 3, 4, 5, 6, 7].map(piece => [1, ROCK.y + piece]));
             const gone = sent.locs.filter(({ id, kind }) => id === 1998 && kind === 'remove');
             expect(gone.map(({ tick, y }) => [tick - thrown.tick, y])).toEqual(
-                [7, 6, 5, 4, 3, 2, 1].map((piece, n) => [3 + n, ROCK.y + piece]),
+                [7, 6, 5, 4, 3, 2, 1].map((piece, n) => [2 + n, ROCK.y + piece]),
             );
             expect(where()).toEqual([2513, 3468]);
             expect(walker.count('rs:rope')).toBe(1);
 
-            await walker.useOn('rs:rope', 'Dead tree', 'object', { near: TREE });
-            expect(where()).toEqual([2511, 3463]);
+            // Climbed without a rope, it throws them into the river
+            listens();
+            await walker.use('Dead tree', 'Climb', { near: TREE, quiet: 12 });
+            expect(cameAt('You slip and tumble over the water fall.', 'You are washed up by the river side.')).toEqual([0, 3]);
+            const [slips] = ticksOf(journal, 'line', 'You slip and tumble');
+            expect(ticksOf(journal, 'sound', Sound.splash)).toEqual([slips]);
+            expect(journal.filter(({ what }) => what === 'hurt')).toEqual([{ tick: slips + 3, what: 'hurt', detail: 8 }]);
+            expect(where()).toEqual(WASHED_UP);
+
+            await toTheLedge();
             await walker.use('Barrel', 'Get in', { quiet: 12 });
             expect(heard('The barrel falls off the ledge.')).toBe(true);
             expect(where()).toEqual(WASHED_UP);
