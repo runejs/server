@@ -32,7 +32,7 @@ describe("everybody's save", () => {
         const player = {
             username,
             holds,
-            active: true,
+            inWorld: true,
             takesLeave: () => {
                 done.push(`${username} takes leave`);
                 atLeave?.();
@@ -60,7 +60,7 @@ describe("everybody's save", () => {
     it('leaves out, loudly, the one whose save cannot be made, and one who is not in yet', () => {
         comes('ann', 'a sword');
         comes('bob', 'broken');
-        comes('cat', 'nothing').active = false;
+        comes('cat', 'nothing').inWorld = false;
         comes('dan', 'coins');
         expect([...world.saveEverybody()].map(({ username }) => username)).toEqual(['ann', 'dan']);
         expect(mockWritten).toEqual([{ ann: 'ann with a sword', dan: 'dan with coins' }]);
