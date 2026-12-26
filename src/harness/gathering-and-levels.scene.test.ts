@@ -132,7 +132,7 @@ describe('a level gained while gathering', () => {
         // Nor does a shrimp get away
         jest.replaceProperty(fishing.fish['rs:raw_shrimp'], 'low', 256);
         jest.replaceProperty(fishing.fish['rs:raw_shrimp'], 'high', 256);
-        scene = await Scene.create({ seed: 178 });
+        scene = await Scene.create({ seed: 178, leaveOutNpcSpawns: [] });
         scene.spawnObject({ id: OAK, at: { x: AT.x, y: AT.y + 2 } });
         scene.spawnObject({ id: ESSENCE, at: { x: AT.x + 3, y: AT.y - 1 } });
         scene.placePlayer({ at: AT });

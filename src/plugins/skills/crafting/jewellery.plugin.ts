@@ -90,8 +90,9 @@ const castOnce = (player: Player, row: Row, piece: Piece): boolean => {
 /** Lost City 377's jewellery.rs2: the bar first, then the gem; neither when it was something else that ended the batch. */
 const saysWhatRanOut = (player: Player, piece: Piece): void => {
     const gone = ['rs:gold_bar', piece.gem].find(key => key !== null && !player.inventory.has(gameId(key)));
-    if (gone) {
-        void player.sendMessage(`You don't have enough ${findItem(gameId(gone))?.name.toLowerCase()}s to make any more.`, true);
+    const item = gone && findItem(gameId(gone));
+    if (item) {
+        void player.sendMessage(`You don't have enough ${item.name.toLowerCase()}s to make any more.`, true);
     }
 };
 
