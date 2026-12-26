@@ -169,18 +169,28 @@ describe('the 2005 and 2006 agility shortcuts', () => {
         for (const list of Object.values(seen)) {
             list.length = 0;
         }
-        // Set last: a level below one's own comes back by one at the skills' own beat, whenever that falls
-        await put([2777, 10003]);
-        self().skills.setLevel('agility', 80);
-        await use(9326, [2774, 10003], 'Jump-over');
-        await time.advance(6);
-        expect(seen.messages).toContain('You need an Agility level of 81 to use this shortcut.');
-        await put([2735, 10008]);
-        self().skills.setLevel('agility', 61);
-        await use(9321, [2734, 10008], 'Squeeze-through');
-        await time.advance(6);
-        expect(seen.messages).toContain('You need an Agility level of 62 to use this shortcut.');
-        self().skills.setLevel('agility', 99);
+        const { skills } = self();
+        const { exp } = skills.agility;
+        /** By the experience too: a level drained below one's own comes back by one a minute, between the setting and the click as well. */
+        const isOf = (level: number): void => {
+            skills.setExp('agility', skills.getExpForLevel(level));
+            skills.setLevel('agility', level);
+        };
+        try {
+            isOf(80);
+            await put([2777, 10003]);
+            await use(9326, [2774, 10003], 'Jump-over');
+            await time.advance(6);
+            expect(seen.messages).toContain('You need an Agility level of 81 to use this shortcut.');
+            isOf(61);
+            await put([2735, 10008]);
+            await use(9321, [2734, 10008], 'Squeeze-through');
+            await time.advance(6);
+            expect(seen.messages).toContain('You need an Agility level of 62 to use this shortcut.');
+        } finally {
+            skills.setExp('agility', exp);
+            skills.setLevel('agility', 99);
+        }
     });
 
     it("climbs Trollheim's very easy rocks as recorded, or falls back hurt", async () => {
