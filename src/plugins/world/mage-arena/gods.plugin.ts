@@ -8,6 +8,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { setDeathLine, setDropRule, setPickupRule } from '@plugins/items/item-rules';
+import { directionOf, onObstacle, pDelay, walkOverTo } from '@plugins/skills/agility/obstacles';
 import type { LandscapeObject } from '@runejs/filestore';
 import { ArenaStage, arenaStageOf, setArenaStage } from './state';
 
@@ -31,7 +32,6 @@ const POOLS: Record<number, Position> = {
     2879: new Position(2542, 4718, 0),
 };
 
-const SPOT_JUMP = 741;
 const SMOKEPUFF_DISAPPEAR = 804;
 const WATER_SPLASH = 68;
 const POOL_PLOP = 1658;
@@ -67,35 +67,63 @@ const held = async (player: Player, ticks: number): Promise<boolean> => {
     }
 };
 
+/** The pool's side at which the player is: the middle of it outside, and in the water; and the pool's own middle. It is three tiles by three. */
+const sidesOf = (player: Player, { x, y, level }: LandscapeObject): Record<'outside' | 'inside' | 'middle', Position> => {
+    const middle = new Position(x + 1, y + 1, level);
+    const side = (at: number, from: number): number => (at < from ? -1 : at > from + 2 ? 1 : 0);
+    const dx = side(player.position.x, x);
+    const dy = dx === 0 ? side(player.position.y, y) : 0;
+    const from = (tiles: number): Position => new Position(middle.x + dx * tiles, middle.y + dy * tiles, level);
+    return { outside: from(2), inside: from(1), middle };
+};
+const wayFrom = (from: Position, to: Position) => directionOf(to.x - from.x, to.y - from.y);
+
+const LEAPS_IN = { animation: { id: 741, delay: 5 }, from: 20, to: 35 };
+const WADES = { animation: 819, from: 20, to: 40 };
+
 /**
- * A sparkling pool: before the duel is won it only wets the player's boots; after, it carries them between the cave
- * and the chamber.
+ * A sparkling pool: before the duel is won it only wets the player's boots; after, it carries them between the cave and the chamber, as
+ * recorded four times (OSRS 4155 t1693 to t1701, 3344 t3887, t3973 and t4029): a box, a step to the middle of the pool's side as it is clicked
+ * away, two ticks on the leap, two more the splash, and two more they are there.
+ *
+ * UNVERIFIED (SQ-14): when in its tick the leap goes, and all of the wading before the duel is won: Lost City 377's (mage_arena.rs2). The recordings
+ * have the player in the middle in the tick of the leap and no more. A film of 2006 or 2007 would settle both.
  */
 const stepIntoPool = async (player: Player, pool: LandscapeObject): Promise<void> => {
-    const destination = POOLS[pool.objectId];
-    if (arenaStageOf(player) < ArenaStage.Complete) {
-        player.sendMessage('You step into the pool.');
-        if (await held(player, 1)) {
-            player.sendMessage('Your boots get wet.');
+    const isCarried = arenaStageOf(player) >= ArenaStage.Complete;
+    if (
+        isCarried &&
+        !(await dialogue([player], [text => `You step into the pool of sparkling water. You feel energy rush through your veins.`]))
+    ) {
+        return;
+    }
+    const { outside, inside, middle } = sidesOf(player, pool);
+    await onObstacle(player, async () => {
+        if (!player.position.equals(outside)) {
+            await walkOverTo(player, outside);
         }
-        return;
-    }
-    player.sendMessage('You step into the pool of sparkling water. You feel energy rush through your veins.');
-    if (!(await held(player, 1))) {
-        return;
-    }
-    player.playAnimation(SPOT_JUMP);
-    if (!(await held(player, 2))) {
-        return;
-    }
-    player.playAnimation(SMOKEPUFF_DISAPPEAR);
-    player.playGraphics({ id: WATER_SPLASH, height: 0, delay: 20 });
-    player.playSound(POOL_PLOP);
-    if (!(await held(player, 2))) {
-        return;
-    }
-    player.teleport(destination);
-    player.stopAnimation();
+        player.face(inside, false, false, false);
+        if (!isCarried) {
+            player.sendMessage('You step into the pool.');
+            await pDelay(0);
+            player.playAnimation(WADES.animation);
+            player.exactMove(outside, WADES.to, wayFrom(outside, inside), false, WADES.from, inside);
+            await pDelay(0);
+            player.sendMessage('Your boots get wet.');
+            await pDelay(0);
+            return;
+        }
+        await pDelay(0);
+        player.playAnimation(LEAPS_IN.animation);
+        player.exactMove(middle, LEAPS_IN.to, wayFrom(outside, middle), false, LEAPS_IN.from);
+        await pDelay(1);
+        player.playAnimation(SMOKEPUFF_DISAPPEAR);
+        player.playGraphics({ id: WATER_SPLASH, height: 0, delay: 20 });
+        player.playSound(POOL_PLOP);
+        await pDelay(1);
+        player.teleport(POOLS[pool.objectId]);
+        player.stopAnimation();
+    });
 };
 
 /**
