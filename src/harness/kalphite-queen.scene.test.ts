@@ -265,3 +265,100 @@ describe('the Queen rising before one who shot her down', () => {
         expect(clicked).toBeGreaterThan(0);
     });
 });
+
+describe('the Queen changing before two who look at her', () => {
+    let scene: Scene;
+    let numbers: { old: number; now: number };
+    /** What each of the two clients has: whom its own player faces, and whom she does. */
+    type Looks = { player: unknown; her: unknown }[];
+    const looks: Record<'before' | 'risen' | 'fighting', Looks> = { before: [], risen: [], fighting: [] };
+    let blow: number;
+    let hurtInChange: boolean;
+    let owners: (string | undefined)[];
+
+    beforeAll(async () => {
+        scene = await Scene.create({ seed: 567, leaveOutNpcSpawns: [] });
+        const both = { skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } };
+        scene.placePlayer({ at: PLAYER, ...both });
+        scene.placeSecondPlayer({ at: BESIDE, ...both });
+        const { player, second, time } = await scene.begin();
+        const channels = [player, second!];
+        const [me, other] = [scene.username, scene.secondUsername].map(name => scene.world.findPlayer(name)!);
+        const her = queen();
+        const sees = async (): Promise<Looks> =>
+            Promise.all(
+                channels.map(async channel => {
+                    const { self, entities } = await channel.look(12);
+                    const seen = entities.find(({ type, name }) => type === 'npc' && name === 'Kalphite Queen');
+                    return { player: self.facing, her: seen?.facing ?? null };
+                }),
+            );
+        for (const each of [me, other]) {
+            each.skills.setLevel('hitpoints', 3000);
+            each.face(her, false, false);
+        }
+        turnOn(her, me);
+        await time.advance(8);
+        looks.before = await sees();
+        numbers = { old: her.worldIndex, now: her.worldIndex };
+        queueHit(her, { source: other, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
+
+        // One clicks on her every tick by the number their client has, the old one still in the tick she takes another; the other looks on
+        const whole = (): boolean => hitpointsOf(her) === 255;
+        for (let after = 0, tick = 0; tick < 30 && after < 4; tick++) {
+            after += Number(her.worldIndex !== numbers.old);
+            const seen = (await player.look(12)).entities.find(({ type, name }) => type === 'npc' && name === 'Kalphite Queen');
+            if (seen) {
+                await player.click(seen.ref, 'Attack');
+            }
+            await time.advance(1);
+        }
+        numbers.now = her.worldIndex;
+        hurtInChange = !whole();
+        looks.risen = await sees();
+
+        blow = 0;
+        for (let tick = 0; tick < 20 && !blow; tick++) {
+            const { observations } = await time.advance(1);
+            blow = Number(observations.find(o => o.type === 'npc.animation' && Number(o.id) === SECOND_FORM)?.animation ?? 0);
+        }
+        looks.fighting = await sees();
+
+        // The one who did the most, not the one who struck last
+        const drops = jest.spyOn(her.instance, 'spawnWorldItem');
+        queueHit(her, { source: other, damage: 200, kind: 'hit', delay: 0 });
+        await time.advance(2);
+        queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
+        await time.advance(20);
+        owners = drops.mock.calls.map(([, , options]) => options?.owner?.username);
+        drops.mockRestore();
+    }, 300_000);
+
+    afterAll(async () => {
+        await scene.destroy();
+    });
+
+    it('is faced under her new number by who looked at her under the old', () => {
+        expect(numbers.now).not.toBe(numbers.old);
+        const [, onlooker] = looks.before;
+        expect(onlooker.player).toEqual({ type: 'npc', index: numbers.old });
+        expect(looks.risen[1].player).toEqual({ type: 'npc', index: numbers.now });
+    });
+
+    it('faces whom she fights as before, and goes on fighting them', () => {
+        expect(blow).toBeGreaterThan(0);
+        for (const at of [0, 1]) {
+            expect(looks.before[at].her).toMatchObject({ type: 'player' });
+            expect(looks.fighting[at].her).toEqual(looks.before[at].her);
+        }
+    });
+
+    it('takes no harm from clicks on her as she changes, by either number', () => {
+        expect(hurtInChange).toBe(false);
+    });
+
+    it('leaves what she drops to who did her the most harm', () => {
+        expect(owners.length).toBeGreaterThan(0);
+        expect(new Set(owners)).toEqual(new Set([scene.secondUsername]));
+    });
+});

@@ -472,9 +472,16 @@ export class Npc extends Actor {
      * server it stays who it is, with its wounds, whoever gave them, and its respawn.
      */
     public comesAnew(): void {
-        if (activeWorld.renumberNpc(this)) {
-            // To a client one goes and one comes, as when it is moved
-            this.metadata.teleporting = true;
+        if (!activeWorld.renumberNpc(this)) {
+            return;
+        }
+        // To a client one goes and one comes, as when it is moved
+        this.metadata.teleporting = true;
+        this.faceAgain();
+        for (const actor of [...activeWorld.playerList, ...activeWorld.npcList]) {
+            if (actor?.metadata.faceActor === this) {
+                actor.faceAgain();
+            }
         }
     }
 
