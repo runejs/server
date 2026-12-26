@@ -37,7 +37,10 @@ const AGILITY_COMPLETE = 'rs:agility_complete';
 /** The hint icon over a tile's centre, how high above it. */
 const HINT_CENTRE = 2;
 const HINT_HEIGHT = 60;
-/** Lost City has 10, and 100 for the arrow and the planks; OSRS records 7 (343 of 352 risings) and 98, fourteen of them (cap1102, cap1863). */
+/**
+ * Lost City has 10, and 100 for the arrow and the planks; OSRS records 7 (343 of 352 risings) and 98, fourteen of them, the same in 2024
+ * (cap75, cap1863, revision 227) as in 2026 (cap1102, 237).
+ */
 const TIMED_BLADE_TICKS = 7;
 
 const PILLARS = data.pillars.map(([x, y, level]) => new Position(x, y, level));
