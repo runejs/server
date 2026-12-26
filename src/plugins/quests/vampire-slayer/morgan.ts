@@ -36,7 +36,7 @@ const start = (player: Player): DialogueTree => [
 ];
 
 const stillWorking: DialogueTree = [
-    morgan => [Mood.happy, `How are you doing with the quest?`],
+    morgan => [Mood.quiz, `How are you doing with the quest?`],
     player => [Mood.confused, `I'm still working on it.`],
     morgan => [Mood.shock, `Please hurry! Every day we live in fear that we will be the vampire's next victim!`],
 ];

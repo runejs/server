@@ -46,14 +46,14 @@ const talkToMartin: npcInteractionActionHandler = async ({ player, npc }) => {
         [player, { npc, key: 'martin' }],
         [
             martin => [
-                Mood.neutral,
+                Mood.shifty,
                 `You know it's sometimes funny how things work out, I lose some gold but find an item, or I lose an item and find some gold... no-one ever knows what's gone where ya know.`,
             ],
             options => [
                 `Yeah I know what you mean, found anything recently?`,
                 [player => [Mood.neutral, `Yeah I know what you mean, found anything recently?`], execute(() => (wantsShop = true))],
                 `Okay... I'll be going now.`,
-                [player => [Mood.neutral, `Okay... I'll be going now.`]],
+                [player => [Mood.shock, `Okay... I'll be going now.`]],
             ],
         ],
     );
