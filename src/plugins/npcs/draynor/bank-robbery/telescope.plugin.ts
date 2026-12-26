@@ -4,7 +4,6 @@ import { activeWorld } from '@engine/world';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
 import { playCutscene } from '@engine/world/actor/player/cutscene/runner';
 import type { Player } from '@engine/world/actor/player/player';
-import { Position } from '@engine/world/position';
 import { Mood } from '@plugins/quests/mesanim';
 import { hasConfession, hasWatchedTape, heardConfession } from './robbery-state';
 import { throughTheTelescope } from './telescope';
@@ -23,8 +22,8 @@ const AT_HOME = 'rs:unnamed_3820';
 /** human_use_wom_telecope */
 const LOOKS = 2171;
 const NEAR = 10;
-/** A step towards him, as they begin to speak. */
-const BESIDE_HIM = new Position(3088, 3252, 0);
+/** Before him, three steps from where the light comes back: the first is taken as they begin to speak (OSRS recording 3202, three looks alike). */
+const BEFORE_HIM = { x: 3088, y: 3254, steps: 3 };
 
 const ACCUSED: DialogueTree = [
     player => [Mood.angry, "Well, you robbed a bank, and I bet you're now planning something to do with that Tower!"],
@@ -78,8 +77,18 @@ const answerFor = (player: Player): DialogueTree => {
     return hasWatchedTape(player) ? confession(player) : WONDERED;
 };
 
+/** At a walk though they have run switched on. */
+const walksUpToHim = async ({ walkingQueue }: Player): Promise<void> => {
+    walkingQueue.clear();
+    walkingQueue.valid = true;
+    walkingQueue.speed = 'walk';
+    walkingQueue.add(BEFORE_HIM.x, BEFORE_HIM.y);
+    await activeWorld.ticks(BEFORE_HIM.steps);
+    walkingQueue.speed = null;
+};
+
 const asksHim = async (player: Player): Promise<void> => {
-    player.walkingQueue.stepOnto(BESIDE_HIM.copy());
+    void walksUpToHim(player);
     const man = activeWorld
         .findNearbyNpcs(player.position, NEAR, player.instance.instanceId)
         .find(({ key, position }) => key === AT_HOME && position.level === player.position.level);

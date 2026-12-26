@@ -93,10 +93,20 @@ describe("the Wise Old Man's telescope", () => {
         expect(me().unseen).toBe(false);
         // They speak in the tick the light comes back
         await talk.until("telescope pointing at the Wizards' Tower.", 1);
+        // Walking up to him as they do, a tile a tick (3202 t11449 to 11451)
+        const walked = [await isShownAt()];
+        for (let step = 0; step < 2; step++) {
+            await time.advance(1);
+            walked.push(await isShownAt());
+        }
+        expect(walked).toEqual([
+            [3088, 3252, 0],
+            [3088, 3253, 0],
+            [3088, 3254, 0],
+        ]);
         const said = (await talk.through([])).join(' ');
         expect(said).toContain("Odd? There's nothing odd about a fascination with the magical arts.");
         expect(said).toContain('Hmmm...');
-        expect(standsAt()).toEqual([3088, 3252, 0]);
     }, 300_000);
 
     it('has the truth out of him who has watched the recording, and once only', async () => {
