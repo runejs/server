@@ -151,6 +151,8 @@ const chants = async (room: Room, { looksAt, begins, moves, shakes }: Ritual): P
         if (place === null || !room.isOpen) {
             return null;
         }
+        // Held while a word is said, and not while one is chosen: from the menu they may walk away, or log out, and the ritual is broken off
+        const hold = player.lock.hold('cutscene');
         const line = `${WORDS[place]}${turn === moves.length - 1 ? '!' : '...'}`;
         said.push(place);
         if (turn === 0) {
@@ -170,6 +172,7 @@ const chants = async (room: Room, { looksAt, begins, moves, shakes }: Ritual): P
             npc.say(line);
         }
         await activeWorld.ticks(WORD_TICKS - 1);
+        hold.release();
         if (!room.isOpen) {
             return null;
         }
@@ -287,16 +290,15 @@ export const chant: itemInteractionActionHandler = async ({ player }) => {
         return;
     }
     isChanting.add(room);
-    const hold = player.lock.hold('cutscene');
     let said: number[] | null = null;
     try {
         room.stand(ritual.places);
         said = await chants(room, ritual);
     } finally {
-        hold.release();
         isChanting.delete(room);
         if (said === null) {
             player.camera.reset();
+            sigilsOut(room, false);
         }
     }
     if (said === null) {
