@@ -1447,8 +1447,6 @@
         "Red Axe Secretary: talk-to": ["rs:unnamed_2403"],
         "Reeso: talk-to": ["rs:reeso"],
         "Reinald: talk-to": ["rs:reinald"],
-        "Rewards Guardian: talk-to": ["rs:rewards_guardian"],
-        "Rewards Guardian: trade-with": ["rs:rewards_guardian"],
         "Riki the sculptor's model: talk-to": ["rs:unnamed_2142"],
         "Rind the gardener: talk-to": ["rs:rind_the_gardener"],
         "Rionasta: send-parcel": ["rs:unnamed_2531"],
