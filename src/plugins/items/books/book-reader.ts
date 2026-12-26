@@ -18,10 +18,11 @@ export const NEXT_PAGE = 66;
 const PREVIOUS_LAYER = 65;
 const NEXT_LAYER = 67;
 /**
- * The width of a page's lines, and the font they are drawn in: of the books recorded line by line (OSRS 1846, t7163; 3333, t715) the widest line
- * has 198, and "grabbing Razmire didn't know", of 201, is broken.
+ * Where `wrapText` breaks a page's lines, and the font they are drawn in: lines of 200 pixels stay whole, and one of 201 is broken. So in the OSRS wiki's pictures of
+ * the Game Book ("Narras of Ardougne in order"; "FAIRY TREASURE | HUNT"), and on film in the gnomes' recipe books ("luxurious food, since for most"; "dough into a
+ * mould. Bake | this").
  */
-export const LINE_WIDTH = 200;
+export const LINE_WIDTH = 201;
 export const BOOK_FONT = 497;
 const LINES_PER_PAGE = LEFT_LINES.length;
 
