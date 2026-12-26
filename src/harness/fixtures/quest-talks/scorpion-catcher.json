@@ -1,0 +1,105 @@
+{
+    "quest": "rs:scorpion_catcher",
+    "people": [
+        {
+            "npc": "rs:thormac",
+            "talks": [
+                {
+                    "stages": [0],
+                    "says": [
+                        [
+                            "npc: Hello I am Thormac the sorcerer. I don't suppose you could be of assistance to me?",
+                            "MENU What do you need assistance with? | I'm a little busy."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [1, 2, 3],
+                    "says": [["npc: How goes your quest?", "MENU I've lost my cage. | I've not caught all the scorpions yet."]]
+                },
+                {
+                    "stages": [1, 2, 3],
+                    "carried": ["rs:scorpion_cage"],
+                    "says": [
+                        [
+                            "npc: How goes your quest?",
+                            "player: I've not caught all the scorpions yet.",
+                            "npc: Well remember to go speak to the Seers, North of here, if you need any help."
+                        ]
+                    ]
+                },
+                {
+                    "stages": ["complete"],
+                    "says": [
+                        ["npc: Thank you for rescuing my scorpions.", "MENU That's ok. | You said you'd enchant my battlestaff for me."]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:seer",
+            "talks": [
+                {
+                    "stages": [0, 3, "complete"],
+                    "says": [["npc: Many greetings.", "MENU Many greetings. | I seek knowledge and power!"]]
+                },
+                {
+                    "stages": [1],
+                    "says": [
+                        [
+                            "npc: Many greetings.",
+                            "MENU I need to locate some scorpions. | Your friend Thormac sent me to speak to you. | I seek knowledge and power!"
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2],
+                    "says": [["npc: Many greetings.", "MENU Where did you say that scorpion was again? | I seek knowledge and power!"]]
+                },
+                {
+                    "stages": [3],
+                    "carried": ["rs:scorpion_cage:457"],
+                    "says": [
+                        [
+                            "player: Hi, I've retrieved the scorpion from near the spiders.",
+                            "npc: Well, I've checked my looking glass. There seems to be a kharid scorpion in a little village in the east, surrounded by lots of uncivilised-looking warriors. Some kind of merchant there seems to have picked it up.",
+                            "npc: That's all I can tell you about that scorpion.",
+                            "player: Any more scorpions?",
+                            "npc: It's good that you should ask. I have information on the last scorpion for you.",
+                            "npc: It seems to be in some sort of upstairs room. There seems to be some sort of brown clothing lying on a table."
+                        ]
+                    ]
+                },
+                {
+                    "stages": [2, 3],
+                    "carried": ["rs:scorpion_cage:458"],
+                    "says": [
+                        [
+                            "player: I've retrieved the second scorpion.",
+                            "npc: That's lucky because I've got some information on the last scorpion for you.",
+                            "npc: It seems to be in some sort of upstairs room. There seems to be some sort of brown clothing lying on a table."
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "npc": "rs:peksa",
+            "talks": [
+                {
+                    "stages": [0, 1, 2, "complete"],
+                    "says": [["npc: Are you interested in buying or selling a helmet?", "MENU I could be, yes. | No, I'll pass on that."]]
+                },
+                {
+                    "stages": [3],
+                    "says": [
+                        [
+                            "npc: Are you interested in buying or selling a helmet?",
+                            "MENU I could be, yes. | No, I'll pass on that. | I've heard you have a small scorpion in your possession."
+                        ]
+                    ]
+                }
+            ]
+        }
+    ]
+}

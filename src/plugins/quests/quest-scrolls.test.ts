@@ -60,6 +60,8 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:the_restless_ghost': ['You have completed the Restless Ghost Quest!', '1 Quest Point', '1125 Prayer XP'],
     'rs:romeo_and_juliet': ['You have completed the Romeo & Juliet Quest!', '5 Quest Points'],
     'rs:rune_mysteries': ['You have completed the Rune Mysteries Quest!', '1 Quest Point', 'Runecrafting skill', 'Air talisman'],
+    // Kept 8 November 2007
+    'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
     'rs:vampire_slayer': ['You have completed the Vampire Slayer Quest!', '3 Quest Points', '4825 Attack XP'],
@@ -97,6 +99,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:the_restless_ghost': 200,
     'rs:romeo_and_juliet': 200,
     'rs:rune_mysteries': 260,
+    'rs:scorpion_catcher': 250,
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:vampire_slayer': 260,
@@ -127,6 +130,8 @@ const JINGLES: { [jingle: string]: string[] } = {
         'rs:imp_catcher',
         // UNVERIFIED (CQ-107): nobody has heard it
         'rs:jungle_potion',
+        // UNVERIFIED (CQ-108): nobody has heard it
+        'rs:scorpion_catcher',
         'rs:the_golem',
         'rs:the_restless_ghost',
     ],
