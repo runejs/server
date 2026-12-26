@@ -7,6 +7,7 @@ import type { FallsState } from '@plugins/quests/waterfall/stages';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
 import { Fighter, LUMBRIDGE } from './util/cut-short';
 import { atFeet, fillPack } from './util/full-pack';
@@ -207,7 +208,8 @@ describe('Waterfall Quest, cut short', () => {
         async () => {
             await puts(hero.player, BY_TREE);
             hero.player.skills.setHitpoints(5);
-            await hero.clicks('Climb', called('Dead tree'));
+            const tree = (await hero.channel.look(12)).entities.find(called('Dead tree'))!;
+            await clickInView(hero.channel, time, tree.ref, 'Climb');
             await until(() => hero.player.position.withinInteractionDistance(new Position(LUMBRIDGE.x, LUMBRIDGE.y, 0), 10));
             expect(hero.stands().held).toBe(false);
             await time.advance(4);
@@ -220,7 +222,7 @@ describe('Waterfall Quest, cut short', () => {
         'loses nothing of what a full pack has no room for, and has each lost thing to be had again',
         async () => {
             const finds: [string, Tile, string, (each: EntityView) => boolean][] = [
-                ['rs:book_on_baxtorian', BY_BOOKCASE, 'Search', called('Bookcase')],
+                ['rs:book_on_baxtorian', BY_BOOKCASE, 'Search', objectAt({ x: 2520, y: 3426 })],
                 ['rs:a_key', BY_KEY_CRATE, 'Search', objectAt({ x: 2548, y: 9565 })],
                 ['rs:glarial_s_urn', BY_COFFIN, 'Search', called("Glarial's tomb")],
                 ['rs:a_key:298', BY_FALLS_CRATE, 'Search', objectAt({ x: 2589, y: 9888 })],
