@@ -95,6 +95,7 @@ export default {
             onComplete: {
                 questCompleteWidget: {
                     title: 'You have completed Shadow of the Storm!',
+                    pointsText: '1 quest point',
                     rewardText: rewardLines,
                     itemId: gameId(DARKLIGHT),
                     modelZoom: 260,

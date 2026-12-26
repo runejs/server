@@ -65,8 +65,7 @@ const SCROLLS: { [questId: string]: string[] } = {
     'rs:scorpion_catcher': ['You have completed the Scorpion Catcher Quest!', '1 Quest Point', '6625 Strength XP'],
     'rs:sheep_shearer': ['You have completed the Sheep Shearer Quest!', '1 Quest Point', '150 Crafting XP', '60 coins'],
     'rs:shield_of_arrav': ['You have completed the Shield of Arrav Quest!', '1 Quest Points', '600 coins'],
-    // The recordings' title (OSRS 572, t1434); the screenshot kept 11 March 2007 is still to be fetched
-    'rs:shadow_of_the_storm': ['You have completed Shadow of the Storm!', '1 Quest Point', '10,000 Strength XP', 'Darklight'],
+    'rs:shadow_of_the_storm': ['You have completed Shadow of the Storm!', '1 quest point', 'Darklight sword', '10,000 Strength XP'],
     'rs:tai_bwo_wannai_trio': [
         "You have completed the 'Tai Bwo Wannai Trio' Quest!",
         '2 Quest Points',

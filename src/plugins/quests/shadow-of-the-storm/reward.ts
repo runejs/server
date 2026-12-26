@@ -24,7 +24,8 @@ const PAGES: Chosen[][] = [
 ];
 
 export const chosenIn = (player: Player): Chosen => stateOf(player).skill ?? 'strength';
-export const rewardLines = (player: Player): string[] => [`10,000 ${SKILLS[chosenIn(player)]} XP`, 'Darklight'];
+/** As on salmoneus.net's screenshot, kept 11 March 2007; the recordings have today's words, the experience before the sword. */
+export const rewardLines = (player: Player): string[] => ['Darklight sword', `10,000 ${SKILLS[chosenIn(player)]} XP`];
 
 const page = (nth: number, picks: (skill: Chosen) => void): DialogueTree => [
     options =>
