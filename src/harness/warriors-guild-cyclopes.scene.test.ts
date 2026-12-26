@@ -58,12 +58,26 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
         scene.world.npcList
             .filter((npc): npc is Npc => !!npc?.exists && CYCLOPES.includes(npc.key) && !isDying(npc))
             .sort((a, b) => a.position.distanceBetween(q.me().position) - b.position.distanceBetween(q.me().position));
+    /** Whoever is striking the player, for no other may be fought then; else the nearest. */
+    const foe = (): Npc => (underAttackBy(q.me())[0] as Npc | undefined) ?? cyclopes()[0];
     const fells = async (): Promise<void> => {
-        const [cyclops] = cyclopes();
-        setHitpoints(cyclops, 1);
-        await clickInView(player, time, `npc:${cyclops.worldIndex}`, 'Attack');
-        await q.until(() => !cyclops.exists || isDying(cyclops), 60);
-        await time.advance(6);
+        const said: string[] = [];
+        for (let tries = 0; tries < 10; tries++) {
+            const cyclops = foe();
+            const whole = hitpointsOf(cyclops);
+            setHitpoints(cyclops, 1);
+            await clickInView(player, time, `npc:${cyclops.worldIndex}`, 'Attack');
+            // Another may strike first: "I'm already under attack."
+            said.push(...lines(await q.until(() => !cyclops.exists || isDying(cyclops), 20)));
+            setHitpoints(q.me(), 99);
+            if (!cyclops.exists || isDying(cyclops)) {
+                await time.advance(6);
+                return;
+            }
+            // Not to fall beside the one of the next try, with a defender of its own
+            setHitpoints(cyclops, whole);
+        }
+        throw new Error(`No cyclops fell in ten tries: ${said.join(' | ')}`);
     };
 
     beforeAll(async () => {
@@ -190,7 +204,7 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
             await time.advance(1);
             await player.scroll(WIND_STRIKE);
             await player.click(WIND_STRIKE);
-            const cyclops = (underAttackBy(q.me())[0] as Npc | undefined) ?? cyclopes()[0];
+            const cyclops = foe();
             const [before, runes] = [hitpointsOf(cyclops), q.held('rs:mind_rune')];
             await clickInView(player, time, `npc:${cyclops.worldIndex}`, 'Cast');
             said.push(...lines(await q.until(() => q.held('rs:mind_rune') < runes, 8)));
