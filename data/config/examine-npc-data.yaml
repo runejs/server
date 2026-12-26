@@ -7518,6 +7518,10 @@
   examine: "Blademistress, skillful female warrior."
 - id: 4290 # Shanomi, wiki, by name
   examine: "A warrior mage from the east."
+- id: 4291 # Cyclops (level 56), wiki 18 June 2007; the hyphen as in 377 for 116
+  examine: "A one-eyed man eater."
+- id: 4292 # Cyclops (level 76), wiki 18 June 2007; the hyphen as in 377 for 116
+  examine: "A one-eyed woman eater."
 - id: 4293 # Lidio, wiki, by name
   examine: "Food shopkeeper."
 - id: 4294 # Lilly, wiki, by name
