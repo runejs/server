@@ -129,9 +129,9 @@ export default {
         click(Thing.tombstone, 'read', readTombstone),
         useOn(Thing.tombstone, PEBBLE, pebbleOnTombstone),
         click(Thing.coffin, 'search', searchCoffin),
-        click(Thing.chest, 'open', openChest),
+        click(Thing.chest, 'open', openChest, { scriptArriveDelay: true }),
         click(Thing.openChest, 'search', searchChest),
-        click(Thing.openChest, 'shut', shutChest),
+        click(Thing.openChest, 'shut', shutChest, { scriptArriveDelay: true }),
         // Behind the falls
         click(Thing.fallsCrate, 'search', searchFallsCrate),
         click(Thing.wayOut, 'open', backToTheLedge),

@@ -6,6 +6,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
+import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
 import { showLocAs } from '@plugins/quests/personal-locs';
 import { waitsThere } from '@plugins/quests/waits-there';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -106,20 +107,19 @@ export const searchCoffin: objectInteractionActionHandler = async ({ player }) =
     }
 };
 
-const CHEST = { shut: 1994, open: 1995, opens: 536 };
+const CHEST = { shut: 1994, open: 1995, opens: 536, shuts: 535 };
 const CHEST_STAYS_OPEN = 300;
 
-/** Open for whoever opens it alone. */
-export const openChest: objectInteractionActionHandler = ({ player, object }) => {
-    player.playAnimation(CHEST.opens);
-    player.playSound('rs:sound/chest_open');
-    showLocAs(player, object, CHEST.open, CHEST_STAYS_OPEN);
-};
+/** By the hand first and the lid a tick later, like any chest's; open for whoever opens it alone. */
+export const openChest: objectInteractionActionHandler = ({ player, object }) =>
+    afterTheGesture(player, { animation: CHEST.opens, sound: 'rs:sound/chest_open' }, () =>
+        showLocAs(player, object, CHEST.open, CHEST_STAYS_OPEN),
+    );
 
-export const shutChest: objectInteractionActionHandler = ({ player, object }) => {
-    player.playSound('rs:sound/chest_close');
-    showLocAs(player, { ...object, objectId: CHEST.shut } as LandscapeObject, CHEST.shut);
-};
+export const shutChest: objectInteractionActionHandler = ({ player, object }) =>
+    afterTheGesture(player, { animation: CHEST.shuts, sound: 'rs:sound/chest_close' }, () =>
+        showLocAs(player, { ...object, objectId: CHEST.shut } as LandscapeObject, CHEST.shut),
+    );
 
 export const searchChest: objectInteractionActionHandler = ({ player }) => {
     if (carries(player, AMULET)) {
