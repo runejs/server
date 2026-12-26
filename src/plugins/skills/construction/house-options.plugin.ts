@@ -1,4 +1,5 @@
 import type { buttonActionHandler } from '@engine/action/pipe/button.action';
+import type { playerInitActionHandler } from '@engine/action/pipe/player-init.action';
 import { widgets } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
@@ -6,7 +7,8 @@ import type { Player } from '@engine/world/actor/player/player';
 import { setDropRule } from '@plugins/items/item-rules';
 import { type Home, homeOf, ownHomeOf } from './home';
 import { houseOf } from './owned-house';
-import { expelGuests, guestsOf, leaveHouse, setBuildingMode } from './visits';
+import { recoverCoins } from './purses';
+import { expelGuests, guestsOf, leaveBehind, leaveHouse, setBuildingMode } from './visits';
 
 /**
  * House Options, the 435's interface 398, behind the button of the options tab: building mode, out of the house, and how many rooms it has. Its own
@@ -93,9 +95,16 @@ setDropRule('house-in-building-mode', player => {
     return building;
 });
 
+/** What a server that stopped with the player in a house has left undone: they are out of it, and so are its things; its coins are in one place. */
+const settle: playerInitActionHandler = ({ player }) => {
+    leaveBehind(player);
+    recoverCoins(player);
+};
+
 export default {
     pluginId: 'rs:house_options',
     hooks: [
+        { type: 'player_init', handler: settle },
         { type: 'button', widgetId: widgets.settingsTab, buttonIds: OPEN_BUTTON, handler: open },
         { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: [Button.on, Button.off], handler: toggle },
         { type: 'button', widgetId: HOUSE_OPTIONS, buttonIds: Button.leave, handler: leave },

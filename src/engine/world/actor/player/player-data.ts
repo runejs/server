@@ -129,7 +129,11 @@ export const loadSettings = ({ settings }: Pick<PlayerSave, 'settings'>): Player
     return others;
 };
 
-export const loadSocial = ({ friendsList, ignoreList, settings }: Pick<PlayerSave, 'friendsList' | 'ignoreList' | 'settings'>): SavedSocial => ({
+export const loadSocial = ({
+    friendsList,
+    ignoreList,
+    settings,
+}: Pick<PlayerSave, 'friendsList' | 'ignoreList' | 'settings'>): SavedSocial => ({
     friends: friendsList,
     ignored: ignoreList,
     chatMode: settings?.privateChatMode,
@@ -137,14 +141,16 @@ export const loadSocial = ({ friendsList, ignoreList, settings }: Pick<PlayerSav
 
 export function savePlayerData(player: Player): boolean {
     const filePath = saveFilePath(player.username);
+    // Out of an arena, as a logout has it: its copy of a place is gone by the next login, and a map put together lies where the world has nothing
+    const position = player.arena?.returnPosition ?? player.position;
 
     const playerSave: PlayerSave = {
         username: player.username,
         passwordHash: player.passwordHash,
         position: {
-            x: player.position.x,
-            y: player.position.y,
-            level: player.position.level > 3 ? 0 : player.position.level,
+            x: position.x,
+            y: position.y,
+            level: position.level > 3 ? 0 : position.level,
         },
         lastLogin: {
             date: player.loginDate,

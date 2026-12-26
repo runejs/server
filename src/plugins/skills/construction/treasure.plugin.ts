@@ -6,13 +6,14 @@ import { askAmount } from '@engine/world/actor/player/item-amount';
 import type { Player } from '@engine/world/actor/player/player';
 import { schedule } from '@engine/world/task';
 import { red } from '@plugins/quests/journal-text';
-import { coinsHeld, payCoins } from '@plugins/travel/fare';
+import { coinsHeld } from '@plugins/travel/fare';
 import type { LandscapeObject } from '@runejs/filestore';
 import { modeOf } from './dungeon';
 import { isGuarded } from './guards.plugin';
 import { type Home, homeOf } from './home';
 import type { OwnedRoom } from './owned-house';
 import { withCommas } from './prizes';
+import { moveCoins } from './purses';
 import { piecesOf } from './rooms';
 
 /**
@@ -78,8 +79,9 @@ const add = async (player: Player, home: Home, room: OwnedRoom, chest: Landscape
         await box(player, `The treasure chest can only store ${withCommas(HOLDS)} coins.`);
         return;
     }
-    payCoins(player, amount);
-    house.treasure = (house.treasure ?? 0) + amount;
+    if (!moveCoins(player, 'pack', home.owner, 'treasure', amount)) {
+        return;
+    }
     filled.set(player, player.tickQueue.currentTick + WAIT_TICKS);
     player.playSound(Sound.COINS);
     await box(player, `You add ${withCommas(amount)} coins.`);
@@ -98,11 +100,13 @@ const take = async (player: Player, home: Home, room: OwnedRoom, chest: Landscap
         player.playAnimation(CRIES);
         return 0;
     }
-    if (!player.giveItem({ itemId: gameId(COINS), amount })) {
+    if (!player.inventory.canFit({ itemId: gameId(COINS), amount })) {
         player.sendMessage("You don't have any free inventory space.");
         return 0;
     }
-    delete house.treasure;
+    if (!moveCoins(home.owner, 'treasure', player, 'pack', amount)) {
+        return 0;
+    }
     player.sendMessage(`In the chest you find ${withCommas(amount)} coins!`);
     return amount;
 };

@@ -7,10 +7,11 @@ import { askAmount } from '@engine/world/actor/player/item-amount';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
-import { coinsHeld, payCoins } from '@plugins/travel/fare';
+import { coinsHeld } from '@plugins/travel/fare';
 import type { LandscapeObject } from '@runejs/filestore';
 import { type Home, homeOf } from './home';
 import { PRIZE_KEY, chestSays, mostIn, withCommas } from './prizes';
+import { moveCoins } from './purses';
 import { piecesOf } from './rooms';
 
 /**
@@ -57,25 +58,28 @@ const add = async (player: Player, home: Home, chest: LandscapeObject): Promise<
         await box(player, `That chest can only store ${withCommas(most)} coins.`);
         return;
     }
-    payCoins(player, amount);
-    house.prize = (house.prize ?? 0) + amount;
+    if (!moveCoins(player, 'pack', home.owner, 'prize', amount)) {
+        return;
+    }
     reachIn(player, home, chest, Sound.OPENS, Sound.COINS);
     await box(player, `You add ${withCommas(amount)} coins.`);
 };
 
 const take = async (player: Player, home: Home, chest: LandscapeObject, withKey: boolean): Promise<void> => {
-    const { house } = home;
-    if (!house.prize) {
+    const { prize } = home.house;
+    if (!prize) {
         return;
     }
-    if (!player.giveItem({ itemId: gameId(COINS), amount: house.prize })) {
+    if (!player.inventory.canFit({ itemId: gameId(COINS), amount: prize })) {
         player.sendMessage("You don't have any free inventory space.");
+        return;
+    }
+    if (!moveCoins(home.owner, 'prize', player, 'pack', prize)) {
         return;
     }
     if (withKey) {
         player.removeFirstItem(PRIZE_KEY);
     }
-    delete house.prize;
     reachIn(player, home, chest, Sound.OPENS);
     await box(player, 'You take the prize.');
 };
