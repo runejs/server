@@ -21,7 +21,7 @@ const COINS = 'rs:coins';
 const brotherOf = (boy: Npc): Npc | undefined =>
     activeWorld
         .findNearbyNpcs(boy.position, NEAR * 2 + 1, boy.instance.instanceId)
-        .find(npc => npc.key === (boy.key === WILOUGH ? SHILOP : WILOUGH) && hasLineOfSight(boy.position, npc.position, boy.instance));
+        .find(npc => npc.key === (boy.key === WILOUGH ? SHILOP : WILOUGH) && hasLineOfSight(boy.position, npc.position, 1, 1, boy.instance));
 
 type Answer = 'threat' | 'price' | 'never' | undefined;
 const WAYS: readonly (readonly [string, Answer])[] = [
