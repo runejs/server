@@ -98,6 +98,8 @@ export default {
             objectIds: [NORTHERN_HEAVY_DOOR, SOUTHERN_HEAVY_DOOR],
             options: 'open',
             walkTo: true,
+            // Two ticks from the tile to the push, by whose steps soever one came onto it (OSRS 1698, t3657 to t3659)
+            scriptArriveDelay: true,
             handler: pushHeavyDoor,
         },
         ...TALKS.map(([npcs, handler]) => ({ type: 'npc_interaction' as const, npcs, options: 'talk-to', walkTo: true, handler })),

@@ -244,7 +244,9 @@ const runsAway = async (armour: Npc, owner: Player): Promise<void> => {
     state.laidLow = true;
     callOffFight(armour, owner);
     loseBlowsOnTheWay(armour);
-    armour.walkTo(CORNER);
+    armour.face(null);
+    // Onto the very tile: `walkTo` of an actor stops beside it
+    armour.pathfinding.walkTo(CORNER, { pathingSearchRadius: RUNS_FOR });
     try {
         for (let tick = 0; tick < RUNS_FOR && !armour.position.equals(CORNER); tick++) {
             await armour.tickQueue.requestTicks({ ticks: 1 });

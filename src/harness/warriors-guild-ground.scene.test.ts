@@ -82,9 +82,12 @@ describe("the Warriors' Guild's ground floor", () => {
     };
     const armour = (): Npc | undefined =>
         scene.world.npcList.find((npc): npc is Npc => !!npc?.exists && ANIMATED.includes(npc.key) && !isDying(npc));
+    /** What lies in the room of the animators, down to the corner a suit may run to. */
     const itemsLying = () =>
-        [...scene.world.globalInstance.getInstancedChunk(new Position(2851, 3538, 0)).mods.values()].flatMap(
-            ({ worldItems }) => worldItems,
+        [3533, 3541].flatMap(y =>
+            [...scene.world.globalInstance.getInstancedChunk(new Position(2851, y, 0)).mods.values()].flatMap(
+                ({ worldItems }) => worldItems,
+            ),
         );
     const lying = (): Record<number, number> => Object.fromEntries(itemsLying().map(({ itemId, amount }) => [itemId, amount]));
     const box = async (): Promise<string> => {
@@ -113,6 +116,8 @@ describe("the Warriors' Guild's ground floor", () => {
     beforeEach(() => {
         q.me().interfaceState.closeAllSlots();
         setHitpoints(q.me(), 99);
+        // One left over from a test that failed is not the next one's
+        armour()?.despawn();
     });
 
     afterAll(async () => {
@@ -198,7 +203,7 @@ describe("the Warriors' Guild's ground floor", () => {
         }
         const tickOf = (what: (seen: Observation) => boolean): number => seen.find(what)?.tick ?? Number.NaN;
         const mine = (id: number) => tickOf(({ type, id: animation }) => type === 'self.animation' && animation === id);
-        const its = (id: number) => tickOf(({ type, id: animation }) => type === 'npc.animation' && animation === id);
+        const its = (id: number) => tickOf(({ type, animation }) => type === 'npc.animation' && animation === id);
         const start = mine(827);
         expect([mine(820), its(4166), tickOf(({ text }) => text === "I'm ALIVE!")].map(tick => tick - start)).toEqual([1, 3, 4]);
         expect([5, 7]).toContain(its(386) - start);

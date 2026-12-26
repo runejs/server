@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import * as rng from '@engine/util/rng';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import { FULL_RUN_ENERGY } from '@engine/world/actor/player/player';
 import type { SkillName } from '@engine/world/actor/skills';
@@ -142,6 +143,7 @@ describe("the Warriors' Guild's first floor", () => {
             const right = !parried.has(shot.name);
             const by = right ? shot.by : SHOTS.find(other => other.by !== shot.by)!.by;
             await player.openTab(4);
+            await time.advance(1);
             await player.click(`widget:${(SHIELD_WINDOW << 16) | ROWS[by]}`);
             await q.until(() => defenceOf(q.me()) === by, 3);
             const before = { exp: exp('defence'), tokens: tokensEarned(q.me()), left: hitpointsOf(q.me()) };
@@ -244,8 +246,10 @@ describe("the Warriors' Guild's first floor", () => {
     it('has up to five kegs balanced, each hidden where it stood, two tokens each for Jimmy to write in, until they fall', async () => {
         await q.goTo(STORE_ROOM);
         const before = { tokens: kegTokens(q.me()), left: hitpointsOf(q.me()) };
+        // The dice are with them for as long as they pick up
+        const dice = jest.spyOn(rng, 'random').mockReturnValue(0);
         for (const [i, [id, varbit, place]] of KEGS.entries()) {
-            // Rested for each: tired, they come down before the fifth
+            // Rested for each: a tired one is turned away
             q.me().setRunEnergy(FULL_RUN_ENERGY);
             await q.clicks(id, place, 'Pick-up');
             const seen = await q.until(() => kegsOf(q.me()) === i + 1, 20);
@@ -262,6 +266,7 @@ describe("the Warriors' Guild's first floor", () => {
         await q.clicksItem('rs:iron_med_helm', 'Wear');
         expect(await q.told(1)).toContain("You're too busy balancing barrels to do that!");
 
+        dice.mockRestore();
         q.me().setRunEnergy(1_000);
         const seen = await q.until(() => kegsOf(q.me()) === 0, 40);
         expect(lines(seen)).toContain('Some of the barrels hit you on their way to the floor.');

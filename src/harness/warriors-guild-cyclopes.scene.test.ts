@@ -47,7 +47,10 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
             await q.clicks(15641, DOOR, 'Open');
         }
         await talkThrough(player, time, [], 60);
-        await triesDoor();
+        // She may have let some out for them before: then the first try was enough
+        if (!isIn()) {
+            await triesDoor();
+        }
         expect(isIn()).toBe(true);
     };
     const fells = async (): Promise<void> => {
@@ -126,13 +129,17 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
                 spent.push(...lines((await time.advance(1)).observations));
             }
         };
-        await upTo(() => false, 101);
         const words = async (): Promise<string> => {
             const { widgets } = await player.interfaces();
             return [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])].map(({ text }) => text ?? '').join(' ');
         };
-        expect(isIn()).toBe(true);
-        expect(await words()).toContain('Your time is up');
+        // Her word may not stand there long, among cyclopes
+        let heard = '';
+        for (let tick = 0; tick < 110 && !heard.includes('Your time is up'); tick++) {
+            await upTo(() => false, 1);
+            heard = await words();
+        }
+        expect([isIn(), heard]).toEqual([true, expect.stringContaining('Your time is up')]);
         await upTo(() => !isIn(), 110);
         await time.advance(1);
         expect(isIn()).toBe(false);

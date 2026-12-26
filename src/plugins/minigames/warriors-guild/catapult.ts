@@ -17,7 +17,7 @@ import { type Area, areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
-import { stepThrough } from '@plugins/objects/doors/walk-through-door';
+import { onTheirTurn, stepThrough } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -179,8 +179,17 @@ const lowerShield = (player: Player): void => {
 export const leavesTarget: areaLeaveActionHandler = ({ player }) => lowerShield(player);
 
 const JUMPS_TO = new Position(2843, 3546, FLOOR);
-/** Whoever has no shield up jumps clear, and is told off for it. */
-const dodges = (player: Player): void => {
+/** Whoever has no shield up jumps clear, a step in the tick of the line (recorded, OSRS 2262 t904), and is told off for it. */
+const dodges = async (player: Player): Promise<void> => {
+    try {
+        await onTheirTurn(player);
+    } catch {
+        // Gone from the world
+        return;
+    }
+    if (!isOnTarget(player)) {
+        return;
+    }
     player.sendMessage('You dodge out of the way of the missile.');
     stepThrough(player, JUMPS_TO);
     void dialogue(
@@ -204,7 +213,7 @@ const HURTS: [number, number] = [1, 5];
 
 const isMet = (player: Player, shot: Shot): void => {
     if (!wearsShield(player)) {
-        dodges(player);
+        void dodges(player);
         return;
     }
     activeWorld.playLocationSound(TARGET_AT, player.instance.instanceId, shot.lands, 1, LANDING.reaches, LANDING.within);
