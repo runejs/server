@@ -308,6 +308,7 @@ describe('Haunted Mine', () => {
             await walker.go(2725, 4452);
             journal.splice(0);
             sent.graphics.splice(0);
+            sent.sounds.splice(0);
             await walker.use('Lift', 'Go up in', UP);
             expect(where()).toEqual([2807, 4493]);
             const steps = journal.filter(({ what }) => what === 'step');
@@ -320,8 +321,10 @@ describe('Haunted Mine', () => {
                 [3, '2725,4456'],
             ]);
             expect(ticksOf(journal, 'sound', Sound.lift).map(tick => tick - first)).toEqual([1]);
-            expect(sent.graphics.filter(({ id }) => id === SPLASH).map(({ tick, x, y }) => [tick - first, x, y])).toEqual([
-                [1, 2725, 4453],
+            // The splash with the sound, both at t5578
+            const [{ tick: heardAt }] = sent.sounds.filter(({ id }) => id === Sound.lift);
+            expect(sent.graphics.filter(({ id }) => id === SPLASH).map(({ tick, x, y }) => [tick - heardAt, x, y])).toEqual([
+                [0, 2725, 4453],
             ]);
 
             // And down again, without water in its works
