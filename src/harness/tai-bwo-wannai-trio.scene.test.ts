@@ -76,7 +76,8 @@ describe('Tai Bwo Wannai Trio', () => {
     /** One may slip on them. */
     const overTheRocks = async (isOver: (at: { x: number }) => boolean) => {
         for (let tries = 0; tries < 10 && !isOver(walker.at); tries++) {
-            await walker.use('Rocks', 'Climb', { near: { x: 2794, y: 2979 }, quiet: 6 });
+            // The one on their own side: the other is out of reach behind it
+            await walker.use('Rocks', 'Climb', { near: { x: walker.at.x > 2792 ? 2794 : 2792, y: 2979 }, quiet: 6 });
         }
         expect(isOver(walker.at)).toBe(true);
     };
