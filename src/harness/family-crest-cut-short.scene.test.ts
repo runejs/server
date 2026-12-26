@@ -220,13 +220,14 @@ describe('Family Crest, cut short', () => {
     it(
         'has each piece that was lost to be had again, the crest whole too, and loses none for a full pack',
         async () => {
-            for (const progress of [5, 10]) {
+            for (const [before, progress] of ([5, 10] as const).entries()) {
                 set(progress);
                 fillPack(hero.player);
                 await puts(hero.player, BY_CALEB);
                 await hero.clicks('Talk-to', called('Caleb'));
                 await readsTo('I suggest you be less careless', ['I have lost the piece you gave me.']);
-                expect(atFeet(hero.player, 'rs:crest_part')).toBe(1);
+                // The one of the time before lies there still
+                expect(atFeet(hero.player, 'rs:crest_part')).toBe(before + 1);
                 await readsOut();
                 await puts(hero.player, BY_DIMINTHEIS);
             }
