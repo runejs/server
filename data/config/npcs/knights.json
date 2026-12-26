@@ -878,6 +878,7 @@
         "drop_source": "hand-written: King Arthur's/the Grail's design, kept out of the drop imports"
     },
     "rs:black_knight_titan": {
+        "move_restrict": "nomove",
         "killable": true,
         "respawn_time": 10,
         "skills": {

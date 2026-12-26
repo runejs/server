@@ -2494,6 +2494,7 @@
         }
     },
     "rs:priest": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Priest",
             "models": [223, 249, 292, 162, 176, 265, 185, 325],
@@ -5596,6 +5597,7 @@
         "drop_source": "tip.it's bestiary, October 2006 (research/captures/tipit_2006): \"Bat bones\", and nothing else"
     },
     "rs:camel": {
+        "move_restrict": "outdoors",
         "cache": {
             "name": "Camel",
             "models": [2939],
@@ -17176,6 +17178,7 @@
         }
     },
     "rs:grandpa_jack": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Grandpa Jack",
             "models": [203, 250, 14384, 3189, 10980, 177, 14381, 14376, 194],
@@ -18584,6 +18587,7 @@
         "drop_source": "OSRS wiki \"Head Thief\" drops (bucket dropsline, fetched 2026-12-18), matched by name and level 26; the herb, gem and rare drop tables flattened into one main roll at their overall rates"
     },
     "rs:doric": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Doric",
             "models": [2971, 2986, 10825, 2979, 2993, 7046, 2985],
@@ -18875,6 +18879,7 @@
         }
     },
     "rs:almera": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Almera",
             "models": [390, 456, 332, 353, 429, 358],
@@ -19339,6 +19344,7 @@
         }
     },
     "rs:da_vinci:337": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Da Vinci",
             "models": [9618, 217, 9620, 292, 317, 162, 176, 6098, 6090, 9617, 4391],
@@ -19370,6 +19376,7 @@
         }
     },
     "rs:chancy:339": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Chancy",
             "models": [217, 246, 292, 317, 170, 176, 6098, 254, 181, 4391],
@@ -19404,6 +19411,7 @@
         }
     },
     "rs:hops:341": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Hops",
             "models": [6848, 250, 299, 9621, 170, 176, 6098, 274, 181, 9607],
@@ -19421,6 +19429,7 @@
         }
     },
     "rs:guidor_s_wife": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Guidor's wife",
             "models": [378, 471, 351, 353, 421, 358],
@@ -20312,6 +20321,7 @@
         ]
     },
     "rs:jerico": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Jerico",
             "models": [214, 250, 315, 173, 176, 267, 185, 280],
@@ -20330,6 +20340,7 @@
         }
     },
     "rs:chemist": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Chemist",
             "models": [9452, 9619, 246, 9622, 163, 176, 4226, 4218],
@@ -20536,6 +20547,7 @@
         }
     },
     "rs:nurse_sarah": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Nurse Sarah",
             "models": [390, 456, 332, 353, 429, 358],
@@ -20822,6 +20834,7 @@
         }
     },
     "rs:luthas": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Luthas",
             "models": [14340, 11190, 292, 14935, 10980, 179, 11339, 276, 181, 4391],
@@ -21966,6 +21979,7 @@
         }
     },
     "rs:radimus_erkle": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Radimus Erkle",
             "models": [215, 250, 306, 164, 179, 268, 185, 317],
@@ -24585,6 +24599,7 @@
         ]
     },
     "rs:cap_n_izzy_no_beard": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Cap'n Izzy No-Beard",
             "models": [210, 246, 193, 292, 18943, 167, 179, 271, 185, 18917],
@@ -26835,6 +26850,7 @@
         }
     },
     "rs:father_aereck": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Father Aereck",
             "models": [6848, 246, 10984, 3330, 170, 10218, 10000, 181],
@@ -26854,6 +26870,7 @@
         }
     },
     "rs:restless_ghost": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Restless ghost",
             "models": [15003, 5212, 5219, 5209, 5216],
@@ -26874,6 +26891,7 @@
         }
     },
     "rs:father_urhney": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Father Urhney",
             "models": [9452, 11190, 292, 4391, 170, 10218, 10000, 181],
@@ -27673,6 +27691,7 @@
         }
     },
     "rs:observatory_assistant": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Observatory assistant",
             "models": [235, 248, 292, 327, 170, 176, 254, 181],
@@ -27691,6 +27710,7 @@
         }
     },
     "rs:observatory_professor": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Observatory professor",
             "models": [230, 245, 246, 295, 151, 176, 254, 181],

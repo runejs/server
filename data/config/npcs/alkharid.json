@@ -18,6 +18,7 @@
         }
     },
     "rs:alkharid_dommik": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Dommik",
             "models": [217, 254, 253, 305, 151, 176, 181],
@@ -36,6 +37,7 @@
         }
     },
     "rs:alkharid_louie": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Louie Legs",
             "models": [207, 268, 249, 170, 176, 185, 292],
@@ -54,6 +56,7 @@
         }
     },
     "rs:alkharid_ranael": {
+        "move_restrict": "indoors",
         "cache": {
             "name": "Ranael",
             "models": [390, 478, 332, 353, 428, 361, 376],
