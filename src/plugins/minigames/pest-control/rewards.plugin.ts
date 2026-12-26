@@ -1,4 +1,4 @@
-import type { widgetInteractionActionHandler } from '@engine/action/pipe/widget-interaction.action';
+import type { buttonActionHandler } from '@engine/action/pipe/button.action';
 import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { random, randomBetween } from '@engine/util/rng';
@@ -16,7 +16,7 @@ import { pointsOf, setPoints } from './points';
  */
 const REWARDS = 267;
 const POINTS_VARBIT = 2086;
-const Child = { CONFIRM: 122, CONFIRM_TEXT: 123, CHOSEN: 125 };
+const Child = { CONFIRM: 122, CHOSEN: 125 };
 /** For the skill of each row: its square, its name, and its two prices. */
 const FIRST = { square: 103, name: 110, one: 139, hundred: 155 };
 const HUNDRED = 100;
@@ -145,12 +145,12 @@ const confirm = async (player: Player): Promise<void> => {
     await dialogue([player], [text => remaining]);
 };
 
-const click: widgetInteractionActionHandler = ({ player, childId }) => {
-    if (childId === Child.CONFIRM || childId === Child.CONFIRM_TEXT) {
+const click: buttonActionHandler = ({ player, buttonId }) => {
+    if (buttonId === Child.CONFIRM) {
         void confirm(player);
         return;
     }
-    const choice = choiceAt(childId);
+    const choice = choiceAt(buttonId);
     if (choice) {
         choose(player, choice);
     }
@@ -158,7 +158,7 @@ const click: widgetInteractionActionHandler = ({ player, childId }) => {
 
 const plugin: ContentPlugin = {
     pluginId: 'rs:pest_control_rewards',
-    hooks: [{ type: 'widget_interaction', widgetIds: REWARDS, handler: click }],
+    hooks: [{ type: 'button', widgetId: REWARDS, handler: click }],
 };
 
 export default plugin;

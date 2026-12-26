@@ -15,10 +15,6 @@ const BARRICADES = [
     [14226, 14229, 14232],
 ];
 
-/** Object shapes: a wall, and a ground decoration, which what is destroyed lies there as. */
-const WALL = 0;
-const FLOOR = 22;
-
 /** Where an open leaf stands, and how it is turned, by the way the shut one faces. */
 const OUTWARDS = [
     [-1, 0],
@@ -111,12 +107,11 @@ export class Defences {
     private change(piece: Piece, stage: number): void {
         piece.stage = stage;
         const { original, gate } = piece;
-        const destroyed = stage === piece.stages.length - 1;
-        const next: LandscapeObject = { ...original, objectId: piece.stages[stage], type: destroyed ? FLOOR : original.type };
+        // A ruin keeps the shape of what stood there: the 435 has it in no other, and its own map lays some so. OSRS's lies on the floor
+        const next: LandscapeObject = { ...original, objectId: piece.stages[stage] };
         if (gate) {
             const kind = gate.left ? GATE_LEFT : GATE_RIGHT;
             next.objectId = (gate.open ? kind.open : kind.closed)[stage];
-            next.type = destroyed ? FLOOR : WALL;
             if (gate.open) {
                 const [dx, dy] = OUTWARDS[original.orientation & 3];
                 next.x = original.x + dx;

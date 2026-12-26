@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import { getVarbitMorphIndex } from '@engine/util/varbits';
 import type { Npc } from '@engine/world/actor/npc';
-import { hitpointsOf, isDying, setHitpoints } from '@plugins/combat/core/combat-state';
+import { hitpointsOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { tilesApart } from '@plugins/minigames/pest-control/data';
 import { type PestControlGame, gameOf } from '@plugins/minigames/pest-control/game';
@@ -21,7 +21,8 @@ import { walkOnFoot } from './util/walk-on-foot';
  * comes out of its portals, a gate, a blow, a repair, a tower, a death, the portals destroyed for a point and coins, a game that ends over
  * a fallen player, and one lost with the Void Knight.
  *
- * By hand is what would take minutes: a portal's or the knight's hitpoints brought down, a barricade broken, and the player struck dead.
+ * By hand is what would take minutes: a portal's or the knight's hitpoints brought down, a barricade broken, and the player struck dead; and
+ * the knight is kept whole while other things are looked at, for one player does not keep the creatures from him.
  */
 describe('Pest Control', () => {
     const OUTSIDE = { x: 2657, y: 2639 };
@@ -63,6 +64,7 @@ describe('Pest Control', () => {
         }
         await clickInView(player, time, thing.ref, option);
     };
+    const keepTheKnight = (): void => setHitpoints(game().voidKnight, maxHitpointsOf(game().voidKnight));
     const attack = (npc: Npc): Promise<void> => clickInView(player, time, `npc:${npc.worldIndex}`, 'Attack');
     const board = async () => {
         await walkOnFoot(player, time, OUTSIDE);
@@ -163,6 +165,7 @@ describe('Pest Control', () => {
         await until('something to fight', () => game().living().length > 0);
         expect(game().living().length).toBeLessThanOrEqual(5);
         for (let tries = 0; tries < 8 && game().damageOf(self()) === 0; tries++) {
+            keepTheKnight();
             const [nearest] = game()
                 .living()
                 .map(({ npc }) => npc)
@@ -181,18 +184,25 @@ describe('Pest Control', () => {
 
     it('has its defences mended with a log and a hammer, for five', async () => {
         const place = { x: 2676, y: 2585 };
+        keepTheKnight();
         await walkOnFoot(player, time, place, 2);
         game().defences.strike(place);
         await time.advance(1);
+        // The ruin is there to be seen, where it stood
+        const ruin = (await player.look(6)).entities.find(
+            ({ type, id, at }) => type === 'object' && id === Id.BROKEN_BARRICADE && at.x === place.x && at.y === place.y,
+        )!;
+        expect(ruin).toBeDefined();
         const [logs, damage] = [held('rs:logs'), game().damageOf(self())];
         sent.sounds.length = 0;
-        await use(Id.BROKEN_BARRICADE, 'Repair');
+        await clickInView(player, time, ruin.ref, 'Repair');
         await until('the log', () => held('rs:logs') < logs);
         expect(game().damageOf(self()) - damage).toBeGreaterThanOrEqual(5);
         expect(heard()).toContain(Sound.HAMMER);
     }, 300_000);
 
     it('brings a player who dies back to the lander with all they had', async () => {
+        keepTheKnight();
         dealDamage(self(), { damage: 99 });
         await time.advance(10);
         expect(isDying(self())).toBe(false);

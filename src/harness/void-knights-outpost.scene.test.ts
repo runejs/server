@@ -5,6 +5,8 @@ import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import { talkThrough } from './talk';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
+import { Conversation } from './util/conversation';
 
 /** The Void Knights' ship from Port Sarim to their outpost and back, over the gangplanks at both ends, and what a Void Knight says there. */
 describe("the Void Knights' Outpost", () => {
@@ -21,8 +23,14 @@ describe("the Void Knights' Outpost", () => {
     const talkTo = async (key: string, choices: string[]): Promise<string> => {
         const npc = scene.world.npcList.find(each => each?.key === key)!;
         await goTo(npc.position.x, npc.position.y);
-        await player.click(`npc:${npc.worldIndex}`, 'Talk-to');
+        await clickInView(player, time, `npc:${npc.worldIndex}`, 'Talk-to');
         return talkThrough(player, time, choices);
+    };
+    /** The talk is over as the ship sails, and a box tells of the landing. */
+    const lands = async (line: string): Promise<void> => {
+        const chat = new Conversation(player, time);
+        await chat.until(line, 20);
+        await chat.answer('Click here to continue');
     };
     /** Over the gangplank of that id, by the name the client has for it. */
     const cross = async (id: number) => {
@@ -31,7 +39,7 @@ describe("the Void Knights' Outpost", () => {
         if (!plank) {
             throw new Error(`No gangplank ${id} in sight of ${at()}.`);
         }
-        await player.click(plank.ref, 'Cross');
+        await clickInView(player, time, plank.ref, 'Cross');
         await time.advance(5);
     };
 
@@ -49,7 +57,7 @@ describe("the Void Knights' Outpost", () => {
     it('is sailed to with the Squire of Port Sarim', async () => {
         const said = await talkTo('rs:squire:3801', ['Where does this ship go?', "I'd like to go to your outpost."]);
         expect(said).toContain("It's a small island just off Karamja.");
-        expect(said).toContain('The ship arrives at the Void Knight outpost.');
+        await lands('The ship arrives at the Void Knight outpost.');
         expect(at()).toBe('2662,2676,1');
     });
 
@@ -85,7 +93,8 @@ describe("the Void Knights' Outpost", () => {
 
     it('is left for Port Sarim', async () => {
         const said = await talkTo('rs:squire:3800', ["I'd like to go back to Port Sarim please."]);
-        expect(said).toContain('The ship arrives at Port Sarim.');
+        expect(said).toContain('Ok, but please come back soon and help us.');
+        await lands('The ship arrives at Port Sarim.');
         expect(at()).toBe('3041,3199,1');
         await cross(14305);
         expect(at()).toBe('3041,3202,0');

@@ -61,6 +61,11 @@ describe('Pest Control', () => {
             expect(defences.swing(GATE)).toBe(false);
         });
 
+        it('leaves a ruin of the shape the 435 has it in, which is a wall', () => {
+            defences.strike({ x: 2676, y: 2585 });
+            expect(instance.spawnGameObject).toHaveBeenLastCalledWith(expect.objectContaining({ objectId: 14230, type: 0 }));
+        });
+
         it('stands until it is torn down, nearest first', () => {
             const [nearest] = defences.standing({ x: 2676, y: 2584 });
             expect(Math.max(Math.abs(nearest.x - 2676), Math.abs(nearest.y - 2584))).toBeLessThanOrEqual(1);
