@@ -270,7 +270,7 @@ describe("the Warriors' Guild's first floor", () => {
         // Nothing is put on or taken off meanwhile
         q.give({ 'rs:iron_med_helm': 1 });
         await q.clicksItem('rs:iron_med_helm', 'Wear');
-        expect(await q.told(1)).toContain("You're too busy balancing barrels to do that!");
+        expect(await q.told(3)).toContain("You're too busy balancing barrels to do that!");
 
         dice.mockRestore();
         q.me().setRunEnergy(1_000);

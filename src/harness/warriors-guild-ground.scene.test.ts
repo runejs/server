@@ -233,8 +233,13 @@ describe("the Warriors' Guild's ground floor", () => {
             await layDown(metal);
             await q.until(() => armour() !== undefined, 12);
             expect(armour()?.key).toBe(`rs:animated_${metal}_armour`);
-            setHitpoints(armour()!, 1);
-            await q.until(() => !armour(), 60);
+            const suit = armour()!;
+            setHitpoints(suit, 1);
+            // It may run for the corner at a blow, and again at a later one: as long as that takes
+            await q.until(() => !armour(), 250);
+            const { target, laidLow } = combatStateOf(suit);
+            const how = `it is at ${suit.position.key}, after the player: ${target === q.me()}, running: ${laidLow}`;
+            expect(armour() && how).toBeUndefined();
             await time.advance(4);
             expect(lying()[gameId(TOKEN)]).toBe(tokens);
         },

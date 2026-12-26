@@ -1,7 +1,7 @@
 import { gameId } from '@engine/config/item-keys';
 import * as rng from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
-import { hitpointsOf, isDying, setHitpoints } from '@plugins/combat/core/combat-state';
+import { combatStateOf, hitpointsOf, isDying, setHitpoints } from '@plugins/combat/core/combat-state';
 import { CYCLOPES, DEFENDERS } from '@plugins/minigames/warriors-guild/cyclopes';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
@@ -53,10 +53,13 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
         }
         expect(isIn()).toBe(true);
     };
-    const fells = async (): Promise<void> => {
-        const cyclops = scene.world.npcList
+    /** Those about, the nearest first. */
+    const cyclopes = (): Npc[] =>
+        scene.world.npcList
             .filter((npc): npc is Npc => !!npc?.exists && CYCLOPES.includes(npc.key) && !isDying(npc))
-            .sort((a, b) => a.position.distanceBetween(q.me().position) - b.position.distanceBetween(q.me().position))[0];
+            .sort((a, b) => a.position.distanceBetween(q.me().position) - b.position.distanceBetween(q.me().position));
+    const fells = async (): Promise<void> => {
+        const [cyclops] = cyclopes();
         setHitpoints(cyclops, 1);
         await clickInView(player, time, `npc:${cyclops.worldIndex}`, 'Attack');
         await q.until(() => !cyclops.exists || isDying(cyclops), 60);
@@ -178,20 +181,24 @@ describe("Kamfreena's floor of the Warriors' Guild", () => {
     it('has no spell hurt them', async () => {
         q.give({ [TOKEN]: 100, 'rs:air_rune': 50, 'rs:mind_rune': 50 });
         await goesIn();
-        const cyclops = q.near(scene.world.npcList.find(npc => npc?.exists && CYCLOPES.includes(npc.key))!.key);
         // The spell alone, and no blow in return for the cyclops's own
         q.me().settings.autoRetaliateEnabled = false;
-        const before = hitpointsOf(cyclops);
-        for (let cast = 0; cast < 3; cast++) {
+        const said: string[] = [];
+        for (let cast = 0; cast < 6; cast++) {
+            // While one is after the player, no other may be fought
+            const cyclops = cyclopes().find(npc => combatStateOf(npc).target === q.me()) ?? cyclopes()[0];
+            const [before, runes] = [hitpointsOf(cyclops), q.held('rs:mind_rune')];
             await player.openTab(6);
             await time.advance(1);
             await player.scroll(WIND_STRIKE);
             await player.click(WIND_STRIKE);
             await clickInView(player, time, `npc:${cyclops.worldIndex}`, 'Cast');
-            await time.advance(6);
+            said.push(...lines(await q.until(() => q.held('rs:mind_rune') < runes, 12)));
+            said.push(...(await q.told(5)));
+            expect([said, q.held('rs:mind_rune')]).toEqual([said, runes - 1]);
+            // What heals of itself meanwhile is no matter
+            expect(hitpointsOf(cyclops)).toBeGreaterThanOrEqual(before);
             setHitpoints(q.me(), 99);
         }
-        expect(q.held('rs:mind_rune')).toBeLessThan(50);
-        expect(hitpointsOf(cyclops)).toBe(before);
     }, 300_000);
 });
