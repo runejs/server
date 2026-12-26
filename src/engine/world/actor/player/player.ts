@@ -210,7 +210,8 @@ export const holdLostPlayers = (name: string, hold: LostPlayerHold): void => {
 export class Player extends Actor {
     public readonly clientUuid: number;
     public readonly username: string;
-    private readonly shownPlayerOptions = new Set<string>();
+    /** The options on other players that content has given them, each with who gives it. */
+    private readonly shownPlayerOptions = new Map<string, Set<string>>();
     public readonly passwordHash: string;
     public readonly playerUpdateTask: PlayerSyncTask;
     public readonly npcUpdateTask: NpcSyncTask;
@@ -1340,21 +1341,29 @@ export class Player extends Actor {
         return here.find(({ option }) => this.shownPlayerOptions.has(option)) ?? here[0];
     }
 
-    /** Gives the player an option on other players that is not there from login, or takes it away. */
-    public showPlayerOption(option: string, shown: boolean): void {
+    /**
+     * Gives the player an option on other players that is not there from login, or takes it away. Two places may give the same one, each
+     * for itself (`by`): it is there for as long as either does.
+     */
+    public showPlayerOption(option: string, shown: boolean, by = option): void {
         const playerOption = playerOptions.find(({ option: name }) => name === option);
         if (!playerOption) {
             throw new Error(`There is no player option "${option}".`);
         }
-        if (this.shownPlayerOptions.has(option) === shown) {
-            return;
-        }
+        const givers = this.shownPlayerOptions.get(option) ?? new Set<string>();
+        const wasShown = givers.size > 0;
         if (shown) {
-            this.shownPlayerOptions.add(option);
+            givers.add(by);
+            this.shownPlayerOptions.set(option, givers);
         } else {
-            this.shownPlayerOptions.delete(option);
+            givers.delete(by);
+            if (givers.size === 0) {
+                this.shownPlayerOptions.delete(option);
+            }
         }
-        this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
+        if (wasShown !== givers.size > 0) {
+            this.outgoingPackets.updatePlayerOption(shown ? option : null, playerOption.index, playerOption.placement);
+        }
     }
 
     /**

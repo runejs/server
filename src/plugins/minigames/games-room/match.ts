@@ -121,8 +121,9 @@ interface Chair {
 
 const matches = new Map<Player, Match>();
 export const matchOf = (player: Player): Match | undefined => matches.get(player);
-const atTables = new Map<Table, Match>();
-export const matchAt = (table: Table): Match | undefined => atTables.get(table);
+/** The table is the same one in every private copy of the place: what is played on it is not. */
+const atTables = new WeakMap<Player['instance'], Map<Table, Match>>();
+export const matchAt = (instance: Player['instance'], table: Table): Match | undefined => atTables.get(instance)?.get(table);
 
 setSeatedRule(player => matches.has(player));
 // One cannot be called away from a board: the window is all there is to see, and leaving it is giving up
@@ -156,7 +157,7 @@ export class Match {
         private readonly table: Table,
     ) {
         this.instance = contestants[0].player.instance;
-        atTables.set(table, this);
+        atTables.set(this.instance, (atTables.get(this.instance) ?? new Map<Table, Match>()).set(table, this));
         const [first, second] = contestants.map(({ player, piece }, seat) => this.seat(player, piece, seat as Seat));
         this.chairs = [first, second];
     }
@@ -164,11 +165,6 @@ export class Match {
     /** Both sit down before the board, and one of them, by lot, moves first. */
     public start(play: Play): void {
         this.play = play;
-        for (const seat of [0, 1] as const) {
-            this.sitDown(seat);
-        }
-        this.startTurn(randomBetween(0, 1) as Seat);
-        this.write(this.turn, this.set.play.move, 'You move first!');
         void this.run().catch(error => {
             logger.error(`A game of ${this.set.game.name} broke off.`);
             logger.error(error);
@@ -313,7 +309,13 @@ export class Match {
         this.startTurn(across(this.turn));
     }
 
+    /** From the first look at the board to the end: whatever goes wrong in it lets both go. */
     private async run(): Promise<void> {
+        for (const seat of [0, 1] as const) {
+            this.sitDown(seat);
+        }
+        this.startTurn(randomBetween(0, 1) as Seat);
+        this.write(this.turn, this.set.play.move, 'You move first!');
         while (!this.over) {
             await activeWorld.ticks(1);
             if (this.over) {
@@ -377,7 +379,7 @@ export class Match {
             offLogout();
             matches.delete(player);
         }
-        atTables.delete(this.table);
+        atTables.get(this.instance)?.delete(this.table);
         freeTable(this.instance, this.table, this.set.table);
         for (const seat of [0, 1] as const) {
             this.standUp(seat, { winner, why }, moved, ranks);
@@ -418,7 +420,8 @@ export class Match {
 
     /** Somebody clicks the table: they see the board, and every move on it, until they close it or it ends. */
     public lookOn(player: Player): void {
-        if (this.over || this.lookers.has(player)) {
+        // Nobody at a board of their own can click one, but a click can be made up: their window would go, and nothing would hear of it
+        if (this.over || this.lookers.has(player) || matches.has(player)) {
             return;
         }
         const { end } = this.set;

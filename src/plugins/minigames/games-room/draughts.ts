@@ -77,9 +77,10 @@ const reach = (board: Board, from: number): { steps: Move[]; jumps: Move[] } => 
     const at = (row: number, column: number): number | undefined =>
         row >= 0 && row < SIDE && column >= 0 && column < SIDE ? row * SIDE + column : undefined;
     const [row, column] = [rowOf(from), columnOf(from)];
+    // As the player sees it: ahead and to the left first, and what is behind the other way round, which is Lost City 377's order
     const ahead = forwards(piece.seat);
     for (const down of piece.crowned ? [ahead, -ahead] : [ahead]) {
-        for (const right of [-1, 1]) {
+        for (const right of [down, -down]) {
             const next = at(row + down, column + right);
             const behind = at(row + 2 * down, column + 2 * right);
             if (next !== undefined && !board[next]) {
@@ -92,9 +93,12 @@ const reach = (board: Board, from: number): { steps: Move[]; jumps: Move[] } => 
     return { steps, jumps };
 };
 
-/** Every move a player has: those that take, if there are any. */
+/** Every move a player has, from their own far side on: those that take, if there are any. */
 export const movesOf = (board: Board, seat: Seat): Move[] => {
     const all = board.flatMap((piece, square) => (piece?.seat === seat ? [reach(board, square)] : []));
+    if (seat === 0) {
+        all.reverse();
+    }
     const jumps = all.flatMap(each => each.jumps);
     return jumps.length ? jumps : all.flatMap(each => each.steps);
 };

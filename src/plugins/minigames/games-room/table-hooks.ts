@@ -19,7 +19,7 @@ export const tableHooks = ({ play, table }: GameSet): ContentPlugin['hooks'] => 
         handler: ({ player, object }) => {
             const at = tableAt(object);
             if (at) {
-                matchAt(at)?.lookOn(player);
+                matchAt(player.instance, at)?.lookOn(player);
             }
         },
     },

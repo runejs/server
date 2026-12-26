@@ -24,27 +24,33 @@ const LOCKED_DOORS = ['rs:object/4631', 'rs:object/4632', 'rs:object/4640'] as c
 // The Duel Arena's too, which has it where one may challenge there
 registerPlayerOption({ option: CHALLENGE, index: 0, placement: 'BOTTOM', onlyWhenShown: true });
 
+/** The rank in the corner of the screen and, in place of the level, on the player: "(skill-1096)" (on film: 0FaoNp8lXK8, 25 October 2007). */
+const showRankHere = (player: Player): void => {
+    const here = gameOfRoom(player.position);
+    for (const game of ALL_GAMES) {
+        if (game !== here) {
+            player.interfaceState.closeScreenOverlayWidget(game.rankOverlay);
+        }
+    }
+    if (here) {
+        player.interfaceState.openScreenOverlayWidget(here.rankOverlay);
+    }
+    player.showSkillTotal(here ? rankOf(player, here) : 0);
+};
+
+/** One's own way, for the Duel Arena gives and takes the same option. */
+const offerChallenge = (player: Player, shown: boolean): void => player.showPlayerOption(CHALLENGE, shown, 'games-room');
 const enters = (player: Player): void => {
     if (inGamesRoom(player.position)) {
-        player.showPlayerOption(CHALLENGE, true);
+        offerChallenge(player, true);
         showRanks(player);
+        showRankHere(player);
     }
 };
 const leaves = (player: Player): void => {
     if (!inGamesRoom(player.position)) {
         forgetChallenge(player);
-        player.showPlayerOption(CHALLENGE, false);
-    }
-};
-
-/** The rank in the corner of the screen and, in place of the level, on the player: "(skill-1096)" (on film: 0FaoNp8lXK8, 25 October 2007). */
-const showRankOf = (player: Player, game: BoardGame, shown: boolean): void => {
-    if (shown) {
-        player.interfaceState.openScreenOverlayWidget(game.rankOverlay);
-        player.showSkillTotal(rankOf(player, game));
-    } else {
-        player.interfaceState.closeScreenOverlayWidget(game.rankOverlay);
-        player.showSkillTotal(0);
+        offerChallenge(player, false);
     }
 };
 
@@ -84,12 +90,8 @@ const plugin: ContentPlugin = {
         { type: 'area_enter', areas: [GAMES_ROOM], handler: ({ player }) => enters(player) },
         { type: 'area_leave', areas: [GAMES_ROOM], handler: ({ player }) => leaves(player) },
         ...ALL_GAMES.flatMap((game): ContentPlugin['hooks'] => [
-            {
-                type: 'area_enter',
-                areas: [game.room],
-                handler: ({ player }) => showRankOf(player, game, gameOfRoom(player.position) === game),
-            },
-            { type: 'area_leave', areas: [game.room], handler: ({ player }) => showRankOf(player, game, false) },
+            { type: 'area_enter', areas: [game.room], handler: ({ player }) => showRankHere(player) },
+            { type: 'area_leave', areas: [game.room], handler: ({ player }) => showRankHere(player) },
             {
                 type: 'object_interaction',
                 objectIds: [objectOf(game.ladders.up), objectOf(game.ladders.down)],

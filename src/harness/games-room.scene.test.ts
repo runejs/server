@@ -80,6 +80,13 @@ describe('the Burthorpe Games Room', () => {
         expect(await overlay(d.first)).toContain(RUNELINK_OVERLAY);
     }, 200_000);
 
+    it('shows the rank to one who logs in there, too', async () => {
+        await d.scene.relog(d.time);
+        await d.time.advance(3);
+        expect(await overlay(d.first)).toContain(RUNELINK_OVERLAY);
+        expect(d.one().skillTotal).toBe(1500);
+    }, 120_000);
+
     it('takes all of it back from one who leaves', async () => {
         // By hand: the way out is the castle's stairs, which are another scene's
         d.one().teleport(new Position(3222, 3222, 0));
@@ -87,4 +94,19 @@ describe('the Burthorpe Games Room', () => {
         expect(d.one().skillTotal).toBe(0);
         expect(await overlay(d.first)).not.toContain(RUNELINK_OVERLAY);
     }, 120_000);
+
+    it('has one who comes straight from the Duel Arena challenge as well, and the other way', async () => {
+        const [grounds, hall] = [new Position(3363, 3260, 0), new Position(HALL.x, HALL.y - 1, 0)];
+        // By hand: a games necklace goes from the one to the other, and a ring of duelling back
+        for (const place of [grounds, hall, grounds, hall]) {
+            d.one().teleport(place);
+            d.two().teleport(new Position(place.x + 1, place.y, 0));
+            await d.time.advance(3);
+            expect(await d.optionsOn(d.first, d.scene.secondUsername)).toContain('Challenge');
+        }
+        d.one().teleport(new Position(3222, 3222, 0));
+        d.two().teleport(new Position(3223, 3222, 0));
+        await d.time.advance(3);
+        expect(await d.optionsOn(d.first, d.scene.secondUsername)).not.toContain('Challenge');
+    }, 200_000);
 });

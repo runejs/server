@@ -59,6 +59,12 @@ describe('the board of Draughts', () => {
         expect(board[at(0, 2)]).toEqual({ seat: 1, crowned: true });
     });
 
+    it('has each side begin from its own far side, for whom the clock moves', () => {
+        // The first sees the board turned round: the same move to either
+        const [first, second] = [movesOf(setOut(), 0)[0], movesOf(setOut(), 1)[0]];
+        expect([SIDE * SIDE - 1 - first.from, SIDE * SIDE - 1 - first.to]).toEqual([second.from, second.to]);
+    });
+
     it('has no move for a side that is shut in', () => {
         expect(movesOf(boardOf(EMPTY, EMPTY, EMPTY, EMPTY, EMPTY, '..x.....', '.x......', 'o.......'), 1)).toEqual([]);
     });
