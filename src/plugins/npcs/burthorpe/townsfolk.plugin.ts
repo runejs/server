@@ -60,6 +60,8 @@ const onDuty: NpcInteractionActionHook & { type: 'npc_interaction' } = {
     npcs: CASTLE_GUARDS,
     options: 'talk-to',
     walkTo: true,
+    priority: -20,
+    mayPass: true,
     handler: ({ player }) => player.sendMessage(`The guard won't talk whilst on duty.`),
 };
 
