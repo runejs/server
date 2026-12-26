@@ -363,6 +363,12 @@ export class Interaction {
             this.lastRunTick = tick;
         }
 
+        // Another may have had it in the very tick this actor arrived, while they waited their arrive delay: one item, one taker
+        if (request.target.kind === 'item' && request.target.item.removed) {
+            request.lost?.();
+            return;
+        }
+
         try {
             const outcome = request.run();
             if (outcome instanceof Promise) {

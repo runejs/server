@@ -337,6 +337,22 @@ describe('an interaction', () => {
             expect(run).not.toHaveBeenCalled();
             expect(harness.interaction.active).toBe(false);
         });
+
+        it('should be left where another took it in the tick they both arrived in', async () => {
+            const item = { position: new Position(3200, 3201, 0), removed: false } as WorldItem;
+            const lost = jest.fn();
+            const run = harness.start({ target: { kind: 'item', item }, lost });
+            await harness.advance(1);
+            // On its tile, and waiting the arrive delay
+            expect(harness.actor.position).toEqual(item.position);
+            expect(run).not.toHaveBeenCalled();
+            item.removed = true;
+
+            await harness.advance(3);
+
+            expect(run).not.toHaveBeenCalled();
+            expect(lost).toHaveBeenCalledTimes(1);
+        });
     });
 
     describe('with no way to a target that does not move', () => {
