@@ -1,11 +1,29 @@
 import { createCombatActor } from './_testing';
 import { combatStateOf, hitpointsOf } from './combat-state';
-import { restartHitpointsRegeneration } from './regeneration';
+import { restartHitpointsRegeneration, startRegeneration } from './regeneration';
 
 jest.mock('@engine/config/config-handler', () => ({
     findItem: jest.fn(),
     findNpc: (key: string) => ({ skills: { hitpoints: 50, attack: 40 }, combat: key === 'rs:kurask' ? { regenerationTicks: 5 } : {} }),
 }));
+
+describe('a player with a window open', () => {
+    it('gets a hitpoint back all the same, a drained skill comes back and a boost wears off, and the window stays', async () => {
+        const player = createCombatActor('player');
+        const { actor } = player;
+        const shut = jest.fn();
+        Object.assign(actor, { interfaceState: { hasModalOpen: () => true, widgetOpen: () => true, closeAllSlots: shut } });
+        // Of level 1 but for ten hitpoints, as a new player is
+        actor.skills.setLevel('hitpoints', 5);
+        actor.skills.setLevel('attack', 0);
+        actor.skills.setLevel('strength', 4);
+        startRegeneration(actor);
+        await player.advance(101);
+        const { attack, strength } = actor.skills;
+        expect([hitpointsOf(actor), attack.level, strength.level]).toEqual([6, 1, 3]);
+        expect(shut).not.toHaveBeenCalled();
+    });
+});
 
 describe('a hurt NPC', () => {
     const left = async (key: string, ticks: number) => {

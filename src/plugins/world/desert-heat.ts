@@ -2,12 +2,12 @@ import { findItem, gameId } from '@engine/config/config-handler';
 import { type EquipmentSlot, equipmentIndices } from '@engine/config/item-config';
 import { randomBetween } from '@engine/util/rng';
 import type { Player } from '@engine/world/actor/player/player';
+import { timerTicks } from '@engine/world/actor/player/timer';
 import { areaContains } from '@engine/world/map/area';
 import type { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import * as data from '../../../data/config/desert-heat.json';
-import { timerTicks } from './place-timer';
 
 /**
  * The heat of the Kharidian Desert (data/config/desert-heat.json): every 150 ticks or so, less in armour and more in desert
@@ -112,10 +112,10 @@ export const enterDesert = async (player: Player): Promise<void> => {
     spells.set(player, spell);
     try {
         for (;;) {
-            await timerTicks(player, heatInterval(player));
+            await timerTicks(player, heatInterval(player), 'waits');
             // A player a script holds is left alone until it lets go of them, as the game's timers have it
             while (player.lock.has('cutscene')) {
-                await timerTicks(player, 1);
+                await timerTicks(player, 1, 'waits');
             }
             if (spells.get(player) !== spell) {
                 return;

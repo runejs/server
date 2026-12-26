@@ -2,9 +2,9 @@ import type { ItemDetails } from '@engine/config/item-config';
 import { random } from '@engine/util/rng';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Player } from '@engine/world/actor/player/player';
+import { timerTicks } from '@engine/world/actor/player/timer';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { isPlayer } from '@engine/world/actor/util';
-import { timerTicks } from '@plugins/world/place-timer';
 import { logger } from '@runejs/common';
 import { combatStateOf, isDying } from './combat-state';
 import { isOutOfReach, isTeleporting } from './departure';
@@ -34,9 +34,9 @@ const running = new WeakSet<Actor>();
  * tick after it was shut, or in the first gap between two.
  */
 const playersBeat = async (player: Player, ticks: number): Promise<void> => {
-    await timerTicks(player, ticks);
+    await timerTicks(player, ticks, 'waits');
     while (isTeleporting(player) || player.lock.has('cutscene')) {
-        await timerTicks(player, 1);
+        await timerTicks(player, 1, 'waits');
     }
 };
 
