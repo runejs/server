@@ -7391,7 +7391,7 @@
         },
         "killable": true,
         "skills": {
-            "hitpoints": 101,
+            "hitpoints": 93,
             "attack": 32,
             "strength": 32,
             "defence": 118,
@@ -7424,7 +7424,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are those of Old School's own cache, where the five have 33, 53, 73, 93 and 113 hitpoints, and 93 gives it its level of 2006, 92. A page of 2006 with their hitpoints would settle them."
     },
     "rs:spinner:3751": {
         "cache": {
@@ -7441,7 +7441,7 @@
         },
         "killable": true,
         "skills": {
-            "hitpoints": 93,
+            "hitpoints": 113,
             "attack": 37,
             "strength": 37,
             "defence": 143,
@@ -7474,7 +7474,7 @@
                 "death": 806
             }
         },
-        "___unverified": "UNVERIFIED (PC-10): the figures are the OSRS wiki's of today, by strength, the first of five to the last; its levels differ from the 435 cache's by a few. A page of 2006 with their hitpoints would settle them."
+        "___unverified": "UNVERIFIED (PC-10): the figures are those of Old School's own cache, where the five have 33, 53, 73, 93 and 113 hitpoints, though its magic breaks off at 37. A page of 2006 with their hitpoints would settle them."
     },
     "rs:torcher": {
         "cache": {
