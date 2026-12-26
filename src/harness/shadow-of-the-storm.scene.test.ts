@@ -423,7 +423,13 @@ describe('Shadow of the Storm', () => {
         'has him fall to Silverlight, which becomes Darklight, and its power go into one skill',
         async () => {
             const strength = walker.me.skills.strength.exp;
+            // He is a match for a player without food, which is not what is tried here
+            const heals = scene.world.tickComplete.subscribe(() => {
+                walker.me.skills.hitpoints.level = 99;
+            });
             await walker.fight('Agrith Naar');
+            heals.unsubscribe();
+            expect(stage()).toBe(124);
             const talk = await walker.outcome(['--- More ---', '--- Previous ---', '* Strength *'], 3);
             expect(said(talk)).toContain('Silverlight is drenched');
             expect(said(talk)).toContain('* Hitpoints * | * Ranged * | --- Previous ---');

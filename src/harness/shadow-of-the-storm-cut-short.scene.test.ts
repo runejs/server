@@ -7,7 +7,7 @@ import { queueHit } from '@plugins/combat/core/hits';
 import { roomOf } from '@plugins/quests/shadow-of-the-storm/room';
 import { PORTAL } from '@plugins/quests/shadow-of-the-storm/scenes';
 import { type StormState, WORDS, stateOf, update } from '@plugins/quests/shadow-of-the-storm/stages';
-import { update as updateGolem } from '@plugins/quests/the-golem/stages';
+import { stateOf as golemStateOf, update as updateGolem } from '@plugins/quests/the-golem/stages';
 import type { EntityView, PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
@@ -173,14 +173,14 @@ describe('Shadow of the Storm, cut short', () => {
         'is not offered to who lacks Demon Slayer, The Golem or a Crafting of 30',
         async () => {
             const { player } = hero;
-            const asks = async (): Promise<string> => {
+            const asks = async (offered = false): Promise<string> => {
                 await put(new Position(3271, 3159, 0));
                 const reen = scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:unnamed_2897')!;
                 reen.haltRandomMovement();
                 await put(new Position(reen.position.x, reen.position.y - 1, 0));
                 const lines = told(player);
                 await hero.clicks('Talk-to', called('Father Reen'));
-                const talk = (await new Conversation(hero.channel, time).through(['No.'], 60)).join(' ');
+                const talk = (await new Conversation(hero.channel, time).through(offered ? ['No.'] : [], 60)).join(' ');
                 return `${talk} ${lines.join(' ')}`;
             };
             const without = (quest: 'rs:the_golem' | 'rs:demon_slayer') => (is: boolean) =>
@@ -198,7 +198,7 @@ describe('Shadow of the Storm, cut short', () => {
                 expect(stage()).toBe(0);
                 lacking(false);
             }
-            expect(await asks()).toContain("I'll let you know if I see");
+            expect(await asks(true)).toContain("I'll let you know if I see");
         },
         PLAY,
     );
@@ -324,10 +324,15 @@ describe('Shadow of the Storm, cut short', () => {
             await hero.isTakenOut();
             await hero.comesBack();
             expect([stage(), stateOf(hero.player).skill]).toEqual([124, undefined]);
+            // The golem went home as the demon fell, and is there (The Golem's varbit 348)
+            expect(golemStateOf(hero.player).clay).toBe(4);
             const before = hero.player.skills.ranged.exp;
             await goesIn();
             await talksUntil(() => stage() === 'complete', ['--- More ---', '* Ranged *']);
             expect(hero.player.skills.ranged.exp - before).toBe(10_000);
+            await hero.isTakenOut();
+            await hero.comesBack();
+            expect(golemStateOf(hero.player).clay).toBe(4);
             expect(hero.player.equipment.has('rs:darklight')).toBe(true);
         },
         PLAY,
