@@ -326,8 +326,7 @@ const brimhavenStones = ({ player }: ObjectInteractionAction) => {
             const { x, y, level } = player.position;
             const ashore = new Position(2648, south ? 9562 : 9557, 0);
             const line = '...You lose your footing and fall into the lava.';
-            await stumbleAndFall(player, new Position(x, y + (south ? 1 : -1), level), ashore, fallDamage(player, 0.1), line);
-            player.playSound(Sound.SIZZLE);
+            await stumbleAndFall(player, new Position(x, y + (south ? 1 : -1), level), ashore, fallDamage(player, 0.1), line, Sound.SIZZLE);
             return;
         }
         await hopStones(player, path.slice(3));
@@ -364,9 +363,8 @@ const brimhavenLog = ({ player, object, position }: ObjectInteractionAction) => 
             const { x, y, level } = player.position;
             const ashore = eastwards ? BRIMHAVEN_LOG.ashore.west : BRIMHAVEN_LOG.ashore.east;
             const line = '...You lose your footing and fall into the lava.';
-            await stumbleAndFall(player, new Position(x, y + way, level), ashore, fallDamage(player, 0.1), line);
+            await stumbleAndFall(player, new Position(x, y + way, level), ashore, fallDamage(player, 0.1), line, Sound.SIZZLE);
             player.overrideStance(null);
-            player.playSound(Sound.SIZZLE);
             return;
         }
         player.playSound(Sound.LOG_BALANCE, 2);

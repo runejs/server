@@ -25,6 +25,7 @@ describe("Captain Shanks' ship", () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 75 });
+        await scene.spawnNpc('rs:captain_shanks', { x: DECK.x, y: DECK.y + 1, level: DECK.level });
         scene.placePlayer({ at: DECK, inventory: [TICKET, TICKET, RUM].map(gameId) });
         ({ player, time } = await scene.begin());
         chat = new Conversation(player, time);

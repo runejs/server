@@ -228,8 +228,8 @@ const steppingStones = ({ player, position }: ObjectInteractionAction) =>
                 new Position(position.x + 1, position.y + 3, position.level),
                 fallDamage(player, 0.2),
                 '...You lose your footing and fall into the lava.',
+                Sound.SIZZLE,
             );
-            player.playSound(Sound.SIZZLE);
             return;
         }
         for (const stones of [3, 4, 5]) {

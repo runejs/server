@@ -94,7 +94,8 @@ describe('the rope bridge to Cairn Isle', () => {
             'You just manage to drag your pitiful frame onto the river bank.',
             'Though you nearly drowned in the river!',
         ]);
-        expect(since[12].hits).toEqual([4, 4, 3]);
+        // Three hurts at once, of which the 435's client shows two a tick
+        expect([since[12].hits, since[13].hits]).toEqual([[4, 4], [3]]);
         expect(since.flatMap(({ hits }) => hits)).toHaveLength(3);
         expect(cries).toEqual(['Ahhhhhhhhhh!', 'Choke!', 'Gulp!', 'Cough!']);
         expect(xp).toBeCloseTo(1);
