@@ -31,7 +31,8 @@ const POD = 'rs:grand_seed_pod';
 const WILDERNESS_LIMIT = 30;
 
 const ROOTS_TAKE = { animation: 4544, graphic: 767, arriveAt: 4 };
-const ROOTS_GIVE_BACK = { animation: 4546, graphic: 769 };
+/** They hold on to the player for three ticks more, and are gone then, before their movement is over (OSRS, 28 times in 9 recordings). */
+const ROOTS_GIVE_BACK = { animation: 4546, graphic: 769, freeAfter: 3 };
 const BY_THE_KING = new Position(2465, 3495, 0);
 const FARMING_LOST = 5;
 
@@ -78,11 +79,15 @@ const squash = async ({ player }: ItemInteractionAction): Promise<void> => {
         return;
     }
     setStat(player, 'farming', Math.max(0, player.skills.getLevel(Skill.FARMING) - FARMING_LOST));
-    await schedule(1);
-    if (isOnline(player)) {
+    try {
+        await player.delayManager.scriptDelay(0);
         player.playAnimation(ROOTS_GIVE_BACK.animation);
         player.playGraphics({ id: ROOTS_GIVE_BACK.graphic, delay: 0, height: 0 });
+        await player.delayManager.scriptDelay(ROOTS_GIVE_BACK.freeAfter - 1);
+    } catch {
+        return;
     }
+    player.playAnimation(null);
 };
 
 const isOutdoors = ({ position }: Player): boolean =>
