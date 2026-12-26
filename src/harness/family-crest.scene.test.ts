@@ -73,11 +73,7 @@ describe('Family Crest', () => {
     const whole = () => walker.me.skills.setHitpoints(99);
 
     beforeAll(async () => {
-        scene = await Scene.create({
-            seed: 148, // The spiders by Chronozon's lair would take the fight for themselves: nobody fights two there
-            leaveOutNpcSpawns: ['rs:poison_spider'],
-            leaveOutItemSpawns: [],
-        });
+        scene = await Scene.create({ seed: 148, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
         scene.placePlayer({
             at: Town.varrock,
             skills: { attack: 99, strength: 99, defence: 99, hitpoints: 99, magic: 99, mining: 40, crafting: 40, smithing: 40, prayer: 70 },
@@ -276,6 +272,10 @@ describe('Family Crest', () => {
             await goesTo('edgeville');
             await walker.use('Trapdoor', 'Open', { near: { x: 3097, y: 3468 } });
             await walker.climb('Climb-down', { x: 3097, y: 3468 });
+            // The spiders by his lair would take the fight for themselves: nobody fights two there
+            for (const spider of scene.world.npcList.filter(npc => npc?.exists && npc.key === 'rs:poison_spider')) {
+                spider.despawn();
+            }
             whole();
             await walker.go(3087, 9935, 4);
             const demon = chronozon()!;
