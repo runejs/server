@@ -1,10 +1,11 @@
 import { gameId } from '@engine/config/config-handler';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
+import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { Mood } from '@plugins/quests/mesanim';
 import { addRandomEvent } from './core/events';
 import { calls, tells } from './core/manners';
-import { type Visit, bringCaller, cannotBeFought, setsUpon, talkTo, visitorTicks, whileThere } from './core/visitors';
+import { type Act, type Visit, bringCaller, cannotBeFought, setsUpon, talkTo, visitorTicks, whileThere } from './core/visitors';
 
 /**
  * The drunken dwarf: he shares his kebab and his beer with one who talks to him, and throws stones at one who does not. He cannot be
@@ -12,7 +13,11 @@ import { type Visit, bringCaller, cannotBeFought, setsUpon, talkTo, visitorTicks
  *
  * His words, the ten ticks between them and a stone every four, of 0 or 1, are on film (Ww-PkAr4vt4, 7 September 2007; 1FQM8YZwoWw,
  * 26 July 2006; 8wJZmDwcBKs, 13 June 2007). His levels, his gestures and how he gives up are Lost City 377's
- * (macro_event_drunken_dwarf.rs2). Lost City has him whistle as he speaks only in a note, as something that changed: he is silent.
+ * (macro_event_drunken_dwarf.rs2).
+ *
+ * UNVERIFIED (MF-178): that he whistles as he calls, for the player he came for alone, and waves at each call. So in all 39 calls to the recorder in 562 OSRS
+ * recordings (1554, 1437), and the cache has the sound by his name; Lost City has the whistle in a note, as something that changed, and asks itself which gestures
+ * are right. "I hates yoo" is in no recording: its gesture is Lost City's. A film of 2006-07 with its sound would settle them.
  *
  * UNVERIFIED (MR-44): what he says to anyone else and to one he has already fed, which are the OSRS transcript's; and that his two
  * things lie on the ground when the pack is full, as the genie's lamp does on film. RuneHQ (28 May 2006) has him give nothing then.
@@ -23,6 +28,14 @@ const Gesture = { angry: 103, wave: 105 };
 /** How far he goes after the player from where he lost his patience. */
 const LEASH = 52;
 const EVERY_TICKS = 10;
+const WHISTLE = 'rs:sound/dwarf_whistle';
+
+const whistles =
+    (words: (player: Player) => string, animation: number = Gesture.wave): Act =>
+    visit => {
+        calls(words, animation)(visit);
+        visit.player.playSound(WHISTLE);
+    };
 
 const isAlone = calls(() => 'Aww, me is all alone.');
 
@@ -42,13 +55,13 @@ addRandomEvent({
         bringCaller(player, {
             npc: DWARF,
             smoke: false,
-            greets: calls(who => `'Ello der ${who.displayName}! *hic*`, Gesture.wave),
+            greets: whistles(who => `'Ello der ${who.displayName}! *hic*`),
             everyTicks: EVERY_TICKS,
             reminders: [
-                calls(who => `Aww comeon, talk to ikle me ${who.displayName}!`, Gesture.angry),
-                calls(who => `Oi, are you der ${who.displayName}!`, Gesture.wave),
-                calls(who => `Dunt ignore your mate, ${who.displayName}!`),
-                calls(who => `I hates yoo ${who.displayName}!`, Gesture.angry),
+                whistles(who => `Aww comeon, talk to ikle me ${who.displayName}!`),
+                whistles(who => `Oi, are you der ${who.displayName}!`),
+                whistles(who => `Dunt ignore your mate, ${who.displayName}!`),
+                whistles(who => `I hates yoo ${who.displayName}!`, Gesture.angry),
             ],
             ignored: setsUpon({ leash: LEASH, everyTicks: EVERY_TICKS, leaves: isAlone }),
             loses: async visit => {
