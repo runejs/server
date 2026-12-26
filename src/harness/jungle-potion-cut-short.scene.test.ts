@@ -83,6 +83,12 @@ describe('Jungle Potion, cut short', () => {
         const begun = await scene.begin();
         ({ time, player: other } = begun);
         hero = new Fighter(scene, time, begun.second!);
+        // A spider's bite shuts the box that is open
+        for (const npc of scene.world.npcList.filter(
+            each => each?.exists && each.combatLevel > 0 && each.position.x > 2730 && each.position.x < 2900 && each.position.y < 3150,
+        )) {
+            npc.despawn();
+        }
     }, 300_000);
 
     afterAll(async () => {

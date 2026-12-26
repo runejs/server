@@ -27,7 +27,8 @@ describe('Jungle Potion', () => {
     let journal: Entry[];
 
     const stage = async () => (await player.varp(VARP)).value;
-    const whole = () => walker.me.skills.setHitpoints(99);
+    const isAboutTheVillage = ({ x, y }: { x: number; y: number }): boolean =>
+        x > 2730 && x < 2900 && ((y > 2990 && y < 3150) || (y > 9450 && y < 9550));
     const toTrufitus = () => walker.go(HUT.x, HUT.y, 1);
     const objectAt = async ({ x, y }: { x: number; y: number }) =>
         (await player.look(6)).entities.filter(({ type, at }) => type === 'object' && at.x === x && at.y === y).map(({ id }) => id);
@@ -50,8 +51,10 @@ describe('Jungle Potion', () => {
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
         journal = keepJournal(walker.me);
-        // The jungle's spiders and the jogres of the cave are not what is tried here
-        scene.world.tickComplete.subscribe(whole);
+        // The jungle's spiders and tribesmen and the jogres of the cave are not what is tried here: a bite shuts the box that is open
+        for (const npc of scene.world.npcList.filter(each => each?.exists && each.combatLevel > 0 && isAboutTheVillage(each.position))) {
+            npc.despawn();
+        }
     }, 240_000);
 
     afterAll(async () => {
