@@ -10,7 +10,8 @@ import { SIDES } from './rooms';
  * one house, beside a room of a later year. None is recorded between two roofs from west to east alone: it lies as one that has either of them.
  *
  * UNVERIFIED (MF-169): that a house of October 2006 had them. The cache has every piece, for every style; the two films of 2006 that see rooms from a garden show
- * none, but one of them draws none over Falador either. A film in high detail of a house from its garden would settle it.
+ * none, but one of them draws none over Falador either. Kept (coordinator, 26 December 2026); a film in high
+ * detail of a house from its garden would settle it.
  */
 type Shape = Pick<MapPiece, 'turn'> & { from: { x: number; y: number } };
 
