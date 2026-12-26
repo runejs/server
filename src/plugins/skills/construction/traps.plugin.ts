@@ -98,15 +98,16 @@ const leapAside = (player: Player, { room, tile }: Laid): void => {
 };
 
 /**
- * human_plant_trap_hit_start, _loop and _end, and poh_plant_trap's pictures of the same (OSRS, rsprox 2885, five times): eight ticks, and at the last the movement is ended.
+ * human_plant_trap_hit_start, _loop and _end, and poh_plant_trap's pictures of the same (OSRS, rsprox 2885, five times): in the eighth tick the movement
+ * is ended, and a click made before that is lost: whoever clicked four times in it took their first step in the ninth (ticks 5050 to 5059).
  *
  * UNVERIFIED (MF-176): that it is always four of the loop. Once of the five it was six (tick 2342), free at ten and tried again at fourteen; what makes it so is not to be
  * seen there. More recordings of somebody caught would settle it.
  */
-const VINE = { holds: 3636, held: 619, times: 4, ends: 3635, withers: 618, freeAfter: 8 };
+const VINE = { holds: 3636, held: 619, times: 4, ends: 3635, withers: 618, letsGoIn: 8 };
 const entangle = async (player: Player, set: Laid): Promise<void> => {
     const { home } = set;
-    void player.delayManager.applyDelay(VINE.freeAfter);
+    void player.delayManager.applyDelay(VINE.letsGoIn + 1);
     const show = (gesture: number, id: number): void => {
         player.playAnimation(gesture);
         player.playGraphics({ id, delay: 0, height: 0 });
@@ -124,7 +125,7 @@ const entangle = async (player: Player, set: Laid): Promise<void> => {
     }
     show(VINE.ends, VINE.withers);
     heard(set, TRAPS.tangle_vine.avoided.sound);
-    await activeWorld.ticks(VINE.freeAfter - VINE.times - 1);
+    await activeWorld.ticks(VINE.letsGoIn - VINE.times - 1);
     if (homeOf(player) === home) {
         player.stopAnimation();
     }

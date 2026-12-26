@@ -198,7 +198,7 @@ describe("a house's challenge mode", () => {
         const stopped = jest
             .spyOn(self, 'stopAnimation')
             .mockImplementation(() => void (sprang !== undefined && did.push(`ended@${since()}`)));
-        // Asked at the end of each tick, from the first on that they are held in
+        // At the end of which tick they may go: their first step is in the next
         let free: number | undefined;
         const ticked = jest.spyOn(self, 'reset').mockImplementation(async function (this: Player) {
             if (sprang !== undefined && !self.delayManager.isDelayed()) {
