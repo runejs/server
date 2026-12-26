@@ -805,6 +805,22 @@ export class World {
         return true;
     }
 
+    /**
+     * Gives an NPC another number and leaves everything else of it as it is. Clients know an NPC by its number alone: see
+     * {@link Npc.comesAnew}. Whether there was one to give.
+     */
+    public renumberNpc(npc: Npc): boolean {
+        const index = nextFreeSlot(this.npcList, this.lastNpcSlot);
+        if (index === -1 || this.npcList[npc.worldIndex] !== npc) {
+            return false;
+        }
+        this.npcList[npc.worldIndex] = null!;
+        this.lastNpcSlot = index;
+        npc.worldIndex = index;
+        this.npcList[index] = npc;
+        return true;
+    }
+
     public deregisterNpc(npc: Npc): void {
         npc.exists = false;
         // Or nearby searches keep finding it: fifty such leftovers around a player hid every living NPC from them
