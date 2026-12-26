@@ -83,9 +83,9 @@ describe('Jungle Potion, cut short', () => {
         const begun = await scene.begin();
         ({ time, player: other } = begun);
         hero = new Fighter(scene, time, begun.second!);
-        // A spider's bite shuts the box that is open
+        // A spider's bite shuts the box that is open. The villagers who come back are of level 1 until they are seen
         for (const npc of scene.world.npcList.filter(
-            each => each?.exists && each.combatLevel > 0 && each.position.x > 2730 && each.position.x < 2900 && each.position.y < 3150,
+            each => each?.exists && each.combatLevel > 1 && each.position.x > 2730 && each.position.x < 2900 && each.position.y < 3150,
         )) {
             npc.despawn();
         }
@@ -246,6 +246,8 @@ describe('Jungle Potion, cut short', () => {
                 await hero.clicks('Talk-to', ({ name }) => name === 'Trufitus');
                 await new Conversation(hero.channel, time).through([]);
                 await until(() => stage() === 'complete');
+                hero.player.interfaceState.closeAllSlots();
+                await time.advance(1);
             }
             expect([stage(), hero.player.skills.herblore.exp - before]).toEqual(['complete', 775]);
         },
@@ -278,6 +280,8 @@ describe('Jungle Potion, cut short', () => {
             await puts(hero.player, HUT);
             await hero.clicks('Talk-to', ({ name }) => name === 'Trufitus');
             await new Conversation(hero.channel, time).through([]);
+            await until(() => stage() === 'complete');
+            hero.player.interfaceState.closeAllSlots();
             await puts(hero.player, { x: 2815, y: 3081 });
             expect(await seesMurcaily()).toBe(true);
             expect(cleanupOf(hero.player).points).toBe(420);
