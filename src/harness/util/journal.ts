@@ -34,8 +34,8 @@ export const keepJournal = (player: Player): Entry[] => {
     };
 
     hear(player, 'sendMessage', (lines: string | string[]) => [lines].flat().forEach(line => note('line', line)));
-    hear(player, 'playAnimation', (animation: number | { id: number }) =>
-        note('gesture', typeof animation === 'object' ? animation.id : animation),
+    hear(player, 'playAnimation', (animation: number | { id: number } | null) =>
+        note('gesture', typeof animation === 'object' ? (animation?.id ?? -1) : animation),
     );
     hear(player, 'playGraphics', (graphic: number | { id: number }) => note('graphic', typeof graphic === 'object' ? graphic.id : graphic));
     hear(player.updateFlags, 'addDamage', (damage: number) => note('hurt', damage));
