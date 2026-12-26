@@ -60,7 +60,12 @@ describe('a trip on the Fishing Trawler', () => {
         scene.placePlayer({
             at: { x: 2676, y: 3170 },
             skills: { fishing: 99, crafting: 99, hitpoints: 30 },
-            inventory: [{ itemId: gameId('rs:swamp_paste'), amount: 50 }, gameId('rs:rope'), gameId('rs:bailing_bucket')],
+            inventory: [
+                { itemId: gameId('rs:swamp_paste'), amount: 50 },
+                gameId('rs:rope'),
+                gameId('rs:rope'),
+                gameId('rs:bailing_bucket'),
+            ],
         });
         await scene.spawnNpc('rs:murphy:464', { x: 1885, y: 4825 }, 'SOUTH', { respawn: false });
         await scene.spawnNpc('rs:murphy:466', { x: 1947, y: 4827 }, 'SOUTH', { respawn: false });
@@ -143,7 +148,7 @@ describe('a trip on the Fishing Trawler', () => {
         await nearest(Id.ripped, 'Inspect');
         // At level 99 it holds always
         await hears('You manage to fix the net.');
-        expect([held('rs:rope'), trip().netIsRipped]).toEqual([0, false]);
+        expect([held('rs:rope'), trip().netIsRipped]).toEqual([1, false]);
         expect((await see(Id.net)).length).toBe(1);
         await nearest(Id.down, 'Climb-down');
         await until('the hold', () => self().position.level === 0);
@@ -175,7 +180,18 @@ describe('a trip on the Fishing Trawler', () => {
         await until('the dry boat', () => self().position.x < 1984, 10);
     }, 240_000);
 
-    it('comes home after ten minutes, with a share of the catch in the net on board', async () => {
+    it('comes home after ten minutes, with a share of the catch in the net on the pier', async () => {
+        // Ripped once more in the flood, and nothing is caught in it so
+        expect(trip().netIsRipped).toBe(true);
+        dice.mockReturnValue(0.09);
+        const { fish: before } = trip().condition;
+        await time.advance(10);
+        expect(trip().condition.fish).toBe(before);
+        dice.mockReturnValue(0.9999);
+        await nearest(Id.up, 'Climb-up');
+        await until('the deck', () => self().position.level === 1);
+        await nearest(Id.ripped, 'Inspect');
+        await hears('You manage to fix the net.');
         dice.mockReturnValue(0.09);
         await until('some fish', () => trip().condition.fish >= 5 || trip().condition.water > 20, 60);
         dice.mockReturnValue(0.9999);
@@ -186,9 +202,7 @@ describe('a trip on the Fishing Trawler', () => {
         expect(self().interfaceState.screenOverlayWidget).toBeNull();
         expect(fish).toBeGreaterThan(0);
 
-        // The net is on the boat's deck
-        self().teleport(new Position(2668, 3170, 1));
-        await time.advance(3);
+        await time.advance(2);
         dice.mockReturnValue(0);
         const { exp } = self().skills.fishing;
         await nearest(Id.catch, 'Inspect');
@@ -206,7 +220,9 @@ describe('a trip on the Fishing Trawler', () => {
     }, 600_000);
 
     it('goes down when it is full, and a barrel brings one ashore', async () => {
-        dice.mockReturnValue(0.9999);
+        self().teleport(new Position(2676, 3170, 0));
+        await time.advance(3);
+        await nearest(Id.plank, 'Cross');
         await until('the boat to sail', () => Trip.underWay !== null, 130);
         await until('the end of the journey', async () => (await screen()).screen === HOW_TO, 25);
         await player.click(`widget:${(HOW_TO << 16) | 9}`);
