@@ -63,9 +63,6 @@ export const talkToTiadecheAtHome: npcInteractionActionHandler = async ({ player
     await talk(player, npc, 'tiadeche', stateOf(player).tiadeche === Tiadeche.done ? tiadecheOwes(player) : tiadecheSells);
 };
 
-/** At once, whatever he still owes: so recorded (75 t5158), where Lost City has him speak first. */
-export const tradeWithTiadeche: npcInteractionActionHandler = ({ player }) => opens(KARAMBWAN_STALL)(player);
-
 const tinsayOwes = (player: Player): DialogueTree => [
     tinsay => [Mood.neutral, `Braaar! Your meals are truly excellent, Bwana ...`],
     player => [Mood.neutral, `I'm glad to hear it.`],

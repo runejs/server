@@ -5,7 +5,7 @@ import { Quest } from '@engine/world/actor/player/quest';
 import { classicTalkHooks } from '@plugins/quests/classic-talk';
 import { cookingSourceIds } from '@plugins/skills/cooking/cooking';
 import { furnacesToUse } from '@plugins/skills/smithing/furnaces';
-import { talkToTamayuAtHome, talkToTiadecheAtHome, talkToTinsayAtHome, tradeWithTiadeche } from './at-home';
+import { talkToTamayuAtHome, talkToTiadecheAtHome, talkToTinsayAtHome } from './at-home';
 import { VOLATILE, burnInFurnace, explode, lightBones } from './bones';
 import './fishing';
 import './karambwan';
@@ -69,7 +69,7 @@ export default {
         ...classicTalkHooks(TAMAYU, QUEST_ID, action =>
             action.npc.key === 'rs:unnamed_2488' ? talkToTamayuAtHome(action) : talkToTamayu(action),
         ),
-        { type: 'npc_interaction', npcs: TIADECHE.home, options: 'trade', walkTo: true, handler: tradeWithTiadeche },
+        // His stall opens at once, whatever he still owes, as recorded (75 t5158): shopkeepers.json has him
         { type: 'item_on_npc', npcs: LUBUFU, walkTo: true, handler: useOnLubufu },
         { type: 'item_on_npc', npcs: TIADECHE.away, walkTo: true, handler: useOnTiadeche },
         { type: 'item_on_npc', npcs: TINSAY.away, walkTo: true, handler: useOnTinsay },
