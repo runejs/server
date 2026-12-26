@@ -27,7 +27,7 @@ const DOORS: [string, Recorded][] = [
     // iron_door_open and grate_close: 469 t1485, t1489
     ["the members' gate south of Taverley", { shut: 1597, open: 1561, at: [2933, 3320], sounds: [71, 68] }],
     // curtain_open: 1788 t9173, t8903; the fur door 102 t5800, its shutting not recorded and taken to be a curtain's
-    ["a desert tent's curtain", { shut: 1528, open: 1529, at: [3358, 2999], sounds: [59, 59] }],
+    ["a desert tent's curtain", { shut: 1528, open: 1529, at: [3364, 2999], sounds: [59, 59] }],
     ["Rellekka's fur door", { shut: 4250, open: 4251, at: [2665, 3702], sounds: [59, 59] }],
 ];
 
@@ -80,6 +80,9 @@ describe('doors as recorded', () => {
         const door: [number, number] = [2658, 3438];
         scene.world.findPlayer(scene.username)!.teleport(new Position(2657, 3439, 0));
         await time.advance(3);
-        expect([await use(2514, door, 'Open'), await use(2514, door, 'Open')]).toEqual([[67], [67]]);
+        const goingIn = await use(2514, door, 'Open');
+        // It hangs shut again four ticks after its sound (2601 t69)
+        await time.advance(3);
+        expect([goingIn, await use(2514, door, 'Open')]).toEqual([[67], [67]]);
     }, 120_000);
 });
