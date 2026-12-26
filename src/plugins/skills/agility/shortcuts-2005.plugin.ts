@@ -474,7 +474,8 @@ const crevice = ({ player, position }: ObjectInteractionAction) => {
 
 /**
  * Cairn Isle's rock slide (15): four tiles in the climbing gait. A fall halfway slides the player back where they started,
- * hurt twice by the same amount, and pays nothing (recorded, cap73 t2811 to t2817).
+ * hurt twice by the same amount, and pays nothing (recorded, cap73 t2811 to t2817). The cry is Lost City's: no recording shows what
+ * players are made to say.
  */
 const rockSlide = ({ player }: ObjectInteractionAction) => {
     if (!hasAgility(player, 15)) {
@@ -493,6 +494,7 @@ const rockSlide = ({ player }: ObjectInteractionAction) => {
             await pDelay(1);
             player.overrideStance(null);
             player.sendMessage('You fall and hurt yourself.');
+            player.forceChat('Ouch');
             const damage = Math.floor(player.skills.getLevel('hitpoints') * 0.05) + 1;
             hurtBy(player, damage);
             hurtBy(player, damage);
