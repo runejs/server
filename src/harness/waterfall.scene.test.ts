@@ -34,6 +34,7 @@ describe('Waterfall Quest', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let walker: Walker;
+    const IRON_DOOR = 71;
     let journal: Entry[];
     let sent: SentToPlayer;
 
@@ -162,8 +163,10 @@ describe('Waterfall Quest', () => {
             await walker.use('Crate', 'Search', { near: { x: 2548, y: 9565 }, quiet: 12 });
             expect(walker.count('rs:a_key')).toBe(1);
             await walker.go(2515, 9574, 1);
+            listens();
             await walker.useOn('rs:a_key', 'Door', 'object', { near: { x: 2515, y: 9575 }, quiet: 12 });
             expect(walker.at.y).toBeGreaterThan(9575);
+            expect(ticksOf(journal, 'sound', IRON_DOOR)).toHaveLength(1);
             // He speaks again once the junk has been looked through and the key given back, three ticks each
             const said = [...(await walker.talk('Golrie')), ...(await walker.outcome([], 12))];
             expect(said).toContain('Harness Could I take this old pebble?');
@@ -202,7 +205,18 @@ describe('Waterfall Quest', () => {
             expect(await stage()).toBe(4);
 
             await walker.go(2531, 9844, 2);
-            await walker.use('Closed chest', 'Open');
+            // The hand and its sound in one tick, both ways
+            for (const [chest, option, gesture, sound] of [
+                ['Closed chest', 'Open', 536, 52],
+                ['Open chest', 'Shut', 535, 51],
+                ['Closed chest', 'Open', 536, 52],
+            ] as const) {
+                listens();
+                await walker.use(chest, option);
+                const [reached] = ticksOf(journal, 'gesture', gesture);
+                expect(reached).toBeDefined();
+                expect(ticksOf(journal, 'sound', sound)).toEqual([reached]);
+            }
             await walker.use('Open chest', 'Search');
             expect(walker.count('rs:glarial_s_amulet')).toBe(1);
             await walker.go(2542, 9813, 2);
