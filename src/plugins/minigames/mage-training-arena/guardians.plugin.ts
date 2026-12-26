@@ -404,7 +404,14 @@ const talkToGraveyardGuardian = teaches({
     more: WARNING,
 });
 
-/** The statue that was: he brings one on to the next maze. */
+/**
+ * From how far the statue that was is spoken to: they stand in the maze, and the player beyond its walls. Recorded are one tile off three
+ * times and three once, never with a step (OSRS 1757).
+ *
+ * UNVERIFIED (MTA-18): that it is ten, as for others behind bars. Somebody asking from farther off, recorded, would settle it.
+ */
+const OVER_THE_WALLS = 10;
+/** They bring one on to the next maze. */
 const talkToMazeGuardian: npcInteractionActionHandler = async ({ player, npc }) => {
     let another = false;
     const saidAll = await dialogue(
@@ -493,7 +500,14 @@ export default {
         { type: 'npc_interaction', npcs: 'rs:enchantment_guardian', options: 'talk-to', walkTo: true, handler: talkToEnchantmentGuardian },
         { type: 'npc_interaction', npcs: 'rs:alchemy_guardian', options: 'talk-to', walkTo: true, handler: talkToAlchemyGuardian },
         { type: 'npc_interaction', npcs: 'rs:graveyard_guardian', options: 'talk-to', walkTo: true, handler: talkToGraveyardGuardian },
-        { type: 'npc_interaction', npcs: GUARDIAN, options: 'talk-to', walkTo: true, handler: talkToMazeGuardian },
+        {
+            type: 'npc_interaction',
+            npcs: GUARDIAN,
+            options: 'talk-to',
+            walkTo: true,
+            approachRange: OVER_THE_WALLS,
+            handler: talkToMazeGuardian,
+        },
         { type: 'npc_interaction', npcs: WARRIORS, options: 'talk-to', walkTo: true, handler: talkToWarrior },
         { type: 'item_interaction', widgets: widgets.inventory, itemIds: HATS, options: 'talk-to', handler: talkToHat },
     ],

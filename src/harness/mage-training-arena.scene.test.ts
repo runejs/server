@@ -8,7 +8,7 @@ import { earn, keptOf, pointsOf } from '@plugins/minigames/mage-training-arena/p
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
-import { talkThrough } from './talk';
+import { dialogueLine, talkThrough, talkUntil } from './talk';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { quester } from './util/quester';
@@ -226,7 +226,12 @@ describe('the Mage Training Arena', () => {
 
     it('has the guardian who was the statue bring one to another maze', async () => {
         const first = keptOf(q.me()).lastMaze;
-        await q.talksTo('rs:maze_guardian', ['Yes please!']);
+        const stood = at();
+        await clickInView(player, time, `npc:${q.near('rs:maze_guardian').worldIndex}`, 'Talk-to');
+        await talkUntil(player, time, interfaces => dialogueLine(interfaces, 'Yes please!') !== undefined, [], 10);
+        // Over the maze's walls, without a step
+        expect(at()).toEqual(stood);
+        await talkThrough(player, time, ['Yes please!'], 60);
         await time.advance(2);
         expect(keptOf(q.me()).lastMaze).not.toBe(first);
         expect(at()).toEqual([...maze().arrive, maze().level]);
@@ -271,7 +276,7 @@ describe('the Mage Training Arena', () => {
         await time.advance(2);
         const [statue] = statues();
         const portal = (await player.look(6)).entities.find(({ type, id }) => type === 'object' && id === 10782)!;
-        await player.click(portal.ref, 'Enter');
+        await clickInView(player, time, portal.ref, 'Enter');
         await q.until(() => at()[1] < 3400);
         expect(at()).toEqual([3363, 3316, 0]);
         await time.advance(2);
