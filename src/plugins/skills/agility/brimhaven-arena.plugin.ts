@@ -17,7 +17,7 @@ import { changePlanks, clockBetween, raiseTimedBlades } from './brimhaven-arena-
 
 /**
  * Brimhaven's Agility Arena, as Lost City's 377 scripts (May 2006) run it: Cap'n Izzy No-Beard takes the 200 coin
- * entrance fee, a flashing arrow moves to one of 24 ticket pillars every 100 ticks for everyone, and tagging the arrow's
+ * entrance fee, a flashing arrow moves to one of 24 ticket pillars every 98 ticks for everyone, and tagging the arrow's
  * pillar twice or more in a row earns a ticket each time; Pirate Jackie the Fruit exchanges tickets for Agility
  * experience or items. The obstacles and traps between the pillars are their own plugin's.
  */
@@ -37,7 +37,8 @@ const AGILITY_COMPLETE = 'rs:agility_complete';
 /** The hint icon over a tile's centre, how high above it. */
 const HINT_CENTRE = 2;
 const HINT_HEIGHT = 60;
-const TIMED_BLADE_TICKS = 10;
+/** Lost City has 10, and 100 for the arrow and the planks; OSRS records 7 (343 of 352 risings) and 98, fourteen of them (cap1102, cap1863). */
+const TIMED_BLADE_TICKS = 7;
 
 const PILLARS = data.pillars.map(([x, y, level]) => new Position(x, y, level));
 const ARENA = data.arena;
@@ -99,7 +100,7 @@ const pillarMoved = (): void => {
     }
 };
 
-/** Points the arrow at a pillar, as the arena's clock does every 100 ticks. */
+/** Points the arrow at a pillar, as the arena's clock does every 98 ticks. */
 export const movePillar = (index: number): void => {
     pillar = index;
     pillarMoved();
@@ -116,7 +117,7 @@ const keepTime = async (clerk: Npc): Promise<void> => {
     }
     clockRunning = true;
     try {
-        // Every 10 ticks the timed blades rise; every 100 the arrow moves on and the plank bridges change
+        // Every 7 ticks the timed blades rise; every 98 the arrow moves on and the plank bridges change
         for (let tick = 0; clerk.exists; tick += TIMED_BLADE_TICKS) {
             if (tick % data.pillarMoveTicks === 0) {
                 movePillar(clockBetween(0, PILLARS.length - 1));
