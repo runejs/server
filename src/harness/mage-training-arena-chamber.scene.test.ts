@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { AXE_OVERLAY } from '@plugins/minigames/duel-arena/screens';
 import { LEVELS, SHAPES } from '@plugins/minigames/mage-training-arena/chamber';
 import { pointsOf } from '@plugins/minigames/mage-training-arena/points';
 import type { PlayerChannel } from './player';
@@ -118,8 +119,11 @@ describe('the Enchanting Chamber', () => {
     it('casts no oftener than every three ticks', async () => {
         q.give({ [CUBE.item]: 1 });
         await enchants(CUBE.item, 0);
-        const seen = await q.until(() => q.held(CUBE.item) === 0, 5);
-        expect(seen.some(({ type, id }) => type === 'self.animation' && id === ENCHANTS)).toBe(true);
+        let begun = false;
+        for (let tick = 0; tick < 5 && !begun; tick++) {
+            begun = (await time.advance(1)).observations.some(({ type, id }) => type === 'self.animation' && id === ENCHANTS);
+        }
+        expect([begun, q.held(CUBE.item)]).toEqual([true, 0]);
         expect(q.me().delayManager.isDelayed()).toBe(true);
         await time.advance(3);
         expect(q.me().delayManager.isDelayed()).toBe(false);
@@ -165,7 +169,7 @@ describe('the Enchanting Chamber', () => {
         await time.advance(5);
         expect(at()).toEqual([3361, 3318, 0]);
         expect([q.held(ORB), q.held(CUBE.item), q.held('rs:dragonstone:6903')]).toEqual([0, 0, 0]);
-        expect(await overlay()).toBe(-1);
+        expect(await overlay()).toBe(AXE_OVERLAY);
         expect(points()).toBeGreaterThan(0);
     }, 120_000);
 });

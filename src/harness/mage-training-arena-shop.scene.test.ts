@@ -1,16 +1,19 @@
 import { gameId } from '@engine/config/item-keys';
 import { type Kind, earn, keptOf, pointsOf } from '@plugins/minigames/mage-training-arena/points';
 import { REWARDS } from '@plugins/minigames/mage-training-arena/shop';
-import type { InventoryItem, PlayerChannel } from './player';
+import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { fillPack } from './util/full-pack';
 import { quester } from './util/quester';
+import { clickInStock } from './util/stock';
 
 /** The Mage Training Arena's Rewards Guardian: the prices of Jagex's manual, article 2334 (9 December 2006). */
 describe("the Rewards Guardian's shop", () => {
     const GUARDIAN = 'rs:rewards_guardian';
     const SHOP = 197;
+    /** From one thing to the next in its window, which lays them farther apart than other shops do. */
+    const PITCH = { x: 68, y: 52 };
     const KINDS: Kind[] = ['telekinetic', 'alchemist', 'enchantment', 'graveyard'];
     let scene: Scene;
     let player: PlayerChannel;
@@ -21,12 +24,11 @@ describe("the Rewards Guardian's shop", () => {
     const give = (telekinetic: number, alchemist: number, enchantment: number, graveyard: number): void =>
         [telekinetic, alchemist, enchantment, graveyard].forEach((amount, index) => earn(q.me(), KINDS[index], amount));
     /** What the client shows in the open shop. */
-    const things = async (): Promise<InventoryItem[]> =>
-        ((await player.interfaces()).widgets.screen ?? []).find(({ items }) => items?.length)!.items!;
+    const stock = async (): Promise<WidgetView> => ((await player.interfaces()).widgets.screen ?? []).find(({ items }) => items?.length)!;
     /** Clicks an option on a reward in the open shop. */
     const asks = async (item: string, option: 'Value' | 'Buy'): Promise<string[]> => {
-        const { ref } = (await things()).find(({ id }) => id === gameId(item))!;
-        await player.click(ref, option);
+        const shown = await stock();
+        expect(await clickInStock(player, shown, shown.items!.find(({ id }) => id === gameId(item))!, option, PITCH)).toBe(true);
         return q.told(3);
     };
 
@@ -56,7 +58,7 @@ describe("the Rewards Guardian's shop", () => {
         const shown = (await player.interfaces()).widgets.screen ?? [];
         const text = shown.map(({ text: line }) => line ?? '');
         expect(text).toEqual(expect.arrayContaining(['500', '5,000']));
-        expect((await things()).map(({ id }) => id)).toEqual(REWARDS.map(({ item }) => gameId(item)));
+        expect((await stock()).items!.map(({ id }) => id)).toEqual(REWARDS.map(({ item }) => gameId(item)));
         expect(await asks('rs:infinity_boots', 'Value')).toEqual([
             'Infinity boots: currently costs 120 Telekinetic, 120 Alchemist, 1,200 Enchantment and 120 Graveyard Pizazz Points.',
         ]);

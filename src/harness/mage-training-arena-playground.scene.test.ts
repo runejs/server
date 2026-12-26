@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/item-keys';
+import { AXE_OVERLAY } from '@plugins/minigames/duel-arena/screens';
 import { CUPBOARDS, THINGS } from '@plugins/minigames/mage-training-arena/playground';
 import { pointsOf } from '@plugins/minigames/mage-training-arena/points';
 import type { PlayerChannel } from './player';
@@ -187,6 +188,6 @@ describe("the Alchemists' Playground", () => {
         expect(at()).toEqual([3363, 3320, 0]);
         expect([q.held(COINS), q.held(REAL_COINS)]).toEqual([0, 25]);
         expect(inBank() - before.bank).toBe(57);
-        expect(await overlay()).toBe(-1);
+        expect(await overlay()).toBe(AXE_OVERLAY);
     }, 300_000);
 });

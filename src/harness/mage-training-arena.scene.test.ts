@@ -2,6 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import type { SkillName } from '@engine/world/actor/skills';
 import type { WorldItem } from '@engine/world/items/world-item';
 import { Position } from '@engine/world/position';
+import { AXE_OVERLAY } from '@plugins/minigames/duel-arena/screens';
 import { MAZES, type Maze, type Way, slideFrom } from '@plugins/minigames/mage-training-arena/mazes';
 import { earn, keptOf, pointsOf } from '@plugins/minigames/mage-training-arena/points';
 import type { Observation } from './clock';
@@ -108,9 +109,10 @@ describe('the Mage Training Arena', () => {
         }
         throw new Error('The client offers no cast on the statue.');
     };
-    /** Casts at it and gives the ticks from the cast until it was gone and until it lay again, or was a guardian, and what was said. */
+    /** Whether the client shows the statue lying about. */
+    const isSeen = async (): Promise<boolean> => (await player.look(15)).groundItems.some(({ id }) => id === gameId(STATUE));
+    /** Casts at it and gives the ticks from the cast until it was gone and until it lay again, or was a guardian, all as seen, and what was said. */
     const sends = async (): Promise<{ gone: number; stands: number; said: string[] }> => {
-        const [before] = statues();
         await castsAtStatue();
         let [cast, gone, stands] = [-1, -1, -1];
         const said: string[] = [];
@@ -120,10 +122,11 @@ describe('the Mage Training Arena', () => {
             if (cast < 0 && observations.some(({ type, id }) => type === 'self.animation' && id === CAST)) {
                 cast = tick;
             }
-            if (cast >= 0 && gone < 0 && before.removed) {
+            const lies = await isSeen();
+            if (cast >= 0 && gone < 0 && !lies) {
                 gone = tick - cast;
             }
-            if (gone >= 0 && (statues().length > 0 || said.some(line => line.startsWith('Congratulations!')))) {
+            if (gone >= 0 && (lies || said.some(line => line.startsWith('Congratulations!')))) {
                 stands = tick - cast;
             }
         }
@@ -277,12 +280,12 @@ describe('the Mage Training Arena', () => {
         expect(at()).toEqual([3363, 3316, 0]);
         await time.advance(2);
         expect(statue.removed).toBe(true);
-        expect(await overlay()).toBe(-1);
+        expect(await overlay()).toBe(AXE_OVERLAY);
         await enters();
         const [another] = statues();
         await q.goTo(OUTSIDE);
         expect(another.removed).toBe(true);
-        expect(await overlay()).toBe(-1);
+        expect(await overlay()).toBe(AXE_OVERLAY);
     }, 240_000);
 
     it('has the hat tell its points, and lose them all as it is destroyed', async () => {

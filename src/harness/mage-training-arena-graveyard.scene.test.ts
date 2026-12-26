@@ -1,4 +1,5 @@
 import { Position } from '@engine/world/position';
+import { AXE_OVERLAY } from '@plugins/minigames/duel-arena/screens';
 import { BONES } from '@plugins/minigames/mage-training-arena/graveyard';
 import { earn, pointsOf } from '@plugins/minigames/mage-training-arena/points';
 import type { PlayerChannel } from './player';
@@ -55,7 +56,7 @@ describe('the Creature Graveyard', () => {
     });
 
     it('lets nobody in with bones or with fruit', async () => {
-        for (const key of [BANANA, 'rs:bones', 'rs:big_bones', 'rs:bananas_5']) {
+        for (const key of [BANANA, 'rs:bones', 'rs:bones_big', 'rs:bananas_5']) {
             q.give({ [key]: 1 });
             expect(await enters()).toEqual(["You can't take any bones, bananas or peaches into the Creature Graveyard."]);
             q.me().removeFirstItem(key);
@@ -151,6 +152,6 @@ describe('the Creature Graveyard', () => {
         expect(at()).toEqual([3363, 3300, 0]);
         expect(points - pointsOf(q.me()).graveyard).toBe(10);
         expect([q.held('rs:nature_rune'), q.held('rs:progress_hat'), q.held(BANANA)]).toEqual([natures, 1, 0]);
-        expect(await overlay()).toBe(-1);
+        expect(await overlay()).toBe(AXE_OVERLAY);
     }, 600_000);
 });

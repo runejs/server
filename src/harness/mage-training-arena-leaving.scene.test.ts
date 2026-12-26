@@ -1,5 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
 import { Position } from '@engine/world/position';
+import { AXE_OVERLAY } from '@plugins/minigames/duel-arena/screens';
 import { earn, keptOf, pointsOf } from '@plugins/minigames/mage-training-arena/points';
 import { sendTo, things } from '@plugins/random-events/core/rooms';
 import type { PlayerChannel } from './player';
@@ -61,7 +62,7 @@ describe("the ways out of the arena's rooms", () => {
         expect(at()).toEqual(ENTRANCE);
         expect([q.held(COINS), q.held('rs:emerald:6896'), q.held('rs:progress_hat')]).toEqual([0, 0, 1]);
         expect([inBank() - before, keptOf(q.me()).coins]).toEqual([57, 0]);
-        expect(await overlay()).toBe(-1);
+        expect(await overlay()).toBe(AXE_OVERLAY);
         // And not again at the next
         await scene.relog(time);
         await time.advance(3);
@@ -110,7 +111,7 @@ describe("the ways out of the arena's rooms", () => {
         await q.until(() => at()[1] === ENTRANCE[1], 20);
         await time.advance(3);
         expect(at()).toEqual(ENTRANCE);
-        expect(await overlay()).toBe(-1);
+        expect(await overlay()).toBe(AXE_OVERLAY);
         const { mods } = q.me().instance.getTileModifications(q.me().position);
         expect(mods.worldItems.map(({ itemId }) => itemId)).toEqual([gameId('rs:bronze_dagger')]);
         q.me().inventory.clear();
@@ -124,7 +125,7 @@ describe("the ways out of the arena's rooms", () => {
         q.me().teleport(stood);
         await time.advance(3);
         expect(at()).toEqual(ENTRANCE);
-        expect(await overlay()).toBe(-1);
+        expect(await overlay()).toBe(AXE_OVERLAY);
     }, 200_000);
 
     it('pays one who is in the Playground when the server stops, and keeps their points', async () => {
