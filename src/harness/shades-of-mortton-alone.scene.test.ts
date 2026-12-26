@@ -55,8 +55,8 @@ describe("Mort'ton's temple, by one or two alone", () => {
     ])(
         '$builders at Crafting $crafting with $hammer, each counting for $hands',
         async ({ crafting, hammer, builders, hands }) => {
-            serverConfig.templeBuilderHands = hands;
             const scene = await Scene.create({ seed: crafting, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
+            serverConfig.templeBuilderHands = hands;
             const [first] = PIECES.map(beside);
             scene.placePlayer({
                 at: first,

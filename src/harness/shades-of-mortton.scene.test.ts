@@ -69,8 +69,8 @@ describe("Shades of Mort'ton", () => {
     };
 
     beforeAll(async () => {
-        serverConfig.templeBuilderHands = HANDS;
         scene = await Scene.create({ seed: 339, leaveOutNpcSpawns: [], leaveOutItemSpawns: [] });
+        serverConfig.templeBuilderHands = HANDS;
         scene.placePlayer({
             at: FLAXS_HOUSE,
             skills: { attack: 90, strength: 90, defence: 90, hitpoints: 99, crafting: 84, herblore: 40, firemaking: 80 },
