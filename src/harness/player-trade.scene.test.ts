@@ -1,5 +1,5 @@
 import { loadPlayerSave } from '@engine/world/actor/player/player-data';
-import { hitpointsOf } from '@plugins/combat/core/combat-state';
+import { hitpointsOf, isDying } from '@plugins/combat/core/combat-state';
 import { dealDamage } from '@plugins/combat/core/hits';
 import type { PlayerChannel, WidgetView } from './player';
 import { Scene } from './scene';
@@ -477,7 +477,7 @@ describe.each([
     });
 });
 
-describe('a trade one of the two is dying in', () => {
+describe('a trade in which one of the two is struck dead', () => {
     let pair: Pair;
 
     beforeAll(async () => {
@@ -488,7 +488,7 @@ describe('a trade one of the two is dying in', () => {
         await pair?.scene.destroy();
     });
 
-    it('gives nothing away any more, though the other had accepted, and ends with the death', async () => {
+    it('is shut by the blow, before they can accept what the other has accepted, and gives nothing away', async () => {
         const { scene, player, second, time } = pair;
         const dying = scene.world.findPlayer(scene.username)!;
         await startTrade(pair);
@@ -502,11 +502,15 @@ describe('a trade one of the two is dying in', () => {
         }
         dealDamage(dying, { damage: hitpointsOf(dying) });
         await time.advance(1);
-        await click(pair, player, CONFIRM_ACCEPT);
-        expect(held(pair, scene.secondUsername)).toEqual([[LOBSTER, 1]]);
-        await time.advance(8);
-        expect(held(pair, scene.secondUsername)).toEqual([[LOBSTER, 1]]);
+        const screens = async () => [(await player.look(0)).interfaces.screen, (await second.look(0)).interfaces.screen];
+        expect(await screens()).toEqual([null, null]);
         expect(await chatOf(second)).toContain('Other player declined trade.');
-        expect([(await player.look(0)).interfaces.screen, (await second.look(0)).interfaces.screen]).toEqual([null, null]);
+        await time.advance(1);
+        expect(isDying(dying)).toBe(true);
+        // Over the whole death, and after it
+        await time.advance(10);
+        expect(isDying(dying)).toBe(false);
+        expect(held(pair, scene.secondUsername)).toEqual([[LOBSTER, 1]]);
+        expect(await screens()).toEqual([null, null]);
     }, 120_000);
 });
