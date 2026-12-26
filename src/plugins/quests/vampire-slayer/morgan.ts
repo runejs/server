@@ -15,12 +15,12 @@ const seekHelp = (player: Player): DialogueTree => [
     ],
     morgan => [Mood.quiz, `an old soak these days. Mention his old friend Morgan, I'm sure he wouldn't want me killed by a vampire.`],
     execute(() => player.setQuestProgress(QUEST_ID, Stage.started)),
-    player => [Mood.quiz, `I'll look him up then.`],
+    player => [Mood.neutral, `I'll look him up then.`],
 ];
 
 const start = (player: Player): DialogueTree => [
     morgan => [Mood.shock, `Please please help us, bold adventurer!`],
-    player => [Mood.happy, `What's the problem?`],
+    player => [Mood.quiz, `What's the problem?`],
     morgan => [
         Mood.shock,
         `Our little village has been dreadfully ravaged by an evil vampire! He lives in the basement of the manor to the north, we need someone to get rid of him once and for all!`,
@@ -29,7 +29,7 @@ const start = (player: Player): DialogueTree => [
         `No, vampires are scary!`,
         [player => [Mood.shock, `No, vampires are scary!`], morgan => [Mood.sad, `I don't blame you.`]],
         `Ok, I'm up for an adventure.`,
-        [player => [Mood.quiz, `Okay, I'm up for an adventure.`], ...seekHelp(player)],
+        [player => [Mood.neutral, `Okay, I'm up for an adventure.`], ...seekHelp(player)],
         `Have you got any tips on killing the vampire?`,
         [player => [Mood.quiz, `Have you got any tips on killing the vampire?`], ...seekHelp(player)],
     ],
