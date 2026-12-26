@@ -9,7 +9,7 @@ import { LoginResponseCode } from '@server/login/login-server';
 import { Isaac } from '@engine/net/isaac';
 import { activeWorld } from '@engine/world';
 import { Player } from '@engine/world/actor/player/player';
-import { playerExists } from '@engine/world/actor/player/player-data';
+import { loadPlayerSave, playerExists } from '@engine/world/actor/player/player-data';
 import { serverConfig } from '@server/game/game-server';
 import { GameServerConnection } from '@server/game/game-server-connection';
 import { mayCreateAccount } from './account-gate';
@@ -155,6 +155,11 @@ export class GatewayServer extends SocketServer {
                         logger.info(`${username} has no account and is not invited: login refused.`);
                         buffer = new ByteBuffer(1);
                         buffer.put(LoginResponseCode.INVALID_CREDENTIALS);
+                    } else if (playerExists(username) && loadPlayerSave(username) === null) {
+                        // Not a new player: they would be saved over what may still be put right by hand
+                        logger.error(`THE SAVE OF ${username} CANNOT BE READ: login refused, and the file left as it is.`);
+                        buffer = new ByteBuffer(1);
+                        buffer.put(LoginResponseCode.PROFILE_UNREADABLE);
                     } else if (activeWorld.playerSlotsRemaining() === 0) {
                         logger.warn(`The world is full: ${username} was turned away.`);
                         buffer = new ByteBuffer(1);

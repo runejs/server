@@ -218,6 +218,7 @@ export function playerExists(username: string): boolean {
     return saveExists(username);
 }
 
+/** A player's save, or null: for one who has none, and for one whose save cannot be read, whom {@link playerExists} tells apart. */
 export function loadPlayerSave(username: string): PlayerSave | null {
     const fileData = readSave(username);
 

@@ -46,6 +46,7 @@ import {
     loadPlayerSave,
     loadSettings,
     loadSocial,
+    playerExists,
     saveAlone,
 } from '@engine/world/actor/player/player-data';
 import { type Quest, meetsQuestRequirement, questPointsFor, questScrollPoints, questScrollTitle } from '@engine/world/actor/player/quest';
@@ -2002,6 +2003,9 @@ export class Player extends Actor {
     private loadSaveData(): void {
         const playerSave = loadPlayerSave(this.username);
         const firstTimePlayer = playerSave === null;
+        if (firstTimePlayer && playerExists(this.username)) {
+            throw new Error(`${this.username} has a save that cannot be read: nobody new is made in its place.`);
+        }
         this.firstTimePlayer = firstTimePlayer;
 
         if (!firstTimePlayer) {
