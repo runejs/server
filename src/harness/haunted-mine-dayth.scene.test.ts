@@ -147,17 +147,22 @@ describe('Haunted Mine: Treus Dayth, and the crystals', () => {
             let fled = 0;
             let faded = false;
             let chased = 0;
+            let stepsBefore = 0;
             for (let turn = 0; turn < 1500 && his() && !isDying(his()!); turn++) {
                 whole();
                 const ghost = his()!;
                 if (ghost.key !== DAYTH && !faded) {
                     fled++;
                 }
+                const wasFaded = faded;
                 faded = ghost.key !== DAYTH;
-                if (faded) {
-                    // Whoever struck him stands until they click again (t5945 to 5947)
-                    chased += Number(walker.me.interaction.active);
+                const steps = ticksOf(journal, 'step').length;
+                if (faded && wasFaded) {
+                    // Whoever struck him lets go in the turn after his change, and takes no step until they click again (t5945 to 5947); a
+                    // cart that throws them off the rails is none
+                    chased += Number(walker.me.interaction.active || steps !== stepsBefore);
                 }
+                stepsBefore = steps;
                 if (!faded && !walker.me.interaction.active) {
                     // Up to him first: from across the room he may be out of the picture
                     await walker.go(ghost.position.x, ghost.position.y, 4);
