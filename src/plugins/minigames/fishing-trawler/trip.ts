@@ -1,4 +1,3 @@
-import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
@@ -7,9 +6,21 @@ import { freeTileAround } from '@plugins/combat/core/squares';
 import { showStage } from '@plugins/objects/staged-object';
 import { Route, showJourney } from '@plugins/travel/ship';
 import { logger } from '@runejs/common';
-import { serverConfig } from '@server/game/game-server';
 import { setCatch, setSailed } from './log-book';
 import { type Condition, callOf } from './murphy-calls';
+import {
+    A_FISH_ONCE_IN,
+    FLOODS_AT,
+    MURPHY_FEELS_ONCE_IN,
+    NET_RIPS_ONCE_IN,
+    RECKONED_EVERY,
+    RECKONINGS,
+    RECKONINGS_A_MINUTE,
+    SINKS_AT,
+    leaksOnceIn,
+    mostLeaks,
+    once,
+} from './pace';
 import {
     ABOUT,
     AMIDSHIPS,
@@ -34,37 +45,16 @@ import { swims } from './wreck';
  * (game_trawler) reckons it every five ticks: the water that came in, new leaks, the net, the fish.
  *
  * There is one boat, and one trip at a time: "Players wishing to play will have to wait ten minutes for the first trip to finish".
- *
- * UNVERIFIED (MF-171): how fast it leaks and how many leaks there are at once. Lost City calls its own odds a "complete guess". A film that shows a trip
- * from end to end, with its water, would settle them.
- * UNVERIFIED (MF-172): how often the net rips and how often a fish comes: Lost City's, the fish reckoned by its authors from one film (Yzu2wp2hJOw, 24 March 2007:
- * 1,697 fish, twenty for each). The same film would settle both.
  */
 const JOURNEY = 20;
 /** Lost City's queue for the boat's clock, 33, and the tick it is run in. */
 const BEGINS_AFTER = 34;
-const RECKONED_EVERY = 5;
-export const RECKONINGS = 200;
-const RECKONINGS_A_MINUTE = 20;
-
-/** From here on everybody is in the flooded boat, until there is no more water at all; and here it sinks. */
-export const FLOODS_AT = 30;
-export const SINKS_AT = 100;
-
-const MOST_LEAKS = 9;
-export const mostLeaks = (crew: number): number => Math.min(3 * crew + 1, serverConfig?.fishingTrawlerMostLeaks ?? MOST_LEAKS);
-const leaksOnceIn = (crew: number): number => Math.max(Math.floor(32 / crew), 2);
-const NET_RIPS_ONCE_IN = 16;
-const A_FISH_ONCE_IN = 10;
-const MURPHY_FEELS_ONCE_IN = 5;
 const Feeling = { weeps: 860, cheers: 862 };
 
 const LEAK_SOUND = 'rs:sound/leak';
 const HEARD = 5;
 /** How long a thing stays as it was made, if nobody puts it back: longer than a trip. */
 const STAYS = RECKONINGS * RECKONED_EVERY + BEGINS_AFTER;
-
-const once = (in_: number): boolean => randomBetween(0, in_ - 1) === 0;
 
 export class Trip {
     private static current: Trip | null = null;

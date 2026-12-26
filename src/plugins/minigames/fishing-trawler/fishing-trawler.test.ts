@@ -3,12 +3,10 @@ import { Filestore, loadXteaRegionFiles } from '@runejs/filestore';
 import * as items from '../../../../data/config/item-registry.json';
 import { drawCatch, everyCatch } from './fish';
 import { callOf } from './murphy-calls';
+import { mostLeaks } from './pace';
 import { NETS, PLANKS, TO_FLOODED, Thing } from './places';
-import { mostLeaks } from './trip';
 
 jest.mock('@engine/util/rng', () => ({ randomBetween: jest.fn() }));
-jest.mock('@engine/config/config-handler', () => ({ widgets: {}, findItem: () => null }));
-jest.mock('@engine/world', () => ({ activeWorld: {} }));
 const mockConfig: { fishingTrawlerMostLeaks?: number } = {};
 jest.mock('@server/game/game-server', () => ({
     get serverConfig() {
