@@ -4,7 +4,7 @@ import { Position } from '@engine/world/position';
 
 /**
  * Where the Fishing Trawler is, by the 435 cache's map and Lost City 377's configs (game_trawler). The boat is on the map four times: at Port Khazard's
- * pier, at sea dry, at sea with water in its hold, and as a wreck. The two at sea lie exactly {@link TO_FLOODED} tiles apart.
+ * pier, at sea dry, at sea with water in its hold, and as a wreck. The two at sea are alike, tile for tile.
  */
 const at = (x: number, y: number, level = 0): Position => new Position(x, y, level);
 
@@ -27,14 +27,16 @@ export const isOnBoard = within([...DRY, ...FLOODED]);
 export const isByTheWreck = within(WRECK);
 export const HOLD = 0;
 
-export const TO_FLOODED = 128;
-/** From either boat to the wreck between them. */
-export const TO_WRECK = 64;
-
-/** Where the trip begins, and where it ends in port and ashore: about these tiles. */
+/** Amidships in the dry boat, about which a trip begins; the same in the flooded one, and in the wreck. */
 export const AMIDSHIPS = at(1889, 4825);
-export const BY_MURPHY = at(2668, 3162);
+const FLOODED_AMIDSHIPS = at(2017, 4825);
 export const WRECKED = at(1953, 4825);
+/** From a tile of the dry boat to the same in the flooded one, and from either to the wreck, which lies between them. */
+export const TO_FLOODED = FLOODED_AMIDSHIPS.x - AMIDSHIPS.x;
+export const TO_WRECK = WRECKED.x - AMIDSHIPS.x;
+
+/** On the pier, about which one lands who comes home. */
+export const BY_MURPHY = at(2668, 3162);
 export const ABOUT = 4;
 /** South of Port Sarim, where a barrel brings one. */
 export const ASHORE = at(3026, 3156);
