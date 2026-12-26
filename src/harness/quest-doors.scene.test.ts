@@ -155,7 +155,7 @@ describe('a door that a quest opens', () => {
         await stand([3538, 3554, 1]);
         await click(5207, [3537, 3552], 'Climb-down');
         expect(at()).toEqual([3537, 3549, 0]);
-        await stand([3541, 3550]);
+        await stand([3541, 3553]);
         expect(await click(5166, [3541, 3551], 'Search')).toEqual(['It is a bookcase full of books.']);
     });
 
