@@ -54,6 +54,7 @@ describe('a new player and the skill tutors', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 114 });
+        await scene.spawnNpc('rs:lumbridge_guide', { x: 3232, y: 3233 });
         scene.placePlayer({ at: { x: 3222, y: 3218 } });
         ({ player, time } = await scene.begin());
         conversation = new Conversation(player, time);

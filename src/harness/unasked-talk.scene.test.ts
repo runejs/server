@@ -23,13 +23,7 @@ describe('those nobody had asked', () => {
     const chat: string[] = [];
     const self = () => scene.world.findPlayer(scene.username)!;
     const has = (key: string): number => self().inventory.amount(gameId(key));
-    const ticks = async (count: number): Promise<void> => {
-        for (const seen of (await time.advance(count)).observations as { type: string; message?: string }[]) {
-            if (seen.type === 'message.ReceiveChatboxMessage') {
-                chat.push(String(seen.message));
-            }
-        }
-    };
+    const ticks = async (count: number): Promise<void> => void (await time.advance(count));
 
     const call = async (key: string): Promise<void> => {
         self().interfaceState.closeAllSlots();
@@ -66,8 +60,21 @@ describe('those nobody had asked', () => {
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2244 });
+        await scene.spawnNpc('rs:lunderwin', { x: 2475, y: 4465 });
+        await scene.spawnNpc('rs:fairy:567', { x: 2486, y: 4470 });
         scene.placePlayer({ at: { x: 3222, y: 3218 }, skills: { hitpoints: 99, defence: 99 } });
         ({ player, time } = await scene.begin());
+        // Every line told, in a talk's own ticks too
+        const advance = time.advance.bind(time);
+        time.advance = async (count?: number) => {
+            const result = await advance(count);
+            for (const { type, message } of result.observations) {
+                if (type === 'message.ReceiveChatboxMessage') {
+                    chat.push(String(message));
+                }
+            }
+            return result;
+        };
         conversation = new Conversation(player, time);
         await ticks(2);
     }, 240_000);

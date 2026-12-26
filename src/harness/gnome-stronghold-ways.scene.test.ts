@@ -94,7 +94,7 @@ describe("the Tree Gnome Stronghold's ways", () => {
 
     it.each([
         ['here', 1293, [2461, 3442]],
-        ['in the Tree Gnome Village', 1294, [2543, 3166]],
+        ['in the Tree Gnome Village', 1294, [2542, 3169]],
         ['north of Varrock', 1317, [3178, 3504]],
         ['by the Battlefield of Khazard', 1317, [2554, 3258]],
     ] as [string, number, Tile][])('has the spirit tree %s turn away whoever has done nothing for the gnomes', async (_, tree, near) => {
