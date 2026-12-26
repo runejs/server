@@ -42,7 +42,7 @@ const CREAKY_DOOR = { open: 56, close: 49 };
 /**
  * nicedoor_open and nicedoor_close, as OSRS records the Goblin Village's double doors, both ways (3243 t3608, t3610), and the "nicely
  * fitted" doors (poshdoor) opened wherever they still stand (1441, 1694, 3247, 3252). Varrock's palace had them too in 2006; it has been
- * given doors of its own since, with a sound of their own.
+ * given doors of its own since, with a sound of their own. Fenkenstrain's castle has it too, both ways (369 t1603, t1659).
  */
 const NICE_DOOR = { open: 81, close: 80 };
 
@@ -51,11 +51,6 @@ const NICE_DOOR = { open: 81, close: 80 };
  * scripts give `loc_del` and `loc_add`, five minutes.
  */
 export const DOOR_RESET_TICKS = standsFor(500);
-
-/**
- * nicedoor_open and nicedoor_close: Fenkenstrain's castle, both as recorded (OSRS cap369 t1603, t1659).
- */
-const NICE_DOOR = { open: 81, close: 80 };
 
 // @TODO move to yaml config
 /** Every door that swings, each hooked below or as a leaf of a double door (doors.test.ts holds the two to each other). */
