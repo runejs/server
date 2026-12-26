@@ -71,11 +71,12 @@ describe("Captain Shanks' ship", () => {
         expect(await sail('Khazard Port please.', 'You arrive safely in the quiet fishing port of Khazard.')).toBe(10);
         expect(at()).toEqual([2680, 3150, 0]);
         expect([has(TICKET), has(RUM)]).toEqual([1, 0]);
-        await player.walkTo(2681, 3155);
-        for (let tick = 0; tick < 30 && !(self().position.x === 2681 && self().position.y === 3155); tick++) {
+        // Down, and along the pier
+        await player.walkTo(2676, 3153);
+        for (let tick = 0; tick < 20 && self().position.y !== 3153; tick++) {
             await time.advance(1);
         }
-        expect(at()).toEqual([2681, 3155, 0]);
+        expect(at()).toEqual([2676, 3153, 0]);
     });
 
     it('takes a ticket to Port Sarim, six ticks longer', async () => {
