@@ -2,6 +2,7 @@ import type { objectInteractionActionHandler } from '@engine/action/pipe/object-
 import { gameId } from '@engine/config/item-keys';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
+import { standsFor } from '@engine/world/script-length';
 import { showStage, stageStillThere } from '@plugins/objects/staged-object';
 import { waitsThere } from '@plugins/quests/waits-there';
 import type { LandscapeObject } from '@runejs/filestore';
@@ -26,7 +27,8 @@ export const GROWTHS: Record<number, Growth> = {
     2583: { herb: 'roguesPurse', searched: 'wall', tooEarly: 'Unfortunately, you find nothing of interest.' },
 };
 
-const GROWS_BACK = 100;
+/** Recorded of the vine, 99 ticks, eight of eight (1148 t1867 to 1966); the others' by the same length in Lost City. */
+const GROWS_BACK = standsFor(100);
 
 /** Searching a vine: eight times recorded, all alike (1148 from t1857, 1875 from t12434). */
 const VINE = 2575;
