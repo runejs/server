@@ -98,7 +98,7 @@ describe('those nobody had asked', () => {
         expect(await talk('rs:bedabin_nomad_fighter', 'What is this place?', 'Where is the Shantay Pass?', 'Okay, thanks')).toContain(
             'across the trackless desert',
         );
-        await talk('rs:lucy');
+        expect(await talk('rs:lucy')).toContain("Coming right up sir! That's two gold please.");
         expect(has('rs:beer')).toBe(0);
         self().giveItem({ itemId: gameId('rs:coins'), amount: 2 });
         await talk('rs:lucy');
