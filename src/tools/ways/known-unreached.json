@@ -165,9 +165,6 @@
     "quest: In Search of the Myreque": {
         "54_153 the hollows' cave": ["rs:deadly_red_spider","rs:giant_rat","rs:Giant_rat","rs:goblin","rs:goblin_with_helmet","rs:goblin_with_spear","rs:hobgoblin","rs:hobgoblin:123","rs:poison_spider","rs:rat"]
     },
-    "quest: Jungle Potion": {
-        "44_148 the pothole cave": ["rs:jogre"]
-    },
     "quest: Legends' Quest": {
         "37_73": ["object 450","rs:irvig_senay","rs:lesser_demon","rs:ranalph_devere","rs:san_tojalon"],
         "42_52 Legends' Guild": ["rs:banker","rs:banker:495","rs:fionella","rs:siegfried_erkle"],

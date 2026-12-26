@@ -324,6 +324,12 @@
             "3202 t5435"
         ]
     },
+    "jungle-potion/trufitus.ts": {
+        "npc: You should deliver the good news to Bwana Timfraku, Chief of Tai Bwo Wannai. He lives in a raised hut not far from here.": [
+            "neutral",
+            "1102 t14739"
+        ]
+    },
     "lost-city/adventurers.ts": {
         "player: Hey, thanks for all the information. It REALLY helped me out in finding the lost city of Zanaris and all.": [
             "happy",
