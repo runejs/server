@@ -168,7 +168,8 @@ describe('Runelink', () => {
         // By hand: the third player has no client to be challenged on, and the second is brought to the tables
         beginRunelink(terms, { player: d.one(), piece: 1 }, { player, piece: 2 });
         const table = d.one().position;
-        d.two().teleport(new Position(2207, 4950, 0));
+        d.two().interfaceState.closeAllSlots();
+        d.two().teleport(new Position(2199, 4951, 0));
         await d.time.advance(3);
         const inUse = (await tables(d.second, TABLE.inUse))[0];
         await clickInView(d.second, d.time, inUse.ref, 'View-game');
