@@ -31,8 +31,9 @@ export const Sound = {
     SWING_ACROSS: 2494,
     BALANCING_LEDGE: 2451,
     CLIMB_WALL: 2453,
-    // UNVERIFIED (MT-64), heard in no recording and on no film: jump_no_land, sizzle by Lost City 377 alone.
+    // UNVERIFIED (MT-64), heard in no recording and on no film: jump_no_land by Lost City 377 alone.
     JUMP_NO_LAND: 2467,
+    /** As one lands who fell into lava (OSRS cap449 t365). */
     SIZZLE: 2412,
     CLIMBING_LOOP: 2454,
     STUMBLE_LOOP: 2493,
@@ -166,17 +167,27 @@ export const glide = async (
 
 /**
  * 2004Scape's `~agility_delay_fail`: the stumble, facing the fall, and two ticks later the player is down where
- * they fell, hurt, and told how: all in one tick, the hurt with the landing (recorded on the Wilderness course's stones, OSRS cap449
- * t363 to t365).
+ * they fell, and hurt with the landing, and with the sound of what they land in (`landsWith`). The line comes with the stumble, where 2004Scape has it with the landing: so recorded on the
+ * Wilderness course's stones (OSRS cap449 t363 to t365), as are the words of every other stumble on record.
  */
-export const stumbleAndFall = async (player: Player, face: Position, landing: Position, damage: number, message: string): Promise<void> => {
+export const stumbleAndFall = async (
+    player: Player,
+    face: Position,
+    landing: Position,
+    damage: number,
+    message: string,
+    landsWith?: number,
+): Promise<void> => {
     player.playAnimation(STUMBLE);
     player.playSound(Sound.STUMBLE_LOOP, 10);
+    player.sendMessage(message);
     player.face(face, false, false, false);
     await pDelay(1);
     player.teleport(landing);
     dealDamage(player, { damage, atOnce: true });
-    player.sendMessage(message);
+    if (landsWith !== undefined) {
+        player.playSound(landsWith);
+    }
     await pDelay(0);
 };
 
