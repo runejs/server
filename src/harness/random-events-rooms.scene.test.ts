@@ -146,13 +146,13 @@ describe('a random event in a room of its own', () => {
 
     it('is a mime to be copied, four times right', async () => {
         await taken('mime');
-        const ran = jest.spyOn(me().walkingQueue, 'runOnto');
+        const steps: number[][] = [];
+        const walking = me().walkingQueue.movementEvent.subscribe(({ x, y }) => steps.push([x, y]));
         await continues("You need to copy the mime's performance");
         await time.advance(1);
-        // Onto the stage in the one tick, as a run and no jump (OSRS 1098, 1104, 1150 and 1885)
-        expect(ran.mock.results.map(({ value }) => value)).toEqual([true]);
-        expect([me().position.x, me().position.y]).toEqual([2008, 4762]);
-        ran.mockRestore();
+        walking.unsubscribe();
+        // Onto the stage, two tiles in the one tick (OSRS 1098, 1104, 1150 and 1885): a walk tells of each tick's last tile, a jump of nothing
+        expect(steps).toEqual([[2008, 4762]]);
         const lights: number[] = [];
         let right = 0;
         for (let round = 0; right < 4 && round < 6; round++) {
