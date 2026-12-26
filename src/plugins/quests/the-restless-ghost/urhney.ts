@@ -82,7 +82,7 @@ const aereckSentMe = (player: Player): DialogueTree => [
 ];
 
 const lostAmulet = (player: Player): DialogueTree => [
-    player => [Mood.sad, `I've lost the Amulet of Ghostspeak.`],
+    player => [Mood.happy, `I've lost the Amulet of Ghostspeak.`],
     text => `Father Urhney sighs.`,
     ...(player.inventory.hasSpace()
         ? ([
@@ -92,7 +92,7 @@ const lostAmulet = (player: Player): DialogueTree => [
               ],
               execute(() => player.giveItem(AMULET)),
               text => `Father Urhney hands you an amulet of ghostspeak.`,
-              urhney => [Mood.neutral, `Be more careful this time.`],
+              urhney => [Mood.angry, `Be more careful this time.`],
               player => [Mood.neutral, `Okay, I'll try to be.`],
           ] as DialogueTree)
         : ([

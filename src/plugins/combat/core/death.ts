@@ -11,7 +11,7 @@ import { Position } from '@engine/world/position';
 import { combatStateOf, forgetAttackers, maxHitpointsOf, setHitpoints } from './combat-state';
 import { LIES } from './lying';
 import { npcDetailsOf } from './npc-details';
-import { DEATH_SOUND_DISTANCE } from './sounds';
+import { playDeathSound } from './sounds';
 
 /** human_death. */
 export const PLAYER_DEATH_ANIMATION = 836;
@@ -76,14 +76,10 @@ const deathAnimationFor = (actor: Actor): number => {
 };
 
 /** The fall itself: the death's animation, and an NPC's cry. */
-const fall = (actor: Actor): void => {
+const fall = (actor: Actor, struckBy: Actor | null): void => {
     actor.playAnimation(deathAnimationFor(actor));
-    if (!isNpc(actor)) {
-        return;
-    }
-    const death = npcDetailsOf(actor)?.combat?.sounds?.death;
-    if (death !== undefined) {
-        activeWorld.playLocationSound(actor.position, actor.instance.instanceId, death, 1, DEATH_SOUND_DISTANCE);
+    if (isNpc(actor)) {
+        playDeathSound(actor, struckBy);
     }
 };
 
@@ -91,12 +87,13 @@ const fall = (actor: Actor): void => {
  * Kills the actor: they stop what they are doing and are held until the death is over. As it starts,
  * content is told of an NPC through `npc_dying`; when it ends, of an NPC through `npc_death` or a player through
  * `player_death`. An NPC is removed afterwards and respawns on its timer; a player is left to the death plugin to revive. A script that
- * has waited its own ticks since the blow has it fall `atOnce`; `hitBehind` says that another hit landed behind the one that killed.
+ * has waited its own ticks since the blow has it fall `atOnce`; `hitBehind` says that another hit landed behind the one that killed, `struckBy`
+ * whose that one was, who need not be the one who gets the kill.
  */
 export const die = async (
     actor: Actor,
     killer: Actor | null,
-    { atOnce = false, hitBehind = false }: { atOnce?: boolean; hitBehind?: boolean } = {},
+    { atOnce = false, hitBehind = false, struckBy = killer }: { atOnce?: boolean; hitBehind?: boolean; struckBy?: Actor | null } = {},
 ): Promise<void> => {
     const state = combatStateOf(actor);
     if (state.dying) {
@@ -119,7 +116,7 @@ export const die = async (
     // Held for the death; an actor leaving the world mid-death rejects the delay, which the waits below also see
     actor.delayManager.applyDelay(stands + ticks).catch(() => undefined);
     if (stands === 0) {
-        fall(actor);
+        fall(actor, struckBy);
     }
     if (isNpc(actor)) {
         const dying: NpcDyingAction = { npc: actor, killer, damageLog: state.damageLog, fallsIn: stands };
@@ -129,7 +126,7 @@ export const die = async (
     try {
         if (stands > 0) {
             await actor.tickQueue.requestTicks({ ticks: stands, type: QueueType.SOFT });
-            fall(actor);
+            fall(actor, struckBy);
         }
         await actor.tickQueue.requestTicks({ ticks, type: QueueType.SOFT });
     } catch {

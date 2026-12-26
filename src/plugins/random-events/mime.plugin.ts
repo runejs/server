@@ -109,7 +109,7 @@ const emoteReward = (name: string, shown: string): Reward => ({
     has: player => (player.savedMetadata.unlockedEmotes ?? []).includes(name),
     gives: player => {
         unlockEmote(player, name);
-        void dialogue([player], [text => `You can now use the ${shown} emote!`]);
+        return () => void dialogue([player], [text => `You can now use the ${shown} emote!`]);
     },
 });
 const clothes = (...pieces: string[]): Reward => ({
@@ -141,11 +141,16 @@ addRandomEvent(
             { npc: 'rs:strange_watcher:1058', at: new Position(2012, 4754, 0), face: 'NORTH' },
             { npc: 'rs:strange_watcher', at: new Position(2015, 4756, 0), face: 'NORTH' },
         ],
+        // Both in the tick of the landing, his box in other words than the line: OSRS, all six recordings
+        beginsAfter: 0,
+        givesAtOnce: true,
         plays: async stay => {
             const { player } = stay;
-            const wanted = "You need to copy the mime's performance, then you'll return to where you were.";
-            player.sendMessage(wanted);
-            await stay.until(dialogue([player, { npc: OLD_MAN, key: 'man' }], [man => [Mood.neutral, wanted]]));
+            const wanted = "You need to copy the mime's performance, then you'll";
+            player.sendMessage(`${wanted} return to where you were.`);
+            await stay.until(
+                dialogue([player, { npc: OLD_MAN, key: 'man' }], [man => [Mood.neutral, `${wanted} be returned to where you were.`]]),
+            );
             player.pathfinding.walkTo(ON_STAGE, {});
             for (let right = 0; ; ) {
                 const { right: wasRight, took } = await round(stay);

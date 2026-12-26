@@ -1,7 +1,7 @@
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { gameId } from '@engine/config/item-keys';
-import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import { type DialogueTree, Emote, dialogue, execute } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
@@ -241,10 +241,17 @@ const warning = (player: Player): DialogueTree => [
 const ownsWolfbane = (player: Player): boolean =>
     player.inventory.has(WOLFBANE) || player.bank.has(WOLFBANE) || player.isItemEquipped(WOLFBANE);
 
-// UNVERIFIED (CQ-79): that he gives a lost Wolfbane back, in these words: Lost City's, from OSRS. A film of it from before 2008 would
-// settle it.
+/** As recorded, words and faces: OSRS 365, t4930 to 4933, and t4810 to 4812 for a pack without room, his slip of the tongue included. */
 const lostWolfbane = (player: Player): DialogueTree => [
-    player => [Mood.neutral, `I've lost my wolfbane dagger.`],
+    player => [Emote.NONE, `I've lost my wolfbane dagger.`],
+    ...(player.inventory.hasSpace() ? givesItBack(player) : keepsIt),
+];
+
+const keepsIt: DialogueTree = [
+    drezel => [Mood.neutral, `Yes I know, but you have no space for a it at the moment so I can't return it to you.`],
+];
+
+const givesItBack = (player: Player): DialogueTree => [
     execute(() => giveOrDrop(player, { itemId: gameId(WOLFBANE), amount: 1 })),
     drezel => [
         Mood.neutral,

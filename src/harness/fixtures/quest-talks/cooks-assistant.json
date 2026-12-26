@@ -37,7 +37,14 @@
                             "player: Well, maybe one day I'll be important enough to sit on the Duke's table.",
                             "npc: Maybe, but I won't be holding my breath."
                         ]
-                    ]
+                    ],
+                    "faces": {
+                        "npc: You've brought me everything I need! I am saved! Thank you!": "happy",
+                        "player: So do I get to go to the Duke's Party?": "happy",
+                        "npc: I'm afraid not, only the big cheeses get to dine with the Duke.": "sad",
+                        "player: Well, maybe one day I'll be important enough to sit on the Duke's table.": "neutral",
+                        "npc: Maybe, but I won't be holding my breath.": "neutral"
+                    }
                 },
                 {
                     "stages": [50],

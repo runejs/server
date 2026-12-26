@@ -9,6 +9,7 @@ import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { setPhase } from '@plugins/combat/core/boss';
+import { endFightsWith } from '@plugins/combat/core/call-off';
 import { startCombat } from '@plugins/combat/core/combat-loop';
 import { combatStateOf, forgetAttackers, setHitpoints } from '@plugins/combat/core/combat-state';
 import { mayAttackNpc } from '@plugins/combat/core/npc-rules';
@@ -84,16 +85,6 @@ const everyBlowLands: combatModifierActionHandler = action => {
     }
 };
 
-const endFightsWith = (npc: Npc): void => {
-    for (const attacker of combatStateOf(npc).attackers.keys()) {
-        const theirs = combatStateOf(attacker);
-        if (theirs.target === npc) {
-            theirs.target = null;
-        }
-    }
-    forgetAttackers(npc);
-};
-
 const fall = async (npc: Npc, { falling, fallen }: Support): Promise<void> => {
     const standing = npc.key;
     const { instance } = npc;
@@ -110,6 +101,7 @@ const struck: npcDefeatActionHandler = ({ npc, spare }) => {
     spare();
     setHitpoints(npc, 1);
     endFightsWith(npc);
+    forgetAttackers(npc);
     const support = SUPPORTS[npc.key];
     if (support) {
         void fall(npc, support);

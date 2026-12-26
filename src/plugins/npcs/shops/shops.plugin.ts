@@ -39,14 +39,17 @@ const keyShown = (player: Player, npc: Npc): string => player.getMorphedNpcDetai
 /** Keepers who sell to nobody before a quest is done, or without an item it gives, and what they show or say instead. */
 const questFirst = data.questFirst as unknown as Record<
     string,
-    { quest: string; item?: string; message?: string; says?: string } | undefined
+    { quest: string; item?: string; message?: string; says?: string; shutWithoutIt?: boolean } | undefined
 >;
 
-/** The keeper's refusal, if the player has yet to earn their custom. A quest not on the server yet keeps nobody out (MF-37). */
+/** The keeper's refusal, if the player has yet to earn their custom. A quest not on the server yet keeps nobody out (MF-37), but where said. */
 const refusal = (player: Player, keeper: string) => {
     const wants = questFirst[keeper];
-    if (!wants || findQuest(wants.quest) === null) {
+    if (!wants) {
         return undefined;
+    }
+    if (findQuest(wants.quest) === null) {
+        return wants.shutWithoutIt ? wants : undefined;
     }
     const earned = wants.item ? player.inventory.has(wants.item) : questStageReached(questProgressOf(player, wants.quest), 'complete');
     return earned ? undefined : wants;

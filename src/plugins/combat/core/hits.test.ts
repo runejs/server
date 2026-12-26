@@ -2,7 +2,7 @@ import { DamageType } from '@engine/world/actor/update-flags';
 import { flushPromises, playTick } from '@engine/world/actor/utils/_testing';
 import { createCombatActor } from './_testing';
 import { combatStateOf, hitpointsOf, inCombat } from './combat-state';
-import { type PendingHit, land, queueHit, showBlock } from './hits';
+import { type DamageOptions, type PendingHit, dealDamage, land, queueHit, showBlock } from './hits';
 import { HITPOINTS_REGENERATION_TICKS, restartHitpointsRegeneration } from './regeneration';
 
 jest.mock('@engine/world', () => ({ activeWorld: { findPlayer: () => null } }));
@@ -31,6 +31,26 @@ describe('a blow of an NPC whose blows put nobody in combat', () => {
         expect(combatStateOf(player.actor).damageLog.get(monster.actor)).toBe(2);
         expect(inCombat(player.actor)).toBe(fighting);
         expect(combatStateOf(player.actor).attackers.has(monster.actor)).toBe(fighting);
+    });
+});
+
+describe("damage that is nobody's", () => {
+    const toldOf = async (options: DamageOptions) => {
+        const player = createCombatActor('player');
+        const { actor } = player;
+        actor.skills.setLevel('hitpoints', 5);
+        dealDamage(actor, options);
+        await player.advance(1);
+        const [[, { hit, source }]] = (actor.actionPipeline.call as jest.Mock).mock.calls.filter(([event]) => event === 'combat_hit');
+        return { blow: !!hit.unowned, source, fighting: inCombat(actor) };
+    };
+
+    it.each<[string, DamageOptions, boolean]>([
+        ["a thing's blow that takes nothing", { damage: 0, unowned: true }, true],
+        ['poison that takes nothing', { damage: 0, kind: 'poison' }, false],
+        ['a hazard that does not say it is a blow', { damage: 0 }, false],
+    ])('%s: told as a blow only when it is one, and never a fight', async (_, options, blow) => {
+        expect(await toldOf(options)).toEqual({ blow, source: null, fighting: false });
     });
 });
 

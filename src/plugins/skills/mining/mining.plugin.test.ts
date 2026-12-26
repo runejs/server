@@ -4,6 +4,7 @@ import { turnClock } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { showStage } from '@plugins/objects/staged-object';
 import type { LandscapeObject } from '@runejs/filestore';
+import { FULL_PACK_SOUND } from '../full-pack';
 import * as chance from './chance';
 import { MINING_MESSAGES, MINING_SOUNDS, PROSPECT_MESSAGES } from './mining.constants';
 import mining from './mining.plugin';
@@ -318,12 +319,12 @@ describe('the Rune Essence rock', () => {
 });
 
 describe('refusals', () => {
-    it('says a full inventory in a mesbox, with no sound', async () => {
+    it('says a full inventory in a mesbox, with the sound of a wrong answer', async () => {
         const miner = createMiner({ inventory: [BRONZE], space: false });
         await miner.begin(COPPER);
         await miner.advance(3);
         expect(miner.at('mesbox').map(entry => entry.value)).toEqual(['Your inventory is too full to hold any more copper.']);
-        expect(miner.at('sound')).toEqual([]);
+        expect(miner.at('sound').map(entry => entry.value)).toEqual([FULL_PACK_SOUND]);
         expect(miner.ticksOf('message', MINING_MESSAGES.SWING)).toEqual([]);
     });
 

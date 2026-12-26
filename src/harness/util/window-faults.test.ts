@@ -1,6 +1,15 @@
 import { InterfaceState } from '@engine/interface/interface-state';
 import { OutboundPacketHandler } from '@engine/net/outbound-packet-handler';
-import { WindowWatch, type Windows, asTheWorldsTick, compareWindows, tellWindowFaults, watchWindows, windowFaults } from './window-faults';
+import {
+    WindowWatch,
+    type Windows,
+    asTheWorldsTick,
+    compareWindows,
+    leftOnPurpose,
+    tellWindowFaults,
+    watchWindows,
+    windowFaults,
+} from './window-faults';
 
 jest.mock('@server/game/game-server', () => ({ serverConfig: {} }));
 jest.mock('@engine/config/config-handler', () => ({ widgets: { reportAbuse: 314, welcomeScreen: 378 }, xteaRegions: {} }));
@@ -87,6 +96,28 @@ describe('the windows the server has open, held against those the client shows',
         }
     });
 
+    it('leaves alone a box that a conversation ends with, though the player clicks on before the client has heard', async () => {
+        const { state, shows, ticks } = player();
+        state.openWidget(210, { slot: 'chatbox' });
+        shows({ chatbox: 210 });
+        await ticks(4);
+        // The click on its last page, between two ticks, and the next click after it
+        state.closeWidget('chatbox');
+        state.closeAllSlots();
+        await ticks(1);
+        state.closeAllSlots();
+        shows({});
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: [], lost: [] });
+        // It is named all the same if the client never takes it away
+        state.openWidget(210, { slot: 'chatbox' });
+        shows({ chatbox: 210 });
+        await ticks(4);
+        state.closeAllSlots();
+        await ticks(3);
+        expect(windowFaults()).toEqual({ left: ['210 in chatbox'], lost: [] });
+    });
+
     it("asks the client nothing while the server's windows stay as they are", async () => {
         const { state, asked, ticks } = player();
         await ticks(50);
@@ -150,16 +181,35 @@ describe('the windows the server has open, held against those the client shows',
             }
         });
 
-        it('are a line in its log, and red only when asked for', async () => {
+        it('are a line in its log, and make it red unless a line is all that is asked for', async () => {
             const said = jest.spyOn(process.stdout, 'write').mockReturnValue(true);
             delete process.env.RUNEJS_WINDOW_FAULTS;
             tellWindowFaults();
             expect(said).not.toHaveBeenCalled();
             await found();
-            tellWindowFaults();
+            expect(tellWindowFaults).toThrow('399 in screen: opened by nobody, as the server has it');
             expect(said).toHaveBeenCalledWith('WINDOW LEFT: 399 in screen\n');
-            process.env.RUNEJS_WINDOW_FAULTS = 'red';
-            expect(tellWindowFaults).toThrow('WINDOW LEFT: 399 in screen');
+            process.env.RUNEJS_WINDOW_FAULTS = 'line';
+            expect(tellWindowFaults).not.toThrow();
+        });
+
+        it('say who opened and who shut them', async () => {
+            jest.spyOn(process.stdout, 'write').mockReturnValue(true);
+            const { state, shows, ticks } = player();
+            state.openWidget(94, { slot: 'chatbox' });
+            shows({ chatbox: 94 });
+            await ticks(4);
+            state.closeWidget('chatbox');
+            await ticks(3);
+            const here = 'src/harness/util/window-faults\\.test\\.ts:\\d+';
+            expect(tellWindowFaults).toThrow(new RegExp(`94 in chatbox: opened by ${here}, shut by ${here}`));
+        });
+
+        it('are not told of one that is meant to stay', async () => {
+            leftOnPurpose('399 in screen');
+            await found();
+            expect(windowFaults().left).toEqual([]);
+            expect(tellWindowFaults).not.toThrow();
         });
     });
 });

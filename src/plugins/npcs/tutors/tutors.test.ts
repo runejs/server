@@ -30,6 +30,7 @@ import { craftingTutor } from './crafting-tutor';
 import { fishingTutor } from './fishing-tutor';
 import { claimed, mustWaitToClaim } from './gifts';
 import { glassblower } from './glassblower';
+import { lumbridgeGuide } from './lumbridge-guide';
 import { claimFromMagicTutor, magicTutor } from './magic-tutor';
 import { meleeTutor } from './melee-tutor';
 import { miningTutor } from './mining-tutor';
@@ -54,7 +55,7 @@ const playerAt = (level: number, savedMetadata: Record<string, unknown> = {}) =>
         savedMetadata,
         position: { x: 3216, y: 3238, level: 0 },
         instance: { getTileModifications: () => ({ mods: { worldItems: [] } }) },
-        skills: { get: () => ({ exp: 0 }), getLevelForExp: () => level },
+        skills: { get: () => ({ exp: 0 }), getLevelForExp: () => level, getCombatLevel: () => level },
         sendMessage: jest.fn(),
         removeItem: (slot: number) => inventory.remove(slot),
         giveItem: (item: { itemId: number; amount: number }) => {
@@ -104,6 +105,7 @@ const SCRIPTS = {
     craftingTutor,
     fishingTutor,
     glassblower,
+    lumbridgeGuide,
     magicTutor,
     meleeTutor,
     miningTutor,

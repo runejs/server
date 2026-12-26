@@ -187,5 +187,12 @@ export const monsterOf = (key: string, origins: Origins, examineOf: (id: number)
     };
 };
 
+/**
+ * Whether its numbers make another level than the cache shows. The cache's is of 31 October 2006, so numbers changed since give themselves away by
+ * it; but some of Jagex's own never fitted (the Dagannoth Kings), and those have a reason in known-levels.json.
+ */
+export const offItsLevel = ({ fights, level, statsMake }: Pick<Monster, 'fights' | 'level' | 'statsMake'>): boolean =>
+    fights && level > 0 && statsMake !== level;
+
 /** The values nobody gives it, and for which the game falls back on something. */
 export const missingOf = ({ values }: Monster): Field[] => FIELDS.filter(field => values[field] && values[field]!.is === undefined);
