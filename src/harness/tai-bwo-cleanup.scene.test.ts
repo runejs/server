@@ -9,6 +9,7 @@ import { Scene } from './scene';
 import type { Lockstep } from './time';
 import { clickInView } from './util/click-in-view';
 import { Conversation } from './util/conversation';
+import { SentToPlayer } from './util/sent';
 
 /**
  * Tai Bwo Wannai's cleanup (minigames/tai-bwo-cleanup): from Murcaily's word through the jungle and the fence to his trading sticks and
@@ -141,6 +142,7 @@ describe("Tai Bwo Wannai's cleanup", () => {
         dice.mockImplementation(() => 0.99);
         const roll = jest.requireActual<typeof import('@engine/world/skill-util/stat-random')>('@engine/world/skill-util/stat-random');
         jest.spyOn(roll, 'statRandom').mockReturnValue(true);
+        const sent = new SentToPlayer(self(), scene.world);
         const { exp } = self().skills.woodcutting;
         await click(9010, BUSH, 'Hack');
         const seen = await until('the ground', () => said.length > 0);
@@ -151,6 +153,13 @@ describe("Tai Bwo Wannai's cleanup", () => {
         expect(cuts.slice(1).map((tick, i) => tick - cuts[i])).toEqual([9, 9, 9]);
         expect(!!(await stands(9014, BUSH))).toBe(true);
         expect((await player.look(0)).interfaces.walkable).toBe(FAVOUR);
+        // Down for 149 ticks before the bush is whole again (OSRS, twenty stumps in 1858 and 1102)
+        const shown = (id: number) =>
+            sent.locs.find(({ kind, id: loc, x, y }) => kind === 'set' && loc === id && x === BUSH[0] && y === BUSH[1]);
+        for (let tick = 0; tick < 160 && !shown(9010); tick++) {
+            await time.advance(1);
+        }
+        expect(shown(9010)!.tick - shown(9014)!.tick).toBe(149);
     });
 
     it('has the fence mended with them, a stage each, and Murcaily pays for it', async () => {
