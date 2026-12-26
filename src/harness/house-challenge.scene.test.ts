@@ -1,4 +1,6 @@
 import { gameId } from '@engine/config/item-keys';
+import { SeededRandomSource } from '@engine/util/rng';
+import { Player } from '@engine/world/actor/player/player';
 import { isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { homeOf } from '@plugins/skills/construction/home';
 import { GROUND_PLANE, type OwnedHouse } from '@plugins/skills/construction/owned-house';
@@ -27,7 +29,7 @@ describe("a house's challenge mode", () => {
         demon: { thing: 13378, npc: 3593 },
         skeleton: { thing: 13366, npc: 3581 },
     };
-    const Anim = { pulls: 3611, falls: 1950, lands: 3640, leaps: 3627, caught: 3630 };
+    const Anim = { pulls: 3611, falls: 1950, lands: 3640, leaps: 3627, caught: 3630, entwined: { start: 3634, held: 3636, ends: 3635 } };
 
     let scene: Scene;
     let player: PlayerChannel;
@@ -172,6 +174,93 @@ describe("a house's challenge mode", () => {
             expect(did(wanted)).toBe(true);
         }
         played.mockRestore();
+    }, 600_000);
+
+    it('has a vine that holds whom it catches for eight ticks, and tries them again four later', async () => {
+        const { pieces } = house().rooms.find(({ kind }) => kind === 'corridor')!;
+        const { self } = guest;
+        // Whoever fails every roll
+        const dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.9999);
+        self.skills.setLevel('agility', 1);
+        const { start, held, ends } = Anim.entwined;
+        // By the world's own clock, from the tick it springs in: that may be while they are still being put there
+        let sprang: number | undefined;
+        const since = (): number => scene.world.currentTick - sprang!;
+        const did: string[] = [];
+        const played = jest.spyOn(self, 'playAnimation').mockImplementation(animation => {
+            if (animation === start) {
+                sprang ??= scene.world.currentTick;
+            }
+            if (sprang !== undefined) {
+                did.push(`${animation}@${since()}`);
+            }
+        });
+        const stopped = jest
+            .spyOn(self, 'stopAnimation')
+            .mockImplementation(() => void (sprang !== undefined && did.push(`ended@${since()}`)));
+        // At the end of which tick they may go: their first step is in the next
+        let free: number | undefined;
+        const ticked = jest.spyOn(self, 'reset').mockImplementation(async function (this: Player) {
+            if (sprang !== undefined && !self.delayManager.isDelayed()) {
+                free ??= since();
+            }
+            return Player.prototype.reset.call(self);
+        });
+        try {
+            pieces.trap_1 = 'tangle_vine';
+            await guest.standIn(Below.corridor, { x: 3, y: 5 });
+            await guest.until(() => sprang !== undefined && since() >= 12, 30);
+            expect(did).toEqual([`${start}@0`, ...[1, 2, 3, 4].map(at => `${held}@${at}`), `${ends}@5`, 'ended@8', `${start}@12`]);
+            expect(free).toBe(8);
+        } finally {
+            [dice, played, stopped, ticked].forEach(spy => spy.mockRestore());
+            pieces.trap_1 = 'man_trap';
+            self.skills.setLevel('agility', 99);
+        }
+        // Off it, and out of what it began last
+        await guest.standIn(Below.corridor, { x: 3, y: 6 });
+        await time.advance(10);
+    }, 600_000);
+
+    it('has a hole that swallows whom it catches: not to be seen from the third tick till they lie in the oubliette in the fifth', async () => {
+        const { pieces } = house().rooms.find(({ kind }) => kind === 'corridor')!;
+        const { self } = guest;
+        const dice = jest.spyOn(SeededRandomSource.prototype, 'next').mockReturnValue(0.9999);
+        self.skills.setLevel('agility', 1);
+        let sprang: number | undefined;
+        const did: string[] = [];
+        const does = (what: string): void => {
+            if (sprang !== undefined) {
+                did.push(`${what}@${scene.world.currentTick - sprang}`);
+            }
+        };
+        const played = jest.spyOn(self, 'playAnimation').mockImplementation(animation => {
+            if (animation === Anim.falls) {
+                sprang ??= scene.world.currentTick;
+            }
+            does(String(animation));
+        });
+        const stopped = jest.spyOn(self, 'stopAnimation').mockImplementation(() => does('ended'));
+        const looks = jest.spyOn(self, 'setUnseen');
+        looks.mockImplementation(unseen => {
+            does(unseen ? 'gone' : 'seen');
+            Player.prototype.setUnseen.call(self, unseen);
+        });
+        try {
+            pieces.trap_1 = 'teleport_trap';
+            await guest.standIn(Below.corridor, { x: 3, y: 5 });
+            await guest.until(() => did.includes(`${Anim.lands}@5`), 30);
+            expect(did.slice(0, 5)).toEqual([`${Anim.falls}@0`, 'ended@3', 'gone@3', 'seen@5', `${Anim.lands}@5`]);
+            expect(homeOf(self)!.roomOf(self.position)?.kind).toBe('oubliette');
+        } finally {
+            [dice, played, stopped, looks].forEach(spy => spy.mockRestore());
+            pieces.trap_1 = 'man_trap';
+            self.skills.setLevel('agility', 99);
+        }
+        expect(self.unseen).toBe(false);
+        await guest.standIn(Below.corridor, { x: 3, y: 6 });
+        heal();
+        await time.advance(3);
     }, 600_000);
 
     it('has a door that is locked to a guest till they force it, and open to its owner', async () => {
