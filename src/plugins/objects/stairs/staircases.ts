@@ -27,7 +27,7 @@ export const STAIRCASE_IDS = [
     1722, 1723, 1725, 1726, 1736, 1737, 1742, 2522, 2523, 2539, 2540, 4568, 4569, 4570, 4620, 4622, 4625, 4626, 1743, 1744, 1738, 1739,
     1733, 1734, 1740, 2316, 2616, 2617, 7056, 7057, 9470, 9471, 9582, 9584, 11498, 11499, 11511, 12536, 12537, 12538, 11724, 11725, 11729,
     5094, 5096, 5097, 5098, 11731, 11732, 11733, 11734, 11735, 11736, 11737, 16173, 17143, 17155, 4493, 4494, 4495, 4496, 10525, 10526,
-    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281,
+    11888, 11889, 11890, 14735, 14736, 14737, 1728, 1729, 5262, 5263, 5280, 5281, 10771, 10773, 10775, 10776,
 ];
 
 /**
@@ -38,6 +38,11 @@ export const STAIRCASE_IDS = [
 export const STRAIGHT_UP_OR_DOWN_IDS = [1738, 1739, 1740];
 
 export const STAIRCASES: Staircase[] = [
+    // The Mage Training Arena's two: the western one recorded (OSRS 1757 t16788 and t16845), the eastern the Shortest Path data's
+    { id: 10775, at: [3357, 3306, 0], to: [3357, 3307, 1], where: 'the Mage Training Arena, west - level 0' },
+    { id: 10776, at: [3357, 3306, 1], to: [3360, 3306, 0], where: 'the Mage Training Arena, west - level 1' },
+    { id: 10771, at: [3367, 3306, 0], to: [3369, 3307, 1], where: 'the Mage Training Arena, east - level 0' },
+    { id: 10773, at: [3367, 3306, 1], to: [3366, 3306, 0], where: 'the Mage Training Arena, east - level 1' },
     // The Ectofuntus: up to its bone grinder, and round and down to the pool of ectoplasm. Recorded (OSRS 1846 t6117 and t6171,
     // 377 t21, t57, t992 and t1009), but for the topmost flight, which is the Shortest Path data's, as are all of these
     { id: 5280, at: [3666, 3518, 0], by: { dx: 0, dy: 5, dlevel: 1 }, where: 'the Ectofuntus - level 0' },

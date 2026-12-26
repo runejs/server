@@ -6,6 +6,7 @@ import { wrapText } from '@engine/util/strings';
 import type { Player } from '@engine/world/actor/player/player';
 import { getItemFromContainer } from '@engine/world/items/item-container';
 import * as data from '../../../data/config/destroy-lines.json';
+import { itemDestroyed } from './item-rules';
 
 /**
  * Destroy, which quest items and the like have in place of Drop: the 435 cache's box asks, says how to get the item back, and
@@ -58,6 +59,7 @@ const answer: widgetInteractionActionHandler = ({ player, childId }) => {
     player.inventory.remove(about.slot);
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, about.slot, null);
     player.playSound(DESTROY_SOUND);
+    itemDestroyed(player, about.itemId);
 };
 
 const plugin: ContentPlugin = {

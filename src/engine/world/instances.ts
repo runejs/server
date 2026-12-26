@@ -300,11 +300,14 @@ export class WorldInstance {
     }
 
     /**
-     * Removes a world item from the view of the players in this instance whose client draws its tile.
+     * Removes a world item from the view of the players in this instance whose client draws its tile: of its owner alone while it is
+     * theirs alone, for the client is told only of an item's id, and another's of the same kind may lie on the tile.
      * @param worldItem The world item that was removed.
      */
     public worldItemRemoved(worldItem: WorldItem): void {
-        this.playersSyncedWith(worldItem.position).forEach(player => player.outgoingPackets.removeWorldItem(worldItem, worldItem.position));
+        this.playersSyncedWith(worldItem.position)
+            .filter(player => !worldItem.owner || worldItem.owner.equals(player))
+            .forEach(player => player.outgoingPackets.removeWorldItem(worldItem, worldItem.position));
     }
 
     /**

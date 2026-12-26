@@ -8,12 +8,14 @@ import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { activeWorld } from '@engine/world';
 import { type Player, SidebarTab } from '@engine/world/actor/player/player';
+import type { Position } from '@engine/world/position';
 import { type CombatSpell, canCast, consumeRunes, runesSpent } from '@plugins/combat/core/spells';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { pickupRefused, staysWithPlayer } from '@plugins/items/item-rules';
 import { isTrailItem } from '@plugins/minigames/treasure-trails/scrolls';
 import { displayTeaGuarded } from '@plugins/npcs/varrock/display-tea';
 import * as data from '../../../../data/config/utility-spells.json';
+import { type Grab, grabTakenOver } from './telegrab-rules';
 
 /**
  * The standard spellbook's spells that are not for fighting: alchemy, enchanting jewellery, Superheat Item,
@@ -250,6 +252,37 @@ const TELEGRAB_RANGE = 10;
  */
 const GRAB_HEARD = { radius: 10, delay: 3 };
 
+/** Casts the grab at a tile, for its runes; gives how many client cycles it is on its way there. It is heard there after `heardAfter` ticks. */
+const sendGrab = (player: Player, spell: UtilitySpell, to: Position, heardAfter?: (cycles: number) => number): number => {
+    const look = show.telegrab;
+    // The cast stops the walk the client set out on towards the item (2004Scape's p_stopaction)
+    player.walkingQueue.clear();
+    consumeRunes(player, asCast(spell));
+    castLook(player, look.animation, look.graphic, look.sound);
+    // 2004Scape's coord_projectile(…, 35, 0, 48, 16, -2, 64, 10): leaves after 48 cycles, ten a tile in flight
+    const distance = Math.max(Math.abs(to.x - player.position.x), Math.abs(to.y - player.position.y));
+    const duration = 48 + (-2 + distance * 10);
+    const { radius, delay } = GRAB_HEARD;
+    activeWorld.playLocationSound(to, player.instance.instanceId, look.hitSound, 1, radius, radius, heardAfter?.(duration) ?? delay);
+    for (const viewer of activeWorld.findNearbyPlayers(player.position, 32, player.instance.instanceId)) {
+        viewer.outgoingPackets.sendProjectile(
+            player.position,
+            to.x - player.position.x,
+            to.y - player.position.y,
+            look.projectile,
+            35,
+            0,
+            duration,
+            0,
+            48,
+            16,
+            64,
+        );
+        viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
+    }
+    return duration;
+};
+
 /** Telekinetic Grab: the spell flies to the item and brings it back, if it is still there when it lands. */
 const telegrab =
     (spell: UtilitySpell) =>
@@ -269,39 +302,17 @@ const telegrab =
         if (isTrailItem(worldItem.itemId) && pickupRefused(player, worldItem)) {
             return;
         }
-        const to = worldItem.position;
+        const cast: Grab['cast'] = heardAfter => sendGrab(player, spell, worldItem.position, heardAfter);
+        if (grabTakenOver(player, worldItem, { cast, experience: spell.experience })) {
+            return;
+        }
         const details = findItem(worldItem.itemId);
         if (player.inventory.isFull() && !(details?.stackable && player.inventory.has(worldItem.itemId))) {
             player.sendMessage("You don't have enough inventory space to hold that item.");
             return;
         }
-        const look = show.telegrab;
-        // The cast stops the walk the client set out on towards the item (2004Scape's p_stopaction); the runes go now,
-        // the XP when the spell lands (its give_spell_xp after the p_delay)
-        player.walkingQueue.clear();
-        consumeRunes(player, asCast(spell));
-        castLook(player, look.animation, look.graphic, look.sound);
-        const { radius, delay } = GRAB_HEARD;
-        activeWorld.playLocationSound(to, player.instance.instanceId, look.hitSound, 1, radius, radius, delay);
-        // 2004Scape's coord_projectile(…, 35, 0, 48, 16, -2, 64, 10): leaves after 48 cycles, ten a tile in flight
-        const distance = Math.max(Math.abs(to.x - player.position.x), Math.abs(to.y - player.position.y));
-        const duration = 48 + (-2 + distance * 10);
-        for (const viewer of activeWorld.findNearbyPlayers(player.position, 32, player.instance.instanceId)) {
-            viewer.outgoingPackets.sendProjectile(
-                player.position,
-                to.x - player.position.x,
-                to.y - player.position.y,
-                look.projectile,
-                35,
-                0,
-                duration,
-                0,
-                48,
-                16,
-                64,
-            );
-            viewer.outgoingPackets.sendStationaryGraphic(to, look.impact, 0, duration);
-        }
+        // The runes go now, the XP when the spell lands (2004Scape's give_spell_xp after the p_delay)
+        sendGrab(player, spell, worldItem.position);
         try {
             await player.delayManager.scriptDelay(2);
         } catch {
