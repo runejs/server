@@ -74,6 +74,9 @@ const TALKS: [string | string[], npcInteractionActionHandler][] = [
     ['rs:kamfreena', talkToKamfreena],
 ];
 
+/** Their talk gives way to any quest that speaks through them. */
+const BEHIND_QUESTS = { mayPass: true, priority: -20 };
+
 export default {
     pluginId: 'rs:warriors_guild',
     hooks: [
@@ -102,13 +105,21 @@ export default {
             scriptArriveDelay: true,
             handler: pushHeavyDoor,
         },
-        ...TALKS.map(([npcs, handler]) => ({ type: 'npc_interaction' as const, npcs, options: 'talk-to', walkTo: true, handler })),
+        ...TALKS.map(([npcs, handler]) => ({
+            type: 'npc_interaction' as const,
+            npcs,
+            options: 'talk-to',
+            walkTo: true,
+            ...BEHIND_QUESTS,
+            handler,
+        })),
         {
             type: 'npc_interaction',
             npcs: 'rs:jade',
             options: 'talk-to',
             walkTo: true,
             approachRange: ACROSS_THE_BOOTH,
+            ...BEHIND_QUESTS,
             handler: talkToJade,
         },
         {
