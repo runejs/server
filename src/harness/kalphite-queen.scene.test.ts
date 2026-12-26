@@ -16,6 +16,8 @@ import { Scene } from './scene';
  */
 const PLAYER = { x: 3472, y: 9490, level: 0 };
 const BESIDE = { x: 3474, y: 9490, level: 0 };
+/** Her second form's number. */
+const SECOND_FORM = 1160;
 const queen = (): Npc =>
     activeWorld.npcList.find(npc => npc?.exists && npc.key.startsWith('rs:kalphite_queen') && npc.key !== 'rs:kalphite_queen:1159')!;
 
@@ -98,11 +100,13 @@ describe('the Queen brought down', () => {
     let after: { key: string; hitpoints: number };
     let back: string | undefined;
     let dropped: { first: number; second: number };
+    /** What the client draws her second form doing, on each tick that it was told something of her. */
+    const drawn: { told: number; draws: number | null | undefined }[] = [];
 
     beforeAll(async () => {
         scene = await Scene.create({ seed: 563, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: PLAYER, skills: { hitpoints: 99, defence: 99 }, settings: { autoRetaliateEnabled: false } });
-        const { time } = await scene.begin();
+        const { player, time } = await scene.begin();
         const me = scene.world.findPlayer(scene.username)!;
         me.skills.setLevel('hitpoints', 3000);
         const her = queen();
@@ -111,7 +115,16 @@ describe('the Queen brought down', () => {
         const drops = jest.spyOn(her.instance, 'spawnWorldItem');
         // A blow that empties her first form, as a player's would
         queueHit(her, { source: me, damage: hitpointsOf(her), kind: 'hit', delay: 0 });
-        seen = (await time.advance(30)).observations;
+        seen = [];
+        for (let tick = 0; tick < 30; tick++) {
+            const { observations } = await time.advance(1);
+            seen.push(...observations);
+            const told = observations.filter(o => o.type === 'npc.animation' && Number(o.id) === SECOND_FORM).at(-1);
+            if (told) {
+                const her = (await player.look(12)).entities.find(({ type, id }) => type === 'npc' && id === SECOND_FORM);
+                drawn.push({ told: Number(told.animation), draws: her?.animation });
+            }
+        }
         after = { key: her.key, hitpoints: hitpointsOf(her) };
         const first = drops.mock.calls.length;
         // And her second
@@ -137,6 +150,14 @@ describe('the Queen brought down', () => {
         const heard = (sound: number) => seen.find(o => o.type === 'message.PlaySoundAtPosition' && o.soundId === sound)?.tick;
         expect(heard(564)).toBe(died);
         expect(heard(552)).toBe(died + 4);
+    });
+
+    it('is seen to rise and to attack: the death she lies in is over for the client', () => {
+        expect(drawn[0]).toEqual({ told: 1181, draws: 1181 });
+        expect(drawn.length).toBeGreaterThan(1);
+        for (const { told, draws } of drawn) {
+            expect(draws).toBe(told);
+        }
     });
 
     it('attacks again fourteen ticks after rising', () => {

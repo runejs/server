@@ -467,6 +467,18 @@ export class Npc extends Actor {
     }
 
     /**
+     * Has every client see it as another NPC, come in the coming tick to where this one was: with nothing left of a movement it was
+     * in, which a client keeps even through a change of form ({@link transformInto}) and leaves for none that counts for less. To the
+     * server it stays who it is, with its wounds, whoever gave them, and its respawn.
+     */
+    public comesAnew(): void {
+        if (activeWorld.renumberNpc(this)) {
+            // To a client one goes and one comes, as when it is moved
+            this.metadata.teleporting = true;
+        }
+    }
+
+    /**
      * Forces the Npc to speak the given message to the open world.
      * @param message The message for the Npc to say.
      */
