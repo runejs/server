@@ -135,9 +135,6 @@
     "quest: Fairytale I - Growing Pains": {
         "37_68 Zanaris": ["rs:baby_tanglefoot","rs:baby_tanglefoot:3320","rs:fungi:3345"]
     },
-    "quest: Family Crest": {
-        "42_151 Witchaven's dungeon": ["object 2099","rs:hellhound","rs:ogre"]
-    },
     "quest: Fishing Contest": {
         "44_154 under White Wolf Mountain": ["rs:captain_ninto","rs:dwarf:120","rs:holoy"]
     },

@@ -58,6 +58,21 @@ describe('an object that goes through stages', () => {
         expect([stageStillThere(instance, rock), stageStillThere(instance, as(4028))]).toEqual([true, false]);
     });
 
+    it('is the map’s own again when it is changed back, and no wait of before touches it', async () => {
+        void showStage(instance, rock, 4028, 39);
+        await pass(10);
+        void showStage(instance, as(4028), 4027, 39);
+        expect([hidden, spawned]).toEqual([[], []]);
+        expect(stageStillThere(instance, rock)).toBe(true);
+        await pass(5);
+        void showStage(instance, rock, 4028, 39);
+        // The first wait would have ended here
+        await pass(30);
+        expect([hidden, spawned]).toEqual([[4027], [4028]]);
+        await pass(9);
+        expect([hidden, spawned]).toEqual([[], []]);
+    });
+
     it('can go through its stages again', async () => {
         void showStage(instance, rock, 4028, 9);
         await pass(9);

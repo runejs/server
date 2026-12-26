@@ -230,6 +230,13 @@
         "player: Huh?": ["quiz", "3209 t10548"],
         "npc: It's a teleport machine.": ["happy", "3209 t10549"]
     },
+    "family-crest/boot.ts": {
+        "player: Hello short person.": ["neutral", "3241 t8021"],
+        "player: Why are you called Boot?": ["quiz", "3241 t8026"],
+        "npc: I'm called Boot, because when I was very young, I used to sleep, in a large boot.": ["neutral", "3241 t8027"],
+        "player: Yeah, great, I didn't want your life story.": ["neutral", "3241 t8028"],
+        "npc: Hello tall person.": ["neutral", "3241 t8018"]
+    },
     "fight-arena/khazard-barman.ts": {
         "player: Hello.": ["neutral", "1694 t6292"],
         "npc: Hi, what can I get you? We have a range of quality brews.": ["happy", "1694 t6294"]
