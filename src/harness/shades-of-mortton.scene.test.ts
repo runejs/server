@@ -188,7 +188,7 @@ describe("Shades of Mort'ton", () => {
             expect(talk).toContain('Yes I have actually!');
             expect(talk).toContain('Razmire takes two Shade remains.');
             expect([stage(), walker.count('rs:loar_remains')]).toEqual([45, 3]);
-            expect(walker.me.interfaceState.findWidget('screen')).not.toBeNull();
+            expect(said(await walker.screen())).toContain('Razmire Builders Merchants.');
             await walker.closeScreen();
             walker.me.giveItem({ itemId: gameId('rs:coins'), amount: 50_000 });
 
