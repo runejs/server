@@ -5,6 +5,7 @@ import type { EquipmentSlot } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { afterTheGesture } from '@plugins/objects/furniture/after-the-gesture';
 import { showLocAs } from '@plugins/quests/personal-locs';
@@ -109,7 +110,7 @@ export const searchCoffin: objectInteractionActionHandler = async ({ player }) =
 };
 
 const CHEST = { shut: 1994, open: 1995, opens: 536, shuts: 535 };
-const CHEST_STAYS_OPEN = 300;
+const CHEST_STAYS_OPEN = standsFor(300);
 
 /** By the hand first and the lid a tick later, like any chest's; open for whoever opens it alone. */
 export const openChest: objectInteractionActionHandler = ({ player, object }) =>
