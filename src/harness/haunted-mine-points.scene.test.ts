@@ -2,7 +2,6 @@ import { update } from '@plugins/quests/haunted-mine/stages';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { SentToPlayer } from './util/sent';
 import { Walker } from './util/walker/walker';
 
@@ -27,7 +26,8 @@ describe('Haunted Mine: the points wrong', () => {
     let player: PlayerChannel;
     let time: Lockstep;
     let walker: Walker;
-    let journal: Entry[];
+    /** What the player is told, by the clock of what is sent: the journal counts what comes between two ticks to the coming one. */
+    const lines: { tick: number; line: string }[] = [];
     let sent: SentToPlayer;
 
     beforeAll(async () => {
@@ -35,7 +35,11 @@ describe('Haunted Mine: the points wrong', () => {
         scene.placePlayer({ at: { x: 2769, y: 4521 }, skills: { hitpoints: 99, defence: 99 }, quests: { 'rs:haunted_mine': 4 } });
         ({ player, time } = await scene.begin());
         walker = new Walker(scene, player, time);
-        journal = keepJournal(walker.me);
+        const { sendMessage } = walker.me;
+        walker.me.sendMessage = (said, ...rest) => {
+            [said].flat().forEach(line => lines.push({ tick: scene.world.currentTick, line }));
+            return sendMessage.call(walker.me, said, ...rest);
+        };
         sent = new SentToPlayer(walker.me, scene.world);
     }, 240_000);
 
@@ -53,7 +57,7 @@ describe('Haunted Mine: the points wrong', () => {
         sent.cameraResets.splice(0);
         sent.sounds.splice(0);
         sent.locs.splice(0);
-        journal.splice(0);
+        lines.splice(0);
         await player.click(`widget:${(BOARD << 16) | START}`);
         const boards: number[] = [];
         for (let tick = 0; tick < 14; tick++) {
@@ -72,7 +76,7 @@ describe('Haunted Mine: the points wrong', () => {
             boards: boards.map(since).filter(tick => tick > 0),
             soundsOf: (id: number) => sent.sounds.filter(sound => sound.id === id).map(({ tick }) => since(tick)),
             carts: sent.locs.filter(({ id, kind }) => id === FLOODED_CART && kind === 'set').map(({ tick, x, y }) => [since(tick), x, y]),
-            said: (line: string) => ticksOf(journal, 'line', line).map(since),
+            said: (line: string) => lines.filter(each => each.line === line).map(({ tick }) => since(tick)),
             fungus,
         };
     };
