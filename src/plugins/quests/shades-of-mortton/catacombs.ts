@@ -3,12 +3,16 @@ import type { ObjectInteractionAction } from '@engine/action/pipe/object-interac
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
+import { isDying } from '@plugins/combat/core/combat-state';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { waitsThere } from '@plugins/quests/waits-there';
 import { KEYS, METALS, TRIMS, keyOf } from './chests';
 import { stateOf } from './stages';
 
-/** The ways into and about the shades' catacombs: mortton_catacombs.rs2. Its messages are on films of 25 July 2006 and 26 May 2007 too. */
+/**
+ * The ways into and about the shades' catacombs: mortton_catacombs.rs2, and OSRS 1858, t15238 to 15304. Its messages are on films of 25 July 2006
+ * and 26 May 2007 too. Old School shows no leaf at the doors within, where Lost City and the 435 have one.
+ */
 const ENTRANCE = { left: { id: 4132, open: 4134 }, right: { id: 4133, open: 4135 } } as const;
 export const ENTRANCES = [ENTRANCE.left.id, ENTRANCE.right.id];
 const LEFT_AT = new Position(3485, 3320, 0);
@@ -37,6 +41,8 @@ export const goesIn = async ({ player }: ObjectInteractionAction | ItemOnObjectA
     }
     player.sendMessage('You use your Shade key to unlock the door.');
     player.playAnimation(REACHES);
+    // Heard as it is unlocked, and not only when it stays shut (t15240)
+    player.playSound('rs:sound/locked');
     if (!(await waitsThere(player, 0))) {
         return;
     }
@@ -59,7 +65,11 @@ const goesOut = async (player: Player): Promise<void> => {
     if (!player.position.equals(WAY_OUT)) {
         player.walkingQueue.clear();
         player.walkingQueue.add(WAY_OUT.x, WAY_OUT.y);
-        await activeWorld.ticks(1);
+    }
+    // The script waits for the step, whether there is one to take or not
+    await activeWorld.ticks(1);
+    if (!player.inWorld || isDying(player) || !player.position.equals(WAY_OUT)) {
+        return;
     }
     player.sendMessage('You make your way back out of the Shade tombs.');
     player.teleport(OUTSIDE);

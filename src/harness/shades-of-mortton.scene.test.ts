@@ -8,7 +8,7 @@ import { serverConfig } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
-import { type Entry, keepJournal, ticksOf } from './util/journal';
+import { type Entry, keepJournal, lastOf, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
 
 /**
@@ -25,7 +25,7 @@ describe("Shades of Mort'ton", () => {
     const ULSQUIRE = /ulsquire/i;
     const TEMPLE = { x: 3506, y: 3312 };
     const Seq = { hands: 832, mixes: 363, lights: 733 };
-    const Sound = { grind: 2608, pours: 1772, brick: 1768, logs: 1771, pick: 2581, lit: 2596, puff: 1930 };
+    const Sound = { grind: 2608, pours: 1772, brick: 1768, logs: 1771, pick: 2581, lit: 2596, puff: 1930, locked: 2402, doors: 71 };
     const COMPLETE_JINGLE = 154;
     const ALTAR_AT = { x: 3506, y: 3316 };
     const PYRE = { x: 3507, y: 3276 };
@@ -348,9 +348,19 @@ describe("Shades of Mort'ton", () => {
             await walker.use('Wooden doors', 'Open');
             expect(heard('The door seems locked. Perhaps you need a key.')).toHaveLength(1);
             gives('rs:bronze_key_red');
+            journal.splice(0);
             await walker.use('Wooden doors', 'Open');
             expect(walker.at).toEqual({ x: 3493, y: 9725, level: 0 });
+            // OSRS 1858, t15240 to 15242
+            const [unlocked] = heard('You use your Shade key to unlock the door.');
+            expect(ticksOf(journal, 'sound', Sound.locked)).toEqual([unlocked]);
+            expect(ticksOf(journal, 'sound', Sound.doors)).toEqual([unlocked + 1]);
+            expect(lastOf(journal, 'step')).toBeLessThan(unlocked + 1);
+            const stands = watchesOpenChest();
             await walker.use('Bronze Chest', 'Open', { near: { x: 3475, y: 9726 } });
+            await walker.step(5);
+            // And t15278 to 15282
+            expect(stands).toEqual([stands[0], stands[0] + 4]);
             const found = said(await walker.outcome([], 4));
             expect(walker.count('rs:bronze_key_red')).toBe(0);
             expect(found + JSON.stringify(walker.chat)).toMatch(/doses of swamp paste/);
@@ -361,6 +371,21 @@ describe("Shades of Mort'ton", () => {
         PLAY,
     );
 
+    /** The world's ticks in which the open chest is put down and taken away, from now on. */
+    const watchesOpenChest = (): number[] => {
+        const seen: number[] = [];
+        const { instance } = walker.me;
+        for (const name of ['spawnGameObject', 'despawnGameObject'] as const) {
+            const method = instance[name].bind(instance);
+            instance[name] = (object: Parameters<typeof method>[0]) => {
+                if (object.objectId === 4131) {
+                    seen.push(scene.world.currentTick);
+                }
+                return method(object);
+            };
+        }
+        return seen;
+    };
     const heightAt = (x: number, y: number): number => templeIn(walker.me.instance).heights[placeOf({ x, y })];
     const waitsUntilOr = async (isSo: () => boolean, ticks: number) => {
         for (let tick = 0; tick < ticks && !isSo(); tick++) {

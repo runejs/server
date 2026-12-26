@@ -6,13 +6,15 @@ import { randomBetween } from '@engine/util/rng';
 import { dialogue } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
-import { standsFor } from '@engine/world/script-length';
 import { dropMaker } from '@plugins/combat/core/drop-makers';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { showStage } from '@plugins/objects/staged-object';
 import * as chests from '../../../../data/config/shade-chests.json';
 
-/** The chests of the shades' catacombs, each for a key of its own, which is used up: mortton_catacombs.rs2. */
+/**
+ * The chests of the shades' catacombs, each for a key of its own, which is used up: mortton_catacombs.rs2, and one opened in OSRS 1858, t15273
+ * to 15298.
+ */
 export const METALS = ['bronze', 'steel', 'black', 'silver'] as const;
 export type Metal = (typeof METALS)[number];
 /** The five trims of a key, the first of which finds the poorest things. */
@@ -24,7 +26,8 @@ export const KEYS = METALS.flatMap(metal => TRIMS.map(trim => keyOf(metal, trim)
 
 const FIRST_CHEST = 4111;
 const OPEN_CHEST = 4131;
-const OPEN_FOR = standsFor(4);
+/** t15278 to 15282: as many as Lost City has. */
+const OPEN_FOR = 4;
 
 export const CHESTS = METALS.flatMap((metal, kind) =>
     TRIMS.map((trim, nth) => ({ objectId: FIRST_CHEST + kind * TRIMS.length + nth, metal, trim })),
