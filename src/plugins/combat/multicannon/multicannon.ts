@@ -214,7 +214,7 @@ export const setUp = async (player: Player): Promise<void> => {
             await activeWorld.ticks(1);
         }
     });
-    if (player.hasLeft || partsOut(player) || !hasRoom(middle) || player.removeFirstItem(gameId(PARTS[0])) === -1) {
+    if (player.hasLeft || isDying(player) || partsOut(player) || !hasRoom(middle) || player.removeFirstItem(gameId(PARTS[0])) === -1) {
         return;
     }
     const at = new Position(middle.x - 1, middle.y - 1, middle.level);
