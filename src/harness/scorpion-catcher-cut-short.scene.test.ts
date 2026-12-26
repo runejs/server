@@ -68,10 +68,11 @@ describe('Scorpion Catcher, cut short', () => {
             .find(tile => pathfinding.canMoveTo(position, tile))!;
         await puts(hero.player, beside);
     };
+    /** Somebody of that name right beside the hero: there are four seers about the village, and `besides` has put him by one. */
     const called =
         (wanted: string) =>
-        ({ name }: EntityView) =>
-            name === wanted;
+        ({ name, at: { x, y } }: EntityView) =>
+            name === wanted && Math.max(Math.abs(x - hero.player.position.x), Math.abs(y - hero.player.position.y)) <= 1;
     const talkToThormac = async (...choices: string[]) => {
         await besides('rs:thormac');
         await hero.clicks('Talk-to', called('Thormac'));
@@ -88,7 +89,7 @@ describe('Scorpion Catcher, cut short', () => {
         await time.advance(1);
         await channel.click(`item:${who.inventory.findIndex(gameId(key))}`, 'Use');
         await time.advance(1);
-        const { ref } = (await channel.look(12)).entities.find(called('Kharid Scorpion'))!;
+        const { ref } = (await channel.look(12)).entities.find(({ name }) => name === 'Kharid Scorpion')!;
         const row = (await channel.menuFor(ref)).menu.find(each => each.option.startsWith('Use'))!;
         await channel.click(ref, row.option);
     };
