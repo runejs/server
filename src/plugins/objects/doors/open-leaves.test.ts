@@ -80,6 +80,11 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     ],
     'quests/fight-arena/arena.ts': [[82, 1532]],
     'quests/fight-arena/khazard-guards.ts': [[81, 1532]],
+    'quests/haunted-mine/crystals.ts': [
+        [4962, 1532],
+        [4963, 1522],
+        [4964, 1523],
+    ],
     'quests/lost-city/way-to-zanaris.ts': [[2406, 10363]],
     'quests/pirates-treasure/food-store.ts': [[2069, 2070]],
     'quests/priest-in-peril/drezels-cell.ts': [[3463, 3464]],
