@@ -36,7 +36,8 @@ const METAL: Gate = {
         { objectId: 1562, x: 2874, y: 2952, orientation: 3 },
         { objectId: 1563, x: 2874, y: 2953, orientation: 1 },
     ],
-    sound: 'rs:sound/grate_open',
+    // Both as recorded (OSRS, 355 t6117 and t6112)
+    sound: 'rs:sound/iron_door_open',
 };
 const WOODEN: Gate = {
     shut: [
@@ -47,7 +48,7 @@ const WOODEN: Gate = {
         { objectId: 2263, x: 2868, y: 2953, orientation: 1 },
         { objectId: 2264, x: 2869, y: 2953, orientation: 1 },
     ],
-    sound: 'rs:sound/door_open',
+    sound: 'rs:sound/gate_open',
 };
 
 const placed = (leaf: Leaf): LandscapeObject => ({ ...leaf, level: 0, type: 0 });

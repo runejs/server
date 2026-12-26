@@ -37,6 +37,38 @@ describe('drop rolls', () => {
     });
 });
 
+describe("the gem table's roll and the ring of wealth", () => {
+    const gems = {
+        'rs:gem_drop_table': {
+            source: 'test',
+            drops: [
+                { itemKey: 'rs:uncut_sapphire', frequency: '32/128', group: 'main' },
+                { itemKey: 'rs:nature_talisman', frequency: '33/128', group: 'main' },
+            ],
+            denserFor: { worn: 'rs:ring_of_wealth', outOf: 65 },
+        },
+    };
+    const dropped = (ring: boolean, part: number, outOf: number) =>
+        rollDrops(
+            [{ table: 'rs:gem_drop_table', frequency: 'always' }],
+            { isItemEquipped: (item: string) => ring && item === 'rs:ring_of_wealth' } as unknown as Player,
+            () => (part + 0.5) / outOf,
+            () => gems,
+        ).map(drop => drop.itemKey);
+
+    it('is out of 128, and half of it nothing, without the ring', () => {
+        const all = Array.from({ length: 128 }, (_, part) => dropped(false, part, 128)[0]);
+        expect([32, 33, 63]).toEqual(
+            ['rs:uncut_sapphire', 'rs:nature_talisman', undefined].map(key => all.filter(one => one === key).length),
+        );
+    });
+
+    it('is out of 65, and never nothing, with it', () => {
+        const all = Array.from({ length: 65 }, (_, part) => dropped(true, part, 65)[0]);
+        expect([32, 33]).toEqual(['rs:uncut_sapphire', 'rs:nature_talisman'].map(key => all.filter(one => one === key).length));
+    });
+});
+
 describe('shared drop tables', () => {
     const killer = {} as Player;
     const tables = {

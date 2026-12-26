@@ -34,8 +34,11 @@ export const playFightSound = (hearers: Actor[], sound: number | undefined, clie
  * The sound of a player's swing: the weapon's own when its config names one, else the style's own (the kick),
  * else the weapon style's sound for the attack type.
  *
- * UNVERIFIED (MT-64), heard in no recording and on no film: a sword's lunge (hacksword_stab), a two-handed sword's smash and lunge
- * (2h_crush, 2h_stab) and a staff's bash (staff_hit); by Lost City 377 and Jagex's names for them.
+ * A staff's bash is newstaff (2555), as OSRS records it, 41 of 41 (dramen staff 3275 t1071, staff of air 73 t2643), and a spear's pound (90 t4304);
+ * Lost City's staff_hit is in no recording. A two-handed sword's smash is 2h_crush, of a warrior who swings one (801 t7042).
+ *
+ * UNVERIFIED (MT-64), heard in no recording and on no film: a sword's lunge (hacksword_stab), by Lost City 377; a spear's swipe, taken to be its
+ * pound's.
  */
 export const swingSoundOf = (player: Player, style: AttackStyle): number | undefined => {
     const weaponSound = wieldedWeapon(player)?.equipmentData?.weaponInfo?.attack_sound;

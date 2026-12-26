@@ -22,6 +22,10 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
         [9039, 9041],
     ],
     'npcs/al-kharid/shantay-pass.plugin.ts': [[2692, 1541]],
+    'npcs/legends-guild/guards.plugin.ts': [
+        [2391, 1562],
+        [2392, 1563],
+    ],
     'npcs/shilo-village/village.plugin.ts': [[2266, 1532]],
     'npcs/zanaris/market-doors.plugin.ts': [
         [12045, 12046],
@@ -29,6 +33,29 @@ const WALKED_THROUGH: Record<string, Leaf[]> = {
     ],
     'objects/doors/brass-key-door.plugin.ts': [[1804, 1532]],
     'objects/doors/jewellers-door.plugin.ts': [[59, 1535]],
+    'objects/doors/quest-doors.plugin.ts': [
+        [2861, 1532],
+        [3747, 1535],
+        [3745, 1532],
+        [3746, 1532],
+        [2032, 2033],
+        [2058, 2059],
+        [2060, 2061],
+        [2526, 2527],
+        [37, 1541],
+        [3391, 3393],
+        [3390, 3392],
+        [94, 1562],
+        [95, 1563],
+        [89, 1562],
+        [90, 1563],
+        [2184, 1532],
+        [2706, 1532],
+        [1991, 1541],
+        [1586, 1588],
+        [3211, 3212],
+        [3209, 3210],
+    ],
     'objects/doors/whistle-door.plugin.ts': [[22, 11445]],
     'objects/dungeon-entrances/taverley-dungeon/jail-and-gate.plugin.ts': [
         [2631, 1541],
@@ -158,6 +185,7 @@ const NOT_LISTED: Record<string, string> = {
 };
 
 const OWN_OPEN_FORM = "Jagex made it an open form with a model of its own, which has the door's Close";
+const TURNED_WALL = "Jagex's own open form of an odd looking wall";
 const NO_SUCH_COLOUR = 'the cache has no open leaf of its colour';
 
 /** Doors whose open leaf looks otherwise, each with why. */
@@ -171,10 +199,16 @@ const OTHERWISE = new Map<string, string>([
     ['11719 11720', OWN_OPEN_FORM],
     ['15056 11617', 'as OSRS records it (cap1694 t4836)'],
     ['59 1535', 'as OSRS records it (cap465 t9419)'],
-    // UNVERIFIED (CQ-90): the colour of these five. A film before 2007 of any of them open, near enough to tell its colour, would settle that one
+    // UNVERIFIED (CQ-90): the colour of these six. A film before 2007 of any of them open, near enough to tell its colour, would settle that one
     ['1805 1535', `${NO_SUCH_COLOUR}; it looks like the jeweller's (59), whose leaf is recorded`],
     ['2025 1535', `${NO_SUCH_COLOUR}; it looks like the jeweller's (59), whose leaf is recorded`],
     ['2557 1541', NO_SUCH_COLOUR],
+    ['3747 1535', `${NO_SUCH_COLOUR}; it looks like the jeweller's (59), whose leaf is recorded`],
+    ['2058 2059', `Jagex's own (mournerquaters_gatelopen), not mirrored as the shut one is`],
+    ['3391 3393', TURNED_WALL],
+    ['3390 3392', TURNED_WALL],
+    ['3211 3212', TURNED_WALL],
+    ['3209 3210', TURNED_WALL],
     ['2607 1563', `${NO_SUCH_COLOUR}; hung on the outer post, as on zmYEl97Smxs (21 July 2006), 1:42`],
     ['2608 1562', `${NO_SUCH_COLOUR}; hung on the outer post, as its other leaf on zmYEl97Smxs`],
     ['3783 3784', 'the cache has one open leaf for the arena, and this door is its mirror image'],

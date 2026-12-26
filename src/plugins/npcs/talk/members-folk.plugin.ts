@@ -1,15 +1,48 @@
 import type { NpcInteractionActionHook } from '@engine/action/pipe/npc-interaction.action';
 import { type DialogueTree, dialogue, execute } from '@engine/world/actor/dialogue';
+import type { Player } from '@engine/world/actor/player/player';
 import { Mood } from '@plugins/quests/mesanim';
 import { plainTalk } from './plain-talk';
 
 /**
  * People about the members' lands with everyday talk, those of a quest as before it. The words are the OSRS wiki's (Transcript:
- * Holgart rev 15329044, Digsite workman 15094713, Gunnjorn 15095249, Achietties 15006182, Lord
- * Daquarius 15023653, Anita 15079032, Femi 15096145); the moods are Lost City 377's for the same lines.
+ * Holgart rev 15329044, Digsite workman 15094713, Gunnjorn 15095249, Achietties 15006182, Lord Daquarius
+ * 15023653, Anita 15079032, Femi 15096145); the moods are Lost City 377's for the same lines.
  */
 
 const HERO_QUEST_POINTS = 55;
+
+/** At the Heroes' Guild, whose door has her say it as well. */
+export const achiettiesTalk = (player: Player): DialogueTree => [
+    npc => [Mood.neutral, `Greetings. Welcome to the Heroes' Guild.`],
+    npc => [Mood.neutral, `Only the greatest heroes of this land may gain entrance to this guild.`],
+    options => [
+        `I'm a hero, may I apply to join?`,
+        [
+            player => [Mood.quiz, `I'm a hero - may I apply to join?`],
+            // Lost City's line for a player with the points and without the quests
+            ...((player.getQuestPoints() < HERO_QUEST_POINTS
+                ? [
+                      npc => [
+                          Mood.confused,
+                          `You're a hero? I've never heard of YOU. You are required to possess at least 55 quest points to file an application.`,
+                      ],
+                      npc => [
+                          Mood.neutral,
+                          `Additionally you must have completed the Shield of Arrav, Lost City, Merlin's Crystal and Dragon Slayer quests.`,
+                      ],
+                  ]
+                : [
+                      npc => [
+                          Mood.neutral,
+                          `Well, you have a lot of quest points, but to be deemed worthy, you must have completed the Shield of Arrav, Lost City, Merlin's Crystal and Dragon Slayer quests.`,
+                      ],
+                  ]) as DialogueTree),
+        ],
+        `Good for the foremost heroes of the land.`,
+        [player => [Mood.neutral, `Good for the foremost heroes of the land.`], npc => [Mood.neutral, `Yes. Yes it is.`]],
+    ],
+];
 
 const talkTo = (npcs: string, handler: NpcInteractionActionHook['handler']): NpcInteractionActionHook => ({
     type: 'npc_interaction',
@@ -76,36 +109,7 @@ export default {
             ],
             npc => [Mood.happy, `The best way to train, is to go round the course in a clockwise direction.`],
         ]),
-        plainTalk('rs:achietties', player => [
-            npc => [Mood.neutral, `Greetings. Welcome to the Heroes' Guild.`],
-            npc => [Mood.neutral, `Only the greatest heroes of this land may gain entrance to this guild.`],
-            options => [
-                `I'm a hero, may I apply to join?`,
-                [
-                    player => [Mood.quiz, `I'm a hero - may I apply to join?`],
-                    // Lost City's line for a player with the points and without the quests
-                    ...((player.getQuestPoints() < HERO_QUEST_POINTS
-                        ? [
-                              npc => [
-                                  Mood.confused,
-                                  `You're a hero? I've never heard of YOU. You are required to possess at least 55 quest points to file an application.`,
-                              ],
-                              npc => [
-                                  Mood.neutral,
-                                  `Additionally you must have completed the Shield of Arrav, Lost City, Merlin's Crystal and Dragon Slayer quests.`,
-                              ],
-                          ]
-                        : [
-                              npc => [
-                                  Mood.neutral,
-                                  `Well, you have a lot of quest points, but to be deemed worthy, you must have completed the Shield of Arrav, Lost City, Merlin's Crystal and Dragon Slayer quests.`,
-                              ],
-                          ]) as DialogueTree),
-                ],
-                `Good for the foremost heroes of the land.`,
-                [player => [Mood.neutral, `Good for the foremost heroes of the land.`], npc => [Mood.neutral, `Yes. Yes it is.`]],
-            ],
-        ]),
+        plainTalk('rs:achietties', achiettiesTalk),
         plainTalk('rs:lord_daquarius', [
             player => [Mood.neutral, `Hello.`],
             npc => [Mood.quiz, `What want you, with the Lord of the Kinshra? Speak!`],
