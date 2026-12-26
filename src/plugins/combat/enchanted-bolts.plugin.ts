@@ -32,9 +32,10 @@ interface Bolt {
     key: string;
     graphic: number;
     sound: number;
+    heardAround?: number;
     chance: Chance;
     /** What it does to this target, or undefined where it can do nothing to them. */
-    works: (archer: Player, target: Actor) => Omit<ShotEffect, 'graphic' | 'sound'> | undefined;
+    works: (archer: Player, target: Actor) => Omit<ShotEffect, 'graphic' | 'sound' | 'heardAround'> | undefined;
 }
 
 const NEVER = 0;
@@ -80,6 +81,8 @@ const BOLTS: Bolt[] = [
         key: 'rs:opal_bolts_e',
         graphic: 749,
         sound: 2918,
+        // Four of four recorded, at a dummy in Lumbridge; the ruby's and the onyx's the archer hears alone
+        heardAround: 2,
         chance: { monster: 0.05, player: 0.05 },
         works: archer => ({ strikesHome: true, roll: harderBy(Math.floor(rangedOf(archer) / 10)) }),
     },
@@ -206,13 +209,13 @@ const BOLTS: Bolt[] = [
     },
 ];
 
-for (const { key, graphic, sound, chance, works } of BOLTS) {
+for (const { key, graphic, sound, heardAround, chance, works } of BOLTS) {
     setShotEffect(key, (archer, target) => {
         if (random() >= (isPlayer(target) ? chance.player : chance.monster)) {
             return undefined;
         }
         const effect = works(archer, target);
-        return effect && { graphic, sound, ...effect };
+        return effect && { graphic, sound, heardAround, ...effect };
     });
 }
 

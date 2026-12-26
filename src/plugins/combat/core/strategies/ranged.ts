@@ -1,3 +1,4 @@
+import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { InteractionOutcome } from '@engine/world/actor/interaction';
 import type { Player } from '@engine/world/actor/player/player';
@@ -83,7 +84,12 @@ export const shoot = async (attacker: Player, target: Actor, options: ShotOption
         // With the shot, not as it lands, and after as many client CYCLES as the shot takes ticks: 1 or 2. So recorded in OSRS of the ruby, the onyx,
         // the diamond and the pearl; the rest of those recordings, with 60, are of a bow only the Leagues have
         target.playGraphics({ id: works.graphic, delay, height: 0 });
-        attacker.playSound(works.sound, 1, delay);
+        if (works.heardAround === undefined) {
+            attacker.playSound(works.sound, 1, delay);
+        } else {
+            const { position, instance } = target;
+            activeWorld.playLocationSound(position, instance.instanceId, works.sound, 1, works.heardAround, works.heardAround, delay);
+        }
         hit.poison = works.poison ?? hit.poison;
     }
     const left = spendAmmunition(attacker, ammunition);

@@ -14,6 +14,7 @@ import type { Position } from '@engine/world/position';
 import { schedule } from '@engine/world/task';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { setPhase } from '@plugins/combat/core/boss';
+import { endFightsWith } from '@plugins/combat/core/call-off';
 import { combatStateOf, isDying, maxHitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
 import { queueHit, showBlock } from '@plugins/combat/core/hits';
 import { flightDistance, flightTicks, projectileOrigin } from '@plugins/combat/core/projectiles';
@@ -328,6 +329,8 @@ const defeated: npcDefeatActionHandler = ({ npc, spare }) => {
         return;
     }
     spare();
+    // Nobody who fought her strikes again by themselves, not when she has risen either: all clicked on her anew (50 of 50 in OSRS, revision 227)
+    endFightsWith(npc);
     changing.add(npc);
     void change(npc);
 };

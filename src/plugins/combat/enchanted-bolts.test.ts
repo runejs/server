@@ -93,7 +93,9 @@ describe('the enchanted bolts', () => {
         }
     });
 
-    it('opal: a tenth of Ranged harder, whatever the defence', () => {
+    it('opal: a tenth of Ranged harder, whatever the defence, and heard two tiles about the target', () => {
+        expect(effect('opal_bolts_e', monster())?.heardAround).toBe(2);
+        expect(effect('ruby_bolts_e', monster())?.heardAround).toBeUndefined();
         expect([hits(effect('opal_bolts_e', monster())), effect('opal_bolts_e', monster())?.strikesHome]).toEqual([[9, 29], true]);
     });
 

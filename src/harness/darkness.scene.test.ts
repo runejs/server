@@ -136,11 +136,16 @@ describe('the dark', () => {
         carry('rs:tinderbox', 'rs:candle');
         await goTo(...DEEP);
         const seen = (await time.advance(36)).observations;
-        expect(tickOf(seen, SWARM) - tickOf(seen, HEARD)).toBe(15);
-        expect([heard(seen, 1582), heard(seen, 1581)]).toEqual([true, true]);
-        // The first bite two ticks after the line (OSRS 3199 t10419 and t10421), and one a tick from then on
-        expect(Number(hurts(seen)[0].tick) - tickOf(seen, SWARM)).toBe(2);
-        expect(hurts(seen).length).toBeGreaterThan(3);
+        // OSRS, 3199 t10404 to t10423: insect_swarm with each line, then insect_bites in every tick and a hit of one the tick after
+        const from = tickOf(seen, HEARD);
+        const ticks = (these: Observation[]) => these.map(({ tick }) => Number(tick) - from);
+        const sounds = (id: number) => ticks(seen.filter(({ type, soundId }) => type === 'message.PlaySound' && soundId === id));
+        expect(tickOf(seen, SWARM) - from).toBe(15);
+        expect(sounds(1582)).toEqual([0, 15]);
+        const bites = sounds(1581);
+        expect(bites.length).toBeGreaterThan(3);
+        expect(bites).toEqual(bites.map((_, bite) => 16 + bite));
+        expect(ticks(hurts(seen))).toEqual(bites.slice(0, -1).map(tick => tick + 1));
         expect(hurts(seen).every(({ damage }) => damage === 1)).toBe(true);
         await light(gameId('rs:candle'));
         expect(await overlay()).toBe(DARK.torch);

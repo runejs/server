@@ -4,6 +4,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { Item } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import { inWilderness } from '@plugins/combat/core/areas';
+import { isDying } from '@plugins/combat/core/combat-state';
 import { inRing } from '@plugins/minigames/duel-arena/arenas';
 import { exchange } from '@plugins/world/two-saves';
 import type { Subscription } from 'rxjs';
@@ -73,7 +74,8 @@ export const sendItems = (player: Player, widget: { widgetId: number; containerI
 /** Whether a player is still in the world (not logged out). */
 export const online = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
 
-const busy = (player: Player): boolean => trades.has(player) || player.interfaceState.hasModalOpen() || player.lock.has('cutscene');
+const busy = (player: Player): boolean =>
+    trades.has(player) || player.interfaceState.hasModalOpen() || player.lock.has('cutscene') || isDying(player);
 
 /** Shows a side its own offer, its inventory less it, and the other side's offer, on the offer screen. */
 const showOffers = (trade: Trade): void => {
@@ -327,6 +329,10 @@ export const accept = (player: Player, stage: Stage): void => {
     }
     const side = sideOf(trade, player);
     const other = otherSide(trade, player);
+    if (isDying(player) || isDying(other.player)) {
+        // What the dying carry falls where they stand, and is no longer theirs to give: as an item of theirs clicked does nothing
+        return;
+    }
     side.accepted = true;
     if (!other.accepted) {
         if (stage === 'offer') {

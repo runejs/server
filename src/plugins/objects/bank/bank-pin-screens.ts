@@ -173,6 +173,13 @@ const openKeypad = (player: Player, instruction: string, done: (digits: string) 
 };
 
 /**
+ * How the keypad answers a PIN, as OSRS records it: the right one 153 of 153 (2746 t59), a wrong one once (782 t15). These are the
+ * sounds of old: "Bankpin sounds have been reverted to their original audio" (Jagex, 30 October 2014), and the recordings are later.
+ */
+const PIN_RIGHT = 'rs:sound/pillory_success';
+const PIN_WRONG = 'rs:sound/pillory_wrong';
+
+/**
  * Asks for the player's PIN if it is in use and they have not entered it since logging in, then does `then`. Entering
  * a PIN that was being deleted keeps it, and shows the settings instead (the FAQ).
  */
@@ -192,6 +199,7 @@ export const withBankPin = (player: Player, then: () => void): void => {
         const result = enterPin(pinOf(player), digits, Date.now());
         if (result === 'wrong' || result === 'locked') {
             player.interfaceState.closeAllSlots();
+            player.playSound(PIN_WRONG);
             // UNVERIFIED (FD-5)
             player.sendMessage('That is not your PIN.');
             return;
@@ -199,6 +207,7 @@ export const withBankPin = (player: Player, then: () => void): void => {
         unlocked.add(player);
         // On film: video Jfu4xYO4u9M, 10 January 2007, at 0:13, and nrwz7hOK8mI, 24 December 2006; OSRS the same, recorded
         player.sendMessage('You have correctly entered your PIN.');
+        player.playSound(PIN_RIGHT);
         if (result === 'recovered') {
             drawSettings(player);
         } else {

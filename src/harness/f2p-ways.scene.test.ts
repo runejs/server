@@ -93,7 +93,7 @@ describe("The free towns' ways", () => {
                 const open = { ...trapdoor, objectId: openId };
                 self().teleport(at(trapdoor));
                 await time.advance(1);
-                await use(trapdoor, 'open', 3);
+                await use(trapdoor, 'open', 5);
                 expect(seen(openId, at(trapdoor)).object).toBeTruthy();
                 expect(await thereAndBack(scene, player, time, [open])).toEqual([]);
                 self().teleport(at(trapdoor));
