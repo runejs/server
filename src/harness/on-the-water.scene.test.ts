@@ -4,6 +4,7 @@ import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { clickInView } from './util/click-in-view';
 
 /**
  * Those who live on the water (`move_restrict`): a duck keeps to it, as 67 recordings have ducks on 1,501 tiles of water and none of land; Mort
@@ -28,7 +29,7 @@ describe('a duck in the river Lum', () => {
         const seen = (await player.look(12)).entities.find(
             ({ type, name, at }) => type === 'npc' && name === 'Duck' && at.x === duck.position.x && at.y === duck.position.y,
         );
-        await player.click(seen!.ref, 'Attack');
+        await clickInView(player, time, seen!.ref, 'Attack');
     };
 
     beforeAll(async () => {
