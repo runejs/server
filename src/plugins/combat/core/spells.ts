@@ -76,8 +76,9 @@ export interface CombatSpell {
     healOfDamage?: number;
     // How many ticks a hit holds the target (Ice spells); unlike a binding, a held target is struck all the same
     freezeOnHit?: number;
-    // The sound of the cast, the one at the impact for spells that have one, and the splash
-    sounds?: { cast?: number; hit?: number; hitDelay?: number; fail: number };
+    // The sound of the cast, the one at the impact for spells that have one, and the splash; a monster's miss, for those whose monsters are
+    // heard as they cast
+    sounds?: { cast?: number; hit?: number; hitDelay?: number; fail: number; monsterFail?: number };
 }
 
 const config = table as unknown as { widget: number; ancientWidget: number; animation: number; splash: number; spells: CombatSpell[] };
