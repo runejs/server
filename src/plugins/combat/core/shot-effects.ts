@@ -8,6 +8,8 @@ export interface ShotEffect {
     /** Shown on the target and heard by the archer as the shot leaves, if it is not going to miss. */
     graphic: number;
     sound: number;
+    /** How many tiles about the target everybody hears it, for one the archer does not hear alone. */
+    heardAround?: number;
     /** The target's defence is of no help against it. */
     strikesHome?: boolean;
     /** The roll to shoot with, in place of the plain one. */

@@ -171,6 +171,14 @@ describe('the dwarf multicannon', () => {
         const [north, east] = [await beside(0, 5), await beside(7, 0)];
         const giants = [north, east];
         const ranged = self().skills.ranged.exp;
+        // Each ball is sent to a giant's own tile, the south-west of its four (OSRS until June 2025)
+        const balls: boolean[] = [];
+        const sends = self().outgoingPackets.sendProjectile.bind(self().outgoingPackets);
+        jest.spyOn(self().outgoingPackets, 'sendProjectile').mockImplementation((from, dx, dy, ...rest) => {
+            const [x, y] = [from.x + dx, from.y + dy];
+            balls.push(giants.some(({ position }) => position.x === x && position.y === y));
+            sends(from, dx, dy, ...rest);
+        });
         await clickCannon('Fire');
         const seen: Observation[] = [];
         for (let tick = 0; tick < 42; tick++) {
@@ -183,6 +191,7 @@ describe('the dwarf multicannon', () => {
         expect(heard(TURN_SOUND).length).toBeGreaterThan(36);
         expect(heard(FIRE_SOUND).length).toBeGreaterThanOrEqual(7);
         expect(30 - ballsIn(self())).toBe(heard(FIRE_SOUND).length);
+        expect([balls.length, balls.every(Boolean)]).toEqual([heard(FIRE_SOUND).length, true]);
         const hits = seen.filter(({ type, index }) => type === 'npc.hit' && giants.some(giant => giant.worldIndex === index));
         expect(new Set(hits.map(({ index }) => index)).size).toBe(2);
         expect(Math.max(...hits.map(({ damage }) => Number(damage)))).toBeGreaterThan(9);

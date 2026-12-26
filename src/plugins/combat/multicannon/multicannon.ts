@@ -29,7 +29,7 @@ import { REFUSED_IN_COPIES, refusalAt } from './places';
  * The dwarf multicannon: four parts put together on the ground, up to 30 cannonballs in it, and it turns and shoots at the monsters about
  * it by itself. The rules are Jagex's manual of 2 November 2006 (articles 2001 and 2188) and Lost City 377's scripts, which cite films;
  * the words are on film but where marked (TeQXQDaawO0, 24 July 2006, 3:43 to 8:37; aJDlEmyPpk8, 8 July 2006, 2:19; WWyNTsMXjTE, 23
- * September 2006; 5itKFWuomiM, 1 December 2005); the ticks, sequences and sounds are recorded in OSRS (535 shots of 16 cannons).
+ * September 2006; 5itKFWuomiM, 1 December 2005); the ticks, sequences and sounds are recorded in OSRS (552 shots, 18 captures).
  *
  * UNVERIFIED (CB-52): how long one stands: 25 minutes from its last part, Lost City 377's and OSRS's. Jagex has "a certain amount of
  * time"; the RuneScape wiki of 2007 "about 400 shots", then "above 1000". And what is said as it goes: the line is of 6 May 2009; the
@@ -372,10 +372,6 @@ const broken = (owner: Player, cannon: Cannon, npc: Npc): boolean => {
     return true;
 };
 
-/** The tile a ball is sent to: the middle of the monster, though it is aimed and timed by its south-west one (recorded, 199 of 199 at two-tile ones). */
-const bodyOf = ({ position, size }: Npc): Position =>
-    new Position(position.x + Math.floor(size / 2), position.y + Math.floor(size / 2), position.level);
-
 const shoot = async (owner: Player, cannon: Cannon, npc: Npc, facing: number): Promise<void> => {
     note(owner, BALLS_KEY, ballsIn(owner) - 1);
     const from = middleOf(cannon);
@@ -383,7 +379,7 @@ const shoot = async (owner: Player, cannon: Cannon, npc: Npc, facing: number): P
     activeWorld.globalInstance.animateGameObject(cannon.object, fireSequence(facing));
     heard(cannon, SOUNDS.fire);
     showProjectile(
-        { from, to: bodyOf(npc), lockon: projectileLockOn(npc), instanceId: activeWorld.globalInstance.instanceId },
+        { from, to: npc.position, lockon: projectileLockOn(npc), instanceId: activeWorld.globalInstance.instanceId },
         BALL_GRAPHIC,
         flightCycles(BALL_FLIES, distance),
         BALL_FLIES,
