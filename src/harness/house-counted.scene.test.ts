@@ -136,20 +136,18 @@ describe('what is kept in a house, counted in every tick', () => {
         await home.standIn(COSTUMES, { x: 3, y: 5 });
         const [shut] = await home.see(Id.caseOpen - 1);
         await clickInView(player, time, shut.ref, 'Open');
-        const line = async (): Promise<void> => {
-            await home.until(async () => (await home.see(Id.caseOpen)).length === 1);
-            await home.use(Id.caseOpen, 'Search');
-            await home.until(async () => (await home.screen()) === Costumes.widget);
-            await time.advance(1);
-            await player.scroll(`widget:${(Costumes.widget << 16) | Costumes.initiate}`);
+        await home.until(async () => (await home.see(Id.caseOpen)).length === 1);
+        await home.use(Id.caseOpen, 'Search');
+        await home.until(async () => (await home.screen()) === Costumes.widget);
+        await time.advance(1);
+        // The list stays open over the room, and its line is pressed again and again
+        await player.scroll(`widget:${(Costumes.widget << 16) | Costumes.initiate}`);
+        for (const inThePack of [0, 1, 0]) {
             await home.press(Costumes.widget, Costumes.initiate);
-        };
-        await line();
-        expect(ROBES.map(key => home.held(key))).toEqual([0, 0, 0]);
-        await line();
-        expect(ROBES.map(key => home.held(key))).toEqual([1, 1, 1]);
-        await line();
+            expect(ROBES.map(key => home.held(key))).toEqual(ROBES.map(() => inThePack));
+        }
         home.self.interfaceState.closeAllSlots();
+        await time.advance(1);
     });
 
     it('armour set up on its stand with two planks of oak, and taken off it', async () => {
