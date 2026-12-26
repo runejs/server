@@ -983,6 +983,22 @@ export class Player extends Actor {
         }
     }
 
+    /** How much work is under way that levels are told after. */
+    private levelsWaitFor = 0;
+
+    /**
+     * Work whose levels are told when all of it is over: the bars hammered at one choosing, and jewellery, for which Lost City's scripts
+     * hold the player fast, so that nothing opens before the last piece.
+     */
+    public async tellsLevelsAfter(work: () => Promise<void>): Promise<void> {
+        this.levelsWaitFor++;
+        try {
+            await work();
+        } finally {
+            this.levelsWaitFor--;
+        }
+    }
+
     /**
      * Shows something once the player has nothing open in the chat area and no screen: a quest's scroll, a level-up. In
      * the order asked, each waiting for a screen the one before it opened, as the game's queued scripts do. It is shown
@@ -998,8 +1014,9 @@ export class Player extends Actor {
      * is closed: a quest's scroll is gone, the game behind it seen, before the level-up opens (FVdWI8uTVH8, 25 May 2007, 5:41). A blow
      * that shuts the scroll brings the level-up with it (zmYEl97Smxs, 21 July 2006, 3:45.4; FZZRg4PFBj8, 16 September 2006, 0:46.0).
      */
-    public async showWhenFree(show: () => void, { wait }: { wait: 0 | 1 }): Promise<void> {
-        const busy = (): boolean => this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen();
+    public async showWhenFree(show: () => void, { wait, isOfALevel = false }: { wait: 0 | 1; isOfALevel?: boolean }): Promise<void> {
+        const busy = (): boolean =>
+            this.interfaceState.widgetOpen('chatbox') || this.interfaceState.hasModalOpen() || (isOfALevel && this.levelsWaitFor > 0);
         // The turn in which something was last closed: a click between two turns is played in the coming one, but a monster's blow comes
         // before the player's turn, and what it closed was gone by then. The tick queue holds what is due while a screen is open, so it
         // may come out of its wait in the very turn the screen is gone

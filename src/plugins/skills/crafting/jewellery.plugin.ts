@@ -17,7 +17,8 @@ import { makeInBatches } from './batch';
  *
  * Both go at the rhythm of Crafting's other batches: the furnace's animation and sound on the tick of the choice, again two
  * ticks on, then every three (OSRS: gold cap1150 t17598 and twelve more, silver cap1846 t8851). A piece comes with each
- * from the second on, as the wheel's and the needle's do. Lost City 377 has the first at three (`p_delay(2)`).
+ * from the second on, as the wheel's and the needle's do. Lost City 377 has the first at three (`p_delay(2)`), and tells of levels after
+ * the last, which is followed.
  */
 
 const screen = data.jewellery;
@@ -110,11 +111,13 @@ const pickPiece = async ({ player, childId }: { player: Player; childId: number 
     } catch {
         return;
     }
-    await makeInBatches(player, amount, {
-        ready: () => canCast(player, row, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
-        start: () => atFurnace(player),
-        make: () => castOnce(player, row, piece),
-    });
+    await player.tellsLevelsAfter(() =>
+        makeInBatches(player, amount, {
+            ready: () => canCast(player, row, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
+            start: () => atFurnace(player),
+            make: () => castOnce(player, row, piece),
+        }),
+    );
 };
 
 const silver = data.silver;
@@ -173,11 +176,13 @@ const pickSilver = async ({ player, childId }: { player: Player; childId: number
     } catch {
         return;
     }
-    await makeInBatches(player, amount, {
-        ready: () => canCastSilver(player, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
-        start: () => atFurnace(player),
-        make: () => castSilver(player, piece),
-    });
+    await player.tellsLevelsAfter(() =>
+        makeInBatches(player, amount, {
+            ready: () => canCastSilver(player, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
+            start: () => atFurnace(player),
+            make: () => castSilver(player, piece),
+        }),
+    );
 };
 
 const silverLinks = silver.items.flatMap(piece => silver.amounts.map((_, offset) => piece.links + offset));

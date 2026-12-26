@@ -136,7 +136,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
         }
 
         try {
-            await player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.WEAK });
+            await player.tickQueue.requestTicks({ ticks: SMELT_PRODUCT_TICKS, type: QueueType.BATCH });
         } catch {
             return;
         }
@@ -150,7 +150,7 @@ export const smelt = async (player: Player, smeltable: Smeltable, amount: number
 
         if (smelted + 1 < amount) {
             try {
-                await player.tickQueue.requestTicks({ ticks: SMELT_NEXT_TICKS, type: QueueType.WEAK });
+                await player.tickQueue.requestTicks({ ticks: SMELT_NEXT_TICKS, type: QueueType.BATCH });
             } catch {
                 return;
             }
