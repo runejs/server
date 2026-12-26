@@ -2,7 +2,7 @@ import { gameId } from '@engine/config/item-keys';
 import { turnClock } from '@engine/world/actor/tick-queue';
 import * as chance from '@engine/world/skill-util/stat-random';
 import { BOOK_INTERFACE, NEXT_PAGE } from '@plugins/items/books/book-reader';
-import { stageOf, visitOf } from '@plugins/quests/shades-of-mortton/stages';
+import { stageOf, update, visitOf } from '@plugins/quests/shades-of-mortton/stages';
 import { ALTAR, placeOf, repairStateOf, templeIn } from '@plugins/quests/shades-of-mortton/temple/temple';
 import { serverConfig } from '@server/game/game-server';
 import type { PlayerChannel } from './player';
@@ -153,6 +153,7 @@ describe("Shades of Mort'ton", () => {
             expect(said(await walker.talk(RAZMIRE, [], 'Trade-General-Store'))).toContain('Have you killed those Shades yet?');
             await waitsUntil(() => visitOf(walker.me).curedUntil.razmire === undefined, 210);
             expect(now() - from).toBeLessThanOrEqual(202);
+            await walker.step(2);
             expect((await varp(340)) & 15).toBe(4);
             expect(said(await walker.talk(RAZMIRE))).toContain("This person doesn't make any sense at all.");
         },
@@ -209,36 +210,25 @@ describe("Shades of Mort'ton", () => {
             expect(said(await walker.use(/wall/i, 'Repair', { near: { x: 3505, y: 3314 } }))).toContain('You need a hammer');
             gives('rs:flamtaer_hammer');
             expect(said(await walker.use(/wall/i, 'Repair', { near: { x: 3505, y: 3314 } }))).toContain('Resources needed');
-            for (let lot = 0; lot < 5; lot++) {
-                gives('rs:timber_beam', 'rs:limestone_brick');
-            }
-            walker.me.giveItem({ itemId: gameId('rs:swamp_paste'), amount: 100 });
+            gives('rs:timber_beam', 'rs:limestone_brick');
+            walker.me.giveItem({ itemId: gameId('rs:swamp_paste'), amount: 10 });
+            await walker.go(TEMPLE.x, TEMPLE.y);
             journal.splice(0);
             const before = experience('crafting');
             const { instance } = walker.me;
-            await walker.use(/wall/i, 'Repair', { near: { x: 3505, y: 3314 }, quiet: 2 });
-            await waitsUntil(() => ticksOf(journal, 'experience', 'crafting').length > 1, 24);
+            await clicksWall(PIECES[0]);
+            await waitsUntil(() => ticksOf(journal, 'experience', 'crafting').length > 2, 40);
             expect(stage()).toBe(55);
+            expect([walker.count('rs:timber_beam'), walker.count('rs:limestone_brick'), walker.count('rs:swamp_paste')]).toEqual([0, 0, 5]);
             const works = ticksOf(journal, 'gesture', Seq.hands);
             const tries = ticksOf(journal, 'experience', 'crafting');
             expect([...new Set(tries.map(tick => (tick - works[0]) % 4))]).toEqual([3]);
-            expect(await varp(343)).toBeGreaterThanOrEqual(0);
-            await walker.step(8);
-            expect(ticksOf(journal, 'gesture', Seq.hands).length).toBeGreaterThan(10);
-            expect(experience('crafting') - before).toBeGreaterThanOrEqual(3.5);
-            // The shades come, and everything is built all the same
-            for (let round = 0; round < 8 && stage() < 60; round++) {
-                for (const [place, [x, y]] of PIECES.entries()) {
-                    for (let clicks = 0; clicks < 6 && stage() < 60 && heightAt(x, y) < 10; clicks++) {
-                        walker.me.skills.hitpoints.level = 99;
-                        await walker.use(/wall/i, 'Repair', { near: { x, y }, quiet: 6 }).catch(() => undefined);
-                        await waitsUntilOr(() => heightAt(x, y) === 10, 24);
-                    }
-                    if (place % 5 === 0) {
-                        gives('rs:timber_beam', 'rs:limestone_brick');
-                    }
-                }
-            }
+            expect(works.length).toBeGreaterThan(8);
+            expect(experience('crafting') - before).toBeGreaterThanOrEqual(3.5 * 3);
+            // The shades come, and everything is built all the same: from piece to piece as each is whole
+            await buildsItWhole();
+            const { strength, heights } = templeIn(instance);
+            expect(`${strength} ${heights.join(' ')}`).toMatch(/( 10){15}$/);
             expect(stage()).toBe(60);
             expect(heard('You are now allowed to light the holy fire altar.')).toHaveLength(1);
             expect(templeIn(instance).altar).toBe(ALTAR.sanctified);
@@ -254,13 +244,6 @@ describe("Shades of Mort'ton", () => {
             const { instance } = walker.me;
             gives('rs:olive_oil_4', 'rs:serum_207_3');
             await walker.closeScreen();
-            const makesWhole = async () => {
-                if (templeIn(instance).altar === ALTAR.broken) {
-                    const [x, y] = PIECES.find(([x, y]) => heightAt(x, y) < 10) ?? PIECES[0];
-                    await walker.use(/wall/i, heightAt(x, y) < 10 ? 'Repair' : 'Reinforce', { near: { x, y }, quiet: 3 });
-                    await waitsUntilOr(() => templeIn(instance).altar === ALTAR.sanctified, 12);
-                }
-            };
             const lit = () => templeIn(instance).altar === ALTAR.burning;
             const always = jest.spyOn(chance, 'statRandom').mockReturnValue(true);
             journal.splice(0);
@@ -270,7 +253,7 @@ describe("Shades of Mort'ton", () => {
                     walker.me.skills.hitpoints.level = 99;
                     visitOf(walker.me).sanctity = Math.max(visitOf(walker.me).sanctity, 900);
                     if (!lit()) {
-                        await makesWhole();
+                        await buildsItWhole();
                         await walker.use('Fire altar', 'Light', { near: ALTAR_AT, quiet: 5 }).catch(() => undefined);
                     }
                     await walker.useOn(item, /fire altar/i, 'object', { near: ALTAR_AT }).catch(() => undefined);
@@ -385,6 +368,45 @@ describe("Shades of Mort'ton", () => {
             };
         }
         return seen;
+    };
+    const isWholeNow = (): boolean => templeIn(walker.me.instance).altar !== ALTAR.broken;
+    /** From piece to piece, on from each as it is whole, with all that is wanted for it. */
+    const buildsItWhole = async (): Promise<void> => {
+        for (let round = 0; round < 12 && !isWholeNow(); round++) {
+            for (const piece of PIECES) {
+                const isBuilt = () => heightAt(piece[0], piece[1]) === 10;
+                if (isWholeNow() || isBuilt()) {
+                    continue;
+                }
+                walker.me.skills.hitpoints.level = 99;
+                update(walker.me, { resources: 15_000 });
+                await clicksWall(piece);
+                await waitsUntilOr(isBuilt, 20);
+            }
+        }
+    };
+    /** One click on a piece from outside it, and no waiting for the work to end. */
+    const clicksWall = async ([x, y]: number[]): Promise<void> => {
+        const outside = [x + Math.sign(x - ALTAR_AT.x), y + Math.sign(y - ALTAR_AT.y)];
+        await walker.go(outside[0], outside[1], 1);
+        for (let turn = 0; turn < 30; turn++) {
+            const wall = await walker.seen(/wall/i, 'object', { near: { x, y } });
+            const menu = wall && (await player.menuFor(wall.ref).catch(() => null));
+            const row = menu?.menu.find(({ option }) => /^(Repair|Reinforce)/.test(option));
+            if (
+                wall &&
+                row &&
+                (await player.click(wall.ref, row.option).then(
+                    () => true,
+                    () => false,
+                ))
+            ) {
+                return;
+            }
+            await player.camera('left', 20);
+            await walker.step();
+        }
+        throw new Error(`No way to click the wall at ${x},${y}`);
     };
     const heightAt = (x: number, y: number): number => templeIn(walker.me.instance).heights[placeOf({ x, y })];
     const waitsUntilOr = async (isSo: () => boolean, ticks: number) => {
