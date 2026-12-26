@@ -9,6 +9,7 @@ import type { Lockstep } from './time';
 import { Conversation } from './util/conversation';
 import { Fighter } from './util/cut-short';
 import { fillPack } from './util/full-pack';
+import { told } from './util/told';
 
 /**
  * Jungle Potion cut short: a player gone at every stage and in the middle of a search, a pack without room, each herb lost and found again, herbs
@@ -57,15 +58,14 @@ describe('Jungle Potion, cut short', () => {
         ({ x, y }: Tile) =>
         ({ type, at, name }: EntityView) =>
             type === 'object' && !!name && at.x === x && at.y === y;
-    const boxSays = async (channel = hero.channel) => (await new Conversation(channel, time).text()).join(' ');
-    const told = (who: Player): string[] => {
-        const lines: string[] = [];
-        const { sendMessage } = who;
-        who.sendMessage = ((line: string, ...rest: []) => {
-            lines.push(String(line));
-            return sendMessage.call(who, line, ...rest);
-        }) as never;
-        return lines;
+    const until = async (done: () => boolean, most = 40) => {
+        for (let wait = 0; wait < most && !done(); wait++) {
+            await time.advance(1);
+        }
+        expect(done()).toBe(true);
+    };
+    const boxComesToSay = async (text: string) => {
+        await new Conversation(hero.channel, time).until(text, 40);
     };
     const leavesAndComesBack = async () => {
         await hero.isTakenOut();
@@ -119,21 +119,20 @@ describe('Jungle Potion, cut short', () => {
                 await puts(hero.player, by);
                 const lines = told(hero.player);
                 await hero.clicks('Search', objectAt(at));
-                await time.advance(14);
+                await until(() => lines.length > 0);
                 expect(lines.at(-1)).toMatch(/nothing of (interest|significance)\.$/);
                 expect(held(herb)).toBe(0);
 
                 set(wantedAt);
                 await hero.clicks('Search', objectAt(at));
-                await time.advance(14);
+                await boxComesToSay('You find a herb.');
                 expect([stage(), held(herb)]).toEqual([wantedAt + 1, 1]);
-                expect(await boxSays()).toContain('You find a herb.');
 
                 hero.player.inventory.clear();
                 await time.advance(GROWN);
                 await hero.clicks('Search', objectAt(at));
-                await time.advance(14);
-                expect([stage(), held(herb)]).toEqual([wantedAt + 1, 1]);
+                await until(() => held(herb) === 1);
+                expect(stage()).toBe(wantedAt + 1);
                 await time.advance(GROWN);
             }
         },
@@ -148,8 +147,7 @@ describe('Jungle Potion, cut short', () => {
                 fillPack(hero.player);
                 await puts(hero.player, by);
                 await hero.clicks('Search', objectAt(at));
-                await time.advance(14);
-                expect(await boxSays()).toContain('but you have no place to store it in your inventory.');
+                await boxComesToSay('but you have no place to store it in your inventory.');
                 expect([stage(), held(herb)]).toEqual([wantedAt, 0]);
             }
             hero.player.inventory.clear();
@@ -164,16 +162,14 @@ describe('Jungle Potion, cut short', () => {
             await puts(hero.player, BY_VINE);
             const lines = told(hero.player);
             await hero.clicks('Search', objectAt(VINE));
-            for (let wait = 0; wait < 10 && lines.length === 0; wait++) {
-                await time.advance(1);
-            }
+            await until(() => lines.length > 0);
             await time.advance(3);
             await leavesAndComesBack();
             await time.advance(12);
             expect([stage(), held('rs:herb')]).toEqual([1, 0]);
             await hero.clicks('Search', objectAt(VINE));
-            await time.advance(14);
-            expect([stage(), held('rs:herb')]).toEqual([2, 1]);
+            await until(() => held('rs:herb') === 1);
+            expect(stage()).toBe(2);
             await time.advance(GROWN);
         },
         PLAY,
@@ -191,8 +187,8 @@ describe('Jungle Potion, cut short', () => {
             await hero.clicks('Search', objectAt(VINE));
             const seen = (await other.look(4)).entities.find(objectAt(VINE))!;
             await other.click(seen.ref, 'Search');
-            await time.advance(16);
-            expect([held('rs:herb'), held('rs:herb', them()), stage(), stage(them())]).toEqual([1, 1, 2, 2]);
+            await until(() => held('rs:herb') === 1 && held('rs:herb', them()) === 1);
+            expect([stage(), stage(them())]).toEqual([2, 2]);
             await time.advance(GROWN);
             const ids = (await other.look(4)).entities.filter(objectAt(VINE)).map(({ id }) => id);
             expect(ids).toEqual([2575]);
@@ -243,14 +239,13 @@ describe('Jungle Potion, cut short', () => {
             const before = hero.player.skills.herblore.exp;
             await puts(hero.player, HUT);
             await hero.clicks('Talk-to', ({ name }) => name === 'Trufitus');
-            await time.advance(3);
-            expect(await boxSays()).toContain('shows you some techniques in Herblore');
+            await boxComesToSay('shows you some techniques in Herblore');
             await leavesAndComesBack();
             expect([stage(), hero.player.skills.herblore.exp - before]).toEqual([11, 0]);
             for (let again = 0; again < 2; again++) {
                 await hero.clicks('Talk-to', ({ name }) => name === 'Trufitus');
                 await new Conversation(hero.channel, time).through([]);
-                await time.advance(3);
+                await until(() => stage() === 'complete');
             }
             expect([stage(), hero.player.skills.herblore.exp - before]).toEqual(['complete', 775]);
         },
@@ -269,11 +264,10 @@ describe('Jungle Potion, cut short', () => {
             hero.player.giveItem('rs:thatch_spar_light');
             await puts(hero.player, BY_BUSH);
             await hero.clicks('Hack', objectAt(BUSH));
-            await time.advance(3);
-            expect(await boxSays()).toContain('Perhaps you should check with the local villagers');
+            await boxComesToSay('Perhaps you should check with the local villagers');
             const lines = told(hero.player);
             await hero.clicks('Repair', objectAt(FENCE));
-            await time.advance(6);
+            await until(() => lines.length > 0);
             expect(lines).toEqual(['Nothing interesting happens.']);
             expect([cleanupOf(hero.player).points, held('rs:thatch_spar_light')]).toEqual([420, 1]);
             const seesMurcaily = async () => (await hero.channel.look(12)).entities.some(({ name }) => name === 'Murcaily');
