@@ -4,6 +4,7 @@ import { Cutscene, type Step } from '@engine/world/actor/player/cutscene/schema'
  * The quest's scenes, to the tile and the tick of two recordings that agree in all of it: 572 (ticks 827, 1144, 1192 and 1357) and 3333
  * (1807, 2089, 2139 and 2452). Tiles are the real map's; the throne room is on level 2.
  */
+const ROOM_LEVEL = 2;
 const AT_ONCE = { base: 232, scale: 232 };
 const SLOWLY = { base: 1, scale: 1 };
 
@@ -22,6 +23,7 @@ const TABS_LEFT = { but: ['friends', 'ignores', 'music'] };
 export const intoThroneRoom: Cutscene = Cutscene.parse({
     id: 'storm_into_throne_room',
     stage: 'shared',
+    player: { at: { x: 2720, y: 4883, level: ROOM_LEVEL } },
     actors: { dave: { npc: 'rs:evil_dave:2910', at: { x: 2720, y: 4883 } }, denath: { npc: 'rs:denath', at: { x: 2720, y: 4912 } } },
     hides: { minimap: 'black', tabs: TABS_LEFT },
     steps: [
@@ -115,6 +117,7 @@ export const PORTAL_CLOSES = 16;
 export const denathGoesHome: Cutscene = Cutscene.parse({
     id: 'storm_denath_goes_home',
     stage: 'shared',
+    player: { at: { ...FIRST_OWN_PLACE, level: ROOM_LEVEL } },
     actors: actorsOf(FIRST_PLACES),
     steps: [
         ...armsRise(0, Object.keys(FIRST_PLACES), FIRST_PLACES),
@@ -206,6 +209,7 @@ export const denathGoesHome: Cutscene = Cutscene.parse({
 export const tanyasEnd: Cutscene = Cutscene.parse({
     id: 'storm_tanyas_end',
     stage: 'shared',
+    player: { at: { x: 2721, y: 4911, level: 0 } },
     actors: {
         tanya: { npc: 'rs:unnamed_2929', at: { x: 2722, y: 4905 } },
         west: { npc: 'rs:unnamed_2930', at: { x: 2721, y: 4904 }, face: 'NORTHEAST' },
@@ -241,6 +245,7 @@ const FROM_THE_DOOR: [Point, Point] = [
 export const demonComes: Cutscene = Cutscene.parse({
     id: 'storm_demon_comes',
     stage: 'shared',
+    player: { at: { ...SECOND_OWN_PLACE, level: ROOM_LEVEL } },
     actors: actorsOf(SECOND_PLACES),
     steps: [
         ...armsRise(0, Object.keys(SECOND_PLACES), SECOND_PLACES),
@@ -262,6 +267,7 @@ export const demonComes: Cutscene = Cutscene.parse({
 export const matthewDies: Cutscene = Cutscene.parse({
     id: 'storm_matthew_dies',
     stage: 'shared',
+    player: { at: { ...SECOND_OWN_PLACE, level: ROOM_LEVEL } },
     // The others stand and watch until it is over (572 t1385)
     actors: { ...actorsOf(SECOND_PLACES), demon: { npc: AGRITH_NAAR, at: CIRCLE.at } },
     hides: { minimap: 'black', tabs: 'all' },
