@@ -26,6 +26,10 @@ import { DARKLIGHT, GolemsClay, Stage, setStage, stageOf } from './stages';
  * UNVERIFIED (CQ-110 h): 14 as the most his Fire Blast does, one greatest hit for all he does in Old School's table of 2021, where his blows by
  * the formula do 10 at most; all six recorded blasts splashed. And that he has all his hitpoints again, with nothing said, when another weapon
  * than Silverlight strikes the last blow: tip.it (12 October 2006) says only that it must be Silverlight. A film of his fight would settle both.
+ *
+ * UNVERIFIED (CQ-110 n): that he minds no protection prayer. One edit in the RuneScape wiki, of 1 February 2007, has him use "the attack that
+ * you don't protect from"; nobody else says so, and neither recording has a prayer on in the fight (not built: coordinator, 26 December 2026).
+ * A film of the fight with one on would settle it.
  */
 const COMES = 4623;
 
