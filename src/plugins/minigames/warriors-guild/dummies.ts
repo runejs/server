@@ -5,12 +5,12 @@ import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
-import type { LandscapeObject } from '@engine/world/map/landscape-object';
 import { Position } from '@engine/world/position';
 import { type AttackStyle, attackAnimationFor, selectedStyle } from '@plugins/combat/core/attack-styles';
 import { swingSoundOf } from '@plugins/combat/core/sounds';
 import { holdStunned } from '@plugins/skills/thieving/thieving';
 import { logger } from '@runejs/common';
+import type { LandscapeObject } from '@runejs/filestore';
 import { earnTokens } from './tokens';
 
 /**

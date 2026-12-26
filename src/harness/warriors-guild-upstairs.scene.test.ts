@@ -178,9 +178,9 @@ describe("the Warriors' Guild's first floor", () => {
     }, 120_000);
 
     it('has either shot thrown in each of the three ways, for Strength experience, tokens and energy', async () => {
-        for (const [pile, lane, more] of [
-            [{ id: 15664, x: 2861, y: 3554 }, LANE, 3],
-            [{ id: 15665, x: 2861, y: 3548 }, { ...LANE, y: 3547 }, 1],
+        for (const [pile, at, lane, more] of [
+            [15664, { x: 2861, y: 3554 }, LANE, 3],
+            [15665, { x: 2861, y: 3548 }, { ...LANE, y: 3547 }, 1],
         ] as const) {
             for (const [style, adds] of [
                 ['Standing throw', 30],
@@ -192,12 +192,12 @@ describe("the Warriors' Guild's first floor", () => {
                     await q.goTo(lane);
                     q.me().setRunEnergy(FULL_RUN_ENERGY);
                     const before = { exp: exp('strength'), tokens: tokensEarned(q.me()) };
-                    await q.clicks(pile.id, pile, 'Throw');
+                    await q.clicks(pile, at, 'Throw');
                     await picks(style);
                     await time.advance(14);
                     thrown = tokensEarned(q.me()) > before.tokens;
                     if (thrown) {
-                        const worth = 99 + 100 + adds - (pile.id === 15664 ? 18 : 22);
+                        const worth = 99 + 100 + adds - (pile === 15664 ? 18 : 22);
                         const yards =
                             1 + [58, 71, 84, 97, 110, 124, 137, 150, 163, 176, 190, 203, 216].filter(from => worth >= from).length;
                         expect(tokensEarned(q.me()) - before.tokens).toBe(yards + more);
@@ -208,7 +208,7 @@ describe("the Warriors' Guild's first floor", () => {
                     expect(q.me().runEnergy).toBeLessThan(FULL_RUN_ENERGY - 1_500);
                     q.me().interfaceState.closeAllSlots();
                 }
-                expect([pile.id, style, thrown]).toEqual([pile.id, style, true]);
+                expect([pile, style, thrown]).toEqual([pile, style, true]);
             }
         }
     }, 900_000);

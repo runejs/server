@@ -8,7 +8,6 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { isNpc } from '@engine/world/actor/util';
-import type { LandscapeObject } from '@engine/world/map/landscape-object';
 import { Position } from '@engine/world/position';
 import { setAttackRule } from '@plugins/combat/core/attack-rules';
 import { callOffFight } from '@plugins/combat/core/call-off';
@@ -17,6 +16,7 @@ import { loseBlowsOnTheWay } from '@plugins/combat/core/departure';
 import { setHuntRule } from '@plugins/combat/core/hunt';
 import { turnOn } from '@plugins/combat/core/turn-on';
 import { Mood } from '@plugins/quests/mesanim';
+import type { LandscapeObject } from '@runejs/filestore';
 
 /**
  * The two magical animators: a full helm, platebody and platelegs of one plain metal rise and fight whoever laid them there (Jagex's

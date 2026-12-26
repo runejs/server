@@ -14,13 +14,13 @@ import { dialogue } from '@engine/world/actor/dialogue';
 import { setEquipRule } from '@engine/world/actor/player/equip-rules';
 import type { Player } from '@engine/world/actor/player/player';
 import { type Area, areaContains } from '@engine/world/map/area';
-import type { LandscapeObject } from '@engine/world/map/landscape-object';
 import { Position } from '@engine/world/position';
 import { dealDamage } from '@plugins/combat/core/hits';
 import { giveOrDrop } from '@plugins/items/give-or-drop';
 import { stepThrough } from '@plugins/objects/doors/walk-through-door';
 import { Mood } from '@plugins/quests/mesanim';
 import { logger } from '@runejs/common';
+import type { LandscapeObject } from '@runejs/filestore';
 import { earnTokens } from './tokens';
 
 /**
