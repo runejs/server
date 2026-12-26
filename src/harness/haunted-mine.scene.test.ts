@@ -248,8 +248,10 @@ describe('Haunted Mine', () => {
         async () => {
             journal.splice(0);
             sent.sounds.splice(0);
-            await walker.go(2802, 4500, 3);
-            await walker.use('Lift', 'Go down in', { quiet: 6 });
+            // Past the ghost's corner again, and straight on: sixteen ticks of its twenty-seven at a run, as the recording's player did it
+            await walker.go(2807, 4493);
+            expect(await has(Bit.water)).toBe(true);
+            await walker.use('Lift', 'Go down in', { near: { x: 2807, y: 4492 }, quiet: 6 });
             expect(where()).toEqual([2725, 4452]);
             expect(await stage()).toBe(5);
             const [fell] = ticksOf(journal, 'line', 'You get in the lift. Now powered, the lift descends further into the mines...');
