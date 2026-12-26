@@ -50,12 +50,16 @@ describe('the Shaikahan', () => {
 
     afterAll(() => scene.destroy());
 
-    it('is not hurt by a rune spear, nor by one with weapon poison on', async () => {
-        const hits = [...(await strikes('rs:rune_spear')), ...(await strikes('rs:rune_spear_p_plus_plus'))];
-        expect(hits.length).toBeGreaterThan(BLOWS);
-        expect(hits.map(({ damage }) => damage)).toEqual(hits.map(() => 0));
-        expect([hitpointsOf(beast), poisonOf(beast)]).toEqual([100, 0]);
-    }, 300_000);
+    it.each(['rs:rune_spear', 'rs:rune_spear_p_plus_plus'])(
+        'is not hurt by %s',
+        async spear => {
+            const hits = await strikes(spear);
+            expect(hits.length).toBeGreaterThan(BLOWS / 2);
+            expect(hits.map(({ damage }) => damage)).toEqual(hits.map(() => 0));
+            expect([hitpointsOf(beast), poisonOf(beast)]).toEqual([100, 0]);
+        },
+        300_000,
+    );
 
     it('is hurt, poisoned and killed by one with Karambwan paste', async () => {
         let poisoned = 0;
