@@ -11,7 +11,7 @@ import { clickInView } from './util/click-in-view';
 
 /** The Fishing Trawler through the client, alone: over the plank, the minute, the leaks, the bucket and the net, home with a catch; and once to the bottom. */
 describe('a trip on the Fishing Trawler', () => {
-    const Id = { plank: 2178, planksBack: 2179, leak: 2167, net: 2164, ripped: 2172, up: 2174, down: 2175, barrel: 2159, catch: 2166 };
+    const Id = { plank: 2178, planksBack: 2179, leak: 2167, net: 2164, ripped: 2172, up: 2174, down: 2175, barrel: 2160, catch: 2166 };
     const JOURNEY = 299;
     const STATUS = 366;
     const HOW_TO = 368;
@@ -245,6 +245,7 @@ describe('a trip on the Fishing Trawler', () => {
         expect([Trip.underWay, self().interfaceState.screenOverlayWidget]).toEqual([null, null]);
         const { hitpoints } = self().skills;
         const before = hitpoints.level;
+        // Two of these float inside the hull; of the others some are out of a swimmer's reach
         await nearest(Id.barrel, 'Climb-on');
         expect(await talkThrough(player, time)).toContain('You climb onto the floating barrel');
         await hears('You make it to the shore tired and weary.');
