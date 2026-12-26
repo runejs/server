@@ -51,6 +51,7 @@ const take = (player: Player, worldItem: WorldItem): void => {
 
     player.outgoingPackets.sendUpdateSingleWidgetItem(widgets.inventory, addedItem.slot, addedItem.item);
     player.playSound(soundIds.pickupItem, 3);
+    worldItem.onTaken?.(player);
 };
 
 /**

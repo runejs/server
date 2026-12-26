@@ -1,6 +1,11 @@
+import { readFileSync } from 'fs';
+import { gameId } from '@engine/config/item-keys';
 import type { LandscapeObject } from '@engine/world/map/landscape-object';
 import { Position } from '@engine/world/position';
+import { itemsHeldBy } from '@plugins/world/held-items';
+import { CHEST_SIDE, CHEST_WINDOW, partyChest } from '@plugins/world/party-room/chest';
 import { KNIGHT } from '@plugins/world/party-room/knights';
+import { worldFile } from '@plugins/world/world-file';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
@@ -15,10 +20,14 @@ import { quester } from './util/quester';
 describe('the Party Room', () => {
     const LEVER = { x: 2729, y: 3469 };
     const BEFORE_IT = { x: 2731, y: 3469 };
+    const CHEST = { x: 2729, y: 3470 };
     let scene: Scene;
     let player: PlayerChannel;
+    let second: PlayerChannel;
     let time: Lockstep;
     let q: ReturnType<typeof quester>;
+    /** The one who gives; the first bursts. */
+    let giver: ReturnType<typeof quester>;
 
     const balloons = (): LandscapeObject[] => {
         const found = new Set<LandscapeObject>();
@@ -32,6 +41,19 @@ describe('the Party Room', () => {
         }
         return [...found];
     };
+    const offered = (): number => itemsHeldBy(giver.me(), 'party:offer').length;
+    /** Chooses from the menu of a slot of the pack beside the chest. */
+    const picks = async (channel: PlayerChannel, slot: number, option: string): Promise<void> => {
+        const { widgets } = await channel.interfaces();
+        const pack = Object.values(widgets)
+            .flat()
+            .find(widget => widget?.id === CHEST_SIDE.widgetId << 16);
+        if (!pack) {
+            throw new Error(`No pack beside the chest: ${JSON.stringify(Object.keys(widgets))}`);
+        }
+        await channel.menuPick(pack.x + (slot % 4) * 42 + 16, pack.y + Math.floor(slot / 4) * 36 + 16, option);
+        await time.advance(2);
+    };
     const knights = () => scene.world.findNpcsByKey(KNIGHT).filter(npc => npc.exists);
     const pulls = async (...choices: string[]): Promise<string> => {
         await q.goTo(BEFORE_IT);
@@ -42,8 +64,12 @@ describe('the Party Room', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 2416, leaveOutNpcSpawns: [] });
         scene.placePlayer({ at: BEFORE_IT });
-        ({ player, time } = await scene.begin());
+        scene.placeSecondPlayer({ at: { x: 2730, y: 3471 } });
+        const begun = await scene.begin();
+        ({ player, time } = begun);
+        second = begun.second!;
         q = quester(scene, player, time);
+        giver = quester(Object.create(scene, { username: { value: scene.secondUsername } }) as Scene, second, time);
         await time.advance(2);
     }, 300_000);
 
@@ -92,6 +118,40 @@ describe('the Party Room', () => {
         expect(sung.some(({ text }) => text === 'The party room is a silly place!')).toBe(true);
     }, 180_000);
 
+    it('takes what one player gives, eight things at a time and for good, and shows it to the other', async () => {
+        const [SWORD, COINS] = ['rs:bronze_sword', 'rs:coins'];
+        giver.me().inventory.clear();
+        giver.give({ [SWORD]: 9, [COINS]: 5000 });
+        await giver.goTo({ x: 2730, y: 3470 });
+        await giver.clicks(2417, CHEST, 'Open');
+        await time.advance(4);
+        await giver.clicks(2418, CHEST, 'Deposit');
+        await time.advance(3);
+        await q.goTo({ x: 2730, y: 3471 });
+        await q.clicks(2418, CHEST, 'Deposit');
+        await time.advance(3);
+
+        // All nine swords, of which eight fit the row; then nothing more does
+        await picks(second, 0, 'Deposit-All');
+        expect([giver.held(SWORD), offered()]).toEqual([1, 8]);
+        await picks(second, 9, 'Deposit-All');
+        expect([giver.held(COINS), offered()]).toEqual([5000, 8]);
+        await second.click(`widget:${(CHEST_WINDOW.widgetId << 16) | CHEST_WINDOW.accept}`);
+        await time.advance(2);
+        expect([offered(), partyChest().count, giver.held(SWORD)]).toEqual([0, 8, 1]);
+        const window = Object.values((await player.interfaces()).widgets).flat();
+        const seen = window.find(widget => widget?.id === ((CHEST_WINDOW.widgetId << 16) | CHEST_WINDOW.chest))?.items ?? [];
+        expect(seen.filter(item => item?.id === gameId('rs:bronze_sword'))).toHaveLength(8);
+
+        // Offered and not accepted, it comes back as the window shuts
+        await picks(second, 9, 'Deposit-All');
+        expect([giver.held(COINS), offered()]).toEqual([0, 1]);
+        giver.me().interfaceState.closeAllSlots();
+        await time.advance(1);
+        expect([giver.held(COINS), offered(), partyChest().count]).toEqual([5000, 0, 8]);
+        expect(JSON.parse(readFileSync(worldFile('party-room.json'), 'utf8')).items.filter(Boolean)).toHaveLength(8);
+    }, 240_000);
+
     it('brings down 200 balloons under the roof for 1,000 coins, which burst under whoever stamps on them', async () => {
         q.give({ 'rs:coins': 1000 });
         await pulls('Balloon Bonanza.', 'Yes.');
@@ -120,6 +180,24 @@ describe('the Party Room', () => {
         expect([q.me().position.x, q.me().position.y]).toEqual([near.x, near.y]);
         expect(seen.some(({ type, id }) => type === 'self.animation' && id === 794)).toBe(true);
 
+        // One who bursts them all finds what the other gave
+        for (let burst = 0; burst < 90 && partyChest().count > 0; burst++) {
+            const { x: atX, y: atY } = q.me().position;
+            const [next] = balloons().sort((a, b) => Math.hypot(a.x - atX, a.y - atY) - Math.hypot(b.x - atX, b.y - atY));
+            if (!next) {
+                break;
+            }
+            await q.clicks(next.objectId, next, 'Burst');
+            await comesDown(4);
+            const lying = (await player.look(1)).groundItems.find(({ id }) => id === gameId('rs:bronze_sword'));
+            if (lying) {
+                await player.click(lying.ref, 'Take');
+                await comesDown(2);
+            }
+        }
+        const found = q.held('rs:bronze_sword');
+        expect(found).toBeGreaterThan(0);
+        expect(found + partyChest().count).toBe(8);
         await comesDown(480);
         expect(ever.size).toBe(200);
         expect(balloons()).toHaveLength(0);
