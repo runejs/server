@@ -288,7 +288,7 @@ const pops: npcInteractionActionHandler = async ({ player, npc }) => {
     player.playSound('rs:sound/pick2', 1, 30);
     player.giveItem(gameId(PRISON_KEY));
     void stay.adds(kind, home, 'SOUTH', ROAMS);
-    await talks(player, [pete => [Mood.laugh, "Great, now you've got a key! Bring it to me so I can try it on the doors."]]);
+    await talks(player, [pete => [Mood.happy, "Great, now you've got a key! Bring it to me so I can try it on the doors."]]);
 };
 
 /** He tries the key they carry. */
@@ -320,9 +320,9 @@ const triesKey = async (stay: Stay, sentence: Sentence, pete: Npc): Promise<void
     await talks(
         player,
         sentence.opened < BARRIERS
-            ? [pete => [Mood.laugh, "Hooray - you got the right one! Now pull the lever again and let's get the next portal unlocked!"]]
+            ? [pete => [Mood.happy, "Hooray - you got the right one! Now pull the lever again and let's get the next portal unlocked!"]]
             : [
-                  pete => [Mood.laugh, "You did it - you got all the keys right! THANK YOU! YOU'RE MY FRIEND FOREVER!"],
+                  pete => [Mood.happy, "You did it - you got all the keys right! THANK YOU! YOU'RE MY FRIEND FOREVER!"],
                   player => [Mood.happy, "Let's get out of here before that cat notices."],
               ],
     );

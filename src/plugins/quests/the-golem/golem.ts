@@ -219,8 +219,8 @@ export const implementOnGolem: itemOnNpcActionHandler = async ({ player }) => {
         player.sendMessage("The golem's head is already open.");
         return;
     }
-    player.sendMessage("You insert the key and the golem's skull hinges open.");
     setHeadOpen(player, true);
+    player.sendMessage("You insert the key and the golem's skull hinges open.");
     for (let open = 0, silent = 0; activeWorld.playerOnline(player) && (open < HEAD_STAYS_OPEN || silent < AFTER_HIS_WORDS); open++) {
         await schedule(1);
         silent = player.interfaceState.widgetOpen('chatbox') ? 0 : silent + 1;

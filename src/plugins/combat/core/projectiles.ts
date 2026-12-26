@@ -109,20 +109,18 @@ export const PLAYER_RANGED_EXTRA_TICKS = 1;
 export const playerShotTicks = (profile: ProjectileProfile, distance: number): number =>
     flightTicks(flightCycles(profile, distance)) + PLAYER_RANGED_EXTRA_TICKS;
 
-/**
- * Shows every player in view a projectile flying from the attacker's origin to the target as the profile says,
- * locked on to the target so the client follows it if it moves. Returns the cycles until it lands, which the impact
- * graphic waits for and the hit's delay is counted from.
- */
-export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, distance: number, profile: ProjectileProfile): number => {
-    const from = projectileOrigin(attacker, target);
-    const lockon = projectileLockOn(target);
-    const duration = flightCycles(profile, distance);
-    for (const viewer of activeWorld.findNearbyPlayers(from, VIEW_DISTANCE * 2 + 1, attacker.instance.instanceId)) {
+/** Shows every player in view a projectile flying from one tile to another, on to whatever it is locked on, landing in so many cycles. */
+export const showProjectile = (
+    { from, to, lockon, instanceId }: { from: Position; to: Position; lockon: number; instanceId: string },
+    graphic: number,
+    duration: number,
+    profile: ProjectileProfile,
+): void => {
+    for (const viewer of activeWorld.findNearbyPlayers(from, VIEW_DISTANCE * 2 + 1, instanceId)) {
         viewer.outgoingPackets.sendProjectile(
             from,
-            target.position.x - from.x,
-            target.position.y - from.y,
+            to.x - from.x,
+            to.y - from.y,
             graphic,
             profile.startHeight,
             profile.endHeight,
@@ -133,5 +131,21 @@ export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, 
             profile.offset,
         );
     }
+};
+
+/**
+ * Shows every player in view a projectile flying from the attacker's origin to the target as the profile says,
+ * locked on to the target so the client follows it if it moves. Returns the cycles until it lands, which the impact
+ * graphic waits for and the hit's delay is counted from.
+ */
+export const fireProjectile = (attacker: Actor, target: Actor, graphic: number, distance: number, profile: ProjectileProfile): number => {
+    const from = projectileOrigin(attacker, target);
+    const duration = flightCycles(profile, distance);
+    showProjectile(
+        { from, to: target.position, lockon: projectileLockOn(target), instanceId: attacker.instance.instanceId },
+        graphic,
+        duration,
+        profile,
+    );
     return duration;
 };

@@ -246,13 +246,14 @@ const reassign = async (player: Player, masterId: string, say: Say): Promise<voi
 
 /**
  * Duradel's Skillcape of Slayer, sold from 18 October 2006. UNVERIFIED (SL-11): the words are OSRS's (Transcript:Duradel)
- * less those on the cape's perk, which came later, and the faces are neutral. A 2006 video of the sale would settle them.
+ * less those on the cape's perk, which came later. The faces are recorded where Kuradal says the same (OSRS 1040 t189 to t197),
+ * and neutral elsewhere. A 2006 video of the sale would settle them.
  */
 const sellCape = async (player: Player, say: Say): Promise<void> => {
     const buys = await choose(
         say,
         [
-            player => [Mood.neutral, "May I buy a Slayer's Skillcape, please?"],
+            player => [Mood.quiz, "May I buy a Slayer's Skillcape, please?"],
             master => [
                 Mood.neutral,
                 'Well you have performed well as a student. I guess you have earned the right to wear such a prestigious cape now.',
@@ -274,12 +275,12 @@ const sellCape = async (player: Player, say: Say): Promise<void> => {
         ]);
         return;
     }
-    if (!(await say([player => [Mood.neutral, "Great, I've always wanted one!"]]))) {
+    if (!(await say([player => [Mood.happy, "Great, I've always wanted one!"]]))) {
         return;
     }
     if (!canAffordSkillcape(player)) {
         await say([
-            player => [Mood.neutral, "But, unfortunately, I don't have enough money with me."],
+            player => [Mood.sad, "But, unfortunately, I don't have enough money with me."],
             master => [Mood.neutral, 'Well, come back and see me when you do.'],
         ]);
     } else if (!hasRoomForSkillcape(player)) {
@@ -291,7 +292,7 @@ const sellCape = async (player: Player, say: Say): Promise<void> => {
         ]);
     } else {
         sellSkillcape(player, 'slayer', 'rs:slayer_hood');
-        await say([master => [Mood.neutral, `Good hunting, ${player.username}.`]]);
+        await say([master => [Mood.happy, `Good hunting, ${player.username}.`]]);
     }
 };
 

@@ -281,6 +281,8 @@ export interface NpcCombatServerConfig {
     retreat_hitpoints?: number;
     // The sounds of its attack, its block and its death, each a sound effect by number (the 435's) or key (a mod's)
     sounds?: { attack?: CacheRef; defend?: CacheRef; death?: CacheRef };
+    // How many tiles off everybody hears it die, for one that whoever struck it down does not hear alone (a gargoyle that cracks apart)
+    death_heard?: number;
     // The poison its blows carry: the severity a hit of more than nothing leaves on the target
     poison_severity?: number;
     // Refuses an attack, by hand or by spell, from a player who wields none of these (Delrith and Silverlight)
@@ -354,6 +356,7 @@ export interface NpcCombatConfig {
     retreatHitpoints?: number;
     poisonSeverity?: number;
     sounds?: { attack?: number; defend?: number; death?: number };
+    deathHeard?: number;
     attackRequires?: NpcWeaponRequirement;
     deathRequires?: NpcWeaponRequirement;
     demon: boolean;
@@ -629,6 +632,7 @@ export function translateNpcServerConfig(
                   retreatHitpoints: config.combat.retreat_hitpoints,
                   poisonSeverity: config.combat.poison_severity,
                   sounds: resolveCombatSounds(config.combat.sounds, ref, npcKey ?? 'An NPC'),
+                  deathHeard: config.combat.death_heard,
                   attackRequires: config.combat.attack_requires,
                   deathRequires: config.combat.death_requires,
                   demon: config.combat.demon ?? false,

@@ -10,6 +10,8 @@ export interface SharedDropTable {
     /** Where the table comes from, in words, with any guess named. */
     source: string;
     drops: DropTable[];
+    /** Rolled out of fewer parts for a killer who wears this, so that less of the roll comes to nothing (the gem table and the ring of wealth). */
+    denserFor?: { worn: string; outOf: number };
 }
 
 let loaded: Record<string, SharedDropTable> | null = null;

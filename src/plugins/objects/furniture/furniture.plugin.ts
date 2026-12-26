@@ -69,6 +69,19 @@ const searchBooks: objectInteractionActionHandler = async ({ player }) => {
     player.sendMessage(BOOKCASE_LINES[Math.floor(random() * BOOKCASE_LINES.length)]);
 };
 
+/** The Exam Centre's: every student but the player has been at them. */
+const searchExamShelf: objectInteractionActionHandler = async ({ player }) => {
+    player.sendMessage('You search through the bookcase...');
+    await pDelay(player, 0);
+    await dialogue(
+        [player],
+        [
+            text =>
+                "The label on this shelf reads 'Earth Sciences'; however, the helpful books have been taken. It looks like the other students got to them first.",
+        ],
+    );
+};
+
 /** Mod Ash's odds, 25 October 2018 (the OSRS wiki's Haystack); 71 recorded searches gave 9 needles and 1 prick. */
 const SHARP_PERCENT = 2;
 const NEEDLE_PERCENT = 10;
@@ -157,6 +170,7 @@ export default {
         hook(refs(search.boxes.objects), 'search', say('There is nothing interesting in these boxes.')),
         hook(refs(search.sacks.objects), 'search', say("There's nothing interesting in these sacks.")),
         hook(refs(search.books.objects), 'search', searchBooks, 'arrive-delay'),
+        hook(refs(search.examCentre.objects), 'search', searchExamShelf, 'arrive-delay'),
         ...(['haystack', 'hay bale', 'hay bales'] as const).map(kind => hook(refs(search[kind].objects), 'search', searchHay(kind))),
 
         ...opens.chests.flatMap(chest => [
