@@ -5,9 +5,11 @@ import type { PlayerDeathAction } from '@engine/action/pipe/player-death.action'
 import { activeWorld } from '@engine/world';
 import type { Actor } from '@engine/world/actor/actor';
 import type { Hold } from '@engine/world/actor/player/lock';
+import type { Player } from '@engine/world/actor/player/player';
 import { QueueType } from '@engine/world/actor/tick-queue';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { Position } from '@engine/world/position';
+import { logger } from '@runejs/common';
 import { combatStateOf, forgetAttackers, maxHitpointsOf, setHitpoints } from './combat-state';
 import { LIES } from './lying';
 import { npcDetailsOf } from './npc-details';
@@ -84,6 +86,29 @@ const fall = (actor: Actor, struckBy: Actor | null): void => {
 };
 
 /**
+ * Waits until the script that has the player is over: they fall after it, whatever their hitpoints are by then. Meanwhile their windows are
+ * shut every tick, so that none it opens and waits on keeps them alive (Lost City 377's engine, Player.ts, processQueues: a death that
+ * waits asks for the modal's close).
+ */
+const scriptPlaysOut = async (player: Player): Promise<void> => {
+    let waits = true;
+    const over = player.lock.whenPlayedOut().then(() => {
+        waits = false;
+    });
+    const { interfaceState } = player;
+    const shutWindows = async (): Promise<void> => {
+        while (waits) {
+            if (interfaceState.hasModalOpen() || interfaceState.widgetOpen('chatbox')) {
+                interfaceState.closeAllSlots();
+            }
+            await activeWorld.ticks(1);
+        }
+    };
+    shutWindows().catch(error => logger.error("Error shutting a dying player's windows", error));
+    await over;
+};
+
+/**
  * Kills the actor: they stop what they are doing and are held until the death is over. As it starts,
  * content is told of an NPC through `npc_dying`; when it ends, of an NPC through `npc_death` or a player through
  * `player_death`. An NPC is removed afterwards and respawns on its timer; a player is left to the death plugin to revive. A script that
@@ -101,8 +126,8 @@ export const die = async (
     }
     state.dying = true;
     state.target = null;
-    if (isPlayer(actor) && actor.lock.holdsOffDeath) {
-        await actor.lock.whenDeathMay();
+    if (isPlayer(actor) && actor.lock.playingOut) {
+        await scriptPlaysOut(actor);
         if (actor.hasLeft) {
             return;
         }

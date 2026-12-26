@@ -176,7 +176,7 @@ class CutsceneRun {
         this.level = stageLevel(cutscene) ?? player.position.level;
         this.fades = cutscene.fade ?? true;
         this.aborted = new Promise(resolve => (this.signalAbort = resolve));
-        this.hold = player.lock.hold('cutscene', { deathWaits: false });
+        this.hold = player.lock.hold('cutscene', { playsOut: false });
         this.hold.onBroken(reason => this.broken(reason));
     }
 

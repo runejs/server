@@ -29,11 +29,12 @@ export interface HoldOptions {
      */
     unhurt?: boolean;
     /**
-     * Whether a death waits until the hold is let go. A cutscene's does unless told otherwise: the script that has the player goes on moving
-     * them, wherever they are by then, so they fall once it is over, as Lost City's engine runs a death only for a player no script has
-     * (Player.canAccess). One that stops by itself when it is broken says no.
+     * Whether the script that holds the player plays out before a death takes them, or before they leave the world with their connection
+     * lost: it goes on moving them, and would leave them hanging halfway, or drag them from where the dead come back. A cutscene's does
+     * unless told otherwise. Lost City's engine has it so for every script (Player.canAccess, asked by a death's queue and by a logout).
+     * One that stops by itself when its hold is broken says no.
      */
-    deathWaits?: boolean;
+    playsOut?: boolean;
 }
 
 /** Why a hold was broken rather than released by whoever put it up. */
@@ -104,7 +105,7 @@ export interface InboundRequest {
 }
 
 interface BreakableHold extends Hold {
-    readonly deathWaits: boolean;
+    readonly playsOut: boolean;
     break(reason: HoldBreak): void;
 }
 
@@ -114,7 +115,7 @@ interface BreakableHold extends Hold {
  */
 export class PlayerLock {
     private readonly holds = new Set<BreakableHold>();
-    /** Deaths that wait for the last hold in their way. */
+    /** What waits for the last script to have played out. */
     private waiting: (() => void)[] = [];
 
     public hold(kind: HoldKind, options: HoldOptions = {}): Hold {
@@ -127,14 +128,14 @@ export class PlayerLock {
             message: options.message ?? DEFAULT_MESSAGES[kind],
             logoutMessage: options.logoutMessage ?? options.message ?? DEFAULT_MESSAGES[kind],
             unhurt: options.unhurt ?? false,
-            deathWaits: options.deathWaits ?? kind === 'cutscene',
+            playsOut: options.playsOut ?? kind === 'cutscene',
             get held() {
                 return held;
             },
             release: () => {
                 held = false;
                 holds.delete(hold);
-                if (!this.holdsOffDeath) {
+                if (!this.playingOut) {
                     for (const goesOn of this.waiting.splice(0)) {
                         goesOn();
                     }
@@ -166,13 +167,13 @@ export class PlayerLock {
         }
     }
 
-    /** Whether a script has the player that a death waits for. */
-    public get holdsOffDeath(): boolean {
-        return [...this.holds].some(hold => hold.deathWaits);
+    /** Whether a script has the player that is to play out first. */
+    public get playingOut(): boolean {
+        return [...this.holds].some(hold => hold.playsOut);
     }
 
-    /** Resolves as the last such script lets go, or as the player leaves the world: ask {@link holdsOffDeath} first. */
-    public whenDeathMay(): Promise<void> {
+    /** Resolves as the last such script lets go, or as the player leaves the world: ask {@link playingOut} first. */
+    public whenPlayedOut(): Promise<void> {
         return new Promise(resolve => this.waiting.push(resolve));
     }
 
