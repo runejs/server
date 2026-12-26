@@ -18,6 +18,8 @@ export interface Batch {
     start: () => void;
     /** The piece made: materials taken, product given, XP and message. False when it could not be. */
     make: () => boolean;
+    /** What is said when no more can be made of the number asked for, after at least one was. */
+    ranOut?: () => void;
 }
 
 /**
@@ -30,6 +32,9 @@ export interface Batch {
 export const makeInBatches = async (player: Player, amount: number, batch: Batch): Promise<void> => {
     for (let made = 0; made < amount; made++) {
         if (!batch.ready()) {
+            if (made > 0) {
+                batch.ranOut?.();
+            }
             return;
         }
         batch.start();

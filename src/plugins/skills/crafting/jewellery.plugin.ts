@@ -87,6 +87,14 @@ const castOnce = (player: Player, row: Row, piece: Piece): boolean => {
     return true;
 };
 
+/** Lost City 377's jewellery.rs2: the bar first, then the gem; neither when it was something else that ended the batch. */
+const saysWhatRanOut = (player: Player, piece: Piece): void => {
+    const gone = ['rs:gold_bar', piece.gem].find(key => key !== null && !player.inventory.has(gameId(key)));
+    if (gone) {
+        void player.sendMessage(`You don't have enough ${findItem(gameId(gone))?.name.toLowerCase()}s to make any more.`, true);
+    }
+};
+
 /** A link on the screen: which row and piece, how many, then the casting at the furnace. */
 const pickPiece = async ({ player, childId }: { player: Player; childId: number }): Promise<void> => {
     const row = screen.rows.find(each => childId >= each.links.first && childId < each.links.first + each.items.length * each.links.step);
@@ -116,6 +124,7 @@ const pickPiece = async ({ player, childId }: { player: Player; childId: number 
             ready: () => canCast(player, row, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
             start: () => atFurnace(player),
             make: () => castOnce(player, row, piece),
+            ranOut: () => saysWhatRanOut(player, piece),
         }),
     );
 };
@@ -181,6 +190,12 @@ const pickSilver = async ({ player, childId }: { player: Player; childId: number
             ready: () => canCastSilver(player, piece) && !skillTurnTaken(player, { work: 'jewellery' }),
             start: () => atFurnace(player),
             make: () => castSilver(player, piece),
+            // UNVERIFIED (MF-74): on film, WJ2gW6dx_vo at 1:58, but of 10 April 2007. One of 2006 would settle it
+            ranOut: () => {
+                if (!player.inventory.has(gameId('rs:silver_bar'))) {
+                    player.sendMessage('You have run out of silver bars.');
+                }
+            },
         }),
     );
 };
