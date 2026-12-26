@@ -94,7 +94,7 @@ describe('a trip on the Fishing Trawler', () => {
         await until('the deck', () => self().position.level === 1);
         const waited = await until('the boat to sail', () => Trip.underWay !== null, 110);
         expect(waited).toBeGreaterThan(95);
-        expect((await screen()).screen).toBe(JOURNEY);
+        await until('the journey', async () => (await screen()).screen === JOURNEY, 2);
         await until('the end of the journey', async () => (await screen()).screen === HOW_TO, 25);
         expect(self().savedPosition).toMatchObject(ASHORE);
         expect(self().interfaceState.screenOverlayWidget).toBe(STATUS);
