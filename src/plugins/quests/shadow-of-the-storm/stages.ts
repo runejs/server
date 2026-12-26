@@ -110,12 +110,11 @@ export const stageOf = (player: Player): number => {
     return quest.complete ? COMPLETE : Number(quest.progress);
 };
 
-/** What it takes to begin: Jagex's manual (article 2141, 2 November 2006) and tip.it (22 September 2006). */
-export const NEEDS = [
-    { what: 'Demon Slayer', has: (player: Player) => questProgressOf(player, 'rs:demon_slayer') === 'complete' },
-    { what: 'The Golem', has: (player: Player) => questProgressOf(player, 'rs:the_golem') === 'complete' },
-    { what: 'Level 30 Crafting', has: (player: Player) => player.skills.getLevel('crafting', true) >= 30 },
-] as const;
+/** What it takes to begin: Jagex's manual (article 2141, 2 November 2006) and tip.it (22 September 2006); the level is one's own, not a potion's. */
+export const CRAFTING_LEVEL = 30;
+export const hasSlainDelrith = (player: Player): boolean => questProgressOf(player, 'rs:demon_slayer') === 'complete';
+export const hasMendedGolem = (player: Player): boolean => questProgressOf(player, 'rs:the_golem') === 'complete';
+export const hasCraft = (player: Player): boolean => player.skills.getLevel('crafting', true) >= CRAFTING_LEVEL;
 
 export const isDone = (player: Player): boolean => stageOf(player) === COMPLETE;
 export const isBetween = (player: Player, first: number, last: number): boolean => stageOf(player) >= first && stageOf(player) <= last;

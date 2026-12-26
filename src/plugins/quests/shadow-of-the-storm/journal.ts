@@ -1,26 +1,24 @@
 import type { QuestJournalHandler } from '@engine/config/quest-config';
 import type { Player } from '@engine/world/actor/player/player';
 import { QUEST_COMPLETE, done, journal, red } from '@plugins/quests/journal-text';
-import { NEEDS, SIGIL, Stage, missing, stageOf } from './stages';
+import { CRAFTING_LEVEL, SIGIL, Stage, hasCraft, hasMendedGolem, hasSlainDelrith, missing, stageOf } from './stages';
 
 /**
  * UNVERIFIED (CQ-110 k): the wording of every line: no source has a page of this journal, not even of today. A page says no more than the recorded
  * talk does at its stage, in the player's own voice as the other journals of 2006 have it (coordinator, 26 December 2026). A film or picture
  * of any page would settle it.
  */
-const needs = (player: Player): string[] => NEEDS.map(({ what, has }) => (has(player) ? done(what) : red(what)));
-const notBegun = (player: Player): string => {
-    const [demonSlayer, golem, crafting] = needs(player);
-    return journal(
+const needs = (has: boolean, what: string): string => (has ? done(what) : red(what));
+const notBegun = (player: Player): string =>
+    journal(
         `I can start this quest by speaking to ${red('Father Reen')}, who is\nsouth of the bank in ${red('Al Kharid')}.`,
         '',
         'Before I begin I must have completed:',
-        demonSlayer,
-        golem,
+        needs(hasSlainDelrith(player), 'Demon Slayer'),
+        needs(hasMendedGolem(player), 'The Golem'),
         'I also need:',
-        crafting,
+        needs(hasCraft(player), `Level ${CRAFTING_LEVEL} Crafting`),
     );
-};
 
 /** What has been done, each with the stage from which it stands behind the player. */
 const BEHIND: [number, string][] = [
