@@ -25,7 +25,8 @@ const GATHERINGS = [
     {
         name: 'chopping',
         skill: Skill.WOODCUTTING,
-        level: 57,
+        // From 61 on a rune axe never misses an oak: 258 in 256
+        level: 62,
         tool: 'rs:rune_axe',
         got: ['rs:oak_logs'],
         turn: 4,
