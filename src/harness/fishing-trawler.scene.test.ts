@@ -306,9 +306,10 @@ describe('a trip on the Fishing Trawler', () => {
             expect([self().interfaceState.screenOverlayWidget, self().awayFrom]).toEqual([null, null]);
             expect((await player.map(4)).reachableTiles).toBeGreaterThan(20);
         };
+        // Nobody is counted before the clock of a trip runs, so an empty boat is free after the first five ticks of it
+        const free = (): Promise<number> => until('the boat to be free', () => Trip.underWay === null, 45);
         const sails = async (): Promise<void> => {
-            // Nobody is counted before the clock of a trip runs, so an empty boat is free after the first five ticks of it
-            await until('the boat to be free', () => Trip.underWay === null, 45);
+            await free();
             await toThePlank();
             await nearest(Id.plank, 'Cross');
             await until('the boat to sail', () => Trip.underWay !== null, 130);
@@ -323,6 +324,8 @@ describe('a trip on the Fishing Trawler', () => {
         await time.advance(3);
         expect(self().position.x).toBeLessThan(1984);
         await comesBackAshore('the water by the wreck');
+        // Its world ends with this scene, and the trip has to be over before
+        await free();
     }, 600_000);
 });
 
