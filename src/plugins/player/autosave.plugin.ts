@@ -2,7 +2,7 @@ import type { playerInitActionHandler } from '@engine/action/pipe/player-init.ac
 import { Task } from '@engine/task/task';
 import { TaskStackType } from '@engine/task/types';
 import { activeWorld } from '@engine/world';
-import type { Player } from '@engine/world/actor/player/player';
+import type { World } from '@engine/world/world';
 
 /**
  * A minute of ticks: often enough that a crash costs a player little, rare enough that writing every online
@@ -13,34 +13,37 @@ export const AUTOSAVE_INTERVAL_TICKS = 100;
 const STACK_GROUP = 'autosave';
 
 /**
- * Writes one player's save every {@link AUTOSAVE_INTERVAL_TICKS} ticks for as long as that player object is the
- * one online under its name.
+ * Saves everybody, together, every {@link AUTOSAVE_INTERVAL_TICKS} ticks, for as long as anybody is there.
  *
- * The engine saves only on logout, so a crash or a killed process loses everything since login. The identity check
- * matters: once the player logs out and someone logs in again under the same name, a task still holding the old
- * object would otherwise overwrite the new session's save with stale data.
+ * Without it only a log out writes a save, so a crash or a killed process would lose everything since the last. Everybody in one turn, and not each at their own
+ * minute: what one drops and another picks up is in two saves, and a server killed between those has it twice.
  */
 export class AutosaveTask extends Task {
     public constructor(
-        private readonly player: Player,
-        private readonly stillOnline: (player: Player) => boolean,
+        private readonly world: Pick<World, 'saveEverybody'>,
+        private readonly anybodyThere: () => boolean,
     ) {
         super({ interval: AUTOSAVE_INTERVAL_TICKS, repeat: true, stackType: TaskStackType.STACK, stackGroup: STACK_GROUP });
     }
 
     public execute(): void {
-        if (!this.stillOnline(this.player)) {
+        if (!this.anybodyThere()) {
             this.stop();
             return;
         }
-        this.player.save();
+        this.world.saveEverybody();
     }
 }
 
-const isSamePlayerOnline = (player: Player): boolean => activeWorld.findPlayer(player.username) === player;
+const running = new WeakMap<World, AutosaveTask>();
 
-const handler: playerInitActionHandler = ({ player }) => {
-    activeWorld.enqueueTask(new AutosaveTask(player, isSamePlayerOnline));
+const handler: playerInitActionHandler = () => {
+    const world = activeWorld;
+    if (!running.get(world)?.isActive) {
+        const task = new AutosaveTask(world, () => world.playerList.some(Boolean));
+        running.set(world, task);
+        world.enqueueTask(task);
+    }
 };
 
 export default {

@@ -3,13 +3,16 @@ import { ambientOf } from '@engine/world/actor/ambient/runner';
 import { isNpc, isPlayer } from '@engine/world/actor/util';
 import { take } from 'rxjs/operators';
 import { combatStateOf, isDying, markInCombat, rememberAttack } from './combat-state';
+import { missesUnnoticed } from './npc-details';
 import { brokenOff } from './npc-rules';
+import { inOnePlace } from './one-place';
 import type { AttackStrategy } from './strategy';
 
 /**
- * Whether the target may not be fought: a player watching a cutscene.
+ * Whether the actor may not be fought: a player watching a cutscene. Nor do they set upon anybody: one struck by a shot that was in the air as
+ * it began would strike back, and shut its words.
  */
-const untouchable = (target: Actor): boolean => isPlayer(target) && target.lock.untouchable;
+const untouchable = (actor: Actor): boolean => isPlayer(actor) && actor.lock.untouchable;
 
 /** What content does as an actor sets out to attack another, before the first swing and from however far off. */
 export type FightStartListener = (attacker: Actor, target: Actor) => void;
@@ -24,11 +27,12 @@ export const onFightStart = (name: string, listener: FightStartListener): void =
 /**
  * Makes the target the attacker's interaction and keeps swinging at it: every tick the attacker is within the
  * strategy's reach and their attack timer allows, the strategy performs a swing. The fight ends when the target
- * dies, when the attacker does something else, or when the target cannot be reached for a while.
+ * dies, when the attacker does something else, when one of them is taken to another place (one-place.ts), or when the target cannot be
+ * reached for a while.
  */
 export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStrategy): void => {
     const state = combatStateOf(attacker);
-    if (state.dying || isDying(target) || untouchable(target)) {
+    if (state.dying || isDying(target) || untouchable(target) || untouchable(attacker) || !inOnePlace(attacker, target)) {
         return;
     }
 
@@ -65,7 +69,7 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
         // The target left the world, or the level: the fight is over
         lost: end,
         holds: () => {
-            const holds = strategy.holds?.(attacker, target) ?? true;
+            const holds = inOnePlace(attacker, target) && (strategy.holds?.(attacker, target) ?? true);
             if (holds && !(isPlayer(attacker) && isNpc(target) && brokenOff(attacker, target))) {
                 return true;
             }
@@ -73,7 +77,7 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             return false;
         },
         run: () => {
-            if (state.target !== target || isDying(target) || untouchable(target)) {
+            if (state.target !== target || isDying(target) || untouchable(target) || !inOnePlace(attacker, target)) {
                 end();
                 return false;
             }
@@ -91,7 +95,9 @@ export const startCombat = (attacker: Actor, target: Actor, strategy: AttackStra
             state.nextAttackTick = now + strategy.speed(attacker);
             markInCombat(attacker);
             // The target counts as attacked from the swing, hit or miss, which is what the single-way rules read
-            rememberAttack(target, attacker);
+            if (!missesUnnoticed(attacker)) {
+                rememberAttack(target, attacker);
+            }
             const outcome = strategy.perform(attacker, target);
             if (outcome instanceof Promise) {
                 return outcome.then(result => {

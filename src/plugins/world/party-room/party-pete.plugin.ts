@@ -3,7 +3,7 @@ import { dialogue, execute } from '@engine/world/actor/dialogue';
 import { Mood } from '@plugins/quests/mesanim';
 
 /**
- * Party Pete of the Party Room, Falador (659). His talk is the OSRS wiki's Transcript:Party Pete (first revision
+ * Party Pete of the Party Room (659), which stood in Seers' Village until 2007. His talk is the OSRS wiki's Transcript:Party Pete (first revision
  * 11237033), which Lost City 377's party_pete.rs2 (289's) matches line for line but for the player's "How do you have a
  * party in RuneScape?", the script's and 2009scape's (OSRS's "Gielinor" is a later rewrite; research NS-34). The
  * transcript's "Have you always been here in Falador?" is a later OSRS addition, absent from both. The moods and the

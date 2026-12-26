@@ -63,6 +63,23 @@ describe('TickQueue', () => {
             });
         });
 
+        it('shuts nothing as it comes due when it has become void, and ends all the same', async () => {
+            let isGone = false;
+            const blow = track(queue.requestTicks({ ticks: 1, type: QueueType.SOFT, isVoid: () => isGone }));
+            const other = track(queue.requestTicks({ ticks: 2, type: QueueType.SOFT, isVoid: () => false }));
+            closeAllSlotsMock.mockClear();
+            isGone = true;
+            queue.tick();
+            queue.tick();
+            await flushPromises();
+            expect(blow.resolved).toBe(true);
+            expect(closeAllSlotsMock).not.toHaveBeenCalled();
+            queue.tick();
+            await flushPromises();
+            expect(other.resolved).toBe(true);
+            expect(closeAllSlotsMock).toHaveBeenCalledTimes(1);
+        });
+
         describe('and the type is SOFT', () => {
             it('should close modal interfaces', () => {
                 track(queue.requestTicks({ ticks: 5, type: QueueType.SOFT }));

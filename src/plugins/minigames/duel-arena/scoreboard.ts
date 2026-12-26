@@ -1,6 +1,6 @@
 import type { Player } from '@engine/world/actor/player/player';
+import { readWorldFile, writeWorldFile } from '@plugins/world/world-file';
 import { logger } from '@runejs/common';
-import { readWorldFile, writeWorldFile } from './settlements';
 
 /** The scoreboard by the way in: "Last fifty duels on this server" (interface 108 of the 435), the last one first. */
 const SCOREBOARD = 108;

@@ -4373,6 +4373,32 @@
         }
     },
     "rs:pugel": {
+        "equippable": true,
+        "groups": [
+            "equipment",
+            "weapon",
+            "main_hand"
+        ],
+        "equipment_data": {
+            "equipment_slot": "main_hand",
+            "equipment_type": "two_handed",
+            "offensive_bonuses": {
+                "speed": 4
+            },
+            "weapon_info": {
+                "style": "unarmed",
+                "attack_sound": 969,
+                "animations": {
+                    "attack": {
+                        "punch": 3595,
+                        "kick": 3595
+                    },
+                    "block": 3596,
+                    "stand": 3594,
+                    "walk": 3600
+                }
+            }
+        },
         "cache": {
             "name": "Pugel",
             "members": true,

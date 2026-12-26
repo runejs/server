@@ -1,5 +1,6 @@
 {
     "Built on fix/water-and-sand, not merged yet": ["rs:bucket_of_sand empty"],
+    "The clockwork cat, which follows whoever lets it go as a kitten does: kittens do not follow yet": ["rs:toy_cat release"],
     "The admins' tool, no player's": ["rs:rotten_potato mash", "rs:rotten_potato slice"],
     "An odd cocktail, which came of mixing before 7 August 2006: nobody can make one any more": [
         "rs:odd_cocktail empty",

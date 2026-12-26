@@ -1,0 +1,30 @@
+[
+    {
+        "npc": "rs:estate_agent",
+        "spawn_x": 3240,
+        "spawn_y": 3475,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-119): the OSRS wiki has him a tile north, at 3240,3476; he is recorded on this one (OSRS, cap3275 tick 26720). Jagex names the four towns (31 May 2006), not the tiles. A film of 2006-07 of his house would settle it."
+    },
+    {
+        "npc": "rs:estate_agent",
+        "spawn_x": 2983,
+        "spawn_y": 3369,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-119): the OSRS wiki's tile. Jagex names the four towns (31 May 2006), not the tiles. A film of 2006-07 of his house would settle it."
+    },
+    {
+        "npc": "rs:estate_agent",
+        "spawn_x": 2639,
+        "spawn_y": 3291,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-119): the OSRS wiki's tile. Jagex names the four towns (31 May 2006), not the tiles. A film of 2006-07 of his house would settle it."
+    },
+    {
+        "npc": "rs:estate_agent",
+        "spawn_x": 2737,
+        "spawn_y": 3502,
+        "movement_radius": 2,
+        "___unverified": "UNVERIFIED (MF-119): the OSRS wiki's tile. Jagex names the four towns (31 May 2006), not the tiles. A film of 2006-07 of his house would settle it."
+    }
+]

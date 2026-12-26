@@ -1,7 +1,7 @@
 import { findItem, itemIdentity, widgets } from '@engine/config/config-handler';
 import { getEquipmentSlot } from '@engine/config/item-config';
+import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
-import { savePlayerData } from '@engine/world/actor/player/player-data';
 import { UNMAPPED, type UnmappedItem, fromSavedItems, toSavedItem } from '@engine/world/actor/player/saved-items';
 import type { Item } from '@engine/world/items/item';
 import { stacks } from '@plugins/player/trade/trade';
@@ -119,9 +119,9 @@ export const settle = (duel: string, winner: Player, loser: Player): void => {
     delete loser.savedMetadata[DUEL];
     holdItems(winner, SPOILS, lost);
     takeBackOwn(winner);
-    const saved = [winner, loser].filter(savePlayerData);
+    const saved = activeWorld.saveEverybody();
     if (written) {
-        saved.forEach(({ username }) => settledFor(duel, username));
+        [winner, loser].filter(player => saved.has(player)).forEach(({ username }) => settledFor(duel, username));
     }
     logger.info(`Duel ${duel}: ${winner.username} beat ${loser.username} and won ${JSON.stringify(lost)}.`);
 };
@@ -151,7 +151,7 @@ export const recover = (player: Player): boolean => {
     }
     takeBackOwn(player);
     claimSpoils(player);
-    if (savePlayerData(player) && settlement) {
+    if (player.save() && settlement) {
         settledFor(duel!, player.username);
     }
     return true;

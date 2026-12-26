@@ -73,7 +73,11 @@ describe('the spells that are not for fighting', () => {
     it('turns an item into six tenths of its value with High Level Alchemy', async () => {
         give({ 'rs:nature_rune': 5, 'rs:fire_rune': 20, 'rs:steel_platebody': 1 });
         const before = self().skills.magic.exp;
+        const heard = jest.spyOn(self().outgoingPackets, 'playSound');
         await castOn(26, 'rs:steel_platebody');
+        // Seven cycles after the hands go up, in 200 castings of 201 recorded (OSRS 1757 t17708 and others)
+        expect(heard.mock.calls).toContainEqual([97, 1, 7]);
+        heard.mockRestore();
         expect(count('rs:steel_platebody')).toBe(0);
         expect(count('rs:coins')).toBe(1200);
         expect(count('rs:nature_rune')).toBe(4);

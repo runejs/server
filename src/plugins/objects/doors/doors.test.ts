@@ -13,7 +13,9 @@ const sorted = (ids: number[]): number[] => [...ids].sort((a, b) => a - b);
  * the click and does nothing, without even "Nothing interesting happens."
  */
 describe('the doors that swing', () => {
-    const inTable = sorted(doors.flatMap(({ closed, open }) => [closed, open]));
+    /** A house's dungeon's, which its own plugin hooks: they may be locked (dungeon-doors.plugin.ts, and its test). */
+    const isElsewhere = (id: number): boolean => id >= 13344 && id <= 13355;
+    const inTable = sorted(doors.flatMap(({ closed, open }) => [closed, open])).filter(id => !isElsewhere(id));
 
     it.each(['open', 'close'])('are the ones whose %s is hooked, each by one plugin', option => {
         expect(sorted([...hooked(doorPlugin, option), ...hooked(doubleDoorPlugin, option)])).toEqual([...new Set(inTable)]);

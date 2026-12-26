@@ -14,7 +14,7 @@ import {
     axeFor,
 } from '@plugins/skills/woodcutting/woodcutting.constants';
 import { filestore } from '@server/game/game-server';
-import type { Clock, Observation, Until } from './clock';
+import type { Observation, Until } from './clock';
 import { type AnimationView, type Look, PlayerChannel } from './player';
 import { Scene } from './scene';
 
@@ -374,41 +374,45 @@ describe('woodcutting', () => {
         const OAK_REF = 'object:1281@3260,3223';
         const STAND = { x: 3260, y: 3222 };
         const LEVEL = 15;
+        const { fallChance } = oak;
         let scene: Scene;
+        /** Up to the level, and for more than a turn under its box. */
         let levelUp: Observation[] = [];
+        /** From the tick in which the box is read on. */
+        let afterwards: Observation[] = [];
+        let read: number;
         let truth: ReturnType<Scene['truth']>;
 
-        /**
-         * Chops the oak until the level-up lands, waiting for it to regrow and clicking again whenever it falls,
-         * as a player would. The oak is a real map tree so it truly falls and regrows.
-         */
-        const chopUntilLevelUp = async (player: PlayerChannel, time: Clock): Promise<Observation[]> => {
-            await player.click(OAK_REF, 'Chop down');
-            for (let attempt = 0; attempt < 8; attempt++) {
-                const outcome = await time.until({
-                    observation: 'message.UpdateSkill',
-                    where: { skillId: 8, skillLevel: LEVEL + 1 },
-                    maxTicks: 300,
-                });
-                if (outcome.matched) {
-                    // Long enough for the swing that would have followed, had the level-up not stopped the chop
-                    return [...outcome.observations, ...(await time.advance(CHOP_CYCLE_TICKS + 2)).observations];
-                }
-                await time.until({ observation: 'message.CreateObject', where: { id: 1281 }, maxTicks: oak.respawn.high + 2 });
-                await player.click(OAK_REF, 'Chop down');
-            }
-            return [];
-        };
+        const swings = (observations: Observation[]): number[] =>
+            ofType(observations, 'self.animation')
+                .filter(({ id }) => id === axeFor(AXE_ITEM.black)!.animationId)
+                .map(tickOf);
 
         beforeAll(async () => {
+            // It would fall to one log in eight, and maybe to the very one that brings the level
+            (oak as { fallChance: number }).fallChance = 0;
             scene = await Scene.create({ seed: SEED });
             scene.placePlayer({ at: STAND, skills: { woodcutting: LEVEL }, inventory: [AXE_ITEM.black] });
             const { player, time } = await scene.begin();
-            levelUp = await chopUntilLevelUp(player, time);
+            await player.click(OAK_REF, 'Chop down');
+            const { observations } = await time.until({
+                observation: 'message.UpdateSkill',
+                where: { skillId: 8, skillLevel: LEVEL + 1 },
+                maxTicks: 1200,
+            });
+            // Long enough for the swing that would have followed, had it not waited under the box
+            levelUp = [...observations, ...(await time.advance(CHOP_CYCLE_TICKS + 2)).observations];
             truth = scene.truth();
-        });
+            const { widgets } = await player.interfaces();
+            const box = [...(widgets.dialogue ?? []), ...(widgets.chatbox ?? [])];
+            await player.click(box.find(({ visible, text }) => visible && text === 'Click here to continue')!.ref);
+            const reads = await time.advance(1);
+            read = reads.tick;
+            afterwards = [...reads.observations, ...(await time.advance(3 * CHOP_CYCLE_TICKS)).observations];
+        }, 300_000);
 
         afterAll(async () => {
+            (oak as { fallChance: number }).fallChance = fallChance;
             await scene.destroy();
         });
 
@@ -429,17 +433,18 @@ describe('woodcutting', () => {
             expect(ofType(levelUp, 'self.graphic').map(o => o.id)).toContain(199);
         });
 
-        // A level-up interrupts woodcutting, as it did in 2006: the dialogue opening clears the weak chop, the axe
-        // stops, and the player clicks the tree again when they are ready. The axe stops on the experience tick
-        // when the next swing would have started on it, else on the dialogue's
-        it('stops the chop', () => {
-            const skillTick = tickOf(ofType(levelUp, 'message.UpdateSkill').find(o => o.skillLevel === LEVEL + 1));
-            const dialogueTick = tickOf(ofType(levelUp, 'message.ShowPermanentChatboxWidget').find(o => o.widgetId === 177));
-            const swingsAfter = ofType(levelUp, 'self.animation').filter(
-                o => o.id === axeFor(AXE_ITEM.black)!.animationId && Number(o.tick) > dialogueTick,
-            );
-            expect(swingsAfter).toEqual([]);
-            expect(ofType(levelUp, 'self.animation').some(o => o.id === -1 && Number(o.tick) >= skillTick)).toBe(true);
+        it('has the axe wait under the box', () => {
+            const box = tickOf(ofType(levelUp, 'message.ShowPermanentChatboxWidget').find(o => o.widgetId === 177));
+            expect(swings(levelUp).length).toBeGreaterThan(0);
+            expect(swings(levelUp).filter(tick => tick > box)).toEqual([]);
+        });
+
+        it('goes on by itself once the box is read, a full turn later and with no word of a new swing', () => {
+            const [first, second] = swings(afterwards);
+            // The click is played in the tick it is read in, or the one after
+            expect([CHOP_CYCLE_TICKS - 1, CHOP_CYCLE_TICKS]).toContain(first - read);
+            expect(second - first).toBe(CHOP_CYCLE_TICKS);
+            expect(messages(afterwards)).not.toContain('You swing your axe at the tree.');
         });
 
         it('really is the new level', () => {

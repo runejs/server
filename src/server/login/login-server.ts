@@ -24,6 +24,8 @@ export enum LoginResponseCode {
     LOGIN_SERVER_OFFLINE = 8,
     LOGIN_LIMIT_EXCEEDED = 9,
     BAD_SESSION_ID = 10,
+    /** "Error loading your profile.", the client says. */
+    PROFILE_UNREADABLE = 24,
 }
 
 /** What the login server reads from the server config, at every login (so a change takes effect at the next). */
@@ -119,17 +121,16 @@ export const decodeLogin = (buffer: ByteBuffer, rsa: { modulus: bigint; exponent
     return { clientKeys, serverKey, gameClientId, username, password, lowDetail, releaseId: readReleaseId(block) };
 };
 
+/**
+ * The hash in an account's save: null where the save has none, undefined where there is no account. Throws where there is a save that cannot be read: that is
+ * nobody's new account, to be had with any password.
+ */
 const loadPasswordHash = (saveDir: string, username: string): string | null | undefined => {
     const path = join(saveDir, `${username.toLowerCase()}.json`);
     if (!existsSync(path)) {
         return undefined;
     }
-    try {
-        return JSON.parse(readFileSync(path, 'utf8'))?.passwordHash ?? null;
-    } catch {
-        logger.error(`Malformed player save data for ${username}.`);
-        return undefined;
-    }
+    return JSON.parse(readFileSync(path, 'utf8')).passwordHash ?? null;
 };
 
 /** -1 when the credentials are good (or not checked), else the response code. */
@@ -142,7 +143,13 @@ const checkCredentials = (config: LoginServerConfig, inputUsername: string, inpu
     if (!username || !password) {
         return LoginResponseCode.INVALID_CREDENTIALS;
     }
-    const hash = loadPasswordHash(config.playerSavePath, username);
+    let hash: string | null | undefined;
+    try {
+        hash = loadPasswordHash(config.playerSavePath, username);
+    } catch (error) {
+        logger.error(`THE SAVE OF ${username} CANNOT BE READ, and nobody comes in by that name until it can: ${error}`);
+        return LoginResponseCode.PROFILE_UNREADABLE;
+    }
     if (hash) {
         if (hash.slice(0, HASH_HEX_LENGTH) !== scryptSync(password, hash.slice(HASH_HEX_LENGTH), 32).toString('hex')) {
             return LoginResponseCode.INVALID_CREDENTIALS;

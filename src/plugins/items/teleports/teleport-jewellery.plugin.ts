@@ -1,5 +1,6 @@
 import type { itemInteractionActionHandler } from '@engine/action/pipe/item-interaction.action';
-import { findItem, widgets } from '@engine/config/config-handler';
+import { widgets } from '@engine/config/config-handler';
+import { gameId } from '@engine/config/item-keys';
 import type { ContentPlugin } from '@engine/plugins/plugin.types';
 import { dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
@@ -56,7 +57,7 @@ interface Jewel {
     after?: (chargesLeft: number) => string;
 }
 
-const ids = (keys: string[]) => keys.map(key => findItem(key)!.gameId);
+const ids = (keys: string[]) => keys.map(key => gameId(key));
 const byCharges = (keys: string[]): Map<number, number> => new Map(ids(keys).map((id, index) => [id, keys.length - index]));
 
 const GLORIES = [
@@ -65,7 +66,7 @@ const GLORIES = [
     'rs:amulet_of_glory:charged_2',
     'rs:amulet_of_glory:charged_1',
 ];
-const UNCHARGED_GLORY = findItem('rs:amulet_of_glory')!.gameId;
+const UNCHARGED_GLORY = gameId('rs:amulet_of_glory');
 const RINGS = [8, 7, 6, 5, 4, 3, 2, 1].map(n => `rs:ring_of_dueling_${n}`);
 const NECKLACES = [8, 7, 6, 5, 4, 3, 2, 1].map(n => `rs:games_necklace_${n}`);
 
@@ -93,7 +94,7 @@ const glory: Jewel = {
     },
     charges: byCharges(GLORIES),
     // The uncharged amulet is what a glory's last charge leaves
-    lessOne: charges => (charges > 1 ? findItem(GLORIES[GLORIES.length - charges + 1])!.gameId : UNCHARGED_GLORY),
+    lessOne: charges => (charges > 1 ? gameId(GLORIES[GLORIES.length - charges + 1]) : UNCHARGED_GLORY),
     before: charges => (charges > 1 ? `Your amulet has ${GLORY_CHARGES_LEFT[charges - 1]} left.` : "You use your amulet's last charge."),
 };
 
@@ -106,7 +107,7 @@ const ring: Jewel = {
     ],
     tooDeep: tooDeepInTheWilderness,
     charges: byCharges(RINGS),
-    lessOne: charges => (charges > 1 ? findItem(RINGS[RINGS.length - charges + 1])!.gameId : undefined),
+    lessOne: charges => (charges > 1 ? gameId(RINGS[RINGS.length - charges + 1]) : undefined),
     after: charges => (charges > 1 ? `Your Ring of Dueling has ${uses(charges - 1)} left.` : 'Your Ring of Dueling crumbles to dust.'),
 };
 
@@ -116,12 +117,49 @@ const necklace: Jewel = {
     destinations: [{ option: 'Burthorpe Games Rooms.', at: new Position(2207, 4940), spread: 2 }],
     tooDeep: tooDeepInTheWilderness,
     charges: byCharges(NECKLACES),
-    lessOne: charges => (charges > 1 ? findItem(NECKLACES[NECKLACES.length - charges + 1])!.gameId : undefined),
+    lessOne: charges => (charges > 1 ? gameId(NECKLACES[NECKLACES.length - charges + 1]) : undefined),
     after: charges => (charges > 1 ? `Your Games Necklace has ${uses(charges - 1)} left.` : 'Your Games Necklace crumbles to dust.'),
 };
 
 export const JEWELS = [glory, ring, necklace];
 const jewelOf = (itemId: number): Jewel | undefined => JEWELS.find(jewel => jewel.charges.has(itemId));
+
+/**
+ * Rubs a jewel and takes the player where they choose: whether they went. `inReach` says whether it is still there to be used, `charges` how many it had
+ * before; one that never runs out has none.
+ */
+const travelBy = async (player: Player, jewel: Jewel, inReach: () => boolean, charges?: number): Promise<boolean> => {
+    player.sendMessage(jewel.rub);
+    if (jewel.menuWaits) {
+        await schedule(MENU_WAIT_TICKS);
+        if (!isOnline(player)) return false;
+    }
+
+    let chosen: Destination | 'nowhere' | undefined;
+    const choices = jewel.destinations.flatMap(destination => [destination.option, [execute(() => (chosen = destination))]]);
+    await dialogue([player], [options => titled(jewel.title ?? MENU_TITLE, [...choices, NOWHERE, [execute(() => (chosen = 'nowhere'))]])]);
+    if (chosen === undefined || !isOnline(player)) {
+        return false;
+    }
+    if (chosen === 'nowhere') {
+        player.sendMessage('You remain where you were.');
+        return false;
+    }
+    if (!inReach() || jewel.tooDeep(player) || teleportBlocked(player)) {
+        return false;
+    }
+    const landing = (chosen.spread ? freeTileAround(player, chosen.at, 0, chosen.spread) : null) ?? chosen.at;
+    if (!player.lock.mayStandOn(landing)) {
+        player.sendMessage(player.lock.leaveRefusal);
+        return false;
+    }
+
+    if (jewel.before && charges !== undefined) player.sendMessage(jewel.before(charges));
+    return teleportAsSpell(player, landing);
+};
+
+/** The amulet of glory on the wall of a house's quest hall, which "can be used infinitely to teleport" (Jagex's manual, article 2567). */
+export const rubMountedGlory = (player: Player, inReach: () => boolean): Promise<boolean> => travelBy(player, glory, inReach);
 
 const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) => {
     if (itemId === UNCHARGED_GLORY) {
@@ -132,39 +170,11 @@ const rub: itemInteractionActionHandler = async ({ player, itemId, itemSlot }) =
     if (!jewel || player.delayManager.isDelayed()) {
         return;
     }
-    player.sendMessage(jewel.rub);
-    if (jewel.menuWaits) {
-        await schedule(MENU_WAIT_TICKS);
-        if (!isOnline(player)) return;
-    }
-
-    let chosen: Destination | 'nowhere' | undefined;
-    const choices = jewel.destinations.flatMap(destination => [destination.option, [execute(() => (chosen = destination))]]);
-    await dialogue([player], [options => titled(jewel.title ?? MENU_TITLE, [...choices, NOWHERE, [execute(() => (chosen = 'nowhere'))]])]);
-    if (chosen === undefined || !isOnline(player)) {
-        return;
-    }
-    if (chosen === 'nowhere') {
-        player.sendMessage('You remain where you were.');
-        return;
-    }
-    // The jewel must still be where it was rubbed from
-    if (player.inventory.items[itemSlot]?.itemId !== itemId) {
-        return;
-    }
-    if (jewel.tooDeep(player) || teleportBlocked(player)) {
-        return;
-    }
-    const landing = (chosen.spread ? freeTileAround(player, chosen.at, 0, chosen.spread) : null) ?? chosen.at;
-    if (!player.lock.mayStandOn(landing)) {
-        player.sendMessage(player.lock.leaveRefusal);
-        return;
-    }
-
     const charges = jewel.charges.get(itemId)!;
-    if (jewel.before) player.sendMessage(jewel.before(charges));
-    if (!(await teleportAsSpell(player, landing))) return;
-
+    // The jewel must still be where it was rubbed from
+    if (!(await travelBy(player, jewel, () => player.inventory.items[itemSlot]?.itemId === itemId, charges))) {
+        return;
+    }
     const next = jewel.lessOne(charges);
     if (player.inventory.items[itemSlot]?.itemId === itemId) {
         if (next === undefined) {

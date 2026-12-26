@@ -543,7 +543,7 @@ export class WorldInstance {
      * server has opened, or keeps showing an item someone has picked up.
      */
     private playersSyncedWith(position: Position): Player[] {
-        // The farthest a player can stand from a tile in a chunk they hold: two chunks and the rest of their own
+        // The farthest a player can stand from a tile in a chunk they hold: so many chunks and the rest of their own
         const reach = (SURROUNDING_CHUNK_RADIUS + 1) * 8;
         return (activeWorld.findNearbyPlayers(position, reach * 2, this.instanceId) || []).filter(player =>
             this.isSyncedWith(player, position),

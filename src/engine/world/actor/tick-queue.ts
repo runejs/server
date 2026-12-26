@@ -71,6 +71,12 @@ export interface RequestTickOptions {
      * wait only while something holds (a regeneration timer, while there is nothing to restore).
      */
     pausable?: boolean | (() => boolean);
+
+    /**
+     * Whether the task has become void meanwhile, asked as it comes due: it still ends, and shuts nothing. A blow that its target has
+     * left behind by a teleport is not to shut what they have opened where they arrived.
+     */
+    isVoid?: () => boolean;
 }
 
 /**
@@ -95,6 +101,9 @@ export interface TickTask {
 
     /** Work that may wait while nobody is near (RequestTickOptions.pausable) */
     pausable?: boolean | (() => boolean);
+
+    /** Whether it has become void meanwhile (RequestTickOptions.isVoid) */
+    isVoid?: () => boolean;
 }
 
 /**
@@ -186,7 +195,7 @@ export class TickQueue {
      * ```
      */
     public async requestTicks(options: RequestTickOptions): Promise<void> {
-        const { ticks, type = QueueType.NORMAL, pausable = false } = options;
+        const { ticks, type = QueueType.NORMAL, pausable = false, isVoid } = options;
 
         // Handle STRONG tasks entering queue
         if (type === QueueType.STRONG) {
@@ -223,6 +232,7 @@ export class TickQueue {
             type,
             startTick: this.startTickForRequest(),
             pausable,
+            isVoid,
         };
 
         this.tasks.push(task);
@@ -268,7 +278,8 @@ export class TickQueue {
                 if (ignoresDelays || (!isDelayed && this.canProcessTask(task))) {
                     if (this.shouldCompleteTask(task)) {
                         // Handle modal interfaces for STRONG/SOFT tasks
-                        if (isPlayer(this.actor) && (task.type === QueueType.STRONG || task.type === QueueType.SOFT)) {
+                        const closes = task.type === QueueType.STRONG || task.type === QueueType.SOFT;
+                        if (closes && isPlayer(this.actor) && !task.isVoid?.()) {
                             this.actor.interfaceState.closeAllSlots();
                         }
 

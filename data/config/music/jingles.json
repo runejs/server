@@ -50,6 +50,8 @@
         "94": "dice_win",
         "97": "duel_start",
         "98": "duel_win2",
+        "109": "game_lose",
+        "110": "game_win",
         "152": "quest_complete_1",
         "153": "quest_complete_2",
         "154": "quest_complete_3",
@@ -197,7 +199,7 @@
             "jingle": "rs:advance_carpentry",
             "unlockJingle": "rs:advance_carpentry2",
             "unlockLevels": [10, 20, 30, 40, 50, 60, 70, 80, 90],
-            "note": "Recorded (rune-js-research, needs-source NS-25): in 156 Construction level-ups from 2 to 98 in OSRS captures (r234 3275 and 3271, r227 75 and 86, r237 1108), advance_carpentry2 (32) plays at every tenth level and advance_carpentry (31) at every other, without exception. Construction came in February 2006; nothing suggests 2006 differed."
+            "note": "Recorded (rune-js-research, needs-source NS-25): in 156 Construction level-ups from 2 to 98 in OSRS captures (r234 3275 and 3271, r227 75 and 86, r237 1108), advance_carpentry2 (32) plays at every tenth level and advance_carpentry (31) at every other, without exception. Construction came on 31 May 2006; nothing suggests 2006 differed."
         }
     },
     "questComplete": [

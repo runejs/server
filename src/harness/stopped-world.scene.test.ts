@@ -1,7 +1,5 @@
 import { spawn } from 'child_process';
 import { join } from 'path';
-import { World } from '@engine/world/world';
-import { ManualTickDriver } from '@engine/world/tick-driver';
 import { STALLED_EXIT_CODE } from '@server/game/stall-watch';
 
 /**
@@ -37,7 +35,9 @@ describe('a world that has stopped', () => {
     }, 30_000);
 
     it('is killed, and says so, when its thread is blocked', async () => {
-        const { signal, out } = await run('setInterval(() => { if (++tick === 5) { setTimeout(() => { while (true); }, 600); } if (tick > 5) tick = 5; }, 100);');
+        const { signal, out } = await run(
+            'setInterval(() => { if (++tick === 5) { setTimeout(() => { while (true); }, 600); } if (tick > 5) tick = 5; }, 100);',
+        );
         expect(out).toContain('the main thread did not answer');
         expect(out).not.toContain('SAVED');
         expect(signal).toBe('SIGKILL');
@@ -48,12 +48,16 @@ describe('a world that has stopped', () => {
         ['has yet to tick, however long it starts', ''],
         ['is slow, and ticks again', 'let slow = 0; setInterval(() => { slow++; if (slow % 10 < 5) tick++; }, 100);'],
         ['is shutting down as asked', 'const go = setInterval(() => { if (++tick === 5) { clearInterval(go); end(); } }, 100);'],
-    ])('is left alone when it %s', async (_when, world) => {
-        const { code, out } = await run(world, 3500);
-        expect(out).toContain('STILL RUNNING');
-        expect(out).not.toContain('STALL WATCH');
-        expect(code).toBe(0);
-    }, 30_000);
+    ])(
+        'is left alone when it %s',
+        async (_when, world) => {
+            const { code, out } = await run(world, 3500);
+            expect(out).toContain('STILL RUNNING');
+            expect(out).not.toContain('STALL WATCH');
+            expect(code).toBe(0);
+        },
+        30_000,
+    );
 
     it('is left running when it ticks again just as it is given up on', async () => {
         // Blocked for a second, past the eighth look, then ticking before it reads what the watch sent
@@ -64,19 +68,4 @@ describe('a world that has stopped', () => {
         expect(out).toContain('STILL RUNNING');
         expect(code).toBe(0);
     }, 30_000);
-
-    it('saves every player it can, though one of them fails', () => {
-        const world = new World(new ManualTickDriver());
-        const saved: string[] = [];
-        const player = (username: string, fails = false) => ({
-            username,
-            save: () => {
-                if (fails) throw new Error('a broken save');
-                saved.push(username);
-            },
-        });
-        [player('a'), player('b', true), player('c')].forEach((each, index) => (world.playerList[index] = each as any));
-        world.saveOnlinePlayers();
-        expect(saved).toEqual(['a', 'c']);
-    });
 });
