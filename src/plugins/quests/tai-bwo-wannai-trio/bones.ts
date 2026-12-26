@@ -90,5 +90,5 @@ export const explode: itemOnObjectActionHandler = async ({ player, item }) => {
     give(player, ['rs:ashes']);
     player.playSound(EXPLODES.sound);
     puffOfSmoke(player.instance, player.position);
-    dealDamage(player, { damage: EXPLODES.damage });
+    dealDamage(player, { damage: EXPLODES.damage, atOnce: true });
 };

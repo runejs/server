@@ -82,7 +82,7 @@ const bringsNews = (): DialogueTree => [
 
 const howDoI = (question: string, answer: DialogueTree): [string, DialogueTree] => [
     `... ${question}?`,
-    [player => [Mood.quiz, `How do I ${question}?`], ...answer, leadTo(asks)],
+    [player => [Mood.quiz, `How do I ${question}?`], ...answer, leadTo(player => asks(player))],
 ];
 
 const HOW_DO_I: Record<number, [string, DialogueTree][]> = {
