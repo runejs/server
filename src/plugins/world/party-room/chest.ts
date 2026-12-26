@@ -10,6 +10,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import { type Item, sameData } from '@engine/world/items/item';
 import { ItemContainer } from '@engine/world/items/item-container';
 import type { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import type { World } from '@engine/world/world';
 import { stacks } from '@plugins/player/trade/trade';
 import { receive } from '@plugins/player/trade/trade-offer';
@@ -114,7 +115,7 @@ const handBack = (player: Player, keeper: string): void => {
     setHeld(player, keeper, left);
 };
 
-const LID = { shut: 2417, open: 2418, stays: 300 };
+const LID = { shut: 2417, open: 2418, stays: standsFor(300) };
 export const CLOSED_CHEST = `rs:object/${LID.shut}`;
 export const OPEN_CHEST = `rs:object/${LID.open}`;
 const OPENS = { seq: 536, sound: 'rs:sound/chest_open' };

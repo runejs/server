@@ -5,6 +5,7 @@ import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { stepThrough } from '@plugins/objects/doors/walk-through-door';
 import type { LandscapeObject } from '@runejs/filestore';
 
@@ -17,15 +18,18 @@ import type { LandscapeObject } from '@runejs/filestore';
  */
 const BALLOONS = 200;
 const TRIES_A_TICK = 4;
-const LIES_FOR = 200;
+const LIES_FOR = standsFor(200);
 /** Yellow, red, blue, green, purple, white and the double one. */
 const KINDS = [115, 116, 117, 118, 119, 120, 121];
 /** The triple one has its place in the row and its Burst all the same. */
 export const PARTY_BALLOONS = [...KINDS, 122].map(id => `rs:object/${id}`);
 /** Each burst one stands so many numbers on. */
 const TO_BURST = 8;
-const BURST_LIES_FOR = 6;
-/** UNVERIFIED (MT-77): that a balloon bursts without a sound. A film with sound of 2006-07 would settle it. */
+const BURST_LIES_FOR = standsFor(6);
+/**
+ * UNVERIFIED (MT-77): that a balloon bursts without a sound, as in Lost City 377. The prison event's balloon animals, stamped on in the same way,
+ * are heard in OSRS (2384, Jagex's "burst"). A film with sound of 2006-07 would settle it.
+ */
 const STAMPS = 794;
 const CENTREPIECE = 10;
 
