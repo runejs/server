@@ -7,7 +7,6 @@ import { Skill } from '@engine/world/actor/skills';
 import { Position } from '@engine/world/position';
 import { isDying } from '@plugins/combat/core/combat-state';
 import { skull } from '@plugins/combat/core/skull';
-import { freeTileAround } from '@plugins/combat/core/squares';
 import { deactivateAllPrayers } from '@plugins/combat/prayer/prayers';
 import { landByTeleport } from '@plugins/items/teleports/crossing';
 
@@ -50,16 +49,42 @@ export const BEFORE_THE_BLOCKAGE: Position[] = [
  * measured are three and four tiles from the nearest place (OSRS 1636) and five (film i6M9tXO5u9o, 19 June 2006, 2:26), so within
  * five; more of them would settle how far.
  */
-export const LANDS_WITHIN = 5;
+const LANDS_WITHIN = 5;
+/** A tile no one stands on, and the wall on the side a step comes in by, as the collision map marks them. */
+const NO_STANDING = 0x1280100;
+const STEPS: [number, number, number][] = [
+    [-1, 0, 0x8],
+    [1, 0, 0x80],
+    [0, -1, 0x2],
+    [0, 1, 0x20],
+];
+
+/**
+ * The tiles a player can walk to within reach of `from`: the ring's rock has open pockets no one could leave. Round corners too, and not in a straight line
+ * alone, as Lost City 377 has it: whoever is filmed on 19 June 2006 (above) stands where no straight way leads to the blockage.
+ */
+export const walkableAround = (player: Player, from: Position): Position[] => {
+    const reached = new Map([[`${from.x},${from.y}`, from]]);
+    for (const { x, y } of reached.values()) {
+        for (const [dx, dy, wall] of STEPS) {
+            const next = new Position(x + dx, y + dy, from.level);
+            const near = Math.max(Math.abs(next.x - from.x), Math.abs(next.y - from.y)) <= LANDS_WITHIN;
+            if (near && (player.pathfinding.tileFlags(next.x, next.y, from.level) & (NO_STANDING | wall)) === 0) {
+                const key = `${next.x},${next.y}`;
+                reached.set(key, reached.get(key) ?? next);
+            }
+        }
+    }
+    return [...reached.values()];
+};
 
 const enterTheAbyss = (player: Player): void => {
     const layout = randomBetween(0, BEFORE_THE_BLOCKAGE.length - 1);
     player.savedMetadata[LAYOUT_KEY] = layout;
     setVarbit(player, LAYOUT, layout);
-    const before = BEFORE_THE_BLOCKAGE[layout];
+    const tiles = walkableAround(player, BEFORE_THE_BLOCKAGE[layout]);
     player.stopAnimation();
-    // With a way to it: the ring's rock has open pockets no one could leave
-    landByTeleport(player, freeTileAround(player, before, 0, LANDS_WITHIN) ?? before.copy());
+    landByTeleport(player, tiles[randomBetween(0, tiles.length - 1)]);
 
     player.skills.setLevel(Skill.PRAYER, 0);
     player.outgoingPackets.updateSkill(Skill.PRAYER, 0, player.skills.prayer.exp);

@@ -49,14 +49,12 @@ describe('the places one lands about', () => {
     it('can be stood on, and have other tiles about them with a way there', async () => {
         const { JEWELS } = await jewellery();
         const { LANDS_WITHIN: RING_LANDS_WITHIN } = await ringOfLife();
-        const { BEFORE_THE_BLOCKAGE, LANDS_WITHIN: ABYSS_LANDS_WITHIN } = await abyss();
         const places = [
             { name: 'the ring of life', at: PLAYER_RESPAWN, within: RING_LANDS_WITHIN },
             ...JEWELS.flatMap(({ destinations }) => destinations)
                 .filter(({ spread }) => spread > 0)
                 .map(({ option, at, spread }) => ({ name: option, at, within: spread })),
             ...HEALERS_COME_AT.map(({ x, y }) => ({ name: `the healers at ${x},${y}`, at: new Position(x, y, 0), within: 1 })),
-            ...BEFORE_THE_BLOCKAGE.map((at, layout) => ({ name: `the Abyss, layout ${layout}`, at, within: ABYSS_LANDS_WITHIN })),
         ];
         const wrong: string[] = [];
         for (const { name, at, within } of places) {
@@ -68,11 +66,14 @@ describe('the places one lands about', () => {
         expect(wrong).toEqual([]);
     }, 300_000);
 
-    it('have among them every landing in the Abyss that is measured', async () => {
-        const { BEFORE_THE_BLOCKAGE, LANDS_WITHIN } = await abyss();
+    it('are otherwise in the Abyss: round corners too, so that every landing measured there is among them', async () => {
+        const { BEFORE_THE_BLOCKAGE, walkableAround } = await abyss();
         const missed: string[] = [];
         for (const { blockage, at } of LANDED) {
-            if (!(await drawnAbout(BEFORE_THE_BLOCKAGE[blockage - FIRST_BLOCKAGE], LANDS_WITHIN)).has(at)) {
+            const before = BEFORE_THE_BLOCKAGE[blockage - FIRST_BLOCKAGE];
+            self().teleport(before.copy());
+            await time.advance(2);
+            if (!walkableAround(self(), before).some(({ x, y }) => `${x},${y}` === at)) {
                 missed.push(`${at} by ${blockage}`);
             }
         }
