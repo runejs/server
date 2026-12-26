@@ -1,11 +1,14 @@
 import { type EquipmentSlot, equipmentIndices } from '@engine/config/item-config';
 import { gameId } from '@engine/config/item-keys';
+import { dialogue } from '@engine/world/actor/dialogue';
 import { areaContains } from '@engine/world/map/area';
 import { Position } from '@engine/world/position';
 import { heatInterval, inDesert } from '@plugins/world/desert-heat';
 import * as heat from '../../data/config/desert-heat.json';
+import type { PlayerChannel } from './player';
 import { Scene } from './scene';
 import type { Lockstep } from './time';
+import { Conversation } from './util/conversation';
 
 /**
  * The heat of the desert south of the Shantay Pass: thirst's lines and its damage a tick after are recorded (OSRS cap101,
@@ -18,6 +21,7 @@ describe('the desert heat', () => {
     const THIRST = "You start dying of thirst while you're in the desert.";
     const NO_SKIN = 'You should get a waterskin for any travelling in the desert.';
     let scene: Scene;
+    let player: PlayerChannel;
     let time: Lockstep;
     let said: { tick: number; line: string }[] = [];
     let spy: jest.SpyInstance;
@@ -55,7 +59,7 @@ describe('the desert heat', () => {
     beforeAll(async () => {
         scene = await Scene.create({ seed: 98 });
         scene.placePlayer({ at: { x: OUT_IN_IT.x, y: OUT_IN_IT.y }, skills: { hitpoints: 99, defence: 99 } });
-        ({ time } = await scene.begin());
+        ({ player, time } = await scene.begin());
         const { outgoingPackets } = self();
         const { chatboxMessage } = outgoingPackets;
         spy = jest.spyOn(outgoingPackets, 'chatboxMessage').mockImplementation(line => {
@@ -113,6 +117,24 @@ describe('the desert heat', () => {
         said = [];
         expect(await until(THIRST, 45)).toBeDefined();
         expect(lines()).toEqual(['Perhaps you should fill up one of your empty waterskins.', THIRST]);
+    });
+
+    it('waits for a talk to be over, and comes in the tick its last box is clicked away', async () => {
+        self().skills.setLevel('hitpoints', 99);
+        await time.advance(2);
+        said = [];
+        const chat = new Conversation(player, time);
+        void dialogue([self()], [text => 'A long story.', text => 'And its end.']);
+        // As long again as the wait in metal
+        await time.advance(80);
+        expect(lines()).toEqual([]);
+        expect(await chat.text()).toContain('A long story.');
+        await chat.click('Click here to continue');
+        expect(lines()).toEqual([]);
+        await chat.answer('Click here to continue');
+        expect(lines()).toEqual(['Perhaps you should fill up one of your empty waterskins.', THIRST]);
+        await time.advance(1);
+        expect(self().skills.hitpoints.level).toBeLessThan(99);
     });
 
     it('leaves alone those in a town, and those who have left', async () => {
