@@ -130,16 +130,24 @@ export class Trip {
         this.water = Math.max(0, this.water - 1);
     }
 
-    /** Off the boat by a way of their own (a teleport, a log out), or by its end. */
+    /** Off the boat by a way of their own (a teleport), or by its end. */
     public leave(player: Player): void {
-        const offLogout = this.crew.get(player);
-        if (offLogout) {
-            offLogout();
-            this.crew.delete(player);
+        if (this.strikeOff(player)) {
             player.awayFrom = null;
-            clearStatus(player);
-            player.camera.reset();
         }
+    }
+
+    /** No more of the crew. One who logs out is saved only after this, and it is still their `awayFrom` that says where. */
+    private strikeOff(player: Player): boolean {
+        const offLogout = this.crew.get(player);
+        if (!offLogout) {
+            return false;
+        }
+        offLogout();
+        this.crew.delete(player);
+        clearStatus(player);
+        player.camera.reset();
+        return true;
     }
 
     /** Into the water, by themselves or with the ship. */
@@ -154,7 +162,7 @@ export class Trip {
     private embark(player: Player): void {
         this.crew.set(
             player,
-            player.onLogout(() => this.leave(player)),
+            player.onLogout(() => this.strikeOff(player)),
         );
         setSailed(player);
         // Whatever takes them out of the world finds them ashore again, the server's end too

@@ -277,6 +277,34 @@ describe('a trip on the Fishing Trawler', () => {
         await time.advance(2);
         expect(before - self().skills.hitpoints.level).toBe(2);
     }, 600_000);
+
+    it('puts who logs out at sea or in the water ashore as they come back', async () => {
+        dice.mockReturnValue(0.9999);
+        const comesBackAshore = async (from: string): Promise<void> => {
+            await scene.relog(time);
+            await time.advance(2);
+            const { x, y, level } = self().position;
+            expect([from, x, y, level]).toEqual([from, ASHORE.x, ASHORE.y, 0]);
+            expect([self().interfaceState.screenOverlayWidget, self().awayFrom]).toEqual([null, null]);
+            expect((await player.map(4)).reachableTiles).toBeGreaterThan(20);
+        };
+        const sails = async (): Promise<void> => {
+            await until('the boat to be free', () => Trip.underWay === null, 10);
+            await toThePlank();
+            await nearest(Id.plank, 'Cross');
+            await until('the boat to sail', () => Trip.underWay !== null, 130);
+            await until('the end of the journey', async () => (await screen()).screen === HOW_TO, 25);
+            await player.click(`widget:${(HOW_TO << 16) | 9}`);
+            await time.advance(2);
+        };
+        await sails();
+        await comesBackAshore('the boat at sea');
+        await sails();
+        trip().goesUnder(self());
+        await time.advance(3);
+        expect(self().position.x).toBeLessThan(1984);
+        await comesBackAshore('the water by the wreck');
+    }, 600_000);
 });
 
 /** Murphy sinks the boat for one who insists, and for nobody else on it. */

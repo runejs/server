@@ -62,6 +62,8 @@ const isDry = (player: Player): void => {
         player.overrideStance(null);
     }
 };
+/** One who logs out is saved only after this, and it is still their `awayFrom` that says where. */
+const logsOut = (player: Player): void => void swimmers.delete(player);
 
 /** Out of the water by some other way than a barrel, too: a teleport. */
 const watch = async (player: Player): Promise<void> => {
@@ -80,7 +82,7 @@ export const swims = (player: Player, where: Position): void => {
     player.awayFrom = ASHORE.copy();
     swimmers.set(
         player,
-        player.onLogout(() => isDry(player)),
+        player.onLogout(() => logsOut(player)),
     );
     const failed = (error: unknown): void => logger.error(error);
     void watch(player).catch(failed);
