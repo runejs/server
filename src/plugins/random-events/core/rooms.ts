@@ -319,7 +319,9 @@ class OpenStay implements Stay {
         return Promise.race([asked, this.ended]);
     }
 
-    public adds(npc: string, at: Position, face: Direction, roams?: number): Promise<Npc> {
+    /** After the room's own: the first of them is the host, whose ticks are the stay's, whenever the room begins. */
+    public async adds(npc: string, at: Position, face: Direction, roams?: number): Promise<Npc> {
+        await this.place.fill(this.room, this.player);
         return this.place.adds(npc, at, face, roams);
     }
 
