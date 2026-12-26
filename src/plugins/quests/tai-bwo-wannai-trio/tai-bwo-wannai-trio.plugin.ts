@@ -74,7 +74,7 @@ export default {
         { type: 'item_on_npc', npcs: TIADECHE.away, walkTo: true, handler: useOnTiadeche },
         { type: 'item_on_npc', npcs: TINSAY.away, walkTo: true, handler: useOnTinsay },
         { type: 'item_on_npc', npcs: TAMAYU, walkTo: true, handler: useOnTamayu },
-        { type: 'npc_interaction', npcs: MONKEY, options: 'attack', handler: strikeAtMonkey },
+        { type: 'npc_interaction', npcs: MONKEY, options: 'attack', priority: 10, mayPass: true, handler: strikeAtMonkey },
         ...makingHooks,
         { type: 'item_on_item', items: [{ item1: 'rs:tinderbox', item2: Bones.raw }], handler: lightBones },
         {

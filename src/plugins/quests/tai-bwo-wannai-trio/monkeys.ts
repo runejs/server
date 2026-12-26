@@ -1,4 +1,4 @@
-import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
+import { PASS, type npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Npc } from '@engine/world/actor/npc';
@@ -72,10 +72,13 @@ const strikesAtNothing = async (player: Player, monkey: Npc): Promise<void> => {
     monkey.say(CALLS[randomBetween(0, CALLS.length - 1)]);
 };
 
-/** Beside the attack itself, which the rule above refuses without a word: the player goes up to it all the same. */
+/**
+ * Asked before the attack itself, which the rule above refuses without a word: the player goes up to it all the same. Any other attack is
+ * passed on: of the hooks for a click on somebody only the first answers.
+ */
 export const strikeAtMonkey: npcInteractionActionHandler = ({ player, npc }) => {
     if (!dodges(player, npc)) {
-        return;
+        return PASS;
     }
     const { reach, approach } = playerStrategy(player);
     player.interact({
