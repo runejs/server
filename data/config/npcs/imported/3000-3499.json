@@ -10035,11 +10035,11 @@
             "colours": [[4550, 4657], [5784, 3767], [7054, 148], [4515, 148]]
         },
         "extends": "rs:dwarf_l11",
-        "___unverified": "UNVERIFIED (MF-59): OSRS's strength of 5 makes level 10, and the cache says 11. A page of 2006 with this dwarf's stats would settle it.",
+        "___source": "Strength 8, as every dwarf of level 11 in Old School, this one by Jagex's name among them; 16 hitpoints by tip.it, 12 October 2006, where Old School has 18",
         "skills": {
             "hitpoints": 16,
             "attack": 8,
-            "strength": 5,
+            "strength": 8,
             "defence": 8
         },
         "offensive_stats": {
@@ -10829,12 +10829,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -11227,12 +11228,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -11431,12 +11433,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
@@ -11635,12 +11638,13 @@
         },
         "killable": true,
         "respawn_time": 100,
+        "___source": "Ranged 26: only 26 or 27 gives the cache's level 22 with these other four, and Old School's guards with a bow, level 22, have 26 and the same four",
         "skills": {
             "hitpoints": 22,
             "attack": 15,
             "strength": 15,
             "defence": 16,
-            "ranged": 15
+            "ranged": 26
         },
         "offensive_stats": {
             "speed": 6,
