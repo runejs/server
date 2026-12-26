@@ -42,7 +42,8 @@ export interface SkillSubGuide {
 export async function loadSkillGuideConfigurations(path: string): Promise<SkillGuide[]> {
     const skillGuides: SkillGuide[] = [];
 
-    const files = await loadConfigurationFiles<SkillGuideConfiguration>(path);
+    // The guides lie among this plugin's own code
+    const files = await loadConfigurationFiles<SkillGuideConfiguration>(path, { type: 'whitelist', list: ['.json'] });
     files.forEach(skillGuide => {
         if (!skillGuide?.sub_guides) {
             return;
