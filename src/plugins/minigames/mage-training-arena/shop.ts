@@ -84,8 +84,8 @@ const nameOf = (item: string): string => findItem(item)?.name ?? '';
 /** A price as it is said: "120 Telekinetic, 120 Alchemist, 1,200 Enchantment and 120 Graveyard Pizazz Points". */
 export const inWords = (price: Points): string => {
     const parts = KINDS.filter(([kind]) => price[kind] > 0).map(([kind, word]) => `${price[kind].toLocaleString('en-US')} ${word}`);
-    const last = parts.pop();
-    return `${parts.length > 0 ? `${parts.join(', ')} and ` : ''}${last} Pizazz Points`;
+    const sum = [parts.slice(0, -1).join(', '), ...parts.slice(-1)].filter(part => part !== '').join(' and ');
+    return `${sum} Pizazz Points`;
 };
 
 const rewardAt = (player: Player, slot: number, itemId: number): Reward | undefined => {

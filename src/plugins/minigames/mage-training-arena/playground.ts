@@ -1,5 +1,5 @@
 import type { ObjectInteractionAction } from '@engine/action/pipe/object-interaction.action';
-import { findItem } from '@engine/config/config-handler';
+import { itemName } from '@engine/action/unhandled';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
@@ -138,7 +138,7 @@ export const searchCupboard = ({ player, object, position }: ObjectInteractionAc
         player.sendMessage('You have no free space to hold any more items.');
         return;
     }
-    player.sendMessage(`You found: ${findItem(thing.item)?.name}`);
+    player.sendMessage(`You found: ${itemName(gameId(thing.item))}`);
 };
 
 /** Low and High Level Alchemy in the playground: as many coins by either, and nothing of one's own (2334). */
