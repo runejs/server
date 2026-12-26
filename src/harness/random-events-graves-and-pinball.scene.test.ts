@@ -1,4 +1,5 @@
 import { gameId } from '@engine/config/config-handler';
+import type { Npc } from '@engine/world/actor/npc';
 import type { Player } from '@engine/world/actor/player/player';
 import { Position } from '@engine/world/position';
 import { hitpointsOf, setHitpoints } from '@plugins/combat/core/combat-state';
@@ -25,11 +26,11 @@ const GRAVES = [
 ];
 /** One thing of each owner's, by the sign on their stone. */
 const OWNERS: [sign: number, thing: string][] = [
-    [13398, 'rs:item:7603'],
-    [13400, 'rs:item:7604'],
-    [13401, 'rs:item:7607'],
-    [13402, 'rs:item:7610'],
-    [13403, 'rs:item:7608'],
+    [7614, 'rs:item:7603'],
+    [7615, 'rs:item:7604'],
+    [7616, 'rs:item:7607'],
+    [7617, 'rs:item:7610'],
+    [7618, 'rs:item:7608'],
 ];
 const POSTS: Record<number, [x: number, y: number]> = {
     15001: [1967, 5046],
@@ -38,6 +39,7 @@ const POSTS: Record<number, [x: number, y: number]> = {
     15007: [1975, 5049],
     15009: [1977, 5046],
 };
+const STONE = 143;
 const FLASHES = 4005;
 
 describe('the graveyard and the pinball table', () => {
@@ -128,13 +130,16 @@ describe('the graveyard and the pinball table', () => {
             const signs: number[] = [];
             for (let tick = 0; tick < 25 && signs.length === 0; tick++) {
                 const { observations } = await time.advance(1);
-                signs.push(...observations.filter(o => o.type === 'message.SetWidgetModel').map(o => Number(o.modelId)));
+                signs.push(...observations.filter(o => o.type === 'message.SetWidgetItemModel').map(o => Number(o.itemId)));
             }
             expect(signs).toHaveLength(1);
             const [sign] = signs;
-            await talk.answer('Click here to continue');
-            await time.advance(1);
-            expect(me().interfaceState.widgetOpen('chatbox', 175)).toBe(false);
+            // The stone fills the view, and is shut by its own cross
+            expect(me().interfaceState.widgetOpen('screen', STONE)).toBe(true);
+            // The button of its cross is there only under the mouse
+            await player.click(`widget:${(STONE << 16) | 4}`, 'Close');
+            await time.advance(2);
+            expect(me().interfaceState.widgetOpen('screen', STONE)).toBe(false);
             return OWNERS.findIndex(([shown]) => shown === sign);
         };
         const ownerOfCoffin = async (coffin: number): Promise<number> => {
@@ -199,6 +204,7 @@ describe('the graveyard and the pinball table', () => {
         await finished();
         expect((await talk.through([])).join(' ')).toContain("Wonderful! That's taken care of all of them.");
         await until(inTheWorld, 10);
+        await time.advance(1);
         wentHome();
         expect(['rs:zombie_shirt', 'rs:zombie_boots', 'rs:coins'].map(held)).toEqual([1, 1, 900]);
         expect(coffins()).toEqual([]);
@@ -228,8 +234,17 @@ describe('the graveyard and the pinball table', () => {
                 }
             }
         };
+        // The first one flashes for the player, whose client has the room only a tick after they land
+        const { observations: first } = await time.advance(1);
+        expect(first.filter(o => o.type === 'message.RotateAnimateObject').map(o => o.animationId)).toEqual([FLASHES]);
         await talk.until('You have to score 10 points by tagging the flashing pillars.', 8);
+        // The old man himself stands beside them for as long as he explains it
+        const oldMan = (): Npc | undefined =>
+            scene.world.npcList.find(npc => npc?.exists && npc.key === 'rs:mysterious_old_man' && npc.instance === me().instance);
+        expect(oldMan()?.position.distanceBetween(me().position)).toBe(1);
         await talk.through([]);
+        await time.advance(1);
+        expect(oldMan()).toBeUndefined();
         follow();
         expect(flashing).not.toBe(0);
         const score = async (): Promise<string> =>
@@ -252,7 +267,13 @@ describe('the graveyard and the pinball table', () => {
         // The way out is not yet for them
         const hitpoints = hitpointsOf(me());
         await clickInView(player, time, 'object:15010@1971,5036', 'Exit');
-        await until(() => hitpointsOf(me()) < hitpoints, 25);
+        const blow = await until(() => hitpointsOf(me()) < hitpoints, 25);
+        // Each with the arm that is theirs, Flippa and Tilt: the old man, who has been and gone, is not one of them
+        const swung = blow.filter(o => o.type === 'npc.animation').map(o => [Number(o.id), Number(o.animation)]);
+        expect(swung.sort()).toEqual([
+            [3912, 4007],
+            [3913, 4008],
+        ]);
         await time.advance(3);
         expect(await score()).toBe('Score : 0');
         expect([inTheWorld(), me().position.y >= 5043]).toEqual([false, true]);
@@ -261,6 +282,7 @@ describe('the graveyard and the pinball table', () => {
         }
         await clickInView(player, time, 'object:15010@1971,5036', 'Exit');
         await until(inTheWorld, 25);
+        await time.advance(1);
         wentHome();
         const gems = ['sapphire', 'emerald', 'ruby', 'diamond'].reduce((sum, gem) => sum + held(`rs:${gem}:noted`), 0);
         expect([2, 5]).toContain(gems);
