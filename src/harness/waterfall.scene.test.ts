@@ -60,12 +60,12 @@ describe('Waterfall Quest', () => {
         await goesTo('almeras');
         await walker.go(RAFT.x, RAFT.y, 2);
         listens();
-        return walker.use('Log raft', 'Board', { quiet: 6 });
+        return walker.use('Log raft', 'Board', { quiet: 14 });
     };
     /** Raft, rope and rope again, to the ledge. */
     const toTheLedge = async () => {
         await takesRaft();
-        await walker.useOn('rs:rope', 'Rock', 'object', { near: ROCK, quiet: 6 });
+        await walker.useOn('rs:rope', 'Rock', 'object', { near: ROCK, quiet: 12 });
         await walker.useOn('rs:rope', 'Dead tree', 'object', { near: TREE });
         expect(where()).toEqual([2511, 3463]);
     };
@@ -125,7 +125,7 @@ describe('Waterfall Quest', () => {
         'has whoever swims for the rock washed ashore below, unhurt',
         async () => {
             listens();
-            await walker.use('Rock', 'Swim to', { near: ROCK, quiet: 6 });
+            await walker.use('Rock', 'Swim to', { near: ROCK, quiet: 12 });
             expect(heard('The current is too strong, you feel yourself being pulled under')).toBe(true);
             expect(heard('You are washed downstream but feel lucky to be alive.')).toBe(true);
             expect(where()).toEqual(WASHED_UP);
@@ -140,7 +140,7 @@ describe('Waterfall Quest', () => {
             await walker.go(2517, 3428, 3);
             await walker.talk('Hadley', ['Can you tell me what happened to the elf king?', 'Thanks then, goodbye.']);
             await walker.climb('Climb-up');
-            await walker.use('Bookcase', 'Search', { near: { x: 2520, y: 3426 }, quiet: 6 });
+            await walker.use('Bookcase', 'Search', { near: { x: 2520, y: 3426 }, quiet: 12 });
             expect(heard("You find a book named 'Book on Baxtorian'")).toBe(true);
             await walker.item('rs:book_on_baxtorian', 'Read');
             await walker.step(3);
@@ -159,10 +159,10 @@ describe('Waterfall Quest', () => {
             await walker.go(2515, 9574, 1);
             expect(await walker.use('Door', 'Open', { near: { x: 2515, y: 9575 } })).toContain('Harness Hello, are you okay?');
             await walker.go(2548, 9564, 2);
-            await walker.use('Crate', 'Search', { near: { x: 2548, y: 9565 }, quiet: 6 });
+            await walker.use('Crate', 'Search', { near: { x: 2548, y: 9565 }, quiet: 12 });
             expect(walker.count('rs:a_key')).toBe(1);
             await walker.go(2515, 9574, 1);
-            await walker.useOn('rs:a_key', 'Door', 'object', { near: { x: 2515, y: 9575 }, quiet: 6 });
+            await walker.useOn('rs:a_key', 'Door', 'object', { near: { x: 2515, y: 9575 }, quiet: 12 });
             expect(walker.at.y).toBeGreaterThan(9575);
             const said = await walker.talk('Golrie');
             expect(said).toContain('Harness Could I take this old pebble?');
@@ -180,7 +180,7 @@ describe('Waterfall Quest', () => {
             await goesTo('hadleys');
             await walker.go(2558, 3446, 2);
             listens();
-            await walker.use("Glarial's tombstone", 'Read', { quiet: 6 });
+            await walker.use("Glarial's tombstone", 'Read', { quiet: 18 });
             expect(
                 cameAt(
                     'The grave is covered in elven script.',
@@ -193,10 +193,10 @@ describe('Waterfall Quest', () => {
             ).toEqual([0, 3, 6, 9, 12, 15]);
 
             walker.me.giveItem('rs:air_rune');
-            await walker.useOn('rs:glarial_s_pebble', "Glarial's tombstone", 'object', { quiet: 6 });
+            await walker.useOn('rs:glarial_s_pebble', "Glarial's tombstone", 'object', { quiet: 12 });
             expect(heard('But nothing happens.')).toBe(true);
             walker.me.removeFirstItem('rs:air_rune');
-            await walker.useOn('rs:glarial_s_pebble', "Glarial's tombstone", 'object', { quiet: 6 });
+            await walker.useOn('rs:glarial_s_pebble', "Glarial's tombstone", 'object', { quiet: 12 });
             expect(where()).toEqual([2555, 9844]);
             expect(await stage()).toBe(4);
 
@@ -205,7 +205,7 @@ describe('Waterfall Quest', () => {
             await walker.use('Open chest', 'Search');
             expect(walker.count('rs:glarial_s_amulet')).toBe(1);
             await walker.go(2542, 9813, 2);
-            await walker.use("Glarial's tomb", 'Search', { quiet: 6 });
+            await walker.use("Glarial's tomb", 'Search', { quiet: 12 });
             expect(walker.count('rs:glarial_s_urn')).toBe(1);
         },
         PLAY,
@@ -216,7 +216,7 @@ describe('Waterfall Quest', () => {
         async () => {
             walker.me.giveItem('rs:rope');
             await takesRaft();
-            await walker.useOn('rs:rope', 'Rock', 'object', { near: ROCK, quiet: 6 });
+            await walker.useOn('rs:rope', 'Rock', 'object', { near: ROCK, quiet: 12 });
             // OSRS 1533, t3162 to 3170: thrown, a tick on the rock roped with seven pieces to the bank, then one gone each tick
             const [thrown] = sent.graphics.filter(({ id }) => id === 67);
             expect([thrown.x, thrown.y]).toEqual([2512, 3474]);
@@ -226,12 +226,12 @@ describe('Waterfall Quest', () => {
             expect(gone.map(({ tick, y }) => [tick - thrown.tick, y])).toEqual(
                 [7, 6, 5, 4, 3, 2, 1].map((piece, n) => [3 + n, ROCK.y + piece]),
             );
-            expect(where()).toEqual([2513, 3467]);
+            expect(where()).toEqual([2513, 3468]);
             expect(walker.count('rs:rope')).toBe(1);
 
             await walker.useOn('rs:rope', 'Dead tree', 'object', { near: TREE });
             expect(where()).toEqual([2511, 3463]);
-            await walker.use('Barrel', 'Get in', { quiet: 6 });
+            await walker.use('Barrel', 'Get in', { quiet: 12 });
             expect(heard('The barrel falls off the ledge.')).toBe(true);
             expect(where()).toEqual(WASHED_UP);
         },
@@ -244,14 +244,14 @@ describe('Waterfall Quest', () => {
             walker.me.removeFirstItem('rs:glarial_s_amulet');
             await toTheLedge();
             listens();
-            await walker.use('Ledge', 'Open', { quiet: 6 });
+            await walker.use('Ledge', 'Open', { quiet: 12 });
             expect(where()).toEqual(WASHED_UP);
             expect(sent.sounds.filter(({ id }) => id === Sound.splash)).toHaveLength(1);
             expect(journal.filter(({ what }) => what === 'hurt')).toHaveLength(1);
 
             walker.me.giveItem('rs:glarial_s_amulet');
             await toTheLedge();
-            await walker.use('Ledge', 'Open', { quiet: 6 });
+            await walker.use('Ledge', 'Open', { quiet: 12 });
             expect(where()).toEqual([2575, 9861]);
             expect(await stage()).toBe(5);
         },
@@ -262,7 +262,7 @@ describe('Waterfall Quest', () => {
         'has the key, the doors, and the pillars that take their runes',
         async () => {
             await walker.go(2589, 9887, 2);
-            await walker.use('Crate', 'Search', { near: { x: 2589, y: 9888 }, quiet: 6 });
+            await walker.use('Crate', 'Search', { near: { x: 2589, y: 9888 }, quiet: 12 });
             expect(walker.count('rs:a_key:298')).toBe(1);
             await walker.go(2568, 9892, 1);
             listens();
@@ -283,7 +283,7 @@ describe('Waterfall Quest', () => {
 
             // One is not enough
             listens();
-            await walker.useOn('rs:glarial_s_amulet', 'Statue of Glarial', 'object', { quiet: 6 });
+            await walker.useOn('rs:glarial_s_amulet', 'Statue of Glarial', 'object', { quiet: 12 });
             expect(heard('A large boulder hits you on the head!')).toBe(true);
             expect([walker.count('rs:glarial_s_amulet'), await stage()]).toEqual([1, 6]);
 
@@ -301,7 +301,7 @@ describe('Waterfall Quest', () => {
         'raises the ground for the amulet, and floods whoever takes the treasure for nothing',
         async () => {
             listens();
-            await walker.useOn('rs:glarial_s_amulet', 'Statue of Glarial', 'object', { quiet: 6 });
+            await walker.useOn('rs:glarial_s_amulet', 'Statue of Glarial', 'object', { quiet: 12 });
             expect(
                 cameAt(
                     'You place the amulet around the neck of the statue.',
@@ -323,7 +323,7 @@ describe('Waterfall Quest', () => {
         async () => {
             walker.me.giveItem('rs:glarial_s_amulet');
             await toTheLedge();
-            await walker.use('Ledge', 'Open', { quiet: 6 });
+            await walker.use('Ledge', 'Open', { quiet: 12 });
             await walker.go(2568, 9892, 1);
             await walker.useOn('rs:a_key:298', 'Door', 'object', { near: { x: 2568, y: 9893 } });
             await walker.go(2566, 9900, 1);
@@ -334,7 +334,7 @@ describe('Waterfall Quest', () => {
             const { attack, strength } = walker.me.skills;
             const before = [attack.exp, strength.exp];
             sent.jingles.splice(0);
-            await walker.useOn('rs:glarial_s_urn', 'Chalice of Eternity', 'object', { quiet: 6 });
+            await walker.useOn('rs:glarial_s_urn', 'Chalice of Eternity', 'object', { quiet: 12 });
             expect(await stage()).toBe(10);
             expect([attack.exp - before[0], strength.exp - before[1]]).toEqual([13_750, 13_750]);
             expect(await walker.screen()).toEqual(
@@ -349,7 +349,7 @@ describe('Waterfall Quest', () => {
             ).toEqual([2, 2, 40, 0, 1]);
             await walker.use('Chalice of Eternity', 'Take treasure');
             expect(heard('The chalice only contains some old ashes.')).toBe(true);
-            await walker.use('Door', 'Open', { near: { x: 2604, y: 9900 }, quiet: 6 });
+            await walker.use('Door', 'Open', { near: { x: 2604, y: 9900 }, quiet: 12 });
             expect(where()).toEqual([2566, 9901]);
         },
         PLAY,

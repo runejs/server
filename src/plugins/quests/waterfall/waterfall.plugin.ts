@@ -94,7 +94,7 @@ export default {
                     title: 'You have completed the Waterfall Quest!',
                     rewardText: ['13,750 Strength XP', '13,750 Attack XP', '2 diamonds', '2 gold bars'],
                     itemId: gameId('rs:diamond'),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     jingle: 'rs:quest_complete_3',
                 },
                 giveRewards: (player: Player): void => {

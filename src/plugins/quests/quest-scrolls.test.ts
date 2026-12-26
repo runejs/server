@@ -97,6 +97,7 @@ const PICTURE_SIZES: { [questId: string]: number } = {
     'rs:sheep_shearer': 260,
     'rs:shield_of_arrav': 260,
     'rs:vampire_slayer': 260,
+    'rs:waterfall_quest': 260,
     'rs:witchs_potion': 400,
 };
 
