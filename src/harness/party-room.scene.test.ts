@@ -1,11 +1,11 @@
 import { readFileSync } from 'fs';
 import { gameId } from '@engine/config/item-keys';
-import type { LandscapeObject } from '@engine/world/map/landscape-object';
 import { Position } from '@engine/world/position';
 import { itemsHeldBy } from '@plugins/world/held-items';
 import { CHEST_SIDE, CHEST_WINDOW, partyChest } from '@plugins/world/party-room/chest';
 import { KNIGHT } from '@plugins/world/party-room/knights';
 import { worldFile } from '@plugins/world/world-file';
+import type { LandscapeObject } from '@runejs/filestore';
 import type { Observation } from './clock';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';

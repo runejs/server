@@ -1,9 +1,9 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { type DialogueTree, dialogue, execute, titled } from '@engine/world/actor/dialogue';
 import type { Player } from '@engine/world/actor/player/player';
-import type { LandscapeObject } from '@engine/world/map/landscape-object';
 import { onTheirTurn } from '@plugins/objects/doors/walk-through-door';
 import { coinsHeld, payCoins } from '@plugins/travel/fare';
+import type { LandscapeObject } from '@runejs/filestore';
 import { dropBalloons } from './balloons';
 import { knightsDance, nightlyDance } from './knights';
 

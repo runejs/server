@@ -3,10 +3,10 @@ import { randomBetween } from '@engine/util/rng';
 import { activeWorld } from '@engine/world';
 import type { Player } from '@engine/world/actor/player/player';
 import type { WorldInstance } from '@engine/world/instances';
-import type { LandscapeObject } from '@engine/world/map/landscape-object';
 import { canStandAt } from '@engine/world/map/standing';
 import { Position } from '@engine/world/position';
 import { stepThrough } from '@plugins/objects/doors/walk-through-door';
+import type { LandscapeObject } from '@runejs/filestore';
 
 /**
  * The balloons that the lever brings down: Lost City 377's partyroom.rs2, whose authors held it against the films Ve5UF8B3BMw (16 August
