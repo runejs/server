@@ -1,7 +1,6 @@
 import { NOTHING_INTERESTING } from '@engine/action/nothing-interesting';
 import type { itemOnNpcActionHandler } from '@engine/action/pipe/item-on-npc.action';
 import type { npcInteractionActionHandler } from '@engine/action/pipe/npc-interaction.action';
-import { findItem } from '@engine/config/config-handler';
 import { gameId } from '@engine/config/item-keys';
 import { randomBetween } from '@engine/util/rng';
 import { type DialogueTree, dialogue, execute, leadTo } from '@engine/world/actor/dialogue';
@@ -270,8 +269,8 @@ const WORDS: Record<HerbName, Words> = {
 
 /** One who has a herb of that kind and has not picked it for him: he sends them for a fresh one. */
 const notFresh = (name: HerbName): DialogueTree => {
-    // As the item is called, but for the purse: Lost City has the line of it from a film
-    const called = name === 'roguesPurse' ? HERBS[name].name : findItem(HERBS[name].itemKey)?.name?.toLowerCase();
+    // Small, as the item is called, but for the purse: Lost City has the line of it from a film
+    const called = name === 'roguesPurse' ? HERBS[name].name : HERBS[name].name.toLowerCase();
     return [
         trufitus => [
             Mood.angry,
