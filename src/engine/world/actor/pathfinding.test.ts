@@ -58,28 +58,40 @@ describe('a search for a route', () => {
         expect(steps[51]).toEqual([FROM.x + 52, FROM.y - 52]);
     });
 
-    describe('to the first of several tiles', () => {
+    describe('asked for one thing after another', () => {
         const at = (dx: number, dy: number) => new Position(FROM.x + dx, FROM.y + dy, 0);
         const SHUT_OFF = at(0, 200);
 
-        it('takes the first of them, though another is nearer', () => {
-            expect(pathfinding.walkToFirstOf([at(9, 0), at(2, 0)], 64)).toBe(true);
-            expect(steps.at(-1)).toEqual([FROM.x + 9, FROM.y]);
-            expect(mockSearches).toHaveLength(1);
+        it('takes the first of several tiles, though another is nearer', () => {
+            expect(
+                pathfinding
+                    .search(64)
+                    .toFirstOf([at(9, 0), at(2, 0)])
+                    ?.at(-1),
+            ).toEqual({ x: FROM.x + 9, y: FROM.y });
         });
 
-        it('passes over those that are shut off, however many, for one search more', () => {
-            expect(pathfinding.walkToFirstOf([SHUT_OFF, at(0, 201), at(0, 202), at(7, 0), at(2, 0)], 64)).toBe(true);
-            expect(steps.at(-1)).toEqual([FROM.x + 7, FROM.y]);
-            expect(mockSearches).toHaveLength(2);
+        it('passes over those that are shut off, however many', () => {
+            const route = pathfinding.search(64).toFirstOf([SHUT_OFF, at(0, 201), at(0, 202), at(7, 0), at(2, 0)]);
+            expect(route?.at(-1)).toEqual({ x: FROM.x + 7, y: FROM.y });
         });
 
-        it('stays where it is with none to be reached, after one search, and without any after none', () => {
-            expect(pathfinding.walkToFirstOf([SHUT_OFF, at(0, 201)], 64)).toBe(false);
+        it('goes over the map once for all of it, and finds the same as if it were the first question', () => {
+            const search = pathfinding.search(64);
+            expect(search.toFirstOf([SHUT_OFF])).toBeNull();
+            const all = mockTilesRead;
+            expect(search.toFirstOf([])).toBeNull();
+            expect(search.to((x, y) => x === FROM.x + 3 && y === FROM.y + 1)).toHaveLength(3);
+            expect(search.near({ x: SHUT_OFF.x, y: SHUT_OFF.y, width: 1, length: 1 })).toBeNull();
+            expect(search.near({ x: FROM.x, y: FROM.y + 70, width: 1, length: 1 })).toHaveLength(64);
             expect(mockSearches).toHaveLength(1);
-            expect(pathfinding.walkToFirstOf([], 64)).toBe(false);
-            expect(mockSearches).toHaveLength(1);
-            expect(steps).toEqual([]);
+            expect(mockTilesRead).toBe(all);
+        });
+
+        it('is over as soon as a newer one begins', () => {
+            const search = pathfinding.search(64);
+            pathfinding.search(16);
+            expect(() => search.toFirstOf([at(2, 0)])).toThrow('a newer one');
         });
     });
 });

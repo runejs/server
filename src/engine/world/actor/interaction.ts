@@ -12,6 +12,7 @@ import { slowTicks } from '@engine/world/slow-ticks';
 import { logger } from '@runejs/common';
 import type { LandscapeObject } from '@runejs/filestore';
 import type { Subscription } from 'rxjs';
+import type { Route } from './route-search';
 
 /**
  * What an actor is walking to before acting on it.
@@ -572,13 +573,38 @@ export class Interaction {
     }
 
     /**
-     * Routes to the first of the tiles a way can be found to.
+     * To the first tile it is approached from that there is a way to; failing that to where it is within range, or used from; and failing
+     * all of it as near to it as the actor can get. One search answers for all of these: each that leads nowhere has gone over the whole
+     * square, and somebody behind a fence would cost five.
      */
-    private walkToOneOf(tiles: Position[], searchRadius: number): boolean {
-        if (tiles.length) {
-            this.actor.walkingQueue.clear();
+    private routeTo(target: Actor, { approach, approachRange, distance, reach }: InteractionRequest, searchRadius: number): Route | null {
+        const { pathfinding, position, size } = this.actor;
+        const search = pathfinding.search(searchRadius);
+        const beside = search.toFirstOf(approach?.(this.actor, { kind: 'actor', actor: target }) ?? []);
+        if (beside) {
+            return beside;
         }
-        return this.actor.pathfinding.walkToFirstOf(tiles, searchRadius);
+        const { level } = position;
+        if (approachRange !== undefined) {
+            const inRange = search.to((x, y) => this.approaches(target, new Position(x, y, level), approachRange));
+            if (inRange) {
+                return inRange;
+            }
+        } else if (distance === 1 && !reach) {
+            // To the nearest tile it is used from, beside it and square on, as the game routes to an entity
+            const flagsAt = (x: number, y: number): number => pathfinding.tileFlags(x, y, level);
+            const usedFrom = search.to((x, y) => reachesEntity(flagsAt, { x, y }, size, target.position, target.size));
+            if (usedFrom) {
+                return usedFrom;
+            }
+        }
+        const { x: targetX, y: targetY } = target.position;
+        const onto = search.to((x, y) => x === targetX && y === targetY);
+        if (onto && onto.length > 1) {
+            return onto.slice(0, -1);
+        }
+        const across = isNpc(target) ? target.size : 1;
+        return search.near({ x: targetX, y: targetY, width: across, length: across });
     }
 
     private giveUp(): void {
@@ -605,7 +631,7 @@ export class Interaction {
 
         const distance = Math.floor(this.actor.position.distanceBetween(destination));
         // A player's way to somebody goes round as far as one to an object does, a monster's own only as far as they are off
-        const searchRadius = isPlayer(this.actor) ? OBJECT_SEARCH_RADIUS : Math.max(16, distance + 2);
+        const searchRadius = target.kind === 'actor' && isPlayer(this.actor) ? OBJECT_SEARCH_RADIUS : Math.max(16, distance + 2);
 
         if (target.kind === 'actor') {
             this.plannedFor = destination.copy();
@@ -613,44 +639,8 @@ export class Interaction {
                 this.stepTowards(target.actor);
                 return;
             }
-            if (this.walkToOneOf(current.approach?.(this.actor, target) ?? [], searchRadius)) {
-                return;
-            }
             this.actor.walkingQueue.clear();
-            if (current.approachRange !== undefined) {
-                const { level } = this.actor.position;
-                const range = current.approachRange;
-                const near = (x: number, y: number): boolean => this.approaches(target.actor, new Position(x, y, level), range);
-                if (this.actor.pathfinding.walkToReach(near, searchRadius)) {
-                    return;
-                }
-            } else if (current.distance === 1 && !current.reach) {
-                // To the nearest tile it is used from, beside it and square on, as the game routes to an entity
-                const other = target.actor;
-                const level = this.actor.position.level;
-                const reached = (x: number, y: number): boolean =>
-                    reachesEntity(
-                        (fx, fy) => this.actor.pathfinding.tileFlags(fx, fy, level),
-                        { x, y },
-                        this.actor.size,
-                        other.position,
-                        other.size,
-                    );
-                if (this.actor.pathfinding.walkToReach(reached, searchRadius)) {
-                    return;
-                }
-            }
-            this.actor.pathfinding.walkTo(destination, { pathingSearchRadius: searchRadius, ignoreDestination: true });
-            if (!this.actor.walkingQueue.moving()) {
-                // No way to them: as near to them as the actor can get
-                const size = isNpc(target.actor) ? (target.actor as Npc).size : 1;
-                this.actor.pathfinding.walkToReach(() => false, searchRadius, {
-                    x: destination.x,
-                    y: destination.y,
-                    width: size,
-                    length: size,
-                });
-            }
+            this.actor.pathfinding.follow(this.routeTo(target.actor, current, searchRadius));
             return;
         }
 
