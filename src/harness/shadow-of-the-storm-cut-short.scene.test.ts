@@ -59,7 +59,8 @@ describe('Shadow of the Storm, cut short', () => {
         expect(done()).toBe(true);
     };
     const put = async (at: Position, who = hero.player) => {
-        who.teleport(at.copy(), true, true);
+        // Within the room it is no way out of it; to the floor below it is
+        who.teleport(at.copy(), true, at.level === HEAD_OF_THE_CIRCLE.level);
         await time.advance(3);
     };
     const theDoor = ({ type, id, name, options }: EntityView) =>
@@ -90,10 +91,21 @@ describe('Shadow of the Storm, cut short', () => {
         for (let step = 0; step < 220 && !done(); step++) {
             const shown = await talk.text();
             const next = shown.includes(CONTINUE) ? CONTINUE : left.find(each => shown.includes(each));
-            if (next && next !== CONTINUE) {
-                left.splice(left.indexOf(next), 1);
+            const isClicked =
+                !!next &&
+                (await talk.click(next).then(
+                    () => true,
+                    () => false,
+                ));
+            await time.advance(1);
+            if (!isClicked || next === CONTINUE) {
+                continue;
             }
-            await (next ? talk.click(next).catch(() => time.advance(1)) : time.advance(1));
+            left.splice(left.indexOf(next), 1);
+            // Five menus of the same words follow one another: the next word is for the next of them
+            for (let wait = 0; wait < 4 && !done() && (await talk.text()) === shown; wait++) {
+                await time.advance(1);
+            }
         }
         expect(done()).toBe(true);
     };
