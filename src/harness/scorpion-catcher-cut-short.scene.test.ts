@@ -104,7 +104,11 @@ describe('Scorpion Catcher, cut short', () => {
             await (next ? talk.click(next).catch(() => time.advance(1)) : time.advance(1));
         }
         if (!done()) {
-            throw new Error(`It never came to that; shown: ${seen.filter((each, at) => each !== seen[at - 1]).join(' >> ')}`);
+            const { position, interaction } = hero.player;
+            const shown = seen.filter((each, at) => each !== seen[at - 1]).join(' >> ');
+            throw new Error(
+                `It never came to that at ${position.key}, ${interaction.active ? 'still on the way' : 'idle'}; shown: ${shown}`,
+            );
         }
     };
     const leavesAndComesBack = async () => {
