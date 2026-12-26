@@ -83,7 +83,12 @@ let falling = false;
 const showPoints = (player: Player): void =>
     player.outgoingPackets.updateWidgetString(PANEL.widgetId, PANEL.points, pointsOf(player).graveyard.toLocaleString('en-US'));
 
-/** Two ticks on, one who still stands where a bone fell on them is hit in the next; not with a box or a window open, as with the game's timers. */
+/**
+ * Two ticks on, one who still stands where a bone fell on them is hit in the next.
+ *
+ * UNVERIFIED (MTA-14): not with a box or a window open, which is ours, after the game's timers. Five of the recorded falls came with a box
+ * up (OSRS 1757), none on the player's tile; one that did would settle it.
+ */
 const hitsWhoStays = async (player: Player, tile: Position): Promise<void> => {
     await schedule(HITS_IF_THERE_AFTER + 1);
     if (inside.has(player) && player.position.equals(tile) && !isDying(player) && !player.interfaceState.hasAnyOpen()) {
