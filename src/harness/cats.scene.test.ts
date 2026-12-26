@@ -1,12 +1,14 @@
 import { gameId } from '@engine/config/item-keys';
 import { SeededRandomSource } from '@engine/util/rng';
 import type { Npc } from '@engine/world/actor/npc';
+import { turnClock } from '@engine/world/actor/tick-queue';
 import { Position } from '@engine/world/position';
 import { catOf, kindOfNpc } from '@plugins/npcs/cats/kinds';
 import { lifeOf } from '@plugins/npcs/cats/life';
 import { followerOf } from '@plugins/npcs/followers/followers';
 import type { PlayerChannel } from './player';
 import { Scene } from './scene';
+import { dialogueLine } from './talk';
 import type { Lockstep } from './time';
 import { type Entry, keepJournal, ticksOf } from './util/journal';
 import { Walker } from './util/walker/walker';
@@ -31,6 +33,8 @@ describe('a kitten of one’s own', () => {
 
     const heard = (line: string): number => ticksOf(journal, 'line', line).length;
     const cat = (): Npc => followerOf(walker.me)!;
+    /** The tick as the journal counts it. */
+    const now = (): number => walker.me.tickQueue.currentTick + (turnClock.inProgress ? 0 : 1);
     /** Writes down what the cat at heel says and does from now on. */
     const listens = (): void => {
         const npc = cat();
@@ -38,11 +42,11 @@ describe('a kitten of one’s own', () => {
         moves.splice(0);
         const { say, playAnimation } = npc;
         npc.say = words => {
-            cries.push({ tick: scene.world.currentTick, words });
+            cries.push({ tick: now(), words });
             say.call(npc, words);
         };
         npc.playAnimation = movement => {
-            moves.push({ tick: scene.world.currentTick, id: typeof movement === 'number' ? movement : (movement?.id ?? -1) });
+            moves.push({ tick: now(), id: typeof movement === 'number' ? movement : (movement?.id ?? -1) });
             playAnimation.call(npc, movement);
         };
     };
@@ -173,9 +177,14 @@ describe('a kitten of one’s own', () => {
             listens();
             journal = keepJournal(walker.me);
             Object.assign(lifeOf(walker.me), { hunger: 15, lonely: 0, growth: 50 });
-            await time.advance(155);
-            expect(cries.map(({ words }) => words)).toContain('Miaow!');
-            expect(JSON.stringify((await player.interfaces()).widgets.dialogue)).toContain("I think it's hungry!");
+            const isCried = (): boolean => cries.some(({ words }) => words === 'Miaow!');
+            for (let tick = 0; tick < 155 && !isCried(); tick++) {
+                await time.advance(1);
+            }
+            expect(isCried()).toBe(true);
+            // Said two ticks after the cry (recorded)
+            await time.advance(2);
+            expect(dialogueLine(await player.interfaces(), "I think it's hungry!")).toBeDefined();
             await walker.outcome();
 
             Object.assign(lifeOf(walker.me), { hunger: 0, growth: 119 });
