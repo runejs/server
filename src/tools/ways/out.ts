@@ -66,6 +66,10 @@ export const together = (places: number[], ways: Edge[]): number[][] => {
     });
 };
 
+/** A way from every ground that has the tile it is taken from: two may lie over one another, where one steps from the one into the other and not back. */
+export const leadsFromEach = (grounds: Pick<Reach, 'has'>[], from: Tile, to: number): Edge[] =>
+    grounds.flatMap((ground, id): Edge[] => (id !== to && ground.has(from) ? [[id, to]] : []));
+
 /** A place, or several that lead into one another, from which no way that was tried leads home. */
 export interface Trap {
     at: Tile;
@@ -102,11 +106,16 @@ export const trapsOf = async (
         return grounds.push({ at, reach: own }) - 1;
     };
     const leads = (from: Tile, ends: Tile[], by: string): void => {
+        groundOf(from);
         for (const end of ends) {
-            const edge: Edge = [groundOf(from), groundOf(end)];
-            if (edge[0] !== edge[1]) {
+            const to = groundOf(end);
+            for (const edge of leadsFromEach(
+                grounds.map(ground => ground.reach),
+                from,
+                to,
+            )) {
                 ways.push(edge);
-                inBy.set(edge[1], (inBy.get(edge[1]) ?? new Set()).add(by));
+                inBy.set(to, (inBy.get(to) ?? new Set()).add(by));
             }
         }
     };

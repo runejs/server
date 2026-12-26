@@ -6,7 +6,7 @@ import type { WayOf } from './journey';
 import { type Known, extended, newOnes, questsBuilt, trimmed, written } from './known';
 import { type Landing, landingsGone } from './landings';
 import { isDoor, isPassage, isWay } from './options';
-import { type ShutIn, neverHome, reasonsGone, together, trapsWithoutReason } from './out';
+import { type ShutIn, leadsFromEach, neverHome, reasonsGone, together, trapsWithoutReason } from './out';
 import { type Standing, isResource } from './standing';
 import { otherAnswers } from './traveller';
 
@@ -171,6 +171,15 @@ describe('a place that nobody gets out of', () => {
         expect(neverHome(5, [...WAYS], 0)).toEqual([2, 3, 4]);
         expect(neverHome(5, [...WAYS, [4, 1]], 0)).toEqual([]);
         expect(neverHome(5, [...WAYS, [3, 1]], 0)).toEqual([4]);
+    });
+
+    it('is left by a way from any ground that has its tile, though two lie over one another', () => {
+        const [low, both, far] = [[1, 2], [2, 3], [9]].map(xs => ({ has: ({ x }: { x: number }) => xs.includes(x) }));
+        expect(leadsFromEach([low, both, far], { x: 2, y: 0, level: 0 }, 2)).toEqual([
+            [0, 2],
+            [1, 2],
+        ]);
+        expect(leadsFromEach([low, both, far], { x: 2, y: 0, level: 0 }, 1)).toEqual([[0, 1]]);
     });
 
     it('is told together with those it leads into', () => {
