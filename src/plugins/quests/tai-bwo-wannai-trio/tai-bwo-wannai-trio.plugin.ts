@@ -48,7 +48,7 @@ export default {
                     title: "You have completed the 'Tai Bwo Wannai Trio' Quest!",
                     rewardText: ['2500 Attack & Strength XP', '5000 Fishing XP', '5000 Cooking XP'],
                     itemId: gameId(RAW_KARAMBWAN),
-                    modelZoom: 250,
+                    modelZoom: 260,
                     // OSRS 75, t5054
                     jingle: 'rs:quest_complete_2',
                 },
