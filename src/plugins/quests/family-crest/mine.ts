@@ -1,5 +1,6 @@
 import type { objectInteractionActionHandler } from '@engine/action/pipe/object-interaction.action';
 import { Position } from '@engine/world/position';
+import { standsFor } from '@engine/world/script-length';
 import { onDoorAxis, walkThroughDoor } from '@plugins/objects/doors/walk-through-door';
 import { showStage } from '@plugins/objects/staged-object';
 import { type CrestState, isDone, stateOf, update } from './stages';
@@ -22,7 +23,7 @@ export const LEVER_IDS = LEVERS.flatMap(({ down, up }) => [down, up]);
 const PULLS = 834;
 const LEVER_SOUND = 'rs:sound/lever';
 /** "Tested on OSRS, levers revert to original state after 5 mins" (Lost City). */
-const FALLS_BACK_AFTER = 500;
+const FALLS_BACK_AFTER = standsFor(500);
 
 /**
  * The lever turns for everybody and falls back in time, while how it stands for the player goes on by itself, for their doors. So a pull is up
