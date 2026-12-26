@@ -60,7 +60,12 @@ const fermentBanked = (player: Player): number => {
     return good;
 };
 
-/** Starts the time again; when it is up, all the player's wine ferments. A window that is open holds it back. */
+/**
+ * Starts the time again; when it is up, all the player's wine ferments. A window that is open holds it back.
+ *
+ * UNVERIFIED (CW-129): that a window does and a talk does not. Lost City 377's plain timer waits for both, as five others of its do that OSRS records
+ * going on. A recording of wine that ferments with either open would settle it.
+ */
 const startFermenting = (player: Player): void => {
     const jug = Symbol('jug');
     lastFilled.set(player, jug);
